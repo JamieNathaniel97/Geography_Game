@@ -24,8 +24,8 @@ Push only when the user says so, or as an overnight job list explicitly allows. 
 
 ## Future improvements (not scheduled)
 
-- **Shrink Mexico's coats of arms** (data/flags/mx/, 4.3 MB: about 140 KB each); the other flag folders could get the same treatment.
-- **A whole-code efficiency review:** the brief is [optimise.md](optimise.md) (2026-11-28). **Done 2026-11-28 on the `optimise` branch (not pushed or merged):** the results, and the questions for the user, are at the end of optimise.md.
+- ~~Shrink Mexico's coats of arms~~: done in the optimise job (4.4 -> 2.2 MB, fitted into 960 x 640 like the other flags, which were already within it).
+- **A whole-code efficiency review:** the brief is [optimise.md](optimise.md) (2026-11-28). **Done 2026-11-28, and merged into `main` and pushed after the user's review:** the results, the questions and the user's answers are at the end of optimise.md.
 - **Timelines:** discussed later (Germany, Japan, Nigeria, Spain, Argentina, Mexico).
 
 ## Morning agenda (2026-11-18)

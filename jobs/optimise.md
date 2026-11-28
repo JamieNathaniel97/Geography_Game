@@ -89,8 +89,8 @@ Done on the `optimise` branch (17 commits, listed below), **not pushed or merged
 changes: every map view compared pixel by pixel with `main` is identical, and so is every Learning card. A phone
 downloads far less (an update now fetches only the files that changed), the globe draws about 10 times faster as it
 turns and 60 times faster when it redraws standing still, and the map is ready more than twice as soon. Questions for
-the user are at the end. After the review, three more commits: the two changes the user asked for (files viewed on the
-phone kept across updates; the disputed areas on every copy of the world map), and the answers (see Answers).
+the user are at the end. After the review, the changes the user asked for, and the answers (see Answers); then merged
+into `main` and pushed.
 
 ### The numbers, before -> after
 
@@ -229,19 +229,24 @@ writes through `geopack.dumps`, and a script reading a map file uses `geopack.lo
 
 ### Answers (2026-11-28, after the review)
 
-1. *Explain:* explained in the chat (what the baseline does, the two snags, the fix for each). Waiting for the decision:
-   add the warm-up and a wider allowance for small timings, then save the new baseline?
-2. *Yes, keep:* done, `6497578`. An update keeps each file viewed on the phone (detail tiles, flags, portraits, Earth
-   mode's notes, the web fonts) while it hasn't changed. sw-manifest.json now fingerprints every file the app can
-   fetch: 2,067 files, 32 KB downloaded with each update instead of 17 KB.
+The user's answers, and what was done. Then **merged into `main` and pushed** (the user's "go").
+
+1. *Explain*, then *yes*: `e5df060`, the perf suite does a second of busy work before each timing (so every draw is
+   timed with the CPU at full speed), and a timing may be 30% and a millisecond slower than its baseline (was half a
+   millisecond: small timings vary by up to half a millisecond between runs). `3865b21`, the new baseline (startup
+   4,339 -> 781 ms, the globe 145.7 -> 2.29 ms, and the four "at a new view" timings added).
+2. *Yes, keep:* `6497578`. An update keeps each file viewed on the phone (detail tiles, flags, portraits, Earth mode's
+   notes) while it hasn't changed. sw-manifest.json now fingerprints every file the app can fetch (2,083 files: about
+   33 KB downloaded with each update instead of 17 KB).
 3. *All maps should be accessible offline:* they are: every map is part of the install. Nothing changed.
-4. *Is there a difference in how they look?* Not a visible one. At the sizes the app shows them, on white, the average
+4. *Is there a difference in how they look?* Not a visible one: at the sizes the app shows them, on white, the average
    difference is 1–2 out of 255 per colour, and fewer than 1 pixel in 20,000 differs by more than an eighth (single
-   pixels on fine lines); side by side, the worst (Jalisco) looks the same. Waiting for: keep, or go back?
-5. *Yes, fix it:* done, `4de7d7e`. The disputed areas show on every copy of the world, and a tap finds them there. The
-   History games' marks (guesses, answers, battle areas) have the same problem on the flat map: asked.
-6. *What is the fix, pros and cons?* Explained in the chat (fetch the fonts from the app's own files, or load Google's
-   without holding up the scripts, or leave it). Waiting for the choice.
+   pixels on fine lines); side by side, the worst (Jalisco) looks the same. *Keep:* kept.
+5. *Yes, fix it:* `4de7d7e`, the disputed areas on every copy of the world map, and taps on them; then, also asked for,
+   `ff9148d`: the History games' marks (and the airports' insets), which had the same problem.
+6. *Option A:* `4210cb4`, Barlow served from fonts/ (Google's own files and rules), not from Google: the app no longer
+   waits on Google to start, and the text is right offline from the first install. The install grows by 226 KB (the 15
+   font files: about 11.1 MB in all). Pixels identical: the 78 map views, and the menu and Learning cards.
 
 ### The full test run
 
@@ -249,3 +254,4 @@ writes through `geopack.dumps`, and a script reading a map file uses `geopack.lo
 suite's timings included. An earlier full run, before the last commit, had 664 passed and 2 failed: the two flat-map
 timings against the old baseline, which the old code fails too on a slow hour (question 1).
 After the review's changes (`4de7d7e`): **678 passed, 0 failed** (44 pages, 514 s).
+After all of them, saving the new baseline (`3865b21`): **680 passed, 0 failed** (44 pages, 422 s).
