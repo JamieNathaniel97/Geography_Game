@@ -118,4 +118,12 @@ T.run(async () => {
     const hit = across(ring.ring[0], ring.ring[1], 12, () => { const r = m.disputeAt(m.w / 2, m.h / 2); return r ? r.name : "none"; });
     T.check(`a tap finds ${ring.name}'s ring on every copy of the world (${hit.join(", ")})`, hit.every(h => h === ring.name));
   }
+  // and the overlays (the History games' marks, the airports' insets): a mark at the middle of the view is on screen once
+  const onScreen = across(76, 33, 25, () => {
+    const xs = [];
+    m.overlay = (ctx, pt) => { const p = pt([76, 33]); if (p) xs.push(ctx.getTransform().e / m.dpr + p[0]); };
+    m.drawOverlays(); m.overlay = null;
+    return xs.filter(x => x > 0 && x < m.w).length;
+  });
+  T.check(`the History games' marks on every copy of the world (${onScreen.join(", ")} on screen)`, onScreen.every(n => n === 1));
 });

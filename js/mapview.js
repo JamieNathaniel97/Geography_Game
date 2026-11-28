@@ -1329,8 +1329,13 @@
           });
         });
       }
-      // the History games' marks (js/history.js): guesses, answer symbols, lines, areas
-      if (this.overlay) this.overlay(ctx, ll => (this.visible(ll) ? proj(ll) : null), proj);
+      // the History games' marks (js/history.js: guesses, answer symbols, lines, areas) and the airports' insets: on each
+      // copy of the world on screen (the world's wrapping flat map; elsewhere just the one)
+      if (this.overlay) {
+        const pt = ll => (this.visible(ll) ? proj(ll) : null);
+        offsets.forEach(dx => { ctx.setTransform(this.dpr, 0, 0, this.dpr, this.dpr * dx, 0); this.overlay(ctx, pt, proj); });
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+      }
       this.hits = { islands: islands.slice().reverse(), bubbles, rings };
     }
 
