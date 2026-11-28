@@ -82,3 +82,152 @@ A **Results** section at the end of this file:
 - the full test run's summary (`python tests/run.py --full`).
 
 Then stop and tell the user it's ready for review.
+
+## Results (2026-11-28)
+
+Done on the `optimise` branch (17 commits, listed below), **not pushed or merged**. Nothing the user sees or does
+changes: every map view compared pixel by pixel with `main` is identical, and so is every Learning card. A phone
+downloads far less (an update now fetches only the files that changed), the globe draws about 10 times faster as it
+turns and 60 times faster when it redraws standing still, and the map is ready more than twice as soon. Questions
+for the user are at the end.
+
+### The numbers, before -> after
+
+**Downloads and storage** (what a phone downloads: GitHub Pages gzips text files):
+
+| | before | after |
+| --- | --- | --- |
+| first install (Chrome, Android) | 17.8 MB, 462 files | **10.9 MB**, 460 files (12.1 MB on a browser without webm) |
+| each later release | everything again: 17.8 MB, 462 files | **only the files that changed**: a release changing app.js, index.html and app.css about 0.08 MB; this release (v83, which repacks every map file) 3.8 MB, 58 files |
+| the offline cache on the phone | 38.1 MB | 21.2 MB |
+| `data/` in the repo | 94.5 MB | 56.8 MB (detail tiles 38.4 -> 16.3 MB, flags 14.0 -> 11.8 MB) |
+
+**The biggest data files** (raw, and as downloaded):
+
+| file | before | after |
+| --- | --- | --- |
+| ru-regions.json | 1.80 MB (615 KB) | 0.83 MB (318 KB) |
+| tribal-au.json | 1.55 MB (308 KB) | 0.72 MB (196 KB) |
+| cn-provinces.json | 1.48 MB (490 KB) | 0.64 MB (242 KB) |
+| uk-historic.json | 1.34 MB (373 KB) | 0.64 MB (200 KB) |
+| uk-ceremonial.json | 1.31 MB (366 KB) | 0.62 MB (195 KB) |
+| tribal-ca.json | 1.25 MB (266 KB) | 0.82 MB (187 KB) |
+| cl-states.json | 1.01 MB (285 KB) | 0.36 MB (124 KB) |
+| se-states.json | 0.90 MB (272 KB) | 0.36 MB (125 KB) |
+| Mexico's coats of arms (31) | 4.38 MB | 2.18 MB |
+
+**Speed** (one draw of the map, timed the `perf` suite's way; phones are 5–10 times slower). Each row's two numbers
+were timed back to back, old and new two or three times each; the rows come from three such sets at different times of
+day, and the laptop's speed swung by up to 1.7 times today (for the old code and the new alike), so compare within a
+row.
+
+| one draw of the map | before | after |
+| --- | --- | --- |
+| the globe standing still (Find; any redraw without a move: a tap, an answer, a card) | 136–138 ms | **2.1–2.2 ms** |
+| the globe standing still, Learning mode | 177–184 ms | 3.8–4.0 ms |
+| Earth mode on the globe, every layer, standing still | 142–143 ms | 3.1–3.2 ms |
+| the globe at a new view each draw: each frame of a slow turn or zoom, and the first once it stops | 249 ms | **25–32 ms** |
+| the globe while spinning (the lighter outlines), a new view each frame | 32 ms | 6.6–6.9 ms |
+| Earth mode on the globe, every layer, a new view each draw | 245 ms | 24–25 ms |
+| the world flat map, Find | 0.95–0.96 ms | 0.70–0.76 ms |
+| the world flat map zoomed into Europe (Learning mode: the disputed areas) | 3.5–3.6 ms | 1.5–1.8 ms |
+| the UK's historic counties | 7.3–7.4 ms | 0.3–0.4 ms |
+| Earth mode on the flat map, every layer | 1.4–1.75 ms | 1.5–2.0 ms (the same: its code didn't change) |
+| Russia's map | 0.2–0.35 ms | 0.3–0.35 ms (the same) |
+
+**The start** (headless Chrome, the CPU profiler): the map was ready about 3.8 s after the scripts started; now
+1.4–1.6 s. The splash used to draw its globe with d3 sixty times a second, 2.75 s of the start's work; now 0.4 s.
+(Before the scripts can start, the page waits for the Google Fonts stylesheet: 0.2 s usually, up to 5.4 s at times
+today, for the old app and the new alike: question 6.)
+
+**Lines of code** (the app's own: js/, sw.js, css/, index.html): 6,669 -> 7,100. app.js 2,493 -> 2,471; mapview.js
+1,509 -> 1,908 (the fast globe paths: about 380 lines, a port of d3's own steps); geo.js 430 -> 468; sw.js 89 -> 119;
+app.css 471 -> 448. New: tools/geopack.py (128), tools/make_manifest.py (70), tests/suites/globe.js (102) and
+tests/suites/sw.js (50).
+
+### What was done (the commits on `optimise`)
+
+1. `82cf9d8` The globe's paths drawn fast (`gpWrite`: d3's orthographic pipeline redone on unit vectors, giving the
+   same path commands) and kept while it stands still (`globePath`); Chrome's slow closePath worked round.
+2. `c07fd29` Offline cache: an update copies each unchanged file from the phone's cache (fingerprints in
+   sw-manifest.json, checked against the copy's own bytes) and downloads only the rest.
+3. `7cd4a76` The fingerprints are of the files as GitHub Pages serves them (LF line endings).
+4. `407fd97` Faster start: the splash draws its globe the fast way, and loading pauses after 8 ms of work instead of
+   every 12 shapes.
+5. `cbd487a` Earth mode and the big polygons (Antarctica) on the globe: the rest of d3's work done the fast way.
+6. `6075bb3` Terrain on the globe: the relief picture kept while the view doesn't change (51 -> 3 ms a redraw).
+7. `e2b4ec2` Mexico's coats of arms fitted into 960 x 640 like the other flags (4.4 -> 2.2 MB).
+8. `8d1da04` Tests: a suite name that doesn't exist stops the run at once.
+9. `bcd6ac4` Offline cache: the Learning clip in just the format the browser plays (both themes kept).
+10. `1f2cad8` Loading: the same bounds and centres no longer worked out twice (world loading work 380 -> 275 ms).
+11. `255299c` Removed: the US-states-on-the-world-map code (turned off long ago) and the old menu's CSS.
+12. `31cd58a` app.js: one table of loaded maps instead of 19 variables and two long chains.
+13. `4143da7` Flat maps leave out disputed areas wholly off screen (the UK view: 6 -> 0.35 ms a frame).
+14. `c738f10` Map files with their coordinates packed small (tools/geopack.py; the app unpacks them to the same numbers).
+15. `2f05b69` CACHE gaia-quest-v83 (the one bump: the commits after it are covered by it, as nothing is released yet).
+16. `b52e3c4` The globe's kept paths (about 1 MB) freed when switching to the flat map.
+17. These results.
+
+**New release step:** bump `CACHE` in sw.js **and run `python tools/make_manifest.py`** (the tests fail while the
+fingerprints are out of date). Noted in sw.js, README.md and jobs/README.md. Map files are written packed: a new builder
+writes through `geopack.dumps`, and a script reading a map file uses `geopack.load` (README.md).
+
+### How "nothing changes" was checked
+
+- **Pixels:** the map canvas in 37 views (globe and flat; Find, Learning and Earth modes; terrain; from the whole world
+  down to Vatican City; a region's mask; a tapped country; disputed areas; detail tiles; 10 country maps), light and
+  dark, and 10 splash frames: all identical to `main`, pixel for pixel.
+- **Learning cards:** all 1,255 (every part of every country map and every country) have the same name, line, facts,
+  more facts and flag.
+- **The globe's paths:** tests/suites/globe.js draws every shape on the globe in 60 views (433,680 pieces) and the
+  splash's globe in 40, the old way (d3) and the new: the same commands, every point within a millionth of a pixel.
+- **Data:** all 810 packed files unpack in the app to exactly the old values; the loader's anchors, bounds and sizes for
+  the world and 14 country maps are the same numbers; rebuilding Belgium (both sets) gives byte-identical files.
+- **Offline:** tests/suites/sw.js installs the real service worker twice and checks what's copied and what's downloaded.
+
+### Not done, and why
+
+- **`drawOverlays`** (island ovals, rings, bubbles: brief item 4): 0.6 ms of the globe's 2–4 ms still draw, 0.8 ms of
+  the flat map's 1 ms. On the flat map that's the canvas drawing about 30 dashed ovals one at a time (merging them would
+  change how overlapping ovals look). On the globe it's d3 projecting about 1,000 oval points a frame; the matrix the
+  globe's paths use would save about 0.4 ms a frame (about 6% of a spinning frame), but needs another pixel-by-pixel
+  check: a next step if wanted.
+- **Terrain on the globe at a new view** still takes about 22 ms (the relief worked out pixel by pixel); faster ways
+  give slightly different rounding, so the picture would change by a shade here and there.
+- **Loading history.js, tutorial.js and earth.js only when needed:** about 65 KB of the 400 KB of scripts (d3 is
+  280 KB); the saving is a few milliseconds, and the History and Earth menus would then wait for a download.
+- **Country maps as TopoJSON** (shared borders stored once): packing gave most of the saving; a topology would mean a
+  new format and loader for every map.
+- **One card builder for every country map:** the 20 builders differ in their wording; merging them is a rewrite that
+  risks the cards' text.
+- **The other flag folders:** already within 960 x 640 (only Mexico's were bigger).
+- **The perf baseline** (tests/baseline.json) is not updated (rule 3): see question 1.
+
+### Questions for the user
+
+1. **The perf baseline** still holds the old timings (the globe 146 ms), so it no longer catches a slowdown.
+   `python tests/run.py --full --update-baseline` would save the new ones, and the new "at a new view" metrics. Two
+   things first. (a) The timings swing with how busy the laptop is (today the old code too ran 1.7 times slower for a
+   while), and 1–3 ms timings with a 30% allowance will fail on a slow day. (b) A quick draw timed after other quick
+   work runs while the CPU is still at a low clock, but after heavy work at full speed. That's why the perf suite
+   showed the new code's flat maps about 0.3 ms slower than the old code's, whose slow globe draws ran just before:
+   timed with the CPU warmed up first, they're the same or faster (the table above). A second of busy work before each
+   timing in tests/suites/perf.js would fix (b). Add that, widen the allowance, then save the baseline?
+2. **Offline after an update:** files you've viewed but that aren't part of the install (detail tiles, other countries'
+   flags, portraits) are still dropped at each update, as before. They could now be kept when unchanged (the
+   fingerprints make it safe), so more stays offline. Keep them?
+3. **Caching maps only when first opened** (a smaller first install, but an unopened map wouldn't work offline): not
+   done (rule 4). Want it?
+4. **Mexico's coats of arms** were made smaller (960 x 640, like the other flags). They look the same at every size the
+   app shows them; a big tablet's three-to-a-row flag grid comes closest to the new limit. Keep, or go back?
+5. **Found, not changed:** on the wrapping world flat map, disputed areas are drawn on only one copy of the world, so
+   panning past the date line shows the next copy without them. Fix it?
+6. **Found, not changed:** the Google Fonts stylesheet holds up the app's scripts until it arrives (up to 5.4 s on a
+   slow connection today; after the first visit the service worker serves it from the phone). Loading it without
+   holding up the scripts would change how the text first appears (a moment in a stand-in font). Leave it?
+
+### The full test run
+
+`python tests/run.py --full` on the final code (`b52e3c4`): **666 passed, 0 failed** (44 pages, 479 s), the perf
+suite's timings included. An earlier full run, before the last commit, had 664 passed and 2 failed: the two flat-map
+timings against the old baseline, which the old code fails too on a slow hour (question 1).

@@ -8,7 +8,7 @@ Work queued for Gaia Quest, one file per job, in the order to do them. Each file
 4. [misc_games.md](misc_games.md): the airport codes games (idea_01). **Shelved (2026-11-17): don't build anything yet**; its questions are on the morning agenda.
 5. [geoscience.md](geoscience.md): **Earth mode**, a geoscience side like Learning mode (plates, volcanoes, seas, animated currents and winds, draining the ocean, the ice age, climate zones, rewinding to Pangea...). Planned 2026-11-28 in five stages, its questions answered (its own "Earth" tab; plates and volcanoes separate checkboxes); the live-earthquake code (js/quakes-live.js) written, not wired in yet; games later. **Stage 1 done 2026-11-28** (the Earth tab; plates, boundaries, 42 named ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas); decisions to check in the file; not committed until the user says so.
 
-Push only when the user says so, or as an overnight job list explicitly allows.
+Push only when the user says so, or as an overnight job list explicitly allows. **When releasing:** bump `CACHE` in `sw.js` and run `python tools/make_manifest.py` (the offline cache's fingerprints: an update then downloads only the files that changed; the tests fail while it's out of date). Map files are written with their coordinates packed (`tools/geopack.py`, which the builders use).
 
 **Tests:** `python tests/run.py` (the quick set, about 2 minutes) after every change; `--full` (every country map) before handing work back. See [tests/README.md](../tests/README.md).
 
@@ -25,7 +25,7 @@ Push only when the user says so, or as an overnight job list explicitly allows.
 ## Future improvements (not scheduled)
 
 - **Shrink Mexico's coats of arms** (data/flags/mx/, 4.3 MB: about 140 KB each); the other flag folders could get the same treatment.
-- **A whole-code efficiency review** (perhaps by Fable, claude-fable-5-2): the brief is [optimise.md](optimise.md) (2026-11-28): leaner and faster without changing what the app does, on a branch, with the tests in `tests/` run after every change. Start only when the user says so.
+- **A whole-code efficiency review:** the brief is [optimise.md](optimise.md) (2026-11-28). **Done 2026-11-28 on the `optimise` branch (not pushed or merged):** the results, and the questions for the user, are at the end of optimise.md.
 - **Timelines:** discussed later (Germany, Japan, Nigeria, Spain, Argentina, Mexico).
 
 ## Morning agenda (2026-11-18)
