@@ -689,10 +689,11 @@
       const stroke = sh => { if (globe) ctx.stroke(this.globePath(sh)); else { ctx.beginPath(); path(sh); ctx.stroke(); } };
       ctx.save(); ctx.strokeStyle = this.col.fg; ctx.globalAlpha = 0.65; ctx.lineCap = "round";
       const grey = "rgba(128, 128, 128, 0.55)"; // the tapped one (`selDispute`) is filled grey while its card is open
+      const off = globe ? null : this.flatOffscreen(); // (flat map: a shape wholly off screen would draw nothing)
       ds.forEach(d => {
-        const sel = d === this.selDispute;
-        if (d.shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
-        if (d.shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
+        const sel = d === this.selDispute, shape = d.shape && !(off && off(d.shape));
+        if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
+        if (shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
         if (d.ring && this.visible(d.ring)) {
           const p = P(d.ring); if (!p) return;
           ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
@@ -701,6 +702,25 @@
         }
       });
       ctx.restore();
+    }
+    // On the flat map: a test for whether a shape drawn with this.projection() is wholly off screen (so it would draw
+    // nothing). The shape's box is taken once per map size in the map's own units (zoom 1, not cut to the map's edges, as
+    // this.projection() isn't); at zoom k it's that box times k, give or take what d3's resampling does at each scale:
+    // each path keeps within about 0.7 px (at its own scale) of the true curve, so 1.5 units of the box, times k, cover
+    // it, and a few pixels the dotted line's width.
+    flatOffscreen() {
+      if (!this.offBoxes || this.offBoxes.flat !== this.flat) {
+        const base = this.style.factory().scale(this.flat.scale()).translate(this.flat.translate());
+        if (!this.wrap && base.rotate && this.flat.rotate) base.rotate(this.flat.rotate());
+        this.offBoxes = { flat: this.flat, path: d3.geoPath(base), box: new Map() };
+      }
+      const O = this.offBoxes, t = this.t, m = 1.5 * t.k + 6;
+      return g => {
+        let b = O.box.get(g);
+        if (!b) O.box.set(g, (b = O.path.bounds(g)));
+        if (!(isFinite(b[0][0]) && isFinite(b[1][1]))) return false;
+        return b[1][0] * t.k + t.x < -m || b[0][0] * t.k + t.x > this.w + m || b[1][1] * t.k + t.y < -m || b[0][1] * t.k + t.y > this.h + m;
+      };
     }
     // the dispute under a tap (a ring within reach, or inside an area), or null
     disputeAt(x, y) {

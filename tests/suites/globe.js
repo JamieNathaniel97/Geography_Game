@@ -82,4 +82,21 @@ T.run(async () => {
     }
   }
   T.check(`the splash's globe too (${sn} pieces in 40 views)`, !sbad.length && sworst < 1e-6, sbad.join(" | ") || `largest difference ${sworst.toExponential(1)} px`);
+  // flat maps leave out a disputed area wholly off screen (mapview.js, flatOffscreen): never one whose path, as d3 draws
+  // it, reaches the screen (random views, from the whole map to the deepest zoom, on the world map and country maps)
+  const shapes = disputes.filter(d => d.shape).map(d => d.shape);
+  let left = 0, kept = 0, wrong = [];
+  for (const [d, region] of [["world", "world"], ["in", "india"], ["eg", "egypt"], ["cl", "chile"], ["us", "usa"], ["ru", "russia"]]) {
+    await T.start("explore", region, "flat", d);
+    for (let i = 0; i < 25; i++) {
+      const c = shapes[Math.floor(rnd() * shapes.length)], cen = d3.geoCentroid(c);
+      m.lookAt(cen[0] + (rnd() - 0.5) * 20, cen[1] + (rnd() - 0.5) * 10, Math.pow(10, rnd() * 3 - 1), false);
+      const off = m.flatOffscreen(), P = m.projection(), path = d3.geoPath(P);
+      for (const s of shapes) {
+        const b = path.bounds(s), shows = isFinite(b[0][0]) && b[1][0] > -2 && b[0][0] < m.w + 2 && b[1][1] > -2 && b[0][1] < m.h + 2;
+        if (off(s)) { left++; if (shows && wrong.length < 4) wrong.push(`${d}: ${JSON.stringify(b.map(p => p.map(Math.round)))}`); } else kept++;
+      }
+    }
+  }
+  T.check(`flat maps leave out only disputed areas wholly off screen (${left} left out, ${kept} drawn, in 150 views)`, !wrong.length, wrong.join(" | "));
 });
