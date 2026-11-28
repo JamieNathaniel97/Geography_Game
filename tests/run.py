@@ -208,6 +208,10 @@ def main():
     if a.serve:
         http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()
         return
+    # (a suite that doesn't exist would only time out; the file checks always run, with no suite named)
+    unknown = [s for s in a.suites if not (TESTS / "suites" / (s + ".js")).exists()]
+    if unknown:
+        sys.exit(f"no such suite: {', '.join(unknown)} (the suites: {', '.join(sorted(p.stem for p in (TESTS / 'suites').glob('*.js')))})")
     chrome = find_chrome(a.chrome)
     for old in RUNDIR.glob("*.jsonl"):
         old.unlink()
