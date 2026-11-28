@@ -1,6 +1,6 @@
 """Gaia Quest's tests: the real app in headless Chrome, driven by the suites in tests/suites/, plus a few file checks.
 
-  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, perf
+  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, globe, perf
   python tests/run.py --full          also every country map (tests/suites/maps.js, one page per map: about 30 minutes)
   python tests/run.py earth menu      just those suites
   python tests/run.py --maps at,es    just those country maps
@@ -31,9 +31,9 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "perf"]
+QUICK = ["smoke", "menu", "fixes", "back", "earth", "globe", "perf"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
-TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "perf": 300, "maps": 600, "quakes": 60}
+TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "globe": 300, "perf": 300, "maps": 600, "quakes": 60}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]

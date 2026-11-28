@@ -25,7 +25,8 @@ No other packages. It exits with 0 when everything passed.
 | fixes | a missed (red) country doesn't count as a guess; Ireland's own page and game; the Countries list is alphabetical; games use the ceremonial counties |
 | back | the phone's back button closes one thing at a time (CloseWatcher, no history entries), then "Press back again to exit" |
 | earth | Earth mode: the tab; plates and seas the right way round; taps on volcanoes, hotspots, named ridges and trenches, a boundary, the Ring of Fire, seas and plates on the globe and the flat map; the Layers panel; leaving and coming back |
-| perf | how long the app takes to start, and one draw of the map in each main view (run on its own, after the others) |
+| globe | the globe's fast paths (js/mapview.js, gpWrite) against d3.geoPath itself: every shape drawn on the globe, in 60 views, must give d3's path commands, each point within a millionth of a pixel |
+| perf | how long the app takes to start, and one draw of the map in each main view, the same view again and at a new view each time (run on its own, after the others) |
 | maps (`--full`) | each country map: every part opens its own card; names, unaccented names and capitals are accepted and no part takes another's; capital dots; flags; the tap test at the whole map and zoomed in (with the detail level) |
 | quakes (`--online`) | the live earthquake module: the USGS feed, the cache, the offline fallback |
 

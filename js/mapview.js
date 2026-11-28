@@ -436,6 +436,7 @@
     setGeo(geo, styleKey) {
       this.geo = geo;
       this.styleKey = styleKey;
+      this.gpc = null; // (the globe's kept paths belong to the old map)
       this.crop = null; // a region crop belongs to the old map (Europe's box means nothing on the US map); the game sets a new one
       this.buildFlat();
       this.hits = { islands: [], bubbles: [], rings: [] };
@@ -518,6 +519,32 @@
     }
     globeTransform(lon, lat, k) {
       return d3.zoomIdentity.translate(this.w / 2 + k * this.R0 * (-lon) * RAD, this.h / 2 + k * this.R0 * lat * RAD).scale(k);
+    }
+    // the globe's turn as d3's orthographic projection does it (rotate, then clip at the horizon), as a matrix on unit
+    // vectors, with its scale and centre: the view for the fast globe paths (gpWrite, below)
+    gpView() {
+      const g = this.globeState(), dl = ((g.rotate[0] % 360) * RAD) % TAU, dp = (g.rotate[1] % 360) * RAD;
+      const cl = Math.cos(dl), sl = Math.sin(dl), cp = Math.cos(dp), sp = Math.sin(dp);
+      return { M: [cl * cp, -sl * cp, -sp, sl, cl, 0, cl * sp, -sl * sp, cp], k: g.scale, tx: this.w / 2, ty: this.h / 2,
+        proj: this.projection(), d3: new Map() };
+    }
+    // A shape's path on the globe for the current view, as a Path2D, kept until the view changes: a redraw with the globe
+    // standing still (a tap, a colour change, a card) reuses them. `tag` keeps different uses of one shape apart.
+    // `key` is the shape, unless `parts` gives the shapes (a list, or a function making one) and key names them; `fill`:
+    // the path will only be filled (its rings are then left open, which is quicker: gpWrite).
+    globePath(key, tag = "", parts = null, fill = false) {
+      const s = this.globeState(), vk = s.rotate[0] + "," + s.rotate[1] + "," + s.scale + "," + this.w + "," + this.h;
+      if (!this.gpc || this.gpc.key !== vk) this.gpc = { key: vk, V: null, paths: new Map() };
+      const c = this.gpc, t = fill ? tag + "|fill" : tag;
+      let m = c.paths.get(t); if (!m) c.paths.set(t, (m = new Map()));
+      let p = m.get(key);
+      if (!p) {
+        p = new Path2D();
+        const V = c.V || (c.V = this.gpView());
+        for (const g of typeof parts === "function" ? parts() : parts || [key]) gpWrite(V, g, p, fill);
+        m.set(key, p);
+      }
+      return p;
     }
     projection() {
       if (this.mode === "flat") {
@@ -643,13 +670,16 @@
       const ds = this.disputes;
       if (!ds || !ds.length) return;
       const ctx = this.ctx, P = this.projection(), own = !!(this.geo && this.geo.disputed);
-      const path = d3.geoPath(P, ctx);
+      // (on the globe, the shapes' paths for this view: globePath)
+      const path = d3.geoPath(P, ctx), globe = this.mode !== "flat";
+      const fill = sh => { if (globe) ctx.fill(this.globePath(sh)); else { ctx.beginPath(); path(sh); ctx.fill(); } };
+      const stroke = sh => { if (globe) ctx.stroke(this.globePath(sh)); else { ctx.beginPath(); path(sh); ctx.stroke(); } };
       ctx.save(); ctx.strokeStyle = this.col.fg; ctx.globalAlpha = 0.65; ctx.lineCap = "round";
       const grey = "rgba(128, 128, 128, 0.55)"; // the tapped one (`selDispute`) is filled grey while its card is open
       ds.forEach(d => {
         const sel = d === this.selDispute;
-        if (d.shape && sel) { ctx.beginPath(); path(d.shape); ctx.globalAlpha = 1; ctx.fillStyle = grey; ctx.fill(); ctx.globalAlpha = 0.65; }
-        if (d.shape && (!own || sel)) { ctx.beginPath(); path(d.shape); ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); ctx.stroke(); }
+        if (d.shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
+        if (d.shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
         if (d.ring && this.visible(d.ring)) {
           const p = P(d.ring); if (!p) return;
           ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
@@ -844,13 +874,14 @@
       const groups = new Map();
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
       const cull = !light && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
-      const lines = g => { if (!cull) { path(g); return; } piecesOf(g).forEach(o => { if (inView(o)) path(o); }); };
+      // the shapes' paths come from globePath: made fast, and kept while the globe stands still
+      const lines = g => (cull ? this.globePath(g, "cull", () => piecesOf(g).filter(inView)) : this.globePath(g));
       feats.forEach(f => {
         if (!inView(f)) return;
         const c = this.fillFor(f); if (!groups.has(c)) groups.set(c, []);
         if (cull) piecesOf(f).forEach(o => { if (inView(o)) groups.get(c).push(o); }); else groups.get(c).push(f);
       });
-      groups.forEach((fs, c) => { ctx.beginPath(); fs.forEach(f => path(f)); ctx.fillStyle = c; ctx.fill(); });
+      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); });
       if (this.terrain && this.relief) {
         ctx.globalCompositeOperation = "multiply";
         ctx.imageSmoothingEnabled = true;
@@ -858,10 +889,10 @@
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.lineJoin = "round";
-      if (this.geo.lakes) { ctx.beginPath(); lines(light ? this.geo.lakes110 : this.geo.lakes); ctx.fillStyle = col.sea; ctx.fill(); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(); }
-      ctx.beginPath(); lines(light ? this.geo.coast110 : this.geo.coast50); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke();
-      if (this.borders) { ctx.beginPath(); lines(light ? this.geo.borders110 : this.geo.borders50); ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(); }
-      this.drawSub(ctx, path, 1, cull ? lines : null);
+      if (this.geo.lakes) { const lk = lines(light ? this.geo.lakes110 : this.geo.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
+      ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(light ? this.geo.coast110 : this.geo.coast50));
+      if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(light ? this.geo.borders110 : this.geo.borders50)); }
+      this.drawSub(ctx, lines, 1);
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
     }
@@ -1112,14 +1143,16 @@
       if (!this.sub || this.styleKey === "usa") return 0;
       return Math.max(0, Math.min(1, (this.pxPerDeg() - 3) / 2.5)); // from about 3 px per degree; fully shown by 5.5
     }
-    drawSub(ctx, path, k, lines) {
+    // `lines`: on the globe, its line paths for this view (drawGlobe); null on the flat map
+    drawSub(ctx, lines, k) {
       const a = this.subAlpha(), sub = this.sub;
       if (!a) return;
       ctx.save();
       ctx.globalAlpha = a;
-      if (path) { // globe: projected each frame
-        if (sub.selected) { ctx.beginPath(); path(sub.selected); ctx.fillStyle = this.col.flash; ctx.fill(); }
-        ctx.beginPath(); (lines || path)(sub.borders);
+      let borders;
+      if (lines) { // globe: this view's paths
+        if (sub.selected) { ctx.fillStyle = this.col.flash; ctx.fill(this.globePath(sub.selected, "", null, true)); }
+        borders = lines(sub.borders);
       } else { // flat map: paths in base map units, prepared once
         if (!this.subPaths || this.subPaths.flat !== this.flat) {
           const p = d3.geoPath(this.flat);
@@ -1130,10 +1163,11 @@
           if (!sp) { sp = new Path2D(d3.geoPath(this.flat)(sub.selected) || ""); this.subPaths.sel.set(sub.selected, sp); }
           ctx.fillStyle = this.col.flash; ctx.fill(sp);
         }
+        borders = this.subPaths.borders;
       }
       ctx.strokeStyle = this.col.border; ctx.lineWidth = 0.6 / k;
       if (!this.moving) ctx.setLineDash([3 / k, 2 / k]); // dashes are slow to draw: solid while the map moves
-      if (path) ctx.stroke(); else ctx.stroke(this.subPaths.borders);
+      ctx.stroke(borders);
       ctx.restore();
     }
     // the subdivision under a screen point (only while they're shown), or null
@@ -1148,17 +1182,13 @@
     drawCropMask() {
       const ctx = this.ctx, dpr = this.dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.beginPath();
+      const p = new Path2D();
+      p.rect(0, 0, this.w, this.h);
       if (this.mode === "flat") {
         const [x0, y0, x1, y1] = this.cropRect(), t = this.t;
-        ctx.rect(0, 0, this.w, this.h);
-        ctx.rect(t.applyX(x0), t.applyY(y0), (x1 - x0) * t.k, (y1 - y0) * t.k);
-      } else {
-        const path = d3.geoPath(this.projection(), ctx);
-        ctx.rect(0, 0, this.w, this.h);
-        path(this.crop.polygon);
-      }
-      ctx.fillStyle = this.col.bg; ctx.globalAlpha = 0.88; ctx.fill("evenodd"); ctx.globalAlpha = 1;
+        p.rect(t.applyX(x0), t.applyY(y0), (x1 - x0) * t.k, (y1 - y0) * t.k);
+      } else p.addPath(this.globePath(this.crop.polygon, "", null, true));
+      ctx.fillStyle = this.col.bg; ctx.globalAlpha = 0.88; ctx.fill(p, "evenodd"); ctx.globalAlpha = 1;
     }
 
     // island ovals, rings and the cluster bubble, all in screen pixels
@@ -1506,4 +1536,334 @@
     if (b[0][0] <= b[1][0]) return lon >= b[0][0] - 0.01 && lon <= b[1][0] + 0.01;
     return lon >= b[0][0] - 0.01 || lon <= b[1][0] + 0.01; // crosses the date line
   }
+
+  // ----- the globe's paths, done fast (jobs/optimise.md, 2026-11-28) -----
+  // d3.geoPath works out every point of the globe with a dozen sines and cosines (turning it, testing it against the
+  // horizon, projecting it) and checks each polygon against the horizon point by point: at full detail (about 200,000
+  // points) a frame took about 140 ms. This makes the same path from unit vectors made once per shape, so turning the
+  // globe costs a few multiplications per point. It follows d3 (orthographic, clipAngle 90, precision 0.3) step by step:
+  //  - a piece (one polygon, or one line) wholly in front of the horizon: its points, with d3's resampling (extra points
+  //    along an edge that would bow by more than 0.3 px) and its clipping's rule that a point within 1e-6 radians of the
+  //    one before (turned coordinates) is left out;
+  //  - wholly behind it: nothing;
+  //  - across it: cut at the horizon and joined along it in 6° steps, as d3's clipCircle does (ported below);
+  //  - anything else (points, the sphere, a polygon bigger than a hemisphere, or one that might hold the point d3's
+  //    polygon clip measures from): d3 itself.
+  // The result is d3's own path to within a billionth of a pixel (tests/suites/globe.js compares the two).
+  const HALF = Math.PI / 2, TAU = 2 * Math.PI, GP_EPS = 1e-6, GP_MARGIN = 1e-4;
+  const GP_DELTA2 = 0.3 * 0.3, GP_COSMIN = Math.cos(30 * RAD), GP_CR = Math.cos(HALF); // d3: precision², 30°, cos(90°)
+  const GP_CLOSE = Math.cos(3e-6); // two points closer than this might be one point to d3 (each coordinate within 1e-6)
+  const gpAsin = x => (x > 1 ? HALF : x < -1 ? -HALF : Math.asin(x));
+  const gpAcos = x => (x > 1 ? 0 : x < -1 ? Math.PI : Math.acos(x));
+  // a shape's pieces, made once: each ring's points as unit vectors (d3 doesn't stream a ring's closing point), which
+  // neighbours are close enough to need d3's same-point test, and a cap (centre and angular radius) holding the piece
+  function gpPieces(g) {
+    if (g._gp) return g._gp;
+    const out = [];
+    const walk = gm => {
+      if (!gm) return;
+      const t = gm.type;
+      if (t === "FeatureCollection") gm.features.forEach(f => walk(f.geometry));
+      else if (t === "Feature") walk(gm.geometry);
+      else if (t === "Polygon" || t === "LineString") out.push(gpPiece(t, gm.coordinates));
+      else if (t === "MultiPolygon") gm.coordinates.forEach(c => out.push(gpPiece("Polygon", c)));
+      else if (t === "MultiLineString") gm.coordinates.forEach(c => out.push(gpPiece("LineString", c)));
+      else if (t === "GeometryCollection") gm.geometries.forEach(walk);
+      else out.push({ other: gm }); // a point or the sphere: d3 draws it
+    };
+    walk(g);
+    return (g._gp = out);
+  }
+  function gpPiece(type, coordinates) {
+    const closed = type === "Polygon", rings = closed ? coordinates : [coordinates], rs = [];
+    let sx = 0, sy = 0, sz = 0;
+    rings.forEach((ring, ri) => {
+      const n = Math.max(0, ring.length - (closed ? 1 : 0)), v = new Float64Array(3 * n), near = new Uint8Array(n + 1);
+      for (let i = 0; i < n; i++) {
+        const l = ring[i][0] * RAD, p = ring[i][1] * RAD, cp = Math.cos(p);
+        v[3 * i] = cp * Math.cos(l); v[3 * i + 1] = cp * Math.sin(l); v[3 * i + 2] = Math.sin(p);
+        if (ri === 0) { sx += v[3 * i]; sy += v[3 * i + 1]; sz += v[3 * i + 2]; }
+      }
+      const close = (i, j) => (v[3 * i] * v[3 * j] + v[3 * i + 1] * v[3 * j + 1] + v[3 * i + 2] * v[3 * j + 2] > GP_CLOSE ? 1 : 0);
+      for (let i = 1; i < n; i++) near[i] = close(i - 1, i);
+      if (closed && n) near[n] = close(n - 1, 0); // the ring's closure: its last point and the first again
+      rs.push({ v, n, near });
+    });
+    const L = Math.hypot(sx, sy, sz), c = L > 1e-9 ? [sx / L, sy / L, sz / L] : [1, 0, 0];
+    let lo = 1;
+    for (const r of rs) for (let i = 0; i < r.n; i++) lo = Math.min(lo, r.v[3 * i] * c[0] + r.v[3 * i + 1] * c[1] + r.v[3 * i + 2] * c[2]);
+    return { closed, rings: rs, c, radius: L > 1e-9 ? gpAcos(lo) : Math.PI,
+      small: !closed || d3.geoArea({ type, coordinates }) <= TAU, geom: { type, coordinates } };
+  }
+  // draw a shape's pieces into `out` (a canvas context or a Path2D) for the view V (MapView.gpView). `fill`: the path is
+  // only filled, so its rings needn't be closed (a fill closes them anyway: the same pixels)
+  function gpWrite(V, g, out, fill = false) { if (g) for (const P of gpPieces(g)) gpDraw(V, P, out, fill); }
+  function gpDraw(V, P, out, fill) {
+    if (P.other) { gpD3(V, P.other, out); return; }
+    const M = V.M, c = P.c, d = gpAcos(M[0] * c[0] + M[1] * c[1] + M[2] * c[2]); // the cap's centre from the view's
+    if (P.small && d + P.radius < HALF - GP_MARGIN) { for (const r of P.rings) gpFront(V, r, P.closed, out, fill); return; }
+    if (P.small && d - P.radius > HALF + GP_MARGIN) return; // behind the globe
+    // across the horizon. A polygon's clip needs to know whether the polygon holds d3's reference point (the turned
+    // globe's south pole, on the horizon): only worked out here when it's clearly outside the piece's cap
+    const s = gpAcos(-(M[6] * c[0] + M[7] * c[1] + M[8] * c[2]));
+    if (!P.small || (P.closed && s <= P.radius + GP_MARGIN)) { gpD3(V, P.geom, out); return; }
+    if (P.closed) gpClipPolygon(V, P, out, fill); else gpClipLine(V, P.rings[0], out);
+  }
+  // Chrome's closePath takes time in proportion to the whole path so far (it seems to copy it): closing each of a
+  // thousand rings in one big path took 50 ms. So a ring to be closed goes into a small path of its own, which is closed
+  // and then added to the big one (the same pixels; tested), and a ring that's only filled isn't closed at all.
+  const gpOwn = out => (out.addPath ? new Path2D() : out), gpDone = (out, o) => { if (o !== out) out.addPath(o); };
+  function gpD3(V, g, out) {
+    if (out.addPath) { const o = new Path2D(); d3.geoPath(V.proj, o)(g); out.addPath(o); return; }
+    let p = V.d3.get(out); if (!p) V.d3.set(out, (p = d3.geoPath(V.proj, out)));
+    p(g);
+  }
+  let gpScratch = new Float64Array(3 * 4096);
+  // a ring or line wholly in front of the horizon
+  function gpFront(V, r, closed, out, fill) {
+    const M = V.M, v = r.v, n = r.n, near = r.near, k = V.k, tx = V.tx, ty = V.ty;
+    if (gpScratch.length < 3 * n) gpScratch = new Float64Array(3 * n);
+    const A = gpScratch;
+    let m = 0, pa = 0, pb = 0, pc = 0;
+    for (let i = 0; i < n; i++) {
+      const X = v[3 * i], Y = v[3 * i + 1], Z = v[3 * i + 2];
+      const a = M[0] * X + M[1] * Y + M[2] * Z, b = M[3] * X + M[4] * Y + M[5] * Z, c = M[6] * X + M[7] * Y + M[8] * Z;
+      const skip = i > 0 && near[i] && gpSame(pa, pb, pc, a, b, c); // (d3 compares with the point before, kept or not)
+      pa = a; pb = b; pc = c;
+      if (skip) continue;
+      A[3 * m] = a; A[3 * m + 1] = b; A[3 * m + 2] = c; m++;
+    }
+    // a ring's first point comes again at the end: when it matches the last point, d3 leaves the last point out
+    if (closed && n && near[n] && gpSame(pa, pb, pc, A[0], A[1], A[2])) m--;
+    if (m <= 0) return;
+    const shut = closed && !(fill && out.addPath), o = shut ? gpOwn(out) : out;
+    let x0 = tx + k * A[1], y0 = ty - k * A[2];
+    const fx = x0, fy = y0;
+    o.moveTo(x0, y0);
+    for (let j = 1; j < m; j++) {
+      const b = A[3 * j + 1], c = A[3 * j + 2], x = tx + k * b, y = ty - k * c, dx = x - x0, dy = y - y0;
+      // (most edges are too short for the resampling to look at: it starts at 0.6 px)
+      if (dx * dx + dy * dy > 4 * GP_DELTA2) gpResample(V, o, x0, y0, NaN, A[3 * j - 3], A[3 * j - 2], A[3 * j - 1], x, y, NaN, A[3 * j], b, c, 16);
+      o.lineTo(x, y); x0 = x; y0 = y;
+    }
+    if (closed) {
+      gpResample(V, o, x0, y0, NaN, A[3 * m - 3], A[3 * m - 2], A[3 * m - 1], fx, fy, NaN, A[0], A[1], A[2], 16);
+      if (shut) { o.closePath(); gpDone(out, o); }
+    }
+  }
+  // d3's same-point test, on turned coordinates (longitude and latitude, each within 1e-6 radians)
+  function gpSame(a0, b0, c0, a1, b1, c1) {
+    return Math.abs(Math.atan2(b0, a0) - Math.atan2(b1, a1)) < GP_EPS && Math.abs(gpAsin(c0) - gpAsin(c1)) < GP_EPS;
+  }
+  // d3's resampleLineTo, on unit vectors (the orthographic x and y are a turned point's second and third parts). l0, l1:
+  // the ends' turned longitudes (NaN: worked out here, when needed), for d3's special case: a midpoint at the turned
+  // globe's pole, or ends on one meridian, takes the mean of the ends' longitudes.
+  function gpResample(V, out, x0, y0, l0, a0, b0, c0, x1, y1, l1, a1, b1, c1, depth) {
+    const dx = x1 - x0, dy = y1 - y0, d2 = dx * dx + dy * dy;
+    if (d2 > 4 * GP_DELTA2 && depth--) {
+      let a = a0 + a1, b = b0 + b1, c = c0 + c1;
+      const m = Math.sqrt(a * a + b * b + c * c);
+      a /= m; b /= m; c /= m;
+      // (the ends' longitudes can only be within 1e-6 when the sine between them, a0 b1 - b0 a1 scaled, is that small)
+      let mean = Math.abs(Math.abs(c) - 1) < GP_EPS;
+      if (mean || Math.abs(a0 * b1 - b0 * a1) <= 4e-6 * Math.sqrt((a0 * a0 + b0 * b0) * (a1 * a1 + b1 * b1))) {
+        if (l0 !== l0) l0 = Math.atan2(b0, a0);
+        if (l1 !== l1) l1 = Math.atan2(b1, a1);
+        mean = mean || Math.abs(l0 - l1) < GP_EPS;
+      }
+      const l2 = mean ? (l0 + l1) / 2 : NaN; // (else the midpoint's own longitude, worked out if it's needed)
+      const x2 = V.tx + V.k * (mean ? Math.cos(gpAsin(c)) * Math.sin(l2) : b), y2 = V.ty - V.k * c;
+      const dx2 = x2 - x0, dy2 = y2 - y0, dz = dy * dx2 - dx * dy2;
+      if (dz * dz / d2 > GP_DELTA2 || Math.abs((dx * dx2 + dy * dy2) / d2 - 0.5) > 0.3 || a0 * a1 + b0 * b1 + c0 * c1 < GP_COSMIN) {
+        gpResample(V, out, x0, y0, l0, a0, b0, c0, x2, y2, l2, a, b, c, depth);
+        out.lineTo(x2, y2);
+        gpResample(V, out, x2, y2, l2, a, b, c, x1, y1, l1, a1, b1, c1, depth);
+      }
+    }
+  }
+  // d3's resample stream and path output, for the pieces cut at the horizon: start(ring), point(l, a, b, c), end()
+  function gpWriter(V, out) {
+    let first = true, ring = false, o = out, x0 = 0, y0 = 0, l0 = 0, a0 = 0, b0 = 0, c0 = 0, fx = 0, fy = 0, fl = 0, fa = 0, fb = 0, fc = 0;
+    return {
+      start(isRing) { first = true; ring = isRing; o = ring ? gpOwn(out) : out; },
+      point(l, a, b, c) {
+        const x = V.tx + V.k * b, y = V.ty - V.k * c;
+        if (first) { o.moveTo(x, y); first = false; fx = x; fy = y; fl = l; fa = a; fb = b; fc = c; }
+        else { gpResample(V, o, x0, y0, l0, a0, b0, c0, x, y, l, a, b, c, 16); o.lineTo(x, y); }
+        x0 = x; y0 = y; l0 = l; a0 = a; b0 = b; c0 = c;
+      },
+      end() { if (ring) { if (!first) gpResample(V, o, x0, y0, l0, a0, b0, c0, fx, fy, fl, fa, fb, fc, 16); o.closePath(); gpDone(out, o); } },
+    };
+  }
+  // a ring's points turned to the view
+  function gpTurn(V, r) {
+    const M = V.M, v = r.v, T = new Float64Array(3 * r.n);
+    for (let i = 0; i < r.n; i++) {
+      const X = v[3 * i], Y = v[3 * i + 1], Z = v[3 * i + 2];
+      T[3 * i] = M[0] * X + M[1] * Y + M[2] * Z; T[3 * i + 1] = M[3] * X + M[4] * Y + M[5] * Z; T[3 * i + 2] = M[6] * X + M[7] * Y + M[8] * Z;
+    }
+    return T;
+  }
+  // a point made by the clip (where an edge meets the horizon, or a moved end): its turned longitude and latitude, and
+  // its unit vector worked out from them, as d3 streams it
+  function gpRec(lam, phi) { const cp = Math.cos(phi); return { lam, phi, a: cp * Math.cos(lam), b: cp * Math.sin(lam), c: Math.sin(phi), flag: 0 }; }
+  const gpLam = (T, i) => Math.atan2(T[3 * i + 1], T[3 * i]), gpPhi = (T, i) => gpAsin(T[3 * i + 2]);
+  // where the great circle from ring point i to ring point j meets the horizon (d3's clipCircle intersect)
+  function gpIntersect(T, i, j) {
+    const ax = T[3 * i], ay = T[3 * i + 1], az = T[3 * i + 2], bx = T[3 * j], by = T[3 * j + 1], bz = T[3 * j + 2];
+    const n0 = ay * bz - az * by, n1 = az * bx - ax * bz, n2 = ax * by - ay * bx;
+    const n2n2 = n0 * n0 + n1 * n1 + n2 * n2, det = n2n2 - n0 * n0;
+    if (!det) return gpRec(gpLam(T, i), gpPhi(T, i)); // (two polar points: d3 gives the first point back)
+    const c1 = GP_CR * n2n2 / det, c2 = -GP_CR * n0 / det;
+    const A0 = c1 + n0 * c2, A1 = n1 * c2, A2 = n2 * c2, u1 = -n2, u2 = n1; // u = [1, 0, 0] × n
+    const w = A1 * u1 + A2 * u2, uu = u1 * u1 + u2 * u2, t2 = w * w - uu * (A0 * A0 + A1 * A1 + A2 * A2 - 1);
+    const t = Math.sqrt(Math.max(0, t2)), s = (-w - t) / uu;
+    const q0 = A0, q1 = u1 * s + A1, q2 = u2 * s + A2;
+    return gpRec(Math.atan2(q1, q0), gpAsin(q2));
+  }
+  // d3's clipCircle line clip, for one ring (its first point again at the end) or line: sink.start(), sink.pt(p), sink.end()
+  // with p a ring point's index or a clip point. Returns d3's "clean" flags (1: no cut, 2: first and last points in front).
+  function gpClipRun(r, closed, T, sink) {
+    let p0 = null, v0 = false, v00 = false, clean = 1;
+    const count = closed ? r.n + 1 : r.n;
+    for (let s = 0; s < count; s++) {
+      const i = s === r.n ? 0 : s, v = T[3 * i] > GP_CR;
+      if (p0 === null && (v00 = v0 = v)) sink.start();
+      if (v !== v0) {
+        clean = 0;
+        let p2;
+        if (v) { sink.start(); p2 = gpIntersect(T, i, p0); sink.pt(p2); }
+        else { p2 = gpIntersect(T, p0, i); p2.flag = 2; sink.pt(p2); sink.end(); }
+        p0 = p2;
+      }
+      if (v) {
+        let same = false;
+        if (p0 !== null) {
+          if (typeof p0 === "number") same = !!r.near[s] && gpSame(T[3 * p0], T[3 * p0 + 1], T[3 * p0 + 2], T[3 * i], T[3 * i + 1], T[3 * i + 2]);
+          else same = Math.abs(p0.lam - gpLam(T, i)) < GP_EPS && Math.abs(p0.phi - gpPhi(T, i)) < GP_EPS;
+        }
+        if (!same) sink.pt(i);
+      }
+      p0 = i; v0 = v;
+    }
+    if (v0) sink.end();
+    return clean | ((v00 && v0) << 1);
+  }
+  const gpEmit = (w, T, p) => { if (typeof p === "number") w.point(NaN, T[3 * p], T[3 * p + 1], T[3 * p + 2]); else w.point(p.lam, p.a, p.b, p.c); };
+  function gpClipLine(V, r, out) {
+    const T = gpTurn(V, r), w = gpWriter(V, out);
+    gpClipRun(r, false, T, { start() { w.start(false); }, pt(p) { gpEmit(w, T, p); }, end() { w.end(); } });
+  }
+  // a path kept as a list (0 x y: moveTo, 1 x y: lineTo, 2: closePath), to be drawn once it's known to be right
+  function gpRecorder() {
+    const a = [];
+    return { a, moveTo(x, y) { a.push(0, x, y); }, lineTo(x, y) { a.push(1, x, y); }, closePath() { a.push(2); },
+      replay(out, fill) { // (each ring into a small path of its own, closed, unless the path is only filled: gpOwn)
+        const shut = !(fill && out.addPath);
+        let o = out;
+        for (let i = 0; i < a.length;) {
+          const c = a[i];
+          if (c === 2) { if (shut) { o.closePath(); gpDone(out, o); o = out; } i++; continue; }
+          if (c === 0) { if (shut) { gpDone(out, o); o = gpOwn(out); } o.moveTo(a[i + 1], a[i + 2]); } else o.lineTo(a[i + 1], a[i + 2]);
+          i += 3;
+        }
+      } };
+  }
+  // a polygon across the horizon: its rings cut (a ring wholly in front is drawn as it is), then the cut stretches joined
+  // along the horizon (d3's clip polygonEnd and clipRejoin; the polygon never holds the reference point here). Where the
+  // joining hangs on rounding (a cut at the turned globe's pole, where its longitude is anything; two cuts in almost the
+  // same place, whose order is a toss-up) d3 does the whole polygon, so the result is d3's own.
+  function gpClipPolygon(V, P, out, fill) {
+    const rec = gpRecorder(), w = gpWriter(V, rec), segs = [];
+    let fragile = false;
+    for (const r of P.rings) {
+      const T = gpTurn(V, r), buf = [];
+      for (let i = 0; i < r.n; i++) if (Math.abs(T[3 * i]) < 1e-12) fragile = true; // (a point on the horizon itself)
+      let cur = null;
+      const clean = gpClipRun(r, true, T, { start() { buf.push((cur = [])); },
+        pt(p) { cur.push(p); if (typeof p !== "number" && Math.abs(p.c) > 1 - 1e-9) fragile = true; }, end() {} });
+      if (fragile) break;
+      if (!buf.length) continue;
+      if (clean & 1) {
+        const seg = buf[0], m = seg.length - 1;
+        if (m > 0) { w.start(true); for (let i = 0; i < m; i++) gpEmit(w, T, seg[i]); w.end(); }
+        continue;
+      }
+      if (buf.length > 1 && clean & 2) buf.push(buf.pop().concat(buf.shift()));
+      for (const s of buf) if (s.length > 1) { s.T = T; segs.push(s); }
+    }
+    if (!fragile && segs.length) fragile = !gpRejoin(segs, false, w);
+    if (fragile) gpD3(V, P.geom, out); else rec.replay(out, fill);
+  }
+  function GpX(x, z, o, e) { this.x = x; this.z = z; this.o = o; this.e = e; this.v = false; this.n = this.p = null; }
+  function gpLink(a) {
+    const n = a.length; if (!n) return;
+    let i = 0, x = a[0], b;
+    while (++i < n) { x.n = b = a[i]; b.p = x; x = b; }
+    x.n = b = a[0]; b.p = x;
+  }
+  // d3's compareIntersection (the order of the cut points round the horizon)
+  const gpCompare = (a, b) => ((a = a.x).lam < 0 ? a.phi - HALF - GP_EPS : HALF - a.phi) - ((b = b.x).lam < 0 ? b.phi - HALF - GP_EPS : HALF - b.phi);
+  // d3's clipRejoin; false (and nothing drawn yet that counts) when two cuts are too close to order reliably
+  function gpRejoin(segments, startInside, w) {
+    const subject = [], clip = [];
+    const end = (seg, i) => { const p = seg[i]; if (typeof p !== "number") return p; return (seg[i] = Object.assign(gpRec(gpLam(seg.T, p), gpPhi(seg.T, p)), { a: seg.T[3 * p], b: seg.T[3 * p + 1], c: seg.T[3 * p + 2] })); };
+    for (const seg of segments) {
+      const n = seg.length - 1; if (n <= 0) continue;
+      const p0 = end(seg, 0); let p1 = end(seg, n);
+      if (Math.abs(p0.lam - p1.lam) < GP_EPS && Math.abs(p0.phi - p1.phi) < GP_EPS) {
+        if (!p0.flag && !p1.flag) { w.start(true); for (let i = 0; i < n; i++) gpEmit(w, seg.T, seg[i]); w.end(); continue; }
+        p1 = seg[n] = Object.assign(gpRec(p1.lam + 2 * GP_EPS, p1.phi), { flag: p1.flag }); // (d3 nudges a degenerate end)
+      }
+      let x;
+      subject.push((x = new GpX(p0, seg, null, true))); clip.push((x.o = new GpX(p0, null, x, false)));
+      subject.push((x = new GpX(p1, seg, null, false))); clip.push((x.o = new GpX(p1, null, x, true)));
+    }
+    if (!subject.length) return true;
+    clip.sort(gpCompare);
+    for (let i = 1; i < clip.length; i++) if (gpCompare(clip[i], clip[i - 1]) < 1e-9) return false;
+    gpLink(subject); gpLink(clip);
+    for (let i = 0; i < clip.length; ++i) clip[i].e = startInside = !startInside;
+    const start = subject[0];
+    for (;;) {
+      let current = start, isSubject = true;
+      while (current.v) if ((current = current.n) === start) return true;
+      let points = current.z;
+      w.start(true);
+      do {
+        current.v = current.o.v = true;
+        if (current.e) {
+          if (isSubject) for (let i = 0; i < points.length; ++i) gpEmit(w, points.T, points[i]);
+          else gpCircle(w, current.x, current.n.x, 1);
+          current = current.n;
+        } else {
+          if (isSubject) { points = current.p.z; for (let i = points.length - 1; i >= 0; --i) gpEmit(w, points.T, points[i]); }
+          else gpCircle(w, current.x, current.p.x, -1);
+          current = current.p;
+        }
+        current = current.o;
+        points = current.z;
+        isSubject = !isSubject;
+      } while (!current.v);
+      w.end();
+    }
+  }
+  // d3's circleStream along the horizon (radius 90°, 6° steps) from one clip point to another
+  function gpCircle(w, from, to, dir) {
+    const cosR = Math.cos(HALF), sinR = Math.sin(HALF), step = dir * 6 * RAD;
+    let t0 = gpCircleAngle(cosR, from), t1 = gpCircleAngle(cosR, to);
+    if (dir > 0 ? t0 < t1 : t0 > t1) t0 += dir * TAU;
+    for (let t = t0; dir > 0 ? t > t1 : t < t1; t -= step) {
+      const p = gpRec(Math.atan2(-sinR * Math.cos(t), cosR), gpAsin(-sinR * Math.sin(t)));
+      w.point(p.lam, p.a, p.b, p.c);
+    }
+  }
+  function gpCircleAngle(cosR, p) { // d3's circleRadius: a point's signed angle round the horizon
+    const cp = Math.cos(p.phi);
+    let x = cp * Math.cos(p.lam) - cosR, y = cp * Math.sin(p.lam), z = Math.sin(p.phi);
+    const L = Math.sqrt(x * x + y * y + z * z); x /= L; y /= L; z /= L;
+    const r = gpAcos(-y);
+    return ((-z < 0 ? -r : r) + TAU - GP_EPS) % TAU;
+  }
+  GG.gpWrite = gpWrite; // (tests/suites/globe.js)
 })();

@@ -1,0 +1,69 @@
+// The globe's fast paths (js/mapview.js, gpWrite) against d3.geoPath itself: for every shape drawn on the globe (the
+// countries at both levels of detail, coasts, borders, lakes, the disputed areas, the region boxes, Earth mode's layers),
+// in 60 views (fixed ones and random ones, from the whole globe down to a deep zoom), each piece's path commands must be
+// the same as d3's, and each point within a millionth of a pixel.
+T.run(async () => {
+  const { W } = T;
+  await T.ready();
+  const m = GG.debug.main, g = GG.debug.geo;
+  await T.start("find", "world", "globe", "world");
+  const E = GG.Earth, all = ["plates", "boundaries", "features", "volcanoes", "hotspots", "ring", "seas"];
+  await Promise.all(all.map(id => E.need(id)));
+  const disputes = await GG.loadDisputes();
+  const D = E.state.data;
+  const sets = {
+    "countries (1:50m)": g.f50, "countries (1:110m)": g.f110, coasts: [g.coast50, g.coast110], borders: [g.borders50, g.borders110],
+    lakes: [g.lakes, g.lakes110], "disputed areas": disputes.filter(d => d.shape).map(d => d.shape),
+    "Earth: plates": D.plates.features, "Earth: boundaries": D.boundaries.features, "Earth: ridges and trenches": D.features.features,
+    "Earth: Ring of Fire": [D.ring], "Earth: seas": D.seas.features, "Earth: hotspot trails": D.hotspots.filter(h => h.line).map(h => h.line),
+  };
+  // one polygon or line at a time (d3 clips each polygon on its own, so its commands for it don't depend on the rest)
+  const pieces = list => {
+    const out = [];
+    const walk = gm => { if (!gm) return;
+      if (gm.type === "FeatureCollection") gm.features.forEach(f => walk(f.geometry));
+      else if (gm.type === "Feature") walk(gm.geometry);
+      else if (gm.type === "MultiPolygon") gm.coordinates.forEach(c => out.push({ type: "Polygon", coordinates: c }));
+      else if (gm.type === "MultiLineString") gm.coordinates.forEach(c => out.push({ type: "LineString", coordinates: c }));
+      else if (gm.type === "GeometryCollection") gm.geometries.forEach(walk);
+      else out.push(gm); };
+    list.forEach(walk);
+    return out;
+  };
+  const rec = () => { const a = []; return { a, moveTo(x, y) { a.push("M", x, y); }, lineTo(x, y) { a.push("L", x, y); }, closePath() { a.push("Z"); }, arc(x, y, r) { a.push("A", x, y, r); } }; };
+  const compare = (A, B) => {
+    if (A.length !== B.length) return `${A.filter(x => typeof x === "string").length} commands, d3 has ${B.filter(x => typeof x === "string").length}`;
+    let worst = 0;
+    for (let i = 0; i < A.length; i++) {
+      if (typeof A[i] === "string" || typeof B[i] === "string") { if (A[i] !== B[i]) return `command ${i}: ${A[i]}, d3 ${B[i]}`; continue; }
+      worst = Math.max(worst, Math.abs(A[i] - B[i]));
+    }
+    return worst;
+  };
+  // the views: the whole globe from many sides, then zoomed in, then random ones (the same each run)
+  let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+  const views = [[15, 25, 120], [-100, 40, 120], [100, 10, 120], [0, 89, 120], [-60, -70, 110], [170, -20, 120], [180, 0, 120],
+    [10, 50, 30], [10, 46, 6], [12.4, 43.9, 0.4], [-150, 60, 2], [178, -17, 3], [0, 0, 0.05]];
+  while (views.length < 60) views.push([rnd() * 360 - 180, rnd() * 170 - 85, Math.pow(10, rnd() * 3.5 - 1.3)]);
+  const P = {}; for (const [k, list] of Object.entries(sets)) P[k] = pieces(list);
+  // the regions' boxes (the globe's crop mask)
+  m.setCrop([[-26, 33], [50, 72]]); P["region box"] = [m.crop.polygon]; m.setCrop(null);
+  const worst = {}, bad = [];
+  let n = 0;
+  for (const [lo, la, span] of views) {
+    m.lookAt(lo, la, span, false);
+    const V = m.gpView(), proj = m.projection();
+    for (const [k, list] of Object.entries(P)) for (const piece of list) {
+      const A = rec(), B = rec();
+      GG.gpWrite(V, piece, A); d3.geoPath(proj, B)(piece); n++;
+      const r = compare(A.a, B.a);
+      if (typeof r === "string") { if (bad.length < 6) bad.push(`${k} at ${lo.toFixed(1)},${la.toFixed(1)} span ${span.toFixed(2)}: ${r}`); }
+      else worst[k] = Math.max(worst[k] || 0, r);
+    }
+    await W(0);
+  }
+  T.check(`the fast globe paths match d3's commands (${n} pieces in ${views.length} views)`, !bad.length, bad.join(" | "));
+  const far = Object.entries(worst).filter(([, v]) => v > 1e-6);
+  T.check("and their points, to a millionth of a pixel", !far.length, far.map(([k, v]) => `${k}: ${v.toExponential(1)} px`).join(", "));
+  T.info("largest differences (px): " + Object.entries(worst).map(([k, v]) => `${k} ${v.toExponential(1)}`).join(", "));
+});

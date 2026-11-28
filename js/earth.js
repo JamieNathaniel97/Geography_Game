@@ -91,7 +91,7 @@
 
   // ----- drawing helpers -----
   // Flat map: each group's shapes as one Path2D in the flat map's own (zoom 1) coordinates, made once per map size
-  // and drawn into every copy on screen; globe: drawn afresh each frame.
+  // and drawn into every copy on screen; globe: one Path2D per group for the view (the map's globePath).
   let cacheFor = null, cache = new Map();
   function flatPath(view, key, objs) {
     if (cacheFor !== view.flat) { cacheFor = view.flat; cache = new Map(); }
@@ -124,8 +124,7 @@
       });
     } else {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const path = d3.geoPath(view.projection(), ctx);
-      ctx.beginPath(); objs.forEach(o => path(o)); go(1, null);
+      go(1, view.globePath(key, "earth", objs, !st.stroke)); // (this view's path for them: made fast, kept while the globe is still)
     }
     ctx.restore();
   }
