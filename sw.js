@@ -17,6 +17,11 @@ const SHELL = [
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
 ];
 
+// The Learning clip in just the format this browser plays, when the page knows (sw.js?clip=webm or mp4: index.html);
+// the other is never asked for. Both themes, as the theme can change offline. With no clip given, both formats.
+const CLIP = new URLSearchParams(location.search).get("clip");
+const PRECACHE = SHELL.filter(f => !(CLIP && /^media\/Learning_mode_clip.*\.(webm|mp4)$/.test(f) && !f.endsWith("." + CLIP)));
+
 // straight from the network: the browser's own copy of a file can be up to 10 minutes old after a release
 const fresh = url => new Request(url, { cache: "reload" });
 
@@ -46,7 +51,7 @@ self.addEventListener("install", event => {
   // only what the app needs, so the update is ready quickly (the terrain tiles follow after it's switched on)
   event.waitUntil(caches.open(CACHE).then(async cache => {
     const manifest = await fetch(fresh("sw-manifest.json")).then(r => (r.ok ? r.json() : null)).then(m => m && m.files).catch(() => null);
-    await addAll(cache, SHELL, manifest);
+    await addAll(cache, PRECACHE, manifest);
     // the flags (Learning mode), one per country in the country list (the lists are in the cache by now)
     try {
       const list = async u => (await cache.match(u)).json();

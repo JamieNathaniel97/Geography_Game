@@ -363,7 +363,11 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 <script src="js/tutorial.js"></script>
 <script>
   if ("serviceWorker" in navigator && location.protocol === "https:") {
-    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+    // the Learning clip's format here (the <video> plays the first <source> it can): the service worker caches only that
+    // one, or both when it isn't sure (sw.js, CLIP)
+    const clipTest = document.createElement("video");
+    const clip = clipTest.canPlayType('video/webm; codecs="vp9"') === "probably" ? "webm" : clipTest.canPlayType("video/webm") === "" ? "mp4" : "";
+    window.addEventListener("load", () => navigator.serviceWorker.register("sw.js" + (clip ? "?clip=" + clip : "")).catch(() => {}));
     // A new version has downloaded and taken over: offer a reload (never automatic, so a game isn't lost).
     // The first install also fires this, but there was no old version then.
     let hadVersion = !!navigator.serviceWorker.controller;

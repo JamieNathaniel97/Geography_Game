@@ -1,14 +1,15 @@
 // The offline cache (sw.js): the real service worker installs one version (A), then a new one (B: the same files, served
 // by tests/run.py under another CACHE name). B must copy every file whose copy in A's cache is right (checked by a mark
-// put on A's copies) and download a file whose copy is wrong; A's cache then goes.
+// put on A's copies) and download a file whose copy is wrong; A's cache then goes. B is told the browser plays the clip
+// as webm (sw.js?clip=webm, as index.html does): it keeps only the webm clips.
 T.run(async () => {
   const { W } = T;
   if (!T.check("service workers are available", "serviceWorker" in navigator && !!window.caches)) return;
   const wait = async (fn, ms = 60000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch (e) { /* not yet */ } await W(100); } return false; };
   const names = async () => caches.keys();
-  const install = async v => {
-    const reg = await navigator.serviceWorker.register("sw.js?test=" + v);
-    const ok = await wait(async () => reg.active && reg.active.scriptURL.endsWith("test=" + v) && !reg.installing && !reg.waiting && (await names()).includes("gaia-quest-test-" + v));
+  const install = async (v, more = "") => {
+    const reg = await navigator.serviceWorker.register("sw.js?test=" + v + more);
+    const ok = await wait(async () => reg.active && reg.active.scriptURL.endsWith("test=" + v + more) && !reg.installing && !reg.waiting && (await names()).includes("gaia-quest-test-" + v));
     return { reg, ok };
   };
   const fp = async res => { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", await res.arrayBuffer())); return Array.from(h.slice(0, 8), b => b.toString(16).padStart(2, "0")).join(""); };
@@ -32,7 +33,7 @@ T.run(async () => {
   }
   await A.put(WRONG, new Response("[]", { status: 200, headers: { "x-gq-mark": "wrong", "content-type": "application/json" } }));
   // version B
-  const b = await install("b");
+  const b = await install("b", "&clip=webm");
   if (!T.check("version B installs", b.ok)) return;
   const B = await caches.open("gaia-quest-test-b");
   for (const f of KEEP) T.eq(`B copied ${f} from the phone's cache (not downloaded)`, (await B.match(f)).headers.get("x-gq-mark"), "kept");
@@ -40,8 +41,10 @@ T.run(async () => {
   T.check("B downloaded the file whose copy was wrong", !!w && !w.headers.get("x-gq-mark") && (await fp(w)) === manifest[WRONG]);
   // (A's cache also holds what the page fetched while A ran; an install only fetches the app's list and the flags)
   const bkeys = (await B.keys()).map(r => new URL(r.url).pathname.replace(/^\//, "") || "./");
-  const lost = keys.filter(k => (shell.includes(k) || k.startsWith("data/flags/")) && !bkeys.includes(k));
+  const lost = keys.filter(k => (shell.includes(k) || k.startsWith("data/flags/")) && !bkeys.includes(k) && !/^media\/.*\.mp4$/.test(k));
   T.check("B's cache has every file A's install put in", !lost.length, lost.slice(0, 5).join(", "));
+  const clips = bkeys.filter(k => k.startsWith("media/")).sort().join(", ");
+  T.eq("B keeps the clips in webm only (and both posters)", clips, "media/Learning_mode_clip.jpg, media/Learning_mode_clip.webm, media/Learning_mode_clip_light.jpg, media/Learning_mode_clip_light.webm");
   T.check("A's cache is gone", await wait(async () => !(await names()).includes("gaia-quest-test-a"), 10000));
   await b.reg.unregister();
 });
