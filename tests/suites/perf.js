@@ -1,14 +1,20 @@
 // Speed: how long the app takes to start, and how long one draw of the map takes in each main view (the average of
 // 30 draws, called directly). Metrics ending "(ms)" are lower-is-better: tests/run.py fails one that's more than 30%
-// slower than its baseline (timings vary from run to run). The runner runs this suite on its own, after the others.
+// and a millisecond slower than its baseline (timings vary from run to run). The runner runs this suite on its own,
+// after the others.
 T.run(async () => {
   const { W } = T;
   await T.ready();
   T.metric("startup (ms)", Math.round(T.startedMs));
   const m = GG.debug.main;
+  // a second of busy work just before each timing, so every draw is timed with the CPU at full speed: a quick draw timed
+  // after other quick work ran at a low clock, and after heavy work at full speed (so light views' timings depended on
+  // what ran before them)
+  const busy = ms => { const end = performance.now() + ms; let x = 0; while (performance.now() < end) x += Math.sqrt(x + 1); return x; };
   const time = async (label, setup, moving = false) => {
     await setup(); await W(800);
     m.moving = moving; m.draw(); m.draw(); // (warm up: paths built, tiles loaded)
+    busy(1000);
     const n = 30, t0 = performance.now();
     for (let i = 0; i < n; i++) m.draw();
     T.metric(`draw: ${label} (ms)`, +((performance.now() - t0) / n).toFixed(2));
@@ -29,6 +35,7 @@ T.run(async () => {
   const turning = async (label, setup, moving = false) => {
     await setup(); await W(800);
     m.moving = moving; m.draw();
+    busy(1000);
     const n = 20, t0 = performance.now();
     for (let i = 0; i < n; i++) { m.t = d3.zoomIdentity.translate(m.t.x + 3, m.t.y).scale(m.t.k); m.draw(); }
     T.metric(`draw at a new view: ${label} (ms)`, +((performance.now() - t0) / n).toFixed(2));

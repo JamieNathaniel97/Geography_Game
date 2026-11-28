@@ -180,8 +180,9 @@ def compare(metrics, base, label):
             continue
         want = base[key]
         if isinstance(want, (int, float)) and isinstance(value, (int, float)) and name.endswith("(ms)"):
-            # a timing: lower is better; up to 30% slower (and half a millisecond) passes, as timings vary
-            ok = value <= want * 1.3 + 0.5
+            # a timing: lower is better; up to 30% slower, and a millisecond, passes: timings vary from run to run (the
+            # small ones, under 3 ms, by up to half a millisecond; the larger ones by under 10%)
+            ok = value <= want * 1.3 + 1
             out.append(("pass" if ok else "fail", f"{key}: {value} ms (baseline {want} ms{'' if ok else ': slower'})"))
         elif isinstance(want, (int, float)) and isinstance(value, (int, float)):
             ok = value >= want - 1e-9

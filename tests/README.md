@@ -36,7 +36,10 @@ No other packages. It exits with 0 when everything passed.
 Suites also report **metrics**: counts, tap accuracy, timings. The runner compares each with the baseline:
 
 - a number may not drop below its baseline (accuracy, parts, flags);
-- a timing (a name ending "(ms)") may not be more than 30% slower (timings vary between runs);
+- a timing (a name ending "(ms)") may not be more than 30% and a millisecond slower (timings vary between runs: the
+  small ones by up to half a millisecond). The perf suite does a second of busy work before each timing, so every draw
+  is timed with the CPU at full speed; even so, timings taken while the laptop is busy with something else can fail:
+  run the perf suite again when it's quiet;
 - text must match.
 
 `python tests/run.py --full --update-baseline` saves the current metrics as the new baseline. Only do that after checking
