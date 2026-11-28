@@ -520,13 +520,10 @@
     globeTransform(lon, lat, k) {
       return d3.zoomIdentity.translate(this.w / 2 + k * this.R0 * (-lon) * RAD, this.h / 2 + k * this.R0 * lat * RAD).scale(k);
     }
-    // the globe's turn as d3's orthographic projection does it (rotate, then clip at the horizon), as a matrix on unit
-    // vectors, with its scale and centre: the view for the fast globe paths (gpWrite, below)
+    // the view for the fast globe paths (gpWrite, below): the globe's projection (orthographic, clipAngle 90, precision 0.3)
     gpView() {
-      const g = this.globeState(), dl = ((g.rotate[0] % 360) * RAD) % TAU, dp = (g.rotate[1] % 360) * RAD;
-      const cl = Math.cos(dl), sl = Math.sin(dl), cp = Math.cos(dp), sp = Math.sin(dp);
-      return { M: [cl * cp, -sl * cp, -sp, sl, cl, 0, cl * sp, -sl * sp, cp], k: g.scale, tx: this.w / 2, ty: this.h / 2,
-        proj: this.projection(), d3: new Map() };
+      const g = this.globeState();
+      return gpViewOf([g.rotate[0], g.rotate[1]], g.scale, [this.w / 2, this.h / 2], 90, 0.3 * 0.3, this.projection());
     }
     // A shape's path on the globe for the current view, as a Path2D, kept until the view changes: a redraw with the globe
     // standing still (a tap, a colour change, a card) reuses them. `tag` keeps different uses of one shape apart.
@@ -1551,7 +1548,7 @@
   //    polygon clip measures from): d3 itself.
   // The result is d3's own path to within a billionth of a pixel (tests/suites/globe.js compares the two).
   const HALF = Math.PI / 2, TAU = 2 * Math.PI, GP_EPS = 1e-6, GP_MARGIN = 1e-4;
-  const GP_DELTA2 = 0.3 * 0.3, GP_COSMIN = Math.cos(30 * RAD), GP_CR = Math.cos(HALF); // d3: precision², 30°, cos(90°)
+  const GP_COSMIN = Math.cos(30 * RAD); // (d3's resampling always splits an edge whose ends are more than 30° apart)
   const GP_CLOSE = Math.cos(3e-6); // two points closer than this might be one point to d3 (each coordinate within 1e-6)
   const gpAsin = x => (x > 1 ? HALF : x < -1 ? -HALF : Math.asin(x));
   const gpAcos = x => (x > 1 ? 0 : x < -1 ? Math.PI : Math.acos(x));
@@ -1595,17 +1592,29 @@
     return { closed, rings: rs, c, radius: L > 1e-9 ? gpAcos(lo) : Math.PI,
       small: !closed || d3.geoArea({ type, coordinates }) <= TAU, geom: { type, coordinates } };
   }
-  // draw a shape's pieces into `out` (a canvas context or a Path2D) for the view V (MapView.gpView). `fill`: the path is
-  // only filled, so its rings needn't be closed (a fill closes them anyway: the same pixels)
+  // The view, for d3.geoOrthographic().rotate([rotate[0], rotate[1]]).scale(k).translate(tr).clipAngle(clipDeg) with
+  // precision² d2 (`proj`, that projection, draws what this leaves to d3): its turn as d3 does it (the longitude turn,
+  // then the latitude one) as a matrix on unit vectors, the clip circle, and d3's reference point for polygons on it.
+  function gpViewOf(rotate, k, tr, clipDeg, d2, proj) {
+    const dl = ((rotate[0] % 360) * RAD) % TAU, dp = (rotate[1] % 360) * RAD;
+    const cl = Math.cos(dl), sl = Math.sin(dl), cp = Math.cos(dp), sp = Math.sin(dp);
+    const M = [cl * cp, -sl * cp, -sp, sl, cl, 0, cl * sp, -sl * sp, cp];
+    const r = clipDeg * RAD, cr = Math.cos(r), st = cr > 0 ? [0, -r] : [-Math.PI, r - Math.PI], cs = Math.cos(st[1]);
+    const sv = [cs * Math.cos(st[0]), cs * Math.sin(st[0]), Math.sin(st[1])]; // (d3's clipCircle start point, turned)
+    const S = [M[0] * sv[0] + M[3] * sv[1] + M[6] * sv[2], M[1] * sv[0] + M[4] * sv[1] + M[7] * sv[2], M[2] * sv[0] + M[5] * sv[1] + M[8] * sv[2]];
+    return { M, k, tx: tr[0], ty: tr[1], cr, sr: Math.sin(r), radius: r, d2, S, proj, d3: new Map() };
+  }
+  // draw a shape's pieces into `out` (a canvas context or a Path2D) for the view V (gpViewOf). `fill`: the path is only
+  // filled, so its rings needn't be closed (a fill closes them anyway: the same pixels)
   function gpWrite(V, g, out, fill = false) { if (g) for (const P of gpPieces(g)) gpDraw(V, P, out, fill); }
   function gpDraw(V, P, out, fill) {
     if (P.other) { gpD3(V, P.other, out); return; }
     const M = V.M, c = P.c, d = gpAcos(M[0] * c[0] + M[1] * c[1] + M[2] * c[2]); // the cap's centre from the view's
-    if (P.small && d + P.radius < HALF - GP_MARGIN) { for (const r of P.rings) gpFront(V, r, P.closed, out, fill); return; }
-    if (P.small && d - P.radius > HALF + GP_MARGIN) return; // behind the globe
-    // across the horizon. A polygon's clip needs to know whether the polygon holds d3's reference point (the turned
-    // globe's south pole, on the horizon): only worked out here when it's clearly outside the piece's cap
-    const s = gpAcos(-(M[6] * c[0] + M[7] * c[1] + M[8] * c[2]));
+    if (P.small && d + P.radius < V.radius - GP_MARGIN) { for (const r of P.rings) gpFront(V, r, P.closed, out, fill); return; }
+    if (P.small && d - P.radius > V.radius + GP_MARGIN) return; // behind the globe
+    // across the horizon. A polygon's clip needs to know whether the polygon holds d3's reference point (V.S, on the
+    // horizon at the turned globe's south pole): only worked out here when it's clearly outside the piece's cap
+    const S = V.S, s = gpAcos(S[0] * c[0] + S[1] * c[1] + S[2] * c[2]);
     if (!P.small || (P.closed && s <= P.radius + GP_MARGIN)) { gpD3(V, P.geom, out); return; }
     if (P.closed) gpClipPolygon(V, P, out, fill); else gpClipLine(V, P.rings[0], out);
   }
@@ -1636,14 +1645,14 @@
     // a ring's first point comes again at the end: when it matches the last point, d3 leaves the last point out
     if (closed && n && near[n] && gpSame(pa, pb, pc, A[0], A[1], A[2])) m--;
     if (m <= 0) return;
-    const shut = closed && !(fill && out.addPath), o = shut ? gpOwn(out) : out;
+    const shut = closed && !fill, o = shut ? gpOwn(out) : out;
     let x0 = tx + k * A[1], y0 = ty - k * A[2];
     const fx = x0, fy = y0;
     o.moveTo(x0, y0);
     for (let j = 1; j < m; j++) {
       const b = A[3 * j + 1], c = A[3 * j + 2], x = tx + k * b, y = ty - k * c, dx = x - x0, dy = y - y0;
       // (most edges are too short for the resampling to look at: it starts at 0.6 px)
-      if (dx * dx + dy * dy > 4 * GP_DELTA2) gpResample(V, o, x0, y0, NaN, A[3 * j - 3], A[3 * j - 2], A[3 * j - 1], x, y, NaN, A[3 * j], b, c, 16);
+      if (dx * dx + dy * dy > 4 * V.d2) gpResample(V, o, x0, y0, NaN, A[3 * j - 3], A[3 * j - 2], A[3 * j - 1], x, y, NaN, A[3 * j], b, c, 16);
       o.lineTo(x, y); x0 = x; y0 = y;
     }
     if (closed) {
@@ -1660,7 +1669,7 @@
   // globe's pole, or ends on one meridian, takes the mean of the ends' longitudes.
   function gpResample(V, out, x0, y0, l0, a0, b0, c0, x1, y1, l1, a1, b1, c1, depth) {
     const dx = x1 - x0, dy = y1 - y0, d2 = dx * dx + dy * dy;
-    if (d2 > 4 * GP_DELTA2 && depth--) {
+    if (d2 > 4 * V.d2 && depth--) {
       let a = a0 + a1, b = b0 + b1, c = c0 + c1;
       const m = Math.sqrt(a * a + b * b + c * c);
       a /= m; b /= m; c /= m;
@@ -1674,7 +1683,7 @@
       const l2 = mean ? (l0 + l1) / 2 : NaN; // (else the midpoint's own longitude, worked out if it's needed)
       const x2 = V.tx + V.k * (mean ? Math.cos(gpAsin(c)) * Math.sin(l2) : b), y2 = V.ty - V.k * c;
       const dx2 = x2 - x0, dy2 = y2 - y0, dz = dy * dx2 - dx * dy2;
-      if (dz * dz / d2 > GP_DELTA2 || Math.abs((dx * dx2 + dy * dy2) / d2 - 0.5) > 0.3 || a0 * a1 + b0 * b1 + c0 * c1 < GP_COSMIN) {
+      if (dz * dz / d2 > V.d2 || Math.abs((dx * dx2 + dy * dy2) / d2 - 0.5) > 0.3 || a0 * a1 + b0 * b1 + c0 * c1 < GP_COSMIN) {
         gpResample(V, out, x0, y0, l0, a0, b0, c0, x2, y2, l2, a, b, c, depth);
         out.lineTo(x2, y2);
         gpResample(V, out, x2, y2, l2, a, b, c, x1, y1, l1, a1, b1, c1, depth);
@@ -1709,12 +1718,12 @@
   function gpRec(lam, phi) { const cp = Math.cos(phi); return { lam, phi, a: cp * Math.cos(lam), b: cp * Math.sin(lam), c: Math.sin(phi), flag: 0 }; }
   const gpLam = (T, i) => Math.atan2(T[3 * i + 1], T[3 * i]), gpPhi = (T, i) => gpAsin(T[3 * i + 2]);
   // where the great circle from ring point i to ring point j meets the horizon (d3's clipCircle intersect)
-  function gpIntersect(T, i, j) {
+  function gpIntersect(V, T, i, j) {
     const ax = T[3 * i], ay = T[3 * i + 1], az = T[3 * i + 2], bx = T[3 * j], by = T[3 * j + 1], bz = T[3 * j + 2];
     const n0 = ay * bz - az * by, n1 = az * bx - ax * bz, n2 = ax * by - ay * bx;
     const n2n2 = n0 * n0 + n1 * n1 + n2 * n2, det = n2n2 - n0 * n0;
     if (!det) return gpRec(gpLam(T, i), gpPhi(T, i)); // (two polar points: d3 gives the first point back)
-    const c1 = GP_CR * n2n2 / det, c2 = -GP_CR * n0 / det;
+    const c1 = V.cr * n2n2 / det, c2 = -V.cr * n0 / det;
     const A0 = c1 + n0 * c2, A1 = n1 * c2, A2 = n2 * c2, u1 = -n2, u2 = n1; // u = [1, 0, 0] × n
     const w = A1 * u1 + A2 * u2, uu = u1 * u1 + u2 * u2, t2 = w * w - uu * (A0 * A0 + A1 * A1 + A2 * A2 - 1);
     const t = Math.sqrt(Math.max(0, t2)), s = (-w - t) / uu;
@@ -1723,17 +1732,17 @@
   }
   // d3's clipCircle line clip, for one ring (its first point again at the end) or line: sink.start(), sink.pt(p), sink.end()
   // with p a ring point's index or a clip point. Returns d3's "clean" flags (1: no cut, 2: first and last points in front).
-  function gpClipRun(r, closed, T, sink) {
+  function gpClipRun(V, r, closed, T, sink) {
     let p0 = null, v0 = false, v00 = false, clean = 1;
     const count = closed ? r.n + 1 : r.n;
     for (let s = 0; s < count; s++) {
-      const i = s === r.n ? 0 : s, v = T[3 * i] > GP_CR;
+      const i = s === r.n ? 0 : s, v = T[3 * i] > V.cr;
       if (p0 === null && (v00 = v0 = v)) sink.start();
       if (v !== v0) {
         clean = 0;
         let p2;
-        if (v) { sink.start(); p2 = gpIntersect(T, i, p0); sink.pt(p2); }
-        else { p2 = gpIntersect(T, p0, i); p2.flag = 2; sink.pt(p2); sink.end(); }
+        if (v) { sink.start(); p2 = gpIntersect(V, T, i, p0); sink.pt(p2); }
+        else { p2 = gpIntersect(V, T, p0, i); p2.flag = 2; sink.pt(p2); sink.end(); }
         p0 = p2;
       }
       if (v) {
@@ -1752,14 +1761,14 @@
   const gpEmit = (w, T, p) => { if (typeof p === "number") w.point(NaN, T[3 * p], T[3 * p + 1], T[3 * p + 2]); else w.point(p.lam, p.a, p.b, p.c); };
   function gpClipLine(V, r, out) {
     const T = gpTurn(V, r), w = gpWriter(V, out);
-    gpClipRun(r, false, T, { start() { w.start(false); }, pt(p) { gpEmit(w, T, p); }, end() { w.end(); } });
+    gpClipRun(V, r, false, T, { start() { w.start(false); }, pt(p) { gpEmit(w, T, p); }, end() { w.end(); } });
   }
   // a path kept as a list (0 x y: moveTo, 1 x y: lineTo, 2: closePath), to be drawn once it's known to be right
   function gpRecorder() {
     const a = [];
     return { a, moveTo(x, y) { a.push(0, x, y); }, lineTo(x, y) { a.push(1, x, y); }, closePath() { a.push(2); },
       replay(out, fill) { // (each ring into a small path of its own, closed, unless the path is only filled: gpOwn)
-        const shut = !(fill && out.addPath);
+        const shut = !fill;
         let o = out;
         for (let i = 0; i < a.length;) {
           const c = a[i];
@@ -1778,9 +1787,9 @@
     let fragile = false;
     for (const r of P.rings) {
       const T = gpTurn(V, r), buf = [];
-      for (let i = 0; i < r.n; i++) if (Math.abs(T[3 * i]) < 1e-12) fragile = true; // (a point on the horizon itself)
+      for (let i = 0; i < r.n; i++) if (Math.abs(T[3 * i] - V.cr) < 1e-12) fragile = true; // (a point on the horizon itself)
       let cur = null;
-      const clean = gpClipRun(r, true, T, { start() { buf.push((cur = [])); },
+      const clean = gpClipRun(V, r, true, T, { start() { buf.push((cur = [])); },
         pt(p) { cur.push(p); if (typeof p !== "number" && Math.abs(p.c) > 1 - 1e-9) fragile = true; }, end() {} });
       if (fragile) break;
       if (!buf.length) continue;
@@ -1792,7 +1801,7 @@
       if (buf.length > 1 && clean & 2) buf.push(buf.pop().concat(buf.shift()));
       for (const s of buf) if (s.length > 1) { s.T = T; segs.push(s); }
     }
-    if (!fragile && segs.length) fragile = !gpRejoin(segs, false, w);
+    if (!fragile && segs.length) fragile = !gpRejoin(V, segs, false, w);
     if (fragile) gpD3(V, P.geom, out); else rec.replay(out, fill);
   }
   function GpX(x, z, o, e) { this.x = x; this.z = z; this.o = o; this.e = e; this.v = false; this.n = this.p = null; }
@@ -1805,7 +1814,7 @@
   // d3's compareIntersection (the order of the cut points round the horizon)
   const gpCompare = (a, b) => ((a = a.x).lam < 0 ? a.phi - HALF - GP_EPS : HALF - a.phi) - ((b = b.x).lam < 0 ? b.phi - HALF - GP_EPS : HALF - b.phi);
   // d3's clipRejoin; false (and nothing drawn yet that counts) when two cuts are too close to order reliably
-  function gpRejoin(segments, startInside, w) {
+  function gpRejoin(V, segments, startInside, w) {
     const subject = [], clip = [];
     const end = (seg, i) => { const p = seg[i]; if (typeof p !== "number") return p; return (seg[i] = Object.assign(gpRec(gpLam(seg.T, p), gpPhi(seg.T, p)), { a: seg.T[3 * p], b: seg.T[3 * p + 1], c: seg.T[3 * p + 2] })); };
     for (const seg of segments) {
@@ -1834,11 +1843,11 @@
         current.v = current.o.v = true;
         if (current.e) {
           if (isSubject) for (let i = 0; i < points.length; ++i) gpEmit(w, points.T, points[i]);
-          else gpCircle(w, current.x, current.n.x, 1);
+          else gpCircle(V, w, current.x, current.n.x, 1);
           current = current.n;
         } else {
           if (isSubject) { points = current.p.z; for (let i = points.length - 1; i >= 0; --i) gpEmit(w, points.T, points[i]); }
-          else gpCircle(w, current.x, current.p.x, -1);
+          else gpCircle(V, w, current.x, current.p.x, -1);
           current = current.p;
         }
         current = current.o;
@@ -1849,8 +1858,8 @@
     }
   }
   // d3's circleStream along the horizon (radius 90°, 6° steps) from one clip point to another
-  function gpCircle(w, from, to, dir) {
-    const cosR = Math.cos(HALF), sinR = Math.sin(HALF), step = dir * 6 * RAD;
+  function gpCircle(V, w, from, to, dir) {
+    const cosR = V.cr, sinR = V.sr, step = dir * 6 * RAD;
     let t0 = gpCircleAngle(cosR, from), t1 = gpCircleAngle(cosR, to);
     if (dir > 0 ? t0 < t1 : t0 > t1) t0 += dir * TAU;
     for (let t = t0; dir > 0 ? t > t1 : t < t1; t -= step) {
@@ -1866,4 +1875,7 @@
     return ((-z < 0 ? -r : r) + TAU - GP_EPS) % TAU;
   }
   GG.gpWrite = gpWrite; // (tests/suites/globe.js)
+  // for other globes (the splash): draw(shape, out, fill) as d3.geoPath(proj, out)(shape), proj being
+  // d3.geoOrthographic().rotate(rotate).scale(k).translate(tr).clipAngle(clipDeg) with precision² d2
+  GG.gpOrtho = (rotate, k, tr, clipDeg, d2, proj) => { const V = gpViewOf(rotate, k, tr, clipDeg, d2, proj); return (g, out, fill) => gpWrite(V, g, out, fill); };
 })();

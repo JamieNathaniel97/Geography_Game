@@ -66,4 +66,20 @@ T.run(async () => {
   const far = Object.entries(worst).filter(([, v]) => v > 1e-6);
   T.check("and their points, to a millionth of a pixel", !far.length, far.map(([k, v]) => `${k}: ${v.toExponential(1)} px`).join(", "));
   T.info("largest differences (px): " + Object.entries(worst).map(([k, v]) => `${k} ${v.toExponential(1)}`).join(", "));
+  // the splash's globe (js/splash.js): d3.geoOrthographic()'s own settings (clipAngle 90 + 1e-6, precision 0.71), its
+  // 1:110m countries and the graticule, as it turns and at other sizes and angles
+  const t110 = await (await fetch("data/world-110m.json")).json();
+  const splash = pieces([...topojson.feature(t110, t110.objects.countries).features, d3.geoGraticule10()]);
+  let sbad = [], sworst = 0, sn = 0;
+  for (let i = 0; i < 40; i++) {
+    const rot = i < 20 ? [-(4 + 14 * i / 19), -22] : [rnd() * 360 - 180, rnd() * 180 - 90], R = i < 20 ? 150 : 40 + rnd() * 400;
+    const proj = d3.geoOrthographic().rotate(rot).scale(R).translate([195, 300]), fast = GG.gpOrtho(rot, R, [195, 300], 90 + 1e-6, 0.5, proj);
+    for (const piece of splash) {
+      const A = rec(), B = rec();
+      fast(piece, A); d3.geoPath(proj, B)(piece); sn++;
+      const r = compare(A.a, B.a);
+      if (typeof r === "string") { if (sbad.length < 4) sbad.push(`rotate ${rot.map(v => v.toFixed(1))}, scale ${R.toFixed(0)}: ${r}`); } else sworst = Math.max(sworst, r);
+    }
+  }
+  T.check(`the splash's globe too (${sn} pieces in 40 views)`, !sbad.length && sworst < 1e-6, sbad.join(" | ") || `largest difference ${sworst.toExponential(1)} px`);
 });

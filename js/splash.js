@@ -28,23 +28,28 @@
     if ((performance.now() - start) / 1000 < DURATION + 0.1) raf = requestAnimationFrame(frame);
     else maybeHide();
   }
-  function draw() {
+  // (at: the moment to draw, in seconds; the tests draw chosen moments)
+  function draw(at) {
     // a slightly lower resolution than the screen: invisible on a moving globe, and much less work per frame
     const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     const W = r.width, H = r.height;
-    const t = still ? DURATION : (performance.now() - start) / 1000, p = Math.min(1, t / DURATION);
+    const t = at !== undefined ? at : still ? DURATION : (performance.now() - start) / 1000, p = Math.min(1, t / DURATION);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
-    const R = Math.min(W * 0.4, H * 0.27), cx = W / 2, cy = H * 0.38;
-    const proj = d3.geoOrthographic().rotate([-(4 + 14 * p), -22]).scale(R).translate([cx, cy]);
+    const R = Math.min(W * 0.4, H * 0.27), cx = W / 2, cy = H * 0.38, rot = [-(4 + 14 * p), -22];
+    const proj = d3.geoOrthographic().rotate(rot).scale(R).translate([cx, cy]);
     const path = d3.geoPath(proj, ctx);
+    // the countries' and graticule's paths: d3's, or the same paths made the faster way (GG.gpOrtho, js/mapview.js: the
+    // splash drew with d3 sixty times a second and took most of a phone's time while the map was loading)
+    const fast = GG.gpOrtho && GG.gpOrtho(rot, R, [cx, cy], 90 + 1e-6, 0.5, proj);
+    const shape = (g, out, fill) => (fast ? fast(g, out, fill) : d3.geoPath(proj, out)(g));
     const glow = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.25);
     glow.addColorStop(0, "rgba(79,179,212,.22)"); glow.addColorStop(1, "rgba(79,179,212,0)");
     ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
     ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = "#1c3c47"; ctx.fill();
-    ctx.beginPath(); path(GRATICULE); ctx.strokeStyle = "rgba(127,208,234,.12)"; ctx.lineWidth = 0.6; ctx.stroke();
+    ctx.beginPath(); shape(GRATICULE, ctx); ctx.strokeStyle = "rgba(127,208,234,.12)"; ctx.lineWidth = 0.6; ctx.stroke();
     // countries grouped into 8 shades from dim to green, so each frame is a handful of fills, not hundreds
     const STEPS = 8, buckets = Array.from({ length: STEPS + 1 }, () => []);
     feats.forEach((f, i) => {
@@ -53,10 +58,11 @@
     });
     buckets.forEach((fs, s) => {
       if (!fs.length) return;
-      ctx.beginPath(); fs.forEach(f => path(f));
+      ctx.beginPath(); fs.forEach(f => shape(f, ctx, true));
       ctx.fillStyle = SHADES[s]; ctx.fill();
     });
-    ctx.beginPath(); feats.forEach(f => path(f)); ctx.strokeStyle = "#1c3c47"; ctx.lineWidth = 0.5; ctx.stroke();
+    const outlines = new Path2D(); feats.forEach(f => shape(f, outlines)); // (a Path2D: see gpOwn in js/mapview.js)
+    ctx.strokeStyle = "#1c3c47"; ctx.lineWidth = 0.5; ctx.stroke(outlines);
     ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = "rgba(127,208,234,.35)"; ctx.lineWidth = 1; ctx.stroke();
   }
 
@@ -75,4 +81,5 @@
   }
   el.addEventListener("click", () => maybeHide(true)); // tap to skip, once the app is ready
   GG.splashDone = () => { ready = true; maybeHide(); };
+  GG.splashFrame = t => { if (feats && !gone) draw(t); }; // (tests: the splash at a chosen moment)
 })();

@@ -24,13 +24,13 @@
     return r.json();
   }
 
-  // country shapes from the topology, in batches with pauses between them (see `pause` below)
+  // country shapes from the topology, with pauses between batches (see `breather` below)
   async function featuresOf(topo, byId, object = "countries") {
     const groups = {};
     topo.objects[object].geometries.forEach(g => (groups[g.id] = groups[g.id] || []).push(g));
     const out = [];
-    for (const [n, [id, gs]] of Object.entries(groups).entries()) {
-      if (n % 12 === 11) await new Promise(r => setTimeout(r, 0));
+    for (const [id, gs] of Object.entries(groups)) {
+      await breather();
       const geometry = gs.length > 1 ? topojson.merge(topo, gs) : topojson.feature(topo, gs[0]).geometry;
       out.push({ type: "Feature", id, geometry, c: byId[id] || null });
     }
@@ -166,6 +166,10 @@
   // Loading is split into small steps with a pause between them, so the splash animation can keep drawing
   // (on a phone, doing it all in one go froze the splash for the best part of a second).
   const pause = () => new Promise(r => setTimeout(r, 0));
+  // in a long loop: a pause once about 8 ms of work has gone by since the last one (it was every 12 or 25 shapes), so the
+  // splash keeps drawing on a slow phone, and a quick one doesn't stop a hundred times to wait for it
+  let lastPause = 0;
+  const breather = async () => { if (performance.now() - lastPause > 8) { await pause(); lastPause = performance.now(); } };
 
   // ----- US states (build 3): the same shape of data as the world map, so the map and games work unchanged -----
   const US_RINGS = new Set(["RI", "DE"]); // small states with an adaptive circle
@@ -384,8 +388,8 @@
     await pause();
 
     // per-feature culling data for the globe: centroid and angular radius
-    for (const fs of [f110, f50]) for (const [n, f] of fs.entries()) {
-      if (n % 25 === 24) await pause();
+    for (const fs of [f110, f50]) for (const f of fs) {
+      await breather();
       f.centroid = d3.geoCentroid(f);
       const b = d3.geoBounds(f);
       f.radius = Math.max(...[[b[0][0], b[0][1]], [b[1][0], b[1][1]], [b[0][0], b[1][1]], [b[1][0], b[0][1]]]
@@ -394,8 +398,8 @@
     }
     await pause();
 
-    for (const [n, f] of f50.entries()) {
-      if (n % 12 === 11) await pause();
+    for (const f of f50) {
+      await breather();
       const c = f.c; if (!c) continue;
       c.feature = f;
       c.bounds = d3.geoBounds(f);
