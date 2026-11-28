@@ -691,21 +691,26 @@
       ctx.save(); ctx.strokeStyle = this.col.fg; ctx.globalAlpha = 0.65; ctx.lineCap = "round";
       const grey = "rgba(128, 128, 128, 0.55)"; // the tapped one (`selDispute`) is filled grey while its card is open
       const off = globe ? null : this.flatOffscreen(); // (flat map: a shape wholly off screen would draw nothing)
-      ds.forEach(d => {
-        const sel = d === this.selDispute, shape = d.shape && !(off && off(d.shape));
-        if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
-        if (shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
-        if (d.ring && this.visible(d.ring)) {
-          const p = P(d.ring); if (!p) return;
-          ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
-          if (sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; ctx.fill(); ctx.globalAlpha = 0.65; }
-          ctx.lineWidth = 1.5; ctx.setLineDash([0.1, 3]); ctx.stroke();
-        }
+      // each copy of the world on screen (the world's wrapping flat map; elsewhere just the one): the shapes as drawn for
+      // the first copy, moved across by dx
+      this.copies().forEach(dx => {
+        ctx.setTransform(this.dpr, 0, 0, this.dpr, this.dpr * dx, 0);
+        ds.forEach(d => {
+          const sel = d === this.selDispute, shape = d.shape && !(off && off(d.shape, dx));
+          if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
+          if (shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
+          if (d.ring && this.visible(d.ring)) {
+            const p = P(d.ring); if (!p || p[0] + dx < -20 || p[0] + dx > this.w + 20) return;
+            ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
+            if (sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; ctx.fill(); ctx.globalAlpha = 0.65; }
+            ctx.lineWidth = 1.5; ctx.setLineDash([0.1, 3]); ctx.stroke();
+          }
+        });
       });
       ctx.restore();
     }
-    // On the flat map: a test for whether a shape drawn with this.projection() is wholly off screen (so it would draw
-    // nothing). The shape's box is taken once per map size in the map's own units (zoom 1, not cut to the map's edges, as
+    // On the flat map: a test (g, dx) for whether a shape drawn with this.projection(), moved dx px across (another copy
+    // of the world), is wholly off screen (so it would draw nothing). The shape's box is taken once per map size in the map's own units (zoom 1, not cut to the map's edges, as
     // this.projection() isn't); at zoom k it's that box times k, give or take what d3's resampling does at each scale:
     // each path keeps within about 0.7 px (at its own scale) of the true curve, so 1.5 units of the box, times k, cover
     // it, and a few pixels the dotted line's width.
@@ -716,11 +721,12 @@
         this.offBoxes = { flat: this.flat, path: d3.geoPath(base), box: new Map() };
       }
       const O = this.offBoxes, t = this.t, m = 1.5 * t.k + 6;
-      return g => {
+      return (g, dx = 0) => {
         let b = O.box.get(g);
         if (!b) O.box.set(g, (b = O.path.bounds(g)));
         if (!(isFinite(b[0][0]) && isFinite(b[1][1]))) return false;
-        return b[1][0] * t.k + t.x < -m || b[0][0] * t.k + t.x > this.w + m || b[1][1] * t.k + t.y < -m || b[0][1] * t.k + t.y > this.h + m;
+        const x = t.x + dx;
+        return b[1][0] * t.k + x < -m || b[0][0] * t.k + x > this.w + m || b[1][1] * t.k + t.y < -m || b[0][1] * t.k + t.y > this.h + m;
       };
     }
     // the dispute under a tap (a ring within reach, or inside an area), or null
@@ -735,15 +741,19 @@
       //    Taiwan or Somaliland at world zoom isn't taken by a neighbouring speck's ring)
       const onLand = !!(this.landAt && this.landAt(x, y));
       let best = null, bd = onLand ? (this.pxPerDeg() >= 15 ? 6 : 0) : 14; // (over land, not at all when zoomed right out)
-      for (const d of ds) if (d.ring && this.visible(d.ring)) { const p = P(d.ring); const dd = p ? Math.hypot(p[0] - x, p[1] - y) : 99; if (dd < bd) { bd = dd; best = d; } }
+      const copies = this.copies(); // (each copy of the world: the world's wrapping flat map)
+      for (const d of ds) if (d.ring && this.visible(d.ring)) {
+        const p = P(d.ring); if (!p) continue;
+        for (const dx of copies) { const dd = Math.hypot(p[0] + dx - x, p[1] - y); if (dd < bd) { bd = dd; best = d; } }
+      }
       if (best) return best;
       // 3. small areas (the Falklands, the Kurils at whole-map zoom), over the sea: their box and a margin, the nearest first
       if (onLand) return null;
       let near = null, nd = Infinity;
       for (const d of ds) if (d.shape) {
         const [[x0, y0], [x1, y1]] = path.bounds(d.shape);
-        if (x1 - x0 < 60 && y1 - y0 < 60 && x >= x0 - 8 && x <= x1 + 8 && y >= y0 - 8 && y <= y1 + 8) {
-          const dd = Math.hypot((x0 + x1) / 2 - x, (y0 + y1) / 2 - y); if (dd < nd) { nd = dd; near = d; }
+        if (x1 - x0 < 60 && y1 - y0 < 60) for (const dx of copies) if (x >= x0 + dx - 8 && x <= x1 + dx + 8 && y >= y0 - 8 && y <= y1 + 8) {
+          const dd = Math.hypot((x0 + x1) / 2 + dx - x, (y0 + y1) / 2 - y); if (dd < nd) { nd = dd; near = d; }
         }
       }
       return near;

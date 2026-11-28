@@ -83,7 +83,8 @@ T.run(async () => {
   }
   T.check(`the splash's globe too (${sn} pieces in 40 views)`, !sbad.length && sworst < 1e-6, sbad.join(" | ") || `largest difference ${sworst.toExponential(1)} px`);
   // flat maps leave out a disputed area wholly off screen (mapview.js, flatOffscreen): never one whose path, as d3 draws
-  // it, reaches the screen (random views, from the whole map to the deepest zoom, on the world map and country maps)
+  // it, reaches the screen (random views, from the whole map to the deepest zoom, on the world map and country maps; on
+  // every copy of the world on the world's wrapping flat map)
   const shapes = disputes.filter(d => d.shape).map(d => d.shape);
   let left = 0, kept = 0, wrong = [];
   for (const [d, region] of [["world", "world"], ["in", "india"], ["eg", "egypt"], ["cl", "chile"], ["us", "usa"], ["ru", "russia"]]) {
@@ -92,11 +93,29 @@ T.run(async () => {
       const c = shapes[Math.floor(rnd() * shapes.length)], cen = d3.geoCentroid(c);
       m.lookAt(cen[0] + (rnd() - 0.5) * 20, cen[1] + (rnd() - 0.5) * 10, Math.pow(10, rnd() * 3 - 1), false);
       const off = m.flatOffscreen(), P = m.projection(), path = d3.geoPath(P);
-      for (const s of shapes) {
-        const b = path.bounds(s), shows = isFinite(b[0][0]) && b[1][0] > -2 && b[0][0] < m.w + 2 && b[1][1] > -2 && b[0][1] < m.h + 2;
-        if (off(s)) { left++; if (shows && wrong.length < 4) wrong.push(`${d}: ${JSON.stringify(b.map(p => p.map(Math.round)))}`); } else kept++;
+      for (const s of shapes) for (const dx of m.copies()) {
+        const b = path.bounds(s), shows = isFinite(b[0][0]) && b[1][0] + dx > -2 && b[0][0] + dx < m.w + 2 && b[1][1] > -2 && b[0][1] < m.h + 2;
+        if (off(s, dx)) { left++; if (shows && wrong.length < 4) wrong.push(`${d} (copy at ${Math.round(dx)}): ${JSON.stringify(b.map(p => p.map(Math.round)))}`); } else kept++;
       }
     }
   }
   T.check(`flat maps leave out only disputed areas wholly off screen (${left} left out, ${kept} drawn, in 150 views)`, !wrong.length, wrong.join(" | "));
+  // the world's wrapping flat map: the disputed areas show on every copy of the world, and a tap finds one there too (the
+  // same place one world's width to the left or right draws the same outlines and rings)
+  await T.start("explore", "world", "flat", "world");
+  const strokes = () => { let n = 0; const ctx = m.ctx; ctx.stroke = function (...a) { n++; return CanvasRenderingContext2D.prototype.stroke.apply(this, a); }; m.drawDisputes(); delete ctx.stroke; return n; };
+  const across = (lon, lat, deg, fn) => {
+    m.lookAt(lon, lat, deg, false);
+    const t0 = m.t, Wk = m.BW * t0.k, out = [];
+    for (const k of [0, -1, 1]) { m.t = d3.zoomIdentity.translate(t0.x + k * Wk, t0.y).scale(t0.k); out.push(fn()); }
+    m.t = t0;
+    return out;
+  };
+  const drawn = across(76, 33, 25, strokes);
+  T.check(`disputed areas on every copy of the world (Kashmir: ${drawn.join(", ")} drawn)`, drawn[0] > 0 && drawn.every(n => n === drawn[0]));
+  const ring = m.disputes.find(d => d.ring && !d.shape);
+  if (T.check("a disputed speck with a ring", !!ring)) {
+    const hit = across(ring.ring[0], ring.ring[1], 12, () => { const r = m.disputeAt(m.w / 2, m.h / 2); return r ? r.name : "none"; });
+    T.check(`a tap finds ${ring.name}'s ring on every copy of the world (${hit.join(", ")})`, hit.every(h => h === ring.name));
+  }
 });
