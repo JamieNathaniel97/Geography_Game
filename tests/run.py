@@ -1,6 +1,6 @@
 """Gaia Quest's tests: the real app in headless Chrome, driven by the suites in tests/suites/, plus a few file checks.
 
-  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, globe, perf
+  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, globe, sw, perf
   python tests/run.py --full          also every country map (tests/suites/maps.js, one page per map: about 30 minutes)
   python tests/run.py earth menu      just those suites
   python tests/run.py --maps at,es    just those country maps
@@ -31,9 +31,9 @@ from concurrent.futures import ThreadPoolExecutor
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "globe", "perf"]
+QUICK = ["smoke", "menu", "fixes", "back", "earth", "globe", "sw", "perf"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
-TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "globe": 300, "perf": 300, "maps": 600, "quakes": 60}
+TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "globe": 300, "sw": 200, "perf": 300, "maps": 600, "quakes": 60}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]
@@ -62,6 +62,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             with open(RUNDIR / (run + ".jsonl"), "a", encoding="utf8") as f:
                 f.write(json.dumps([q.get("k", [""])[0], q.get("m", [""])[0]]) + "\n")
             self.send_response(204); self.end_headers(); return
+        if url.path == "/sw.js" and "test" in urllib.parse.parse_qs(url.query):
+            # (tests/suites/sw.js: the service worker as another version, under its own CACHE name)
+            v = re.sub(r"[^a-z0-9]", "", urllib.parse.parse_qs(url.query)["test"][0])
+            data = re.sub(r'const CACHE = "[^"]+";', f'const CACHE = "gaia-quest-test-{v}";', (ROOT / "sw.js").read_text(encoding="utf8")).encode("utf8")
+            self.send_response(200); self.send_header("Content-Type", "text/javascript; charset=utf-8")
+            self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data); return
         m = re.fullmatch(r"/__test__([a-z0-9_-]+)\.html", url.path)
         if m:
             suite = TESTS / "suites" / (m.group(1) + ".js")
@@ -140,6 +146,18 @@ def file_checks():
     js = [f for f in re.findall(r'<script src="(js/[^"]+)"', page)]
     uncached = [f for f in js if f not in files]
     out.append(("pass" if not uncached else "fail", "sw.js: every script the page loads is in the offline cache" + (f" (not cached: {', '.join(uncached)})" if uncached else "")))
+    # the files' fingerprints (an update downloads only the files whose fingerprint changed): stale ones would leave
+    # phones with old copies
+    sys.path.insert(0, str(ROOT / "tools"))
+    import make_manifest
+    want = make_manifest.manifest()["files"]
+    try:
+        have = json.loads((ROOT / "sw-manifest.json").read_text(encoding="utf8"))["files"]
+    except (OSError, ValueError, KeyError):
+        have = {}
+    stale = sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
+    out.append(("pass" if not stale else "fail", f"sw-manifest.json: the fingerprints of all {len(want)} cached files are up to date" +
+                (f" ({len(stale)} not, e.g. {', '.join(stale[:4])}: run python tools/make_manifest.py)" if stale else "")))
     return out
 
 

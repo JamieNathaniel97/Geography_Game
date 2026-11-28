@@ -1,5 +1,6 @@
-// Keeps the app working offline. Bump CACHE when releasing a new version,
-// or installed phones keep the old files.
+// Keeps the app working offline. Bump CACHE when releasing a new version, or installed phones keep the old files,
+// and run tools/make_manifest.py (the files' fingerprints, so an update downloads only what changed; tests/run.py
+// checks they're up to date).
 const CACHE = "gaia-quest-v82";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
@@ -19,21 +20,45 @@ const SHELL = [
 // straight from the network: the browser's own copy of a file can be up to 10 minutes old after a release
 const fresh = url => new Request(url, { cache: "reload" });
 
+// a file's fingerprint: the start of its SHA-256, as tools/make_manifest.py writes them into sw-manifest.json
+async function fingerprint(res) {
+  const h = new Uint8Array(await crypto.subtle.digest("SHA-256", await res.clone().arrayBuffer()));
+  return Array.from(h.slice(0, 8), b => b.toString(16).padStart(2, "0")).join("");
+}
+// Puts these files into the new cache. On an update, a file whose copy already on the phone (in the old version's
+// cache) has the new version's fingerprint is copied across; only the rest are downloaded (all of them on the first
+// install, or if the manifest doesn't load). The copy's own bytes are checked, so a stale copy is never kept.
+async function addAll(cache, urls, manifest) {
+  const get = [];
+  let i = 0;
+  const worker = async () => {
+    while (i < urls.length) {
+      const u = urls[i++], want = manifest && manifest[u], old = want && await caches.match(u);
+      if (old && old.ok && await fingerprint(old) === want) await cache.put(u, old);
+      else get.push(u);
+    }
+  };
+  await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
+  await cache.addAll(get.map(fresh));
+}
+
 self.addEventListener("install", event => {
   // only what the app needs, so the update is ready quickly (the terrain tiles follow after it's switched on)
   event.waitUntil(caches.open(CACHE).then(async cache => {
-    await cache.addAll(SHELL.map(fresh));
-    // the flags (Learning mode), one per country in the country list
+    const manifest = await fetch(fresh("sw-manifest.json")).then(r => (r.ok ? r.json() : null)).then(m => m && m.files).catch(() => null);
+    await addAll(cache, SHELL, manifest);
+    // the flags (Learning mode), one per country in the country list (the lists are in the cache by now)
     try {
-      const cs = await (await fetch(fresh("data/countries.json"))).json();
-      await cache.addAll(cs.map(c => fresh(`data/flags/${c.iso}.webp`)));
-      const st = await (await fetch(fresh("data/states.json"))).json();
-      await cache.addAll(st.map(s => fresh(`data/flags/us/${s.iso}.webp`)));
-      const pv = await (await fetch(fresh("data/provinces.json"))).json();
-      await cache.addAll(pv.map(s => fresh(`data/flags/ca/${s.iso}.webp`)));
-      const uk = [...await (await fetch(fresh("data/counties-historic.json"))).json(), ...await (await fetch(fresh("data/counties-ceremonial.json"))).json()];
-      const ukn = await (await fetch(fresh("data/uk-nations-info.json"))).json();
-      await cache.addAll([...new Set([...uk, ...ukn].filter(c => c.flagKey).map(c => `data/flags/${c.flagKey}.webp`))].map(fresh));
+      const list = async u => (await cache.match(u)).json();
+      const cs = await list("data/countries.json");
+      await addAll(cache, cs.map(c => `data/flags/${c.iso}.webp`), manifest);
+      const st = await list("data/states.json");
+      await addAll(cache, st.map(s => `data/flags/us/${s.iso}.webp`), manifest);
+      const pv = await list("data/provinces.json");
+      await addAll(cache, pv.map(s => `data/flags/ca/${s.iso}.webp`), manifest);
+      const uk = [...await list("data/counties-historic.json"), ...await list("data/counties-ceremonial.json")];
+      const ukn = await list("data/uk-nations-info.json");
+      await addAll(cache, [...new Set([...uk, ...ukn].filter(c => c.flagKey).map(c => `data/flags/${c.flagKey}.webp`))], manifest);
     } catch (e) { /* they'll be cached as they're viewed */ }
   }));
   self.skipWaiting();

@@ -1,0 +1,47 @@
+// The offline cache (sw.js): the real service worker installs one version (A), then a new one (B: the same files, served
+// by tests/run.py under another CACHE name). B must copy every file whose copy in A's cache is right (checked by a mark
+// put on A's copies) and download a file whose copy is wrong; A's cache then goes.
+T.run(async () => {
+  const { W } = T;
+  if (!T.check("service workers are available", "serviceWorker" in navigator && !!window.caches)) return;
+  const wait = async (fn, ms = 60000) => { const t0 = Date.now(); while (Date.now() - t0 < ms) { try { if (await fn()) return true; } catch (e) { /* not yet */ } await W(100); } return false; };
+  const names = async () => caches.keys();
+  const install = async v => {
+    const reg = await navigator.serviceWorker.register("sw.js?test=" + v);
+    const ok = await wait(async () => reg.active && reg.active.scriptURL.endsWith("test=" + v) && !reg.installing && !reg.waiting && (await names()).includes("gaia-quest-test-" + v));
+    return { reg, ok };
+  };
+  const fp = async res => { const h = new Uint8Array(await crypto.subtle.digest("SHA-256", await res.arrayBuffer())); return Array.from(h.slice(0, 8), b => b.toString(16).padStart(2, "0")).join(""); };
+  const manifest = (await (await fetch("sw-manifest.json", { cache: "no-store" })).json()).files;
+  // version A: a first install downloads everything
+  const a = await install("a");
+  if (!T.check("version A installs", a.ok)) return;
+  const A = await caches.open("gaia-quest-test-a");
+  const keys = (await A.keys()).map(r => new URL(r.url).pathname.replace(/^\//, "") || "./");
+  const shell = Object.keys(manifest).filter(f => !f.startsWith("data/flags/"));
+  const absent = shell.filter(f => !keys.includes(f));
+  T.check(`A's cache has all ${shell.length} files in the app's list`, !absent.length, absent.slice(0, 5).join(", "));
+  T.check("and the flags", keys.filter(k => k.startsWith("data/flags/")).length > 300, keys.filter(k => k.startsWith("data/flags/")).length + " flags");
+  // the service worker's fingerprint agrees with tools/make_manifest.py's
+  T.eq("a file's fingerprint matches the manifest's", await fp(await A.match("js/names.js")), manifest["js/names.js"]);
+  // mark some of A's copies (the same bytes, an extra header), and spoil one (files the page doesn't fetch again)
+  const KEEP = ["js/tutorial.js", "data/battles.json", "data/flags/us/TX.webp", "./"], WRONG = "data/wrecks.json";
+  for (const f of KEEP) {
+    const res = await A.match(f), body = await res.arrayBuffer(), h = new Headers(res.headers); h.set("x-gq-mark", "kept");
+    await A.put(f, new Response(body, { status: 200, headers: h }));
+  }
+  await A.put(WRONG, new Response("[]", { status: 200, headers: { "x-gq-mark": "wrong", "content-type": "application/json" } }));
+  // version B
+  const b = await install("b");
+  if (!T.check("version B installs", b.ok)) return;
+  const B = await caches.open("gaia-quest-test-b");
+  for (const f of KEEP) T.eq(`B copied ${f} from the phone's cache (not downloaded)`, (await B.match(f)).headers.get("x-gq-mark"), "kept");
+  const w = await B.match(WRONG);
+  T.check("B downloaded the file whose copy was wrong", !!w && !w.headers.get("x-gq-mark") && (await fp(w)) === manifest[WRONG]);
+  // (A's cache also holds what the page fetched while A ran; an install only fetches the app's list and the flags)
+  const bkeys = (await B.keys()).map(r => new URL(r.url).pathname.replace(/^\//, "") || "./");
+  const lost = keys.filter(k => (shell.includes(k) || k.startsWith("data/flags/")) && !bkeys.includes(k));
+  T.check("B's cache has every file A's install put in", !lost.length, lost.slice(0, 5).join(", "));
+  T.check("A's cache is gone", await wait(async () => !(await names()).includes("gaia-quest-test-a"), 10000));
+  await b.reg.unregister();
+});
