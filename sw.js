@@ -46,6 +46,27 @@ async function addAll(cache, urls, manifest) {
   await Promise.all([1, 2, 3, 4, 5, 6].map(worker));
   await cache.addAll(get.map(fresh));
 }
+// The files the phone kept as they were viewed, beyond the install (detail tiles, other flags, portraits, Earth mode's
+// notes, the web fonts): an update copies across each one that hasn't changed (its fingerprint is the new version's),
+// so they still work offline; a changed one is dropped, and downloaded when it's next viewed. The web fonts' addresses
+// name their version, so they're kept as they are. (Not the terrain tiles: activate, below, keeps them. Nor the
+// install's own files: it has fetched or copied them already, or left them out on purpose, like the other clip format.)
+async function keepViewed(cache, manifest) {
+  const base = new URL("./", location).pathname, listed = new Set(SHELL);
+  const have = new Set((await cache.keys()).map(r => r.url.split("?")[0]));
+  for (const k of await caches.keys()) {
+    if (k === CACHE) continue;
+    const old = await caches.open(k);
+    for (const req of await old.keys()) {
+      const url = new URL(req.url), font = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+      const rel = url.origin === location.origin && url.pathname.startsWith(base) ? url.pathname.slice(base.length) : null;
+      const key = font ? req.url : url.origin + url.pathname, want = rel && !listed.has(rel) && manifest[rel];
+      if (have.has(key) || !(font || want)) continue;
+      const res = await old.match(req);
+      if (res && (font || (res.ok && await fingerprint(res) === want))) { await cache.put(req, res); have.add(key); }
+    }
+  }
+}
 
 self.addEventListener("install", event => {
   // only what the app needs, so the update is ready quickly (the terrain tiles follow after it's switched on)
@@ -65,6 +86,7 @@ self.addEventListener("install", event => {
       const ukn = await list("data/uk-nations-info.json");
       await addAll(cache, [...new Set([...uk, ...ukn].filter(c => c.flagKey).map(c => `data/flags/${c.flagKey}.webp`))], manifest);
     } catch (e) { /* they'll be cached as they're viewed */ }
+    try { await keepViewed(cache, manifest || {}); } catch (e) { /* they'll be cached again as they're viewed */ }
   }));
   self.skipWaiting();
 });

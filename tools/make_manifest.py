@@ -1,6 +1,8 @@
-"""Writes sw-manifest.json: a fingerprint (the start of its SHA-256) for every file the offline cache keeps (sw.js's SHELL
-list and every flag). On an update the service worker copies each file whose cached copy still has its fingerprint into
-the new cache, and downloads only the rest, so a release no longer means downloading the whole app again.
+"""Writes sw-manifest.json: a fingerprint (the start of its SHA-256) for every file the offline cache can hold (sw.js's
+SHELL list, and every other file the app fetches as it needs it). On an update the service worker copies each file whose
+cached copy still has its fingerprint into the new cache, and downloads only the rest of the install, so a release no
+longer means downloading the whole app again; the files kept as they were viewed (detail tiles, flags, portraits) are
+kept when unchanged.
 
     python tools/make_manifest.py           (after changing any file the app caches; tests/run.py checks it's up to date)
 
@@ -29,12 +31,15 @@ def served(path):
 
 
 def files():
-    """The cached files: sw.js's SHELL list ("./" is index.html) and every flag (the install caches some of them, and the
-    rest as they're viewed)."""
+    """The files the offline cache can hold: sw.js's SHELL list ("./" is index.html), which the install fetches, and every
+    other file in data/ and fonts/, which the app fetches as it needs them (flags, detail tiles, portraits, Earth mode's
+    notes...). Not the terrain tiles (data/relief/): they never change, and an update keeps them by name."""
     sw = (ROOT / "sw.js").read_text(encoding="utf8")
     shell = re.findall(r'"([^"]+)"', re.search(r"const SHELL = \[(.*?)\];", sw, re.S).group(1))
-    flags = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "data" / "flags").rglob("*.webp"))
-    return shell + flags
+    listed = set(shell)
+    more = sorted(f for d in ("data", "fonts") for f in (p.relative_to(ROOT).as_posix() for p in (ROOT / d).rglob("*") if p.is_file())
+                  if not f.startswith("data/relief/") and f not in listed)
+    return shell + more
 
 
 def path_of(f):
