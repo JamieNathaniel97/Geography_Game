@@ -525,23 +525,35 @@
       const g = this.globeState();
       return gpViewOf([g.rotate[0], g.rotate[1]], g.scale, [this.w / 2, this.h / 2], 90, 0.3 * 0.3, this.projection());
     }
+    // what's kept for the globe's current view: its paths (globePath) and its view (V, made when first needed)
+    gpCache() {
+      const s = this.globeState(), vk = s.rotate[0] + "," + s.rotate[1] + "," + s.scale + "," + this.w + "," + this.h;
+      if (!this.gpc || this.gpc.key !== vk) this.gpc = { key: vk, V: null, paths: new Map() };
+      if (!this.gpc.V) this.gpc.V = this.gpView();
+      return this.gpc;
+    }
     // A shape's path on the globe for the current view, as a Path2D, kept until the view changes: a redraw with the globe
     // standing still (a tap, a colour change, a card) reuses them. `tag` keeps different uses of one shape apart.
     // `key` is the shape, unless `parts` gives the shapes (a list, or a function making one) and key names them; `fill`:
     // the path will only be filled (its rings are then left open, which is quicker: gpWrite).
     globePath(key, tag = "", parts = null, fill = false) {
-      const s = this.globeState(), vk = s.rotate[0] + "," + s.rotate[1] + "," + s.scale + "," + this.w + "," + this.h;
-      if (!this.gpc || this.gpc.key !== vk) this.gpc = { key: vk, V: null, paths: new Map() };
-      const c = this.gpc, t = fill ? tag + "|fill" : tag;
+      const c = this.gpCache(), t = fill ? tag + "|fill" : tag;
       let m = c.paths.get(t); if (!m) c.paths.set(t, (m = new Map()));
       let p = m.get(key);
       if (!p) {
         p = new Path2D();
-        const V = c.V || (c.V = this.gpView());
-        for (const g of typeof parts === "function" ? parts() : parts || [key]) gpWrite(V, g, p, fill);
+        for (const g of typeof parts === "function" ? parts() : parts || [key]) gpWrite(c.V, g, p, fill);
         m.set(key, p);
       }
       return p;
+    }
+    // A point [lon, lat] on the globe: where it is on screen, or null when it's behind the globe or within `edge` radians of
+    // the horizon. The same as d3.geoDistance(ll, centre) < π/2 - edge and then the projection, from the paths' matrix
+    // (Earth mode's 1,200 volcanoes and the points along its named lines, every frame). The point's unit vector is kept on it.
+    globePoint(ll, edge) {
+      const V = this.gpCache().V, M = V.M, u = ll._u || (ll._u = unitVec(ll));
+      if (!(M[0] * u[0] + M[1] * u[1] + M[2] * u[2] > Math.sin(edge))) return null;
+      return [V.tx + V.k * (M[3] * u[0] + M[4] * u[1] + M[5] * u[2]), V.ty - V.k * (M[6] * u[0] + M[7] * u[1] + M[8] * u[2])];
     }
     projection() {
       if (this.mode === "flat") {
@@ -1612,11 +1624,42 @@
     const M = V.M, c = P.c, d = gpAcos(M[0] * c[0] + M[1] * c[1] + M[2] * c[2]); // the cap's centre from the view's
     if (P.small && d + P.radius < V.radius - GP_MARGIN) { for (const r of P.rings) gpFront(V, r, P.closed, out, fill); return; }
     if (P.small && d - P.radius > V.radius + GP_MARGIN) return; // behind the globe
-    // across the horizon. A polygon's clip needs to know whether the polygon holds d3's reference point (V.S, on the
-    // horizon at the turned globe's south pole): only worked out here when it's clearly outside the piece's cap
-    const S = V.S, s = gpAcos(S[0] * c[0] + S[1] * c[1] + S[2] * c[2]);
-    if (!P.small || (P.closed && s <= P.radius + GP_MARGIN)) { gpD3(V, P.geom, out); return; }
-    if (P.closed) gpClipPolygon(V, P, out, fill); else gpClipLine(V, P.rings[0], out);
+    // across the horizon
+    if (!P.small) { gpD3(V, P.geom, out); return; }
+    if (!P.closed) { gpClipLine(V, P.rings[0], out); return; }
+    // a polygon's clip needs to know whether the polygon holds d3's reference point (V.S, on the horizon at the turned
+    // globe's south pole): no, when the point is clearly outside the piece's cap; else worked out as d3 does (d3 itself
+    // does the polygon when that hangs on rounding)
+    const S = V.S, inside = gpAcos(S[0] * c[0] + S[1] * c[1] + S[2] * c[2]) > P.radius + GP_MARGIN ? false : gpHoldsStart(V, P);
+    if (inside === null) gpD3(V, P.geom, out); else gpClipPolygon(V, P, out, fill, inside);
+  }
+  // d3's polygonContains(polygon, start) in the turned frame, for its start point at the south pole: the polygon holds it
+  // when its rings wind the wrong way round the pole axis, or (not winding) when their area sum is negative. null when
+  // the answer could hang on rounding: a point at a pole, an edge half way round, or no area to speak of.
+  function gpHoldsStart(V, P) {
+    const M = V.M, Q = Math.PI / 4;
+    let angle = 0, sum = 0;
+    for (const r of P.rings) {
+      const v = r.v, n = r.n;
+      if (!n) continue;
+      const lam = new Float64Array(n), phi = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const X = v[3 * i], Y = v[3 * i + 1], Z = v[3 * i + 2], a = M[0] * X + M[1] * Y + M[2] * Z, b = M[3] * X + M[4] * Y + M[5] * Z, c = M[6] * X + M[7] * Y + M[8] * Z;
+        if (Math.abs(c) > 1 - 1e-12) return null;
+        lam[i] = Math.atan2(b, a); phi[i] = gpAsin(c);
+      }
+      let l0 = lam[n - 1], p0 = phi[n - 1] / 2 + Q, s0 = Math.sin(p0), c0 = Math.cos(p0);
+      for (let i = 0; i < n; i++) {
+        const l1 = lam[i], p1 = phi[i] / 2 + Q, s1 = Math.sin(p1), c1 = Math.cos(p1);
+        const delta = l1 - l0, sign = delta >= 0 ? 1 : -1, abs = sign * delta, k = s0 * s1;
+        if (Math.abs(abs - Math.PI) < 1e-9) return null;
+        sum += Math.atan2(k * sign * Math.sin(abs), c0 * c1 + k * Math.cos(abs));
+        angle += abs > Math.PI ? delta + sign * TAU : delta;
+        l0 = l1; s0 = s1; c0 = c1;
+      }
+    }
+    if (Math.abs(angle) < 1e-6 && Math.abs(sum) < 1e-9) return null;
+    return angle < -GP_EPS || (angle < GP_EPS && sum < -1e-12);
   }
   // Chrome's closePath takes time in proportion to the whole path so far (it seems to copy it): closing each of a
   // thousand rings in one big path took 50 ms. So a ring to be closed goes into a small path of its own, which is closed
@@ -1779,10 +1822,10 @@
       } };
   }
   // a polygon across the horizon: its rings cut (a ring wholly in front is drawn as it is), then the cut stretches joined
-  // along the horizon (d3's clip polygonEnd and clipRejoin; the polygon never holds the reference point here). Where the
+  // along the horizon (d3's clip polygonEnd and clipRejoin; `inside`: the polygon holds d3's reference point). Where the
   // joining hangs on rounding (a cut at the turned globe's pole, where its longitude is anything; two cuts in almost the
   // same place, whose order is a toss-up) d3 does the whole polygon, so the result is d3's own.
-  function gpClipPolygon(V, P, out, fill) {
+  function gpClipPolygon(V, P, out, fill, inside) {
     const rec = gpRecorder(), w = gpWriter(V, rec), segs = [];
     let fragile = false;
     for (const r of P.rings) {
@@ -1801,7 +1844,8 @@
       if (buf.length > 1 && clean & 2) buf.push(buf.pop().concat(buf.shift()));
       for (const s of buf) if (s.length > 1) { s.T = T; segs.push(s); }
     }
-    if (!fragile && segs.length) fragile = !gpRejoin(V, segs, false, w);
+    if (!fragile && segs.length) fragile = !gpRejoin(V, segs, inside, w);
+    else if (!fragile && inside) { w.start(true); gpCircle(V, w, null, null, 1); w.end(); } // (the whole disc: d3's "sphere" ring)
     if (fragile) gpD3(V, P.geom, out); else rec.replay(out, fill);
   }
   function GpX(x, z, o, e) { this.x = x; this.z = z; this.o = o; this.e = e; this.v = false; this.n = this.p = null; }
@@ -1860,8 +1904,9 @@
   // d3's circleStream along the horizon (radius 90°, 6° steps) from one clip point to another
   function gpCircle(V, w, from, to, dir) {
     const cosR = V.cr, sinR = V.sr, step = dir * 6 * RAD;
-    let t0 = gpCircleAngle(cosR, from), t1 = gpCircleAngle(cosR, to);
-    if (dir > 0 ? t0 < t1 : t0 > t1) t0 += dir * TAU;
+    let t0, t1;
+    if (from === null) { t0 = V.radius + dir * TAU; t1 = V.radius - step / 2; } // (all the way round)
+    else { t0 = gpCircleAngle(cosR, from); t1 = gpCircleAngle(cosR, to); if (dir > 0 ? t0 < t1 : t0 > t1) t0 += dir * TAU; }
     for (let t = t0; dir > 0 ? t > t1 : t < t1; t -= step) {
       const p = gpRec(Math.atan2(-sinR * Math.cos(t), cosR), gpAsin(-sinR * Math.sin(t)));
       w.point(p.lam, p.a, p.b, p.c);

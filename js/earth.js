@@ -139,8 +139,7 @@
       });
       return out;
     }
-    if (!view.visible(ll)) return [];
-    const p = view.projection()(ll);
+    const p = view.globePoint(ll, 0.01); // (as view.visible(ll) and the projection, faster: js/mapview.js)
     return p ? [p] : [];
   }
   // a line feature's pieces on screen, as lists of [x, y] (split where the globe hides it)
@@ -153,11 +152,11 @@
       view.copies().forEach(dx => f._b.forEach(l => out.push(l.map(b => [t.x + dx + b[0] * t.k, t.y + b[1] * t.k]))));
       return out;
     }
-    const P = view.projection(), c = view.centre();
     linesOf(f.geometry || f).forEach(l => {
       let cur = [];
       l.forEach(p => {
-        if (d3.geoDistance(p, c) < Math.PI / 2 - 0.02) { const q = P(p); if (q) { cur.push(q); return; } }
+        const q = view.globePoint(p, 0.02); // (d3.geoDistance(p, centre) < π/2 - 0.02, and projected: js/mapview.js)
+        if (q) { cur.push(q); return; }
         if (cur.length > 1) out.push(cur); cur = [];
       });
       if (cur.length > 1) out.push(cur);
