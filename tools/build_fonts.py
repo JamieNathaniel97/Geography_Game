@@ -2,6 +2,7 @@
 characters the cards use, so they cost a few kilobytes and work offline.
 
   fonts/gq-<script>.woff   one per script, loaded by css/app.css (@font-face "GQ Scripts", with unicode ranges)
+  fonts/OFL-Noto.txt       their licence, with each font's copyright line (add a line for a new script's font)
 
 Text comes from tools/in_facts.py (India's names in their own scripts) , tools/cn_facts.py (China's characters) and tools/ru_facts.py (Russia's Cyrillic); Japan's kanji (tools/jp_facts.py) go in their own font, fonts/gq-japanese.woff.
 Run from the repo root:  python tools/build_fonts.py   (needs fontTools; the Noto fonts are in tools/downloads/fonts/)
