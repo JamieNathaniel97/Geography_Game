@@ -634,6 +634,7 @@
       if (mode === this.mode) return;
       const c = this.centre(), ppd = this.pxPerDeg();
       this.mode = mode;
+      if (mode === "flat") this.gpc = null; // (the globe's kept paths, about 1 MB: coming back sets a new view, which makes them afresh)
       this.applyMode();
       this.lookAt(c[0], c[1], Math.min(this.w, this.h) * 0.9 / ppd, false);
       this.requestDraw();
