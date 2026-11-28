@@ -88,8 +88,9 @@ Then stop and tell the user it's ready for review.
 Done on the `optimise` branch (17 commits, listed below), **not pushed or merged**. Nothing the user sees or does
 changes: every map view compared pixel by pixel with `main` is identical, and so is every Learning card. A phone
 downloads far less (an update now fetches only the files that changed), the globe draws about 10 times faster as it
-turns and 60 times faster when it redraws standing still, and the map is ready more than twice as soon. Questions
-for the user are at the end.
+turns and 60 times faster when it redraws standing still, and the map is ready more than twice as soon. Questions for
+the user are at the end. After the review, three more commits: the two changes the user asked for (files viewed on the
+phone kept across updates; the disputed areas on every copy of the world map), and the answers (see Answers).
 
 ### The numbers, before -> after
 
@@ -226,8 +227,25 @@ writes through `geopack.dumps`, and a script reading a map file uses `geopack.lo
    slow connection today; after the first visit the service worker serves it from the phone). Loading it without
    holding up the scripts would change how the text first appears (a moment in a stand-in font). Leave it?
 
+### Answers (2026-11-28, after the review)
+
+1. *Explain:* explained in the chat (what the baseline does, the two snags, the fix for each). Waiting for the decision:
+   add the warm-up and a wider allowance for small timings, then save the new baseline?
+2. *Yes, keep:* done, `6497578`. An update keeps each file viewed on the phone (detail tiles, flags, portraits, Earth
+   mode's notes, the web fonts) while it hasn't changed. sw-manifest.json now fingerprints every file the app can
+   fetch: 2,067 files, 32 KB downloaded with each update instead of 17 KB.
+3. *All maps should be accessible offline:* they are: every map is part of the install. Nothing changed.
+4. *Is there a difference in how they look?* Not a visible one. At the sizes the app shows them, on white, the average
+   difference is 1–2 out of 255 per colour, and fewer than 1 pixel in 20,000 differs by more than an eighth (single
+   pixels on fine lines); side by side, the worst (Jalisco) looks the same. Waiting for: keep, or go back?
+5. *Yes, fix it:* done, `4de7d7e`. The disputed areas show on every copy of the world, and a tap finds them there. The
+   History games' marks (guesses, answers, battle areas) have the same problem on the flat map: asked.
+6. *What is the fix, pros and cons?* Explained in the chat (fetch the fonts from the app's own files, or load Google's
+   without holding up the scripts, or leave it). Waiting for the choice.
+
 ### The full test run
 
 `python tests/run.py --full` on the final code (`b52e3c4`): **666 passed, 0 failed** (44 pages, 479 s), the perf
 suite's timings included. An earlier full run, before the last commit, had 664 passed and 2 failed: the two flat-map
 timings against the old baseline, which the old code fails too on a slow hour (question 1).
+After the review's changes (`4de7d7e`): **678 passed, 0 failed** (44 pages, 514 s).
