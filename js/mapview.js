@@ -395,6 +395,10 @@
     // and looked up in the relief. `step` > 1 works at lower resolution while the globe is moving.
     globeRelief(step) {
       const r = this.relief, g = this.globeState(), R = g.scale;
+      // the same view as last time (a tap, a colour change): the same picture, kept (it took about 20 ms to make)
+      const key = g.rotate[0] + "," + g.rotate[1] + "," + R + "," + this.w + "," + this.h + "," + step;
+      if (this.reliefCv && this.reliefKey === key && this.reliefFor === r) return this.reliefCv;
+      this.reliefKey = key; this.reliefFor = r;
       const cw = Math.ceil(this.w / step), ch = Math.ceil(this.h / step);
       if (!this.reliefCv || this.reliefCv.width !== cw || this.reliefCv.height !== ch) {
         this.reliefCv = document.createElement("canvas"); this.reliefCv.width = cw; this.reliefCv.height = ch;
