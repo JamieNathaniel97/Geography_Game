@@ -11,6 +11,7 @@ Run from the repo root:  python tools/build_au.py   (or  python tools/build_au.p
 """
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 import time
@@ -158,7 +159,7 @@ def land_layer():
             feats.append({"type": "Feature", "properties": {"n": name, "k": kind}, "geometry": {"type": "Point", "coordinates": [round(c.x, 3), round(c.y, 3)]}})
     # the protected areas last, so they draw over the native title they often sit inside
     feats.sort(key=lambda f: f["properties"]["k"] == "IPA")
-    (ROOT / "data" / "tribal-au.json").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
+    (ROOT / "data" / "tribal-au.json").write_text(geopack.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
                                                               separators=(",", ":")), encoding="utf8")
     print("wrote data/tribal-au.json:", len(feats), "areas")
 
@@ -188,7 +189,7 @@ def flags():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "au-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "au-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     sys.path.insert(0, str(ROOT / "tools"))
     import au_facts
     import capitals

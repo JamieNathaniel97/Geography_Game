@@ -9,6 +9,7 @@
 The 5 overseas regions are left off (France_plan.md). Run from the repo root:  python tools/build_fr.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -122,7 +123,7 @@ def shapes():
 
 def main():
     fc, extra, dept_region = shapes()
-    (ROOT / "data" / "fr-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "fr-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import fr_facts
     import capitals
     pop, area = populations(dept_region)

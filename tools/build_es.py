@@ -10,6 +10,7 @@ Populations: INE's annual census for 1 January 2025 (the downloaded "Ranked list
 summed from their provinces. The languages layer waits for data. Run from the repo root:  python tools/build_es.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -236,7 +237,7 @@ def main():
     missing = []
     # ----- the provinces -----
     fc, extra = build_set(pareas, "ESP", "esp")
-    (ROOT / "data" / "esp-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "esp-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     items = []
     for code, (name, table, cap, alt, cap_alt) in PROVINCES.items():
         iso = "ESP-" + code
@@ -267,7 +268,7 @@ def main():
     # ----- the communities (dissolved from the provinces) -----
     careas = {c: polygonal(unary_union([g for p, g in pareas.items() if community[p] == c]).buffer(0)) for c in COMMUNITIES}
     fc, extra = build_set(careas, "ES", "es")
-    (ROOT / "data" / "es-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "es-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     out_flags = ROOT / "data" / "flags" / "es"
     out_flags.mkdir(parents=True, exist_ok=True)
     citems = []

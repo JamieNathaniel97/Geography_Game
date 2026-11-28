@@ -67,7 +67,7 @@
     if (!data[topic]) {
       const r = await fetch(TOPICS[topic].file);
       if (!r.ok) throw new Error("no data");
-      data[topic] = await r.json();
+      data[topic] = GG.unpack(await r.json()); // (a battle's area: coordinates packed, tools/geopack.py)
     }
     return data[topic];
   }

@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-DEU","geometry":{"type":"Polygon","coordinates":[[[11.9,48.5],[11.9,51.0],[12.0,51.0],[12.0,48.5],[11.9,48.5]]]}}],"coast":{"type":"MultiLineString","coordinates":[]},"borders":{"type":"MultiLineString","coordinates":[]}}
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-DEU","geometry":{"type":"Polygon","q":[[119,485,0,25,1,0,0,-25,-1,0]],"s":1}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}

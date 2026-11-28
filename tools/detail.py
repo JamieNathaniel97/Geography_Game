@@ -10,6 +10,7 @@ map) plus its "coast" and "borders" lines; returns the index the light map's fil
    cover: the app uses them only when the whole view is inside), "tiles": [[name, w, s, e, n], …]}
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import math
 import pathlib
 
@@ -118,7 +119,7 @@ def build_detail(areas, code, window, tol=0.002, deg=3, land_poly=None, name=Non
                 return rounded(linemerge(ls)) if ls else {"type": "MultiLineString", "coordinates": []}
             name = f"{ix}_{iy}"
             tile = {"type": "FeatureCollection", "features": feats, "coast": clip(coast), "borders": clip(bu)}
-            (out_dir / f"{name}.json").write_text(json.dumps(tile, separators=(",", ":")), encoding="utf8")
+            (out_dir / f"{name}.json").write_text(geopack.dumps(tile, separators=(",", ":")), encoding="utf8")
             tiles.append([name, ix * deg, iy * deg, (ix + 1) * deg, (iy + 1) * deg])
     size = sum(p.stat().st_size for p in out_dir.glob("*.json"))
     print(f"  detail level: {len(tiles)} tiles, {size // 1024} KB in data/{code}-detail/")

@@ -53,6 +53,7 @@ Run from the repo root:  python tools/build_country.py at   (or cz, pl, nl, be)
 """
 import importlib
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 
@@ -301,7 +302,7 @@ def make_items(cfg, table, facts, prefix, flag_dir, flag_key, extra, cap_ll_cach
 
 
 def write(code, fc, items):
-    (ROOT / "data" / f"{code}-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / f"{code}-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     (ROOT / "data" / f"{code}-parts.json").write_text(json.dumps(items, ensure_ascii=False, indent=0), encoding="utf8")
     print(f"  wrote data/{code}-states.json and data/{code}-parts.json: {len(items)} parts;",
           sum(it["info"]["flag"] for it in items), "flags;", len(fc["detail"]["tiles"]) if fc.get("detail") else 0, "detail tiles")

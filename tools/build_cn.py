@@ -11,6 +11,7 @@ Run from the repo root:  python tools/build_cn.py
 """
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 import urllib.request
@@ -187,7 +188,7 @@ def shapes():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "cn-provinces.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "cn-provinces.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     sys.path.insert(0, str(ROOT / "tools"))
     import cn_facts
     import capitals

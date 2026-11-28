@@ -11,6 +11,7 @@
 Run from the repo root:  python tools/build_br.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import math
 import pathlib
 import sys
@@ -113,14 +114,14 @@ def indigenous_layer():
             feats.append({"type": "Feature", "properties": {"n": r["terrai_nom"], "k": kind}, "geometry": {"type": "Point", "coordinates": [round(c.x, 3), round(c.y, 3)]}})
         else:
             feats.append({"type": "Feature", "properties": {"n": r["terrai_nom"], "k": kind}, "geometry": rounded(geom, 3)})
-    (ROOT / "data" / "tribal-br.json").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
+    (ROOT / "data" / "tribal-br.json").write_text(geopack.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
                                                               separators=(",", ":")), encoding="utf8")
     print(f"  Indigenous lands layer: {len(feats)} territories")
 
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "br-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "br-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import br_facts
     import capitals
     rows = json.loads((BRDL / "states.json").read_text(encoding="utf8"))

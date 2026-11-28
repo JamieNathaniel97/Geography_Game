@@ -9,6 +9,7 @@
 No flags (games 5 and 6 shelved). Run from the repo root:  python tools/build_ng.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -133,7 +134,7 @@ def shapes():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "ng-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "ng-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import ng_facts
     import capitals
     rows, nick = table(), nicknames()

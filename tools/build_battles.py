@@ -22,6 +22,7 @@ Check the output by hand: battles over large areas (campaigns, the Battle of Bri
 which may be a poor answer; fix or drop them in FIXES.
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 import time
@@ -192,7 +193,7 @@ def main():
                 battles[bid].update(fix)
 
     out = sorted(battles.values(), key=lambda b: -b["links"])
-    OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    OUT.write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     found = {b["title"] for b in out}
     missing = sorted(t for t in extra_titles if t not in found)
     print(f"{OUT.relative_to(ROOT)}: {len(out)} battles ({sum(b['naval'] for b in out)} naval, "

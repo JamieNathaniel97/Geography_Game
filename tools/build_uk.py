@@ -21,6 +21,7 @@ Run from the repo root:  python tools/build_uk.py   (downloads go in tools/downl
 """
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -564,7 +565,7 @@ def main():
         by_area = sorted(items, key=lambda c: -c["info"]["area"])
         for it in items:
             it["info"]["areaRank"] = by_area.index(it) + 1
-        (ROOT / "data" / f"uk-{kind}.json").write_text(json.dumps(nation_borders(shapes(geoms), items), separators=(",", ":")), encoding="utf8")
+        (ROOT / "data" / f"uk-{kind}.json").write_text(geopack.dumps(nation_borders(shapes(geoms), items), separators=(",", ":")), encoding="utf8")
         add_facts(items)
         items.sort(key=lambda c: (nations.index(c["info"]["nation"]), c["name"]))
         (ROOT / "data" / f"counties-{kind}.json").write_text(json.dumps(items, ensure_ascii=False, indent=0), encoding="utf8")
@@ -628,7 +629,7 @@ def build_nations():
     """data/uk-nations.json (the five countries, the Crown Dependencies and France, merged from the historic county
     shapes so coast and borders match them exactly) and data/uk-nations-info.json (the countries' facts)"""
     from shapely.geometry import shape as to_shape
-    fc = json.loads((ROOT / "data" / "uk-historic.json").read_text(encoding="utf8"))
+    fc = geopack.load(ROOT / "data" / "uk-historic.json")
     hist = json.loads((ROOT / "data" / "counties-historic.json").read_text(encoding="utf8"))
     cer = json.loads((ROOT / "data" / "counties-ceremonial.json").read_text(encoding="utf8"))
     nation = {c["iso"]: c["info"]["nation"] for c in hist}
@@ -647,7 +648,7 @@ def build_nations():
     merged = lambda ls: linemerge(ls) if ls else MultiLineString([])
     out = {"type": "FeatureCollection", "features": [{"type": "Feature", "id": k, "geometry": rounded(g)} for k, g in areas.items()],
            "borders": rounded(merged(borders)), "coast": rounded(merged(coast))}
-    (ROOT / "data" / "uk-nations.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "uk-nations.json").write_text(geopack.dumps(out, separators=(",", ":")), encoding="utf8")
     count = lambda items, n: sum(1 for c in items if c["info"]["nation"] == n)
     items = []
     for iso, (name, cap, city, pop, popYear, area, saint, langs, high, flower, history, gov, flag) in NATIONS.items():

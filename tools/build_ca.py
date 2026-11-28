@@ -11,6 +11,7 @@ Run from the repo root:  python tools/build_ca.py
 """
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 import time
@@ -164,7 +165,7 @@ def flags():
 
 
 def main():
-    (ROOT / "data" / "ca-provinces.json").write_text(json.dumps(shapes(), separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "ca-provinces.json").write_text(geopack.dumps(shapes(), separators=(",", ":")), encoding="utf8")
     items = []
     for code, (name, capital, city, kind, year, pop, region) in PROVINCES.items():
         tz, origin, high, area, bird, flower, _ = FACTS[code]

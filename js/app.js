@@ -1411,7 +1411,7 @@
     if (learning && resOn && !tribal[d] && GG.splashShowing) resAfterSplash = true;
     else if (learning && resOn && !tribal[d] && !tribalLoading[d]) {
       tribalLoading[d] = true; toast(`Loading ${resWord(d)}…`);
-      fetch(RES[d].file).then(r => r.json()).then(g => { tribal[d] = GG.fixWinding(g); toast(null); showReserves(); })
+      fetch(RES[d].file).then(r => r.json()).then(g => { tribal[d] = GG.fixWinding(GG.unpack(g)); toast(null); showReserves(); })
         .catch(() => { toast(`Couldn't load the ${resWord(d)}.`, 2000); resOn = false; showReserves(); })
         .finally(() => { tribalLoading[d] = false; });
     }

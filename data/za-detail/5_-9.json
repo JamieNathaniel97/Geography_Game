@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-NAM","geometry":{"type":"Polygon","coordinates":[[[16.3,-24.0],[18.0,-24.0],[18.0,-27.0],[16.3,-27.0],[16.3,-24.0]]]}}],"coast":{"type":"MultiLineString","coordinates":[]},"borders":{"type":"MultiLineString","coordinates":[]}}
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-NAM","geometry":{"type":"Polygon","q":[[163,-240,17,0,0,-30,-17,0,0,30]],"s":1}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}

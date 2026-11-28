@@ -40,7 +40,7 @@
   function need(id) {
     if (E.data[id] || E.loading[id]) return E.loading[id];
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { E.data[id] = prep(id, d); if (E.view) E.view.requestDraw(); return E.data[id]; })
+      .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading[id];
   }

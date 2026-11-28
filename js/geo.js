@@ -18,6 +18,38 @@
   const TUVALU = [[176.12, -5.68], [176.31, -6.29], [177.15, -7.48], [178.69, -7.47], [177.33, -7.21],
     [178.42, -8.0], [179.2, -8.52], [179.47, -10.78], [179.8, -9.4]];
 
+  // Map files keep their coordinates packed (tools/geopack.py): a geometry {type, q, s} holds each ring or line as whole
+  // numbers in steps of 10^-s degrees (s = 3 unless given), each point but the first as the step from the one before.
+  // GG.unpack turns them back into {type, coordinates}, in place: q / 10^s is the very same number the plain file held.
+  // (Nothing under "properties" is packed; a plain file passes through unchanged.)
+  const GEOMS = { Point: 1, MultiPoint: 1, LineString: 1, MultiLineString: 1, Polygon: 1, MultiPolygon: 1 };
+  const POW10 = [1, 10, 100, 1000, 10000, 100000, 1000000];
+  function unpackLine(a, d) {
+    const out = new Array(a.length >> 1);
+    for (let i = 0, j = 0, x = 0, y = 0; i < a.length; i += 2, j++) { x += a[i]; y += a[i + 1]; out[j] = [x / d, y / d]; }
+    return out;
+  }
+  function unpackGeom(g) {
+    const d = POW10[g.s === undefined ? 3 : g.s], q = g.q, t = g.type;
+    const c = t === "Point" ? [q[0] / d, q[1] / d] : t === "MultiPoint" || t === "LineString" ? unpackLine(q, d)
+      : t === "MultiPolygon" ? q.map(p => p.map(r => unpackLine(r, d))) : q.map(r => unpackLine(r, d));
+    const out = {};
+    for (const k in g) if (k === "q") out.coordinates = c; else if (k !== "s") out[k] = g[k];
+    return out;
+  }
+  GG.unpack = function unpack(o) {
+    if (Array.isArray(o)) {
+      for (let i = 0; i < o.length; i++) { const v = o[i]; if (v && typeof v === "object") { if (v.q && GEOMS[v.type]) o[i] = unpackGeom(v); else unpack(v); } }
+    } else if (o && typeof o === "object") {
+      for (const k in o) {
+        if (k === "properties" || k === "coordinates") continue;
+        const v = o[k];
+        if (v && typeof v === "object") { if (v.q && GEOMS[v.type]) o[k] = unpackGeom(v); else unpack(v); }
+      }
+    }
+    return o;
+  };
+
   async function getJSON(url) {
     const r = await fetch(url);
     if (!r.ok) throw new Error("Could not load " + url);
@@ -209,7 +241,7 @@
   // a country map stored as plain GeoJSON with its border and coast lines (tools/build_ca.py, tools/build_uk.py)
   async function loadShapes(shapesUrl, itemsUrl, kind, flagDir, rings, lakes, ringDeg) {
     const [fc, items] = await Promise.all([getJSON(shapesUrl), getJSON(itemsUrl)]);
-    GG.fixWinding(fc);
+    GG.fixWinding(GG.unpack(fc));
     const byId = {}, byIso = {};
     items.forEach(c => { byId[c.id] = c; byIso[c.iso] = c; });
     await pause();
@@ -306,7 +338,7 @@
     my: ["MY-14", "MY-16", "MY-15"] };
   // the world's disputed territories (tools/build_disputes.py), loaded once
   let disputesP = null;
-  GG.loadDisputes = () => (disputesP = disputesP || getJSON("data/disputes.json").catch(() => []));
+  GG.loadDisputes = () => (disputesP = disputesP || getJSON("data/disputes.json").then(GG.unpack).catch(() => []));
   GG.loadCountry = (code, lakes, flagDir) => loadShapes(`data/${code}-states.json`, `data/${code}-parts.json`, code,
     (flagDir || code) + "/", new Set(C_RINGS[code] || []), lakes);
   // Germany's 16 states (tools/build_de.py), with a detail level; Berlin and Bremen get circles
@@ -316,7 +348,7 @@
   const BR_RINGS = new Set(["BR-DF"]);
   GG.loadBR = lakes => loadShapes("data/br-states.json", "data/br-parts.json", "br", "br/", BR_RINGS, lakes);
   // Russia's expansion timeline (tools/build_ru.py history): approximate pieces with the years Russia held them
-  GG.loadRUHistory = () => getJSON("data/ru-history.json");
+  GG.loadRUHistory = () => getJSON("data/ru-history.json").then(GG.unpack);
   // "held" (Russia's that year), "lost" (held earlier), "annexed" (annexed since, not recognised), or null
   GG.heldIn = (f, y) => {
     const pr = f.properties;
@@ -375,7 +407,7 @@
     const [t50, t110, countries, lakes] = await Promise.all([
       getJSON("data/world-50m.json"), getJSON("data/world-110m.json"), getJSON("data/countries.json"),
       getJSON("data/lakes.json").catch(() => null)]); // the big lakes (optional: the map works without them)
-    if (lakes) GG.fixWinding(lakes);
+    if (lakes) GG.fixWinding(GG.unpack(lakes));
     const byId = {}, byIso = {};
     countries.forEach(c => { byId[c.id] = c; byIso[c.iso] = c; });
     await pause();

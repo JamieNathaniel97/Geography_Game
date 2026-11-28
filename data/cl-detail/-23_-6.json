@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-BOL","geometry":{"type":"Polygon","coordinates":[[[-66.3,-17.4],[-66.3,-18.0],[-69.0,-18.0],[-69.0,-17.4],[-66.3,-17.4]]]}}],"coast":{"type":"MultiLineString","coordinates":[]},"borders":{"type":"MultiLineString","coordinates":[]}}
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-BOL","geometry":{"type":"Polygon","q":[[-663,-174,0,-6,-27,0,0,6,27,0]],"s":1}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}

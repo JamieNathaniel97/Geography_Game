@@ -20,10 +20,10 @@ Open the GitHub Pages link in Chrome, then use the menu and choose **Add to Home
 | Path | What it is |
 | --- | --- |
 | `index.html`, `css/`, `js/` | the app (`geo.js` data and tiny-country shapes, `mapview.js` globe and flat map, `app.js` game and screens) |
-| `data/` | bundled map and country data, built by `tools/build_data.py` |
+| `data/` | bundled map and country data, built by the scripts in `tools/`. The map files' coordinates are packed small (`tools/geopack.py`); the app unpacks them to the same numbers (`GG.unpack` in `geo.js`) |
 | `vendor/` | d3 and topojson-client, stored locally so the app works offline |
-| `sw.js`, `manifest.webmanifest`, `icons/` | offline support and install details. **Bump `CACHE` in `sw.js` on every release**, or installed phones keep the old version. |
-| `tools/` | `build_data.py` (map data), `make_icons.py` (icons), `make_preview.py` (single-page test build) |
+| `sw.js`, `sw-manifest.json`, `manifest.webmanifest`, `icons/` | offline support and install details. **On every release, bump `CACHE` in `sw.js`** (or installed phones keep the old version) **and run `python tools/make_manifest.py`** (the files' fingerprints, so an update downloads only what changed; the tests check they're up to date). |
+| `tools/` | `build_data.py` (map data) and a builder per country map, `geopack.py` (packed coordinates), `make_manifest.py` (the offline cache's fingerprints), `make_icons.py` (icons), `make_preview.py` (single-page test build) |
 | `prototype/` | the tiny-country test page used to settle the design |
 
 Map data: [Natural Earth](https://www.naturalearthdata.com/) (public domain), via [world-atlas](https://github.com/topojson/world-atlas). Country facts: [mledoze/countries](https://github.com/mledoze/countries) (ODbL).

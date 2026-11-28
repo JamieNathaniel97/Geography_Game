@@ -17,6 +17,7 @@ Geometry is in d3's winding (outer rings clockwise), coordinates rounded to 0.00
   python tools/build_earth.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import math
 import pathlib
 import re
@@ -277,7 +278,7 @@ def build():
 
 def write(name, obj):
     f = OUT / name
-    f.write_text(json.dumps(rnd(obj), ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    f.write_text(geopack.dumps(rnd(obj), ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     print(f"   {name}: {f.stat().st_size // 1024} KB")
 
 

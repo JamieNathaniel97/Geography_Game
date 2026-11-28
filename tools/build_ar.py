@@ -11,6 +11,7 @@ Buenos Aires. No Falklands (decided 2026-11-17): left off, with no Antarctic cla
 Run from the repo root:  python tools/build_ar.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -136,7 +137,7 @@ def shapes():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "ar-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "ar-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import ar_facts
     import capitals
     pops = populations()

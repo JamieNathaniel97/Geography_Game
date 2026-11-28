@@ -15,6 +15,7 @@ import csv
 import difflib
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -193,7 +194,7 @@ def indigenous_layer(areas):
         feats.append({"type": "Feature", "properties": {"n": f"{name}, {name_of[st]}", "band": band,
                       "k": f"{round(share * 100)}% speak an Indigenous language" + (f" (in {name_of[st]}: {top})" if top else "")},
                       "geometry": rounded(polygonal(g), 3)})
-    (ROOT / "data" / "tribal-mx.json").write_text(json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
+    (ROOT / "data" / "tribal-mx.json").write_text(geopack.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False,
                                                               separators=(",", ":")), encoding="utf8")
     print(f"  Indigenous layer: {len(feats)} municipalities with 5% or more speakers ({unmatched} of {len(gb)} not matched to the census)")
 
@@ -208,7 +209,7 @@ def save_coat(src, dst):
 
 def main():
     fc, extra, areas = shapes()
-    (ROOT / "data" / "mx-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "mx-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import capitals
     import mx_facts
     table = {s["name"]: s for s in json.loads((MXDL / "states.json").read_text(encoding="utf8"))}

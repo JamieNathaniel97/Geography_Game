@@ -12,6 +12,7 @@ Okinawa and the far islands stay in place (no inset). Minamitorishima and Okinot
 Run from the repo root:  python tools/build_jp.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import math
 import pathlib
 import re
@@ -142,7 +143,7 @@ def shapes():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "jp-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "jp-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import jp_facts
     import capitals
     syms = symbols()

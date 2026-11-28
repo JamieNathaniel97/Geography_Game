@@ -11,6 +11,7 @@ coloured circles (tappable for a short card; left out of the games).
 The provinces (the second set, to confirm) aren't built yet. Run from the repo root:  python tools/build_it.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import re
 import sys
@@ -148,7 +149,7 @@ def flag(src, dst):
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "it-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "it-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import it_facts
     import capitals
     pops = populations()

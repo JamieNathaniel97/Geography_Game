@@ -15,6 +15,7 @@ Run from the repo root:  python tools/build_ru.py   (or  python tools/build_ru.p
 """
 import io
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 import time
@@ -481,7 +482,7 @@ def history(geo, a1, crimea):
     today = rounded(shapely.set_precision(russia.boundary, 0.01), 2)
     out = {"type": "FeatureCollection", "features": feats, "today": today,
            "stops": [[y, STOPS[y]] for y in sorted(STOPS)]}
-    (ROOT / "data" / "ru-history.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "ru-history.json").write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     print("wrote data/ru-history.json:", len(feats), "pieces,", len(STOPS), "stops")
 
 
@@ -512,7 +513,7 @@ def main(only=None):
     history(geo, a1, crimea)
     if only == "history":
         return
-    (ROOT / "data" / "ru-regions.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "ru-regions.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     sys.path.insert(0, str(ROOT / "tools"))
     import capitals
     try:

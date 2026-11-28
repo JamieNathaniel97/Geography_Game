@@ -10,6 +10,7 @@
 Run from the repo root:  python tools/build_de.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 
@@ -95,7 +96,7 @@ def shapes():
 
 def main():
     fc, extra = shapes()
-    (ROOT / "data" / "de-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "de-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     import de_facts
     import capitals
     rows = json.loads((DEDL / "states.json").read_text(encoding="utf8"))

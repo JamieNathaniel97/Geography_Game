@@ -9,6 +9,7 @@ In Learning mode the app draws them and a tap opens a small "Disputed" card (js/
 Run from the repo root:  python tools/build_disputes.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 
@@ -70,7 +71,7 @@ def main():
             else:
                 item["shape"] = rounded(shapely.simplify(geom, 0.01, preserve_topology=True))
         out.append(item)
-    (ROOT / "data" / "disputes.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "disputes.json").write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     print(f"wrote data/disputes.json: {len(out)} disputes ({sum('ring' in x for x in out)} rings, {sum('shape' in x for x in out)} areas, "
           f"{sum('country' in x for x in out)} on country cards)")
     if missing:

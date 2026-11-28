@@ -5,6 +5,7 @@ real shorelines) looked broken there.
 Run from the repo root:  python tools/build_lakes.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import urllib.request
 
@@ -52,7 +53,7 @@ def main():
             continue
         out.append({"type": "Feature", "properties": {"name": p.get("name")},
                     "geometry": {"type": f["geometry"]["type"], "coordinates": rnd(f["geometry"]["coordinates"])}})
-    (ROOT / "data" / "lakes.json").write_text(json.dumps({"type": "FeatureCollection", "features": out}, separators=(",", ":"), ensure_ascii=False), encoding="utf8")
+    (ROOT / "data" / "lakes.json").write_text(geopack.dumps({"type": "FeatureCollection", "features": out}, separators=(",", ":"), ensure_ascii=False), encoding="utf8")
     print("wrote data/lakes.json:", len(out), "lakes")
 
 

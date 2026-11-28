@@ -9,6 +9,7 @@ Shapes come simplified from the services (about 1 km), with coordinates rounded 
 Run from the repo root:  python tools/build_tribal.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import urllib.parse
 import urllib.request
@@ -149,7 +150,7 @@ def main():
     for c, name in (("US", "tribal-us.json"), ("CA", "tribal-ca.json")):
         fs = [f for f in out if f["properties"]["c"] == c]
         (ROOT / "data" / name).write_text(
-            json.dumps({"type": "FeatureCollection", "features": fs}, separators=(",", ":"), ensure_ascii=False), encoding="utf8")
+            geopack.dumps({"type": "FeatureCollection", "features": fs}, separators=(",", ":"), ensure_ascii=False), encoding="utf8")
         print(f"wrote data/{name}: {len(fs)} areas")
 
 

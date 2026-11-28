@@ -10,6 +10,7 @@
 Run from the repo root:  python tools/build_in.py
 """
 import json
+import geopack  # (map files with their coordinates packed small: tools/geopack.py)
 import pathlib
 import sys
 
@@ -183,7 +184,7 @@ def main():
     fc, geo, extra = shapes()
     sys.path.insert(0, str(ROOT / "tools"))
     import in_facts
-    (ROOT / "data" / "in-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
+    (ROOT / "data" / "in-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
     items = []
     for ne_name, (code, name, kind, region, caps, pop, area, year, origin) in PARTS.items():
         iso = "IN-" + code

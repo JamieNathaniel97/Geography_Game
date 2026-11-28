@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-FRA","geometry":{"type":"Polygon","coordinates":[[[5.0,47.0],[5.0,48.0],[6.0,48.0],[6.0,47.0],[5.0,47.0]]]}}],"coast":{"type":"MultiLineString","coordinates":[]},"borders":{"type":"MultiLineString","coordinates":[]}}
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-FRA","geometry":{"type":"Polygon","q":[[5,47,0,1,1,0,0,-1,-1,0]],"s":0}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}

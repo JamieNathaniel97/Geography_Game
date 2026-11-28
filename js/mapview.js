@@ -953,7 +953,7 @@
         if (!tile) {
           T.map.set(name, { loading: true });
           fetch(d.dir + name + ".json").then(r => r.json()).then(fc => {
-            GG.fixWinding(fc);
+            GG.fixWinding(GG.unpack(fc));
             fc.features.forEach(f => { f.c = T.byId.get(f.id) || null; });
             T.map.set(name, { fc });
             if (this.detailTiles === T) this.requestDraw();
