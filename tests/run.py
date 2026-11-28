@@ -29,6 +29,8 @@ import urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import make_manifest  # noqa: E402 (the offline cache's fingerprints, and how text files are served)
 TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 QUICK = ["smoke", "menu", "fixes", "back", "earth", "globe", "sw", "perf"]
@@ -83,6 +85,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             page = page.replace("<head>", "<head>" + early, 1) if "<head>" in page else early + page
             data = page.encode("utf8")
             self.send_response(200); self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data); return
+        # text files as GitHub Pages serves them: with LF line endings, as git stores them (a Windows checkout has CRLF,
+        # and the offline cache's fingerprints are of the served bytes: tools/make_manifest.py)
+        f = pathlib.Path(self.translate_path(self.path))
+        if f.is_dir():
+            f = f / "index.html"
+        if f.is_file() and f.suffix in make_manifest.TEXT:
+            data = make_manifest.served(f)
+            self.send_response(200); self.send_header("Content-Type", self.guess_type(str(f)))
             self.send_header("Content-Length", str(len(data))); self.end_headers(); self.wfile.write(data); return
         super().do_GET()
 
@@ -148,8 +159,6 @@ def file_checks():
     out.append(("pass" if not uncached else "fail", "sw.js: every script the page loads is in the offline cache" + (f" (not cached: {', '.join(uncached)})" if uncached else "")))
     # the files' fingerprints (an update downloads only the files whose fingerprint changed): stale ones would leave
     # phones with old copies
-    sys.path.insert(0, str(ROOT / "tools"))
-    import make_manifest
     want = make_manifest.manifest()["files"]
     try:
         have = json.loads((ROOT / "sw-manifest.json").read_text(encoding="utf8"))["files"]

@@ -5,19 +5,27 @@ the new cache, and downloads only the rest, so a release no longer means downloa
     python tools/make_manifest.py           (after changing any file the app caches; tests/run.py checks it's up to date)
 
 When releasing: bump CACHE in sw.js and run this (in either order).
+
+The fingerprints are of the files as the phone gets them from GitHub Pages: git stores text files with LF line endings
+(a Windows checkout has CRLF), so a text file's CRLFs are made LF first. This is checked against git's own idea of the
+file (git hash-object) when git is there.
 """
 import hashlib
 import json
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 OUT = ROOT / "sw-manifest.json"
+TEXT = {".js", ".json", ".css", ".html", ".webmanifest", ".svg", ".txt", ".md"}
 
 
-def fingerprint(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+def served(path):
+    """The file's bytes as served (text files with LF line endings, as git stores them)."""
+    b = path.read_bytes()
+    return b.replace(b"\r\n", b"\n") if path.suffix in TEXT else b
 
 
 def files():
@@ -29,18 +37,34 @@ def files():
     return shell + flags
 
 
+def path_of(f):
+    return ROOT / ("index.html" if f == "./" else f)
+
+
 def manifest():
-    out = {}
-    for f in files():
-        out[f] = fingerprint(ROOT / ("index.html" if f == "./" else f))
-    return {"files": out}
+    return {"files": {f: hashlib.sha256(served(path_of(f))).hexdigest()[:16] for f in files()}}
+
+
+def git_check(names):
+    """The text files whose LF version isn't what git would store (none, unless git's line-ending settings change)."""
+    text = [f for f in names if path_of(f).suffix in TEXT]
+    try:
+        r = subprocess.run(["git", "hash-object", "--stdin-paths"], cwd=ROOT, input="\n".join(str(path_of(f)) for f in text),
+                           capture_output=True, text=True, check=True)
+    except (OSError, subprocess.CalledProcessError):
+        return []  # (no git: nothing to check against)
+    blob = lambda b: hashlib.sha1(b"blob %d\0" % len(b) + b).hexdigest()
+    return [f for f, h in zip(text, r.stdout.split()) if blob(served(path_of(f))) != h]
 
 
 def main():
     m = manifest()
-    OUT.write_text(json.dumps(m, separators=(",", ":"), sort_keys=True) + "\n", encoding="utf8")
+    bad = git_check(list(m["files"]))
+    if bad:
+        sys.exit(f"these files' bytes as served aren't what git stores (line endings?): {', '.join(bad[:6])}")
+    OUT.write_bytes((json.dumps(m, separators=(",", ":"), sort_keys=True) + "\n").encode("utf8"))
     print(f"{OUT.name}: {len(m['files'])} files")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
