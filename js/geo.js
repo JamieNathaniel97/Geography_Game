@@ -196,10 +196,11 @@
       c.flagKey = c.flagKey || flagDir + c.iso; // data/flags/<flagKey>.webp (the UK data names it: several share a flag)
       c.bounds = d3.geoBounds(f);
       const polys = f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+      // the main (biggest) polygon; a part of one polygon is its own, with the centre and bounds worked out above
       let best = polys[0], bestA = -1;
-      polys.forEach(p => { const a = d3.geoArea({ type: "Polygon", coordinates: p }); if (a > bestA) { bestA = a; best = p; } });
-      const main = { type: "Polygon", coordinates: best }, mb = d3.geoBounds(main);
-      c.anchor = c.anchorLL || d3.geoCentroid(main); // (the build gives a point inside when the centre falls outside, e.g. Gansu)
+      if (polys.length > 1) polys.forEach(p => { const a = d3.geoArea({ type: "Polygon", coordinates: p }); if (a > bestA) { bestA = a; best = p; } });
+      const one = polys.length === 1, main = { type: "Polygon", coordinates: best }, mb = one ? c.bounds : d3.geoBounds(main);
+      c.anchor = c.anchorLL || (one ? f.centroid : d3.geoCentroid(main)); // (the build gives a point inside when the centre falls outside, e.g. Gansu)
       c.sizeDeg = Math.max((mb[1][0] - mb[0][0]) * Math.cos((mb[0][1] + mb[1][1]) / 2 * Math.PI / 180), mb[1][1] - mb[0][1]);
       c.minPx = DEFAULT_MIN_PX;
       c.ring = c.ringAdaptive = rings.has(c.iso) || c.sizeDeg < ringDeg;
@@ -391,7 +392,7 @@
     for (const fs of [f110, f50]) for (const f of fs) {
       await breather();
       f.centroid = d3.geoCentroid(f);
-      const b = d3.geoBounds(f);
+      const b = (f.bounds = d3.geoBounds(f)); // (kept: the country's bounds, and the taps' test, use it too)
       f.radius = Math.max(...[[b[0][0], b[0][1]], [b[1][0], b[1][1]], [b[0][0], b[1][1]], [b[1][0], b[0][1]]]
         .map(p => d3.geoDistance(p, f.centroid)));
       if (b[0][0] > b[1][0]) f.radius = Math.PI; // crosses the date line: never cull
@@ -402,13 +403,14 @@
       await breather();
       const c = f.c; if (!c) continue;
       c.feature = f;
-      c.bounds = d3.geoBounds(f);
+      c.bounds = f.bounds;
       const polys = f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates];
+      // the main (biggest) polygon; a country of one polygon is its own, with the centre and bounds worked out above
       let best = polys[0], bestA = -1;
-      polys.forEach(p => { const a = d3.geoArea({ type: "Polygon", coordinates: p }); if (a > bestA) { bestA = a; best = p; } });
-      const main = { type: "Polygon", coordinates: best };
-      c.anchor = d3.geoCentroid(main);
-      const mb = d3.geoBounds(main);
+      if (polys.length > 1) polys.forEach(p => { const a = d3.geoArea({ type: "Polygon", coordinates: p }); if (a > bestA) { bestA = a; best = p; } });
+      const one = polys.length === 1, main = { type: "Polygon", coordinates: best };
+      c.anchor = one ? f.centroid : d3.geoCentroid(main);
+      const mb = one ? f.bounds : d3.geoBounds(main);
       const latMid = (mb[0][1] + mb[1][1]) / 2;
       c.sizeDeg = Math.max((mb[1][0] - mb[0][0]) * Math.cos(latMid * Math.PI / 180), mb[1][1] - mb[0][1]);
       if (ISLANDS.has(c.iso)) c.shape = islandShape(c, polys.map(p => p[0]));
