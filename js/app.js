@@ -7,31 +7,32 @@
   // data: "world" (countries), or a country map: "us" (US states, build 3), "ca" (Canada's provinces and territories),
   // "uk" / "ukc" (Britain and Ireland's historic or ceremonial counties, build 4). cd: Crown Dependencies in UK games.
   const S = { mode: "find", region: "world", magnify: false, data: "world", cd: false };
-  let geoWorld = null, geoUS = null, geoCA = null, geoIN = null, geoCN = null, geoRU = null, geoAU = null, geoMX = null, geoBR = null, geoDE = null, geoJP = null, geoFR = null, geoIT = null, geoES = null, geoESP = null, geoNG = null, geoAR = null;
-  const geoC = {}; // the maps built by tools/build_country.py (NEW_MAPS below), by dataset code
+  let geoWorld = null;
+  const geos = {}; // each country map's data once it's loaded, by dataset ("us", "uk", "at"...): see `once`
   const geoAP = {}; // airport sets, by dataset key
   let apCodes = [], apRegion = "world"; // the airports in this airport game (a random pick: startAirports), and its region
   const apShown = new Set(); // airports whose dot the hint has shown (Location dots off)
   const apTries = new Map(); // Name the code: wrong tries per airport (two allowed)
-  const geoUK = {}; // "uk", "ukc", "ukn" (the countries view)
   // each country map: what its parts are called, its region key and map style, and how its data loads
+  // a map's loader: the first call loads it, later ones give the same data
+  const once = (d, load) => async () => (geos[d] = geos[d] || await load());
   const DATASETS = {
     world: { noun: "country", nouns: "countries", Nouns: "Countries" },
     us: { noun: "state", nouns: "states", Nouns: "States", region: "usa", style: "usa", count: 50,
-      load: async () => (geoUS = geoUS || await GG.loadUS()) },
+      load: once("us", () => GG.loadUS()) },
     ca: { noun: "province or territory", nouns: "provinces and territories", Nouns: "Provinces & territories",
-      region: "canada", style: "canada", count: 13, load: async () => (geoCA = geoCA || await GG.loadCA(geoWorld.lakes)) },
+      region: "canada", style: "canada", count: 13, load: once("ca", () => GG.loadCA(geoWorld.lakes)) },
     // India: 28 states and 8 union territories (a toggle leaves the UTs out); no flags, so no flag games
     in: { noun: "state or union territory", nouns: "states and union territories", Nouns: "States & UTs", region: "india",
-      style: "india", count: 36, noFlags: true, load: async () => (geoIN = geoIN || await GG.loadIN(geoWorld.lakes)) },
+      style: "india", count: 36, noFlags: true, load: once("in", () => GG.loadIN(geoWorld.lakes)) },
     // China: 22 provinces, 5 autonomous regions, 4 municipalities and 2 SARs (Taiwan is grey); only Hong Kong and Macau
     // have flags, so no flag games
     cn: { noun: "province", nouns: "provinces", Nouns: "Provinces", region: "china", style: "china", count: 33, noFlags: true,
-      load: async () => (geoCN = geoCN || await GG.loadCN(geoWorld.lakes)) },
+      load: once("cn", () => GG.loadCN(geoWorld.lakes)) },
     // Russia: 83 federal subjects (all called "oblasts" in the menus; the card shows each one's real kind), every one with a flag
     // Mexico: 31 states and Mexico City; games 5 and 6 use the coats of arms (most states have no official flag)
     mx: { noun: "state", nouns: "states", Nouns: "States", region: "mexico", style: "mexico", count: 32, emblem: "coat of arms",
-      emblems: "coats of arms", load: async () => (geoMX = geoMX || await GG.loadMX(geoWorld.lakes)) },
+      emblems: "coats of arms", load: once("mx", () => GG.loadMX(geoWorld.lakes)) },
     // Airport codes (Misc_games.md): the world map with a dot per airport, the airports a random pick from a pot (the
     // airport options: Easy, Hard or Capitals, and the region); `world` (not a country map: globe and flat, continents
     // as regions); `prompted` Name games ask one airport at a time. name = code, capital = city.
@@ -42,43 +43,43 @@
       } },
     // Argentina: 23 provinces and the City of Buenos Aires, all with flags (no Falklands)
     ar: { noun: "province", nouns: "provinces", Nouns: "Provinces", region: "argentina", style: "argentina", count: 24,
-      load: async () => (geoAR = geoAR || await GG.loadAR(geoWorld.lakes)) },
+      load: once("ar", () => GG.loadAR(geoWorld.lakes)) },
     // Nigeria: 36 states and the Federal Capital Territory; no flag games (state flags are mostly unofficial; seals shelved)
     ng: { noun: "state", nouns: "states", Nouns: "States", region: "nigeria", style: "nigeria", count: 37, noFlags: true,
-      load: async () => (geoNG = geoNG || await GG.loadNG(geoWorld.lakes)) },
+      load: once("ng", () => GG.loadNG(geoWorld.lakes)) },
     // Spain: two sets, like the UK's: the communities (17 and the 2 cities, with flags) and the provinces (50 and the 2 cities)
     es: { noun: "community", nouns: "communities", Nouns: "Communities", region: "spain", style: "spain", count: 19,
-      load: async () => (geoES = geoES || await GG.loadES(geoWorld.lakes)) },
+      load: once("es", () => GG.loadES(geoWorld.lakes)) },
     esp: { noun: "province", nouns: "provinces", Nouns: "Provinces", region: "spainp", style: "spain", count: 52, noFlags: true,
-      load: async () => (geoESP = geoESP || await GG.loadESP(geoWorld.lakes)) },
+      load: once("esp", () => GG.loadESP(geoWorld.lakes)) },
     // Italy: 20 regions, all with flags; Vatican City and San Marino as circles in Learning mode only
     it: { noun: "region", nouns: "regions", Nouns: "Regions", region: "italy", style: "italy", count: 20,
-      load: async () => (geoIT = geoIT || await GG.loadIT(geoWorld.lakes)) },
+      load: once("it", () => GG.loadIT(geoWorld.lakes)) },
     // France: the 13 metropolitan regions; no flag games (most regions have only a logo)
     fr: { noun: "region", nouns: "regions", Nouns: "Regions", region: "france", style: "france", count: 13, noFlags: true,
-      load: async () => (geoFR = geoFR || await GG.loadFR(geoWorld.lakes)) },
+      load: once("fr", () => GG.loadFR(geoWorld.lakes)) },
     // Japan: 47 prefectures, all with flags
     jp: { noun: "prefecture", nouns: "prefectures", Nouns: "Prefectures", region: "japan", style: "japan", count: 47,
-      load: async () => (geoJP = geoJP || await GG.loadJP(geoWorld.lakes)) },
+      load: once("jp", () => GG.loadJP(geoWorld.lakes)) },
     // Germany: 16 states, all with flags
     de: { noun: "state", nouns: "states", Nouns: "States", region: "germany", style: "germany", count: 16,
-      load: async () => (geoDE = geoDE || await GG.loadDE(geoWorld.lakes)) },
+      load: once("de", () => GG.loadDE(geoWorld.lakes)) },
     // Brazil: 26 states and the Federal District, all with flags
     br: { noun: "state", nouns: "states", Nouns: "States", region: "brazil", style: "brazil", count: 27,
-      load: async () => (geoBR = geoBR || await GG.loadBR(geoWorld.lakes)) },
+      load: once("br", () => GG.loadBR(geoWorld.lakes)) },
     // Australia: 6 states, 2 mainland territories and Jervis Bay (no capital and no flag: left out of those games)
     au: { noun: "state or territory", nouns: "states and territories", Nouns: "States & territories", region: "australia",
-      style: "australia", count: 9, load: async () => (geoAU = geoAU || await GG.loadAU(geoWorld.lakes)) },
+      style: "australia", count: 9, load: once("au", () => GG.loadAU(geoWorld.lakes)) },
     ru: { noun: "oblast", nouns: "oblasts", Nouns: "Oblasts", region: "russia", style: "russia", count: 83,
-      load: async () => (geoRU = geoRU || await GG.loadRU(geoWorld.lakes)) },
+      load: once("ru", () => GG.loadRU(geoWorld.lakes)) },
     // Britain and Ireland: the parts are counties, and county towns stand in for capitals
     uk: { noun: "county", nouns: "counties", Nouns: "Counties", cap: "county town", caps: "county towns", region: "uk", style: "uk",
-      set: "Historic", load: async () => (geoUK.uk = geoUK.uk || await GG.loadUK("historic", geoWorld.lakes)) },
+      set: "Historic", load: once("uk", () => GG.loadUK("historic", geoWorld.lakes)) },
     ukc: { noun: "county", nouns: "counties", Nouns: "Counties", cap: "county town", caps: "county towns", region: "ukc", style: "uk",
-      set: "Ceremonial", load: async () => (geoUK.ukc = geoUK.ukc || await GG.loadUK("ceremonial", geoWorld.lakes)) },
+      set: "Ceremonial", load: once("ukc", () => GG.loadUK("ceremonial", geoWorld.lakes)) },
     // Learning mode's view of the UK and Ireland: just the five countries, each with a card and "Focus on ..." to its counties
     ukn: { noun: "country", nouns: "countries", Nouns: "Countries", region: "ukn", style: "uk",
-      load: async () => (geoUK.ukn = geoUK.ukn || await GG.loadUKNations(geoWorld.lakes)) },
+      load: once("ukn", () => GG.loadUKNations(geoWorld.lakes)) },
   };
   // The country maps built by tools/build_country.py (jobs/overnight_v2.md): one row each, one loader
   // (GG.loadCountry) and one Learning card (showCountryCard). `special`: the card's country-specific fact (`specials`: several, [label, fact key]); `set`: the
@@ -133,7 +134,7 @@
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
       noFlags: !!m.noFlags, ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
-      load: async () => (geoC[d] = geoC[d] || await GG.loadCountry(d, geoWorld.lakes, m.flagDir)) };
+      load: once(d, () => GG.loadCountry(d, geoWorld.lakes, m.flagDir)) };
   });
   // countries with two sets of parts: the Set switch on the country page, and in Learning mode
   const SETS = { es: ["es", "esp"], esp: ["es", "esp"] };
@@ -142,7 +143,7 @@
   const isAirports = (d = S.data) => !!(DATASETS[d] && DATASETS[d].world);
   // Name games that ask one at a time (airports): the next one is chosen for you, and the arrows skip
   const prompted = () => !!(DATASETS[S.data] && DATASETS[S.data].prompted) && isName();
-  const geoFor = d => (DATASETS[d] && DATASETS[d].world ? geoAP[d] : d === "us" ? geoUS : d === "ca" ? geoCA : d === "in" ? geoIN : d === "cn" ? geoCN : d === "ru" ? geoRU : d === "au" ? geoAU : d === "mx" ? geoMX : d === "br" ? geoBR : d === "de" ? geoDE : d === "jp" ? geoJP : d === "fr" ? geoFR : d === "it" ? geoIT : d === "es" ? geoES : d === "esp" ? geoESP : d === "ng" ? geoNG : d === "ar" ? geoAR : geoC[d] || geoUK[d] || (DATASETS[d] && d !== "world" ? null : geoWorld)); // null until loaded
+  const geoFor = d => (DATASETS[d] && DATASETS[d].world ? geoAP[d] : geos[d] || (DATASETS[d] && d !== "world" ? null : geoWorld)); // null until loaded
   const dataOfRegion = r => (REGIONS[r] && REGIONS[r].data) || Object.keys(DATASETS).find(k => DATASETS[k].region === r) || "world";
   const capWord = (n = 1) => (n === 1 ? DATASETS[S.data].cap || "capital" : DATASETS[S.data].caps || "capitals");
   const noun = () => DATASETS[S.data].noun;
@@ -607,26 +608,12 @@
     if (main && main.selDispute) { main.selDispute = null; main.requestDraw(); } // (a disputed territory's grey highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
-    if (geoUS && geoUS.byIso[c.iso] === c) { showStateCard(c, i); return; }
-    if (geoCA && geoCA.byIso[c.iso] === c) { showProvinceCard(c, i); return; }
-    if (geoIN && geoIN.byIso[c.iso] === c) { showIndiaCard(c, i); return; }
-    if (geoCN && geoCN.byIso[c.iso] === c) { showChinaCard(c, i); return; }
-    if (geoRU && geoRU.byIso[c.iso] === c) { showRussiaCard(c, i); return; }
-    if (geoAU && geoAU.byIso[c.iso] === c) { showAustraliaCard(c, i); return; }
-    if (geoMX && geoMX.byIso[c.iso] === c) { showMexicoCard(c, i); return; }
-    if (geoBR && geoBR.byIso[c.iso] === c) { showBrazilCard(c, i); return; }
-    if (geoDE && geoDE.byIso[c.iso] === c) { showGermanyCard(c, i); return; }
-    if (geoJP && geoJP.byIso[c.iso] === c) { showJapanCard(c, i); return; }
-    if (geoFR && geoFR.byIso[c.iso] === c) { showFranceCard(c, i); return; }
-    if (geoIT && geoIT.byIso[c.iso] === c) { showItalyCard(c, i); return; }
-    if (geoES && geoES.byIso[c.iso] === c) { showSpainCard(c, i); return; }
-    if (geoNG && geoNG.byIso[c.iso] === c) { showNigeriaCard(c, i); return; }
-    if (geoAR && geoAR.byIso[c.iso] === c) { showArgentinaCard(c, i); return; }
-    if (geoESP && geoESP.byIso[c.iso] === c) { showSpainProvinceCard(c, i); return; }
-    const nm = Object.keys(geoC).find(d => geoC[d].byIso[c.iso] === c);
-    if (nm) { showCountryCard(c, i, NEW_MAPS[nm]); return; }
+    // the map it's a part of (none: a country of the world map), and that map's card
+    const d = Object.keys(geos).find(k => geos[k].byIso[c.iso] === c);
+    if (CARDS[d]) { CARDS[d](c, i); return; }
+    if (NEW_MAPS[d]) { showCountryCard(c, i, NEW_MAPS[d]); return; }
     if (i.kind === "nation") { showNationCard(c, i); return; }
-    if (Object.values(geoUK).some(g => g.byIso[c.iso] === c)) { showCountyCard(c, i); return; }
+    if (d === "uk" || d === "ukc" || d === "ukn") { showCountyCard(c, i); return; }
     // (the single-page test build carries the flags inside the page, in window.GG_FLAGS)
     $("lcFlag").src = flagSrc(c);
     $("lcFlag").alt = `Flag of ${c.name}`;
@@ -664,6 +651,11 @@
     setLearnMore(learnMore);
     $("learnCard").hidden = false;
   }
+  // each country map's own card (the maps built by tools/build_country.py share showCountryCard; Britain and Ireland's
+  // counties showCountyCard)
+  const CARDS = { us: showStateCard, ca: showProvinceCard, in: showIndiaCard, cn: showChinaCard, ru: showRussiaCard, au: showAustraliaCard,
+    mx: showMexicoCard, br: showBrazilCard, de: showGermanyCard, jp: showJapanCard, fr: showFranceCard, it: showItalyCard, es: showSpainCard,
+    ng: showNigeriaCard, ar: showArgentinaCard, esp: showSpainProvinceCard };
   // A disputed territory (data/disputes.json): a small card saying who governs it, who claims it, since when, and why.
   // Tapping one in Learning mode opens it; the whole-country disputes (Taiwan, Kosovo...) go on that country's card instead.
   let disputesList = [];
@@ -730,7 +722,7 @@
       : i.kind === "historic" ? "Historic county"
       : i.nation === "Wales" ? "Preserved county" : i.nation === "Scotland" ? "Lieutenancy area" : "Ceremonial county";
     $("lcSub").textContent = [what, i.cd ? "" : i.nation, i.province ? `${i.province}` : ""].filter(Boolean).join(" · ");
-    const n = (geoUK[S.data] || geoUK.uk).countries.length;
+    const n = (["uk", "ukc", "ukn"].includes(S.data) && geos[S.data] || geos.uk).countries.length;
     $("lcMain").innerHTML = facts([[i.cd ? "Capital" : "County town", c.capitals[0]], ["Area", `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi)`]]);
     const f = i.facts || {}; // tools/uk_facts.py
     const [gaaColours, gaaName] = (f.gaa || "").split(" · ");
@@ -2445,7 +2437,7 @@
     buildRegionButtons();
     GG.debug = { main, geo, startGame, preload: d => DATASETS[d].load(), inset: () => insetView,
       datasets: () => Object.keys(DATASETS).filter(isCountryMap).map(d => [d, DATASETS[d].region]), // (tests/: every country map)
-      get geoUS() { return geoUS; }, get geoCA() { return geoCA; } };
+      get geoUS() { return geos.us || null; }, get geoCA() { return geos.ca || null; } };
     setViewButton();
     // testing hooks: ?region=europe&view=flat starts that game; ?at=lon,lat,span and ?terrain=1 adjust the view
     if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {
