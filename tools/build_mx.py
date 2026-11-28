@@ -198,6 +198,14 @@ def indigenous_layer(areas):
     print(f"  Indigenous layer: {len(feats)} municipalities with 5% or more speakers ({unmatched} of {len(gb)} not matched to the census)")
 
 
+def save_coat(src, dst):
+    """A coat of arms, fitted into 960 x 640 like the other flags at their largest (shown at most about 560 px tall: the
+    Name the flags grid, three to a row, on a big tablet). The sources are about 1,000 x 1,300: 140 KB each at full size."""
+    im = Image.open(src).convert("RGBA")
+    im.thumbnail((960, 640), Image.Resampling.LANCZOS)
+    im.save(dst, "WEBP", quality=88)
+
+
 def main():
     fc, extra, areas = shapes()
     (ROOT / "data" / "mx-states.json").write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
@@ -224,7 +232,7 @@ def main():
         coat_src = MXDL / "coats" / f"{row['name'] if name != 'State of Mexico' else 'México'}.png"
         has_coat = coat_src.exists()
         if has_coat:
-            Image.open(coat_src).convert("RGBA").save(out_flags / f"{iso}.webp", "WEBP", quality=88)
+            save_coat(coat_src, out_flags / f"{iso}.webp")
         it = {"iso": iso, "id": iso, "name": name, "names": list(dict.fromkeys([name, ne_name] + alts)), "capitals": caps,
               "cont": ["North America"], "car": False, "a2": iso,
               "info": {"abbr": code, "kind": "Capital city" if code == "CMX" else "State", "region": f.get("region", ""),
