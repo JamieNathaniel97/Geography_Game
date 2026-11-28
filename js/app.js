@@ -436,12 +436,9 @@
       // Reservations layer: name the reserved land under the tap (the card still shows the country or state)
       const res = main.reserves && view.lastTap ? view.reserveAt(view.lastTap[0], view.lastTap[1]) : null;
       if (res) toast(`${res.properties.n} · ${RES_KIND[res.properties.k] || res.properties.k || ""}`, 3000);
-      // world Learning map zoomed into the US: a tap on a state shows the state
-      const f = c.iso === "USA" && view.sub && view.lastTap ? view.subAt(view.lastTap[0], view.lastTap[1]) : null;
-      selectSub(f);
-      flashName(f ? f.c : c);
-      if (!f) state[c.iso] = "flash";
-      showLearnCard(f ? f.c : c);
+      flashName(c);
+      state[c.iso] = "flash";
+      showLearnCard(c);
       if (view.lastDispute) addDisputeToCard(view.lastDispute); // (Kashmir in India, Crimea in Ukraine: the card and the dispute)
       showFocus(c);
       redraw(); return;
@@ -1395,7 +1392,7 @@
       redraw();
     });
   };
-  $("lcClose").onclick = () => { hideLearnCard(); selectSub(null); Object.keys(state).forEach(k => delete state[k]); redraw(); };
+  $("lcClose").onclick = () => { hideLearnCard(); Object.keys(state).forEach(k => delete state[k]); redraw(); };
   // ---------- Reservations layer (country Learning maps only; too heavy for the world globe) ----------
   // US: reservations and Oklahoma tribal areas (US Census). Canada: First Nations reserves, and Indigenous settlement
   // and owned lands (Natural Resources Canada). One file per country, loaded the first time it's needed.
@@ -1438,16 +1435,6 @@
     Reserve: "Indigenous reserve or settlement land, Canada",
     NT: "Native title over the whole area", NTP: "Native title in parts of this area", IPA: "Indigenous Protected Area" };
 
-  // US states on the world Learning map (loaded the first time they're needed)
-  function useSub(on) {
-    if (!on) { main.setSub(null); return; }
-    const set = () => { if (S.mode === "explore" && S.data === "world") main.setSub({ features: geoUS.f50.filter(f => f.c), borders: subBorders(), selected: null }); };
-    if (geoUS) set(); else GG.loadUS().then(g => { geoUS = geoUS || g; set(); }).catch(() => {});
-  }
-  // the state borders, simplified once: the full detail made zooming into the US jittery on the world map
-  let subBordersCache = null;
-  const subBorders = () => subBordersCache || (subBordersCache = GG.simplify(geoUS.borders50, 0.02));
-  function selectSub(f) { if (main.sub) { main.sub.selected = f; main.requestDraw(); } }
 
   // ---------- statehood timeline (US Learning mode) ----------
   // Drag through 1787 to 1959: states not yet in the Union are grey, the ones joining that year are highlighted.
@@ -2425,7 +2412,6 @@
     hideLearnCard();
     $("reviewBar").hidden = true; reviewSel = null;
     showTimeline(mode === "explore" && ["us", "ru", "au", "br"].includes(data), ["ru", "au", "br"].includes(data) ? data : "us");
-    useSub(false); // no state lines on the world Learning map: states are on each country's own map ("Focus on ...")
     showReserves();
     if (mode !== "nameflag") hideFlagGrid();
     if (mode === "explore" || mode === "earth") { Object.keys(state).forEach(k => delete state[k]); selected = null; startTime = 0; clearInterval(clockTimer); tickClock(); show(); } else newGame();
@@ -2451,7 +2437,7 @@
     // flat map is Patterson (chosen 2026-11-14); ?proj= still picks another style for testing
     const q = new URLSearchParams(location.search);
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
-    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); selectSub(null); showDisputeCard(d); main.selDispute = d; redraw(); } },
+    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; redraw(); } },
       isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, isUnformed,
       dotShown: c => S.apDots || finished || !!state[c.iso] || apShown.has(c) });
     main.lookAt(15, 25, 120, false);

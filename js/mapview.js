@@ -868,7 +868,6 @@
           ctx.strokeStyle = col.fg; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4 / t.k; ctx.lineCap = "round";
           ctx.setLineDash([0.1 / t.k, 3.2 / t.k]); ctx.stroke(P.disputed); ctx.setLineDash([]); ctx.lineCap = "butt"; ctx.globalAlpha = 1;
         }
-        this.drawSub(ctx, null, t.k);
         this.drawReserves(ctx, null, t.k, cull ? on : null);
         this.drawHistory(ctx, t.k);
       });
@@ -905,7 +904,6 @@
       if (this.geo.lakes) { const lk = lines(light ? this.geo.lakes110 : this.geo.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
       ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(light ? this.geo.coast110 : this.geo.coast50));
       if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(light ? this.geo.borders110 : this.geo.borders50)); }
-      this.drawSub(ctx, lines, 1);
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
     }
@@ -1148,47 +1146,6 @@
       let p = cache.get(this.bordersOverride);
       if (!p) { p = new Path2D(P.path(this.bordersOverride) || ""); cache.set(this.bordersOverride, p); }
       return p;
-    }
-    // Subdivisions (US states on the world Learning map): their borders fade in as you zoom in, and the
-    // tapped one is highlighted. `sub` = { features, borders, selected }.
-    setSub(sub) { this.sub = sub; this.subPaths = null; this.requestDraw(); }
-    subAlpha() {
-      if (!this.sub || this.styleKey === "usa") return 0;
-      return Math.max(0, Math.min(1, (this.pxPerDeg() - 3) / 2.5)); // from about 3 px per degree; fully shown by 5.5
-    }
-    // `lines`: on the globe, its line paths for this view (drawGlobe); null on the flat map
-    drawSub(ctx, lines, k) {
-      const a = this.subAlpha(), sub = this.sub;
-      if (!a) return;
-      ctx.save();
-      ctx.globalAlpha = a;
-      let borders;
-      if (lines) { // globe: this view's paths
-        if (sub.selected) { ctx.fillStyle = this.col.flash; ctx.fill(this.globePath(sub.selected, "", null, true)); }
-        borders = lines(sub.borders);
-      } else { // flat map: paths in base map units, prepared once
-        if (!this.subPaths || this.subPaths.flat !== this.flat) {
-          const p = d3.geoPath(this.flat);
-          this.subPaths = { flat: this.flat, borders: new Path2D(p(sub.borders) || ""), sel: new Map() };
-        }
-        if (sub.selected) {
-          let sp = this.subPaths.sel.get(sub.selected);
-          if (!sp) { sp = new Path2D(d3.geoPath(this.flat)(sub.selected) || ""); this.subPaths.sel.set(sub.selected, sp); }
-          ctx.fillStyle = this.col.flash; ctx.fill(sp);
-        }
-        borders = this.subPaths.borders;
-      }
-      ctx.strokeStyle = this.col.border; ctx.lineWidth = 0.6 / k;
-      if (!this.moving) ctx.setLineDash([3 / k, 2 / k]); // dashes are slow to draw: solid while the map moves
-      ctx.stroke(borders);
-      ctx.restore();
-    }
-    // the subdivision under a screen point (only while they're shown), or null
-    subAt(x, y) {
-      if (this.subAlpha() < 0.5) return null;
-      const ll = this.lonLatAt(x, y);
-      if (!ll) return null;
-      return this.sub.features.find(f => d3.geoContains(f, ll)) || null;
     }
 
     // fade out everything outside the region's box

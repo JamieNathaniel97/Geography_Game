@@ -58,7 +58,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
 #app { height: 100%; display: flex; flex-direction: column;
   padding-top: env(safe-area-inset-top, 0px); }
-.gutter, .bar, .subbar, .jumpbar {
+.bar, .subbar, .jumpbar {
   padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 
 .bar { background: var(--panel); display: grid; grid-template-columns: 92px minmax(0, 1fr) 92px; align-items: center; gap: 8px; padding-block: 8px 2px; }
@@ -166,9 +166,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .seg.wrap button + button { border-left: 0; }
 .seg.wrap button.on { background: var(--accent); }
 .btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; padding-block: 10px; }
-.regions, .games { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-.games button { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 10px; font-weight: 500; }
-.games button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.regions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .regions button { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; border: 1px solid var(--line);
   background: var(--panel); border-radius: 8px; padding: 8px 10px; font-weight: 500; text-align: left; }
 .regions button small { color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -178,17 +176,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #segData button, #statsData button { padding-block: 8px; font-weight: 600; }
 #statsData { flex-wrap: wrap; } #statsData button { flex: 1 0 30%; border-top: 1px solid var(--line); margin-top: -1px; }
 .tabpanel { display: grid; gap: 14px; }
-.regiongroup { border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; }
-.regiongroup[open] { padding-bottom: 10px; }
-.regiongroup summary { cursor: pointer; padding: 9px 0; font-weight: 600; list-style-position: inside; }
-.regiongroup summary .label { margin-right: 4px; font-weight: 800; color: var(--fg); letter-spacing: .07em; }
-/* a light sweeps across "GAME" / "REGION" as the box opens */
-.regiongroup[open] summary .label {
-  background: linear-gradient(100deg, var(--fg) 0 38%, var(--accent) 50%, var(--fg) 62% 100%) 0 0 / 260% 100% no-repeat;
-  -webkit-background-clip: text; background-clip: text; color: transparent; animation: gqShimmer .9s ease-out 1 both;
-}
-@keyframes gqShimmer { from { background-position: 100% 0; } to { background-position: 0 0; } }
-@media (prefers-reduced-motion: reduce) { .regiongroup[open] summary .label { animation: none; } }
 #paceBox { display: grid; gap: 6px; margin-top: 6px; }
  .sheet { max-height: calc(100vh - 32px); overflow-y: auto; }
 /* the New game menu keeps one height whatever is open (no wobble); its panels scroll inside */
@@ -199,8 +186,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* rows keep their own height and the panel scrolls (a grid squashed them to nothing when the country list overflowed,
    hiding World / Countries and "‹ Countries") */
 #setup .tabpanel > * { flex: none; }
-#gameGroup .cpcols { padding-top: 2px; }
-.regiongroup summary #gameSummary, .regiongroup summary #regionSummary { color: var(--muted); font-weight: 500; }
 #setup .tabpanel > .learnpanel { flex: 1 1 auto; min-height: 180px; display: flex; }
 /* the clip fills its box (on a phone the box is almost the clip's shape, so only a sliver is trimmed), on the theme's background */
 .learnpanel video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; /* trims mostly from the bottom: the captions are at the top */
@@ -231,13 +216,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .magintro .magring { fill: none; stroke: var(--fg); stroke-width: 9; }
 .magintro .maghandle { stroke: var(--fg); stroke-width: 15; stroke-linecap: round; }
 #map { transform-origin: 50% 50%; }
-.gamegroups { display: grid; gap: 6px; }
-.gamegroups details { border: 1px solid var(--line); border-radius: 8px; padding: 0 10px; }
-.gamegroups details[open] { padding-bottom: 10px; }
-.gamegroups summary { cursor: pointer; padding: 9px 0; font-weight: 600; list-style-position: inside; }
-.gamegroups summary small { color: var(--muted); font-weight: 400; margin-left: 6px; }
-.games button:disabled { opacity: .5; cursor: default; }
-.games button small { font-size: 11px; color: var(--muted); }
 .results { text-align: center; gap: 10px; }
 .results h2 { margin: 0; font: 700 26px var(--display); }
 .bigscore { display: grid; gap: 2px; }
@@ -346,7 +324,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* reviewing a finished game: a clear way back to the menu */
 .reviewbar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 5; border: 0; border-radius: 999px;
   padding: 10px 20px; background: var(--accent); color: var(--accent-fg); font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.3); white-space: nowrap; }
-.note { margin: 0; font-size: 13px; color: var(--muted); }
 .inbox { background: var(--panel); border-radius: 12px; overflow: hidden; width: min(560px, 100%); height: min(70vh, 560px);
   display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
 .inhead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
