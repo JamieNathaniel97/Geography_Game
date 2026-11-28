@@ -6,14 +6,15 @@
 (function () {
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
+  // (desc: the line under each in the menu's Earth tab)
   const LAYERS = [
-    { id: "plates", label: "Plates" },
-    { id: "boundaries", label: "Plate boundaries" },
-    { id: "features", label: "Ridges & trenches" },
-    { id: "volcanoes", label: "Volcanoes" },
-    { id: "hotspots", label: "Hotspots" },
-    { id: "ring", label: "Ring of Fire" },
-    { id: "seas", label: "Seas & oceans" },
+    { id: "plates", label: "Plates", desc: "the pieces of the Earth's shell" },
+    { id: "boundaries", label: "Plate boundaries", desc: "where plates part, collide or slide past" },
+    { id: "features", label: "Ridges & trenches", desc: "42 named ones, along the boundaries" },
+    { id: "volcanoes", label: "Volcanoes", desc: "1,200 of them, with their last eruption" },
+    { id: "hotspots", label: "Hotspots", desc: "and the island chains they leave" },
+    { id: "ring", label: "Ring of Fire", desc: "round the Pacific" },
+    { id: "seas", label: "Seas & oceans", desc: "161 named seas, gulfs and bays" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -415,31 +416,41 @@
   }
 
   // ----- the Layers panel -----
+  // The layers' checkboxes and ready-made groups, in two places that both show E.on: the map's Layers panel, and the
+  // menu's Earth tab (the layers chosen before Start, with a line about each). (Country borders: the map's Borders chip.)
   function buildPanel() {
-    $("layerGroups").innerHTML = GROUPS.map((g, i) => `<button class="chip" data-g="${i}" type="button">${g.label}</button>`).join("");
-    $("layerList").innerHTML = LAYERS.map(l => `<label class="lprow"><input type="checkbox" data-l="${l.id}"><span class="lpsw lpsw-${l.id}" aria-hidden="true"></span>${l.label}</label>`).join("")
-      + `<label class="lprow lpcountries"><input type="checkbox" data-l="countries"><span class="lpsw lpsw-countries" aria-hidden="true"></span>Country borders</label>`;
-    $("layerList").addEventListener("change", e => {
+    const groups = GROUPS.map((g, i) => `<button class="chip" data-g="${i}" type="button">${g.label}</button>`).join("");
+    const rows = withDesc => LAYERS.map(l => `<label class="lprow"><input type="checkbox" data-l="${l.id}"><span class="lpsw lpsw-${l.id}" aria-hidden="true"></span>`
+      + (withDesc ? `<span class="lptext"><b>${l.label}</b><span class="lpdesc">${l.desc}</span></span>` : l.label) + `</label>`).join("");
+    $("layerGroups").innerHTML = $("earthGroups").innerHTML = groups;
+    $("layerList").innerHTML = rows(false);
+    $("earthLayers").innerHTML = rows(true);
+    for (const list of [$("layerList"), $("earthLayers")]) list.addEventListener("change", e => {
       const id = e.target.dataset.l; if (!id) return;
-      if (id === "countries") { E.countries = e.target.checked; if (E.hooks.setBorders) E.hooks.setBorders(E.countries); }
-      else if (e.target.checked) { E.on.add(id); need(id); } else E.on.delete(id);
-      if (E.sel && !layerOf(E.sel.kind)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
-      save(); syncPanel(); if (E.view) E.view.requestDraw();
+      if (e.target.checked) E.on.add(id); else E.on.delete(id);
+      changed();
     });
-    $("layerGroups").addEventListener("click", e => {
-      const b = e.target.closest("button"); if (!b) return;
-      E.on = new Set(GROUPS[+b.dataset.g].on); E.on.forEach(need);
-      if (E.sel && !layerOf(E.sel.kind)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
-      save(); syncPanel(); if (E.view) E.view.requestDraw();
+    for (const box of [$("layerGroups"), $("earthGroups")]) box.addEventListener("click", e => {
+      const b = e.target.closest("button[data-g]"); if (!b) return;
+      E.on = new Set(GROUPS[+b.dataset.g].on);
+      changed();
     });
     $("layersBtn").onclick = () => setPanel($("layerPanel").hidden);
     $("layerClose").onclick = () => setPanel(false);
+    sync();
+  }
+  // after the layers change (from either place): load what's needed (in Earth mode; else Start does), close a card
+  // whose layer went, remember them, and show them in both places
+  function changed() {
+    if (E.sel && !layerOf(E.sel.kind)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
+    if (E.view) { E.on.forEach(need); E.view.requestDraw(); }
+    save(); sync();
   }
   const KIND_LAYER = { plate: "plates", boundary: "boundaries", feature: "features", volcano: "volcanoes", hotspot: "hotspots", ring: "ring", sea: "seas" };
   const layerOf = kind => E.on.has(KIND_LAYER[kind]);
-  function syncPanel() {
-    $("layerList").querySelectorAll("input").forEach(i => { i.checked = i.dataset.l === "countries" ? E.countries : E.on.has(i.dataset.l); });
-    $("layerGroups").querySelectorAll("button").forEach(b => {
+  function sync() {
+    document.querySelectorAll("#layerList input, #earthLayers input").forEach(i => { i.checked = E.on.has(i.dataset.l); });
+    document.querySelectorAll("#layerGroups button, #earthGroups button").forEach(b => {
       const g = GROUPS[+b.dataset.g], same = g.on.length === E.on.size && g.on.every(id => E.on.has(id));
       b.classList.toggle("on", same);
     });
@@ -447,8 +458,10 @@
   function setPanel(open) {
     $("layerPanel").hidden = !open;
     $("layersBtn").classList.toggle("on", open); $("layersBtn").setAttribute("aria-expanded", open);
-    if (open) syncPanel();
+    if (open) sync();
   }
+  // country borders over the layers (the Borders chip in Earth mode): Earth mode's own choice, off at first, remembered
+  function setCountries(on) { E.countries = on; save(); if (E.hooks.setBorders) E.hooks.setBorders(on); }
 
   // ----- entering and leaving Earth mode -----
   function init(hooks) { E.hooks = hooks || {}; buildPanel(); }
@@ -468,6 +481,7 @@
   }
   function clearSel() { if (E.sel) { E.sel = null; if (E.view) E.view.requestDraw(); } }
 
-  const api = { init, enter, leave, draw, tap, hitTest, readColours, clearSel, closePanel: () => setPanel(false), need, state: E, LAYERS, GROUPS };
+  const api = { init, enter, leave, draw, tap, hitTest, readColours, clearSel, closePanel: () => setPanel(false), need, setCountries, sync,
+    state: E, LAYERS, GROUPS };
   GG.Earth = api;
 })();

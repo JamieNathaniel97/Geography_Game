@@ -79,6 +79,11 @@ Earthquakes, mountain ranges, seafloor age, impact craters, geological wonders, 
 Drain the ocean, the sea-level slider, glaciers and the ice-age view, rivers and drainage basins, climate zones.
 
 - **Drain the ocean:** GEBCO's global bathymetry grid as shaded relief tiles (a coarse world set plus finer tiles when zoomed in, like the country maps' detail tiles); the water fades out over a couple of seconds. Check the size: it's the biggest data in the app.
+- **Ridges and trenches, a more natural look** (the user, 2026-11-28: "they look bad as just a collection of straight lines"; think now, build with the bathymetry). Why they look so: PB2002's lines have a corner about every 46 km (2,480 straight pieces in the 42 named features), and a ridge steps sideways at every transform fault (52 turns sharper than 60°), all drawn as one thick, even line. Ideas:
+  1. *The seafloor does the work:* with the shaded relief above (depth-tinted: dark blue chasms, lighter raised spines), ridges and trenches show by themselves, as on Google Earth; the lines become thin guides with their names (and stay as tap targets), or fade when the relief is on.
+  2. *Better lines:* trace each named feature on the GEBCO grid (a ridge's crest, a trench's deepest line) and smooth it gently, keeping the transform offsets crisp; or take them from a finer plate model (GPlates/EarthByte, Müller et al., CC BY).
+  3. *Map symbols, not lines:* trenches with "teeth" (small triangles on the overriding side, decision 7), ridges as a soft glowing band with a thin core, transform faults thin with half-arrows for the slip; tapered ends.
+  4. *Meanwhile, cheaply:* soften the current lines (a glow under a thinner core, corners rounded a little) and add the trench teeth.
 - **Sea level:** the same grid gives the coast at any level (-130 m for the ice age, up to +70 m if all the ice melted), drawn as a contour.
 - **Glaciers:** today's ice from Natural Earth (public domain); the Last Glacial Maximum ice sheets from published reconstructions (Dalton et al. 2020 for North America, DATED for Eurasia; check the licences), with the sea at -120 m.
 - **Rivers and basins:** Natural Earth rivers (public domain) and HydroBASINS (check the licence) for the big basins.
@@ -97,7 +102,7 @@ As for the country maps: each source's licence is recorded with its download, cr
 
 ## Stage 1: done (2026-11-28), not committed until the user says so
 
-**What's in it:** a third tab in the menu, **Earth** (its own panel and Start; the map's Globe / Flat choice under Options, as Learning mode). On the map: coasts only (country borders off, a checkbox to show them), a **Layers** button (top right) with a checkbox for each layer and four ready-made groups (Plates, Ring of Fire, Volcanoes, Oceans; each ticks exactly its layers). The layers chosen are remembered on the phone. Tap anything for its card (the Learning card); the tapped thing is highlighted. The back button closes the Layers panel, then the card.
+**What's in it:** a third tab in the menu, **Earth** (its own panel and Start; the map's Globe / Flat choice under Options, as Learning mode). On the map: coasts only (country borders off; the map's **Borders** chip shows them, Earth mode's own choice), a **Layers** button (top right) with a checkbox for each layer and four ready-made groups (Plates, Ring of Fire, Volcanoes, Oceans; each ticks exactly its layers). The layers are chosen in the Earth tab before Start (the same groups and checkboxes, a line about each) and remembered on the phone. Tap anything for its card (the Learning card, which folds away to just its name: the button beside ✕, or a tap on the name; it stays folded for the next card); the tapped thing is highlighted. The back button closes the Layers panel, then the card.
 
 | Layer | What's drawn | Its card |
 | --- | --- | --- |
@@ -111,7 +116,7 @@ As for the country maps: each source's licence is recorded with its download, cr
 
 **Files:** `tools/fetch_earth.py` (downloads), `tools/earth_facts.py` (the hand-picked facts), `tools/build_earth.py` → `data/earth/` (2.2 MB, of which 1.2 MB is cached for offline use with the app; the volcano summaries are fetched when needed). `js/earth.js` (the layers, drawing, taps, cards, Layers panel); `js/mapview.js` has two hooks (draw the layers after the base map; Earth mode takes every tap). Credits: in the Layers panel and on the cards.
 
-**Tests** (`_bench_earth.html`, git-ignored): the menu tab and Start; every plate and sea the right way round (the plates add up to exactly the whole sphere); taps on the globe and the flat map open the right card for a volcano (Etna, with its summary), a hotspot over a volcano (Hawaii), five named features, a plain boundary, the Ring of Fire, two seas, three plates, and nothing on empty sea; the Layers panel (a group, the borders checkbox, the back button); leaving Earth mode puts the map back (borders, markers, the Borders chip). Phone-width screenshots in light and dark. The earlier benches (menu, the four fixes, the back button) still pass.
+**Tests** (`_bench_earth.html`, git-ignored): the menu tab and Start; every plate and sea the right way round (the plates add up to exactly the whole sphere); taps on the globe and the flat map open the right card for a volcano (Etna, with its summary), a hotspot over a volcano (Hawaii), five named features, a plain boundary, the Ring of Fire, two seas, three plates, and nothing on empty sea; the Layers panel (a group, the back button), the Borders chip, the card folding; leaving Earth mode puts the map back (borders, markers, the Borders chip). Phone-width screenshots in light and dark. The earlier benches (menu, the four fixes, the back button) still pass.
 
 ### Decisions to check (stage 1)
 
@@ -122,9 +127,10 @@ As for the country maps: each source's licence is recorded with its download, cr
 5. **Ring of Fire:** the subduction zones touching a Pacific plate (Indonesia's Sunda Trench included, as most maps do; the Caribbean's, Scotia's and the Mediterranean's left out).
 6. **Two famous volcanoes aren't in the Smithsonian's Holocene list** (it only has those active in the last 12,000 years): Kilimanjaro and Yellowstone. Yellowstone is on the map as a hotspot. Sakurajima and Parícutin are under their volcanic systems' names (Aira, Michoacán-Guanajuato).
 7. **Subduction "teeth"** (the triangles on the overriding side of a trench, as in textbooks) aren't drawn yet: trenches are blue lines. They could come with a later stage.
-8. **Country taps do nothing in Earth mode** (its layers take every tap); country borders are a checkbox in the Layers panel.
+8. **Country taps do nothing in Earth mode** (its layers take every tap); country borders are the map's Borders chip (Earth mode's own choice, off at first; a checkbox in the Layers panel until the user's change in the log).
 
 ## Log
 
 - 2026-11-28: stage 1 built and tested (see "Stage 1: done" above).
+- 2026-11-28 (later), the user after trying stage 1: the layers are chosen in the Earth tab before Start (still changeable on the map); country borders are the map's Borders chip, not in the Layers panel; the card folds away to just its name (it took too much of the screen). Ridges and trenches should look more natural: ideas under stage 4 (with the bathymetry), nothing built yet.
 - 2026-11-28: plan written with the user (their list plus ideas 1–8 and 10–15; biomes left out; games later). The five questions answered the same day; `js/quakes-live.js` written and tested.

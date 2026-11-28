@@ -1,5 +1,6 @@
-// Earth mode (jobs/geoscience.md, stage 1): the menu tab, the layers, taps on every kind of feature on the globe and
-// the flat map, the Layers panel, leaving and coming back.
+// Earth mode (jobs/geoscience.md, stage 1): the menu tab (the layers chosen before Start), the layers, taps on every kind
+// of feature on the globe and the flat map, the card folding to its name, the Layers panel, the Borders chip, leaving
+// and coming back.
 T.run(async () => {
   const { $, W } = T;
   await T.ready();
@@ -8,9 +9,18 @@ T.run(async () => {
   $("setupTabs").querySelector('[data-v="earth"]').click(); await W(200);
   T.eq("the Earth tab's title", $("setupTitle").textContent, "Earth");
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
+  // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
+  const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas");
+  $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
+  T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "features,seas");
+  $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
+  T.eq("…and a checkbox adds one", [...E.state.on].sort().join(","), "features,seas,volcanoes");
   $("startBtn").click(); await W(400);
   T.eq("Earth mode's banner", $("eyebrow").textContent, "Earth");
-  T.check("the Layers button is shown and the Borders chip hidden", !$("layersBtn").hidden && $("bordersBtn").hidden);
+  T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "features,seas,volcanoes");
+  T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "features,seas,volcanoes");
+  T.check("the Layers button and the Borders chip are shown", !$("layersBtn").hidden && !$("bordersBtn").hidden);
   T.check("the map is in Earth mode (layers drawn, no country markers, no borders)", m.earth === E && m.noMarkers && !m.borders);
   const all = ["plates", "boundaries", "features", "volcanoes", "hotspots", "ring", "seas"];
   E.state.on = new Set(all);
@@ -53,19 +63,34 @@ T.run(async () => {
     await layers(["volcanoes"]);
     T.eq(`${view}: empty sea with only Volcanoes on`, await tapLL([-30, -40]), "(no card)");
   }
-  // the Layers panel: a group, a checkbox, country borders, the back button
+  // the card folds away to just its name, stays folded for the next one, and opens again (the fold button, or the name)
+  await layers(["plates"]);
+  T.eq("a card to fold", await tapLL([-150, 0]), "Pacific plate");
+  const cardH = () => Math.round($("learnCard").getBoundingClientRect().height), openH = cardH();
+  $("lcFold").click(); await W(200);
+  T.check(`the fold button folds the card to its name (${openH} -> ${cardH()} px)`, $("lcWrap").classList.contains("folded") && cardH() < 60 && !$("lcMain").offsetHeight && $("lcName").offsetHeight > 0);
+  T.eq("the next card stays folded, with its name", await tapLL([-90, -15]), "Nazca plate");
+  T.check("…still folded", $("lcWrap").classList.contains("folded") && cardH() < 60);
+  $("lcName").click(); await W(200);
+  T.check("a tap on the name opens it again", !$("lcWrap").classList.contains("folded") && $("lcMain").offsetHeight > 0);
+  // the Layers panel: a group, the checkboxes, the back button (no country borders there: the Borders chip)
   $("layersBtn").click(); await W(200);
   $("layerGroups").querySelector('[data-g="1"]').click(); await W(200);
   T.eq("the Ring of Fire group ticks its layers", [...E.state.on].sort().join(","), "features,ring,volcanoes");
-  T.eq("…and the checkboxes follow", [...$("layerList").querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(","), "features,ring,volcanoes");
+  T.eq("…and the checkboxes follow", ticked($("layerList")), "features,ring,volcanoes");
   T.check("…and the group is lit", $("layerGroups").querySelector('[data-g="1"]').classList.contains("on"));
-  const cb = $("layerList").querySelector('[data-l="countries"]'); cb.click(); await W(100);
-  T.check("the Country borders checkbox shows the borders", m.borders); cb.click(); await W(100);
+  T.eq("…in the menu's Earth tab too", ticked($("earthLayers")), "features,ring,volcanoes");
+  T.check("no country borders checkbox in the Layers panel", !$("layerList").querySelector('[data-l="countries"]'));
+  $("bordersBtn").click(); await W(100);
+  T.check("the Borders chip shows the countries in Earth mode", m.borders && $("bordersBtn").classList.contains("on") && E.state.countries);
+  $("bordersBtn").click(); await W(100);
+  T.check("…and hides them again", !m.borders && !E.state.countries);
   const bk = GG.testBack ? GG.testBack() : false; await W(300);
   T.check("back closes the Layers panel", bk && $("layerPanel").hidden);
   // leaving Earth mode puts the map back
   await T.start("find", "world", "globe", "world");
-  T.check("leaving Earth mode: layers off, markers and the Borders chip back", !m.earth && !m.noMarkers && !$("bordersBtn").hidden && $("layersBtn").hidden && m.borders);
+  T.check("leaving Earth mode: layers off, markers back, the games' borders back", !m.earth && !m.noMarkers && !$("bordersBtn").hidden && $("layersBtn").hidden && m.borders);
+  T.check("…and the card can't fold outside Earth mode", getComputedStyle($("lcFold")).display === "none");
   await T.start("earth", "world", "flat", "world");
   $("menuBtn").click(); await W(300);
   T.eq("the menu reopens on the Earth tab", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");

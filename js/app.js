@@ -1303,6 +1303,19 @@
     $("learnCard").hidden = false;
     $("learnCard").scrollTop = 0;
   }
+  // Earth mode's card folds away to just its name (the button beside close, or a tap on the name), and stays folded for
+  // the next card until it's opened again; remembered on the phone. (Learning mode's cards don't fold: css)
+  function setFold(on) {
+    $("lcWrap").classList.toggle("folded", on);
+    $("lcFold").setAttribute("aria-expanded", !on);
+    $("lcFold").setAttribute("aria-label", on ? "Open the card" : "Fold the card");
+    $("lcFoldIcon").setAttribute("d", on ? "M6 15l6-6 6 6" : "M6 16h12"); // folded: an up arrow; open: a bar
+    if (on) { setLearnMore(false); $("learnCard").scrollTop = 0; }
+  }
+  const toggleFold = () => { const on = !$("lcWrap").classList.contains("folded"); setFold(on); savePrefs({ earthFold: on }); };
+  setFold(!!prefs.earthFold);
+  $("lcFold").onclick = toggleFold;
+  $("lcName").addEventListener("click", () => { if (S.mode === "earth") toggleFold(); });
   let earthCardNow = null;
   function earthCardMore(text, c = earthCardNow) { // (text: a volcano's summary, which arrives after the card opens)
     earthCardNow = c;
@@ -1699,7 +1712,11 @@
     main.setTerrain(on); if (inset) inset.setTerrain(on);
     $("terrainBtn").classList.toggle("on", on); $("terrainBtn").setAttribute("aria-pressed", on);
   }
-  $("bordersBtn").onclick = () => { setBorders(!main.borders); savePrefs({ borders: main.borders }); };
+  // (in Earth mode the chip switches Earth mode's own country borders, remembered apart: js/earth.js)
+  $("bordersBtn").onclick = () => {
+    if (S.mode === "earth") { GG.Earth.setCountries(!main.borders); return; }
+    setBorders(!main.borders); savePrefs({ borders: main.borders });
+  };
   $("terrainBtn").onclick = () => { setTerrainOn(!main.terrain); savePrefs({ terrain: !!main.terrain }); };
   function setMag(on) {
     S.magnify = on;
@@ -2375,8 +2392,9 @@
     // (no map in Name the flags; no continent bar in the airport games, 2026-11-18)
     $("jumpbar").hidden = region !== "world" || mode === "nameflag" || isAirports(data);
     $("magBtn").hidden = mode === "explore" || mode === "earth"; // no magnifier in Learning mode or Earth mode
-    // Earth mode (js/earth.js): its layers on the world map; its own country-borders switch in the Layers panel
-    $("bordersBtn").hidden = mode === "earth";
+    // Earth mode (js/earth.js): its layers on the world map; the Borders chip is Earth mode's own country-borders switch
+    // (off at first: see the chip's click); #mapwrap.earthmode lets the card fold (css)
+    $("mapwrap").classList.toggle("earthmode", mode === "earth");
     if (mode === "earth") GG.Earth.enter(main);
     else if (main.earth) { GG.Earth.leave(main); setBorders(prefs.borders !== false); }
     if (mode === "explore" && S.magnify) setMag(false);

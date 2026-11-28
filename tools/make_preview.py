@@ -24,6 +24,8 @@ CDN = {
 def merge_detail(src, out_data, k=3):
     """Merges a detail level's tiles k×k into one file each, and rewrites the index in the preview's states file."""
     import json, math
+    sys.path.insert(0, str(ROOT / "tools"))
+    import geopack  # (the tiles' coordinates are packed: read them plain, write them packed again)
     code = src.name[:-len("-detail")]
     states = out_data / f"{code}-states.json"
     fc = json.loads(states.read_text(encoding="utf8"))
@@ -50,7 +52,7 @@ def merge_detail(src, out_data, k=3):
     for (ix, iy), names in sorted(groups.items()):
         feats, coast, borders = [], [], []
         for nm in names:
-            t = json.loads((src / f"{nm}.json").read_text(encoding="utf8"))
+            t = geopack.load(src / f"{nm}.json")
             feats += t["features"]
             lines(t.get("coast"), coast)
             lines(t.get("borders"), borders)
@@ -58,7 +60,7 @@ def merge_detail(src, out_data, k=3):
         tile = {"type": "FeatureCollection", "features": feats,
                 "coast": {"type": "MultiLineString", "coordinates": coast},
                 "borders": {"type": "MultiLineString", "coordinates": borders}}
-        (out_data / src.name / f"{name}.json").write_text(json.dumps(tile, separators=(",", ":")), encoding="utf8")
+        (out_data / src.name / f"{name}.json").write_text(geopack.dumps(tile), encoding="utf8")
         tiles.append([name, ix * big, iy * big, (ix + 1) * big, (iy + 1) * big])
     d["tiles"], d["deg"] = tiles, big
     states.write_text(json.dumps(fc, separators=(",", ":")), encoding="utf8")
@@ -70,7 +72,6 @@ def main(out):
     head = re.search(r"<head>(.*?)</head>", html, re.S).group(1)
     body = re.search(r"<body>(.*?)</body>", html, re.S).group(1)
     title = re.search(r"<title>.*?</title>", head).group(0)
-    fonts = re.search(r'<link rel="stylesheet" href="https://fonts[^>]*>', head).group(0)
     css = (ROOT / "css" / "app.css").read_text(encoding="utf8").replace("../fonts/", "fonts/")
 
     def script(m):
@@ -98,7 +99,7 @@ def main(out):
     pdir = ROOT / "data" / "people"
     portraits = {p.stem: small(p) for p in sorted(pdir.glob("*.webp"))} if pdir.exists() else {}
     body = "<script>window.GG_FLAGS=" + json.dumps(flags) + ";window.GG_PORTRAITS=" + json.dumps(portraits) + ";</script>\n" + body
-    page = "\n".join([title, '<meta name="claude:viewport-fit-sides" content="cover">', fonts,
+    page = "\n".join([title, '<meta name="claude:viewport-fit-sides" content="cover">',
                       "<style>\n" + css + "\nhtml,body{height:100%}\n</style>", body])
     (out / "geography-game.html").write_text(page, encoding="utf8")
     for f in ("world-50m.json", "world-110m.json", "countries.json", "relief.jpg", "us-states.json", "states.json", "lakes.json", "tribal-us.json",
@@ -128,7 +129,7 @@ def main(out):
     for f in (ROOT / "media").glob("Learning_mode_clip*"):
         shutil.copy(f, out / "media" / f.name)
     (out / "fonts").mkdir(exist_ok=True)
-    for f in (ROOT / "fonts").glob("*.woff"):
+    for f in [*(ROOT / "fonts").glob("*.woff"), *(ROOT / "fonts").glob("*.woff2")]:  # (Barlow's are woff2)
         shutil.copy(f, out / "fonts" / f.name)
     print("preview written to", out)
 

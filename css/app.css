@@ -190,6 +190,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .regions button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .regions button.on small { color: inherit; opacity: .8; }
 .tabs button { padding-block: 9px; font-weight: 600; }
+/* Earth mode is still being built: a small beta mark over its tab */
+.tabs button[data-v="earth"] { position: relative; }
+.beta { position: absolute; top: 2px; right: 6px; font: 700 11px/1 var(--body); padding: 2px 4px; border-radius: 6px;
+  background: #f0b43a; color: #3a2a00; pointer-events: none; }
 #segData button, #statsData button { padding-block: 8px; font-weight: 600; }
 #statsData { flex-wrap: wrap; } #statsData button { flex: 1 0 30%; border-top: 1px solid var(--line); margin-top: -1px; }
 .tabpanel { display: grid; gap: 14px; }
@@ -284,6 +288,16 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   display: grid; place-items: center; }
 .lcclose { margin-left: auto; }
 #lcWrap.expanded .lchead { padding-left: 44px; } /* room for "fewer facts" */
+/* Earth mode: the card folds away to just its name (the fold button beside close, or a tap on the name: js/app.js) */
+.lctools .lcfold { display: none; }
+#mapwrap.earthmode .lctools .lcfold { display: grid; margin-left: auto; }
+#mapwrap.earthmode .lcclose { margin-left: 8px; }
+#mapwrap.earthmode .lchead { padding-right: 88px; } /* room for fold and close */
+#mapwrap.earthmode .lcname { cursor: pointer; }
+#mapwrap.earthmode #lcWrap.folded .learncard { padding: 6px 12px; gap: 0; }
+#mapwrap.earthmode #lcWrap.folded .lctools { margin-bottom: -32px; }
+#mapwrap.earthmode #lcWrap.folded .lchead { min-height: 32px; }
+#mapwrap.earthmode #lcWrap.folded :is(.lcsub, #lcMain, #lcMore, #lcMoreBtn, #lcLess) { display: none; }
 .lcfacts { display: grid; grid-template-columns: 9.2em 1fr; gap: 3px 10px; margin: 0; font-size: 14px; }
 .lcfacts dt { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 2px; }
 .lcfacts dd { margin: 0; min-width: 0; }
@@ -439,8 +453,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* ----- Earth mode (js/earth.js) ----- */
 .earthpanel { padding: 4px 2px 8px; }
 .eplead { margin: 4px 0 10px; font-weight: 600; }
-.eplist { list-style: none; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
-.eplist li { display: flex; align-items: center; gap: 10px; line-height: 1.3; }
 /* the layer swatches (the panel and the Earth tab) */
 .lpsw { flex: none; width: 18px; height: 14px; border-radius: 4px; display: inline-block; border: 1px solid var(--line); }
 .lpsw-plates { background: linear-gradient(90deg, var(--e-plate-0) 0 33%, var(--e-plate-1) 33% 66%, var(--e-plate-2) 66%); opacity: .75; }
@@ -450,7 +462,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lpsw-hotspots { width: 14px; height: 14px; border-radius: 50%; background: var(--e-hot); box-shadow: 0 0 0 3px color-mix(in srgb, var(--e-hot) 35%, transparent); border: 0; margin: 0 2px; }
 .lpsw-ring { background: var(--e-ring); opacity: .55; height: 10px; border: 0; }
 .lpsw-seas { background: var(--sea); border-color: var(--e-sea); }
-.lpsw-countries { background: var(--land); border: 1.5px solid var(--border); }
 .layerpanel { position: absolute; top: 10px; right: max(10px, env(safe-area-inset-right, 0px)); z-index: 5; width: min(300px, calc(100% - 20px));
   max-height: calc(100% - 20px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
   box-shadow: 0 4px 16px rgba(0,0,0,.2); padding: 10px 12px 12px; -webkit-overflow-scrolling: touch; }
@@ -461,5 +472,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lplist { display: grid; gap: 2px; }
 .lprow { display: flex; align-items: center; gap: 10px; min-height: 40px; cursor: pointer; font-size: 15px; }
 .lprow input { width: 20px; height: 20px; margin: 0; accent-color: var(--accent); flex: none; }
-.lpcountries { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 4px; }
+/* the menu's Earth tab: each layer with a line about it */
+.eplayers { margin-bottom: 8px; gap: 0; }
+.eplayers .lprow { min-height: 38px; }
+.lptext { display: grid; line-height: 1.2; }
+.lpdesc { font-size: 12px; color: var(--muted); }
 .lpcredit { margin: 10px 0 0; font-size: 11px; line-height: 1.35; color: var(--muted); }

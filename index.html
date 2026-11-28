@@ -110,6 +110,10 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <button class="btn lcless" id="lcLess" type="button" aria-label="Fewer facts" hidden>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
+        <!-- Earth mode: fold the card away to just its name, and back (css shows it only in Earth mode) -->
+        <button class="btn lcfold" id="lcFold" type="button" aria-label="Fold the card" aria-expanded="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path id="lcFoldIcon" d="M6 16h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
         <button class="btn lcclose" id="lcClose" type="button" aria-label="Close">✕</button>
       </div>
       <div class="lchead">
@@ -146,7 +150,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       </div>
     </div>
     <!-- two kinds of play: a scored game, or Learning mode (tap anything, read its card, focus on a country) -->
-    <div class="seg tabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Game</button><button data-v="learn" type="button" role="tab">Learning mode</button><button data-v="earth" type="button" role="tab">Earth</button></div>
+    <div class="seg tabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Game</button><button data-v="learn" type="button" role="tab">Learning mode</button><button data-v="earth" type="button" role="tab">Earth<span class="beta" title="Beta: still being built" aria-label="(beta)">β</span></button></div>
     <div class="tabpanel" id="tabGame">
     <div class="seg" id="segData"><button data-v="world" class="on" type="button">World</button><button data-v="countries" type="button">Countries</button></div>
     <!-- Countries: one country's own map (US states now; Canada and the UK to come) -->
@@ -193,15 +197,11 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
          with the old steps as its captions: 1 Tap a country, 2 Info, 3 Focus on -->
     <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
     <div id="earthPanel" class="earthpanel" hidden>
-      <p class="eplead">The Earth itself: no countries, no score.</p>
-      <ul class="eplist">
-        <li><span class="lpsw lpsw-plates" aria-hidden="true"></span><b>Plates</b> and their boundaries: ridges, trenches and faults</li>
-        <li><span class="lpsw lpsw-volcanoes" aria-hidden="true"></span><b>Volcanoes</b>: 1,200 of them, with their last eruption</li>
-        <li><span class="lpsw lpsw-hotspots" aria-hidden="true"></span><b>Hotspots</b> and the island chains they leave</li>
-        <li><span class="lpsw lpsw-ring" aria-hidden="true"></span><b>The Ring of Fire</b></li>
-        <li><span class="lpsw lpsw-seas" aria-hidden="true"></span><b>Seas and oceans</b></li>
-      </ul>
-      <p class="hint2">Tap anything for its card. <b>Layers</b> (top right of the map) switches each one on or off.</p>
+      <p class="eplead">The Earth itself: no countries, no score. Choose the layers to start with:</p>
+      <!-- the same ready-made groups and checkboxes as the map's Layers panel (js/earth.js) -->
+      <div class="lpgroups" id="earthGroups"></div>
+      <div class="lplist eplayers" id="earthLayers"></div>
+      <p class="hint2">Tap anything for its card; <b>Layers</b> (top right) changes them.</p>
     </div>
     <div id="learnPanel" class="learnpanel" hidden>
       <video id="learnClip" muted loop playsinline preload="none"
@@ -218,7 +218,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <section><h3>Learning mode</h3>
         <p>No score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
       <section><h3>Earth</h3>
-        <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans. Tap anything for its card. <b>Layers</b> switches each one on or off, or picks a ready-made group.</p></section>
+        <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>
         <p>Drag to move, pinch or scroll to zoom. Tiny countries have a circle round them. The buttons on the right switch <b>Borders</b>, <b>Terrain</b> and globe or flat map.</p></section>
       <section><h3>Countries</h3>
