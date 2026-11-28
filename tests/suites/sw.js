@@ -2,7 +2,7 @@
 // by tests/run.py under another CACHE name). B must copy every file whose copy in A's cache is right (checked by a mark
 // put on A's copies) and download a file whose copy is wrong; A's cache then goes. B is told the browser plays the clip
 // as webm (sw.js?clip=webm, as index.html does): it keeps only the webm clips. Files viewed while A ran (not part of the
-// install) B keeps when unchanged, and drops when out of date or not in the manifest; the web fonts it keeps as they are.
+// install) B keeps when unchanged, and drops when out of date or not in the manifest.
 T.run(async () => {
   const { W } = T;
   if (!T.check("service workers are available", "serviceWorker" in navigator && !!window.caches)) return;
@@ -35,10 +35,10 @@ T.run(async () => {
     await A.put(f, new Response(body, { status: 200, headers: h }));
   }
   await A.put(WRONG, new Response("[]", { status: 200, headers: { "x-gq-mark": "wrong", "content-type": "application/json" } }));
-  // files viewed while A ran (A's cache keeps them as they're fetched): marked as above; one out of date, one the
-  // manifest doesn't know, and a web font
+  // files viewed while A ran (A's cache keeps them as they're fetched): marked as above; one out of date, and one the
+  // manifest doesn't know
   const VIEWED = ["data/be-detail/0_16.json", "data/people/Q1001.webp", "data/flags/mx/MX-AGU.webp", "data/earth/vnotes/21.json"];
-  const STALE = "data/people/Q1035.webp", UNKNOWN = "prototype/template.html", FONT = "https://fonts.gstatic.com/s/barlow/v12/gq-test.woff2";
+  const STALE = "data/people/Q1035.webp", UNKNOWN = "prototype/template.html";
   T.check("the viewed files are in the manifest, not the install", VIEWED.concat(STALE).every(f => manifest[f] && !shell.includes(f)) && !manifest[UNKNOWN]);
   for (const f of VIEWED.concat(STALE)) await (await fetch(f)).arrayBuffer(); // (read: an unread body keeps A busy)
   T.check("A kept the viewed files", await wait(async () => (await Promise.all(VIEWED.concat(STALE).map(f => A.match(f)))).every(Boolean), 10000));
@@ -48,7 +48,6 @@ T.run(async () => {
   }
   await A.put(STALE, new Response("an older picture", { status: 200, headers: { "x-gq-mark": "stale" } }));
   await A.put(UNKNOWN, new Response("<p>", { status: 200, headers: { "x-gq-mark": "unknown" } }));
-  await A.put(FONT, new Response("a font", { status: 200, headers: { "x-gq-mark": "font" } }));
   // version B
   const b = await install("b", "&clip=webm");
   if (!T.check("version B installs", b.ok)) return;
@@ -60,7 +59,6 @@ T.run(async () => {
   for (const f of VIEWED) T.eq(`B kept ${f}, viewed while A ran and unchanged`, await mark(f), "kept");
   T.eq("B dropped a viewed file whose copy was out of date", await mark(STALE), "(not kept)");
   T.eq("B dropped a viewed file the manifest doesn't know", await mark(UNKNOWN), "(not kept)");
-  T.eq("B kept the web font as it was", await mark(FONT), "font");
   // (A's cache also holds what the page fetched while A ran; an install only fetches the app's list and the flags)
   const bkeys = (await B.keys()).map(r => new URL(r.url).pathname.replace(/^\//, "") || "./");
   const lost = keys.filter(k => (shell.includes(k) || k.startsWith("data/flags/")) && !bkeys.includes(k) && !/^media\/.*\.mp4$/.test(k));

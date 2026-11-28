@@ -4,6 +4,12 @@ T.run(async () => {
   await T.ready();
   const m = GG.debug.main;
   T.check("the map has drawn countries", GG.debug.geo.countries.length > 190, GG.debug.geo.countries.length + " countries");
+  // the app's text fonts (Barlow) come from its own files (fonts/), not from Google
+  await Promise.all(["600 12px Barlow", "700 12px 'Barlow Semi Condensed'"].map(f => document.fonts.load(f)));
+  const fetched = performance.getEntriesByType("resource").map(e => e.name), google = fetched.filter(n => /fonts\.(googleapis|gstatic)\.com/.test(n));
+  T.check("the Barlow fonts load from the app's own files", document.fonts.check("600 12px Barlow") && document.fonts.check("700 12px 'Barlow Semi Condensed'")
+    && fetched.some(n => n.endsWith("fonts/barlow-600-latin.woff2")) && fetched.some(n => n.endsWith("fonts/barlow-semi-condensed-700-latin.woff2")));
+  T.check("nothing is fetched from Google Fonts", !google.length, google.join(", "));
   const games = { find: "Find", findcap: "Find by capital", findflag: "Find by flag", name: "Name", namecap: "Name the capitals", nameflag: "Name the flags" };
   for (const [mode, label] of Object.entries(games)) {
     for (const view of ["globe", "flat"]) {

@@ -13,6 +13,8 @@ const SHELL = [
   "data/ca-provinces.json", "data/provinces.json", "data/tribal-ca.json",
   "data/uk-historic.json", "data/uk-ceremonial.json", "data/uk-nations.json", "data/uk-nations-info.json", "data/in-states.json", "data/in-parts.json",
   "data/cn-provinces.json", "data/cn-parts.json", "data/ru-regions.json", "data/ru-parts.json", "data/ru-history.json", "data/au-states.json", "data/au-parts.json", "data/tribal-au.json", "data/mx-states.json", "data/mx-parts.json", "data/tribal-mx.json", "data/br-states.json", "data/br-parts.json", "data/tribal-br.json", "data/de-states.json", "data/de-parts.json", "data/jp-states.json", "data/jp-parts.json", "data/fr-states.json", "data/fr-parts.json", "data/it-states.json", "data/it-parts.json", "data/es-states.json", "data/es-parts.json", "data/esp-states.json", "data/esp-parts.json", "data/ng-states.json", "data/ng-parts.json", "data/ar-states.json", "data/ar-parts.json", "data/at-states.json", "data/at-parts.json", "data/cz-states.json", "data/cz-parts.json", "data/pl-states.json", "data/pl-parts.json", "data/nl-states.json", "data/nl-parts.json", "data/be-states.json", "data/be-parts.json", "data/ber-states.json", "data/ber-parts.json", "data/se-states.json", "data/se-parts.json", "data/za-states.json", "data/za-parts.json", "data/nz-states.json", "data/nz-parts.json", "data/pt-states.json", "data/pt-parts.json", "data/co-states.json", "data/co-parts.json", "data/ch-states.json", "data/ch-parts.json", "data/cl-states.json", "data/cl-parts.json", "data/my-states.json", "data/my-parts.json", "data/kr-states.json", "data/kr-parts.json", "data/pe-states.json", "data/pe-parts.json", "data/eg-states.json", "data/eg-parts.json", "data/disputes.json", "data/earth/plates.json", "data/earth/boundaries.json", "data/earth/features.json", "data/earth/ring.json", "data/earth/volcanoes.json", "data/earth/seas.json", "data/earth/hotspots.json", "data/airport-sets.json", "data/people.json", "data/battles.json", "data/wrecks.json",
+  "fonts/barlow-400-latin.woff2", "fonts/barlow-400-latin-ext.woff2", "fonts/barlow-400-vietnamese.woff2", "fonts/barlow-500-latin.woff2", "fonts/barlow-500-latin-ext.woff2", "fonts/barlow-500-vietnamese.woff2", "fonts/barlow-600-latin.woff2", "fonts/barlow-600-latin-ext.woff2", "fonts/barlow-600-vietnamese.woff2",
+  "fonts/barlow-semi-condensed-600-latin.woff2", "fonts/barlow-semi-condensed-600-latin-ext.woff2", "fonts/barlow-semi-condensed-600-vietnamese.woff2", "fonts/barlow-semi-condensed-700-latin.woff2", "fonts/barlow-semi-condensed-700-latin-ext.woff2", "fonts/barlow-semi-condensed-700-vietnamese.woff2",
   "fonts/gq-bengali.woff", "fonts/gq-chinese.woff", "fonts/gq-hangul.woff", "fonts/gq-arabic.woff", "fonts/gq-cyrillic.woff", "fonts/gq-japanese.woff", "fonts/gq-devanagari.woff", "fonts/gq-gujarati.woff", "fonts/gq-gurmukhi.woff", "fonts/gq-kannada.woff", "fonts/gq-malayalam.woff", "fonts/gq-oriya.woff", "fonts/gq-tamil.woff", "fonts/gq-telugu.woff", "data/counties-historic.json", "data/counties-ceremonial.json",
   "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-192.png", "icons/icon-maskable-512.png", "icons/apple-touch-icon.png",
 ];
@@ -47,10 +49,10 @@ async function addAll(cache, urls, manifest) {
   await cache.addAll(get.map(fresh));
 }
 // The files the phone kept as they were viewed, beyond the install (detail tiles, other flags, portraits, Earth mode's
-// notes, the web fonts): an update copies across each one that hasn't changed (its fingerprint is the new version's),
-// so they still work offline; a changed one is dropped, and downloaded when it's next viewed. The web fonts' addresses
-// name their version, so they're kept as they are. (Not the terrain tiles: activate, below, keeps them. Nor the
-// install's own files: it has fetched or copied them already, or left them out on purpose, like the other clip format.)
+// notes): an update copies across each one that hasn't changed (its fingerprint is the new version's), so they still
+// work offline; a changed one is dropped, and downloaded when it's next viewed. (Not the terrain tiles: activate, below,
+// keeps them. Nor the install's own files: it has fetched or copied them already, or left them out on purpose, like the
+// other clip format.)
 async function keepViewed(cache, manifest) {
   const base = new URL("./", location).pathname, listed = new Set(SHELL);
   const have = new Set((await cache.keys()).map(r => r.url.split("?")[0]));
@@ -58,12 +60,12 @@ async function keepViewed(cache, manifest) {
     if (k === CACHE) continue;
     const old = await caches.open(k);
     for (const req of await old.keys()) {
-      const url = new URL(req.url), font = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
+      const url = new URL(req.url), key = url.origin + url.pathname;
       const rel = url.origin === location.origin && url.pathname.startsWith(base) ? url.pathname.slice(base.length) : null;
-      const key = font ? req.url : url.origin + url.pathname, want = rel && !listed.has(rel) && manifest[rel];
-      if (have.has(key) || !(font || want)) continue;
+      const want = rel && !listed.has(rel) && manifest[rel];
+      if (!want || have.has(key)) continue;
       const res = await old.match(req);
-      if (res && (font || (res.ok && await fingerprint(res) === want))) { await cache.put(req, res); have.add(key); }
+      if (res && res.ok && await fingerprint(res) === want) { await cache.put(req, res); have.add(key); }
     }
   }
 }
@@ -123,13 +125,12 @@ self.addEventListener("fetch", event => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  const isFont = url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com";
-  if (url.origin !== location.origin && !isFont) return;
+  if (url.origin !== location.origin) return;
 
   event.respondWith(caches.open(CACHE).then(async cache => {
-    const cached = await cache.match(req, { ignoreSearch: url.origin === location.origin });
+    const cached = await cache.match(req, { ignoreSearch: true });
     const network = fetch(req).then(res => {
-      if (res && (res.ok || res.type === "opaque")) cache.put(req, res.clone());
+      if (res && res.ok) cache.put(req, res.clone());
       return res;
     }).catch(() => null);
     if (cached) { event.waitUntil(network); return cached; }
