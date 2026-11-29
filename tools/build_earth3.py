@@ -7,7 +7,7 @@
   craters.json  impact craters and airbursts (earth3_craters.CRATERS, placed by Wikidata), the fossil evidence for
                 continental drift as rough areas (earth3_craters.FOSSILS), and famous fossil sites (FOSSIL_SITES)
   seafloor.png  the age of the ocean floor (Seton et al. 2020, EarthByte, CC BY 4.0; the 6-minute grid, GTS2012) as a
-                greyscale image at 0.2 degrees (the grey level is the age), coloured by the app
+                greyscale image at 0.1 degrees (the grey level is the age), coloured by the app
   ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
                 each the union of its basic units, simplified; with how it formed and its highest peak
                 (earth3_facts.RANGES)
@@ -245,7 +245,7 @@ AGE_URL = "https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/age
 
 
 def seafloor():
-    """data/earth/seafloor.png: the age of the ocean floor at 0.2 degrees, 1800 x 900, north at the top, from 180°W; each
+    """data/earth/seafloor.png: the age of the ocean floor at 0.1 degrees, 3600 x 1800, north at the top, from 180°W; each
     pixel's grey level is the age in million years (0-254), 255 where there is no oceanic crust (land, the continental
     shelves, and seas the grid doesn't date). The app colours it as it draws (a smooth red-to-blue scale)."""
     import numpy as np
@@ -257,7 +257,7 @@ def seafloor():
     nx, ny = 3601, 1801
     z = df["z"].to_numpy().reshape(ny, nx)  # (north to south: the file starts at 90°N)
     print(f"   grid {z.shape}, ages {np.nanmin(z):.1f}-{np.nanmax(z):.1f} Myr, oceanic crust {np.isfinite(z).mean():.0%} of the grid")
-    c = z[1::2, 1::2][:900, :1800]  # (the 0.2-degree cells' centres: 89.9°N..89.9°S, 179.9°W..179.9°E)
+    c = z[:1800, :3600]  # (every 0.1 degree, from 90°N and 180°W)
     img = np.where(np.isfinite(c), np.clip(np.round(c), 0, 254), 255).astype("uint8")
     out = OUT / "seafloor.png"
     Image.fromarray(img, "L").save(out, optimize=True)

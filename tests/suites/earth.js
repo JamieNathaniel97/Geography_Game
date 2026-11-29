@@ -140,7 +140,7 @@ T.run(async () => {
   T.check(`young on the Mid-Atlantic Ridge (${ridge} Myr), old off North America (${far} Myr)`, ridge >= 0 && ridge < 15 && far > 140);
   T.check("…its card has the age scale", !!$("lcMain").querySelector("svg.agebar"));
   T.eq("a tap on land gives no seafloor card", await tapLL([10, 50]), "(no card)");
-  T.eq("a tap on the North Sea: a continental shelf, no age", await tapLL([3, 56]), "No ocean floor age here");
+  T.eq("a tap on the North Sea: a continental shelf", await tapLL([3, 56]), "Continental shelf");
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;

@@ -129,11 +129,12 @@
   // 255 where there's no oceanic crust). Coloured smoothly from red (new, at the ridges) to blue (old: 180 million years
   // and more), and drawn over the map at the screen's own resolution: on the flat map once into the map's shape (a
   // cylindrical projection: each row one latitude), on the globe pixel by pixel (coarser while it turns).
-  const AGE_MAX = 180, AGE_YOUNG = [214, 48, 39], AGE_OLD = [33, 82, 176];
+  const AGE_MAX = 180, AGE_YOUNG = [214, 48, 39], AGE_OLD = [33, 82, 176], AGE_SHELF = [17, 33, 80]; // (shelf: the sea with no ocean floor age, much darker)
   const ageT = a => Math.pow(Math.min(1, a / AGE_MAX), 0.6); // (stretched: most ocean floor is under 100 million years old)
   const AGE_LUT = (() => { // (through a soft violet in the middle: interpolated in Lab, so the middle isn't muddy)
     const f = d3.interpolateLab(`rgb(${AGE_YOUNG})`, `rgb(${AGE_OLD})`), lut = new Uint8ClampedArray(256 * 4);
     for (let a = 0; a < 255; a++) { const c = d3.rgb(f(ageT(a))); lut.set([c.r, c.g, c.b, 255], a * 4); }
+    lut.set([...AGE_SHELF, 255], 255 * 4); // (255: no oceanic crust: the continental shelves; the land is cut out as it's drawn)
     return lut;
   })();
   const ageColour = a => { const i = Math.min(254, Math.round(a)) * 4; return `rgb(${AGE_LUT[i]},${AGE_LUT[i + 1]},${AGE_LUT[i + 2]})`; };
@@ -147,7 +148,7 @@
         for (let i = 0; i < ages.length; i++) ages[i] = px[i * 4];
         // the coloured world (equirectangular), transparent where there's no ocean floor age
         const col = cx.createImageData(W, H);
-        for (let i = 0; i < ages.length; i++) { const a = ages[i]; if (a < 255) col.data.set(AGE_LUT.subarray(a * 4, a * 4 + 4), i * 4); }
+        for (let i = 0; i < ages.length; i++) { const a = ages[i]; col.data.set(AGE_LUT.subarray(a * 4, a * 4 + 4), i * 4); }
         cx.putImageData(col, 0, 0);
         E.data.seafloor = { W, H, ages, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
         if (E.view) E.view.requestDraw();
@@ -166,8 +167,14 @@
   }
   const AGE_ALPHA = 0.72;
   function drawSeafloor(view) {
-    const S = E.data.seafloor, ctx = view.ctx, dpr = view.dpr, t = view.t;
-    ctx.save(); ctx.globalAlpha = AGE_ALPHA; ctx.imageSmoothingEnabled = true;
+    const S = E.data.seafloor, main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height;
+    // drawn on a layer of its own, the land and lakes cut out of it with the map's own outlines (so the coast stays sharp
+    // and the shelves' dark blue ends exactly at the shore), then laid on the map
+    if (!S.layer) S.layer = document.createElement("canvas");
+    if (S.layer.width !== W0 || S.layer.height !== H0) { S.layer.width = W0; S.layer.height = H0; }
+    const ctx = S.layer.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W0, H0);
+    ctx.save(); ctx.imageSmoothingEnabled = true;
     if (view.mode === "flat") {
       if (S.flatFor !== view.flat) { // (the coloured world re-drawn into the flat map's own shape, row by row)
         const TW = Math.min(4096, Math.round(view.BW * 4)), TH = Math.round(TW * view.BH / view.BW);
@@ -203,7 +210,7 @@
             const cc = Math.sqrt(1 - rho2), lat = Math.asin(cc * sp + y * cp) / RAD;
             let lon = lon0 + Math.atan2(x, cc * cp - y * sp) / RAD; lon = ((lon + 180) % 360 + 360) % 360;
             const a = ages[Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W))];
-            if (a < 255) { const o = a * 4; d[i] = AGE_LUT[o]; d[i + 1] = AGE_LUT[o + 1]; d[i + 2] = AGE_LUT[o + 2]; d[i + 3] = 255; }
+            const o = a * 4; d[i] = AGE_LUT[o]; d[i + 1] = AGE_LUT[o + 1]; d[i + 2] = AGE_LUT[o + 2]; d[i + 3] = 255;
           }
         }
         S.globe.getContext("2d").putImageData(S.gimg, 0, 0);
@@ -211,6 +218,14 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(S.globe, 0, 0, view.w, view.h);
     }
     ctx.restore();
+    const G = view.geo, light = view.mode === "globe" && view.moving;
+    ctx.globalCompositeOperation = "destination-out";
+    if (G) {
+      paint(view, light ? "mask110" : "mask50", light ? G.f110 : G.f50, { fill: "#000" }, ctx);
+      const lakes = light ? G.lakes110 : G.lakes; if (lakes) paint(view, light ? "masklk110" : "masklk", [lakes], { fill: "#000" }, ctx);
+    }
+    ctx.globalCompositeOperation = "source-over";
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = AGE_ALPHA; main.drawImage(S.layer, 0, 0); main.restore();
   }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
@@ -1018,8 +1033,8 @@
     } else if (h.kind === "seafloor") {
       const a = h.o.age;
       if (a == null) {
-        card({ name: "No ocean floor age here", sub: "Continental shelf, or sea floor not dated",
-          note: "Most often this is a continental shelf: the edge of a continent under shallow sea, made of the continent's own old crust, not ocean floor made at a ridge (the North Sea, Hudson Bay, the seas round Indonesia, the Arctic's shelves). A few deep basins have ocean floor that hasn't been dated well enough to map.",
+        card({ name: "Continental shelf", sub: "No ocean floor here (dark blue on the map)",
+          note: "The edge of a continent under shallow sea, made of the continent's own crust, far older and thicker than ocean floor: the North Sea, Hudson Bay, the seas round Indonesia, the Arctic's shelves. It has no age on this map because it wasn't made at a ridge. (A few deep basins, like parts of the Caribbean and the Black Sea, are dark blue too: their floor hasn't been dated well enough.)",
           credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
         return;
       }
@@ -1028,7 +1043,7 @@
         + [0, 0.25, 0.5, 0.75, 1].map(f => `<stop offset="${f}" stop-color="${ageColour(Math.pow(f, 1 / 0.6) * AGE_MAX)}"/>`).join("") + `</linearGradient></defs>`
         + `<rect x="10" y="9" width="280" height="12" rx="3" fill="url(#ageg)"/><path d="M${pos.toFixed(1)} 8 l-5 -6 h10 z" fill="currentColor"/>`
         + [0, 20, 60, 120, 180].map(v => `<text x="${(ageT(v) * 280 + 10).toFixed(0)}" y="33" font-size="10" fill="currentColor" text-anchor="middle">${v}${v === 180 ? "+" : ""}</text>`).join("")
-        + `</svg><p class="hint2">Million years: new (red) to old (blue)</p>`;
+        + `</svg><p class="hint2">Million years: new (red) to old (blue). Darkest blue: continental shelf.</p>`;
       card({ name: a < 1 ? "Brand-new ocean floor" : `Ocean floor about ${num(a)} million years old`, sub: "Seafloor age",
         rows: [["Age", a < 1 ? "under a million years" : `about ${num(a)} million years`], ["Formed in", periodOf(a)]],
         note: "Ocean floor is made at the spreading ridges and moves away on both sides like a conveyor belt, so it gets older the further it is from a ridge, until it sinks back into the mantle at a trench. Almost none is older than about 180 million years: the continents are up to 4 billion years old.",
