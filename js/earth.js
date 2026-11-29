@@ -20,6 +20,8 @@
     { id: "quakes", label: "Earthquakes", desc: "every one of magnitude 7 or more since 1900" },
     { id: "live", label: "Live earthquakes", desc: "the last 30 days, magnitude 4.5 and up (needs the internet)" },
     { id: "ranges", label: "Mountain ranges", desc: "45 great ranges, by how they formed" },
+    { id: "wonders", label: "Geological wonders", desc: "44 famous landforms and how they formed" },
+    { id: "extremes", label: "Extremes", desc: "the highest, lowest, deepest, hottest, coldest…" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -30,11 +32,12 @@
     { label: "Currents & winds", on: ["currents", "winds"] },
     { label: "Earthquakes", on: ["quakes", "live", "boundaries"] },
     { label: "Mountains", on: ["ranges", "boundaries"] },
+    { label: "Wonders & records", on: ["wonders", "extremes"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -43,7 +46,7 @@
     on: new Set(Array.isArray(saved.on) ? saved.on.filter(id => FILES[id]) : DEFAULT),
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
-    hits: { volc: [], hot: [], quake: [], live: [] },
+    hits: { volc: [], hot: [], quake: [], live: [], place: [] },
   };
 
   // ----- data -----
@@ -107,6 +110,8 @@
       d.byKind = {}; RANGE_KINDS.forEach(k => { d.byKind[k] = d.features.filter(f => f.properties.kind === k); });
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
+    if (id === "wonders") return d.wonders;
+    if (id === "extremes") return d.extremes;
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
@@ -125,7 +130,8 @@
       fg: v("--fg"), halo: v("--halo"), panel: v("--panel"), sel: v("--flash"), bg: v("--bg"),
       warm: v("--e-warm"), cold: v("--e-cold"), wind: v("--e-wind"), jet: v("--e-jet"),
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
-      ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}) };
+      ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
+      wonder: v("--e-wonder"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -260,11 +266,13 @@
       if (boxes.some(b => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) return false;
       boxes.push([x0, y0, x1, y1]); return true;
     };
-    E.hits = { volc: [], hot: [], quake: [], live: [] };
+    E.hits = { volc: [], hot: [], quake: [], live: [], place: [] };
     if (on("quakes")) drawQuakes(view, ctx, ppd);
     if (on("live")) drawLive(view, ctx, ppd);
     if (on("volcanoes")) drawVolcanoes(view, ctx, ppd);
     if (on("hotspots")) drawHotspots(view, ctx, ppd);
+    if (on("wonders")) drawPlaces(view, ctx, D.wonders, "wonder");
+    if (on("extremes")) drawPlaces(view, ctx, D.extremes, "extreme");
     // labels: oceans and plates first, then the named lines, the seas, the volcanoes
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
@@ -273,6 +281,7 @@
     if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
     if (on("hotspots") && ppd > 5) E.hits.hot.forEach(h => label(ctx, h.o.name.replace(/ hotspot$/, ""), h.x + 9, h.y, fits, { colour: col.hot, align: "left" }));
+    if (ppd > 3.5) E.hits.place.forEach(h => label(ctx, h.o.name, h.x + 9, h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
     if (on("volcanoes") && ppd > 6) E.hits.volc.forEach(h => { if (h.v.pri === 0 || ppd > 25) label(ctx, h.v.name, h.x + 7, h.y + 1, fits, { colour: col.fg, align: "left", size: 10 }); });
     ctx.restore();
     kick(); // (the moving dashes follow the map)
@@ -600,6 +609,30 @@
       }
     }
   }
+  // the wonders (stars) and the extremes (a round badge: an arrow up for the highest, down for the lowest and deepest,
+  // a sun-like dot for the weather records, a ring for the rest)
+  function drawPlaces(view, ctx, list, kind) {
+    const col = E.col;
+    for (const o of list) {
+      const sel = E.sel && E.sel.o === o, c = sel ? col.sel : kind === "wonder" ? col.wonder : col.x[o.group];
+      for (const [x, y] of screenPts(view, o.ll, 12)) {
+        ctx.lineWidth = 1.2; ctx.strokeStyle = col.panel; ctx.fillStyle = c;
+        if (kind === "wonder") {
+          ctx.beginPath();
+          for (let i = 0; i < 10; i++) { const r = i % 2 ? 3 : 7.2, a = -Math.PI / 2 + i * Math.PI / 5; ctx[i ? "lineTo" : "moveTo"](x + r * Math.cos(a), y + r * Math.sin(a)); }
+          ctx.closePath(); ctx.fill(); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(x, y, 6.2, 0, 2 * Math.PI); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = ctx.fillStyle = col.panel; ctx.lineWidth = 1.6; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.beginPath();
+          if (o.group === "high") { ctx.moveTo(x - 3, y + 1.5); ctx.lineTo(x, y - 2); ctx.lineTo(x + 3, y + 1.5); ctx.stroke(); }
+          else if (o.group === "low" || o.group === "deep") { ctx.moveTo(x - 3, y - 1.5); ctx.lineTo(x, y + 2); ctx.lineTo(x + 3, y - 1.5); ctx.stroke(); }
+          else if (o.group === "climate") { ctx.arc(x, y, 2, 0, 2 * Math.PI); ctx.fill(); }
+          else { ctx.arc(x, y, 2.4, 0, 2 * Math.PI); ctx.stroke(); }
+        }
+        E.hits.place.push({ o, x, y, kind });
+      }
+    }
+  }
   function drawRangeLabels(view, ctx, ppd, fits) {
     E.data.ranges.features.forEach(f => {
       const p = f.properties, px = Math.sqrt(p.area) / 111 * ppd;
@@ -713,6 +746,9 @@
     const D = E.data, on = id => E.on.has(id) && D[id];
     let best = null, bd = 14;
     if (on("hotspots")) E.hits.hot.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = { kind: "hotspot", o: h.o, id: h.o.id }; } });
+    if (!best && (on("wonders") || on("extremes"))) {
+      let pd = 13; E.hits.place.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < pd) { pd = d; best = { kind: h.kind, o: h.o, id: h.o.name }; } });
+    }
     if (!best && (on("quakes") || on("live"))) { // (the nearest, or the one the tap is inside: the biggest circles reach furthest)
       let qd = Infinity;
       [["quake", E.hits.quake], ["live", E.hits.live]].forEach(([kind, hs]) => hs.forEach(h => {
@@ -820,6 +856,14 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "wonder") {
+      const o = h.o;
+      card({ name: o.name, sub: [o.kind, o.country].filter(Boolean).join(" · "), rows: [["How old", o.age || ""], ["Record", ""]],
+        note: o.how + (o.fact ? " " + o.fact : ""), credit: "Written for Gaia Quest from general reference sources; positions from Wikidata." });
+    } else if (h.kind === "extreme") {
+      const o = h.o;
+      card({ name: o.name, sub: o.record, rows: [["Record", o.value], ["Where", o.country || ""]],
+        note: o.note || "", credit: "Written for Gaia Quest from general reference sources; positions from Wikidata." });
     } else if (h.kind === "range") {
       card({ name: p.name, sub: RANGE_TXT[p.kind],
         rows: [["Highest peak", `${p.peak}, ${num(p.height)} m`], ["Formed", p.age], ["Area", km2(p.area)],

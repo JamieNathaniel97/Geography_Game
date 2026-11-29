@@ -3,6 +3,7 @@
   quakes.json   the largest earthquakes since 1900: USGS's catalogue (ComCat, public domain), every one of M7 or more,
                 plus a few famous smaller ones (earth3_facts.EXTRA_QUAKES); each with its depth, the plate boundary
                 nearest it (PB2002, from data/earth/boundaries.json) or the plate it's inside, and a note for famous ones
+  places.json   the geological wonders and the extremes (earth3_places.py), placed by Wikidata (CC0)
   ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
                 each the union of its basic units, simplified; with how it formed and its highest peak
                 (earth3_facts.RANGES)
@@ -20,6 +21,7 @@ import math
 import pathlib
 import subprocess
 import sys
+import urllib.parse
 import urllib.request
 
 import geopandas as gpd
@@ -31,6 +33,7 @@ from pyproj import Geod
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import geopack  # noqa: E402
 import earth3_facts as F  # noqa: E402
+import earth3_places as PL  # noqa: E402
 from build_earth import d3_geom, label_point, area_km2, rnd  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -141,6 +144,57 @@ def ranges():
     write("ranges.json", {"type": "FeatureCollection", "features": feats})
 
 
+def wikidata(titles):
+    """Each English Wikipedia title's Wikidata coordinates [lon, lat] (P625), cached in tools/downloads/earth3/."""
+    cache = SRC / "wikidata_places.json"
+    have = json.loads(cache.read_text(encoding="utf8")) if cache.exists() else {}
+    want = [t for t in titles if t not in have]
+    for i in range(0, len(want), 40):
+        chunk = want[i:i + 40]
+        url = ("https://www.wikidata.org/w/api.php?action=wbgetentities&sites=enwiki&props=claims|sitelinks&sitefilter=enwiki"
+               "&redirects=yes&format=json&titles=" + urllib.parse.quote("|".join(chunk)))
+        out = subprocess.run(["curl", "-sSL", "--fail", "-A", "GaiaQuestBuild/1.0 (map quiz data build)", url], check=True, capture_output=True).stdout
+        ents = json.loads(out).get("entities", {})
+        found = {}
+        for q, e in ents.items():
+            title = ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")
+            c = (e.get("claims") or {}).get("P625")
+            ll = None
+            if c:
+                v = c[0]["mainsnak"].get("datavalue", {}).get("value")
+                if v:
+                    ll = [round(v["longitude"], 4), round(v["latitude"], 4)]
+            if title:
+                found[title] = {"q": q, "ll": ll}
+        for t in chunk:  # (a redirected title comes back under its target's name)
+            have[t] = found.get(t) or next((v for k, v in found.items() if k.replace("_", " ").lower() == t.lower()), None) or {"q": None, "ll": None}
+        cache.write_text(json.dumps(have, ensure_ascii=False, indent=1), encoding="utf8")
+    return have
+
+
+def places():
+    allp = PL.WONDERS + PL.EXTREMES
+    wd = wikidata([p["wiki"] for p in allp])
+    for p in allp:
+        w = wd.get(p["wiki"]) or {}
+        mine = p["ll"]
+        if w.get("ll"):
+            km = GEOD.inv(mine[0], mine[1], w["ll"][0], w["ll"][1])[2] / 1000
+            if km > 80:
+                print(f"   ! {p['name']}: Wikidata {w['ll']} is {km:.0f} km from {mine}: kept mine")
+            else:
+                p["ll"] = w["ll"]
+        else:
+            print(f"   - {p['name']}: no Wikidata position ({w.get('q')}); mine")
+        p["q"] = w.get("q")
+    keep = lambda d, ks: {k: d[k] for k in ks if d.get(k) is not None}
+    out = {"wonders": [keep(p, ["name", "kind", "country", "ll", "how", "fact", "age"]) for p in PL.WONDERS],
+           "extremes": [keep(p, ["name", "record", "group", "ll", "value", "note", "country"]) for p in PL.EXTREMES]}
+    print(f"places: {len(out['wonders'])} wonders, {len(out['extremes'])} extremes")
+    write("places.json", out)
+
+
 if __name__ == "__main__":
-    quakes()
-    ranges()
+    which = sys.argv[1:] or ["quakes", "ranges", "places"]
+    for w in which:
+        globals()[w]()
