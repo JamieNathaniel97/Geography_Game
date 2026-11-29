@@ -118,6 +118,8 @@
     vietnam: { name: "Vietnam", factory: () => d3.geoTransverseMercator().rotate([-106, 0]), wrap: false, fit: true },
     // the Philippines: transverse Mercator on 122°E
     philippines: { name: "Philippines", factory: () => d3.geoTransverseMercator().rotate([-122, 0]), wrap: false, fit: true },
+    // Indonesia: Mercator centred on 118°E (as the national grid, the archipelago straddles the Equator)
+    indonesia: { name: "Indonesia", factory: () => d3.geoMercator().rotate([-118, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -184,6 +184,10 @@
     ph: { a3: "PHL", name: "Philippines", focus: "the Philippines", noun: "region", nouns: "regions", Nouns: "Regions", style: "philippines", count: 18, noFlags: true, lang: "Filipino", cont: "Asia",
       credit: "Regions: geoBoundaries (NAMRIA, PSA, OCHA), CC BY 3.0 IGO.",
       specials: [["Island group", "group"], ["Main language", "lang"], ["Volcano or beach", "volc"]] },
+    // Indonesia: the 38 provinces since the Papua splits (from geoBoundaries' regencies, credited); no flag games
+    id: { a3: "IDN", name: "Indonesia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "indonesia", count: 38, noFlags: true, lang: "Indonesian", cont: "Asia",
+      credit: "Provinces: geoBoundaries (BPS, WFP, OCHA), CC BY 3.0 IGO.",
+      specials: [["Island", "island"], ["Main ethnic group", "ethnic"], ["Dance or craft", "dance"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

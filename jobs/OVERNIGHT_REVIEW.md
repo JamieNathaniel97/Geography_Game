@@ -217,3 +217,16 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Areas are measured from the shapes (two region articles had none).
   - The 82 provinces' data for a possible second set are in tools/downloads/ph/provinces/ (downloaded earlier), not built.
 - **Waiting for data:** none. **Problems:** none.
+
+### Indonesia (overnight_v7)
+
+**Built and committed.** 38 provinces, including the four Papuan provinces created in 2022 (Central, Highland, South and Southwest Papua). Indonesian names accepted (Jawa Barat, Sulawesi Selatan, Papua Pegunungan). Games 5 and 6: none: the provincial emblems' licences weren't checked (left for later). Population: Statistics Indonesia (BPS), mid-2025 projections (as listed in 'Provinces of Indonesia'); they add up to 284,438,600.
+
+- **Tests:** `--maps id`: 38 parts, 38 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - No insets: the whole archipelago fits a phone's width at the start (small, but every province taps right at every zoom, 100%). Worth a look on a real phone; an inset for Papua or a two-part layout could come later.
+  - Population: BPS's mid-2025 projections taken from the provinces list (the BPS site needs an API key), not from BPS directly.
+  - The short local abbreviations that are a letter apart (Sumsel / Sulsel, Sumbar / Sulbar) aren't accepted; the others (Jabar, Jatim, NTT...) are.
+  - Highland Papua's capital is shown as Wamena (the town; the seat is in Jayawijaya regency).
+  - Checked by screenshot: Jakarta (light) and Bali (dark) open their cards.
+- **Waiting for data:** none. **Problems:** none.

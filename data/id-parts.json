@@ -1,0 +1,1836 @@
+[
+{
+"iso": "ID-AC",
+"id": "ID-AC",
+"name": "Aceh",
+"names": [
+"Aceh",
+"Nanggroe Aceh Darussalam"
+],
+"capitals": [
+"Banda Aceh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-AC",
+"info": {
+"abbr": "AC",
+"kind": "Special region",
+"pop": 5626000,
+"popYear": "2025",
+"area": 56835,
+"flag": false,
+"facts": {
+"local": "Aceh",
+"island": "Sumatra",
+"ethnic": "Acehnese",
+"dance": "Saman, the 'dance of a thousand hands' (UNESCO)",
+"dish": "Mie Aceh (spicy noodles)",
+"drink": "Gayo coffee",
+"landmark": "Baiturrahman Grand Mosque in Banda Aceh",
+"known": "Sharia law, the 2004 tsunami and Gayo coffee",
+"historic": "The Sultanate of Aceh"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 38
+},
+"flagKey": "id/ID-AC",
+"capLL": [
+[
+95.32,
+5.55
+]
+]
+},
+{
+"iso": "ID-BA",
+"id": "ID-BA",
+"name": "Bali",
+"names": [
+"Bali"
+],
+"capitals": [
+"Denpasar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-BA",
+"info": {
+"abbr": "BA",
+"kind": "Province",
+"pop": 4461300,
+"popYear": "2025",
+"area": 5583,
+"flag": false,
+"facts": {
+"local": "Bali",
+"island": "Lesser Sunda Islands",
+"ethnic": "Balinese",
+"dance": "Kecak and legong",
+"dish": "Babi guling (roast pig)",
+"landmark": "Tanah Lot and Uluwatu temples",
+"unesco": "The Subak rice terraces (Jatiluwih)",
+"known": "The island of the gods: Hindu temples, beaches and rice terraces",
+"festival": "Nyepi, the day of silence"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 36,
+"of": 38
+},
+"flagKey": "id/ID-BA",
+"capLL": [
+[
+115.22,
+-8.65
+]
+]
+},
+{
+"iso": "ID-BB",
+"id": "ID-BB",
+"name": "Bangka Belitung Islands",
+"names": [
+"Bangka Belitung Islands",
+"Kepulauan Bangka Belitung",
+"Bangka Belitung",
+"Babel"
+],
+"capitals": [
+"Pangkal Pinang",
+"Pangkalpinang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-BB",
+"info": {
+"abbr": "BB",
+"kind": "Province",
+"pop": 1550800,
+"popYear": "2025",
+"area": 16690,
+"flag": false,
+"facts": {
+"local": "Kepulauan Bangka Belitung",
+"island": "Bangka and Belitung",
+"ethnic": "Malay and Chinese",
+"known": "Tin mining and granite beaches",
+"dish": "Mie Bangka"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 30,
+"of": 38
+},
+"flagKey": "id/ID-BB",
+"anchorLL": [
+106.162,
+-2.614
+],
+"capLL": [
+[
+106.113,
+-2.13
+]
+]
+},
+{
+"iso": "ID-BT",
+"id": "ID-BT",
+"name": "Banten",
+"names": [
+"Banten"
+],
+"capitals": [
+"Serang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-BT",
+"info": {
+"abbr": "BT",
+"kind": "Province",
+"pop": 12537400,
+"popYear": "2025",
+"area": 9356,
+"flag": false,
+"facts": {
+"local": "Banten",
+"island": "Java",
+"ethnic": "Sundanese and Bantenese",
+"dance": "Debus",
+"wonder": "Ujung Kulon National Park, the last home of the Javan rhino",
+"unesco": "Ujung Kulon National Park",
+"known": "Soekarno–Hatta Airport, Tangerang and the Javan rhino",
+"city": "Tangerang (the capital is Serang)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 34,
+"of": 38
+},
+"flagKey": "id/ID-BT",
+"capLL": [
+[
+106.15,
+-6.11
+]
+]
+},
+{
+"iso": "ID-BE",
+"id": "ID-BE",
+"name": "Bengkulu",
+"names": [
+"Bengkulu"
+],
+"capitals": [
+"Bengkulu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-BE",
+"info": {
+"abbr": "BE",
+"kind": "Province",
+"pop": 2138000,
+"popYear": "2025",
+"area": 20122,
+"flag": false,
+"facts": {
+"local": "Bengkulu",
+"island": "Sumatra",
+"ethnic": "Rejang",
+"dance": "Tabot festival",
+"wonder": "Rafflesia arnoldii, the world's largest flower",
+"landmark": "Fort Marlborough (British, 1714)",
+"known": "The rafflesia flower and Sukarno's house of exile"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 28,
+"of": 38
+},
+"flagKey": "id/ID-BE",
+"capLL": [
+[
+102.27,
+-3.8
+]
+]
+},
+{
+"iso": "ID-JT",
+"id": "ID-JT",
+"name": "Central Java",
+"names": [
+"Central Java",
+"Jawa Tengah",
+"Jateng"
+],
+"capitals": [
+"Semarang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-JT",
+"info": {
+"abbr": "JT",
+"kind": "Province",
+"pop": 38233900,
+"popYear": "2025",
+"area": 34347,
+"flag": false,
+"facts": {
+"local": "Jawa Tengah",
+"island": "Java",
+"ethnic": "Javanese",
+"dance": "Batik (UNESCO), from Solo and Pekalongan",
+"unesco": "Borobudur and Prambanan (with Yogyakarta), and Sangiran",
+"landmark": "Borobudur, the world's largest Buddhist temple",
+"known": "Borobudur, Solo's royal courts and batik",
+"historic": "Mataram and the Mataram Sultanate"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 25,
+"of": 38
+},
+"flagKey": "id/ID-JT",
+"capLL": [
+[
+110.418,
+-6.965
+]
+]
+},
+{
+"iso": "ID-KT",
+"id": "ID-KT",
+"name": "Central Kalimantan",
+"names": [
+"Central Kalimantan",
+"Kalimantan Tengah",
+"Kalteng"
+],
+"capitals": [
+"Palangka Raya",
+"Palangkaraya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KT",
+"info": {
+"abbr": "KT",
+"kind": "Province",
+"pop": 2845000,
+"popYear": "2025",
+"area": 153430,
+"flag": false,
+"facts": {
+"local": "Kalimantan Tengah",
+"island": "Kalimantan (Borneo)",
+"ethnic": "Dayak",
+"dance": "Dayak dances",
+"wonder": "Tanjung Puting National Park's orangutans",
+"known": "Orangutans, peat forests and Palangka Raya"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 38
+},
+"flagKey": "id/ID-KT",
+"capLL": [
+[
+113.91,
+-2.21
+]
+]
+},
+{
+"iso": "ID-PT",
+"id": "ID-PT",
+"name": "Central Papua",
+"names": [
+"Central Papua",
+"Papua Tengah"
+],
+"capitals": [
+"Nabire"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PT",
+"info": {
+"abbr": "PT",
+"kind": "Special autonomy province",
+"pop": 1492300,
+"popYear": "2025",
+"area": 61080,
+"flag": false,
+"facts": {
+"local": "Papua Tengah",
+"island": "New Guinea",
+"ethnic": "Mee and Amungme",
+"dance": "Papuan dances",
+"high": "Puncak Jaya (4,884 m), Indonesia's and Oceania's highest point",
+"known": "Puncak Jaya's glaciers and the Grasberg mine (Timika)",
+"company": "Freeport's Grasberg, one of the world's largest gold and copper mines",
+"city": "Timika (the capital is Nabire)",
+"unesco": "Lorentz National Park"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 38
+},
+"flagKey": "id/ID-PT",
+"capLL": [
+[
+135.495,
+-3.367
+]
+]
+},
+{
+"iso": "ID-ST",
+"id": "ID-ST",
+"name": "Central Sulawesi",
+"names": [
+"Central Sulawesi",
+"Sulawesi Tengah",
+"Sulteng"
+],
+"capitals": [
+"Palu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-ST",
+"info": {
+"abbr": "ST",
+"kind": "Province",
+"pop": 3156100,
+"popYear": "2025",
+"area": 61497,
+"flag": false,
+"facts": {
+"local": "Sulawesi Tengah",
+"island": "Sulawesi",
+"ethnic": "Kaili",
+"dance": "Dero",
+"wonder": "Lore Lindu's megaliths and the Togean Islands",
+"known": "Lore Lindu's stone statues and the 2018 Palu earthquake"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 38
+},
+"flagKey": "id/ID-ST",
+"anchorLL": [
+120.153,
+-1.419
+],
+"capLL": [
+[
+119.833,
+-0.907
+]
+]
+},
+{
+"iso": "ID-JI",
+"id": "ID-JI",
+"name": "East Java",
+"names": [
+"East Java",
+"Jawa Timur",
+"Jatim"
+],
+"capitals": [
+"Surabaya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-JI",
+"info": {
+"abbr": "JI",
+"kind": "Province",
+"pop": 42089300,
+"popYear": "2025",
+"area": 48056,
+"flag": false,
+"facts": {
+"local": "Jawa Timur",
+"island": "Java",
+"ethnic": "Javanese and Madurese",
+"dance": "Reog Ponorogo",
+"wonder": "Mount Bromo and Ijen's blue fire",
+"dish": "Rawon and rujak cingur",
+"known": "Surabaya, Bromo, Ijen and Madura's bull races",
+"historic": "Majapahit, the empire based at Trowulan (13th–16th centuries)",
+"club": "Persebaya Surabaya"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 38
+},
+"flagKey": "id/ID-JI",
+"notTypo": [
+"West Java"
+],
+"capLL": [
+[
+112.749,
+-7.247
+]
+]
+},
+{
+"iso": "ID-KI",
+"id": "ID-KI",
+"name": "East Kalimantan",
+"names": [
+"East Kalimantan",
+"Kalimantan Timur",
+"Kaltim"
+],
+"capitals": [
+"Samarinda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KI",
+"info": {
+"abbr": "KI",
+"kind": "Province",
+"pop": 4267600,
+"popYear": "2025",
+"area": 126952,
+"flag": false,
+"facts": {
+"local": "Kalimantan Timur",
+"island": "Kalimantan (Borneo)",
+"ethnic": "Dayak, Kutai and Banjar",
+"dance": "Hudoq (Dayak mask dance)",
+"known": "Coal, oil and Nusantara, the new capital being built",
+"historic": "Kutai Martadipura, the oldest Hindu kingdom in Indonesia (4th century)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 3,
+"of": 38
+},
+"flagKey": "id/ID-KI",
+"notTypo": [
+"West Kalimantan"
+],
+"capLL": [
+[
+117.15,
+-0.5
+]
+]
+},
+{
+"iso": "ID-NT",
+"id": "ID-NT",
+"name": "East Nusa Tenggara",
+"names": [
+"East Nusa Tenggara",
+"Nusa Tenggara Timur",
+"NTT"
+],
+"capitals": [
+"Kupang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-NT",
+"info": {
+"abbr": "NT",
+"kind": "Province",
+"pop": 5742600,
+"popYear": "2025",
+"area": 46378,
+"flag": false,
+"facts": {
+"local": "Nusa Tenggara Timur",
+"island": "Flores, Sumba and Timor",
+"ethnic": "Atoni and Manggarai",
+"dance": "Ikat weaving",
+"wonder": "Komodo dragons and Kelimutu's three coloured lakes",
+"unesco": "Komodo National Park",
+"known": "Komodo dragons, Labuan Bajo and Sumba's horses"
+},
+"coastal": true,
+"borders": [
+"Timor-Leste"
+],
+"areaRank": 17,
+"of": 38
+},
+"flagKey": "id/ID-NT",
+"anchorLL": [
+120.405,
+-8.554
+],
+"notTypo": [
+"West Nusa Tenggara"
+],
+"capLL": [
+[
+123.583,
+-10.179
+]
+]
+},
+{
+"iso": "ID-GO",
+"id": "ID-GO",
+"name": "Gorontalo",
+"names": [
+"Gorontalo"
+],
+"capitals": [
+"Gorontalo"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-GO",
+"info": {
+"abbr": "GO",
+"kind": "Province",
+"pop": 1242200,
+"popYear": "2025",
+"area": 12025,
+"flag": false,
+"facts": {
+"local": "Gorontalo",
+"island": "Sulawesi",
+"ethnic": "Gorontalo",
+"dance": "Karawo embroidery",
+"known": "Whale sharks at Botubarani and Lake Limboto"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 33,
+"of": 38
+},
+"flagKey": "id/ID-GO",
+"capLL": [
+[
+123.07,
+0.55
+]
+]
+},
+{
+"iso": "ID-PE",
+"id": "ID-PE",
+"name": "Highland Papua",
+"names": [
+"Highland Papua",
+"Papua Pegunungan",
+"Mountain Papua"
+],
+"capitals": [
+"Wamena"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PE",
+"info": {
+"abbr": "PE",
+"kind": "Special autonomy province",
+"pop": 1484900,
+"popYear": "2025",
+"area": 52509,
+"flag": false,
+"facts": {
+"local": "Papua Pegunungan",
+"island": "New Guinea",
+"ethnic": "Dani and Lani",
+"dance": "The Baliem Valley Festival's mock battles",
+"wonder": "The Baliem Valley",
+"known": "The Baliem Valley and its Dani people",
+"festival": "The Baliem Valley Festival"
+},
+"coastal": false,
+"borders": [
+"Papua New Guinea"
+],
+"areaRank": 14,
+"of": 38
+},
+"flagKey": "id/ID-PE",
+"capLL": [
+[
+138.951,
+-4.096
+]
+]
+},
+{
+"iso": "ID-JK",
+"id": "ID-JK",
+"name": "Jakarta",
+"names": [
+"Jakarta",
+"DKI Jakarta",
+"Special Capital Region of Jakarta",
+"Daerah Khusus Jakarta"
+],
+"capitals": [
+"Jakarta"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-JK",
+"info": {
+"abbr": "JK",
+"kind": "Special capital region",
+"pop": 10678000,
+"popYear": "2025",
+"area": 662,
+"flag": false,
+"facts": {
+"local": "DKI Jakarta",
+"island": "Java",
+"ethnic": "Betawi and Javanese",
+"dance": "Ondel-ondel (giant puppets)",
+"dish": "Kerak telor and soto Betawi",
+"landmark": "Monas (the National Monument) and Istiqlal Mosque",
+"known": "The capital: Southeast Asia's biggest city region, with Nusantara planned to replace it",
+"club": "Persija Jakarta",
+"company": "Pertamina, Telkom and Bank Mandiri"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 38,
+"of": 38
+},
+"flagKey": "id/ID-JK",
+"capLL": [
+[
+106.827,
+-6.172
+]
+]
+},
+{
+"iso": "ID-JA",
+"id": "ID-JA",
+"name": "Jambi",
+"names": [
+"Jambi"
+],
+"capitals": [
+"Jambi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-JA",
+"info": {
+"abbr": "JA",
+"kind": "Province",
+"pop": 3768500,
+"popYear": "2025",
+"area": 49023,
+"flag": false,
+"facts": {
+"local": "Jambi",
+"island": "Sumatra",
+"ethnic": "Malay",
+"dance": "Batik Jambi",
+"wonder": "Kerinci Seblat National Park and Mount Kerinci",
+"known": "Muaro Jambi's Buddhist temples and Mount Kerinci",
+"historic": "Muaro Jambi, a centre of the Srivijaya-era kingdom"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 38
+},
+"flagKey": "id/ID-JA",
+"capLL": [
+[
+103.61,
+-1.59
+]
+]
+},
+{
+"iso": "ID-LA",
+"id": "ID-LA",
+"name": "Lampung",
+"names": [
+"Lampung"
+],
+"capitals": [
+"Bandar Lampung"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-LA",
+"info": {
+"abbr": "LA",
+"kind": "Province",
+"pop": 9522900,
+"popYear": "2025",
+"area": 33571,
+"flag": false,
+"facts": {
+"local": "Lampung",
+"island": "Sumatra",
+"ethnic": "Javanese and Lampung",
+"dance": "Tapis cloth",
+"wonder": "Way Kambas National Park's elephants, and Krakatoa offshore",
+"known": "Coffee, Way Kambas and Krakatoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 26,
+"of": 38
+},
+"flagKey": "id/ID-LA",
+"capLL": [
+[
+105.3,
+-5.45
+]
+]
+},
+{
+"iso": "ID-MA",
+"id": "ID-MA",
+"name": "Maluku",
+"names": [
+"Maluku",
+"Moluccas"
+],
+"capitals": [
+"Ambon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-MA",
+"info": {
+"abbr": "MA",
+"kind": "Province",
+"pop": 1970600,
+"popYear": "2025",
+"area": 46134,
+"flag": false,
+"facts": {
+"local": "Maluku",
+"island": "Maluku Islands",
+"ethnic": "Ambonese",
+"dance": "Cakalele (war dance)",
+"known": "The original Spice Islands: Banda's nutmeg and cloves",
+"historic": "The Banda Islands, fought over for nutmeg",
+"wonder": "The Banda Islands"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 38
+},
+"flagKey": "id/ID-MA",
+"anchorLL": [
+130.27,
+-3.283
+],
+"notTypo": [
+"North Maluku"
+],
+"capLL": [
+[
+128.2,
+-3.717
+]
+]
+},
+{
+"iso": "ID-KU",
+"id": "ID-KU",
+"name": "North Kalimantan",
+"names": [
+"North Kalimantan",
+"Kalimantan Utara",
+"Kaltara"
+],
+"capitals": [
+"Tanjung Selor"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KU",
+"info": {
+"abbr": "KU",
+"kind": "Province",
+"pop": 749400,
+"popYear": "2025",
+"area": 69901,
+"flag": false,
+"facts": {
+"local": "Kalimantan Utara",
+"island": "Kalimantan (Borneo)",
+"ethnic": "Dayak and Tidung",
+"dance": "Dayak dances",
+"known": "Indonesia's newest province before Papua's (2012), on the Malaysian border",
+"city": "Tarakan (the capital is Tanjung Selor)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 9,
+"of": 38
+},
+"flagKey": "id/ID-KU",
+"notTypo": [
+"South Kalimantan"
+],
+"capLL": [
+[
+117.367,
+2.837
+]
+]
+},
+{
+"iso": "ID-MU",
+"id": "ID-MU",
+"name": "North Maluku",
+"names": [
+"North Maluku",
+"Maluku Utara",
+"North Moluccas"
+],
+"capitals": [
+"Sofifi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-MU",
+"info": {
+"abbr": "MU",
+"kind": "Province",
+"pop": 1373800,
+"popYear": "2025",
+"area": 31466,
+"flag": false,
+"facts": {
+"local": "Maluku Utara",
+"island": "Maluku Islands",
+"ethnic": "Ternatean and Tidorese",
+"dance": "Soya-soya",
+"known": "Ternate and Tidore's clove sultanates and volcanoes",
+"historic": "The Sultanates of Ternate and Tidore",
+"city": "Ternate (the capital is Sofifi)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 27,
+"of": 38
+},
+"flagKey": "id/ID-MU",
+"anchorLL": [
+128.45,
+1.235
+],
+"notTypo": [
+"Maluku"
+],
+"capLL": [
+[
+127.556,
+0.737
+]
+]
+},
+{
+"iso": "ID-SA",
+"id": "ID-SA",
+"name": "North Sulawesi",
+"names": [
+"North Sulawesi",
+"Sulawesi Utara",
+"Sulut"
+],
+"capitals": [
+"Manado"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SA",
+"info": {
+"abbr": "SA",
+"kind": "Province",
+"pop": 2721400,
+"popYear": "2025",
+"area": 14488,
+"flag": false,
+"facts": {
+"local": "Sulawesi Utara",
+"island": "Sulawesi",
+"ethnic": "Minahasa",
+"dance": "Kabasaran (war dance)",
+"wonder": "Bunaken's coral reefs and Tangkoko's tarsiers",
+"known": "Bunaken, Christianity and spicy Manadonese food",
+"dish": "Tinutuan (Manado porridge)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 32,
+"of": 38
+},
+"flagKey": "id/ID-SA",
+"anchorLL": [
+124.154,
+0.663
+],
+"notTypo": [
+"South Sulawesi"
+],
+"capLL": [
+[
+124.85,
+1.48
+]
+]
+},
+{
+"iso": "ID-SU",
+"id": "ID-SU",
+"name": "North Sumatra",
+"names": [
+"North Sumatra",
+"Sumatera Utara",
+"Sumut"
+],
+"capitals": [
+"Medan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SU",
+"info": {
+"abbr": "SU",
+"kind": "Province",
+"pop": 15785800,
+"popYear": "2025",
+"area": 72438,
+"flag": false,
+"facts": {
+"local": "Sumatera Utara",
+"island": "Sumatra",
+"ethnic": "Batak",
+"dance": "Tor-tor (Batak dance)",
+"wonder": "Lake Toba, the world's largest volcanic lake",
+"dish": "Bika ambon and Medan durian",
+"known": "Lake Toba, Medan and orangutans at Bukit Lawang",
+"unesco": "Tropical Rainforest Heritage of Sumatra (Gunung Leuser)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 38
+},
+"flagKey": "id/ID-SU",
+"notTypo": [
+"South Sumatra"
+],
+"capLL": [
+[
+98.648,
+3.582
+]
+]
+},
+{
+"iso": "ID-PA",
+"id": "ID-PA",
+"name": "Papua",
+"names": [
+"Papua"
+],
+"capitals": [
+"Jayapura"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PA",
+"info": {
+"abbr": "PA",
+"kind": "Special autonomy province",
+"pop": 1073600,
+"popYear": "2025",
+"area": 81383,
+"flag": false,
+"facts": {
+"local": "Papua",
+"island": "New Guinea",
+"ethnic": "Papuan peoples",
+"dance": "Yospan",
+"known": "Jayapura, Lake Sentani and the northern coast",
+"historic": "Special autonomy since 2001"
+},
+"coastal": true,
+"borders": [
+"Papua New Guinea"
+],
+"areaRank": 7,
+"of": 38
+},
+"flagKey": "id/ID-PA",
+"capLL": [
+[
+140.7,
+-2.533
+]
+]
+},
+{
+"iso": "ID-RI",
+"id": "ID-RI",
+"name": "Riau",
+"names": [
+"Riau"
+],
+"capitals": [
+"Pekanbaru"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-RI",
+"info": {
+"abbr": "RI",
+"kind": "Province",
+"pop": 6811200,
+"popYear": "2025",
+"area": 89901,
+"flag": false,
+"facts": {
+"local": "Riau",
+"island": "Sumatra",
+"ethnic": "Malay",
+"dance": "Zapin",
+"known": "Oil, palm oil and Malay culture",
+"company": "Pertamina's Dumai refinery",
+"historic": "The Sultanate of Siak"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 38
+},
+"flagKey": "id/ID-RI",
+"notTypo": [
+"Riau Islands"
+],
+"capLL": [
+[
+101.423,
+0.567
+]
+]
+},
+{
+"iso": "ID-KR",
+"id": "ID-KR",
+"name": "Riau Islands",
+"names": [
+"Riau Islands",
+"Kepulauan Riau",
+"Kepri"
+],
+"capitals": [
+"Tanjung Pinang",
+"Tanjungpinang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KR",
+"info": {
+"abbr": "KR",
+"kind": "Province",
+"pop": 2213500,
+"popYear": "2025",
+"area": 8170,
+"flag": false,
+"facts": {
+"local": "Kepulauan Riau",
+"island": "Riau Archipelago",
+"ethnic": "Malay",
+"dance": "Zapin",
+"known": "Batam's factories and ferries to Singapore",
+"city": "Batam (the capital is Tanjung Pinang)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 35,
+"of": 38
+},
+"flagKey": "id/ID-KR",
+"anchorLL": [
+108.181,
+3.972
+],
+"notTypo": [
+"Riau"
+],
+"capLL": [
+[
+104.448,
+0.918
+]
+]
+},
+{
+"iso": "ID-KS",
+"id": "ID-KS",
+"name": "South Kalimantan",
+"names": [
+"South Kalimantan",
+"Kalimantan Selatan",
+"Kalsel"
+],
+"capitals": [
+"Banjarbaru"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KS",
+"info": {
+"abbr": "KS",
+"kind": "Province",
+"pop": 4323300,
+"popYear": "2025",
+"area": 37125,
+"flag": false,
+"facts": {
+"local": "Kalimantan Selatan",
+"island": "Kalimantan (Borneo)",
+"ethnic": "Banjar",
+"dance": "Sasirangan cloth",
+"landmark": "Lok Baintan floating market",
+"known": "Floating markets and Martapura's diamonds",
+"city": "Banjarmasin (the capital is Banjarbaru)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 38
+},
+"flagKey": "id/ID-KS",
+"notTypo": [
+"North Kalimantan"
+],
+"capLL": [
+[
+116.833,
+-3.442
+]
+]
+},
+{
+"iso": "ID-PS",
+"id": "ID-PS",
+"name": "South Papua",
+"names": [
+"South Papua",
+"Papua Selatan"
+],
+"capitals": [
+"Merauke"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PS",
+"info": {
+"abbr": "PS",
+"kind": "Special autonomy province",
+"pop": 549700,
+"popYear": "2025",
+"area": 117859,
+"flag": false,
+"facts": {
+"local": "Papua Selatan",
+"island": "New Guinea",
+"ethnic": "Marind and Asmat",
+"dance": "Asmat woodcarving",
+"wonder": "Wasur and Lorentz National Parks' wetlands",
+"known": "Asmat carvings and Merauke's swamps",
+"unesco": "Lorentz National Park (shared)"
+},
+"coastal": true,
+"borders": [
+"Papua New Guinea"
+],
+"areaRank": 4,
+"of": 38
+},
+"flagKey": "id/ID-PS",
+"capLL": [
+[
+140.402,
+-8.493
+]
+]
+},
+{
+"iso": "ID-SN",
+"id": "ID-SN",
+"name": "South Sulawesi",
+"names": [
+"South Sulawesi",
+"Sulawesi Selatan"
+],
+"capitals": [
+"Makassar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SN",
+"info": {
+"abbr": "SN",
+"kind": "Province",
+"pop": 9563100,
+"popYear": "2025",
+"area": 45324,
+"flag": false,
+"facts": {
+"local": "Sulawesi Selatan",
+"island": "Sulawesi",
+"ethnic": "Bugis, Makassarese and Toraja",
+"dance": "Pakarena",
+"landmark": "Fort Rotterdam in Makassar and Tana Toraja's tongkonan houses",
+"known": "Toraja funerals, Bugis sailors and pinisi boats (UNESCO)",
+"dish": "Coto Makassar",
+"historic": "The Sultanate of Gowa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 38
+},
+"flagKey": "id/ID-SN",
+"notTypo": [
+"North Sulawesi"
+],
+"capLL": [
+[
+119.43,
+-5.138
+]
+]
+},
+{
+"iso": "ID-SS",
+"id": "ID-SS",
+"name": "South Sumatra",
+"names": [
+"South Sumatra",
+"Sumatera Selatan"
+],
+"capitals": [
+"Palembang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SS",
+"info": {
+"abbr": "SS",
+"kind": "Province",
+"pop": 8928500,
+"popYear": "2025",
+"area": 86772,
+"flag": false,
+"facts": {
+"local": "Sumatera Selatan",
+"island": "Sumatra",
+"ethnic": "Malay (Palembang)",
+"dance": "Gending Sriwijaya",
+"dish": "Pempek (fish cakes)",
+"landmark": "The Ampera Bridge over the Musi",
+"historic": "Srivijaya, the maritime empire based at Palembang (7th–13th centuries)",
+"known": "Pempek, the Musi River and the 2018 Asian Games"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 38
+},
+"flagKey": "id/ID-SS",
+"notTypo": [
+"North Sumatra"
+],
+"capLL": [
+[
+104.748,
+-2.978
+]
+]
+},
+{
+"iso": "ID-SG",
+"id": "ID-SG",
+"name": "Southeast Sulawesi",
+"names": [
+"Southeast Sulawesi",
+"Sulawesi Tenggara",
+"Sultra"
+],
+"capitals": [
+"Kendari"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SG",
+"info": {
+"abbr": "SG",
+"kind": "Province",
+"pop": 2836700,
+"popYear": "2025",
+"area": 36139,
+"flag": false,
+"facts": {
+"local": "Sulawesi Tenggara",
+"island": "Sulawesi",
+"ethnic": "Tolaki and Butonese",
+"dance": "Lulo",
+"wonder": "Wakatobi's reefs",
+"known": "Wakatobi diving and Buton's fortress (the world's largest)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 24,
+"of": 38
+},
+"flagKey": "id/ID-SG",
+"capLL": [
+[
+122.597,
+-3.955
+]
+]
+},
+{
+"iso": "ID-PD",
+"id": "ID-PD",
+"name": "Southwest Papua",
+"names": [
+"Southwest Papua",
+"Papua Barat Daya"
+],
+"capitals": [
+"Sorong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PD",
+"info": {
+"abbr": "PD",
+"kind": "Special autonomy province",
+"pop": 636400,
+"popYear": "2025",
+"area": 39103,
+"flag": false,
+"facts": {
+"local": "Papua Barat Daya",
+"island": "New Guinea",
+"ethnic": "Moi and other Papuan peoples",
+"dance": "Papuan dances",
+"wonder": "Raja Ampat, the richest coral reefs on Earth",
+"known": "Raja Ampat and the oil town of Sorong"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 38
+},
+"flagKey": "id/ID-PD",
+"capLL": [
+[
+131.285,
+-0.855
+]
+]
+},
+{
+"iso": "ID-JB",
+"id": "ID-JB",
+"name": "West Java",
+"names": [
+"West Java",
+"Jawa Barat",
+"Jabar"
+],
+"capitals": [
+"Bandung"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-JB",
+"info": {
+"abbr": "JB",
+"kind": "Province",
+"pop": 50759000,
+"popYear": "2025",
+"area": 37053,
+"flag": false,
+"facts": {
+"local": "Jawa Barat",
+"island": "Java",
+"ethnic": "Sundanese",
+"dance": "Jaipongan and angklung (UNESCO)",
+"wonder": "Tangkuban Perahu volcano",
+"club": "Persib Bandung",
+"known": "Indonesia's most populous province: Bandung, tea and Bogor's gardens",
+"city": "Bekasi (the capital is Bandung)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 23,
+"of": 38
+},
+"flagKey": "id/ID-JB",
+"notTypo": [
+"East Java"
+],
+"capLL": [
+[
+107.568,
+-6.948
+]
+]
+},
+{
+"iso": "ID-KB",
+"id": "ID-KB",
+"name": "West Kalimantan",
+"names": [
+"West Kalimantan",
+"Kalimantan Barat",
+"Kalbar"
+],
+"capitals": [
+"Pontianak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-KB",
+"info": {
+"abbr": "KB",
+"kind": "Province",
+"pop": 5766000,
+"popYear": "2025",
+"area": 147018,
+"flag": false,
+"facts": {
+"local": "Kalimantan Barat",
+"island": "Kalimantan (Borneo)",
+"ethnic": "Dayak, Malay and Chinese",
+"dance": "Dayak dances",
+"river": "Kapuas, Indonesia's longest river",
+"landmark": "The Equator Monument in Pontianak",
+"known": "The Equator and the Kapuas river"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 2,
+"of": 38
+},
+"flagKey": "id/ID-KB",
+"notTypo": [
+"East Kalimantan"
+],
+"capLL": [
+[
+109.32,
+-0.03
+]
+]
+},
+{
+"iso": "ID-NB",
+"id": "ID-NB",
+"name": "West Nusa Tenggara",
+"names": [
+"West Nusa Tenggara",
+"Nusa Tenggara Barat",
+"NTB"
+],
+"capitals": [
+"Mataram"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-NB",
+"info": {
+"abbr": "NB",
+"kind": "Province",
+"pop": 5731100,
+"popYear": "2025",
+"area": 19632,
+"flag": false,
+"facts": {
+"local": "Nusa Tenggara Barat",
+"island": "Lombok and Sumbawa",
+"ethnic": "Sasak",
+"dance": "Peresean (stick fighting)",
+"high": "Mount Rinjani (3,726 m)",
+"known": "Lombok, the Gili Islands and Mount Rinjani",
+"historic": "Tambora's 1815 eruption, the largest in recorded history"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 29,
+"of": 38
+},
+"flagKey": "id/ID-NB",
+"anchorLL": [
+117.208,
+-8.721
+],
+"notTypo": [
+"East Nusa Tenggara"
+],
+"capLL": [
+[
+116.135,
+-8.58
+]
+]
+},
+{
+"iso": "ID-PB",
+"id": "ID-PB",
+"name": "West Papua",
+"names": [
+"West Papua",
+"Papua Barat"
+],
+"capitals": [
+"Manokwari"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-PB",
+"info": {
+"abbr": "PB",
+"kind": "Special autonomy province",
+"pop": 587600,
+"popYear": "2025",
+"area": 60309,
+"flag": false,
+"facts": {
+"local": "Papua Barat",
+"island": "New Guinea",
+"ethnic": "Arfak and other Papuan peoples",
+"dance": "Tumbu tanah",
+"known": "Manokwari, Cenderawasih Bay's whale sharks and the Arfak Mountains"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 38
+},
+"flagKey": "id/ID-PB",
+"anchorLL": [
+133.041,
+-1.717
+],
+"notTypo": [
+"Papua"
+],
+"capLL": [
+[
+134.069,
+-0.871
+]
+]
+},
+{
+"iso": "ID-SR",
+"id": "ID-SR",
+"name": "West Sulawesi",
+"names": [
+"West Sulawesi",
+"Sulawesi Barat"
+],
+"capitals": [
+"Mamuju"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SR",
+"info": {
+"abbr": "SR",
+"kind": "Province",
+"pop": 1525300,
+"popYear": "2025",
+"area": 16591,
+"flag": false,
+"facts": {
+"local": "Sulawesi Barat",
+"island": "Sulawesi",
+"ethnic": "Mandar",
+"dance": "Sandeq sailing boats",
+"known": "Mandar sailors and cocoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 31,
+"of": 38
+},
+"flagKey": "id/ID-SR",
+"capLL": [
+[
+118.889,
+-2.675
+]
+]
+},
+{
+"iso": "ID-SB",
+"id": "ID-SB",
+"name": "West Sumatra",
+"names": [
+"West Sumatra",
+"Sumatera Barat"
+],
+"capitals": [
+"Padang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-SB",
+"info": {
+"abbr": "SB",
+"kind": "Province",
+"pop": 5914300,
+"popYear": "2025",
+"area": 42108,
+"flag": false,
+"facts": {
+"local": "Sumatera Barat",
+"island": "Sumatra",
+"ethnic": "Minangkabau",
+"dance": "Tari piring (plate dance)",
+"dish": "Rendang, often voted the world's best dish",
+"landmark": "Rumah gadang houses with buffalo-horn roofs",
+"known": "Rendang, Padang restaurants and the matrilineal Minangkabau",
+"unesco": "Ombilin coal mine, Sawahlunto"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 38
+},
+"flagKey": "id/ID-SB",
+"capLL": [
+[
+100.358,
+-0.958
+]
+]
+},
+{
+"iso": "ID-YO",
+"id": "ID-YO",
+"name": "Yogyakarta",
+"names": [
+"Yogyakarta",
+"Daerah Istimewa Yogyakarta",
+"Special Region of Yogyakarta",
+"DIY",
+"Jogja"
+],
+"capitals": [
+"Yogyakarta",
+"Jogja",
+"Jogjakarta"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "ID-YO",
+"info": {
+"abbr": "YO",
+"kind": "Special region (a sultanate)",
+"pop": 3781500,
+"popYear": "2025",
+"area": 3170,
+"flag": false,
+"facts": {
+"local": "Daerah Istimewa Yogyakarta",
+"island": "Java",
+"ethnic": "Javanese",
+"dance": "The Ramayana ballet at Prambanan",
+"dish": "Gudeg (young jackfruit stew)",
+"landmark": "The Kraton, the Sultan's palace",
+"unesco": "Prambanan and the Cosmological Axis of Yogyakarta",
+"known": "A living sultanate, students and batik",
+"historic": "The Sultanate of Yogyakarta, the only sultan who is also a governor"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 37,
+"of": 38
+},
+"flagKey": "id/ID-YO",
+"capLL": [
+[
+110.375,
+-7.78
+]
+]
+}
+]
