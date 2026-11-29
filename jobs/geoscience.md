@@ -132,5 +132,43 @@ As for the country maps: each source's licence is recorded with its download, cr
 ## Log
 
 - 2026-11-28: stage 1 built and tested (see "Stage 1: done" above).
+- 2026-11-29: **stage 2 built (currents and winds), in the preview, not pushed.** Two layers: **Ocean currents** (28, warm orange
+  / cold blue) and **Winds** (the six wind belts as curved streamlines all round the world, and four jet streams), drawn by
+  hand in tools/build_flows.py from the standard circulation maps (general shapes, not measured) -> data/earth/currents.json,
+  winds.json (85 KB, cached for offline). Dashes flow along each line on a canvas of their own over the map (#earthAnim:
+  only it redraws, about 30 times a second; nothing while the app is hidden; still dashes when the phone asks for less
+  motion), with a faint track and small arrowheads on the map so the direction shows even when still. Cards: speed,
+  warm or cold, ocean, facts, a note; the wind belts' and jet streams' cards show the three circulation cells (Hadley,
+  Ferrel, Polar) side on, the belt's own cell lit, a jet stream marked where two cells meet. Groups: Oceans now includes
+  the currents; a new "Currents & winds" group. Decisions to check: the Somali Current drawn in its summer direction
+  (it reverses with the monsoon); the North Pacific Current marked warm (it's mild); the wind belts drawn every 30° of
+  longitude over land and sea alike (a textbook picture, not the day's weather); no monsoon or local winds yet.
+- 2026-11-29 (later), the user's changes to stage 2: **shapes** tell them apart: currents are ribbons with dashes moving along
+  them and solid arrowheads, winds trails of moving dots with open arrowheads. **Seasons:** a month bar on the map (top
+  left: back, the month, on, play/pause; it plays through the year, one month every 2.5 s, from the current month; a
+  tap on back or on stops it; still when the phone asks for less motion). The wind belts and jet streams move with the
+  tropical rain belt (about 5° each way, furthest north in July and August; the northern polar jet twice as far); the
+  Indian Ocean's monsoons come and go (south-west June to September, north-east December to March), with their two
+  monsoon currents; the Somali Current turns round (south November to March). The Layers panel's ✕ stays at the top.
+- 2026-11-29 (later still): the wind dots slowed to under half their speed; every wind line has a faint track the dots
+  follow (the polar easterlies start a little further from the poles, where they crowded); the months glide into each
+  other (the wind belts move a little every eighth of a month; a monsoon, a monsoon current or the Somali Current's
+  other direction fades in or out over the last third of the month; a tap on back or on glides there in 0.6 s). All of
+  the currents and winds are on their own canvas now, so the map isn't drawn again as the months go by.
+- 2026-11-29: the winds' dots are drawn along the lines projected afresh each frame at the season's exact latitude (no
+  steps: the stepped paths made the dots hop along the lines, worst zoomed out); every line gets at least one arrowhead
+  (the polar winds had none at world zoom).
+- **2026-11-29: stage 2 parked by the user** (in the preview, not pushed; to come back to). Improvements to make then:
+  1. **Arrowheads should move forward along the lines.** As the months change they slide backwards: they're placed at
+     fixed distances from each line's start, so when a line shifts and its length on screen changes they drift
+     against the flow. Tie them to the flow instead (moving along with the dots, or fixed to points on the line).
+  2. **Dots fading in and out** along each stream (each dot fading in at its start and out at its end, or a soft
+     fade by age) for a seamless, smoother look, instead of dots popping on and off at the ends of the lines.
+  3. **Hurricane simulation, maybe:** tropical cyclones forming over warm seas in their season (Atlantic hurricanes
+     June to November, typhoons, cyclones), drifting west with the trade winds and curving away towards the poles,
+     spinning the right way for each hemisphere. Could use the real tracks (NOAA's IBTrACS, public domain) for famous
+     storms, or a few typical seasonal tracks.
+  4. **The monsoon's turbulence, maybe:** the monsoon seasons drawn less smoothly (swirls and changeable flow, the
+     onset bursts), so they read differently from the steady trade winds.
 - 2026-11-28 (later), the user after trying stage 1: the layers are chosen in the Earth tab before Start (still changeable on the map); country borders are the map's Borders chip, not in the Layers panel; the card folds away to just its name (it took too much of the screen). Ridges and trenches should look more natural: ideas under stage 4 (with the bathymetry), nothing built yet.
 - 2026-11-28: plan written with the user (their list plus ideas 1–8 and 10–15; biomes left out; games later). The five questions answered the same day; `js/quakes-live.js` written and tested.

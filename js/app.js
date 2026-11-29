@@ -1377,7 +1377,7 @@
     $("lcFlag").hidden = true;
     $("lcName").textContent = c.name;
     $("lcSub").textContent = c.sub || "";
-    $("lcMain").innerHTML = facts(c.rows || []) + (c.note ? `<p class="dspnote">${esc(c.note)}</p>` : "");
+    $("lcMain").innerHTML = facts(c.rows || []) + (c.note ? `<p class="dspnote">${esc(c.note)}</p>` : "") + (c.diagram || ""); // (a diagram: js/earth.js's own markup)
     earthCardMore(null, c);
     setLearnMore(false);
     $("focusBtn").hidden = true;

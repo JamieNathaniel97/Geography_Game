@@ -15,17 +15,20 @@
     { id: "hotspots", label: "Hotspots", desc: "and the island chains they leave" },
     { id: "ring", label: "Ring of Fire", desc: "round the Pacific" },
     { id: "seas", label: "Seas & oceans", desc: "161 named seas, gulfs and bays" },
+    { id: "currents", label: "Ocean currents", desc: "28 warm and cold currents, flowing" },
+    { id: "winds", label: "Winds", desc: "the wind belts and jet streams, flowing" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
     { label: "Plates", on: ["plates", "boundaries", "features"] },
     { label: "Ring of Fire", on: ["ring", "features", "volcanoes"] },
     { label: "Volcanoes", on: ["volcanoes", "hotspots"] },
-    { label: "Oceans", on: ["seas", "features"] },
+    { label: "Oceans", on: ["seas", "features", "currents"] },
+    { label: "Currents & winds", on: ["currents", "winds"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
-    seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json" };
+    seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -33,7 +36,7 @@
   const E = {
     on: new Set(Array.isArray(saved.on) ? saved.on.filter(id => FILES[id]) : DEFAULT),
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
-    data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {},
+    data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
     hits: { volc: [], hot: [] },
   };
 
@@ -75,6 +78,8 @@
         last: r[c.last], country: d.countries[r[c.country]], pri: r[c.pri], setting: d.settings[r[c.setting]], rock: d.rocks[r[c.rock]],
         famous: r[c.famous] }));
     }
+    if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
+    if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
       d.forEach(h => { h.line = h.chain ? { type: "LineString", coordinates: h.chain.map(p => [p[0], p[1]]) } : null; });
     }
@@ -87,7 +92,8 @@
     const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
     E.col = { plates: [0, 1, 2, 3, 4, 5].map(i => v("--e-plate-" + i)), divergent: v("--e-div"), convergent: v("--e-conv"),
       transform: v("--e-trans"), volc: v("--e-volc"), hot: v("--e-hot"), ring: v("--e-ring"), sea: v("--e-sea"),
-      fg: v("--fg"), halo: v("--halo"), panel: v("--panel"), sel: v("--flash"), bg: v("--bg") };
+      fg: v("--fg"), halo: v("--halo"), panel: v("--panel"), sel: v("--flash"), bg: v("--bg"),
+      warm: v("--e-warm"), cold: v("--e-cold"), wind: v("--e-wind"), jet: v("--e-jet") };
   }
 
   // ----- drawing helpers -----
@@ -104,10 +110,11 @@
     }
     return p;
   }
-  // fill or stroke a group of shapes; widths and dashes in screen pixels
-  function paint(view, key, objs, st) {
+  // fill or stroke a group of shapes; widths and dashes in screen pixels (offset: how far the dashes have moved along the
+  // lines, for the moving currents and winds); on the map's canvas, or another the same size (`ctx`)
+  function paint(view, key, objs, st, ctx = view.ctx) {
     if (!objs || !objs.length) return;
-    const ctx = view.ctx, dpr = view.dpr, t = view.t;
+    const dpr = view.dpr, t = view.t;
     ctx.save();
     ctx.globalAlpha = st.alpha == null ? 1 : st.alpha;
     ctx.lineJoin = "round"; ctx.lineCap = "round";
@@ -115,6 +122,7 @@
       if (st.fill) { ctx.fillStyle = st.fill; if (p) ctx.fill(p); else ctx.fill(); }
       if (st.stroke) {
         ctx.strokeStyle = st.stroke; ctx.lineWidth = st.width / k; ctx.setLineDash(st.dash ? st.dash.map(d => d / k) : []);
+        if (st.offset) ctx.lineDashOffset = st.offset / k;
         if (p) ctx.stroke(p); else ctx.stroke();
       }
     };
@@ -148,7 +156,12 @@
   function screenLines(view, f) {
     const out = [];
     if (view.mode === "flat") {
-      if (f._bv !== view.flat) { f._b = linesOf(f.geometry || f).map(l => l.map(p => view.flat(p))); f._bv = view.flat; }
+      if (f._bv !== view.flat) { // (cut where a line would jump across the map: it crosses the map's edge there)
+        f._b = []; f._bv = view.flat;
+        linesOf(f.geometry || f).forEach(l => { let cur = [];
+          l.forEach(p => { const b = view.flat(p); if (cur.length && Math.abs(b[0] - cur[cur.length - 1][0]) > view.BW / 2) { f._b.push(cur); cur = []; } cur.push(b); });
+          if (cur.length > 1) f._b.push(cur); });
+      }
       const t = view.t;
       view.copies().forEach(dx => f._b.forEach(l => out.push(l.map(b => [t.x + dx + b[0] * t.k, t.y + b[1] * t.k]))));
       return out;
@@ -201,6 +214,8 @@
       paint(view, "sel:" + sel.kind + sel.id, [sel.o], { stroke: col.sel, width: 6, alpha: 0.9 });
     }
     if (on("hotspots")) paint(view, "chains", D.hotspots.filter(h => h.line).map(h => h.line), { stroke: col.hot, width: 1.6, dash: [1, 4], alpha: 0.85 });
+    // (the currents and winds are drawn on their own canvas, as the months glide by: drawFlows; their names here)
+    const F = flowsFor(E.month);
     const ctx = view.ctx;
     ctx.save(); ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
     const boxes = [];
@@ -214,12 +229,251 @@
     // labels: oceans and plates first, then the named lines, the seas, the volcanoes
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
-    if (on("features")) drawLineLabels(view, ctx, fits);
+    if (on("features")) drawLineLabels(view, ctx, fits, D.features.features);
+    if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
     if (on("hotspots") && ppd > 5) E.hits.hot.forEach(h => label(ctx, h.o.name.replace(/ hotspot$/, ""), h.x + 9, h.y, fits, { colour: col.hot, align: "left" }));
     if (on("volcanoes") && ppd > 6) E.hits.volc.forEach(h => { if (h.v.pri === 0 || ppd > 25) label(ctx, h.v.name, h.x + 7, h.y + 1, fits, { colour: col.fg, align: "left", size: 10 }); });
     ctx.restore();
+    kick(); // (the moving dashes follow the map)
+    syncMonthBar();
   }
+  // small arrowheads along each line, every `gap` px on screen, pointing the way it flows (also when nothing moves)
+  function drawArrows(view, ctx, feats, colourOf, gap, filled) {
+    for (const f of feats) arrowsOn(view, ctx, screenLines(view, f), colourOf(f), gap, filled);
+  }
+  function arrowsOn(view, ctx, ls, colour, gap, filled) {
+    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ctx.fillStyle = colour;
+    {
+      for (const l of ls) {
+        let L = 0; for (let i = 1; i < l.length; i++) L += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]);
+        if (L < 14) continue;
+        for (let d = L < gap ? L * 0.55 - 4 : gap / 2; d < L - 4; d += gap) {
+          const p = pointAt(l, d + 4), q = pointAt(l, d);
+          if (p[0] < -10 || p[0] > view.w + 10 || p[1] < -10 || p[1] > view.h + 10) continue;
+          const a = Math.atan2(p[1] - q[1], p[0] - q[0]), s = filled ? 7 : 5.5;
+          ctx.beginPath(); ctx.moveTo(p[0] - s * Math.cos(a - 0.6), p[1] - s * Math.sin(a - 0.6)); ctx.lineTo(p[0], p[1]);
+          ctx.lineTo(p[0] - s * Math.cos(a + 0.6), p[1] - s * Math.sin(a + 0.6));
+          if (filled) { ctx.closePath(); ctx.fill(); } else ctx.stroke();
+        }
+      }
+    }
+  }
+
+  // ----- the moving currents and winds, on a canvas of their own over the map, so only they are drawn again each frame
+  // (about 30 a second; none while the app is hidden; still when the phone asks for less motion). Water: a ribbon with
+  // dashes moving along it and solid arrowheads; air: trails of dots moving along a faint track, with open arrowheads.
+  let anim = null, raf = 0, lastT = 0, prevT = 0;
+  const still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const flowsOn = () => !!E.view && ((E.on.has("currents") && E.data.currents) || (E.on.has("winds") && E.data.winds));
+  function drawFlows(view, ctx, ms) {
+    const D = E.data, col = E.col, F = flowsAt(E.monthF);
+    // the steady ones as groups (one path each); the ones fading in or out (a season starting or ending) each on its own
+    const layer = (list, key, style, colourOf, arrows) => {
+      const full = list.filter(o => o.p >= 1), fading = list.filter(o => o.p > 0 && o.p < 1);
+      if (full.length) style(full.map(o => o.f), key + ":" + full.map(o => o.v).join(","), 1);
+      fading.forEach(o => style([o.f], key + ":" + o.v, o.p));
+      ctx.save(); ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+      list.forEach(o => { if (o.p > 0) { ctx.globalAlpha = o.p; drawArrows(view, ctx, [o.f], colourOf, arrows[0], arrows[1]); } });
+      ctx.restore();
+    };
+    if (E.on.has("winds") && D.winds) {
+      const sh = 5 * Math.cos(2 * Math.PI * (wrapM(E.monthF) - 7.5) / 12), selId = E.sel && E.sel.kind === "wind" ? E.sel.id : null;
+      ctx.save(); ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0); ctx.lineCap = "round"; ctx.lineJoin = "round";
+      for (const o of variantsOf().wins) {
+        const p = presence(o.months, E.monthF); if (p <= 0) continue;
+        const f = o.f, jet = f.properties.kind === "jet", c = jet ? col.jet : col.wind, ls = windLines(view, f, sh * (f.properties.shift || 0));
+        if (f.properties.id === selId) { ctx.globalAlpha = 0.75 * p; ctx.strokeStyle = col.sel; ctx.lineWidth = 6; strokeLines(ctx, ls); }
+        ctx.globalAlpha = 0.28 * p; ctx.strokeStyle = c; ctx.lineWidth = 1.2; strokeLines(ctx, ls);
+        ctx.globalAlpha = 0.95 * p; ctx.fillStyle = c; dotsAlong(ctx, ls, jet ? 10 : 11, ms * (jet ? 0.028 : 0.014), jet ? 2 : 1.5, view);
+        arrowsOn(view, ctx, ls, c, 150, false);
+      }
+      ctx.restore();
+    }
+    if (E.on.has("currents") && D.currents) ["warm", "cold"].forEach(k => {
+      const cur = (fs, key, a) => {
+        paint(view, "c" + key, fs, { stroke: col[k], width: 4.5, alpha: 0.38 * a }, ctx);
+        paint(view, "c" + key, fs, { stroke: col[k], width: 2.6, alpha: a, dash: [10, 12], offset: -ms * 0.02 }, ctx);
+      };
+      layer(F.currents.filter(o => o.f.properties.kind === k), k, cur, () => col[k], [120, true]);
+    });
+    // the tapped one, where it is now
+    const sel = E.sel;
+    if (sel && sel.kind === "current") {
+      const o = F.currents.filter(x => x.f.properties.id === sel.id && x.p > 0).sort((a, b) => b.p - a.p)[0];
+      if (o) paint(view, "sel:current" + o.v, [o.f], { stroke: col.sel, width: 6, alpha: 0.75 * o.p }, ctx);
+    }
+  }
+
+  // a wind's lines on screen now (CSS px), moved `sh` degrees north for the season: cut where the globe hides them or a
+  // line crosses the flat map's edge, and on every copy of the world on screen
+  function windLines(view, f, sh) {
+    const out = [], ls = lines(f.geometry), lat = y => Math.max(-89, Math.min(89, y + sh));
+    if (view.mode === "flat") {
+      const t = view.t, W = view.BW, base = [];
+      ls.forEach(l => {
+        let cur = [];
+        for (const [x, y] of l) { const b = view.flat([x, lat(y)]); if (cur.length && Math.abs(b[0] - cur[cur.length - 1][0]) > W / 2) { base.push(cur); cur = []; } cur.push(b); }
+        if (cur.length > 1) base.push(cur);
+      });
+      view.copies().filter(dx => t.x + dx + W * t.k > 0 && t.x + dx < view.w).forEach(dx => base.forEach(l => out.push(l.map(b => [t.x + dx + b[0] * t.k, t.y + b[1] * t.k]))));
+      return out;
+    }
+    const V = view.gpCache().V, M = V.M, R = Math.PI / 180, edge = Math.sin(0.01); // (the globe's view, as globePoint)
+    ls.forEach(l => {
+      let cur = [];
+      for (const [x, y0] of l) {
+        const y = lat(y0) * R, cl = Math.cos(y), u0 = cl * Math.cos(x * R), u1 = cl * Math.sin(x * R), u2 = Math.sin(y);
+        if (M[0] * u0 + M[1] * u1 + M[2] * u2 > edge) cur.push([V.tx + V.k * (M[3] * u0 + M[4] * u1 + M[5] * u2), V.ty - V.k * (M[6] * u0 + M[7] * u1 + M[8] * u2)]);
+        else { if (cur.length > 1) out.push(cur); cur = []; }
+      }
+      if (cur.length > 1) out.push(cur);
+    });
+    return out;
+  }
+  function strokeLines(ctx, ls) {
+    ctx.beginPath();
+    for (const l of ls) { ctx.moveTo(l[0][0], l[0][1]); for (let i = 1; i < l.length; i++) ctx.lineTo(l[i][0], l[i][1]); }
+    ctx.stroke();
+  }
+  // dots every `gap` px along each line, moved `off` px along it (they flow as `off` grows)
+  function dotsAlong(ctx, ls, gap, off, r, view) {
+    ctx.beginPath();
+    for (const l of ls) {
+      let d = off % gap, along = 0;
+      for (let i = 1; i < l.length; i++) {
+        const ax = l[i - 1][0], ay = l[i - 1][1], sx = l[i][0] - ax, sy = l[i][1] - ay, seg = Math.hypot(sx, sy);
+        while (d <= along + seg) {
+          const u = seg ? (d - along) / seg : 0, x = ax + sx * u, y = ay + sy * u;
+          if (x > -4 && x < view.w + 4 && y > -4 && y < view.h + 4) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI); }
+          d += gap;
+        }
+        along += seg;
+      }
+    }
+    ctx.fill();
+  }
+
+  // ----- seasons. The month shown glides on (E.monthF: 1 is the start of January, 1.5 the middle; 13 wraps to 1): the
+  // wind belts and jet streams move north and south with the tropical rain belt (about 5 degrees each way, furthest north
+  // in July and August), redrawn every eighth of a month; a current or wind only there in some months (the monsoons,
+  // the monsoon currents, each way of the Somali Current) fades in or out over the last third of the month. The month
+  // bar names the month, plays through the year (a month every 2.5 s) and steps back or on (gliding there).
+  const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  const STEPS = 8, MONTH_MS = 2500;
+  const lines = g => (g.type === "LineString" ? [g.coordinates] : g.coordinates);
+  const withLines = (f, ls) => ({ type: "Feature", id: f.id, properties: f.properties,
+    geometry: ls.length === 1 ? { type: "LineString", coordinates: ls[0] } : { type: "MultiLineString", coordinates: ls } });
+  const wrapM = m => ((m - 1) % 12 + 12) % 12 + 1; // (1 to 12.999)
+  // every way a current or wind can be: a current that turns round is two (the other way only in its "rev" months)
+  let variants = null;
+  function variantsOf() {
+    const D = E.data;
+    if (variants && variants.cur === D.currents && variants.win === D.winds) return variants;
+    const all = m => Array.from({ length: 12 }, (_, i) => i + 1).filter(x => !m.includes(x));
+    const curs = [];
+    (D.currents ? D.currents.features : []).forEach(f => {
+      const r = f.properties.rev;
+      if (!r) { curs.push({ f, v: f.properties.id, months: f.properties.months }); return; }
+      curs.push({ f, v: f.properties.id, months: all(r) });
+      curs.push({ f: withLines(f, lines(f.geometry).map(l => l.slice().reverse()).reverse()), v: f.properties.id + "~", months: r });
+    });
+    const wins = (D.winds ? D.winds.features : []).map(f => ({ f, v: f.properties.id, months: f.properties.months }));
+    return (variants = { cur: D.currents, win: D.winds, curs, wins, shifted: new Map() });
+  }
+  // how much of a thing there is at month position mf: 1 in its months, 0 out of them, fading over the last third
+  const presence = (months, mf) => {
+    if (!months) return 1;
+    const m0 = Math.floor(wrapM(mf)), m1 = m0 % 12 + 1, t = Math.max(0, Math.min(1, (wrapM(mf) - m0 - 0.667) / 0.333));
+    return (months.includes(m0) ? 1 - t : 0) + (months.includes(m1) ? t : 0);
+  };
+  // the currents and winds at month position mf: each with its presence (p); winds moved to the nearest eighth of a month
+  function flowsAt(mf) {
+    const V = variantsOf(), q = Math.round((wrapM(mf) - 1) * STEPS) % (12 * STEPS), mq = 1 + q / STEPS;
+    let w = V.shifted.get(q);
+    if (!w) {
+      const sh = 5 * Math.cos(2 * Math.PI * (mq - 7.5) / 12);
+      w = V.wins.map(o => ({ ...o, f: o.f.properties.shift
+        ? withLines(o.f, lines(o.f.geometry).map(l => l.map(([x, y]) => [x, Math.max(-89, Math.min(89, y + sh * o.f.properties.shift))]))) : o.f }));
+      V.shifted.set(q, w);
+    }
+    return { q, currents: V.curs.map(o => ({ ...o, p: presence(o.months, mf) })), winds: w.map(o => ({ ...o, p: presence(o.months, mf) })) };
+  }
+  // a month's currents and winds (its start): those there, as features (the card and the taps, the names, the tests)
+  function flowsFor(m) {
+    const F = flowsAt(m), cur = F.currents.filter(o => o.p > 0.5).map(o => o.f), win = F.winds.filter(o => o.p > 0.5).map(o => o.f);
+    return { currents: cur, winds: win, byKind: { warm: cur.filter(f => f.properties.kind === "warm"), cold: cur.filter(f => f.properties.kind === "cold") },
+      belts: win.filter(f => f.properties.kind !== "jet"), jets: win.filter(f => f.properties.kind === "jet") };
+  }
+  let playTimer = 0, target = null;
+  const seasonsShown = () => !!E.view && (E.on.has("currents") || E.on.has("winds"));
+  // the month position changed: a new month's name, its current names and taps
+  function monthMoved() {
+    const m = Math.floor(wrapM(E.monthF));
+    if (m === E.month) return;
+    E.month = m;
+    if (E.sel && (E.sel.kind === "current" || E.sel.kind === "wind")) { // (a tapped one gone this month: its card closes)
+      const F = flowsFor(m);
+      if (!(E.sel.kind === "current" ? F.currents : F.winds).some(f => f.properties.id === E.sel.id)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
+    }
+    syncMonthBar();
+    if (E.view) E.view.requestDraw();
+  }
+  // straight to a month (the start of it)
+  function setMonth(m) { target = null; E.monthF = wrapM(m); monthMoved(); kick(); }
+  // a month back or on: gliding there (straight there when nothing moves)
+  function stepMonth(d) {
+    E.playing = false;
+    if (still.matches) { setMonth(Math.floor(E.monthF) + d); return; }
+    target = (target != null ? target : Math.floor(E.monthF)) + d;
+    syncMonthBar(); kick();
+  }
+  // (called on every draw as well: it changes only what's out of date; when nothing moves, the months step on a timer)
+  let barState = "";
+  function syncMonthBar() {
+    const show = seasonsShown(), state = `${show}|${E.month}|${E.playing}`;
+    if (state !== barState) {
+      barState = state;
+      $("monthBar").hidden = !show;
+      $("monthName").textContent = MONTHS[E.month - 1];
+      $("monthPlay").setAttribute("aria-label", E.playing ? "Pause the months" : "Play through the months");
+      $("monthPlay").classList.toggle("on", E.playing);
+      $("monthPlayIcon").setAttribute("d", E.playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z");
+    }
+    const want = show && E.playing && still.matches;
+    if (want && !playTimer) playTimer = setInterval(() => { if (!document.hidden) setMonth(Math.floor(E.monthF) + 1); }, MONTH_MS);
+    else if (!want && playTimer) { clearInterval(playTimer); playTimer = 0; }
+  }
+  $("monthPrev").onclick = () => stepMonth(-1);
+  $("monthNext").onclick = () => stepMonth(1);
+  $("monthPlay").onclick = () => { E.playing = !E.playing; target = null; syncMonthBar(); kick(); };
+  function frame(now) {
+    raf = 0;
+    if (!flowsOn()) { clearAnim(); return; }
+    const moving = !still.matches && !document.hidden;
+    if (moving && now - lastT < 30) { raf = requestAnimationFrame(frame); return; } // (about 30 frames a second)
+    const dt = Math.min(100, prevT ? now - prevT : 0); prevT = now; lastT = now;
+    if (moving) { // the months glide on (playing), or to the month stepped to
+      if (target != null) {
+        const d = target - E.monthF, step = dt / 600;
+        if (Math.abs(d) <= step) { E.monthF = target; target = null; E.monthF = wrapM(E.monthF); } else E.monthF += Math.sign(d) * step;
+      } else if (E.playing) E.monthF = wrapM(E.monthF + dt / MONTH_MS);
+      monthMoved();
+    }
+    const view = E.view, src = view.canvas;
+    if (!anim) { anim = document.createElement("canvas"); anim.id = "earthAnim"; anim.setAttribute("aria-hidden", "true"); src.after(anim); }
+    if (anim.width !== src.width || anim.height !== src.height) { anim.width = src.width; anim.height = src.height; }
+    anim.hidden = false;
+    const ctx = anim.getContext("2d");
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, anim.width, anim.height);
+    drawFlows(view, ctx, still.matches ? 0 : now);
+    if (moving) raf = requestAnimationFrame(frame); else prevT = 0;
+  }
+  function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+  function clearAnim() { if (raf) cancelAnimationFrame(raf); raf = 0; prevT = 0; if (anim) anim.hidden = true; }
+  document.addEventListener("visibilitychange", () => { prevT = 0; if (!document.hidden && flowsOn()) kick(); });
+  if (still.addEventListener) still.addEventListener("change", () => { if (flowsOn()) kick(); });
+
   const ringWidth = ppd => Math.max(9, Math.min(22, ppd * 1.6));
   function drawVolcanoes(view, ctx, ppd) {
     // world zoom: one per screen cell (the famous, then the recent, first); zoomed in: all of them
@@ -281,8 +535,8 @@
     });
   }
   // a name along its line: at the middle of its longest stretch on screen, turned to follow it (kept upright)
-  function drawLineLabels(view, ctx, fits) {
-    E.data.features.features.forEach(f => {
+  function drawLineLabels(view, ctx, fits, feats, colourOf) {
+    feats.forEach(f => {
       let best = null, bl = 0;
       screenLines(view, f).forEach(l => {
         const on = l.filter(p => p[0] > 0 && p[0] < view.w && p[1] > 0 && p[1] < view.h);
@@ -309,7 +563,7 @@
       ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.translate(0, -7);
       ctx.textAlign = "center"; ctx.textBaseline = "middle";
       ctx.lineWidth = 3; ctx.strokeStyle = E.col.halo; ctx.strokeText(name, 0, 0);
-      ctx.fillStyle = E.col.fg; ctx.fillText(name, 0, 0);
+      ctx.fillStyle = colourOf ? colourOf(f) : E.col.fg; ctx.fillText(name, 0, 0);
       ctx.restore();
     });
   }
@@ -330,6 +584,11 @@
     if (!best && on("volcanoes")) { bd = 12; E.hits.volc.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = { kind: "volcano", o: h.v, id: h.v.num }; } }); }
     if (best) return best;
     if (on("features")) { const f = nearestLine(view, D.features.features, x, y, 10); if (f) return { kind: "feature", o: f, id: f.properties.id }; }
+    if (on("currents") || on("winds")) { // (where they are now: the month gliding on)
+      const F = flowsAt(E.monthF), near = (list, reach) => nearestLine(view, list.filter(o => o.p > 0.5).map(o => o.f), x, y, reach);
+      const c = on("currents") && near(F.currents, 10); if (c) return { kind: "current", o: c, id: c.properties.id };
+      const w = on("winds") && near(F.winds, 9); if (w) return { kind: "wind", o: w, id: w.properties.id };
+    }
     if (on("ring") && nearestLine(view, [D.ring], x, y, ringWidth(view.pxPerDeg()) / 2 + 2)) return { kind: "ring", o: D.ring, id: "ring" };
     if (on("boundaries")) { const b = nearestLine(view, D.boundaries.features, x, y, 8); if (b) return { kind: "boundary", o: b, id: D.boundaries.features.indexOf(b) }; }
     const ll = view.lonLatAt(x, y);
@@ -396,10 +655,39 @@
     } else if (h.kind === "hotspot") {
       const o = h.o, oldest = o.chain ? o.chain[o.chain.length - 1][2] : null;
       card({ name: o.name, sub: "Hotspot (mantle plume)", rows: [...(o.facts || []), ["Oldest part of its trail", oldest ? `about ${oldest} million years` : ""]], note: o.note });
+    } else if (h.kind === "current") {
+      card({ name: p.name, sub: `${p.kind === "warm" ? "Warm" : "Cold"} current · ${p.ocean} Ocean`, rows: [["Speed", p.speed], ...p.facts], note: p.note,
+        credit: "Currents drawn from the standard maps of the ocean's surface circulation (NOAA): the shapes are general." });
+    } else if (h.kind === "wind") {
+      const south = /-s$/.test(p.id);
+      card({ name: p.name, sub: p.kind === "jet" ? "Jet stream" : p.kind === "monsoon" ? "Seasonal wind (monsoon)" : `Wind belt · the ${p.cell} cell`, rows: p.facts, note: p.note,
+        diagram: p.kind === "monsoon" ? "" : cellsDiagram(p.kind === "jet" ? null : p.cell, p.kind === "jet" ? (/sub/.test(p.id) ? 30 : 60) : null, south),
+        credit: "Winds drawn from the standard maps of the global circulation: the shapes are general." });
     } else if (h.kind === "sea") {
       card({ name: p.name, sub: p.lake ? "Lake (called a sea)" : p.kind + (p.ocean ? ` · part of the ${p.ocean}` : ""),
         rows: [["Area", km2(p.area)], ["Deepest point", p.deepest]], credit: "Seas: Natural Earth." });
     }
+  }
+  // The three circulation cells of one hemisphere, side on: the Equator on the left, the pole on the right; air rises,
+  // flows aloft, sinks and comes back along the ground as the surface winds. `cell` is lit (Hadley, Ferrel or Polar);
+  // `jet` (30 or 60) marks a jet stream where two cells meet. (Code-made markup: no data in it.)
+  function cellsDiagram(cell, jet, south) {
+    const X = [14, 106, 198, 290], top = 26, bot = 92, cells = [["Hadley", 0, 1, true], ["Ferrel", 1, 2, false], ["Polar", 2, 3, true]];
+    const arrow = (x, y, dir) => `<path d="M${x - 5 * dir} ${y - 4} L${x} ${y} L${x - 5 * dir} ${y + 4}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+    let s = `<svg class="cells" viewBox="0 0 304 136" role="img" aria-label="The three circulation cells: Hadley, Ferrel and Polar">`;
+    for (const [name, a, b, cw] of cells) {
+      const x0 = X[a] + 6, x1 = X[b] - 6, mid = (x0 + x1) / 2, lit = name === cell;
+      s += `<rect x="${x0}" y="${top}" width="${x1 - x0}" height="${bot - top}" rx="22" fill="${lit ? "var(--accent)" : "none"}" fill-opacity="${lit ? 0.18 : 0}" stroke="currentColor" stroke-opacity="${lit ? 0.9 : 0.45}" stroke-width="${lit ? 2 : 1.4}"/>`;
+      // clockwise (Hadley, Polar): poleward aloft, back towards the Equator along the ground; Ferrel the other way
+      s += arrow(mid, top, cw ? 1 : -1) + arrow(mid, bot, cw ? -1 : 1);
+      s += `<text x="${mid}" y="${(top + bot) / 2 + 4}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">${name}</text>`;
+    }
+    const winds = [["Trade winds", 0], ["Westerlies", 1], ["Polar easterlies", 2]];
+    s += `<line x1="8" y1="${bot + 10}" x2="296" y2="${bot + 10}" stroke="currentColor" stroke-opacity=".5"/>`;
+    for (const [w, i] of winds) s += `<text x="${(X[i] + X[i + 1]) / 2}" y="${bot + 24}" text-anchor="middle" font-size="10.5" fill="currentColor" fill-opacity=".8">${w}</text>`;
+    ["0°", "30°", "60°", "90°"].forEach((l, i) => { s += `<text x="${i === 0 ? 4 : X[i]}" y="${top - 10}" text-anchor="${i === 0 ? "start" : "middle"}" font-size="10" fill="currentColor" fill-opacity=".7">${i === 0 ? "Equator" : l + (south ? "S" : "N")}</text>`; });
+    if (jet) { const x = X[jet === 30 ? 1 : 2]; s += `<circle cx="${x}" cy="${top + 2}" r="7" fill="var(--accent)"/><text x="${x}" y="${top + 6}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--panel)">J</text>`; }
+    return s + `</svg>`;
   }
   function plateBoundaryLengths(code) {
     const B = E.data.boundaries; if (!B) return null;
@@ -444,9 +732,10 @@
   function changed() {
     if (E.sel && !layerOf(E.sel.kind)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
     if (E.view) { E.on.forEach(need); E.view.requestDraw(); }
-    save(); sync();
+    save(); sync(); syncMonthBar();
   }
-  const KIND_LAYER = { plate: "plates", boundary: "boundaries", feature: "features", volcano: "volcanoes", hotspot: "hotspots", ring: "ring", sea: "seas" };
+  const KIND_LAYER = { plate: "plates", boundary: "boundaries", feature: "features", volcano: "volcanoes", hotspot: "hotspots", ring: "ring", sea: "seas",
+    current: "currents", wind: "winds" };
   const layerOf = kind => E.on.has(KIND_LAYER[kind]);
   function sync() {
     document.querySelectorAll("#layerList input, #earthLayers input").forEach(i => { i.checked = E.on.has(i.dataset.l); });
@@ -470,18 +759,20 @@
     readColours();
     need("plates"); E.on.forEach(need);
     $("layersBtn").hidden = false;
+    E.playing = !still.matches; // (the months play by themselves, unless the phone asks for less motion)
+    syncMonthBar();
     if (E.hooks.setBorders) E.hooks.setBorders(E.countries);
     view.requestDraw();
   }
   function leave(view) {
     if (view.earth !== api) return;
-    view.earth = null; view.noMarkers = false; E.sel = null; E.view = null;
+    view.earth = null; view.noMarkers = false; E.sel = null; E.view = null; clearAnim(); syncMonthBar();
     $("layersBtn").hidden = true; setPanel(false);
     view.requestDraw();
   }
   function clearSel() { if (E.sel) { E.sel = null; if (E.view) E.view.requestDraw(); } }
 
-  const api = { init, enter, leave, draw, tap, hitTest, readColours, clearSel, closePanel: () => setPanel(false), need, setCountries, sync,
+  const api = { init, enter, leave, draw, tap, hitTest, readColours, clearSel, closePanel: () => setPanel(false), need, setCountries, sync, setMonth, flowsFor, flowsAt,
     state: E, LAYERS, GROUPS };
   GG.Earth = api;
 })();

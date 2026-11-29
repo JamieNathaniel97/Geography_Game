@@ -11,15 +11,15 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
-  T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "features,seas");
+  T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
-  T.eq("…and a checkbox adds one", [...E.state.on].sort().join(","), "features,seas,volcanoes");
+  T.eq("…and a checkbox adds one", [...E.state.on].sort().join(","), "currents,features,seas,volcanoes");
   $("startBtn").click(); await W(400);
   T.eq("Earth mode's banner", $("eyebrow").textContent, "Earth");
-  T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "features,seas,volcanoes");
-  T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "features,seas,volcanoes");
+  T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "currents,features,seas,volcanoes");
+  T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "currents,features,seas,volcanoes");
   T.check("the Layers button and the Borders chip are shown", !$("layersBtn").hidden && !$("bordersBtn").hidden);
   T.check("the map is in Earth mode (layers drawn, no country markers, no borders)", m.earth === E && m.noMarkers && !m.borders);
   const all = ["plates", "boundaries", "features", "volcanoes", "hotspots", "ring", "seas"];
@@ -63,6 +63,29 @@ T.run(async () => {
     await layers(["volcanoes"]);
     T.eq(`${view}: empty sea with only Volcanoes on`, await tapLL([-30, -40]), "(no card)");
   }
+  // stage 2: the moving currents and winds (dashes on their own canvas over the map), and their cards
+  await Promise.all(["currents", "winds"].map(id => E.need(id)));
+  await layers(["currents", "winds"]);
+  m.lookAt(-45, 30, 70, false); await W(700);
+  const anim = $("earthAnim"), sum = () => { const d = anim.getContext("2d").getImageData(0, 0, anim.width, anim.height).data; let h = 0; for (let i = 3; i < d.length; i += 4 * 7) h = (h * 31 + d[i]) | 0; return h; };
+  T.check("the currents and winds have their moving canvas", !!anim && !anim.hidden && anim.width === m.canvas.width);
+  const f1 = sum(); await W(400); const f2 = sum();
+  T.check("…and they move (two frames differ)", f1 !== f2);
+  T.eq("a tap on the Gulf Stream", await tapLL(E.state.data.currents.features.find(f => f.properties.id === "gulf").geometry.coordinates[30]), "Gulf Stream");
+  T.check("…a warm current's card", /Warm current/.test($("lcSub").textContent));
+  // the seasons: the month bar, the monsoons coming and going, the Somali Current turning round
+  T.check("the month bar shows with the currents and winds", !$("monthBar").hidden && /^[A-Z][a-z]+$/.test($("monthName").textContent));
+  const somaliStart = m0 => { E.setMonth(m0); const f = E.flowsFor(m0).currents.find(x => x.properties.id === "somali"); return f.geometry.coordinates[0][1]; };
+  T.check("the Somali Current flows north in July and south in January", somaliStart(7) < 0 && somaliStart(1) > 5);
+  T.check("the south-west monsoon blows in July, not in January", E.flowsFor(7).winds.some(f => f.properties.id === "monsoon-sw") && !E.flowsFor(1).winds.some(f => f.properties.id === "monsoon-sw"));
+  const tradeLat = m0 => E.flowsFor(m0).winds.find(f => f.properties.id === "trades-n").geometry.coordinates[0][0][1];
+  T.check("the trade winds move north in July and south in January", tradeLat(7) > tradeLat(1) + 7);
+  $("monthNext").click(); await W(1100); // (it glides there in about 0.6 s)
+  T.check("tapping a month on glides to it and stops the months playing", $("monthName").textContent === "February" && !E.state.playing && E.state.monthF === 2);
+  await layers(["winds"]);
+  const tw = E.flowsFor(E.state.month).winds.find(f => f.properties.id === "trades-n").geometry.coordinates[3];
+  T.eq("a tap on the trade winds", await tapLL(tw[Math.floor(tw.length / 2)]), "North-east trade winds");
+  T.check("…its card shows the circulation cells", !!$("lcMain").querySelector("svg.cells"));
   // the card folds away to just its name, stays folded for the next one, and opens again (the fold button, or the name)
   await layers(["plates"]);
   T.eq("a card to fold", await tapLL([-150, 0]), "Pacific plate");
@@ -91,6 +114,7 @@ T.run(async () => {
   await T.start("find", "world", "globe", "world");
   T.check("leaving Earth mode: layers off, markers back, the games' borders back", !m.earth && !m.noMarkers && !$("bordersBtn").hidden && $("layersBtn").hidden && m.borders);
   T.check("…and the card can't fold outside Earth mode", getComputedStyle($("lcFold")).display === "none");
+  T.check("…and the moving currents and winds have gone", (!$("earthAnim") || $("earthAnim").hidden) && $("monthBar").hidden);
   await T.start("earth", "world", "flat", "world");
   $("menuBtn").click(); await W(300);
   T.eq("the menu reopens on the Earth tab", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");
