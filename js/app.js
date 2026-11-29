@@ -177,6 +177,9 @@
     th: { a3: "THA", name: "Thailand", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "thailand", count: 77, noFlags: true, lang: "Thai", cont: "Asia",
       groups: [["n", "North"], ["ne", "Northeast (Isan)"], ["c", "Central"], ["e", "East"], ["w", "West"], ["s", "South"]],
       specials: [["Region", "region"], ["Temple or mosque", "temple"], ["Festival", "festival"]] },
+    // Vietnam: the 34 provinces and cities of the 2025 reform; no flag games
+    vn: { a3: "VNM", name: "Vietnam", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "vietnam", count: 34, noFlags: true, lang: "Vietnamese", cont: "Asia",
+      specials: [["North, Centre or South", "part"], ["Famous dish", "dish"], ["History site", "hist"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

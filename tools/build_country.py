@@ -238,7 +238,8 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
             extra[k] = {"coastal": bool(coast_u is not None and g.boundary.intersection(coast_u).length > 0.03), "borders": nb}
             main = max(getattr(g, "geoms", [g]), key=lambda p: p.area)
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
-            if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05:
+            # (and when far islands pull the whole part's centre off its mainland: Ho Chi Minh City's Côn Đảo, 2025)
+            if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05 or not main.buffer(-0.02).contains(g.centroid):
                 p = shapely.maximum_inscribed_circle(main, 0.01).coords[0]
                 extra[k]["anchorLL"] = [round(p[0], 3), round(p[1], 3)]
     return out, extra

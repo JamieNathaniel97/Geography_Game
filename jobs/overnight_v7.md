@@ -114,3 +114,16 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Chiang Mai / Chiang Rai and Ranong / Rayong are marked as not typos of each other (one letter apart).
   - The 'Temple' special shows a mosque for the three Muslim-majority southern provinces and Satun; labelled 'Temple or mosque'.
   - Checked by screenshot: Chiang Mai (light) and Bangkok (dark) cards show the Thai names.
+
+### Vietnam (built 2026-11-29)
+
+- 34 provinces and centrally-run cities (28 provinces, 6 cities) since the reform of 1 July 2025. Names with and without diacritics accepted (Đắk Lắk / Dak Lak).
+- Shapes: Natural Earth's 63 old provinces dissolved into the 34 with `MERGE`, by the merger list of Resolution 202/2025/QH15 (as in '2025 Vietnamese administrative reform'): 11 unchanged, 23 merged, each keeping the name and ISO code of one member. The Paracel and Spratly Islands follow the disputes layer.
+- Population: the 2024 estimates given for the 34 new units (via Wikidata: the General Statistics Office's figures for the old provinces summed; Ho Chi Minh City's at the end of 2024); they add up to 99,759,498.
+- Games 5 and 6: none (no provincial flags).
+- Tests: `--maps vn`: 34 parts, 34 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population: the 2024 figures for the new units come via Wikidata, not the statistics office directly (its site has no simple API), and Ho Chi Minh City's is from the end of 2024 while the rest are from January. The total (99.76 million) is a little under the office's 2024 national estimate (about 101 million).
+  - Capitals are the new administrative centres (e.g. Lào Cai's is Yên Bái, Bắc Ninh's is Bắc Giang, Gia Lai's is Quy Nhơn, An Giang's is Rạch Giá, Quảng Trị's is Đồng Hới); where the official seat is a ward, the card uses the city name it sits in (Biên Hòa, Tân An, Hoa Lư).
+  - **Builder:** a part now also gets a tap anchor when far islands pull its centre off its mainland (Ho Chi Minh City, with Côn Đảo, opened Đồng Nai's card before). This affects other maps only when they're rebuilt.
+  - Khánh Hòa / Thanh Hóa marked as not typos of each other.

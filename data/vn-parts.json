@@ -1,0 +1,1689 @@
+[
+{
+"iso": "VN-44",
+"id": "VN-44",
+"name": "An Giang",
+"names": [
+"An Giang",
+"An Giang Province"
+],
+"capitals": [
+"Rạch Giá",
+"Rach Gia"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-44",
+"info": {
+"abbr": "44",
+"kind": "Province",
+"pop": 3679300,
+"popYear": "2024",
+"area": 9889,
+"flag": false,
+"facts": {
+"local": "An Giang",
+"part": "South",
+"wonder": "Phú Quốc island and the Sam Mountain",
+"known": "Phú Quốc, Châu Đốc's pilgrimages and floating villages",
+"hist": "Óc Eo, the Funan kingdom's port",
+"dish": "Phú Quốc fish sauce"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 13,
+"of": 34
+},
+"flagKey": "vn/VN-44",
+"capLL": [
+[
+105.081,
+10.012
+]
+]
+},
+{
+"iso": "VN-56",
+"id": "VN-56",
+"name": "Bắc Ninh",
+"names": [
+"Bắc Ninh",
+"Bac Ninh",
+"Bắc Ninh Province",
+"Bac Ninh Province"
+],
+"capitals": [
+"Bắc Giang",
+"Bac Giang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-56",
+"info": {
+"abbr": "56",
+"kind": "Province",
+"pop": 3509200,
+"popYear": "2024",
+"area": 4719,
+"flag": false,
+"facts": {
+"local": "Bắc Ninh",
+"part": "North",
+"festival": "Quan họ folk singing (UNESCO)",
+"known": "Quan họ singing, Samsung's factories and Bắc Giang's lychees",
+"hist": "The Lý dynasty's homeland (Đền Đô)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 30,
+"of": 34
+},
+"flagKey": "vn/VN-56",
+"capLL": [
+[
+106.194,
+21.273
+]
+]
+},
+{
+"iso": "VN-04",
+"id": "VN-04",
+"name": "Cao Bằng",
+"names": [
+"Cao Bằng",
+"Cao Bang",
+"Cao Bằng Province",
+"Cao Bang Province"
+],
+"capitals": [
+"Cao Bằng",
+"Cao Bang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 558500,
+"popYear": "2024",
+"area": 6700,
+"flag": false,
+"facts": {
+"local": "Cao Bằng",
+"part": "North",
+"wonder": "Bản Giốc Waterfall on the Chinese border",
+"hist": "Pác Bó cave, where Hồ Chí Minh returned in 1941",
+"known": "Bản Giốc falls and Pác Bó"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 23,
+"of": 34
+},
+"flagKey": "vn/VN-04",
+"capLL": [
+[
+106.268,
+22.664
+]
+]
+},
+{
+"iso": "VN-59",
+"id": "VN-59",
+"name": "Cà Mau",
+"names": [
+"Cà Mau",
+"Ca Mau",
+"Cà Mau Province",
+"Ca Mau Province"
+],
+"capitals": [
+"Cà Mau",
+"Ca Mau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-59",
+"info": {
+"abbr": "59",
+"kind": "Province",
+"pop": 2140700,
+"popYear": "2024",
+"area": 7942,
+"flag": false,
+"facts": {
+"local": "Cà Mau",
+"part": "South",
+"wonder": "The Cà Mau Cape, Vietnam's southernmost point, and the U Minh forest",
+"known": "Mangroves, shrimp farms and Bạc Liêu's salt",
+"hist": "Bạc Liêu's 'Prince Bạc Liêu' house"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 34
+},
+"flagKey": "vn/VN-59",
+"capLL": [
+[
+105.15,
+9.177
+]
+]
+},
+{
+"iso": "VN-CT",
+"id": "VN-CT",
+"name": "Cần Thơ",
+"names": [
+"Cần Thơ",
+"Can Tho",
+"Cần Thơ City"
+],
+"capitals": [
+"Cần Thơ",
+"Can Tho"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-CT",
+"info": {
+"abbr": "CT",
+"kind": "Centrally-run city",
+"pop": 3207000,
+"popYear": "2024",
+"area": 6361,
+"flag": false,
+"facts": {
+"local": "Cần Thơ",
+"part": "South",
+"dish": "Bánh xèo and hủ tiếu",
+"landmark": "The Cái Răng floating market",
+"river": "Hậu River (Mekong)",
+"known": "The Mekong Delta's biggest city and floating markets",
+"hist": "Sóc Trăng's Khmer pagodas (the Bat Pagoda)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 24,
+"of": 34
+},
+"flagKey": "vn/VN-CT",
+"capLL": [
+[
+105.77,
+10.05
+]
+]
+},
+{
+"iso": "VN-DN",
+"id": "VN-DN",
+"name": "Da Nang",
+"names": [
+"Da Nang",
+"Da Nang City",
+"Đà Nẵng"
+],
+"capitals": [
+"Da Nang",
+"Đà Nẵng"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-DN",
+"info": {
+"abbr": "DN",
+"kind": "Centrally-run city",
+"pop": 2819900,
+"popYear": "2024",
+"area": 11860,
+"flag": false,
+"facts": {
+"local": "Đà Nẵng",
+"part": "Centre",
+"dish": "Mì Quảng (Quảng noodles)",
+"landmark": "The Dragon Bridge and the Golden Bridge held up by giant hands",
+"unesco": "Hội An Ancient Town and the Mỹ Sơn temples (from Quảng Nam)",
+"known": "Beaches, the Marble Mountains, and Hội An's lantern-lit old town",
+"hist": "Mỹ Sơn, the Champa kingdom's temple valley"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 11,
+"of": 34
+},
+"flagKey": "vn/VN-DN",
+"capLL": [
+[
+108.25,
+16.06
+]
+]
+},
+{
+"iso": "VN-30",
+"id": "VN-30",
+"name": "Gia Lai",
+"names": [
+"Gia Lai",
+"Gia Lai Province"
+],
+"capitals": [
+"Quy Nhơn",
+"Quy Nhon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-30",
+"info": {
+"abbr": "30",
+"kind": "Province",
+"pop": 3153400,
+"popYear": "2024",
+"area": 21577,
+"flag": false,
+"facts": {
+"local": "Gia Lai",
+"part": "Centre",
+"wonder": "Biển Hồ crater lake",
+"known": "Coffee, pepper and Quy Nhơn's beaches",
+"hist": "Tây Sơn, the home of the Tây Sơn brothers' rebellion",
+"dish": "Bánh xèo tôm nhảy (Quy Nhơn)"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 2,
+"of": 34
+},
+"flagKey": "vn/VN-30",
+"capLL": [
+[
+109.219,
+13.776
+]
+]
+},
+{
+"iso": "VN-HP",
+"id": "VN-HP",
+"name": "Haiphong",
+"names": [
+"Haiphong",
+"Haiphong City",
+"Hải Phòng",
+"Hai Phong"
+],
+"capitals": [
+"Haiphong",
+"Hải Phòng",
+"Hai Phong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-HP",
+"info": {
+"abbr": "HP",
+"kind": "Centrally-run city",
+"pop": 2124500,
+"popYear": "2024",
+"area": 3195,
+"flag": false,
+"facts": {
+"local": "Hải Phòng",
+"part": "North",
+"dish": "Bánh đa cua (crab noodle soup)",
+"wonder": "Cát Bà Island and Lan Hạ Bay",
+"known": "Northern Vietnam's main port, and now Hải Dương's lychees",
+"hist": "Bạch Đằng River, where Ngô Quyền (938) and Trần Hưng Đạo (1288) sank invading fleets on stakes",
+"company": "VinFast's car factory"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 33,
+"of": 34
+},
+"flagKey": "vn/VN-HP",
+"capLL": [
+[
+106.678,
+20.832
+]
+]
+},
+{
+"iso": "VN-HN",
+"id": "VN-HN",
+"name": "Hanoi",
+"names": [
+"Hanoi",
+"Hanoi City",
+"Hà Nội",
+"Ha Noi"
+],
+"capitals": [
+"Hanoi",
+"Hà Nội",
+"Ha Noi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-HN",
+"info": {
+"abbr": "HN",
+"kind": "Centrally-run city",
+"pop": 8717600,
+"popYear": "2024",
+"area": 3360,
+"flag": false,
+"facts": {
+"local": "Hà Nội",
+"part": "North",
+"dish": "Phở bò and bún chả",
+"landmark": "Hoàn Kiếm Lake, the Temple of Literature and the Old Quarter",
+"unesco": "The Imperial Citadel of Thăng Long",
+"river": "Red River (Sông Hồng)",
+"known": "The capital: the Old Quarter's 36 streets, lakes and the Hồ Chí Minh Mausoleum",
+"hist": "The Imperial Citadel of Thăng Long, seat of the Lý, Trần and Lê dynasties",
+"club": "Hà Nội FC",
+"company": "Viettel and Vietnam Airlines"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 34
+},
+"flagKey": "vn/VN-HN",
+"capLL": [
+[
+105.848,
+21.035
+]
+]
+},
+{
+"iso": "VN-SG",
+"id": "VN-SG",
+"name": "Ho Chi Minh City",
+"names": [
+"Ho Chi Minh City",
+"Ho Chi Minh City City",
+"Hồ Chí Minh",
+"Saigon",
+"HCMC",
+"Thành phố Hồ Chí Minh"
+],
+"capitals": [
+"Ho Chi Minh City",
+"Saigon",
+"HCMC"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-SG",
+"info": {
+"abbr": "SG",
+"kind": "Centrally-run city",
+"pop": 14002598,
+"popYear": "2024",
+"area": 6781,
+"flag": false,
+"facts": {
+"local": "Thành phố Hồ Chí Minh",
+"part": "South",
+"dish": "Bánh mì and cơm tấm (broken rice)",
+"landmark": "The Notre-Dame Cathedral, the Central Post Office and Bến Thành Market",
+"known": "Vietnam's largest city and business centre, now including Bình Dương and Vũng Tàu",
+"hist": "The Independence Palace, where the war ended on 30 April 1975, and the Củ Chi tunnels",
+"company": "Vinamilk and VietJet Air",
+"club": "Hồ Chí Minh City FC",
+"river": "Saigon River"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 34
+},
+"flagKey": "vn/VN-SG",
+"anchorLL": [
+106.621,
+11.125
+],
+"capLL": [
+[
+106.693,
+10.782
+]
+]
+},
+{
+"iso": "VN-26",
+"id": "VN-26",
+"name": "Huế",
+"names": [
+"Huế",
+"Hue",
+"Huế City",
+"Hue City",
+"Thừa Thiên Huế",
+"Thua Thien Hue"
+],
+"capitals": [
+"Huế",
+"Hue"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-26",
+"info": {
+"abbr": "26",
+"kind": "Centrally-run city",
+"pop": 1178600,
+"popYear": "2024",
+"area": 4947,
+"flag": false,
+"facts": {
+"local": "Huế",
+"part": "Centre",
+"dish": "Bún bò Huế (spicy beef noodle soup)",
+"landmark": "The Imperial City and the tombs of the Nguyễn emperors",
+"unesco": "The Complex of Huế Monuments",
+"known": "Vietnam's imperial capital (1802–1945) on the Perfume River",
+"hist": "The Imperial City of the Nguyễn dynasty",
+"river": "Perfume River (Sông Hương)"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 29,
+"of": 34
+},
+"flagKey": "vn/VN-26",
+"capLL": [
+[
+107.58,
+16.47
+]
+]
+},
+{
+"iso": "VN-23",
+"id": "VN-23",
+"name": "Hà Tĩnh",
+"names": [
+"Hà Tĩnh",
+"Ha Tinh",
+"Hà Tĩnh Province",
+"Ha Tinh Province"
+],
+"capitals": [
+"Hà Tĩnh",
+"Ha Tinh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 1329800,
+"popYear": "2024",
+"area": 5994,
+"flag": false,
+"facts": {
+"local": "Hà Tĩnh",
+"part": "North",
+"person": "Nguyễn Du (poet of The Tale of Kiều, born here)",
+"hist": "Đồng Lộc junction, bombed in the war",
+"known": "Nguyễn Du's home and the Vũng Áng steelworks"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 27,
+"of": 34
+},
+"flagKey": "vn/VN-23",
+"capLL": [
+[
+105.9,
+18.334
+]
+]
+},
+{
+"iso": "VN-66",
+"id": "VN-66",
+"name": "Hưng Yên",
+"names": [
+"Hưng Yên",
+"Hung Yen",
+"Hưng Yên Province",
+"Hung Yen Province"
+],
+"capitals": [
+"Hưng Yên",
+"Hung Yen"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-66",
+"info": {
+"abbr": "66",
+"kind": "Province",
+"pop": 3208500,
+"popYear": "2024",
+"area": 2515,
+"flag": false,
+"facts": {
+"local": "Hưng Yên",
+"part": "North",
+"known": "Longans, Phố Hiến's old port, and now Thái Bình's rice",
+"hist": "Phố Hiến, a 17th-century trading port",
+"dish": "Longan"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 34,
+"of": 34
+},
+"flagKey": "vn/VN-66",
+"capLL": [
+[
+106.051,
+20.646
+]
+]
+},
+{
+"iso": "VN-34",
+"id": "VN-34",
+"name": "Khánh Hòa",
+"names": [
+"Khánh Hòa",
+"Khanh Hoa",
+"Khánh Hòa Province",
+"Khanh Hoa Province",
+"Khánh Hoà"
+],
+"capitals": [
+"Nha Trang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-34",
+"info": {
+"abbr": "34",
+"kind": "Province",
+"pop": 1882000,
+"popYear": "2024",
+"area": 8556,
+"flag": false,
+"facts": {
+"local": "Khánh Hòa",
+"part": "Centre",
+"wonder": "Nha Trang Bay's islands",
+"known": "Nha Trang's beaches, bird's nests and Cam Ranh Bay",
+"hist": "The Po Nagar Cham towers",
+"dish": "Bún chả cá (fish cake noodle soup)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 34
+},
+"flagKey": "vn/VN-34",
+"notTypo": [
+"Thanh Hóa",
+"Thanh Hoa",
+"Thanh Hoá",
+"Thanh Hóa Province",
+"Thanh Hoa Province"
+],
+"capLL": [
+[
+109.17,
+12.25
+]
+]
+},
+{
+"iso": "VN-01",
+"id": "VN-01",
+"name": "Lai Châu",
+"names": [
+"Lai Châu",
+"Lai Chau",
+"Lai Châu Province",
+"Lai Chau Province"
+],
+"capitals": [
+"Lai Châu",
+"Lai Chau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 495500,
+"popYear": "2024",
+"area": 9069,
+"flag": false,
+"facts": {
+"local": "Lai Châu",
+"part": "North",
+"high": "Pu Si Lung and the Hoàng Liên Sơn range",
+"known": "Mountains, tea and ethnic minorities on the Chinese border"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 16,
+"of": 34
+},
+"flagKey": "vn/VN-01",
+"capLL": [
+[
+103.458,
+22.396
+]
+]
+},
+{
+"iso": "VN-02",
+"id": "VN-02",
+"name": "Lào Cai",
+"names": [
+"Lào Cai",
+"Lao Cai",
+"Lào Cai Province",
+"Lao Cai Province"
+],
+"capitals": [
+"Yên Bái",
+"Yen Bai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 1656600,
+"popYear": "2024",
+"area": 13257,
+"flag": false,
+"facts": {
+"local": "Lào Cai",
+"part": "North",
+"high": "Fansipan (3,143 m), the 'roof of Indochina'",
+"wonder": "Sa Pa's rice terraces",
+"known": "Sa Pa, Fansipan and Mù Cang Chải's terraced fields",
+"dish": "Thắng cố (Hmong horse stew)"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 8,
+"of": 34
+},
+"flagKey": "vn/VN-02",
+"capLL": [
+[
+104.874,
+21.705
+]
+]
+},
+{
+"iso": "VN-35",
+"id": "VN-35",
+"name": "Lâm Đồng",
+"names": [
+"Lâm Đồng",
+"Lam Dong",
+"Lâm Đồng Province",
+"Lam Dong Province"
+],
+"capitals": [
+"Đà Lạt",
+"Da Lat",
+"Dalat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-35",
+"info": {
+"abbr": "35",
+"kind": "Province",
+"pop": 3324400,
+"popYear": "2024",
+"area": 24233,
+"flag": false,
+"facts": {
+"local": "Lâm Đồng",
+"part": "Centre",
+"wonder": "Đà Lạt's pine hills and waterfalls, and Mũi Né's sand dunes",
+"known": "Đà Lạt, the 'city of eternal spring': flowers, strawberries and coffee",
+"hist": "Bảo Đại's summer palace",
+"dish": "Bánh tráng nướng ('Vietnamese pizza')"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 1,
+"of": 34
+},
+"flagKey": "vn/VN-35",
+"capLL": [
+[
+108.458,
+11.94
+]
+]
+},
+{
+"iso": "VN-09",
+"id": "VN-09",
+"name": "Lạng Sơn",
+"names": [
+"Lạng Sơn",
+"Lang Son",
+"Lạng Sơn Province",
+"Lang Son Province"
+],
+"capitals": [
+"Lạng Sơn",
+"Lang Son"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 814000,
+"popYear": "2024",
+"area": 8310,
+"flag": false,
+"facts": {
+"local": "Lạng Sơn",
+"part": "North",
+"hist": "Chi Lăng pass, where invading armies were beaten",
+"known": "The Hữu Nghị border gate to China",
+"dish": "Roast duck with mắc mật leaves"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 20,
+"of": 34
+},
+"flagKey": "vn/VN-09",
+"capLL": [
+[
+106.757,
+21.846
+]
+]
+},
+{
+"iso": "VN-22",
+"id": "VN-22",
+"name": "Nghệ An",
+"names": [
+"Nghệ An",
+"Nghe An",
+"Nghệ An Province",
+"Nghe An Province"
+],
+"capitals": [
+"Vinh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 3472300,
+"popYear": "2024",
+"area": 16486,
+"flag": false,
+"facts": {
+"local": "Nghệ An",
+"part": "North",
+"person": "Hồ Chí Minh (born in Kim Liên)",
+"hist": "Kim Liên, Hồ Chí Minh's home village",
+"known": "Hồ Chí Minh's birthplace and Cửa Lò beach",
+"dish": "Lươn (eel) soup"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 4,
+"of": 34
+},
+"flagKey": "vn/VN-22",
+"capLL": [
+[
+105.68,
+18.7
+]
+]
+},
+{
+"iso": "VN-18",
+"id": "VN-18",
+"name": "Ninh Bình",
+"names": [
+"Ninh Bình",
+"Ninh Binh",
+"Ninh Bình Province",
+"Ninh Binh Province"
+],
+"capitals": [
+"Hoa Lư",
+"Hoa Lu",
+"Ninh Bình",
+"Ninh Binh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 3818700,
+"popYear": "2024",
+"area": 3943,
+"flag": false,
+"facts": {
+"local": "Ninh Bình",
+"part": "North",
+"wonder": "Tràng An and Tam Cốc's river caves",
+"unesco": "The Tràng An Landscape Complex",
+"hist": "Hoa Lư, Vietnam's capital under the Đinh and early Lê dynasties (968–1010)",
+"known": "'Hạ Long Bay on land', Bái Đính pagoda, and now Nam Định and Hà Nam",
+"dish": "Cơm cháy (crispy rice) and goat meat"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 31,
+"of": 34
+},
+"flagKey": "vn/VN-18",
+"capLL": [
+[
+105.975,
+20.254
+]
+]
+},
+{
+"iso": "VN-68",
+"id": "VN-68",
+"name": "Phú Thọ",
+"names": [
+"Phú Thọ",
+"Phu Tho",
+"Phú Thọ Province",
+"Phu Tho Province"
+],
+"capitals": [
+"Việt Trì",
+"Viet Tri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-68",
+"info": {
+"abbr": "68",
+"kind": "Province",
+"pop": 3663700,
+"popYear": "2024",
+"area": 9361,
+"flag": false,
+"facts": {
+"local": "Phú Thọ",
+"part": "North",
+"festival": "The Hùng Kings' Temple Festival",
+"hist": "The Hùng Kings' Temple, the legendary founders of Vietnam",
+"known": "The Hùng Kings and now Hòa Bình's Mường villages",
+"unesco": "Xoan singing (intangible heritage)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 34
+},
+"flagKey": "vn/VN-68",
+"anchorLL": [
+105.141,
+21.38
+],
+"capLL": [
+[
+105.402,
+21.322
+]
+]
+},
+{
+"iso": "VN-29",
+"id": "VN-29",
+"name": "Quảng Ngãi",
+"names": [
+"Quảng Ngãi",
+"Quang Ngai",
+"Quảng Ngãi Province",
+"Quang Ngai Province"
+],
+"capitals": [
+"Quảng Ngãi",
+"Quang Ngai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-29",
+"info": {
+"abbr": "29",
+"kind": "Province",
+"pop": 1861700,
+"popYear": "2024",
+"area": 14833,
+"flag": false,
+"facts": {
+"local": "Quảng Ngãi",
+"part": "Centre",
+"wonder": "Lý Sơn island, a volcanic island of garlic fields",
+"hist": "Sơn Mỹ (Mỹ Lai), site of the 1968 massacre",
+"known": "Lý Sơn, sugar, and now Kon Tum's highlands"
+},
+"coastal": true,
+"borders": [
+"Cambodia",
+"Laos"
+],
+"areaRank": 5,
+"of": 34
+},
+"flagKey": "vn/VN-29",
+"capLL": [
+[
+108.83,
+15.15
+]
+]
+},
+{
+"iso": "VN-13",
+"id": "VN-13",
+"name": "Quảng Ninh",
+"names": [
+"Quảng Ninh",
+"Quang Ninh",
+"Quảng Ninh Province",
+"Quang Ninh Province"
+],
+"capitals": [
+"Hạ Long",
+"Ha Long"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 1396500,
+"popYear": "2024",
+"area": 6208,
+"flag": false,
+"facts": {
+"local": "Quảng Ninh",
+"part": "North",
+"wonder": "Hạ Long Bay's limestone islands",
+"unesco": "Hạ Long Bay",
+"known": "Hạ Long Bay and coal mining",
+"hist": "Yên Tử, the Trần dynasty's Buddhist mountain"
+},
+"coastal": true,
+"borders": [
+"China"
+],
+"areaRank": 26,
+"of": 34
+},
+"flagKey": "vn/VN-13",
+"capLL": [
+[
+107.084,
+20.951
+]
+]
+},
+{
+"iso": "VN-25",
+"id": "VN-25",
+"name": "Quảng Trị",
+"names": [
+"Quảng Trị",
+"Quang Tri",
+"Quảng Trị Province",
+"Quang Tri Province"
+],
+"capitals": [
+"Đồng Hới",
+"Dong Hoi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 1584000,
+"popYear": "2024",
+"area": 12700,
+"flag": false,
+"facts": {
+"local": "Quảng Trị",
+"part": "Centre",
+"wonder": "Phong Nha-Kẻ Bàng and Sơn Đoòng, the world's largest cave",
+"unesco": "Phong Nha-Kẻ Bàng National Park",
+"hist": "The DMZ (17th parallel), the Vịnh Mốc tunnels and Quảng Trị Citadel",
+"known": "The old demilitarised zone and, since 2025, Quảng Bình's caves"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 10,
+"of": 34
+},
+"flagKey": "vn/VN-25",
+"capLL": [
+[
+106.6,
+17.468
+]
+]
+},
+{
+"iso": "VN-05",
+"id": "VN-05",
+"name": "Sơn La",
+"names": [
+"Sơn La",
+"Son La",
+"Sơn La Province",
+"Son La Province"
+],
+"capitals": [
+"Sơn La",
+"Son La"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 1330600,
+"popYear": "2024",
+"area": 14109,
+"flag": false,
+"facts": {
+"local": "Sơn La",
+"part": "North",
+"wonder": "The Mộc Châu plateau",
+"hist": "Sơn La Prison, a French colonial jail",
+"known": "Mộc Châu's tea and dairy, and the Sơn La dam"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 6,
+"of": 34
+},
+"flagKey": "vn/VN-05",
+"capLL": [
+[
+103.91,
+21.328
+]
+]
+},
+{
+"iso": "VN-21",
+"id": "VN-21",
+"name": "Thanh Hóa",
+"names": [
+"Thanh Hóa",
+"Thanh Hoa",
+"Thanh Hóa Province",
+"Thanh Hoa Province",
+"Thanh Hoá"
+],
+"capitals": [
+"Thanh Hóa",
+"Thanh Hoa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 3764200,
+"popYear": "2024",
+"area": 11115,
+"flag": false,
+"facts": {
+"local": "Thanh Hóa",
+"part": "North",
+"unesco": "The Citadel of the Hồ Dynasty",
+"hist": "Lam Kinh, the Later Lê dynasty's homeland",
+"known": "Sầm Sơn beach and the Hồ citadel",
+"dish": "Nem chua Thanh Hóa (fermented pork)"
+},
+"coastal": true,
+"borders": [
+"Laos"
+],
+"areaRank": 12,
+"of": 34
+},
+"flagKey": "vn/VN-21",
+"notTypo": [
+"Khánh Hòa",
+"Khanh Hoa",
+"Khánh Hoà",
+"Khánh Hòa Province",
+"Khanh Hoa Province"
+],
+"capLL": [
+[
+105.8,
+19.82
+]
+]
+},
+{
+"iso": "VN-69",
+"id": "VN-69",
+"name": "Thái Nguyên",
+"names": [
+"Thái Nguyên",
+"Thai Nguyen",
+"Thái Nguyên Province",
+"Thai Nguyen Province"
+],
+"capitals": [
+"Thái Nguyên",
+"Thai Nguyen"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-69",
+"info": {
+"abbr": "69",
+"kind": "Province",
+"pop": 1694500,
+"popYear": "2024",
+"area": 8375,
+"flag": false,
+"facts": {
+"local": "Thái Nguyên",
+"part": "North",
+"drink": "Thái Nguyên green tea",
+"wonder": "Ba Bể Lake",
+"hist": "ATK Định Hóa, the Việt Minh's safe zone",
+"known": "Tea, Samsung phones and Ba Bể lake"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 34
+},
+"flagKey": "vn/VN-69",
+"capLL": [
+[
+105.83,
+21.6
+]
+]
+},
+{
+"iso": "VN-07",
+"id": "VN-07",
+"name": "Tuyên Quang",
+"names": [
+"Tuyên Quang",
+"Tuyen Quang",
+"Tuyên Quang Province",
+"Tuyen Quang Province"
+],
+"capitals": [
+"Tuyên Quang",
+"Tuyen Quang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 1731700,
+"popYear": "2024",
+"area": 13796,
+"flag": false,
+"facts": {
+"local": "Tuyên Quang",
+"part": "North",
+"wonder": "The Hà Giang Loop and the Đồng Văn Karst Plateau",
+"hist": "Tân Trào, the Việt Minh's base in 1945",
+"known": "The Hà Giang Loop's mountain passes and Tân Trào"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 7,
+"of": 34
+},
+"flagKey": "vn/VN-07",
+"capLL": [
+[
+105.211,
+21.818
+]
+]
+},
+{
+"iso": "VN-37",
+"id": "VN-37",
+"name": "Tây Ninh",
+"names": [
+"Tây Ninh",
+"Tay Ninh",
+"Tây Ninh Province",
+"Tay Ninh Province"
+],
+"capitals": [
+"Tân An",
+"Tan An"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-37",
+"info": {
+"abbr": "37",
+"kind": "Province",
+"pop": 2959000,
+"popYear": "2024",
+"area": 8536,
+"flag": false,
+"facts": {
+"local": "Tây Ninh",
+"part": "South",
+"landmark": "The Cao Đài Holy See",
+"high": "Bà Đen Mountain",
+"known": "The Cao Đài religion's Holy See and Bà Đen mountain",
+"hist": "The Cao Đài Holy See"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 18,
+"of": 34
+},
+"flagKey": "vn/VN-37",
+"anchorLL": [
+106.118,
+11.468
+],
+"capLL": [
+[
+106.413,
+10.535
+]
+]
+},
+{
+"iso": "VN-49",
+"id": "VN-49",
+"name": "Vĩnh Long",
+"names": [
+"Vĩnh Long",
+"Vinh Long",
+"Vĩnh Long Province",
+"Vinh Long Province"
+],
+"capitals": [
+"Vĩnh Long",
+"Vinh Long"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-49",
+"info": {
+"abbr": "49",
+"kind": "Province",
+"pop": 3367500,
+"popYear": "2024",
+"area": 6296,
+"flag": false,
+"facts": {
+"local": "Vĩnh Long",
+"part": "South",
+"known": "Mekong orchards and Bến Tre's coconuts",
+"dish": "Coconut candy (Bến Tre)",
+"hist": "Đồng Khởi, the 1960 uprising in Bến Tre"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 25,
+"of": 34
+},
+"flagKey": "vn/VN-49",
+"anchorLL": [
+106.172,
+9.927
+],
+"capLL": [
+[
+105.964,
+10.256
+]
+]
+},
+{
+"iso": "VN-71",
+"id": "VN-71",
+"name": "Điện Biên",
+"names": [
+"Điện Biên",
+"Dien Bien",
+"Điện Biên Province",
+"Dien Bien Province"
+],
+"capitals": [
+"Điện Biên Phủ",
+"Dien Bien Phu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-71",
+"info": {
+"abbr": "71",
+"kind": "Province",
+"pop": 656700,
+"popYear": "2024",
+"area": 9540,
+"flag": false,
+"facts": {
+"local": "Điện Biên",
+"part": "North",
+"hist": "Điện Biên Phủ, where the Việt Minh defeated France in 1954",
+"known": "The 1954 battlefield and the Mường Thanh valley"
+},
+"coastal": false,
+"borders": [
+"China",
+"Laos"
+],
+"areaRank": 14,
+"of": 34
+},
+"flagKey": "vn/VN-71",
+"capLL": [
+[
+103.016,
+21.386
+]
+]
+},
+{
+"iso": "VN-33",
+"id": "VN-33",
+"name": "Đắk Lắk",
+"names": [
+"Đắk Lắk",
+"Dak Lak",
+"Đắk Lắk Province",
+"Dak Lak Province",
+"Daklak"
+],
+"capitals": [
+"Buôn Ma Thuột",
+"Buon Ma Thuot"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-33",
+"info": {
+"abbr": "33",
+"kind": "Province",
+"pop": 2831400,
+"popYear": "2024",
+"area": 18096,
+"flag": false,
+"facts": {
+"local": "Đắk Lắk",
+"part": "Centre",
+"drink": "Coffee: Buôn Ma Thuột is Vietnam's coffee capital",
+"festival": "The Buôn Ma Thuột Coffee Festival",
+"wonder": "Lake Lắk and Gành Đá Đĩa's basalt columns",
+"known": "Coffee, elephants and Ede longhouses, and now Phú Yên's coast",
+"hist": "The Battle of Buôn Ma Thuột (1975), opening the fall of the South"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 3,
+"of": 34
+},
+"flagKey": "vn/VN-33",
+"capLL": [
+[
+108.038,
+12.667
+]
+]
+},
+{
+"iso": "VN-39",
+"id": "VN-39",
+"name": "Đồng Nai",
+"names": [
+"Đồng Nai",
+"Dong Nai",
+"Đồng Nai Province",
+"Dong Nai Province"
+],
+"capitals": [
+"Biên Hòa",
+"Bien Hoa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-39",
+"info": {
+"abbr": "39",
+"kind": "Province",
+"pop": 4427700,
+"popYear": "2024",
+"area": 12737,
+"flag": false,
+"facts": {
+"local": "Đồng Nai",
+"part": "South",
+"wonder": "Cát Tiên National Park",
+"known": "Factories round Biên Hòa and the new Long Thành airport",
+"hist": "Biên Hòa, an old southern citadel"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 9,
+"of": 34
+},
+"flagKey": "vn/VN-39",
+"notTypo": [
+"Đồng Tháp"
+],
+"capLL": [
+[
+106.843,
+10.957
+]
+]
+},
+{
+"iso": "VN-45",
+"id": "VN-45",
+"name": "Đồng Tháp",
+"names": [
+"Đồng Tháp",
+"Dong Thap",
+"Đồng Tháp Province",
+"Dong Thap Province"
+],
+"capitals": [
+"Mỹ Tho",
+"My Tho"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "VN-45",
+"info": {
+"abbr": "45",
+"kind": "Province",
+"pop": 3397200,
+"popYear": "2024",
+"area": 5939,
+"flag": false,
+"facts": {
+"local": "Đồng Tháp",
+"part": "South",
+"wonder": "Tràm Chim's cranes and lotus fields",
+"known": "Lotuses, Sa Đéc's flower villages, and now Mỹ Tho",
+"dish": "Hủ tiếu Mỹ Tho"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 28,
+"of": 34
+},
+"flagKey": "vn/VN-45",
+"anchorLL": [
+105.537,
+10.7
+],
+"notTypo": [
+"Đồng Nai"
+],
+"capLL": [
+[
+106.354,
+10.36
+]
+]
+}
+]
