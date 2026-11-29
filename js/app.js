@@ -153,6 +153,9 @@
     // Norway: the 15 counties of 2024 (Svalbard and Jan Mayen left off); games 5 and 6 use the coats of arms
     no: { a3: "NOR", name: "Norway", noun: "county", nouns: "counties", Nouns: "Counties", style: "norway", count: 15, lang: "Norwegian", emblems: true,
       specials: [["Fjord or glacier", "fjord"], ["Sámi area", "sami"], ["Oil, fish and power", "resource"]] },
+    // Hungary: 19 counties and Budapest; games 5 and 6 use the coats of arms
+    hu: { a3: "HUN", name: "Hungary", noun: "county", nouns: "counties", Nouns: "Counties", style: "hungary", count: 20, lang: "Hungarian", emblems: true,
+      specials: [["Historic region", "region"], ["Wine region", "wine"], ["Thermal bath", "bath"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

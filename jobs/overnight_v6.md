@@ -82,3 +82,20 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 **Decided by the user (2026-11-27): use the OpenStreetMap-derived boundaries (ODbL) where they're the only up-to-date source (Finland, Ukraine, Morocco, Ethiopia), with "© OpenStreetMap contributors" shown on that map (as the UK map does for Ireland, via the map credit), and the derived boundary data offered under the ODbL.**
 
 **Background:** some geoBoundaries files come from OpenStreetMap under the **ODbL** (share-alike: the app would have to credit OpenStreetMap and offer the derived boundary data under the same licence). Where a country has another source, prefer it; where it doesn't, credit "© OpenStreetMap contributors" on the map (as the UK map does for Ireland) and record it under "Decisions to check".
+
+## Results (overnight run from 2026-11-29)
+
+Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
+
+### Hungary (built 2026-11-29)
+
+- 19 counties (megyék, now officially vármegyék) and Budapest: 20 parts. Names with and without accents, and with 'megye', are accepted.
+- Shapes: Natural Earth's 19 counties and Budapest, with its 23 cities with county rights merged back into their counties (`MERGE`). Landlocked: Lake Balaton from the high-resolution shoreline.
+- Population: Hungarian Central Statistical Office, 1 January 2025, via Eurostat (NUTS 3; the office's own site refused automated requests); they add up to the national total, 9,539,502.
+- Games 5 and 6: the county coats of arms and Budapest's (20).
+- Tests: `--maps hu`: 20 parts, 20 opening their card, names accepted for another part: none, capitals without a dot: none, 20 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population from Eurostat (the statistics office's figures, 1 January 2025): the office's site (ksh.hu) refused automated requests, and 2026 figures weren't on Eurostat yet.
+  - Pest County's capital is Érd, its largest town: the county is run from Budapest, outside it (the same rule as Norway's Akershus). The card says so.
+  - No circle for Budapest: at 525 km² it taps correctly at every zoom (100%).
+  - Budapest's card kind is 'Capital city'.

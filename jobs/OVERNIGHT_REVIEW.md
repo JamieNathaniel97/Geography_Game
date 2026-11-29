@@ -98,3 +98,15 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - Oslo's coat of arms (St Hallvard) wasn't in the downloads: fetched from Commons (Oslo komm.svg, 500 px).
   - Oslo's card kind is 'County and city'.
 - **Waiting for data:** none. **Problems:** none.
+
+### Hungary (overnight_v6)
+
+**Built and committed.** 19 counties (megyék, now officially vármegyék) and Budapest: 20 parts. Names with and without accents, and with 'megye', are accepted. Games 5 and 6: the county coats of arms and Budapest's (20). Population: Hungarian Central Statistical Office, 1 January 2025, via Eurostat (NUTS 3; the office's own site refused automated requests); they add up to the national total, 9,539,502.
+
+- **Tests:** `--maps hu`: 20 parts, 20 opening their card, names accepted for another part: none, capitals without a dot: none, 20 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Population from Eurostat (the statistics office's figures, 1 January 2025): the office's site (ksh.hu) refused automated requests, and 2026 figures weren't on Eurostat yet.
+  - Pest County's capital is Érd, its largest town: the county is run from Budapest, outside it (the same rule as Norway's Akershus). The card says so.
+  - No circle for Budapest: at 525 km² it taps correctly at every zoom (100%).
+  - Budapest's card kind is 'Capital city'.
+- **Waiting for data:** none. **Problems:** none.

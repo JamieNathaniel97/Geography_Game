@@ -98,6 +98,9 @@
     finland: { name: "Finland", factory: () => d3.geoTransverseMercator().rotate([-27, 0]), wrap: false, fit: true },
     // Norway: transverse Mercator on 15°E (as UTM zone 33, Norway's national grid)
     norway: { name: "Norway", factory: () => d3.geoTransverseMercator().rotate([-15, 0]), wrap: false, fit: true },
+    // the overnight_v6 maps
+    // Hungary: transverse Mercator on 19°E
+    hungary: { name: "Hungary", factory: () => d3.geoTransverseMercator().rotate([-19, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -1,0 +1,1000 @@
+[
+{
+"iso": "HU-BA",
+"id": "HU-BA",
+"name": "Baranya County",
+"names": [
+"Baranya County",
+"Baranya",
+"Baranya megye"
+],
+"capitals": [
+"Pécs",
+"Pecs"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-BA",
+"info": {
+"abbr": "BA",
+"kind": "County",
+"pop": 351158,
+"popYear": "2025",
+"area": 4430,
+"flag": true,
+"facts": {
+"local": "Baranya vármegye",
+"landmark": "The Zsolnay Cultural Quarter and the mosque of Pasha Qasim in Pécs",
+"unesco": "The Early Christian Necropolis of Pécs",
+"known": "Pécs, its Ottoman mosques and Zsolnay ceramics",
+"company": "Zsolnay porcelain",
+"wine": "Villány, for red wine",
+"bath": "Harkány spa",
+"region": "Southern Transdanubia, round the Mecsek hills"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 10,
+"of": 20
+},
+"flagKey": "hu/HU-BA",
+"capLL": [
+[
+18.22,
+46.08
+]
+]
+},
+{
+"iso": "HU-BZ",
+"id": "HU-BZ",
+"name": "Borsod-Abaúj-Zemplén County",
+"names": [
+"Borsod-Abaúj-Zemplén County",
+"Borsod-Abaúj-Zemplén",
+"Borsod-Abaúj-Zemplén megye",
+"Borsod-Abauj-Zemplen",
+"Borsod–Abaúj–Zemplén",
+"Borsod"
+],
+"capitals": [
+"Miskolc"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-BZ",
+"info": {
+"abbr": "BZ",
+"kind": "County",
+"pop": 610927,
+"popYear": "2025",
+"area": 7250,
+"flag": true,
+"facts": {
+"local": "Borsod-Abaúj-Zemplén vármegye",
+"river": "Tisza, Sajó and Hernád",
+"wonder": "The Aggtelek caves (Baradla)",
+"landmark": "Diósgyőr Castle and Tokaj's wine cellars",
+"unesco": "Tokaj Wine Region and the Caves of Aggtelek Karst",
+"known": "Tokaj wine, Miskolc's industry and the Bükk hills",
+"wine": "Tokaj, for Tokaji Aszú, 'the wine of kings, the king of wines'",
+"bath": "Miskolctapolca's cave bath",
+"region": "Borsod, Abaúj and Zemplén, three old counties"
+},
+"coastal": false,
+"borders": [
+"Slovakia",
+"Ukraine"
+],
+"areaRank": 2,
+"of": 20
+},
+"flagKey": "hu/HU-BZ",
+"capLL": [
+[
+20.78,
+48.1
+]
+]
+},
+{
+"iso": "HU-BU",
+"id": "HU-BU",
+"name": "Budapest",
+"names": [
+"Budapest",
+"Budapest Főváros"
+],
+"capitals": [
+"Budapest"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-BU",
+"info": {
+"abbr": "BU",
+"kind": "Capital city",
+"pop": 1685209,
+"popYear": "2025",
+"area": 525,
+"flag": true,
+"facts": {
+"local": "Budapest",
+"dish": "Goulash (gulyás) and chimney cake (kürtőskalács)",
+"drink": "Unicum herbal liqueur",
+"festival": "Sziget Festival, on an island in the Danube",
+"club": "Ferencváros and MTK Budapest",
+"river": "Danube",
+"landmark": "The Parliament, the Chain Bridge and Buda Castle",
+"unesco": "The Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue",
+"person": "Ernő Rubik (inventor of the Rubik's Cube, born in Budapest)",
+"known": "The capital: Buda and Pest across the Danube, thermal baths and ruin bars",
+"company": "MOL (oil and gas), OTP Bank and Richter Gedeon",
+"region": "Buda and Pest, joined in 1873 (with Óbuda)",
+"bath": "The Széchenyi and Gellért baths: Budapest has over a hundred thermal springs"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 20
+},
+"flagKey": "hu/HU-BU",
+"capLL": [
+[
+19.081,
+47.502
+]
+]
+},
+{
+"iso": "HU-BK",
+"id": "HU-BK",
+"name": "Bács-Kiskun County",
+"names": [
+"Bács-Kiskun County",
+"Bács-Kiskun",
+"Bács-Kiskun megye",
+"Bacs-Kiskun"
+],
+"capitals": [
+"Kecskemét",
+"Kecskemet"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-BK",
+"info": {
+"abbr": "BK",
+"kind": "County",
+"pop": 488547,
+"popYear": "2025",
+"area": 8445,
+"flag": true,
+"facts": {
+"local": "Bács-Kiskun vármegye",
+"wonder": "Kiskunság National Park",
+"landmark": "Kecskemét's Art Nouveau town hall",
+"known": "Apricot pálinka, the Kiskunság puszta and Kalocsa's paprika",
+"drink": "Kecskemét apricot pálinka",
+"wine": "Kunság, Hungary's largest wine region",
+"bath": "Kiskunmajsa spa",
+"region": "Kiskunság and Bácska"
+},
+"coastal": false,
+"borders": [
+"Croatia",
+"Serbia"
+],
+"areaRank": 1,
+"of": 20
+},
+"flagKey": "hu/HU-BK",
+"capLL": [
+[
+19.7,
+46.9
+]
+]
+},
+{
+"iso": "HU-BE",
+"id": "HU-BE",
+"name": "Békés County",
+"names": [
+"Békés County",
+"Békés",
+"Békés megye",
+"Bekes"
+],
+"capitals": [
+"Békéscsaba",
+"Bekescsaba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-BE",
+"info": {
+"abbr": "BE",
+"kind": "County",
+"pop": 307112,
+"popYear": "2025",
+"area": 5630,
+"flag": true,
+"facts": {
+"local": "Békés vármegye",
+"dish": "Csabai sausage",
+"festival": "The Csaba Sausage Festival",
+"known": "Csabai kolbász, Gyula Castle and flat farmland",
+"landmark": "Gyula Castle, a brick castle",
+"bath": "Gyula Castle Bath",
+"region": "The Great Plain's south-east"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 7,
+"of": 20
+},
+"flagKey": "hu/HU-BE",
+"capLL": [
+[
+21.101,
+46.672
+]
+]
+},
+{
+"iso": "HU-CS",
+"id": "HU-CS",
+"name": "Csongrád-Csanád County",
+"names": [
+"Csongrád-Csanád County",
+"Csongrád-Csanád",
+"Csongrád-Csanád megye",
+"Csongrad-Csanad",
+"Csongrád",
+"Csongrad"
+],
+"capitals": [
+"Szeged"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-CS",
+"info": {
+"abbr": "CS",
+"kind": "County",
+"pop": 388106,
+"popYear": "2025",
+"area": 4263,
+"flag": true,
+"facts": {
+"local": "Csongrád-Csanád vármegye",
+"dish": "Fisherman's soup (halászlé) and Pick salami",
+"festival": "Szeged Open-Air Festival",
+"river": "Tisza and Maros",
+"landmark": "Szeged's Votive Church and Ópusztaszer's Feszty Panorama",
+"known": "Szeged's paprika, salami and the sunniest city in Hungary",
+"company": "Pick (salami, Szeged)",
+"bath": "Hódmezővásárhely and Szeged's Anna Bath",
+"region": "Csongrád and Csanád"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Serbia"
+],
+"areaRank": 12,
+"of": 20
+},
+"flagKey": "hu/HU-CS",
+"capLL": [
+[
+20.15,
+46.25
+]
+]
+},
+{
+"iso": "HU-FE",
+"id": "HU-FE",
+"name": "Fejér County",
+"names": [
+"Fejér County",
+"Fejér",
+"Fejér megye",
+"Fejer"
+],
+"capitals": [
+"Székesfehérvár",
+"Szekesfehervar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-FE",
+"info": {
+"abbr": "FE",
+"kind": "County",
+"pop": 418562,
+"popYear": "2025",
+"area": 4358,
+"flag": true,
+"facts": {
+"local": "Fejér vármegye",
+"historic": "Székesfehérvár, where Hungary's kings were crowned for 500 years",
+"landmark": "Lake Velence",
+"known": "Székesfehérvár, the old royal seat, and Lake Velence",
+"region": "Mezőföld",
+"wine": "Mór"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 20
+},
+"flagKey": "hu/HU-FE",
+"capLL": [
+[
+18.408,
+47.195
+]
+]
+},
+{
+"iso": "HU-GS",
+"id": "HU-GS",
+"name": "Győr-Moson-Sopron County",
+"names": [
+"Győr-Moson-Sopron County",
+"Győr-Moson-Sopron",
+"Győr-Moson-Sopron megye",
+"Gyor-Moson-Sopron",
+"Győr–Moson–Sopron"
+],
+"capitals": [
+"Győr",
+"Gyor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-GS",
+"info": {
+"abbr": "GS",
+"kind": "County",
+"pop": 471648,
+"popYear": "2025",
+"area": 4208,
+"flag": true,
+"facts": {
+"local": "Győr-Moson-Sopron vármegye",
+"river": "Danube (the Moson arm) and Rába",
+"landmark": "Esterházy Palace at Fertőd, 'the Hungarian Versailles'",
+"unesco": "Fertő / Neusiedlersee (shared with Austria) and Pannonhalma Archabbey",
+"known": "Győr's Audi plant, Sopron's old town and Pannonhalma",
+"company": "Audi Hungaria (Győr)",
+"wine": "Sopron",
+"region": "The Kisalföld (Little Hungarian Plain)"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Slovakia"
+],
+"areaRank": 13,
+"of": 20
+},
+"flagKey": "hu/HU-GS",
+"capLL": [
+[
+17.63,
+47.7
+]
+]
+},
+{
+"iso": "HU-HB",
+"id": "HU-HB",
+"name": "Hajdú-Bihar County",
+"names": [
+"Hajdú-Bihar County",
+"Hajdú-Bihar",
+"Hajdú-Bihar megye",
+"Hajdu-Bihar",
+"Hajdú–Bihar"
+],
+"capitals": [
+"Debrecen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-HB",
+"info": {
+"abbr": "HB",
+"kind": "County",
+"pop": 520129,
+"popYear": "2025",
+"area": 6211,
+"flag": true,
+"facts": {
+"local": "Hajdú-Bihar vármegye",
+"festival": "The Debrecen Flower Carnival",
+"wonder": "Hortobágy, the 'puszta' grassland",
+"landmark": "The Great Reformed Church of Debrecen",
+"unesco": "Hortobágy National Park – the Puszta",
+"known": "Debrecen, the puszta's horsemen and grey cattle",
+"bath": "Hajdúszoboszló, one of Europe's biggest spa complexes",
+"region": "Hajdúság and Bihar"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 4,
+"of": 20
+},
+"flagKey": "hu/HU-HB",
+"capLL": [
+[
+21.63,
+47.53
+]
+]
+},
+{
+"iso": "HU-HE",
+"id": "HU-HE",
+"name": "Heves County",
+"names": [
+"Heves County",
+"Heves",
+"Heves megye"
+],
+"capitals": [
+"Eger"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-HE",
+"info": {
+"abbr": "HE",
+"kind": "County",
+"pop": 282490,
+"popYear": "2025",
+"area": 3637,
+"flag": true,
+"facts": {
+"local": "Heves vármegye",
+"high": "Kékes (1,014 m), Hungary's highest point",
+"landmark": "Eger Castle and its minaret",
+"historic": "The Siege of Eger (1552), when the castle held off the Ottoman army",
+"known": "Eger's castle, its minaret and the Mátra hills",
+"wine": "Eger (Egri Bikavér, 'bull's blood')",
+"bath": "Eger's Turkish bath",
+"region": "The Mátra and Bükk hills"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 20
+},
+"flagKey": "hu/HU-HE",
+"capLL": [
+[
+20.383,
+47.895
+]
+]
+},
+{
+"iso": "HU-JN",
+"id": "HU-JN",
+"name": "Jász-Nagykun-Szolnok County",
+"names": [
+"Jász-Nagykun-Szolnok County",
+"Jász-Nagykun-Szolnok",
+"Jász-Nagykun-Szolnok megye",
+"Jasz-Nagykun-Szolnok",
+"Jász–Nagykun–Szolnok"
+],
+"capitals": [
+"Szolnok"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-JN",
+"info": {
+"abbr": "JN",
+"kind": "County",
+"pop": 349726,
+"popYear": "2025",
+"area": 5582,
+"flag": true,
+"facts": {
+"local": "Jász-Nagykun-Szolnok vármegye",
+"river": "Tisza and Zagyva",
+"wonder": "Lake Tisza",
+"known": "Lake Tisza, the Jász and Cumanian lands",
+"bath": "Berekfürdő and Cserkeszőlő spas",
+"region": "Jászság and Nagykunság"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 20
+},
+"flagKey": "hu/HU-JN",
+"capLL": [
+[
+20.179,
+47.186
+]
+]
+},
+{
+"iso": "HU-KE",
+"id": "HU-KE",
+"name": "Komárom-Esztergom County",
+"names": [
+"Komárom-Esztergom County",
+"Komárom-Esztergom",
+"Komárom-Esztergom megye",
+"Komarom-Esztergom"
+],
+"capitals": [
+"Tatabánya",
+"Tatabanya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-KE",
+"info": {
+"abbr": "KE",
+"kind": "County",
+"pop": 299262,
+"popYear": "2025",
+"area": 2265,
+"flag": true,
+"facts": {
+"local": "Komárom-Esztergom vármegye",
+"river": "Danube",
+"landmark": "Esztergom Basilica, Hungary's largest church",
+"historic": "Esztergom, Hungary's first capital, where St Stephen was crowned (1000)",
+"known": "Esztergom Basilica and Tata's lakes",
+"wine": "Neszmély"
+},
+"coastal": false,
+"borders": [
+"Slovakia"
+],
+"areaRank": 19,
+"of": 20
+},
+"flagKey": "hu/HU-KE",
+"capLL": [
+[
+18.433,
+47.55
+]
+]
+},
+{
+"iso": "HU-NO",
+"id": "HU-NO",
+"name": "Nógrád County",
+"names": [
+"Nógrád County",
+"Nógrád",
+"Nógrád megye",
+"Nograd"
+],
+"capitals": [
+"Salgótarján",
+"Salgotarjan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-NO",
+"info": {
+"abbr": "NO",
+"kind": "County",
+"pop": 178815,
+"popYear": "2025",
+"area": 2545,
+"flag": true,
+"facts": {
+"local": "Nógrád vármegye",
+"unesco": "Hollókő, a preserved Palóc village",
+"known": "Hollókő, castles and the Palóc folk traditions",
+"region": "The Palóc country"
+},
+"coastal": false,
+"borders": [
+"Slovakia"
+],
+"areaRank": 18,
+"of": 20
+},
+"flagKey": "hu/HU-NO",
+"capLL": [
+[
+19.826,
+48.105
+]
+]
+},
+{
+"iso": "HU-PE",
+"id": "HU-PE",
+"name": "Pest County",
+"names": [
+"Pest County",
+"Pest",
+"Pest megye"
+],
+"capitals": [
+"Érd",
+"Erd"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-PE",
+"info": {
+"abbr": "PE",
+"kind": "County",
+"pop": 1336134,
+"popYear": "2025",
+"area": 6393,
+"flag": true,
+"facts": {
+"local": "Pest vármegye",
+"river": "Danube",
+"wonder": "The Danube Bend at Visegrád",
+"landmark": "Gödöllő Palace (Empress Sisi's) and Visegrád Castle",
+"known": "Szentendre's artists' town, the Danube Bend and Budapest's suburbs",
+"city": "Érd (the county is run from Budapest)",
+"wine": "Etyek-Buda (part) and the Danube vineyards",
+"region": "The Danube Bend and the Gödöllő Hills"
+},
+"capNote": "the county's largest town (its offices are in Budapest, outside the county)",
+"coastal": false,
+"borders": [
+"Slovakia"
+],
+"areaRank": 3,
+"of": 20
+},
+"flagKey": "hu/HU-PE",
+"capLL": [
+[
+18.913,
+47.394
+]
+]
+},
+{
+"iso": "HU-SO",
+"id": "HU-SO",
+"name": "Somogy County",
+"names": [
+"Somogy County",
+"Somogy",
+"Somogy megye"
+],
+"capitals": [
+"Kaposvár",
+"Kaposvar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-SO",
+"info": {
+"abbr": "SO",
+"kind": "County",
+"pop": 290245,
+"popYear": "2025",
+"area": 6065,
+"flag": true,
+"facts": {
+"local": "Somogy vármegye",
+"wonder": "Lake Balaton's south shore",
+"known": "Siófok, the 'capital of Balaton', and its sandy beaches",
+"wine": "Balatonboglár",
+"bath": "Igal and Csokonyavisonta spas",
+"region": "Somogy, the hills south of Balaton"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 5,
+"of": 20
+},
+"flagKey": "hu/HU-SO",
+"capLL": [
+[
+17.8,
+46.367
+]
+]
+},
+{
+"iso": "HU-SZ",
+"id": "HU-SZ",
+"name": "Szabolcs-Szatmár-Bereg County",
+"names": [
+"Szabolcs-Szatmár-Bereg County",
+"Szabolcs-Szatmár-Bereg",
+"Szabolcs-Szatmár-Bereg megye",
+"Szabolcs-Szatmar-Bereg",
+"Szabolcs–Szatmár–Bereg",
+"Szabolcs"
+],
+"capitals": [
+"Nyíregyháza",
+"Nyiregyhaza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-SZ",
+"info": {
+"abbr": "SZ",
+"kind": "County",
+"pop": 520551,
+"popYear": "2025",
+"area": 5936,
+"flag": true,
+"facts": {
+"local": "Szabolcs-Szatmár-Bereg vármegye",
+"river": "Tisza",
+"known": "Apples, plum brandy (pálinka) and old wooden churches",
+"drink": "Szatmár plum pálinka",
+"bath": "Nyíregyháza-Sóstó spa",
+"region": "Szabolcs, Szatmár and Bereg, three old counties"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Ukraine"
+],
+"areaRank": 6,
+"of": 20
+},
+"flagKey": "hu/HU-SZ",
+"capLL": [
+[
+21.719,
+47.965
+]
+]
+},
+{
+"iso": "HU-TO",
+"id": "HU-TO",
+"name": "Tolna County",
+"names": [
+"Tolna County",
+"Tolna",
+"Tolna megye"
+],
+"capitals": [
+"Szekszárd",
+"Szekszard"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-TO",
+"info": {
+"abbr": "TO",
+"kind": "County",
+"pop": 204567,
+"popYear": "2025",
+"area": 3703,
+"flag": true,
+"facts": {
+"local": "Tolna vármegye",
+"river": "Danube",
+"landmark": "Szekszárd's vineyards and the Gemenc Forest",
+"known": "Szekszárd's red wine and the Gemenc floodplain",
+"wine": "Szekszárd (Bikavér, 'bull's blood')",
+"bath": "Dombóvár-Gunaras spa",
+"region": "Southern Transdanubia"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 20
+},
+"flagKey": "hu/HU-TO",
+"capLL": [
+[
+18.713,
+46.344
+]
+]
+},
+{
+"iso": "HU-VA",
+"id": "HU-VA",
+"name": "Vas County",
+"names": [
+"Vas County",
+"Vas",
+"Vas megye"
+],
+"capitals": [
+"Szombathely"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-VA",
+"info": {
+"abbr": "VA",
+"kind": "County",
+"pop": 245598,
+"popYear": "2025",
+"area": 3336,
+"flag": true,
+"facts": {
+"local": "Vas vármegye",
+"high": "Írott-kő (882 m), on the Austrian border",
+"landmark": "Kőszeg's old town and Ják Abbey",
+"historic": "Savaria (Szombathely), Hungary's oldest town, founded by the Romans",
+"known": "Kőszeg, Ják's Romanesque abbey and the Őrség",
+"bath": "Bük and Sárvár spas",
+"region": "The Őrség"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Slovenia"
+],
+"areaRank": 17,
+"of": 20
+},
+"flagKey": "hu/HU-VA",
+"capLL": [
+[
+16.629,
+47.225
+]
+]
+},
+{
+"iso": "HU-VE",
+"id": "HU-VE",
+"name": "Veszprém County",
+"names": [
+"Veszprém County",
+"Veszprém",
+"Veszprém megye",
+"Veszprem"
+],
+"capitals": [
+"Veszprém",
+"Veszprem"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-VE",
+"info": {
+"abbr": "VE",
+"kind": "County",
+"pop": 333345,
+"popYear": "2025",
+"area": 4464,
+"flag": true,
+"facts": {
+"local": "Veszprém vármegye",
+"wonder": "Lake Balaton's north shore and the Tihany Peninsula",
+"landmark": "Tihany Abbey and Herend porcelain",
+"known": "Balaton's north shore, Herend porcelain and the Bakony hills",
+"company": "Herend Porcelain Manufactory",
+"wine": "Badacsony and Balatonfüred-Csopak",
+"bath": "Balatonfüred, a heart spa since the 18th century",
+"region": "The Bakony"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 20
+},
+"flagKey": "hu/HU-VE",
+"capLL": [
+[
+17.911,
+47.091
+]
+]
+},
+{
+"iso": "HU-ZA",
+"id": "HU-ZA",
+"name": "Zala County",
+"names": [
+"Zala County",
+"Zala",
+"Zala megye"
+],
+"capitals": [
+"Zalaegerszeg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HU-ZA",
+"info": {
+"abbr": "ZA",
+"kind": "County",
+"pop": 257371,
+"popYear": "2025",
+"area": 3784,
+"flag": true,
+"facts": {
+"local": "Zala vármegye",
+"wonder": "Lake Hévíz, the largest swimmable thermal lake in the world",
+"landmark": "Keszthely's Festetics Palace",
+"known": "Keszthely, Hévíz and the west end of Lake Balaton",
+"company": "MOL's Zala oil fields",
+"wine": "Zala",
+"bath": "Hévíz thermal lake and Zalakaros",
+"region": "Göcsej"
+},
+"coastal": false,
+"borders": [
+"Croatia",
+"Slovenia"
+],
+"areaRank": 14,
+"of": 20
+},
+"flagKey": "hu/HU-ZA",
+"capLL": [
+[
+16.84,
+46.844
+]
+]
+}
+]
