@@ -34,6 +34,7 @@ SCRIPTS = {
     "arabic": ("NotoSansArabic.ttf", 0x0600, 0x06FF),  # Egypt's and Pakistan's (Urdu) names, right to left
     "greek": ("NotoSans-Regular.ttf", 0x0370, 0x03FF),  # Greece's names (tools/gr_facts.py)
     "thai": ("NotoSansThai.ttf", 0x0E00, 0x0E7F),  # Thailand's names (tools/th_facts.py)
+    "ethiopic": ("NotoSansEthiopic.ttf", 0x1200, 0x137F),  # Ethiopia's Amharic names (tools/et_facts.py)
 }
 
 

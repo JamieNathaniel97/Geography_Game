@@ -1,0 +1,687 @@
+[
+{
+"iso": "ET-AA",
+"id": "ET-AA",
+"name": "Addis Ababa",
+"names": [
+"Addis Ababa",
+"Addis Abeba",
+"Finfinne"
+],
+"capitals": [
+"Addis Ababa",
+"Addis Abeba",
+"Finfinne"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-AA",
+"info": {
+"abbr": "AA",
+"kind": "Chartered city",
+"pop": 6287000,
+"popYear": "2025",
+"area": 527,
+"flag": true,
+"facts": {
+"local": "አዲስ አበባ",
+"ethnic": "Mixed: Amhara and Oromo, Amharic",
+"dish": "Injera with doro wat",
+"drink": "Coffee, and tej (honey wine)",
+"club": "Saint George SC",
+"landmark": "Holy Trinity Cathedral, the African Union headquarters and Meskel Square",
+"festival": "Meskel and Timket (Epiphany)",
+"known": "The capital, seat of the African Union: 'the political capital of Africa'",
+"company": "Ethiopian Airlines and Ethio Telecom",
+"kingdom": "The Ethiopian Empire's capital since 1886 (Menelik II)",
+"coffee": "The coffee ceremony, roasted and brewed in a jebena"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "et/ET-AA",
+"capLL": [
+[
+38.698,
+9.035
+]
+]
+},
+{
+"iso": "ET-AF",
+"id": "ET-AF",
+"name": "Afar",
+"names": [
+"Afar",
+"Afar Region"
+],
+"capitals": [
+"Semera"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-AF",
+"info": {
+"abbr": "AF",
+"kind": "Region",
+"pop": 2525000,
+"popYear": "2025",
+"area": 72051,
+"flag": true,
+"facts": {
+"local": "አፋር",
+"ethnic": "Afar",
+"wonder": "The Danakil Depression and Dallol, the hottest inhabited place, and the Erta Ale lava lake",
+"unesco": "The Lower Valley of the Awash, where 'Lucy' was found",
+"known": "Lucy, salt caravans and the Danakil",
+"kingdom": "The Sultanate of Aussa"
+},
+"coastal": false,
+"borders": [
+"Djibouti",
+"Eritrea"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "et/ET-AF",
+"capLL": [
+[
+41.009,
+11.792
+]
+]
+},
+{
+"iso": "ET-AM",
+"id": "ET-AM",
+"name": "Amhara",
+"names": [
+"Amhara",
+"Amhara Region"
+],
+"capitals": [
+"Bahir Dar",
+"Bahirdar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-AM",
+"info": {
+"abbr": "AM",
+"kind": "Region",
+"pop": 32936000,
+"popYear": "2025",
+"area": 154709,
+"flag": true,
+"facts": {
+"local": "አማራ",
+"ethnic": "Amhara, Amharic",
+"unesco": "Lalibela's rock-hewn churches, Gondar's Fasil Ghebbi and the Simien Mountains",
+"high": "Ras Dashen (4,550 m), Ethiopia's highest point",
+"river": "The Blue Nile, from Lake Tana",
+"wonder": "The Blue Nile Falls and the Simien Mountains' geladas",
+"known": "Lalibela, Gondar's castles and Lake Tana's monasteries",
+"kingdom": "Gondar, the imperial capital (17th–19th centuries), and the Zagwe kings of Lalibela",
+"coffee": "Lake Tana's island monasteries' coffee"
+},
+"coastal": false,
+"borders": [
+"Sudan"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "et/ET-AM",
+"capLL": [
+[
+37.383,
+11.6
+]
+]
+},
+{
+"iso": "ET-BE",
+"id": "ET-BE",
+"name": "Benishangul-Gumuz",
+"names": [
+"Benishangul-Gumuz",
+"Benishangul Gumuz",
+"Benshangul-Gumuz"
+],
+"capitals": [
+"Asosa",
+"Assosa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-BE",
+"info": {
+"abbr": "BE",
+"kind": "Region",
+"pop": 1096000,
+"popYear": "2025",
+"area": 50699,
+"flag": true,
+"facts": {
+"local": "ቤንሻንጉል ጉሙዝ",
+"ethnic": "Berta and Gumuz",
+"landmark": "The Grand Ethiopian Renaissance Dam on the Blue Nile",
+"known": "The GERD, Africa's largest hydro dam, and gold",
+"kingdom": "Bela Shangul's sheikdoms"
+},
+"coastal": false,
+"borders": [
+"S. Sudan",
+"Sudan"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "et/ET-BE",
+"capLL": [
+[
+34.533,
+10.067
+]
+]
+},
+{
+"iso": "ET-CE",
+"id": "ET-CE",
+"name": "Central Ethiopia",
+"names": [
+"Central Ethiopia",
+"Central Ethiopia Region",
+"Central Ethiopia Regional State"
+],
+"capitals": [
+"Hosaena",
+"Hosaina",
+"Hossana"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-CE",
+"info": {
+"abbr": "CE",
+"kind": "Region",
+"pop": 9521000,
+"popYear": "2025",
+"area": 15099,
+"flag": true,
+"facts": {
+"local": "ማዕከላዊ ኢትዮጵያ",
+"ethnic": "Gurage, Hadiya, Silte and Kembata",
+"unesco": "Tiya's carved stelae",
+"known": "Gurage traders, enset (false banana) and Tiya",
+"dish": "Kitfo, a Gurage dish of minced raw beef",
+"coffee": "Enset fields and coffee gardens"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "et/ET-CE",
+"capLL": [
+[
+37.854,
+7.55
+]
+]
+},
+{
+"iso": "ET-DD",
+"id": "ET-DD",
+"name": "Dire Dawa",
+"names": [
+"Dire Dawa"
+],
+"capitals": [
+"Dire Dawa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-DD",
+"info": {
+"abbr": "DD",
+"kind": "Chartered city",
+"pop": 600000,
+"popYear": "2025",
+"area": 1559,
+"flag": true,
+"facts": {
+"local": "ድሬዳዋ",
+"ethnic": "Mixed: Oromo, Somali and Amhara",
+"known": "The railway town on the Addis Ababa–Djibouti line",
+"kingdom": "Founded with the railway (1902)",
+"coffee": "Harar coffee's trading town"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "et/ET-DD",
+"anchorLL": [
+41.894,
+9.58
+],
+"capLL": [
+[
+41.86,
+9.59
+]
+]
+},
+{
+"iso": "ET-GA",
+"id": "ET-GA",
+"name": "Gambela",
+"names": [
+"Gambela",
+"Gambella",
+"Gambela Peoples' Region"
+],
+"capitals": [
+"Gambela",
+"Gambella"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-GA",
+"info": {
+"abbr": "GA",
+"kind": "Region",
+"pop": 496000,
+"popYear": "2025",
+"area": 29783,
+"flag": true,
+"facts": {
+"local": "ጋምቤላ",
+"ethnic": "Nuer and Anuak",
+"wonder": "Gambela National Park and the white-eared kob migration",
+"known": "Lowland wetlands and refugee camps near South Sudan",
+"river": "Baro"
+},
+"coastal": false,
+"borders": [
+"S. Sudan"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "et/ET-GA",
+"capLL": [
+[
+34.583,
+8.25
+]
+]
+},
+{
+"iso": "ET-HA",
+"id": "ET-HA",
+"name": "Harari",
+"names": [
+"Harari",
+"Harari Region",
+"Harar"
+],
+"capitals": [
+"Harar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-HA",
+"info": {
+"abbr": "HA",
+"kind": "Region",
+"pop": 312000,
+"popYear": "2025",
+"area": 334,
+"flag": true,
+"facts": {
+"local": "ሐረሪ",
+"ethnic": "Oromo and Harari (Harari language)",
+"unesco": "Harar Jugol, the walled city",
+"landmark": "Harar's hyena men",
+"known": "Harar, Islam's fourth holy city, and its feeding of hyenas",
+"kingdom": "The Sultanate of Harar",
+"coffee": "Harar coffee, fruity and sun-dried"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "et/ET-HA",
+"capLL": [
+[
+42.15,
+9.32
+]
+]
+},
+{
+"iso": "ET-OR",
+"id": "ET-OR",
+"name": "Oromia",
+"names": [
+"Oromia",
+"Oromiya",
+"Oromia Region"
+],
+"capitals": [
+"Adama",
+"Nazret"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-OR",
+"info": {
+"abbr": "OR",
+"kind": "Region",
+"pop": 44597000,
+"popYear": "2025",
+"area": 284538,
+"flag": true,
+"facts": {
+"local": "ኦሮሚያ",
+"ethnic": "Oromo, Afaan Oromo",
+"festival": "Irreecha, the Oromo thanksgiving",
+"wonder": "The Bale Mountains and the Ethiopian wolf",
+"known": "Ethiopia's largest region: coffee, Adama and the Rift Valley lakes",
+"kingdom": "The Gadaa system of Oromo self-government (UNESCO)",
+"coffee": "Jimma, Limu and Harar coffees",
+"city": "Adama"
+},
+"capNote": "the seat in practice (in law it's Addis Ababa, outside the region)",
+"coastal": false,
+"borders": [
+"Kenya",
+"S. Sudan"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "et/ET-OR",
+"capLL": [
+[
+39.27,
+8.54
+]
+]
+},
+{
+"iso": "ET-SI",
+"id": "ET-SI",
+"name": "Sidama",
+"names": [
+"Sidama",
+"Sidama Region"
+],
+"capitals": [
+"Hawassa",
+"Awasa",
+"Hawaasa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-SI",
+"info": {
+"abbr": "SI",
+"kind": "Region",
+"pop": 4868000,
+"popYear": "2025",
+"area": 6538,
+"flag": true,
+"facts": {
+"local": "ሲዳማ",
+"ethnic": "Sidama, Sidaamu Afoo",
+"festival": "Fichee Chambalaalla, the Sidama new year (UNESCO)",
+"wonder": "Lake Hawassa",
+"known": "Hawassa, a lakeside city, and coffee",
+"coffee": "Sidamo coffee, one of the world's famous origins"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "et/ET-SI",
+"capLL": [
+[
+38.476,
+7.062
+]
+]
+},
+{
+"iso": "ET-SO",
+"id": "ET-SO",
+"name": "Somali",
+"names": [
+"Somali",
+"Somali Region",
+"Ogaden"
+],
+"capitals": [
+"Jijiga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-SO",
+"info": {
+"abbr": "SO",
+"kind": "Region",
+"pop": 12615000,
+"popYear": "2025",
+"area": 279525,
+"flag": true,
+"facts": {
+"local": "ሶማሌ",
+"ethnic": "Somali",
+"known": "Pastoral herders, the Ogaden and the Shebelle river",
+"river": "Shebelle",
+"kingdom": "The Ajuran and Adal sultanates' lands"
+},
+"coastal": false,
+"borders": [
+"Djibouti",
+"Kenya",
+"Somalia",
+"Somaliland"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "et/ET-SO",
+"capLL": [
+[
+42.8,
+9.35
+]
+]
+},
+{
+"iso": "ET-SE",
+"id": "ET-SE",
+"name": "South Ethiopia",
+"names": [
+"South Ethiopia",
+"South Ethiopia Region",
+"South Ethiopia Regional State",
+"Southern Ethiopia"
+],
+"capitals": [
+"Wolaita Sodo",
+"Sodo",
+"Soddo"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-SE",
+"info": {
+"abbr": "SE",
+"kind": "Region",
+"pop": 7842000,
+"popYear": "2025",
+"area": 45209,
+"flag": true,
+"facts": {
+"local": "ደቡብ ኢትዮጵያ",
+"ethnic": "Wolaita, Gamo, Gedeo and the peoples of the Omo",
+"unesco": "The Lower Valley of the Omo, and the Konso cultural landscape",
+"wonder": "The Omo Valley and Lakes Abaya and Chamo",
+"known": "The Omo Valley's peoples, Arba Minch and Konso's terraces",
+"kingdom": "The Kingdom of Wolaita",
+"coffee": "Yirgacheffe coffee (Gedeo zone)"
+},
+"coastal": false,
+"borders": [
+"Kenya",
+"S. Sudan"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "et/ET-SE",
+"notTypo": [
+"South West Ethiopia Peoples'"
+],
+"capLL": [
+[
+37.756,
+6.856
+]
+]
+},
+{
+"iso": "ET-SW",
+"id": "ET-SW",
+"name": "South West Ethiopia Peoples'",
+"names": [
+"South West Ethiopia Peoples'",
+"South West Ethiopia",
+"South West Ethiopia Peoples' Region",
+"South West Region"
+],
+"capitals": [
+"Bonga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-SW",
+"info": {
+"abbr": "SW",
+"kind": "Region",
+"pop": 2473000,
+"popYear": "2025",
+"area": 39400,
+"flag": true,
+"facts": {
+"local": "ደቡብ ምዕራብ ኢትዮጵያ",
+"ethnic": "Kafficho, Bench and Sheko",
+"known": "Rainforests and the birthplace of coffee",
+"kingdom": "The Kingdom of Kaffa (until 1897)",
+"coffee": "Kaffa, where coffee grows wild: the word 'coffee' may come from it"
+},
+"coastal": false,
+"borders": [
+"S. Sudan"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "et/ET-SW",
+"notTypo": [
+"South Ethiopia"
+],
+"capLL": [
+[
+36.233,
+7.267
+]
+]
+},
+{
+"iso": "ET-TI",
+"id": "ET-TI",
+"name": "Tigray",
+"names": [
+"Tigray",
+"Tigray Region"
+],
+"capitals": [
+"Mekelle",
+"Mek'ele",
+"Mekele"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "ET-TI",
+"info": {
+"abbr": "TI",
+"kind": "Region",
+"pop": 7467000,
+"popYear": "2025",
+"area": 50079,
+"flag": true,
+"facts": {
+"local": "ትግራይ",
+"ethnic": "Tigrayans, Tigrinya",
+"unesco": "Aksum's obelisks",
+"landmark": "The rock-hewn churches of Gheralta",
+"kingdom": "The Kingdom of Aksum (1st–10th centuries)",
+"known": "Aksum, the Ark of the Covenant's church, and the 2020–22 war",
+"coffee": "Highland coffee ceremonies"
+},
+"coastal": false,
+"borders": [
+"Eritrea",
+"Sudan"
+],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "et/ET-TI",
+"capLL": [
+[
+39.475,
+13.497
+]
+]
+}
+]

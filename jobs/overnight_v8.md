@@ -108,3 +108,16 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Population is the 2016 census (ten years old): Iran's register-based count hasn't published provincial figures; the national estimate for 2025 is about 92.4 million. Each card shows 2016.
   - Main ethnic group is the largest group, with a second where provinces are clearly mixed (West Azerbaijan: Azerbaijani and Kurdish; Khuzestan: Arab and Lur).
   - Typo pairs marked: East / West Azerbaijan, North / South Khorasan, Kerman / Kermanshah, Gilan / Ilam, Lorestan / Golestan.
+
+### Ethiopia (built 2026-11-29)
+
+- 12 regions and 2 chartered cities (Addis Ababa, Dire Dawa): 14 parts, with the 2020–2023 regions (Sidama, South West Ethiopia Peoples', Central Ethiopia, South Ethiopia). Local names in Amharic (a new 7 KB Noto Sans Ethiopic subset).
+- Shapes: tools/make_et_regions.py: Natural Earth's 9 old regions and 2 cities, with the old Southern Nations region split into the 4 new ones by geoBoundaries' woredas (OpenStreetMap-derived, ODbL), each by its 2016 zone (or, where the 2016 zone file has gaps, by position). '© OpenStreetMap contributors' is shown on the map, as you decided for Ethiopia. Addis Ababa, Dire Dawa and Harari get the map's automatic small-part circles.
+- Population: the Ethiopian Statistics Service's 2025 projections (no census since 2007), as listed in 'Regions of Ethiopia'; they add up to 133,635,000.
+- Games 5 and 6: the regional flags (14; Central and South Ethiopia's fetched from Commons tonight).
+- Tests: `--maps et`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 14 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **The four southern regions' borders are approximate.** geoBoundaries' 2016 zone file is missing several zones (Gurage, Hadiya, Silte, Gamo Gofa), so those woredas were placed by position: north of 7.2°N and east of 37.5°E to Central Ethiopia, west of 36.5°E to South West, the rest to South Ethiopia. Small slips are likely (Konta goes to South Ethiopia instead of South West; a small piece north of South Ethiopia's main body may belong to Central Ethiopia). Good enough for the games; worth redoing with a proper woreda list later.
+  - Oromia's capital is Adama, its seat in practice (in law it's Addis Ababa, outside the region), the same rule as Akershus and Pest.
+  - Population is a projection, not a census (Ethiopia's last was 2007); the card says 2025.
+  - Checked by screenshot: Amhara (light) and South Ethiopia (dark) show their Amharic names and flags.

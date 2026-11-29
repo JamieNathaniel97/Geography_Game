@@ -251,3 +251,15 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Main ethnic group is the largest group, with a second where provinces are clearly mixed (West Azerbaijan: Azerbaijani and Kurdish; Khuzestan: Arab and Lur).
   - Typo pairs marked: East / West Azerbaijan, North / South Khorasan, Kerman / Kermanshah, Gilan / Ilam, Lorestan / Golestan.
 - **Waiting for data:** none. **Problems:** none.
+
+### Ethiopia (overnight_v8)
+
+**Built and committed.** 12 regions and 2 chartered cities (Addis Ababa, Dire Dawa): 14 parts, with the 2020–2023 regions (Sidama, South West Ethiopia Peoples', Central Ethiopia, South Ethiopia). Local names in Amharic (a new 7 KB Noto Sans Ethiopic subset). Games 5 and 6: the regional flags (14; Central and South Ethiopia's fetched from Commons tonight). Population: the Ethiopian Statistics Service's 2025 projections (no census since 2007), as listed in 'Regions of Ethiopia'; they add up to 133,635,000.
+
+- **Tests:** `--maps et`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 14 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - **The four southern regions' borders are approximate.** geoBoundaries' 2016 zone file is missing several zones (Gurage, Hadiya, Silte, Gamo Gofa), so those woredas were placed by position: north of 7.2°N and east of 37.5°E to Central Ethiopia, west of 36.5°E to South West, the rest to South Ethiopia. Small slips are likely (Konta goes to South Ethiopia instead of South West; a small piece north of South Ethiopia's main body may belong to Central Ethiopia). Good enough for the games; worth redoing with a proper woreda list later.
+  - Oromia's capital is Adama, its seat in practice (in law it's Addis Ababa, outside the region), the same rule as Akershus and Pest.
+  - Population is a projection, not a census (Ethiopia's last was 2007); the card says 2025.
+  - Checked by screenshot: Amhara (light) and South Ethiopia (dark) show their Amharic names and flags.
+- **Waiting for data:** none. **Problems:** none.

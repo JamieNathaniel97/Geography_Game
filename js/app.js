@@ -194,6 +194,10 @@
     // Iran: 31 provinces; no flag games
     ir: { a3: "IRN", name: "Iran", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "iran", count: 31, noFlags: true, lang: "Persian", cont: "Asia",
       specials: [["Main ethnic group", "ethnic"], ["Ancient site", "site"], ["Carpet or craft", "craft"]] },
+    // Ethiopia: 12 regions and 2 chartered cities (2023; the old Southern Nations region split with OpenStreetMap-derived woredas, credited); flags
+    et: { a3: "ETH", name: "Ethiopia", noun: "region", nouns: "regions", Nouns: "Regions", style: "ethiopia", count: 14, lang: "Amharic", cont: "Africa",
+      credit: "Southern regions: geoBoundaries woredas, © OpenStreetMap contributors (ODbL).",
+      specials: [["People and language", "ethnic"], ["Kingdom or church", "kingdom"], ["Coffee", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
