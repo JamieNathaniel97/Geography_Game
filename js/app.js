@@ -311,7 +311,8 @@
       test: c => !c.info.enclave || S.mode === "explore" };
     // a map's own regions (Turkey's geographic regions): the parts whose card fact (groupField, default "region") matches
     (m.groups || []).forEach(([key, label]) => {
-      REGIONS[`${m.region || m.style}-${key}`] = { name: `${m.name}: ${label}`, us: true, data: d,
+      // (fit: the game opens zoomed to these parts, with no crop, so you can still zoom out to the whole country)
+      REGIONS[`${m.region || m.style}-${key}`] = { name: `${m.name}: ${label}`, us: true, data: d, fit: true,
         test: c => !!c.info.facts && c.info.facts[m.groupField || "region"] === label };
     });
   });
@@ -1805,9 +1806,20 @@
   }
   $("magBtn").onclick = () => setMag(!S.magnify);
   function goTo(key, animate = true) {
+    if (key !== "world" && REGIONS[key].fit && fitParts(REGIONS[key].test, animate)) return;
     if (key === "world" || !REGIONS[key].view) { main.world(animate); return; }
     const [lon, lat, span] = REGIONS[key].view[main.mode];
     main.lookAt(lon, lat, span, animate);
+  }
+  // zoom to the parts that pass `test` (a map's own region, e.g. Turkey's Aegean), with a margin round them
+  function fitParts(test, animate) {
+    const bs = geo.countries.filter(c => c.bounds && test(c)).map(c => c.bounds);
+    if (!bs.length) return false;
+    const w = Math.min(...bs.map(b => b[0][0])), s = Math.min(...bs.map(b => b[0][1]));
+    const e = Math.max(...bs.map(b => b[1][0])), n = Math.max(...bs.map(b => b[1][1]));
+    const px = (e - w) * 0.08, py = (n - s) * 0.08;
+    main.fitBox([[w - px, s - py], [e + px, n + py]], animate);
+    return true;
   }
   const WORLD_JUMPS = $("jumps").innerHTML; // the continent buttons (the UK Learning map swaps in its own)
   $("jumps").addEventListener("click", e => {
