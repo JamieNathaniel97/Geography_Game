@@ -24,6 +24,7 @@
     { id: "craters", label: "Impact craters", desc: "29 craters and 3 airbursts, at their real size" },
     { id: "fossils", label: "Fossils", desc: "31 famous fossil sites, and the fossils that show the continents were joined" },
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
+    { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -40,7 +41,7 @@
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -57,6 +58,7 @@
     if (E.data[id] || E.loading[id]) return E.loading[id];
     if (id === "live") return needLive();
     if (id === "seafloor") return needSeafloor();
+    if (id === "climate") return loadRaster("climate", "data/earth/climate.png", CLIMATE_LUT);
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
@@ -158,41 +160,89 @@
     lut.set([...AGE_SHELF, 255], 255 * 4); // (255: neither known: the darkest; the land is cut out as it's drawn)
     return lut;
   })();
+  // the Köppen-Geiger zones (Beck et al. 2023; the codes 1-30 of its legend): [code, name, what it means, typical places,
+  // colour]. Five families of colour, a few shades in each: tropical greens, arid oranges, temperate yellows, cold blues
+  // and violets, polar greys.
+  const CLIMATES = [null,
+    ["Af", "Tropical rainforest", "Tropical, wet all year", "the Amazon, the Congo Basin, Borneo, Singapore", "#0b7a3e"],
+    ["Am", "Tropical monsoon", "Tropical, with a short dry season", "Miami, southern India's west coast, Myanmar's coast", "#2f9547"],
+    ["Aw", "Tropical savanna", "Tropical, with a long dry season", "the Serengeti, northern Australia, Bangkok, Brazil's cerrado", "#6fbb4f"],
+    ["BWh", "Hot desert", "Arid desert, hot", "the Sahara, the Arabian Desert, the Australian Outback", "#d4572c"],
+    ["BWk", "Cold desert", "Arid desert, cold", "the Gobi, Patagonia, the Great Basin, the Taklamakan", "#e2916a"],
+    ["BSh", "Hot steppe", "Semi-arid, hot", "the Sahel, much of inland Australia, northern Mexico", "#e9a03f"],
+    ["BSk", "Cold steppe", "Semi-arid, cold", "Mongolia, the western Great Plains, central Spain, Kazakhstan", "#f0c579"],
+    ["Csa", "Mediterranean", "Temperate, dry hot summers", "Rome, Athens, Los Angeles, Perth", "#f2dc47"],
+    ["Csb", "Warm-summer Mediterranean", "Temperate, dry warm summers", "Porto, San Francisco, Cape Town", "#e2d15c"],
+    ["Csc", "Cool-summer Mediterranean", "Temperate, dry cool summers", "rare: high slopes in Chile and the Cascades", "#cfc56f"],
+    ["Cwa", "Monsoon subtropical", "Temperate, dry winters, hot summers", "Hong Kong, much of northern India, southern China", "#c5df62"],
+    ["Cwb", "Subtropical highland", "Temperate, dry winters, warm summers", "Mexico City, Johannesburg, Addis Ababa", "#aed167"],
+    ["Cwc", "Cold subtropical highland", "Temperate, dry winters, cool summers", "rare: the high Andes and Himalayas", "#9cc06b"],
+    ["Cfa", "Humid subtropical", "Temperate, wet all year, hot summers", "Shanghai, Atlanta, Buenos Aires, Sydney", "#d6ea6a"],
+    ["Cfb", "Oceanic", "Temperate, wet all year, warm summers", "London, Paris, Auckland, Melbourne", "#bde189"],
+    ["Cfc", "Subpolar oceanic", "Temperate, wet all year, cool summers", "Reykjavík, the Faroe Islands, Tierra del Fuego", "#a3cf95"],
+    ["Dsa", "Dry-summer continental, hot", "Cold winters, dry hot summers", "parts of eastern Türkiye, Iran and Central Asia", "#a46fcc"],
+    ["Dsb", "Dry-summer continental, warm", "Cold winters, dry warm summers", "eastern Türkiye, the mountains of the western US", "#9061bc"],
+    ["Dsc", "Dry-summer subarctic", "Cold winters, dry cool summers", "high valleys in the Rockies and Central Asia", "#7d58a8"],
+    ["Dsd", "Dry-summer subarctic, very cold", "Very cold winters, dry summers", "rare: a few valleys of eastern Siberia", "#6c5192"],
+    ["Dwa", "Monsoon continental, hot", "Cold dry winters, hot summers", "Beijing, Seoul", "#86a3ec"],
+    ["Dwb", "Monsoon continental, warm", "Cold dry winters, warm summers", "Vladivostok, North Korea", "#708cdb"],
+    ["Dwc", "Monsoon subarctic", "Cold dry winters, cool summers", "eastern Siberia, northern Mongolia", "#5c75c4"],
+    ["Dwd", "Monsoon subarctic, very cold", "Extremely cold dry winters", "around Yakutsk", "#4b5ca8"],
+    ["Dfa", "Hot-summer continental", "Cold winters, hot summers, wet all year", "Chicago, Bucharest, the American Midwest", "#74cbe9"],
+    ["Dfb", "Warm-summer continental", "Cold winters, warm summers, wet all year", "Moscow, Toronto, Stockholm, Warsaw", "#52addf"],
+    ["Dfc", "Subarctic", "Long cold winters, short cool summers", "most of Siberia and Canada, Fairbanks, northern Scandinavia", "#3a89c4"],
+    ["Dfd", "Subarctic, extreme winters", "Extremely cold winters", "Verkhoyansk and Oymyakon", "#2c6aa1"],
+    ["ET", "Tundra", "Polar: the warmest month above 0 °C", "the Arctic coasts, Greenland's edges, high mountains", "#b8bec5"],
+    ["EF", "Ice cap", "Polar: frozen all year", "Antarctica, Greenland's interior", "#eef1f4"]];
+  const CLIMATE_GROUPS = {
+    A: ["Tropical", "Every month averages over 18 °C."], B: ["Arid", "More water evaporates than falls as rain."],
+    C: ["Temperate", "The coldest month is between about 0 °C and 18 °C."], D: ["Continental (cold)", "The coldest month is below about 0 °C and the warmest over 10 °C."],
+    E: ["Polar", "Even the warmest month averages under 10 °C."] };
+  const CLIMATE_LUT = (() => { const lut = new Uint8ClampedArray(256 * 4);
+    CLIMATES.forEach((c, i) => { if (c) { const r = d3.rgb(c[4]); lut.set([r.r, r.g, r.b, 255], i * 4); } }); return lut; })();
   const ageColour = a => { const c = ageRGB(a); return `rgb(${c.r},${c.g},${c.b})`; };
-  function needSeafloor() {
-    E.loading.seafloor = new Promise((ok, no) => {
+  // ----- world images (the seafloor age, the climate zones): a grey PNG, one code per pixel (0.1°, north at the top, from
+  // 180°W), coloured by a 256-entry table as it's drawn: on the flat map once into the map's own shape (a cylindrical
+  // projection: each row one latitude), on the globe pixel by pixel (coarser while it turns). `keep`: "sea" cuts the land
+  // and lakes out with the map's own outlines (the seafloor), "land" keeps only the land (the climate zones).
+  function loadRaster(id, src, lut) {
+    E.loading[id] = new Promise((ok, no) => {
       const img = new Image();
       img.onload = () => {
         const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
         const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
-        const px = cx.getImageData(0, 0, W, H).data, ages = new Uint8Array(W * H);
-        for (let i = 0; i < ages.length; i++) ages[i] = px[i * 4];
-        // the coloured world (equirectangular), transparent where there's no ocean floor age
+        const px = cx.getImageData(0, 0, W, H).data, codes = new Uint8Array(W * H);
+        for (let i = 0; i < codes.length; i++) codes[i] = px[i * 4];
         const col = cx.createImageData(W, H);
-        for (let i = 0; i < ages.length; i++) { const a = ages[i]; col.data.set(AGE_LUT.subarray(a * 4, a * 4 + 4), i * 4); }
+        for (let i = 0; i < codes.length; i++) { const a = codes[i]; col.data.set(lut.subarray(a * 4, a * 4 + 4), i * 4); }
         cx.putImageData(col, 0, 0);
-        E.data.seafloor = { W, H, ages, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
+        E.data[id] = { W, H, codes, ages: codes, lut, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
         if (E.view) E.view.requestDraw();
-        ok(E.data.seafloor);
+        ok(E.data[id]);
       };
-      img.onerror = () => { delete E.loading.seafloor; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); no(new Error("seafloor")); };
-      img.src = "data/earth/seafloor.png";
+      img.onerror = () => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); no(new Error(id)); };
+      img.src = src;
     });
-    return E.loading.seafloor;
+    return E.loading[id];
   }
+  const needSeafloor = () => loadRaster("seafloor", "data/earth/seafloor.png", AGE_LUT);
+  const rasterCode = (S, ll) => { // (the code at a place)
+    const j = Math.min(S.H - 1, Math.max(0, Math.floor((90 - ll[1]) / 180 * S.H))), i = ((Math.floor((ll[0] + 180) / 360 * S.W) % S.W) + S.W) % S.W;
+    return S.codes[j * S.W + i];
+  };
   function ageAt(ll) {
     const S = E.data.seafloor; if (!S) return null;
-    const j = Math.min(S.H - 1, Math.max(0, Math.floor((90 - ll[1]) / 180 * S.H))), i = ((Math.floor((ll[0] + 180) / 360 * S.W) % S.W) + S.W) % S.W;
-    const v = S.ages[j * S.W + i];
+    const v = rasterCode(S, ll);
     if (v <= 200) return { age: v, ocean: true };
     const o = OROGENS[v - 201];
     return o ? { age: o[1], ocean: false, orogen: o } : null;
   }
   const AGE_ALPHA = 0.72;
-  function drawSeafloor(view) {
-    const S = E.data.seafloor, main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height;
-    // drawn on a layer of its own, the land and lakes cut out of it with the map's own outlines (so the coast stays sharp
-    // and the shelves' dark blue ends exactly at the shore), then laid on the map
+  const drawSeafloor = view => drawRaster(view, E.data.seafloor, AGE_ALPHA, "sea");
+  function drawRaster(view, S, alpha, keep) {
+    const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut;
+    // drawn on a layer of its own, cut to the sea or the land with the map's own outlines (so the coast stays sharp), then
+    // laid on the map
     if (!S.layer) S.layer = document.createElement("canvas");
     if (S.layer.width !== W0 || S.layer.height !== H0) { S.layer.width = W0; S.layer.height = H0; }
     const ctx = S.layer.getContext("2d");
@@ -223,7 +273,7 @@
         const cw = Math.ceil(view.w / step), ch = Math.ceil(view.h / step);
         if (!S.globe || S.globe.width !== cw || S.globe.height !== ch) { S.globe = document.createElement("canvas"); S.globe.width = cw; S.globe.height = ch; S.gimg = S.globe.getContext("2d").createImageData(cw, ch); }
         const d = S.gimg.data, RAD = Math.PI / 180, lon0 = -g.rotate[0], phi0 = -g.rotate[1] * RAD, sp = Math.sin(phi0), cp = Math.cos(phi0);
-        const cxs = view.w / 2, cys = view.h / 2, W = S.W, H = S.H, ages = S.ages;
+        const cxs = view.w / 2, cys = view.h / 2, W = S.W, H = S.H, ages = S.codes;
         d.fill(0);
         for (let j = 0, i = 0; j < ch; j++) {
           const y = (cys - (j + 0.5) * step) / Rg;
@@ -233,7 +283,7 @@
             const cc = Math.sqrt(1 - rho2), lat = Math.asin(cc * sp + y * cp) / RAD;
             let lon = lon0 + Math.atan2(x, cc * cp - y * sp) / RAD; lon = ((lon + 180) % 360 + 360) % 360;
             const a = ages[Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W))];
-            const o = a * 4; d[i] = AGE_LUT[o]; d[i + 1] = AGE_LUT[o + 1]; d[i + 2] = AGE_LUT[o + 2]; d[i + 3] = 255;
+            const o = a * 4; d[i] = LUT[o]; d[i + 1] = LUT[o + 1]; d[i + 2] = LUT[o + 2]; d[i + 3] = LUT[o + 3];
           }
         }
         S.globe.getContext("2d").putImageData(S.gimg, 0, 0);
@@ -242,13 +292,14 @@
     }
     ctx.restore();
     const G = view.geo, light = view.mode === "globe" && view.moving;
-    ctx.globalCompositeOperation = "destination-out";
     if (G) {
+      ctx.globalCompositeOperation = keep === "land" ? "destination-in" : "destination-out";
       paint(view, light ? "mask110" : "mask50", light ? G.f110 : G.f50, { fill: "#000" }, ctx);
+      ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
       const lakes = light ? G.lakes110 : G.lakes; if (lakes) paint(view, light ? "masklk110" : "masklk", [lakes], { fill: "#000" }, ctx);
     }
     ctx.globalCompositeOperation = "source-over";
-    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = AGE_ALPHA; main.drawImage(S.layer, 0, 0); main.restore();
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = alpha; main.drawImage(S.layer, 0, 0); main.restore();
   }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
@@ -368,6 +419,7 @@
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
     if (on("seafloor")) drawSeafloor(view);
+    if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
       const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI); c.lineWidth = 3; c.strokeStyle = col.panel; c.stroke(); c.lineWidth = 2; c.strokeStyle = col.sel; c.stroke(); c.restore();
@@ -959,6 +1011,9 @@
         return { kind: "fossil", o: f, id: f.properties.id, also: fs.filter(x => x !== f) }; } // (tapping again shows the next fossil found there)
     }
     if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
+    if (on("climate") && view.landAt(x, y)) {
+      const c = rasterCode(D.climate, ll); if (c && CLIMATES[c]) return { kind: "climate", o: { code: c }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
+    }
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
       const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
@@ -1055,6 +1110,13 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "climate") {
+      const [code, name, means, places, colour] = CLIMATES[h.o.code], grp = CLIMATE_GROUPS[code[0]];
+      const fam = CLIMATES.filter(c => c && c[0][0] === code[0]);
+      const sw = `<div class="climsw">${fam.map(c => `<span title="${c[0]}" style="background:${c[4]}"${c[0] === code ? ' class="on"' : ""}>${c[0]}</span>`).join("")}</div>`;
+      card({ name, sub: `${grp[0]} climate · Köppen ${code}`, rows: [["Means", means], ["Typical places", places]],
+        note: `${grp[0]}: ${grp[1]} The Köppen system sorts the world's climates by their temperatures and rainfall through the year; this map is for 1991-2020.`,
+        diagram: sw, credit: "Climate zones: Beck et al. (2023), Köppen-Geiger maps, 1991-2020 (CC BY 4.0)." });
     } else if (h.kind === "seafloor") {
       const a = h.o.age, ocean = h.o.ocean, credit = "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0). Continental crust: after Hasterok et al. (2022), global_tectonics (GPL-3.0).";
       if (a == null) {

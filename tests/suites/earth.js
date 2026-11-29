@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -142,6 +142,14 @@ T.run(async () => {
   T.eq("a tap on land gives no seafloor card", await tapLL([10, 50]), "(no card)");
   T.check("a tap on the North Sea: a continental shelf, its crust Caledonian (about 420 million years)", /Continental shelf: crust about 420 million/.test(await tapLL([3, 56])) && /Caledonian/.test($("lcMain").textContent), T.card());
   T.check("Hudson Bay's crust is about 1.85 billion years old", /1\.85 billion/.test(await tapLL([-85, 60])), T.card());
+  // stage 4: the climate zones (Köppen-Geiger, Beck et al. 2023)
+  await E.need("climate");
+  await layers(["climate"]);
+  T.eq("the Sahara is a hot desert", await tapLL([10, 24]), "Hot desert");
+  T.eq("London is oceanic", await tapLL([-0.5, 51.8]), "Oceanic");
+  T.eq("the Amazon is tropical rainforest", await tapLL([-62, -3]), "Tropical rainforest");
+  T.check("…its card shows the family's zones, its own lit", !!$("lcMain").querySelector(".climsw span.on"));
+  T.eq("a tap at sea gives no climate card", await tapLL([-30, 30]), "(no card)");
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;

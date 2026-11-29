@@ -46,7 +46,7 @@ go-ahead and the rules. Stage 3's layers, code and tools (js/earth.js, tools/bui
 
 Tick each part when its commit is made (or mark it "waiting: see the review").
 
-1. [ ] **Climate zones:** the Köppen-Geiger map (Beck et al. 2018 or its 2023 update, CC BY 4.0), simplified to its
+1. [x] **Climate zones:** the Köppen-Geiger map (Beck et al. 2018 or its 2023 update, CC BY 4.0), simplified to its
    main zones, as a coloured image like the seafloor age (smooth, few colours: group by the main letters A-E with
    shades), with a card per zone (its code, meaning, typical places). Its own layer.
 2. [ ] **Rivers and basins:** Natural Earth rivers (public domain), named, the big ones labelled; the great drainage

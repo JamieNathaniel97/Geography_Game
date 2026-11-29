@@ -481,6 +481,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lpsw-seafloor { background: linear-gradient(90deg, #d6302f, #8e4a8f, #2152b0 70%, #112150); opacity: .8; }
 .learncard .agehint { grid-column: 1 / -1; margin-top: 2px; }
 .learncard svg.agebar { grid-column: 1 / -1; width: 100%; max-width: 300px; height: auto; color: var(--fg); margin-top: 6px; }
+.lpsw-climate { background: linear-gradient(90deg, #0b7a3e 0 20%, #e9a03f 20% 40%, #d6ea6a 40% 60%, #52addf 60% 80%, #b8bec5 80%); opacity: .85; }
+.learncard .climsw { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+.learncard .climsw span { font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 4px; color: #1b1f23; opacity: .55; }
+.learncard .climsw span.on { opacity: 1; outline: 2px solid var(--fg); }
 .lpsw-winds { background: radial-gradient(circle, var(--e-wind) 0 2px, transparent 2.5px) 0 50% / 6px 6px repeat-x; height: 6px; border: 0; }
 /* Earth mode's moving currents and winds: a canvas over the map (js/earth.js) */
 #earthAnim { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
