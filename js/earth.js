@@ -129,15 +129,36 @@
   // 255 where there's no oceanic crust). Coloured smoothly from red (new, at the ridges) to blue (old: 180 million years
   // and more), and drawn over the map at the screen's own resolution: on the flat map once into the map's shape (a
   // cylindrical projection: each row one latitude), on the globe pixel by pixel (coarser while it turns).
-  const AGE_MAX = 180, AGE_YOUNG = [214, 48, 39], AGE_OLD = [33, 82, 176], AGE_SHELF = [17, 33, 80]; // (shelf: the sea with no ocean floor age, much darker)
+  const AGE_MAX = 180, AGE_YOUNG = [214, 48, 39], AGE_OLD = [33, 82, 176], AGE_SHELF = [17, 33, 80], AGE_ANCIENT = 3000;
+  // the continental crust under the shelves (codes 201+ in the image: Hasterok et al. 2022's provinces' last mountain-building
+  // event): [name in the data, rounded age in million years, what it was, a few words] (as tools/earth3_craters.py OROGENS)
+  const OROGENS = [["Afar", 25, "the Afar rifting", "where Africa and Arabia are splitting apart"], ["Alpine-Himalayan", 40, "the Alpine-Himalayan mountain-building", "Africa, Arabia and India pushing into Eurasia"],
+    ["Antilles", 50, "the Caribbean's island arcs", ""], ["Baikal", 600, "the Baikalian mountain-building", "at the edge of Siberia, about 600 million years ago"],
+    ["Birimian", 2100, "the Birimian mountain-building", "West Africa's ancient crust"], ["Brasiliano", 600, "the Brasiliano mountain-building", "South America's part of the gathering of Gondwana"],
+    ["Caledonian", 420, "the Caledonian mountain-building", "when the old continents of Laurentia, Baltica and Avalonia collided"],
+    ["Cordilleran", 80, "the Cordilleran mountain-building", "the long growth of western America's mountains"], ["East African", 600, "the East African mountain-building", "part of the gathering of Gondwana"],
+    ["Grenvillian", 1000, "the Grenvillian mountain-building", "as the supercontinent Rodinia came together"], ["Indo-Sinian", 220, "the Indosinian mountain-building", "South-East Asia's pieces joining together"],
+    ["Kazakh", 320, "the Kazakh mountain-building", "Central Asia's islands and arcs joining"], ["Kuunga", 530, "the Kuunga mountain-building", "the last joining of Gondwana"],
+    ["Limpopo", 2000, "the Limpopo mountain-building", "southern Africa's ancient crust"], ["Mongol", 170, "the Mongol-Okhotsk mountain-building", "an ocean closing between Siberia and Mongolia"],
+    ["Picuris", 1450, "the Picuris mountain-building", "North America's ancient interior"], ["Saharide", 600, "the Pan-African mountain-building", "part of the gathering of Gondwana"],
+    ["Scotian", 30, "the Scotia arc", "the island arc between South America and Antarctica"], ["Tasmanide", 300, "the Tasmanide mountain-building", "eastern Australia's growth"],
+    ["Tasmanides", 300, "the Tasmanide mountain-building", "eastern Australia's growth"], ["Trans Hudson", 1850, "the Trans-Hudson mountain-building", "which welded together North America's ancient core"],
+    ["Uralian", 280, "the Uralian mountain-building", "Siberia colliding with Europe"], ["Variscan-Hercynian", 320, "the Variscan mountain-building", "as Pangea came together"],
+    ["Wopmay", 1880, "the Wopmay mountain-building", "in Canada's far north-west"], ["Yavapai-Mazatzal", 1700, "the Yavapai-Mazatzal mountain-building", "North America's ancient south-west"],
+    ["cratonic", 2700, "a craton: the continent's oldest core", "rock more than 2.5 billion years old, untouched by mountain-building since"]];
   const ageT = a => Math.pow(Math.min(1, a / AGE_MAX), 0.6); // (stretched: most ocean floor is under 100 million years old)
+  // past 180 million years (only continental crust is that old): on from blue to the darkest navy at 3 billion (log scale)
+  const ancientT = a => Math.max(0, Math.min(1, Math.log(a / AGE_MAX) / Math.log(AGE_ANCIENT / AGE_MAX)));
+  const ageRGB = (() => { const f = d3.interpolateLab(`rgb(${AGE_YOUNG})`, `rgb(${AGE_OLD})`), g = d3.interpolateLab(`rgb(${AGE_OLD})`, `rgb(${AGE_SHELF})`);
+    return a => d3.rgb(a <= AGE_MAX ? f(ageT(a)) : g(ancientT(a))); })();
   const AGE_LUT = (() => { // (through a soft violet in the middle: interpolated in Lab, so the middle isn't muddy)
-    const f = d3.interpolateLab(`rgb(${AGE_YOUNG})`, `rgb(${AGE_OLD})`), lut = new Uint8ClampedArray(256 * 4);
-    for (let a = 0; a < 255; a++) { const c = d3.rgb(f(ageT(a))); lut.set([c.r, c.g, c.b, 255], a * 4); }
-    lut.set([...AGE_SHELF, 255], 255 * 4); // (255: no oceanic crust: the continental shelves; the land is cut out as it's drawn)
+    const lut = new Uint8ClampedArray(256 * 4);
+    for (let a = 0; a <= 200; a++) { const c = ageRGB(a); lut.set([c.r, c.g, c.b, 255], a * 4); } // (ocean floor, 200: 200+)
+    OROGENS.forEach((o, i) => { const c = ageRGB(o[1]); lut.set([c.r, c.g, c.b, 255], (201 + i) * 4); }); // (continental crust)
+    lut.set([...AGE_SHELF, 255], 255 * 4); // (255: neither known: the darkest; the land is cut out as it's drawn)
     return lut;
   })();
-  const ageColour = a => { const i = Math.min(254, Math.round(a)) * 4; return `rgb(${AGE_LUT[i]},${AGE_LUT[i + 1]},${AGE_LUT[i + 2]})`; };
+  const ageColour = a => { const c = ageRGB(a); return `rgb(${c.r},${c.g},${c.b})`; };
   function needSeafloor() {
     E.loading.seafloor = new Promise((ok, no) => {
       const img = new Image();
@@ -163,7 +184,9 @@
     const S = E.data.seafloor; if (!S) return null;
     const j = Math.min(S.H - 1, Math.max(0, Math.floor((90 - ll[1]) / 180 * S.H))), i = ((Math.floor((ll[0] + 180) / 360 * S.W) % S.W) + S.W) % S.W;
     const v = S.ages[j * S.W + i];
-    return v === 255 ? null : v;
+    if (v <= 200) return { age: v, ocean: true };
+    const o = OROGENS[v - 201];
+    return o ? { age: o[1], ocean: false, orogen: o } : null;
   }
   const AGE_ALPHA = 0.72;
   function drawSeafloor(view) {
@@ -937,7 +960,7 @@
     }
     if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
-      const a = ageAt(ll); return { kind: "seafloor", o: { age: a }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
+      const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
@@ -986,7 +1009,9 @@
   const RANGE_TXT = { collision: "Formed by continents colliding", subduction: "Formed over a subduction zone", rift: "Formed by the crust splitting apart",
     volcanic: "Built by volcanoes and lava", ancient: "Ancient, worn-down mountains" };
   const periodOf = a => (a < 2.6 ? "the Quaternary (the ice ages)" : a < 23 ? "the Neogene" : a < 66 ? "the Paleogene, after the dinosaurs died out"
-    : a < 145 ? "the Cretaceous, the last age of the dinosaurs" : a < 201 ? "the Jurassic" : a < 252 ? "the Triassic" : a < 299 ? "the Permian" : "the Carboniferous");
+    : a < 145 ? "the Cretaceous, the last age of the dinosaurs" : a < 201 ? "the Jurassic" : a < 252 ? "the Triassic" : a < 299 ? "the Permian"
+    : a < 359 ? "the Carboniferous" : a < 419 ? "the Devonian" : a < 444 ? "the Silurian" : a < 485 ? "the Ordovician" : a < 539 ? "the Cambrian"
+    : a < 1000 ? "the Neoproterozoic, before animals with shells" : a < 1600 ? "the Mesoproterozoic" : a < 2500 ? "the Paleoproterozoic" : "the Archean, the Earth's early days");
   const ageTxt = y => (y >= 1e9 ? `about ${(y / 1e9).toFixed(y >= 1e10 ? 0 : 2).replace(/0$/, "")} billion years` : y >= 1e6 ? `about ${num(y / 1e6 >= 10 ? Math.round(y / 1e6) : Math.round(y / 1e5) / 10)} million years`
     : `about ${num(y)} years`);
   const yearTxt = y => (y == null ? "Unknown" : y < 0 ? `${num(-y)} BCE` : String(y));
@@ -1031,23 +1056,32 @@
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
     } else if (h.kind === "seafloor") {
-      const a = h.o.age;
+      const a = h.o.age, ocean = h.o.ocean, credit = "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0). Continental crust: after Hasterok et al. (2022), global_tectonics (GPL-3.0).";
       if (a == null) {
-        card({ name: "Continental shelf", sub: "No ocean floor here (dark blue on the map)",
-          note: "The edge of a continent under shallow sea, made of the continent's own crust, far older and thicker than ocean floor: the North Sea, Hudson Bay, the seas round Indonesia, the Arctic's shelves. It has no age on this map because it wasn't made at a ridge. (A few deep basins, like parts of the Caribbean and the Black Sea, are dark blue too: their floor hasn't been dated well enough.)",
-          credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
+        card({ name: "Continental shelf", sub: "Age not known here",
+          note: "The edge of a continent under shallow sea, made of the continent's own crust, not ocean floor made at a ridge. The map of the continents' provinces doesn't date the crust here. (A few deep basins are this colour too: their floor hasn't been dated well enough.)", credit });
         return;
       }
-      const pos = ageT(a) * 280 + 10;
-      const bar = `<svg class="agebar" viewBox="0 0 300 36" role="img" aria-label="Age scale"><defs><linearGradient id="ageg">`
-        + [0, 0.25, 0.5, 0.75, 1].map(f => `<stop offset="${f}" stop-color="${ageColour(Math.pow(f, 1 / 0.6) * AGE_MAX)}"/>`).join("") + `</linearGradient></defs>`
+      // the scale: ocean floor (0-180 million years) on the left two-thirds, the continents' older crust (to 3 billion) after it
+      const X = v => (v <= AGE_MAX ? ageT(v) * 190 : 190 + ancientT(v) * 90) + 10, pos = X(Math.max(0, a));
+      const stops = [0, 15, 60, 120, 180, 400, 1000, 3000].map(v => `<stop offset="${((X(v) - 10) / 280).toFixed(3)}" stop-color="${ageColour(v)}"/>`).join("");
+      const bar = `<svg class="agebar" viewBox="0 0 300 36" role="img" aria-label="Age scale"><defs><linearGradient id="ageg">${stops}</linearGradient></defs>`
         + `<rect x="10" y="9" width="280" height="12" rx="3" fill="url(#ageg)"/><path d="M${pos.toFixed(1)} 8 l-5 -6 h10 z" fill="currentColor"/>`
-        + [0, 20, 60, 120, 180].map(v => `<text x="${(ageT(v) * 280 + 10).toFixed(0)}" y="33" font-size="10" fill="currentColor" text-anchor="middle">${v}${v === 180 ? "+" : ""}</text>`).join("")
-        + `</svg><p class="hint2">Million years: new (red) to old (blue). Darkest blue: continental shelf.</p>`;
-      card({ name: a < 1 ? "Brand-new ocean floor" : `Ocean floor about ${num(a)} million years old`, sub: "Seafloor age",
-        rows: [["Age", a < 1 ? "under a million years" : `about ${num(a)} million years`], ["Formed in", periodOf(a)]],
-        note: "Ocean floor is made at the spreading ridges and moves away on both sides like a conveyor belt, so it gets older the further it is from a ridge, until it sinks back into the mantle at a trench. Almost none is older than about 180 million years: the continents are up to 4 billion years old.",
-        diagram: bar, credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
+        + `<line x1="${X(AGE_MAX)}" y1="7" x2="${X(AGE_MAX)}" y2="23" stroke="currentColor" stroke-width="1" opacity=".5"/>`
+        + [[0, "0", "start"], [60, "60", "middle"], [180, "180", "middle"], [3000, "3,000", "end"]].map(([v, s, an]) => `<text x="${X(v).toFixed(0)}" y="33" font-size="10" fill="currentColor" text-anchor="${an}">${s}</text>`).join("")
+        + `</svg><p class="hint2 agehint">Million years. Left of the line: ocean floor, red (new) to blue (old). Right: the continents' older crust, darker blues.</p>`;
+      if (ocean) {
+        card({ name: a < 1 ? "Brand-new ocean floor" : `Ocean floor about ${num(a)}${a >= 200 ? "+" : ""} million years old`, sub: "Seafloor age",
+          rows: [["Age", a < 1 ? "under a million years" : `about ${num(a)}${a >= 200 ? " or more" : ""} million years`], ["Formed in", periodOf(a)]],
+          note: "Ocean floor is made at the spreading ridges and moves away on both sides like a conveyor belt, so it gets older the further it is from a ridge, until it sinks back into the mantle at a trench. Almost none is older than about 180 million years: the continents are up to 4 billion years old.",
+          diagram: bar, credit });
+      } else {
+        const o = h.o.orogen;
+        card({ name: `Continental shelf: crust about ${a >= 1000 ? (a / 1000).toLocaleString("en-GB", { maximumFractionDigits: 2 }) + " billion" : num(a) + " million"} years old`, sub: "Continental crust under shallow sea",
+          rows: [["Shaped by", o[2]], ["About", o[3]], ["Formed in", periodOf(a)]],
+          note: "A continental shelf is the edge of a continent under shallow sea. This is the age of the continent's crust beneath it, when it was last folded and heated by mountain-building; the mud and sand on top are much younger.",
+          diagram: bar, credit });
+      }
     } else if (h.kind === "crater") {
       const o = h.o, air = o.kind === "airburst";
       card({ name: o.name, sub: (air ? "Airburst" : "Impact crater") + " · " + o.country,

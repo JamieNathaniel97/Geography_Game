@@ -132,15 +132,16 @@ T.run(async () => {
   T.check("…its card: the Cambrian explosion", /Cambrian/.test($("lcMain").textContent));
   // the age of the ocean floor: young at a ridge, old far from it
   await E.need("seafloor");
-  const S0 = E.state.data.seafloor, dated = S0.ages.reduce((n, a) => n + (a < 255), 0) / S0.ages.length;
-  T.check(`the seafloor ages cover the ocean floor (${Math.round(dated * 100)}% of the world)`, dated > 0.45 && dated < 0.65);
+  const S0 = E.state.data.seafloor, dated = S0.ages.reduce((n, a) => n + (a <= 200), 0) / S0.ages.length;
+  T.check(`the ocean floor ages cover the ocean floor (${Math.round(dated * 100)}% of the world)`, dated > 0.45 && dated < 0.65);
   await layers(["seafloor"]);
   const ageOf = async ll => { await tapLL(ll); const m0 = /about ([\d,]+) million/.exec($("lcName").textContent); return m0 ? +m0[1].replace(/,/g, "") : -1; };
   const ridge = await ageOf([-30, 50]), far = await ageOf([-69, 31]);
   T.check(`young on the Mid-Atlantic Ridge (${ridge} Myr), old off North America (${far} Myr)`, ridge >= 0 && ridge < 15 && far > 140);
   T.check("…its card has the age scale", !!$("lcMain").querySelector("svg.agebar"));
   T.eq("a tap on land gives no seafloor card", await tapLL([10, 50]), "(no card)");
-  T.eq("a tap on the North Sea: a continental shelf", await tapLL([3, 56]), "Continental shelf");
+  T.check("a tap on the North Sea: a continental shelf, its crust Caledonian (about 420 million years)", /Continental shelf: crust about 420 million/.test(await tapLL([3, 56])) && /Caledonian/.test($("lcMain").textContent), T.card());
+  T.check("Hudson Bay's crust is about 1.85 billion years old", /1\.85 billion/.test(await tapLL([-85, 60])), T.card());
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;

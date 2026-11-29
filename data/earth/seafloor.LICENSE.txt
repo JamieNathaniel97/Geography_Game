@@ -1,0 +1,11 @@
+data/earth/seafloor.png (Gaia Quest, Earth mode: the seafloor age map)
+
+Ocean floor ages (grey levels 0-200): Seton, M., Müller, R. D., et al. (2020), A global dataset of present-day oceanic
+crustal age and seafloor spreading parameters, Geochemistry, Geophysics, Geosystems, doi:10.1029/2020GC009214.
+EarthByte, CC BY 4.0. https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/
+
+Continental crust (grey levels 201-254, the last mountain-building event of each geological province): derived from
+Hasterok, D., Halpin, J. A., Collins, A. S., Hand, M., Kreemer, C., Gard, M. G., Glorie, S. (2022), New maps of global
+geological provinces and tectonic plates, Earth-Science Reviews 231, 104069. Data: https://github.com/dhasterok/global_tectonics
+licensed under the GNU General Public License v3.0 (https://www.gnu.org/licenses/gpl-3.0.html). This derived image is
+likewise available under the GPL v3.0; it is made by tools/build_earth3.py (seafloor) in this repository.

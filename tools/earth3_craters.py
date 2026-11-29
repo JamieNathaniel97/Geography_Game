@@ -184,3 +184,37 @@ FOSSIL_SITES = [
       "Sabre-toothed cats, dire wolves, mammoths and giant ground sloths",
       "Animals were trapped in sticky asphalt in the middle of what's now Los Angeles; over 3 million fossils so far."),
 ]
+
+
+# ----- the age of the continental crust (for the continental shelves on the seafloor age map): Hasterok et al. (2022)'s
+# geological provinces give each one's last orogeny (mountain-building event); these are those events' rounded dates
+# (million years ago, about when each ended), from general reference knowledge. The order is the code in the age image
+# (201 + index), so keep it; add new ones at the end.
+OROGENS = [
+    ("Afar", 25, "the Afar rifting", "where Africa and Arabia are splitting apart"),
+    ("Alpine-Himalayan", 40, "the Alpine-Himalayan mountain-building", "Africa, Arabia and India pushing into Eurasia"),
+    ("Antilles", 50, "the Caribbean's island arcs", ""),
+    ("Baikal", 600, "the Baikalian mountain-building", "at the edge of Siberia, about 600 million years ago"),
+    ("Birimian", 2100, "the Birimian mountain-building", "West Africa's ancient crust"),
+    ("Brasiliano", 600, "the Brasiliano mountain-building", "South America's part of the gathering of Gondwana"),
+    ("Caledonian", 420, "the Caledonian mountain-building", "when the old continents of Laurentia, Baltica and Avalonia collided"),
+    ("Cordilleran", 80, "the Cordilleran mountain-building", "the long growth of western America's mountains"),
+    ("East African", 600, "the East African mountain-building", "part of the gathering of Gondwana"),
+    ("Grenvillian", 1000, "the Grenvillian mountain-building", "as the supercontinent Rodinia came together"),
+    ("Indo-Sinian", 220, "the Indosinian mountain-building", "South-East Asia's pieces joining together"),
+    ("Kazakh", 320, "the Kazakh mountain-building", "Central Asia's islands and arcs joining"),
+    ("Kuunga", 530, "the Kuunga mountain-building", "the last joining of Gondwana"),
+    ("Limpopo", 2000, "the Limpopo mountain-building", "southern Africa's ancient crust"),
+    ("Mongol", 170, "the Mongol-Okhotsk mountain-building", "an ocean closing between Siberia and Mongolia"),
+    ("Picuris", 1450, "the Picuris mountain-building", "North America's ancient interior"),
+    ("Saharide", 600, "the Pan-African mountain-building", "part of the gathering of Gondwana"),
+    ("Scotian", 30, "the Scotia arc", "the island arc between South America and Antarctica"),
+    ("Tasmanide", 300, "the Tasmanide mountain-building", "eastern Australia's growth"),
+    ("Tasmanides", 300, "the Tasmanide mountain-building", "eastern Australia's growth"),
+    ("Trans Hudson", 1850, "the Trans-Hudson mountain-building", "which welded together North America's ancient core"),
+    ("Uralian", 280, "the Uralian mountain-building", "Siberia colliding with Europe"),
+    ("Variscan-Hercynian", 320, "the Variscan mountain-building", "as Pangea came together"),
+    ("Wopmay", 1880, "the Wopmay mountain-building", "in Canada's far north-west"),
+    ("Yavapai-Mazatzal", 1700, "the Yavapai-Mazatzal mountain-building", "North America's ancient south-west"),
+    ("cratonic", 2700, "a craton: the continent's oldest core", "rock more than 2.5 billion years old, untouched by mountain-building since"),
+]

@@ -246,8 +246,10 @@ AGE_URL = "https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/age
 
 def seafloor():
     """data/earth/seafloor.png: the age of the ocean floor at 0.1 degrees, 3600 x 1800, north at the top, from 180°W; each
-    pixel's grey level is the age in million years (0-254), 255 where there is no oceanic crust (land, the continental
-    shelves, and seas the grid doesn't date). The app colours it as it draws (a smooth red-to-blue scale)."""
+    pixel's grey level is the ocean floor's age in million years (0-200, 200 meaning 200 or more); where there's no ocean
+    floor (the continental shelves, and the land, which the app cuts out), 201 + the index in earth3_craters.OROGENS of
+    the last mountain-building event that shaped the continental crust there (Hasterok et al. 2022); 255 where neither
+    is known. The app colours it as it draws (red, new, to blue, old, then deeper blues for the continents' old crust)."""
     import numpy as np
     import pandas as pd
     from PIL import Image
@@ -258,7 +260,33 @@ def seafloor():
     z = df["z"].to_numpy().reshape(ny, nx)  # (north to south: the file starts at 90°N)
     print(f"   grid {z.shape}, ages {np.nanmin(z):.1f}-{np.nanmax(z):.1f} Myr, oceanic crust {np.isfinite(z).mean():.0%} of the grid")
     c = z[:1800, :3600]  # (every 0.1 degree, from 90°N and 180°W)
-    img = np.where(np.isfinite(c), np.clip(np.round(c), 0, 254), 255).astype("uint8")
+    img = np.where(np.isfinite(c), np.clip(np.round(c), 0, 200), 255).astype("uint8")  # (ocean floor: 0-200 Myr; 200 means 200+)
+    # the continental crust where there's no ocean floor age (the continental shelves; land too, cut out by the app):
+    # Hasterok et al. (2022)'s geological provinces (GPL-3.0), each one's last mountain-building event as a code, 201 + its
+    # index in CR.OROGENS; 255 where no province (or one with no event) covers it
+    from PIL import ImageDraw
+    prov = SRC / "crust" / "global_tectonics-main" / "plates&provinces" / "shp" / "global_gprv.shp"
+    if not prov.exists():
+        z2 = fetch("https://github.com/dhasterok/global_tectonics/archive/refs/heads/main.zip", SRC / "crust" / "global_tectonics.zip")
+        subprocess.run(["unzip", "-o", "-q", str(z2), "-d", str(SRC / "crust")], check=True)
+    g = gpd.read_file(prov)
+    codes = {name: 201 + i for i, (name, *_rest) in enumerate(CR.OROGENS)}
+    cm = Image.new("L", (3600, 1800), 255); dr = ImageDraw.Draw(cm)
+    g = g.assign(a=g.geometry.area).sort_values("a", ascending=False)  # (big first: provinces inside others drawn over them)
+    xy = lambda ring: [((x + 180) * 10, (90 - y) * 10) for x, y in ring.coords]
+    missing = set()
+    for r in g.itertuples():
+        code = codes.get(r.lastorogen)
+        if code is None:
+            missing.add(r.lastorogen); continue
+        for poly in (r.geometry.geoms if hasattr(r.geometry, "geoms") else [r.geometry]):
+            dr.polygon(xy(poly.exterior), fill=code)
+            for h in poly.interiors:
+                dr.polygon(xy(h), fill=255)
+    print("   provinces with no dated event:", sorted(str(m) for m in missing))
+    cmap = np.array(cm)
+    img = np.where(img == 255, cmap, img).astype("uint8")
+    print(f"   continental crust with an age: {((img > 200) & (img < 255)).mean():.0%} of the grid (land included); unknown {(img == 255).mean():.0%}")
     out = OUT / "seafloor.png"
     Image.fromarray(img, "L").save(out, optimize=True)
     old = OUT / "seafloor.json"
