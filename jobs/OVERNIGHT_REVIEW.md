@@ -240,3 +240,14 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Region names use the short forms (Makkah, Madinah, Eastern, Qassim) with the Province / Region forms and the city spellings accepted; the capitals games use Mecca and Medina.
   - Population from the region articles (which cite GASTAT's 2022 census); the sum matches the census total exactly.
 - **Waiting for data:** none. **Problems:** none.
+
+### Iran (overnight_v8)
+
+**Built and committed.** 31 provinces (ostanha). Common spellings accepted (Esfahan / Isfahan, Kordestan / Kurdistan, Ardebil / Ardabil). Local names in Persian. Games 5 and 6: none (no provincial flags). Population: the 2016 census (Statistical Centre of Iran), the latest census with provincial figures; they add up to the national total, 79,926,270.
+
+- **Tests:** `--maps ir`: 31 parts, 31 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Population is the 2016 census (ten years old): Iran's register-based count hasn't published provincial figures; the national estimate for 2025 is about 92.4 million. Each card shows 2016.
+  - Main ethnic group is the largest group, with a second where provinces are clearly mixed (West Azerbaijan: Azerbaijani and Kurdish; Khuzestan: Arab and Lur).
+  - Typo pairs marked: East / West Azerbaijan, North / South Khorasan, Kerman / Kermanshah, Gilan / Ilam, Lorestan / Golestan.
+- **Waiting for data:** none. **Problems:** none.

@@ -1,0 +1,1493 @@
+[
+{
+"iso": "IR-32",
+"id": "IR-32",
+"name": "Alborz",
+"names": [
+"Alborz",
+"Alborz Province"
+],
+"capitals": [
+"Karaj"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-32",
+"info": {
+"abbr": "32",
+"kind": "Province",
+"pop": 2712400,
+"popYear": "2016",
+"area": 5833,
+"flag": false,
+"facts": {
+"local": "استان البرز",
+"ethnic": "Persian",
+"known": "Karaj, Tehran's neighbour, and the Chalus road through the Alborz",
+"site": "Takht-e Rostam",
+"craft": "Karaj's carpet workshops"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 31
+},
+"flagKey": "ir/IR-32",
+"capLL": [
+[
+50.968,
+35.802
+]
+]
+},
+{
+"iso": "IR-03",
+"id": "IR-03",
+"name": "Ardabil",
+"names": [
+"Ardabil",
+"Ardabil Province",
+"Ardebil"
+],
+"capitals": [
+"Ardabil",
+"Ardebil"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 1270420,
+"popYear": "2016",
+"area": 17800,
+"flag": false,
+"facts": {
+"local": "استان اردبیل",
+"ethnic": "Azerbaijani",
+"unesco": "Sheikh Safi al-din Khanegah, the Safavids' shrine",
+"known": "Sabalan mountain, hot springs and honey",
+"site": "The Safavid shrine",
+"craft": "The Ardabil Carpet (now in London's V&A)"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan"
+],
+"areaRank": 25,
+"of": 31
+},
+"flagKey": "ir/IR-03",
+"capLL": [
+[
+48.3,
+38.25
+]
+]
+},
+{
+"iso": "IR-06",
+"id": "IR-06",
+"name": "Bushehr",
+"names": [
+"Bushehr",
+"Bushehr Province"
+],
+"capitals": [
+"Bushehr"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 1163400,
+"popYear": "2016",
+"area": 22743,
+"flag": false,
+"facts": {
+"local": "استان بوشهر",
+"ethnic": "Persian",
+"known": "The Persian Gulf, the Bushehr nuclear plant and South Pars gas",
+"company": "South Pars gas field (Asaluyeh)",
+"site": "Siraf, an old port",
+"craft": "Bushehr's music (neyanban bagpipes)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 31
+},
+"flagKey": "ir/IR-06",
+"capLL": [
+[
+50.83,
+28.92
+]
+]
+},
+{
+"iso": "IR-08",
+"id": "IR-08",
+"name": "Chaharmahal and Bakhtiari",
+"names": [
+"Chaharmahal and Bakhtiari",
+"Chaharmahal and Bakhtiari Province",
+"Chahar Mahall and Bakhtiari",
+"Chaharmahal"
+],
+"capitals": [
+"Shahrekord",
+"Shahr-e Kord"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 947763,
+"popYear": "2016",
+"area": 16332,
+"flag": false,
+"facts": {
+"local": "استان چهارمحال و بختیاری",
+"ethnic": "Bakhtiari (Lur)",
+"river": "Karun (its source) and Zayanderud",
+"known": "The Zagros mountains and Bakhtiari nomads",
+"site": "Bakhtiari migration routes",
+"craft": "Bakhtiari carpets with garden patterns"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 31
+},
+"flagKey": "ir/IR-08",
+"capLL": [
+[
+50.854,
+32.321
+]
+]
+},
+{
+"iso": "IR-01",
+"id": "IR-01",
+"name": "East Azerbaijan",
+"names": [
+"East Azerbaijan",
+"East Azerbaijan Province",
+"East Azarbaijan",
+"Azarbayjan-e Sharqi"
+],
+"capitals": [
+"Tabriz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 3909652,
+"popYear": "2016",
+"area": 45650,
+"flag": false,
+"facts": {
+"local": "استان آذربایجان شرقی",
+"ethnic": "Azerbaijani",
+"dialect": "Azerbaijani Turkish",
+"club": "Tractor (Tabriz)",
+"unesco": "The Tabriz Historic Bazaar and the Armenian monasteries",
+"known": "Tabriz, its bazaar and carpets",
+"site": "Kandovan's cave village",
+"craft": "Tabriz carpets"
+},
+"coastal": false,
+"borders": [
+"Armenia",
+"Azerbaijan"
+],
+"areaRank": 11,
+"of": 31
+},
+"flagKey": "ir/IR-01",
+"notTypo": [
+"West Azerbaijan",
+"West Azarbaijan"
+],
+"capLL": [
+[
+46.299,
+38.088
+]
+]
+},
+{
+"iso": "IR-14",
+"id": "IR-14",
+"name": "Fars",
+"names": [
+"Fars",
+"Fars Province",
+"Pars"
+],
+"capitals": [
+"Shiraz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 4851274,
+"popYear": "2016",
+"area": 122608,
+"flag": false,
+"facts": {
+"local": "استان فارس",
+"ethnic": "Persian and Qashqai",
+"dish": "Faloodeh Shirazi",
+"landmark": "Hafez's and Saadi's tombs, and the Pink Mosque in Shiraz",
+"unesco": "Persepolis, Pasargadae and the Persian Garden (Eram)",
+"known": "Shiraz, poets, gardens and Persepolis",
+"person": "Hafez and Saadi (poets, from Shiraz)",
+"site": "Persepolis, the Achaemenid capital",
+"craft": "Qashqai gabbeh rugs"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 31
+},
+"flagKey": "ir/IR-14",
+"capLL": [
+[
+52.568,
+29.632
+]
+]
+},
+{
+"iso": "IR-19",
+"id": "IR-19",
+"name": "Gilan",
+"names": [
+"Gilan",
+"Gilan Province",
+"Guilan"
+],
+"capitals": [
+"Rasht"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 2530696,
+"popYear": "2016",
+"area": 14042,
+"flag": false,
+"facts": {
+"local": "استان گیلان",
+"ethnic": "Gilak",
+"dish": "Mirza ghasemi and fesenjan",
+"unesco": "The Hyrcanian forests (shared)",
+"known": "Rice, tea, the Caspian Sea and Masuleh's stepped village",
+"site": "Masuleh",
+"craft": "Rasht's rashti-duzi embroidery",
+"city": "Rasht"
+},
+"coastal": true,
+"borders": [
+"Azerbaijan"
+],
+"areaRank": 29,
+"of": 31
+},
+"flagKey": "ir/IR-19",
+"notTypo": [
+"Ilam"
+],
+"capLL": [
+[
+49.63,
+37.3
+]
+]
+},
+{
+"iso": "IR-27",
+"id": "IR-27",
+"name": "Golestan",
+"names": [
+"Golestan",
+"Golestan Province"
+],
+"capitals": [
+"Gorgan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-27",
+"info": {
+"abbr": "27",
+"kind": "Province",
+"pop": 1868819,
+"popYear": "2016",
+"area": 20367,
+"flag": false,
+"facts": {
+"local": "استان گلستان",
+"ethnic": "Turkmen and Persian",
+"unesco": "Gonbad-e Qabus tower",
+"known": "Turkmen horses, forests and the Gonbad-e Qabus tower",
+"site": "Gonbad-e Qabus (1006)",
+"craft": "Turkmen carpets"
+},
+"coastal": true,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 21,
+"of": 31
+},
+"flagKey": "ir/IR-27",
+"notTypo": [
+"Lorestan"
+],
+"capLL": [
+[
+54.48,
+36.83
+]
+]
+},
+{
+"iso": "IR-24",
+"id": "IR-24",
+"name": "Hamadan",
+"names": [
+"Hamadan",
+"Hamadan Province",
+"Hamedan"
+],
+"capitals": [
+"Hamadan",
+"Hamedan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 1738234,
+"popYear": "2016",
+"area": 19493,
+"flag": false,
+"facts": {
+"local": "استان همدان",
+"ethnic": "Persian and Azerbaijani",
+"known": "Avicenna's tomb and Ali-Sadr's water cave",
+"person": "Avicenna (Ibn Sina), buried in Hamadan",
+"site": "Ecbatana, the Median capital, and Ganjnameh's inscriptions",
+"craft": "Lalejin pottery"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 31
+},
+"flagKey": "ir/IR-24",
+"capLL": [
+[
+48.515,
+34.796
+]
+]
+},
+{
+"iso": "IR-23",
+"id": "IR-23",
+"name": "Hormozgan",
+"names": [
+"Hormozgan",
+"Hormozgan Province"
+],
+"capitals": [
+"Bandar Abbas"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 1776415,
+"popYear": "2016",
+"area": 70697,
+"flag": false,
+"facts": {
+"local": "استان هرمزگان",
+"ethnic": "Persian and Baloch",
+"wonder": "Hormuz Island's coloured soils, Qeshm's geopark",
+"unesco": "The Persian Qanat and Qeshm Geopark",
+"known": "The Strait of Hormuz, Bandar Abbas and Kish Island",
+"site": "Hormuz's Portuguese castle",
+"craft": "Golabatoon embroidery"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 31
+},
+"flagKey": "ir/IR-23",
+"anchorLL": [
+56.048,
+27.681
+],
+"capLL": [
+[
+56.274,
+27.183
+]
+]
+},
+{
+"iso": "IR-05",
+"id": "IR-05",
+"name": "Ilam",
+"names": [
+"Ilam",
+"Ilam Province"
+],
+"capitals": [
+"Ilam"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 580158,
+"popYear": "2016",
+"area": 20164,
+"flag": false,
+"facts": {
+"local": "استان ایلام",
+"ethnic": "Kurdish and Lur",
+"known": "The Zagros oak forests and the Iraqi border",
+"site": "The Sasanian Palace of Shirvan",
+"craft": "Kurdish kilims"
+},
+"coastal": false,
+"borders": [
+"Iraq"
+],
+"areaRank": 22,
+"of": 31
+},
+"flagKey": "ir/IR-05",
+"capLL": [
+[
+46.43,
+33.63
+]
+]
+},
+{
+"iso": "IR-04",
+"id": "IR-04",
+"name": "Isfahan",
+"names": [
+"Isfahan",
+"Isfahan Province",
+"Esfahan"
+],
+"capitals": [
+"Isfahan",
+"Esfahan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 5120850,
+"popYear": "2016",
+"area": 107018,
+"flag": false,
+"facts": {
+"local": "استان اصفهان",
+"ethnic": "Persian",
+"dish": "Beryani (Isfahan's lamb sandwich) and gaz nougat",
+"club": "Sepahan",
+"landmark": "Naqsh-e Jahan Square and Si-o-se-pol bridge",
+"unesco": "Naqsh-e Jahan Square and the Jameh Mosque of Isfahan",
+"river": "Zayanderud",
+"known": "'Isfahan is half the world': Safavid mosques and bridges",
+"site": "Naqsh-e Jahan Square, the Safavid capital",
+"craft": "Isfahan carpets and miniature painting"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 31
+},
+"flagKey": "ir/IR-04",
+"capLL": [
+[
+51.698,
+32.702
+]
+]
+},
+{
+"iso": "IR-15",
+"id": "IR-15",
+"name": "Kerman",
+"names": [
+"Kerman",
+"Kerman Province"
+],
+"capitals": [
+"Kerman"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 3164718,
+"popYear": "2016",
+"area": 183285,
+"flag": false,
+"facts": {
+"local": "استان کرمان",
+"ethnic": "Persian",
+"unesco": "Bam and its Cultural Landscape, and the Lut Desert",
+"wonder": "The Lut Desert, the hottest place on Earth",
+"known": "Pistachios, the Bam citadel and the Lut Desert",
+"site": "Arg-e Bam, a mud-brick citadel",
+"craft": "Kerman carpets and pateh embroidery"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 31
+},
+"flagKey": "ir/IR-15",
+"notTypo": [
+"Kermanshah"
+],
+"capLL": [
+[
+57.08,
+30.3
+]
+]
+},
+{
+"iso": "IR-17",
+"id": "IR-17",
+"name": "Kermanshah",
+"names": [
+"Kermanshah",
+"Kermanshah Province"
+],
+"capitals": [
+"Kermanshah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 1952434,
+"popYear": "2016",
+"area": 24998,
+"flag": false,
+"facts": {
+"local": "استان کرمانشاه",
+"ethnic": "Kurdish",
+"unesco": "Bisotun inscription",
+"known": "Bisotun and Taq-e Bostan's Sasanian carvings",
+"site": "The Behistun Inscription of Darius the Great",
+"craft": "Giveh shoes"
+},
+"coastal": false,
+"borders": [
+"Iraq"
+],
+"areaRank": 17,
+"of": 31
+},
+"flagKey": "ir/IR-17",
+"notTypo": [
+"Kerman"
+],
+"capLL": [
+[
+47.058,
+34.382
+]
+]
+},
+{
+"iso": "IR-10",
+"id": "IR-10",
+"name": "Khuzestan",
+"names": [
+"Khuzestan",
+"Khuzestan Province"
+],
+"capitals": [
+"Ahvaz",
+"Ahwaz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 4710509,
+"popYear": "2016",
+"area": 64055,
+"flag": false,
+"facts": {
+"local": "استان خوزستان",
+"ethnic": "Arab and Lur",
+"dish": "Ghalieh mahi (fish stew)",
+"river": "Karun, Iran's largest river",
+"unesco": "Susa, Chogha Zanbil and the Shushtar water system",
+"known": "Oil, Ahvaz and the ancient Elamite cities",
+"site": "Chogha Zanbil ziggurat and Susa",
+"craft": "Basketry and Arab-style weaving",
+"company": "National Iranian Oil Company's fields"
+},
+"coastal": true,
+"borders": [
+"Iraq"
+],
+"areaRank": 10,
+"of": 31
+},
+"flagKey": "ir/IR-10",
+"capLL": [
+[
+48.718,
+31.282
+]
+]
+},
+{
+"iso": "IR-18",
+"id": "IR-18",
+"name": "Kohgiluyeh and Boyer-Ahmad",
+"names": [
+"Kohgiluyeh and Boyer-Ahmad",
+"Kohgiluyeh and Boyer-Ahmad Province",
+"Kohgiluyeh and Buyer Ahmad",
+"Kohgiluyeh"
+],
+"capitals": [
+"Yasuj",
+"Yasouj"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 713052,
+"popYear": "2016",
+"area": 15504,
+"flag": false,
+"facts": {
+"local": "استان کهگیلویه و بویراحمد",
+"ethnic": "Lur",
+"known": "Zagros waterfalls and nomads",
+"site": "Sasanian bridges",
+"craft": "Nomad kilims"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 28,
+"of": 31
+},
+"flagKey": "ir/IR-18",
+"capLL": [
+[
+51.594,
+30.659
+]
+]
+},
+{
+"iso": "IR-16",
+"id": "IR-16",
+"name": "Kurdistan",
+"names": [
+"Kurdistan",
+"Kurdistan Province",
+"Kordestan"
+],
+"capitals": [
+"Sanandaj"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 1603011,
+"popYear": "2016",
+"area": 29137,
+"flag": false,
+"facts": {
+"local": "استان کردستان",
+"ethnic": "Kurdish",
+"unesco": "The Uramanat cultural landscape (Hawraman)",
+"known": "Kurdish villages of Hawraman and Sanandaj's music",
+"site": "Hawraman's stepped villages",
+"craft": "Senneh (Sanandaj) kilims"
+},
+"coastal": false,
+"borders": [
+"Iraq"
+],
+"areaRank": 13,
+"of": 31
+},
+"flagKey": "ir/IR-16",
+"capLL": [
+[
+47.02,
+35.3
+]
+]
+},
+{
+"iso": "IR-20",
+"id": "IR-20",
+"name": "Lorestan",
+"names": [
+"Lorestan",
+"Lorestan Province",
+"Luristan"
+],
+"capitals": [
+"Khorramabad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 1760649,
+"popYear": "2016",
+"area": 28294,
+"flag": false,
+"facts": {
+"local": "استان لرستان",
+"ethnic": "Lur",
+"known": "The Zagros, waterfalls and the Luristan bronzes",
+"site": "Falak-ol-Aflak castle in Khorramabad",
+"craft": "The Luristan bronzes"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 31
+},
+"flagKey": "ir/IR-20",
+"notTypo": [
+"Golestan"
+],
+"capLL": [
+[
+48.35,
+33.48
+]
+]
+},
+{
+"iso": "IR-22",
+"id": "IR-22",
+"name": "Markazi",
+"names": [
+"Markazi",
+"Markazi Province",
+"Central Province"
+],
+"capitals": [
+"Arak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 1429475,
+"popYear": "2016",
+"area": 29127,
+"flag": false,
+"facts": {
+"local": "استان مرکزی",
+"ethnic": "Persian",
+"known": "Arak's factories and Sarouk carpets",
+"site": "Khomein",
+"craft": "Sarouk carpets"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 31
+},
+"flagKey": "ir/IR-22",
+"capLL": [
+[
+49.7,
+34.08
+]
+]
+},
+{
+"iso": "IR-21",
+"id": "IR-21",
+"name": "Mazandaran",
+"names": [
+"Mazandaran",
+"Mazandaran Province"
+],
+"capitals": [
+"Sari"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 3283582,
+"popYear": "2016",
+"area": 23833,
+"flag": false,
+"facts": {
+"local": "استان مازندران",
+"ethnic": "Mazandarani",
+"wonder": "Mount Damavand and the Caspian coast",
+"unesco": "The Hyrcanian forests",
+"known": "The Caspian coast, rice and Tehran's holiday villas",
+"site": "Abbasabad garden",
+"craft": "Mazandaran woodwork"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 31
+},
+"flagKey": "ir/IR-21",
+"capLL": [
+[
+53.1,
+36.55
+]
+]
+},
+{
+"iso": "IR-31",
+"id": "IR-31",
+"name": "North Khorasan",
+"names": [
+"North Khorasan",
+"North Khorasan Province",
+"Khorasan-e Shomali"
+],
+"capitals": [
+"Bojnord",
+"Bojnurd"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-31",
+"info": {
+"abbr": "31",
+"kind": "Province",
+"pop": 863092,
+"popYear": "2016",
+"area": 28434,
+"flag": false,
+"facts": {
+"local": "استان خراسان شمالی",
+"ethnic": "Kurmanji Kurdish and Turkmen",
+"known": "Bojnord and Kurmanji music",
+"site": "Mofakham mirror house",
+"craft": "Kurmanji kilims"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 15,
+"of": 31
+},
+"flagKey": "ir/IR-31",
+"notTypo": [
+"South Khorasan"
+],
+"capLL": [
+[
+57.329,
+37.475
+]
+]
+},
+{
+"iso": "IR-28",
+"id": "IR-28",
+"name": "Qazvin",
+"names": [
+"Qazvin",
+"Qazvin Province",
+"Ghazvin"
+],
+"capitals": [
+"Qazvin",
+"Ghazvin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-28",
+"info": {
+"abbr": "28",
+"kind": "Province",
+"pop": 1273761,
+"popYear": "2016",
+"area": 15567,
+"flag": false,
+"facts": {
+"local": "استان قزوین",
+"ethnic": "Azerbaijani and Persian",
+"known": "Alamut, the Assassins' castle, and the old Safavid capital",
+"site": "Alamut Castle",
+"craft": "Qazvin calligraphy"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 31
+},
+"flagKey": "ir/IR-28",
+"capLL": [
+[
+50.0,
+36.27
+]
+]
+},
+{
+"iso": "IR-26",
+"id": "IR-26",
+"name": "Qom",
+"names": [
+"Qom",
+"Qom Province",
+"Ghom"
+],
+"capitals": [
+"Qom",
+"Ghom"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-26",
+"info": {
+"abbr": "26",
+"kind": "Province",
+"pop": 1292283,
+"popYear": "2016",
+"area": 11526,
+"flag": false,
+"facts": {
+"local": "استان قم",
+"ethnic": "Persian",
+"landmark": "The Fatima Masumeh Shrine",
+"known": "Shia seminaries and the Fatima Masumeh Shrine",
+"site": "The Fatima Masumeh Shrine",
+"craft": "Qom silk carpets",
+"dish": "Sohan (saffron brittle)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 30,
+"of": 31
+},
+"flagKey": "ir/IR-26",
+"capLL": [
+[
+50.948,
+34.652
+]
+]
+},
+{
+"iso": "IR-30",
+"id": "IR-30",
+"name": "Razavi Khorasan",
+"names": [
+"Razavi Khorasan",
+"Razavi Khorasan Province",
+"Khorasan Razavi",
+"Khorasan"
+],
+"capitals": [
+"Mashhad",
+"Meshed"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-30",
+"info": {
+"abbr": "30",
+"kind": "Province",
+"pop": 6434501,
+"popYear": "2016",
+"area": 118884,
+"flag": false,
+"facts": {
+"local": "استان خراسان رضوی",
+"ethnic": "Persian",
+"landmark": "The Imam Reza Shrine in Mashhad, the world's largest mosque by area",
+"known": "Mashhad's shrine, saffron and Ferdowsi's tomb",
+"person": "Ferdowsi (author of the Shahnameh, from Tus)",
+"site": "Tus and Ferdowsi's tomb",
+"craft": "Mashhad carpets and saffron"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"Turkmenistan"
+],
+"areaRank": 5,
+"of": 31
+},
+"flagKey": "ir/IR-30",
+"capLL": [
+[
+59.568,
+36.272
+]
+]
+},
+{
+"iso": "IR-12",
+"id": "IR-12",
+"name": "Semnan",
+"names": [
+"Semnan",
+"Semnan Province"
+],
+"capitals": [
+"Semnan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 702360,
+"popYear": "2016",
+"area": 97491,
+"flag": false,
+"facts": {
+"local": "استان سمنان",
+"ethnic": "Persian",
+"wonder": "The Dasht-e Kavir salt desert",
+"known": "The salt desert and the Shahrud caravan routes",
+"site": "Tepe Hissar",
+"craft": "Felt"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 31
+},
+"flagKey": "ir/IR-12",
+"capLL": [
+[
+53.374,
+35.555
+]
+]
+},
+{
+"iso": "IR-13",
+"id": "IR-13",
+"name": "Sistan and Baluchestan",
+"names": [
+"Sistan and Baluchestan",
+"Sistan and Baluchestan Province",
+"Sistan and Baluchistan",
+"Sistan-Baluchestan"
+],
+"capitals": [
+"Zahedan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 2775014,
+"popYear": "2016",
+"area": 180726,
+"flag": false,
+"facts": {
+"local": "استان سیستان و بلوچستان",
+"ethnic": "Baloch",
+"unesco": "Shahr-i Sokhta, the Burnt City",
+"known": "Iran's largest, poorest province, Chabahar port and the Baloch",
+"site": "Shahr-i Sokhta (3200 BC)",
+"craft": "Baloch needlework (suzandozi)"
+},
+"coastal": true,
+"borders": [
+"Afghanistan",
+"Pakistan"
+],
+"areaRank": 2,
+"of": 31
+},
+"flagKey": "ir/IR-13",
+"capLL": [
+[
+60.83,
+29.5
+]
+]
+},
+{
+"iso": "IR-29",
+"id": "IR-29",
+"name": "South Khorasan",
+"names": [
+"South Khorasan",
+"South Khorasan Province",
+"Khorasan-e Jonubi"
+],
+"capitals": [
+"Birjand"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-29",
+"info": {
+"abbr": "29",
+"kind": "Province",
+"pop": 768898,
+"popYear": "2016",
+"area": 151913,
+"flag": false,
+"facts": {
+"local": "استان خراسان جنوبی",
+"ethnic": "Persian",
+"known": "Saffron, barberries and Birjand",
+"site": "The Birjand citadel",
+"craft": "Birjand carpets"
+},
+"coastal": false,
+"borders": [
+"Afghanistan"
+],
+"areaRank": 3,
+"of": 31
+},
+"flagKey": "ir/IR-29",
+"notTypo": [
+"North Khorasan"
+],
+"capLL": [
+[
+59.22,
+32.88
+]
+]
+},
+{
+"iso": "IR-07",
+"id": "IR-07",
+"name": "Tehran",
+"names": [
+"Tehran",
+"Tehran Province",
+"Teheran"
+],
+"capitals": [
+"Tehran",
+"Teheran"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 13267637,
+"popYear": "2016",
+"area": 18814,
+"flag": false,
+"facts": {
+"local": "استان تهران",
+"ethnic": "Persian",
+"dish": "Chelow kabab",
+"club": "Persepolis and Esteghlal",
+"landmark": "The Azadi Tower and Milad Tower",
+"unesco": "Golestan Palace",
+"high": "Mount Damavand (5,610 m), Iran's highest point (on the Mazandaran border)",
+"known": "The capital, below the Alborz mountains",
+"site": "Rey, an ancient city older than Tehran",
+"craft": "The Tehran bazaar's carpets and the National Jewels Museum",
+"company": "Iran Khodro (cars) and the National Iranian Oil Company"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 31
+},
+"flagKey": "ir/IR-07",
+"anchorLL": [
+51.421,
+35.576
+],
+"capLL": [
+[
+51.422,
+35.674
+]
+]
+},
+{
+"iso": "IR-02",
+"id": "IR-02",
+"name": "West Azerbaijan",
+"names": [
+"West Azerbaijan",
+"West Azerbaijan Province",
+"West Azarbaijan",
+"Azarbayjan-e Gharbi"
+],
+"capitals": [
+"Urmia",
+"Orumiyeh",
+"Urmiyeh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 3265219,
+"popYear": "2016",
+"area": 37437,
+"flag": false,
+"facts": {
+"local": "استان آذربایجان غربی",
+"ethnic": "Azerbaijani and Kurdish",
+"wonder": "Lake Urmia",
+"unesco": "Takht-e Soleyman and the Armenian monastic ensembles (St Thaddeus)",
+"known": "Lake Urmia, Christians and Kurds",
+"site": "Takht-e Soleyman, the Sasanian fire temple",
+"craft": "Kurdish and Azerbaijani kilims"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan",
+"Iraq",
+"Turkey"
+],
+"areaRank": 12,
+"of": 31
+},
+"flagKey": "ir/IR-02",
+"anchorLL": [
+44.806,
+38.816
+],
+"notTypo": [
+"East Azerbaijan",
+"East Azarbaijan"
+],
+"capLL": [
+[
+45.0,
+37.53
+]
+]
+},
+{
+"iso": "IR-25",
+"id": "IR-25",
+"name": "Yazd",
+"names": [
+"Yazd",
+"Yazd Province"
+],
+"capitals": [
+"Yazd"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 1138533,
+"popYear": "2016",
+"area": 76469,
+"flag": false,
+"facts": {
+"local": "استان یزد",
+"ethnic": "Persian",
+"unesco": "The Historic City of Yazd",
+"known": "Windcatchers, Zoroastrian fire temples and the desert",
+"site": "The Zoroastrian Towers of Silence",
+"craft": "Termeh silk brocade"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 31
+},
+"flagKey": "ir/IR-25",
+"capLL": [
+[
+54.37,
+31.92
+]
+]
+},
+{
+"iso": "IR-11",
+"id": "IR-11",
+"name": "Zanjan",
+"names": [
+"Zanjan",
+"Zanjan Province"
+],
+"capitals": [
+"Zanjan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IR-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 1057461,
+"popYear": "2016",
+"area": 21773,
+"flag": false,
+"facts": {
+"local": "استان زنجان",
+"ethnic": "Azerbaijani",
+"unesco": "Soltaniyeh's dome",
+"known": "Knives, the Soltaniyeh dome and the Saltmen mummies",
+"site": "The Dome of Soltaniyeh",
+"craft": "Zanjan knives and malileh filigree"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 31
+},
+"flagKey": "ir/IR-11",
+"capLL": [
+[
+48.5,
+36.67
+]
+]
+}
+]

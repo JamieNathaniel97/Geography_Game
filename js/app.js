@@ -191,6 +191,9 @@
     // Saudi Arabia: 13 regions; no flag games
     sa: { a3: "SAU", name: "Saudi Arabia", noun: "region", nouns: "regions", Nouns: "Regions", style: "saudi", count: 13, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Holy site or old town", "holy"], ["Desert or mountains", "terrain"], ["Famous dish", "dish"]] },
+    // Iran: 31 provinces; no flag games
+    ir: { a3: "IRN", name: "Iran", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "iran", count: 31, noFlags: true, lang: "Persian", cont: "Asia",
+      specials: [["Main ethnic group", "ethnic"], ["Ancient site", "site"], ["Carpet or craft", "craft"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -123,6 +123,8 @@
     // the overnight_v8 maps
     // Saudi Arabia: Lambert conformal conic on 45°E (standard parallels 18° and 29°N)
     saudi: { name: "Saudi Arabia", factory: () => d3.geoConicConformal().parallels([18, 29]).rotate([-45, 0]), wrap: false, fit: true },
+    // Iran: Lambert conformal conic on 54°E (standard parallels 30° and 36°N)
+    iran: { name: "Iran", factory: () => d3.geoConicConformal().parallels([30, 36]).rotate([-54, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
