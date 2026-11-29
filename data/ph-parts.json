@@ -1,0 +1,880 @@
+[
+{
+"iso": "PH-14",
+"id": "PH-14",
+"name": "Bangsamoro",
+"names": [
+"Bangsamoro",
+"BARMM",
+"Bangsamoro Autonomous Region in Muslim Mindanao",
+"Bangsamoro Autonomous Region"
+],
+"capitals": [
+"Cotabato City",
+"Cotabato"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-14",
+"info": {
+"abbr": "14",
+"kind": "Autonomous region",
+"pop": 4547194,
+"popYear": "2024",
+"area": 11391,
+"flag": false,
+"facts": {
+"local": "Bangsamoro",
+"group": "Mindanao",
+"lang": "Maguindanao, Maranao and Tausug",
+"dish": "Pastil (rice with shredded meat)",
+"landmark": "The Grand Mosque of Cotabato",
+"historic": "The Sultanate of Maguindanao, and autonomy since 2019",
+"known": "The Muslim autonomous region: Lake Lanao, Marawi and Tawi-Tawi",
+"wonder": "Lake Lanao",
+"volc": "Tawi-Tawi's beaches and Bud Bongao"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "ph/PH-14",
+"anchorLL": [
+124.289,
+7.754
+],
+"capLL": [
+[
+124.247,
+7.223
+]
+]
+},
+{
+"iso": "PH-05",
+"id": "PH-05",
+"name": "Bicol Region",
+"names": [
+"Bicol Region",
+"Bicol",
+"Bikol"
+],
+"capitals": [
+"Legazpi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 6064426,
+"popYear": "2024",
+"area": 17318,
+"flag": false,
+"facts": {
+"local": "Rehiyon ng Bicol",
+"group": "Luzon",
+"lang": "Bikol",
+"dish": "Bicol express (pork in coconut milk and chillies) and laing",
+"wonder": "Mayon Volcano's perfect cone",
+"known": "Mayon, chilli dishes, whale sharks at Donsol and CamSur's surfing",
+"festival": "The Peñafrancia festival (Naga)",
+"volc": "Mayon Volcano"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "ph/PH-05",
+"capLL": [
+[
+123.75,
+13.17
+]
+]
+},
+{
+"iso": "PH-02",
+"id": "PH-02",
+"name": "Cagayan Valley",
+"names": [
+"Cagayan Valley"
+],
+"capitals": [
+"Tuguegarao"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 3777608,
+"popYear": "2024",
+"area": 26390,
+"flag": false,
+"facts": {
+"local": "Lambak ng Cagayan",
+"group": "Luzon",
+"lang": "Ilocano, Ibanag and Ivatan",
+"wonder": "Batanes's stone houses and green hills",
+"river": "Cagayan River, the country's longest",
+"known": "Batanes, the Callao caves and the Cagayan river",
+"dish": "Pancit batil patong (Tuguegarao noodles)",
+"volc": "Batanes's coast and Palaui island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "ph/PH-02",
+"capLL": [
+[
+121.727,
+17.613
+]
+]
+},
+{
+"iso": "PH-40",
+"id": "PH-40",
+"name": "Calabarzon",
+"names": [
+"Calabarzon",
+"CALABARZON",
+"Southern Tagalog Mainland"
+],
+"capitals": [
+"Calamba"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-40",
+"info": {
+"abbr": "40",
+"kind": "Region",
+"pop": 16933234,
+"popYear": "2024",
+"area": 15849,
+"flag": false,
+"facts": {
+"local": "Calabarzon",
+"group": "Luzon",
+"lang": "Tagalog",
+"dish": "Batangas lomi and kapeng barako coffee",
+"person": "José Rizal (national hero, born in Calamba)",
+"landmark": "Aguinaldo Shrine in Kawit, where independence was declared (1898)",
+"known": "Factories, Tagaytay's views and the Pahiyas festival (Lucban)",
+"festival": "The Pahiyas harvest festival",
+"volc": "Taal Volcano, a volcano in a lake on an island in a lake",
+"city": "Antipolo (the regional centre is Calamba)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "ph/PH-40",
+"capLL": [
+[
+121.165,
+14.212
+]
+]
+},
+{
+"iso": "PH-13",
+"id": "PH-13",
+"name": "Caraga",
+"names": [
+"Caraga"
+],
+"capitals": [
+"Butuan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 2865196,
+"popYear": "2024",
+"area": 18604,
+"flag": false,
+"facts": {
+"local": "Caraga",
+"group": "Mindanao",
+"lang": "Cebuano and Surigaonon",
+"wonder": "Siargao's Cloud 9 surf break and Enchanted River",
+"known": "Siargao, surfing and nickel mines",
+"volc": "Siargao's beaches and lagoons"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "ph/PH-13",
+"capLL": [
+[
+125.544,
+8.95
+]
+]
+},
+{
+"iso": "PH-03",
+"id": "PH-03",
+"name": "Central Luzon",
+"names": [
+"Central Luzon"
+],
+"capitals": [
+"San Fernando, Pampanga",
+"San Fernando"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 12989074,
+"popYear": "2024",
+"area": 21309,
+"flag": false,
+"facts": {
+"local": "Gitnang Luzon",
+"group": "Luzon",
+"lang": "Tagalog and Kapampangan",
+"dish": "Pampanga's sisig and tocino ('the culinary capital')",
+"festival": "The Giant Lantern Festival (San Fernando)",
+"known": "Rice fields, Clark and Subic former US bases, and Kapampangan cooking",
+"historic": "Malolos, seat of the first Philippine Republic (1899)",
+"volc": "Mount Pinatubo, whose 1991 eruption was the century's second-largest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "ph/PH-03",
+"capLL": [
+[
+120.689,
+15.035
+]
+]
+},
+{
+"iso": "PH-07",
+"id": "PH-07",
+"name": "Central Visayas",
+"names": [
+"Central Visayas"
+],
+"capitals": [
+"Cebu City",
+"Cebu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 6640875,
+"popYear": "2024",
+"area": 8837,
+"flag": false,
+"facts": {
+"local": "Gitnang Bisayas",
+"group": "Visayas",
+"lang": "Cebuano",
+"dish": "Cebu lechon (roast pig)",
+"festival": "The Sinulog festival (Cebu)",
+"landmark": "Magellan's Cross and the Chocolate Hills",
+"historic": "The Battle of Mactan (1521), where Lapulapu defeated Magellan",
+"known": "Cebu, the oldest Spanish city, and Bohol's Chocolate Hills and tarsiers",
+"wonder": "The Chocolate Hills",
+"volc": "Panglao's beaches and the Chocolate Hills"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "ph/PH-07",
+"anchorLL": [
+123.87,
+10.507
+],
+"capLL": [
+[
+123.891,
+10.316
+]
+]
+},
+{
+"iso": "PH-15",
+"id": "PH-15",
+"name": "Cordillera",
+"names": [
+"Cordillera",
+"Cordillera Administrative Region",
+"CAR",
+"Cordillera Region"
+],
+"capitals": [
+"Baguio"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 1808985,
+"popYear": "2024",
+"area": 18193,
+"flag": false,
+"facts": {
+"local": "Rehiyong Administratibo ng Cordillera",
+"group": "Luzon",
+"lang": "Ilocano and the Cordillera languages (Kankanaey, Ibaloi)",
+"festival": "Baguio's Panagbenga flower festival",
+"unesco": "The Rice Terraces of the Philippine Cordilleras (Banaue, Batad)",
+"high": "Mount Pulag (2,928 m), Luzon's highest peak",
+"landmark": "The Banaue rice terraces",
+"known": "Rice terraces, Baguio, the 'summer capital', and Sagada's hanging coffins",
+"volc": "Mount Pulag's sea of clouds"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "ph/PH-15",
+"capLL": [
+[
+120.57,
+16.43
+]
+]
+},
+{
+"iso": "PH-11",
+"id": "PH-11",
+"name": "Davao Region",
+"names": [
+"Davao Region",
+"Davao"
+],
+"capitals": [
+"Davao City",
+"Davao"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 5389422,
+"popYear": "2024",
+"area": 18813,
+"flag": false,
+"facts": {
+"local": "Rehiyon ng Davao",
+"group": "Mindanao",
+"lang": "Cebuano",
+"dish": "Durian",
+"festival": "The Kadayawan harvest festival",
+"high": "Mount Apo (2,954 m), the country's highest point",
+"unesco": "Mount Hamiguitan Wildlife Sanctuary",
+"known": "Davao City, durian, the Philippine eagle and Mount Apo",
+"volc": "Mount Apo"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "ph/PH-11",
+"anchorLL": [
+126.185,
+7.52
+],
+"capLL": [
+[
+125.613,
+7.073
+]
+]
+},
+{
+"iso": "PH-08",
+"id": "PH-08",
+"name": "Eastern Visayas",
+"names": [
+"Eastern Visayas"
+],
+"capitals": [
+"Tacloban"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 4625929,
+"popYear": "2024",
+"area": 20833,
+"flag": false,
+"facts": {
+"local": "Silangang Bisayas",
+"group": "Visayas",
+"lang": "Waray and Cebuano",
+"landmark": "The San Juanico Bridge",
+"historic": "The Leyte landing (1944), where MacArthur returned",
+"known": "Typhoon Haiyan (2013), the San Juanico Bridge and Samar's caves",
+"volc": "Kalanggaman island's sandbar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "ph/PH-08",
+"notTypo": [
+"Western Visayas"
+],
+"capLL": [
+[
+125.0,
+11.25
+]
+]
+},
+{
+"iso": "PH-01",
+"id": "PH-01",
+"name": "Ilocos Region",
+"names": [
+"Ilocos Region",
+"Ilocos"
+],
+"capitals": [
+"San Fernando, La Union",
+"San Fernando"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 5342453,
+"popYear": "2024",
+"area": 12310,
+"flag": false,
+"facts": {
+"local": "Rehiyon ng Ilocos",
+"group": "Luzon",
+"lang": "Ilocano and Pangasinan",
+"dish": "Vigan longganisa and empanada",
+"unesco": "Vigan's Spanish colonial town, and Paoay Church",
+"known": "Vigan, the Hundred Islands and garlic",
+"person": "Ferdinand Marcos (president, born in Sarrat)",
+"volc": "Pagudpud's beaches and the Hundred Islands"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "ph/PH-01",
+"notTypo": [
+"Central Luzon"
+],
+"capLL": [
+[
+120.317,
+16.616
+]
+]
+},
+{
+"iso": "PH-00",
+"id": "PH-00",
+"name": "Metro Manila",
+"names": [
+"Metro Manila",
+"National Capital Region",
+"NCR",
+"Manila",
+"Kalakhang Maynila"
+],
+"capitals": [
+"Manila",
+"Maynila"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-00",
+"info": {
+"abbr": "00",
+"kind": "National Capital Region",
+"pop": 14001751,
+"popYear": "2024",
+"area": 599,
+"flag": false,
+"facts": {
+"local": "Kalakhang Maynila",
+"group": "Luzon",
+"lang": "Tagalog (Filipino) and English",
+"dish": "Sisig and halo-halo",
+"festival": "The Feast of the Black Nazarene in Quiapo",
+"landmark": "Intramuros, Rizal Park and Makati's skyline",
+"unesco": "The San Agustin Church in Intramuros (Baroque Churches of the Philippines)",
+"known": "The capital region: 16 cities, jeepneys, malls and Manila Bay sunsets",
+"company": "SM, Ayala, Jollibee and San Miguel",
+"river": "Pasig River",
+"volc": "Manila Bay's sunsets (Taal volcano is to the south, in Calabarzon)",
+"city": "Quezon City (the capital is Manila)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "ph/PH-00",
+"capLL": [
+[
+120.98,
+14.606
+]
+]
+},
+{
+"iso": "PH-41",
+"id": "PH-41",
+"name": "Mimaropa",
+"names": [
+"Mimaropa",
+"MIMAROPA",
+"Southwestern Tagalog Region"
+],
+"capitals": [
+"Calapan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-41",
+"info": {
+"abbr": "41",
+"kind": "Region",
+"pop": 3245446,
+"popYear": "2024",
+"area": 26792,
+"flag": false,
+"facts": {
+"local": "Mimaropa",
+"group": "Luzon",
+"lang": "Tagalog and Cuyonon",
+"unesco": "The Puerto Princesa Underground River and Tubbataha Reefs",
+"wonder": "El Nido and Coron's lagoons",
+"known": "Palawan, often voted the world's best island, and Mindoro",
+"festival": "The Moriones festival (Marinduque)",
+"volc": "El Nido's limestone cliffs and beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "ph/PH-41",
+"anchorLL": [
+119.468,
+10.536
+],
+"capLL": [
+[
+121.18,
+13.411
+]
+]
+},
+{
+"iso": "PH-18",
+"id": "PH-18",
+"name": "Negros Island Region",
+"names": [
+"Negros Island Region",
+"Negros",
+"NIR"
+],
+"capitals": [
+"Bacolod",
+"Dumaguete"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-18",
+"info": {
+"abbr": "18",
+"kind": "Region",
+"pop": 4904944,
+"popYear": "2024",
+"area": 13114,
+"flag": false,
+"facts": {
+"local": "Rehiyon ng Pulo ng Negros",
+"group": "Visayas",
+"lang": "Hiligaynon and Cebuano",
+"festival": "Bacolod's MassKara Festival",
+"known": "Sugar plantations and Bacolod's chicken inasal, and Dumaguete",
+"dish": "Chicken inasal",
+"landmark": "The Ruins in Talisay",
+"volc": "Mount Kanlaon, an active volcano, and Apo Island's reefs"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "ph/PH-18",
+"capLL": [
+[
+122.982,
+10.632
+]
+]
+},
+{
+"iso": "PH-10",
+"id": "PH-10",
+"name": "Northern Mindanao",
+"names": [
+"Northern Mindanao"
+],
+"capitals": [
+"Cagayan de Oro"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 5178326,
+"popYear": "2024",
+"area": 17488,
+"flag": false,
+"facts": {
+"local": "Hilagang Mindanao",
+"group": "Mindanao",
+"lang": "Cebuano and Maranao",
+"known": "Cagayan de Oro's white-water rafting and Bukidnon's pineapples",
+"wonder": "Camiguin's volcanoes and springs",
+"volc": "Camiguin, the island born of fire, and White Island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "ph/PH-10",
+"capLL": [
+[
+124.685,
+8.451
+]
+]
+},
+{
+"iso": "PH-12",
+"id": "PH-12",
+"name": "Soccsksargen",
+"names": [
+"Soccsksargen",
+"SOCCSKSARGEN"
+],
+"capitals": [
+"Koronadal"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 4462776,
+"popYear": "2024",
+"area": 17907,
+"flag": false,
+"facts": {
+"local": "Soccsksargen",
+"group": "Mindanao",
+"lang": "Hiligaynon, Cebuano and Maguindanao",
+"known": "General Santos, 'the tuna capital', and Lake Sebu's T'boli",
+"festival": "The T'nalak festival",
+"volc": "Lake Sebu's waterfalls and Mount Matutum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "ph/PH-12",
+"anchorLL": [
+124.814,
+6.268
+],
+"capLL": [
+[
+124.848,
+6.5
+]
+]
+},
+{
+"iso": "PH-06",
+"id": "PH-06",
+"name": "Western Visayas",
+"names": [
+"Western Visayas"
+],
+"capitals": [
+"Iloilo City",
+"Iloilo"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 4861911,
+"popYear": "2024",
+"area": 12383,
+"flag": false,
+"facts": {
+"local": "Kanlurang Bisayas",
+"group": "Visayas",
+"lang": "Hiligaynon and Kinaray-a",
+"dish": "La Paz batchoy (Iloilo noodle soup)",
+"festival": "The Ati-Atihan (Kalibo) and Dinagyang (Iloilo)",
+"unesco": "Miagao Church (Baroque Churches of the Philippines)",
+"known": "Boracay, Iloilo's churches and the Ati-Atihan",
+"volc": "Boracay's White Beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "ph/PH-06",
+"notTypo": [
+"Eastern Visayas"
+],
+"capLL": [
+[
+122.564,
+10.72
+]
+]
+},
+{
+"iso": "PH-09",
+"id": "PH-09",
+"name": "Zamboanga Peninsula",
+"names": [
+"Zamboanga Peninsula",
+"Zamboanga"
+],
+"capitals": [
+"Pagadian"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PH-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 5089934,
+"popYear": "2024",
+"area": 16103,
+"flag": false,
+"facts": {
+"local": "Tangway ng Zamboanga",
+"group": "Mindanao",
+"lang": "Chavacano, Cebuano and Tausug",
+"known": "Zamboanga City, 'Asia's Latin city', and Sulu",
+"dish": "Satti and curacha crabs",
+"landmark": "Fort Pilar in Zamboanga City",
+"historic": "The Sultanate of Sulu (1405)",
+"city": "Zamboanga City (the regional centre is Pagadian)",
+"volc": "Zamboanga's pink sand beach (Great Santa Cruz Island)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "ph/PH-09",
+"anchorLL": [
+123.259,
+8.071
+],
+"capLL": [
+[
+123.437,
+7.826
+]
+]
+}
+]

@@ -180,6 +180,10 @@
     // Vietnam: the 34 provinces and cities of the 2025 reform; no flag games
     vn: { a3: "VNM", name: "Vietnam", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "vietnam", count: 34, noFlags: true, lang: "Vietnamese", cont: "Asia",
       specials: [["North, Centre or South", "part"], ["Famous dish", "dish"], ["History site", "hist"]] },
+    // the Philippines: 18 regions (from geoBoundaries' provinces, credited); no flag games
+    ph: { a3: "PHL", name: "Philippines", focus: "the Philippines", noun: "region", nouns: "regions", Nouns: "Regions", style: "philippines", count: 18, noFlags: true, lang: "Filipino", cont: "Asia",
+      credit: "Regions: geoBoundaries (NAMRIA, PSA, OCHA), CC BY 3.0 IGO.",
+      specials: [["Island group", "group"], ["Main language", "lang"], ["Volcano or beach", "volc"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

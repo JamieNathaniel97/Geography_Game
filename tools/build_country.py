@@ -335,6 +335,7 @@ def main(code):
     if getattr(cfg, "SHAPES", None):  # the parts from another file, dissolved by groups (Latvia's planning regions)
         sh = cfg.SHAPES
         g = gpd.read_file(dl / sh["file"])
+        g["geometry"] = shapely.make_valid(g.geometry.values)  # (the Philippines' geoBoundaries file has a few invalid rings)
         names = set(g[sh["name"]])
         want = [n for ns in sh["groups"].values() for n in ns]
         missing, unused = [n for n in want if n not in names], sorted(names - set(want))

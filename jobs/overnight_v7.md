@@ -127,3 +127,18 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Capitals are the new administrative centres (e.g. Lào Cai's is Yên Bái, Bắc Ninh's is Bắc Giang, Gia Lai's is Quy Nhơn, An Giang's is Rạch Giá, Quảng Trị's is Đồng Hới); where the official seat is a ward, the card uses the city name it sits in (Biên Hòa, Tân An, Hoa Lư).
   - **Builder:** a part now also gets a tap anchor when far islands pull its centre off its mainland (Ho Chi Minh City, with Côn Đảo, opened Đồng Nai's card before). This affects other maps only when they're rebuilt.
   - Khánh Hòa / Thanh Hóa marked as not typos of each other.
+
+### Philippines (built 2026-11-29)
+
+- 18 regions, including the Negros Island Region (2024) and Bangsamoro. Listed as 'Philippines' ('Focus on the Philippines').
+- Shapes: dissolved from geoBoundaries' 87 provinces (NAMRIA, PSA, OCHA; CC BY 3.0 IGO, credited on the map) with the current membership: Negros Island Region (Negros Occidental, Negros Oriental, Siquijor); Sulu in Zamboanga Peninsula (out of Bangsamoro since the 2024 Supreme Court ruling); Cotabato City in Bangsamoro. The builder now repairs invalid source shapes (this file had some).
+- Population: the 2024 census (PSA, via Wikidata): regions as published; Zamboanga Peninsula with Sulu added (1,146,097); Bangsamoro as the national total less the other 17. They add up to 112,729,484.
+- Games 5 and 6: none (the regions have no official flags).
+- Tests: `--maps ph`: 18 parts, 18 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Sulu is drawn and counted in Zamboanga Peninsula (the Supreme Court took it out of Bangsamoro in 2024; Region IX is where the Commission on Elections placed it). The census (July 2024) still counted it in Bangsamoro, so Bangsamoro's figure is worked out (total less the other regions, then less Sulu) rather than published.
+  - Bangsamoro's Special Geographic Area (63 barangays in Cotabato province) is drawn in Soccsksargen: the province shapes don't split it.
+  - The numbered names ('Region V', 'Region 7') aren't accepted: they're a letter or digit apart and let regions take each other's answers.
+  - Two regional centres share a name: 'San Fernando, La Union' (Ilocos) and 'San Fernando, Pampanga' (Central Luzon); plain 'San Fernando' is accepted for both.
+  - Areas are measured from the shapes (two region articles had none).
+  - The 82 provinces' data for a possible second set are in tools/downloads/ph/provinces/ (downloaded earlier), not built.

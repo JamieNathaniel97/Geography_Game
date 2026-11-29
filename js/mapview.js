@@ -116,6 +116,8 @@
     thailand: { name: "Thailand", factory: () => d3.geoTransverseMercator().rotate([-101, 0]), wrap: false, fit: true },
     // Vietnam: transverse Mercator on 106°E (as VN-2000's zone)
     vietnam: { name: "Vietnam", factory: () => d3.geoTransverseMercator().rotate([-106, 0]), wrap: false, fit: true },
+    // the Philippines: transverse Mercator on 122°E
+    philippines: { name: "Philippines", factory: () => d3.geoTransverseMercator().rotate([-122, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
