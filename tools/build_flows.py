@@ -249,8 +249,10 @@ def band(lat0, lat1, way):
 
 
 def jet(lat, amp, waves, phase):
-    """A jet stream: west to east all round the world, meandering."""
-    pts = [[lon, lat + amp * math.sin(waves * math.radians(lon) + phase) + 0.35 * amp * math.sin(2.3 * waves * math.radians(lon) + phase * 2)]
+    """A jet stream: west to east all round the world, meandering; both of its waves a whole number of times round, so the
+    line meets itself again at the date line (a clean loop)."""
+    w2 = round(2.3 * waves)
+    pts = [[lon, lat + amp * math.sin(waves * math.radians(lon) + phase) + 0.35 * amp * math.sin(w2 * math.radians(lon) + phase * 2)]
            for lon in range(-180, 181, 3)]
     return [pts]
 

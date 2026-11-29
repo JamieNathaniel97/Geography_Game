@@ -323,15 +323,28 @@
   // start of a line and out at its end (no popping on and off).
   E.ph = { wind: 0, jet: 0, cur: 0 };
   const FLOW_SPEED = { wind: 0.014, jet: 0.028, cur: 0.02 }; // px a millisecond on screen, whatever the zoom
+  // a feature's lines on the ground, with the distance along each: the pieces cut at the date line joined up again
+  // (longitudes running on past 180), and a line that comes back to its start (a jet stream, all round the world) a loop
   function groundLines(f) {
-    if (!f._gl) f._gl = lines(f.geometry).map(l => {
+    if (f._gl) return f._gl;
+    const joined = [];
+    for (const l of lines(f.geometry)) {
+      const prev = joined[joined.length - 1], end = prev && prev[prev.length - 1];
+      const r = end ? (((end[0] - l[0][0]) % 360) + 360) % 360 : 1; // (0: the same longitude, 180 and -180 alike)
+      if (end && Math.abs(Math.abs(l[0][0]) - 180) < 1e-6 && (r < 1e-6 || r > 360 - 1e-6) && Math.abs(end[1] - l[0][1]) < 1e-3) {
+        const dx = end[0] - l[0][0]; // (the same point, 360 degrees on)
+        for (let i = 1; i < l.length; i++) prev.push([l[i][0] + dx, l[i][1]]);
+      } else joined.push(l.map(q => [q[0], q[1]]));
+    }
+    f._gl = joined.map(l => {
       const c = [0];
       for (let i = 1; i < l.length; i++) {
         let dx = Math.abs(l[i][0] - l[i - 1][0]); if (dx > 180) dx = 360 - dx;
         c.push(c[i - 1] + Math.hypot(dx * Math.cos((l[i][1] + l[i - 1][1]) / 2 * Math.PI / 180), l[i][1] - l[i - 1][1]));
       }
-      return { l, c, L: c[c.length - 1] };
-    });
+      const a = l[0], z = l[l.length - 1], span = Math.abs(z[0] - a[0]);
+      return { l, c, L: c[c.length - 1], loop: Math.abs(span - 360) < 0.5 && Math.abs(z[1] - a[1]) < 0.05 };
+    }).filter(g => g.L > 0);
     return f._gl;
   }
   function groundAt(g, s) { // [lon, lat] at distance s along a ground line
@@ -358,20 +371,22 @@
   function marksAlong(view, P, f, sh, G, phase, fadeDeg, minMarks, angled, cb) {
     const lat = y => Math.max(-89, Math.min(89, y + sh)), m = 8, w = view.w + m, h = view.h + m;
     for (const g of groundLines(f)) {
-      if (g.L <= 0) continue;
-      let gg = G; while (minMarks && gg > g.L / (minMarks + 0.5) && gg > 1e-3) gg /= 2; // (short lines get one or more)
-      const fd = Math.min(fadeDeg, g.L / 3), eps = Math.min(gg, g.L) * 0.05;
-      for (let s = ((phase % gg) + gg) % gg; s < g.L; s += gg) {
-        const fade = Math.min(1, s / fd, (g.L - s) / fd); if (fade <= 0.02) continue;
-        const a = groundAt(g, s), ps = P(a[0], lat(a[1]));
+      let gg = G;
+      if (g.loop) gg = g.L / Math.max(1, Math.round(g.L / G)); // (a whole number of marks round a loop: no seam)
+      else while (minMarks && gg > g.L / (minMarks + 0.5) && gg > 1e-3) gg /= 2; // (short lines get one or more)
+      const fd = Math.min(fadeDeg, g.L / 3), e = Math.min(gg, g.L) * 0.05;
+      const at = s => { if (g.loop) s = ((s % g.L) + g.L) % g.L; else s = Math.max(0, Math.min(g.L, s)); const q = groundAt(g, s); return P(q[0], lat(q[1])); };
+      for (let s = ((phase % gg) + gg) % gg; s < g.L - 1e-9; s += gg) {
+        const fade = g.loop ? 1 : Math.min(1, s / fd, (g.L - s) / fd); if (fade <= 0.02) continue;
+        const ps = at(s);
         if (!ps.length) continue;
-        let qs = null;
+        let qa = null, qb = null;
         ps.forEach((p, i) => {
           if (p[0] < -m || p[0] > w || p[1] < -m || p[1] > h) return;
           if (!angled) { cb(p[0], p[1], fade); return; }
-          if (!qs) { const b = groundAt(g, Math.max(0, s - eps)); qs = P(b[0], lat(b[1])); }
-          const q = qs[i]; if (!q || Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) > 60) return; // (across the map's edge)
-          cb(p[0], p[1], fade, Math.atan2(p[1] - q[1], p[0] - q[0]));
+          if (!qa) { qa = at(s - e); qb = at(s + e); } // (the way it flows here: from a little behind to a little ahead)
+          const A = qa[i], B = qb[i]; if (!A || !B || Math.abs(B[0] - A[0]) + Math.abs(B[1] - A[1]) > 80) return; // (across the map's edge)
+          cb(p[0], p[1], fade, Math.atan2(B[1] - A[1], B[0] - A[0]));
         });
       }
     }

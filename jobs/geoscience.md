@@ -177,5 +177,11 @@ As for the country maps: each source's licence is recorded with its download, cr
   the marks already there and adds more between. Dots fade in over the first three at a line's start and out over the
   last three at its end; arrowheads fade over about 30 px. Short lines still get at least one arrowhead. Still to think
   about: 3 (hurricanes) and 4 (monsoon turbulence).
+- 2026-11-29, the user: some arrows faded and flashed back, and the round-the-world winds should loop cleanly. The lines'
+  pieces cut at the date line are joined again for the moving marks (they had faded out and in there, and short stubs
+  got crowded, flickering arrows); a line that comes back to its start (the jet streams) is a loop: a whole number of
+  marks round it and no fading; an arrowhead's direction comes from a little behind to a little ahead (at a line's start
+  it could point the wrong way for a moment). The jet streams' second ripple is now a whole number of waves round the
+  world too (2.3 times the first had left the polar jet 3.7° out where it met itself).
 - 2026-11-28 (later), the user after trying stage 1: the layers are chosen in the Earth tab before Start (still changeable on the map); country borders are the map's Borders chip, not in the Layers panel; the card folds away to just its name (it took too much of the screen). Ridges and trenches should look more natural: ideas under stage 4 (with the bathymetry), nothing built yet.
 - 2026-11-28: plan written with the user (their list plus ideas 1–8 and 10–15; biomes left out; games later). The five questions answered the same day; `js/quakes-live.js` written and tested.
