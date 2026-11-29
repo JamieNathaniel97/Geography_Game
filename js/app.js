@@ -147,6 +147,9 @@
     // Denmark: 5 regions, Bornholm in an inset; no flag games (the regions have logos, not flags)
     dk: { a3: "DNK", name: "Denmark", noun: "region", nouns: "regions", Nouns: "Regions", style: "denmark", count: 5, noFlags: true, lang: "Danish",
       specials: [["Islands", "islands"], ["Viking heritage", "viking"], ["Danish design", "design"]] },
+    // Finland: 19 regions, Åland included; games 5 and 6 use the coats of arms
+    fi: { a3: "FIN", name: "Finland", noun: "region", nouns: "regions", Nouns: "Regions", style: "finland", count: 19, lang: "Finnish", emblems: true,
+      specials: [["Lakes and forest", "lakes"], ["Language", "lang"], ["Sauna and sisu", "sauna"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

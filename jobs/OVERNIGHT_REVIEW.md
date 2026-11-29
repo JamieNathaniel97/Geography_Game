@@ -71,3 +71,17 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - The capitals are the regional seats (Aalborg, Viborg, Vejle, Hillerød, Sorø), as on official lists; Copenhagen, Aarhus, Odense and Roskilde are on the cards as the largest cities.
   - The regions' logos (downloaded as their 'flags') aren't shown: no flag games.
 - **Waiting for data:** none. **Problems:** none.
+
+### Finland (overnight_v5)
+
+**Built and committed.** 19 regions (maakunnat / landskap), Åland included; Finnish and Swedish names both accepted (Uusimaa / Nyland). Games 5 and 6: the regions' coats of arms (19). Population: Statistics Finland, 31 December 2025 (table 11ra, open API); the regions add up to the national total, 5,652,881.
+
+- **Tests:** `--maps fi`: 19 parts, 19 opening their card, names accepted for another part: none, capitals without a dot: none, 19 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Åland from Natural Earth's ALD (public domain) rather than geoBoundaries' OSM-based FIN ADM1 (ODbL): same 19 regions, no ODbL credit needed.
+  - Natural Earth's Kymenlaakso / Päijät-Häme line is from before 2021 (Iitti moved to Päijät-Häme then); the populations and areas are current. A small area near Iitti is drawn in the old region.
+  - No Åland oval: Åland's islands tap correctly at every zoom (100% tap accuracy), so it wasn't needed.
+  - Åland's area is its land area (1,580 km²), not the sea round it. Its card kind is 'Autonomous region'.
+  - Coats of arms for games 5 and 6 (the batch's choice); the downloaded regional flags (16 of 19) aren't used.
+  - Detail tiles simplified at 0.0035° as for Sweden (2.1 MB).
+- **Waiting for data:** none. **Problems:** none.

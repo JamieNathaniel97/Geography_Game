@@ -149,3 +149,18 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Bornholm in a framed inset in the Kattegat (as the plan suggested); the alternative, leaving it in place, made the map wide and small on a phone.
   - The capitals are the regional seats (Aalborg, Viborg, Vejle, Hillerød, Sorø), as on official lists; Copenhagen, Aarhus, Odense and Roskilde are on the cards as the largest cities.
   - The regions' logos (downloaded as their 'flags') aren't shown: no flag games.
+
+### Finland (built 2026-11-29)
+
+- 19 regions (maakunnat / landskap), Åland included; Finnish and Swedish names both accepted (Uusimaa / Nyland).
+- Shapes: Natural Earth's 18 mainland regions, plus Åland (Natural Earth keeps it as its own country, ALD), dissolved into FI-01 with a new `EXTRA_A3` builder option. No OpenStreetMap (ODbL) data was needed, so no OSM credit.
+- Population: Statistics Finland, 31 December 2025 (table 11ra, open API); the regions add up to the national total, 5,652,881.
+- Games 5 and 6: the regions' coats of arms (19).
+- Tests: `--maps fi`: 19 parts, 19 opening their card, names accepted for another part: none, capitals without a dot: none, 19 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Åland from Natural Earth's ALD (public domain) rather than geoBoundaries' OSM-based FIN ADM1 (ODbL): same 19 regions, no ODbL credit needed.
+  - Natural Earth's Kymenlaakso / Päijät-Häme line is from before 2021 (Iitti moved to Päijät-Häme then); the populations and areas are current. A small area near Iitti is drawn in the old region.
+  - No Åland oval: Åland's islands tap correctly at every zoom (100% tap accuracy), so it wasn't needed.
+  - Åland's area is its land area (1,580 km²), not the sea round it. Its card kind is 'Autonomous region'.
+  - Coats of arms for games 5 and 6 (the batch's choice); the downloaded regional flags (16 of 19) aren't used.
+  - Detail tiles simplified at 0.0035° as for Sweden (2.1 MB).

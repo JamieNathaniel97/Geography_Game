@@ -25,6 +25,8 @@ The config module has:
   FIT_LIGHT         True: the light map's parts are cut to the high-resolution land too (the Netherlands: Natural
                     Earth's provinces cover the IJsselmeer and the Markermeer, so Flevoland wasn't an island)
   MERGE             {new code: [Natural Earth codes]}: parts dissolved into one (Gwangju and South Jeolla, 2026)
+  EXTRA_A3          {code: Natural Earth adm0_a3}: a part made of another Natural Earth "country" (Finland's Åland, which
+                    Natural Earth keeps apart as ALD): its admin-1 rows dissolved into one part, and it isn't grey context
   SHAPES            dict(file, name, groups): the parts from another boundaries file instead of Natural Earth's admin-1
                     (`file` in tools/downloads/<code>/, `name` its name field), each dissolved from its `groups` entry
                     {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
@@ -151,7 +153,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     for x in getattr(cfg, "DISPUTED", []):
         if x.get("grey"):
             grey_dsp[x["grey"]] = dsp[x["ne"]]
-    skip = {cfg.A3} | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()}
+    skip = {cfg.A3} | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
     country = unary_union(list(areas.values()) + list(grey_dsp.values()))
     fr = unary_union(frames(cfg)) if frames(cfg) else None
     names, win = {}, box(*cfg.WINDOW)
@@ -324,6 +326,8 @@ def main(code):
         if c in getattr(cfg, "DROP", ()) or r["iso_3166_2"].split("-", 1)[0] != prefix:
             continue
         parts[f"{prefix}-{c}"] = polygonal(r.geometry)
+    for c, a3 in getattr(cfg, "EXTRA_A3", {}).items():  # a part that's its own "country" in Natural Earth (Åland)
+        parts[f"{prefix}-{c}"] = polygonal(unary_union(list(a1[a1["adm0_a3"] == a3].geometry)))
     if getattr(cfg, "SHAPES", None):  # the parts from another file, dissolved by groups (Latvia's planning regions)
         sh = cfg.SHAPES
         g = gpd.read_file(dl / sh["file"])

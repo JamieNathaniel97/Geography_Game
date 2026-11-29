@@ -1,0 +1,966 @@
+[
+{
+"iso": "FI-08",
+"id": "FI-08",
+"name": "Central Finland",
+"names": [
+"Central Finland",
+"Keski-Suomi",
+"Mellersta Finland"
+],
+"capitals": [
+"Jyväskylä",
+"Jyvaskyla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 273731,
+"popYear": "2025",
+"area": 19950,
+"flag": true,
+"facts": {
+"local": "Keski-Suomi",
+"festival": "Rally Finland (the 'Thousand Lakes Rally') round Jyväskylä",
+"landmark": "Alvar Aalto's buildings in Jyväskylä",
+"person": "Alvar Aalto (architect, grew up in Jyväskylä)",
+"unesco": "Petäjävesi Old Church",
+"known": "Lakes, rallying and Alvar Aalto",
+"lakes": "Päijänne, Finland's deepest and second-largest lake, in the south",
+"lang": "Finnish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 19
+},
+"flagKey": "fi/FI-08",
+"capLL": [
+[
+25.747,
+62.242
+]
+]
+},
+{
+"iso": "FI-07",
+"id": "FI-07",
+"name": "Central Ostrobothnia",
+"names": [
+"Central Ostrobothnia",
+"Keski-Pohjanmaa",
+"Mellersta Österbotten"
+],
+"capitals": [
+"Kokkola",
+"Karleby"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 67498,
+"popYear": "2025",
+"area": 6463,
+"flag": true,
+"facts": {
+"local": "Keski-Pohjanmaa",
+"landmark": "Kokkola's old wooden town, Neristan",
+"known": "Ostrobothnian farms and Kokkola's port",
+"lang": "Finnish, with a Swedish-speaking minority"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 19
+},
+"flagKey": "fi/FI-07",
+"notTypo": [
+"Ostrobothnia"
+],
+"capLL": [
+[
+23.131,
+63.838
+]
+]
+},
+{
+"iso": "FI-05",
+"id": "FI-05",
+"name": "Kainuu",
+"names": [
+"Kainuu",
+"Kajanaland"
+],
+"capitals": [
+"Kajaani",
+"Kajana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 69193,
+"popYear": "2025",
+"area": 22687,
+"flag": true,
+"facts": {
+"local": "Kainuu",
+"wonder": "Hossa National Park",
+"historic": "Elias Lönnrot collected songs for the Kalevala in the east",
+"landmark": "Kajaani Castle ruins",
+"known": "Forests, the Winter War battle of Suomussalmi, and Vuokatti's ski slopes",
+"lakes": "Oulujärvi, a great lake; over 80% forest",
+"lang": "Finnish",
+"sauna": "Sisu: the Winter War battles of Suomussalmi and the Raate road (1939–40)"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 3,
+"of": 19
+},
+"flagKey": "fi/FI-05",
+"capLL": [
+[
+27.728,
+64.226
+]
+]
+},
+{
+"iso": "FI-06",
+"id": "FI-06",
+"name": "Kanta-Häme",
+"names": [
+"Kanta-Häme",
+"Egentliga Tavastland",
+"Kanta-Hame",
+"Tavastia Proper"
+],
+"capitals": [
+"Hämeenlinna",
+"Hameenlinna",
+"Tavastehus"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 168957,
+"popYear": "2025",
+"area": 5706,
+"flag": true,
+"facts": {
+"local": "Kanta-Häme",
+"landmark": "Häme Castle in Hämeenlinna",
+"person": "Jean Sibelius (composer, born in Hämeenlinna)",
+"known": "Häme Castle, the Iittala glassworks and Sibelius's birthplace",
+"company": "Iittala (glass, Hämeenlinna)",
+"lakes": "Lake Vanajavesi",
+"lang": "Finnish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 19
+},
+"flagKey": "fi/FI-06",
+"capLL": [
+[
+24.464,
+60.996
+]
+]
+},
+{
+"iso": "FI-09",
+"id": "FI-09",
+"name": "Kymenlaakso",
+"names": [
+"Kymenlaakso",
+"Kymmenedalen",
+"Kymmene"
+],
+"capitals": [
+"Kotka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 156198,
+"popYear": "2025",
+"area": 4559,
+"flag": true,
+"facts": {
+"local": "Kymenlaakso",
+"club": "KTP (Kotka)",
+"river": "Kymijoki",
+"landmark": "The Maritime Centre Vellamo in Kotka",
+"unesco": "Verla groundwood and board mill",
+"known": "Paper mills on the Kymi river and Kotka's port",
+"company": "UPM and Stora Enso paper mills",
+"lang": "Finnish"
+},
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 18,
+"of": 19
+},
+"flagKey": "fi/FI-09",
+"capLL": [
+[
+26.946,
+60.467
+]
+]
+},
+{
+"iso": "FI-10",
+"id": "FI-10",
+"name": "Lapland",
+"names": [
+"Lapland",
+"Lappi",
+"Lappland",
+"Finnish Lapland"
+],
+"capitals": [
+"Rovaniemi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 176215,
+"popYear": "2025",
+"area": 100366,
+"flag": true,
+"facts": {
+"local": "Lappi",
+"dialect": "Sámi languages (Northern, Inari and Skolt Sámi)",
+"dish": "Sautéed reindeer (poronkäristys) with lingonberries",
+"high": "Halti (1,324 m), Finland's highest point",
+"wonder": "The northern lights, and the midnight sun",
+"landmark": "Santa Claus Village on the Arctic Circle",
+"unesco": "The Struve Geodetic Arc (shared)",
+"known": "Santa Claus, reindeer, the Sámi, and ski resorts like Levi and Ylläs",
+"lakes": "Inarijärvi; fells and endless forests",
+"lang": "Finnish, with Sámi in the north",
+"sauna": "Ice-hole swimming after the sauna"
+},
+"coastal": true,
+"borders": [
+"Norway",
+"Russia",
+"Sweden"
+],
+"areaRank": 1,
+"of": 19
+},
+"flagKey": "fi/FI-10",
+"capLL": [
+[
+25.729,
+66.503
+]
+]
+},
+{
+"iso": "FI-13",
+"id": "FI-13",
+"name": "North Karelia",
+"names": [
+"North Karelia",
+"Pohjois-Karjala",
+"Norra Karelen"
+],
+"capitals": [
+"Joensuu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 161418,
+"popYear": "2025",
+"area": 21584,
+"flag": true,
+"facts": {
+"local": "Pohjois-Karjala",
+"dish": "Karelian pasties (karjalanpiirakka)",
+"wonder": "Koli National Park, the 'national landscape'",
+"known": "Karelian culture, Koli's hills and the Orthodox church",
+"lakes": "Pielinen, and Koli's view over it",
+"lang": "Finnish"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 4,
+"of": 19
+},
+"flagKey": "fi/FI-13",
+"notTypo": [
+"South Karelia"
+],
+"capLL": [
+[
+29.763,
+62.601
+]
+]
+},
+{
+"iso": "FI-14",
+"id": "FI-14",
+"name": "North Ostrobothnia",
+"names": [
+"North Ostrobothnia",
+"Pohjois-Pohjanmaa",
+"Norra Österbotten",
+"Northern Ostrobothnia"
+],
+"capitals": [
+"Oulu",
+"Uleåborg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-14",
+"info": {
+"abbr": "14",
+"kind": "Region",
+"pop": 417939,
+"popYear": "2025",
+"area": 37149,
+"flag": true,
+"facts": {
+"local": "Pohjois-Pohjanmaa",
+"club": "Kärpät (ice hockey, Oulu)",
+"festival": "The Air Guitar World Championships in Oulu",
+"wonder": "Oulanka National Park and the Karhunkierros trail",
+"known": "Oulu, a technology city on the Gulf of Bothnia, and Hailuoto island",
+"company": "Nokia's mobile networks (Oulu)",
+"lakes": "Oulujoki river; lakes and bogs inland",
+"lang": "Finnish"
+},
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 2,
+"of": 19
+},
+"flagKey": "fi/FI-14",
+"notTypo": [
+"South Ostrobothnia",
+"Ostrobothnia"
+],
+"capLL": [
+[
+25.472,
+65.012
+]
+]
+},
+{
+"iso": "FI-15",
+"id": "FI-15",
+"name": "North Savo",
+"names": [
+"North Savo",
+"Pohjois-Savo",
+"Norra Savolax",
+"Northern Savonia"
+],
+"capitals": [
+"Kuopio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 248512,
+"popYear": "2025",
+"area": 20367,
+"flag": true,
+"facts": {
+"local": "Pohjois-Savo",
+"dish": "Kalakukko, fish baked inside a rye loaf",
+"club": "KalPa (ice hockey, Kuopio)",
+"landmark": "Puijo Tower above Kuopio",
+"known": "Kuopio's lakes, kalakukko and the Savo dialect's humour",
+"lakes": "Kallavesi, round Kuopio",
+"lang": "Finnish",
+"sauna": "Jätkänkämppä in Kuopio, one of the world's largest smoke saunas"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 19
+},
+"flagKey": "fi/FI-15",
+"notTypo": [
+"South Savo"
+],
+"capLL": [
+[
+27.678,
+62.893
+]
+]
+},
+{
+"iso": "FI-12",
+"id": "FI-12",
+"name": "Ostrobothnia",
+"names": [
+"Ostrobothnia",
+"Pohjanmaa",
+"Österbotten",
+"Osterbotten"
+],
+"capitals": [
+"Vaasa",
+"Vasa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 179555,
+"popYear": "2025",
+"area": 7583,
+"flag": true,
+"facts": {
+"local": "Pohjanmaa / Österbotten",
+"unesco": "The Kvarken Archipelago (with Sweden's High Coast)",
+"landmark": "The Replot Bridge, Finland's longest",
+"known": "The Kvarken's rising land, and Vaasa, Finland's sunniest city",
+"company": "Wärtsilä engines (Vaasa)",
+"lakes": "Few lakes: a flat coast that rises from the sea",
+"lang": "Bilingual: about half Swedish-speaking, the most of any mainland region"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 19
+},
+"flagKey": "fi/FI-12",
+"notTypo": [
+"South Ostrobothnia",
+"Central Ostrobothnia",
+"North Ostrobothnia"
+],
+"capLL": [
+[
+21.616,
+63.096
+]
+]
+},
+{
+"iso": "FI-11",
+"id": "FI-11",
+"name": "Pirkanmaa",
+"names": [
+"Pirkanmaa",
+"Birkaland"
+],
+"capitals": [
+"Tampere",
+"Tammerfors"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 548910,
+"popYear": "2025",
+"area": 14469,
+"flag": true,
+"facts": {
+"local": "Pirkanmaa",
+"dish": "Mustamakkara (black sausage)",
+"festival": "Tampere Film Festival",
+"club": "Ilves and Tappara (ice hockey)",
+"landmark": "Tampere's red-brick mills by the Tammerkoski rapids",
+"known": "Tampere, 'the Manchester of Finland', between two lakes",
+"company": "Nokia began in the town of Nokia",
+"lakes": "Näsijärvi and Pyhäjärvi",
+"lang": "Finnish",
+"sauna": "Tampere, 'the sauna capital of the world', with its public saunas such as Rajaportti"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 19
+},
+"flagKey": "fi/FI-11",
+"capLL": [
+[
+23.761,
+61.498
+]
+]
+},
+{
+"iso": "FI-16",
+"id": "FI-16",
+"name": "Päijät-Häme",
+"names": [
+"Päijät-Häme",
+"Päijänne-Tavastland",
+"Paijat-Hame",
+"Päijänne Tavastia"
+],
+"capitals": [
+"Lahti",
+"Lahtis"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-16",
+"info": {
+"abbr": "16",
+"kind": "Region",
+"pop": 204522,
+"popYear": "2025",
+"area": 6257,
+"flag": true,
+"facts": {
+"local": "Päijät-Häme",
+"club": "Pelicans (ice hockey, Lahti)",
+"landmark": "The Lahti ski jumps",
+"known": "Lahti's Salpausselkä ski games and its symphony orchestra",
+"lakes": "Päijänne, Finland's deepest lake",
+"lang": "Finnish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 19
+},
+"flagKey": "fi/FI-16",
+"capLL": [
+[
+25.661,
+60.983
+]
+]
+},
+{
+"iso": "FI-17",
+"id": "FI-17",
+"name": "Satakunta",
+"names": [
+"Satakunta",
+"Satakunda"
+],
+"capitals": [
+"Pori",
+"Björneborg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-17",
+"info": {
+"abbr": "17",
+"kind": "Region",
+"pop": 210112,
+"popYear": "2025",
+"area": 8412,
+"flag": true,
+"facts": {
+"local": "Satakunta",
+"festival": "Pori Jazz",
+"river": "Kokemäenjoki",
+"unesco": "Old Rauma's wooden town and the Sammallahdenmäki Bronze Age cairns",
+"known": "Pori Jazz, Old Rauma and the Yyteri beach",
+"company": "Olkiluoto nuclear power plant (Eurajoki)",
+"lang": "Finnish"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 19
+},
+"flagKey": "fi/FI-17",
+"capLL": [
+[
+21.797,
+61.485
+]
+]
+},
+{
+"iso": "FI-02",
+"id": "FI-02",
+"name": "South Karelia",
+"names": [
+"South Karelia",
+"Etelä-Karjala",
+"Södra Karelen",
+"Etela-Karjala"
+],
+"capitals": [
+"Lappeenranta",
+"Villmanstrand"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 124238,
+"popYear": "2025",
+"area": 6873,
+"flag": true,
+"facts": {
+"local": "Etelä-Karjala",
+"dish": "Vety, Lappeenranta's meat pie",
+"wonder": "Lake Saimaa's southern shore",
+"landmark": "Lappeenranta fortress",
+"known": "Lake Saimaa, the Saimaa Canal and the border with Russia",
+"company": "UPM and Stora Enso paper mills",
+"lakes": "Saimaa, Finland's largest lake",
+"lang": "Finnish"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 14,
+"of": 19
+},
+"flagKey": "fi/FI-02",
+"notTypo": [
+"North Karelia"
+],
+"capLL": [
+[
+28.188,
+61.058
+]
+]
+},
+{
+"iso": "FI-03",
+"id": "FI-03",
+"name": "South Ostrobothnia",
+"names": [
+"South Ostrobothnia",
+"Etelä-Pohjanmaa",
+"Södra Österbotten",
+"Etela-Pohjanmaa",
+"Southern Ostrobothnia"
+],
+"capitals": [
+"Seinäjoki",
+"Seinajoki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 189474,
+"popYear": "2025",
+"area": 14000,
+"flag": true,
+"facts": {
+"local": "Etelä-Pohjanmaa",
+"festival": "Provinssi rock festival and the Seinäjoki tango festival (Tangomarkkinat)",
+"landmark": "Alvar Aalto's town centre in Seinäjoki",
+"known": "Flat fields, big barns, tango and independent-minded 'häjyt'",
+"lakes": "Few lakes: Finland's broad plain of farmland",
+"lang": "Finnish",
+"sauna": "Smoke saunas on the old farmsteads"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 19
+},
+"flagKey": "fi/FI-03",
+"notTypo": [
+"North Ostrobothnia",
+"Ostrobothnia"
+],
+"capLL": [
+[
+22.84,
+62.79
+]
+]
+},
+{
+"iso": "FI-04",
+"id": "FI-04",
+"name": "South Savo",
+"names": [
+"South Savo",
+"Etelä-Savo",
+"Södra Savolax",
+"Etela-Savo",
+"Southern Savonia"
+],
+"capitals": [
+"Mikkeli",
+"S:t Michel"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 128144,
+"popYear": "2025",
+"area": 18768,
+"flag": true,
+"facts": {
+"local": "Etelä-Savo",
+"festival": "The Savonlinna Opera Festival",
+"wonder": "Linnansaari National Park, home of the Saimaa ringed seal",
+"landmark": "Olavinlinna, a medieval castle on an island in Savonlinna",
+"known": "Lakes and summer cottages: the heart of Lake Saimaa",
+"lakes": "The region is about a quarter water: Saimaa's maze of islands",
+"lang": "Finnish",
+"sauna": "Lakeside cottage saunas, with a jump into the lake"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 19
+},
+"flagKey": "fi/FI-04",
+"notTypo": [
+"North Savo"
+],
+"capLL": [
+[
+27.273,
+61.689
+]
+]
+},
+{
+"iso": "FI-19",
+"id": "FI-19",
+"name": "Southwest Finland",
+"names": [
+"Southwest Finland",
+"Varsinais-Suomi",
+"Egentliga Finland",
+"Finland Proper"
+],
+"capitals": [
+"Turku",
+"Åbo",
+"Abo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-19",
+"info": {
+"abbr": "19",
+"kind": "Region",
+"pop": 497800,
+"popYear": "2025",
+"area": 10910,
+"flag": true,
+"facts": {
+"local": "Varsinais-Suomi / Egentliga Finland",
+"club": "TPS (Turku)",
+"landmark": "Turku Castle and Turku Cathedral",
+"festival": "Ruisrock, Finland's oldest rock festival",
+"person": "Paavo Nurmi (runner, born in Turku)",
+"known": "Turku, Finland's oldest city and first capital, and the Archipelago Sea",
+"company": "Meyer Turku (cruise ships)",
+"lakes": "The Archipelago Sea, with some 20,000 islands",
+"lang": "Finnish, with bilingual towns in the archipelago"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 19
+},
+"flagKey": "fi/FI-19",
+"capLL": [
+[
+22.267,
+60.452
+]
+]
+},
+{
+"iso": "FI-18",
+"id": "FI-18",
+"name": "Uusimaa",
+"names": [
+"Uusimaa",
+"Nyland"
+],
+"capitals": [
+"Helsinki",
+"Helsingfors"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-18",
+"info": {
+"abbr": "18",
+"kind": "Region",
+"pop": 1799629,
+"popYear": "2025",
+"area": 9568,
+"flag": true,
+"facts": {
+"local": "Uusimaa / Nyland",
+"dish": "Karelian pasties and salmon soup (lohikeitto)",
+"festival": "Helsinki Festival and Flow Festival",
+"club": "HJK Helsinki and Jokerit",
+"landmark": "Helsinki Cathedral and Senate Square, and the Oodi library",
+"unesco": "The Suomenlinna sea fortress",
+"person": "Linus Torvalds (creator of Linux, born in Helsinki)",
+"known": "Helsinki, the capital, and a third of Finland's people",
+"company": "Kone, Supercell and Marimekko",
+"lakes": "Nuuksio National Park's forests and lakes",
+"lang": "Bilingual: Finnish and Swedish",
+"sauna": "Löyly and Allas Sea Pool, public saunas by the sea in Helsinki"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 19
+},
+"flagKey": "fi/FI-18",
+"capLL": [
+[
+24.941,
+60.17
+]
+]
+},
+{
+"iso": "FI-01",
+"id": "FI-01",
+"name": "Åland",
+"names": [
+"Åland",
+"Ahvenanmaa",
+"Aland",
+"Åland Islands",
+"Aland Islands"
+],
+"capitals": [
+"Mariehamn",
+"Maarianhamina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "FI-01",
+"info": {
+"abbr": "01",
+"kind": "Autonomous region",
+"pop": 30836,
+"popYear": "2025",
+"area": 1580,
+"flag": true,
+"facts": {
+"local": "Ahvenanmaa / Åland",
+"dish": "Åland pancake (Ålandspannkaka) with prune jam",
+"festival": "Åland's Midsummer poles",
+"historic": "Demilitarised and autonomous since 1921, by a League of Nations ruling",
+"landmark": "Kastelholm Castle and the Bomarsund fortress ruins",
+"known": "Some 6,700 islands, its own flag and stamps, and sailing ships (the Pommern in Mariehamn)",
+"lakes": "Few lakes: a granite archipelago of rocks and pines",
+"lang": "Swedish only: Finland's only monolingual Swedish region"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 19
+},
+"flagKey": "fi/FI-01",
+"anchorLL": [
+19.951,
+60.131
+],
+"capLL": [
+[
+19.945,
+60.097
+]
+]
+}
+]
