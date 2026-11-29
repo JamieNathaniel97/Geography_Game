@@ -4,6 +4,10 @@
                 0.1 degrees, 3600 x 1800, north at the top, from 180°W: each pixel's grey level is the zone's number
                 (1-30, as in the dataset's legend.txt: 1 Af ... 30 EF), 0 for the sea. The app colours and names them.
 
+  rivers.json   Natural Earth's rivers and lake centrelines (1:10m, public domain), scale ranks 0-8, each river's pieces
+                joined under its English name, simplified; with its rank (for thinning) and, for the great rivers, the
+                facts in earth4_facts.RIVERS
+
 Downloads go to tools/downloads/earth4/ (git-ignored), fetched if missing. Needs rasterio (pip install rasterio).
   python tools/build_earth4.py [climate ...]
 """
@@ -25,6 +29,44 @@ def fetch(url, path):
     return path
 
 
+def rivers():
+    import json
+    sys.path.insert(0, str(ROOT / "tools"))
+    import geopack
+    import earth4_facts as F
+    from build_earth import rnd
+    from shapely.geometry import shape, mapping
+    from shapely.ops import unary_union, linemerge
+    src = fetch("https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_10m_rivers_lake_centerlines.geojson",
+                SRC / "hydro" / "ne_10m_rivers_lake_centerlines.geojson")
+    fs = json.loads(src.read_text(encoding="utf8"))["features"]
+    groups = {}
+    for f in fs:
+        p = f["properties"]
+        if p["scalerank"] > 8 or not f["geometry"]:
+            continue
+        name = (p.get("name_en") or p.get("name") or "").strip()
+        key = name or f"#{p.get('rivernum')}"
+        g = groups.setdefault(key, {"name": name, "rank": 99, "geoms": []})
+        g["rank"] = min(g["rank"], int(p["scalerank"])); g["geoms"].append(shape(f["geometry"]))
+    feats, found = [], set()
+    for key, g in groups.items():
+        geom = linemerge(unary_union(g["geoms"])) if len(g["geoms"]) > 1 else g["geoms"][0]
+        geom = geom.simplify(0.01 if g["rank"] <= 4 else 0.02, preserve_topology=False)
+        if geom.is_empty:
+            continue
+        props = {"name": g["name"], "rank": g["rank"]}
+        fact = F.RIVERS.get(g["name"])
+        if fact:
+            props.update(fact); found.add(g["name"])
+        feats.append({"type": "Feature", "geometry": mapping(geom), "properties": props})
+    feats.sort(key=lambda f: -f["properties"]["rank"])  # (small first: the great rivers drawn on top)
+    missing = [k for k in F.RIVERS if k not in found]
+    out = OUT / "rivers.json"
+    out.write_text(geopack.dumps(rnd({"type": "FeatureCollection", "features": feats}), ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print(f"   rivers.json: {out.stat().st_size // 1024} KB, {len(feats)} rivers; facts for {len(found)}; not found: {missing}")
+
+
 def climate():
     import numpy as np
     import rasterio
@@ -43,5 +85,5 @@ def climate():
 
 
 if __name__ == "__main__":
-    for w in sys.argv[1:] or ["climate"]:
+    for w in sys.argv[1:] or ["climate", "rivers"]:
         globals()[w]()

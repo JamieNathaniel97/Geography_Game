@@ -49,7 +49,7 @@ Tick each part when its commit is made (or mark it "waiting: see the review").
 1. [x] **Climate zones:** the Köppen-Geiger map (Beck et al. 2018 or its 2023 update, CC BY 4.0), simplified to its
    main zones, as a coloured image like the seafloor age (smooth, few colours: group by the main letters A-E with
    shades), with a card per zone (its code, meaning, typical places). Its own layer.
-2. [ ] **Rivers and basins:** Natural Earth rivers (public domain), named, the big ones labelled; the great drainage
+2. [x] **Rivers and basins:** (rivers built; basins waiting: see the review) Natural Earth rivers (public domain), named, the big ones labelled; the great drainage
    basins (HydroBASINS if its licence is CC BY or similar, otherwise another source or Natural Earth-derived), coloured
    by the ocean they drain to; cards: length, discharge, basin area, the sea it reaches.
 3. [ ] **Drain the ocean:** a global depth grid (GEBCO or NOAA ETOPO 2022; check the licence) as shaded, depth-tinted

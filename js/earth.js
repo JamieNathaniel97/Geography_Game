@@ -25,6 +25,7 @@
     { id: "fossils", label: "Fossils", desc: "31 famous fossil sites, and the fossils that show the continents were joined" },
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
     { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
+    { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -41,7 +42,7 @@
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -118,6 +119,10 @@
     }
     if (id === "craters") return d.craters;
     if (id === "fossils") { d.fossils.sites = d.sites; return d.fossils; }
+    if (id === "rivers") { // (thinned by rank: the great rivers at world zoom, more as you zoom in)
+      d.byRank = [[], [], []]; d.features.forEach(f => d.byRank[f.properties.rank <= 3 ? 0 : f.properties.rank <= 5 ? 1 : 2].push(f));
+      d.named = d.features.filter(f => f.properties.name && (f.properties.length || f.properties.rank <= 4));
+    }
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
@@ -313,7 +318,7 @@
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
       ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
       crater: v("--e-crater"), fossils: FOSSIL_IDS.reduce((o, k) => (o[k] = v("--e-f-" + k), o), {}),
-      wonder: v("--e-wonder"), fossil: v("--e-fossil"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
+      wonder: v("--e-wonder"), fossil: v("--e-fossil"), river: v("--e-river"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -449,6 +454,13 @@
     if (sel && (sel.kind === "feature" || sel.kind === "boundary")) {
       paint(view, "sel:" + sel.kind + sel.id, [sel.o], { stroke: col.sel, width: 6, alpha: 0.9 });
     }
+    if (on("rivers")) {
+      const R = D.rivers.byRank;
+      paint(view, "riv0", R[0], { stroke: col.river, width: ppd < 3 ? 1.6 : 2.4, alpha: 0.9 });
+      if (ppd > 1.6) paint(view, "riv1", R[1], { stroke: col.river, width: ppd < 5 ? 1 : 1.6, alpha: 0.85 });
+      if (ppd > 4) paint(view, "riv2", R[2], { stroke: col.river, width: 1, alpha: 0.75 });
+      if (sel && sel.kind === "river") paint(view, "sel:river" + sel.id, [sel.o], { stroke: col.sel, width: 4.5, alpha: 0.85 });
+    }
     if (on("hotspots")) paint(view, "chains", D.hotspots.filter(h => h.line).map(h => h.line), { stroke: col.hot, width: 1.6, dash: [1, 4], alpha: 0.85 });
     // (the currents and winds are drawn on their own canvas, as the months glide by: drawFlows; their names here)
     const F = flowsFor(E.month);
@@ -476,6 +488,7 @@
     if (on("craters") && ppd > 2.5) E.hits.crater.forEach(h => label(ctx, h.o.name, h.x + Math.max(8, h.r + 3), h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
     if (on("features")) drawLineLabels(view, ctx, fits, D.features.features);
     if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
+    if (on("rivers")) drawLineLabels(view, ctx, fits, D.rivers.named.filter(f => f.properties.rank <= (ppd < 2 ? 2 : ppd < 5 ? 4 : 9)), () => col.river);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
     if (on("hotspots") && ppd > 5) E.hits.hot.forEach(h => label(ctx, h.o.name.replace(/ hotspot$/, ""), h.x + 9, h.y, fits, { colour: col.hot, align: "left" }));
     if (ppd > 3.5) E.hits.place.forEach(h => label(ctx, h.o.name, h.x + 9, h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
@@ -1001,6 +1014,10 @@
       const c = on("currents") && near(F.currents, 10); if (c) return { kind: "current", o: c, id: c.properties.id };
       const w = on("winds") && near(F.winds, 9); if (w) return { kind: "wind", o: w, id: w.properties.id };
     }
+    if (on("rivers")) { // (only the rivers drawn at this zoom)
+      const ppd = view.pxPerDeg(), R = D.rivers.byRank, vis = R[0].concat(ppd > 1.6 ? R[1] : [], ppd > 4 ? R[2] : []);
+      const r = nearestLine(view, vis, x, y, 8); if (r) return { kind: "river", o: r, id: r.properties.name || D.rivers.features.indexOf(r) };
+    }
     if (on("ring") && nearestLine(view, [D.ring], x, y, ringWidth(view.pxPerDeg()) / 2 + 2)) return { kind: "ring", o: D.ring, id: "ring" };
     if (on("boundaries")) { const b = nearestLine(view, D.boundaries.features, x, y, 8); if (b) return { kind: "boundary", o: b, id: D.boundaries.features.indexOf(b) }; }
     const ll = view.lonLatAt(x, y);
@@ -1110,6 +1127,12 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "river") {
+      const big = p.length != null;
+      card({ name: p.name || "River", sub: big ? `River · flows into ${p.mouth}` : "River",
+        rows: big ? [["Length", `about ${num(p.length)} km`], ["Flow at its mouth", `about ${num(p.flow)} m³ a second`], ["Drains", km2(p.basin)], ["Countries", p.countries]] : [],
+        note: big ? (p.fact || "") : "One of the rivers on Natural Earth's world map; the great rivers have their facts.",
+        credit: "Rivers: Natural Earth (public domain)." + (big ? " Figures rounded, from general reference sources." : "") });
     } else if (h.kind === "climate") {
       const [code, name, means, places, colour] = CLIMATES[h.o.code], grp = CLIMATE_GROUPS[code[0]];
       const fam = CLIMATES.filter(c => c && c[0][0] === code[0]);

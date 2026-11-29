@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -150,6 +150,14 @@ T.run(async () => {
   T.eq("the Amazon is tropical rainforest", await tapLL([-62, -3]), "Tropical rainforest");
   T.check("…its card shows the family's zones, its own lit", !!$("lcMain").querySelector(".climsw span.on"));
   T.eq("a tap at sea gives no climate card", await tapLL([-30, 30]), "(no card)");
+  // rivers (Natural Earth), the great ones with their facts
+  await E.need("rivers");
+  T.metric("rivers", E.state.data.rivers.features.length);
+  await layers(["rivers"]);
+  const riv = n => { const f = E.state.data.rivers.features.find(x => x.properties.name === n), g = f.geometry; const l = g.type === "LineString" ? g.coordinates : g.coordinates.slice().sort((a, b) => b.length - a.length)[0]; return l[Math.floor(l.length / 2)]; };
+  T.eq("a tap on the Nile", await tapLL(riv("Nile")), "Nile");
+  T.check("…its length and the sea it reaches", /6,650 km/.test($("lcMain").textContent) && /Mediterranean/.test($("lcSub").textContent));
+  T.eq("a tap on the Amazon", await tapLL(riv("Amazon")), "Amazon");
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;
