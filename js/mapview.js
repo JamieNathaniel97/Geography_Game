@@ -129,6 +129,8 @@
     ethiopia: { name: "Ethiopia", factory: () => d3.geoTransverseMercator().rotate([-39, 0]), wrap: false, fit: true },
     // Kenya: transverse Mercator on 38°E (as UTM zone 37)
     kenya: { name: "Kenya", factory: () => d3.geoTransverseMercator().rotate([-38, 0]), wrap: false, fit: true },
+    // Morocco: Lambert conformal conic on 7°W (standard parallels 26° and 34°N), wide enough for Western Sahara
+    morocco: { name: "Morocco", factory: () => d3.geoConicConformal().parallels([26, 34]).rotate([7, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
@@ -189,7 +191,7 @@
       this.hatch = null; // (made again in the new colours)
       const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
       this.col = { bg: v("--bg"), sea: v("--sea"), land: v("--land"), border: v("--border"), coast: v("--coast"),
-        terr: v("--terr"), good: v("--good"), bad: v("--bad"), goodSel: v("--good-sel"), badSel: v("--bad-sel"), flash: v("--flash"), marker: v("--marker"),
+        terr: v("--terr"), terr2: d3.color(v("--terr")).darker(0.45).formatHex(), good: v("--good"), bad: v("--bad"), goodSel: v("--good-sel"), badSel: v("--bad-sel"), flash: v("--flash"), marker: v("--marker"),
         panel: v("--panel"), fg: v("--fg"), halo: v("--halo"), off: v("--off"), sel: v("--sel"), capital: v("--capital"), unformed: v("--unformed"), reserve: v("--reserve"), hist: v("--hist") };
     }
 
@@ -704,7 +706,7 @@
     // an airport's dot, when Location dots are off: only once it's been answered (or shown by the hint)
     dotShown(c) { return !c.dot || !this.opts.dotShown || this.opts.dotShown(c); }
     fillFor(f) {
-      if (!f.c) return this.col.terr;
+      if (!f.c) return this.geo && this.geo.shaded && this.geo.shaded.includes(f.id) ? this.col.terr2 : this.col.terr;
       if (this.opts.isUnformed && this.opts.isUnformed(f.c)) return this.col.unformed; // statehood timeline: not a state yet
       if (!this.active(f.c)) return this.col.off; // outside the quiz region
       const s = this.opts.getState(f.c);

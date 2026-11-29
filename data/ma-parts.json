@@ -1,0 +1,533 @@
+[
+{
+"iso": "MA-05",
+"id": "MA-05",
+"name": "Béni Mellal-Khénifra",
+"names": [
+"Béni Mellal-Khénifra",
+"Béni Mellal-Khénifra Region",
+"Beni Mellal-Khenifra"
+],
+"capitals": [
+"Béni Mellal",
+"Beni Mellal"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 2525801,
+"popYear": "2024",
+"area": 28374,
+"flag": false,
+"facts": {
+"local": "بني ملال-خنيفرة · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⴱⵏⵉ ⵎⵍⵍⴰⵍ ⵅⵏⵉⴼⵔⴰ",
+"amazigh": "The Middle and High Atlas",
+"wonder": "The Ouzoud waterfalls",
+"known": "The Ouzoud falls, phosphates at Khouribga and orange groves",
+"medina": "Kasbah Ras el Ain",
+"company": "OCP's Khouribga phosphate mines"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "ma/MA-05",
+"capLL": [
+[
+-6.349,
+32.337
+]
+]
+},
+{
+"iso": "MA-06",
+"id": "MA-06",
+"name": "Casablanca-Settat",
+"names": [
+"Casablanca-Settat",
+"Casablanca-Settat Region",
+"Casablanca"
+],
+"capitals": [
+"Casablanca"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 7688967,
+"popYear": "2024",
+"area": 19448,
+"flag": false,
+"facts": {
+"local": "الدار البيضاء سطات · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵜⴰⴷⴷⴰⵔⵜ ⵜⵓⵎⵍⵉⵍⵜ ⵥⵟⵟⴰⵜ",
+"amazigh": "Few: mostly Arabic-speaking",
+"landmark": "The Hassan II Mosque, with the world's tallest minaret",
+"club": "Raja and Wydad Casablanca",
+"unesco": "The Portuguese City of Mazagan (El Jadida)",
+"known": "Casablanca, Morocco's business capital and biggest city",
+"medina": "Casablanca's old medina",
+"company": "OCP, Royal Air Maroc and Attijariwafa Bank",
+"city": "Casablanca",
+"dish": "Couscous on Fridays"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "ma/MA-06",
+"capLL": [
+[
+-7.618,
+33.602
+]
+]
+},
+{
+"iso": "MA-08",
+"id": "MA-08",
+"name": "Drâa-Tafilalet",
+"names": [
+"Drâa-Tafilalet",
+"Drâa-Tafilalet Region",
+"Draa-Tafilalet"
+],
+"capitals": [
+"Errachidia"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 1655623,
+"popYear": "2024",
+"area": 88836,
+"flag": false,
+"facts": {
+"local": "درعة-تافيلالت · ⴷⵔⴰ ⵜⴰⴼⵉⵍⴰⵍⵜ",
+"amazigh": "The Drâa and the Atlas (Tamazight)",
+"unesco": "The Ksar of Aït Ben Haddou",
+"wonder": "The Erg Chebbi dunes at Merzouga and the Todgha Gorge",
+"known": "Desert kasbahs, Merzouga's dunes and film studios at Ouarzazate",
+"medina": "Aït Ben Haddou's ksar",
+"dish": "Madfouna (Berber pizza)"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "ma/MA-08",
+"capLL": [
+[
+-4.426,
+31.932
+]
+]
+},
+{
+"iso": "MA-03",
+"id": "MA-03",
+"name": "Fès-Meknès",
+"names": [
+"Fès-Meknès",
+"Fès-Meknès Region",
+"Fez-Meknes",
+"Fes-Meknes"
+],
+"capitals": [
+"Fez",
+"Fès",
+"Fes"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 4467911,
+"popYear": "2024",
+"area": 40075,
+"flag": false,
+"facts": {
+"local": "فاس-مكناس · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⴼⴰⵙ ⵎⴽⵏⴰⵙ",
+"amazigh": "The Middle Atlas (Tamazight)",
+"dish": "Pastilla (pigeon pie)",
+"landmark": "Bab Boujloud and the Chouara tanneries",
+"unesco": "The Medina of Fez, Meknes, and Volubilis",
+"known": "Fez, the spiritual capital, and imperial Meknes",
+"medina": "Fes el-Bali, the world's largest car-free urban area",
+"historic": "Volubilis, a Roman city"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "ma/MA-03",
+"capLL": [
+[
+-5.002,
+34.057
+]
+]
+},
+{
+"iso": "MA-10",
+"id": "MA-10",
+"name": "Guelmim-Oued Noun",
+"names": [
+"Guelmim-Oued Noun",
+"Guelmim-Oued Noun Region",
+"Guelmim Oued Noun"
+],
+"capitals": [
+"Guelmim",
+"Goulimine"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 448685,
+"popYear": "2024",
+"area": 42218,
+"flag": false,
+"facts": {
+"local": "كلميم-واد نون · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⴳⵍⵎⵉⵎ ⵡⴰⴷ ⵏⵓⵏ",
+"amazigh": "The Anti-Atlas and Sahrawi Hassani",
+"known": "The camel market of Guelmim, 'the gateway to the desert', and Sidi Ifni",
+"medina": "Guelmim's old ksar"
+},
+"coastal": true,
+"borders": [
+"Algeria"
+],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "ma/MA-10",
+"capLL": [
+[
+-10.057,
+28.987
+]
+]
+},
+{
+"iso": "MA-11",
+"id": "MA-11",
+"name": "Laâyoune-Sakia El Hamra",
+"names": [
+"Laâyoune-Sakia El Hamra",
+"Laâyoune-Sakia El Hamra Region",
+"Laayoune-Sakia El Hamra",
+"Tarfaya"
+],
+"capitals": [
+"Tarfaya"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-11",
+"info": {
+"abbr": "11",
+"kind": "Region (its part north of Western Sahara)",
+"pop": 16228,
+"popYear": "2024",
+"area": 7774,
+"flag": false,
+"facts": {
+"local": "العيون-الساقية الحمراء · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵍⵄⵢⵓⵏ ⵜⴰⵔⴳⴰ ⵜⴰⵣⴳⴳⵯⴰⵖⵜ",
+"amazigh": "Sahrawi (Hassaniya Arabic)",
+"known": "Tarfaya, the Saint-Exupéry museum and the Aéropostale airfield",
+"medina": "Casa del Mar, a Spanish trading fort off Tarfaya"
+},
+"capNote": "the main town of the region's part outside Western Sahara (its seat, Laâyoune, is in Western Sahara)",
+"coastal": true,
+"borders": [
+"Mauritania"
+],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "ma/MA-11",
+"capLL": [
+[
+-12.926,
+27.939
+]
+]
+},
+{
+"iso": "MA-07",
+"id": "MA-07",
+"name": "Marrakech-Safi",
+"names": [
+"Marrakech-Safi",
+"Marrakech-Safi Region",
+"Marrakesh-Safi"
+],
+"capitals": [
+"Marrakech",
+"Marrakesh"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 4892393,
+"popYear": "2024",
+"area": 39167,
+"flag": false,
+"facts": {
+"local": "مراكش-آسفي · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵎⵕⵕⴰⴽⵛ ⴰⵙⴼⵉ",
+"amazigh": "The High Atlas (Tashelhit)",
+"dish": "Tanjia (slow-cooked beef jar)",
+"landmark": "Jemaa el-Fnaa and the Koutoubia Mosque",
+"unesco": "The Medina of Marrakesh and the Medina of Essaouira",
+"high": "Toubkal (4,167 m), North Africa's highest peak",
+"known": "Marrakech, Essaouira and the High Atlas",
+"medina": "Marrakech's medina and Jemaa el-Fnaa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "ma/MA-07",
+"capLL": [
+[
+-8.002,
+31.632
+]
+]
+},
+{
+"iso": "MA-02",
+"id": "MA-02",
+"name": "Oriental",
+"names": [
+"Oriental",
+"Oriental Region",
+"L'Oriental",
+"Eastern Region",
+"Ach-Charq"
+],
+"capitals": [
+"Oujda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 2294665,
+"popYear": "2024",
+"area": 90130,
+"flag": false,
+"facts": {
+"local": "الشرق · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵓⴳⵎⵓⴹ",
+"amazigh": "The eastern Rif (Tarifit) and the Beni Snassen",
+"known": "Oujda, the Algerian border and the Mediterranean resorts of Saïdia",
+"medina": "Oujda's medina",
+"dish": "Berkoukes (pasta stew)"
+},
+"coastal": true,
+"borders": [
+"Algeria"
+],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "ma/MA-02",
+"capLL": [
+[
+-1.91,
+34.69
+]
+]
+},
+{
+"iso": "MA-04",
+"id": "MA-04",
+"name": "Rabat-Salé-Kénitra",
+"names": [
+"Rabat-Salé-Kénitra",
+"Rabat-Salé-Kénitra Region",
+"Rabat-Sale-Kenitra",
+"Rabat-Salé-Kenitra"
+],
+"capitals": [
+"Rabat"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 5132639,
+"popYear": "2024",
+"area": 18194,
+"flag": false,
+"facts": {
+"local": "الرباط سلا القنيطرة · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵕⵕⴱⴰⵟ ⵙⵍⴰ ⵇⵏⵉⵟⵔⴰ",
+"amazigh": "The Zemmour",
+"landmark": "The Hassan Tower and the Kasbah of the Udayas",
+"unesco": "Rabat, Modern Capital and Historic City",
+"club": "AS FAR and FUS Rabat",
+"known": "Rabat, the capital, and Kenitra's car factories",
+"medina": "The Kasbah of the Udayas",
+"dish": "Rfissa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "ma/MA-04",
+"capLL": [
+[
+-6.836,
+34.025
+]
+]
+},
+{
+"iso": "MA-09",
+"id": "MA-09",
+"name": "Souss-Massa",
+"names": [
+"Souss-Massa",
+"Souss-Massa Region",
+"Sous-Massa"
+],
+"capitals": [
+"Agadir"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 3020431,
+"popYear": "2024",
+"area": 53789,
+"flag": false,
+"facts": {
+"local": "سوس-ماسة · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵙⵓⵙ ⵎⴰⵙⵙⵜ",
+"amazigh": "The Souss (Tashelhit), the heart of Amazigh Morocco",
+"dish": "Amlou (argan, almond and honey paste)",
+"unesco": "The Argan forest (biosphere reserve)",
+"known": "Agadir's beaches, argan oil and Taroudant's walls",
+"medina": "Taroudant's ramparts",
+"company": "Argan oil cooperatives"
+},
+"coastal": true,
+"borders": [
+"Algeria"
+],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "ma/MA-09",
+"capLL": [
+[
+-9.62,
+30.44
+]
+]
+},
+{
+"iso": "MA-01",
+"id": "MA-01",
+"name": "Tanger-Tetouan-Al Hoceima",
+"names": [
+"Tanger-Tetouan-Al Hoceima",
+"Tanger-Tetouan-Al Hoceima Region",
+"Tangier-Tetouan-Al Hoceima",
+"Tanger-Tétouan-Al Hoceïma",
+"Tangier-Tetouan"
+],
+"capitals": [
+"Tangier",
+"Tanger"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "MA-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 4030222,
+"popYear": "2024",
+"area": 15090,
+"flag": false,
+"facts": {
+"local": "طنجة تطوان الحسيمة · ⵜⴰⵎⵏⴰⴹⵜ ⵏ ⵟⴰⵏⵊⴰ ⵜⵉⵟⵟⴰⵡⵉⵏ ⵍⵃⵓⵙⵉⵎⴰ",
+"amazigh": "The Rif (Riffian, Tarifit)",
+"dish": "Bissara and fresh fish",
+"club": "Ittihad Tanger",
+"landmark": "Chefchaouen's blue town and the Strait of Gibraltar",
+"unesco": "The Medina of Tétouan",
+"known": "Tangier, the Strait of Gibraltar and blue Chefchaouen",
+"medina": "Chefchaouen and Tétouan's white medina",
+"company": "Tanger Med, Africa's biggest port, and Renault's Tangier plant"
+},
+"coastal": true,
+"borders": [
+"Spain"
+],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "ma/MA-01",
+"capLL": [
+[
+-5.833,
+35.747
+]
+]
+}
+]

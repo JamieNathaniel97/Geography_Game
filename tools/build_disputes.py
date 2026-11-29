@@ -46,7 +46,8 @@ def main():
     d = gpd.read_file(ROOT / "tools" / "downloads" / "ne10" / "ne_10m_admin_0_disputed_areas.geojson")
     groups, missing = {}, []
     for _, r in d.iterrows():
-        k = key_for(str(r["BRK_NAME"]))
+        # ("BRK_NAME|NAME" first: one dispute in two areas with their own cards, Western Sahara's two sides of the berm)
+        k = f'{r["BRK_NAME"]}|{r["NAME"]}' if f'{r["BRK_NAME"]}|{r["NAME"]}' in DISPUTES else key_for(str(r["BRK_NAME"]))
         if not k:
             missing.append(r["BRK_NAME"])
             continue

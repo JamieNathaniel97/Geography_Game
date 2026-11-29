@@ -274,3 +274,16 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Population is the 2019 census (Turkana at its census figure, 926,976; one list shows a higher disputed number). Each card says 2019.
   - County seats: the official county headquarters (Kathwana for Tharaka-Nithi, Wote for Makueni, Mbale for Vihiga, Mwatate for Taita–Taveta, Rumuruti for Laikipia).
 - **Waiting for data:** none. **Problems:** none.
+
+### Morocco (overnight_v8)
+
+**Built and committed.** 11 parts: Morocco's 12 regions cut at the internationally recognised border with Western Sahara (27°40'N). Dakhla-Oued Ed-Dahab (wholly in Western Sahara) is left out; Laâyoune-Sakia El Hamra keeps only its part north of the border (round Tarfaya, 7,774 km²); Guelmim-Oued Noun loses a small part south of it. Local names in Arabic and Tamazight (Tifinagh, from Wikidata; a new 14 KB Noto Sans Tifinagh subset). Games 5 and 6: none (the regions have no official flags). Population: the 2024 census (HCP, via Wikidata): the 10 whole regions plus Tarfaya province (16,228) for the Laâyoune part; 36,173,565 of Morocco's 36,828,330 (the rest is in Western Sahara).
+
+- **Tests:** `--maps ma`: 11 parts, 11 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - **11 parts**, as above: Dakhla left out; Laâyoune-Sakia El Hamra kept as its part north of the border, with Tarfaya as its capital (its seat, Laâyoune, is in Western Sahara; the card says so) and Tarfaya province's population; Guelmim-Oued Noun cut (about 3,900 km² south of the border, few people: its full population kept).
+  - **World map too:** the Western Sahara dispute is now two disputes with their own cards (Moroccan-controlled area and Sahrawi-controlled zone), from Natural Earth's two areas (tools/disputes_facts.py keys them 'W. Sahara|Morocco' and 'W. Sahara|W. Sahara'). Before, one card covered both.
+  - The two greys: the Sahrawi zone is the map's grey made 45% darker (light and dark themes); each area also carries its name as a map label.
+  - Population: 2024 census figures taken from Wikidata (HCP's site wasn't tried); they sum exactly to the census total with the two Western Sahara regions.
+  - Checked by screenshot: both areas grey in two shades with the berm dotted (light theme), the Moroccan-controlled area's card (light) and the Sahrawi zone's card (dark), and Casablanca-Settat's Arabic and Tifinagh names.
+- **Waiting for data:** none. **Problems:** none.

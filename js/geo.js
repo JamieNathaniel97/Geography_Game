@@ -258,6 +258,7 @@
       scaleBars: fc.scaleBars || null, // insets' own fixed scale bars (tools/build_country.py, tools/build_es.py)
       frames: fc.frames || null, // insets' frames, drawn straight (tools/build_es.py: the Canaries)
       labels: fc.labels || null, // names on grey areas (Bir Tawil, unclaimed)
+      shaded: fc.shaded || null, // grey areas in a darker grey (Western Sahara's Sahrawi-controlled zone, on Morocco's map)
       disputed: fc.disputed || null }; // India and others: disputed borders, drawn dotted
   }
   // ----- Britain and Ireland's counties (build 4): set = "historic" or "ceremonial"; each includes Ireland's 32

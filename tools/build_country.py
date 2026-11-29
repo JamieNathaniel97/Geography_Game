@@ -140,7 +140,9 @@ def disputed_areas(cfg):
     if not getattr(cfg, "DISPUTED", None):
         return {}
     d = gpd.read_file(NE / "ne_10m_admin_0_disputed_areas.geojson")
-    return {x["ne"]: polygonal(d[d["NAME"] == x["ne"]].geometry.iloc[0]) for x in cfg.DISPUTED}
+    # (ne = the area's NAME; brk, if given, picks among areas sharing a name: Western Sahara's two sides are both "W. Sahara")
+    return {x["ne"]: polygonal(d[(d["NAME"] == x["ne"]) & ((d["BRK_NAME"] == x["brk"]) if "brk" in x else True)].geometry.iloc[0])
+            for x in cfg.DISPUTED}
 
 
 def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
@@ -219,6 +221,9 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
         out["disputed"] = rounded(merged(disputed))  # drawn dotted (js/mapview.js), even with Borders off
     if labels:
         out["labels"] = labels
+    shaded = [x["grey"] for x in getattr(cfg, "DISPUTED", []) if x.get("grey") and x.get("shade")]
+    if shaded:
+        out["shaded"] = shaded  # grey areas drawn a darker grey (Western Sahara's Sahrawi-controlled zone)
     plain = [inset_tf(i)(box(*i["box"])).buffer(i.get("pad", 0.25), join_style=2) for i in getattr(cfg, "INSETS", [])
              if i.get("frame", True) and i.get("tap") is False]
     if plain:  # frames with no tap area, drawn straight by the app (as Spain's Canaries)
@@ -337,11 +342,13 @@ def main(code):
         g = gpd.read_file(dl / sh["file"])
         g["geometry"] = shapely.make_valid(g.geometry.values)  # (the Philippines' geoBoundaries file has a few invalid rings)
         names = set(g[sh["name"]])
-        want = [n for ns in sh["groups"].values() for n in ns]
+        want = [n for ns in sh["groups"].values() for n in ns] + list(sh.get("skip", []))
         missing, unused = [n for n in want if n not in names], sorted(names - set(want))
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
+        parts = {k: polygonal(v.difference(box(*b))) for k, v in parts.items()}
     if getattr(cfg, "CLIP", None):  # far islands left off (South Africa's Prince Edward Islands)
         boxes = cfg.CLIP if isinstance(cfg.CLIP[0], (list, tuple)) else [cfg.CLIP]  # one box, or several
         keep = unary_union([box(*b) for b in boxes])

@@ -201,6 +201,10 @@
     // Kenya: 47 counties (geoBoundaries, public domain); no flag games
     ke: { a3: "KEN", name: "Kenya", noun: "county", nouns: "counties", Nouns: "Counties", style: "kenya", count: 47, noFlags: true, lang: "Swahili", cont: "Africa",
       specials: [["Main ethnic group", "ethnic"], ["Wildlife park", "park"], ["Former province", "prov"]] },
+    // Morocco: its regions north of Western Sahara (11, cut at 27°40'N); Western Sahara disputed grey in two shades; no flag games
+    ma: { a3: "MAR", name: "Morocco", noun: "region", nouns: "regions", Nouns: "Regions", style: "morocco", count: 11, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
+      credit: "Regions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Amazigh area", "amazigh"], ["Medina or kasbah", "medina"], ["Famous dish", "dish"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
