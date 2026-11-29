@@ -133,6 +133,9 @@
     // Estonia: 15 counties; flag games
     ee: { a3: "EST", name: "Estonia", noun: "county", nouns: "counties", Nouns: "Counties", style: "estonia", count: 15, lang: "Estonian",
       specials: [["Islands or manor", "islands"], ["Song festival", "song"], ["Tech", "tech"]] },
+    // Lithuania: 10 counties; flag games
+    lt: { a3: "LTU", name: "Lithuania", noun: "county", nouns: "counties", Nouns: "Counties", style: "lithuania", count: 10, lang: "Lithuanian",
+      specials: [["Ethnographic region", "eth"], ["Basketball club", "basket"], ["Hill fort or castle", "fort"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -1,0 +1,508 @@
+[
+{
+"iso": "LT-AL",
+"id": "LT-AL",
+"name": "Alytus County",
+"names": [
+"Alytus County",
+"Alytus",
+"Alytaus apskritis",
+"Alytaus"
+],
+"capitals": [
+"Alytus"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-AL",
+"info": {
+"abbr": "AL",
+"kind": "County",
+"pop": 130630,
+"popYear": "2026",
+"area": 5418,
+"flag": true,
+"facts": {
+"local": "Alytaus apskritis",
+"wonder": "Dzūkija National Park: pine forests full of mushrooms and berries",
+"historic": "Dzūkija",
+"person": "M. K. Čiurlionis (painter and composer, grew up in Druskininkai)",
+"known": "Dzūkija's forests and mushrooms, and the spa town of Druskininkai",
+"eth": "Dzūkija"
+},
+"coastal": false,
+"borders": [
+"Belarus",
+"Poland"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "lt/LT-AL",
+"capLL": [
+[
+24.05,
+54.396
+]
+]
+},
+{
+"iso": "LT-KU",
+"id": "LT-KU",
+"name": "Kaunas County",
+"names": [
+"Kaunas County",
+"Kaunas",
+"Kauno apskritis",
+"Kauno"
+],
+"capitals": [
+"Kaunas"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-KU",
+"info": {
+"abbr": "KU",
+"kind": "County",
+"pop": 587094,
+"popYear": "2026",
+"area": 8086,
+"flag": true,
+"facts": {
+"local": "Kauno apskritis",
+"club": "FK Kauno Žalgiris",
+"river": "The Nemunas and the Neris, which meet in Kaunas",
+"festival": "Kaunas Jazz",
+"wonder": "The Nemunas Loops Regional Park",
+"historic": "Kaunas was Lithuania's capital between the wars (1920–1939)",
+"landmark": "Kaunas Castle and the city's interwar modernist buildings",
+"unesco": "Modernist Kaunas: Architecture of Optimism, 1919–1939",
+"person": "Czesław Miłosz (Nobel Prize-winning poet, born near Kėdainiai)",
+"known": "Lithuania's second city and its interwar capital",
+"eth": "Aukštaitija and Suvalkija",
+"basket": "Žalgiris Kaunas",
+"fort": "Kaunas Castle and the forts of the Kaunas Fortress"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "lt/LT-KU",
+"capLL": [
+[
+23.88,
+54.95
+]
+]
+},
+{
+"iso": "LT-KL",
+"id": "LT-KL",
+"name": "Klaipėda County",
+"names": [
+"Klaipėda County",
+"Klaipėda",
+"Klaipėdos apskritis",
+"Klaipėdos"
+],
+"capitals": [
+"Klaipėda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-KL",
+"info": {
+"abbr": "KL",
+"kind": "County",
+"pop": 345218,
+"popYear": "2026",
+"area": 5222,
+"flag": true,
+"facts": {
+"local": "Klaipėdos apskritis",
+"festival": "The Klaipėda Sea Festival",
+"club": "FK Atlantas",
+"river": "Danė",
+"wonder": "The Curonian Spit's great dunes",
+"historic": "Lithuania Minor (the Klaipėda Region, once Memelland)",
+"landmark": "Klaipėda's Old Town and the Ännchen von Tharau statue",
+"unesco": "The Curonian Spit (shared with Russia)",
+"known": "Lithuania's only seaport, and the seaside resort of Palanga",
+"eth": "Lithuania Minor and Samogitia",
+"basket": "BC Neptūnas"
+},
+"coastal": true,
+"borders": [
+"Latvia",
+"Russia"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "lt/LT-KL",
+"capLL": [
+[
+21.12,
+55.72
+]
+]
+},
+{
+"iso": "LT-MR",
+"id": "LT-MR",
+"name": "Marijampolė County",
+"names": [
+"Marijampolė County",
+"Marijampolė",
+"Marijampolės apskritis",
+"Marijampolės"
+],
+"capitals": [
+"Marijampolė"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-MR",
+"info": {
+"abbr": "MR",
+"kind": "County",
+"pop": 131348,
+"popYear": "2026",
+"area": 4466,
+"flag": true,
+"facts": {
+"local": "Marijampolės apskritis",
+"club": "FK Sūduva",
+"historic": "Sūduva (Suvalkija)",
+"person": "Vincas Kudirka (author of Lithuania's national anthem)",
+"known": "Suvalkija's farmland, and the main road and railway to Poland",
+"eth": "Suvalkija (Sūduva)"
+},
+"coastal": false,
+"borders": [
+"Poland",
+"Russia"
+],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "lt/LT-MR",
+"capLL": [
+[
+23.351,
+54.559
+]
+]
+},
+{
+"iso": "LT-PN",
+"id": "LT-PN",
+"name": "Panevėžys County",
+"names": [
+"Panevėžys County",
+"Panevėžys",
+"Panevėžio apskritis",
+"Panevėžio"
+],
+"capitals": [
+"Panevėžys"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-PN",
+"info": {
+"abbr": "PN",
+"kind": "County",
+"pop": 203565,
+"popYear": "2026",
+"area": 7878,
+"flag": true,
+"facts": {
+"local": "Panevėžio apskritis",
+"drink": "Biržai beer: Biržai is Lithuania's beer capital",
+"landmark": "Biržai Castle",
+"known": "Aukštaitija's farm country, and the Panevėžys Drama Theatre",
+"eth": "Aukštaitija",
+"basket": "BC Lietkabelis",
+"fort": "Biržai Castle"
+},
+"coastal": false,
+"borders": [
+"Latvia"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "lt/LT-PN",
+"capLL": [
+[
+24.37,
+55.74
+]
+]
+},
+{
+"iso": "LT-TA",
+"id": "LT-TA",
+"name": "Tauragė County",
+"names": [
+"Tauragė County",
+"Tauragė",
+"Tauragės apskritis",
+"Tauragės"
+],
+"capitals": [
+"Tauragė"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-TA",
+"info": {
+"abbr": "TA",
+"kind": "County",
+"pop": 88803,
+"popYear": "2026",
+"area": 4409,
+"flag": true,
+"facts": {
+"local": "Tauragės apskritis",
+"river": "Jūra",
+"known": "Small towns and farmland along the Jūra valley",
+"eth": "Samogitia (Žemaitija)"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "lt/LT-TA",
+"capLL": [
+[
+22.29,
+55.252
+]
+]
+},
+{
+"iso": "LT-TE",
+"id": "LT-TE",
+"name": "Telšiai County",
+"names": [
+"Telšiai County",
+"Telšiai",
+"Telšių apskritis",
+"Telšių"
+],
+"capitals": [
+"Telšiai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-TE",
+"info": {
+"abbr": "TE",
+"kind": "County",
+"pop": 128136,
+"popYear": "2026",
+"area": 4349,
+"flag": true,
+"facts": {
+"local": "Telšių apskritis",
+"dialect": "Samogitian",
+"wonder": "Žemaitija National Park and Lake Plateliai",
+"historic": "Samogitia (Žemaitija)",
+"landmark": "The Plokštinė Cold War missile base (now a museum)",
+"known": "The heart of Samogitia",
+"city": "Mažeikiai (the county seat is Telšiai)",
+"company": "ORLEN Lietuva's oil refinery in Mažeikiai",
+"eth": "Samogitia (Žemaitija)"
+},
+"coastal": false,
+"borders": [
+"Latvia"
+],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "lt/LT-TE",
+"capLL": [
+[
+22.248,
+55.982
+]
+]
+},
+{
+"iso": "LT-UT",
+"id": "LT-UT",
+"name": "Utena County",
+"names": [
+"Utena County",
+"Utena",
+"Utenos apskritis",
+"Utenos"
+],
+"capitals": [
+"Utena"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-UT",
+"info": {
+"abbr": "UT",
+"kind": "County",
+"pop": 120394,
+"popYear": "2026",
+"area": 7191,
+"flag": true,
+"facts": {
+"local": "Utenos apskritis",
+"drink": "Utenos beer",
+"wonder": "Aukštaitija National Park's lakes and forests",
+"known": "Lake country: hundreds of lakes",
+"company": "The Ignalina nuclear power plant (closed in 2009, being taken apart)",
+"eth": "Aukštaitija"
+},
+"coastal": false,
+"borders": [
+"Belarus",
+"Latvia"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "lt/LT-UT",
+"capLL": [
+[
+25.6,
+55.498
+]
+]
+},
+{
+"iso": "LT-VL",
+"id": "LT-VL",
+"name": "Vilnius County",
+"names": [
+"Vilnius County",
+"Vilnius",
+"Vilniaus apskritis",
+"Vilniaus"
+],
+"capitals": [
+"Vilnius"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-VL",
+"info": {
+"abbr": "VL",
+"kind": "County",
+"pop": 888712,
+"popYear": "2026",
+"area": 9730,
+"flag": true,
+"facts": {
+"local": "Vilniaus apskritis",
+"dish": "Cepelinai (potato dumplings)",
+"festival": "Kaziukas Fair (St Casimir's Fair) in Vilnius",
+"club": "FK Žalgiris",
+"river": "Neris",
+"high": "Aukštojas Hill (294 m), Lithuania's highest point",
+"wonder": "Trakai Historical National Park",
+"historic": "The heart of the Grand Duchy of Lithuania",
+"landmark": "Trakai Island Castle and Gediminas' Tower",
+"unesco": "Vilnius Old Town, and the Kernavė archaeological site",
+"person": "Romain Gary (writer, born in Vilnius)",
+"known": "The capital: a baroque Old Town and the self-declared Republic of Užupis",
+"company": "Vinted (founded in Vilnius)",
+"eth": "Dzūkija and Aukštaitija",
+"basket": "BC Rytas Vilnius",
+"fort": "Kernavė's hill forts and Trakai Island Castle"
+},
+"coastal": false,
+"borders": [
+"Belarus"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "lt/LT-VL",
+"capLL": [
+[
+25.317,
+54.683
+]
+]
+},
+{
+"iso": "LT-SA",
+"id": "LT-SA",
+"name": "Šiauliai County",
+"names": [
+"Šiauliai County",
+"Šiauliai",
+"Šiaulių apskritis",
+"Šiaulių"
+],
+"capitals": [
+"Šiauliai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LT-SA",
+"info": {
+"abbr": "SA",
+"kind": "County",
+"pop": 263692,
+"popYear": "2026",
+"area": 8537,
+"flag": true,
+"facts": {
+"local": "Šiaulių apskritis",
+"landmark": "The Hill of Crosses",
+"historic": "The Battle of Saule (1236) was fought near Šiauliai",
+"known": "The Hill of Crosses, and Šiauliai, 'the city of the sun'",
+"eth": "Samogitia and Aukštaitija",
+"basket": "BC Šiauliai"
+},
+"coastal": false,
+"borders": [
+"Latvia"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "lt/LT-SA",
+"capLL": [
+[
+23.325,
+55.939
+]
+]
+}
+]

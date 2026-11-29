@@ -102,3 +102,14 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
 - Tests: `--maps ee` all passed (tap accuracy 100% at every zoom); the quick set passed.
 - **Decisions to check:** the 2026 population (a year newer than Wikidata's, from the national statistics API directly);
   no demonyms on the cards (no settled English ones for Estonia's counties).
+
+### Lithuania (built 2026-11-29)
+
+- **10 counties** (*apskritys*), shown as "Vilnius County" and so on ("Vilnius", "Vilniaus apskritis" and letters without their accents also count). No ovals or insets needed.
+- Shapes: Natural Earth admin-1 (10, current).
+- Population: Statistics Lithuania, resident population on 1 January 2026 (dataflow S3R167_M3010203, its open SDMX API); the counties add up to the national total, 2,887,592.
+- Games 5 and 6: flags (all 10 counties have official flags).
+- Tests: `--maps lt`: 10 parts, 10 opening their card, names accepted for another part: none, capitals without a dot: none, 10 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - The 2026 population, from Statistics Lithuania's API directly (Wikidata stopped at 2023).
+  - No demonyms on the cards (no settled English ones for the counties).
