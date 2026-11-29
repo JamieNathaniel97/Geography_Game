@@ -150,6 +150,9 @@
     // Finland: 19 regions, Åland included; games 5 and 6 use the coats of arms
     fi: { a3: "FIN", name: "Finland", noun: "region", nouns: "regions", Nouns: "Regions", style: "finland", count: 19, lang: "Finnish", emblems: true,
       specials: [["Lakes and forest", "lakes"], ["Language", "lang"], ["Sauna and sisu", "sauna"]] },
+    // Norway: the 15 counties of 2024 (Svalbard and Jan Mayen left off); games 5 and 6 use the coats of arms
+    no: { a3: "NOR", name: "Norway", noun: "county", nouns: "counties", Nouns: "Counties", style: "norway", count: 15, lang: "Norwegian", emblems: true,
+      specials: [["Fjord or glacier", "fjord"], ["Sámi area", "sami"], ["Oil, fish and power", "resource"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

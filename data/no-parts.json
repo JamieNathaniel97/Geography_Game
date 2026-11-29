@@ -1,0 +1,726 @@
+[
+{
+"iso": "NO-42",
+"id": "NO-42",
+"name": "Agder",
+"names": [
+"Agder"
+],
+"capitals": [
+"Kristiansand",
+"Arendal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-42",
+"info": {
+"abbr": "42",
+"kind": "County",
+"pop": 323930,
+"popYear": "2026",
+"area": 16434,
+"flag": true,
+"facts": {
+"local": "Agder",
+"club": "IK Start (Kristiansand)",
+"landmark": "Kristiansand Zoo and Amusement Park, and Lindesnes Lighthouse",
+"known": "Sørlandet, Norway's southern coast of white wooden towns and summer holidays",
+"resource": "Hydropower and smelting"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "no/NO-42",
+"capLL": [
+[
+7.996,
+58.146
+]
+]
+},
+{
+"iso": "NO-32",
+"id": "NO-32",
+"name": "Akershus",
+"names": [
+"Akershus"
+],
+"capitals": [
+"Lillestrøm",
+"Lillestrom"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-32",
+"info": {
+"abbr": "32",
+"kind": "County",
+"pop": 749207,
+"popYear": "2026",
+"area": 4918,
+"flag": true,
+"facts": {
+"local": "Akershus",
+"landmark": "Oslo Airport, Gardermoen",
+"historic": "Eidsvoll, where Norway's constitution was signed on 17 May 1814",
+"known": "Oslo's suburbs, Eidsvoll and Norway's main airport",
+"city": "Lillestrøm"
+},
+"capNote": "the county's largest town (its offices are in Oslo, outside the county)",
+"coastal": true,
+"borders": [
+"Sweden"
+],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "no/NO-32",
+"capLL": [
+[
+11.049,
+59.956
+]
+]
+},
+{
+"iso": "NO-33",
+"id": "NO-33",
+"name": "Buskerud",
+"names": [
+"Buskerud"
+],
+"capitals": [
+"Drammen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-33",
+"info": {
+"abbr": "33",
+"kind": "County",
+"pop": 272981,
+"popYear": "2026",
+"area": 14694,
+"flag": true,
+"facts": {
+"local": "Buskerud",
+"wonder": "Hardangervidda's eastern edge",
+"unesco": "The Rjukan–Notodden industrial site (shared with Telemark)",
+"landmark": "The Kongsberg Silver Mines",
+"known": "Kongsberg's silver mines, Hallingdal and Geilo's ski slopes",
+"company": "Kongsberg Gruppen (defence and maritime technology)",
+"resource": "Hydropower in Hallingdal and Numedal"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "no/NO-33",
+"capLL": [
+[
+10.205,
+59.744
+]
+]
+},
+{
+"iso": "NO-56",
+"id": "NO-56",
+"name": "Finnmark",
+"names": [
+"Finnmark",
+"Finnmárku",
+"Finmarkku",
+"Finnmarku"
+],
+"capitals": [
+"Vadsø",
+"Vadso",
+"Čáhcesuolu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-56",
+"info": {
+"abbr": "56",
+"kind": "County",
+"pop": 75288,
+"popYear": "2026",
+"area": 48618,
+"flag": true,
+"facts": {
+"local": "Finnmark / Finnmárku / Finmarkku",
+"dialect": "Northern Sámi (official in Kautokeino and Karasjok) and Kven",
+"wonder": "North Cape (Nordkapp)",
+"unesco": "The Rock Art of Alta",
+"landmark": "The Sámi Parliament in Karasjok",
+"known": "North Cape, the Sámi, reindeer and the Russian border",
+"city": "Alta (the county seat is Vadsø)",
+"sami": "The heart of Sápmi: Kautokeino and Karasjok",
+"resource": "Snøhvit gas field and Hammerfest LNG, and king crab"
+},
+"coastal": true,
+"borders": [
+"Finland",
+"Russia"
+],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "no/NO-56",
+"capLL": [
+[
+29.749,
+70.074
+]
+]
+},
+{
+"iso": "NO-34",
+"id": "NO-34",
+"name": "Innlandet",
+"names": [
+"Innlandet"
+],
+"capitals": [
+"Hamar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-34",
+"info": {
+"abbr": "34",
+"kind": "County",
+"pop": 379488,
+"popYear": "2026",
+"area": 52072,
+"flag": true,
+"facts": {
+"local": "Innlandet",
+"festival": "The Birkebeiner ski race (Rena to Lillehammer)",
+"river": "Glomma and Gudbrandsdalslågen",
+"high": "Galdhøpiggen (2,469 m), Norway's highest point",
+"wonder": "Jotunheimen and Rondane National Parks",
+"landmark": "Lillehammer's 1994 Olympic ski jumps",
+"known": "Mountains, Lake Mjøsa and Lillehammer",
+"fjord": "Lake Mjøsa, Norway's largest lake",
+"sami": "Southern Sámi reindeer herding in the north-east"
+},
+"coastal": false,
+"borders": [
+"Sweden"
+],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "no/NO-34",
+"capLL": [
+[
+11.068,
+60.795
+]
+]
+},
+{
+"iso": "NO-15",
+"id": "NO-15",
+"name": "Møre og Romsdal",
+"names": [
+"Møre og Romsdal",
+"More og Romsdal",
+"More and Romsdal"
+],
+"capitals": [
+"Molde"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-15",
+"info": {
+"abbr": "15",
+"kind": "County",
+"pop": 273169,
+"popYear": "2026",
+"area": 14356,
+"flag": true,
+"facts": {
+"local": "Møre og Romsdal",
+"dish": "Bacalao (salt cod stew), from Kristiansund's klippfisk",
+"club": "Molde FK and Aalesunds FK",
+"wonder": "The Trollstigen road and the Atlantic Road",
+"landmark": "Ålesund's Art Nouveau town",
+"unesco": "Geirangerfjord (with Nærøyfjord)",
+"known": "Ålesund, Molde's jazz festival and roads over the sea",
+"fjord": "Geirangerfjord and the Seven Sisters waterfall",
+"resource": "Fishing and klippfisk (dried salt cod) from Ålesund and Kristiansund"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "no/NO-15",
+"anchorLL": [
+7.993,
+62.505
+],
+"capLL": [
+[
+7.16,
+62.737
+]
+]
+},
+{
+"iso": "NO-18",
+"id": "NO-18",
+"name": "Nordland",
+"names": [
+"Nordland",
+"Nordlánnda"
+],
+"capitals": [
+"Bodø",
+"Bodo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-18",
+"info": {
+"abbr": "18",
+"kind": "County",
+"pop": 243272,
+"popYear": "2026",
+"area": 38155,
+"flag": true,
+"facts": {
+"local": "Nordland / Nordlánnda",
+"club": "FK Bodø/Glimt",
+"wonder": "Saltstraumen, the world's strongest tidal current, and the Lofoten Islands",
+"landmark": "Reine in Lofoten",
+"unesco": "The Vega Archipelago",
+"known": "Lofoten, the Arctic Circle, and the midnight sun",
+"fjord": "Svartisen glacier and the Lofoten fjords",
+"sami": "Lule and Southern Sámi areas",
+"resource": "Lofoten cod fishing (stockfish, dried on racks every winter)"
+},
+"coastal": true,
+"borders": [
+"Sweden"
+],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "no/NO-18",
+"capLL": [
+[
+14.405,
+67.28
+]
+]
+},
+{
+"iso": "NO-03",
+"id": "NO-03",
+"name": "Oslo",
+"names": [
+"Oslo",
+"Oslove"
+],
+"capitals": [
+"Oslo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-03",
+"info": {
+"abbr": "03",
+"kind": "County and city",
+"pop": 728714,
+"popYear": "2026",
+"area": 454,
+"flag": true,
+"facts": {
+"local": "Oslo",
+"dish": "Brunost (brown cheese) on waffles",
+"festival": "Holmenkollen Ski Festival and the Nobel Peace Prize ceremony",
+"club": "Vålerenga and Lyn",
+"landmark": "The Opera House, the Royal Palace and the Holmenkollen ski jump",
+"person": "Edvard Munch (painter, grew up in Oslo)",
+"known": "The capital: the Munch Museum, the Viking Ship Museum and the Oslofjord",
+"company": "Equinor (state oil company, offices in Oslo) and Telenor",
+"fjord": "The Oslofjord",
+"resource": "The Government Pension Fund, the world's largest sovereign wealth fund, run from Oslo on oil money"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "no/NO-03",
+"capLL": [
+[
+10.752,
+59.913
+]
+]
+},
+{
+"iso": "NO-11",
+"id": "NO-11",
+"name": "Rogaland",
+"names": [
+"Rogaland"
+],
+"capitals": [
+"Stavanger"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-11",
+"info": {
+"abbr": "11",
+"kind": "County",
+"pop": 508922,
+"popYear": "2026",
+"area": 9377,
+"flag": true,
+"facts": {
+"local": "Rogaland",
+"club": "Viking FK (Stavanger)",
+"wonder": "Preikestolen (Pulpit Rock) and Kjeragbolten",
+"landmark": "Stavanger's old wooden town",
+"historic": "The Battle of Hafrsfjord (c. 872), where Harald Fairhair united Norway",
+"known": "Stavanger, Norway's oil capital, and Lysefjord",
+"company": "Equinor (headquarters in Stavanger)",
+"fjord": "Lysefjord, under Preikestolen",
+"resource": "Oil and gas: the Norwegian Petroleum Museum and the North Sea fields run from Stavanger"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "no/NO-11",
+"capLL": [
+[
+5.733,
+58.97
+]
+]
+},
+{
+"iso": "NO-40",
+"id": "NO-40",
+"name": "Telemark",
+"names": [
+"Telemark"
+],
+"capitals": [
+"Skien"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-40",
+"info": {
+"abbr": "40",
+"kind": "County",
+"pop": 177923,
+"popYear": "2026",
+"area": 15298,
+"flag": true,
+"facts": {
+"local": "Telemark",
+"unesco": "The Rjukan–Notodden industrial heritage site",
+"landmark": "Heddal Stave Church, Norway's largest",
+"person": "Henrik Ibsen (playwright, born in Skien)",
+"known": "The Telemark Canal, telemark skiing and the heavy-water sabotage at Vemork",
+"resource": "Hydropower: Vemork's power station made Norsk Hydro"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "no/NO-40",
+"capLL": [
+[
+9.61,
+59.209
+]
+]
+},
+{
+"iso": "NO-55",
+"id": "NO-55",
+"name": "Troms",
+"names": [
+"Troms",
+"Romsa",
+"Tromssa"
+],
+"capitals": [
+"Tromsø",
+"Tromso",
+"Romsa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-55",
+"info": {
+"abbr": "55",
+"kind": "County",
+"pop": 171218,
+"popYear": "2026",
+"area": 25877,
+"flag": true,
+"facts": {
+"local": "Troms / Romsa / Tromssa",
+"club": "Tromsø IL",
+"landmark": "Tromsø's Arctic Cathedral",
+"wonder": "The northern lights over Tromsø and Senja's peaks",
+"known": "Tromsø, 'the gateway to the Arctic', and the island of Senja",
+"fjord": "Lyngen Alps and their glaciers",
+"sami": "Northern Sámi areas and Kven villages",
+"resource": "Fishing and fish farming"
+},
+"coastal": true,
+"borders": [
+"Finland",
+"Sweden"
+],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "no/NO-55",
+"anchorLL": [
+19.655,
+68.833
+],
+"capLL": [
+[
+18.955,
+69.649
+]
+]
+},
+{
+"iso": "NO-50",
+"id": "NO-50",
+"name": "Trøndelag",
+"names": [
+"Trøndelag",
+"Trondelag",
+"Trööndelage"
+],
+"capitals": [
+"Steinkjer",
+"Trondheim"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-50",
+"info": {
+"abbr": "50",
+"kind": "County",
+"pop": 489166,
+"popYear": "2026",
+"area": 42202,
+"flag": true,
+"facts": {
+"local": "Trøndelag / Trööndelage",
+"club": "Rosenborg BK (Trondheim)",
+"festival": "St Olav's Festival in Trondheim",
+"landmark": "Nidaros Cathedral in Trondheim",
+"unesco": "Røros Mining Town and the Circumference",
+"historic": "The Battle of Stiklestad (1030), where St Olav fell",
+"known": "Trondheim, Norway's first capital, and its university NTNU",
+"city": "Trondheim (the county seat is Steinkjer)",
+"sami": "Southern Sámi areas round Snåsa and Røros",
+"resource": "Salmon farming on Frøya and Hitra"
+},
+"coastal": true,
+"borders": [
+"Sweden"
+],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "no/NO-50",
+"capLL": [
+[
+11.495,
+64.015
+]
+]
+},
+{
+"iso": "NO-39",
+"id": "NO-39",
+"name": "Vestfold",
+"names": [
+"Vestfold"
+],
+"capitals": [
+"Tønsberg",
+"Tonsberg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-39",
+"info": {
+"abbr": "39",
+"kind": "County",
+"pop": 259332,
+"popYear": "2026",
+"area": 2168,
+"flag": true,
+"facts": {
+"local": "Vestfold",
+"historic": "The Oseberg and Gokstad Viking ship burials",
+"landmark": "Tønsberg, Norway's oldest town",
+"known": "Viking ship graves, beaches and summer towns like Sandefjord",
+"resource": "Whaling, once based in Sandefjord"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "no/NO-39",
+"notTypo": [
+"Vestland"
+],
+"capLL": [
+[
+10.408,
+59.267
+]
+]
+},
+{
+"iso": "NO-46",
+"id": "NO-46",
+"name": "Vestland",
+"names": [
+"Vestland"
+],
+"capitals": [
+"Bergen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-46",
+"info": {
+"abbr": "46",
+"kind": "County",
+"pop": 658342,
+"popYear": "2026",
+"area": 33871,
+"flag": true,
+"facts": {
+"local": "Vestland",
+"dish": "Raspeballer and fish soup in Bergen's fish market",
+"club": "SK Brann (Bergen)",
+"festival": "The Bergen International Festival",
+"wonder": "Hardangerfjord, Sognefjord and the Jostedal glacier",
+"landmark": "Bryggen's wooden wharf in Bergen",
+"unesco": "Bryggen, Urnes Stave Church and Nærøyfjord",
+"person": "Edvard Grieg (composer, born in Bergen)",
+"known": "Bergen, fjords, the Flåm Railway and Hardanger's fruit orchards",
+"fjord": "Sognefjord, Norway's longest and deepest fjord",
+"resource": "Oil and gas (Troll field, Mongstad and Kollsnes), salmon farming and hydropower"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "no/NO-46",
+"notTypo": [
+"Vestfold"
+],
+"capLL": [
+[
+5.324,
+60.393
+]
+]
+},
+{
+"iso": "NO-31",
+"id": "NO-31",
+"name": "Østfold",
+"names": [
+"Østfold",
+"Ostfold"
+],
+"capitals": [
+"Sarpsborg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NO-31",
+"info": {
+"abbr": "31",
+"kind": "County",
+"pop": 316448,
+"popYear": "2026",
+"area": 4181,
+"flag": true,
+"facts": {
+"local": "Østfold",
+"river": "Glomma, Norway's longest river, reaches the sea at Fredrikstad",
+"landmark": "Fredrikstad's fortified old town",
+"known": "Fredrikstad, Halden's Fredriksten fortress and the Swedish border",
+"company": "Borregaard (Sarpsborg)"
+},
+"coastal": true,
+"borders": [
+"Sweden"
+],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "no/NO-31",
+"capLL": [
+[
+11.11,
+59.284
+]
+]
+}
+]

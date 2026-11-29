@@ -85,3 +85,16 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - Coats of arms for games 5 and 6 (the batch's choice); the downloaded regional flags (16 of 19) aren't used.
   - Detail tiles simplified at 0.0035° as for Sweden (2.1 MB).
 - **Waiting for data:** none. **Problems:** none.
+
+### Norway (overnight_v5)
+
+**Built and committed.** 15 counties (fylker) from the 2024 reform; Svalbard, Jan Mayen and Bouvet Island left off. Sámi and Kven names accepted (Romsa, Finnmárku, Nordlánnda, Trööndelage). Games 5 and 6: the county coats of arms (15; Oslo's, the city's arms, downloaded tonight from Commons as it wasn't in the download set). Population: Statistics Norway, 1 January 2026 (table 07459, open API); the counties add up to the national total, 5,627,400.
+
+- **Tests:** `--maps no`: 15 parts, 15 opening their card, names accepted for another part: none, capitals without a dot: none, 15 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Natural Earth's old county lines are used: municipalities that changed county since 2018 (Røyken and Hurum to Akershus via Asker, Jevnaker and Lunner to Akershus, Svelvik to Buskerud, Halsa and Rindal to Trøndelag, Skånland to Troms) are drawn in their old county. Populations and areas are current. geoBoundaries only has the 2020 map (11), so it wasn't used.
+  - Akershus's capital is Lillestrøm, its largest town: the county is run from Oslo, outside its own borders, and two 'Oslo' capitals would clash in the capitals games. The card says so.
+  - Two-seat counties: Agder uses Kristiansand (Arendal accepted); Trøndelag uses Steinkjer (Trondheim accepted).
+  - Oslo's coat of arms (St Hallvard) wasn't in the downloads: fetched from Commons (Oslo komm.svg, 500 px).
+  - Oslo's card kind is 'County and city'.
+- **Waiting for data:** none. **Problems:** none.
