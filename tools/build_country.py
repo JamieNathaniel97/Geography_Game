@@ -25,6 +25,10 @@ The config module has:
   FIT_LIGHT         True: the light map's parts are cut to the high-resolution land too (the Netherlands: Natural
                     Earth's provinces cover the IJsselmeer and the Markermeer, so Flevoland wasn't an island)
   MERGE             {new code: [Natural Earth codes]}: parts dissolved into one (Gwangju and South Jeolla, 2026)
+  SHAPES            dict(file, name, groups): the parts from another boundaries file instead of Natural Earth's admin-1
+                    (`file` in tools/downloads/<code>/, `name` its name field), each dissolved from its `groups` entry
+                    {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
+                    dissolved into the 5 planning regions)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
   CONT              the continent (default "Europe")
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN")
@@ -320,6 +324,15 @@ def main(code):
         if c in getattr(cfg, "DROP", ()) or r["iso_3166_2"].split("-", 1)[0] != prefix:
             continue
         parts[f"{prefix}-{c}"] = polygonal(r.geometry)
+    if getattr(cfg, "SHAPES", None):  # the parts from another file, dissolved by groups (Latvia's planning regions)
+        sh = cfg.SHAPES
+        g = gpd.read_file(dl / sh["file"])
+        names = set(g[sh["name"]])
+        want = [n for ns in sh["groups"].values() for n in ns]
+        missing, unused = [n for n in want if n not in names], sorted(names - set(want))
+        if missing or unused:
+            sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
+        parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
     if getattr(cfg, "CLIP", None):  # far islands left off (South Africa's Prince Edward Islands)
         boxes = cfg.CLIP if isinstance(cfg.CLIP[0], (list, tuple)) else [cfg.CLIP]  # one box, or several
         keep = unary_union([box(*b) for b in boxes])

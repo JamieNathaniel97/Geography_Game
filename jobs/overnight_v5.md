@@ -113,3 +113,16 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - The 2026 population, from Statistics Lithuania's API directly (Wikidata stopped at 2023).
   - No demonyms on the cards (no settled English ones for the counties).
+
+### Latvia (built 2026-11-29)
+
+- **5 planning regions** (*plānošanas reģioni*): Riga, Kurzeme, Vidzeme, Latgale and Zemgale (also "Courland", "Semigallia", "Riga Planning Region" and so on). The capitals games use each region's main city (planning regions have no capital; the card says so). The 43 municipalities are downloaded for a possible second set.
+- Shapes: Natural Earth has the 119 municipalities from before 2021, so the regions are dissolved from geoBoundaries' 43 municipalities of 2021 (CC BY 4.0, from the Geoportal of Latvia; credited on the map) with the current membership: Tukums moved to Kurzeme, and Limbaži, Ogre and Saulkrasti to Vidzeme (2025); Varakļāni joined Madona (July 2025). New builder option: `SHAPES` (parts from another boundaries file, dissolved by groups).
+- Population: 1 January 2026, the Central Statistical Bureau's figures for each municipality (via Wikidata: the bureau's own site didn't answer), added up by region: 1,845,096, the national total exactly.
+- Games 5 and 6: none (the planning regions have no flags or arms).
+- Tests: `--maps lv`: 5 parts, 5 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - The regions' current membership (the 2025 region articles) rather than the 2021 one: Riga Planning Region is now just Riga, Jūrmala and seven suburban municipalities (3,158 km²).
+  - The capitals games use each region's main city (Riga, Liepāja, Valmiera, Daugavpils, Jelgava), with a note on the card; the alternative was to leave Latvia out of the capitals games.
+  - Populations via Wikidata (the bureau's figures, 1 January 2026), as data.stat.gov.lv didn't answer from here.
+  - A new map credit line for geoBoundaries (CC BY 4.0), shown on Latvia's map (NEW_MAPS `credit`, a new option).

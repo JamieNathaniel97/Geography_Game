@@ -1,0 +1,266 @@
+[
+{
+"iso": "LV-K",
+"id": "LV-K",
+"name": "Kurzeme",
+"names": [
+"Kurzeme",
+"Courland",
+"Kurzeme Region",
+"Kurzeme Planning Region"
+],
+"capitals": [
+"Liepāja"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LV-K",
+"info": {
+"abbr": "K",
+"kind": "Planning region",
+"pop": 271669,
+"popYear": "2026",
+"area": 16046,
+"flag": false,
+"facts": {
+"local": "Kurzemes plānošanas reģions",
+"dialect": "Livonian, a Finnic language, on the Livonian Coast",
+"club": "FK Liepāja",
+"wonder": "The Venta Rapid at Kuldīga, Europe's widest waterfall",
+"historic": "The Duchy of Courland (1561–1795), which had colonies on Tobago and in the Gambia",
+"unesco": "Kuldīga Old Town in the Venta valley",
+"known": "The Baltic coast, Liepāja's music and the ports of Ventspils and Liepāja",
+"land": "Kurzeme (Courland)",
+"amber": "Amber washed up on the beaches of Liepāja and Cape Kolka"
+},
+"capNote": "the region's main city (planning regions have no capital)",
+"coastal": true,
+"borders": [
+"Lithuania"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "lv/LV-K",
+"capLL": [
+[
+21.011,
+56.511
+]
+]
+},
+{
+"iso": "LV-L",
+"id": "LV-L",
+"name": "Latgale",
+"names": [
+"Latgale",
+"Latgalia",
+"Latgale Region",
+"Latgale Planning Region"
+],
+"capitals": [
+"Daugavpils"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LV-L",
+"info": {
+"abbr": "L",
+"kind": "Planning region",
+"pop": 235172,
+"popYear": "2026",
+"area": 14549,
+"flag": false,
+"facts": {
+"local": "Latgales plānošanas reģions",
+"dialect": "Latgalian, a recognised regional language",
+"festival": "The pilgrimage to Aglona on 15 August",
+"river": "Daugava",
+"wonder": "The Latgale lakeland ('the land of blue lakes'): Rāzna and Lubāns",
+"historic": "Inflanty (Polish Livonia), until 1772",
+"landmark": "Aglona Basilica, Latvia's main Catholic pilgrimage site",
+"person": "Mark Rothko (painter, born in Daugavpils)",
+"known": "Lakes, Catholic churches and Latgalian pottery",
+"land": "Latgale"
+},
+"capNote": "the region's main city (planning regions have no capital)",
+"coastal": false,
+"borders": [
+"Belarus",
+"Russia"
+],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "lv/LV-L",
+"capLL": [
+[
+26.51,
+55.88
+]
+]
+},
+{
+"iso": "LV-R",
+"id": "LV-R",
+"name": "Riga",
+"names": [
+"Riga",
+"Rīga",
+"Riga Region",
+"Riga Planning Region",
+"Rīgas plānošanas reģions"
+],
+"capitals": [
+"Riga",
+"Rīga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LV-R",
+"info": {
+"abbr": "R",
+"kind": "Planning region",
+"pop": 847841,
+"popYear": "2026",
+"area": 3158,
+"flag": false,
+"facts": {
+"local": "Rīgas plānošanas reģions",
+"dish": "Rye bread, and grey peas with bacon",
+"drink": "Riga Black Balsam",
+"club": "Riga FC and RFS",
+"festival": "The Latvian Song and Dance Festival in Riga's Mežaparks",
+"river": "Daugava",
+"wonder": "Gauja National Park, around Sigulda",
+"landmark": "Riga's Art Nouveau streets and the House of the Blackheads",
+"unesco": "The Historic Centre of Riga",
+"person": "Mikhail Baryshnikov (dancer, born in Riga)",
+"known": "The capital's Art Nouveau, and the beaches of Jūrmala",
+"company": "airBaltic and Latvijas Balzams",
+"land": "Vidzeme (Riga is its old capital)",
+"amber": "Jūrmala's 33 km of sandy beach",
+"dainas": "Krišjānis Barons's Cabinet of Folksongs (Dainu skapis), in Riga, on UNESCO's Memory of the World register"
+},
+"capNote": "the region's main city (planning regions have no capital)",
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "lv/LV-R",
+"capLL": [
+[
+24.1,
+56.95
+]
+]
+},
+{
+"iso": "LV-V",
+"id": "LV-V",
+"name": "Vidzeme",
+"names": [
+"Vidzeme",
+"Vidzeme Region",
+"Vidzeme Planning Region"
+],
+"capitals": [
+"Valmiera"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LV-V",
+"info": {
+"abbr": "V",
+"kind": "Planning region",
+"pop": 271223,
+"popYear": "2026",
+"area": 19770,
+"flag": false,
+"facts": {
+"local": "Vidzemes plānošanas reģions",
+"high": "Gaiziņkalns (312 m), Latvia's highest point",
+"river": "Gauja",
+"landmark": "Cēsis Castle",
+"known": "Hills, lakes and castles: Cēsis, Valmiera and the Vidzeme Upland",
+"land": "Vidzeme",
+"amber": "Vidzeme's rocky seaside, north of Riga"
+},
+"capNote": "the region's main city (planning regions have no capital)",
+"coastal": true,
+"borders": [
+"Estonia",
+"Russia"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "lv/LV-V",
+"capLL": [
+[
+25.426,
+57.538
+]
+]
+},
+{
+"iso": "LV-Z",
+"id": "LV-Z",
+"name": "Zemgale",
+"names": [
+"Zemgale",
+"Semigallia",
+"Zemgale Region",
+"Zemgale Planning Region"
+],
+"capitals": [
+"Jelgava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LV-Z",
+"info": {
+"abbr": "Z",
+"kind": "Planning region",
+"pop": 219191,
+"popYear": "2026",
+"area": 10742,
+"flag": false,
+"facts": {
+"local": "Zemgales plānošanas reģions",
+"festival": "The Jelgava Ice Sculpture Festival",
+"river": "Lielupe",
+"historic": "Semigallia; Jelgava (Mitau) was the Duchy of Courland's capital",
+"landmark": "Rundāle Palace (by Rastrelli) and Bauska Castle",
+"known": "Latvia's breadbasket: flat, fertile farmland",
+"land": "Zemgale (Semigallia)"
+},
+"capNote": "the region's main city (planning regions have no capital)",
+"coastal": false,
+"borders": [
+"Lithuania"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "lv/LV-Z",
+"capLL": [
+[
+23.713,
+56.653
+]
+]
+}
+]

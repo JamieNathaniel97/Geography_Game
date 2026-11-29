@@ -88,6 +88,8 @@
     estonia: { name: "Estonia", factory: () => d3.geoConicConformal().parallels([58, 59.333]).rotate([-24, 0]), wrap: false, fit: true },
     // Lithuania: transverse Mercator on 24°E (LKS-94)
     lithuania: { name: "Lithuania", factory: () => d3.geoTransverseMercator().rotate([-24, 0]), wrap: false, fit: true },
+    // Latvia: transverse Mercator on 24°E (LKS-92)
+    latvia: { name: "Latvia", factory: () => d3.geoTransverseMercator().rotate([-24, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

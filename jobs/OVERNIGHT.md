@@ -50,7 +50,7 @@ for the next night: the next run carries on from the first unticked item.
 Each batch file has the countries, their decisions, their card facts (approved by the user) and the download log. Tick
 a country here when its commit is made (or mark it "stashed: see the review").
 
-1. [overnight_v5.md](overnight_v5.md): [ ] Norway, [ ] Denmark, [ ] Finland, [ ] Iceland, [x] Estonia, [ ] Latvia, [x] Lithuania
+1. [overnight_v5.md](overnight_v5.md): [ ] Norway, [ ] Denmark, [ ] Finland, [ ] Iceland, [x] Estonia, [x] Latvia, [x] Lithuania
 2. [overnight_v6.md](overnight_v6.md): [ ] Greece, [ ] Turkey, [ ] Ukraine, [ ] Romania, [ ] Hungary
 3. [overnight_v7.md](overnight_v7.md): [ ] Vietnam, [ ] Thailand, [ ] the Philippines, [ ] Indonesia, [ ] Pakistan
 4. [overnight_v8.md](overnight_v8.md): [ ] Morocco, [ ] Kenya, [ ] Ethiopia, [ ] Saudi Arabia, [ ] Iran

@@ -82,7 +82,8 @@
       load: once("ukn", () => GG.loadUKNations(geoWorld.lakes)) },
   };
   // The country maps built by tools/build_country.py (jobs/overnight_v2.md): one row each, one loader
-  // (GG.loadCountry) and one Learning card (showCountryCard). `special`: the card's country-specific fact (`specials`: several, [label, fact key]); `set`: the
+  // (GG.loadCountry) and one Learning card (showCountryCard). `credit`: a line on the map for a source whose licence asks
+  // for it (Latvia's geoBoundaries shapes). `special`: the card's country-specific fact (`specials`: several, [label, fact key]); `set`: the
   // dataset that's the other set of the same country (Belgium's provinces and regions); `sub`: a second set, not
   // listed on its own in the Countries tab.
   const NEW_MAPS = {
@@ -136,6 +137,10 @@
     // Lithuania: 10 counties; flag games
     lt: { a3: "LTU", name: "Lithuania", noun: "county", nouns: "counties", Nouns: "Counties", style: "lithuania", count: 10, lang: "Lithuanian",
       specials: [["Ethnographic region", "eth"], ["Basketball club", "basket"], ["Hill fort or castle", "fort"]] },
+    // Latvia: the 5 planning regions (dissolved from geoBoundaries' municipalities); no flag games (no regional flags)
+    lv: { a3: "LVA", name: "Latvia", noun: "region", nouns: "regions", Nouns: "Regions", style: "latvia", count: 5, noFlags: true, lang: "Latvian",
+      specials: [["Historic land", "land"], ["Amber or coast", "amber"], ["Folk song (dainas)", "dainas"]],
+      credit: "Regions: geoBoundaries (Geoportal of Latvia), CC BY 4.0." },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -2435,8 +2440,9 @@
     $("worldBtn").textContent = (data === "uk" || data === "ukc") && !(/-ire$/.test(region) && !viewBefore.ukn) ? "‹ UK & Ireland" : "‹ World map";
     // Britain and Ireland's Learning map: switch between the two county sets
     // Britain and Ireland: the sources' credit lines (required by their licences), on the map in every UK game
-    const ukMap = data === "uk" || data === "ukc" || data === "ukn";
-    $("mapCredit").hidden = !ukMap;
+    const ukMap = data === "uk" || data === "ukc" || data === "ukn", mapCredit = !ukMap && NEW_MAPS[data] && NEW_MAPS[data].credit;
+    $("mapCredit").hidden = !ukMap && !mapCredit;
+    if (mapCredit) $("mapCredit").textContent = mapCredit; // (a country map's own source credit, where its licence asks: NEW_MAPS `credit`)
     if (ukMap) $("mapCredit").innerHTML = (data !== "ukc"
       ? 'Counties: <a href="https://www.county-borders.co.uk" target="_blank" rel="noopener">Historic County Borders Project</a>'
       : "Contains OS data © Crown copyright and database right 2026") +
