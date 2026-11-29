@@ -126,3 +126,14 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - The capitals games use each region's main city (Riga, Liepāja, Valmiera, Daugavpils, Jelgava), with a note on the card; the alternative was to leave Latvia out of the capitals games.
   - Populations via Wikidata (the bureau's figures, 1 January 2026), as data.stat.gov.lv didn't answer from here.
   - A new map credit line for geoBoundaries (CC BY 4.0), shown on Latvia's map (NEW_MAPS `credit`, a new option).
+
+### Iceland (built 2026-11-29)
+
+- **8 regions** (*landshlutar*): the Capital Region, Southern Peninsula, Western Region, Westfjords, Northwestern, Northeastern, Eastern and Southern Regions (the Icelandic names count too). The capitals games use each region's main town (the regions have no official capital; the card says so).
+- Shapes: Natural Earth's regions, with Reykjavík (a separate feature there) merged into the Capital Region (`MERGE`).
+- Population: Statistics Iceland, 1 January 2026 (table MAN02005, its open API), the municipalities added up by region: 394,324, the national total exactly.
+- Games 5 and 6: none (the regions have no flags or arms).
+- Tests: `--maps is`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - The capitals games use each region's main town (Reykjavík, Keflavík, Borgarnes, Ísafjörður, Sauðárkrókur, Akureyri, Egilsstaðir, Selfoss), with a note on the card; the alternative was to leave Iceland out of the capitals games.
+  - Populations added up from the municipalities (a municipality's code starts with its region's digit), as Statistics Iceland has no regions table for 2026.

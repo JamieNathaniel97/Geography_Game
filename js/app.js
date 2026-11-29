@@ -141,6 +141,9 @@
     lv: { a3: "LVA", name: "Latvia", noun: "region", nouns: "regions", Nouns: "Regions", style: "latvia", count: 5, noFlags: true, lang: "Latvian",
       specials: [["Historic land", "land"], ["Amber or coast", "amber"], ["Folk song (dainas)", "dainas"]],
       credit: "Regions: geoBoundaries (Geoportal of Latvia), CC BY 4.0." },
+    // Iceland: 8 regions (Reykjavík merged into the Capital Region); no flag games (no regional flags)
+    is: { a3: "ISL", name: "Iceland", noun: "region", nouns: "regions", Nouns: "Regions", style: "iceland", count: 8, noFlags: true, lang: "Icelandic",
+      specials: [["Volcano or glacier", "volc"], ["Geothermal", "geo"], ["Saga", "saga"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
