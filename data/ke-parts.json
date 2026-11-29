@@ -1,0 +1,2033 @@
+[
+{
+"iso": "KE-30",
+"id": "KE-30",
+"name": "Baringo",
+"names": [
+"Baringo",
+"Baringo County"
+],
+"capitals": [
+"Kabarnet"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-30",
+"info": {
+"abbr": "30",
+"kind": "County",
+"pop": 666763,
+"popYear": "2019",
+"area": 11075,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Tugen) and Pokot",
+"wonder": "Lakes Baringo and Bogoria, with flamingos and geysers",
+"unesco": "Kenya Lake System (Bogoria)",
+"known": "Lake Bogoria's flamingos"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 47
+},
+"flagKey": "ke/KE-30",
+"capLL": [
+[
+35.743,
+0.492
+]
+]
+},
+{
+"iso": "KE-36",
+"id": "KE-36",
+"name": "Bomet",
+"names": [
+"Bomet",
+"Bomet County"
+],
+"capitals": [
+"Bomet"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-36",
+"info": {
+"abbr": "36",
+"kind": "County",
+"pop": 875689,
+"popYear": "2019",
+"area": 1998,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Kipsigis)",
+"known": "Tea and the Mau Forest's edge"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 40,
+"of": 47
+},
+"flagKey": "ke/KE-36",
+"capLL": [
+[
+35.342,
+-0.782
+]
+]
+},
+{
+"iso": "KE-39",
+"id": "KE-39",
+"name": "Bungoma",
+"names": [
+"Bungoma",
+"Bungoma County"
+],
+"capitals": [
+"Bungoma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-39",
+"info": {
+"abbr": "39",
+"kind": "County",
+"pop": 1670570,
+"popYear": "2019",
+"area": 2207,
+"flag": false,
+"facts": {
+"prov": "Western",
+"ethnic": "Luhya (Bukusu)",
+"wonder": "Mount Elgon",
+"park": "Mount Elgon National Park",
+"known": "Maize, sugarcane and Mount Elgon's caves"
+},
+"coastal": false,
+"borders": [
+"Uganda"
+],
+"areaRank": 38,
+"of": 47
+},
+"flagKey": "ke/KE-39",
+"capLL": [
+[
+34.56,
+0.57
+]
+]
+},
+{
+"iso": "KE-40",
+"id": "KE-40",
+"name": "Busia",
+"names": [
+"Busia",
+"Busia County"
+],
+"capitals": [
+"Busia"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-40",
+"info": {
+"abbr": "40",
+"kind": "County",
+"pop": 893681,
+"popYear": "2019",
+"area": 1628,
+"flag": false,
+"facts": {
+"prov": "Western",
+"ethnic": "Luhya and Teso",
+"known": "The Busia border crossing to Uganda"
+},
+"coastal": false,
+"borders": [
+"Uganda"
+],
+"areaRank": 41,
+"of": 47
+},
+"flagKey": "ke/KE-40",
+"capLL": [
+[
+34.076,
+0.454
+]
+]
+},
+{
+"iso": "KE-28",
+"id": "KE-28",
+"name": "Elgeyo-Marakwet",
+"names": [
+"Elgeyo-Marakwet",
+"Elgeyo-Marakwet County",
+"Elgeyo Marakwet"
+],
+"capitals": [
+"Iten"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-28",
+"info": {
+"abbr": "28",
+"kind": "County",
+"pop": 454480,
+"popYear": "2019",
+"area": 3050,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Keiyo and Marakwet)",
+"wonder": "The Kerio Valley escarpment",
+"known": "Iten, the 'Home of Champions' for distance runners"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 47
+},
+"flagKey": "ke/KE-28",
+"anchorLL": [
+35.499,
+1.058
+],
+"capLL": [
+[
+35.508,
+0.67
+]
+]
+},
+{
+"iso": "KE-14",
+"id": "KE-14",
+"name": "Embu",
+"names": [
+"Embu",
+"Embu County"
+],
+"capitals": [
+"Embu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-14",
+"info": {
+"abbr": "14",
+"kind": "County",
+"pop": 608599,
+"popYear": "2019",
+"area": 2556,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Embu",
+"known": "Mount Kenya's south-east slopes and the Seven Forks dams"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 47
+},
+"flagKey": "ke/KE-14",
+"capLL": [
+[
+37.45,
+-0.52
+]
+]
+},
+{
+"iso": "KE-07",
+"id": "KE-07",
+"name": "Garissa",
+"names": [
+"Garissa",
+"Garissa County"
+],
+"capitals": [
+"Garissa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-07",
+"info": {
+"abbr": "07",
+"kind": "County",
+"pop": 841353,
+"popYear": "2019",
+"area": 45720,
+"flag": false,
+"facts": {
+"prov": "North Eastern",
+"ethnic": "Somali",
+"known": "Dadaab refugee camps and camel herding",
+"park": "Arawale National Reserve"
+},
+"coastal": false,
+"borders": [
+"Somalia"
+],
+"areaRank": 4,
+"of": 47
+},
+"flagKey": "ke/KE-07",
+"capLL": [
+[
+39.67,
+-0.44
+]
+]
+},
+{
+"iso": "KE-43",
+"id": "KE-43",
+"name": "Homa Bay",
+"names": [
+"Homa Bay",
+"Homa Bay County",
+"Homabay"
+],
+"capitals": [
+"Homa Bay"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-43",
+"info": {
+"abbr": "43",
+"kind": "County",
+"pop": 1131950,
+"popYear": "2019",
+"area": 3155,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Luo",
+"park": "Ruma National Park",
+"known": "Lake Victoria islands (Rusinga, Mfangano)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 47
+},
+"flagKey": "ke/KE-43",
+"capLL": [
+[
+34.457,
+-0.527
+]
+]
+},
+{
+"iso": "KE-11",
+"id": "KE-11",
+"name": "Isiolo",
+"names": [
+"Isiolo",
+"Isiolo County"
+],
+"capitals": [
+"Isiolo"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-11",
+"info": {
+"abbr": "11",
+"kind": "County",
+"pop": 268002,
+"popYear": "2019",
+"area": 25336,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Borana and Samburu",
+"park": "Buffalo Springs and Shaba reserves",
+"known": "The gateway to the north"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 47
+},
+"flagKey": "ke/KE-11",
+"capLL": [
+[
+37.582,
+0.354
+]
+]
+},
+{
+"iso": "KE-34",
+"id": "KE-34",
+"name": "Kajiado",
+"names": [
+"Kajiado",
+"Kajiado County"
+],
+"capitals": [
+"Kajiado"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-34",
+"info": {
+"abbr": "34",
+"kind": "County",
+"pop": 1117840,
+"popYear": "2019",
+"area": 21293,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Maasai",
+"park": "Amboseli National Park, with Kilimanjaro as a backdrop",
+"known": "Amboseli's elephants and Lake Magadi"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 47
+},
+"flagKey": "ke/KE-34",
+"capLL": [
+[
+36.776,
+-1.852
+]
+]
+},
+{
+"iso": "KE-37",
+"id": "KE-37",
+"name": "Kakamega",
+"names": [
+"Kakamega",
+"Kakamega County"
+],
+"capitals": [
+"Kakamega"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-37",
+"info": {
+"abbr": "37",
+"kind": "County",
+"pop": 1867579,
+"popYear": "2019",
+"area": 3034,
+"flag": false,
+"facts": {
+"prov": "Western",
+"ethnic": "Luhya",
+"park": "Kakamega Forest, Kenya's last tropical rainforest",
+"known": "Kakamega Forest and bullfighting"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 47
+},
+"flagKey": "ke/KE-37",
+"capLL": [
+[
+34.73,
+0.29
+]
+]
+},
+{
+"iso": "KE-35",
+"id": "KE-35",
+"name": "Kericho",
+"names": [
+"Kericho",
+"Kericho County"
+],
+"capitals": [
+"Kericho"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-35",
+"info": {
+"abbr": "35",
+"kind": "County",
+"pop": 901777,
+"popYear": "2019",
+"area": 2455,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Kipsigis)",
+"known": "Tea estates",
+"company": "Unilever and Finlay's tea estates"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 35,
+"of": 47
+},
+"flagKey": "ke/KE-35",
+"anchorLL": [
+35.168,
+-0.315
+],
+"capLL": [
+[
+35.28,
+-0.36
+]
+]
+},
+{
+"iso": "KE-22",
+"id": "KE-22",
+"name": "Kiambu",
+"names": [
+"Kiambu",
+"Kiambu County"
+],
+"capitals": [
+"Kiambu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-22",
+"info": {
+"abbr": "22",
+"kind": "County",
+"pop": 2417735,
+"popYear": "2019",
+"area": 2543,
+"flag": false,
+"facts": {
+"prov": "Central",
+"ethnic": "Kikuyu",
+"known": "Coffee and tea farms and Nairobi's suburbs (Thika, Ruiru)",
+"company": "Del Monte's pineapple farms at Thika"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 47
+},
+"flagKey": "ke/KE-22",
+"capLL": [
+[
+36.835,
+-1.171
+]
+]
+},
+{
+"iso": "KE-03",
+"id": "KE-03",
+"name": "Kilifi",
+"names": [
+"Kilifi",
+"Kilifi County"
+],
+"capitals": [
+"Kilifi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-03",
+"info": {
+"abbr": "03",
+"kind": "County",
+"pop": 1453787,
+"popYear": "2019",
+"area": 12246,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Giriama (Mijikenda)",
+"park": "Arabuko Sokoke Forest and Watamu Marine Park",
+"known": "Malindi, Watamu and the Gede ruins",
+"unesco": "The Mijikenda Kaya forests"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 47
+},
+"flagKey": "ke/KE-03",
+"capLL": [
+[
+39.85,
+-3.61
+]
+]
+},
+{
+"iso": "KE-20",
+"id": "KE-20",
+"name": "Kirinyaga",
+"names": [
+"Kirinyaga",
+"Kirinyaga County"
+],
+"capitals": [
+"Kerugoya"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-20",
+"info": {
+"abbr": "20",
+"kind": "County",
+"pop": 610411,
+"popYear": "2019",
+"area": 1205,
+"flag": false,
+"facts": {
+"prov": "Central",
+"ethnic": "Kikuyu",
+"known": "Mwea's rice fields and Mount Kenya's south side"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 43,
+"of": 47
+},
+"flagKey": "ke/KE-20",
+"capLL": [
+[
+37.28,
+-0.499
+]
+]
+},
+{
+"iso": "KE-45",
+"id": "KE-45",
+"name": "Kisii",
+"names": [
+"Kisii",
+"Kisii County"
+],
+"capitals": [
+"Kisii"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-45",
+"info": {
+"abbr": "45",
+"kind": "County",
+"pop": 1266860,
+"popYear": "2019",
+"area": 1318,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Kisii (Abagusii)",
+"known": "Kisii soapstone carvings and bananas"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 42,
+"of": 47
+},
+"flagKey": "ke/KE-45",
+"notTypo": [
+"Kilifi"
+],
+"capLL": [
+[
+34.76,
+-0.67
+]
+]
+},
+{
+"iso": "KE-42",
+"id": "KE-42",
+"name": "Kisumu",
+"names": [
+"Kisumu",
+"Kisumu County"
+],
+"capitals": [
+"Kisumu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-42",
+"info": {
+"abbr": "42",
+"kind": "County",
+"pop": 1155574,
+"popYear": "2019",
+"area": 2010,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Luo",
+"known": "Kisumu, Kenya's lake port on Lake Victoria",
+"park": "Kisumu Impala Sanctuary"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 39,
+"of": 47
+},
+"flagKey": "ke/KE-42",
+"capLL": [
+[
+34.75,
+-0.09
+]
+]
+},
+{
+"iso": "KE-15",
+"id": "KE-15",
+"name": "Kitui",
+"names": [
+"Kitui",
+"Kitui County"
+],
+"capitals": [
+"Kitui"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-15",
+"info": {
+"abbr": "15",
+"kind": "County",
+"pop": 1136187,
+"popYear": "2019",
+"area": 24385,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Kamba",
+"park": "Tsavo East (part)",
+"known": "Kamba woodcarving and dry savanna"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 47
+},
+"flagKey": "ke/KE-15",
+"capLL": [
+[
+38.011,
+-1.367
+]
+]
+},
+{
+"iso": "KE-02",
+"id": "KE-02",
+"name": "Kwale",
+"names": [
+"Kwale",
+"Kwale County"
+],
+"capitals": [
+"Kwale"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-02",
+"info": {
+"abbr": "02",
+"kind": "County",
+"pop": 866820,
+"popYear": "2019",
+"area": 8270,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Digo and Duruma (Mijikenda)",
+"park": "Shimba Hills National Reserve",
+"known": "Diani Beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 47
+},
+"flagKey": "ke/KE-02",
+"capLL": [
+[
+39.452,
+-4.174
+]
+]
+},
+{
+"iso": "KE-31",
+"id": "KE-31",
+"name": "Laikipia",
+"names": [
+"Laikipia",
+"Laikipia County"
+],
+"capitals": [
+"Rumuruti"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-31",
+"info": {
+"abbr": "31",
+"kind": "County",
+"pop": 518560,
+"popYear": "2019",
+"area": 8696,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kikuyu and Maasai",
+"park": "Ol Pejeta Conservancy, home of the last northern white rhinos",
+"known": "Ranches and conservancies"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 47
+},
+"flagKey": "ke/KE-31",
+"capLL": [
+[
+36.537,
+0.273
+]
+]
+},
+{
+"iso": "KE-05",
+"id": "KE-05",
+"name": "Lamu",
+"names": [
+"Lamu",
+"Lamu County"
+],
+"capitals": [
+"Lamu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-05",
+"info": {
+"abbr": "05",
+"kind": "County",
+"pop": 143920,
+"popYear": "2019",
+"area": 6498,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Bajuni and Swahili",
+"unesco": "Lamu Old Town",
+"known": "Lamu's Swahili stone town and dhows",
+"park": "Kiunga Marine Reserve"
+},
+"coastal": true,
+"borders": [
+"Somalia"
+],
+"areaRank": 21,
+"of": 47
+},
+"flagKey": "ke/KE-05",
+"capLL": [
+[
+40.92,
+-2.262
+]
+]
+},
+{
+"iso": "KE-16",
+"id": "KE-16",
+"name": "Machakos",
+"names": [
+"Machakos",
+"Machakos County"
+],
+"capitals": [
+"Machakos"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-16",
+"info": {
+"abbr": "16",
+"kind": "County",
+"pop": 1421932,
+"popYear": "2019",
+"area": 5953,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Kamba",
+"known": "Machakos, Kenya's first colonial capital, and Konza Technopolis"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 47
+},
+"flagKey": "ke/KE-16",
+"capLL": [
+[
+37.26,
+-1.51
+]
+]
+},
+{
+"iso": "KE-17",
+"id": "KE-17",
+"name": "Makueni",
+"names": [
+"Makueni",
+"Makueni County"
+],
+"capitals": [
+"Wote"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-17",
+"info": {
+"abbr": "17",
+"kind": "County",
+"pop": 987653,
+"popYear": "2019",
+"area": 8009,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Kamba",
+"park": "Chyulu Hills National Park",
+"known": "Fruit farming and the Chyulu Hills"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 47
+},
+"flagKey": "ke/KE-17",
+"capLL": [
+[
+37.629,
+-1.782
+]
+]
+},
+{
+"iso": "KE-09",
+"id": "KE-09",
+"name": "Mandera",
+"names": [
+"Mandera",
+"Mandera County"
+],
+"capitals": [
+"Mandera"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-09",
+"info": {
+"abbr": "09",
+"kind": "County",
+"pop": 867457,
+"popYear": "2019",
+"area": 25798,
+"flag": false,
+"facts": {
+"prov": "North Eastern",
+"ethnic": "Somali",
+"known": "Kenya's north-east corner, where Kenya, Ethiopia and Somalia meet"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Somalia"
+],
+"areaRank": 6,
+"of": 47
+},
+"flagKey": "ke/KE-09",
+"capLL": [
+[
+41.86,
+3.94
+]
+]
+},
+{
+"iso": "KE-10",
+"id": "KE-10",
+"name": "Marsabit",
+"names": [
+"Marsabit",
+"Marsabit County"
+],
+"capitals": [
+"Marsabit"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-10",
+"info": {
+"abbr": "10",
+"kind": "County",
+"pop": 459785,
+"popYear": "2019",
+"area": 66923,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Borana, Gabra and Rendille",
+"wonder": "Lake Turkana's east shore and Koobi Fora's fossils",
+"unesco": "Lake Turkana National Parks (Sibiloi)",
+"park": "Marsabit National Park"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 2,
+"of": 47
+},
+"flagKey": "ke/KE-10",
+"capLL": [
+[
+37.98,
+2.33
+]
+]
+},
+{
+"iso": "KE-12",
+"id": "KE-12",
+"name": "Meru",
+"names": [
+"Meru",
+"Meru County"
+],
+"capitals": [
+"Meru"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-12",
+"info": {
+"abbr": "12",
+"kind": "County",
+"pop": 1545714,
+"popYear": "2019",
+"area": 7003,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Meru (Ameru)",
+"park": "Meru National Park, of Elsa the lioness",
+"known": "Miraa (khat), tea and Mount Kenya's slopes"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 47
+},
+"flagKey": "ke/KE-12",
+"capLL": [
+[
+37.64,
+0.06
+]
+]
+},
+{
+"iso": "KE-44",
+"id": "KE-44",
+"name": "Migori",
+"names": [
+"Migori",
+"Migori County"
+],
+"capitals": [
+"Migori"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-44",
+"info": {
+"abbr": "44",
+"kind": "County",
+"pop": 1116436,
+"popYear": "2019",
+"area": 2586,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Luo and Kuria",
+"known": "Gold mines and the Tanzanian border"
+},
+"coastal": false,
+"borders": [
+"Tanzania"
+],
+"areaRank": 30,
+"of": 47
+},
+"flagKey": "ke/KE-44",
+"capLL": [
+[
+34.473,
+-1.063
+]
+]
+},
+{
+"iso": "KE-01",
+"id": "KE-01",
+"name": "Mombasa",
+"names": [
+"Mombasa",
+"Mombasa County"
+],
+"capitals": [
+"Mombasa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-01",
+"info": {
+"abbr": "01",
+"kind": "County",
+"pop": 1208333,
+"popYear": "2019",
+"area": 213,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Mijikenda and Swahili",
+"dish": "Biryani and pilau",
+"landmark": "Fort Jesus (Portuguese, 1593)",
+"unesco": "Fort Jesus",
+"known": "Kenya's port city and beaches",
+"park": "Haller Park"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 47,
+"of": 47
+},
+"flagKey": "ke/KE-01",
+"anchorLL": [
+39.7,
+-3.993
+],
+"capLL": [
+[
+39.688,
+-4.038
+]
+]
+},
+{
+"iso": "KE-21",
+"id": "KE-21",
+"name": "Murang'a",
+"names": [
+"Murang'a",
+"Murang'a County",
+"Muranga"
+],
+"capitals": [
+"Murang'a",
+"Muranga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-21",
+"info": {
+"abbr": "21",
+"kind": "County",
+"pop": 1056640,
+"popYear": "2019",
+"area": 2326,
+"flag": false,
+"facts": {
+"prov": "Central",
+"ethnic": "Kikuyu",
+"known": "Tea, coffee and Ndakaini dam (Nairobi's water)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 37,
+"of": 47
+},
+"flagKey": "ke/KE-21",
+"capLL": [
+[
+37.152,
+-0.721
+]
+]
+},
+{
+"iso": "KE-47",
+"id": "KE-47",
+"name": "Nairobi",
+"names": [
+"Nairobi",
+"Nairobi County",
+"Nairobi City"
+],
+"capitals": [
+"Nairobi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-47",
+"info": {
+"abbr": "47",
+"kind": "Capital city county",
+"pop": 4397073,
+"popYear": "2019",
+"area": 695,
+"flag": false,
+"facts": {
+"prov": "Nairobi",
+"ethnic": "Mixed (Kikuyu, Luo, Luhya, Kamba)",
+"dish": "Nyama choma and ugali",
+"club": "Gor Mahia and AFC Leopards",
+"park": "Nairobi National Park, inside the city",
+"landmark": "The Kenyatta International Convention Centre",
+"known": "The capital, East Africa's business hub, with a national park on its edge",
+"company": "Safaricom (M-Pesa) and Kenya Airways"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 45,
+"of": 47
+},
+"flagKey": "ke/KE-47",
+"capLL": [
+[
+36.815,
+-1.281
+]
+]
+},
+{
+"iso": "KE-32",
+"id": "KE-32",
+"name": "Nakuru",
+"names": [
+"Nakuru",
+"Nakuru County"
+],
+"capitals": [
+"Nakuru"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-32",
+"info": {
+"abbr": "32",
+"kind": "County",
+"pop": 2162202,
+"popYear": "2019",
+"area": 7496,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kikuyu and Kalenjin",
+"park": "Lake Nakuru National Park, with flamingos and rhinos",
+"unesco": "Kenya Lake System (Nakuru and Elmenteita)",
+"known": "Lake Naivasha's flower farms and Hell's Gate",
+"company": "Flower farms round Lake Naivasha"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 47
+},
+"flagKey": "ke/KE-32",
+"capLL": [
+[
+36.07,
+-0.28
+]
+]
+},
+{
+"iso": "KE-29",
+"id": "KE-29",
+"name": "Nandi",
+"names": [
+"Nandi",
+"Nandi County"
+],
+"capitals": [
+"Kapsabet"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-29",
+"info": {
+"abbr": "29",
+"kind": "County",
+"pop": 885711,
+"popYear": "2019",
+"area": 2885,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Nandi)",
+"known": "Tea and the Nandi Hills; Kipchoge Keino's home"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 28,
+"of": 47
+},
+"flagKey": "ke/KE-29",
+"capLL": [
+[
+35.105,
+0.204
+]
+]
+},
+{
+"iso": "KE-33",
+"id": "KE-33",
+"name": "Narok",
+"names": [
+"Narok",
+"Narok County"
+],
+"capitals": [
+"Narok"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-33",
+"info": {
+"abbr": "33",
+"kind": "County",
+"pop": 1157873,
+"popYear": "2019",
+"area": 17921,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Maasai",
+"park": "Maasai Mara National Reserve and the Great Migration",
+"known": "The Maasai Mara's wildebeest migration"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 47
+},
+"flagKey": "ke/KE-33",
+"capLL": [
+[
+35.86,
+-1.078
+]
+]
+},
+{
+"iso": "KE-46",
+"id": "KE-46",
+"name": "Nyamira",
+"names": [
+"Nyamira",
+"Nyamira County"
+],
+"capitals": [
+"Nyamira"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-46",
+"info": {
+"abbr": "46",
+"kind": "County",
+"pop": 605576,
+"popYear": "2019",
+"area": 913,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Kisii (Abagusii)",
+"known": "Tea and the Kisii highlands"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 44,
+"of": 47
+},
+"flagKey": "ke/KE-46",
+"capLL": [
+[
+34.935,
+-0.567
+]
+]
+},
+{
+"iso": "KE-18",
+"id": "KE-18",
+"name": "Nyandarua",
+"names": [
+"Nyandarua",
+"Nyandarua County"
+],
+"capitals": [
+"Ol Kalou"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-18",
+"info": {
+"abbr": "18",
+"kind": "County",
+"pop": 638289,
+"popYear": "2019",
+"area": 3108,
+"flag": false,
+"facts": {
+"prov": "Central",
+"ethnic": "Kikuyu",
+"known": "Potatoes and the Aberdares' moorland",
+"park": "Aberdare National Park (part)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 47
+},
+"flagKey": "ke/KE-18",
+"capLL": [
+[
+36.38,
+-0.27
+]
+]
+},
+{
+"iso": "KE-19",
+"id": "KE-19",
+"name": "Nyeri",
+"names": [
+"Nyeri",
+"Nyeri County"
+],
+"capitals": [
+"Nyeri"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-19",
+"info": {
+"abbr": "19",
+"kind": "County",
+"pop": 759164,
+"popYear": "2019",
+"area": 2361,
+"flag": false,
+"facts": {
+"prov": "Central",
+"ethnic": "Kikuyu",
+"high": "Mount Kenya (5,199 m), Kenya's highest point",
+"unesco": "Mount Kenya National Park",
+"park": "Aberdare National Park",
+"known": "Coffee, tea, and Treetops, where Elizabeth became queen (1952)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 36,
+"of": 47
+},
+"flagKey": "ke/KE-19",
+"capLL": [
+[
+36.951,
+-0.417
+]
+]
+},
+{
+"iso": "KE-25",
+"id": "KE-25",
+"name": "Samburu",
+"names": [
+"Samburu",
+"Samburu County"
+],
+"capitals": [
+"Maralal"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-25",
+"info": {
+"abbr": "25",
+"kind": "County",
+"pop": 310327,
+"popYear": "2019",
+"area": 20183,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Samburu",
+"park": "Samburu National Reserve",
+"known": "Samburu warriors and the 'Samburu Special Five' animals"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 47
+},
+"flagKey": "ke/KE-25",
+"capLL": [
+[
+36.698,
+1.097
+]
+]
+},
+{
+"iso": "KE-41",
+"id": "KE-41",
+"name": "Siaya",
+"names": [
+"Siaya",
+"Siaya County"
+],
+"capitals": [
+"Siaya"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-41",
+"info": {
+"abbr": "41",
+"kind": "County",
+"pop": 993183,
+"popYear": "2019",
+"area": 2496,
+"flag": false,
+"facts": {
+"prov": "Nyanza",
+"ethnic": "Luo",
+"known": "Lake Victoria and Barack Obama Sr.'s home village, Kogelo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 33,
+"of": 47
+},
+"flagKey": "ke/KE-41",
+"capLL": [
+[
+34.288,
+0.061
+]
+]
+},
+{
+"iso": "KE-06",
+"id": "KE-06",
+"name": "Taita–Taveta",
+"names": [
+"Taita–Taveta",
+"Taita–Taveta County",
+"Taita Taveta",
+"Taita-Taveta"
+],
+"capitals": [
+"Mwatate"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-06",
+"info": {
+"abbr": "06",
+"kind": "County",
+"pop": 340671,
+"popYear": "2019",
+"area": 17084,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Taita",
+"park": "Tsavo East and Tsavo West National Parks",
+"known": "Tsavo's red elephants and the Taita Hills"
+},
+"coastal": true,
+"borders": [
+"Tanzania"
+],
+"areaRank": 12,
+"of": 47
+},
+"flagKey": "ke/KE-06",
+"capLL": [
+[
+38.38,
+-3.505
+]
+]
+},
+{
+"iso": "KE-04",
+"id": "KE-04",
+"name": "Tana River",
+"names": [
+"Tana River",
+"Tana River County"
+],
+"capitals": [
+"Hola"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-04",
+"info": {
+"abbr": "04",
+"kind": "County",
+"pop": 315943,
+"popYear": "2019",
+"area": 35376,
+"flag": false,
+"facts": {
+"prov": "Coast",
+"ethnic": "Pokomo and Orma",
+"river": "Tana, Kenya's longest",
+"park": "Tana River Primate Reserve",
+"known": "The Tana River delta"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 47
+},
+"flagKey": "ke/KE-04",
+"capLL": [
+[
+40.03,
+-1.5
+]
+]
+},
+{
+"iso": "KE-13",
+"id": "KE-13",
+"name": "Tharaka-Nithi",
+"names": [
+"Tharaka-Nithi",
+"Tharaka-Nithi County",
+"Tharaka Nithi",
+"Tharaka"
+],
+"capitals": [
+"Kathwana"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-13",
+"info": {
+"abbr": "13",
+"kind": "County",
+"pop": 393177,
+"popYear": "2019",
+"area": 2610,
+"flag": false,
+"facts": {
+"prov": "Eastern",
+"ethnic": "Tharaka and Chuka",
+"known": "Mount Kenya's eastern slopes and the Tharaka lowlands"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 29,
+"of": 47
+},
+"flagKey": "ke/KE-13",
+"capLL": [
+[
+37.845,
+-0.293
+]
+]
+},
+{
+"iso": "KE-26",
+"id": "KE-26",
+"name": "Trans-Nzoia",
+"names": [
+"Trans-Nzoia",
+"Trans-Nzoia County",
+"Trans Nzoia"
+],
+"capitals": [
+"Kitale"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-26",
+"info": {
+"abbr": "26",
+"kind": "County",
+"pop": 990341,
+"popYear": "2019",
+"area": 2470,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Luhya and Kalenjin",
+"park": "Saiwa Swamp National Park",
+"known": "Maize and Kitale's farms"
+},
+"coastal": false,
+"borders": [
+"Uganda"
+],
+"areaRank": 34,
+"of": 47
+},
+"flagKey": "ke/KE-26",
+"capLL": [
+[
+34.99,
+1.03
+]
+]
+},
+{
+"iso": "KE-23",
+"id": "KE-23",
+"name": "Turkana",
+"names": [
+"Turkana",
+"Turkana County"
+],
+"capitals": [
+"Lodwar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-23",
+"info": {
+"abbr": "23",
+"kind": "County",
+"pop": 926976,
+"popYear": "2019",
+"area": 98598,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Turkana",
+"wonder": "Lake Turkana, the jade sea, the world's largest desert lake",
+"unesco": "Lake Turkana National Parks",
+"known": "Lake Turkana, oil and nomadic herders",
+"park": "Central Island National Park"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"S. Sudan",
+"Uganda"
+],
+"areaRank": 1,
+"of": 47
+},
+"flagKey": "ke/KE-23",
+"capLL": [
+[
+35.57,
+3.13
+]
+]
+},
+{
+"iso": "KE-27",
+"id": "KE-27",
+"name": "Uasin Gishu",
+"names": [
+"Uasin Gishu",
+"Uasin Gishu County"
+],
+"capitals": [
+"Eldoret"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-27",
+"info": {
+"abbr": "27",
+"kind": "County",
+"pop": 1163186,
+"popYear": "2019",
+"area": 2955,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Kalenjin (Nandi and Keiyo)",
+"known": "Eldoret, the 'City of Champions' runners",
+"person": "Many Olympic runners train here"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 47
+},
+"flagKey": "ke/KE-27",
+"capLL": [
+[
+35.27,
+0.52
+]
+]
+},
+{
+"iso": "KE-38",
+"id": "KE-38",
+"name": "Vihiga",
+"names": [
+"Vihiga",
+"Vihiga County"
+],
+"capitals": [
+"Mbale",
+"Vihiga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-38",
+"info": {
+"abbr": "38",
+"kind": "County",
+"pop": 590013,
+"popYear": "2019",
+"area": 531,
+"flag": false,
+"facts": {
+"prov": "Western",
+"ethnic": "Luhya",
+"known": "Kenya's most densely farmed rural county"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 46,
+"of": 47
+},
+"flagKey": "ke/KE-38",
+"capLL": [
+[
+34.719,
+0.077
+]
+]
+},
+{
+"iso": "KE-08",
+"id": "KE-08",
+"name": "Wajir",
+"names": [
+"Wajir",
+"Wajir County"
+],
+"capitals": [
+"Wajir"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-08",
+"info": {
+"abbr": "08",
+"kind": "County",
+"pop": 781263,
+"popYear": "2019",
+"area": 55841,
+"flag": false,
+"facts": {
+"prov": "North Eastern",
+"ethnic": "Somali",
+"known": "Camel herding on the Somali border"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Somalia"
+],
+"areaRank": 3,
+"of": 47
+},
+"flagKey": "ke/KE-08",
+"capLL": [
+[
+40.05,
+1.75
+]
+]
+},
+{
+"iso": "KE-24",
+"id": "KE-24",
+"name": "West Pokot",
+"names": [
+"West Pokot",
+"West Pokot County"
+],
+"capitals": [
+"Kapenguria"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "KE-24",
+"info": {
+"abbr": "24",
+"kind": "County",
+"pop": 621241,
+"popYear": "2019",
+"area": 8418,
+"flag": false,
+"facts": {
+"prov": "Rift Valley",
+"ethnic": "Pokot",
+"known": "The Cherangani Hills and the Pokot herders"
+},
+"coastal": false,
+"borders": [
+"Uganda"
+],
+"areaRank": 16,
+"of": 47
+},
+"flagKey": "ke/KE-24",
+"capLL": [
+[
+35.112,
+1.239
+]
+]
+}
+]

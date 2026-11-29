@@ -198,6 +198,9 @@
     et: { a3: "ETH", name: "Ethiopia", noun: "region", nouns: "regions", Nouns: "Regions", style: "ethiopia", count: 14, lang: "Amharic", cont: "Africa",
       credit: "Southern regions: geoBoundaries woredas, © OpenStreetMap contributors (ODbL).",
       specials: [["People and language", "ethnic"], ["Kingdom or church", "kingdom"], ["Coffee", "coffee"]] },
+    // Kenya: 47 counties (geoBoundaries, public domain); no flag games
+    ke: { a3: "KEN", name: "Kenya", noun: "county", nouns: "counties", Nouns: "Counties", style: "kenya", count: 47, noFlags: true, lang: "Swahili", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Wildlife park", "park"], ["Former province", "prov"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

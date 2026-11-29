@@ -121,3 +121,15 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Oromia's capital is Adama, its seat in practice (in law it's Addis Ababa, outside the region), the same rule as Akershus and Pest.
   - Population is a projection, not a census (Ethiopia's last was 2007); the card says 2025.
   - Checked by screenshot: Amhara (light) and South Ethiopia (dark) show their Amharic names and flags.
+
+### Kenya (built 2026-11-29)
+
+- 47 counties (since 2013). Mombasa, Nairobi and the small western counties tap correctly at every zoom (the map's automatic small-part circles where needed).
+- Shapes: geoBoundaries' ADM1 (47 counties; RCMRD, public domain): Natural Earth has only the 8 old provinces. The Ilemi Triangle follows the disputes layer.
+- Population: the 2019 census (KNBS), the latest; they add up to the national total, 47,564,296.
+- Games 5 and 6: none: the county flags' and seals' licences weren't checked (left for later).
+- Tests: `--maps ke`: 47 parts, 47 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - No flag games for now: 21 county flags and 27 seals were downloaded, but their licences need checking one by one (a daytime job).
+  - Population is the 2019 census (Turkana at its census figure, 926,976; one list shows a higher disputed number). Each card says 2019.
+  - County seats: the official county headquarters (Kathwana for Tharaka-Nithi, Wote for Makueni, Mbale for Vihiga, Mwatate for Taita–Taveta, Rumuruti for Laikipia).

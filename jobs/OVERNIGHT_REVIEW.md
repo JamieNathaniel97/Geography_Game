@@ -263,3 +263,14 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Population is a projection, not a census (Ethiopia's last was 2007); the card says 2025.
   - Checked by screenshot: Amhara (light) and South Ethiopia (dark) show their Amharic names and flags.
 - **Waiting for data:** none. **Problems:** none.
+
+### Kenya (overnight_v8)
+
+**Built and committed.** 47 counties (since 2013). Mombasa, Nairobi and the small western counties tap correctly at every zoom (the map's automatic small-part circles where needed). Games 5 and 6: none: the county flags' and seals' licences weren't checked (left for later). Population: the 2019 census (KNBS), the latest; they add up to the national total, 47,564,296.
+
+- **Tests:** `--maps ke`: 47 parts, 47 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - No flag games for now: 21 county flags and 27 seals were downloaded, but their licences need checking one by one (a daytime job).
+  - Population is the 2019 census (Turkana at its census figure, 926,976; one list shows a higher disputed number). Each card says 2019.
+  - County seats: the official county headquarters (Kathwana for Tharaka-Nithi, Wote for Makueni, Mbale for Vihiga, Mwatate for Taita–Taveta, Rumuruti for Laikipia).
+- **Waiting for data:** none. **Problems:** none.
