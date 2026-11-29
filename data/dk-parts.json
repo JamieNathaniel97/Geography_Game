@@ -1,0 +1,294 @@
+[
+{
+"iso": "DK-84",
+"id": "DK-84",
+"name": "Capital Region of Denmark",
+"names": [
+"Capital Region of Denmark",
+"Capital Region",
+"Hovedstaden",
+"Region Hovedstaden"
+],
+"capitals": [
+"Hillerød",
+"Hillerod"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DK-84",
+"info": {
+"abbr": "84",
+"kind": "Region",
+"pop": 1947212,
+"popYear": "2026",
+"area": 2568,
+"flag": false,
+"facts": {
+"local": "Region Hovedstaden",
+"dish": "Smørrebrød (open sandwiches)",
+"drink": "Carlsberg beer",
+"festival": "The Copenhagen Jazz Festival",
+"club": "FC Copenhagen and Brøndby IF",
+"landmark": "Tivoli Gardens, and Kronborg Castle (Hamlet's Elsinore)",
+"unesco": "Kronborg Castle",
+"person": "Søren Kierkegaard (philosopher, born in Copenhagen)",
+"known": "Copenhagen: the capital, Nyhavn's harbour and its cyclists",
+"company": "Carlsberg, Novo Nordisk and Maersk",
+"city": "Copenhagen (the regional seat is Hillerød)",
+"islands": "North Zealand, Amager and Bornholm (far out in the Baltic)",
+"design": "Arne Jacobsen's Egg chair, Georg Jensen silver and Royal Copenhagen porcelain"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "dk/DK-84",
+"capLL": [
+[
+12.3,
+55.928
+]
+],
+"isles": [
+{
+"center": [
+11.55,
+57.05
+],
+"square": true,
+"ring": [
+[
+10.975,
+56.6
+],
+[
+12.125,
+56.6
+],
+[
+12.125,
+57.5
+],
+[
+10.975,
+57.5
+]
+]
+}
+]
+},
+{
+"iso": "DK-82",
+"id": "DK-82",
+"name": "Central Denmark Region",
+"names": [
+"Central Denmark Region",
+"Central Jutland",
+"Midtjylland",
+"Region Midtjylland",
+"Mid Jutland"
+],
+"capitals": [
+"Viborg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DK-82",
+"info": {
+"abbr": "82",
+"kind": "Region",
+"pop": 1383261,
+"popYear": "2026",
+"area": 13053,
+"flag": false,
+"facts": {
+"local": "Region Midtjylland",
+"club": "AGF Aarhus and FC Midtjylland",
+"river": "Gudenå, Denmark's longest river",
+"high": "Møllehøj (171 m), Denmark's highest natural point",
+"landmark": "ARoS art museum and its rainbow walkway in Aarhus",
+"known": "Aarhus, Denmark's second city, and the lakes round Silkeborg",
+"company": "Vestas (wind turbines, Aarhus)",
+"city": "Aarhus (the regional seat is Viborg)",
+"design": "Bang & Olufsen (Struer)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "dk/DK-82",
+"capLL": [
+[
+9.402,
+56.453
+]
+]
+},
+{
+"iso": "DK-81",
+"id": "DK-81",
+"name": "North Denmark Region",
+"names": [
+"North Denmark Region",
+"North Jutland",
+"North Jutland Region",
+"Nordjylland",
+"Region Nordjylland"
+],
+"capitals": [
+"Aalborg",
+"Ålborg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DK-81",
+"info": {
+"abbr": "81",
+"kind": "Region",
+"pop": 593114,
+"popYear": "2026",
+"area": 7933,
+"flag": false,
+"facts": {
+"local": "Region Nordjylland",
+"drink": "Aalborg Akvavit",
+"festival": "The Aalborg Carnival",
+"club": "AaB (Aalborg Boldspilklub)",
+"wonder": "Råbjerg Mile, a dune that wanders across the land",
+"landmark": "Grenen at Skagen, where two seas meet",
+"person": "Anna Ancher (painter, born in Skagen)",
+"known": "Skagen's light and its painters, and the Limfjord",
+"islands": "Læsø, and Vendsyssel-Thy north of the Limfjord",
+"viking": "Lindholm Høje's Viking graves and the Fyrkat ring fortress"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "dk/DK-81",
+"anchorLL": [
+10.178,
+57.323
+],
+"capLL": [
+[
+9.917,
+57.034
+]
+]
+},
+{
+"iso": "DK-85",
+"id": "DK-85",
+"name": "Region Zealand",
+"names": [
+"Region Zealand",
+"Zealand",
+"Sjælland",
+"Sjaelland",
+"Region Sjælland"
+],
+"capitals": [
+"Sorø",
+"Soro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DK-85",
+"info": {
+"abbr": "85",
+"kind": "Region",
+"pop": 858102,
+"popYear": "2026",
+"area": 7223,
+"flag": false,
+"facts": {
+"local": "Region Sjælland",
+"festival": "The Roskilde Festival",
+"wonder": "Møns Klint, white chalk cliffs above the Baltic",
+"landmark": "Roskilde Cathedral, where Denmark's kings and queens are buried",
+"unesco": "Roskilde Cathedral and Stevns Klint",
+"known": "Roskilde's festival and cathedral, and Møn's cliffs",
+"city": "Roskilde (the regional seat is Sorø)",
+"islands": "Most of Zealand, Lolland, Falster and Møn",
+"viking": "The Viking Ship Museum in Roskilde"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "dk/DK-85",
+"capLL": [
+[
+11.561,
+55.432
+]
+]
+},
+{
+"iso": "DK-83",
+"id": "DK-83",
+"name": "Region of Southern Denmark",
+"names": [
+"Region of Southern Denmark",
+"Southern Denmark",
+"Syddanmark",
+"Region Syddanmark",
+"South Denmark"
+],
+"capitals": [
+"Vejle"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DK-83",
+"info": {
+"abbr": "83",
+"kind": "Region",
+"pop": 1243914,
+"popYear": "2026",
+"area": 12191,
+"flag": false,
+"facts": {
+"local": "Region Syddanmark",
+"club": "OB (Odense Boldklub)",
+"landmark": "Egeskov Castle on Funen",
+"unesco": "The Jelling mounds, runic stones and church; Christiansfeld; the Wadden Sea",
+"person": "Hans Christian Andersen (writer, born in Odense)",
+"known": "Funen, 'the garden of Denmark', LEGOLAND and the Wadden Sea",
+"company": "LEGO (Billund) and Danfoss",
+"city": "Odense (the regional seat is Vejle)",
+"islands": "Funen, Als, Ærø and Rømø",
+"viking": "Jelling: Harald Bluetooth's runestone, 'Denmark's birth certificate'",
+"design": "LEGO bricks (Billund)"
+},
+"coastal": true,
+"borders": [
+"Germany"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "dk/DK-83",
+"capLL": [
+[
+9.533,
+55.709
+]
+]
+}
+]

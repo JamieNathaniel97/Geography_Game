@@ -144,6 +144,9 @@
     // Iceland: 8 regions (Reykjavík merged into the Capital Region); no flag games (no regional flags)
     is: { a3: "ISL", name: "Iceland", noun: "region", nouns: "regions", Nouns: "Regions", style: "iceland", count: 8, noFlags: true, lang: "Icelandic",
       specials: [["Volcano or glacier", "volc"], ["Geothermal", "geo"], ["Saga", "saga"]] },
+    // Denmark: 5 regions, Bornholm in an inset; no flag games (the regions have logos, not flags)
+    dk: { a3: "DNK", name: "Denmark", noun: "region", nouns: "regions", Nouns: "Regions", style: "denmark", count: 5, noFlags: true, lang: "Danish",
+      specials: [["Islands", "islands"], ["Viking heritage", "viking"], ["Danish design", "design"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

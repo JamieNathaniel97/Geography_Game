@@ -137,3 +137,15 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - The capitals games use each region's main town (Reykjavík, Keflavík, Borgarnes, Ísafjörður, Sauðárkrókur, Akureyri, Egilsstaðir, Selfoss), with a note on the card; the alternative was to leave Iceland out of the capitals games.
   - Populations added up from the municipalities (a municipality's code starts with its region's digit), as Statistics Iceland has no regions table for 2026.
+
+### Denmark (built 2026-11-29)
+
+- **5 regions** (*regioner*): North Denmark, Central Denmark, Southern Denmark, the Capital Region and Zealand (the Danish names count too). Bornholm, part of the Capital Region, sits in a framed inset in the Kattegat. The Faroe Islands and Greenland are left off (not regions).
+- Shapes: Natural Earth admin-1 (5, current); Bornholm moved into an inset (`INSETS` with `part_box`, so only its piece of the Capital Region moves).
+- Population: Statistics Denmark, 1 January 2026 (table FOLK1A, its open API); the regions add up to the national total, 6,025,603.
+- Games 5 and 6: none (the regions have logos, not flags or arms; the downloaded logos aren't shown).
+- Tests: `--maps dk`: 5 parts, 5 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Bornholm in a framed inset in the Kattegat (as the plan suggested); the alternative, leaving it in place, made the map wide and small on a phone.
+  - The capitals are the regional seats (Aalborg, Viborg, Vejle, Hillerød, Sorø), as on official lists; Copenhagen, Aarhus, Odense and Roskilde are on the cards as the largest cities.
+  - The regions' logos (downloaded as their 'flags') aren't shown: no flag games.

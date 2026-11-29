@@ -92,6 +92,8 @@
     latvia: { name: "Latvia", factory: () => d3.geoTransverseMercator().rotate([-24, 0]), wrap: false, fit: true },
     // Iceland: Lambert conformal conic, standard parallels 64.25°N and 65.75°N, centred on 19°W (ISN93)
     iceland: { name: "Iceland", factory: () => d3.geoConicConformal().parallels([64.25, 65.75]).rotate([19, 0]), wrap: false, fit: true },
+    // Denmark: transverse Mercator on 11°E (Bornholm sits in an inset in the Kattegat)
+    denmark: { name: "Denmark", factory: () => d3.geoTransverseMercator().rotate([-11, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
