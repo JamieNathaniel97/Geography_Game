@@ -1,0 +1,1373 @@
+[
+{
+"iso": "UA-71",
+"id": "UA-71",
+"name": "Cherkasy Oblast",
+"names": [
+"Cherkasy Oblast",
+"Cherkasy",
+"Cherkasy Region",
+"Cherkasy oblast",
+"Cherkassy"
+],
+"capitals": [
+"Cherkasy",
+"Cherkassy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-71",
+"info": {
+"abbr": "71",
+"kind": "Oblast",
+"pop": 1160744,
+"popYear": "2022",
+"area": 20903,
+"flag": true,
+"facts": {
+"local": "Cherkaska oblast",
+"river": "Dnipro",
+"person": "Taras Shevchenko (national poet, born in Moryntsi; buried at Kaniv)",
+"landmark": "Sofiyivka Park in Uman",
+"known": "Shevchenko's grave at Kaniv, and Uman's Hasidic pilgrimage",
+"hist": "Right-bank Ukraine (the Cossack Hetmanate's heart)",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 27
+},
+"flagKey": "ua/UA-71",
+"capLL": [
+[
+32.071,
+49.435
+]
+]
+},
+{
+"iso": "UA-74",
+"id": "UA-74",
+"name": "Chernihiv Oblast",
+"names": [
+"Chernihiv Oblast",
+"Chernihiv",
+"Chernihiv Region",
+"Chernihiv oblast",
+"Chernigov"
+],
+"capitals": [
+"Chernihiv",
+"Chernigov"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-74",
+"info": {
+"abbr": "74",
+"kind": "Oblast",
+"pop": 959315,
+"popYear": "2022",
+"area": 31865,
+"flag": true,
+"facts": {
+"local": "Chernihivska oblast",
+"landmark": "Chernihiv's churches, among the oldest in Ukraine",
+"known": "Medieval Chernihiv and the Desna river",
+"hist": "Siveria (Chernihiv principality)",
+"occ": "Not occupied now: Russian forces held part of it from February to April 2022"
+},
+"coastal": false,
+"borders": [
+"Belarus",
+"Russia"
+],
+"areaRank": 3,
+"of": 27
+},
+"flagKey": "ua/UA-74",
+"capLL": [
+[
+31.302,
+51.505
+]
+]
+},
+{
+"iso": "UA-77",
+"id": "UA-77",
+"name": "Chernivtsi Oblast",
+"names": [
+"Chernivtsi Oblast",
+"Chernivtsi",
+"Chernivtsi Region",
+"Chernivtsi oblast",
+"Chernovtsy",
+"Bukovina"
+],
+"capitals": [
+"Chernivtsi",
+"Czernowitz",
+"Chernovtsy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-77",
+"info": {
+"abbr": "77",
+"kind": "Oblast",
+"pop": 890457,
+"popYear": "2022",
+"area": 8097,
+"flag": true,
+"facts": {
+"local": "Chernivetska oblast",
+"unesco": "The Residence of Bukovinian and Dalmatian Metropolitans (Chernivtsi University)",
+"landmark": "Khotyn Fortress",
+"known": "Chernivtsi's Habsburg architecture and Bukovina's Romanian minority",
+"hist": "Bukovina",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [
+"Moldova",
+"Romania"
+],
+"areaRank": 25,
+"of": 27
+},
+"flagKey": "ua/UA-77",
+"capLL": [
+[
+25.922,
+48.305
+]
+]
+},
+{
+"iso": "UA-43",
+"id": "UA-43",
+"name": "Crimea",
+"names": [
+"Crimea",
+"Autonomous Republic of Crimea",
+"Krym",
+"Crimean Peninsula"
+],
+"capitals": [
+"Simferopol",
+"Simferopil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-43",
+"info": {
+"abbr": "43",
+"kind": "Autonomous republic",
+"pop": 2033700,
+"popYear": "2001",
+"area": 26081,
+"flag": true,
+"facts": {
+"local": "Avtonomna Respublika Krym",
+"dialect": "Crimean Tatar, the language of its native people",
+"dish": "Chebureki (Crimean Tatar fried pies)",
+"wonder": "The Crimean Mountains and Ai-Petri",
+"landmark": "The Swallow's Nest castle and Livadia Palace (the 1945 Yalta Conference)",
+"known": "The Black Sea resorts of Yalta and the south coast, and the Crimean Tatars",
+"hist": "The Crimean Khanate and ancient Greek Tauris",
+"occ": "Occupied and annexed by Russia in 2014; internationally recognised as part of Ukraine",
+"city": "Simferopol"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 27
+},
+"flagKey": "ua/UA-43",
+"capLL": [
+[
+34.1,
+44.952
+]
+]
+},
+{
+"iso": "UA-12",
+"id": "UA-12",
+"name": "Dnipropetrovsk Oblast",
+"names": [
+"Dnipropetrovsk Oblast",
+"Dnipropetrovsk",
+"Dnipropetrovsk Region",
+"Dnipropetrovsk oblast",
+"Dnipro Oblast",
+"Dnipropetrovs'k",
+"Dnepropetrovsk"
+],
+"capitals": [
+"Dnipro",
+"Dnipropetrovsk",
+"Dnepropetrovsk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-12",
+"info": {
+"abbr": "12",
+"kind": "Oblast",
+"pop": 3096485,
+"popYear": "2022",
+"area": 31974,
+"flag": true,
+"facts": {
+"local": "Dnipropetrovska oblast",
+"river": "Dnipro",
+"landmark": "The Menorah Centre in Dnipro",
+"known": "Dnipro and Kryvyi Rih's iron ore and steel",
+"company": "Pivdenmash (rockets, Dnipro) and ArcelorMittal Kryvyi Rih",
+"hist": "Zaporozhian Sich lands and Sloboda Ukraine",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 27
+},
+"flagKey": "ua/UA-12",
+"capLL": [
+[
+34.998,
+48.482
+]
+]
+},
+{
+"iso": "UA-14",
+"id": "UA-14",
+"name": "Donetsk Oblast",
+"names": [
+"Donetsk Oblast",
+"Donetsk",
+"Donetsk Region",
+"Donetsk oblast",
+"Donets'k"
+],
+"capitals": [
+"Kramatorsk",
+"Donetsk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-14",
+"info": {
+"abbr": "14",
+"kind": "Oblast",
+"pop": 4059372,
+"popYear": "2022",
+"area": 26517,
+"flag": true,
+"facts": {
+"local": "Donetska oblast",
+"club": "Shakhtar Donetsk",
+"landmark": "The Sviatohirsk Lavra on the Siverskyi Donets",
+"historic": "Mariupol, besieged and destroyed in 2022",
+"known": "The Donbas coal and steel region and the Sea of Azov coast",
+"hist": "The Donbas",
+"company": "Azovstal (Mariupol), destroyed in 2022",
+"occ": "Largely occupied by Russia: part since 2014, more since 2022; Russia claims to have annexed it (2022)"
+},
+"capNote": "the oblast's administration has been in Kramatorsk since 2014 (Donetsk city is occupied)",
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 11,
+"of": 27
+},
+"flagKey": "ua/UA-14",
+"capLL": [
+[
+37.534,
+48.719
+]
+]
+},
+{
+"iso": "UA-26",
+"id": "UA-26",
+"name": "Ivano-Frankivsk Oblast",
+"names": [
+"Ivano-Frankivsk Oblast",
+"Ivano-Frankivsk",
+"Ivano-Frankivsk Region",
+"Ivano-Frankivsk oblast",
+"Ivano-Frankivs'k"
+],
+"capitals": [
+"Ivano-Frankivsk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-26",
+"info": {
+"abbr": "26",
+"kind": "Oblast",
+"pop": 1351822,
+"popYear": "2022",
+"area": 13900,
+"flag": true,
+"facts": {
+"local": "Ivano-Frankivska oblast",
+"high": "Hoverla (2,061 m), Ukraine's highest point (on the Zakarpattia border)",
+"wonder": "The Carpathians and Bukovel ski resort",
+"known": "The Hutsul highlanders and the Carpathians",
+"hist": "Galicia",
+"occ": "Not occupied",
+"dish": "Banosh (Hutsul cornmeal with brynza cheese)"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 22,
+"of": 27
+},
+"flagKey": "ua/UA-26",
+"capLL": [
+[
+24.709,
+48.935
+]
+]
+},
+{
+"iso": "UA-63",
+"id": "UA-63",
+"name": "Kharkiv Oblast",
+"names": [
+"Kharkiv Oblast",
+"Kharkiv",
+"Kharkiv Region",
+"Kharkiv oblast",
+"Kharkov"
+],
+"capitals": [
+"Kharkiv",
+"Kharkov"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-63",
+"info": {
+"abbr": "63",
+"kind": "Oblast",
+"pop": 2598961,
+"popYear": "2022",
+"area": 31415,
+"flag": true,
+"facts": {
+"local": "Kharkivska oblast",
+"club": "Metalist Kharkiv",
+"landmark": "Freedom Square and the Derzhprom building in Kharkiv",
+"known": "Kharkiv, Ukraine's second city: universities, tanks and tractors",
+"hist": "Sloboda Ukraine",
+"occ": "Partly occupied in 2022; most of it retaken that September",
+"company": "Turboatom and the Malyshev tank factory"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 4,
+"of": 27
+},
+"flagKey": "ua/UA-63",
+"capLL": [
+[
+36.248,
+50.002
+]
+]
+},
+{
+"iso": "UA-65",
+"id": "UA-65",
+"name": "Kherson Oblast",
+"names": [
+"Kherson Oblast",
+"Kherson",
+"Kherson Region",
+"Kherson oblast"
+],
+"capitals": [
+"Kherson"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-65",
+"info": {
+"abbr": "65",
+"kind": "Oblast",
+"pop": 1001598,
+"popYear": "2022",
+"area": 28461,
+"flag": true,
+"facts": {
+"local": "Khersonska oblast",
+"wonder": "The Oleshky Sands, a desert, and Askania-Nova steppe reserve",
+"known": "Watermelons, and the Dnipro's mouth",
+"historic": "Kherson city, retaken from Russian occupation in November 2022",
+"hist": "Tavria",
+"occ": "Partly occupied by Russia since 2022; Russia claims to have annexed it (2022), which almost all countries reject (the land south of the Dnipro)",
+"dish": "Kherson watermelons"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 27
+},
+"flagKey": "ua/UA-65",
+"capLL": [
+[
+32.601,
+46.633
+]
+]
+},
+{
+"iso": "UA-68",
+"id": "UA-68",
+"name": "Khmelnytskyi Oblast",
+"names": [
+"Khmelnytskyi Oblast",
+"Khmelnytskyi",
+"Khmelnytskyi Region",
+"Khmelnytskyi oblast",
+"Khmel'nyts'kyy",
+"Khmelnitsky"
+],
+"capitals": [
+"Khmelnytskyi",
+"Khmelnytskyy",
+"Khmelnitsky"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-68",
+"info": {
+"abbr": "68",
+"kind": "Oblast",
+"pop": 1228829,
+"popYear": "2022",
+"area": 20645,
+"flag": true,
+"facts": {
+"local": "Khmelnytska oblast",
+"landmark": "Kamianets-Podilskyi's castle on its river loop",
+"known": "Kamianets-Podilskyi and Podolia's fortresses",
+"hist": "Podolia",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 27
+},
+"flagKey": "ua/UA-68",
+"capLL": [
+[
+26.987,
+49.422
+]
+]
+},
+{
+"iso": "UA-35",
+"id": "UA-35",
+"name": "Kirovohrad Oblast",
+"names": [
+"Kirovohrad Oblast",
+"Kirovohrad",
+"Kirovohrad Region",
+"Kirovohrad oblast",
+"Kirovograd"
+],
+"capitals": [
+"Kropyvnytskyi",
+"Kirovohrad",
+"Kropyvnytskyy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-35",
+"info": {
+"abbr": "35",
+"kind": "Oblast",
+"pop": 903712,
+"popYear": "2022",
+"area": 24588,
+"flag": true,
+"facts": {
+"local": "Kirovohradska oblast",
+"known": "The steppe heartland and Ukrainian theatre in Kropyvnytskyi",
+"hist": "New Serbia and Zaporozhian lands",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 27
+},
+"flagKey": "ua/UA-35",
+"capLL": [
+[
+32.262,
+48.508
+]
+]
+},
+{
+"iso": "UA-30",
+"id": "UA-30",
+"name": "Kyiv",
+"names": [
+"Kyiv",
+"Kiev",
+"Kyiv City",
+"Kiev City",
+"Kyiv city"
+],
+"capitals": [
+"Kyiv",
+"Kiev"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-30",
+"info": {
+"abbr": "30",
+"kind": "City with special status",
+"pop": 2952301,
+"popYear": "2022",
+"area": 839,
+"flag": true,
+"facts": {
+"local": "Kyiv (Київ)",
+"dish": "Chicken Kyiv and Kyiv cake",
+"club": "Dynamo Kyiv",
+"river": "Dnipro",
+"landmark": "Saint Sophia Cathedral and the Golden Gate",
+"unesco": "Saint Sophia Cathedral and the Kyiv Pechersk Lavra",
+"person": "Mikhail Bulgakov (writer, born in Kyiv)",
+"known": "The capital, founded over 1,400 years ago: the heart of Kyivan Rus'",
+"hist": "Kyivan Rus', the medieval state centred here",
+"occ": "Not occupied: Russia's attack on the city was beaten back in 2022",
+"company": "Naftogaz, Ukrainian Railways and Kyivstar"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 27
+},
+"flagKey": "ua/UA-30",
+"notTypo": [
+"Kyiv Oblast"
+],
+"capLL": [
+[
+30.515,
+50.435
+]
+]
+},
+{
+"iso": "UA-32",
+"id": "UA-32",
+"name": "Kyiv Oblast",
+"names": [
+"Kyiv Oblast",
+"Kyiv Region",
+"Kyiv oblast",
+"Kiev Oblast",
+"Kiev Region",
+"Kyivska oblast"
+],
+"capitals": [
+"Bila Tserkva",
+"Belaya Tserkov"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-32",
+"info": {
+"abbr": "32",
+"kind": "Oblast",
+"pop": 1795079,
+"popYear": "2022",
+"area": 28131,
+"flag": true,
+"facts": {
+"local": "Kyivska oblast",
+"river": "Dnipro",
+"landmark": "The Chernobyl exclusion zone (shared with Zhytomyr)",
+"historic": "Bucha and Irpin, occupied in 2022",
+"known": "Kyiv's suburbs, Bila Tserkva and Pereiaslav",
+"hist": "Kyivan Rus'",
+"occ": "Not occupied now: Russian forces held part of it from February to April 2022",
+"dish": "Borscht"
+},
+"capNote": "the oblast's largest town (it is run from Kyiv, outside the oblast)",
+"coastal": false,
+"borders": [
+"Belarus"
+],
+"areaRank": 8,
+"of": 27
+},
+"flagKey": "ua/UA-32",
+"anchorLL": [
+30.183,
+49.788
+],
+"notTypo": [
+"Kyiv"
+],
+"capLL": [
+[
+30.117,
+49.796
+]
+]
+},
+{
+"iso": "UA-09",
+"id": "UA-09",
+"name": "Luhansk Oblast",
+"names": [
+"Luhansk Oblast",
+"Luhansk",
+"Luhansk Region",
+"Luhansk oblast",
+"Lugansk"
+],
+"capitals": [
+"Luhansk",
+"Lugansk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-09",
+"info": {
+"abbr": "09",
+"kind": "Oblast",
+"pop": 2102921,
+"popYear": "2022",
+"area": 26684,
+"flag": true,
+"facts": {
+"local": "Luhanska oblast",
+"river": "Siverskyi Donets",
+"known": "The Donbas coalfield",
+"hist": "Sloboda Ukraine and the Donbas",
+"occ": "Almost all occupied by Russia: part since 2014, the rest since 2022; Russia claims to have annexed it (2022)",
+"company": "Coal mines and steelworks of the Donbas"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 10,
+"of": 27
+},
+"flagKey": "ua/UA-09",
+"capLL": [
+[
+39.334,
+48.57
+]
+]
+},
+{
+"iso": "UA-46",
+"id": "UA-46",
+"name": "Lviv Oblast",
+"names": [
+"Lviv Oblast",
+"Lviv",
+"Lviv Region",
+"Lviv oblast",
+"L'viv",
+"Lvov"
+],
+"capitals": [
+"Lviv",
+"Lvov",
+"Lwów",
+"Lemberg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-46",
+"info": {
+"abbr": "46",
+"kind": "Oblast",
+"pop": 2478133,
+"popYear": "2022",
+"area": 21833,
+"flag": true,
+"facts": {
+"local": "Lvivska oblast",
+"dish": "Lviv's coffee, chocolate and syrnyk (cheesecake)",
+"club": "Karpaty Lviv",
+"landmark": "Lviv's Market Square and Opera House",
+"unesco": "The Historic Centre of Lviv",
+"known": "Lviv, Ukraine's cultural capital in the west",
+"hist": "Galicia",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [
+"Poland"
+],
+"areaRank": 17,
+"of": 27
+},
+"flagKey": "ua/UA-46",
+"capLL": [
+[
+24.03,
+49.835
+]
+]
+},
+{
+"iso": "UA-48",
+"id": "UA-48",
+"name": "Mykolaiv Oblast",
+"names": [
+"Mykolaiv Oblast",
+"Mykolaiv",
+"Mykolaiv Region",
+"Mykolaiv oblast",
+"Mykolayiv",
+"Nikolaev"
+],
+"capitals": [
+"Mykolaiv",
+"Nikolaev",
+"Mykolayiv"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-48",
+"info": {
+"abbr": "48",
+"kind": "Oblast",
+"pop": 1091821,
+"popYear": "2022",
+"area": 24598,
+"flag": true,
+"facts": {
+"local": "Mykolaivska oblast",
+"river": "Southern Bug",
+"known": "Mykolaiv's shipyards, which built the Soviet aircraft carriers",
+"hist": "Yedisan and New Russia",
+"occ": "Not occupied now: Russian forces held its southern edge in 2022"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 27
+},
+"flagKey": "ua/UA-48",
+"capLL": [
+[
+31.995,
+46.975
+]
+]
+},
+{
+"iso": "UA-51",
+"id": "UA-51",
+"name": "Odesa Oblast",
+"names": [
+"Odesa Oblast",
+"Odesa",
+"Odesa Region",
+"Odesa oblast",
+"Odessa"
+],
+"capitals": [
+"Odesa",
+"Odessa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-51",
+"info": {
+"abbr": "51",
+"kind": "Oblast",
+"pop": 2351392,
+"popYear": "2022",
+"area": 33314,
+"flag": true,
+"facts": {
+"local": "Odeska oblast",
+"dish": "Odesa's fish dishes and forshmak",
+"landmark": "The Potemkin Stairs and the Opera House in Odesa",
+"unesco": "The Historic Centre of Odesa",
+"known": "Odesa, the Black Sea port city of humour and jazz, and the Danube Delta",
+"hist": "Bessarabia (Budjak) and Yedisan",
+"occ": "Not occupied"
+},
+"coastal": true,
+"borders": [
+"Moldova",
+"Romania"
+],
+"areaRank": 1,
+"of": 27
+},
+"flagKey": "ua/UA-51",
+"anchorLL": [
+30.439,
+47.003
+],
+"capLL": [
+[
+30.708,
+46.492
+]
+]
+},
+{
+"iso": "UA-53",
+"id": "UA-53",
+"name": "Poltava Oblast",
+"names": [
+"Poltava Oblast",
+"Poltava",
+"Poltava Region",
+"Poltava oblast"
+],
+"capitals": [
+"Poltava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-53",
+"info": {
+"abbr": "53",
+"kind": "Oblast",
+"pop": 1352283,
+"popYear": "2022",
+"area": 28847,
+"flag": true,
+"facts": {
+"local": "Poltavska oblast",
+"dish": "Poltava halushky (dumplings)",
+"historic": "The Battle of Poltava (1709), when Peter the Great beat Charles XII of Sweden",
+"person": "Nikolai Gogol (writer, born in Sorochyntsi)",
+"known": "Gogol's homeland, and Sorochyntsi's fair",
+"hist": "Left-bank Ukraine (the Hetmanate)",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 27
+},
+"flagKey": "ua/UA-53",
+"capLL": [
+[
+34.57,
+49.574
+]
+]
+},
+{
+"iso": "UA-56",
+"id": "UA-56",
+"name": "Rivne Oblast",
+"names": [
+"Rivne Oblast",
+"Rivne",
+"Rivne Region",
+"Rivne oblast",
+"Rovno"
+],
+"capitals": [
+"Rivne",
+"Rovno"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-56",
+"info": {
+"abbr": "56",
+"kind": "Oblast",
+"pop": 1141784,
+"popYear": "2022",
+"area": 20047,
+"flag": true,
+"facts": {
+"local": "Rivnenska oblast",
+"wonder": "The Tunnel of Love near Klevan",
+"known": "Forests and lakes of Polesia, and a nuclear power plant",
+"hist": "Volhynia",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [
+"Belarus"
+],
+"areaRank": 21,
+"of": 27
+},
+"flagKey": "ua/UA-56",
+"capLL": [
+[
+26.253,
+50.617
+]
+]
+},
+{
+"iso": "UA-40",
+"id": "UA-40",
+"name": "Sevastopol",
+"names": [
+"Sevastopol",
+"Sebastopol",
+"Sevastopil"
+],
+"capitals": [
+"Sevastopol",
+"Sebastopol",
+"Sevastopil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-40",
+"info": {
+"abbr": "40",
+"kind": "City with special status",
+"pop": 379500,
+"popYear": "2001",
+"area": 864,
+"flag": true,
+"facts": {
+"local": "Sevastopol (Севастополь)",
+"landmark": "The Monument to the Scuttled Ships",
+"unesco": "The Ancient City of Tauric Chersonese",
+"historic": "The sieges of the Crimean War (1854–55) and World War II",
+"known": "The Black Sea Fleet's home port",
+"hist": "Chersonesus, the ancient Greek city",
+"occ": "Occupied and annexed by Russia in 2014; internationally recognised as part of Ukraine"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 26,
+"of": 27
+},
+"flagKey": "ua/UA-40",
+"capLL": [
+[
+33.522,
+44.616
+]
+]
+},
+{
+"iso": "UA-59",
+"id": "UA-59",
+"name": "Sumy Oblast",
+"names": [
+"Sumy Oblast",
+"Sumy",
+"Sumy Region",
+"Sumy oblast"
+],
+"capitals": [
+"Sumy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-59",
+"info": {
+"abbr": "59",
+"kind": "Oblast",
+"pop": 1035772,
+"popYear": "2022",
+"area": 23834,
+"flag": true,
+"facts": {
+"local": "Sumska oblast",
+"known": "Old Cossack towns and the Russian border",
+"hist": "Sloboda Ukraine",
+"occ": "Not occupied now: Russian forces held part of it from February to April 2022"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 16,
+"of": 27
+},
+"flagKey": "ua/UA-59",
+"capLL": [
+[
+34.781,
+50.924
+]
+]
+},
+{
+"iso": "UA-61",
+"id": "UA-61",
+"name": "Ternopil Oblast",
+"names": [
+"Ternopil Oblast",
+"Ternopil",
+"Ternopil Region",
+"Ternopil oblast",
+"Ternopol"
+],
+"capitals": [
+"Ternopil",
+"Ternopol"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-61",
+"info": {
+"abbr": "61",
+"kind": "Oblast",
+"pop": 1021713,
+"popYear": "2022",
+"area": 13823,
+"flag": true,
+"facts": {
+"local": "Ternopilska oblast",
+"wonder": "The Optymistychna cave, one of the world's longest",
+"landmark": "The castles of Zbarazh and Terebovlia",
+"known": "Castles and caves of Podolia",
+"hist": "Galicia and Podolia",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 27
+},
+"flagKey": "ua/UA-61",
+"capLL": [
+[
+25.582,
+49.536
+]
+]
+},
+{
+"iso": "UA-05",
+"id": "UA-05",
+"name": "Vinnytsia Oblast",
+"names": [
+"Vinnytsia Oblast",
+"Vinnytsia",
+"Vinnytsia Region",
+"Vinnytsia oblast",
+"Vinnytsya",
+"Vinnitsa"
+],
+"capitals": [
+"Vinnytsia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-05",
+"info": {
+"abbr": "05",
+"kind": "Oblast",
+"pop": 1509515,
+"popYear": "2022",
+"area": 26513,
+"flag": true,
+"facts": {
+"local": "Vinnytska oblast",
+"river": "Southern Bug",
+"landmark": "The Roshen fountain in Vinnytsia, a floating light show",
+"hist": "Podolia",
+"occ": "Not occupied",
+"dish": "Varenyky (dumplings)"
+},
+"coastal": false,
+"borders": [
+"Moldova"
+],
+"areaRank": 12,
+"of": 27
+},
+"flagKey": "ua/UA-05",
+"capLL": [
+[
+28.468,
+49.233
+]
+]
+},
+{
+"iso": "UA-07",
+"id": "UA-07",
+"name": "Volyn Oblast",
+"names": [
+"Volyn Oblast",
+"Volyn",
+"Volyn Region",
+"Volyn oblast",
+"Volhynia"
+],
+"capitals": [
+"Lutsk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-07",
+"info": {
+"abbr": "07",
+"kind": "Oblast",
+"pop": 1021356,
+"popYear": "2022",
+"area": 20144,
+"flag": true,
+"facts": {
+"local": "Volynska oblast",
+"landmark": "Lubart's Castle in Lutsk",
+"known": "Lakes such as Svitiaz, and old Volhynian towns",
+"hist": "Volhynia",
+"occ": "Not occupied"
+},
+"coastal": false,
+"borders": [
+"Belarus",
+"Poland"
+],
+"areaRank": 20,
+"of": 27
+},
+"flagKey": "ua/UA-07",
+"capLL": [
+[
+25.333,
+50.747
+]
+]
+},
+{
+"iso": "UA-21",
+"id": "UA-21",
+"name": "Zakarpattia Oblast",
+"names": [
+"Zakarpattia Oblast",
+"Zakarpattia",
+"Zakarpattia Region",
+"Zakarpattia oblast",
+"Transcarpathia",
+"Zakarpattya"
+],
+"capitals": [
+"Uzhhorod",
+"Uzhgorod"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-21",
+"info": {
+"abbr": "21",
+"kind": "Oblast",
+"pop": 1244476,
+"popYear": "2022",
+"area": 12777,
+"flag": true,
+"facts": {
+"local": "Zakarpatska oblast",
+"dialect": "Rusyn, Hungarian and Romanian",
+"unesco": "The wooden tserkvas and the primeval beech forests of the Carpathians",
+"landmark": "Mukachevo's Palanok Castle",
+"known": "The Carpathians, wine and Hungarian-speaking villages beyond the mountains",
+"hist": "Transcarpathia (once Hungarian, then Czechoslovak)",
+"occ": "Not occupied",
+"dish": "Bograch (Transcarpathian goulash)"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Poland",
+"Romania",
+"Slovakia"
+],
+"areaRank": 24,
+"of": 27
+},
+"flagKey": "ua/UA-21",
+"capLL": [
+[
+22.25,
+48.63
+]
+]
+},
+{
+"iso": "UA-23",
+"id": "UA-23",
+"name": "Zaporizhzhia Oblast",
+"names": [
+"Zaporizhzhia Oblast",
+"Zaporizhzhia",
+"Zaporizhzhia Region",
+"Zaporizhzhia oblast",
+"Zaporizhia",
+"Zaporizhzhya",
+"Zaporozhye"
+],
+"capitals": [
+"Zaporizhzhia",
+"Zaporizhia",
+"Zaporozhye"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-23",
+"info": {
+"abbr": "23",
+"kind": "Oblast",
+"pop": 1638462,
+"popYear": "2022",
+"area": 27183,
+"flag": true,
+"facts": {
+"local": "Zaporizka oblast",
+"river": "Dnipro",
+"landmark": "Khortytsia island, home of the Zaporozhian Cossacks",
+"known": "The Cossacks of the Sich, the DniproHES dam and Europe's largest nuclear power plant (Enerhodar, occupied)",
+"hist": "The Zaporozhian Sich",
+"occ": "Partly occupied by Russia since 2022; Russia claims to have annexed it (2022), which almost all countries reject"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 27
+},
+"flagKey": "ua/UA-23",
+"capLL": [
+[
+35.139,
+47.838
+]
+]
+},
+{
+"iso": "UA-18",
+"id": "UA-18",
+"name": "Zhytomyr Oblast",
+"names": [
+"Zhytomyr Oblast",
+"Zhytomyr",
+"Zhytomyr Region",
+"Zhytomyr oblast",
+"Zhitomir"
+],
+"capitals": [
+"Zhytomyr",
+"Zhitomir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UA-18",
+"info": {
+"abbr": "18",
+"kind": "Oblast",
+"pop": 1179032,
+"popYear": "2022",
+"area": 29832,
+"flag": true,
+"facts": {
+"local": "Zhytomyrska oblast",
+"person": "Sergei Korolev (rocket designer, born in Zhytomyr)",
+"known": "Forests of Polesia and amber",
+"hist": "Volhynia and Polesia",
+"occ": "Not occupied now: Russian forces held part of it from February to April 2022"
+},
+"coastal": false,
+"borders": [
+"Belarus"
+],
+"areaRank": 5,
+"of": 27
+},
+"flagKey": "ua/UA-18",
+"capLL": [
+[
+28.662,
+50.246
+]
+]
+}
+]

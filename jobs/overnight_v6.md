@@ -125,3 +125,17 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Population mixes years: the regions are ELSTAT's 1 January 2025 estimates (Eurostat), Mount Athos the 2021 census (no newer figure), subtracted from Central Macedonia whose figure includes it.
   - No island ovals: the Ionian Islands and the North and South Aegean tap correctly at every zoom (100%).
   - Greek-script names (Αττική) aren't accepted as answers (the answer matcher only takes Latin script); they show on the cards as the local name.
+
+### Ukraine (built 2026-11-29)
+
+- 24 oblasts, Kyiv, the Autonomous Republic of Crimea and Sevastopol: 27 parts, in the internationally recognised borders. Ukrainian spellings shown (Kyiv, Kharkiv, Odesa); the Russian-derived English forms accepted (Kiev, Kharkov, Odessa).
+- Shapes: Natural Earth's 24 oblasts and Kyiv, plus Crimea and Sevastopol, which Natural Earth files under Russia: taken by their ISO codes with a new `EXTRA_ISO` builder option, so no OpenStreetMap (ODbL) data or credit was needed. The occupied areas are dotted from the world disputes layer (Crimea, and the 2014 lines in Donetsk and Luhansk), and tapping in them adds the dispute to the part's card.
+- Population: State Statistics Service of Ukraine, 1 January 2022 (its last estimate before the full-scale invasion) for the 24 oblasts and Kyiv (41,167,335); Crimea (2,033,700) and Sevastopol (379,500) from the 2001 Ukrainian census, shown with that year. Total 43,580,535.
+- Games 5 and 6: the official flags (27).
+- Tests: `--maps ua`: 27 parts, 27 opening their card, names accepted for another part: none, capitals without a dot: none, 27 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **The occupied parts of Zaporizhzhia and Kherson (and the occupation beyond the 2014 lines in Donetsk and Luhansk) aren't on the disputes layer:** Natural Earth only has Crimea and the 2014 lines, and there's no open, citable boundary for a front line that keeps moving. Left as it is (waiting for data); the cards' 'Occupied?' fact says so in words.
+  - The 'Occupied?' card facts are written from general knowledge up to mid-2026; the front may have moved since. Worth a read.
+  - Population: 2022 is the last official figure; Crimea and Sevastopol use the 2001 census (each card shows its year). Sevastopol's figure is the city council area's (379,500), rounded as published.
+  - Kyiv Oblast's capital is Bila Tserkva, its largest town (it is run from Kyiv, outside it), the same rule as Akershus and Pest. Donetsk Oblast's is Kramatorsk, where its administration has sat since 2014 (Donetsk accepted).
+  - Builder: a per-part `popYear` (for Crimea and Sevastopol) and `EXTRA_ISO` were added to tools/build_country.py.

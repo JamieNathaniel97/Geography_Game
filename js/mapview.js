@@ -105,6 +105,8 @@
     romania: { name: "Romania", factory: () => d3.geoStereographic().rotate([-25, -46]), wrap: false, fit: true },
     // Greece: transverse Mercator on 24°E (as the Greek Grid, GGRS87)
     greece: { name: "Greece", factory: () => d3.geoTransverseMercator().rotate([-24, 0]), wrap: false, fit: true },
+    // Ukraine: Lambert conformal conic on 31°E (standard parallels 46° and 51°N)
+    ukraine: { name: "Ukraine", factory: () => d3.geoConicConformal().parallels([46, 51]).rotate([-31, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

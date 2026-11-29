@@ -18,7 +18,7 @@ The config module has:
                     (TOTAL_TOL: a published gap allowed, e.g. South Africa's census rounding)
   DROP              Natural Earth codes left off the map (the Caribbean Netherlands)
   PARTS             {code: dict(name, capital ("" = sits out the capitals games), capNote, capAlt, names, notTypo,
-                     pop, area, kind)}
+                     pop, popYear (if not POP_YEAR), area, kind)}
   FACTS             {code: dict(...)} the card facts (see the module's docstring)
   CAP_LL            {capital: [lon, lat]} for any the place list can't find
   LANDLOCKED        True: no part is coastal, whatever its lake shores
@@ -51,6 +51,7 @@ The config module has:
                     radius instead, for a speck (South Korea's Dokdo); grey: its own grey, untappable area with that id,
                     dotted all round and labelled with `name` (Bir Tawil, claimed by neither Egypt nor Sudan)
   FLAG_FALLBACK     a folder in tools/downloads/<code>/ to take a part's image from when it has no flag (Egypt: coats/)
+  EXTRA_ISO         {code: ISO 3166-2}: a part Natural Earth files under another country (Ukraine's Crimea and Sevastopol)
   EMBLEMS           games 5 and 6 use coats of arms (the module's FLAGS folder holds them)
   FLAGS             the flag folder in tools/downloads/<code>/, if not flags/ (Austria: flags_state/, the state flags
                     with arms, since Salzburg, Vienna and Vorarlberg share one red-white civil flag)
@@ -264,7 +265,7 @@ def make_items(cfg, table, facts, prefix, flag_dir, flag_key, extra, cap_ll_cach
         cap = row.get("capital", "")
         it = {"iso": iso, "id": iso, "name": row["name"], "names": list(dict.fromkeys([row["name"]] + row.get("names", []))),
               "capitals": ([cap] + row.get("capAlt", [])) if cap else [], "cont": [getattr(cfg, "CONT", "Europe")], "car": False, "a2": iso,
-              "info": {"abbr": code, "kind": row.get("kind", ""), "pop": row["pop"], "popYear": cfg.POP_YEAR,
+              "info": {"abbr": code, "kind": row.get("kind", ""), "pop": row["pop"], "popYear": row.get("popYear", cfg.POP_YEAR),
                        "area": round(row["area"]), "flag": src.exists(), "facts": facts.get(code, {}),
                        **({"capNote": row["capNote"]} if row.get("capNote") else {}),
                        **{k: v for k, v in extra.get(iso, {}).items() if k != "anchorLL"}},
@@ -328,6 +329,8 @@ def main(code):
         parts[f"{prefix}-{c}"] = polygonal(r.geometry)
     for c, a3 in getattr(cfg, "EXTRA_A3", {}).items():  # a part that's its own "country" in Natural Earth (Åland)
         parts[f"{prefix}-{c}"] = polygonal(unary_union(list(a1[a1["adm0_a3"] == a3].geometry)))
+    for c, iso in getattr(cfg, "EXTRA_ISO", {}).items():  # a part Natural Earth files under another country (Crimea, Sevastopol)
+        parts[f"{prefix}-{c}"] = polygonal(unary_union(list(a1[a1["iso_3166_2"] == iso].geometry)))
     if getattr(cfg, "SHAPES", None):  # the parts from another file, dissolved by groups (Latvia's planning regions)
         sh = cfg.SHAPES
         g = gpd.read_file(dl / sh["file"])

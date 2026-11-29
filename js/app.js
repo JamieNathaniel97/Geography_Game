@@ -162,6 +162,9 @@
     // Greece: 13 regions and Mount Athos (a circle); no flag games (the regions have no official flags)
     gr: { a3: "GRC", name: "Greece", noun: "region", nouns: "regions", Nouns: "Regions", style: "greece", count: 14, noFlags: true, lang: "Greek",
       specials: [["Ancient site or myth", "myth"], ["Island group", "isles"], ["Olive oil, feta or wine", "food"]] },
+    // Ukraine: 24 oblasts, Kyiv, Crimea and Sevastopol (the recognised borders; the occupied areas dotted from the disputes layer)
+    ua: { a3: "UKR", name: "Ukraine", noun: "region", nouns: "regions", Nouns: "Regions", style: "ukraine", count: 27, lang: "Ukrainian",
+      specials: [["Historic region", "hist"], ["Occupied?", "occ"], ["Famous dish", "dish"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
