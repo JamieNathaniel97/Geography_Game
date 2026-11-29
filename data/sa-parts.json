@@ -1,0 +1,654 @@
+[
+{
+"iso": "SA-11",
+"id": "SA-11",
+"name": "Al-Baha",
+"names": [
+"Al-Baha",
+"Al-Baha Region",
+"Al-Baha Province",
+"Al Bahah",
+"Baha"
+],
+"capitals": [
+"Al-Baha",
+"Al Bahah",
+"Baha"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 339174,
+"popYear": "2022",
+"area": 9921,
+"flag": false,
+"facts": {
+"local": "منطقة الباحة",
+"known": "Green mountains, juniper forests and stone villages like Dhee Ain",
+"holy": "Dhee Ain's marble village",
+"terrain": "The Sarawat mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 13
+},
+"flagKey": "sa/SA-11",
+"capLL": [
+[
+41.467,
+20.013
+]
+]
+},
+{
+"iso": "SA-12",
+"id": "SA-12",
+"name": "Al-Jawf",
+"names": [
+"Al-Jawf",
+"Al-Jawf Region",
+"Al-Jawf Province",
+"Al Jawf",
+"Al-Jouf",
+"Jouf"
+],
+"capitals": [
+"Sakaka",
+"Sakakah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 595822,
+"popYear": "2022",
+"area": 85212,
+"flag": false,
+"facts": {
+"local": "منطقة الجوف",
+"known": "Olives, Dumat al-Jandal and the Marid castle",
+"holy": "Dumat al-Jandal's Umar ibn al-Khattab Mosque",
+"terrain": "The Nafud desert"
+},
+"coastal": true,
+"borders": [
+"Jordan"
+],
+"areaRank": 9,
+"of": 13
+},
+"flagKey": "sa/SA-12",
+"capLL": [
+[
+40.206,
+29.97
+]
+]
+},
+{
+"iso": "SA-14",
+"id": "SA-14",
+"name": "Asir",
+"names": [
+"Asir",
+"Asir Region",
+"Asir Province",
+"'Asir",
+"Aseer"
+],
+"capitals": [
+"Abha"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-14",
+"info": {
+"abbr": "14",
+"kind": "Region",
+"pop": 2024285,
+"popYear": "2022",
+"area": 76693,
+"flag": false,
+"facts": {
+"local": "منطقة عسير",
+"high": "Jabal Sawda (about 3,000 m), the country's highest peak",
+"unesco": "Al-Qatt Al-Asiri, women's wall painting (intangible)",
+"known": "Cool mountains, Abha and Rijal Almaa's painted stone village",
+"holy": "Rijal Almaa's stone village",
+"terrain": "The Asir mountains"
+},
+"coastal": false,
+"borders": [
+"Yemen"
+],
+"areaRank": 10,
+"of": 13
+},
+"flagKey": "sa/SA-14",
+"capLL": [
+[
+42.5,
+18.23
+]
+]
+},
+{
+"iso": "SA-04",
+"id": "SA-04",
+"name": "Eastern",
+"names": [
+"Eastern",
+"Eastern Region",
+"Eastern Province",
+"Ash Sharqiyah",
+"Ash-Sharqiyah",
+"Sharqiyah"
+],
+"capitals": [
+"Dammam"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 5125254,
+"popYear": "2022",
+"area": 672522,
+"flag": false,
+"facts": {
+"local": "المنطقة الشرقية",
+"dish": "Fish machboos",
+"club": "Al-Ettifaq and Al-Qadsiah",
+"wonder": "Al-Ahsa Oasis, one of the world's largest",
+"unesco": "Al-Ahsa Oasis",
+"known": "Oil: Ghawar, the world's largest oilfield, and Saudi Aramco in Dhahran",
+"company": "Saudi Aramco (Dhahran)",
+"holy": "Al-Ahsa's old Hofuf",
+"terrain": "The Rub' al Khali (Empty Quarter), the largest sand desert",
+"city": "Dammam (with Khobar and Dhahran)"
+},
+"coastal": true,
+"borders": [
+"Iraq",
+"Kuwait",
+"Oman",
+"Qatar",
+"United Arab Emirates",
+"Yemen"
+],
+"areaRank": 1,
+"of": 13
+},
+"flagKey": "sa/SA-04",
+"capLL": [
+[
+50.098,
+26.43
+]
+]
+},
+{
+"iso": "SA-06",
+"id": "SA-06",
+"name": "Ha'il",
+"names": [
+"Ha'il",
+"Ha'il Region",
+"Ha'il Province",
+"Hail"
+],
+"capitals": [
+"Ha'il",
+"Hail"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 746406,
+"popYear": "2022",
+"area": 103887,
+"flag": false,
+"facts": {
+"local": "منطقة حائل",
+"unesco": "The rock art of Ha'il (Jubbah and Shuwaymis)",
+"known": "Rock art, the Ha'il Rally and the poet Hatim al-Ta'i's generosity",
+"holy": "A'arif Fort",
+"terrain": "The Aja and Salma mountains and the Nafud desert"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 13
+},
+"flagKey": "sa/SA-06",
+"capLL": [
+[
+41.7,
+27.524
+]
+]
+},
+{
+"iso": "SA-09",
+"id": "SA-09",
+"name": "Jazan",
+"names": [
+"Jazan",
+"Jazan Region",
+"Jazan Province",
+"Jizan",
+"Gizan"
+],
+"capitals": [
+"Jazan",
+"Jizan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 1404997,
+"popYear": "2022",
+"area": 11671,
+"flag": false,
+"facts": {
+"local": "منطقة جازان",
+"dish": "Mangoes and Jazan coffee",
+"wonder": "The Farasan Islands",
+"known": "Mangoes, coffee and the Farasan Islands on the Red Sea",
+"holy": "Jazan's Ottoman fort",
+"terrain": "The Tihamah coastal plain and the Fifa mountains"
+},
+"coastal": true,
+"borders": [
+"Yemen"
+],
+"areaRank": 12,
+"of": 13
+},
+"flagKey": "sa/SA-09",
+"notTypo": [
+"Najran"
+],
+"capLL": [
+[
+42.551,
+16.889
+]
+]
+},
+{
+"iso": "SA-03",
+"id": "SA-03",
+"name": "Madinah",
+"names": [
+"Madinah",
+"Madinah Region",
+"Madinah Province",
+"Medina",
+"Al Madinah",
+"Al-Madinah"
+],
+"capitals": [
+"Medina",
+"Madinah",
+"Al Madinah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 2389452,
+"popYear": "2022",
+"area": 151990,
+"flag": false,
+"facts": {
+"local": "منطقة المدينة المنورة",
+"dish": "Medina dates (ajwa)",
+"landmark": "Al-Masjid an-Nabawi, the Prophet's Mosque",
+"unesco": "Hegra (Al-Hijr), Nabataean tombs at AlUla",
+"known": "Medina, Islam's second holy city, and AlUla's rock tombs",
+"holy": "The Prophet's Mosque in Medina",
+"terrain": "AlUla's sandstone canyons and Elephant Rock"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 13
+},
+"flagKey": "sa/SA-03",
+"capLL": [
+[
+39.578,
+24.502
+]
+]
+},
+{
+"iso": "SA-02",
+"id": "SA-02",
+"name": "Makkah",
+"names": [
+"Makkah",
+"Makkah Region",
+"Makkah Province",
+"Mecca",
+"Makkah al-Mukarramah"
+],
+"capitals": [
+"Mecca",
+"Makkah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 7769994,
+"popYear": "2022",
+"area": 153148,
+"flag": false,
+"facts": {
+"local": "منطقة مكة المكرمة",
+"dish": "Mutabbaq and Hijazi saleeg",
+"club": "Al-Ittihad and Al-Ahli (Jeddah)",
+"festival": "The Hajj, the pilgrimage to Mecca",
+"landmark": "The Kaaba in the Great Mosque, and the Abraj Al-Bait clock tower",
+"unesco": "Historic Jeddah, the Gate to Makkah",
+"known": "Mecca, Islam's holiest city, and Jeddah on the Red Sea",
+"city": "Jeddah (the capital is Mecca)",
+"holy": "The Masjid al-Haram and the Kaaba",
+"terrain": "The Hejaz mountains and Taif's rose gardens"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 13
+},
+"flagKey": "sa/SA-02",
+"capLL": [
+[
+39.826,
+21.423
+]
+]
+},
+{
+"iso": "SA-10",
+"id": "SA-10",
+"name": "Najran",
+"names": [
+"Najran",
+"Najran Region",
+"Najran Province"
+],
+"capitals": [
+"Najran"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 592300,
+"popYear": "2022",
+"area": 149511,
+"flag": false,
+"facts": {
+"local": "منطقة نجران",
+"unesco": "Hima Cultural Area (rock art)",
+"known": "Mud-brick houses, Al-Ukhdood ruins and the Yemeni border",
+"holy": "The Al-Ukhdood archaeological site",
+"terrain": "The Empty Quarter's edge"
+},
+"coastal": false,
+"borders": [
+"Yemen"
+],
+"areaRank": 5,
+"of": 13
+},
+"flagKey": "sa/SA-10",
+"notTypo": [
+"Jazan"
+],
+"capLL": [
+[
+44.132,
+17.507
+]
+]
+},
+{
+"iso": "SA-08",
+"id": "SA-08",
+"name": "Northern Borders",
+"names": [
+"Northern Borders",
+"Northern Borders Region",
+"Northern Borders Province",
+"Al Hudud ash Shamaliyah",
+"Northern Frontier"
+],
+"capitals": [
+"Arar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 373577,
+"popYear": "2022",
+"area": 111797,
+"flag": false,
+"facts": {
+"local": "منطقة الحدود الشمالية",
+"known": "The Iraqi border and phosphate mining",
+"holy": "Lineh's old well station",
+"terrain": "Desert steppe (the Hamad)"
+},
+"coastal": false,
+"borders": [
+"Iraq",
+"Jordan"
+],
+"areaRank": 7,
+"of": 13
+},
+"flagKey": "sa/SA-08",
+"capLL": [
+[
+41.021,
+30.99
+]
+]
+},
+{
+"iso": "SA-05",
+"id": "SA-05",
+"name": "Qassim",
+"names": [
+"Qassim",
+"Qassim Region",
+"Qassim Province",
+"Al-Qassim",
+"Al Qassim"
+],
+"capitals": [
+"Buraydah",
+"Buraidah",
+"Burayda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 1336179,
+"popYear": "2022",
+"area": 58046,
+"flag": false,
+"facts": {
+"local": "منطقة القصيم",
+"dish": "Dates (the Buraydah date festival) and kleija biscuits",
+"known": "Dates and farming in central Najd",
+"holy": "Unaizah's old town",
+"terrain": "Sand dunes and farms in the Najd"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 13
+},
+"flagKey": "sa/SA-05",
+"capLL": [
+[
+43.963,
+26.366
+]
+]
+},
+{
+"iso": "SA-01",
+"id": "SA-01",
+"name": "Riyadh",
+"names": [
+"Riyadh",
+"Riyadh Region",
+"Riyadh Province",
+"Ar Riyad",
+"Ar-Riyad"
+],
+"capitals": [
+"Riyadh",
+"Ar Riyad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 8591748,
+"popYear": "2022",
+"area": 380000,
+"flag": false,
+"facts": {
+"local": "منطقة الرياض",
+"dish": "Kabsa (spiced rice with meat)",
+"drink": "Arabic coffee (qahwa) with dates",
+"club": "Al-Hilal and Al-Nassr",
+"landmark": "The Kingdom Centre and Masmak Fort",
+"unesco": "At-Turaif in Diriyah, the first Saudi state's capital",
+"known": "The capital: government, Diriyah and the Riyadh Season festival",
+"company": "Saudi Aramco's offices, SABIC and Al Rajhi Bank",
+"holy": "Diriyah's mud-brick At-Turaif",
+"terrain": "The Najd plateau and the Edge of the World cliffs (Tuwaiq escarpment)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 13
+},
+"flagKey": "sa/SA-01",
+"capLL": [
+[
+46.771,
+24.643
+]
+]
+},
+{
+"iso": "SA-07",
+"id": "SA-07",
+"name": "Tabuk",
+"names": [
+"Tabuk",
+"Tabuk Region",
+"Tabuk Province",
+"Tabouk"
+],
+"capitals": [
+"Tabuk"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SA-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 886036,
+"popYear": "2022",
+"area": 146072,
+"flag": false,
+"facts": {
+"local": "منطقة تبوك",
+"wonder": "The Red Sea coast and NEOM's planned city",
+"known": "NEOM, the Red Sea coast and snow on Jabal al-Lawz",
+"holy": "Tabuk castle",
+"terrain": "The Hisma desert and the Midian mountains"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 13
+},
+"flagKey": "sa/SA-07",
+"anchorLL": [
+36.295,
+27.817
+],
+"capLL": [
+[
+36.555,
+28.384
+]
+]
+}
+]

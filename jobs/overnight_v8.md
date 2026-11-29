@@ -81,3 +81,18 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 **Decided by the user (2026-11-27): use the OpenStreetMap-derived boundaries (ODbL) where they're the only up-to-date source (Finland, Ukraine, Morocco, Ethiopia), with "© OpenStreetMap contributors" shown on that map (as the UK map does for Ireland, via the map credit), and the derived boundary data offered under the ODbL.**
 
 **Background:** some geoBoundaries files come from OpenStreetMap under the **ODbL** (share-alike: the app would have to credit OpenStreetMap and offer the derived boundary data under the same licence). Where a country has another source, prefer it; where it doesn't, credit "© OpenStreetMap contributors" on the map (as the UK map does for Ireland) and record it under "Decisions to check".
+
+## Results (overnight run from 2026-11-29)
+
+Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
+
+### Saudi Arabia (built 2026-11-29)
+
+- 13 regions (manatiq). Names with and without 'Al-' and both spellings accepted (Makkah / Mecca, Madinah / Medina, Jazan / Jizan). Local names in Arabic.
+- Shapes: Natural Earth's 13, current.
+- Population: the 2022 census (GASTAT), as given in the region articles; they add up to the national total, 32,175,224.
+- Games 5 and 6: none (no regional flags).
+- Tests: `--maps sa`: 13 parts, 13 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Region names use the short forms (Makkah, Madinah, Eastern, Qassim) with the Province / Region forms and the city spellings accepted; the capitals games use Mecca and Medina.
+  - Population from the region articles (which cite GASTAT's 2022 census); the sum matches the census total exactly.

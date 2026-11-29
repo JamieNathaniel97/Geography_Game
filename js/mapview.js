@@ -120,6 +120,9 @@
     philippines: { name: "Philippines", factory: () => d3.geoTransverseMercator().rotate([-122, 0]), wrap: false, fit: true },
     // Indonesia: Mercator centred on 118°E (as the national grid, the archipelago straddles the Equator)
     indonesia: { name: "Indonesia", factory: () => d3.geoMercator().rotate([-118, 0]), wrap: false, fit: true },
+    // the overnight_v8 maps
+    // Saudi Arabia: Lambert conformal conic on 45°E (standard parallels 18° and 29°N)
+    saudi: { name: "Saudi Arabia", factory: () => d3.geoConicConformal().parallels([18, 29]).rotate([-45, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

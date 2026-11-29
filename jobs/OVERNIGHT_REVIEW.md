@@ -230,3 +230,13 @@ The preview artifact holds at most 512 files and was at 507 after Thailand. **Re
   - Highland Papua's capital is shown as Wamena (the town; the seat is in Jayawijaya regency).
   - Checked by screenshot: Jakarta (light) and Bali (dark) open their cards.
 - **Waiting for data:** none. **Problems:** none.
+
+### Saudi Arabia (overnight_v8)
+
+**Built and committed.** 13 regions (manatiq). Names with and without 'Al-' and both spellings accepted (Makkah / Mecca, Madinah / Medina, Jazan / Jizan). Local names in Arabic. Games 5 and 6: none (no regional flags). Population: the 2022 census (GASTAT), as given in the region articles; they add up to the national total, 32,175,224.
+
+- **Tests:** `--maps sa`: 13 parts, 13 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Region names use the short forms (Makkah, Madinah, Eastern, Qassim) with the Province / Region forms and the city spellings accepted; the capitals games use Mecca and Medina.
+  - Population from the region articles (which cite GASTAT's 2022 census); the sum matches the census total exactly.
+- **Waiting for data:** none. **Problems:** none.
