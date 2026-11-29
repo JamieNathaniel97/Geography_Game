@@ -245,15 +245,15 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="field" id="hAnswerField"><span class="label">Multiple choice</span>
           <div class="seg" id="hMC"><button data-v="off" class="on" type="button">Off</button><button data-v="on" type="button">On</button></div>
           <p class="hint2" id="hMCHint"></p></div>
-        <div class="field" id="hLevelField"><span class="label">Level</span>
+        <div class="field" id="hLevelField"><span class="label">Difficulty</span>
           <div class="seg" id="hLevel"><button data-v="easy" class="on" type="button">Easy</button><button data-v="hard" type="button">Hard</button></div>
           <p class="hint2" id="hLevelHint"></p></div>
+        <div class="field"><span class="label">Rounds</span>
+          <div class="seg" id="hLength"><button data-v="10" class="on" type="button">10</button><button data-v="20" type="button">20</button><button data-v="50" type="button">50</button><button data-v="all" type="button">Marathon</button></div></div>
         <div class="field"><span class="label" id="hKindLabel">Kind</span><div class="seg wrap" id="hKind"></div></div>
         <div class="field"><span class="label">Era</span><div class="seg wrap" id="hEra"></div></div>
         <div class="field"><span class="label">Region</span>
           <div class="seg wrap" id="hRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
-        <div class="field"><span class="label">Rounds</span>
-          <div class="seg" id="hLength"><button data-v="10" class="on" type="button">10</button><button data-v="20" type="button">20</button><button data-v="50" type="button">50</button><button data-v="all" type="button">Marathon</button></div></div>
         <button class="btn primary" id="hStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2">History data: Wikidata (CC0) and Wikipedia (CC BY-SA). Portraits: Wikimedia Commons, each with its own credit.</p></div>
       </div>

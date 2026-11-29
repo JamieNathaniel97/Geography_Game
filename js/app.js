@@ -2226,6 +2226,7 @@
   async function startHistory(cfg) {
     await startGame("explore", cfg.region, cfg.region === "world" ? pick.view : "flat", "world");
     S.mode = "hist";
+    main.disputes = null; main.selDispute = null; // (started as Learning mode: no disputed areas' dotted lines here)
     $("jumpbar").hidden = true; // (no continent bar in the History games)
     $("giveup").hidden = false; resetGiveUp();
     $("magBtn").hidden = true; $("clock").hidden = true;
@@ -2240,6 +2241,30 @@
     if (!ok) { GG.History.stop(); S.mode = "explore"; show(); }
   }
   let histLock = null;
+
+  // The menus: a small arrow near the bottom of the panel while it has more below (a tap scrolls down); it sits just
+  // above a Start button that's inside the panel (History, Airports), else at the panel's bottom edge
+  {
+    const sheet = document.querySelector("#setup .sheet"), hint = document.createElement("button");
+    hint.className = "scrollhint"; hint.type = "button"; hint.hidden = true; hint.setAttribute("aria-label", "Scroll down for more");
+    hint.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    sheet.append(hint);
+    const panelNow = () => [...sheet.querySelectorAll(".tabpanel")].find(p => !p.hidden);
+    const place = () => {
+      const p = !$("setup").hidden && panelNow(), more = !!p && p.scrollHeight - p.scrollTop - p.clientHeight > 12;
+      if (hint.hidden !== !more) hint.hidden = !more; // (only on a change: the observer below watches it too)
+      if (!more) return;
+      const s = sheet.getBoundingClientRect(), pr = p.getBoundingClientRect();
+      const st = [...p.querySelectorAll(".btn.primary")].find(b => b.offsetParent);
+      hint.style.top = ((st ? Math.min(pr.bottom, st.getBoundingClientRect().top) : pr.bottom) - s.top - 44) + "px";
+    };
+    let queued = false;
+    const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } };
+    sheet.addEventListener("scroll", later, true);
+    window.addEventListener("resize", later);
+    new MutationObserver(later).observe($("setup"), { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
+    hint.onclick = () => { const p = panelNow(); if (p) p.scrollBy({ top: p.clientHeight * 0.7, behavior: "smooth" }); };
+  }
 
   // help: a short "how to play" pane, in place of the games (like More games)
   function showHelpPanel(on) {

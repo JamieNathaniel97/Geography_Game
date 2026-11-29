@@ -17,7 +17,7 @@
     people: { file: "data/people.json", noun: "person", nouns: "people", title: "Historical figures",
       kinds: [["all", "All"], ["leader", "Leaders"], ["scientist", "Scientists and inventors"], ["artist", "Artists and architects"],
         ["writer", "Writers and poets"], ["composer", "Composers and musicians"], ["philosopher", "Philosophers"], ["explorer", "Explorers"]],
-      kindLabel: "Kind", whichBtn: "Who?", levels: true,
+      kindLabel: "Category", whichBtn: "Who?", levels: true,
       where: "Where were they born, and where did they die?", which: "Who is it?" },
     battles: { file: "data/battles.json", noun: "battle", nouns: "battles", title: "Famous battles",
       kinds: [["all", "All"], ["land", "Land"], ["naval", "Naval"], ["siege", "Sieges"]],
@@ -52,7 +52,16 @@
   function namesOf(topic, it) {
     const n = it.name.replace(/\s*\(.*\)\s*$/, "");
     const out = [n];
-    if (topic === "people") { const parts = n.split(/\s+/); if (parts.length > 1) out.push(parts[parts.length - 1]); }
+    if (topic === "people") {
+      // the part before a comma ("Diana, Princess of Wales"), or before " of " after a number ("Henry VIII of England");
+      // the last name, but not a number, a title or an epithet ("VIII", "Jr.", "the Great", "Malcolm X"); the single names
+      // people are known by ("Jesus", "Galileo") are in the data's "also" (tools/people_aliases.py)
+      const head = n.split(",")[0].trim(), numbered = head.match(/^(.+?\s[IVXL]+)\s+of\s+/);
+      if (head !== n) out.push(head);
+      if (numbered) out.push(numbered[1]);
+      const parts = head.split(/\s+/), last = parts[parts.length - 1];
+      if (parts.length > 1 && !/\s(the|of)\s/i.test(head) && !/^([IVXL]+|Jr\.?|Sr\.?|fils|.)$/.test(last)) out.push(last);
+    }
     if (topic === "battles") out.push(n.replace(/^(battle|siege|sack|bombing|raid|attack|fall|capture)\s+(of|on|at)\s+(the\s+)?/i, ""));
     if (topic === "wrecks") out.push(n.replace(SHIP_PREFIX, ""));
     return [...new Set(out.concat(it.also || []))].filter(Boolean);
@@ -226,7 +235,7 @@
     } else {
       const inp = $("histInput");
       inp.hidden = false; inp.placeholder = `Type the ${T.noun === "person" ? "name" : T.noun === "ship" ? "ship's name" : "battle"}`;
-      setTimeout(() => inp.focus(), 50);
+      // (no keyboard until the box is tapped: it would cover the map, 2026-11-29)
       inp.oninput = () => {
         if (phase !== "which") return;
         const m = GG.nameMatches({ names: namesOf(cfg.topic, x), name: x.name }, inp.value, "names");
@@ -401,4 +410,5 @@
   });
   GG.History.giveUp = () => { if (!giveUpRound()) end(true); };
   GG.History.score = score; // (for tests)
+  GG.History.namesOf = namesOf; // (for tests: the names accepted for an item)
 })();

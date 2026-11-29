@@ -407,6 +407,15 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #apPanel > *, #histPanel > * { flex: none; }
 #setup .panelfoot { flex: 1 0 auto; display: flex; align-items: center; justify-content: center; text-align: center; }
 #setup .panelfoot .hint2 { margin: 0; }
+/* a Start button inside a scrolling panel (History, Airports) stays in view at the panel's bottom */
+#setup .tabpanel .btn.primary { position: sticky; bottom: 0; z-index: 2; box-shadow: 0 0 0 10px var(--panel); }
+/* the menus: a small arrow at the bottom of the panel while there's more below (js/app.js) */
+#setup .sheet { position: relative; }
+.scrollhint { position: absolute; left: 50%; transform: translateX(-50%); width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg); display: grid; place-items: center; z-index: 3;
+  box-shadow: 0 2px 8px rgba(0,0,0,.2); cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .scrollhint { animation: hintbob 1.6s ease-in-out 3; } }
+@keyframes hintbob { 50% { transform: translate(-50%, 3px); } }
 #apLength button:disabled { opacity: .35; cursor: default; }
 /* the lightbulb: top right of the map, above the map buttons */
 .mapctl .hintbtn { padding: 6px 9px; }

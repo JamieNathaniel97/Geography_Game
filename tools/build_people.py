@@ -202,6 +202,8 @@ def main():
     out = sorted(people.values(), key=lambda p: -p["links"])
     import people_levels
     people_levels.apply(out)  # Easy / Hard (tools/people_levels.txt)
+    import people_aliases
+    people_aliases.apply(out)  # other names accepted (Jesus, Galileo, Elvis...)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     many = [people[p]["name"] for p, s in seen_places.items() if p in people and len(s) > 1]
