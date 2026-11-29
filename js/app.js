@@ -130,6 +130,9 @@
     // Egypt: 27 governorates; games 5 and 6 use flags, or the emblem where there is no flag; Arabic names; Hala'ib dotted, Bir Tawil grey
     eg: { a3: "EGY", name: "Egypt", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "egypt", count: 27, cont: "Africa",
       emblem: "flag or emblem", emblems: "flags and emblems", lang: "Arabic", specials: [["Part of Egypt", "part"], ["Ancient sites", "sites"]] },
+    // Estonia: 15 counties; flag games
+    ee: { a3: "EST", name: "Estonia", noun: "county", nouns: "counties", Nouns: "Counties", style: "estonia", count: 15, lang: "Estonian",
+      specials: [["Islands or manor", "islands"], ["Song festival", "song"], ["Tech", "tech"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

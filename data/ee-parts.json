@@ -1,0 +1,745 @@
+[
+{
+"iso": "EE-37",
+"id": "EE-37",
+"name": "Harju County",
+"names": [
+"Harju County",
+"Harju",
+"Harjumaa",
+"Harju maakond"
+],
+"capitals": [
+"Tallinn"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-37",
+"info": {
+"abbr": "37",
+"kind": "County",
+"pop": 644758,
+"popYear": "2026",
+"area": 4333,
+"flag": true,
+"facts": {
+"local": "Harju maakond",
+"dialect": "Northern Estonian, the basis of standard Estonian",
+"dish": "Kiluvõileib (sprat sandwich on black bread)",
+"drink": "Vana Tallinn liqueur",
+"festival": "The Song and Dance Celebration at the Tallinn Song Festival Grounds",
+"club": "FC Flora and FCI Levadia (Tallinn)",
+"river": "Pirita River",
+"wonder": "Jägala Waterfall, Estonia's widest natural waterfall",
+"historic": "Harjumaa, an ancient Estonian county",
+"landmark": "Tallinn's Old Town walls and Toompea Castle",
+"unesco": "The Historic Centre (Old Town) of Tallinn",
+"person": "Kaja Kallas (prime minister, then the EU's foreign policy chief)",
+"known": "The capital: a medieval Old Town and a busy tech start-up scene",
+"company": "Skype (built by Estonian engineers in Tallinn) and Bolt",
+"islands": "Naissaar, Aegna and Prangli",
+"song": "The Song Festival Grounds (Lauluväljak), where the Singing Revolution's crowds gathered",
+"tech": "Skype and Bolt; NATO's cyber defence centre (CCDCOE)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "ee/EE-37",
+"capLL": [
+[
+24.728,
+59.434
+]
+]
+},
+{
+"iso": "EE-39",
+"id": "EE-39",
+"name": "Hiiu County",
+"names": [
+"Hiiu County",
+"Hiiu",
+"Hiiumaa",
+"Hiiu maakond"
+],
+"capitals": [
+"Kärdla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-39",
+"info": {
+"abbr": "39",
+"kind": "County",
+"pop": 8330,
+"popYear": "2026",
+"area": 1023,
+"flag": true,
+"facts": {
+"local": "Hiiu maakond",
+"dialect": "The Hiiumaa island dialect",
+"landmark": "Kõpu Lighthouse (1531), one of the oldest working lighthouses in the world",
+"historic": "Dagö, its old Swedish and German name",
+"known": "Estonia's second-largest island: forests, lighthouses and quiet beaches",
+"islands": "Hiiumaa, Estonia's second-largest island, and Kassari"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "ee/EE-39",
+"capLL": [
+[
+22.749,
+58.998
+]
+]
+},
+{
+"iso": "EE-45",
+"id": "EE-45",
+"name": "Ida-Viru County",
+"names": [
+"Ida-Viru County",
+"Ida-Viru",
+"Ida-Virumaa",
+"Ida-Viru maakond"
+],
+"capitals": [
+"Jõhvi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-45",
+"info": {
+"abbr": "45",
+"kind": "County",
+"pop": 127909,
+"popYear": "2026",
+"area": 2972,
+"flag": true,
+"facts": {
+"local": "Ida-Viru maakond",
+"dialect": "Mostly Russian-speaking; north-eastern coastal Estonian",
+"river": "Narva River (the border with Russia)",
+"wonder": "Valaste waterfall, Estonia's highest (about 30 m), on the limestone cliff (klint)",
+"historic": "Virumaa, an ancient Estonian county",
+"landmark": "Narva Castle (Hermann Castle), facing Russia's Ivangorod across the river, and Pühtitsa Convent in Kuremäe",
+"person": "Paul Keres (chess grandmaster, born in Narva)",
+"known": "Oil shale mining and power stations; Estonia's Russian-speaking north-east",
+"company": "Eesti Energia's oil shale power plants near Narva",
+"city": "Narva (the county seat is Jõhvi)",
+"club": "JK Narva Trans"
+},
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "ee/EE-45",
+"capLL": [
+[
+27.414,
+59.357
+]
+]
+},
+{
+"iso": "EE-52",
+"id": "EE-52",
+"name": "Järva County",
+"names": [
+"Järva County",
+"Järva",
+"Järvamaa",
+"Järva maakond"
+],
+"capitals": [
+"Paide"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-52",
+"info": {
+"abbr": "52",
+"kind": "County",
+"pop": 29573,
+"popYear": "2026",
+"area": 2460,
+"flag": true,
+"facts": {
+"local": "Järva maakond",
+"festival": "The Opinion Festival (Arvamusfestival) in Paide",
+"club": "Paide Linnameeskond",
+"river": "The Pärnu River (it rises here)",
+"historic": "Järvamaa, an ancient Estonian county",
+"landmark": "Paide castle hill (Vallimägi) and its tower",
+"person": "Arvo Pärt (composer, born in Paide)",
+"known": "Paide is called the 'heart of Estonia', at its centre"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "ee/EE-52",
+"capLL": [
+[
+25.562,
+58.886
+]
+]
+},
+{
+"iso": "EE-50",
+"id": "EE-50",
+"name": "Jõgeva County",
+"names": [
+"Jõgeva County",
+"Jõgeva",
+"Jõgevamaa",
+"Jõgeva maakond"
+],
+"capitals": [
+"Jõgeva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-50",
+"info": {
+"abbr": "50",
+"kind": "County",
+"pop": 26526,
+"popYear": "2026",
+"area": 2604,
+"flag": true,
+"facts": {
+"local": "Jõgeva maakond",
+"river": "Pedja River",
+"wonder": "Endla Nature Reserve (bogs and springs)",
+"landmark": "Palamuse, the village of Oskar Luts's novel Kevade (Spring)",
+"person": "Oskar Luts (writer, born in Palamuse)",
+"known": "Estonia's 'cold pole' (−43.5 °C in 1940) and the Old Believers' onion villages on Lake Peipus",
+"dish": "Peipus onions and smoked fish"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "ee/EE-50",
+"capLL": [
+[
+26.394,
+58.746
+]
+]
+},
+{
+"iso": "EE-56",
+"id": "EE-56",
+"name": "Lääne County",
+"names": [
+"Lääne County",
+"Lääne",
+"Läänemaa",
+"Lääne maakond"
+],
+"capitals": [
+"Haapsalu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-56",
+"info": {
+"abbr": "56",
+"kind": "County",
+"pop": 20200,
+"popYear": "2026",
+"area": 2383,
+"flag": true,
+"facts": {
+"local": "Lääne maakond",
+"festival": "The White Lady Days in Haapsalu",
+"wonder": "Matsalu National Park, a stop for huge flocks of migrating birds",
+"historic": "Läänemaa, part of the medieval Bishopric of Ösel–Wiek",
+"landmark": "Haapsalu Episcopal Castle and its White Lady legend",
+"person": "Cyrillus Kreek (composer)",
+"known": "Haapsalu's healing mud spas, and the old Swedish villages of the coast",
+"islands": "Vormsi, once a Swedish-speaking island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "ee/EE-56",
+"capLL": [
+[
+23.541,
+58.943
+]
+]
+},
+{
+"iso": "EE-60",
+"id": "EE-60",
+"name": "Lääne-Viru County",
+"names": [
+"Lääne-Viru County",
+"Lääne-Viru",
+"Lääne-Virumaa",
+"Lääne-Viru maakond"
+],
+"capitals": [
+"Rakvere"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-60",
+"info": {
+"abbr": "60",
+"kind": "County",
+"pop": 58309,
+"popYear": "2026",
+"area": 3696,
+"flag": true,
+"facts": {
+"local": "Lääne-Viru maakond",
+"high": "Emumägi (166 m), the top of the Pandivere Upland",
+"wonder": "Lahemaa National Park (shared with Harju)",
+"historic": "Virumaa, an ancient Estonian county",
+"landmark": "Rakvere Castle and the giant Tarvas (aurochs) statue",
+"unesco": "The Struve Geodetic Arc (its Simuna and Võivere points)",
+"known": "Lahemaa's manors and coast, and the Pandivere Upland",
+"company": "Rakvere Lihakombinaat (meat products)",
+"islands": "Palmse, Sagadi and Vihula manors in Lahemaa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "ee/EE-60",
+"capLL": [
+[
+26.355,
+59.346
+]
+]
+},
+{
+"iso": "EE-68",
+"id": "EE-68",
+"name": "Pärnu County",
+"names": [
+"Pärnu County",
+"Pärnu",
+"Pärnumaa",
+"Pärnu maakond"
+],
+"capitals": [
+"Pärnu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-68",
+"info": {
+"abbr": "68",
+"kind": "County",
+"pop": 87015,
+"popYear": "2026",
+"area": 4807,
+"flag": true,
+"facts": {
+"local": "Pärnu maakond",
+"festival": "Weekend Festival Baltic and the Pärnu Music Festival",
+"club": "Pärnu JK Vaprus",
+"river": "Pärnu River",
+"wonder": "Soomaa National Park, known for its flooded 'fifth season'",
+"person": "Lydia Koidula (poet, born in Vändra)",
+"known": "Pärnu, Estonia's summer capital: beaches and spa resorts",
+"landmark": "Pärnu's beach and the Tallinn Gate",
+"islands": "Kihnu, whose culture is on UNESCO's intangible heritage list",
+"song": "Lydia Koidula's poems became the first Song Festival's songs"
+},
+"coastal": true,
+"borders": [
+"Latvia"
+],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "ee/EE-68",
+"capLL": [
+[
+24.514,
+58.375
+]
+]
+},
+{
+"iso": "EE-64",
+"id": "EE-64",
+"name": "Põlva County",
+"names": [
+"Põlva County",
+"Põlva",
+"Põlvamaa",
+"Põlva maakond"
+],
+"capitals": [
+"Põlva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-64",
+"info": {
+"abbr": "64",
+"kind": "County",
+"pop": 23223,
+"popYear": "2026",
+"area": 2165,
+"flag": true,
+"facts": {
+"local": "Põlva maakond",
+"dialect": "Võro (South Estonian)",
+"river": "Ahja River",
+"wonder": "The Taevaskoja sandstone cliffs on the Ahja River",
+"historic": "Part of Setomaa, the Seto people's land",
+"landmark": "The Piusa sand caves",
+"known": "Sandstone valleys, lakes and old farm villages"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "ee/EE-64",
+"capLL": [
+[
+27.069,
+58.06
+]
+]
+},
+{
+"iso": "EE-71",
+"id": "EE-71",
+"name": "Rapla County",
+"names": [
+"Rapla County",
+"Rapla",
+"Raplamaa",
+"Rapla maakond"
+],
+"capitals": [
+"Rapla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-71",
+"info": {
+"abbr": "71",
+"kind": "County",
+"pop": 33733,
+"popYear": "2026",
+"area": 2980,
+"flag": true,
+"facts": {
+"local": "Rapla maakond",
+"landmark": "Rapla's twin-spired church",
+"known": "Farmland, quarries and old manor houses"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "ee/EE-71",
+"capLL": [
+[
+24.793,
+59.007
+]
+]
+},
+{
+"iso": "EE-74",
+"id": "EE-74",
+"name": "Saare County",
+"names": [
+"Saare County",
+"Saare",
+"Saaremaa",
+"Saare maakond"
+],
+"capitals": [
+"Kuressaare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-74",
+"info": {
+"abbr": "74",
+"kind": "County",
+"pop": 31521,
+"popYear": "2026",
+"area": 2922,
+"flag": true,
+"facts": {
+"local": "Saare maakond",
+"drink": "Saaremaa beer and Saaremaa vodka",
+"festival": "Saaremaa Opera Days in Kuressaare",
+"wonder": "The Kaali meteorite crater",
+"historic": "Ösel, once the heart of the Bishopric of Ösel–Wiek",
+"landmark": "Kuressaare Episcopal Castle, the best-preserved medieval castle in the Baltics",
+"person": "Ott Tänak (World Rally Champion, born on Saaremaa)",
+"known": "Windmills, juniper and dolomite on Estonia's biggest island",
+"islands": "Saaremaa, Estonia's largest island, and Muhu"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "ee/EE-74",
+"capLL": [
+[
+22.485,
+58.253
+]
+]
+},
+{
+"iso": "EE-79",
+"id": "EE-79",
+"name": "Tartu County",
+"names": [
+"Tartu County",
+"Tartu",
+"Tartumaa",
+"Tartu maakond"
+],
+"capitals": [
+"Tartu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-79",
+"info": {
+"abbr": "79",
+"kind": "County",
+"pop": 164825,
+"popYear": "2026",
+"area": 2993,
+"flag": true,
+"facts": {
+"local": "Tartu maakond",
+"drink": "A. Le Coq beer, brewed in Tartu",
+"club": "Tartu JK Tammeka",
+"river": "Emajõgi",
+"historic": "Tartumaa; Tartu (Dorpat) was a Hanseatic town",
+"landmark": "The Tartu Cathedral ruins on Toome Hill",
+"unesco": "The Struve Geodetic Arc, which starts at Tartu Observatory",
+"person": "Kerli (singer, born in Elva)",
+"known": "The University of Tartu (1632) and Estonia's student life; European Capital of Culture in 2024",
+"company": "A. Le Coq brewery",
+"song": "The first Estonian Song Festival was held in Tartu in 1869"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "ee/EE-79",
+"capLL": [
+[
+26.71,
+58.384
+]
+]
+},
+{
+"iso": "EE-81",
+"id": "EE-81",
+"name": "Valga County",
+"names": [
+"Valga County",
+"Valga",
+"Valgamaa",
+"Valga maakond"
+],
+"capitals": [
+"Valga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-81",
+"info": {
+"abbr": "81",
+"kind": "County",
+"pop": 27034,
+"popYear": "2026",
+"area": 2044,
+"flag": true,
+"facts": {
+"local": "Valga maakond",
+"wonder": "The Otepää hills and lakes",
+"festival": "The Tartu Ski Marathon, which starts in Otepää",
+"known": "Valga, a town shared with Latvia's Valka, and Otepää, Estonia's winter capital"
+},
+"coastal": false,
+"borders": [
+"Latvia"
+],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "ee/EE-81",
+"capLL": [
+[
+26.047,
+57.778
+]
+]
+},
+{
+"iso": "EE-84",
+"id": "EE-84",
+"name": "Viljandi County",
+"names": [
+"Viljandi County",
+"Viljandi",
+"Viljandimaa",
+"Viljandi maakond"
+],
+"capitals": [
+"Viljandi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-84",
+"info": {
+"abbr": "84",
+"kind": "County",
+"pop": 44598,
+"popYear": "2026",
+"area": 3422,
+"flag": true,
+"facts": {
+"local": "Viljandi maakond",
+"festival": "The Viljandi Folk Music Festival",
+"historic": "Sakala, an ancient Estonian county",
+"landmark": "The Order castle ruins in Viljandi and their suspension bridge",
+"wonder": "Soomaa National Park (shared with Pärnu)",
+"known": "Folk music and the Estonian Traditional Music Centre"
+},
+"coastal": false,
+"borders": [
+"Latvia"
+],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "ee/EE-84",
+"capLL": [
+[
+25.59,
+58.364
+]
+]
+},
+{
+"iso": "EE-87",
+"id": "EE-87",
+"name": "Võru County",
+"names": [
+"Võru County",
+"Võru",
+"Võrumaa",
+"Võru maakond"
+],
+"capitals": [
+"Võru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "EE-87",
+"info": {
+"abbr": "87",
+"kind": "County",
+"pop": 33191,
+"popYear": "2026",
+"area": 2305,
+"flag": true,
+"facts": {
+"local": "Võru maakond",
+"dialect": "Võro (South Estonian), a language of its own",
+"high": "Suur Munamägi (318 m), the highest point in the Baltic states",
+"historic": "Setomaa, the Seto people's land",
+"festival": "Seto Kingdom Day",
+"wonder": "Haanja Nature Park",
+"landmark": "The observation tower on Suur Munamägi",
+"unesco": "The smoke sauna tradition of Võromaa (UNESCO intangible heritage)",
+"person": "Erki Nool (Olympic decathlon champion, born in Võru)",
+"known": "Smoke saunas, hills and lakes, and the Võro language"
+},
+"coastal": false,
+"borders": [
+"Latvia",
+"Russia"
+],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "ee/EE-87",
+"capLL": [
+[
+27.006,
+57.834
+]
+]
+}
+]

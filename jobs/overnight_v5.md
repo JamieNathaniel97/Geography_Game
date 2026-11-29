@@ -89,3 +89,16 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 **Decided by the user (2026-11-27): use the OpenStreetMap-derived boundaries (ODbL) where they're the only up-to-date source (Finland, Ukraine, Morocco, Ethiopia), with "© OpenStreetMap contributors" shown on that map (as the UK map does for Ireland, via the map credit), and the derived boundary data offered under the ODbL.**
 
 **Background:** some geoBoundaries files come from OpenStreetMap under the **ODbL** (share-alike: the app would have to credit OpenStreetMap and offer the derived boundary data under the same licence). Where a country has another source, prefer it; where it doesn't, credit "© OpenStreetMap contributors" on the map (as the UK map does for Ireland) and record it under "Decisions to check".
+
+## Results (overnight run from 2026-11-29)
+
+Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
+
+### Estonia (built 2026-11-29)
+
+- 15 counties from Natural Earth (current); `NE_FIX` maps Natural Earth's pre-2022 county codes to the current ISO codes.
+- Population: Statistics Estonia, 1 January 2026 (RV0240, its open API), 1,360,745; the counties add up exactly.
+- 15 flags (games 5 and 6); 3 detail tiles (151 KB).
+- Tests: `--maps ee` all passed (tap accuracy 100% at every zoom); the quick set passed.
+- **Decisions to check:** the 2026 population (a year newer than Wikidata's, from the national statistics API directly);
+  no demonyms on the cards (no settled English ones for Estonia's counties).

@@ -83,6 +83,9 @@
     malaysia: { name: "Malaysia", factory: () => d3.geoMercator(), wrap: false, fit: true },
     // Egypt: Lambert conformal conic, standard parallels 24°N and 30°N, centred on 30.5°E
     egypt: { name: "Egypt", factory: () => d3.geoConicConformal().parallels([24, 30]).rotate([-30.5, 0]), wrap: false, fit: true },
+    // the overnight_v5 maps
+    // Estonia: Lambert conformal conic, standard parallels 58°N and 59.33°N, centred on 24°E (L-EST97)
+    estonia: { name: "Estonia", factory: () => d3.geoConicConformal().parallels([58, 59.333]).rotate([-24, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

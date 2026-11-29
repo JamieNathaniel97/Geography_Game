@@ -17,3 +17,14 @@ what's most worth a look).
 ## Countries
 
 (Filled in as each country is built.)
+
+### Estonia (overnight_v5)
+
+**Built and committed.** 15 counties, flag games, Learning cards (Estonia's extra facts: islands or manor, song festival,
+tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 2026, adding up exactly to 1,360,745.
+
+- **Tests:** `--maps ee`: 15 parts, all open their card, no cross-matched names, all capitals dotted, 15 flags, tap accuracy
+  100% (whole map, ×2.5, zoomed in). The quick set: 208 passed.
+- **Decisions to check:** the 2026 population figures (newer than Wikidata's 2023–2024 mix, fetched from Statistics
+  Estonia's API); Natural Earth's old county codes mapped to the current ones (`NE_FIX`); no demonyms on the cards.
+- **Waiting for data:** none. **Problems:** none.
