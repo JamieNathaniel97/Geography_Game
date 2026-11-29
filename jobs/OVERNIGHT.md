@@ -51,7 +51,7 @@ Each batch file has the countries, their decisions, their card facts (approved b
 a country here when its commit is made (or mark it "stashed: see the review").
 
 1. [overnight_v5.md](overnight_v5.md): [x] Norway, [x] Denmark, [x] Finland, [x] Iceland, [x] Estonia, [x] Latvia, [x] Lithuania
-2. [overnight_v6.md](overnight_v6.md): [x] Greece, [ ] Turkey, [x] Ukraine, [x] Romania, [x] Hungary
+2. [overnight_v6.md](overnight_v6.md): [x] Greece, [x] Turkey, [x] Ukraine, [x] Romania, [x] Hungary
 3. [overnight_v7.md](overnight_v7.md): [ ] Vietnam, [ ] Thailand, [ ] the Philippines, [ ] Indonesia, [ ] Pakistan
 4. [overnight_v8.md](overnight_v8.md): [ ] Morocco, [ ] Kenya, [ ] Ethiopia, [ ] Saudi Arabia, [ ] Iran
 5. [overnight_v9.md](overnight_v9.md): [ ] Croatia, [ ] Serbia, [ ] Bulgaria, [ ] Slovakia, [ ] Slovenia

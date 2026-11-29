@@ -165,10 +165,15 @@
     // Ukraine: 24 oblasts, Kyiv, Crimea and Sevastopol (the recognised borders; the occupied areas dotted from the disputes layer)
     ua: { a3: "UKR", name: "Ukraine", noun: "region", nouns: "regions", Nouns: "Regions", style: "ukraine", count: 27, lang: "Ukrainian",
       specials: [["Historic region", "hist"], ["Occupied?", "occ"], ["Famous dish", "dish"]] },
+    // Turkey: 81 provinces, with its 7 geographic regions as a region filter; listed in Europe and Asia; no flag games (the provinces have logos)
+    tr: { a3: "TUR", name: "Turkey", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "turkey", count: 81, noFlags: true, lang: "Turkish",
+      cont: ["Europe", "Asia"], groups: [["mar", "Marmara"], ["aeg", "Aegean"], ["med", "Mediterranean"], ["cen", "Central Anatolia"], ["blk", "Black Sea"],
+      ["eas", "Eastern Anatolia"], ["sea", "Southeastern Anatolia"]],
+      specials: [["Region", "region"], ["Ancient civilisation", "civ"], ["Kebab or sweet", "food"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
-      noFlags: !!m.noFlags, ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
+      noFlags: !!m.noFlags, ...(m.groups ? { groups: m.groups } : {}), ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
       load: once(d, () => GG.loadCountry(d, geoWorld.lakes, m.flagDir)) };
   });
   // countries with two sets of parts: the Set switch on the country page, and in Learning mode
@@ -269,6 +274,11 @@
     // (enclaves, independent countries drawn on the map: Learning mode only, like Italy's)
     REGIONS[m.region || m.style] = { name: m.name + (m.sub ? ` (${m.nouns})` : ""), us: true, data: d,
       test: c => !c.info.enclave || S.mode === "explore" };
+    // a map's own regions (Turkey's geographic regions): the parts whose card fact (groupField, default "region") matches
+    (m.groups || []).forEach(([key, label]) => {
+      REGIONS[`${m.region || m.style}-${key}`] = { name: `${m.name}: ${label}`, us: true, data: d,
+        test: c => !!c.info.facts && c.info.facts[m.groupField || "region"] === label };
+    });
   });
   [["uk", "historic"], ["ukc", "ceremonial"]].forEach(([d]) => {
     const all = c => !c.info.cd || S.cd || S.mode === "explore";
@@ -1897,8 +1907,18 @@
       $("cpGames").querySelectorAll('[data-v="findcap"], [data-v="namecap"]').forEach(b => { b.textContent = capsLabel; });
       segSelect($("cpGames"), pick.mode);
       // Britain and Ireland: county set, region and the Crown Dependencies, chosen before each game
-      const uk = pick.data === "uk" || pick.data === "ukc";
-      $("cpOpts").hidden = !uk || !!m.own; // (Ireland's own page: just its counties)
+      const uk = pick.data === "uk" || pick.data === "ukc", groups = ds.groups;
+      $("cpOpts").hidden = !(uk || groups) || !!m.own; // (Ireland's own page: just its counties)
+      // the Region picker: Britain and Ireland's nations, or a map's own regions (Turkey's), in a wrapping grid
+      const cpr = $("cpRegion");
+      if (!cpr.dataset.uk) cpr.dataset.uk = cpr.innerHTML;
+      cpr.classList.toggle("wrap", !!groups);
+      cpr.innerHTML = groups ? `<button data-v="all" type="button">All</button>` + groups.map(([k, l]) => `<button data-v="-${k}" type="button">${esc(l)}</button>`).join("")
+        : cpr.dataset.uk;
+      if (groups) {
+        $("cpSetField").hidden = true; $("cpCDField").hidden = true;
+        segSelect(cpr, pick.region.slice(ds.region.length) || "all");
+      }
       // no county in Ireland has a registered flag: no flag games there (shown again for every other choice)
       const noFlags = (uk && /-ire$/.test(pick.region)) || !!DATASETS[pick.data].noFlags;
       // India: union territories on or off
@@ -1961,7 +1981,8 @@
   });
   $("cpRegion").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    pick.region = pick.data + (b.dataset.v === "all" ? "" : b.dataset.v);
+    const base = DATASETS[pick.data].groups ? DATASETS[pick.data].region : pick.data; // (the UK's region keys are its set's: "ukc-eng")
+    pick.region = base + (b.dataset.v === "all" ? "" : b.dataset.v);
     showData(); showOptions();
   });
   $("cpES").addEventListener("click", e => {

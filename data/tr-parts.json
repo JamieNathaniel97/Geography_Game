@@ -1,0 +1,3665 @@
+[
+{
+"iso": "TR-01",
+"id": "TR-01",
+"name": "Adana",
+"names": [
+"Adana",
+"Adana Province",
+"Adana ili"
+],
+"capitals": [
+"Adana"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 2280484,
+"popYear": "2024",
+"area": 13844,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"food": "Adana kebab, spicy minced lamb on a skewer",
+"river": "Seyhan",
+"landmark": "The Stone Bridge (Taşköprü), Roman, still in use",
+"known": "Turkey's cotton plain, Çukurova",
+"civ": "The Hittites, then the Romans (Roman Adana)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 81
+},
+"flagKey": "tr/TR-01",
+"capLL": [
+[
+35.318,
+36.997
+]
+]
+},
+{
+"iso": "TR-02",
+"id": "TR-02",
+"name": "Adıyaman",
+"names": [
+"Adıyaman",
+"Adiyaman",
+"Adıyaman Province",
+"Adıyaman ili"
+],
+"capitals": [
+"Adıyaman",
+"Adiyaman"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 611037,
+"popYear": "2024",
+"area": 7337,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"unesco": "Mount Nemrut, the great stone heads of King Antiochus",
+"civ": "The Kingdom of Commagene",
+"food": "Çiğ köfte"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 45,
+"of": 81
+},
+"flagKey": "tr/TR-02",
+"capLL": [
+[
+38.28,
+37.77
+]
+]
+},
+{
+"iso": "TR-03",
+"id": "TR-03",
+"name": "Afyonkarahisar",
+"names": [
+"Afyonkarahisar",
+"Afyonkarahisar Province",
+"Afyonkarahisar ili",
+"Afyon"
+],
+"capitals": [
+"Afyonkarahisar",
+"Afyon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 750193,
+"popYear": "2024",
+"area": 14016,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"food": "Kaymak (clotted cream) and sucuk sausage",
+"known": "Thermal springs, marble and opium poppies",
+"civ": "The Phrygians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 81
+},
+"flagKey": "tr/TR-03",
+"capLL": [
+[
+30.543,
+38.757
+]
+]
+},
+{
+"iso": "TR-68",
+"id": "TR-68",
+"name": "Aksaray",
+"names": [
+"Aksaray",
+"Aksaray Province",
+"Aksaray ili"
+],
+"capitals": [
+"Aksaray"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-68",
+"info": {
+"abbr": "68",
+"kind": "Province",
+"pop": 439474,
+"popYear": "2024",
+"area": 7659,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"wonder": "The Ihlara Valley and Mount Hasan",
+"known": "The Ihlara Valley and Lake Tuz (Salt Lake)",
+"civ": "Byzantine cave churches in the Ihlara Valley"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 41,
+"of": 81
+},
+"flagKey": "tr/TR-68",
+"notTypo": [
+"Ankara"
+],
+"capLL": [
+[
+34.029,
+38.369
+]
+]
+},
+{
+"iso": "TR-05",
+"id": "TR-05",
+"name": "Amasya",
+"names": [
+"Amasya",
+"Amasya Province",
+"Amasya ili"
+],
+"capitals": [
+"Amasya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 342378,
+"popYear": "2024",
+"area": 5628,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"landmark": "The rock-cut tombs of the Pontic kings above the Yeşilırmak",
+"known": "Apples and the Pontic kings' tombs",
+"civ": "The Kingdom of Pontus (Amaseia was its capital)",
+"person": "Strabo (geographer, born in Amaseia)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 60,
+"of": 81
+},
+"flagKey": "tr/TR-05",
+"capLL": [
+[
+35.833,
+40.654
+]
+]
+},
+{
+"iso": "TR-06",
+"id": "TR-06",
+"name": "Ankara",
+"names": [
+"Ankara",
+"Ankara Province",
+"Ankara ili"
+],
+"capitals": [
+"Ankara"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 5864049,
+"popYear": "2024",
+"area": 25632,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"food": "Ankara tava (lamb and rice)",
+"landmark": "Anıtkabir, Atatürk's mausoleum",
+"known": "The capital since 1923, Atatürk's choice",
+"civ": "The Phrygians, then the Galatians (Ancyra)",
+"club": "Ankaragücü and Gençlerbirliği",
+"company": "Turkish Aerospace and Roketsan"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 81
+},
+"flagKey": "tr/TR-06",
+"notTypo": [
+"Aksaray"
+],
+"capLL": [
+[
+32.862,
+39.929
+]
+]
+},
+{
+"iso": "TR-07",
+"id": "TR-07",
+"name": "Antalya",
+"names": [
+"Antalya",
+"Antalya Province",
+"Antalya ili"
+],
+"capitals": [
+"Antalya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 2722103,
+"popYear": "2024",
+"area": 20177,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"food": "Piyaz (white bean salad) and Antalya's citrus",
+"landmark": "Kaleiçi old town and Aspendos's Roman theatre",
+"unesco": "Xanthos–Letoon (shared with Muğla)",
+"known": "The Turkish Riviera: beaches, resorts and Turkey's busiest tourist airport",
+"civ": "Lycians, Pamphylians and Romans (Perge, Aspendos, Side)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 81
+},
+"flagKey": "tr/TR-07",
+"anchorLL": [
+30.142,
+36.728
+],
+"capLL": [
+[
+30.698,
+36.892
+]
+]
+},
+{
+"iso": "TR-75",
+"id": "TR-75",
+"name": "Ardahan",
+"names": [
+"Ardahan",
+"Ardahan Province",
+"Ardahan ili"
+],
+"capitals": [
+"Ardahan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-75",
+"info": {
+"abbr": "75",
+"kind": "Province",
+"pop": 91354,
+"popYear": "2024",
+"area": 4934,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"wonder": "Lake Çıldır, frozen in winter",
+"known": "Lake Çıldır's horse sleighs and cattle",
+"food": "Ardahan honey and gravyer cheese"
+},
+"coastal": false,
+"borders": [
+"Georgia"
+],
+"areaRank": 65,
+"of": 81
+},
+"flagKey": "tr/TR-75",
+"capLL": [
+[
+42.702,
+41.11
+]
+]
+},
+{
+"iso": "TR-08",
+"id": "TR-08",
+"name": "Artvin",
+"names": [
+"Artvin",
+"Artvin Province",
+"Artvin ili"
+],
+"capitals": [
+"Artvin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 169280,
+"popYear": "2024",
+"area": 7393,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"wonder": "The Kaçkar Mountains and the Çoruh river",
+"known": "Mountains, honey and Georgian-era churches",
+"civ": "Georgian kingdoms (Tao-Klarjeti)"
+},
+"coastal": true,
+"borders": [
+"Georgia"
+],
+"areaRank": 44,
+"of": 81
+},
+"flagKey": "tr/TR-08",
+"capLL": [
+[
+41.818,
+41.183
+]
+]
+},
+{
+"iso": "TR-09",
+"id": "TR-09",
+"name": "Aydın",
+"names": [
+"Aydın",
+"Aydin",
+"Aydın Province",
+"Aydın ili"
+],
+"capitals": [
+"Aydın",
+"Aydin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 1165943,
+"popYear": "2024",
+"area": 8116,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"unesco": "Aphrodisias, the city of sculptors",
+"known": "Figs, olives and the resort of Kuşadası",
+"food": "Aydın figs",
+"civ": "The Ionian Greeks and Romans (Priene, Miletus, Didyma)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 39,
+"of": 81
+},
+"flagKey": "tr/TR-09",
+"capLL": [
+[
+27.85,
+37.85
+]
+]
+},
+{
+"iso": "TR-04",
+"id": "TR-04",
+"name": "Ağrı",
+"names": [
+"Ağrı",
+"Agri",
+"Ağrı Province",
+"Ağrı ili"
+],
+"capitals": [
+"Ağrı",
+"Agri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 499801,
+"popYear": "2024",
+"area": 11099,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"high": "Mount Ararat (Ağrı Dağı, 5,137 m), Turkey's highest point",
+"landmark": "İshak Pasha Palace",
+"known": "Mount Ararat, where tradition puts Noah's Ark",
+"civ": "The Urartians"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 26,
+"of": 81
+},
+"flagKey": "tr/TR-04",
+"capLL": [
+[
+43.051,
+39.72
+]
+]
+},
+{
+"iso": "TR-10",
+"id": "TR-10",
+"name": "Balıkesir",
+"names": [
+"Balıkesir",
+"Balikesir",
+"Balıkesir Province",
+"Balıkesir ili"
+],
+"capitals": [
+"Balıkesir",
+"Balikesir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 1276096,
+"popYear": "2024",
+"area": 14583,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"food": "Höşmerim (a cheese dessert)",
+"known": "Olive oil, the Ayvalık coast and the Kazdağları (Mount Ida)",
+"civ": "The Mysians and Aeolian Greeks"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 81
+},
+"flagKey": "tr/TR-10",
+"capLL": [
+[
+27.89,
+39.65
+]
+]
+},
+{
+"iso": "TR-74",
+"id": "TR-74",
+"name": "Bartın",
+"names": [
+"Bartın",
+"Bartin",
+"Bartın Province",
+"Bartın ili"
+],
+"capitals": [
+"Bartın",
+"Bartin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-74",
+"info": {
+"abbr": "74",
+"kind": "Province",
+"pop": 206715,
+"popYear": "2024",
+"area": 2330,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"landmark": "Amasra's harbour and castle",
+"known": "Amasra, a fishing town of Genoese walls",
+"civ": "The Genoese (Amasra) and Greek Sesamos"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 79,
+"of": 81
+},
+"flagKey": "tr/TR-74",
+"capLL": [
+[
+32.338,
+41.636
+]
+]
+},
+{
+"iso": "TR-72",
+"id": "TR-72",
+"name": "Batman",
+"names": [
+"Batman",
+"Batman Province",
+"Batman ili"
+],
+"capitals": [
+"Batman"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-72",
+"info": {
+"abbr": "72",
+"kind": "Province",
+"pop": 654528,
+"popYear": "2024",
+"area": 4477,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"known": "Turkey's oil fields and the Hasankeyf town, flooded by the Ilısu dam",
+"company": "TPAO's Batman oil fields",
+"civ": "Hasankeyf: Artuqids and Ayyubids"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 69,
+"of": 81
+},
+"flagKey": "tr/TR-72",
+"anchorLL": [
+41.438,
+38.275
+],
+"capLL": [
+[
+41.14,
+37.89
+]
+]
+},
+{
+"iso": "TR-69",
+"id": "TR-69",
+"name": "Bayburt",
+"names": [
+"Bayburt",
+"Bayburt Province",
+"Bayburt ili"
+],
+"capitals": [
+"Bayburt"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-69",
+"info": {
+"abbr": "69",
+"kind": "Province",
+"pop": 83676,
+"popYear": "2024",
+"area": 3746,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Turkey's least populous province, and Bayburt castle",
+"food": "Bayburt lor dolması"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 73,
+"of": 81
+},
+"flagKey": "tr/TR-69",
+"capLL": [
+[
+40.225,
+40.255
+]
+]
+},
+{
+"iso": "TR-11",
+"id": "TR-11",
+"name": "Bilecik",
+"names": [
+"Bilecik",
+"Bilecik Province",
+"Bilecik ili"
+],
+"capitals": [
+"Bilecik"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 228495,
+"popYear": "2024",
+"area": 4179,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"historic": "Söğüt, where the Ottoman state was born (c. 1299)",
+"known": "The birthplace of the Ottoman Empire",
+"civ": "The Ottomans' first home"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 70,
+"of": 81
+},
+"flagKey": "tr/TR-11",
+"capLL": [
+[
+29.983,
+40.15
+]
+]
+},
+{
+"iso": "TR-12",
+"id": "TR-12",
+"name": "Bingöl",
+"names": [
+"Bingöl",
+"Bingol",
+"Bingöl Province",
+"Bingöl ili"
+],
+"capitals": [
+"Bingöl",
+"Bingol"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 283276,
+"popYear": "2024",
+"area": 8003,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"known": "Mountain springs and Lake Yüzen Ada's floating islands",
+"food": "Bingöl honey"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 40,
+"of": 81
+},
+"flagKey": "tr/TR-12",
+"capLL": [
+[
+40.498,
+38.885
+]
+]
+},
+{
+"iso": "TR-13",
+"id": "TR-13",
+"name": "Bitlis",
+"names": [
+"Bitlis",
+"Bitlis Province",
+"Bitlis ili"
+],
+"capitals": [
+"Bitlis"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 359808,
+"popYear": "2024",
+"area": 8294,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"wonder": "Nemrut crater lake and Lake Van's western shore",
+"landmark": "Ahlat's Seljuk tombstones",
+"known": "Ahlat's Seljuk cemetery and Nemrut crater",
+"civ": "The Seljuks (the Battle of Manzikert, 1071, nearby in Muş)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 38,
+"of": 81
+},
+"flagKey": "tr/TR-13",
+"capLL": [
+[
+42.123,
+38.394
+]
+]
+},
+{
+"iso": "TR-14",
+"id": "TR-14",
+"name": "Bolu",
+"names": [
+"Bolu",
+"Bolu Province",
+"Bolu ili"
+],
+"capitals": [
+"Bolu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 326409,
+"popYear": "2024",
+"area": 8313,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"wonder": "Abant and Yedigöller (Seven Lakes)",
+"known": "Lakes, forests and Turkey's famous chefs from Mengen",
+"food": "Mengen's cooks"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 37,
+"of": 81
+},
+"flagKey": "tr/TR-14",
+"capLL": [
+[
+31.606,
+40.736
+]
+]
+},
+{
+"iso": "TR-15",
+"id": "TR-15",
+"name": "Burdur",
+"names": [
+"Burdur",
+"Burdur Province",
+"Burdur ili"
+],
+"capitals": [
+"Burdur"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 275826,
+"popYear": "2024",
+"area": 7175,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"wonder": "Salda Lake, 'Turkey's Maldives'",
+"known": "Lakes and the ancient city of Sagalassos",
+"civ": "The Pisidians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 47,
+"of": 81
+},
+"flagKey": "tr/TR-15",
+"capLL": [
+[
+30.283,
+37.717
+]
+]
+},
+{
+"iso": "TR-16",
+"id": "TR-16",
+"name": "Bursa",
+"names": [
+"Bursa",
+"Bursa Province",
+"Bursa ili"
+],
+"capitals": [
+"Bursa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 3238618,
+"popYear": "2024",
+"area": 10813,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"food": "İskender kebab and candied chestnuts",
+"landmark": "The Green Mosque and Ulu Cami",
+"unesco": "Bursa and Cumalıkızık: the birth of the Ottoman Empire",
+"high": "Uludağ (2,543 m), a ski mountain",
+"known": "The first Ottoman capital, silk, and car factories",
+"club": "Bursaspor",
+"civ": "The early Ottomans"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 27,
+"of": 81
+},
+"flagKey": "tr/TR-16",
+"capLL": [
+[
+29.068,
+40.202
+]
+]
+},
+{
+"iso": "TR-20",
+"id": "TR-20",
+"name": "Denizli",
+"names": [
+"Denizli",
+"Denizli Province",
+"Denizli ili"
+],
+"capitals": [
+"Denizli"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 1061371,
+"popYear": "2024",
+"area": 12134,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"unesco": "Hierapolis-Pamukkale, white travertine terraces",
+"known": "Pamukkale and textiles",
+"civ": "The Romans (Hierapolis, Laodicea)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 81
+},
+"flagKey": "tr/TR-20",
+"capLL": [
+[
+29.08,
+37.77
+]
+]
+},
+{
+"iso": "TR-21",
+"id": "TR-21",
+"name": "Diyarbakır",
+"names": [
+"Diyarbakır",
+"Diyarbakir",
+"Diyarbakır Province",
+"Diyarbakır ili"
+],
+"capitals": [
+"Diyarbakır",
+"Diyarbakir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 1833684,
+"popYear": "2024",
+"area": 15101,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"unesco": "Diyarbakır Fortress and the Hevsel Gardens",
+"food": "Diyarbakır watermelons and kaburga dolması",
+"river": "Tigris",
+"known": "Its black basalt walls, the second-longest after China's",
+"civ": "Assyrians, Romans and Artuqids (Amida)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 81
+},
+"flagKey": "tr/TR-21",
+"capLL": [
+[
+40.23,
+37.92
+]
+]
+},
+{
+"iso": "TR-81",
+"id": "TR-81",
+"name": "Düzce",
+"names": [
+"Düzce",
+"Duzce",
+"Düzce Province",
+"Düzce ili"
+],
+"capitals": [
+"Düzce",
+"Duzce"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-81",
+"info": {
+"abbr": "81",
+"kind": "Province",
+"pop": 412344,
+"popYear": "2024",
+"area": 2492,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Düzce's waterfalls and hazelnuts, on the old Istanbul–Ankara road",
+"food": "Düzce hazelnuts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 78,
+"of": 81
+},
+"flagKey": "tr/TR-81",
+"capLL": [
+[
+31.163,
+40.843
+]
+]
+},
+{
+"iso": "TR-22",
+"id": "TR-22",
+"name": "Edirne",
+"names": [
+"Edirne",
+"Edirne Province",
+"Edirne ili"
+],
+"capitals": [
+"Edirne"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 421247,
+"popYear": "2024",
+"area": 6145,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"unesco": "The Selimiye Mosque, by Mimar Sinan",
+"festival": "Kırkpınar, the oil-wrestling festival (since 1346)",
+"known": "Selimiye Mosque, oil wrestling, and the gateway to Greece and Bulgaria",
+"food": "Fried liver (tava ciğer)",
+"civ": "The Ottomans (Edirne was their capital before Istanbul)"
+},
+"coastal": true,
+"borders": [
+"Bulgaria",
+"Greece"
+],
+"areaRank": 56,
+"of": 81
+},
+"flagKey": "tr/TR-22",
+"capLL": [
+[
+26.57,
+41.67
+]
+]
+},
+{
+"iso": "TR-23",
+"id": "TR-23",
+"name": "Elazığ",
+"names": [
+"Elazığ",
+"Elazig",
+"Elazığ Province",
+"Elazığ ili"
+],
+"capitals": [
+"Elazığ",
+"Elazig"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 603941,
+"popYear": "2024",
+"area": 9383,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"river": "Euphrates",
+"landmark": "Harput castle",
+"known": "Lake Hazar and Keban dam",
+"civ": "The Urartians and Artuqids (Harput)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 81
+},
+"flagKey": "tr/TR-23",
+"capLL": [
+[
+39.23,
+38.68
+]
+]
+},
+{
+"iso": "TR-24",
+"id": "TR-24",
+"name": "Erzincan",
+"names": [
+"Erzincan",
+"Erzincan Province",
+"Erzincan ili"
+],
+"capitals": [
+"Erzincan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 241239,
+"popYear": "2024",
+"area": 11815,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"river": "Euphrates",
+"known": "Mountains, the Kemaliye gorge and tulum cheese",
+"food": "Tulum cheese"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 81
+},
+"flagKey": "tr/TR-24",
+"capLL": [
+[
+39.493,
+39.753
+]
+]
+},
+{
+"iso": "TR-25",
+"id": "TR-25",
+"name": "Erzurum",
+"names": [
+"Erzurum",
+"Erzurum Province",
+"Erzurum ili"
+],
+"capitals": [
+"Erzurum"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 745005,
+"popYear": "2024",
+"area": 25006,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"food": "Cağ kebab (lamb on a horizontal spit)",
+"landmark": "The Çifte Minareli Medrese",
+"known": "Palandöken ski resort and the 2011 Winter Universiade",
+"civ": "The Seljuks and Saltukids"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 81
+},
+"flagKey": "tr/TR-25",
+"capLL": [
+[
+41.29,
+39.92
+]
+]
+},
+{
+"iso": "TR-26",
+"id": "TR-26",
+"name": "Eskişehir",
+"names": [
+"Eskişehir",
+"Eskisehir",
+"Eskişehir Province",
+"Eskişehir ili"
+],
+"capitals": [
+"Eskişehir",
+"Eskisehir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-26",
+"info": {
+"abbr": "26",
+"kind": "Province",
+"pop": 921630,
+"popYear": "2024",
+"area": 13960,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"landmark": "Odunpazarı's Ottoman houses",
+"known": "Meerschaum pipes, the university city and the 'Turkish Venice' on the Porsuk",
+"food": "Çibörek",
+"civ": "The Phrygians (Midas City)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 81
+},
+"flagKey": "tr/TR-26",
+"capLL": [
+[
+30.53,
+39.795
+]
+]
+},
+{
+"iso": "TR-27",
+"id": "TR-27",
+"name": "Gaziantep",
+"names": [
+"Gaziantep",
+"Gaziantep Province",
+"Gaziantep ili",
+"Antep"
+],
+"capitals": [
+"Gaziantep",
+"Antep"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-27",
+"info": {
+"abbr": "27",
+"kind": "Province",
+"pop": 2193363,
+"popYear": "2024",
+"area": 6803,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"food": "Baklava and pistachios (Antep fıstığı)",
+"landmark": "The Zeugma Mosaic Museum",
+"known": "Baklava, a UNESCO city of gastronomy",
+"club": "Gaziantep FK",
+"civ": "The Romans (Zeugma)"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 51,
+"of": 81
+},
+"flagKey": "tr/TR-27",
+"capLL": [
+[
+37.383,
+37.077
+]
+]
+},
+{
+"iso": "TR-28",
+"id": "TR-28",
+"name": "Giresun",
+"names": [
+"Giresun",
+"Giresun Province",
+"Giresun ili"
+],
+"capitals": [
+"Giresun"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-28",
+"info": {
+"abbr": "28",
+"kind": "Province",
+"pop": 455922,
+"popYear": "2024",
+"area": 6972,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Hazelnuts: the world's biggest growing area",
+"food": "Giresun hazelnuts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 50,
+"of": 81
+},
+"flagKey": "tr/TR-28",
+"capLL": [
+[
+38.39,
+40.913
+]
+]
+},
+{
+"iso": "TR-29",
+"id": "TR-29",
+"name": "Gümüşhane",
+"names": [
+"Gümüşhane",
+"Gumushane",
+"Gümüşhane Province",
+"Gümüşhane ili"
+],
+"capitals": [
+"Gümüşhane",
+"Gumushane"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-29",
+"info": {
+"abbr": "29",
+"kind": "Province",
+"pop": 142617,
+"popYear": "2024",
+"area": 6668,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"landmark": "Santa Harabeleri, a Pontic Greek village",
+"known": "Pestil (dried fruit leather) and mountain valleys",
+"food": "Pestil and köme"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 52,
+"of": 81
+},
+"flagKey": "tr/TR-29",
+"capLL": [
+[
+39.484,
+40.464
+]
+]
+},
+{
+"iso": "TR-30",
+"id": "TR-30",
+"name": "Hakkâri",
+"names": [
+"Hakkâri",
+"Hakkari",
+"Hakkâri Province",
+"Hakkâri ili"
+],
+"capitals": [
+"Hakkâri",
+"Hakkari"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-30",
+"info": {
+"abbr": "30",
+"kind": "Province",
+"pop": 282191,
+"popYear": "2024",
+"area": 7095,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"high": "Cilo-Sat mountains",
+"known": "High mountains on the Iraqi and Iranian borders",
+"civ": "The Urartians"
+},
+"coastal": false,
+"borders": [
+"Iran",
+"Iraq"
+],
+"areaRank": 48,
+"of": 81
+},
+"flagKey": "tr/TR-30",
+"capLL": [
+[
+43.741,
+37.574
+]
+]
+},
+{
+"iso": "TR-31",
+"id": "TR-31",
+"name": "Hatay",
+"names": [
+"Hatay",
+"Hatay Province",
+"Hatay ili"
+],
+"capitals": [
+"Antakya",
+"Antioch"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-31",
+"info": {
+"abbr": "31",
+"kind": "Province",
+"pop": 1562185,
+"popYear": "2024",
+"area": 5524,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"food": "Künefe and oruk",
+"landmark": "St Peter's Cave Church, one of the first churches",
+"historic": "Antioch, where Christ's followers were first called Christians",
+"known": "Antakya, ancient Antioch, rebuilding after the 2023 earthquakes",
+"civ": "The Seleucids and Romans (Antioch)"
+},
+"coastal": true,
+"borders": [
+"Syria"
+],
+"areaRank": 62,
+"of": 81
+},
+"flagKey": "tr/TR-31",
+"capLL": [
+[
+36.117,
+36.233
+]
+]
+},
+{
+"iso": "TR-32",
+"id": "TR-32",
+"name": "Isparta",
+"names": [
+"Isparta",
+"Isparta Province",
+"Isparta ili"
+],
+"capitals": [
+"Isparta"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-32",
+"info": {
+"abbr": "32",
+"kind": "Province",
+"pop": 446409,
+"popYear": "2024",
+"area": 8946,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"known": "Roses and rose oil, and Lake Eğirdir",
+"food": "Rose jam and rose oil",
+"civ": "The Pisidians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 33,
+"of": 81
+},
+"flagKey": "tr/TR-32",
+"capLL": [
+[
+30.53,
+37.77
+]
+]
+},
+{
+"iso": "TR-76",
+"id": "TR-76",
+"name": "Iğdır",
+"names": [
+"Iğdır",
+"Igdir",
+"Iğdır Province",
+"Iğdır ili"
+],
+"capitals": [
+"Iğdır",
+"Igdir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-76",
+"info": {
+"abbr": "76",
+"kind": "Province",
+"pop": 206857,
+"popYear": "2024",
+"area": 3664,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"known": "Ararat's eastern foot and the borders with Armenia, Iran and Azerbaijan (Nakhchivan)",
+"food": "Iğdır apricots"
+},
+"coastal": false,
+"borders": [
+"Armenia",
+"Azerbaijan",
+"Iran"
+],
+"areaRank": 74,
+"of": 81
+},
+"flagKey": "tr/TR-76",
+"capLL": [
+[
+44.045,
+39.92
+]
+]
+},
+{
+"iso": "TR-46",
+"id": "TR-46",
+"name": "Kahramanmaraş",
+"names": [
+"Kahramanmaraş",
+"Kahramanmaras",
+"Kahramanmaraş Province",
+"Kahramanmaraş ili",
+"Maraş",
+"Maras",
+"K. Maraş"
+],
+"capitals": [
+"Kahramanmaraş",
+"Kahramanmaras",
+"Maraş",
+"Maras"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-46",
+"info": {
+"abbr": "46",
+"kind": "Province",
+"pop": 1134105,
+"popYear": "2024",
+"area": 14520,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"food": "Maraş ice cream (dondurma), stretchy and chewy",
+"known": "Dondurma, and rebuilding after the 2023 earthquakes",
+"civ": "The Hittites (Gurgum)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 81
+},
+"flagKey": "tr/TR-46",
+"capLL": [
+[
+36.945,
+37.61
+]
+]
+},
+{
+"iso": "TR-78",
+"id": "TR-78",
+"name": "Karabük",
+"names": [
+"Karabük",
+"Karabuk",
+"Karabük Province",
+"Karabük ili"
+],
+"capitals": [
+"Karabük",
+"Karabuk"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-78",
+"info": {
+"abbr": "78",
+"kind": "Province",
+"pop": 250478,
+"popYear": "2024",
+"area": 4142,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"unesco": "Safranbolu's Ottoman houses",
+"known": "Safranbolu and the Karabük steelworks",
+"food": "Safranbolu lokum and saffron",
+"company": "Kardemir steelworks"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 71,
+"of": 81
+},
+"flagKey": "tr/TR-78",
+"capLL": [
+[
+32.6,
+41.2
+]
+]
+},
+{
+"iso": "TR-70",
+"id": "TR-70",
+"name": "Karaman",
+"names": [
+"Karaman",
+"Karaman Province",
+"Karaman ili"
+],
+"capitals": [
+"Karaman"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-70",
+"info": {
+"abbr": "70",
+"kind": "Province",
+"pop": 262791,
+"popYear": "2024",
+"area": 8678,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "The home of written Turkish: Karamanoğlu Mehmet Bey made it the official language (1277)",
+"civ": "The Karamanids"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 36,
+"of": 81
+},
+"flagKey": "tr/TR-70",
+"capLL": [
+[
+33.215,
+37.182
+]
+]
+},
+{
+"iso": "TR-36",
+"id": "TR-36",
+"name": "Kars",
+"names": [
+"Kars",
+"Kars Province",
+"Kars ili"
+],
+"capitals": [
+"Kars"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-36",
+"info": {
+"abbr": "36",
+"kind": "Province",
+"pop": 272300,
+"popYear": "2024",
+"area": 10193,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"unesco": "Ani, the medieval Armenian capital",
+"known": "Ani's ruins, kaşar cheese and goose",
+"food": "Kars kaşarı and Kars goose",
+"civ": "Armenian kingdoms (Ani)"
+},
+"coastal": false,
+"borders": [
+"Armenia"
+],
+"areaRank": 28,
+"of": 81
+},
+"flagKey": "tr/TR-36",
+"capLL": [
+[
+43.097,
+40.608
+]
+]
+},
+{
+"iso": "TR-37",
+"id": "TR-37",
+"name": "Kastamonu",
+"names": [
+"Kastamonu",
+"Kastamonu Province",
+"Kastamonu ili"
+],
+"capitals": [
+"Kastamonu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-37",
+"info": {
+"abbr": "37",
+"kind": "Province",
+"pop": 381991,
+"popYear": "2024",
+"area": 13064,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"wonder": "Küre Mountains and Ilgaz",
+"known": "Forests, wooden mosques and Mahmut Bey Mosque",
+"food": "Kastamonu garlic and etli ekmek"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 81
+},
+"flagKey": "tr/TR-37",
+"capLL": [
+[
+33.783,
+41.389
+]
+]
+},
+{
+"iso": "TR-38",
+"id": "TR-38",
+"name": "Kayseri",
+"names": [
+"Kayseri",
+"Kayseri Province",
+"Kayseri ili"
+],
+"capitals": [
+"Kayseri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-38",
+"info": {
+"abbr": "38",
+"kind": "Province",
+"pop": 1452458,
+"popYear": "2024",
+"area": 16970,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"food": "Mantı (tiny dumplings) and pastırma",
+"high": "Mount Erciyes (3,917 m), an extinct volcano and ski resort",
+"known": "Pastırma, mantı and Erciyes",
+"civ": "Assyrian traders at Kültepe (Kanesh), and the Seljuks"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 81
+},
+"flagKey": "tr/TR-38",
+"capLL": [
+[
+35.49,
+38.735
+]
+]
+},
+{
+"iso": "TR-79",
+"id": "TR-79",
+"name": "Kilis",
+"names": [
+"Kilis",
+"Kilis Province",
+"Kilis ili"
+],
+"capitals": [
+"Kilis"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-79",
+"info": {
+"abbr": "79",
+"kind": "Province",
+"pop": 156739,
+"popYear": "2024",
+"area": 1412,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"known": "Turkey's second-smallest province, on the Syrian border",
+"food": "Kilis tava and olive oil"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 80,
+"of": 81
+},
+"flagKey": "tr/TR-79",
+"capLL": [
+[
+37.12,
+36.72
+]
+]
+},
+{
+"iso": "TR-41",
+"id": "TR-41",
+"name": "Kocaeli",
+"names": [
+"Kocaeli",
+"Kocaeli Province",
+"Kocaeli ili"
+],
+"capitals": [
+"İzmit",
+"Izmit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-41",
+"info": {
+"abbr": "41",
+"kind": "Province",
+"pop": 2130006,
+"popYear": "2024",
+"area": 3397,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"known": "Turkey's industrial heartland on the Gulf of İzmit",
+"food": "Pişmaniye (cotton-candy sweet)",
+"civ": "The Romans (Nicomedia, Diocletian's capital)",
+"company": "Ford Otosan and Hyundai factories, and Tüpraş refinery"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 75,
+"of": 81
+},
+"flagKey": "tr/TR-41",
+"capLL": [
+[
+29.931,
+40.776
+]
+]
+},
+{
+"iso": "TR-42",
+"id": "TR-42",
+"name": "Konya",
+"names": [
+"Konya",
+"Konya Province",
+"Konya ili"
+],
+"capitals": [
+"Konya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-42",
+"info": {
+"abbr": "42",
+"kind": "Province",
+"pop": 2330024,
+"popYear": "2024",
+"area": 40838,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"food": "Etli ekmek and fırın kebab",
+"landmark": "The Mevlana Museum, Rumi's tomb",
+"unesco": "Çatalhöyük, a 9,000-year-old town",
+"known": "Rumi and the whirling dervishes, Turkey's breadbasket",
+"civ": "Çatalhöyük, and the Seljuk Sultanate of Rum (Konya was its capital)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 81
+},
+"flagKey": "tr/TR-42",
+"capLL": [
+[
+32.473,
+37.877
+]
+]
+},
+{
+"iso": "TR-43",
+"id": "TR-43",
+"name": "Kütahya",
+"names": [
+"Kütahya",
+"Kutahya",
+"Kütahya Province",
+"Kütahya ili"
+],
+"capitals": [
+"Kütahya",
+"Kutahya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-43",
+"info": {
+"abbr": "43",
+"kind": "Province",
+"pop": 571078,
+"popYear": "2024",
+"area": 11634,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"known": "Tiles and pottery, and the Temple of Zeus at Aizanoi",
+"civ": "The Phrygians and Romans (Aizanoi)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 81
+},
+"flagKey": "tr/TR-43",
+"capLL": [
+[
+29.93,
+39.42
+]
+]
+},
+{
+"iso": "TR-39",
+"id": "TR-39",
+"name": "Kırklareli",
+"names": [
+"Kırklareli",
+"Kirklareli",
+"Kırklareli Province",
+"Kırklareli ili"
+],
+"capitals": [
+"Kırklareli",
+"Kirklareli"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-39",
+"info": {
+"abbr": "39",
+"kind": "Province",
+"pop": 379031,
+"popYear": "2024",
+"area": 6459,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"known": "Sunflowers, wine and the Strandja forests",
+"food": "Kırklareli hardaliye (grape drink)",
+"civ": "The Thracians"
+},
+"coastal": true,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 54,
+"of": 81
+},
+"flagKey": "tr/TR-39",
+"notTypo": [
+"Kırşehir"
+],
+"capLL": [
+[
+27.226,
+41.743
+]
+]
+},
+{
+"iso": "TR-71",
+"id": "TR-71",
+"name": "Kırıkkale",
+"names": [
+"Kırıkkale",
+"Kirikkale",
+"Kırıkkale Province",
+"Kırıkkale ili"
+],
+"capitals": [
+"Kırıkkale",
+"Kirikkale"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-71",
+"info": {
+"abbr": "71",
+"kind": "Province",
+"pop": 283053,
+"popYear": "2024",
+"area": 4791,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "Arms factories (MKE) and the Kızılırmak",
+"company": "MKE (Machinery and Chemical Industry)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 67,
+"of": 81
+},
+"flagKey": "tr/TR-71",
+"capLL": [
+[
+33.53,
+39.85
+]
+]
+},
+{
+"iso": "TR-40",
+"id": "TR-40",
+"name": "Kırşehir",
+"names": [
+"Kırşehir",
+"Kirsehir",
+"Kırşehir Province",
+"Kırşehir ili"
+],
+"capitals": [
+"Kırşehir",
+"Kirsehir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-40",
+"info": {
+"abbr": "40",
+"kind": "Province",
+"pop": 244546,
+"popYear": "2024",
+"area": 6584,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "Thermal springs and the Cacabey madrasa",
+"civ": "The Seljuks (Cacabey Madrasa)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 53,
+"of": 81
+},
+"flagKey": "tr/TR-40",
+"notTypo": [
+"Kırklareli"
+],
+"capLL": [
+[
+34.171,
+39.142
+]
+]
+},
+{
+"iso": "TR-44",
+"id": "TR-44",
+"name": "Malatya",
+"names": [
+"Malatya",
+"Malatya Province",
+"Malatya ili"
+],
+"capitals": [
+"Malatya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-44",
+"info": {
+"abbr": "44",
+"kind": "Province",
+"pop": 750491,
+"popYear": "2024",
+"area": 12259,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"known": "Apricots: the world's biggest growers",
+"food": "Malatya apricots",
+"unesco": "Arslantepe mound",
+"civ": "The Hittites (Arslantepe)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 81
+},
+"flagKey": "tr/TR-44",
+"capLL": [
+[
+38.3,
+38.37
+]
+]
+},
+{
+"iso": "TR-45",
+"id": "TR-45",
+"name": "Manisa",
+"names": [
+"Manisa",
+"Manisa Province",
+"Manisa ili"
+],
+"capitals": [
+"Manisa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-45",
+"info": {
+"abbr": "45",
+"kind": "Province",
+"pop": 1475353,
+"popYear": "2024",
+"area": 13339,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"food": "Mesir macunu, a spiced paste",
+"known": "Grapes and sultanas",
+"civ": "The Lydians: Sardis, where coins were first struck"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 81
+},
+"flagKey": "tr/TR-45",
+"capLL": [
+[
+27.44,
+38.63
+]
+]
+},
+{
+"iso": "TR-47",
+"id": "TR-47",
+"name": "Mardin",
+"names": [
+"Mardin",
+"Mardin Province",
+"Mardin ili"
+],
+"capitals": [
+"Mardin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-47",
+"info": {
+"abbr": "47",
+"kind": "Province",
+"pop": 895911,
+"popYear": "2024",
+"area": 8780,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"landmark": "Mardin's stone old town above the Mesopotamian plain",
+"known": "Honey-coloured stone houses and Syriac monasteries (Deyrulzafaran)",
+"civ": "The Syriac Christians and Artuqids"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 34,
+"of": 81
+},
+"flagKey": "tr/TR-47",
+"capLL": [
+[
+40.743,
+37.312
+]
+]
+},
+{
+"iso": "TR-33",
+"id": "TR-33",
+"name": "Mersin",
+"names": [
+"Mersin",
+"Mersin Province",
+"Mersin ili",
+"İçel",
+"Icel"
+],
+"capitals": [
+"Mersin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-33",
+"info": {
+"abbr": "33",
+"kind": "Province",
+"pop": 1954279,
+"popYear": "2024",
+"area": 16010,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"food": "Tantuni and cezerye",
+"landmark": "The Maiden's Castle (Kızkalesi) offshore",
+"known": "Turkey's biggest port, citrus and Tarsus, birthplace of St Paul",
+"civ": "Cilicia: Tarsus and the Romans"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 81
+},
+"flagKey": "tr/TR-33",
+"capLL": [
+[
+34.62,
+36.8
+]
+]
+},
+{
+"iso": "TR-48",
+"id": "TR-48",
+"name": "Muğla",
+"names": [
+"Muğla",
+"Mugla",
+"Muğla Province",
+"Muğla ili"
+],
+"capitals": [
+"Muğla",
+"Mugla"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-48",
+"info": {
+"abbr": "48",
+"kind": "Province",
+"pop": 1081867,
+"popYear": "2024",
+"area": 12654,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"landmark": "Bodrum Castle",
+"known": "Bodrum, Marmaris, Fethiye and Ölüdeniz",
+"civ": "The Carians: the Mausoleum at Halicarnassus (Bodrum), one of the Seven Wonders"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 81
+},
+"flagKey": "tr/TR-48",
+"capLL": [
+[
+28.364,
+37.216
+]
+]
+},
+{
+"iso": "TR-49",
+"id": "TR-49",
+"name": "Muş",
+"names": [
+"Muş",
+"Mus",
+"Muş Province",
+"Muş ili"
+],
+"capitals": [
+"Muş",
+"Mus"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-49",
+"info": {
+"abbr": "49",
+"kind": "Province",
+"pop": 392301,
+"popYear": "2024",
+"area": 8718,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"historic": "The Battle of Manzikert (1071), which opened Anatolia to the Turks",
+"known": "Malazgirt and the Muş plain's tulips",
+"civ": "The Seljuks"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 35,
+"of": 81
+},
+"flagKey": "tr/TR-49",
+"capLL": [
+[
+41.497,
+38.749
+]
+]
+},
+{
+"iso": "TR-50",
+"id": "TR-50",
+"name": "Nevşehir",
+"names": [
+"Nevşehir",
+"Nevsehir",
+"Nevşehir Province",
+"Nevşehir ili"
+],
+"capitals": [
+"Nevşehir",
+"Nevsehir"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-50",
+"info": {
+"abbr": "50",
+"kind": "Province",
+"pop": 317952,
+"popYear": "2024",
+"area": 5485,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"unesco": "Göreme National Park and the Rock Sites of Cappadocia",
+"known": "Cappadocia: fairy chimneys, cave churches and balloon flights",
+"food": "Testi kebab, cooked in a sealed clay pot",
+"civ": "Byzantine Christians (the underground cities of Derinkuyu and Kaymaklı)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 63,
+"of": 81
+},
+"flagKey": "tr/TR-50",
+"capLL": [
+[
+34.724,
+38.624
+]
+]
+},
+{
+"iso": "TR-51",
+"id": "TR-51",
+"name": "Niğde",
+"names": [
+"Niğde",
+"Nigde",
+"Niğde Province",
+"Niğde ili"
+],
+"capitals": [
+"Niğde",
+"Nigde"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-51",
+"info": {
+"abbr": "51",
+"kind": "Province",
+"pop": 372708,
+"popYear": "2024",
+"area": 7234,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "Apples and the Aladağlar mountains",
+"civ": "The Hittites (Tyana)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 46,
+"of": 81
+},
+"flagKey": "tr/TR-51",
+"capLL": [
+[
+34.694,
+37.976
+]
+]
+},
+{
+"iso": "TR-52",
+"id": "TR-52",
+"name": "Ordu",
+"names": [
+"Ordu",
+"Ordu Province",
+"Ordu ili"
+],
+"capitals": [
+"Ordu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-52",
+"info": {
+"abbr": "52",
+"kind": "Province",
+"pop": 770711,
+"popYear": "2024",
+"area": 5914,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Hazelnuts and Boztepe's view over the Black Sea",
+"food": "Ordu hazelnuts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 57,
+"of": 81
+},
+"flagKey": "tr/TR-52",
+"capLL": [
+[
+37.87,
+41.0
+]
+]
+},
+{
+"iso": "TR-80",
+"id": "TR-80",
+"name": "Osmaniye",
+"names": [
+"Osmaniye",
+"Osmaniye Province",
+"Osmaniye ili"
+],
+"capitals": [
+"Osmaniye"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-80",
+"info": {
+"abbr": "80",
+"kind": "Province",
+"pop": 561061,
+"popYear": "2024",
+"area": 3320,
+"flag": false,
+"facts": {
+"region": "Mediterranean",
+"known": "Peanuts and Karatepe-Aslantaş",
+"food": "Osmaniye peanuts",
+"civ": "The Neo-Hittites (Karatepe)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 77,
+"of": 81
+},
+"flagKey": "tr/TR-80",
+"capLL": [
+[
+36.247,
+37.074
+]
+]
+},
+{
+"iso": "TR-53",
+"id": "TR-53",
+"name": "Rize",
+"names": [
+"Rize",
+"Rize Province",
+"Rize ili"
+],
+"capitals": [
+"Rize"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-53",
+"info": {
+"abbr": "53",
+"kind": "Province",
+"pop": 346977,
+"popYear": "2024",
+"area": 3835,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Tea: almost all of Turkey's grows on Rize's hillsides",
+"wonder": "The Ayder plateau and the Kaçkar Mountains",
+"food": "Rize tea"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 72,
+"of": 81
+},
+"flagKey": "tr/TR-53",
+"capLL": [
+[
+40.522,
+41.021
+]
+]
+},
+{
+"iso": "TR-54",
+"id": "TR-54",
+"name": "Sakarya",
+"names": [
+"Sakarya",
+"Sakarya Province",
+"Sakarya ili"
+],
+"capitals": [
+"Adapazarı",
+"Adapazari"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-54",
+"info": {
+"abbr": "54",
+"kind": "Province",
+"pop": 1110735,
+"popYear": "2024",
+"area": 4824,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"known": "Lake Sapanca and the Adapazarı factories",
+"food": "Islama köfte"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 66,
+"of": 81
+},
+"flagKey": "tr/TR-54",
+"capLL": [
+[
+30.415,
+40.8
+]
+]
+},
+{
+"iso": "TR-55",
+"id": "TR-55",
+"name": "Samsun",
+"names": [
+"Samsun",
+"Samsun Province",
+"Samsun ili"
+],
+"capitals": [
+"Samsun"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-55",
+"info": {
+"abbr": "55",
+"kind": "Province",
+"pop": 1382376,
+"popYear": "2024",
+"area": 9725,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"historic": "Atatürk landed here on 19 May 1919 to start the War of Independence",
+"known": "Samsun port and the Bafra and Çarşamba plains",
+"club": "Samsunspor",
+"civ": "The Amazons of legend, on the Thermodon"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 31,
+"of": 81
+},
+"flagKey": "tr/TR-55",
+"capLL": [
+[
+36.344,
+41.28
+]
+]
+},
+{
+"iso": "TR-56",
+"id": "TR-56",
+"name": "Siirt",
+"names": [
+"Siirt",
+"Siirt Province",
+"Siirt ili"
+],
+"capitals": [
+"Siirt"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-56",
+"info": {
+"abbr": "56",
+"kind": "Province",
+"pop": 336453,
+"popYear": "2024",
+"area": 5717,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"known": "Pistachios and the Botan valley",
+"food": "Büryan kebab, roasted in a pit"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 58,
+"of": 81
+},
+"flagKey": "tr/TR-56",
+"capLL": [
+[
+41.933,
+37.944
+]
+]
+},
+{
+"iso": "TR-57",
+"id": "TR-57",
+"name": "Sinop",
+"names": [
+"Sinop",
+"Sinop Province",
+"Sinop ili"
+],
+"capitals": [
+"Sinop"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-57",
+"info": {
+"abbr": "57",
+"kind": "Province",
+"pop": 226957,
+"popYear": "2024",
+"area": 5717,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Turkey's northernmost point (İnceburun) and Sinop's prison",
+"person": "Diogenes the Cynic (philosopher, born in Sinope)",
+"civ": "Greek Sinope, and the Kingdom of Pontus"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 59,
+"of": 81
+},
+"flagKey": "tr/TR-57",
+"capLL": [
+[
+35.153,
+42.023
+]
+]
+},
+{
+"iso": "TR-58",
+"id": "TR-58",
+"name": "Sivas",
+"names": [
+"Sivas",
+"Sivas Province",
+"Sivas ili"
+],
+"capitals": [
+"Sivas"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-58",
+"info": {
+"abbr": "58",
+"kind": "Province",
+"pop": 637007,
+"popYear": "2024",
+"area": 28164,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"unesco": "The Great Mosque and Hospital of Divriği",
+"historic": "The Sivas Congress (1919)",
+"known": "Divriği, kangal shepherd dogs and Seljuk madrasas",
+"civ": "The Seljuks and Danishmendids"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 81
+},
+"flagKey": "tr/TR-58",
+"capLL": [
+[
+37.035,
+39.745
+]
+]
+},
+{
+"iso": "TR-59",
+"id": "TR-59",
+"name": "Tekirdağ",
+"names": [
+"Tekirdağ",
+"Tekirdag",
+"Tekirdağ Province",
+"Tekirdağ ili"
+],
+"capitals": [
+"Tekirdağ",
+"Tekirdag"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-59",
+"info": {
+"abbr": "59",
+"kind": "Province",
+"pop": 1187162,
+"popYear": "2024",
+"area": 6190,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"known": "Wine, sunflowers and the Marmara coast",
+"food": "Tekirdağ köfte and rakı",
+"civ": "The Thracians"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 55,
+"of": 81
+},
+"flagKey": "tr/TR-59",
+"capLL": [
+[
+27.51,
+40.991
+]
+]
+},
+{
+"iso": "TR-60",
+"id": "TR-60",
+"name": "Tokat",
+"names": [
+"Tokat",
+"Tokat Province",
+"Tokat ili"
+],
+"capitals": [
+"Tokat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-60",
+"info": {
+"abbr": "60",
+"kind": "Province",
+"pop": 612674,
+"popYear": "2024",
+"area": 10042,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Tokat kebab and the Ballıca Cave",
+"food": "Tokat kebab",
+"civ": "The Kingdom of Pontus (Comana)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 29,
+"of": 81
+},
+"flagKey": "tr/TR-60",
+"capLL": [
+[
+36.563,
+40.306
+]
+]
+},
+{
+"iso": "TR-61",
+"id": "TR-61",
+"name": "Trabzon",
+"names": [
+"Trabzon",
+"Trabzon Province",
+"Trabzon ili",
+"Trebizond"
+],
+"capitals": [
+"Trabzon",
+"Trebizond"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-61",
+"info": {
+"abbr": "61",
+"kind": "Province",
+"pop": 822270,
+"popYear": "2024",
+"area": 4628,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"food": "Hamsi (Black Sea anchovies) and Akçaabat köfte",
+"landmark": "Sümela Monastery, built into a cliff",
+"club": "Trabzonspor",
+"known": "Sümela, hamsi and the Uzungöl lake",
+"civ": "The Empire of Trebizond (1204–1461), the last Byzantine state"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 68,
+"of": 81
+},
+"flagKey": "tr/TR-61",
+"capLL": [
+[
+39.72,
+40.98
+]
+]
+},
+{
+"iso": "TR-62",
+"id": "TR-62",
+"name": "Tunceli",
+"names": [
+"Tunceli",
+"Tunceli Province",
+"Tunceli ili",
+"Dersim"
+],
+"capitals": [
+"Tunceli"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-62",
+"info": {
+"abbr": "62",
+"kind": "Province",
+"pop": 86612,
+"popYear": "2024",
+"area": 7582,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"wonder": "Munzur Valley National Park",
+"known": "The Munzur mountains and the Alevi Kurds",
+"civ": "The Urartians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 42,
+"of": 81
+},
+"flagKey": "tr/TR-62",
+"capLL": [
+[
+39.533,
+39.117
+]
+]
+},
+{
+"iso": "TR-64",
+"id": "TR-64",
+"name": "Uşak",
+"names": [
+"Uşak",
+"Usak",
+"Uşak Province",
+"Uşak ili"
+],
+"capitals": [
+"Uşak",
+"Usak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-64",
+"info": {
+"abbr": "64",
+"kind": "Province",
+"pop": 375310,
+"popYear": "2024",
+"area": 5555,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"known": "Carpets, leather and the Lydian Hoard",
+"civ": "The Lydians (the Karun Treasure)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 61,
+"of": 81
+},
+"flagKey": "tr/TR-64",
+"capLL": [
+[
+29.42,
+38.68
+]
+]
+},
+{
+"iso": "TR-65",
+"id": "TR-65",
+"name": "Van",
+"names": [
+"Van",
+"Van Province",
+"Van ili"
+],
+"capitals": [
+"Van"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-65",
+"info": {
+"abbr": "65",
+"kind": "Province",
+"pop": 1118087,
+"popYear": "2024",
+"area": 20921,
+"flag": false,
+"facts": {
+"region": "Eastern Anatolia",
+"food": "The Van breakfast and otlu peynir (herb cheese)",
+"wonder": "Lake Van, Turkey's largest lake",
+"landmark": "Akdamar Island's Armenian church",
+"known": "Lake Van, the Van cat with odd-coloured eyes, and its breakfast",
+"civ": "The Urartian Kingdom (Tushpa, its capital, is Van Fortress)"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 5,
+"of": 81
+},
+"flagKey": "tr/TR-65",
+"capLL": [
+[
+43.4,
+38.495
+]
+]
+},
+{
+"iso": "TR-77",
+"id": "TR-77",
+"name": "Yalova",
+"names": [
+"Yalova",
+"Yalova Province",
+"Yalova ili"
+],
+"capitals": [
+"Yalova"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-77",
+"info": {
+"abbr": "77",
+"kind": "Province",
+"pop": 307882,
+"popYear": "2024",
+"area": 798,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"known": "Thermal spas at Termal and Atatürk's house; Turkey's smallest province",
+"civ": "The Romans (Helenopolis)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 81,
+"of": 81
+},
+"flagKey": "tr/TR-77",
+"anchorLL": [
+29.25,
+40.59
+],
+"capLL": [
+[
+29.277,
+40.655
+]
+]
+},
+{
+"iso": "TR-66",
+"id": "TR-66",
+"name": "Yozgat",
+"names": [
+"Yozgat",
+"Yozgat Province",
+"Yozgat ili"
+],
+"capitals": [
+"Yozgat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-66",
+"info": {
+"abbr": "66",
+"kind": "Province",
+"pop": 413161,
+"popYear": "2024",
+"area": 13690,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "Bozok plateau and folk music",
+"food": "Testi kebab and arabaşı soup"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 81
+},
+"flagKey": "tr/TR-66",
+"capLL": [
+[
+34.815,
+39.818
+]
+]
+},
+{
+"iso": "TR-67",
+"id": "TR-67",
+"name": "Zonguldak",
+"names": [
+"Zonguldak",
+"Zonguldak Province",
+"Zonguldak ili"
+],
+"capitals": [
+"Zonguldak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-67",
+"info": {
+"abbr": "67",
+"kind": "Province",
+"pop": 586802,
+"popYear": "2024",
+"area": 3342,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"known": "Coal mining since 1848",
+"civ": "Greek Heraclea Pontica nearby"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 76,
+"of": 81
+},
+"flagKey": "tr/TR-67",
+"capLL": [
+[
+31.78,
+41.43
+]
+]
+},
+{
+"iso": "TR-17",
+"id": "TR-17",
+"name": "Çanakkale",
+"names": [
+"Çanakkale",
+"Canakkale",
+"Çanakkale Province",
+"Çanakkale ili"
+],
+"capitals": [
+"Çanakkale",
+"Canakkale"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 568966,
+"popYear": "2024",
+"area": 9817,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"unesco": "Troy",
+"landmark": "The Wooden Horse and the Gallipoli memorials",
+"historic": "The Gallipoli campaign (1915)",
+"known": "Troy, Gallipoli and the Dardanelles",
+"civ": "Troy (Trojans), and Greeks at Assos"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 30,
+"of": 81
+},
+"flagKey": "tr/TR-17",
+"capLL": [
+[
+26.406,
+40.146
+]
+]
+},
+{
+"iso": "TR-18",
+"id": "TR-18",
+"name": "Çankırı",
+"names": [
+"Çankırı",
+"Cankiri",
+"Çankırı Province",
+"Çankırı ili"
+],
+"capitals": [
+"Çankırı",
+"Cankiri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 199981,
+"popYear": "2024",
+"area": 7542,
+"flag": false,
+"facts": {
+"region": "Central Anatolia",
+"known": "Salt caves and the Ilgaz mountains",
+"food": "Çankırı rock salt"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 43,
+"of": 81
+},
+"flagKey": "tr/TR-18",
+"capLL": [
+[
+33.621,
+40.607
+]
+]
+},
+{
+"iso": "TR-19",
+"id": "TR-19",
+"name": "Çorum",
+"names": [
+"Çorum",
+"Corum",
+"Çorum Province",
+"Çorum ili"
+],
+"capitals": [
+"Çorum",
+"Corum"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 521335,
+"popYear": "2024",
+"area": 12428,
+"flag": false,
+"facts": {
+"region": "Black Sea",
+"unesco": "Hattusa, the Hittite capital",
+"known": "Hattusa and roasted chickpeas (leblebi)",
+"food": "Leblebi (roasted chickpeas)",
+"civ": "The Hittites"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 81
+},
+"flagKey": "tr/TR-19",
+"capLL": [
+[
+34.95,
+40.52
+]
+]
+},
+{
+"iso": "TR-34",
+"id": "TR-34",
+"name": "İstanbul",
+"names": [
+"İstanbul",
+"Istanbul",
+"İstanbul Province",
+"İstanbul ili",
+"Constantinople"
+],
+"capitals": [
+"İstanbul",
+"Istanbul",
+"Constantinople"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-34",
+"info": {
+"abbr": "34",
+"kind": "Province",
+"pop": 15701602,
+"popYear": "2024",
+"area": 5461,
+"flag": false,
+"facts": {
+"region": "Marmara",
+"food": "Balık ekmek (fish sandwich), simit and Turkish delight",
+"landmark": "Hagia Sophia, the Blue Mosque and Topkapı Palace",
+"unesco": "The Historic Areas of Istanbul",
+"club": "Galatasaray, Fenerbahçe and Beşiktaş",
+"river": "The Bosphorus",
+"known": "Europe's largest city, across two continents",
+"civ": "The Byzantine and Ottoman Empires (Byzantium, Constantinople)",
+"company": "Turkish Airlines and Koç Holding"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 64,
+"of": 81
+},
+"flagKey": "tr/TR-34",
+"capLL": [
+[
+29.008,
+41.107
+]
+]
+},
+{
+"iso": "TR-35",
+"id": "TR-35",
+"name": "İzmir",
+"names": [
+"İzmir",
+"Izmir",
+"İzmir Province",
+"İzmir ili",
+"Smyrna"
+],
+"capitals": [
+"İzmir",
+"Izmir",
+"Smyrna"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-35",
+"info": {
+"abbr": "35",
+"kind": "Province",
+"pop": 4493242,
+"popYear": "2024",
+"area": 11891,
+"flag": false,
+"facts": {
+"region": "Aegean",
+"food": "Boyoz pastry and kumru sandwich",
+"landmark": "The Clock Tower in Konak",
+"unesco": "Ephesus",
+"club": "Göztepe and Karşıyaka",
+"known": "Turkey's third city, 'the pearl of the Aegean'",
+"civ": "The Ionian Greeks and Romans (Smyrna, Ephesus)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 23,
+"of": 81
+},
+"flagKey": "tr/TR-35",
+"capLL": [
+[
+27.15,
+38.438
+]
+]
+},
+{
+"iso": "TR-63",
+"id": "TR-63",
+"name": "Şanlıurfa",
+"names": [
+"Şanlıurfa",
+"Sanliurfa",
+"Şanlıurfa Province",
+"Şanlıurfa ili",
+"Urfa"
+],
+"capitals": [
+"Şanlıurfa",
+"Sanliurfa",
+"Urfa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-63",
+"info": {
+"abbr": "63",
+"kind": "Province",
+"pop": 2237745,
+"popYear": "2024",
+"area": 19242,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"unesco": "Göbekli Tepe, the world's oldest known temple (c. 9500 BC)",
+"landmark": "Balıklıgöl, the pool of sacred fish",
+"known": "Göbekli Tepe, Abraham's birthplace by tradition, and Harran's beehive houses",
+"food": "Urfa kebab and isot pepper",
+"civ": "Göbekli Tepe and Harran"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 7,
+"of": 81
+},
+"flagKey": "tr/TR-63",
+"capLL": [
+[
+38.795,
+37.17
+]
+]
+},
+{
+"iso": "TR-73",
+"id": "TR-73",
+"name": "Şırnak",
+"names": [
+"Şırnak",
+"Sirnak",
+"Şırnak Province",
+"Şırnak ili"
+],
+"capitals": [
+"Şırnak",
+"Sirnak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TR-73",
+"info": {
+"abbr": "73",
+"kind": "Province",
+"pop": 570826,
+"popYear": "2024",
+"area": 7078,
+"flag": false,
+"facts": {
+"region": "Southeastern Anatolia",
+"known": "The Cudi mountain, where tradition puts Noah's Ark, and the Tigris valley",
+"river": "Tigris"
+},
+"coastal": false,
+"borders": [
+"Iraq",
+"Syria"
+],
+"areaRank": 49,
+"of": 81
+},
+"flagKey": "tr/TR-73",
+"capLL": [
+[
+42.459,
+37.518
+]
+]
+}
+]

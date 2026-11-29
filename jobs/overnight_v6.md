@@ -139,3 +139,17 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Population: 2022 is the last official figure; Crimea and Sevastopol use the 2001 census (each card shows its year). Sevastopol's figure is the city council area's (379,500), rounded as published.
   - Kyiv Oblast's capital is Bila Tserkva, its largest town (it is run from Kyiv, outside it), the same rule as Akershus and Pest. Donetsk Oblast's is Kramatorsk, where its administration has sat since 2014 (Donetsk accepted).
   - Builder: a per-part `popYear` (for Crimea and Sevastopol) and `EXTRA_ISO` were added to tools/build_country.py.
+
+### Turkey (built 2026-11-29)
+
+- 81 provinces (iller), with the 7 geographic regions (Marmara, Aegean, Mediterranean, Central Anatolia, Black Sea, Eastern Anatolia, Southeastern Anatolia) as a region filter on the country page. Names with and without Turkish letters accepted (Şanlıurfa / Sanliurfa, Urfa). Listed under Europe and Asia.
+- Shapes: Natural Earth's 81 provinces, current.
+- Population: TurkStat, the address-based register on 31 December 2024, via Eurostat (NUTS 3, dated 1 January 2025); they add up to the national total, 85,664,944.
+- Games 5 and 6: none (the provinces have logos, not flags or arms).
+- Tests: `--maps tr`: 81 parts, 81 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **New app feature: a country map's own region filter.** Japan's region filter (the model the batch file named) no longer exists in the app, so I added a general one: a `groups` list on a `NEW_MAPS` row, offered as buttons in the country page's Region picker (wrapping onto two rows), each a game region like England or Scotland on the UK map. The games of one region grey out the rest of the map but don't zoom in on it (the UK's regions have hand-set views; these don't yet).
+  - Population: TurkStat's end-2024 register (the end-2025 figures weren't on Eurostat yet); the card shows 2024.
+  - Each province is in one geographic region, by the usual assignment (a few provinces straddle two in reality).
+  - Kocaeli's capital is İzmit, Sakarya's Adapazarı and Hatay's Antakya (the provincial seats), with the province names accepted for the province only.
+  - The 12 statistical regions were downloaded earlier (tools/downloads/tr/regions/) and aren't built, as the batch file says.
