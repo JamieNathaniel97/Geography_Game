@@ -142,7 +142,10 @@ Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire gr
 | Geological wonders | 44 famous landforms as teal stars (the Grand Canyon, Giant's Causeway, Uluru, Ha Long Bay, Victoria Falls, Þingvellir…); names zoomed in | its kind, country, age, how it formed and a fact |
 | Extremes | 37 records as round badges: each continent's highest (arrow up) and lowest (arrow down) points, Mauna Kea and Chimborazo, each ocean's deepest point, the deepest hole, cave and lake, the longest cave, the biggest cave passage, the highest waterfall and tides, Point Nemo, and the weather records (hottest, coldest, wettest, driest, windiest) | the record, the figure, where, a note |
 
-**Files:** `tools/earth3_facts.py` (the ranges' facts, the famous quakes' names and notes), `tools/earth3_places.py` (the wonders and extremes; `data/earth/places.json`, 21 KB), `tools/build_earth3.py` (downloads into tools/downloads/earth3/, builds `data/earth/quakes.json` 162 KB and `ranges.json` 121 KB, both cached for offline use).
+| Impact craters | 29 confirmed craters as rings at their real size (at least 5 px; Vredefort, Chicxulub, Sudbury, Popigai, Manicouagan… down to Meteor Crater and Kaali) and 3 airbursts or falls as starbursts (Tunguska 1908, Sikhote-Alin 1947, Chelyabinsk 2013); names zoomed in | size, age, a note |
+| Fossils of drift | the four classic fossils (Glossopteris, Mesosaurus, Lystrosaurus, Cynognathus) as dashed, tinted areas on the southern continents and India; tap again where they overlap for the next | what it was, when it lived, where else, why it shows the continents were joined |
+
+**Files:** `tools/earth3_facts.py` (the ranges' facts, the famous quakes' names and notes), `tools/earth3_places.py` (the wonders and extremes; `data/earth/places.json`, 21 KB), `tools/earth3_craters.py` (craters and fossils; `data/earth/craters.json`, 12 KB), `tools/build_earth3.py` (downloads into tools/downloads/earth3/, builds `data/earth/quakes.json` 162 KB and `ranges.json` 121 KB, both cached for offline use).
 
 ### Decisions to check (stage 3)
 
@@ -155,6 +158,8 @@ Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire gr
 7. **The wonders and extremes are hand-picked and written by me** from general knowledge (not copied from Wikipedia, whose text is share-alike); figures rounded. Positions come from Wikidata (CC0) where they're within 80 km of mine; for big features I kept my own point on the record spot (the Sunda Trench's deepest point, the Factorian Deep, the Bay of Fundy's Minas Basin, a point on the Great Barrier Reef, the Li River at Yangshuo, the Caspian's Russian shore).
 8. **Some records are debated or depend on definitions:** Death Valley's 56.7 °C (1913); Elbrus as Europe's highest (Mont Blanc if the Caucasus isn't Europe); the Caspian Sea as Europe's lowest point.
 9. **The Antarctic records show only on the globe** (Mount Vinson, the Denman trough, Vostok, Commonwealth Bay, the Factorian Deep): the flat map stops at 60°S.
+10. **Craters are hand-picked** (the Earth Impact Database's terms aren't clear for reuse): 29 confirmed ones with rounded sizes and ages from general knowledge (some are debated: Vredefort's original size, Lonar's age, Haughton's age). Seven had no Wikidata position by their title, so my own positions are used (Popigai, Acraman, Yarrabubba, Mistastin, Haughton, Gosses Bluff, Wolfe Creek).
+11. **The fossil areas are rough ellipses** drawn from the classic textbook map, not the fossil sites; only the Gondwana finds are drawn (Lystrosaurus is also found in China and Russia, said on its card).
 
 ## Log
 

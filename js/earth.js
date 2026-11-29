@@ -22,6 +22,8 @@
     { id: "ranges", label: "Mountain ranges", desc: "45 great ranges, by how they formed" },
     { id: "wonders", label: "Geological wonders", desc: "44 famous landforms and how they formed" },
     { id: "extremes", label: "Extremes", desc: "the highest, lowest, deepest, hottest, coldest…" },
+    { id: "craters", label: "Impact craters", desc: "29 craters and 3 airbursts, at their real size" },
+    { id: "fossils", label: "Fossils of drift", desc: "the four fossils that show the continents were joined" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -33,11 +35,12 @@
     { label: "Earthquakes", on: ["quakes", "live", "boundaries"] },
     { label: "Mountains", on: ["ranges", "boundaries"] },
     { label: "Wonders & records", on: ["wonders", "extremes"] },
+    { label: "Drift evidence", on: ["fossils", "ranges", "boundaries"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -46,7 +49,7 @@
     on: new Set(Array.isArray(saved.on) ? saved.on.filter(id => FILES[id]) : DEFAULT),
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
-    hits: { volc: [], hot: [], quake: [], live: [], place: [] },
+    hits: { volc: [], hot: [], quake: [], live: [], place: [], crater: [] },
   };
 
   // ----- data -----
@@ -110,6 +113,8 @@
       d.byKind = {}; RANGE_KINDS.forEach(k => { d.byKind[k] = d.features.filter(f => f.properties.kind === k); });
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
+    if (id === "craters") return d.craters;
+    if (id === "fossils") return d.fossils;
     if (id === "wonders") return d.wonders;
     if (id === "extremes") return d.extremes;
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
@@ -120,6 +125,7 @@
     return d;
   }
   const RANGE_KINDS = ["ancient", "collision", "subduction", "rift", "volcanic"];
+  const FOSSIL_IDS = ["glossopteris", "mesosaurus", "lystrosaurus", "cynognathus"];
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
   // ----- colours (CSS tokens, light and dark) -----
@@ -131,6 +137,7 @@
       warm: v("--e-warm"), cold: v("--e-cold"), wind: v("--e-wind"), jet: v("--e-jet"),
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
       ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
+      crater: v("--e-crater"), fossils: FOSSIL_IDS.reduce((o, k) => (o[k] = v("--e-f-" + k), o), {}),
       wonder: v("--e-wonder"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
@@ -244,6 +251,11 @@
       paint(view, "r-" + k, D.ranges.byKind[k], { fill: col.ranges[k], alpha: 0.4 });
       paint(view, "r-" + k, D.ranges.byKind[k], { stroke: col.ranges[k], width: 1, alpha: 0.85 });
     });
+    if (on("fossils")) D.fossils.features.forEach(f => {
+      const c = col.fossils[f.properties.id], s = sel && sel.kind === "fossil" && sel.o === f;
+      paint(view, "fo-" + f.properties.id, [f], { fill: c, alpha: s ? 0.5 : 0.28 });
+      paint(view, "fo-" + f.properties.id, [f], { stroke: c, width: s ? 3 : 1.6, alpha: 0.95, dash: [5, 3] });
+    });
     if (sel && sel.kind === "range") paint(view, "sel:range" + sel.id, [sel.o], { fill: col.sel, alpha: 0.25, stroke: col.sel, width: 2.5 });
     if (sel && (sel.kind === "plate" || sel.kind === "sea")) paint(view, "sel:" + sel.kind + sel.id, [sel.o], { fill: col.sel, alpha: 0.22, stroke: col.sel, width: 2 });
     if (on("ring")) paint(view, "ring", [D.ring], { stroke: col.ring, width: ringWidth(ppd), alpha: sel && sel.kind === "ring" ? 0.55 : 0.3 });
@@ -266,7 +278,8 @@
       if (boxes.some(b => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) return false;
       boxes.push([x0, y0, x1, y1]); return true;
     };
-    E.hits = { volc: [], hot: [], quake: [], live: [], place: [] };
+    E.hits = { volc: [], hot: [], quake: [], live: [], place: [], crater: [] };
+    if (on("craters")) drawCraters(view, ctx, ppd);
     if (on("quakes")) drawQuakes(view, ctx, ppd);
     if (on("live")) drawLive(view, ctx, ppd);
     if (on("volcanoes")) drawVolcanoes(view, ctx, ppd);
@@ -277,6 +290,9 @@
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
     if (on("ranges")) drawRangeLabels(view, ctx, ppd, fits);
+    if (on("fossils") && ppd > 1.5) D.fossils.features.forEach(f => f.properties.labels.forEach(ll => screenPts(view, ll, 0).forEach(([x, y]) =>
+      label(ctx, f.properties.name, x, y, fits, { size: 10.5, italic: true, colour: col.fossils[f.properties.id] }))));
+    if (on("craters") && ppd > 2.5) E.hits.crater.forEach(h => label(ctx, h.o.name, h.x + Math.max(8, h.r + 3), h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
     if (on("features")) drawLineLabels(view, ctx, fits, D.features.features);
     if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
@@ -609,6 +625,28 @@
       }
     }
   }
+  // impact craters: a ring at the crater's real size (at least 5 px), with a dot in the middle; airbursts: a starburst
+  function drawCraters(view, ctx, ppd) {
+    const col = E.col;
+    for (const o of E.data.craters) {
+      const sel = E.sel && E.sel.kind === "crater" && E.sel.o === o, c = sel ? col.sel : col.crater;
+      const r = o.kind === "airburst" ? 7 : Math.max(5, (o.d || 0) / 2 / 111.2 * ppd);
+      for (const [x, y] of screenPts(view, o.ll, r + 4)) {
+        if (o.kind === "airburst") {
+          ctx.beginPath();
+          for (let i = 0; i < 16; i++) { const rr = i % 2 ? 2.6 : 7.5, a = i * Math.PI / 8; ctx[i ? "lineTo" : "moveTo"](x + rr * Math.cos(a), y + rr * Math.sin(a)); }
+          ctx.closePath(); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1; ctx.strokeStyle = col.panel; ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+          ctx.globalAlpha = 0.18; ctx.fillStyle = c; ctx.fill(); ctx.globalAlpha = 1;
+          ctx.lineWidth = r > 12 ? 2.4 : 2; ctx.strokeStyle = col.panel; ctx.stroke();
+          ctx.lineWidth = r > 12 ? 1.6 : 1.4; ctx.strokeStyle = c; ctx.stroke();
+          ctx.beginPath(); ctx.arc(x, y, 1.6, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill();
+        }
+        E.hits.crater.push({ o, x, y, r });
+      }
+    }
+  }
   // the wonders (stars) and the extremes (a round badge: an arrow up for the highest, down for the lowest and deepest,
   // a sun-like dot for the weather records, a ring for the rest)
   function drawPlaces(view, ctx, list, kind) {
@@ -746,6 +784,10 @@
     const D = E.data, on = id => E.on.has(id) && D[id];
     let best = null, bd = 14;
     if (on("hotspots")) E.hits.hot.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = { kind: "hotspot", o: h.o, id: h.o.id }; } });
+    if (!best && on("craters")) { // (a small crater, or the airburst, under the tap; else inside a big ring)
+      let cd = 13; E.hits.crater.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < cd) { cd = d; best = { kind: "crater", o: h.o, id: h.o.name }; } });
+      if (!best) { const inR = E.hits.crater.filter(h => Math.hypot(h.x - x, h.y - y) < h.r).sort((a, b) => a.r - b.r)[0]; if (inR) best = { kind: "crater", o: inR.o, id: inR.o.name }; }
+    }
     if (!best && (on("wonders") || on("extremes"))) {
       let pd = 13; E.hits.place.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < pd) { pd = d; best = { kind: h.kind, o: h.o, id: h.o.name }; } });
     }
@@ -768,6 +810,11 @@
     if (on("boundaries")) { const b = nearestLine(view, D.boundaries.features, x, y, 8); if (b) return { kind: "boundary", o: b, id: D.boundaries.features.indexOf(b) }; }
     const ll = view.lonLatAt(x, y);
     if (!ll) return null;
+    if (on("fossils")) {
+      const fs = D.fossils.features.filter(f => d3.geoContains(f, ll));
+      if (fs.length) { const f = (E.sel && E.sel.kind === "fossil" && fs.includes(E.sel.o) && fs.length > 1) ? fs[(fs.indexOf(E.sel.o) + 1) % fs.length] : fs[0];
+        return { kind: "fossil", o: f, id: f.properties.id, also: fs.filter(x => x !== f) }; } // (tapping again shows the next fossil found there)
+    }
     if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
@@ -815,6 +862,8 @@
   };
   const RANGE_TXT = { collision: "Formed by continents colliding", subduction: "Formed over a subduction zone", rift: "Formed by the crust splitting apart",
     volcanic: "Built by volcanoes and lava", ancient: "Ancient, worn-down mountains" };
+  const ageTxt = y => (y >= 1e9 ? `about ${(y / 1e9).toFixed(y >= 1e10 ? 0 : 2).replace(/0$/, "")} billion years` : y >= 1e6 ? `about ${num(y / 1e6 >= 10 ? Math.round(y / 1e6) : Math.round(y / 1e5) / 10)} million years`
+    : `about ${num(y)} years`);
   const yearTxt = y => (y == null ? "Unknown" : y < 0 ? `${num(-y)} BCE` : String(y));
   function showCard(h) {
     const card = E.hooks.card; if (!card) return;
@@ -856,6 +905,15 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "crater") {
+      const o = h.o, air = o.kind === "airburst";
+      card({ name: o.name, sub: (air ? "Airburst" : "Impact crater") + " · " + o.country,
+        rows: air ? [["When", String(o.age)]] : [["Size", `about ${o.d >= 10 ? num(o.d) : o.d >= 1 ? o.d.toFixed(1) : num(o.d * 1000) + " m"}${o.d >= 1 ? " km" : ""} across`], ["Age", ageTxt(o.age)]],
+        note: o.note, credit: "Written for Gaia Quest from general reference sources; positions from Wikidata." });
+    } else if (h.kind === "fossil") {
+      card({ name: p.name, sub: p.what, rows: [["Lived", p.age], ["Also here", (h.also || []).map(f => f.properties.name).join(", ")]],
+        note: p.note + (h.also && h.also.length ? " Tap again for the next fossil found here." : ""),
+        credit: "Areas drawn roughly from the classic map of the evidence (Snider-Pellegrini 1858, du Toit 1937)." });
     } else if (h.kind === "wonder") {
       const o = h.o;
       card({ name: o.name, sub: [o.kind, o.country].filter(Boolean).join(" · "), rows: [["How old", o.age || ""], ["Record", ""]],

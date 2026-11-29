@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,wonders,extremes");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,wonders,extremes,craters,fossils");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -116,6 +116,18 @@ T.run(async () => {
   T.eq("a tap on the Challenger Deep", await tapLL(place("extremes", "Challenger Deep")), "Challenger Deep");
   T.check("…the deepest point in the oceans", /Deepest point/.test($("lcSub").textContent) && /10,935/.test($("lcMain").textContent));
   T.eq("a tap on Mawsynram (a weather record)", await tapLL(place("extremes", "Mawsynram")), "Mawsynram");
+  // impact craters and the fossils of drift
+  await Promise.all(["craters", "fossils"].map(id => E.need(id)));
+  T.metric("impact craters", E.state.data.craters.length);
+  await layers(["craters"]);
+  const crater = n => E.state.data.craters.find(o => o.name === n).ll;
+  T.eq("a tap on Chicxulub", await tapLL(crater("Chicxulub")), "Chicxulub");
+  T.check("…its size, age and the dinosaurs", /180 km/.test($("lcMain").textContent) && /66 million/.test($("lcMain").textContent) && /dinosaurs/.test($("lcMain").textContent));
+  T.eq("a tap on Meteor Crater", await tapLL(crater("Meteor Crater (Barringer)")), "Meteor Crater (Barringer)");
+  T.eq("a tap on Tunguska (an airburst)", await tapLL(crater("Tunguska")), "Tunguska");
+  await layers(["fossils"]);
+  T.eq("a tap in Brazil's Mesosaurus area", await tapLL([-50, -24]), "Mesosaurus");
+  T.eq("a tap in India: Glossopteris", await tapLL([78, 20]), "Glossopteris");
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;

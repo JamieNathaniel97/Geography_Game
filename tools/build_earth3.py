@@ -4,6 +4,8 @@
                 plus a few famous smaller ones (earth3_facts.EXTRA_QUAKES); each with its depth, the plate boundary
                 nearest it (PB2002, from data/earth/boundaries.json) or the plate it's inside, and a note for famous ones
   places.json   the geological wonders and the extremes (earth3_places.py), placed by Wikidata (CC0)
+  craters.json  impact craters and airbursts (earth3_craters.CRATERS, placed by Wikidata), and the fossil evidence for
+                continental drift as rough areas (earth3_craters.FOSSILS)
   ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
                 each the union of its basic units, simplified; with how it formed and its highest peak
                 (earth3_facts.RANGES)
@@ -34,6 +36,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import geopack  # noqa: E402
 import earth3_facts as F  # noqa: E402
 import earth3_places as PL  # noqa: E402
+import earth3_craters as CR  # noqa: E402
 from build_earth import d3_geom, label_point, area_km2, rnd  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -194,7 +197,37 @@ def places():
     write("places.json", out)
 
 
+def craters():
+    wd = wikidata([c["wiki"] for c in CR.CRATERS])
+    rows = []
+    for c in CR.CRATERS:
+        w = wd.get(c["wiki"]) or {}; ll = c["ll"]
+        if w.get("ll"):
+            km = GEOD.inv(ll[0], ll[1], w["ll"][0], w["ll"][1])[2] / 1000
+            if km > 60:
+                print(f"   ! {c['name']}: Wikidata {w['ll']} is {km:.0f} km from {ll}: kept mine")
+            else:
+                ll = w["ll"]
+        else:
+            print(f"   - {c['name']}: no Wikidata position; mine")
+        rows.append({k: v for k, v in dict(name=c["name"], country=c["country"], ll=ll, d=c["diameter"], age=c["age"], note=c["note"], kind=c["kind"]).items() if v})
+    rows.sort(key=lambda r: -r.get("d", 0))  # (big first: the small ones drawn on top)
+    feats = []
+    for f in CR.FOSSILS:
+        polys = []
+        for lon, lat, rx, ry in f["areas"]:
+            ring = [[lon + rx * math.cos(a), lat + ry * math.sin(a)]
+                    for a in [2 * math.pi * i / 36 for i in range(36)]]
+            ring.append(ring[0])
+            polys.append(shapely.Polygon(ring))
+        g = unary_union(polys)
+        feats.append({"type": "Feature", "geometry": d3_geom(g), "properties": {k: f[k] for k in ("id", "name", "what", "age", "note")}
+                      | {"labels": [[a[0], a[1]] for a in f["areas"]]}})
+    print(f"craters: {len(rows)}; fossils: {len(feats)}")
+    write("craters.json", {"craters": rows, "fossils": {"type": "FeatureCollection", "features": feats}})
+
+
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["quakes", "ranges", "places"]
+    which = sys.argv[1:] or ["quakes", "ranges", "places", "craters"]
     for w in which:
         globals()[w]()
