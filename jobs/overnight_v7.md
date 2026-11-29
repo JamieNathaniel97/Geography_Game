@@ -83,3 +83,20 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 **Decided by the user (2026-11-27): use the OpenStreetMap-derived boundaries (ODbL) where they're the only up-to-date source (Finland, Ukraine, Morocco, Ethiopia), with "© OpenStreetMap contributors" shown on that map (as the UK map does for Ireland, via the map credit), and the derived boundary data offered under the ODbL.**
 
 **Background:** some geoBoundaries files come from OpenStreetMap under the **ODbL** (share-alike: the app would have to credit OpenStreetMap and offer the derived boundary data under the same licence). Where a country has another source, prefer it; where it doesn't, credit "© OpenStreetMap contributors" on the map (as the UK map does for Ireland) and record it under "Decisions to check".
+
+## Results (overnight run from 2026-11-29)
+
+Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
+
+### Pakistan (built 2026-11-29)
+
+- 4 provinces, Islamabad Capital Territory, Gilgit-Baltistan and Azad Kashmir: 7 parts. Gilgit-Baltistan and Azad Kashmir (governed by Pakistan, claimed by India) open their cards with the dispute added; the Line of Control is dotted. Local names in Urdu.
+- Shapes: Natural Earth's 8, with the former tribal areas (FATA) merged into Khyber Pakhtunkhwa (`MERGE`). Islamabad gets the map's automatic small-part circle.
+- Population: the 2023 census (Pakistan Bureau of Statistics; Gilgit-Baltistan and Azad Kashmir as published from the same census); they add up to 247,541,947.
+- Games 5 and 6: flags for the four provinces and Azad Kashmir (5); Islamabad and Gilgit-Baltistan have none and sit the flag games out.
+- Tests: `--maps pk`: 7 parts, 7 opening their card, names accepted for another part: none, capitals without a dot: none, 5 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Flag games are on, with 5 of the 7 parts (the batch file expected none): the four provinces' and Azad Kashmir's flags are official. Islamabad and Gilgit-Baltistan sit those games out (as the UK's counties without flags do).
+  - **Fonts (all maps):** the script fonts now take every shared-builder map's local names (tools/build_fonts.py), which adds Greek (gq-greek.woff) and Urdu's letters, and "GQ Scripts" joined the body font stack (css/app.css), so the card subtitles where these maps show local names use them. Before, those names fell back to the phone's own fonts.
+  - Checked by screenshot: Gilgit-Baltistan (light theme) and Azad Kashmir (dark theme) open their cards with the dispute line and the Urdu name.
+  - The two disputed parts' card kinds say '(disputed)' as well as the dispute line below; trim one if it reads as repetitive.

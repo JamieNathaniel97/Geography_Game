@@ -8,7 +8,7 @@
   --e-div: #d9480f; --e-conv: #1864ab; --e-trans: #2b8a3e; --e-volc: #c92a2a; --e-hot: #a61e9e; --e-ring: #f76707; --e-sea: #1c5d7a;
   --good: #2f9e55; --bad: #d64541; --flash: #e3a21a; --marker: #1f6f8b; --sel: #7cc4dc; --capital: #1d5e33; --good-sel: #17633a; --bad-sel: #8f1f1c;
   --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
-  --body: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --body: "Barlow", "GQ Scripts", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: light;
 }
 /* dark theme: follows the phone (Auto), unless Options > Theme chooses Light or Dark (html[data-theme]) */
@@ -58,9 +58,10 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-kannada.woff") format("woff"); unicode-range: U+0C80-0CFF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-malayalam.woff") format("woff"); unicode-range: U+0D00-0D7F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-chinese.woff") format("woff"); unicode-range: U+4E00-9FFF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-cyrillic.woff") format("woff"); unicode-range: U+0400-04FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-hangul.woff") format("woff"); unicode-range: U+AC00-D7AF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-arabic.woff") format("woff"); unicode-range: U+0600-06FF; font-display: swap; }
-@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-cyrillic.woff") format("woff"); unicode-range: U+0400-04FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-greek.woff") format("woff"); unicode-range: U+0370-03FF; font-display: swap; }
 @font-face { font-family: "GQ Japanese"; src: url("../fonts/gq-japanese.woff") format("woff"); font-display: swap; }
 .native { font-family: "GQ Scripts", var(--body); font-size: 1.15em; }
 .dspnote { grid-column: 1 / -1; margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--fg); } /* a disputed territory's explanation (full width, under the facts) */

@@ -1,0 +1,379 @@
+[
+{
+"iso": "PK-JK",
+"id": "PK-JK",
+"name": "Azad Kashmir",
+"names": [
+"Azad Kashmir",
+"Azad Jammu and Kashmir",
+"AJK",
+"Azad Jammu & Kashmir",
+"Pakistan-administered Kashmir"
+],
+"capitals": [
+"Muzaffarabad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-JK",
+"info": {
+"abbr": "JK",
+"kind": "Self-governing territory (disputed)",
+"pop": 4333467,
+"popYear": "2023",
+"area": 13297,
+"flag": true,
+"facts": {
+"local": "آزاد جموں و کشمیر",
+"dialect": "Pahari-Pothwari and Kashmiri",
+"wonder": "The Neelum valley",
+"landmark": "Muzaffarabad's Red Fort",
+"known": "Green valleys along the Line of Control",
+"lang": "Pahari-Pothwari (and Urdu)",
+"geo": "The Jhelum and Neelum rivers and the Pir Panjal range"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "pk/PK-JK",
+"anchorLL": [
+73.856,
+33.448
+],
+"capLL": [
+[
+73.471,
+34.37
+]
+]
+},
+{
+"iso": "PK-BA",
+"id": "PK-BA",
+"name": "Balochistan",
+"names": [
+"Balochistan",
+"Baluchistan",
+"Balochistan Province"
+],
+"capitals": [
+"Quetta"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-BA",
+"info": {
+"abbr": "BA",
+"kind": "Province",
+"pop": 14894402,
+"popYear": "2023",
+"area": 347190,
+"flag": true,
+"facts": {
+"local": "بلوچستان",
+"dialect": "Balochi, Brahui and Pashto",
+"dish": "Sajji (roast lamb)",
+"wonder": "Hingol National Park and the Princess of Hope rock",
+"landmark": "Gwadar port",
+"known": "Pakistan's largest and least populous province: deserts, gas and the Makran coast",
+"company": "Sui gas field (Pakistan's largest)",
+"lang": "Balochi",
+"geo": "The Makran coast and the Sulaiman Mountains",
+"site": "Mehrgarh, a farming village of 7000 BC, before the Indus Valley Civilisation"
+},
+"coastal": true,
+"borders": [
+"Afghanistan",
+"Iran"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "pk/PK-BA",
+"capLL": [
+[
+67.023,
+30.222
+]
+]
+},
+{
+"iso": "PK-GB",
+"id": "PK-GB",
+"name": "Gilgit-Baltistan",
+"names": [
+"Gilgit-Baltistan",
+"Gilgit Baltistan",
+"Northern Areas",
+"GB"
+],
+"capitals": [
+"Gilgit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-GB",
+"info": {
+"abbr": "GB",
+"kind": "Administrative territory (disputed)",
+"pop": 1709049,
+"popYear": "2023",
+"area": 72496,
+"flag": false,
+"facts": {
+"local": "گلگت بلتستان",
+"dialect": "Shina, Balti, Burushaski and Wakhi",
+"high": "K2 (8,611 m), the world's second-highest mountain",
+"wonder": "K2, Nanga Parbat and the Hunza valley",
+"landmark": "Baltit Fort in Hunza and the Karakoram Highway",
+"known": "The meeting of the Karakoram, Himalaya and Hindu Kush, and Deosai's plains",
+"lang": "Shina and Balti",
+"geo": "The Karakoram, with K2 and the Baltoro Glacier",
+"site": "The Sacred Rock of Hunza's carvings and Buddhist rock art along the Karakoram Highway"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"China",
+"India",
+"Siachen Glacier"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "pk/PK-GB",
+"capLL": [
+[
+74.3,
+35.917
+]
+]
+},
+{
+"iso": "PK-IS",
+"id": "PK-IS",
+"name": "Islamabad Capital Territory",
+"names": [
+"Islamabad Capital Territory",
+"Islamabad",
+"ICT",
+"Federal Capital Territory"
+],
+"capitals": [
+"Islamabad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-IS",
+"info": {
+"abbr": "IS",
+"kind": "Federal territory",
+"pop": 2363863,
+"popYear": "2023",
+"area": 907,
+"flag": false,
+"facts": {
+"local": "اسلام آباد",
+"landmark": "The Faisal Mosque, one of the world's largest",
+"wonder": "The Margalla Hills National Park",
+"known": "The planned capital since the 1960s, below the Margalla Hills",
+"lang": "Urdu",
+"geo": "The Margalla Hills"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "pk/PK-IS",
+"anchorLL": [
+73.176,
+33.664
+],
+"capLL": [
+[
+73.165,
+33.702
+]
+]
+},
+{
+"iso": "PK-KP",
+"id": "PK-KP",
+"name": "Khyber Pakhtunkhwa",
+"names": [
+"Khyber Pakhtunkhwa",
+"KPK",
+"KP",
+"Khyber-Pakhtunkhwa",
+"North-West Frontier Province",
+"NWFP"
+],
+"capitals": [
+"Peshawar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-KP",
+"info": {
+"abbr": "KP",
+"kind": "Province",
+"pop": 40856097,
+"popYear": "2023",
+"area": 101741,
+"flag": true,
+"facts": {
+"local": "خیبر پختونخوا",
+"dish": "Chapli kebab (Peshawar)",
+"drink": "Kahwa (green tea)",
+"river": "Indus, Swat and Kabul rivers",
+"high": "Tirich Mir (7,708 m), the highest peak of the Hindu Kush",
+"wonder": "The Swat valley, 'the Switzerland of Asia'",
+"landmark": "The Khyber Pass",
+"unesco": "The Buddhist ruins of Takht-i-Bahi",
+"person": "Malala Yousafzai (Nobel Peace Prize laureate, born in Mingora, Swat)",
+"known": "The Khyber Pass, Pashtun culture and the Swat valley",
+"lang": "Pashto",
+"geo": "The Hindu Kush",
+"site": "Takht-i-Bahi and Gandhara's Buddhist monasteries"
+},
+"coastal": false,
+"borders": [
+"Afghanistan"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "pk/PK-KP",
+"capLL": [
+[
+71.533,
+34.007
+]
+]
+},
+{
+"iso": "PK-PB",
+"id": "PK-PB",
+"name": "Punjab",
+"names": [
+"Punjab",
+"Punjab, Pakistan",
+"Panjab",
+"Punjab Province"
+],
+"capitals": [
+"Lahore"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-PB",
+"info": {
+"abbr": "PB",
+"kind": "Province",
+"pop": 127688922,
+"popYear": "2023",
+"area": 205344,
+"flag": true,
+"facts": {
+"local": "پنجاب",
+"dialect": "Punjabi and Saraiki",
+"dish": "Saag and makki di roti, and Lahori nihari",
+"drink": "Lassi",
+"festival": "Basant, the kite festival (Lahore)",
+"river": "The Indus and its five tributaries: the Jhelum, Chenab, Ravi, Sutlej and Beas ('Punjab' means five waters)",
+"landmark": "The Badshahi Mosque and Lahore Fort",
+"unesco": "Lahore Fort and the Shalimar Gardens; the Taxila ruins; Rohtas Fort",
+"person": "Allama Iqbal (poet, born in Sialkot)",
+"known": "Pakistan's most populous province: Lahore, wheat and cotton",
+"company": "Sialkot's footballs, made for World Cups",
+"lang": "Punjabi",
+"geo": "The Salt Range, with the Khewra salt mine",
+"site": "Harappa, a city of the Indus Valley Civilisation, and Taxila (Gandhara)"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "pk/PK-PB",
+"capLL": [
+[
+74.348,
+31.562
+]
+]
+},
+{
+"iso": "PK-SD",
+"id": "PK-SD",
+"name": "Sindh",
+"names": [
+"Sindh",
+"Sind",
+"Sindh Province"
+],
+"capitals": [
+"Karachi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PK-SD",
+"info": {
+"abbr": "SD",
+"kind": "Province",
+"pop": 55696147,
+"popYear": "2023",
+"area": 140914,
+"flag": true,
+"facts": {
+"local": "سندھ",
+"dish": "Sindhi biryani",
+"festival": "Sufi gatherings (urs) at Sehwan Sharif's shrine of Lal Shahbaz Qalandar",
+"river": "Indus",
+"landmark": "The Mazar-e-Quaid, Jinnah's mausoleum in Karachi",
+"unesco": "Mohenjo-daro; the Makli Necropolis at Thatta",
+"person": "Muhammad Ali Jinnah (Pakistan's founder, born in Karachi)",
+"known": "Karachi, Pakistan's largest city and port, and the Indus delta",
+"company": "Pakistan International Airlines and the Port of Karachi",
+"city": "Karachi",
+"lang": "Sindhi (and Urdu in Karachi)",
+"geo": "The Indus and the Thar Desert",
+"site": "Mohenjo-daro, the greatest city of the Indus Valley Civilisation"
+},
+"coastal": true,
+"borders": [
+"India"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "pk/PK-SD",
+"capLL": [
+[
+66.988,
+24.872
+]
+]
+}
+]

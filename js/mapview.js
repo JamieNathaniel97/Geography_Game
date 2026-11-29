@@ -109,6 +109,9 @@
     ukraine: { name: "Ukraine", factory: () => d3.geoConicConformal().parallels([46, 51]).rotate([-31, 0]), wrap: false, fit: true },
     // Turkey: Lambert conformal conic on 35°E (standard parallels 37° and 41°N)
     turkey: { name: "Turkey", factory: () => d3.geoConicConformal().parallels([37, 41]).rotate([-35, 0]), wrap: false, fit: true },
+    // the overnight_v7 maps
+    // Pakistan: Lambert conformal conic on 69°E (standard parallels 27° and 35°N)
+    pakistan: { name: "Pakistan", factory: () => d3.geoConicConformal().parallels([27, 35]).rotate([-69, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

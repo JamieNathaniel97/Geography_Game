@@ -11,3 +11,4 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-cyrillic.woff") format("woff"); unicode-range: U+0400-04FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-hangul.woff") format("woff"); unicode-range: U+AC00-D7AF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-arabic.woff") format("woff"); unicode-range: U+0600-06FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-greek.woff") format("woff"); unicode-range: U+0370-03FF; font-display: swap; }

@@ -31,7 +31,9 @@ SCRIPTS = {
     "chinese": ("NotoSansSC.ttf", 0x4E00, 0x9FFF),  # CJK Unified Ideographs (China's names, simplified characters)
     "cyrillic": ("NotoSans-Regular.ttf", 0x0400, 0x04FF),  # Russia's names
     "hangul": ("NotoSansKR.ttf", 0xAC00, 0xD7AF),  # South Korea's names (Hangul syllables; tools/kr_facts.py)
-    "arabic": ("NotoSansArabic.ttf", 0x0600, 0x06FF),  # Egypt's names (tools/eg_facts.py), right to left
+    "arabic": ("NotoSansArabic.ttf", 0x0600, 0x06FF),  # Egypt's and Pakistan's (Urdu) names, right to left
+    "greek": ("NotoSans-Regular.ttf", 0x0370, 0x03FF),  # Greece's names (tools/gr_facts.py)
+    "thai": ("NotoSansThai.ttf", 0x0E00, 0x0E7F),  # Thailand's names (tools/th_facts.py)
 }
 
 
@@ -46,14 +48,17 @@ def card_text():
 
 
 def v4_text():
-    """South Korea's and Egypt's local names (overnight_v4), if their facts files exist yet."""
+    """Every shared-builder map's local names (the `local` card fact: South Korea's Hangul, Egypt's and Pakistan's
+    Arabic script, Greece's Greek, Ukraine's Cyrillic, Thailand's Thai...)."""
     out = ""
-    for mod in ("kr_facts", "eg_facts"):
+    for f in sorted((ROOT / "tools").glob("*_facts.py")):
         try:
-            m = __import__(mod)
-            out += "".join(f.get("local", "") for f in m.FACTS.values())
-        except ImportError:
-            pass
+            m = __import__(f.stem)
+        except Exception:
+            continue
+        facts = getattr(m, "FACTS", None)
+        if isinstance(facts, dict):
+            out += "".join(v.get("local", "") for v in facts.values() if isinstance(v, dict))
     return out
 
 

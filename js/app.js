@@ -170,6 +170,9 @@
       cont: ["Europe", "Asia"], groups: [["mar", "Marmara"], ["aeg", "Aegean"], ["med", "Mediterranean"], ["cen", "Central Anatolia"], ["blk", "Black Sea"],
       ["eas", "Eastern Anatolia"], ["sea", "Southeastern Anatolia"]],
       specials: [["Region", "region"], ["Ancient civilisation", "civ"], ["Kebab or sweet", "food"]] },
+    // Pakistan: 4 provinces, Islamabad, Gilgit-Baltistan and Azad Kashmir (disputed, on their cards); flags for five (Islamabad and Gilgit-Baltistan sit the flag games out)
+    pk: { a3: "PAK", name: "Pakistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "pakistan", count: 7, lang: "Urdu", cont: "Asia",
+      specials: [["Main language", "lang"], ["River or mountains", "geo"], ["Ancient site", "site"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
