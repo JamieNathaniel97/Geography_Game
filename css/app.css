@@ -190,10 +190,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .regions button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .regions button.on small { color: inherit; opacity: .8; }
 .tabs button { padding-block: 9px; font-weight: 600; }
-/* Earth mode is still being built: a small beta mark over its tab */
-.tabs button[data-v="earth"] { position: relative; }
-.beta { position: absolute; top: 2px; right: 6px; font: 700 11px/1 var(--body); padding: 2px 4px; border-radius: 6px;
-  background: #f0b43a; color: #3a2a00; pointer-events: none; }
 #segData button, #statsData button { padding-block: 8px; font-weight: 600; }
 #statsData { flex-wrap: wrap; } #statsData button { flex: 1 0 30%; border-top: 1px solid var(--line); margin-top: -1px; }
 .tabpanel { display: grid; gap: 14px; }
