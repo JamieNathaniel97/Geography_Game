@@ -129,6 +129,27 @@ As for the country maps: each source's licence is recorded with its download, cr
 7. **Subduction "teeth"** (the triangles on the overriding side of a trench, as in textbooks) aren't drawn yet: trenches are blue lines. They could come with a later stage.
 8. **Country taps do nothing in Earth mode** (its layers take every tap); country borders are the map's Borders chip (Earth mode's own choice, off at first; a checkbox in the Layers panel until the user's change in the log).
 
+## Stage 3: in progress (2026-11-29): earthquakes and mountain ranges built, on branch `earth-stage3`, not pushed
+
+Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire group now has the quakes too):
+
+| Layer | What's drawn | Its card |
+| --- | --- | --- |
+| Earthquakes | every quake of M7+ since 1900 (1,620, USGS ComCat) plus six famous smaller ones (Kobe, Loma Prieta, Northridge, Christchurch, L'Aquila, Bam): circles sized by magnitude (about twice as wide per step), coloured by depth (shallow red, intermediate orange, deep violet); the 32 famous ones ringed | its name (famous ones) or magnitude, the date, depth, the plate boundary it's on (or the plate it's inside), what's near, the energy against an M7.0, a note (famous ones: what happened; the rest: what that kind of boundary does) |
+| Live earthquakes | the last 30 days of M4.5+ from USGS's live feed (js/quakes-live.js, now loaded): open rings, a second ring for the last day; the last good copy kept for offline use (a toast says how old) | magnitude, place, how long ago, depth, the plate, felt reports, the tsunami flag, a link to the USGS page |
+| Mountain ranges | 45 named ranges from the GMBA Mountain Inventory v2 (CC BY 4.0), coloured by how they formed: collision, subduction, rift, volcanic, ancient; names when there's room | how it formed, the highest peak, when it formed, area, countries, how it formed and a fact |
+
+**Files:** `tools/earth3_facts.py` (the ranges' facts, the famous quakes' names and notes), `tools/build_earth3.py` (downloads into tools/downloads/earth3/, builds `data/earth/quakes.json` 162 KB and `ranges.json` 121 KB, both cached for offline use).
+
+### Decisions to check (stage 3)
+
+1. **Which boundary a quake is on:** a subduction zone within 300 km (the biggest quakes strike under the overriding plate, often 100-200 km from the trench), else the nearest boundary within 150 km, else "inside the plate". Using PB2002's boundary classes; a few land up debatable (Kaikōura 2016 on the Kermadec-Hikurangi subduction zone; Gujarat 2001 and Sichuan 2008 "inside a plate").
+2. **The famous quakes' figures** (death tolls, the 1960 tsunami, Concepción moving 3 m) are rounded, well-known figures from general knowledge; the 2025 Kamchatka and Myanmar notes are from my knowledge up to mid-2026.
+3. **The ranges are drawn a little fuller than GMBA's units:** the small gaps between units are closed (0.1°) so each range reads as one shape at world zoom; some gaps stay (the Appalachian plateaus).
+4. **No Antarctic ranges:** GMBA doesn't cover Antarctica, so the Transantarctic Mountains aren't there.
+5. **How each range formed** is one of five kinds, simplified: the Rockies and the Sierra Nevada are "subduction" (the Laramide; old subduction granite), the Tian Shan, Kunlun and Altai "collision" (lifted again by India's push, far from the collision), the Ethiopian Highlands "rift" (a lava dome being split), the Drakensberg "volcanic" (lava floods).
+6. **Live earthquakes need the internet** and come straight from USGS's servers (the phone fetches them; no other service). Off at first.
+
 ## Log
 
 - 2026-11-28: stage 1 built and tested (see "Stage 1: done" above).

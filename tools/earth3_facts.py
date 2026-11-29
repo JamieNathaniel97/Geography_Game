@@ -1,0 +1,163 @@
+"""Earth mode, stage 3 (jobs/geoscience.md): the hand-picked facts for tools/build_earth3.py. Rounded, well-known
+figures from general reference knowledge (peak heights, ages, death tolls); worth a read (decisions to check).
+
+RANGES: the named mountain ranges drawn from the GMBA Mountain Inventory v2 (each `gmba` is a name in its hierarchy;
+every basic unit under it is merged into the range). kind: how it formed, the colour on the map:
+  collision    two continents crashing together (the crust crumples and thickens)
+  subduction   an ocean plate sinking under a continent (folding, and a line of volcanoes)
+  rift         the crust stretching and splitting (raised edges either side of a rift or a young ocean)
+  volcanic     built by volcanoes or lava floods (hotspots, rifts), not by folding
+  ancient      worn-down ranges from collisions hundreds of millions of years ago
+QUAKES: the names and notes of famous earthquakes, keyed by their date. EXTRA_QUAKES: famous ones under M7
+(not in the M7+ list), fetched by date and place.
+"""
+
+def R(gmba, name, kind, peak, height, age, how, fact=None):
+    return dict(gmba=gmba, name=name, kind=kind, peak=peak, height=height, age=age, how=how, fact=fact)
+
+
+RANGES = [
+    # ----- collision
+    R("Himalaya", "Himalayas", "collision", "Mount Everest", 8849, "rising for about 50 million years, and still rising",
+      "India, moving north, crashed into Asia about 50 million years ago; the crust between them crumpled and stacked up into the highest mountains on Earth.",
+      "Everest still grows a few millimetres a year; its summit is marine limestone, once a seabed."),
+    R("Karakoram", "Karakoram", "collision", "K2", 8611, "about 50 million years (the India–Asia collision)",
+      "Part of the same collision as the Himalayas, on its north-western side.", "Has more glaciers than anywhere outside the polar regions."),
+    R("Hindu Kush", "Hindu Kush", "collision", "Tirich Mir", 7708, "about 50 million years (the India–Asia collision)",
+      "Pushed up where India's north-west corner presses into Asia.", "Frequent deep earthquakes come from a slab of crust sinking under it."),
+    R("Pamir Mountains", "Pamir Mountains", "collision", "Ismoil Somoni Peak", 7495, "about 50 million years (the India–Asia collision)",
+      "Squeezed between India's push and the old Asian crust to the north.", "Called 'the Roof of the World'."),
+    R("Tian Shan", "Tian Shan", "collision", "Jengish Chokusu", 7439, "re-uplifted over the last 20 million years or so",
+      "An old range pushed up again, over 1,000 km from the collision, by India's push into Asia.", None),
+    R("Kunlun Mountains", "Kunlun Mountains", "collision", "Liushi Shan", 7167, "re-uplifted with the Tibetan Plateau",
+      "The northern edge of the Tibetan Plateau, raised as India's push thickened the crust behind the Himalayas.", None),
+    R("Altai Mountains", "Altai Mountains", "collision", "Belukha", 4506, "re-uplifted over the last few million years",
+      "An old range lifted again by the far-off push of India into Asia.", "Where Russia, China, Mongolia and Kazakhstan meet."),
+    R("European Alps", "Alps", "collision", "Mont Blanc", 4806, "about 35 million years",
+      "Africa pushing north into Europe folded and stacked up slabs of crust (nappes) into the Alps.", "Their rocks include old seabed from the vanished Tethys Ocean."),
+    R("Pyrenees", "Pyrenees", "collision", "Aneto", 3404, "about 55–25 million years ago",
+      "The Iberian Peninsula rotated and pushed into France, crumpling the crust between them.", None),
+    R("Carpathian Mountains", "Carpathians", "collision", "Gerlachovský štít", 2655, "about 20 million years",
+      "Formed as Africa's push squeezed small pieces of crust into Europe, wrapping them in a great arc.", "Europe's second-longest range."),
+    R("Caucasus Mountains", "Caucasus", "collision", "Elbrus", 5642, "about 5–10 million years (still rising)",
+      "The Arabian plate pushing north into Eurasia squeezed the crust between the Black and Caspian Seas.", "Elbrus, an extinct volcano, is Europe's highest peak."),
+    R("Zagros Mountains", "Zagros Mountains", "collision", "Mount Dena", 4409, "about 15 million years (still rising)",
+      "Arabia colliding with Iran folded the rocks into long parallel ridges, like a crumpled rug.", "Its folded rocks trap much of the Middle East's oil."),
+    R("Alborz Mountains", "Alborz", "collision", "Damavand", 5610, "the last few million years",
+      "Squeezed between Arabia's push and the old crust of the Caspian Sea.", "Damavand, a volcano, is the highest peak in the Middle East."),
+    R("Taurus Mountains", "Taurus Mountains", "collision", "Demirkazık", 3756, "about 35 million years",
+      "Raised as Africa and Arabia pushed into Anatolia.", None),
+    R("Atlas Mountains", "Atlas Mountains", "collision", "Toubkal", 4167, "lifted mostly in the last 60 million years",
+      "Africa pushing into Europe squeezed and lifted the crust of north-west Africa.", None),
+    R("Apennine Mountains", "Apennines", "collision", "Corno Grande", 2912, "about 30 million years",
+      "Formed as the Adriatic plate's edge sank under Italy and the crust piled up; Italy is still being stretched across it.", "Its earthquakes (L'Aquila, Amatrice) come from that stretching."),
+    R("Dinaric Alps", "Dinaric Alps", "collision", "Maja Jezercë", 2694, "about 50 million years",
+      "The Adriatic plate pushing into the Balkans folded its limestone into ridges.", "Its limestone gave the world the word 'karst'."),
+    R("Maoke Mountains", "Maoke Mountains", "collision", "Puncak Jaya", 4884, "the last 10 million years or so",
+      "Australia's plate pushing north into the Pacific's islands lifted New Guinea's spine.", "Puncak Jaya is the highest island peak on Earth, with small glaciers near the Equator."),
+    R("Owen Stanley Range", "Owen Stanley Range", "collision", "Mount Victoria", 4038, "the last few million years",
+      "Raised where island arcs were pushed onto the edge of the Australian plate.", None),
+    R("Southern Alps (New Zealand)", "Southern Alps", "collision", "Aoraki / Mount Cook", 3724, "about 5 million years (still rising)",
+      "The Pacific and Australian plates slide past and squeeze together along the Alpine Fault, pushing the range up about 1 cm a year.",
+      "Erosion wears it down about as fast as it rises."),
+    R("Saint Elias Mountains", "Saint Elias Mountains", "collision", "Mount Logan", 5959, "the last 10 million years or so",
+      "A slab of crust riding on the Pacific plate (the Yakutat block) is crashing into Alaska and Canada.", "Mount Logan is Canada's highest mountain."),
+    # ----- subduction
+    R("Andes", "Andes", "subduction", "Aconcagua", 6961, "about 50 million years of rising",
+      "The Nazca plate sinks under South America; the continent's edge has folded and thickened, with volcanoes along it.",
+      "The longest continental range on Earth, about 7,000 km."),
+    R("Rocky Mountains", "Rocky Mountains", "subduction", "Mount Elbert", 4401, "about 80–55 million years ago (the Laramide)",
+      "An ocean plate slid under North America at a shallow angle, pushing the crust up far inland.", None),
+    R("Cascade Range (North America)", "Cascade Range", "subduction", "Mount Rainier", 4392, "volcanoes over the last few million years",
+      "A line of volcanoes over the Juan de Fuca plate sinking under North America.", "Mount St. Helens erupted here in 1980."),
+    R("Sierra Nevada (USA)", "Sierra Nevada", "subduction", "Mount Whitney", 4421, "granite about 100 million years old, tilted up in the last few million",
+      "Its granite cooled under old subduction volcanoes; later the crust to the east stretched and the block tilted up.", "Yosemite's cliffs are its granite."),
+    R("Coast Mountains", "Coast Mountains", "subduction", "Mount Waddington", 4019, "about 150–50 million years ago",
+      "Granite from old subduction volcanoes and slices of crust added to North America's edge.", None),
+    R("Alaska Range", "Alaska Range", "subduction", "Denali", 6190, "the last few million years",
+      "The Pacific plate sinking under Alaska squeezes the crust along the Denali Fault.", "Denali is North America's highest peak."),
+    R("Japanese Alps", "Japanese Alps", "subduction", "Kita-dake", 3193, "the last few million years",
+      "Japan sits over plates sinking beneath it from the east and south, which squeeze and lift the island.", None),
+    R("Barisan Mountains", "Barisan Mountains", "subduction", "Kerinci", 3805, "the last few million years",
+      "Sumatra's volcanic spine, over the Indian Ocean's plate sinking under Asia (the Sunda Trench).", None),
+    R("Arakan Mountains", "Arakan Mountains", "subduction", "Nat Ma Taung", 3053, "the last 20 million years or so",
+      "Crust scraped off the Indian plate as it sinks under Myanmar.", None),
+    # ----- rift
+    R("Ethiopian Highlands", "Ethiopian Highlands", "rift", "Ras Dashen", 4550, "lava floods about 30 million years ago",
+      "A huge dome of lava (flood basalts) over a hotspot, now being split by the East African Rift.", "Called 'the Roof of Africa'; the source of the Blue Nile."),
+    R("Western Ghats", "Western Ghats", "rift", "Anamudi", 2695, "about 90–65 million years ago",
+      "The raised edge left when Madagascar, and later the Seychelles, split away from India.", "A UNESCO World Heritage biodiversity hotspot."),
+    R("Sarawat Mountains", "Sarawat Mountains", "rift", "Jabal Sawda", 3000, "the last 25 million years",
+      "The raised edge of the Red Sea rift, as Arabia pulls away from Africa.", None),
+    # ----- volcanic
+    R("Drakensberg", "Drakensberg", "volcanic", "Thabana Ntlenyana", 3482, "lava about 180 million years old",
+      "The worn edge of a thick pile of lava floods poured out as Gondwana began to break up.", "Its name means 'Dragon Mountains'."),
+    R("Kilimanjaro", "Kilimanjaro", "volcanic", "Uhuru Peak", 5895, "about 1 million years",
+      "A huge volcano beside the East African Rift.", "Africa's highest mountain, and the tallest free-standing mountain on land."),
+    R("Cameroon Highlands", "Cameroon Highlands", "volcanic", "Mount Oku", 3011, "the last 30 million years or so",
+      "Part of the Cameroon Line, a chain of volcanoes running from the Atlantic islands into Africa.", None),
+    R("Tibesti", "Tibesti", "volcanic", "Emi Koussi", 3415, "the last 40 million years or so",
+      "Volcanoes on a dome of crust in the middle of the Sahara.", None),
+    R("Hoggar Mountains", "Hoggar (Ahaggar)", "volcanic", "Mount Tahat", 2908, "volcanoes in the last 20 million years, on ancient rock",
+      "Old crust lifted into a dome, with volcanic peaks on top.", None),
+    R("Massif Central", "Massif Central", "volcanic", "Puy de Sancy", 1885, "volcanoes over the last 20 million years, on ancient rock",
+      "Old worn-down crust with a chain of young volcanoes (the Chaîne des Puys).", "Its volcanoes last erupted about 7,000 years ago."),
+    # ----- ancient
+    R("Appalachian Mountains", "Appalachians", "ancient", "Mount Mitchell", 2037, "about 480–270 million years ago",
+      "Raised as the continents came together to form Pangea; once perhaps as high as the Himalayas, now worn down.",
+      "The same old range continues in Scotland, Norway and Morocco: the continents were joined."),
+    R("Ural Mountains", "Urals", "ancient", "Narodnaya", 1895, "about 300–250 million years ago",
+      "Raised when Siberia and Europe collided, forming Pangea.", "The traditional border between Europe and Asia."),
+    R("Scandinavian Mountains", "Scandinavian Mountains", "ancient", "Galdhøpiggen", 2469, "about 430–390 million years ago, lifted again later",
+      "The worn roots of the Caledonian mountains, from a collision between ancient continents.", "Its valleys were carved by ice into Norway's fjords."),
+    R("Great Dividing Range", "Great Dividing Range", "ancient", "Mount Kosciuszko", 2228, "folded 400–250 million years ago, lifted again later",
+      "Old folded rocks along Australia's east coast, lifted again as the Tasman Sea opened.", "Australia's longest range, about 3,500 km."),
+    R("Eastern Ghats", "Eastern Ghats", "ancient", "Arma Konda", 1680, "over 1,000 million years old",
+      "Very old crust, broken into separate hills by India's rivers.", None),
+    R("Annamite Range", "Annamite Range", "ancient", "Phou Bia", 2819, "about 250 million years ago",
+      "Raised when old pieces of South-East Asia collided.", None),
+]
+
+QUAKES = {  # the date (UTC, as USGS gives it): the name, and a note; for the biggest quake on that date
+    "1960-05-22": ("1960 Valdivia earthquake", "The most powerful earthquake ever recorded. Its tsunami crossed the Pacific, killing people in Hawaii and Japan."),
+    "1964-03-28": ("1964 Great Alaska earthquake", "North America's most powerful quake; the ground shook for about four minutes."),
+    "2004-12-26": ("2004 Indian Ocean earthquake", "Its tsunami killed about 230,000 people in 14 countries round the Indian Ocean."),
+    "2011-03-11": ("2011 Tōhoku earthquake", "Its tsunami killed about 18,000 people and caused the Fukushima nuclear disaster."),
+    "1952-11-04": ("1952 Kamchatka earthquake", "Its tsunami reached Hawaii, but few died."),
+    "2025-07-29": ("2025 Kamchatka earthquake", "One of the strongest quakes ever recorded; tsunami warnings went out round the Pacific."),
+    "2010-02-27": ("2010 Maule earthquake", "About 525 people died; it moved the city of Concepción about 3 m west."),
+    "1906-01-31": ("1906 Ecuador–Colombia earthquake", "Its tsunami killed between 500 and 1,500 people."),
+    "1906-04-18": ("1906 San Francisco earthquake", "The fires that followed burned much of San Francisco; about 3,000 died."),
+    "1923-09-01": ("1923 Great Kantō earthquake", "It destroyed much of Tokyo and Yokohama; over 100,000 died, many in the fires."),
+    "1976-07-27": ("1976 Tangshan earthquake", "One of the deadliest quakes of the 20th century: officially about 240,000 died."),
+    "2008-05-12": ("2008 Sichuan earthquake", "About 87,000 dead or missing, many in collapsed schools."),
+    "2010-01-12": ("2010 Haiti earthquake", "Over 100,000 people died (estimates vary widely)."),
+    "2015-04-25": ("2015 Nepal earthquake", "About 9,000 died; it set off deadly avalanches on Everest."),
+    "2023-02-06": ("2023 Türkiye–Syria earthquake", "Over 50,000 died in Türkiye and Syria; a second quake of M7.5 struck nine hours later."),
+    "2005-10-08": ("2005 Kashmir earthquake", "About 86,000 died in Pakistan and India."),
+    "1950-08-15": ("1950 Assam–Tibet earthquake", "The largest quake on land ever recorded."),
+    "2001-01-26": ("2001 Gujarat earthquake", "About 20,000 died."),
+    "1970-05-31": ("1970 Ancash earthquake", "It set off a landslide that buried the town of Yungay; about 70,000 died."),
+    "1920-12-16": ("1920 Haiyuan earthquake", "One of the deadliest ever: about 200,000 died."),
+    "1999-08-17": ("1999 İzmit earthquake", "About 17,000 died."),
+    "1999-09-20": ("1999 Chi-Chi earthquake", "About 2,400 died; Taiwan's deadliest quake for a century."),
+    "1985-09-19": ("1985 Mexico City earthquake", "About 10,000 died in Mexico City, 350 km away, where soft old lake-bed clay shook like jelly."),
+    "2016-11-13": ("2016 Kaikōura earthquake", "It ruptured over 20 faults; parts of the coast rose by up to 6 m."),
+    "2018-09-28": ("2018 Sulawesi earthquake", "A tsunami and liquefied ground killed over 4,000 people."),
+    "2025-03-28": ("2025 Myanmar earthquake", "It ruptured about 450 km of the Sagaing Fault; thousands died and it was felt in Bangkok."),
+    "1995-01-16": ("1995 Kobe earthquake", "About 6,400 died; it wrecked Kobe's port and led to stricter building rules."),
+    "1989-10-18": ("1989 Loma Prieta earthquake", "It struck during baseball's World Series; a double-deck freeway collapsed in Oakland."),
+    "1994-01-17": ("1994 Northridge earthquake", "One of the costliest disasters in US history."),
+    "2011-02-21": ("2011 Christchurch earthquake", "Shallow and right under the city: 185 died and much of the centre was rebuilt."),
+    "2009-04-06": ("2009 L'Aquila earthquake", "309 died; scientists were put on trial over the warnings (later cleared)."),
+    "2003-12-26": ("2003 Bam earthquake", "About 26,000 died; the ancient mud-brick citadel collapsed."),
+}
+# famous quakes under M7 (not in the M7+ list): date, lat, lon, name
+EXTRA_QUAKES = [
+    ("1995-01-16", 34.58, 135.02, "1995 Kobe (Great Hanshin) earthquake"),
+    ("1989-10-18", 37.04, -121.88, "1989 Loma Prieta earthquake"),
+    ("1994-01-17", 34.21, -118.54, "1994 Northridge earthquake"),
+    ("2011-02-21", -43.58, 172.70, "2011 Christchurch earthquake"),
+    ("2009-04-06", 42.33, 13.33, "2009 L'Aquila earthquake"),
+    ("2003-12-26", 29.00, 58.30, "2003 Bam earthquake"),
+]

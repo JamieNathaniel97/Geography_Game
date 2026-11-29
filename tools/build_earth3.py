@@ -1,0 +1,146 @@
+"""Builds Earth mode's stage 3 data (jobs/geoscience.md) into data/earth/:
+
+  quakes.json   the largest earthquakes since 1900: USGS's catalogue (ComCat, public domain), every one of M7 or more,
+                plus a few famous smaller ones (earth3_facts.EXTRA_QUAKES); each with its depth, the plate boundary
+                nearest it (PB2002, from data/earth/boundaries.json) or the plate it's inside, and a note for famous ones
+  ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
+                each the union of its basic units, simplified; with how it formed and its highest peak
+                (earth3_facts.RANGES)
+
+Downloads (tools/downloads/earth3/, git-ignored), fetched here if missing:
+  usgs_m7.geojson     https://earthquake.usgs.gov/fdsnws/event/1/query (M7+, 1900 to now)
+  usgs_extra_<n>.geojson   the famous smaller ones, by date and place
+  gmba/GMBA_Inventory_v2.0_standard_basic.shp   https://data.earthenv.org/mountains/standard/ (unzipped)
+
+  python tools/build_earth3.py
+"""
+import datetime
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import urllib.request
+
+import geopandas as gpd
+import shapely
+from shapely.geometry import Point, shape, mapping
+from shapely.ops import unary_union, nearest_points
+from pyproj import Geod
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import geopack  # noqa: E402
+import earth3_facts as F  # noqa: E402
+from build_earth import d3_geom, label_point, area_km2, rnd  # noqa: E402
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = ROOT / "tools" / "downloads" / "earth3"
+OUT = ROOT / "data" / "earth"
+USGS = "https://earthquake.usgs.gov/fdsnws/event/1/query?format=geojson"
+GEOD = Geod(ellps="WGS84")
+GMBA = "https://data.earthenv.org/mountains/standard/GMBA_Inventory_v2.0_standard_basic.zip"
+
+
+def fetch(url, path):
+    if not path.exists():
+        print("   fetching", path.name)
+        subprocess.run(["curl", "-sSL", "--fail", "-o", str(path), url], check=True)  # (curl: Python's SSL fails on some sites here)
+    return path
+
+
+def write(name, obj):
+    f = OUT / name
+    f.write_text(geopack.dumps(rnd(obj), ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print(f"   {name}: {f.stat().st_size // 1024} KB")
+
+
+def quakes():
+    SRC.mkdir(parents=True, exist_ok=True)
+    m7 = json.loads(fetch(f"{USGS}&starttime=1900-01-01&minmagnitude=7&orderby=time", SRC / "usgs_m7.geojson").read_text(encoding="utf8"))["features"]
+    extra = []
+    for i, (date, lat, lon, name) in enumerate(F.EXTRA_QUAKES):
+        d = datetime.date.fromisoformat(date)
+        url = (f"{USGS}&starttime={d - datetime.timedelta(days=1)}&endtime={d + datetime.timedelta(days=2)}&latitude={lat}&longitude={lon}"
+               f"&maxradiuskm=150&minmagnitude=5.8&orderby=magnitude")
+        fs = json.loads(fetch(url, SRC / f"usgs_extra_{i}.geojson").read_text(encoding="utf8"))["features"]
+        if not fs:
+            raise SystemExit("no USGS event for " + name)
+        f = fs[0]; f["properties"]["title"] = name; extra.append(f)
+    # the plate boundaries and plates (built by tools/build_earth.py)
+    B = geopack.load(OUT / "boundaries.json"); P = geopack.load(OUT / "plates.json")
+    bl = [(shape(b["geometry"]), b["properties"]) for b in B["features"]]
+    pl = [(shape(p["geometry"]).buffer(0), p["properties"]["code"]) for p in P["features"]]
+    btree = shapely.STRtree([g for g, _ in bl])
+    rows, seen, used_notes = [], set(), set()
+    for f in m7 + extra:
+        if f["id"] in seen:
+            continue
+        seen.add(f["id"])
+        p, (lon, lat, depth) = f["properties"], f["geometry"]["coordinates"]
+        t = datetime.datetime.fromtimestamp(p["time"] / 1000, datetime.timezone.utc)
+        pt = Point(lon, lat)
+        # the plate boundary it's on: a subduction zone within 300 km (the big quakes there strike under the overriding
+        # plate, up to 200 km or so from the trench), else the nearest boundary within 150 km; else inside a plate
+        near = []
+        for i in btree.query(pt.buffer(4)):
+            g, bp = bl[i]; q = nearest_points(g, pt)[0]
+            near.append((GEOD.inv(lon, lat, q.x, q.y)[2] / 1000, bp))
+        sub = [n for n in near if n[1]["cls"] == "SUB" and n[0] < 300]
+        best = min(sub, key=lambda n: n[0]) if sub else min(near, key=lambda n: n[0]) if near else None
+        bi = [best[1]["plates"][0], best[1]["plates"][1], best[1]["cls"]] if best and (best[1]["cls"] == "SUB" and best[0] < 300 or best[0] < 150) else None
+        inside = next((c for g2, c in pl if g2.contains(pt)), None)
+        name = p.get("title") if f in extra else (p.get("place") or "")
+        rows.append([round(p["mag"], 1), round(lon, 3), round(lat, 3), round(depth or 0), t.strftime("%Y-%m-%d"), name,
+                     bi, inside, None, None])
+    # the famous ones: their name and note, on the biggest quake that day
+    for date, (fname, note) in F.QUAKES.items():
+        day = [r for r in rows if r[4] == date]
+        if not day:
+            raise SystemExit("no quake on " + date)
+        r = max(day, key=lambda r: r[0]); r[8], r[9] = fname, note; used_notes.add(date)
+    rows.sort(key=lambda r: r[0])  # (small first: the big ones drawn on top)
+    missing = [k for k in F.QUAKES if k not in used_notes]
+    print(f"quakes: {len(rows)} (M7+ {len(m7)}, extra {len(extra)}); notes used {len(used_notes)}, unused: {missing}")
+    for r in rows:
+        if r[8]:
+            print(f"   {r[0]} {r[4]} {r[5]} -> {r[8]}")
+    write("quakes.json", {"cols": ["mag", "lon", "lat", "depth", "date", "place", "boundary", "plate", "name", "note"], "rows": rows,
+                          "source": "USGS ComCat, M7+ since 1900 and famous smaller quakes"})
+
+
+def ranges():
+    shp = SRC / "gmba" / "GMBA_Inventory_v2.0_standard_basic.shp"
+    if not shp.exists():
+        z = fetch(GMBA, SRC / "gmba_basic.zip")
+        subprocess.run(["unzip", "-o", "-q", str(z), "-d", str(SRC / "gmba")], check=True)
+    g = gpd.read_file(shp)
+    g["parts"] = g["Path"].fillna("").str.split(" > ")
+    feats, taken = [], {}
+    for r in F.RANGES:
+        sel = g[g["parts"].apply(lambda ps: r["gmba"] in ps)]
+        if not len(sel):
+            raise SystemExit("not in GMBA: " + r["gmba"])
+        for idx in sel.index:
+            if idx in taken:
+                print(f"   ! {r['name']} overlaps {taken[idx]}")
+            taken[idx] = r["name"]
+        geom = unary_union(list(sel.geometry.buffer(0)))
+        area = area_km2(geom)
+        # close the small gaps between its units (GMBA's units don't quite touch), so it reads as one range on the map
+        geom = geom.buffer(0.12, quad_segs=3).buffer(-0.1, quad_segs=3)
+        # simplify for the phone: about 4 km, then drop specks under 30 km²
+        gs = geom.simplify(0.04, preserve_topology=True)
+        polys = [x for x in (gs.geoms if hasattr(gs, "geoms") else [gs]) if area_km2(x) > 30 or x.area > 0.003]
+        gs = unary_union(polys)
+        countries = sorted({c.strip() for cs in sel["Countries"].dropna() for c in cs.split(",") if c.strip()})
+        feats.append({"type": "Feature", "geometry": d3_geom(gs), "properties": dict(
+            name=r["name"], kind=r["kind"], peak=r["peak"], height=r["height"], age=r["age"], how=r["how"], fact=r["fact"],
+            area=round(area, -2), countries=countries, label=label_point(gs), wiki=sel.iloc[0]["WikiDataUR"] if len(sel) == 1 else None)})
+        print(f"   {r['name']}: {len(sel)} units, {int(area):,} km², {len(countries)} countries")
+    feats.sort(key=lambda f: -f["properties"]["area"])  # (big first: small ones drawn on top, and tapped first)
+    write("ranges.json", {"type": "FeatureCollection", "features": feats})
+
+
+if __name__ == "__main__":
+    quakes()
+    ranges()

@@ -5,7 +5,7 @@
   --accent: #1f6f8b; --accent-fg: #ffffff;
   /* Earth mode (js/earth.js): plates in soft colours, boundaries by type, volcanoes, hotspots, the Ring of Fire, sea names */
   --e-plate-0: #e8a33d; --e-plate-1: #4c9be0; --e-plate-2: #5fb26d; --e-plate-3: #b57ad9; --e-plate-4: #e07b6a; --e-plate-5: #3fb5b0;
-  --e-div: #d9480f; --e-conv: #1864ab; --e-trans: #2b8a3e; --e-volc: #c92a2a; --e-warm: #e8590c; --e-cold: #1971c2; --e-wind: #5c7cfa; --e-jet: #9c36b5; --e-hot: #a61e9e; --e-ring: #f76707; --e-sea: #1c5d7a;
+  --e-div: #d9480f; --e-conv: #1864ab; --e-trans: #2b8a3e; --e-volc: #c92a2a; --e-warm: #e8590c; --e-cold: #1971c2; --e-wind: #5c7cfa; --e-jet: #9c36b5; --e-hot: #a61e9e; --e-ring: #f76707; --e-sea: #1c5d7a; --e-q-shallow: #e03131; --e-q-mid: #f08c00; --e-q-deep: #7048e8; --e-r-collision: #b5541c; --e-r-subduction: #c99a06; --e-r-rift: #0c8599; --e-r-volcanic: #c2255c; --e-r-ancient: #5c7c2e;
   --good: #2f9e55; --bad: #d64541; --flash: #e3a21a; --marker: #1f6f8b; --sel: #7cc4dc; --capital: #1d5e33; --good-sel: #17633a; --bad-sel: #8f1f1c;
   --display: "Barlow Semi Condensed", "Arial Narrow", system-ui, sans-serif;
   --body: "Barlow", "GQ Scripts", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -17,7 +17,7 @@
     --bg: #0b1417; --panel: #16252a; --fg: #e4ecee; --muted: #93a6ab; --line: #2a3c42;
     --sea: #14303a; --land: #2b3a36; --border: #6f817c; --coast: #4f6a70; --terr: #222c2b; --halo: #2f5561; --off: #1d2726; --unformed: #3a3a2c; --reserve: #e0875f; --hist: #e07a5f;
     --e-plate-0: #f0b45a; --e-plate-1: #6cb0f0; --e-plate-2: #78c987; --e-plate-3: #c89be6; --e-plate-4: #f0937f; --e-plate-5: #5fd0c8;
-    --e-div: #ff8a4c; --e-conv: #74b9ff; --e-trans: #69db7c; --e-volc: #ff6b6b; --e-warm: #ff922b; --e-cold: #4dabf7; --e-wind: #a5b4fc; --e-jet: #e599f7; --e-hot: #e599f7; --e-ring: #ff922b; --e-sea: #8fd3ef;
+    --e-div: #ff8a4c; --e-conv: #74b9ff; --e-trans: #69db7c; --e-volc: #ff6b6b; --e-warm: #ff922b; --e-cold: #4dabf7; --e-wind: #a5b4fc; --e-jet: #e599f7; --e-hot: #e599f7; --e-ring: #ff922b; --e-sea: #8fd3ef; --e-q-shallow: #ff8787; --e-q-mid: #ffc078; --e-q-deep: #b197fc; --e-r-collision: #e8916a; --e-r-subduction: #ffd43b; --e-r-rift: #3bc9db; --e-r-volcanic: #f783ac; --e-r-ancient: #a9c97a;
     --accent: #4fb3d4; --accent-fg: #06222c; --good: #3fbf6a; --bad: #ef5e5a; --flash: #f0b43a; --marker: #7fd0ea; --sel: #2f7f99; --capital: #0f4a24; --good-sel: #1d7a40; --bad-sel: #a32622;
     color-scheme: dark;
   }
@@ -26,7 +26,7 @@
     --bg: #0b1417; --panel: #16252a; --fg: #e4ecee; --muted: #93a6ab; --line: #2a3c42;
     --sea: #14303a; --land: #2b3a36; --border: #6f817c; --coast: #4f6a70; --terr: #222c2b; --halo: #2f5561; --off: #1d2726; --unformed: #3a3a2c; --reserve: #e0875f; --hist: #e07a5f;
     --e-plate-0: #f0b45a; --e-plate-1: #6cb0f0; --e-plate-2: #78c987; --e-plate-3: #c89be6; --e-plate-4: #f0937f; --e-plate-5: #5fd0c8;
-    --e-div: #ff8a4c; --e-conv: #74b9ff; --e-trans: #69db7c; --e-volc: #ff6b6b; --e-warm: #ff922b; --e-cold: #4dabf7; --e-wind: #a5b4fc; --e-jet: #e599f7; --e-hot: #e599f7; --e-ring: #ff922b; --e-sea: #8fd3ef;
+    --e-div: #ff8a4c; --e-conv: #74b9ff; --e-trans: #69db7c; --e-volc: #ff6b6b; --e-warm: #ff922b; --e-cold: #4dabf7; --e-wind: #a5b4fc; --e-jet: #e599f7; --e-hot: #e599f7; --e-ring: #ff922b; --e-sea: #8fd3ef; --e-q-shallow: #ff8787; --e-q-mid: #ffc078; --e-q-deep: #b197fc; --e-r-collision: #e8916a; --e-r-subduction: #ffd43b; --e-r-rift: #3bc9db; --e-r-volcanic: #f783ac; --e-r-ancient: #a9c97a;
     --accent: #4fb3d4; --accent-fg: #06222c; --good: #3fbf6a; --bad: #ef5e5a; --flash: #f0b43a; --marker: #7fd0ea; --sel: #2f7f99; --capital: #0f4a24; --good-sel: #1d7a40; --bad-sel: #a32622;
     color-scheme: dark;
 }
@@ -472,6 +472,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lpsw-ring { background: var(--e-ring); opacity: .55; height: 10px; border: 0; }
 .lpsw-seas { background: var(--sea); border-color: var(--e-sea); }
 .lpsw-currents { background: linear-gradient(90deg, var(--e-warm) 0 50%, var(--e-cold) 50%); height: 5px; border: 0; border-radius: 3px; }
+.lpsw-quakes { width: 14px; height: 14px; border-radius: 50%; border: 0; margin: 0 2px; background: radial-gradient(circle, var(--e-q-shallow) 0 3px, color-mix(in srgb, var(--e-q-shallow) 55%, transparent) 3.5px 7px); }
+.lpsw-live { width: 14px; height: 14px; border-radius: 50%; border: 1.8px solid var(--e-q-shallow); background: radial-gradient(circle, var(--e-q-shallow) 0 1.5px, transparent 2px); margin: 0 2px; }
+.lpsw-ranges { background: linear-gradient(90deg, var(--e-r-collision) 0 25%, var(--e-r-subduction) 25% 50%, var(--e-r-rift) 50% 75%, var(--e-r-ancient) 75%); opacity: .8; }
 .lpsw-winds { background: radial-gradient(circle, var(--e-wind) 0 2px, transparent 2.5px) 0 50% / 6px 6px repeat-x; height: 6px; border: 0; }
 /* Earth mode's moving currents and winds: a canvas over the map (js/earth.js) */
 #earthAnim { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }

@@ -17,18 +17,24 @@
     { id: "seas", label: "Seas & oceans", desc: "161 named seas, gulfs and bays" },
     { id: "currents", label: "Ocean currents", desc: "28 warm and cold currents, flowing" },
     { id: "winds", label: "Winds", desc: "the wind belts and jet streams, flowing" },
+    { id: "quakes", label: "Earthquakes", desc: "every one of magnitude 7 or more since 1900" },
+    { id: "live", label: "Live earthquakes", desc: "the last 30 days, magnitude 4.5 and up (needs the internet)" },
+    { id: "ranges", label: "Mountain ranges", desc: "45 great ranges, by how they formed" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
     { label: "Plates", on: ["plates", "boundaries", "features"] },
-    { label: "Ring of Fire", on: ["ring", "features", "volcanoes"] },
+    { label: "Ring of Fire", on: ["ring", "features", "volcanoes", "quakes"] },
     { label: "Volcanoes", on: ["volcanoes", "hotspots"] },
     { label: "Oceans", on: ["seas", "features", "currents"] },
     { label: "Currents & winds", on: ["currents", "winds"] },
+    { label: "Earthquakes", on: ["quakes", "live", "boundaries"] },
+    { label: "Mountains", on: ["ranges", "boundaries"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
-    seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json" };
+    seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
+    quakes: "quakes.json", ranges: "ranges.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -37,16 +43,30 @@
     on: new Set(Array.isArray(saved.on) ? saved.on.filter(id => FILES[id]) : DEFAULT),
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
-    hits: { volc: [], hot: [] },
+    hits: { volc: [], hot: [], quake: [], live: [] },
   };
 
   // ----- data -----
   function need(id) {
     if (E.data[id] || E.loading[id]) return E.loading[id];
+    if (id === "live") return needLive();
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading[id];
+  }
+  // the live earthquakes (USGS's feed, the last 30 days of M4.5+; the last good copy is kept for offline use)
+  function needLive() {
+    if (!GG.QuakesLive) return Promise.resolve(null);
+    E.loading.live = GG.QuakesLive.load({ range: "month", mag: "4.5" }).then(d => {
+      if (d.offline) { delete E.loading.live; if (E.hooks.toast) E.hooks.toast("Live earthquakes need the internet.", 2600); return null; }
+      E.data.live = d.quakes; E.liveAt = d.generated;
+      if (d.stale && E.hooks.toast) E.hooks.toast("Offline: showing the live earthquakes from " + GG.QuakesLive.ago(d.generated) + ".", 3000);
+      setTimeout(() => { delete E.loading.live; delete E.data.live; }, 10 * 60 * 1000); // (fetched afresh after 10 minutes, if still on)
+      if (E.view) E.view.requestDraw();
+      return d.quakes;
+    });
+    return E.loading.live;
   }
   const plateName = code => { const p = E.data.plates && E.data.plates.byCode[code]; return p ? p.properties.name.replace(/ plate$/, "") : code; };
   // a shape d3 reads inside out (more than half the sphere: the Southern Ocean, which rings the globe) is turned round
@@ -78,6 +98,15 @@
         last: r[c.last], country: d.countries[r[c.country]], pri: r[c.pri], setting: d.settings[r[c.setting]], rock: d.rocks[r[c.rock]],
         famous: r[c.famous] }));
     }
+    if (id === "quakes") {
+      const c = d.cols.reduce((o, k, i) => (o[k] = i, o), {});
+      return d.rows.map(r => ({ mag: r[c.mag], ll: [r[c.lon], r[c.lat]], depth: r[c.depth], date: r[c.date], place: r[c.place],
+        boundary: r[c.boundary], plate: r[c.plate], name: r[c.name], note: r[c.note] }));
+    }
+    if (id === "ranges") {
+      d.byKind = {}; RANGE_KINDS.forEach(k => { d.byKind[k] = d.features.filter(f => f.properties.kind === k); });
+      d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
+    }
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
@@ -85,6 +114,7 @@
     }
     return d;
   }
+  const RANGE_KINDS = ["ancient", "collision", "subduction", "rift", "volcanic"];
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
   // ----- colours (CSS tokens, light and dark) -----
@@ -93,7 +123,9 @@
     E.col = { plates: [0, 1, 2, 3, 4, 5].map(i => v("--e-plate-" + i)), divergent: v("--e-div"), convergent: v("--e-conv"),
       transform: v("--e-trans"), volc: v("--e-volc"), hot: v("--e-hot"), ring: v("--e-ring"), sea: v("--e-sea"),
       fg: v("--fg"), halo: v("--halo"), panel: v("--panel"), sel: v("--flash"), bg: v("--bg"),
-      warm: v("--e-warm"), cold: v("--e-cold"), wind: v("--e-wind"), jet: v("--e-jet") };
+      warm: v("--e-warm"), cold: v("--e-cold"), wind: v("--e-wind"), jet: v("--e-jet"),
+      shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
+      ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -202,6 +234,11 @@
       D.plates.byColour.forEach((fs, i) => paint(view, "plates" + i, fs, { fill: col.plates[i], alpha: 0.24 }));
       if (!E.on.has("boundaries")) paint(view, "plateEdges", D.plates.features, { stroke: col.fg, width: 0.8, alpha: 0.35 });
     }
+    if (on("ranges")) RANGE_KINDS.forEach(k => {
+      paint(view, "r-" + k, D.ranges.byKind[k], { fill: col.ranges[k], alpha: 0.4 });
+      paint(view, "r-" + k, D.ranges.byKind[k], { stroke: col.ranges[k], width: 1, alpha: 0.85 });
+    });
+    if (sel && sel.kind === "range") paint(view, "sel:range" + sel.id, [sel.o], { fill: col.sel, alpha: 0.25, stroke: col.sel, width: 2.5 });
     if (sel && (sel.kind === "plate" || sel.kind === "sea")) paint(view, "sel:" + sel.kind + sel.id, [sel.o], { fill: col.sel, alpha: 0.22, stroke: col.sel, width: 2 });
     if (on("ring")) paint(view, "ring", [D.ring], { stroke: col.ring, width: ringWidth(ppd), alpha: sel && sel.kind === "ring" ? 0.55 : 0.3 });
     if (on("boundaries")) ["divergent", "convergent", "transform"].forEach(t => paint(view, "b-" + t, D.boundaries.byType[t], { stroke: col[t], width: 1.5, alpha: 0.85 }));
@@ -223,12 +260,15 @@
       if (boxes.some(b => x0 < b[2] && x1 > b[0] && y0 < b[3] && y1 > b[1])) return false;
       boxes.push([x0, y0, x1, y1]); return true;
     };
-    E.hits = { volc: [], hot: [] };
+    E.hits = { volc: [], hot: [], quake: [], live: [] };
+    if (on("quakes")) drawQuakes(view, ctx, ppd);
+    if (on("live")) drawLive(view, ctx, ppd);
     if (on("volcanoes")) drawVolcanoes(view, ctx, ppd);
     if (on("hotspots")) drawHotspots(view, ctx, ppd);
     // labels: oceans and plates first, then the named lines, the seas, the volcanoes
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
+    if (on("ranges")) drawRangeLabels(view, ctx, ppd, fits);
     if (on("features")) drawLineLabels(view, ctx, fits, D.features.features);
     if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
@@ -530,6 +570,43 @@
   if (still.addEventListener) still.addEventListener("change", () => { if (flowsOn()) kick(); });
 
   const ringWidth = ppd => Math.max(9, Math.min(22, ppd * 1.6));
+  // earthquakes: circles sized by magnitude (each step about twice as wide), coloured by depth (shallow quakes do the
+  // most damage); a little bigger zoomed in. The famous ones have a ring round them.
+  const depthBand = d => (d < 70 ? "shallow" : d < 300 ? "intermediate" : "deep");
+  const quakeR = (mag, ppd) => Math.max(2, 2.6 * Math.pow(1.9, mag - 7)) * Math.min(1.7, Math.max(1, Math.pow(ppd / 3, 0.3)));
+  function drawQuakes(view, ctx, ppd) {
+    const col = E.col;
+    for (const q of E.data.quakes) {
+      const r = quakeR(q.mag, ppd), sel = E.sel && E.sel.kind === "quake" && E.sel.o === q;
+      for (const [x, y] of screenPts(view, q.ll, r + 2)) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI);
+        ctx.globalAlpha = sel ? 1 : 0.6; ctx.fillStyle = sel ? col.sel : col[depthBand(q.depth)]; ctx.fill();
+        ctx.globalAlpha = 1; ctx.lineWidth = q.name ? 1.6 : 0.8; ctx.strokeStyle = q.name ? col.fg : col.panel; ctx.stroke();
+        E.hits.quake.push({ o: q, x, y, r });
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+  function drawLive(view, ctx, ppd) {
+    const col = E.col, now = Date.now(), list = E.data.live.slice().sort((a, b) => a.mag - b.mag);
+    for (const q of list) {
+      const r = Math.max(2.5, 2.6 * Math.pow(1.9, q.mag - 7)) * Math.min(1.7, Math.max(1, Math.pow(ppd / 3, 0.3)));
+      const sel = E.sel && E.sel.kind === "live" && E.sel.o === q, c = sel ? col.sel : col[depthBand(q.depth)];
+      for (const [x, y] of screenPts(view, [q.lon, q.lat], r + 6)) {
+        ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.lineWidth = 1.8; ctx.strokeStyle = c; ctx.stroke();
+        if (now - q.time < 864e5) { ctx.beginPath(); ctx.arc(x, y, r + 3.5, 0, 2 * Math.PI); ctx.lineWidth = 1; ctx.stroke(); } // (the last day: a second ring)
+        ctx.beginPath(); ctx.arc(x, y, 1.4, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill();
+        E.hits.live.push({ o: q, x, y, r });
+      }
+    }
+  }
+  function drawRangeLabels(view, ctx, ppd, fits) {
+    E.data.ranges.features.forEach(f => {
+      const p = f.properties, px = Math.sqrt(p.area) / 111 * ppd;
+      if (px < 45) return;
+      screenPts(view, p.label, 0).forEach(([x, y]) => label(ctx, p.name, x, y, fits, { size: px > 160 ? 12 : 10.5, italic: true, colour: E.col.fg, alpha: 0.85 }));
+    });
+  }
   function drawVolcanoes(view, ctx, ppd) {
     // world zoom: one per screen cell (the famous, then the recent, first); zoomed in: all of them
     const cell = ppd < 2 ? 16 : ppd < 6 ? 11 : ppd < 16 ? 7 : 0, used = new Set(), col = E.col;
@@ -636,6 +713,13 @@
     const D = E.data, on = id => E.on.has(id) && D[id];
     let best = null, bd = 14;
     if (on("hotspots")) E.hits.hot.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = { kind: "hotspot", o: h.o, id: h.o.id }; } });
+    if (!best && (on("quakes") || on("live"))) { // (the nearest, or the one the tap is inside: the biggest circles reach furthest)
+      let qd = Infinity;
+      [["quake", E.hits.quake], ["live", E.hits.live]].forEach(([kind, hs]) => hs.forEach(h => {
+        const d = Math.hypot(h.x - x, h.y - y);
+        if (d < Math.max(11, h.r + 3) && d - h.r * 0.3 < qd) { qd = d - h.r * 0.3; best = { kind, o: h.o, id: kind === "live" ? h.o.id : h.o.date + h.o.mag }; }
+      }));
+    }
     if (!best && on("volcanoes")) { bd = 12; E.hits.volc.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < bd) { bd = d; best = { kind: "volcano", o: h.v, id: h.v.num }; } }); }
     if (best) return best;
     if (on("features")) { const f = nearestLine(view, D.features.features, x, y, 10); if (f) return { kind: "feature", o: f, id: f.properties.id }; }
@@ -648,6 +732,7 @@
     if (on("boundaries")) { const b = nearestLine(view, D.boundaries.features, x, y, 8); if (b) return { kind: "boundary", o: b, id: D.boundaries.features.indexOf(b) }; }
     const ll = view.lonLatAt(x, y);
     if (!ll) return null;
+    if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
       if (s) return { kind: "sea", o: s, id: s.properties.name };
@@ -674,6 +759,26 @@
     convergent: "One plate sinks under the other (subduction), or two continents crumple into mountains.",
     transform: "The plates grind sideways past each other, building up strain that is released in earthquakes.",
   };
+  const dateTxt = s => { const [y, m, d] = s.split("-").map(Number); return `${d} ${MONTHS[m - 1]} ${y}`; };
+  const energy = mag => { const e = Math.pow(31.6, mag - 7); return e >= 100 ? Math.round(e / 10) * 10 : Math.round(e); };
+  const depthRow = d => `${num(d)} km (${depthBand(d)})`;
+  const escAttr = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const CLS_TXT = { SUB: "subduction zone", OCB: "ocean plates colliding", CCB: "continental collision", CRB: "continental rift", OSR: "spreading ridge",
+    OTF: "transform fault", CTF: "transform fault" };
+  const whereRow = (b, plate) => (b ? `On the ${plateName(b[0])}–${plateName(b[1])} boundary (${CLS_TXT[b[2]] || "plate boundary"})`
+    : plate ? `Inside the ${plateName(plate)} plate, far from a boundary` : "");
+  const QUAKE_NOTE = {
+    SUB: "A subduction quake: one plate sinking under another sticks, then slips suddenly. These make the biggest earthquakes, and most tsunamis.",
+    OCB: "Where two ocean plates press together, one sinking under the other.",
+    CCB: "Where continents collide: the crust breaks along faults as the mountains are pushed up.",
+    CRB: "Where a continent is being stretched and pulled apart.",
+    OSR: "On a spreading ridge, where new ocean floor forms: quakes here are usually small and shallow.",
+    OTF: "Where plates slide past each other along a transform fault.",
+    CTF: "Where plates grind sideways past each other on land, like the San Andreas Fault: strain builds up for years, then releases at once.",
+    inside: "Far from a plate boundary: old faults inside a plate can still slip under the strain from its edges.",
+  };
+  const RANGE_TXT = { collision: "Formed by continents colliding", subduction: "Formed over a subduction zone", rift: "Formed by the crust splitting apart",
+    volcanic: "Built by volcanoes and lava", ancient: "Ancient, worn-down mountains" };
   const yearTxt = y => (y == null ? "Unknown" : y < 0 ? `${num(-y)} BCE` : String(y));
   function showCard(h) {
     const card = E.hooks.card; if (!card) return;
@@ -699,6 +804,28 @@
         credit: "Lengths, speeds and depths measured from PB2002 (Bird 2003)." });
     } else if (h.kind === "ring") {
       card({ name: p.name, sub: p.kind, rows: [...p.facts, ["Subduction zones in it", `about ${num(Math.round(p.len / 100) * 100)} km (PB2002)`]], note: p.note });
+    } else if (h.kind === "quake") {
+      const q = h.o, b = q.boundary;
+      card({ name: q.name || `Magnitude ${q.mag.toFixed(1)} earthquake`, sub: [dateTxt(q.date), q.name ? "" : q.place].filter(Boolean).join(" · "),
+        rows: [["Magnitude", q.mag.toFixed(1)], ["Depth", depthRow(q.depth)], ["Where", whereRow(b, q.plate)],
+          ["Near", q.name && !/earthquake/i.test(q.place) ? q.place : ""], ["Energy", q.mag >= 7.3 ? `about ${num(energy(q.mag))} times an M7.0 quake` : ""]],
+        note: q.note || QUAKE_NOTE[b ? b[2] : "inside"], credit: "Earthquakes: US Geological Survey (ComCat catalogue)." });
+    } else if (h.kind === "live") {
+      const q = h.o, L = GG.QuakesLive, url = /^https:\/\//.test(q.url || "") ? q.url : "";
+      const plate = E.data.plates && E.data.plates.features.find(f => d3.geoContains(f, [q.lon, q.lat]));
+      card({ name: `Magnitude ${q.mag.toFixed(1)} earthquake`, sub: q.place,
+        rows: [["When", `${L.ago(q.time)} (${new Date(q.time).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" })})`],
+          ["Depth", depthRow(q.depth)], ["Plate", plate ? plate.properties.name : ""], ["Felt by", q.felt ? `${num(q.felt)} people who reported it to USGS` : ""],
+          ["Tsunami", q.tsunami ? "The tsunami flag is set (a warning centre may have issued an alert)" : ""]],
+        note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
+        diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
+        credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "range") {
+      card({ name: p.name, sub: RANGE_TXT[p.kind],
+        rows: [["Highest peak", `${p.peak}, ${num(p.height)} m`], ["Formed", p.age], ["Area", km2(p.area)],
+          ["Countries", p.countries.slice(0, 6).join(", ") + (p.countries.length > 6 ? "…" : "")]],
+        note: p.how + (p.fact ? " " + p.fact : ""),
+        credit: "Mountain ranges: GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0)." });
     } else if (h.kind === "volcano") {
       const v = h.o;
       card({ name: v.name, sub: [v.type, v.country].filter(Boolean).join(" · "),

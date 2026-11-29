@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -86,6 +86,32 @@ T.run(async () => {
   const tw = E.flowsFor(E.state.month).winds.find(f => f.properties.id === "trades-n").geometry.coordinates[3];
   T.eq("a tap on the trade winds", await tapLL(tw[Math.floor(tw.length / 2)]), "North-east trade winds");
   T.check("…its card shows the circulation cells", !!$("lcMain").querySelector("svg.cells"));
+  // stage 3: earthquakes (USGS, M7+ since 1900 and famous smaller ones), the live feed, mountain ranges (GMBA)
+  await Promise.all(["quakes", "ranges", "plates"].map(id => E.need(id)));
+  T.metric("earthquakes", E.state.data.quakes.length);
+  T.metric("mountain ranges", E.state.data.ranges.features.length);
+  T.check("over 1,600 earthquakes of M7+ since 1900", E.state.data.quakes.filter(q => q.mag >= 6.95).length >= 1600);
+  const famous = n => E.state.data.quakes.find(q => q.name === n);
+  T.check("the famous ones have their names and notes (Valdivia, Tōhoku, Kobe)", ["1960 Valdivia earthquake", "2011 Tōhoku earthquake", "1995 Kobe earthquake"].every(n => famous(n) && famous(n).note));
+  T.check("the 2004 quake is on the Sunda subduction zone", (famous("2004 Indian Ocean earthquake").boundary || [])[2] === "SUB");
+  await layers(["quakes"]);
+  T.eq("a tap on the biggest quake ever recorded", await tapLL(famous("1960 Valdivia earthquake").ll), "1960 Valdivia earthquake");
+  T.check("…its card: magnitude, depth, the boundary, its energy", /9\.5/.test($("lcMain").textContent) && /shallow/.test($("lcMain").textContent)
+    && /Nazca–South America/.test($("lcMain").textContent) && /times an M7\.0/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 200));
+  await layers(["ranges"]);
+  T.eq("a tap on the Himalayas", await tapLL([84.5, 28.6]), "Himalayas");
+  T.check("…its card: how it formed and Everest", /colliding/.test($("lcSub").textContent) && /Everest/.test($("lcMain").textContent));
+  T.eq("a tap on the Appalachians", await tapLL([-83.18, 35.49]), "Appalachians");
+  T.eq("…ancient mountains", $("lcSub").textContent, "Ancient, worn-down mountains");
+  T.eq("a tap on the Alps", await tapLL([10, 46.5]), "Alps");
+  // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
+  E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
+    { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;
+  E.state.liveAt = Date.now();
+  E.state.on = new Set(["live", "plates"]); E.state.loading.live = Promise.resolve(E.state.data.live);
+  T.eq("a tap on a live earthquake", await tapLL([-71, -30]), "Magnitude 6.4 earthquake");
+  T.check("…its card: how long ago, the plate, a link to USGS", /3 hours ago/.test($("lcMain").textContent) && /South America/.test($("lcMain").textContent)
+    && !!$("lcMain").querySelector('a[href="https://earthquake.usgs.gov/x"]'), $("lcMain").textContent.slice(0, 200));
   // the card folds away to just its name, stays folded for the next one, and opens again (the fold button, or the name)
   await layers(["plates"]);
   T.eq("a card to fold", await tapLL([-150, 0]), "Pacific plate");
@@ -99,10 +125,10 @@ T.run(async () => {
   // the Layers panel: a group, the checkboxes, the back button (no country borders there: the Borders chip)
   $("layersBtn").click(); await W(200);
   $("layerGroups").querySelector('[data-g="1"]').click(); await W(200);
-  T.eq("the Ring of Fire group ticks its layers", [...E.state.on].sort().join(","), "features,ring,volcanoes");
-  T.eq("…and the checkboxes follow", ticked($("layerList")), "features,ring,volcanoes");
+  T.eq("the Ring of Fire group ticks its layers", [...E.state.on].sort().join(","), "features,quakes,ring,volcanoes");
+  T.eq("…and the checkboxes follow", ticked($("layerList")), "features,quakes,ring,volcanoes");
   T.check("…and the group is lit", $("layerGroups").querySelector('[data-g="1"]').classList.contains("on"));
-  T.eq("…in the menu's Earth tab too", ticked($("earthLayers")), "features,ring,volcanoes");
+  T.eq("…in the menu's Earth tab too", ticked($("earthLayers")), "features,quakes,ring,volcanoes");
   T.check("no country borders checkbox in the Layers panel", !$("layerList").querySelector('[data-l="countries"]'));
   $("bordersBtn").click(); await W(100);
   T.check("the Borders chip shows the countries in Earth mode", m.borders && $("bordersBtn").classList.contains("on") && E.state.countries);
