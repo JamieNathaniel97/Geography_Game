@@ -1,0 +1,3512 @@
+[
+{
+"iso": "TH-37",
+"id": "TH-37",
+"name": "Amnat Charoen",
+"names": [
+"Amnat Charoen",
+"Amnat Charoen Province"
+],
+"capitals": [
+"Amnat Charoen"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-37",
+"info": {
+"abbr": "37",
+"kind": "Province",
+"pop": 372183,
+"popYear": "2024",
+"area": 3290,
+"flag": false,
+"facts": {
+"local": "อำนาจเจริญ",
+"region": "Northeast (Isan)",
+"temple": "Phutthamutthayan (the great white Buddha)",
+"known": "Phra Mongkhon Ming Mueang, a giant white Buddha",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 59,
+"of": 77
+},
+"flagKey": "th/TH-37",
+"capLL": [
+[
+104.626,
+15.858
+]
+]
+},
+{
+"iso": "TH-15",
+"id": "TH-15",
+"name": "Ang Thong",
+"names": [
+"Ang Thong",
+"Ang Thong Province"
+],
+"capitals": [
+"Ang Thong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 268875,
+"popYear": "2024",
+"area": 950,
+"flag": false,
+"facts": {
+"local": "อ่างทอง",
+"region": "Central",
+"temple": "Wat Muang, with one of the world's largest seated Buddhas",
+"known": "Drums, wickerwork and its giant Buddha",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 71,
+"of": 77
+},
+"flagKey": "th/TH-15",
+"capLL": [
+[
+100.45,
+14.583
+]
+]
+},
+{
+"iso": "TH-10",
+"id": "TH-10",
+"name": "Bangkok",
+"names": [
+"Bangkok",
+"Bangkok Metropolis",
+"Krung Thep",
+"Krung Thep Maha Nakhon",
+"Bangkok Province"
+],
+"capitals": [
+"Bangkok",
+"Krung Thep"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-10",
+"info": {
+"abbr": "10",
+"kind": "Special administrative area",
+"pop": 5456000,
+"popYear": "2024",
+"area": 1569,
+"flag": false,
+"facts": {
+"local": "กรุงเทพมหานคร",
+"region": "Central",
+"temple": "Wat Phra Kaew (the Emerald Buddha), Wat Pho and Wat Arun",
+"festival": "Songkran water fights on Khao San Road and Silom",
+"dish": "Pad thai and tom yum goong",
+"landmark": "The Grand Palace",
+"river": "Chao Phraya",
+"known": "The capital: temples, street food, canals and nightlife",
+"company": "PTT, Thai Airways and Siam Cement",
+"historic": "Rattanakosin, capital since 1782"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 69,
+"of": 77
+},
+"flagKey": "th/TH-10",
+"capLL": [
+[
+100.515,
+13.752
+]
+]
+},
+{
+"iso": "TH-38",
+"id": "TH-38",
+"name": "Bueng Kan",
+"names": [
+"Bueng Kan",
+"Bueng Kan Province"
+],
+"capitals": [
+"Bueng Kan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-38",
+"info": {
+"abbr": "38",
+"kind": "Province",
+"pop": 418733,
+"popYear": "2024",
+"area": 4003,
+"flag": false,
+"facts": {
+"local": "บึงกาฬ",
+"region": "Northeast (Isan)",
+"temple": "Wat Phu Tok, a temple of stairways round a sandstone mountain",
+"wonder": "Hin Sam Wan (Three Whale Rock)",
+"known": "Thailand's newest province (2011)",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 55,
+"of": 77
+},
+"flagKey": "th/TH-38",
+"capLL": [
+[
+103.652,
+18.36
+]
+]
+},
+{
+"iso": "TH-31",
+"id": "TH-31",
+"name": "Buriram",
+"names": [
+"Buriram",
+"Buri Ram",
+"Buriram Province"
+],
+"capitals": [
+"Buriram",
+"Buri Ram"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-31",
+"info": {
+"abbr": "31",
+"kind": "Province",
+"pop": 1566308,
+"popYear": "2024",
+"area": 10080,
+"flag": false,
+"facts": {
+"local": "บุรีรัมย์",
+"region": "Northeast (Isan)",
+"temple": "Phanom Rung, a Khmer temple on an extinct volcano",
+"club": "Buriram United",
+"festival": "The Phanom Rung festival, when the sun shines through 15 doors",
+"known": "Buriram United, the Chang International Circuit and Phanom Rung"
+},
+"coastal": false,
+"borders": [
+"Cambodia"
+],
+"areaRank": 17,
+"of": 77
+},
+"flagKey": "th/TH-31",
+"capLL": [
+[
+103.117,
+15.0
+]
+]
+},
+{
+"iso": "TH-24",
+"id": "TH-24",
+"name": "Chachoengsao",
+"names": [
+"Chachoengsao",
+"Chachoengsao Province"
+],
+"capitals": [
+"Chachoengsao"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 733131,
+"popYear": "2024",
+"area": 5169,
+"flag": false,
+"facts": {
+"local": "ฉะเชิงเทรา",
+"region": "East",
+"temple": "Wat Sothon Wararam (Luang Pho Sothon)",
+"known": "Wat Sothon and mango orchards",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 44,
+"of": 77
+},
+"flagKey": "th/TH-24",
+"capLL": [
+[
+101.076,
+13.679
+]
+]
+},
+{
+"iso": "TH-18",
+"id": "TH-18",
+"name": "Chai Nat",
+"names": [
+"Chai Nat",
+"Chai Nat Province"
+],
+"capitals": [
+"Chai Nat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 313759,
+"popYear": "2024",
+"area": 2506,
+"flag": false,
+"facts": {
+"local": "ชัยนาท",
+"region": "Central",
+"temple": "Wat Thammamun",
+"landmark": "The Chao Phraya Dam",
+"known": "The Chao Phraya Dam and its bird park",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 65,
+"of": 77
+},
+"flagKey": "th/TH-18",
+"capLL": [
+[
+100.126,
+15.179
+]
+]
+},
+{
+"iso": "TH-36",
+"id": "TH-36",
+"name": "Chaiyaphum",
+"names": [
+"Chaiyaphum",
+"Chaiyaphum Province"
+],
+"capitals": [
+"Chaiyaphum"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-36",
+"info": {
+"abbr": "36",
+"kind": "Province",
+"pop": 1106404,
+"popYear": "2024",
+"area": 12698,
+"flag": false,
+"facts": {
+"local": "ชัยภูมิ",
+"region": "Northeast (Isan)",
+"temple": "Prang Ku",
+"wonder": "Pa Hin Ngam and Sai Thong national parks (Siam tulips)",
+"known": "Siam tulip fields and Chaiyaphum's silk",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 77
+},
+"flagKey": "th/TH-36",
+"capLL": [
+[
+102.039,
+15.804
+]
+]
+},
+{
+"iso": "TH-22",
+"id": "TH-22",
+"name": "Chanthaburi",
+"names": [
+"Chanthaburi",
+"Chanthaburi Province"
+],
+"capitals": [
+"Chanthaburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 536388,
+"popYear": "2024",
+"area": 6415,
+"flag": false,
+"facts": {
+"local": "จันทบุรี",
+"region": "East",
+"temple": "The Cathedral of the Immaculate Conception (a church, Thailand's largest)",
+"known": "Gems, durians and mangosteens",
+"festival": "The fruit festival"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 33,
+"of": 77
+},
+"flagKey": "th/TH-22",
+"capLL": [
+[
+102.098,
+12.613
+]
+]
+},
+{
+"iso": "TH-50",
+"id": "TH-50",
+"name": "Chiang Mai",
+"names": [
+"Chiang Mai",
+"Chiang Mai Province"
+],
+"capitals": [
+"Chiang Mai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-50",
+"info": {
+"abbr": "50",
+"kind": "Province",
+"pop": 1799019,
+"popYear": "2024",
+"area": 22311,
+"flag": false,
+"facts": {
+"local": "เชียงใหม่",
+"region": "North",
+"temple": "Wat Phra That Doi Suthep and Wat Chedi Luang",
+"festival": "Yi Peng sky lanterns and Loy Krathong",
+"high": "Doi Inthanon (2,565 m), Thailand's highest point",
+"dish": "Khao soi (curry noodle soup)",
+"historic": "Lan Na, the northern kingdom (Chiang Mai founded 1296)",
+"known": "The old walled city, temples, crafts and the mountains",
+"dialect": "Kham Mueang (Northern Thai)"
+},
+"coastal": false,
+"borders": [
+"Myanmar"
+],
+"areaRank": 1,
+"of": 77
+},
+"flagKey": "th/TH-50",
+"notTypo": [
+"Chiang Rai",
+"Chiang Rai Province"
+],
+"capLL": [
+[
+98.98,
+18.8
+]
+]
+},
+{
+"iso": "TH-57",
+"id": "TH-57",
+"name": "Chiang Rai",
+"names": [
+"Chiang Rai",
+"Chiang Rai Province"
+],
+"capitals": [
+"Chiang Rai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-57",
+"info": {
+"abbr": "57",
+"kind": "Province",
+"pop": 1297657,
+"popYear": "2024",
+"area": 11503,
+"flag": false,
+"facts": {
+"local": "เชียงราย",
+"region": "North",
+"temple": "Wat Rong Khun (the White Temple) and the Blue Temple",
+"landmark": "The Golden Triangle, where Thailand, Laos and Myanmar meet",
+"river": "Mekong",
+"known": "The White Temple, the Golden Triangle and tea on Doi Mae Salong",
+"festival": "Songkran",
+"historic": "Lan Na's first capital (1262)"
+},
+"coastal": false,
+"borders": [
+"Laos",
+"Myanmar"
+],
+"areaRank": 12,
+"of": 77
+},
+"flagKey": "th/TH-57",
+"notTypo": [
+"Chiang Mai",
+"Chiang Mai Province"
+],
+"capLL": [
+[
+99.826,
+19.912
+]
+]
+},
+{
+"iso": "TH-20",
+"id": "TH-20",
+"name": "Chonburi",
+"names": [
+"Chonburi",
+"Chon Buri",
+"Chonburi Province"
+],
+"capitals": [
+"Chonburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 1635525,
+"popYear": "2024",
+"area": 4508,
+"flag": false,
+"facts": {
+"local": "ชลบุรี",
+"region": "East",
+"temple": "The Sanctuary of Truth, a carved wooden temple in Pattaya",
+"landmark": "Pattaya's beaches and the Laem Chabang port",
+"festival": "The Chonburi buffalo races",
+"known": "Pattaya, Laem Chabang (Thailand's biggest port) and the Eastern Seaboard factories",
+"company": "The Eastern Seaboard's car factories",
+"city": "Pattaya and Si Racha (the capital is Chonburi)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 47,
+"of": 77
+},
+"flagKey": "th/TH-20",
+"capLL": [
+[
+101.0,
+13.4
+]
+]
+},
+{
+"iso": "TH-86",
+"id": "TH-86",
+"name": "Chumphon",
+"names": [
+"Chumphon",
+"Chumphon Province"
+],
+"capitals": [
+"Chumphon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-86",
+"info": {
+"abbr": "86",
+"kind": "Province",
+"pop": 508053,
+"popYear": "2024",
+"area": 5998,
+"flag": false,
+"facts": {
+"local": "ชุมพร",
+"region": "South",
+"temple": "Wat Phra That Sawi",
+"known": "The gateway to the south and its coffee and durians",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Myanmar"
+],
+"areaRank": 37,
+"of": 77
+},
+"flagKey": "th/TH-86",
+"capLL": [
+[
+99.187,
+10.513
+]
+]
+},
+{
+"iso": "TH-46",
+"id": "TH-46",
+"name": "Kalasin",
+"names": [
+"Kalasin",
+"Kalasin Province"
+],
+"capitals": [
+"Kalasin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-46",
+"info": {
+"abbr": "46",
+"kind": "Province",
+"pop": 962444,
+"popYear": "2024",
+"area": 6936,
+"flag": false,
+"facts": {
+"local": "กาฬสินธุ์",
+"region": "Northeast (Isan)",
+"temple": "Wat Phutthanimit (Phu Sing)",
+"known": "Dinosaur fossils (Sirindhorn Museum) and phrae wa silk",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 77
+},
+"flagKey": "th/TH-46",
+"capLL": [
+[
+103.509,
+16.428
+]
+]
+},
+{
+"iso": "TH-62",
+"id": "TH-62",
+"name": "Kamphaeng Phet",
+"names": [
+"Kamphaeng Phet",
+"Kamphaeng Phet Province"
+],
+"capitals": [
+"Kamphaeng Phet"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-62",
+"info": {
+"abbr": "62",
+"kind": "Province",
+"pop": 700862,
+"popYear": "2024",
+"area": 8512,
+"flag": false,
+"facts": {
+"local": "กำแพงเพชร",
+"region": "Central",
+"temple": "Wat Phra Kaeo (in the historical park)",
+"unesco": "The Historic Town of Kamphaeng Phet (with Sukhothai)",
+"known": "Its historical park and bananas",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 77
+},
+"flagKey": "th/TH-62",
+"capLL": [
+[
+99.529,
+16.473
+]
+]
+},
+{
+"iso": "TH-71",
+"id": "TH-71",
+"name": "Kanchanaburi",
+"names": [
+"Kanchanaburi",
+"Kanchanaburi Province"
+],
+"capitals": [
+"Kanchanaburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-71",
+"info": {
+"abbr": "71",
+"kind": "Province",
+"pop": 896351,
+"popYear": "2024",
+"area": 19482,
+"flag": false,
+"facts": {
+"local": "กาญจนบุรี",
+"region": "West",
+"temple": "Wat Tham Suea (the Tiger Cave Temple)",
+"landmark": "The Bridge on the River Kwai and the Death Railway",
+"wonder": "Erawan Falls",
+"historic": "The Death Railway built by prisoners of war (1942–43)",
+"known": "The River Kwai bridge, Erawan Falls and war cemeteries",
+"festival": "The River Kwai Bridge Week"
+},
+"coastal": false,
+"borders": [
+"Myanmar"
+],
+"areaRank": 3,
+"of": 77
+},
+"flagKey": "th/TH-71",
+"capLL": [
+[
+99.522,
+14.017
+]
+]
+},
+{
+"iso": "TH-40",
+"id": "TH-40",
+"name": "Khon Kaen",
+"names": [
+"Khon Kaen",
+"Khon Kaen Province"
+],
+"capitals": [
+"Khon Kaen"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-40",
+"info": {
+"abbr": "40",
+"kind": "Province",
+"pop": 1772381,
+"popYear": "2024",
+"area": 10659,
+"flag": false,
+"facts": {
+"local": "ขอนแก่น",
+"region": "Northeast (Isan)",
+"temple": "Phra Mahathat Kaen Nakhon",
+"wonder": "Phu Wiang National Park, with Thailand's first dinosaur finds",
+"festival": "The Silk Festival and the Phuk Siao friendship festival",
+"known": "Isan's biggest city: universities, silk and dinosaur fossils",
+"dish": "Som tam (green papaya salad)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 77
+},
+"flagKey": "th/TH-40",
+"capLL": [
+[
+102.83,
+16.42
+]
+]
+},
+{
+"iso": "TH-81",
+"id": "TH-81",
+"name": "Krabi",
+"names": [
+"Krabi",
+"Krabi Province"
+],
+"capitals": [
+"Krabi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-81",
+"info": {
+"abbr": "81",
+"kind": "Province",
+"pop": 483855,
+"popYear": "2024",
+"area": 5323,
+"flag": false,
+"facts": {
+"local": "กระบี่",
+"region": "South",
+"temple": "Wat Tham Suea (Tiger Cave, Krabi)",
+"wonder": "Railay's cliffs and Phi Phi islands",
+"known": "Limestone cliffs, Railay, Ko Phi Phi and Ko Lanta",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 42,
+"of": 77
+},
+"flagKey": "th/TH-81",
+"capLL": [
+[
+98.912,
+8.052
+]
+]
+},
+{
+"iso": "TH-52",
+"id": "TH-52",
+"name": "Lampang",
+"names": [
+"Lampang",
+"Lampang Province"
+],
+"capitals": [
+"Lampang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-52",
+"info": {
+"abbr": "52",
+"kind": "Province",
+"pop": 704126,
+"popYear": "2024",
+"area": 12488,
+"flag": false,
+"facts": {
+"local": "ลำปาง",
+"region": "North",
+"temple": "Wat Phra That Lampang Luang",
+"known": "Horse carriages, the elephant conservation centre and rooster bowls",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 77
+},
+"flagKey": "th/TH-52",
+"capLL": [
+[
+99.481,
+18.292
+]
+]
+},
+{
+"iso": "TH-51",
+"id": "TH-51",
+"name": "Lamphun",
+"names": [
+"Lamphun",
+"Lamphun Province"
+],
+"capitals": [
+"Lamphun"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-51",
+"info": {
+"abbr": "51",
+"kind": "Province",
+"pop": 396753,
+"popYear": "2024",
+"area": 4478,
+"flag": false,
+"facts": {
+"local": "ลำพูน",
+"region": "North",
+"temple": "Wat Phra That Hariphunchai",
+"historic": "Hariphunchai, a Mon kingdom",
+"known": "Longan orchards and Hariphunchai",
+"festival": "The Longan Festival"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 49,
+"of": 77
+},
+"flagKey": "th/TH-51",
+"capLL": [
+[
+99.074,
+18.503
+]
+]
+},
+{
+"iso": "TH-42",
+"id": "TH-42",
+"name": "Loei",
+"names": [
+"Loei",
+"Loei Province"
+],
+"capitals": [
+"Loei"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-42",
+"info": {
+"abbr": "42",
+"kind": "Province",
+"pop": 632187,
+"popYear": "2024",
+"area": 10500,
+"flag": false,
+"facts": {
+"local": "เลย",
+"region": "Northeast (Isan)",
+"temple": "Phra That Si Song Rak",
+"festival": "Phi Ta Khon, the ghost festival of Dan Sai",
+"wonder": "Phu Kradueng's table mountain",
+"known": "Phi Ta Khon masks, misty mountains and Chiang Khan's Mekong town"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 16,
+"of": 77
+},
+"flagKey": "th/TH-42",
+"capLL": [
+[
+101.732,
+17.492
+]
+]
+},
+{
+"iso": "TH-16",
+"id": "TH-16",
+"name": "Lopburi",
+"names": [
+"Lopburi",
+"Lop Buri",
+"Lopburi Province"
+],
+"capitals": [
+"Lopburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 725266,
+"popYear": "2024",
+"area": 6493,
+"flag": false,
+"facts": {
+"local": "ลพบุรี",
+"region": "Central",
+"temple": "Phra Prang Sam Yot, home of the town's monkeys",
+"festival": "The Monkey Buffet Festival",
+"known": "Monkeys, sunflower fields and King Narai's palace",
+"historic": "Lavo, a Mon and Khmer city"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 77
+},
+"flagKey": "th/TH-16",
+"capLL": [
+[
+100.619,
+14.804
+]
+]
+},
+{
+"iso": "TH-58",
+"id": "TH-58",
+"name": "Mae Hong Son",
+"names": [
+"Mae Hong Son",
+"Mae Hong Son Province"
+],
+"capitals": [
+"Mae Hong Son"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-58",
+"info": {
+"abbr": "58",
+"kind": "Province",
+"pop": 288082,
+"popYear": "2024",
+"area": 12765,
+"flag": false,
+"facts": {
+"local": "แม่ฮ่องสอน",
+"region": "North",
+"temple": "Wat Phra That Doi Kong Mu",
+"festival": "Poi Sang Long, the Shan novice ordination",
+"wonder": "The Mae Hong Son Loop's mountains and Pai",
+"known": "The Mae Hong Son Loop, Pai and Shan culture"
+},
+"coastal": false,
+"borders": [
+"Myanmar"
+],
+"areaRank": 7,
+"of": 77
+},
+"flagKey": "th/TH-58",
+"capLL": [
+[
+97.969,
+19.301
+]
+]
+},
+{
+"iso": "TH-44",
+"id": "TH-44",
+"name": "Maha Sarakham",
+"names": [
+"Maha Sarakham",
+"Maha Sarakham Province"
+],
+"capitals": [
+"Maha Sarakham"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-44",
+"info": {
+"abbr": "44",
+"kind": "Province",
+"pop": 929952,
+"popYear": "2024",
+"area": 5607,
+"flag": false,
+"facts": {
+"local": "มหาสารคาม",
+"region": "Northeast (Isan)",
+"temple": "Phra That Na Dun",
+"known": "Universities ('the Taxila of Isan') and Phra That Na Dun",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 39,
+"of": 77
+},
+"flagKey": "th/TH-44",
+"capLL": [
+[
+103.298,
+16.184
+]
+]
+},
+{
+"iso": "TH-49",
+"id": "TH-49",
+"name": "Mukdahan",
+"names": [
+"Mukdahan",
+"Mukdahan Province"
+],
+"capitals": [
+"Mukdahan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-49",
+"info": {
+"abbr": "49",
+"kind": "Province",
+"pop": 350510,
+"popYear": "2024",
+"area": 4340,
+"flag": false,
+"facts": {
+"local": "มุกดาหาร",
+"region": "Northeast (Isan)",
+"temple": "Wat Roi Phra Phutthabat Phu Manorom",
+"landmark": "The second Thai–Lao Friendship Bridge to Savannakhet",
+"known": "The Indochina market and the bridge to Laos",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 51,
+"of": 77
+},
+"flagKey": "th/TH-49",
+"capLL": [
+[
+104.723,
+16.545
+]
+]
+},
+{
+"iso": "TH-26",
+"id": "TH-26",
+"name": "Nakhon Nayok",
+"names": [
+"Nakhon Nayok",
+"Nakhon Nayok Province"
+],
+"capitals": [
+"Nakhon Nayok"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-26",
+"info": {
+"abbr": "26",
+"kind": "Province",
+"pop": 259770,
+"popYear": "2024",
+"area": 2141,
+"flag": false,
+"facts": {
+"local": "นครนายก",
+"region": "Central",
+"temple": "Wat Khiri Dham",
+"wonder": "Khao Yai National Park's waterfalls (Sarika, Nang Rong)",
+"known": "Waterfalls and weekend escapes from Bangkok",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 67,
+"of": 77
+},
+"flagKey": "th/TH-26",
+"capLL": [
+[
+101.216,
+14.2
+]
+]
+},
+{
+"iso": "TH-73",
+"id": "TH-73",
+"name": "Nakhon Pathom",
+"names": [
+"Nakhon Pathom",
+"Nakhon Pathom Province"
+],
+"capitals": [
+"Nakhon Pathom"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-73",
+"info": {
+"abbr": "73",
+"kind": "Province",
+"pop": 925758,
+"popYear": "2024",
+"area": 2142,
+"flag": false,
+"facts": {
+"local": "นครปฐม",
+"region": "Central",
+"temple": "Phra Pathom Chedi, the world's tallest stupa",
+"known": "Phra Pathom Chedi and Sanam Chandra Palace",
+"festival": "Songkran",
+"historic": "Dvaravati, the Mon kingdom"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 66,
+"of": 77
+},
+"flagKey": "th/TH-73",
+"capLL": [
+[
+100.064,
+13.818
+]
+]
+},
+{
+"iso": "TH-48",
+"id": "TH-48",
+"name": "Nakhon Phanom",
+"names": [
+"Nakhon Phanom",
+"Nakhon Phanom Province"
+],
+"capitals": [
+"Nakhon Phanom"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-48",
+"info": {
+"abbr": "48",
+"kind": "Province",
+"pop": 710740,
+"popYear": "2024",
+"area": 5637,
+"flag": false,
+"facts": {
+"local": "นครพนม",
+"region": "Northeast (Isan)",
+"temple": "Phra That Phanom, Isan's most sacred stupa",
+"festival": "The illuminated boat procession (Lai Ruea Fai)",
+"river": "Mekong",
+"known": "Phra That Phanom and its Mekong river front"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 38,
+"of": 77
+},
+"flagKey": "th/TH-48",
+"anchorLL": [
+104.255,
+17.612
+],
+"capLL": [
+[
+104.769,
+17.394
+]
+]
+},
+{
+"iso": "TH-30",
+"id": "TH-30",
+"name": "Nakhon Ratchasima",
+"names": [
+"Nakhon Ratchasima",
+"Nakhon Ratchasima Province"
+],
+"capitals": [
+"Nakhon Ratchasima"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-30",
+"info": {
+"abbr": "30",
+"kind": "Province",
+"pop": 2620172,
+"popYear": "2024",
+"area": 20736,
+"flag": false,
+"facts": {
+"local": "นครราชสีมา",
+"region": "Northeast (Isan)",
+"temple": "Phimai, a great Khmer temple",
+"landmark": "The Thao Suranari monument",
+"wonder": "Khao Yai National Park, Thailand's first",
+"unesco": "The Dong Phayayen–Khao Yai Forest Complex",
+"known": "Korat, the gateway to Isan, and Phimai",
+"festival": "The Thao Suranari festival",
+"dish": "Pad mi Korat (Korat noodles)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 77
+},
+"flagKey": "th/TH-30",
+"capLL": [
+[
+102.1,
+15.0
+]
+]
+},
+{
+"iso": "TH-60",
+"id": "TH-60",
+"name": "Nakhon Sawan",
+"names": [
+"Nakhon Sawan",
+"Nakhon Sawan Province"
+],
+"capitals": [
+"Nakhon Sawan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-60",
+"info": {
+"abbr": "60",
+"kind": "Province",
+"pop": 1014401,
+"popYear": "2024",
+"area": 9526,
+"flag": false,
+"facts": {
+"local": "นครสวรรค์",
+"region": "Central",
+"temple": "Wat Khiri Wong",
+"landmark": "Bueng Boraphet lake",
+"festival": "The Chinese New Year dragon parade",
+"river": "Chao Phraya (it begins here)",
+"known": "Where the Ping and Nan rivers meet to form the Chao Phraya"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 77
+},
+"flagKey": "th/TH-60",
+"capLL": [
+[
+100.07,
+15.7
+]
+]
+},
+{
+"iso": "TH-80",
+"id": "TH-80",
+"name": "Nakhon Si Thammarat",
+"names": [
+"Nakhon Si Thammarat",
+"Nakhon Si Thammarat Province"
+],
+"capitals": [
+"Nakhon Si Thammarat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-80",
+"info": {
+"abbr": "80",
+"kind": "Province",
+"pop": 1534653,
+"popYear": "2024",
+"area": 9885,
+"flag": false,
+"facts": {
+"local": "นครศรีธรรมราช",
+"region": "South",
+"temple": "Wat Phra Mahathat Woramahawihan",
+"festival": "The Tenth Lunar Month festival",
+"landmark": "Nang talung shadow puppets",
+"known": "The southern Buddhist centre, Khao Luang and the shadow puppets",
+"historic": "Tambralinga, an old kingdom"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 77
+},
+"flagKey": "th/TH-80",
+"capLL": [
+[
+99.97,
+8.4
+]
+]
+},
+{
+"iso": "TH-55",
+"id": "TH-55",
+"name": "Nan",
+"names": [
+"Nan",
+"Nan Province"
+],
+"capitals": [
+"Nan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-55",
+"info": {
+"abbr": "55",
+"kind": "Province",
+"pop": 470507,
+"popYear": "2024",
+"area": 12130,
+"flag": false,
+"facts": {
+"local": "น่าน",
+"region": "North",
+"temple": "Wat Phumin, with its famous murals",
+"festival": "The Nan boat races",
+"known": "Wat Phumin's murals and Doi Phu Kha"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 11,
+"of": 77
+},
+"flagKey": "th/TH-55",
+"capLL": [
+[
+100.771,
+18.787
+]
+]
+},
+{
+"iso": "TH-96",
+"id": "TH-96",
+"name": "Narathiwat",
+"names": [
+"Narathiwat",
+"Narathiwat Province"
+],
+"capitals": [
+"Narathiwat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-96",
+"info": {
+"abbr": "96",
+"kind": "Province",
+"pop": 823996,
+"popYear": "2024",
+"area": 4491,
+"flag": false,
+"facts": {
+"local": "นราธิวาส",
+"region": "South",
+"temple": "The Narathiwat Central Mosque",
+"known": "Malay-Muslim culture, korlae boats and the Sungai Kolok border",
+"dialect": "Pattani Malay",
+"festival": "Hari Raya"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 48,
+"of": 77
+},
+"flagKey": "th/TH-96",
+"capLL": [
+[
+101.821,
+6.432
+]
+]
+},
+{
+"iso": "TH-39",
+"id": "TH-39",
+"name": "Nong Bua Lamphu",
+"names": [
+"Nong Bua Lamphu",
+"Nong Bua Lam Phu",
+"Nong Bua Lamphu Province"
+],
+"capitals": [
+"Nong Bua Lamphu",
+"Nong Bua Lam Phu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-39",
+"info": {
+"abbr": "39",
+"kind": "Province",
+"pop": 504379,
+"popYear": "2024",
+"area": 4099,
+"flag": false,
+"facts": {
+"local": "หนองบัวลำภู",
+"region": "Northeast (Isan)",
+"temple": "Wat Tham Klong Phen",
+"known": "Phu Kao and Phu Phan Kham parks",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 54,
+"of": 77
+},
+"flagKey": "th/TH-39",
+"capLL": [
+[
+102.441,
+17.204
+]
+]
+},
+{
+"iso": "TH-43",
+"id": "TH-43",
+"name": "Nong Khai",
+"names": [
+"Nong Khai",
+"Nong Khai Province"
+],
+"capitals": [
+"Nong Khai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-43",
+"info": {
+"abbr": "43",
+"kind": "Province",
+"pop": 511706,
+"popYear": "2024",
+"area": 3275,
+"flag": false,
+"facts": {
+"local": "หนองคาย",
+"region": "Northeast (Isan)",
+"temple": "Wat Pho Chai and Sala Keoku's giant sculptures",
+"landmark": "The Thai–Lao Friendship Bridge to Vientiane",
+"festival": "The Naga fireballs rising from the Mekong (Bang Fai Phaya Nak)",
+"river": "Mekong",
+"known": "The Friendship Bridge to Laos and the naga fireballs"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 60,
+"of": 77
+},
+"flagKey": "th/TH-43",
+"anchorLL": [
+103.205,
+18.005
+],
+"capLL": [
+[
+102.748,
+17.873
+]
+]
+},
+{
+"iso": "TH-12",
+"id": "TH-12",
+"name": "Nonthaburi",
+"names": [
+"Nonthaburi",
+"Nonthaburi Province"
+],
+"capitals": [
+"Nonthaburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 1318000,
+"popYear": "2024",
+"area": 637,
+"flag": false,
+"facts": {
+"local": "นนทบุรี",
+"region": "Central",
+"temple": "Wat Chaloem Phra Kiat",
+"known": "Bangkok's suburbs and Ko Kret's pottery island",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 75,
+"of": 77
+},
+"flagKey": "th/TH-12",
+"capLL": [
+[
+100.483,
+13.834
+]
+]
+},
+{
+"iso": "TH-13",
+"id": "TH-13",
+"name": "Pathum Thani",
+"names": [
+"Pathum Thani",
+"Pathum Thani Province"
+],
+"capitals": [
+"Pathum Thani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 1236471,
+"popYear": "2024",
+"area": 1520,
+"flag": false,
+"facts": {
+"local": "ปทุมธานี",
+"region": "Central",
+"temple": "Wat Chedi Hoi (built of fossil oyster shells)",
+"known": "Universities, Rangsit's canals and Dreamworld",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 70,
+"of": 77
+},
+"flagKey": "th/TH-13",
+"capLL": [
+[
+100.533,
+14.017
+]
+]
+},
+{
+"iso": "TH-94",
+"id": "TH-94",
+"name": "Pattani",
+"names": [
+"Pattani",
+"Pattani Province"
+],
+"capitals": [
+"Pattani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-94",
+"info": {
+"abbr": "94",
+"kind": "Province",
+"pop": 740904,
+"popYear": "2024",
+"area": 1977,
+"flag": false,
+"facts": {
+"local": "ปัตตานี",
+"region": "South",
+"temple": "The Krue Se Mosque",
+"known": "Malay-Muslim culture and fishing boats (korlae)",
+"dialect": "Pattani Malay",
+"festival": "Hari Raya"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 68,
+"of": 77
+},
+"flagKey": "th/TH-94",
+"capLL": [
+[
+101.25,
+6.864
+]
+]
+},
+{
+"iso": "TH-82",
+"id": "TH-82",
+"name": "Phang Nga",
+"names": [
+"Phang Nga",
+"Phangnga",
+"Phang Nga Province"
+],
+"capitals": [
+"Phang Nga"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-82",
+"info": {
+"abbr": "82",
+"kind": "Province",
+"pop": 266296,
+"popYear": "2024",
+"area": 5495,
+"flag": false,
+"facts": {
+"local": "พังงา",
+"region": "South",
+"temple": "Wat Suwan Kuha (the cave temple)",
+"wonder": "Phang Nga Bay, the Similan Islands and James Bond Island",
+"known": "Phang Nga Bay's karst islands and Khao Lak",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 40,
+"of": 77
+},
+"flagKey": "th/TH-82",
+"capLL": [
+[
+98.534,
+8.451
+]
+]
+},
+{
+"iso": "TH-93",
+"id": "TH-93",
+"name": "Phatthalung",
+"names": [
+"Phatthalung",
+"Phatthalung Province"
+],
+"capitals": [
+"Phatthalung"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-93",
+"info": {
+"abbr": "93",
+"kind": "Province",
+"pop": 519440,
+"popYear": "2024",
+"area": 3861,
+"flag": false,
+"facts": {
+"local": "พัทลุง",
+"region": "South",
+"temple": "Wat Wang",
+"wonder": "Thale Noi wetlands",
+"known": "Thale Noi's waterbirds and Songkhla Lake",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 56,
+"of": 77
+},
+"flagKey": "th/TH-93",
+"capLL": [
+[
+100.081,
+7.615
+]
+]
+},
+{
+"iso": "TH-56",
+"id": "TH-56",
+"name": "Phayao",
+"names": [
+"Phayao",
+"Phayao Province"
+],
+"capitals": [
+"Phayao"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-56",
+"info": {
+"abbr": "56",
+"kind": "Province",
+"pop": 454764,
+"popYear": "2024",
+"area": 6189,
+"flag": false,
+"facts": {
+"local": "พะเยา",
+"region": "North",
+"temple": "Wat Si Khom Kham",
+"wonder": "Kwan Phayao lake",
+"known": "Kwan Phayao lake",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 35,
+"of": 77
+},
+"flagKey": "th/TH-56",
+"capLL": [
+[
+99.908,
+19.171
+]
+]
+},
+{
+"iso": "TH-67",
+"id": "TH-67",
+"name": "Phetchabun",
+"names": [
+"Phetchabun",
+"Phetchabun Province"
+],
+"capitals": [
+"Phetchabun"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-67",
+"info": {
+"abbr": "67",
+"kind": "Province",
+"pop": 960718,
+"popYear": "2024",
+"area": 12340,
+"flag": false,
+"facts": {
+"local": "เพชรบูรณ์",
+"region": "Central",
+"temple": "Wat Pha Sorn Kaew, a mosaic temple on a mountain",
+"wonder": "Khao Kho and Phu Thap Boek",
+"unesco": "The Ancient Town of Si Thep",
+"known": "Wat Pha Sorn Kaew, Khao Kho's sea of mist and Si Thep's Dvaravati ruins",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 77
+},
+"flagKey": "th/TH-67",
+"capLL": [
+[
+101.159,
+16.419
+]
+]
+},
+{
+"iso": "TH-76",
+"id": "TH-76",
+"name": "Phetchaburi",
+"names": [
+"Phetchaburi",
+"Phetchaburi Province"
+],
+"capitals": [
+"Phetchaburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-76",
+"info": {
+"abbr": "76",
+"kind": "Province",
+"pop": 484145,
+"popYear": "2024",
+"area": 6172,
+"flag": false,
+"facts": {
+"local": "เพชรบุรี",
+"region": "West",
+"temple": "Phra Nakhon Khiri (Khao Wang) palace temple",
+"wonder": "Kaeng Krachan National Park",
+"unesco": "The Kaeng Krachan Forest Complex",
+"known": "Khao Wang, Cha-am's beach and its sweets",
+"dish": "Khanom mo kaeng (custard)",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Myanmar"
+],
+"areaRank": 36,
+"of": 77
+},
+"flagKey": "th/TH-76",
+"capLL": [
+[
+99.941,
+13.113
+]
+]
+},
+{
+"iso": "TH-66",
+"id": "TH-66",
+"name": "Phichit",
+"names": [
+"Phichit",
+"Phichit Province"
+],
+"capitals": [
+"Phichit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-66",
+"info": {
+"abbr": "66",
+"kind": "Province",
+"pop": 517308,
+"popYear": "2024",
+"area": 4319,
+"flag": false,
+"facts": {
+"local": "พิจิตร",
+"region": "Central",
+"temple": "Wat Tha Luang",
+"festival": "The Phichit boat races",
+"known": "Crocodiles in folklore (Krai Thong) and pomelos"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 52,
+"of": 77
+},
+"flagKey": "th/TH-66",
+"capLL": [
+[
+100.349,
+16.439
+]
+]
+},
+{
+"iso": "TH-65",
+"id": "TH-65",
+"name": "Phitsanulok",
+"names": [
+"Phitsanulok",
+"Phitsanulok Province"
+],
+"capitals": [
+"Phitsanulok"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-65",
+"info": {
+"abbr": "65",
+"kind": "Province",
+"pop": 839116,
+"popYear": "2024",
+"area": 10589,
+"flag": false,
+"facts": {
+"local": "พิษณุโลก",
+"region": "Central",
+"temple": "Wat Phra Si Rattana Mahathat (the Phra Phuttha Chinnarat Buddha)",
+"known": "Phra Phuttha Chinnarat, often called Thailand's most beautiful Buddha",
+"person": "King Naresuan (born in Phitsanulok)",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 15,
+"of": 77
+},
+"flagKey": "th/TH-65",
+"capLL": [
+[
+100.273,
+16.828
+]
+]
+},
+{
+"iso": "TH-14",
+"id": "TH-14",
+"name": "Phra Nakhon Si Ayutthaya",
+"names": [
+"Phra Nakhon Si Ayutthaya",
+"Ayutthaya",
+"Phra Nakhon Si Ayutthaya Province"
+],
+"capitals": [
+"Ayutthaya",
+"Phra Nakhon Si Ayutthaya"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 822720,
+"popYear": "2024",
+"area": 2548,
+"flag": false,
+"facts": {
+"local": "พระนครศรีอยุธยา",
+"region": "Central",
+"temple": "Wat Mahathat (the Buddha head in tree roots) and Wat Chaiwatthanaram",
+"unesco": "The Historic City of Ayutthaya",
+"historic": "Ayutthaya, the Siamese capital for 417 years (1351–1767)",
+"known": "The ruins of Ayutthaya, Siam's old capital",
+"festival": "Loy Krathong"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 64,
+"of": 77
+},
+"flagKey": "th/TH-14",
+"capLL": [
+[
+100.568,
+14.359
+]
+]
+},
+{
+"iso": "TH-54",
+"id": "TH-54",
+"name": "Phrae",
+"names": [
+"Phrae",
+"Phrae Province"
+],
+"capitals": [
+"Phrae",
+"Mueang Phrae"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-54",
+"info": {
+"abbr": "54",
+"kind": "Province",
+"pop": 421745,
+"popYear": "2024",
+"area": 6483,
+"flag": false,
+"facts": {
+"local": "แพร่",
+"region": "North",
+"temple": "Wat Phra That Cho Hae",
+"wonder": "Phae Mueang Phi, the 'ghost land' rock pillars",
+"known": "Teak houses and indigo mo hom shirts",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 77
+},
+"flagKey": "th/TH-54",
+"capLL": [
+[
+100.163,
+18.153
+]
+]
+},
+{
+"iso": "TH-83",
+"id": "TH-83",
+"name": "Phuket",
+"names": [
+"Phuket",
+"Phuket Province"
+],
+"capitals": [
+"Phuket"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-83",
+"info": {
+"abbr": "83",
+"kind": "Province",
+"pop": 430000,
+"popYear": "2024",
+"area": 547,
+"flag": false,
+"facts": {
+"local": "ภูเก็ต",
+"region": "South",
+"temple": "Wat Chalong and the Big Buddha",
+"festival": "The Phuket Vegetarian Festival",
+"landmark": "Patong Beach and Phuket Old Town",
+"known": "Thailand's largest island, beaches and Sino-Portuguese houses",
+"dish": "Mee hokkien and moo hong"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 76,
+"of": 77
+},
+"flagKey": "th/TH-83",
+"capLL": [
+[
+98.382,
+7.877
+]
+]
+},
+{
+"iso": "TH-25",
+"id": "TH-25",
+"name": "Prachinburi",
+"names": [
+"Prachinburi",
+"Prachin Buri",
+"Prachinburi Province"
+],
+"capitals": [
+"Prachinburi",
+"Prachin Buri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 500607,
+"popYear": "2024",
+"area": 5026,
+"flag": false,
+"facts": {
+"local": "ปราจีนบุรี",
+"region": "East",
+"temple": "Wat Kaew Phichit",
+"wonder": "Khao Yai (shared) and Thap Lan National Parks",
+"unesco": "The Dong Phayayen–Khao Yai Forest Complex (shared)",
+"known": "Herbal medicine (Chao Phraya Abhaibhubejhr hospital)",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 45,
+"of": 77
+},
+"flagKey": "th/TH-25",
+"capLL": [
+[
+101.377,
+14.057
+]
+]
+},
+{
+"iso": "TH-77",
+"id": "TH-77",
+"name": "Prachuap Khiri Khan",
+"names": [
+"Prachuap Khiri Khan",
+"Prachuap Khiri Khan Province"
+],
+"capitals": [
+"Prachuap Khiri Khan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-77",
+"info": {
+"abbr": "77",
+"kind": "Province",
+"pop": 551769,
+"popYear": "2024",
+"area": 6414,
+"flag": false,
+"facts": {
+"local": "ประจวบคีรีขันธ์",
+"region": "West",
+"temple": "Wat Huay Mongkol (in Hua Hin)",
+"wonder": "Khao Sam Roi Yot and Phraya Nakhon Cave",
+"known": "Hua Hin, the royal seaside town",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Myanmar"
+],
+"areaRank": 34,
+"of": 77
+},
+"flagKey": "th/TH-77",
+"capLL": [
+[
+99.8,
+11.803
+]
+]
+},
+{
+"iso": "TH-85",
+"id": "TH-85",
+"name": "Ranong",
+"names": [
+"Ranong",
+"Ranong Province"
+],
+"capitals": [
+"Ranong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-85",
+"info": {
+"abbr": "85",
+"kind": "Province",
+"pop": 192927,
+"popYear": "2024",
+"area": 3230,
+"flag": false,
+"facts": {
+"local": "ระนอง",
+"region": "South",
+"temple": "Wat Tapotharam",
+"known": "Hot springs, rain and the Myanmar border",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Myanmar"
+],
+"areaRank": 61,
+"of": 77
+},
+"flagKey": "th/TH-85",
+"notTypo": [
+"Rayong",
+"Rayong Province"
+],
+"capLL": [
+[
+98.638,
+9.962
+]
+]
+},
+{
+"iso": "TH-70",
+"id": "TH-70",
+"name": "Ratchaburi",
+"names": [
+"Ratchaburi",
+"Ratchaburi Province"
+],
+"capitals": [
+"Ratchaburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-70",
+"info": {
+"abbr": "70",
+"kind": "Province",
+"pop": 864037,
+"popYear": "2024",
+"area": 5189,
+"flag": false,
+"facts": {
+"local": "ราชบุรี",
+"region": "West",
+"temple": "Wat Khanon (nang yai shadow puppets)",
+"landmark": "Damnoen Saduak floating market",
+"known": "The floating market and dragon jars",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Myanmar"
+],
+"areaRank": 43,
+"of": 77
+},
+"flagKey": "th/TH-70",
+"capLL": [
+[
+99.822,
+13.542
+]
+]
+},
+{
+"iso": "TH-21",
+"id": "TH-21",
+"name": "Rayong",
+"names": [
+"Rayong",
+"Rayong Province"
+],
+"capitals": [
+"Rayong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 782171,
+"popYear": "2024",
+"area": 3666,
+"flag": false,
+"facts": {
+"local": "ระยอง",
+"region": "East",
+"temple": "Wat Pa Pradu",
+"known": "Ko Samet, fruit orchards and Map Ta Phut's petrochemical plants",
+"festival": "Songkran",
+"dish": "Fish sauce (nam pla)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 57,
+"of": 77
+},
+"flagKey": "th/TH-21",
+"notTypo": [
+"Ranong",
+"Ranong Province"
+],
+"capLL": [
+[
+101.281,
+12.672
+]
+]
+},
+{
+"iso": "TH-45",
+"id": "TH-45",
+"name": "Roi Et",
+"names": [
+"Roi Et",
+"Roi Et Province"
+],
+"capitals": [
+"Roi Et"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-45",
+"info": {
+"abbr": "45",
+"kind": "Province",
+"pop": 1275519,
+"popYear": "2024",
+"area": 7873,
+"flag": false,
+"facts": {
+"local": "ร้อยเอ็ด",
+"region": "Northeast (Isan)",
+"temple": "Phra Maha Chedi Chai Mongkhon",
+"known": "Thung Kula Ronghai's jasmine rice",
+"festival": "Bun Phawet (Boon Pha Wet)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 77
+},
+"flagKey": "th/TH-45",
+"capLL": [
+[
+103.655,
+16.051
+]
+]
+},
+{
+"iso": "TH-27",
+"id": "TH-27",
+"name": "Sa Kaeo",
+"names": [
+"Sa Kaeo",
+"Sa Kaeo Province"
+],
+"capitals": [
+"Sa Kaeo"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-27",
+"info": {
+"abbr": "27",
+"kind": "Province",
+"pop": 562242,
+"popYear": "2024",
+"area": 6831,
+"flag": false,
+"facts": {
+"local": "สระแก้ว",
+"region": "East",
+"temple": "Prasat Sdok Kok Thom (Khmer)",
+"known": "The Rong Kluea border market with Cambodia",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Cambodia"
+],
+"areaRank": 28,
+"of": 77
+},
+"flagKey": "th/TH-27",
+"capLL": [
+[
+102.064,
+13.814
+]
+]
+},
+{
+"iso": "TH-47",
+"id": "TH-47",
+"name": "Sakon Nakhon",
+"names": [
+"Sakon Nakhon",
+"Sakon Nakhon Province"
+],
+"capitals": [
+"Sakon Nakhon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-47",
+"info": {
+"abbr": "47",
+"kind": "Province",
+"pop": 1137772,
+"popYear": "2024",
+"area": 9580,
+"flag": false,
+"facts": {
+"local": "สกลนคร",
+"region": "Northeast (Isan)",
+"temple": "Phra That Choeng Chum",
+"festival": "The wax castle festival",
+"known": "Phra That Choeng Chum and indigo cloth"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 77
+},
+"flagKey": "th/TH-47",
+"capLL": [
+[
+104.148,
+17.168
+]
+]
+},
+{
+"iso": "TH-11",
+"id": "TH-11",
+"name": "Samut Prakan",
+"names": [
+"Samut Prakan",
+"Samut Prakan Province"
+],
+"capitals": [
+"Samut Prakan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 1380826,
+"popYear": "2024",
+"area": 947,
+"flag": false,
+"facts": {
+"local": "สมุทรปราการ",
+"region": "Central",
+"temple": "Wat Asokaram",
+"landmark": "The Erawan Museum and the Ancient City (Mueang Boran)",
+"known": "Suvarnabhumi Airport and the Chao Phraya's mouth",
+"festival": "Rap Bua, the lotus-throwing festival (Bang Phli)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 72,
+"of": 77
+},
+"flagKey": "th/TH-11",
+"capLL": [
+[
+100.611,
+13.607
+]
+]
+},
+{
+"iso": "TH-74",
+"id": "TH-74",
+"name": "Samut Sakhon",
+"names": [
+"Samut Sakhon",
+"Samut Sakhon Province"
+],
+"capitals": [
+"Samut Sakhon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-74",
+"info": {
+"abbr": "74",
+"kind": "Province",
+"pop": 590867,
+"popYear": "2024",
+"area": 866,
+"flag": false,
+"facts": {
+"local": "สมุทรสาคร",
+"region": "Central",
+"temple": "Wat Yai Chom Prasat",
+"known": "Seafood, salt pans and Mahachai's fish market",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 73,
+"of": 77
+},
+"flagKey": "th/TH-74",
+"capLL": [
+[
+100.274,
+13.536
+]
+]
+},
+{
+"iso": "TH-75",
+"id": "TH-75",
+"name": "Samut Songkhram",
+"names": [
+"Samut Songkhram",
+"Samut Songkhram Province"
+],
+"capitals": [
+"Samut Songkhram"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-75",
+"info": {
+"abbr": "75",
+"kind": "Province",
+"pop": 186784,
+"popYear": "2024",
+"area": 414,
+"flag": false,
+"facts": {
+"local": "สมุทรสงคราม",
+"region": "Central",
+"temple": "Wat Bang Kung, inside a banyan tree",
+"landmark": "Maeklong Railway Market and Amphawa floating market",
+"known": "Thailand's smallest province: the railway market and fireflies",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 77,
+"of": 77
+},
+"flagKey": "th/TH-75",
+"capLL": [
+[
+100.001,
+13.413
+]
+]
+},
+{
+"iso": "TH-19",
+"id": "TH-19",
+"name": "Saraburi",
+"names": [
+"Saraburi",
+"Saraburi Province"
+],
+"capitals": [
+"Saraburi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 639165,
+"popYear": "2024",
+"area": 3499,
+"flag": false,
+"facts": {
+"local": "สระบุรี",
+"region": "Central",
+"temple": "Wat Phra Phutthabat (the Buddha's footprint)",
+"known": "The Buddha's Footprint shrine and cement works",
+"festival": "The Tak Bat Dok Mai flower-giving festival"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 58,
+"of": 77
+},
+"flagKey": "th/TH-19",
+"capLL": [
+[
+100.88,
+14.53
+]
+]
+},
+{
+"iso": "TH-91",
+"id": "TH-91",
+"name": "Satun",
+"names": [
+"Satun",
+"Satun Province"
+],
+"capitals": [
+"Satun"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-91",
+"info": {
+"abbr": "91",
+"kind": "Province",
+"pop": 324879,
+"popYear": "2024",
+"area": 3019,
+"flag": false,
+"facts": {
+"local": "สตูล",
+"region": "South",
+"temple": "Masjid Mambang (a mosque)",
+"wonder": "Ko Lipe and Tarutao National Park",
+"unesco": "Satun UNESCO Global Geopark",
+"known": "Tarutao, Ko Lipe and Satun's geopark",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 62,
+"of": 77
+},
+"flagKey": "th/TH-91",
+"capLL": [
+[
+100.067,
+6.617
+]
+]
+},
+{
+"iso": "TH-17",
+"id": "TH-17",
+"name": "Sing Buri",
+"names": [
+"Sing Buri",
+"Sing Buri Province"
+],
+"capitals": [
+"Sing Buri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 199803,
+"popYear": "2024",
+"area": 817,
+"flag": false,
+"facts": {
+"local": "สิงห์บุรี",
+"region": "Central",
+"temple": "Wat Phra Non Chaksi",
+"historic": "Bang Rachan, whose villagers held off the Burmese (1767)",
+"known": "Bang Rachan's heroes and river fish",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 74,
+"of": 77
+},
+"flagKey": "th/TH-17",
+"capLL": [
+[
+100.401,
+14.887
+]
+]
+},
+{
+"iso": "TH-33",
+"id": "TH-33",
+"name": "Sisaket",
+"names": [
+"Sisaket",
+"Si Sa Ket",
+"Sisaket Province"
+],
+"capitals": [
+"Sisaket",
+"Si Sa Ket"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-33",
+"info": {
+"abbr": "33",
+"kind": "Province",
+"pop": 1442013,
+"popYear": "2024",
+"area": 8936,
+"flag": false,
+"facts": {
+"local": "ศรีสะเกษ",
+"region": "Northeast (Isan)",
+"temple": "Wat Pa Maha Chedi Kaeo, the temple of a million bottles",
+"landmark": "Prasat Preah Vihear's cliff (on the Cambodian border)",
+"known": "Durians, red onions and the million-bottle temple",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Cambodia"
+],
+"areaRank": 21,
+"of": 77
+},
+"flagKey": "th/TH-33",
+"capLL": [
+[
+104.33,
+15.12
+]
+]
+},
+{
+"iso": "TH-90",
+"id": "TH-90",
+"name": "Songkhla",
+"names": [
+"Songkhla",
+"Songkhla Province"
+],
+"capitals": [
+"Songkhla"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-90",
+"info": {
+"abbr": "90",
+"kind": "Province",
+"pop": 1431107,
+"popYear": "2024",
+"area": 7741,
+"flag": false,
+"facts": {
+"local": "สงขลา",
+"region": "South",
+"temple": "Wat Matchimawat",
+"landmark": "Samila Beach's mermaid statue",
+"known": "Hat Yai, the south's biggest city, and Songkhla",
+"city": "Hat Yai (the capital is Songkhla)",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 26,
+"of": 77
+},
+"flagKey": "th/TH-90",
+"capLL": [
+[
+100.56,
+7.21
+]
+]
+},
+{
+"iso": "TH-64",
+"id": "TH-64",
+"name": "Sukhothai",
+"names": [
+"Sukhothai",
+"Sukhothai Province"
+],
+"capitals": [
+"Sukhothai",
+"Sukhothai Thani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-64",
+"info": {
+"abbr": "64",
+"kind": "Province",
+"pop": 573388,
+"popYear": "2024",
+"area": 6671,
+"flag": false,
+"facts": {
+"local": "สุโขทัย",
+"region": "Central",
+"temple": "Wat Mahathat and Wat Si Chum's giant Buddha",
+"unesco": "The Historic Town of Sukhothai",
+"festival": "Loy Krathong (where it's said to have begun)",
+"historic": "Sukhothai, the first Thai kingdom (13th century)",
+"known": "Sukhothai, 'the dawn of happiness', the first Thai capital",
+"dish": "Sukhothai noodles"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 29,
+"of": 77
+},
+"flagKey": "th/TH-64",
+"capLL": [
+[
+99.752,
+17.012
+]
+]
+},
+{
+"iso": "TH-72",
+"id": "TH-72",
+"name": "Suphan Buri",
+"names": [
+"Suphan Buri",
+"Suphan Buri Province"
+],
+"capitals": [
+"Suphan Buri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-72",
+"info": {
+"abbr": "72",
+"kind": "Province",
+"pop": 822211,
+"popYear": "2024",
+"area": 5410,
+"flag": false,
+"facts": {
+"local": "สุพรรณบุรี",
+"region": "Central",
+"temple": "Wat Pa Lelai",
+"known": "Rice fields and Thai folk songs (luk thung)",
+"festival": "Songkran",
+"historic": "Don Chedi, where King Naresuan won his elephant duel (1593)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 41,
+"of": 77
+},
+"flagKey": "th/TH-72",
+"anchorLL": [
+100.045,
+14.366
+],
+"capLL": [
+[
+100.117,
+14.474
+]
+]
+},
+{
+"iso": "TH-84",
+"id": "TH-84",
+"name": "Surat Thani",
+"names": [
+"Surat Thani",
+"Surat Thani Province"
+],
+"capitals": [
+"Surat Thani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-84",
+"info": {
+"abbr": "84",
+"kind": "Province",
+"pop": 1076666,
+"popYear": "2024",
+"area": 13079,
+"flag": false,
+"facts": {
+"local": "สุราษฎร์ธานี",
+"region": "South",
+"temple": "Wat Phra Borommathat Chaiya",
+"wonder": "Ko Samui, Ko Pha Ngan and Khao Sok National Park",
+"known": "Ko Samui, the Full Moon Party (Ko Pha Ngan) and Khao Sok",
+"festival": "The Chak Phra festival"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 77
+},
+"flagKey": "th/TH-84",
+"capLL": [
+[
+99.34,
+9.15
+]
+]
+},
+{
+"iso": "TH-32",
+"id": "TH-32",
+"name": "Surin",
+"names": [
+"Surin",
+"Surin Province"
+],
+"capitals": [
+"Surin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-32",
+"info": {
+"abbr": "32",
+"kind": "Province",
+"pop": 1360245,
+"popYear": "2024",
+"area": 8854,
+"flag": false,
+"facts": {
+"local": "สุรินทร์",
+"region": "Northeast (Isan)",
+"temple": "Prasat Sikhoraphum (Khmer)",
+"festival": "The Surin Elephant Round-up",
+"known": "Elephants (Ban Ta Klang) and Surin silk"
+},
+"coastal": false,
+"borders": [
+"Cambodia"
+],
+"areaRank": 22,
+"of": 77
+},
+"flagKey": "th/TH-32",
+"capLL": [
+[
+103.491,
+14.887
+]
+]
+},
+{
+"iso": "TH-63",
+"id": "TH-63",
+"name": "Tak",
+"names": [
+"Tak",
+"Tak Province"
+],
+"capitals": [
+"Tak"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-63",
+"info": {
+"abbr": "63",
+"kind": "Province",
+"pop": 698597,
+"popYear": "2024",
+"area": 17303,
+"flag": false,
+"facts": {
+"local": "ตาก",
+"region": "West",
+"temple": "Wat Phra That Bo Kaeo",
+"wonder": "Thi Lo Su, Thailand's largest waterfall",
+"landmark": "The Mae Sot crossing to Myanmar",
+"known": "Mae Sot and the Myanmar border, and the Bhumibol Dam",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Myanmar"
+],
+"areaRank": 4,
+"of": 77
+},
+"flagKey": "th/TH-63",
+"capLL": [
+[
+99.129,
+16.885
+]
+]
+},
+{
+"iso": "TH-92",
+"id": "TH-92",
+"name": "Trang",
+"names": [
+"Trang",
+"Trang Province"
+],
+"capitals": [
+"Trang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-92",
+"info": {
+"abbr": "92",
+"kind": "Province",
+"pop": 634959,
+"popYear": "2024",
+"area": 4726,
+"flag": false,
+"facts": {
+"local": "ตรัง",
+"region": "South",
+"temple": "Wat Tantayaphirom",
+"wonder": "The Emerald Cave on Ko Muk",
+"known": "Rubber, roast pork breakfasts and quiet islands",
+"festival": "The underwater wedding"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 46,
+"of": 77
+},
+"flagKey": "th/TH-92",
+"capLL": [
+[
+99.608,
+7.563
+]
+]
+},
+{
+"iso": "TH-23",
+"id": "TH-23",
+"name": "Trat",
+"names": [
+"Trat",
+"Trat Province"
+],
+"capitals": [
+"Trat"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 226517,
+"popYear": "2024",
+"area": 2866,
+"flag": false,
+"facts": {
+"local": "ตราด",
+"region": "East",
+"temple": "Wat Buppharam",
+"wonder": "Ko Chang and Ko Kut islands",
+"known": "Ko Chang, Thailand's second-largest island",
+"festival": "Songkran"
+},
+"coastal": true,
+"borders": [
+"Cambodia"
+],
+"areaRank": 63,
+"of": 77
+},
+"flagKey": "th/TH-23",
+"capLL": [
+[
+102.509,
+12.237
+]
+]
+},
+{
+"iso": "TH-34",
+"id": "TH-34",
+"name": "Ubon Ratchathani",
+"names": [
+"Ubon Ratchathani",
+"Ubon Ratchathani Province"
+],
+"capitals": [
+"Ubon Ratchathani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-34",
+"info": {
+"abbr": "34",
+"kind": "Province",
+"pop": 1867942,
+"popYear": "2024",
+"area": 15626,
+"flag": false,
+"facts": {
+"local": "อุบลราชธานี",
+"region": "Northeast (Isan)",
+"temple": "Wat Nong Pa Phong (Ajahn Chah's forest temple)",
+"festival": "The Ubon Candle Festival (Buddhist Lent)",
+"river": "Mun and Mekong",
+"wonder": "Pha Taem's prehistoric cliff paintings over the Mekong",
+"known": "The candle festival and the Mekong's Sam Phan Bok canyon"
+},
+"coastal": false,
+"borders": [
+"Cambodia",
+"Laos"
+],
+"areaRank": 5,
+"of": 77
+},
+"flagKey": "th/TH-34",
+"capLL": [
+[
+104.83,
+15.25
+]
+]
+},
+{
+"iso": "TH-41",
+"id": "TH-41",
+"name": "Udon Thani",
+"names": [
+"Udon Thani",
+"Udon Thani Province"
+],
+"capitals": [
+"Udon Thani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-41",
+"info": {
+"abbr": "41",
+"kind": "Province",
+"pop": 1552135,
+"popYear": "2024",
+"area": 11072,
+"flag": false,
+"facts": {
+"local": "อุดรธานี",
+"region": "Northeast (Isan)",
+"temple": "Wat Pa Ban Tat",
+"unesco": "The Ban Chiang Archaeological Site, Bronze Age",
+"wonder": "The Red Lotus Sea (Nong Han Kumphawapi)",
+"known": "Ban Chiang's painted pottery and the red lotus lake",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 77
+},
+"flagKey": "th/TH-41",
+"capLL": [
+[
+102.789,
+17.405
+]
+]
+},
+{
+"iso": "TH-61",
+"id": "TH-61",
+"name": "Uthai Thani",
+"names": [
+"Uthai Thani",
+"Uthai Thani Province"
+],
+"capitals": [
+"Uthai Thani"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-61",
+"info": {
+"abbr": "61",
+"kind": "Province",
+"pop": 320445,
+"popYear": "2024",
+"area": 6647,
+"flag": false,
+"facts": {
+"local": "อุทัยธานี",
+"region": "Central",
+"temple": "Wat Sangkat Rattana Khiri",
+"unesco": "The Thungyai–Huai Kha Khaeng Wildlife Sanctuaries",
+"known": "Huai Kha Khaeng's wildlife",
+"festival": "Tak Bat Thewo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 30,
+"of": 77
+},
+"flagKey": "th/TH-61",
+"capLL": [
+[
+100.026,
+15.382
+]
+]
+},
+{
+"iso": "TH-53",
+"id": "TH-53",
+"name": "Uttaradit",
+"names": [
+"Uttaradit",
+"Uttaradit Province"
+],
+"capitals": [
+"Uttaradit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-53",
+"info": {
+"abbr": "53",
+"kind": "Province",
+"pop": 436283,
+"popYear": "2024",
+"area": 7906,
+"flag": false,
+"facts": {
+"local": "อุตรดิตถ์",
+"region": "North",
+"temple": "Wat Phra Thaen Sila At",
+"known": "Langsat fruit and the Sirikit Dam",
+"festival": "Songkran"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 24,
+"of": 77
+},
+"flagKey": "th/TH-53",
+"capLL": [
+[
+100.097,
+17.632
+]
+]
+},
+{
+"iso": "TH-95",
+"id": "TH-95",
+"name": "Yala",
+"names": [
+"Yala",
+"Yala Province"
+],
+"capitals": [
+"Yala"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-95",
+"info": {
+"abbr": "95",
+"kind": "Province",
+"pop": 553000,
+"popYear": "2024",
+"area": 4476,
+"flag": false,
+"facts": {
+"local": "ยะลา",
+"region": "South",
+"temple": "Wat Khuha Phimuk (a cave temple)",
+"known": "Betong, Thailand's southernmost town",
+"dialect": "Pattani Malay",
+"festival": "Hari Raya"
+},
+"coastal": false,
+"borders": [
+"Malaysia"
+],
+"areaRank": 50,
+"of": 77
+},
+"flagKey": "th/TH-95",
+"capLL": [
+[
+101.285,
+6.55
+]
+]
+},
+{
+"iso": "TH-35",
+"id": "TH-35",
+"name": "Yasothon",
+"names": [
+"Yasothon",
+"Yasothon Province"
+],
+"capitals": [
+"Yasothon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TH-35",
+"info": {
+"abbr": "35",
+"kind": "Province",
+"pop": 525325,
+"popYear": "2024",
+"area": 4131,
+"flag": false,
+"facts": {
+"local": "ยโสธร",
+"region": "Northeast (Isan)",
+"temple": "Phra That Kong Khao Noi",
+"festival": "Bun Bang Fai, the rocket festival",
+"known": "The rocket festival and triangle pillows"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 53,
+"of": 77
+},
+"flagKey": "th/TH-35",
+"capLL": [
+[
+104.151,
+15.788
+]
+]
+}
+]

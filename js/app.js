@@ -173,6 +173,10 @@
     // Pakistan: 4 provinces, Islamabad, Gilgit-Baltistan and Azad Kashmir (disputed, on their cards); flags for five (Islamabad and Gilgit-Baltistan sit the flag games out)
     pk: { a3: "PAK", name: "Pakistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "pakistan", count: 7, lang: "Urdu", cont: "Asia",
       specials: [["Main language", "lang"], ["River or mountains", "geo"], ["Ancient site", "site"]] },
+    // Thailand: 76 provinces and Bangkok, with the 6 regions as a region filter; no flag games (the seals' licences aren't checked yet)
+    th: { a3: "THA", name: "Thailand", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "thailand", count: 77, noFlags: true, lang: "Thai", cont: "Asia",
+      groups: [["n", "North"], ["ne", "Northeast (Isan)"], ["c", "Central"], ["e", "East"], ["w", "West"], ["s", "South"]],
+      specials: [["Region", "region"], ["Temple or mosque", "temple"], ["Festival", "festival"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

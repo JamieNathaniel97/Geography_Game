@@ -172,3 +172,16 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - Checked by screenshot: Gilgit-Baltistan (light theme) and Azad Kashmir (dark theme) open their cards with the dispute line and the Urdu name.
   - The two disputed parts' card kinds say '(disputed)' as well as the dispute line below; trim one if it reads as repetitive.
 - **Waiting for data:** none. **Problems:** none.
+
+### Thailand (overnight_v7)
+
+**Built and committed.** 76 provinces and Bangkok: 77 parts, with the 6 regions (North, Northeast, Central, East, West, South) as a region filter (the new `groups` option). Local names in Thai script (a new 8 KB Noto Sans Thai subset). Games 5 and 6: none: the provincial seals' Commons licences weren't checked (left for later, as Nigeria's were). Population: the Department of Provincial Administration's registration figures for December 2024, from each province's article (the department's site didn't answer); Bangkok, Nonthaburi and Phuket from the same figures rounded to thousands. Sum 65,952,714, within 2,000 of the published (rounded) national total.
+
+- **Tests:** `--maps th`: 77 parts, 77 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - No games 5 and 6 for now: checking 77 seals' licences one by one is a daytime job. Thailand's provinces also have flags (66 downloaded), but the batch file chose seals.
+  - Population: one date (December 2024) but taken from the province articles, not the department directly; three provinces are rounded to thousands.
+  - Chiang Mai / Chiang Rai and Ranong / Rayong are marked as not typos of each other (one letter apart).
+  - The 'Temple' special shows a mosque for the three Muslim-majority southern provinces and Satun; labelled 'Temple or mosque'.
+  - Checked by screenshot: Chiang Mai (light) and Bangkok (dark) cards show the Thai names.
+- **Waiting for data:** none. **Problems:** none.

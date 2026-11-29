@@ -112,6 +112,8 @@
     // the overnight_v7 maps
     // Pakistan: Lambert conformal conic on 69°E (standard parallels 27° and 35°N)
     pakistan: { name: "Pakistan", factory: () => d3.geoConicConformal().parallels([27, 35]).rotate([-69, 0]), wrap: false, fit: true },
+    // Thailand: transverse Mercator on 101°E
+    thailand: { name: "Thailand", factory: () => d3.geoTransverseMercator().rotate([-101, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
