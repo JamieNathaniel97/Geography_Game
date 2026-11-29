@@ -1,0 +1,723 @@
+[
+{
+"iso": "GR-A1",
+"id": "GR-A1",
+"name": "Attica",
+"names": [
+"Attica",
+"Attiki",
+"Attikí"
+],
+"capitals": [
+"Athens",
+"Athina",
+"Athína"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-A1",
+"info": {
+"abbr": "A1",
+"kind": "Region",
+"pop": 3764272,
+"popYear": "2025",
+"area": 3808,
+"flag": false,
+"facts": {
+"local": "Attikí (Αττική)",
+"dish": "Souvlaki and gyros",
+"drink": "Ouzo",
+"club": "Panathinaikos, AEK Athens and Olympiacos (Piraeus)",
+"festival": "The Athens Epidaurus Festival",
+"landmark": "The Acropolis and the Parthenon",
+"unesco": "The Acropolis, and Daphni Monastery",
+"person": "Socrates and Pericles (ancient Athenians)",
+"known": "Athens, the cradle of democracy, and Piraeus, Europe's busiest passenger port",
+"company": "Piraeus's shipping lines and Greece's banks",
+"myth": "Athena's contest with Poseidon for the city; Cape Sounion's Temple of Poseidon",
+"isles": "The Saronic Islands (Aegina, Hydra, Poros, Spetses)",
+"food": "Attica's retsina, made with pine resin"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "gr/GR-A1",
+"capLL": [
+[
+23.731,
+37.985
+]
+]
+},
+{
+"iso": "GR-H",
+"id": "GR-H",
+"name": "Central Greece",
+"names": [
+"Central Greece",
+"Sterea Ellada",
+"Stereá Elláda"
+],
+"capitals": [
+"Lamia",
+"Lamía"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-H",
+"info": {
+"abbr": "H",
+"kind": "Region",
+"pop": 507168,
+"popYear": "2025",
+"area": 15549,
+"flag": false,
+"facts": {
+"local": "Stereá Elláda",
+"wonder": "Euboea, Greece's second-largest island",
+"unesco": "Delphi and Hosios Loukas Monastery",
+"known": "Delphi, Thermopylae and Euboea",
+"myth": "Delphi, the oracle of Apollo and 'the navel of the world'",
+"historic": "Thermopylae, where Leonidas's 300 Spartans fought the Persians (480 BC)",
+"isles": "Euboea and Skyros",
+"food": "Amfissa's olives"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "gr/GR-H",
+"capLL": [
+[
+22.434,
+38.9
+]
+]
+},
+{
+"iso": "GR-B",
+"id": "GR-B",
+"name": "Central Macedonia",
+"names": [
+"Central Macedonia",
+"Kentriki Makedonia",
+"Centre Macedonia",
+"Macedonia"
+],
+"capitals": [
+"Thessaloniki",
+"Salonica",
+"Thessaloníki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-B",
+"info": {
+"abbr": "B",
+"kind": "Region",
+"pop": 1770654,
+"popYear": "2025",
+"area": 18811,
+"flag": false,
+"facts": {
+"local": "Kentrikí Makedonía",
+"dish": "Bougatsa (cream pie) in Thessaloniki",
+"club": "PAOK and Aris Thessaloniki",
+"festival": "Thessaloniki International Film Festival",
+"high": "Mount Olympus (2,918 m), Greece's highest point and home of the gods",
+"landmark": "The White Tower of Thessaloniki",
+"unesco": "Vergina (the tombs of the Macedonian kings) and Thessaloniki's Byzantine churches",
+"person": "Aristotle (philosopher, born in Stagira) and Alexander the Great (born in Pella)",
+"known": "Thessaloniki, Greece's second city, and the beaches of Chalkidiki",
+"myth": "Mount Olympus, home of Zeus and the twelve gods",
+"isles": "Chalkidiki's three peninsulas",
+"food": "Naoussa's Xinomavro red wine"
+},
+"coastal": true,
+"borders": [
+"Bulgaria",
+"North Macedonia"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "gr/GR-B",
+"notTypo": [
+"Western Macedonia"
+],
+"capLL": [
+[
+22.883,
+40.698
+]
+]
+},
+{
+"iso": "GR-M",
+"id": "GR-M",
+"name": "Crete",
+"names": [
+"Crete",
+"Kriti",
+"Kríti"
+],
+"capitals": [
+"Heraklion",
+"Iraklio",
+"Irakleio",
+"Iráklio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-M",
+"info": {
+"abbr": "M",
+"kind": "Region",
+"pop": 621121,
+"popYear": "2025",
+"area": 8336,
+"flag": false,
+"facts": {
+"local": "Kríti (Κρήτη)",
+"dish": "Dakos (barley rusk with tomato and cheese)",
+"drink": "Tsikoudia (raki)",
+"wonder": "The Samaria Gorge",
+"landmark": "The Palace of Knossos",
+"known": "Greece's largest island: Minoan palaces, beaches and its own dialect and music",
+"person": "Nikos Kazantzakis (writer of Zorba the Greek, born in Heraklion) and El Greco",
+"myth": "The Minotaur in the labyrinth of Knossos; Zeus born in a Cretan cave",
+"isles": "Crete, Gavdos (Europe's southernmost point) and Spinalonga",
+"food": "Cretan olive oil, among the world's most prized"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "gr/GR-M",
+"capLL": [
+[
+25.134,
+35.339
+]
+]
+},
+{
+"iso": "GR-A",
+"id": "GR-A",
+"name": "Eastern Macedonia and Thrace",
+"names": [
+"Eastern Macedonia and Thrace",
+"East Macedonia and Thrace",
+"Anatoliki Makedonia kai Thraki",
+"Thrace"
+],
+"capitals": [
+"Komotini",
+"Komotiní"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-A",
+"info": {
+"abbr": "A",
+"kind": "Region",
+"pop": 565195,
+"popYear": "2025",
+"area": 14158,
+"flag": false,
+"facts": {
+"local": "Anatolikí Makedonía kai Thráki",
+"dialect": "Turkish, Pomak and Greek in Western Thrace",
+"river": "Evros, the border with Turkey",
+"unesco": "Philippi, the Roman city where St Paul preached",
+"known": "Thrace's Muslim minority, Kavala's old town and Thasos island",
+"myth": "Philippi, where Brutus and Cassius were defeated (42 BC)",
+"isles": "Thasos and Samothrace (the Winged Victory was found there)",
+"food": "Thasos olive oil and honey"
+},
+"coastal": true,
+"borders": [
+"Bulgaria",
+"Turkey"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "gr/GR-A",
+"capLL": [
+[
+25.406,
+41.118
+]
+]
+},
+{
+"iso": "GR-D",
+"id": "GR-D",
+"name": "Epirus",
+"names": [
+"Epirus",
+"Ipeiros",
+"Ípeiros"
+],
+"capitals": [
+"Ioannina",
+"Ioánnina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-D",
+"info": {
+"abbr": "D",
+"kind": "Region",
+"pop": 324061,
+"popYear": "2025",
+"area": 9203,
+"flag": false,
+"facts": {
+"local": "Ípeiros",
+"dish": "Pites (pies), and Metsovone cheese",
+"wonder": "The Vikos Gorge, one of the world's deepest, and the Zagori villages",
+"unesco": "Zagori's cultural landscape",
+"known": "Mountains, stone villages and Ioannina's lake",
+"myth": "Dodona, the oldest oracle of Zeus",
+"food": "Feta from Epirus's sheep and goats"
+},
+"coastal": true,
+"borders": [
+"Albania"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "gr/GR-D",
+"capLL": [
+[
+20.851,
+39.668
+]
+]
+},
+{
+"iso": "GR-F",
+"id": "GR-F",
+"name": "Ionian Islands",
+"names": [
+"Ionian Islands",
+"Ionioi Nisoi",
+"Iónia Nisiá",
+"Ionia Nisia"
+],
+"capitals": [
+"Corfu",
+"Kerkyra",
+"Kérkyra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-F",
+"info": {
+"abbr": "F",
+"kind": "Region",
+"pop": 198421,
+"popYear": "2025",
+"area": 2307,
+"flag": false,
+"facts": {
+"local": "Iónia Nisiá",
+"dish": "Pastitsada (Corfu's spiced meat and pasta)",
+"landmark": "Navagio (Shipwreck) Beach on Zakynthos",
+"unesco": "The Old Town of Corfu",
+"known": "Corfu, Zakynthos's turtles and the islands the Venetians ruled (never Ottoman)",
+"myth": "Ithaca, home of Odysseus",
+"isles": "Corfu, Paxos, Lefkada, Ithaca, Kefalonia and Zakynthos",
+"food": "Kefalonia's Robola wine"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "gr/GR-F",
+"capLL": [
+[
+19.92,
+39.624
+]
+]
+},
+{
+"iso": "GR-69",
+"id": "GR-69",
+"name": "Mount Athos",
+"names": [
+"Mount Athos",
+"Athos",
+"Agion Oros",
+"Ayion Oros",
+"Holy Mountain"
+],
+"capitals": [
+"Karyes",
+"Karyés"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-69",
+"info": {
+"abbr": "69",
+"kind": "Autonomous monastic state",
+"pop": 1746,
+"popYear": "2025",
+"area": 336,
+"flag": false,
+"facts": {
+"local": "Ágion Óros (Άγιον Όρος), the Holy Mountain",
+"unesco": "Mount Athos",
+"landmark": "Its 20 monasteries, such as Great Lavra (963)",
+"known": "A self-governing monastic republic of Orthodox monks since the 10th century; women are not allowed in",
+"historic": "Governed by the Holy Community of its 20 monasteries, under Greek sovereignty",
+"myth": "Athos, the giant who threw the mountain at Poseidon",
+"food": "The monks' own wine and olive oil"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "gr/GR-69",
+"anchorLL": [
+24.249,
+40.243
+],
+"capLL": [
+[
+24.243,
+40.255
+]
+]
+},
+{
+"iso": "GR-K",
+"id": "GR-K",
+"name": "North Aegean",
+"names": [
+"North Aegean",
+"Voreio Aigaio",
+"Vóreio Aigaío",
+"Northern Aegean"
+],
+"capitals": [
+"Mytilene",
+"Mytilini",
+"Mytilíni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-K",
+"info": {
+"abbr": "K",
+"kind": "Region",
+"pop": 207927,
+"popYear": "2025",
+"area": 3836,
+"flag": false,
+"facts": {
+"local": "Vóreio Aigaío",
+"unesco": "Pythagoreion and the Heraion of Samos, and Chios's Nea Moni",
+"person": "Pythagoras (mathematician, born on Samos)",
+"known": "Lesbos, Chios's mastic and Samos's wine",
+"myth": "Sappho, the poet of Lesbos",
+"isles": "Lesbos, Chios, Samos, Ikaria and Lemnos",
+"food": "Chios mastic, Samos muscat wine and Lesbos ouzo (Plomari)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "gr/GR-K",
+"anchorLL": [
+26.333,
+39.09
+],
+"notTypo": [
+"South Aegean"
+],
+"capLL": [
+[
+26.555,
+39.107
+]
+]
+},
+{
+"iso": "GR-J",
+"id": "GR-J",
+"name": "Peloponnese",
+"names": [
+"Peloponnese",
+"Peloponnisos",
+"Pelopónnisos",
+"Peloponnesus"
+],
+"capitals": [
+"Tripoli",
+"Trípoli",
+"Tripolis"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-J",
+"info": {
+"abbr": "J",
+"kind": "Region",
+"pop": 529165,
+"popYear": "2025",
+"area": 15490,
+"flag": false,
+"facts": {
+"local": "Pelopónnisos",
+"landmark": "The Corinth Canal and Nafplio's Palamidi fortress",
+"unesco": "Mycenae, Epidaurus, Mystras and the Temple of Bassae",
+"historic": "Sparta, and Nafplio, Greece's first capital (1829–34)",
+"known": "Ancient sites, Mani's tower villages and Kalamata olives",
+"myth": "Mycenae, the city of Agamemnon",
+"food": "Kalamata olives and Nemea wine"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "gr/GR-J",
+"capLL": [
+[
+22.373,
+37.51
+]
+]
+},
+{
+"iso": "GR-L",
+"id": "GR-L",
+"name": "South Aegean",
+"names": [
+"South Aegean",
+"Notio Aigaio",
+"Nótio Aigaío",
+"Southern Aegean"
+],
+"capitals": [
+"Ermoupoli",
+"Ermoupolis",
+"Syros"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-L",
+"info": {
+"abbr": "L",
+"kind": "Region",
+"pop": 327036,
+"popYear": "2025",
+"area": 5286,
+"flag": false,
+"facts": {
+"local": "Nótio Aigaío",
+"landmark": "Santorini's white villages over the caldera",
+"unesco": "Delos, Rhodes's medieval town and Patmos",
+"known": "The Cyclades (Santorini, Mykonos, Naxos) and the Dodecanese (Rhodes, Kos)",
+"myth": "Delos, birthplace of Apollo and Artemis",
+"isles": "The Cyclades and the Dodecanese",
+"food": "Santorini's Assyrtiko wine"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "gr/GR-L",
+"notTypo": [
+"North Aegean"
+],
+"capLL": [
+[
+24.941,
+37.444
+]
+]
+},
+{
+"iso": "GR-E",
+"id": "GR-E",
+"name": "Thessaly",
+"names": [
+"Thessaly",
+"Thessalia",
+"Thessalía"
+],
+"capitals": [
+"Larissa",
+"Larisa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-E",
+"info": {
+"abbr": "E",
+"kind": "Region",
+"pop": 676040,
+"popYear": "2025",
+"area": 14037,
+"flag": false,
+"facts": {
+"local": "Thessalía",
+"wonder": "The Meteora monasteries on their rock pillars",
+"unesco": "Meteora",
+"landmark": "Meteora",
+"known": "Meteora, the Thessalian plain and the Pelion mountain villages",
+"myth": "Mount Pelion, home of the centaurs; Jason sailed from Iolcos (Volos)",
+"isles": "The Sporades (Skiathos, Skopelos, Alonissos)",
+"food": "Tsipouro, a grape spirit, from Volos and Tyrnavos"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "gr/GR-E",
+"capLL": [
+[
+22.42,
+39.63
+]
+]
+},
+{
+"iso": "GR-G",
+"id": "GR-G",
+"name": "Western Greece",
+"names": [
+"Western Greece",
+"West Greece",
+"Dytiki Ellada"
+],
+"capitals": [
+"Patras",
+"Patra",
+"Pátra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-G",
+"info": {
+"abbr": "G",
+"kind": "Region",
+"pop": 635954,
+"popYear": "2025",
+"area": 11350,
+"flag": false,
+"facts": {
+"local": "Dytikí Elláda",
+"festival": "The Patras Carnival, Greece's largest",
+"landmark": "The Rio–Antirrio Bridge",
+"unesco": "Olympia, birthplace of the Olympic Games",
+"known": "Patras, Olympia and the Missolonghi lagoon",
+"myth": "Olympia, where the Games were held for Zeus from 776 BC",
+"food": "Mavrodaphne sweet wine and Zante currants"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "gr/GR-G",
+"capLL": [
+[
+21.735,
+38.246
+]
+]
+},
+{
+"iso": "GR-C",
+"id": "GR-C",
+"name": "Western Macedonia",
+"names": [
+"Western Macedonia",
+"West Macedonia",
+"Dytiki Makedonia"
+],
+"capitals": [
+"Kozani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GR-C",
+"info": {
+"abbr": "C",
+"kind": "Region",
+"pop": 243575,
+"popYear": "2025",
+"area": 9451,
+"flag": false,
+"facts": {
+"local": "Dytikí Makedonía",
+"wonder": "The Prespa lakes",
+"known": "Lignite power stations, Kastoria's fur trade and Lake Kastoria",
+"landmark": "Kastoria's Byzantine churches",
+"food": "Amyntaio's wine and Kozani's saffron (krokos)"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"North Macedonia"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "gr/GR-C",
+"notTypo": [
+"Central Macedonia"
+],
+"capLL": [
+[
+21.786,
+40.301
+]
+]
+}
+]

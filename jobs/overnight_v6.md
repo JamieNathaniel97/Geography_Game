@@ -112,3 +112,16 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Ilfov's capital is Buftea, its seat in law (the county council meets in Bucharest, outside it). The card says so.
   - Bucharest's circle is the map's automatic small-part circle (as Bogotá's), not a hand-placed one.
   - Historic provinces as the card's special: border counties name both (Arad: Crișana and Banat; Satu Mare: Crișana and Maramureș; Sălaj: Transylvania and Crișana).
+
+### Greece (built 2026-11-29)
+
+- 13 regions (periféries) and Mount Athos: 14 parts. Latin transliterations accepted (Attiki, Kriti, Peloponnisos).
+- Shapes: Natural Earth's 13 regions (the 2011 map) and Mount Athos, current. Mount Athos gets the map's automatic small-part circle; the island regions tap correctly without ovals.
+- Population: ELSTAT, 1 January 2025, via Eurostat (NUTS 2); Mount Athos is its 2021 census figure (1,746), taken out of Central Macedonia. They add up to the national total, 10,372,335.
+- Games 5 and 6: none (the regions have no official flags; only 2 flags and 3 arms were found).
+- Tests: `--maps gr`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Mount Athos is a 14th part and sits in all the games (its capital Karyes too), with its own card ('Autonomous monastic state').
+  - Population mixes years: the regions are ELSTAT's 1 January 2025 estimates (Eurostat), Mount Athos the 2021 census (no newer figure), subtracted from Central Macedonia whose figure includes it.
+  - No island ovals: the Ionian Islands and the North and South Aegean tap correctly at every zoom (100%).
+  - Greek-script names (Αττική) aren't accepted as answers (the answer matcher only takes Latin script); they show on the cards as the local name.

@@ -122,3 +122,15 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - Bucharest's circle is the map's automatic small-part circle (as Bogotá's), not a hand-placed one.
   - Historic provinces as the card's special: border counties name both (Arad: Crișana and Banat; Satu Mare: Crișana and Maramureș; Sălaj: Transylvania and Crișana).
 - **Waiting for data:** none. **Problems:** none.
+
+### Greece (overnight_v6)
+
+**Built and committed.** 13 regions (periféries) and Mount Athos: 14 parts. Latin transliterations accepted (Attiki, Kriti, Peloponnisos). Games 5 and 6: none (the regions have no official flags; only 2 flags and 3 arms were found). Population: ELSTAT, 1 January 2025, via Eurostat (NUTS 2); Mount Athos is its 2021 census figure (1,746), taken out of Central Macedonia. They add up to the national total, 10,372,335.
+
+- **Tests:** `--maps gr`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Mount Athos is a 14th part and sits in all the games (its capital Karyes too), with its own card ('Autonomous monastic state').
+  - Population mixes years: the regions are ELSTAT's 1 January 2025 estimates (Eurostat), Mount Athos the 2021 census (no newer figure), subtracted from Central Macedonia whose figure includes it.
+  - No island ovals: the Ionian Islands and the North and South Aegean tap correctly at every zoom (100%).
+  - Greek-script names (Αττική) aren't accepted as answers (the answer matcher only takes Latin script); they show on the cards as the local name.
+- **Waiting for data:** none. **Problems:** none.

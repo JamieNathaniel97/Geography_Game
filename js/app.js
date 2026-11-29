@@ -159,6 +159,9 @@
     // Romania: 41 counties and Bucharest; games 5 and 6 use the coats of arms
     ro: { a3: "ROU", name: "Romania", noun: "county", nouns: "counties", Nouns: "Counties", style: "romania", count: 42, lang: "Romanian", emblems: true,
       specials: [["Historic province", "prov"], ["Castle or monastery", "castle"], ["Mountains and Delta", "nature"]] },
+    // Greece: 13 regions and Mount Athos (a circle); no flag games (the regions have no official flags)
+    gr: { a3: "GRC", name: "Greece", noun: "region", nouns: "regions", Nouns: "Regions", style: "greece", count: 14, noFlags: true, lang: "Greek",
+      specials: [["Ancient site or myth", "myth"], ["Island group", "isles"], ["Olive oil, feta or wine", "food"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
