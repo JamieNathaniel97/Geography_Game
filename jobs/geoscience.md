@@ -165,7 +165,23 @@ Eight new layers (and five groups: Earthquakes, Mountains, Wonders & records, Dr
 12. **Seafloor age** (changed 2026-11-29 after the user: the bands were too coarse, too many colours): a smooth gradient from red (new, at the ridges) to blue (180 million years and older), through violet, on a stretched scale (most ocean floor is under 100 million years old). From the 6-minute grid (Seton et al. 2020, GTS2012) as a greyscale image (`data/earth/seafloor.png`, now 0.1°, 458 KB), coloured by the app as it draws; taps read the same image. **Where there's no age** (the user asked): continental shelves (the continents' own crust under shallow sea: the North Sea, Hudson Bay, the Sunda Shelf, the Arctic's shelves) and a few basins the grid doesn't date; a tap there says so.
 13. **The user, 2026-11-29:** the geological wonders and the extremes felt alike, so they're **one layer, "Wonders & records"** (stars for the landforms, badges for the records; a phone that had either on gets the merged one); the fossils were too few, so the Fossils layer now has **31 famous fossil sites** too (ammonite markers: Mistaken Point and Ediacara, the Burgess Shale and Chengjiang, Solnhofen's Archaeopteryx, Liaoning's feathered dinosaurs, Hell Creek, Messel, La Brea, Lucy at Hadar, Olduvai, Laetoli, Dmanisi, Atapuerca…) with the four drift fossils' areas. The sites' facts are mine from general knowledge; positions from Wikidata where close (kept mine for the Ediacara Hills and Hell Creek, whose Wikidata points are 130 and 400 km off).
 14. **Continental shelves** (the user, 2026-11-29: "the gaps look a bit odd"): the sea with no ocean floor age is filled in a dark navy, and the land and lakes are cut out of the layer with the map's own outlines, so it ends exactly at the shore. The age image is now 0.1° (458 KB), so the edges between shelf and dated floor are smoother. Some deep basins the grid doesn't date (parts of the Caribbean, the Black Sea, the Caspian) are navy too; the card says so.
-15. **The continental shelves' age** (the user, 2026-11-29, who approved using the GPL-3.0 data, credited): the age of the continent's crust under each shelf, from Hasterok et al. (2022)'s geological provinces (`tools/downloads/earth3/crust/`, from github.com/dhasterok/global_tectonics): each province's last mountain-building event, given a rounded date (`OROGENS` in tools/earth3_craters.py and js/earth.js: e.g. Caledonian 420, Grenvillian 1,000, Trans-Hudson 1,850 million years; a craton 2,700). Coloured on the same scale as the ocean floor (the user's choice), carried on past 180 million years into deeper blues to the darkest navy at 3 billion; so shelves on young crust (the Mediterranean's Alpine-Himalayan, about 40) look reddish like young ocean floor. A tap names the event. Provinces with no event (failed rifts) and places no province covers stay the darkest navy, "age not known". The image codes: 0-200 ocean floor (Myr), 201+ the event, 255 unknown (507 KB). **Licence:** `data/earth/seafloor.LICENSE.txt` says the image's continental part is derived from GPL-3.0 data and is available under the GPL too; credited in the Layers panel and the card.
+15. **The continental shelves' age** (the user, 2026-11-29, who approved using the GPL-3.0 data, credited): the age of the continent's crust under each shelf, from Hasterok et al. (2022)'s geological provinces (`tools/downloads/earth3/crust/`, from github.com/dhasterok/global_tectonics): each province's last mountain-building event, given a rounded date (`OROGENS` in tools/earth3_craters.py and js/earth.js: e.g. Caledonian 420, Grenvillian 1,000, Trans-Hudson 1,850 million years; a craton 2,700). Coloured on the same scale as the ocean floor (the user's choice), carried on past 180 million years into deeper blues to the darkest navy at 3 billion; so shelves on young crust (the Mediterranean's Alpine-Himalayan, about 40) look reddish like young ocean floor. A tap names the event. Provinces with no event (failed rifts) and places no province covers stay the darkest navy, "age not known" (parked: "Improvement ideas" 3). The image codes: 0-200 ocean floor (Myr), 201+ the event, 255 unknown (507 KB). **Licence:** `data/earth/seafloor.LICENSE.txt` says the image's continental part is derived from GPL-3.0 data and is available under the GPL too; credited in the Layers panel and the card.
+
+## Improvement ideas (parked, to come back to)
+
+From the user's reviews; nothing here is built yet.
+
+1. **Hurricane simulation, maybe** (stage 2, 2026-11-29): tropical cyclones forming over warm seas in their season
+   (Atlantic hurricanes June to November, typhoons, cyclones), drifting west with the trade winds and curving away towards
+   the poles, spinning the right way for each hemisphere. Real tracks (NOAA's IBTrACS, public domain) for famous storms, or
+   a few typical seasonal tracks.
+2. **The monsoon's turbulence, maybe** (stage 2, 2026-11-29): the monsoon seasons drawn less smoothly (swirls, changeable
+   flow, the onset bursts), so they read differently from the steady trade winds.
+3. **Shelves with no age** (stage 3, seafloor age, 2026-11-29): the darkest navy where no province covers the sea or the
+   province's last event is a failed rift (decision 15). Ideas: date the failed rifts (each by its own rifting age), fill
+   the uncovered gaps from the neighbouring province or the ocean-continent boundary (oc_boundaries in the same download),
+   or a second source for the continents' crust.
+4. **Ridges and trenches, a more natural look** (stage 1, 2026-11-28): see stage 4 above (with the bathymetry).
 
 ## Log
 
@@ -196,7 +212,7 @@ Eight new layers (and five groups: Earthquakes, Mountains, Wonders & records, Dr
 - 2026-11-29: the winds' dots are drawn along the lines projected afresh each frame at the season's exact latitude (no
   steps: the stepped paths made the dots hop along the lines, worst zoomed out); every line gets at least one arrowhead
   (the polar winds had none at world zoom).
-- **2026-11-29: stage 2 parked by the user** (in the preview, not pushed; to come back to). Improvements to make then:
+- **2026-11-29: stage 2 parked by the user** (in the preview, not pushed; to come back to). Improvements to make then (1 and 2 done later that day; 3 and 4 are under "Improvement ideas" above):
   1. **Arrowheads should move forward along the lines.** As the months change they slide backwards: they're placed at
      fixed distances from each line's start, so when a line shifts and its length on screen changes they drift
      against the flow. Tie them to the flow instead (moving along with the dots, or fixed to points on the line).
