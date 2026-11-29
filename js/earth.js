@@ -238,43 +238,22 @@
     kick(); // (the moving dashes follow the map)
     syncMonthBar();
   }
-  // small arrowheads along each line, every `gap` px on screen, pointing the way it flows (also when nothing moves)
-  function drawArrows(view, ctx, feats, colourOf, gap, filled) {
-    for (const f of feats) arrowsOn(view, ctx, screenLines(view, f), colourOf(f), gap, filled);
-  }
-  function arrowsOn(view, ctx, ls, colour, gap, filled) {
-    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ctx.fillStyle = colour;
-    {
-      for (const l of ls) {
-        let L = 0; for (let i = 1; i < l.length; i++) L += Math.hypot(l[i][0] - l[i - 1][0], l[i][1] - l[i - 1][1]);
-        if (L < 14) continue;
-        for (let d = L < gap ? L * 0.55 - 4 : gap / 2; d < L - 4; d += gap) {
-          const p = pointAt(l, d + 4), q = pointAt(l, d);
-          if (p[0] < -10 || p[0] > view.w + 10 || p[1] < -10 || p[1] > view.h + 10) continue;
-          const a = Math.atan2(p[1] - q[1], p[0] - q[0]), s = filled ? 7 : 5.5;
-          ctx.beginPath(); ctx.moveTo(p[0] - s * Math.cos(a - 0.6), p[1] - s * Math.sin(a - 0.6)); ctx.lineTo(p[0], p[1]);
-          ctx.lineTo(p[0] - s * Math.cos(a + 0.6), p[1] - s * Math.sin(a + 0.6));
-          if (filled) { ctx.closePath(); ctx.fill(); } else ctx.stroke();
-        }
-      }
-    }
-  }
-
   // ----- the moving currents and winds, on a canvas of their own over the map, so only they are drawn again each frame
   // (about 30 a second; none while the app is hidden; still when the phone asks for less motion). Water: a ribbon with
   // dashes moving along it and solid arrowheads; air: trails of dots moving along a faint track, with open arrowheads.
   let anim = null, raf = 0, lastT = 0, prevT = 0;
   const still = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
   const flowsOn = () => !!E.view && ((E.on.has("currents") && E.data.currents) || (E.on.has("winds") && E.data.winds));
-  function drawFlows(view, ctx, ms) {
-    const D = E.data, col = E.col, F = flowsAt(E.monthF);
+  function drawFlows(view, ctx, ms, dt) {
+    const D = E.data, col = E.col, F = flowsAt(E.monthF), P = projector(view), ppd = view.pxPerDeg();
+    for (const k in E.ph) E.ph[k] = (E.ph[k] + dt * FLOW_SPEED[k] / ppd) % 4096; // (4096: a power of two, so no jump)
     // the steady ones as groups (one path each); the ones fading in or out (a season starting or ending) each on its own
     const layer = (list, key, style, colourOf, arrows) => {
       const full = list.filter(o => o.p >= 1), fading = list.filter(o => o.p > 0 && o.p < 1);
       if (full.length) style(full.map(o => o.f), key + ":" + full.map(o => o.v).join(","), 1);
       fading.forEach(o => style([o.f], key + ":" + o.v, o.p));
       ctx.save(); ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
-      list.forEach(o => { if (o.p > 0) { ctx.globalAlpha = o.p; drawArrows(view, ctx, [o.f], colourOf, arrows[0], arrows[1]); } });
+      list.forEach(o => { if (o.p > 0) flowArrows(view, ctx, P, o.f, 0, arrows[0], E.ph.cur, colourOf(o.f), arrows[1], o.p); });
       ctx.restore();
     };
     if (E.on.has("winds") && D.winds) {
@@ -285,8 +264,9 @@
         const f = o.f, jet = f.properties.kind === "jet", c = jet ? col.jet : col.wind, ls = windLines(view, f, sh * (f.properties.shift || 0));
         if (f.properties.id === selId) { ctx.globalAlpha = 0.75 * p; ctx.strokeStyle = col.sel; ctx.lineWidth = 6; strokeLines(ctx, ls); }
         ctx.globalAlpha = 0.28 * p; ctx.strokeStyle = c; ctx.lineWidth = 1.2; strokeLines(ctx, ls);
-        ctx.globalAlpha = 0.95 * p; ctx.fillStyle = c; dotsAlong(ctx, ls, jet ? 10 : 11, ms * (jet ? 0.028 : 0.014), jet ? 2 : 1.5, view);
-        arrowsOn(view, ctx, ls, c, 150, false);
+        const fsh = sh * (f.properties.shift || 0), ph = jet ? E.ph.jet : E.ph.wind;
+        ctx.fillStyle = c; flowDots(view, ctx, P, f, fsh, jet ? 10 : 11, ph, jet ? 2 : 1.5, 0.95 * p);
+        flowArrows(view, ctx, P, f, fsh, 150, ph, c, false, p);
       }
       ctx.restore();
     }
@@ -336,22 +316,82 @@
     for (const l of ls) { ctx.moveTo(l[0][0], l[0][1]); for (let i = 1; i < l.length; i++) ctx.lineTo(l[i][0], l[i][1]); }
     ctx.stroke();
   }
-  // dots every `gap` px along each line, moved `off` px along it (they flow as `off` grows)
-  function dotsAlong(ctx, ls, gap, off, r, view) {
-    ctx.beginPath();
-    for (const l of ls) {
-      let d = off % gap, along = 0;
+  // ----- dots and arrowheads flowing along a line, placed by distance along it on the ground (degrees), not on screen: they
+  // stay on the same stretch of a line as it moves with the seasons, is cut by the globe's edge or the screen, or is zoomed,
+  // and move on with the flow (E.ph: how far each kind has flowed, in degrees). Their spacing is a power of two in degrees
+  // nearest `gapPx` on screen, so zooming in keeps the marks already there and adds more between them. They fade in at the
+  // start of a line and out at its end (no popping on and off).
+  E.ph = { wind: 0, jet: 0, cur: 0 };
+  const FLOW_SPEED = { wind: 0.014, jet: 0.028, cur: 0.02 }; // px a millisecond on screen, whatever the zoom
+  function groundLines(f) {
+    if (!f._gl) f._gl = lines(f.geometry).map(l => {
+      const c = [0];
       for (let i = 1; i < l.length; i++) {
-        const ax = l[i - 1][0], ay = l[i - 1][1], sx = l[i][0] - ax, sy = l[i][1] - ay, seg = Math.hypot(sx, sy);
-        while (d <= along + seg) {
-          const u = seg ? (d - along) / seg : 0, x = ax + sx * u, y = ay + sy * u;
-          if (x > -4 && x < view.w + 4 && y > -4 && y < view.h + 4) { ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 2 * Math.PI); }
-          d += gap;
-        }
-        along += seg;
+        let dx = Math.abs(l[i][0] - l[i - 1][0]); if (dx > 180) dx = 360 - dx;
+        c.push(c[i - 1] + Math.hypot(dx * Math.cos((l[i][1] + l[i - 1][1]) / 2 * Math.PI / 180), l[i][1] - l[i - 1][1]));
+      }
+      return { l, c, L: c[c.length - 1] };
+    });
+    return f._gl;
+  }
+  function groundAt(g, s) { // [lon, lat] at distance s along a ground line
+    const { l, c } = g; let lo = 1, hi = c.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (c[m] < s) lo = m + 1; else hi = m; }
+    const u = c[lo] > c[lo - 1] ? (s - c[lo - 1]) / (c[lo] - c[lo - 1]) : 0;
+    let x0 = l[lo - 1][0], x1 = l[lo][0]; if (x1 - x0 > 180) x1 -= 360; else if (x0 - x1 > 180) x1 += 360;
+    return [x0 + (x1 - x0) * u, l[lo - 1][1] + (l[lo][1] - l[lo - 1][1]) * u];
+  }
+  // lon/lat -> the points on screen (CSS px): one for each copy of the world on the flat map, none behind the globe
+  function projector(view) {
+    if (view.mode === "flat") {
+      const t = view.t, W = view.BW, dxs = view.copies().filter(dx => t.x + dx + W * t.k > 0 && t.x + dx < view.w);
+      return (lon, lat) => { const b = view.flat([((lon % 360) + 540) % 360 - 180, lat]); return b ? dxs.map(dx => [t.x + dx + b[0] * t.k, t.y + b[1] * t.k]) : []; };
+    }
+    const V = view.gpCache().V, M = V.M, R = Math.PI / 180, edge = Math.sin(0.01); // (the globe's view, as globePoint)
+    return (lon, lat) => {
+      const y = lat * R, cl = Math.cos(y), u0 = cl * Math.cos(lon * R), u1 = cl * Math.sin(lon * R), u2 = Math.sin(y);
+      return M[0] * u0 + M[1] * u1 + M[2] * u2 > edge ? [[V.tx + V.k * (M[3] * u0 + M[4] * u1 + M[5] * u2), V.ty - V.k * (M[6] * u0 + M[7] * u1 + M[8] * u2)]] : [];
+    };
+  }
+  const pow2 = x => Math.pow(2, Math.round(Math.log2(x)));
+  // each mark on a feature's lines: cb(x, y, fade, angle (angled only)) at every `G` degrees, `phase` on; sh: degrees north (the season)
+  function marksAlong(view, P, f, sh, G, phase, fadeDeg, minMarks, angled, cb) {
+    const lat = y => Math.max(-89, Math.min(89, y + sh)), m = 8, w = view.w + m, h = view.h + m;
+    for (const g of groundLines(f)) {
+      if (g.L <= 0) continue;
+      let gg = G; while (minMarks && gg > g.L / (minMarks + 0.5) && gg > 1e-3) gg /= 2; // (short lines get one or more)
+      const fd = Math.min(fadeDeg, g.L / 3), eps = Math.min(gg, g.L) * 0.05;
+      for (let s = ((phase % gg) + gg) % gg; s < g.L; s += gg) {
+        const fade = Math.min(1, s / fd, (g.L - s) / fd); if (fade <= 0.02) continue;
+        const a = groundAt(g, s), ps = P(a[0], lat(a[1]));
+        if (!ps.length) continue;
+        let qs = null;
+        ps.forEach((p, i) => {
+          if (p[0] < -m || p[0] > w || p[1] < -m || p[1] > h) return;
+          if (!angled) { cb(p[0], p[1], fade); return; }
+          if (!qs) { const b = groundAt(g, Math.max(0, s - eps)); qs = P(b[0], lat(b[1])); }
+          const q = qs[i]; if (!q || Math.abs(p[0] - q[0]) + Math.abs(p[1] - q[1]) > 60) return; // (across the map's edge)
+          cb(p[0], p[1], fade, Math.atan2(p[1] - q[1], p[0] - q[0]));
+        });
       }
     }
-    ctx.fill();
+  }
+  // dots, faded in 4 steps (one path each)
+  function flowDots(view, ctx, P, f, sh, gapPx, phase, r, alpha) {
+    const ppd = view.pxPerDeg(), G = pow2(gapPx / ppd), paths = [new Path2D(), new Path2D(), new Path2D(), new Path2D()];
+    marksAlong(view, P, f, sh, G, phase, G * 3, 0, false, (x, y, fade) => { const p = paths[Math.min(3, Math.floor(fade * 4))]; p.moveTo(x + r, y); p.arc(x, y, r, 0, 2 * Math.PI); });
+    paths.forEach((p, i) => { ctx.globalAlpha = alpha * (i + 1) / 4; ctx.fill(p); });
+  }
+  // arrowheads, solid (currents) or open (winds), moving on with the flow
+  function flowArrows(view, ctx, P, f, sh, gapPx, phase, colour, filled, alpha) {
+    const ppd = view.pxPerDeg(), G = pow2(gapPx / ppd), s = filled ? 7 : 5.5;
+    ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = ctx.fillStyle = colour;
+    marksAlong(view, P, f, sh, G, phase, 30 / ppd, 1, true, (x, y, fade, a) => {
+      ctx.globalAlpha = alpha * fade;
+      ctx.beginPath(); ctx.moveTo(x - s * Math.cos(a - 0.6), y - s * Math.sin(a - 0.6)); ctx.lineTo(x, y);
+      ctx.lineTo(x - s * Math.cos(a + 0.6), y - s * Math.sin(a + 0.6));
+      if (filled) { ctx.closePath(); ctx.fill(); } else ctx.stroke();
+    });
   }
 
   // ----- seasons. The month shown glides on (E.monthF: 1 is the start of January, 1.5 the middle; 13 wraps to 1): the
@@ -466,7 +506,7 @@
     anim.hidden = false;
     const ctx = anim.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, anim.width, anim.height);
-    drawFlows(view, ctx, still.matches ? 0 : now);
+    drawFlows(view, ctx, still.matches ? 0 : now, moving ? dt : 0);
     if (moving) raf = requestAnimationFrame(frame); else prevT = 0;
   }
   function kick() { if (!raf) raf = requestAnimationFrame(frame); }

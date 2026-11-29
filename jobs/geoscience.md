@@ -170,5 +170,12 @@ As for the country maps: each source's licence is recorded with its download, cr
      storms, or a few typical seasonal tracks.
   4. **The monsoon's turbulence, maybe:** the monsoon seasons drawn less smoothly (swirls and changeable flow, the
      onset bursts), so they read differently from the steady trade winds.
+- 2026-11-29 (back to stage 2), **improvements 1 and 2 done:** the dots and arrowheads are placed by distance along each
+  line on the ground (degrees), not on screen, so they stay on the same stretch of a line as it moves with the seasons (or
+  is cut by the globe's edge), and they all move on with the flow (arrowheads too: the currents' with their dashes, the
+  winds' with their dots). Their spacing is a power of two in degrees nearest the old spacing on screen, so zooming keeps
+  the marks already there and adds more between. Dots fade in over the first three at a line's start and out over the
+  last three at its end; arrowheads fade over about 30 px. Short lines still get at least one arrowhead. Still to think
+  about: 3 (hurricanes) and 4 (monsoon turbulence).
 - 2026-11-28 (later), the user after trying stage 1: the layers are chosen in the Earth tab before Start (still changeable on the map); country borders are the map's Borders chip, not in the Layers panel; the card folds away to just its name (it took too much of the screen). Ridges and trenches should look more natural: ideas under stage 4 (with the bathymetry), nothing built yet.
 - 2026-11-28: plan written with the user (their list plus ideas 1–8 and 10–15; biomes left out; games later). The five questions answered the same day; `js/quakes-live.js` written and tested.
