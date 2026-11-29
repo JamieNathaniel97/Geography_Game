@@ -479,7 +479,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lpsw-extremes { width: 14px; height: 14px; border-radius: 50%; border: 0; margin: 0 2px; background: linear-gradient(90deg, var(--e-x-high) 0 50%, var(--e-x-low) 50%); }
 .lpsw-craters { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--e-crater); background: radial-gradient(circle, var(--e-crater) 0 1.5px, transparent 2px); margin: 0 2px; }
 .lpsw-fossils { background: linear-gradient(90deg, var(--e-f-glossopteris) 0 25%, var(--e-f-mesosaurus) 25% 50%, var(--e-f-lystrosaurus) 50% 75%, var(--e-f-cynognathus) 75%); opacity: .7; border-style: dashed; }
-.lpsw-seafloor { background: linear-gradient(90deg, #d7301f, #fdae61, #d9ef8b, #66bd63, #3288bd, #3f007d); opacity: .8; }
+.lpsw-seafloor { background: linear-gradient(90deg, #d6302f, #8e4a8f, #2152b0); opacity: .8; }
 .learncard svg.agebar { grid-column: 1 / -1; width: 100%; max-width: 300px; height: auto; color: var(--fg); margin-top: 6px; }
 .lpsw-winds { background: radial-gradient(circle, var(--e-wind) 0 2px, transparent 2.5px) 0 50% / 6px 6px repeat-x; height: 6px; border: 0; }
 /* Earth mode's moving currents and winds: a canvas over the map (js/earth.js) */

@@ -42,7 +42,7 @@
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.json", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -58,6 +58,7 @@
   function need(id) {
     if (E.data[id] || E.loading[id]) return E.loading[id];
     if (id === "live") return needLive();
+    if (id === "seafloor") return needSeafloor();
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
@@ -115,10 +116,6 @@
       d.byKind = {}; RANGE_KINDS.forEach(k => { d.byKind[k] = d.features.filter(f => f.properties.kind === k); });
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
-    if (id === "seafloor") {
-      const s = atob(d.grid); d.cells = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) d.cells[i] = s.charCodeAt(i);
-      d.byBand = d.features; return d;
-    }
     if (id === "craters") return d.craters;
     if (id === "fossils") return d.fossils;
     if (id === "wonders") return d.wonders;
@@ -132,14 +129,92 @@
   }
   const RANGE_KINDS = ["ancient", "collision", "subduction", "rift", "volcanic"];
   const FOSSIL_IDS = ["glossopteris", "mesosaurus", "lystrosaurus", "cynognathus"];
-  // the age of the ocean floor, youngest (red, at the ridges) to oldest (purple): the usual scale, the same in both themes
-  const AGE_COLOURS = ["#d7301f", "#f46d43", "#fdae61", "#fee08b", "#d9ef8b", "#a6d96a", "#66bd63", "#3288bd", "#5e4fa2", "#3f007d"];
+  // ----- the age of the ocean floor (data/earth/seafloor.png: 0.2° pixels whose grey level is the age in million years;
+  // 255 where there's no oceanic crust). Coloured smoothly from red (new, at the ridges) to blue (old: 180 million years
+  // and more), and drawn over the map at the screen's own resolution: on the flat map once into the map's shape (a
+  // cylindrical projection: each row one latitude), on the globe pixel by pixel (coarser while it turns).
+  const AGE_MAX = 180, AGE_YOUNG = [214, 48, 39], AGE_OLD = [33, 82, 176];
+  const ageT = a => Math.pow(Math.min(1, a / AGE_MAX), 0.6); // (stretched: most ocean floor is under 100 million years old)
+  const AGE_LUT = (() => { // (through a soft violet in the middle: interpolated in Lab, so the middle isn't muddy)
+    const f = d3.interpolateLab(`rgb(${AGE_YOUNG})`, `rgb(${AGE_OLD})`), lut = new Uint8ClampedArray(256 * 4);
+    for (let a = 0; a < 255; a++) { const c = d3.rgb(f(ageT(a))); lut.set([c.r, c.g, c.b, 255], a * 4); }
+    return lut;
+  })();
+  const ageColour = a => { const i = Math.min(254, Math.round(a)) * 4; return `rgb(${AGE_LUT[i]},${AGE_LUT[i + 1]},${AGE_LUT[i + 2]})`; };
+  function needSeafloor() {
+    E.loading.seafloor = new Promise((ok, no) => {
+      const img = new Image();
+      img.onload = () => {
+        const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+        const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+        const px = cx.getImageData(0, 0, W, H).data, ages = new Uint8Array(W * H);
+        for (let i = 0; i < ages.length; i++) ages[i] = px[i * 4];
+        // the coloured world (equirectangular), transparent where there's no ocean floor age
+        const col = cx.createImageData(W, H);
+        for (let i = 0; i < ages.length; i++) { const a = ages[i]; if (a < 255) col.data.set(AGE_LUT.subarray(a * 4, a * 4 + 4), i * 4); }
+        cx.putImageData(col, 0, 0);
+        E.data.seafloor = { W, H, ages, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
+        if (E.view) E.view.requestDraw();
+        ok(E.data.seafloor);
+      };
+      img.onerror = () => { delete E.loading.seafloor; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); no(new Error("seafloor")); };
+      img.src = "data/earth/seafloor.png";
+    });
+    return E.loading.seafloor;
+  }
   function ageAt(ll) {
     const S = E.data.seafloor; if (!S) return null;
-    const j = Math.min(179, Math.max(0, Math.floor(ll[1] + 90))), i = ((Math.floor(ll[0] + 180) % 360) + 360) % 360, v = S.cells[j * 360 + i];
-    if (v !== 255) return v;
-    const f = S.features.find(x => d3.geoContains(x, ll)); // (the 1-degree grid misses narrow seas: the band then)
-    return f ? (f.properties.from + Math.min(f.properties.to, 200)) / 2 : null;
+    const j = Math.min(S.H - 1, Math.max(0, Math.floor((90 - ll[1]) / 180 * S.H))), i = ((Math.floor((ll[0] + 180) / 360 * S.W) % S.W) + S.W) % S.W;
+    const v = S.ages[j * S.W + i];
+    return v === 255 ? null : v;
+  }
+  const AGE_ALPHA = 0.72;
+  function drawSeafloor(view) {
+    const S = E.data.seafloor, ctx = view.ctx, dpr = view.dpr, t = view.t;
+    ctx.save(); ctx.globalAlpha = AGE_ALPHA; ctx.imageSmoothingEnabled = true;
+    if (view.mode === "flat") {
+      if (S.flatFor !== view.flat) { // (the coloured world re-drawn into the flat map's own shape, row by row)
+        const TW = Math.min(4096, Math.round(view.BW * 4)), TH = Math.round(TW * view.BH / view.BW);
+        const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH; const cx = cv.getContext("2d");
+        for (let y = 0; y < TH; y++) {
+          const ll = view.flat.invert([view.BW / 2, (y + 0.5) * view.BH / TH]); if (!ll) continue;
+          const sy = Math.max(0, Math.min(S.H - 1, Math.floor((90 - ll[1]) / 180 * S.H)));
+          const x0 = view.flat([-180, ll[1]])[0], x1 = view.flat([180, ll[1]])[0];
+          cx.drawImage(S.world, 0, sy, S.W, 1, x0 / view.BW * TW, y, (x1 - x0) / view.BW * TW, 1);
+        }
+        S.flat = cv; S.flatFor = view.flat;
+      }
+      const Wk = view.BW * t.k;
+      view.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < view.w).forEach(dx => {
+        ctx.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * (t.x + dx), dpr * t.y);
+        ctx.drawImage(S.flat, 0, 0, view.BW, view.BH);
+      });
+    } else {
+      const step = view.moving ? 2.5 : 1, g = view.globeState(), Rg = g.scale;
+      const key = [g.rotate[0], g.rotate[1], Rg, view.w, view.h, step].join(",");
+      if (S.globeKey !== key) {
+        S.globeKey = key;
+        const cw = Math.ceil(view.w / step), ch = Math.ceil(view.h / step);
+        if (!S.globe || S.globe.width !== cw || S.globe.height !== ch) { S.globe = document.createElement("canvas"); S.globe.width = cw; S.globe.height = ch; S.gimg = S.globe.getContext("2d").createImageData(cw, ch); }
+        const d = S.gimg.data, RAD = Math.PI / 180, lon0 = -g.rotate[0], phi0 = -g.rotate[1] * RAD, sp = Math.sin(phi0), cp = Math.cos(phi0);
+        const cxs = view.w / 2, cys = view.h / 2, W = S.W, H = S.H, ages = S.ages;
+        d.fill(0);
+        for (let j = 0, i = 0; j < ch; j++) {
+          const y = (cys - (j + 0.5) * step) / Rg;
+          for (let k = 0; k < cw; k++, i += 4) {
+            const x = ((k + 0.5) * step - cxs) / Rg, rho2 = x * x + y * y;
+            if (rho2 >= 1) continue;
+            const cc = Math.sqrt(1 - rho2), lat = Math.asin(cc * sp + y * cp) / RAD;
+            let lon = lon0 + Math.atan2(x, cc * cp - y * sp) / RAD; lon = ((lon + 180) % 360 + 360) % 360;
+            const a = ages[Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W))];
+            if (a < 255) { const o = a * 4; d[i] = AGE_LUT[o]; d[i + 1] = AGE_LUT[o + 1]; d[i + 2] = AGE_LUT[o + 2]; d[i + 3] = 255; }
+          }
+        }
+        S.globe.getContext("2d").putImageData(S.gimg, 0, 0);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(S.globe, 0, 0, view.w, view.h);
+    }
+    ctx.restore();
   }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
@@ -258,7 +333,7 @@
   function draw(view) {
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
-    if (on("seafloor")) D.seafloor.features.forEach(f => paint(view, "age" + f.properties.band, [f], { fill: AGE_COLOURS[f.properties.band], alpha: 0.62 }));
+    if (on("seafloor")) drawSeafloor(view);
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
       const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI); c.lineWidth = 3; c.strokeStyle = col.panel; c.stroke(); c.lineWidth = 2; c.strokeStyle = col.sel; c.stroke(); c.restore();
@@ -836,8 +911,8 @@
         return { kind: "fossil", o: f, id: f.properties.id, also: fs.filter(x => x !== f) }; } // (tapping again shows the next fossil found there)
     }
     if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
-    if (on("seafloor") && !view.landAt(x, y)) {
-      const a = ageAt(ll); if (a != null) return { kind: "seafloor", o: { age: a }, ll, id: ll.map(v => Math.round(v)).join(",") };
+    if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
+      const a = ageAt(ll); return { kind: "seafloor", o: { age: a }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
@@ -931,12 +1006,21 @@
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
     } else if (h.kind === "seafloor") {
-      const a = h.o.age, B = E.data.seafloor.bands, bi = Math.max(0, B.findIndex((b, i) => a >= b && a < B[i + 1]));
-      const bar = `<svg class="agebar" viewBox="0 0 300 34" role="img" aria-label="Age scale">${AGE_COLOURS.map((c, i) => `<rect x="${i * 30}" y="8" width="30" height="12" fill="${c}"/>`).join("")}`
-        + `<path d="M${bi * 30 + 15} 7 l-5 -6 h10 z" fill="currentColor"/>`
-        + [0, 2, 4, 6, 8].map(i => `<text x="${i * 30}" y="32" font-size="10" fill="currentColor">${B[i]}</text>`).join("") + `<text x="300" y="32" font-size="10" fill="currentColor" text-anchor="end">Myr</text></svg>`;
-      card({ name: `Ocean floor about ${num(a)} million years old`, sub: "Seafloor age",
-        rows: [["Age", a < 1 ? "under a million years: brand new" : `about ${num(a)} million years`], ["Formed in", periodOf(a)]],
+      const a = h.o.age;
+      if (a == null) {
+        card({ name: "No ocean floor age here", sub: "Continental shelf, or sea floor not dated",
+          note: "Most often this is a continental shelf: the edge of a continent under shallow sea, made of the continent's own old crust, not ocean floor made at a ridge (the North Sea, Hudson Bay, the seas round Indonesia, the Arctic's shelves). A few deep basins have ocean floor that hasn't been dated well enough to map.",
+          credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
+        return;
+      }
+      const pos = ageT(a) * 280 + 10;
+      const bar = `<svg class="agebar" viewBox="0 0 300 36" role="img" aria-label="Age scale"><defs><linearGradient id="ageg">`
+        + [0, 0.25, 0.5, 0.75, 1].map(f => `<stop offset="${f}" stop-color="${ageColour(Math.pow(f, 1 / 0.6) * AGE_MAX)}"/>`).join("") + `</linearGradient></defs>`
+        + `<rect x="10" y="9" width="280" height="12" rx="3" fill="url(#ageg)"/><path d="M${pos.toFixed(1)} 8 l-5 -6 h10 z" fill="currentColor"/>`
+        + [0, 20, 60, 120, 180].map(v => `<text x="${(ageT(v) * 280 + 10).toFixed(0)}" y="33" font-size="10" fill="currentColor" text-anchor="middle">${v}${v === 180 ? "+" : ""}</text>`).join("")
+        + `</svg><p class="hint2">Million years: new (red) to old (blue)</p>`;
+      card({ name: a < 1 ? "Brand-new ocean floor" : `Ocean floor about ${num(a)} million years old`, sub: "Seafloor age",
+        rows: [["Age", a < 1 ? "under a million years" : `about ${num(a)} million years`], ["Formed in", periodOf(a)]],
         note: "Ocean floor is made at the spreading ridges and moves away on both sides like a conveyor belt, so it gets older the further it is from a ridge, until it sinks back into the mantle at a trench. Almost none is older than about 180 million years: the continents are up to 4 billion years old.",
         diagram: bar, credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
     } else if (h.kind === "crater") {

@@ -6,8 +6,8 @@
   places.json   the geological wonders and the extremes (earth3_places.py), placed by Wikidata (CC0)
   craters.json  impact craters and airbursts (earth3_craters.CRATERS, placed by Wikidata), and the fossil evidence for
                 continental drift as rough areas (earth3_craters.FOSSILS)
-  seafloor.json the age of the ocean floor (Seton et al. 2020, EarthByte, CC BY 4.0; the 6-minute grid, GTS2012) as
-                bands of age (AGE_BANDS), simplified, and a 1-degree grid of ages for taps
+  seafloor.png  the age of the ocean floor (Seton et al. 2020, EarthByte, CC BY 4.0; the 6-minute grid, GTS2012) as a
+                greyscale image at 0.2 degrees (the grey level is the age), coloured by the app
   ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
                 each the union of its basic units, simplified; with how it formed and its highest peak
                 (earth3_facts.RANGES)
@@ -229,57 +229,30 @@ def craters():
     write("craters.json", {"craters": rows, "fossils": {"type": "FeatureCollection", "features": feats}})
 
 
-AGE_BANDS = [0, 10, 20, 35, 50, 70, 90, 115, 140, 170, 400]  # million years: the bands' edges
 AGE_URL = "https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/age.2020.1.GTS2012.6m.xyz"
 
 
 def seafloor():
+    """data/earth/seafloor.png: the age of the ocean floor at 0.2 degrees, 1800 x 900, north at the top, from 180°W; each
+    pixel's grey level is the age in million years (0-254), 255 where there is no oceanic crust (land, the continental
+    shelves, and seas the grid doesn't date). The app colours it as it draws (a smooth red-to-blue scale)."""
     import numpy as np
     import pandas as pd
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
+    from PIL import Image
     (SRC / "age").mkdir(parents=True, exist_ok=True)
     xyz = fetch(AGE_URL, SRC / "age" / "age6m.xyz")
     df = pd.read_csv(xyz, sep=r"\s+", header=None, names=["x", "y", "z"], dtype={"x": "float32", "y": "float32", "z": "float32"})
     nx, ny = 3601, 1801
-    z = df["z"].to_numpy().reshape(ny, nx)[::-1]  # (south to north)
-    lon = np.linspace(-180, 180, nx); lat = np.linspace(-90, 90, ny)
-    print(f"   grid {z.shape}, ages {np.nanmin(z):.1f}-{np.nanmax(z):.1f} Myr, ocean {np.isfinite(z).mean():.0%}")
-    # bands: matplotlib's filled contours, on the grid at 0.2 degrees, turned into polygons (even-odd rings)
-    zs, xs, ys = z[::2, ::2], lon[::2], lat[::2]
-    fig = plt.figure(); cs = plt.contourf(xs, ys, np.where(np.isfinite(zs), zs, np.nan), levels=AGE_BANDS)
-    feats = []
-    for i, paths in enumerate(cs.get_paths() if hasattr(cs, "get_paths") else [c.get_paths() for c in cs.collections]):
-        paths = paths if isinstance(paths, list) else [paths]
-        geom = None
-        for path in paths:
-            for ring in path.to_polygons(closed_only=True):
-                if len(ring) < 4:
-                    continue
-                pg = shapely.Polygon(ring).buffer(0)
-                geom = pg if geom is None else geom.symmetric_difference(pg)
-        if geom is None or geom.is_empty:
-            continue
-        geom = geom.simplify(0.08, preserve_topology=True).buffer(0)
-        polys = [p for p in (geom.geoms if hasattr(geom, "geoms") else [geom]) if p.area > 0.05]
-        if not polys:
-            continue
-        g = unary_union(polys)
-        feats.append({"type": "Feature", "geometry": d3_geom(g), "properties": {"band": i, "from": AGE_BANDS[i], "to": AGE_BANDS[i + 1], "area": round(area_km2(g), -3)}})
-        print(f"   {AGE_BANDS[i]}-{AGE_BANDS[i + 1]} Myr: {len(polys)} pieces, {int(area_km2(g)):,} km²")
-    plt.close(fig)
-    # the 1-degree grid for taps: the age at each degree's centre (bytes: 0-254 Myr, 255 = not ocean floor), base64
-    import base64
-    cells = bytearray()
-    for j in range(180):
-        for i in range(360):
-            v = z[int(round((j + 0.5) * 10)), int(round((i + 0.5) * 10))]
-            cells.append(255 if not np.isfinite(v) else min(254, int(round(v))))
-    oldest = np.nanargmax(z); oy, ox = divmod(oldest, nx)
-    write("seafloor.json", {"bands": AGE_BANDS, "features": feats, "grid": base64.b64encode(bytes(cells)).decode(),
-                            "oldest": [round(float(lon[ox]), 2), round(float(lat[oy]), 2), round(float(np.nanmax(z)), 1)]})
-
+    z = df["z"].to_numpy().reshape(ny, nx)  # (north to south: the file starts at 90°N)
+    print(f"   grid {z.shape}, ages {np.nanmin(z):.1f}-{np.nanmax(z):.1f} Myr, oceanic crust {np.isfinite(z).mean():.0%} of the grid")
+    c = z[1::2, 1::2][:900, :1800]  # (the 0.2-degree cells' centres: 89.9°N..89.9°S, 179.9°W..179.9°E)
+    img = np.where(np.isfinite(c), np.clip(np.round(c), 0, 254), 255).astype("uint8")
+    out = OUT / "seafloor.png"
+    Image.fromarray(img, "L").save(out, optimize=True)
+    old = OUT / "seafloor.json"
+    if old.exists():
+        old.unlink()
+    print(f"   seafloor.png: {out.stat().st_size // 1024} KB")
 
 if __name__ == "__main__":
     which = sys.argv[1:] or ["quakes", "ranges", "places", "craters", "seafloor"]
