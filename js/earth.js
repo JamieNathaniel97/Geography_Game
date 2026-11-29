@@ -24,6 +24,7 @@
     { id: "extremes", label: "Extremes", desc: "the highest, lowest, deepest, hottest, coldest…" },
     { id: "craters", label: "Impact craters", desc: "29 craters and 3 airbursts, at their real size" },
     { id: "fossils", label: "Fossils of drift", desc: "the four fossils that show the continents were joined" },
+    { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -36,11 +37,12 @@
     { label: "Mountains", on: ["ranges", "boundaries"] },
     { label: "Wonders & records", on: ["wonders", "extremes"] },
     { label: "Drift evidence", on: ["fossils", "ranges", "boundaries"] },
+    { label: "Seafloor spreading", on: ["seafloor", "features", "boundaries"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -113,6 +115,10 @@
       d.byKind = {}; RANGE_KINDS.forEach(k => { d.byKind[k] = d.features.filter(f => f.properties.kind === k); });
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
+    if (id === "seafloor") {
+      const s = atob(d.grid); d.cells = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) d.cells[i] = s.charCodeAt(i);
+      d.byBand = d.features; return d;
+    }
     if (id === "craters") return d.craters;
     if (id === "fossils") return d.fossils;
     if (id === "wonders") return d.wonders;
@@ -126,6 +132,15 @@
   }
   const RANGE_KINDS = ["ancient", "collision", "subduction", "rift", "volcanic"];
   const FOSSIL_IDS = ["glossopteris", "mesosaurus", "lystrosaurus", "cynognathus"];
+  // the age of the ocean floor, youngest (red, at the ridges) to oldest (purple): the usual scale, the same in both themes
+  const AGE_COLOURS = ["#d7301f", "#f46d43", "#fdae61", "#fee08b", "#d9ef8b", "#a6d96a", "#66bd63", "#3288bd", "#5e4fa2", "#3f007d"];
+  function ageAt(ll) {
+    const S = E.data.seafloor; if (!S) return null;
+    const j = Math.min(179, Math.max(0, Math.floor(ll[1] + 90))), i = ((Math.floor(ll[0] + 180) % 360) + 360) % 360, v = S.cells[j * 360 + i];
+    if (v !== 255) return v;
+    const f = S.features.find(x => d3.geoContains(x, ll)); // (the 1-degree grid misses narrow seas: the band then)
+    return f ? (f.properties.from + Math.min(f.properties.to, 200)) / 2 : null;
+  }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
   // ----- colours (CSS tokens, light and dark) -----
@@ -243,6 +258,11 @@
   function draw(view) {
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
+    if (on("seafloor")) D.seafloor.features.forEach(f => paint(view, "age" + f.properties.band, [f], { fill: AGE_COLOURS[f.properties.band], alpha: 0.62 }));
+    if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
+      const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+      c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI); c.lineWidth = 3; c.strokeStyle = col.panel; c.stroke(); c.lineWidth = 2; c.strokeStyle = col.sel; c.stroke(); c.restore();
+    });
     if (on("plates")) {
       D.plates.byColour.forEach((fs, i) => paint(view, "plates" + i, fs, { fill: col.plates[i], alpha: 0.24 }));
       if (!E.on.has("boundaries")) paint(view, "plateEdges", D.plates.features, { stroke: col.fg, width: 0.8, alpha: 0.35 });
@@ -816,6 +836,9 @@
         return { kind: "fossil", o: f, id: f.properties.id, also: fs.filter(x => x !== f) }; } // (tapping again shows the next fossil found there)
     }
     if (on("ranges")) { const r = D.ranges.small.find(f => d3.geoContains(f, ll)); if (r) return { kind: "range", o: r, id: r.properties.name }; }
+    if (on("seafloor") && !view.landAt(x, y)) {
+      const a = ageAt(ll); if (a != null) return { kind: "seafloor", o: { age: a }, ll, id: ll.map(v => Math.round(v)).join(",") };
+    }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
       if (s) return { kind: "sea", o: s, id: s.properties.name };
@@ -862,6 +885,8 @@
   };
   const RANGE_TXT = { collision: "Formed by continents colliding", subduction: "Formed over a subduction zone", rift: "Formed by the crust splitting apart",
     volcanic: "Built by volcanoes and lava", ancient: "Ancient, worn-down mountains" };
+  const periodOf = a => (a < 2.6 ? "the Quaternary (the ice ages)" : a < 23 ? "the Neogene" : a < 66 ? "the Paleogene, after the dinosaurs died out"
+    : a < 145 ? "the Cretaceous, the last age of the dinosaurs" : a < 201 ? "the Jurassic" : a < 252 ? "the Triassic" : a < 299 ? "the Permian" : "the Carboniferous");
   const ageTxt = y => (y >= 1e9 ? `about ${(y / 1e9).toFixed(y >= 1e10 ? 0 : 2).replace(/0$/, "")} billion years` : y >= 1e6 ? `about ${num(y / 1e6 >= 10 ? Math.round(y / 1e6) : Math.round(y / 1e5) / 10)} million years`
     : `about ${num(y)} years`);
   const yearTxt = y => (y == null ? "Unknown" : y < 0 ? `${num(-y)} BCE` : String(y));
@@ -905,6 +930,15 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "seafloor") {
+      const a = h.o.age, B = E.data.seafloor.bands, bi = Math.max(0, B.findIndex((b, i) => a >= b && a < B[i + 1]));
+      const bar = `<svg class="agebar" viewBox="0 0 300 34" role="img" aria-label="Age scale">${AGE_COLOURS.map((c, i) => `<rect x="${i * 30}" y="8" width="30" height="12" fill="${c}"/>`).join("")}`
+        + `<path d="M${bi * 30 + 15} 7 l-5 -6 h10 z" fill="currentColor"/>`
+        + [0, 2, 4, 6, 8].map(i => `<text x="${i * 30}" y="32" font-size="10" fill="currentColor">${B[i]}</text>`).join("") + `<text x="300" y="32" font-size="10" fill="currentColor" text-anchor="end">Myr</text></svg>`;
+      card({ name: `Ocean floor about ${num(a)} million years old`, sub: "Seafloor age",
+        rows: [["Age", a < 1 ? "under a million years: brand new" : `about ${num(a)} million years`], ["Formed in", periodOf(a)]],
+        note: "Ocean floor is made at the spreading ridges and moves away on both sides like a conveyor belt, so it gets older the further it is from a ridge, until it sinks back into the mantle at a trench. Almost none is older than about 180 million years: the continents are up to 4 billion years old.",
+        diagram: bar, credit: "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0)." });
     } else if (h.kind === "crater") {
       const o = h.o, air = o.kind === "airburst";
       card({ name: o.name, sub: (air ? "Airburst" : "Impact crater") + " · " + o.country,

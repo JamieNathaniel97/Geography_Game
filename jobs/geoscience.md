@@ -129,9 +129,9 @@ As for the country maps: each source's licence is recorded with its download, cr
 7. **Subduction "teeth"** (the triangles on the overriding side of a trench, as in textbooks) aren't drawn yet: trenches are blue lines. They could come with a later stage.
 8. **Country taps do nothing in Earth mode** (its layers take every tap); country borders are the map's Borders chip (Earth mode's own choice, off at first; a checkbox in the Layers panel until the user's change in the log).
 
-## Stage 3: in progress (2026-11-29): earthquakes and mountain ranges built, on branch `earth-stage3`, not pushed
+## Stage 3: done (2026-11-29), on branch `earth-stage3`, not pushed
 
-Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire group now has the quakes too):
+Eight new layers (and five groups: Earthquakes, Mountains, Wonders & records, Drift evidence, Seafloor spreading; the Ring of Fire group now has the quakes too):
 
 | Layer | What's drawn | Its card |
 | --- | --- | --- |
@@ -145,7 +145,9 @@ Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire gr
 | Impact craters | 29 confirmed craters as rings at their real size (at least 5 px; Vredefort, Chicxulub, Sudbury, Popigai, Manicouagan… down to Meteor Crater and Kaali) and 3 airbursts or falls as starbursts (Tunguska 1908, Sikhote-Alin 1947, Chelyabinsk 2013); names zoomed in | size, age, a note |
 | Fossils of drift | the four classic fossils (Glossopteris, Mesosaurus, Lystrosaurus, Cynognathus) as dashed, tinted areas on the southern continents and India; tap again where they overlap for the next | what it was, when it lived, where else, why it shows the continents were joined |
 
-**Files:** `tools/earth3_facts.py` (the ranges' facts, the famous quakes' names and notes), `tools/earth3_places.py` (the wonders and extremes; `data/earth/places.json`, 21 KB), `tools/earth3_craters.py` (craters and fossils; `data/earth/craters.json`, 12 KB), `tools/build_earth3.py` (downloads into tools/downloads/earth3/, builds `data/earth/quakes.json` 162 KB and `ranges.json` 121 KB, both cached for offline use).
+| Seafloor age | the age of the ocean floor in 10 bands, red (new, at the ridges) through yellow and green to blue and purple (the oldest, about 170 million years and over), under the other layers | the age at the tap (from a 1° grid), the period it formed in, how seafloor spreading works, and the age scale with the tap marked |
+
+**Files:** `tools/earth3_facts.py` (the ranges' facts, the famous quakes' names and notes), `tools/earth3_places.py` (the wonders and extremes; `data/earth/places.json`, 21 KB), `tools/earth3_craters.py` (craters and fossils; `data/earth/craters.json`, 12 KB), the seafloor age (`data/earth/seafloor.json`, 306 KB: bands simplified to about 8 km, and a 1° grid of ages for taps), `tools/build_earth3.py` (downloads into tools/downloads/earth3/, builds `data/earth/quakes.json` 162 KB and `ranges.json` 121 KB, both cached for offline use).
 
 ### Decisions to check (stage 3)
 
@@ -160,6 +162,7 @@ Three new layers (and two groups, Earthquakes and Mountains; the Ring of Fire gr
 9. **The Antarctic records show only on the globe** (Mount Vinson, the Denman trough, Vostok, Commonwealth Bay, the Factorian Deep): the flat map stops at 60°S.
 10. **Craters are hand-picked** (the Earth Impact Database's terms aren't clear for reuse): 29 confirmed ones with rounded sizes and ages from general knowledge (some are debated: Vredefort's original size, Lonar's age, Haughton's age). Seven had no Wikidata position by their title, so my own positions are used (Popigai, Acraman, Yarrabubba, Mistastin, Haughton, Gosses Bluff, Wolfe Creek).
 11. **The fossil areas are rough ellipses** drawn from the classic textbook map, not the fossil sites; only the Gondwana finds are drawn (Lystrosaurus is also found in China and Russia, said on its card).
+12. **Seafloor age is in bands, not a smooth picture:** 10 bands (0-10, 10-20, 20-35, 35-50, 50-70, 70-90, 90-115, 115-140, 140-170, 170+ million years) from the 6-minute grid (Seton et al. 2020, GTS2012 timescale), simplified to about 8 km so it stays light (306 KB) and works on the globe and flat map alike. A tap reads a 1° grid, so the age is approximate near a ridge or a coast. The oldest floor (339 million years, in the eastern Mediterranean) is in the last band.
 
 ## Log
 

@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,wonders,extremes,craters,fossils");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,wonders,extremes,craters,fossils,seafloor");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -128,6 +128,15 @@ T.run(async () => {
   await layers(["fossils"]);
   T.eq("a tap in Brazil's Mesosaurus area", await tapLL([-50, -24]), "Mesosaurus");
   T.eq("a tap in India: Glossopteris", await tapLL([78, 20]), "Glossopteris");
+  // the age of the ocean floor: young at a ridge, old far from it
+  await E.need("seafloor");
+  T.check("the seafloor bands cover most of the ocean floor", E.state.data.seafloor.features.reduce((s, f) => s + f.properties.area, 0) > 2.5e8);
+  await layers(["seafloor"]);
+  const ageOf = async ll => { await tapLL(ll); const m0 = /about ([\d,]+) million/.exec($("lcName").textContent); return m0 ? +m0[1].replace(/,/g, "") : -1; };
+  const ridge = await ageOf([-30, 50]), far = await ageOf([-69, 31]);
+  T.check(`young on the Mid-Atlantic Ridge (${ridge} Myr), old off North America (${far} Myr)`, ridge >= 0 && ridge < 15 && far > 140);
+  T.check("…its card has the age scale", !!$("lcMain").querySelector("svg.agebar"));
+  T.eq("a tap on land gives no seafloor card", await tapLL([10, 50]), "(no card)");
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;
