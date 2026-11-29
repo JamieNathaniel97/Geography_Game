@@ -11,8 +11,35 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
 
 ## Summary
 
-Not started yet: the run writes the summary here at the end of the night (the full test run's result first, then
-what's most worth a look).
+**Full test run (`python tests/run.py --full`, after the last country): 1026 passed, 0 failed** (every map's 14 checks,
+plus the quick set). CACHE bumped once to `gaia-quest-v87` and the manifest regenerated (2,801 files). Nothing pushed.
+
+**Built: 22 countries, batches v5 to v8** (you changed the scope mid-run: finish v7, do v8, then stop; v9 to v12 are
+left for another night). One commit each on `overnight`, in this order: Estonia, Lithuania, Latvia, Iceland, Denmark,
+Finland, Norway (v5); Hungary, Romania, Greece, Ukraine, Turkey (v6); Pakistan, Thailand, Vietnam, the Philippines,
+Indonesia (v7); Saudi Arabia, Iran, Ethiopia, Kenya, Morocco (v8). Each is on the preview.
+
+**Most worth a look first:**
+
+1. **Morocco and Western Sahara**: 11 parts (Dakhla left out, Laâyoune-Sakia El Hamra cut to its Tarfaya part);
+   Western Sahara in two greys with the berm dotted and two dispute cards, and the world map now has the two cards too.
+2. **Ukraine**: the areas occupied since 2022 aren't on the disputes layer (no open boundary to cite); the cards'
+   "Occupied?" facts are from general knowledge up to mid-2026.
+3. **Ethiopia**: the four southern regions are split from woredas with gaps in the zone file: borders approximate.
+4. **New app features**: a region filter for a country map (`groups`: Turkey's 7 regions, Thailand's 6) on the country
+   page; script fonts for every map's local names (Greek, Urdu, Thai, Amharic, Tifinagh added) and "GQ Scripts" in
+   the body font stack; a darker grey for a shaded disputed area.
+5. **Capitals run from outside the part** use the largest town or the seat in practice: Akershus (Lillestrøm), Pest
+   (Érd), Kyiv Oblast (Bila Tserkva), Oromia (Adama), Ilfov (Buftea, its seat in law), Laâyoune-Sakia El Hamra (Tarfaya).
+6. **Old or indirect populations**: Iran (2016 census), Ukraine (2022, Crimea and Sevastopol 2001), Ethiopia (2025
+   projection, no census since 2007); several taken via Eurostat, Wikidata or Wikipedia lists where the statistics
+   office's own site didn't answer (each noted below).
+7. **Games 5 and 6 left off for licence checks**: Thailand (seals), Indonesia (emblems), Kenya (flags and seals).
+8. **Preview**: the detail tiles of the 19 maps live before tonight were removed from the preview only (you agreed).
+
+**Builder changes** (tools/build_country.py): EXTRA_A3 (Åland), EXTRA_ISO (Crimea, Sevastopol), per-part popYear,
+anchors for parts whose islands pull the centre off the mainland, repair of invalid SHAPES geometry, SHAPES skip, CUT,
+DISPUTED brk and shade. New tools: tools/make_et_regions.py; tools/id_groups.json (Indonesia's regencies).
 
 ## Countries
 
