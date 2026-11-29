@@ -99,3 +99,16 @@ Each country is its own commit on the `overnight` branch (jobs/OVERNIGHT.md).
   - Pest County's capital is Érd, its largest town: the county is run from Budapest, outside it (the same rule as Norway's Akershus). The card says so.
   - No circle for Budapest: at 525 km² it taps correctly at every zoom (100%).
   - Budapest's card kind is 'Capital city'.
+
+### Romania (built 2026-11-29)
+
+- 41 counties (județe) and Bucharest: 42 parts. Names with and without diacritics accepted (Iași / Iasi), and the Hungarian names of the Székely Land seats.
+- Shapes: Natural Earth's 41 counties and Bucharest, current. Bucharest, inside Ilfov, gets the map's automatic circle for small parts.
+- Population: National Institute of Statistics, usually resident population on 1 January 2025, via Eurostat (NUTS 3); they add up to the national total, 19,043,151.
+- Games 5 and 6: the county coats of arms and Bucharest's (42; only 9 counties have flags).
+- Tests: `--maps ro`: 42 parts, 42 opening their card, names accepted for another part: none, capitals without a dot: none, 42 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population from Eurostat (the institute's figures, 1 January 2025): the institute's TEMPO database has no simple open API.
+  - Ilfov's capital is Buftea, its seat in law (the county council meets in Bucharest, outside it). The card says so.
+  - Bucharest's circle is the map's automatic small-part circle (as Bogotá's), not a hand-placed one.
+  - Historic provinces as the card's special: border counties name both (Arad: Crișana and Banat; Satu Mare: Crișana and Maramureș; Sălaj: Transylvania and Crișana).

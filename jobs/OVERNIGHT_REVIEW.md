@@ -110,3 +110,15 @@ tech), the detail level (3 tiles). Population: Statistics Estonia, 1 January 202
   - No circle for Budapest: at 525 km² it taps correctly at every zoom (100%).
   - Budapest's card kind is 'Capital city'.
 - **Waiting for data:** none. **Problems:** none.
+
+### Romania (overnight_v6)
+
+**Built and committed.** 41 counties (județe) and Bucharest: 42 parts. Names with and without diacritics accepted (Iași / Iasi), and the Hungarian names of the Székely Land seats. Games 5 and 6: the county coats of arms and Bucharest's (42; only 9 counties have flags). Population: National Institute of Statistics, usually resident population on 1 January 2025, via Eurostat (NUTS 3); they add up to the national total, 19,043,151.
+
+- **Tests:** `--maps ro`: 42 parts, 42 opening their card, names accepted for another part: none, capitals without a dot: none, 42 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Population from Eurostat (the institute's figures, 1 January 2025): the institute's TEMPO database has no simple open API.
+  - Ilfov's capital is Buftea, its seat in law (the county council meets in Bucharest, outside it). The card says so.
+  - Bucharest's circle is the map's automatic small-part circle (as Bogotá's), not a hand-placed one.
+  - Historic provinces as the card's special: border counties name both (Arad: Crișana and Banat; Satu Mare: Crișana and Maramureș; Sălaj: Transylvania and Crișana).
+- **Waiting for data:** none. **Problems:** none.

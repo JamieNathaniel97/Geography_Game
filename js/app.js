@@ -156,6 +156,9 @@
     // Hungary: 19 counties and Budapest; games 5 and 6 use the coats of arms
     hu: { a3: "HUN", name: "Hungary", noun: "county", nouns: "counties", Nouns: "Counties", style: "hungary", count: 20, lang: "Hungarian", emblems: true,
       specials: [["Historic region", "region"], ["Wine region", "wine"], ["Thermal bath", "bath"]] },
+    // Romania: 41 counties and Bucharest; games 5 and 6 use the coats of arms
+    ro: { a3: "ROU", name: "Romania", noun: "county", nouns: "counties", Nouns: "Counties", style: "romania", count: 42, lang: "Romanian", emblems: true,
+      specials: [["Historic province", "prov"], ["Castle or monastery", "castle"], ["Mountains and Delta", "nature"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

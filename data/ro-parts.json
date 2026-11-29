@@ -1,0 +1,2009 @@
+[
+{
+"iso": "RO-AB",
+"id": "RO-AB",
+"name": "Alba",
+"names": [
+"Alba",
+"Alba County",
+"Județul Alba"
+],
+"capitals": [
+"Alba Iulia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-AB",
+"info": {
+"abbr": "AB",
+"kind": "County",
+"pop": 325260,
+"popYear": "2025",
+"area": 6242,
+"flag": true,
+"facts": {
+"local": "Județul Alba",
+"historic": "Alba Iulia, where the union of Transylvania with Romania was declared (1 December 1918)",
+"landmark": "The Alba Carolina citadel",
+"unesco": "Roșia Montană mining landscape",
+"known": "Alba Iulia's star fortress and Romania's National Day",
+"prov": "Transylvania",
+"castle": "The Alba Carolina citadel",
+"nature": "The Apuseni Mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 42
+},
+"flagKey": "ro/RO-AB",
+"capLL": [
+[
+23.58,
+46.067
+]
+]
+},
+{
+"iso": "RO-AR",
+"id": "RO-AR",
+"name": "Arad",
+"names": [
+"Arad",
+"Arad County",
+"Județul Arad"
+],
+"capitals": [
+"Arad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-AR",
+"info": {
+"abbr": "AR",
+"kind": "County",
+"pop": 410320,
+"popYear": "2025",
+"area": 7754,
+"flag": true,
+"facts": {
+"local": "Județul Arad",
+"river": "Mureș",
+"landmark": "Arad Fortress and the Cultural Palace",
+"known": "Arad's Habsburg architecture and its wine at Miniș",
+"prov": "Crișana and Banat",
+"nature": "The Zărand Mountains"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 5,
+"of": 42
+},
+"flagKey": "ro/RO-AR",
+"capLL": [
+[
+21.32,
+46.17
+]
+]
+},
+{
+"iso": "RO-AG",
+"id": "RO-AG",
+"name": "Argeș",
+"names": [
+"Argeș",
+"Argeș County",
+"Județul Argeș",
+"Arges"
+],
+"capitals": [
+"Pitești",
+"Pitesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-AG",
+"info": {
+"abbr": "AG",
+"kind": "County",
+"pop": 561990,
+"popYear": "2025",
+"area": 6862,
+"flag": true,
+"facts": {
+"local": "Județul Argeș",
+"landmark": "The Transfăgărășan road and Curtea de Argeș Monastery",
+"known": "Dacia cars (Mioveni) and the Transfăgărășan",
+"company": "Automobile Dacia (Mioveni)",
+"prov": "Wallachia (Muntenia)",
+"castle": "Poenari, the real fortress of Vlad the Impaler",
+"nature": "The Făgăraș Mountains: Moldoveanu (2,544 m), Romania's highest peak",
+"high": "Moldoveanu (2,544 m), Romania's highest point"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 42
+},
+"flagKey": "ro/RO-AG",
+"capLL": [
+[
+24.876,
+44.856
+]
+]
+},
+{
+"iso": "RO-BC",
+"id": "RO-BC",
+"name": "Bacău",
+"names": [
+"Bacău",
+"Bacău County",
+"Județul Bacău",
+"Bacau"
+],
+"capitals": [
+"Bacău",
+"Bacau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BC",
+"info": {
+"abbr": "BC",
+"kind": "County",
+"pop": 591999,
+"popYear": "2025",
+"area": 6621,
+"flag": true,
+"facts": {
+"local": "Județul Bacău",
+"river": "Siret and Bistrița",
+"known": "Industry, the Slănic Moldova spa and the Csángó Hungarians",
+"prov": "Moldavia",
+"nature": "The Eastern Carpathians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 42
+},
+"flagKey": "ro/RO-BC",
+"capLL": [
+[
+26.92,
+46.578
+]
+]
+},
+{
+"iso": "RO-BH",
+"id": "RO-BH",
+"name": "Bihor",
+"names": [
+"Bihor",
+"Bihor County",
+"Județul Bihor"
+],
+"capitals": [
+"Oradea"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BH",
+"info": {
+"abbr": "BH",
+"kind": "County",
+"pop": 556894,
+"popYear": "2025",
+"area": 7544,
+"flag": true,
+"facts": {
+"local": "Județul Bihor",
+"landmark": "Oradea's Art Nouveau centre",
+"wonder": "The Bear Cave and the Apuseni caves",
+"known": "Oradea, Băile Felix spa and caves",
+"prov": "Crișana",
+"nature": "The Apuseni Mountains and Padiș plateau"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 6,
+"of": 42
+},
+"flagKey": "ro/RO-BH",
+"capLL": [
+[
+21.92,
+47.05
+]
+]
+},
+{
+"iso": "RO-BN",
+"id": "RO-BN",
+"name": "Bistrița-Năsăud",
+"names": [
+"Bistrița-Năsăud",
+"Bistrița-Năsăud County",
+"Județul Bistrița-Năsăud",
+"Bistrita-Nasaud"
+],
+"capitals": [
+"Bistrița",
+"Bistrita"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BN",
+"info": {
+"abbr": "BN",
+"kind": "County",
+"pop": 297211,
+"popYear": "2025",
+"area": 5355,
+"flag": true,
+"facts": {
+"local": "Județul Bistrița-Năsăud",
+"known": "The Bârgău Valley and Bram Stoker's Borgo Pass",
+"prov": "Transylvania",
+"nature": "The Rodna Mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 42
+},
+"flagKey": "ro/RO-BN",
+"capLL": [
+[
+24.513,
+47.138
+]
+]
+},
+{
+"iso": "RO-BT",
+"id": "RO-BT",
+"name": "Botoșani",
+"names": [
+"Botoșani",
+"Botoșani County",
+"Județul Botoșani",
+"Botosani"
+],
+"capitals": [
+"Botoșani",
+"Botosani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BT",
+"info": {
+"abbr": "BT",
+"kind": "County",
+"pop": 388291,
+"popYear": "2025",
+"area": 4986,
+"flag": true,
+"facts": {
+"local": "Județul Botoșani",
+"person": "Mihai Eminescu (Romania's national poet, born in Botoșani)",
+"known": "Eminescu's birthplace, Ipotești",
+"prov": "Moldavia",
+"castle": "Popăuți and Coșula monasteries"
+},
+"coastal": false,
+"borders": [
+"Moldova",
+"Ukraine"
+],
+"areaRank": 29,
+"of": 42
+},
+"flagKey": "ro/RO-BT",
+"capLL": [
+[
+26.66,
+47.748
+]
+]
+},
+{
+"iso": "RO-BV",
+"id": "RO-BV",
+"name": "Brașov",
+"names": [
+"Brașov",
+"Brașov County",
+"Județul Brașov",
+"Brasov"
+],
+"capitals": [
+"Brașov",
+"Brasov"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BV",
+"info": {
+"abbr": "BV",
+"kind": "County",
+"pop": 560277,
+"popYear": "2025",
+"area": 5363,
+"flag": true,
+"facts": {
+"local": "Județul Brașov",
+"landmark": "Bran Castle ('Dracula's castle') and the Black Church in Brașov",
+"unesco": "The fortified churches of Viscri and Prejmer",
+"known": "Brașov's Saxon old town, Bran Castle and Poiana Brașov ski resort",
+"prov": "Transylvania",
+"castle": "Bran Castle",
+"nature": "The Bucegi and Piatra Craiului mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 42
+},
+"flagKey": "ro/RO-BV",
+"capLL": [
+[
+25.607,
+45.648
+]
+]
+},
+{
+"iso": "RO-BR",
+"id": "RO-BR",
+"name": "Brăila",
+"names": [
+"Brăila",
+"Brăila County",
+"Județul Brăila",
+"Braila"
+],
+"capitals": [
+"Brăila",
+"Braila"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BR",
+"info": {
+"abbr": "BR",
+"kind": "County",
+"pop": 271655,
+"popYear": "2025",
+"area": 4766,
+"flag": true,
+"facts": {
+"local": "Județul Brăila",
+"river": "Danube",
+"known": "Brăila's Danube port and the Small Island of Brăila nature park",
+"prov": "Wallachia (Muntenia)",
+"nature": "The Small Wetland of Brăila on the Danube"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 42
+},
+"flagKey": "ro/RO-BR",
+"capLL": [
+[
+27.969,
+45.292
+]
+]
+},
+{
+"iso": "RO-B",
+"id": "RO-B",
+"name": "Bucharest",
+"names": [
+"Bucharest",
+"București",
+"Bucuresti",
+"Bucharest Municipality"
+],
+"capitals": [
+"Bucharest",
+"București",
+"Bucuresti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-B",
+"info": {
+"abbr": "B",
+"kind": "Capital city",
+"pop": 1709191,
+"popYear": "2025",
+"area": 239,
+"flag": true,
+"facts": {
+"local": "Municipiul București",
+"dish": "Mici (grilled minced-meat rolls) and covrigi",
+"club": "FCSB, Dinamo and Rapid Bucharest",
+"landmark": "The Palace of the Parliament, one of the world's largest buildings",
+"person": "Ilie Năstase (tennis player, born in Bucharest)",
+"known": "The capital: 'Little Paris', its Arcul de Triumf and the Old Town",
+"company": "The Bucharest Stock Exchange and Romania's IT firms (UiPath)",
+"prov": "Wallachia (Muntenia)",
+"castle": "The Stavropoleos Monastery church"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 42,
+"of": 42
+},
+"flagKey": "ro/RO-B",
+"anchorLL": [
+26.106,
+44.464
+],
+"capLL": [
+[
+26.098,
+44.435
+]
+]
+},
+{
+"iso": "RO-BZ",
+"id": "RO-BZ",
+"name": "Buzău",
+"names": [
+"Buzău",
+"Buzău County",
+"Județul Buzău",
+"Buzau"
+],
+"capitals": [
+"Buzău",
+"Buzau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-BZ",
+"info": {
+"abbr": "BZ",
+"kind": "County",
+"pop": 395517,
+"popYear": "2025",
+"area": 6103,
+"flag": true,
+"facts": {
+"local": "Județul Buzău",
+"wonder": "The Mud Volcanoes",
+"known": "The Mud Volcanoes and Pleșcoi sausages",
+"dish": "Pleșcoi sausages",
+"prov": "Wallachia (Muntenia)",
+"nature": "The Buzău Mountains, in the Carpathian bend"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 42
+},
+"flagKey": "ro/RO-BZ",
+"capLL": [
+[
+26.807,
+45.157
+]
+]
+},
+{
+"iso": "RO-CS",
+"id": "RO-CS",
+"name": "Caraș-Severin",
+"names": [
+"Caraș-Severin",
+"Caraș-Severin County",
+"Județul Caraș-Severin",
+"Caras-Severin"
+],
+"capitals": [
+"Reșița",
+"Resita"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-CS",
+"info": {
+"abbr": "CS",
+"kind": "County",
+"pop": 242232,
+"popYear": "2025",
+"area": 8514,
+"flag": true,
+"facts": {
+"local": "Județul Caraș-Severin",
+"river": "Danube, through the Iron Gates gorge",
+"wonder": "The Danube Gorge (Cazanele Dunării) and Decebalus's rock face",
+"known": "The Danube gorge, Băile Herculane spa and the Bigăr waterfall",
+"prov": "Banat",
+"nature": "The Iron Gates gorge of the Danube"
+},
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 3,
+"of": 42
+},
+"flagKey": "ro/RO-CS",
+"capLL": [
+[
+21.887,
+45.297
+]
+]
+},
+{
+"iso": "RO-CJ",
+"id": "RO-CJ",
+"name": "Cluj",
+"names": [
+"Cluj",
+"Cluj County",
+"Județul Cluj"
+],
+"capitals": [
+"Cluj-Napoca",
+"Cluj"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-CJ",
+"info": {
+"abbr": "CJ",
+"kind": "County",
+"pop": 697374,
+"popYear": "2025",
+"area": 6674,
+"flag": true,
+"facts": {
+"local": "Județul Cluj",
+"festival": "Untold, one of Europe's biggest music festivals",
+"club": "CFR Cluj and Universitatea Cluj",
+"wonder": "Turda Salt Mine and Turda Gorge",
+"landmark": "St Michael's Church and Bánffy Palace in Cluj-Napoca",
+"known": "Cluj-Napoca, Transylvania's largest city, its universities and tech firms",
+"prov": "Transylvania",
+"castle": "Bánffy Castle at Bonțida",
+"nature": "The Apuseni Mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 42
+},
+"flagKey": "ro/RO-CJ",
+"capLL": [
+[
+23.598,
+46.788
+]
+]
+},
+{
+"iso": "RO-CT",
+"id": "RO-CT",
+"name": "Constanța",
+"names": [
+"Constanța",
+"Constanța County",
+"Județul Constanța",
+"Constanta"
+],
+"capitals": [
+"Constanța",
+"Constanta"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-CT",
+"info": {
+"abbr": "CT",
+"kind": "County",
+"pop": 656082,
+"popYear": "2025",
+"area": 7104,
+"flag": true,
+"facts": {
+"local": "Județul Constanța",
+"dish": "Fish dishes from the Black Sea",
+"landmark": "The Casino of Constanța on the seafront",
+"historic": "Tomis, the Greek city where the Roman poet Ovid lived in exile",
+"known": "Romania's Black Sea coast: Mamaia, Vama Veche and the port of Constanța",
+"prov": "Dobruja",
+"nature": "The Black Sea coast"
+},
+"coastal": true,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 8,
+"of": 42
+},
+"flagKey": "ro/RO-CT",
+"capLL": [
+[
+28.61,
+44.203
+]
+]
+},
+{
+"iso": "RO-CV",
+"id": "RO-CV",
+"name": "Covasna",
+"names": [
+"Covasna",
+"Covasna County",
+"Județul Covasna",
+"Kovászna"
+],
+"capitals": [
+"Sfântu Gheorghe",
+"Sfantu Gheorghe",
+"Sepsiszentgyörgy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-CV",
+"info": {
+"abbr": "CV",
+"kind": "County",
+"pop": 199606,
+"popYear": "2025",
+"area": 3710,
+"flag": true,
+"facts": {
+"local": "Județul Covasna",
+"dialect": "Hungarian (Székely), spoken by most",
+"known": "The Székely Land's spas and mineral waters",
+"prov": "Transylvania (Székely Land)",
+"nature": "The Eastern Carpathians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 39,
+"of": 42
+},
+"flagKey": "ro/RO-CV",
+"capLL": [
+[
+25.788,
+45.867
+]
+]
+},
+{
+"iso": "RO-CL",
+"id": "RO-CL",
+"name": "Călărași",
+"names": [
+"Călărași",
+"Călărași County",
+"Județul Călărași",
+"Calarasi"
+],
+"capitals": [
+"Călărași",
+"Calarasi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-CL",
+"info": {
+"abbr": "CL",
+"kind": "County",
+"pop": 278602,
+"popYear": "2025",
+"area": 5088,
+"flag": true,
+"facts": {
+"local": "Județul Călărași",
+"river": "Danube",
+"known": "The Danube plain and the Silistra crossing to Bulgaria",
+"prov": "Wallachia (Muntenia)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 28,
+"of": 42
+},
+"flagKey": "ro/RO-CL",
+"capLL": [
+[
+27.326,
+44.206
+]
+]
+},
+{
+"iso": "RO-DJ",
+"id": "RO-DJ",
+"name": "Dolj",
+"names": [
+"Dolj",
+"Dolj County",
+"Județul Dolj"
+],
+"capitals": [
+"Craiova"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-DJ",
+"info": {
+"abbr": "DJ",
+"kind": "County",
+"pop": 595229,
+"popYear": "2025",
+"area": 7414,
+"flag": true,
+"facts": {
+"local": "Județul Dolj",
+"club": "Universitatea Craiova",
+"river": "Danube and Jiu",
+"person": "Amza Pellea (actor, from Băilești)",
+"known": "Craiova, Oltenia's capital",
+"prov": "Oltenia (Lesser Wallachia)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 7,
+"of": 42
+},
+"flagKey": "ro/RO-DJ",
+"capLL": [
+[
+23.826,
+44.326
+]
+]
+},
+{
+"iso": "RO-DB",
+"id": "RO-DB",
+"name": "Dâmbovița",
+"names": [
+"Dâmbovița",
+"Dâmbovița County",
+"Județul Dâmbovița",
+"Dambovita"
+],
+"capitals": [
+"Târgoviște",
+"Targoviste"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-DB",
+"info": {
+"abbr": "DB",
+"kind": "County",
+"pop": 476523,
+"popYear": "2025",
+"area": 4054,
+"flag": true,
+"facts": {
+"local": "Județul Dâmbovița",
+"historic": "Târgoviște, Wallachia's capital for 300 years",
+"landmark": "The Chindia Tower in Târgoviște",
+"known": "Târgoviște's royal court",
+"prov": "Wallachia (Muntenia)",
+"nature": "The Bucegi Mountains' southern slopes"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 37,
+"of": 42
+},
+"flagKey": "ro/RO-DB",
+"capLL": [
+[
+25.459,
+44.938
+]
+]
+},
+{
+"iso": "RO-GL",
+"id": "RO-GL",
+"name": "Galați",
+"names": [
+"Galați",
+"Galați County",
+"Județul Galați",
+"Galati"
+],
+"capitals": [
+"Galați",
+"Galati"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-GL",
+"info": {
+"abbr": "GL",
+"kind": "County",
+"pop": 489056,
+"popYear": "2025",
+"area": 4466,
+"flag": true,
+"facts": {
+"local": "Județul Galați",
+"river": "Danube, Siret and Prut",
+"known": "Galați's Danube shipyards and Romania's largest steelworks",
+"company": "Liberty Galați steelworks",
+"prov": "Moldavia"
+},
+"coastal": false,
+"borders": [
+"Moldova",
+"Ukraine"
+],
+"areaRank": 34,
+"of": 42
+},
+"flagKey": "ro/RO-GL",
+"capLL": [
+[
+28.046,
+45.456
+]
+]
+},
+{
+"iso": "RO-GR",
+"id": "RO-GR",
+"name": "Giurgiu",
+"names": [
+"Giurgiu",
+"Giurgiu County",
+"Județul Giurgiu"
+],
+"capitals": [
+"Giurgiu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-GR",
+"info": {
+"abbr": "GR",
+"kind": "County",
+"pop": 261198,
+"popYear": "2025",
+"area": 3526,
+"flag": true,
+"facts": {
+"local": "Județul Giurgiu",
+"river": "Danube",
+"landmark": "The Friendship Bridge to Ruse, Bulgaria",
+"known": "The Danube crossing to Bulgaria and Comana nature park",
+"prov": "Wallachia (Muntenia)",
+"castle": "Comana Monastery, where Vlad the Impaler is said to be buried"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 40,
+"of": 42
+},
+"flagKey": "ro/RO-GR",
+"capLL": [
+[
+25.84,
+43.93
+]
+]
+},
+{
+"iso": "RO-GJ",
+"id": "RO-GJ",
+"name": "Gorj",
+"names": [
+"Gorj",
+"Gorj County",
+"Județul Gorj"
+],
+"capitals": [
+"Târgu Jiu",
+"Targu Jiu",
+"Tirgu Jiu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-GJ",
+"info": {
+"abbr": "GJ",
+"kind": "County",
+"pop": 307702,
+"popYear": "2025",
+"area": 5602,
+"flag": true,
+"facts": {
+"local": "Județul Gorj",
+"landmark": "Constantin Brâncuși's Endless Column and Gate of the Kiss in Târgu Jiu",
+"person": "Constantin Brâncuși (sculptor, born in Hobița)",
+"known": "Brâncuși's sculptures and the Jiu valley coal",
+"prov": "Oltenia (Lesser Wallachia)",
+"castle": "Tismana Monastery",
+"nature": "The Parâng Mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 42
+},
+"flagKey": "ro/RO-GJ",
+"capLL": [
+[
+23.274,
+45.045
+]
+]
+},
+{
+"iso": "RO-HR",
+"id": "RO-HR",
+"name": "Harghita",
+"names": [
+"Harghita",
+"Harghita County",
+"Județul Harghita",
+"Hargita"
+],
+"capitals": [
+"Miercurea Ciuc",
+"Miercurea-Ciuc",
+"Csíkszereda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-HR",
+"info": {
+"abbr": "HR",
+"kind": "County",
+"pop": 291871,
+"popYear": "2025",
+"area": 6639,
+"flag": true,
+"facts": {
+"local": "Județul Harghita",
+"dialect": "Hungarian (Székely), spoken by most",
+"known": "The Székely Land: Lake Sfânta Ana, a crater lake, and mineral springs",
+"wonder": "Lake Sfânta Ana and the Red Lake (Lacu Roșu)",
+"prov": "Transylvania (Székely Land)",
+"nature": "The Harghita volcanic mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 42
+},
+"flagKey": "ro/RO-HR",
+"capLL": [
+[
+25.802,
+46.358
+]
+]
+},
+{
+"iso": "RO-HD",
+"id": "RO-HD",
+"name": "Hunedoara",
+"names": [
+"Hunedoara",
+"Hunedoara County",
+"Județul Hunedoara"
+],
+"capitals": [
+"Deva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-HD",
+"info": {
+"abbr": "HD",
+"kind": "County",
+"pop": 351253,
+"popYear": "2025",
+"area": 7063,
+"flag": true,
+"facts": {
+"local": "Județul Hunedoara",
+"landmark": "Corvin Castle in Hunedoara",
+"unesco": "The Dacian Fortresses of the Orăștie Mountains (Sarmizegetusa Regia)",
+"historic": "Sarmizegetusa Regia, the Dacian capital conquered by Rome in 106 AD",
+"known": "Corvin Castle, Dacian fortresses and the Jiu valley mines",
+"prov": "Transylvania",
+"castle": "Corvin Castle, Romania's largest Gothic castle",
+"nature": "The Retezat National Park"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 42
+},
+"flagKey": "ro/RO-HD",
+"capLL": [
+[
+22.917,
+45.883
+]
+]
+},
+{
+"iso": "RO-IL",
+"id": "RO-IL",
+"name": "Ialomița",
+"names": [
+"Ialomița",
+"Ialomița County",
+"Județul Ialomița",
+"Ialomita"
+],
+"capitals": [
+"Slobozia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-IL",
+"info": {
+"abbr": "IL",
+"kind": "County",
+"pop": 248786,
+"popYear": "2025",
+"area": 4453,
+"flag": true,
+"facts": {
+"local": "Județul Ialomița",
+"river": "Ialomița and Danube",
+"known": "The Bărăgan plain, Romania's granary, and Amara spa",
+"prov": "Wallachia (Muntenia)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 35,
+"of": 42
+},
+"flagKey": "ro/RO-IL",
+"capLL": [
+[
+27.382,
+44.57
+]
+]
+},
+{
+"iso": "RO-IS",
+"id": "RO-IS",
+"name": "Iași",
+"names": [
+"Iași",
+"Iași County",
+"Județul Iași",
+"Iasi"
+],
+"capitals": [
+"Iași",
+"Iasi",
+"Jassy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-IS",
+"info": {
+"abbr": "IS",
+"kind": "County",
+"pop": 780271,
+"popYear": "2025",
+"area": 5476,
+"flag": true,
+"facts": {
+"local": "Județul Iași",
+"landmark": "The Palace of Culture and the Three Hierarchs Monastery in Iași",
+"historic": "Iași, Moldavia's capital from 1564, and Romania's capital in World War I",
+"known": "Iași: universities, churches and Romania's 'cultural capital'",
+"person": "Ion Creangă (storyteller, lived in Iași)",
+"prov": "Moldavia",
+"castle": "The Three Hierarchs Monastery, carved in stone"
+},
+"coastal": false,
+"borders": [
+"Moldova"
+],
+"areaRank": 23,
+"of": 42
+},
+"flagKey": "ro/RO-IS",
+"capLL": [
+[
+27.575,
+47.168
+]
+]
+},
+{
+"iso": "RO-IF",
+"id": "RO-IF",
+"name": "Ilfov",
+"names": [
+"Ilfov",
+"Ilfov County",
+"Județul Ilfov"
+],
+"capitals": [
+"Buftea"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-IF",
+"info": {
+"abbr": "IF",
+"kind": "County",
+"pop": 604264,
+"popYear": "2025",
+"area": 1583,
+"flag": true,
+"facts": {
+"local": "Județul Ilfov",
+"known": "Bucharest's suburbs and Snagov lake",
+"landmark": "Mogoșoaia Palace",
+"city": "Voluntari",
+"prov": "Wallachia (Muntenia)",
+"castle": "Snagov Monastery on its island in the lake"
+},
+"capNote": "the county seat in law (its council meets in Bucharest, outside the county)",
+"coastal": false,
+"borders": [],
+"areaRank": 41,
+"of": 42
+},
+"flagKey": "ro/RO-IF",
+"anchorLL": [
+26.232,
+44.633
+],
+"capLL": [
+[
+25.948,
+44.561
+]
+]
+},
+{
+"iso": "RO-MM",
+"id": "RO-MM",
+"name": "Maramureș",
+"names": [
+"Maramureș",
+"Maramureș County",
+"Județul Maramureș",
+"Maramures"
+],
+"capitals": [
+"Baia Mare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-MM",
+"info": {
+"abbr": "MM",
+"kind": "County",
+"pop": 450925,
+"popYear": "2025",
+"area": 6304,
+"flag": true,
+"facts": {
+"local": "Județul Maramureș",
+"unesco": "The wooden churches of Maramureș",
+"landmark": "The Merry Cemetery at Săpânța",
+"known": "Wooden churches, carved gates and village traditions",
+"prov": "Maramureș",
+"castle": "The wooden church of Bârsana",
+"nature": "The Rodna Mountains"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 15,
+"of": 42
+},
+"flagKey": "ro/RO-MM",
+"capLL": [
+[
+23.579,
+47.659
+]
+]
+},
+{
+"iso": "RO-MH",
+"id": "RO-MH",
+"name": "Mehedinți",
+"names": [
+"Mehedinți",
+"Mehedinți County",
+"Județul Mehedinți",
+"Mehedinti"
+],
+"capitals": [
+"Drobeta-Turnu Severin",
+"Drobeta Turnu Severin",
+"Turnu Severin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-MH",
+"info": {
+"abbr": "MH",
+"kind": "County",
+"pop": 229220,
+"popYear": "2025",
+"area": 4933,
+"flag": true,
+"facts": {
+"local": "Județul Mehedinți",
+"river": "Danube",
+"landmark": "The Iron Gates dam and the ruins of Trajan's Bridge",
+"known": "The Iron Gates and the Danube gorge",
+"historic": "Trajan's Bridge (105 AD), the Romans' bridge over the Danube",
+"prov": "Oltenia (Lesser Wallachia)",
+"nature": "The Iron Gates Natural Park"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Serbia"
+],
+"areaRank": 30,
+"of": 42
+},
+"flagKey": "ro/RO-MH",
+"capLL": [
+[
+22.666,
+44.646
+]
+]
+},
+{
+"iso": "RO-MS",
+"id": "RO-MS",
+"name": "Mureș",
+"names": [
+"Mureș",
+"Mureș County",
+"Județul Mureș",
+"Mures"
+],
+"capitals": [
+"Târgu Mureș",
+"Targu Mures",
+"Tirgu Mures",
+"Marosvásárhely"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-MS",
+"info": {
+"abbr": "MS",
+"kind": "County",
+"pop": 519574,
+"popYear": "2025",
+"area": 6714,
+"flag": true,
+"facts": {
+"local": "Județul Mureș",
+"landmark": "Sighișoara's medieval citadel and clock tower",
+"unesco": "The Historic Centre of Sighișoara",
+"known": "Sighișoara, birthplace of Vlad the Impaler, and Târgu Mureș",
+"prov": "Transylvania",
+"castle": "The citadel of Sighișoara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 42
+},
+"flagKey": "ro/RO-MS",
+"capLL": [
+[
+24.558,
+46.558
+]
+]
+},
+{
+"iso": "RO-NT",
+"id": "RO-NT",
+"name": "Neamț",
+"names": [
+"Neamț",
+"Neamț County",
+"Județul Neamț",
+"Neamt"
+],
+"capitals": [
+"Piatra Neamț",
+"Piatra Neamt"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-NT",
+"info": {
+"abbr": "NT",
+"kind": "County",
+"pop": 445750,
+"popYear": "2025",
+"area": 5897,
+"flag": true,
+"facts": {
+"local": "Județul Neamț",
+"landmark": "Neamț Fortress and Agapia and Văratec monasteries",
+"wonder": "Ceahlău, the 'Olympus of Romania', and the Bicaz Gorge",
+"known": "Monasteries, Lake Bicaz and Ceahlău",
+"prov": "Moldavia",
+"castle": "Neamț Citadel and Neamț Monastery",
+"nature": "The Ceahlău massif"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 42
+},
+"flagKey": "ro/RO-NT",
+"capLL": [
+[
+26.383,
+46.94
+]
+]
+},
+{
+"iso": "RO-OT",
+"id": "RO-OT",
+"name": "Olt",
+"names": [
+"Olt",
+"Olt County",
+"Județul Olt"
+],
+"capitals": [
+"Slatina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-OT",
+"info": {
+"abbr": "OT",
+"kind": "County",
+"pop": 375641,
+"popYear": "2025",
+"area": 5498,
+"flag": true,
+"facts": {
+"local": "Județul Olt",
+"river": "Olt and Danube",
+"known": "Slatina's aluminium works and the Romanați plain",
+"company": "Alro (aluminium, Slatina)",
+"prov": "Oltenia (Lesser Wallachia)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 22,
+"of": 42
+},
+"flagKey": "ro/RO-OT",
+"capLL": [
+[
+24.371,
+44.435
+]
+]
+},
+{
+"iso": "RO-PH",
+"id": "RO-PH",
+"name": "Prahova",
+"names": [
+"Prahova",
+"Prahova County",
+"Județul Prahova"
+],
+"capitals": [
+"Ploiești",
+"Ploiesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-PH",
+"info": {
+"abbr": "PH",
+"kind": "County",
+"pop": 685562,
+"popYear": "2025",
+"area": 4716,
+"flag": true,
+"facts": {
+"local": "Județul Prahova",
+"landmark": "Peleș Castle at Sinaia",
+"known": "Peleș Castle, Sinaia and Bușteni's ski slopes, and Ploiești's oil refineries",
+"company": "Petrobrazi refinery (Ploiești)",
+"prov": "Wallachia (Muntenia)",
+"castle": "Peleș Castle, the royal summer palace",
+"nature": "The Bucegi Mountains and the Babele rocks"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 33,
+"of": 42
+},
+"flagKey": "ro/RO-PH",
+"capLL": [
+[
+26.036,
+44.947
+]
+]
+},
+{
+"iso": "RO-SM",
+"id": "RO-SM",
+"name": "Satu Mare",
+"names": [
+"Satu Mare",
+"Satu Mare County",
+"Județul Satu Mare"
+],
+"capitals": [
+"Satu Mare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-SM",
+"info": {
+"abbr": "SM",
+"kind": "County",
+"pop": 330466,
+"popYear": "2025",
+"area": 4418,
+"flag": true,
+"facts": {
+"local": "Județul Satu Mare",
+"known": "Swabian villages, the Carei castle and plum brandy",
+"prov": "Crișana and Maramureș",
+"castle": "Károlyi Castle at Carei"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Ukraine"
+],
+"areaRank": 36,
+"of": 42
+},
+"flagKey": "ro/RO-SM",
+"capLL": [
+[
+22.885,
+47.792
+]
+]
+},
+{
+"iso": "RO-SB",
+"id": "RO-SB",
+"name": "Sibiu",
+"names": [
+"Sibiu",
+"Sibiu County",
+"Județul Sibiu"
+],
+"capitals": [
+"Sibiu",
+"Hermannstadt"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-SB",
+"info": {
+"abbr": "SB",
+"kind": "County",
+"pop": 394963,
+"popYear": "2025",
+"area": 5432,
+"flag": true,
+"facts": {
+"local": "Județul Sibiu",
+"festival": "The Sibiu International Theatre Festival",
+"landmark": "Sibiu's Large Square and the Bridge of Lies",
+"known": "Sibiu's Saxon old town, European Capital of Culture in 2007",
+"prov": "Transylvania",
+"castle": "The fortified church of Biertan (UNESCO)",
+"nature": "The Făgăraș Mountains and the Transfăgărășan's north side"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 42
+},
+"flagKey": "ro/RO-SB",
+"capLL": [
+[
+24.137,
+45.797
+]
+]
+},
+{
+"iso": "RO-SV",
+"id": "RO-SV",
+"name": "Suceava",
+"names": [
+"Suceava",
+"Suceava County",
+"Județul Suceava"
+],
+"capitals": [
+"Suceava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-SV",
+"info": {
+"abbr": "SV",
+"kind": "County",
+"pop": 645930,
+"popYear": "2025",
+"area": 8553,
+"flag": true,
+"facts": {
+"local": "Județul Suceava",
+"unesco": "The painted churches of northern Moldavia (Voroneț, Sucevița, Moldovița, Humor)",
+"landmark": "Voroneț Monastery, 'the Sistine Chapel of the East'",
+"historic": "Suceava, Moldavia's capital under Stephen the Great",
+"known": "Bucovina's painted monasteries",
+"prov": "Moldavia (Bukovina)",
+"castle": "Voroneț's painted monastery, in its famous blue",
+"nature": "The Rarău and Obcinele Bucovinei mountains"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 2,
+"of": 42
+},
+"flagKey": "ro/RO-SV",
+"capLL": [
+[
+26.259,
+47.638
+]
+]
+},
+{
+"iso": "RO-SJ",
+"id": "RO-SJ",
+"name": "Sălaj",
+"names": [
+"Sălaj",
+"Sălaj County",
+"Județul Sălaj",
+"Salaj"
+],
+"capitals": [
+"Zalău",
+"Zalau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-SJ",
+"info": {
+"abbr": "SJ",
+"kind": "County",
+"pop": 211140,
+"popYear": "2025",
+"area": 3864,
+"flag": true,
+"facts": {
+"local": "Județul Sălaj",
+"historic": "Porolissum, a Roman frontier town",
+"known": "Porolissum and the Meseș hills",
+"prov": "Transylvania and Crișana"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 38,
+"of": 42
+},
+"flagKey": "ro/RO-SJ",
+"capLL": [
+[
+23.063,
+47.175
+]
+]
+},
+{
+"iso": "RO-TR",
+"id": "RO-TR",
+"name": "Teleorman",
+"names": [
+"Teleorman",
+"Teleorman County",
+"Județul Teleorman"
+],
+"capitals": [
+"Alexandria"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-TR",
+"info": {
+"abbr": "TR",
+"kind": "County",
+"pop": 313033,
+"popYear": "2025",
+"area": 5790,
+"flag": true,
+"facts": {
+"local": "Județul Teleorman",
+"river": "Danube",
+"known": "Farmland on the Danube plain, and Romania's southernmost point (Zimnicea)",
+"prov": "Wallachia (Muntenia)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 19,
+"of": 42
+},
+"flagKey": "ro/RO-TR",
+"capLL": [
+[
+25.287,
+43.902
+]
+]
+},
+{
+"iso": "RO-TM",
+"id": "RO-TM",
+"name": "Timiș",
+"names": [
+"Timiș",
+"Timiș County",
+"Județul Timiș",
+"Timis"
+],
+"capitals": [
+"Timișoara",
+"Timisoara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-TM",
+"info": {
+"abbr": "TM",
+"kind": "County",
+"pop": 667225,
+"popYear": "2025",
+"area": 8697,
+"flag": true,
+"facts": {
+"local": "Județul Timiș",
+"club": "Politehnica Timișoara",
+"landmark": "Union Square and the Orthodox cathedral in Timișoara",
+"historic": "Timișoara, where the 1989 revolution began",
+"known": "Timișoara: the first European city with electric street lighting (1884)",
+"prov": "Banat",
+"castle": "Huniade Castle in Timișoara"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Serbia"
+],
+"areaRank": 1,
+"of": 42
+},
+"flagKey": "ro/RO-TM",
+"capLL": [
+[
+21.223,
+45.759
+]
+]
+},
+{
+"iso": "RO-TL",
+"id": "RO-TL",
+"name": "Tulcea",
+"names": [
+"Tulcea",
+"Tulcea County",
+"Județul Tulcea"
+],
+"capitals": [
+"Tulcea"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-TL",
+"info": {
+"abbr": "TL",
+"kind": "County",
+"pop": 187619,
+"popYear": "2025",
+"area": 8484,
+"flag": true,
+"facts": {
+"local": "Județul Tulcea",
+"dish": "Fish borș, a sour fish soup",
+"unesco": "The Danube Delta",
+"wonder": "The Danube Delta, Europe's best-preserved delta, with its pelicans",
+"known": "The Danube Delta and the Lipovan fishing villages",
+"prov": "Dobruja",
+"nature": "The Danube Delta"
+},
+"coastal": true,
+"borders": [
+"Ukraine"
+],
+"areaRank": 4,
+"of": 42
+},
+"flagKey": "ro/RO-TL",
+"capLL": [
+[
+28.797,
+45.199
+]
+]
+},
+{
+"iso": "RO-VS",
+"id": "RO-VS",
+"name": "Vaslui",
+"names": [
+"Vaslui",
+"Vaslui County",
+"Județul Vaslui"
+],
+"capitals": [
+"Vaslui"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-VS",
+"info": {
+"abbr": "VS",
+"kind": "County",
+"pop": 365977,
+"popYear": "2025",
+"area": 5318,
+"flag": true,
+"facts": {
+"local": "Județul Vaslui",
+"historic": "The Battle of Vaslui (1475), Stephen the Great's victory over the Ottomans",
+"known": "Farmland and the Prut border with Moldova",
+"prov": "Moldavia"
+},
+"coastal": false,
+"borders": [
+"Moldova"
+],
+"areaRank": 27,
+"of": 42
+},
+"flagKey": "ro/RO-VS",
+"capLL": [
+[
+27.733,
+46.633
+]
+]
+},
+{
+"iso": "RO-VN",
+"id": "RO-VN",
+"name": "Vrancea",
+"names": [
+"Vrancea",
+"Vrancea County",
+"Județul Vrancea"
+],
+"capitals": [
+"Focșani",
+"Focsani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-VN",
+"info": {
+"abbr": "VN",
+"kind": "County",
+"pop": 331236,
+"popYear": "2025",
+"area": 4857,
+"flag": true,
+"facts": {
+"local": "Județul Vrancea",
+"drink": "Panciu and Cotești wines",
+"known": "Vineyards and the Vrancea earthquake zone",
+"prov": "Moldavia",
+"nature": "The Vrancea Mountains"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 42
+},
+"flagKey": "ro/RO-VN",
+"capLL": [
+[
+27.187,
+45.697
+]
+]
+},
+{
+"iso": "RO-VL",
+"id": "RO-VL",
+"name": "Vâlcea",
+"names": [
+"Vâlcea",
+"Vâlcea County",
+"Județul Vâlcea",
+"Valcea"
+],
+"capitals": [
+"Râmnicu Vâlcea",
+"Ramnicu Valcea",
+"Rimnicu Vilcea"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RO-VL",
+"info": {
+"abbr": "VL",
+"kind": "County",
+"pop": 340236,
+"popYear": "2025",
+"area": 5765,
+"flag": true,
+"facts": {
+"local": "Județul Vâlcea",
+"unesco": "Horezu Monastery",
+"landmark": "Cozia Monastery and the Transalpina road",
+"known": "Horezu pottery, spas and the Olt gorge",
+"prov": "Oltenia (Lesser Wallachia)",
+"castle": "Horezu Monastery",
+"nature": "The Olt gorge and the Transalpina, Romania's highest road"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 42
+},
+"flagKey": "ro/RO-VL",
+"capLL": [
+[
+24.369,
+45.1
+]
+]
+}
+]

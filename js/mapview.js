@@ -101,6 +101,8 @@
     // the overnight_v6 maps
     // Hungary: transverse Mercator on 19°E
     hungary: { name: "Hungary", factory: () => d3.geoTransverseMercator().rotate([-19, 0]), wrap: false, fit: true },
+    // Romania: stereographic centred on 25°E 46°N (as Stereo 70, Romania's national grid)
+    romania: { name: "Romania", factory: () => d3.geoStereographic().rotate([-25, -46]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
