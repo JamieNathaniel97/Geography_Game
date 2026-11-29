@@ -4,8 +4,8 @@
                 plus a few famous smaller ones (earth3_facts.EXTRA_QUAKES); each with its depth, the plate boundary
                 nearest it (PB2002, from data/earth/boundaries.json) or the plate it's inside, and a note for famous ones
   places.json   the geological wonders and the extremes (earth3_places.py), placed by Wikidata (CC0)
-  craters.json  impact craters and airbursts (earth3_craters.CRATERS, placed by Wikidata), and the fossil evidence for
-                continental drift as rough areas (earth3_craters.FOSSILS)
+  craters.json  impact craters and airbursts (earth3_craters.CRATERS, placed by Wikidata), the fossil evidence for
+                continental drift as rough areas (earth3_craters.FOSSILS), and famous fossil sites (FOSSIL_SITES)
   seafloor.png  the age of the ocean floor (Seton et al. 2020, EarthByte, CC BY 4.0; the 6-minute grid, GTS2012) as a
                 greyscale image at 0.2 degrees (the grey level is the age), coloured by the app
   ranges.json   about 45 named mountain ranges from the GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0),
@@ -200,7 +200,7 @@ def places():
 
 
 def craters():
-    wd = wikidata([c["wiki"] for c in CR.CRATERS])
+    wd = wikidata([c["wiki"] for c in CR.CRATERS + CR.FOSSIL_SITES])
     rows = []
     for c in CR.CRATERS:
         w = wd.get(c["wiki"]) or {}; ll = c["ll"]
@@ -225,8 +225,20 @@ def craters():
         g = unary_union(polys)
         feats.append({"type": "Feature", "geometry": d3_geom(g), "properties": {k: f[k] for k in ("id", "name", "what", "age", "note")}
                       | {"labels": [[a[0], a[1]] for a in f["areas"]]}})
-    print(f"craters: {len(rows)}; fossils: {len(feats)}")
-    write("craters.json", {"craters": rows, "fossils": {"type": "FeatureCollection", "features": feats}})
+    sites = []
+    for s in CR.FOSSIL_SITES:
+        w = wd.get(s["wiki"]) or {}; ll = s["ll"]
+        if w.get("ll"):
+            km = GEOD.inv(ll[0], ll[1], w["ll"][0], w["ll"][1])[2] / 1000
+            if km > 60:
+                print(f"   ! {s['name']}: Wikidata {w['ll']} is {km:.0f} km from {ll}: kept mine")
+            else:
+                ll = w["ll"]
+        else:
+            print(f"   - {s['name']}: no Wikidata position; mine")
+        sites.append(dict(name=s["name"], country=s["country"], ll=ll, age=s["age"], found=s["found"], note=s["note"]))
+    print(f"craters: {len(rows)}; fossils: {len(feats)}; fossil sites: {len(sites)}")
+    write("craters.json", {"craters": rows, "fossils": {"type": "FeatureCollection", "features": feats}, "sites": sites})
 
 
 AGE_URL = "https://www.earthbyte.org/webdav/ftp/earthbyte/agegrid/2020/Grids/age.2020.1.GTS2012.6m.xyz"

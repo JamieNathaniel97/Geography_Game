@@ -20,10 +20,9 @@
     { id: "quakes", label: "Earthquakes", desc: "every one of magnitude 7 or more since 1900" },
     { id: "live", label: "Live earthquakes", desc: "the last 30 days, magnitude 4.5 and up (needs the internet)" },
     { id: "ranges", label: "Mountain ranges", desc: "45 great ranges, by how they formed" },
-    { id: "wonders", label: "Geological wonders", desc: "44 famous landforms and how they formed" },
-    { id: "extremes", label: "Extremes", desc: "the highest, lowest, deepest, hottest, coldest…" },
+    { id: "places", label: "Wonders & records", desc: "famous landforms (stars) and the highest, deepest, hottest… (badges)" },
     { id: "craters", label: "Impact craters", desc: "29 craters and 3 airbursts, at their real size" },
-    { id: "fossils", label: "Fossils of drift", desc: "the four fossils that show the continents were joined" },
+    { id: "fossils", label: "Fossils", desc: "31 famous fossil sites, and the fossils that show the continents were joined" },
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
@@ -35,20 +34,19 @@
     { label: "Currents & winds", on: ["currents", "winds"] },
     { label: "Earthquakes", on: ["quakes", "live", "boundaries"] },
     { label: "Mountains", on: ["ranges", "boundaries"] },
-    { label: "Wonders & records", on: ["wonders", "extremes"] },
     { label: "Drift evidence", on: ["fossils", "ranges", "boundaries"] },
     { label: "Seafloor spreading", on: ["seafloor", "features", "boundaries"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", wonders: "places.json", extremes: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
 
   const E = {
-    on: new Set(Array.isArray(saved.on) ? saved.on.filter(id => FILES[id]) : DEFAULT),
+    on: new Set(Array.isArray(saved.on) ? saved.on.map(id => (id === "wonders" || id === "extremes" ? "places" : id)).filter(id => FILES[id]) : DEFAULT), // (the wonders and the extremes were two layers until 2026-11-29)
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
     hits: { volc: [], hot: [], quake: [], live: [], place: [], crater: [] },
@@ -117,9 +115,7 @@
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
     if (id === "craters") return d.craters;
-    if (id === "fossils") return d.fossils;
-    if (id === "wonders") return d.wonders;
-    if (id === "extremes") return d.extremes;
+    if (id === "fossils") { d.fossils.sites = d.sites; return d.fossils; }
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
@@ -228,7 +224,7 @@
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
       ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
       crater: v("--e-crater"), fossils: FOSSIL_IDS.reduce((o, k) => (o[k] = v("--e-f-" + k), o), {}),
-      wonder: v("--e-wonder"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
+      wonder: v("--e-wonder"), fossil: v("--e-fossil"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -379,8 +375,8 @@
     if (on("live")) drawLive(view, ctx, ppd);
     if (on("volcanoes")) drawVolcanoes(view, ctx, ppd);
     if (on("hotspots")) drawHotspots(view, ctx, ppd);
-    if (on("wonders")) drawPlaces(view, ctx, D.wonders, "wonder");
-    if (on("extremes")) drawPlaces(view, ctx, D.extremes, "extreme");
+    if (on("places")) { drawPlaces(view, ctx, D.places.wonders, "wonder"); drawPlaces(view, ctx, D.places.extremes, "extreme"); }
+    if (on("fossils")) drawFossilSites(view, ctx);
     // labels: oceans and plates first, then the named lines, the seas, the volcanoes
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
@@ -766,6 +762,20 @@
       }
     }
   }
+  // famous fossil sites: an ammonite (a coiled shell)
+  function drawFossilSites(view, ctx) {
+    const col = E.col;
+    for (const o of E.data.fossils.sites) {
+      const sel = E.sel && E.sel.o === o, c = sel ? col.sel : col.fossil;
+      for (const [x, y] of screenPts(view, o.ll, 12)) {
+        ctx.beginPath(); ctx.arc(x, y, 6.5, 0, 2 * Math.PI); ctx.fillStyle = c; ctx.fill(); ctx.lineWidth = 1.2; ctx.strokeStyle = col.panel; ctx.stroke();
+        ctx.beginPath(); // (the coil: a spiral from the middle out)
+        for (let i = 0; i <= 24; i++) { const a = i * 0.55, r = 0.4 + i * 0.2; ctx[i ? "lineTo" : "moveTo"](x + r * Math.cos(a), y + r * Math.sin(a)); }
+        ctx.lineWidth = 1.2; ctx.strokeStyle = col.panel; ctx.stroke();
+        E.hits.place.push({ o, x, y, kind: "site" });
+      }
+    }
+  }
   function drawRangeLabels(view, ctx, ppd, fits) {
     E.data.ranges.features.forEach(f => {
       const p = f.properties, px = Math.sqrt(p.area) / 111 * ppd;
@@ -883,7 +893,7 @@
       let cd = 13; E.hits.crater.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < cd) { cd = d; best = { kind: "crater", o: h.o, id: h.o.name }; } });
       if (!best) { const inR = E.hits.crater.filter(h => Math.hypot(h.x - x, h.y - y) < h.r).sort((a, b) => a.r - b.r)[0]; if (inR) best = { kind: "crater", o: inR.o, id: inR.o.name }; }
     }
-    if (!best && (on("wonders") || on("extremes"))) {
+    if (!best && (on("places") || on("fossils"))) {
       let pd = 13; E.hits.place.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < pd) { pd = d; best = { kind: h.kind, o: h.o, id: h.o.name }; } });
     }
     if (!best && (on("quakes") || on("live"))) { // (the nearest, or the one the tap is inside: the biggest circles reach furthest)
@@ -1032,6 +1042,10 @@
       card({ name: p.name, sub: p.what, rows: [["Lived", p.age], ["Also here", (h.also || []).map(f => f.properties.name).join(", ")]],
         note: p.note + (h.also && h.also.length ? " Tap again for the next fossil found here." : ""),
         credit: "Areas drawn roughly from the classic map of the evidence (Snider-Pellegrini 1858, du Toit 1937)." });
+    } else if (h.kind === "site") {
+      const o = h.o;
+      card({ name: o.name, sub: "Fossil site · " + o.country, rows: [["Age", o.age], ["Found here", o.found]],
+        note: o.note, credit: "Written for Gaia Quest from general reference sources; positions from Wikidata." });
     } else if (h.kind === "wonder") {
       const o = h.o;
       card({ name: o.name, sub: [o.kind, o.country].filter(Boolean).join(" · "), rows: [["How old", o.age || ""], ["Record", ""]],
