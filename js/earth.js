@@ -27,6 +27,7 @@
     { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
     { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
     { id: "drain", label: "Drain the ocean", desc: "the sea floor without the water" },
+    { id: "sealevel", label: "Sea level", desc: "raise or lower the sea: the ice age to all the ice melted" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -43,14 +44,15 @@
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", sealevel: "level.png", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries, level: E.level })); } catch (e) { /* private mode */ } };
 
   const E = {
     on: new Set(Array.isArray(saved.on) ? saved.on.map(id => (id === "wonders" || id === "extremes" ? "places" : id)).filter(id => FILES[id]) : DEFAULT), // (the wonders and the extremes were two layers until 2026-11-29)
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
+    level: typeof saved.level === "number" ? saved.level : -120, // the sea-level layer's level, metres from today's
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
     hits: { volc: [], hot: [], quake: [], live: [], place: [], crater: [] },
   };
@@ -62,6 +64,8 @@
     if (id === "seafloor") return needSeafloor();
     if (id === "climate") return loadRaster("climate", "data/earth/climate.png", CLIMATE_LUT);
     if (id === "drain") return needDrain();
+    if (id === "sealevel") { E.loading.sealevel = loadCodes("data/earth/level.png").then(S => { E.data.sealevel = Object.assign(S, { flat: null, flatFor: null, globe: null, globeKey: "", at: null });
+      if (E.view) E.view.requestDraw(); return S; }).catch(() => { delete E.loading.sealevel; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); }); return E.loading.sealevel; }
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
@@ -258,6 +262,48 @@
     }).catch(() => { delete E.loading.drain; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading.drain;
   }
+  // ----- the sea level (data/earth/level.png: the height at 0.1°, grey level = height + 150 m): at a level L, the land below
+  // it is flooded (blue) and the sea floor above it is dry land (sand); coloured afresh when the level changes
+  const LEVEL_FLOOD = [60, 141, 187], LEVEL_LAND = [201, 195, 143];
+  function levelWorld(S, L) {
+    if (S.at === L) return;
+    S.at = L; S.flatFor = null; S.globeKey = "";
+    const W = S.W, H = S.H, c = L + 150;
+    if (!S.world) { S.world = document.createElement("canvas"); S.world.width = W; S.world.height = H; S.rgba = new Uint8ClampedArray(W * H * 4); }
+    const d = S.rgba;
+    for (let i = 0, o = 0; i < S.codes.length; i++, o += 4) {
+      const v = S.codes[i]; // (150: sea level today)
+      if (v >= 150 && v < c) { d[o] = LEVEL_FLOOD[0]; d[o + 1] = LEVEL_FLOOD[1]; d[o + 2] = LEVEL_FLOOD[2]; d[o + 3] = 235; }
+      else if (v < 150 && v >= c) { d[o] = LEVEL_LAND[0]; d[o + 1] = LEVEL_LAND[1]; d[o + 2] = LEVEL_LAND[2]; d[o + 3] = 255; }
+      else d[o + 3] = 0;
+    }
+    S.world.getContext("2d").putImageData(new ImageData(d, W, H), 0, 0);
+  }
+  const LEVEL_TEXT = [ // [up to this level, what it was or would be like, the places]
+    [-100, "The last ice age, about 20,000 years ago", "Britain was joined to Europe across Doggerland, Asia to America by the Bering land bridge, Australia to New Guinea (Sahul), and Indonesia's islands to Asia (Sundaland). People walked into the Americas this way."],
+    [-50, "The ice melting, about 15,000 to 11,000 years ago", "The great ice sheets melted and the sea rose fast, sometimes several metres a century. The Bering land bridge went under."],
+    [-10, "About 10,000 to 8,000 years ago", "Doggerland's last hills sank under the North Sea about 8,000 years ago, making Britain an island; the Black Sea may have flooded then too."],
+    [0, "Today's sea level, near enough", "The sea has stayed within a few metres of today's level for about 6,000 years, while the first cities grew."],
+    [10, "A rise within reach of this century and the next", "Today's sea is rising about 4 mm a year and speeding up; a metre or more is possible by 2100-2150. A few metres would flood low-lying deltas and coasts: Bangladesh, the Nile delta, the Netherlands, Florida, Shanghai."],
+    [40, "If Greenland and West Antarctica melted", "Greenland's ice holds about 7 m of sea-level rise and West Antarctica's about 3-5 m: many coastal cities would be underwater."],
+    [70, "If all the ice melted", "All the ice on Earth would raise the sea by about 70 m: London, New York, Shanghai and much of Florida, the Netherlands, Bangladesh and the Amazon basin would be under the sea. It would take thousands of years."]];
+  const levelText = L => LEVEL_TEXT.find(x => L <= x[0]) || LEVEL_TEXT[LEVEL_TEXT.length - 1];
+  function syncLevelBar() {
+    const show = !!E.view && E.on.has("sealevel");
+    $("levelBar").hidden = !show; if (!show) return;
+    const L = E.level;
+    $("levelName").textContent = `Sea level: ${L > 0 ? "+" : L < 0 ? "−" : ""}${Math.abs(L)} m`;
+    if (+$("levelRange").value !== L) $("levelRange").value = L;
+    $("levelBar").querySelectorAll("[data-lv]").forEach(b => b.classList.toggle("on", +b.dataset.lv === L));
+    $("levelBar").classList.toggle("below", !$("monthBar").hidden);
+  }
+  function setLevel(L) {
+    E.level = Math.max(-130, Math.min(70, Math.round(L))); save();
+    if (E.sel && E.sel.kind === "sealevel") showCard(E.sel);
+    syncLevelBar(); if (E.view) E.view.requestDraw();
+  }
+  $("levelRange").addEventListener("input", e => setLevel(+e.target.value));
+  $("levelBar").querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => setLevel(+b.dataset.lv); });
   // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude)
   function drawDrainTiles(view, ctx, S) {
     const T = S.tiles, t = view.t, dpr = view.dpr, Wk = view.BW * t.k;
@@ -339,7 +385,7 @@
             const cc = Math.sqrt(1 - rho2), lat = Math.asin(cc * sp + y * cp) / RAD;
             let lon = lon0 + Math.atan2(x, cc * cp - y * sp) / RAD; lon = ((lon + 180) % 360 + 360) % 360;
             const n = Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W));
-            if (RGBA) { const o = n * 4; d[i] = RGBA[o]; d[i + 1] = RGBA[o + 1]; d[i + 2] = RGBA[o + 2]; d[i + 3] = 255; continue; }
+            if (RGBA) { const o = n * 4; d[i] = RGBA[o]; d[i + 1] = RGBA[o + 1]; d[i + 2] = RGBA[o + 2]; d[i + 3] = RGBA[o + 3]; continue; }
             const o = ages[n] * 4; d[i] = LUT[o]; d[i + 1] = LUT[o + 1]; d[i + 2] = LUT[o + 2]; d[i + 3] = LUT[o + 3];
           }
         }
@@ -349,7 +395,7 @@
     }
     ctx.restore();
     const G = view.geo, light = view.mode === "globe" && view.moving;
-    if (G) {
+    if (G && keep !== "none") {
       ctx.globalCompositeOperation = keep === "land" ? "destination-in" : "destination-out";
       paint(view, light ? "mask110" : "mask50", light ? G.f110 : G.f50, { fill: "#000" }, ctx);
       ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
@@ -482,6 +528,7 @@
       if (f < 1) requestAnimationFrame(() => view.requestDraw());
     } else E.drainT0 = 0;
     if (on("seafloor")) drawSeafloor(view);
+    if (on("sealevel")) { levelWorld(D.sealevel, E.level); if (E.level !== 0) drawRaster(view, D.sealevel, 0.85, "none"); }
     if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
       const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
@@ -554,7 +601,7 @@
     if (on("volcanoes") && ppd > 6) E.hits.volc.forEach(h => { if (h.v.pri === 0 || ppd > 25) label(ctx, h.v.name, h.x + 7, h.y + 1, fits, { colour: col.fg, align: "left", size: 10 }); });
     ctx.restore();
     kick(); // (the moving dashes follow the map)
-    syncMonthBar();
+    syncMonthBar(); syncLevelBar();
   }
   // ----- the moving currents and winds, on a canvas of their own over the map, so only they are drawn again each frame
   // (about 30 a second; none while the app is hidden; still when the phone asks for less motion). Water: a ribbon with
@@ -1093,6 +1140,9 @@
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
       const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
+    if (on("sealevel")) { // (anywhere: what this level means, and this place's height)
+      const v = rasterCode(D.sealevel, ll); return { kind: "sealevel", o: { h: v - 150 }, ll, id: "level" };
+    }
     if (on("drain") && !view.landAt(x, y) && E.data.depth) {
       const v = rasterCode(E.data.depth, ll); if (v !== 255) return { kind: "depth", o: { depth: v * 100 }, ll, id: ll.map(q => q.toFixed(1)).join(",") };
     }
@@ -1189,6 +1239,13 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "sealevel") {
+      const L = E.level, [, title, text] = levelText(L), hh = h.o.h, sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
+      const here = hh >= 104 ? "high ground: dry at any of these levels" : hh <= -150 ? "deep sea: under water at any of these levels"
+        : hh >= 0 ? (hh < L ? `about ${hh} m above today's sea: flooded at this level` : `about ${hh} m above today's sea: still dry`)
+        : (-hh <= -L ? `about ${-hh} m under today's sea: dry land at this level` : `about ${-hh} m under today's sea`);
+      card({ name: `Sea level ${sgn(L)} m`, sub: title, rows: [["This spot", here]], note: text,
+        credit: "Heights and depths: NOAA ETOPO 2022 (public domain), at about 10 km detail; coasts are rough at this scale." });
     } else if (h.kind === "depth") {
       const dm = h.o.depth, sea = E.data.seas && E.data.seas.features.filter(f => d3.geoContains(f, h.ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
       card({ name: dm < 50 ? "Shallow sea floor" : `Sea floor about ${num(dm)} m down`, sub: sea ? sea.properties.name : "The drained ocean",

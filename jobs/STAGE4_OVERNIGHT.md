@@ -58,7 +58,7 @@ Tick each part when its commit is made (or mark it "waiting: see the review").
    seconds; taps give the depth there and the named feature (from the existing ridges and trenches, seas). The ridges
    and trenches then show by themselves (geoscience.md's improvement idea 4: make the lines thinner guides while the
    relief is on).
-4. [ ] **Sea-level slider:** from the same grid: the coast at any level from -130 m (the ice age) to +70 m (all the ice
+4. [x] **Sea-level slider:** from the same grid: the coast at any level from -130 m (the ice age) to +70 m (all the ice
    melted), drawn as the land growing or flooding, with a slider (and marks for -120 m, today, +70 m) and a card for the
    level (what's flooded or what appears: Doggerland, the Bering land bridge, Sundaland).
 5. [ ] **Glaciers and the ice age:** today's glaciers and ice sheets (Natural Earth, public domain); an "ice age" view:
