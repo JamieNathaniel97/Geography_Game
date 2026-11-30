@@ -61,7 +61,7 @@ Tick each part when its commit is made (or mark it "waiting: see the review").
 4. [x] **Sea-level slider:** from the same grid: the coast at any level from -130 m (the ice age) to +70 m (all the ice
    melted), drawn as the land growing or flooding, with a slider (and marks for -120 m, today, +70 m) and a card for the
    level (what's flooded or what appears: Doggerland, the Bering land bridge, Sundaland).
-5. [ ] **Glaciers and the ice age:** today's glaciers and ice sheets (Natural Earth, public domain); an "ice age" view:
+5. [x] **Glaciers and the ice age:** (ice-age sheets drawn by hand: see the review) today's glaciers and ice sheets (Natural Earth, public domain); an "ice age" view:
    the Last Glacial Maximum's ice sheets (published reconstructions: check licences; Dalton et al. 2020 for North
    America, DATED for Eurasia, or another open set) with the sea at -120 m (the slider's level), and cards (the ice
    sheet, how thick, when it melted; the land bridges).

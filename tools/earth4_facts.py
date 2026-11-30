@@ -66,3 +66,41 @@ RIVERS = {
 }
 # (other names for the same rivers in Natural Earth)
 RIVERS["Huang"] = RIVERS["Yellow"]
+
+
+# ----- the ice sheets of the last ice age (the Last Glacial Maximum, about 26,000-19,000 years ago), drawn by hand from the
+# standard maps (Ehlers and Gibbard's compilations, Batchelor et al. 2019, Dyke 2004): general shapes, not measured, as
+# the currents and winds are. [lon, lat] rings. Greenland, Antarctica and Iceland are today's outlines grown out to about
+# the edge of their continental shelves (BUFFER, in degrees) in tools/build_earth4.py.
+LGM = [
+    dict(id="namerica", name="Laurentide and Cordilleran ice sheets", where="North America",
+         thick="up to about 3-4 km thick", gone="mostly melted by about 7,000 years ago",
+         note="Ice covered almost all of Canada and the northern United States, as far south as where New York, Chicago and Seattle are now. Its weight pressed the land down, and its melting left the Great Lakes, Hudson Bay and thousands of lakes on the Canadian Shield.",
+         ring=[[-152, 58], [-145, 60.5], [-140, 60], [-134, 57], [-130, 53], [-127, 50], [-124, 48], [-122, 47], [-120, 48.5], [-116, 48.8], [-113, 49],
+               [-111, 48.5], [-104, 48], [-98, 45.5], [-95, 43.5], [-93.5, 41.6], [-91, 42.5], [-89, 41], [-88, 39.5], [-85, 39.2], [-82, 40], [-80, 41.2],
+               [-75.5, 41], [-73, 40.8], [-70, 41.3], [-66, 43], [-60, 43.5], [-53, 46.5], [-52, 50], [-57, 55], [-61, 58.5], [-64, 62], [-62, 66], [-66, 70],
+               [-72, 74], [-78, 76], [-75, 79], [-70, 82.5], [-85, 82.5], [-100, 80.5], [-115, 78.5], [-123, 75], [-125, 71], [-130, 69.5], [-134, 68],
+               [-138, 65], [-141, 62.5], [-148, 63], [-153, 61], [-156, 58.5], [-152, 58]]),
+    dict(id="eurasia", name="Eurasian ice sheet", where="Northern Europe and the Barents and Kara Seas",
+         thick="up to about 3 km thick over Scandinavia", gone="melted by about 10,000 years ago",
+         note="The Scandinavian, British-Irish and Barents-Kara ice sheets joined into one, from Ireland to Siberia. It reached Berlin, Warsaw and Moscow's outskirts; Scandinavia is still rising back up, by up to about 1 cm a year, now the weight has gone.",
+         ring=[[-11.5, 51.5], [-10, 55.5], [-9, 58.5], [-6, 61.5], [-2, 62], [3, 63], [8, 65], [12, 67.5], [14, 69.5], [17, 71], [22, 72.5], [15, 75],
+               [10, 79.5], [18, 81.5], [32, 81.5], [45, 81.5], [60, 81.5], [70, 79], [80, 77.5], [90, 76.5], [100, 77.5], [104, 76], [95, 74.5], [86, 73.5],
+               [72, 73], [65, 70.5], [58, 68], [53, 67.5], [45, 66.5], [40, 63.5], [37, 61], [35, 58.5], [32, 56], [28, 54.5], [24, 54], [20, 53.5],
+               [16, 52.8], [12, 53.4], [9.5, 53.8], [8.5, 55], [8, 57.5], [4, 57], [1, 55.5], [0.5, 53.5], [-1.5, 52.6], [-3, 52], [-4.7, 51.6], [-6, 52],
+               [-8, 51.4], [-10.5, 51.2], [-11.5, 51.5]]),
+    dict(id="alps", name="Alpine ice cap", where="The Alps", thick="up to about 2 km thick in the valleys", gone="melted back by about 15,000 years ago",
+         note="Glaciers filled the Alps' valleys and spread onto the plains; they carved the deep lakes at the mountains' feet: Geneva, Constance, Como, Garda.",
+         ring=[[5.5, 45.5], [7, 44.5], [8.5, 45.7], [10.5, 45.5], [13, 46], [15, 47], [13.5, 47.9], [11, 47.9], [8.5, 47.8], [6.5, 47.2], [5.5, 45.5]]),
+    dict(id="patagonia", name="Patagonian ice sheet", where="The southern Andes", thick="up to about 1.5 km thick", gone="shrank back by about 15,000 years ago",
+         note="A long ice sheet along the Andes from about 38°S to Cape Horn; today's Patagonian ice fields are what's left of it.",
+         ring=[[-75.5, -55], [-74.5, -50], [-73.8, -44], [-72.5, -39], [-71, -38.5], [-71, -44], [-71.3, -48], [-71.5, -52], [-68.5, -54], [-66.5, -55.2], [-70, -56], [-75.5, -55]]),
+]
+BUFFER = {"GRL": (2.0, dict(id="greenland", name="Greenland ice sheet (ice age)", where="Greenland", thick="about 3 km thick, as today",
+                             gone="still there: it shrank back from the edge of the shelf",
+                             note="Bigger than today: it reached out to the edge of the continental shelf, and may have touched the North American ice in the north.")),
+          "ATA": (2.0, dict(id="antarctica", name="Antarctic ice sheet (ice age)", where="Antarctica", thick="up to about 4.8 km thick, as today",
+                             gone="still there: it shrank back from the edge of the shelf",
+                             note="Bigger than today, grounded out to near the edge of the continental shelf; together with Greenland it holds enough ice today to raise the sea by about 65 m.")),
+          "ISL": (1.5, dict(id="iceland", name="Icelandic ice sheet", where="Iceland", thick="up to about 2 km thick", gone="melted by about 10,000 years ago",
+                             note="Ice covered all of Iceland and reached out over its shelf."))}

@@ -28,6 +28,8 @@
     { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
     { id: "drain", label: "Drain the ocean", desc: "the sea floor without the water" },
     { id: "sealevel", label: "Sea level", desc: "raise or lower the sea: the ice age to all the ice melted" },
+    { id: "glaciers", label: "Glaciers & ice sheets", desc: "today's ice on land and the Antarctic ice shelves" },
+    { id: "iceage", label: "Ice age", desc: "the ice sheets and coasts of 20,000 years ago" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -40,11 +42,13 @@
     { label: "Mountains", on: ["ranges", "boundaries"] },
     { label: "Drift evidence", on: ["fossils", "ranges", "boundaries"] },
     { label: "Seafloor spreading", on: ["seafloor", "features", "boundaries"] },
+    { label: "Water & ice", on: ["drain", "rivers", "glaciers"] },
+    { label: "Ice age", on: ["iceage"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", sealevel: "level.png", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", sealevel: "level.png", glaciers: "ice.json", iceage: "ice.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries, level: E.level })); } catch (e) { /* private mode */ } };
@@ -64,6 +68,7 @@
     if (id === "seafloor") return needSeafloor();
     if (id === "climate") return loadRaster("climate", "data/earth/climate.png", CLIMATE_LUT);
     if (id === "drain") return needDrain();
+    if (id === "iceage") need("sealevel"); // (the ice age's coasts: the sea at -120 m)
     if (id === "sealevel") { E.loading.sealevel = loadCodes("data/earth/level.png").then(S => { E.data.sealevel = Object.assign(S, { flat: null, flatFor: null, globe: null, globeKey: "", at: null });
       if (E.view) E.view.requestDraw(); return S; }).catch(() => { delete E.loading.sealevel; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); }); return E.loading.sealevel; }
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -129,6 +134,8 @@
       d.byRank = [[], [], []]; d.features.forEach(f => d.byRank[f.properties.rank <= 3 ? 0 : f.properties.rank <= 5 ? 1 : 2].push(f));
       d.named = d.features.filter(f => f.properties.name && (f.properties.length || f.properties.rank <= 4));
     }
+    if (id === "glaciers") { d.today.features.forEach(fixWinding); return d.today; }
+    if (id === "iceage") { d.lgm.features.forEach(f => { fixWinding(f); f.properties.label = d3.geoCentroid(f); }); return d.lgm; }
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
     if (id === "hotspots") {
@@ -416,7 +423,7 @@
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
       ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
       crater: v("--e-crater"), fossils: FOSSIL_IDS.reduce((o, k) => (o[k] = v("--e-f-" + k), o), {}),
-      wonder: v("--e-wonder"), fossil: v("--e-fossil"), river: v("--e-river"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
+      wonder: v("--e-wonder"), fossil: v("--e-fossil"), river: v("--e-river"), ice: v("--e-ice"), iceEdge: v("--e-ice-edge"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -528,6 +535,19 @@
       if (f < 1) requestAnimationFrame(() => view.requestDraw());
     } else E.drainT0 = 0;
     if (on("seafloor")) drawSeafloor(view);
+    if (on("iceage") && D.sealevel) { // (the coasts of the ice age: the sea 120 m lower; its own copy of the heights' colours)
+      if (!E.iceSea) E.iceSea = { W: D.sealevel.W, H: D.sealevel.H, codes: D.sealevel.codes, flat: null, flatFor: null, globe: null, globeKey: "", at: null };
+      levelWorld(E.iceSea, -120); drawRaster(view, E.iceSea, 0.85, "none");
+    }
+    if (on("iceage")) {
+      paint(view, "lgm", D.iceage.features, { fill: col.ice, alpha: 0.82 });
+      paint(view, "lgm", D.iceage.features, { stroke: col.iceEdge, width: 1.4, alpha: 0.9, dash: [6, 3] });
+      if (sel && sel.kind === "icesheet") paint(view, "sel:lgm" + sel.id, [sel.o], { stroke: col.sel, width: 3, alpha: 0.9 });
+    }
+    if (on("glaciers")) {
+      paint(view, "ice-today", D.glaciers.features, { fill: col.ice, alpha: 0.95 });
+      paint(view, "ice-today", D.glaciers.features, { stroke: col.iceEdge, width: 0.8, alpha: 0.9 });
+    }
     if (on("sealevel")) { levelWorld(D.sealevel, E.level); if (E.level !== 0) drawRaster(view, D.sealevel, 0.85, "none"); }
     if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
@@ -589,6 +609,8 @@
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
     if (on("ranges")) drawRangeLabels(view, ctx, ppd, fits);
+    if (on("iceage") && ppd > 1.2) D.iceage.features.forEach(f => screenPts(view, f.properties.label, 0).forEach(([x, y]) =>
+      label(ctx, f.properties.name.replace(/ \(ice age\)$/, ""), x, y, fits, { size: 11, italic: true, colour: col.iceEdge })));
     if (on("fossils") && ppd > 1.5) D.fossils.features.forEach(f => f.properties.labels.forEach(ll => screenPts(view, ll, 0).forEach(([x, y]) =>
       label(ctx, f.properties.name, x, y, fits, { size: 10.5, italic: true, colour: col.fossils[f.properties.id] }))));
     if (on("craters") && ppd > 2.5) E.hits.crater.forEach(h => label(ctx, h.o.name, h.x + Math.max(8, h.r + 3), h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
@@ -1140,6 +1162,12 @@
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
       const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
+    if (on("iceage")) {
+      const s = D.iceage.features.find(f => d3.geoContains(f, ll)); if (s) return { kind: "icesheet", o: s, id: s.properties.id };
+    }
+    if (on("glaciers")) {
+      const g = D.glaciers.features.find(f => d3.geoContains(f, ll)); if (g) return { kind: "glacier", o: g, id: g.properties.kind };
+    }
     if (on("sealevel")) { // (anywhere: what this level means, and this place's height)
       const v = rasterCode(D.sealevel, ll); return { kind: "sealevel", o: { h: v - 150 }, ll, id: "level" };
     }
@@ -1239,6 +1267,15 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "icesheet") {
+      card({ name: p.name, sub: `Ice age, about 20,000 years ago · ${p.where}`, rows: [["Thickness", p.thick], ["Since", p.gone]], note: p.note,
+        credit: p.id === "greenland" || p.id === "antarctica" || p.id === "iceland" ? "Today's outline grown out to the shelf edge: a rough picture." : "Drawn by hand from the standard maps of the last ice age: general shapes, not measured." });
+    } else if (h.kind === "glacier") {
+      const shelf = p.kind === "shelf";
+      card({ name: shelf ? "Ice shelf" : "Glacier or ice sheet", sub: shelf ? "Floating ice, fed by Antarctica's glaciers" : "Ice on land, today",
+        note: shelf ? "An ice shelf is the floating edge of an ice sheet, hundreds of metres thick, where glaciers flow out over the sea. When parts break off they become icebergs; the shelves hold back the ice behind them."
+          : "About a tenth of the land is under ice today, most of it in Antarctica (about 90% of all the ice) and Greenland. It holds about two-thirds of the world's fresh water; if it all melted the sea would rise by about 70 m.",
+        credit: "Glaciers and ice shelves: Natural Earth (public domain)." });
     } else if (h.kind === "sealevel") {
       const L = E.level, [, title, text] = levelText(L), hh = h.o.h, sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
       const here = hh >= 104 ? "high ground: dry at any of these levels" : hh <= -150 ? "deep sea: under water at any of these levels"

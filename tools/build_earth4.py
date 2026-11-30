@@ -16,6 +16,10 @@
   level.png     the height near sea level at 0.1° for the sea-level slider: grey level = height + 150 m (0-254, so -150
                 m to +104 m, clamped)
 
+  ice.json      today's glaciers, ice caps and ice shelves (Natural Earth 1:50m, public domain), and the ice sheets of the
+                last ice age (earth4_facts.LGM, drawn by hand from the standard maps; Greenland, Antarctica and Iceland
+                grown out to their shelves)
+
 Downloads go to tools/downloads/earth4/ (git-ignored), fetched if missing. Needs rasterio (pip install rasterio).
   python tools/build_earth4.py [climate ...]
 """
@@ -134,6 +138,36 @@ def drain():
     print(f"   drain/world.jpg: {(out / 'world.jpg').stat().st_size // 1024} KB; {len(have)} tiles, {total // 1024} KB; {sizes}")
 
 
+def glaciers():
+    import json
+    sys.path.insert(0, str(ROOT / "tools"))
+    import geopack
+    import earth4_facts as F
+    from build_earth import rnd, d3_geom
+    from shapely.geometry import shape, Polygon, box
+    from shapely.ops import unary_union
+    ne = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/"
+    today = []
+    for name, kind in (("ne_50m_glaciated_areas", "glacier"), ("ne_50m_antarctic_ice_shelves_polys", "shelf")):
+        src = fetch(ne + name + ".geojson", SRC / "ice" / (name + ".geojson"))
+        g = unary_union([shape(f["geometry"]).buffer(0) for f in json.loads(src.read_text(encoding="utf8"))["features"]]).simplify(0.02)
+        today.append({"type": "Feature", "geometry": d3_geom(g), "properties": {"kind": kind}})
+    lgm = []
+    for s in F.LGM:
+        g = Polygon(s["ring"]).buffer(0).simplify(0.02)
+        lgm.append({"type": "Feature", "geometry": d3_geom(g), "properties": {k: v for k, v in s.items() if k != "ring"}})
+    countries = json.loads((ROOT / "tools" / "downloads" / "ne10" / "ne_10m_admin_0_countries.geojson").read_text(encoding="utf8"))["features"]
+    for a3, (deg, info) in F.BUFFER.items():
+        c = next(f for f in countries if f["properties"].get("ADM0_A3") == a3)
+        g = shape(c["geometry"]).buffer(0)
+        g = g.buffer(deg, quad_segs=4).intersection(box(-180, -89.99, 180, 89.99)).simplify(0.05)
+        lgm.append({"type": "Feature", "geometry": d3_geom(g), "properties": info})
+    out = OUT / "ice.json"
+    out.write_text(geopack.dumps(rnd({"today": {"type": "FeatureCollection", "features": today}, "lgm": {"type": "FeatureCollection", "features": lgm}}),
+                                 ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print(f"   ice.json: {out.stat().st_size // 1024} KB; ice-age sheets: {len(lgm)}")
+
+
 def climate():
     import numpy as np
     import rasterio
@@ -152,5 +186,5 @@ def climate():
 
 
 if __name__ == "__main__":
-    for w in sys.argv[1:] or ["climate", "rivers", "drain"]:
+    for w in sys.argv[1:] or ["climate", "rivers", "drain", "glaciers"]:
         globals()[w]()

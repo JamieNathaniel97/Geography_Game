@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,drain,sealevel");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,drain,sealevel,glaciers,iceage");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -180,6 +180,14 @@ T.run(async () => {
   T.check("…London flooded", /flooded at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
   await layers(["plates"]);
   T.check("the bar goes with the layer", $("levelBar").hidden);
+  // glaciers today, and the ice age's ice sheets and coasts
+  await Promise.all(["glaciers", "iceage", "sealevel"].map(id => E.need(id)));
+  await layers(["glaciers"]);
+  T.eq("a tap on the Greenland ice sheet", await tapLL([-40, 72]), "Glacier or ice sheet");
+  await layers(["iceage"]);
+  T.eq("a tap on Hudson Bay in the ice age", await tapLL([-85, 60]), "Laurentide and Cordilleran ice sheets");
+  T.eq("a tap on Sweden in the ice age", await tapLL([16, 62]), "Eurasian ice sheet");
+  T.check("…its card says how thick", /3 km/.test($("lcMain").textContent));
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;
