@@ -26,6 +26,7 @@
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
     { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
     { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
+    { id: "drain", label: "Drain the ocean", desc: "the sea floor without the water" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
   const GROUPS = [
@@ -42,7 +43,7 @@
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
     seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", live: "(USGS live feed: js/quakes-live.js)" };
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries })); } catch (e) { /* private mode */ } };
@@ -60,6 +61,7 @@
     if (id === "live") return needLive();
     if (id === "seafloor") return needSeafloor();
     if (id === "climate") return loadRaster("climate", "data/earth/climate.png", CLIMATE_LUT);
+    if (id === "drain") return needDrain();
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
@@ -231,6 +233,54 @@
     return E.loading[id];
   }
   const needSeafloor = () => loadRaster("seafloor", "data/earth/seafloor.png", AGE_LUT);
+  const loadImg = src => new Promise((ok, no) => { const img = new Image(); img.onload = () => ok(img); img.onerror = no; img.src = src; });
+  function loadCodes(src) { // a grey PNG's codes, without a coloured copy
+    return loadImg(src).then(img => {
+      const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+      const px = cx.getImageData(0, 0, W, H).data, codes = new Uint8Array(W * H);
+      for (let i = 0; i < codes.length; i++) codes[i] = px[i * 4];
+      return { W, H, codes };
+    });
+  }
+  // the drained ocean: the world image (0.1°) for the globe and zoomed out, finer tiles (2 arc-minutes, 10° each) on the
+  // flat map zoomed in, loaded as they come on screen; the depth grid for taps
+  function needDrain() {
+    E.loading.drain = Promise.all([loadImg("data/earth/drain/world.jpg"), loadCodes("data/earth/depth.png"),
+      fetch("data/earth/drain/1/index.json").then(r => r.json()).catch(() => null)]).then(([img, depth, ix]) => {
+      const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+      E.data.depth = depth;
+      E.data.drain = { W, H, rgba: cx.getImageData(0, 0, W, H).data, world: cv, flat: null, flatFor: null, globe: null, globeKey: "",
+        tiles: ix ? { set: new Set(ix.tiles), size: ix.size, deg: ix.deg, img: new Map() } : null };
+      if (E.view) E.view.requestDraw();
+      return E.data.drain;
+    }).catch(() => { delete E.loading.drain; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
+    return E.loading.drain;
+  }
+  // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude)
+  function drawDrainTiles(view, ctx, S) {
+    const T = S.tiles, t = view.t, dpr = view.dpr, Wk = view.BW * t.k;
+    view.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < view.w).forEach(dx => {
+      ctx.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * (t.x + dx), dpr * t.y);
+      for (const key of T.set) {
+        const [tx, ty] = key.split("_").map(Number), lon0 = -180 + tx * T.deg, latT = 90 - ty * T.deg;
+        const a = view.flat([lon0, latT]), b = view.flat([lon0 + T.deg, Math.max(-89.9, latT - T.deg)]);
+        if (!a || !b) continue;
+        const sx0 = t.x + dx + a[0] * t.k, sx1 = t.x + dx + b[0] * t.k, sy0 = t.y + a[1] * t.k, sy1 = t.y + b[1] * t.k;
+        if (sx1 < 0 || sx0 > view.w || sy1 < 0 || sy0 > view.h) continue;
+        let im = T.img.get(key);
+        if (!im) { im = new Image(); im.onload = () => view.requestDraw(); im.src = `data/earth/drain/1/${key}.jpg`; T.img.set(key, im); }
+        if (!im.complete || !im.naturalWidth) continue;
+        const per = T.size / T.deg;
+        for (let s = 0; s < T.deg; s++) {
+          const lat = latT - s; if (lat - 1 < -85) break;
+          const y0 = view.flat([lon0, lat])[1], y1 = view.flat([lon0, lat - 1])[1];
+          ctx.drawImage(im, 0, s * per, T.size, per, a[0], y0, b[0] - a[0], y1 - y0 + 0.02);
+        }
+      }
+    });
+  }
   const rasterCode = (S, ll) => { // (the code at a place)
     const j = Math.min(S.H - 1, Math.max(0, Math.floor((90 - ll[1]) / 180 * S.H))), i = ((Math.floor((ll[0] + 180) / 360 * S.W) % S.W) + S.W) % S.W;
     return S.codes[j * S.W + i];
@@ -245,7 +295,7 @@
   const AGE_ALPHA = 0.72;
   const drawSeafloor = view => drawRaster(view, E.data.seafloor, AGE_ALPHA, "sea");
   function drawRaster(view, S, alpha, keep) {
-    const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut;
+    const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut, RGBA = S.rgba;
     // drawn on a layer of its own, cut to the sea or the land with the map's own outlines (so the coast stays sharp), then
     // laid on the map
     if (!S.layer) S.layer = document.createElement("canvas");
@@ -270,6 +320,7 @@
         ctx.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * (t.x + dx), dpr * t.y);
         ctx.drawImage(S.flat, 0, 0, view.BW, view.BH);
       });
+      if (S.tiles && view.pxPerDeg() > 7) drawDrainTiles(view, ctx, S); // (zoomed in: the finer tiles over it)
     } else {
       const step = view.moving ? 2.5 : 1, g = view.globeState(), Rg = g.scale;
       const key = [g.rotate[0], g.rotate[1], Rg, view.w, view.h, step].join(",");
@@ -287,8 +338,9 @@
             if (rho2 >= 1) continue;
             const cc = Math.sqrt(1 - rho2), lat = Math.asin(cc * sp + y * cp) / RAD;
             let lon = lon0 + Math.atan2(x, cc * cp - y * sp) / RAD; lon = ((lon + 180) % 360 + 360) % 360;
-            const a = ages[Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W))];
-            const o = a * 4; d[i] = LUT[o]; d[i + 1] = LUT[o + 1]; d[i + 2] = LUT[o + 2]; d[i + 3] = LUT[o + 3];
+            const n = Math.min(H - 1, Math.floor((90 - lat) / 180 * H)) * W + Math.min(W - 1, Math.floor(lon / 360 * W));
+            if (RGBA) { const o = n * 4; d[i] = RGBA[o]; d[i + 1] = RGBA[o + 1]; d[i + 2] = RGBA[o + 2]; d[i + 3] = 255; continue; }
+            const o = ages[n] * 4; d[i] = LUT[o]; d[i + 1] = LUT[o + 1]; d[i + 2] = LUT[o + 2]; d[i + 3] = LUT[o + 3];
           }
         }
         S.globe.getContext("2d").putImageData(S.gimg, 0, 0);
@@ -423,6 +475,12 @@
   function draw(view) {
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
+    if (on("drain")) {
+      const now = performance.now(); if (!E.drainT0) E.drainT0 = now;
+      const f = Math.min(1, (now - E.drainT0) / 2200), ease = f * f * (3 - 2 * f);
+      drawRaster(view, D.drain, ease, "sea");
+      if (f < 1) requestAnimationFrame(() => view.requestDraw());
+    } else E.drainT0 = 0;
     if (on("seafloor")) drawSeafloor(view);
     if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
@@ -448,8 +506,9 @@
     if (on("boundaries")) ["divergent", "convergent", "transform"].forEach(t => paint(view, "b-" + t, D.boundaries.byType[t], { stroke: col[t], width: 1.5, alpha: 0.85 }));
     if (on("features")) {
       const all = D.features.features;
-      paint(view, "f-halo", all, { stroke: col.halo, width: 5, alpha: 0.55 });
-      ["divergent", "convergent", "transform"].forEach(g => paint(view, "f-" + g, D.features.byGroup[g], { stroke: col[g], width: 2.8, alpha: 0.95 }));
+      const thin = on("drain"); // (with the sea drained the relief shows the ridges and trenches: the lines become thin guides)
+      paint(view, "f-halo", all, { stroke: col.halo, width: thin ? 2.6 : 5, alpha: thin ? 0.35 : 0.55 });
+      ["divergent", "convergent", "transform"].forEach(g => paint(view, "f-" + g, D.features.byGroup[g], { stroke: col[g], width: thin ? 1.3 : 2.8, alpha: thin ? 0.75 : 0.95 }));
     }
     if (sel && (sel.kind === "feature" || sel.kind === "boundary")) {
       paint(view, "sel:" + sel.kind + sel.id, [sel.o], { stroke: col.sel, width: 6, alpha: 0.9 });
@@ -1034,6 +1093,9 @@
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
       const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
+    if (on("drain") && !view.landAt(x, y) && E.data.depth) {
+      const v = rasterCode(E.data.depth, ll); if (v !== 255) return { kind: "depth", o: { depth: v * 100 }, ll, id: ll.map(q => q.toFixed(1)).join(",") };
+    }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
       if (s) return { kind: "sea", o: s, id: s.properties.name };
@@ -1127,6 +1189,12 @@
         note: "From the US Geological Survey's live feed, updated every few minutes." + (E.liveAt ? ` This list is from ${L.ago(E.liveAt)}.` : ""),
         diagram: url ? `<p class="hint2"><a href="${escAttr(url)}" target="_blank" rel="noopener">This earthquake on the USGS website</a></p>` : "",
         credit: "Live earthquakes: US Geological Survey real-time feed." });
+    } else if (h.kind === "depth") {
+      const dm = h.o.depth, sea = E.data.seas && E.data.seas.features.filter(f => d3.geoContains(f, h.ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
+      card({ name: dm < 50 ? "Shallow sea floor" : `Sea floor about ${num(dm)} m down`, sub: sea ? sea.properties.name : "The drained ocean",
+        rows: [["Depth", dm < 50 ? "under 50 m" : `about ${num(dm)} m`], ["That's", dm >= 8849 ? "deeper than Everest is high" : dm >= 3700 ? "deeper than the Titanic lies (3,800 m)" : dm >= 1000 ? "below where sunlight reaches" : dm >= 200 ? "beyond the continental shelf" : "on the continental shelf"]],
+        note: "Drained of its water, the ocean floor shows its mountains, plains and trenches: long ridges where plates part, deep trenches where they sink, and flat abyssal plains of mud between. The deepest point, the Challenger Deep, is about 10,935 m down.",
+        credit: "Ocean floor: NOAA ETOPO 2022 (public domain)." });
     } else if (h.kind === "river") {
       const big = p.length != null;
       card({ name: p.name || "River", sub: big ? `River · flows into ${p.mouth}` : "River",

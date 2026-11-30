@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,drain");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
@@ -158,6 +158,15 @@ T.run(async () => {
   T.eq("a tap on the Nile", await tapLL(riv("Nile")), "Nile");
   T.check("…its length and the sea it reaches", /6,650 km/.test($("lcMain").textContent) && /Mediterranean/.test($("lcSub").textContent));
   T.eq("a tap on the Amazon", await tapLL(riv("Amazon")), "Amazon");
+  // drain the ocean (NOAA ETOPO 2022): the sea floor's relief, and its depth under a tap
+  await E.need("drain");
+  await layers(["drain"]); await W(2600);
+  const dep = async ll => { await tapLL(ll); const m0 = /about ([\d,]+) m/.exec($("lcName").textContent); return m0 ? +m0[1].replace(/,/g, "") : -1; };
+  m.lookAt(-35, 30, 40, false); await W(800);
+  const px = (() => { const c = m.canvas.getContext("2d"), p = T.screenOf([-35, 30]); return [...c.getImageData(Math.round(p[0] * m.dpr), Math.round(p[1] * m.dpr), 1, 1).data]; })();
+  T.check(`the drained ocean is drawn over the sea: the deep Atlantic dark blue (${px.slice(0, 3)})`, px[0] < 110 && px[2] > px[0] + 40);
+  const deep = await dep([142.2, 11.35]), shelf = await dep([3, 56]);
+  T.check(`the Mariana Trench is deep (${deep} m), the North Sea shallow (${shelf} m)`, deep > 7000 && (shelf === -1 || shelf < 200));
   // the live feed: parsed and drawn as rings, its card (a made-up feed, so the test doesn't need the internet)
   E.state.data.live = GG.QuakesLive.parse({ metadata: { generated: Date.now() }, features: [
     { id: "t1", properties: { mag: 6.4, place: "Test place, Chile", time: Date.now() - 3 * 3600e3, url: "https://earthquake.usgs.gov/x", felt: 12, tsunami: 0 }, geometry: { coordinates: [-71, -30, 40] } }] }).quakes;

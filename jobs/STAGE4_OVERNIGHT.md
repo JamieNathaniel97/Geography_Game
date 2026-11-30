@@ -52,7 +52,7 @@ Tick each part when its commit is made (or mark it "waiting: see the review").
 2. [x] **Rivers and basins:** (rivers built; basins waiting: see the review) Natural Earth rivers (public domain), named, the big ones labelled; the great drainage
    basins (HydroBASINS if its licence is CC BY or similar, otherwise another source or Natural Earth-derived), coloured
    by the ocean they drain to; cards: length, discharge, basin area, the sea it reaches.
-3. [ ] **Drain the ocean:** a global depth grid (GEBCO or NOAA ETOPO 2022; check the licence) as shaded, depth-tinted
+3. [x] **Drain the ocean:** a global depth grid (GEBCO or NOAA ETOPO 2022; check the licence) as shaded, depth-tinted
    relief tiles (a coarse world level plus finer ones for zooming, like the terrain relief and the country detail
    tiles), drawn on the globe and the flat map; a "Drain the ocean" switch that fades the water away over a couple of
    seconds; taps give the depth there and the named feature (from the existing ridges and trenches, seas). The ridges

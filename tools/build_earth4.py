@@ -8,6 +8,14 @@
                 joined under its English name, simplified; with its rank (for thinning) and, for the great rivers, the
                 facts in earth4_facts.RIVERS
 
+  drain/        the ocean floor without the water ("Drain the ocean"): NOAA's ETOPO 2022 (60 arc-second surface
+                elevation, public domain) shaded like relief and tinted by depth: world.jpg (0.1°, 3600 x 1800) and
+                1/<tx>_<ty>.jpg tiles (2 arc-minutes, 10° x 10° each, 300 x 300 px, only where there's sea), with
+                1/index.json listing them
+  depth.png     the sea's depth at 0.1° for taps: grey level = depth / 100 m (0-254), 255 on land
+  level.png     the height near sea level at 0.1° for the sea-level slider: grey level = height + 150 m (0-254, so -150
+                m to +104 m, clamped)
+
 Downloads go to tools/downloads/earth4/ (git-ignored), fetched if missing. Needs rasterio (pip install rasterio).
   python tools/build_earth4.py [climate ...]
 """
@@ -67,6 +75,65 @@ def rivers():
     print(f"   rivers.json: {out.stat().st_size // 1024} KB, {len(feats)} rivers; facts for {len(found)}; not found: {missing}")
 
 
+ETOPO = "https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif"
+
+
+def _relief_rgb(z, cell_deg, lat):
+    """Depth-tinted, hill-shaded colours for an elevation grid (north at the top): the sea floor from pale (shallow) to
+    deep navy (the trenches); land a pale sand (cut out by the app, it only shows along the coast's edge)."""
+    import numpy as np
+    # hill shading: light from the north-west, the slopes exaggerated (the ocean floor is gentle at this scale)
+    dy = cell_deg * 111320.0
+    dx = dy * np.maximum(np.cos(np.radians(lat))[:, None], 0.05)
+    gy, gx = np.gradient(z.astype("float32"))
+    gx, gy = gx / dx * 12, -gy / dy * 12  # (east and north slopes)
+    az, alt = np.radians(315), np.radians(40)
+    slope = np.arctan(np.hypot(gx, gy)); aspect = np.arctan2(-gx, gy)
+    shade = np.sin(alt) * np.cos(slope) + np.cos(alt) * np.sin(slope) * np.cos(az - aspect)
+    shade = np.clip(shade, 0, 1)
+    # the depth tint (a smooth ramp in four stops)
+    d = np.clip(-z / 7000.0, 0, 1.25)
+    stops = np.array([[0, 205, 236, 244], [0.08, 128, 196, 222], [0.35, 52, 128, 182], [0.75, 18, 58, 120], [1.25, 6, 20, 58]], "float32")
+    rgb = np.stack([np.interp(d, stops[:, 0], stops[:, k]) for k in (1, 2, 3)], -1)
+    rgb = rgb * (0.62 + 0.55 * shade[..., None])
+    land = z >= 0
+    rgb[land] = (226, 216, 190)
+    return np.clip(rgb, 0, 255).astype("uint8")
+
+
+def drain():
+    import json
+    import numpy as np
+    import rasterio
+    from rasterio.enums import Resampling
+    from PIL import Image
+    tif = fetch(ETOPO, SRC / "etopo" / "etopo60s.tif")
+    out = OUT / "drain"; (out / "1").mkdir(parents=True, exist_ok=True)
+    with rasterio.open(tif) as r:
+        z0 = r.read(1, out_shape=(1800, 3600), resampling=Resampling.average)       # 0.1°
+        z1 = r.read(1, out_shape=(5400, 10800), resampling=Resampling.average)      # 2 arc-minutes
+    lat0 = 90 - (np.arange(1800) + 0.5) * 0.1
+    Image.fromarray(_relief_rgb(z0, 0.1, lat0)).save(out / "world.jpg", quality=86, optimize=True)
+    # the depth for taps, the height near sea level for the slider
+    Image.fromarray(np.where(z0 < 0, np.clip(np.round(-z0 / 100), 0, 254), 255).astype("uint8"), "L").save(OUT / "depth.png", optimize=True)
+    Image.fromarray(np.clip(np.round(z0) + 150, 0, 254).astype("uint8"), "L").save(OUT / "level.png", optimize=True)
+    # the finer tiles (only where there's sea)
+    lat1 = 90 - (np.arange(5400) + 0.5) / 30
+    rgb1 = _relief_rgb(z1, 1 / 30, lat1)
+    have, total = [], 0
+    for ty in range(18):
+        for tx in range(36):
+            zz = z1[ty * 300:(ty + 1) * 300, tx * 300:(tx + 1) * 300]
+            if not (zz < 0).any():
+                continue
+            f = out / "1" / f"{tx}_{ty}.jpg"
+            Image.fromarray(rgb1[ty * 300:(ty + 1) * 300, tx * 300:(tx + 1) * 300]).save(f, quality=80, optimize=True)
+            have.append(f"{tx}_{ty}"); total += f.stat().st_size
+    (out / "1" / "index.json").write_text(json.dumps({"size": 300, "deg": 10, "tiles": have}, separators=(",", ":")), encoding="utf8")
+    sizes = {n: (OUT / n).stat().st_size // 1024 for n in ("depth.png", "level.png")}
+    print(f"   drain/world.jpg: {(out / 'world.jpg').stat().st_size // 1024} KB; {len(have)} tiles, {total // 1024} KB; {sizes}")
+
+
 def climate():
     import numpy as np
     import rasterio
@@ -85,5 +152,5 @@ def climate():
 
 
 if __name__ == "__main__":
-    for w in sys.argv[1:] or ["climate", "rivers"]:
+    for w in sys.argv[1:] or ["climate", "rivers", "drain"]:
         globals()[w]()
