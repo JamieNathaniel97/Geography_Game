@@ -65,6 +65,6 @@ Tick each part when its commit is made (or mark it "waiting: see the review").
    the Last Glacial Maximum's ice sheets (published reconstructions: check licences; Dalton et al. 2020 for North
    America, DATED for Eurasia, or another open set) with the sea at -120 m (the slider's level), and cards (the ice
    sheet, how thick, when it melted; the land bridges).
-6. [ ] **Last:** the full test run (`python tests/run.py --full`), bump `CACHE` to v90 and regenerate the manifest, commit,
+6. [x] **Last:** the full test run (`python tests/run.py --full`), bump `CACHE` to v90 and regenerate the manifest, commit,
    write the summary at the top of STAGE4_REVIEW.md (what was built, decisions to check, waiting for data, problems,
    packages installed, data sizes), update geoscience.md's stage 4 section, and stop the loop.

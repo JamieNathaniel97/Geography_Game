@@ -1,6 +1,19 @@
 # Stage 4 overnight run: review
 
-(The summary goes here at the end of the run.)
+## Summary (the night of 2026-11-29/30)
+
+**All of stage 4 is built**, in five commits on `earth-stage4` (not pushed, not merged), plus the last one: CACHE bumped to
+v90 and the manifest regenerated. **The full test run passed: 1,090 checks, none failed** (616 s). The preview
+(https://claude.ai/artifact/FozfGxc5xd1StWG7MZaAnf) has everything except the drained ocean's zoom tiles (its 512-file limit).
+
+Seven new layers: Climate zones, Rivers, Drain the ocean, Sea level (with its slider), Glaciers & ice sheets, Ice age; and
+two new groups (Water & ice, Ice age).
+
+**Not as planned (decisions below):** no drainage basins (HydroBASINS's licence isn't CC BY: waiting for data); the ice
+age's ice sheets are drawn by hand (the measured reconstruction's files couldn't be fetched: waiting for data).
+
+**New data in the app:** about 9.3 MB in all (3.4 MB installed with the app, the drained ocean's 5.3 MB of tiles loaded
+when viewed). Packages installed: rasterio, pypdf. Downloads: about 0.8 GB in tools/downloads/earth4/.
 
 ## Decisions to check
 

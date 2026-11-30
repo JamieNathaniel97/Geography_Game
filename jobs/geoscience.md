@@ -167,6 +167,17 @@ Eight new layers (and five groups: Earthquakes, Mountains, Wonders & records, Dr
 14. **Continental shelves** (the user, 2026-11-29: "the gaps look a bit odd"): the sea with no ocean floor age is filled in a dark navy, and the land and lakes are cut out of the layer with the map's own outlines, so it ends exactly at the shore. The age image is now 0.1° (458 KB), so the edges between shelf and dated floor are smoother. Some deep basins the grid doesn't date (parts of the Caribbean, the Black Sea, the Caspian) are navy too; the card says so.
 15. **The continental shelves' age** (the user, 2026-11-29, who approved using the GPL-3.0 data, credited): the age of the continent's crust under each shelf, from Hasterok et al. (2022)'s geological provinces (`tools/downloads/earth3/crust/`, from github.com/dhasterok/global_tectonics): each province's last mountain-building event, given a rounded date (`OROGENS` in tools/earth3_craters.py and js/earth.js: e.g. Caledonian 420, Grenvillian 1,000, Trans-Hudson 1,850 million years; a craton 2,700). Coloured on the same scale as the ocean floor (the user's choice), carried on past 180 million years into deeper blues to the darkest navy at 3 billion; so shelves on young crust (the Mediterranean's Alpine-Himalayan, about 40) look reddish like young ocean floor. A tap names the event. Provinces with no event (failed rifts) and places no province covers stay the darkest navy, "age not known" (parked: "Improvement ideas" 3). The image codes: 0-200 ocean floor (Myr), 201+ the event, 255 unknown (507 KB). **Licence:** `data/earth/seafloor.LICENSE.txt` says the image's continental part is derived from GPL-3.0 data and is available under the GPL too; credited in the Layers panel and the card.
 
+## Stage 4: built overnight (2026-11-29/30), on branch `earth-stage4`, not pushed
+
+The overnight run (jobs/STAGE4_OVERNIGHT.md; its review, with the decisions to check, in jobs/STAGE4_REVIEW.md). Seven new
+layers: **Climate zones** (Köppen-Geiger 1991-2020, Beck et al. 2023), **Rivers** (Natural Earth; 34 great rivers with facts;
+no drainage basins: HydroBASINS's licence isn't CC BY), **Drain the ocean** (NOAA ETOPO 2022 relief, a world image and zoom
+tiles, the water fading away; the ridge and trench lines become thin guides), **Sea level** (a slider from -130 m to +70 m
+with the ice age, today and all-the-ice-melted buttons), **Glaciers & ice sheets** (today's, Natural Earth) and **Ice age**
+(the ice sheets of 20,000 years ago, drawn by hand from the standard maps, with the coasts of a sea 120 m lower). Tools:
+tools/build_earth4.py, tools/earth4_facts.py. The world images share one drawing routine with the seafloor age
+(loadRaster/drawRaster in js/earth.js).
+
 ## Improvement ideas (parked, to come back to)
 
 From the user's reviews; nothing here is built yet.
