@@ -208,6 +208,13 @@ T.run(async () => {
   T.check("the slider's top: +6,500 m", E.state.level === 6500 && /\+6,500 m/.test($("levelName").textContent), $("levelName").textContent);
   T.eq("a tap on Tibet, all flooded", await tapLL([88, 32]), "Sea level +6,500 m");
   T.check("…under water", /flooded at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
+  // the arrows: a step each press
+  $("levelBar").querySelector('[data-lv="0"]').click(); await W(200);
+  const press = s => { const b = $("levelBar").querySelector(`[data-step="${s}"]`); b.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); b.dispatchEvent(new PointerEvent("pointerup", { bubbles: true })); };
+  press(1); press(1); await W(200);
+  T.check("the › arrow raises the sea a step at a time (+2 m)", E.state.level === 2, String(E.state.level));
+  press(-1); press(-1); press(-1); await W(200);
+  T.check("the ‹ arrow lowers it (−1 m)", E.state.level === -1, String(E.state.level));
   T.check("near today the steps are a metre", (rng.value = String(+rng.max >> 1), rng.dispatchEvent(new Event("input")), true) && Math.abs(E.state.level) <= 60);
   await layers(["plates"]);
   T.check("the bar goes with the layer", $("levelBar").hidden);

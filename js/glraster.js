@@ -69,7 +69,7 @@ void main() {
   }
   o = c * (uAlpha * edge);
 }`;
-  let cv = null, gl = null, prog = null, U = null, quad = null, aniso = null, maxTex = 4096, broken = false;
+  let cv = null, gl = null, prog = null, U = null, quad = null, aniso = null, maxTex = 4096, broken = false, par = null, linked = false;
   const live = new Set(); // the pictures with textures on the card
   const off = /[?&]nogl=1/.test(location.search);
 
@@ -88,7 +88,19 @@ void main() {
       prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
       gl.bindAttribLocation(prog, 0, "aPos"); gl.bindAttribLocation(prog, 1, "aUV");
-      gl.linkProgram(prog);
+      par = gl.getExtension("KHR_parallel_shader_compile");
+      gl.linkProgram(prog); linked = false;
+      return true;
+    } catch (e) {
+      broken = true; gl = null;
+      return false;
+    }
+  }
+  // the shaders ready (compiled in the background where the driver can): false while they're still compiling
+  function ready() {
+    if (linked) return true;
+    if (par && !gl.getProgramParameter(prog, par.COMPLETION_STATUS_KHR)) return false;
+    try {
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
       U = {};
       ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uDet", "uScale", "uOff"]
@@ -99,11 +111,48 @@ void main() {
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
       cv.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; live.forEach(R => { R._gl = null; }); live.clear(); flatFor = null; });
+      linked = true;
       return true;
     } catch (e) {
       broken = true; gl = null;
       return false;
     }
+  }
+  // A picture that's an <img> (the terrain): its file decoded again in the background as four strips (ImageBitmaps from the
+  // file's bytes: decoding the <img> itself, or sending it as it is, held up the page for a fifth of a second), sent to the
+  // graphics card one strip a frame, then its mipmaps made. Its texture once it's all there, null until then.
+  const isImg = im => typeof HTMLImageElement !== "undefined" && im instanceof HTMLImageElement;
+  function imageTex(R, view) {
+    const im = R.src, s = R._gl;
+    let u = s.up;
+    if (u && u.im !== im) { if (u.tex && u.tex !== s.tex) gl.deleteTexture(u.tex); u = s.up = null; }
+    if (!u) {
+      u = s.up = { im, strips: null, next: 0, tex: null, done: false };
+      const W = im.naturalWidth, H = im.naturalHeight, h = Math.ceil(H / 4), opts = { premultiplyAlpha: "premultiply", colorSpaceConversion: "none" };
+      u.h = h;
+      if (typeof createImageBitmap !== "function") u.strips = "img";
+      else fetch(im.src).then(r => r.blob())
+        .then(b => Promise.all([0, 1, 2, 3].map(i => createImageBitmap(b, 0, i * h, W, Math.min(h, H - i * h), opts))))
+        .then(bs => { if (s.up === u) { u.strips = bs; view.requestDraw(); } })
+        .catch(() => { if (s.up === u) { u.strips = "img"; view.requestDraw(); } });
+      if (u.strips !== "img") return null;
+    }
+    if (u.done) return u.tex;
+    if (!u.strips) return null;
+    if (u.strips === "img") { u.tex = texture(im, gl.REPEAT); u.done = true; return u.tex; }
+    const W = im.naturalWidth, H = im.naturalHeight;
+    if (!u.tex) {
+      u.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, u.tex);
+      gl.texStorage2D(gl.TEXTURE_2D, Math.floor(Math.log2(Math.max(W, H))) + 1, gl.RGBA8, W, H);
+      params(gl.REPEAT);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, u.tex);
+    const b = u.strips[u.next];
+    gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, u.next * u.h, gl.RGBA, gl.UNSIGNED_BYTE, b);
+    if (b.close) b.close();
+    if (++u.next < u.strips.length) { view.requestDraw(); return null; }
+    gl.generateMipmap(gl.TEXTURE_2D); u.done = true; u.strips = null;
+    return u.tex;
   }
   function mesh(data) {
     const vao = gl.createVertexArray(), buf = gl.createBuffer();
@@ -118,12 +167,15 @@ void main() {
     gl.bindTexture(gl.TEXTURE_2D, t);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
     gl.generateMipmap(gl.TEXTURE_2D);
+    params(wrapS);
+    return t;
+  }
+  function params(wrapS) { // (the bound texture's filtering: mipmapped, blended, and sharper at a slant where it can be)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
-    return t;
   }
   function drop(R) {
     const s = R._gl; if (!s) return;
@@ -249,17 +301,22 @@ void main() {
   function waitSplash(view) {
     const left = GG.splashShowing ? 700 : GG.splashGoneAt ? GG.splashGoneAt + 650 - performance.now() : 0;
     if (left <= 0) return false;
+    if (!GG.splashShowing && !gl) init(); // (the splash has gone: start compiling)
     clearTimeout(later); later = setTimeout(() => view.requestDraw(), Math.max(50, left + 20));
     return true;
   }
   function render(view, R, alpha = 1) {
     if (!R || !R.src || waitSplash(view) || !init()) return null;
+    if (!ready()) { setTimeout(() => view.requestDraw(), 30); return null; }
     if (view.mode === "flat" && !view.wrap) return null;
     const W = view.canvas.width, H = view.canvas.height;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     let s = R._gl;
     if (!s) { s = R._gl = { tex: null, ver: null, dets: new Map(), src: null }; live.add(R); }
-    if (s.ver !== R.ver || s.src !== R.src) { if (s.tex) gl.deleteTexture(s.tex); s.tex = texture(R.src, gl.REPEAT); s.ver = R.ver; s.src = R.src; }
+    if (isImg(R.src)) {
+      const tx = imageTex(R, view); if (!tx) return null;
+      if (s.tex !== tx) { if (s.tex) gl.deleteTexture(s.tex); s.tex = tx; s.ver = R.ver; s.src = R.src; }
+    } else if (s.ver !== R.ver || s.src !== R.src) { if (s.tex) gl.deleteTexture(s.tex); s.tex = texture(R.src, gl.REPEAT); s.ver = R.ver; s.src = R.src; }
     s.used = performance.now();
     // the detail picture: made afresh when the view settles somewhere it doesn't cover (or needs it sharper)
     let det = null;

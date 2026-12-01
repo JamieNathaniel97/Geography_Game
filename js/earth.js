@@ -374,7 +374,6 @@
     $("levelName").textContent = `Sea level: ${L > 0 ? "+" : L < 0 ? "−" : ""}${Math.abs(L).toLocaleString("en-GB")} m`;
     const i = levelIndex(L); if (+$("levelRange").value !== i) $("levelRange").value = i;
     $("levelBar").querySelectorAll("[data-lv]").forEach(b => b.classList.toggle("on", +b.dataset.lv === L));
-    $("levelBar").classList.toggle("below", !$("monthBar").hidden);
   }
   function setLevel(L) {
     E.level = LEVEL_EDGES[levelIndex(Math.max(LEVEL_MIN, Math.min(LEVEL_MAX, Math.round(L))))]; save();
@@ -384,6 +383,15 @@
   $("levelRange").max = LEVEL_EDGES.length - 1;
   $("levelRange").addEventListener("input", e => setLevel(LEVEL_EDGES[+e.target.value]));
   $("levelBar").querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => setLevel(+b.dataset.lv); });
+  // the arrows: a step at a time, and on and on while held
+  $("levelBar").querySelectorAll("[data-step]").forEach(b => {
+    let hold = 0;
+    const step = () => setLevel(LEVEL_EDGES[Math.max(0, Math.min(LEVEL_EDGES.length - 1, levelIndex(E.level) + +b.dataset.step))]);
+    const stop = () => { clearTimeout(hold); clearInterval(hold); hold = 0; };
+    b.addEventListener("pointerdown", e => { e.preventDefault(); step(); stop(); hold = setTimeout(() => { hold = setInterval(step, 70); }, 400); });
+    ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+    b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); step(); } });
+  });
   // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude)
   function drawDrainTiles(view, ctx, S) {
     const T = S.tiles, t = view.t, dpr = view.dpr, Wk = view.BW * t.k;
