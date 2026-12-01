@@ -281,23 +281,76 @@
   const levelHeight = code => Math.round((LEVEL_EDGES[code] + LEVEL_EDGES[Math.min(code + 1, LEVEL_EDGES.length - 1)]) / 2); // (a step's middle)
   const LEVEL_FLOOD = d3.scaleLinear([0, 30, 300, 2000, 6000], ["#5fa8d3", "#3c8dbb", "#1f6aa0", "#123f75", "#0a2450"]).clamp(true);
   const LEVEL_LAND = d3.scaleLinear([0, 150, 2000, 6000, 10500], ["#d9d29c", "#c9c38f", "#b39a6a", "#8e6f48", "#5e4630"]).clamp(true);
+  // The heights carried a few pixels across the coast (the 0.1° grid's coast and the map's own don't quite meet): `land`, the
+  // land's heights carried out over the sea (each sea pixel by the coast takes its lowest land neighbour's), for a rising
+  // sea, drawn only on the map's land; `sea`, the sea's depths carried in over the land (the shallowest neighbour's), for a
+  // falling one, drawn only on the map's sea. So the colours reach right to the coast on their own side and never cross it.
+  function levelSpread(codes, W, H, fromLand) {
+    const T = LEVEL_TODAY, out = Uint8Array.from(codes), have = new Uint8Array(W * H);
+    for (let i = 0; i < have.length; i++) have[i] = fromLand ? codes[i] >= T : codes[i] < T;
+    let todo = null; // (after the first pass, only the pixels next to the ones just filled)
+    for (let pass = 0; pass < 3; pass++) {
+      const add = [], look = i => {
+        if (have[i]) return;
+        const x = i % W, y = (i - x) / W; let best = -1;
+        for (let dy = -1; dy <= 1; dy++) {
+          const yy = y + dy; if (yy < 0 || yy >= H) continue;
+          for (let dx = -1; dx <= 1; dx++) {
+            const j = yy * W + (x + dx + W) % W; if (!have[j]) continue;
+            const v = out[j]; if (best < 0 || (fromLand ? v < best : v > best)) best = v;
+          }
+        }
+        if (best >= 0) add.push(i, best);
+      };
+      if (!todo) for (let i = 0; i < have.length; i++) look(i); else todo.forEach(look);
+      const next = new Set();
+      for (let k = 0; k < add.length; k += 2) { out[add[k]] = add[k + 1]; have[add[k]] = 1; }
+      for (let k = 0; k < add.length; k += 2) {
+        const i = add[k], x = i % W, y = (i - x) / W;
+        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
+          const yy = y + dy; if (yy >= 0 && yy < H) { const j = yy * W + (x + dx + W) % W; if (!have[j]) next.add(j); }
+        }
+      }
+      todo = next;
+    }
+    return out;
+  }
+  // Rising, everything lower than the sea is coloured (and only the map's land kept: keep "land"); falling, everything higher
+  // (only the map's sea kept: keep "sea"). On the graphics card (js/glraster.js, kind "level") the heights themselves are
+  // the picture and the shader draws the water's edge, blended between pixels, so it's a smooth line at any zoom and the
+  // slider only moves a number; without one, each pixel is coloured from its step, when it's needed (S.paint).
   function levelWorld(S, L) {
     if (S.at === L) return;
     S.at = L; S.flatFor = null; S.globeKey = ""; S.ver = (S.ver || 0) + 1;
-    const W = S.W, H = S.H, m = levelIndex(L);
-    if (!S.world) { S.world = document.createElement("canvas"); S.world.width = W; S.world.height = H; S.rgba = new Uint8ClampedArray(W * H * 4); }
-    // each step's colour at this level, then each pixel's from its step
-    const lut = new Uint8ClampedArray(256 * 4);
+    const W = S.W, H = S.H, m = levelIndex(L), rise = L > 0;
+    const lut = new Uint8ClampedArray(256 * 4); // (every step's colour on its side of the water's edge)
     for (let i = 0; i < LEVEL_EDGES.length - 1; i++) {
       const h = levelHeight(i);
-      let c = null, a = 255;
-      if (i >= LEVEL_TODAY && i < m) { c = d3.rgb(LEVEL_FLOOD(LEVEL_EDGES[m] - h)); a = 235; } // (land under the sea)
-      else if (i < LEVEL_TODAY && i >= m) c = d3.rgb(LEVEL_LAND(-h)); // (sea floor in the air)
-      if (c) lut.set([c.r, c.g, c.b, a], i * 4);
+      if (rise) { const c = d3.rgb(LEVEL_FLOOD(L - Math.max(0, h))); lut.set([c.r, c.g, c.b, 235], i * 4); } // (land under the sea)
+      else if (L < 0) { const c = d3.rgb(LEVEL_LAND(-Math.min(0, h))); lut.set([c.r, c.g, c.b, 255], i * 4); } // (sea floor in the air)
     }
-    const d = S.rgba, codes = S.codes;
-    for (let i = 0, o = 0; i < codes.length; i++, o += 4) { const k = codes[i] * 4; d[o] = lut[k]; d[o + 1] = lut[k + 1]; d[o + 2] = lut[k + 2]; d[o + 3] = lut[k + 3]; }
-    S.world.getContext("2d").putImageData(new ImageData(d, W, H), 0, 0);
+    const base = S.codes, key = rise ? "_land" : "_sea";
+    if (!base[key]) base[key] = levelSpread(base, W, H, rise);
+    const codes = base[key];
+    if (!base[key + "Cv"]) { // (the heights as a picture for the graphics card, once a side)
+      const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const im = new ImageData(W, H);
+      for (let i = 0, o = 0; i < codes.length; i++, o += 4) { im.data[o] = im.data[o + 1] = im.data[o + 2] = codes[i]; im.data[o + 3] = 255; }
+      cv.getContext("2d").putImageData(im, 0, 0); base[key + "Cv"] = cv;
+    }
+    S.pic = Object.assign(S.pic || {}, { kind: "level", src: base[key + "Cv"], ver: key, lut, lutVer: S.ver, cut: m, rise });
+    S.paint = () => {
+      if (S.painted === S.ver) return;
+      S.painted = S.ver;
+      if (!S.world) { S.world = document.createElement("canvas"); S.world.width = W; S.world.height = H; S.rgba = new Uint8ClampedArray(W * H * 4); }
+      const d = S.rgba;
+      for (let i = 0, o = 0; i < codes.length; i++, o += 4) {
+        const v = codes[i], k = v * 4;
+        if (rise ? v < m : v >= m) { d[o] = lut[k]; d[o + 1] = lut[k + 1]; d[o + 2] = lut[k + 2]; d[o + 3] = lut[k + 3]; } else d[o + 3] = 0;
+      }
+      S.world.getContext("2d").putImageData(new ImageData(d, W, H), 0, 0);
+      S.flatFor = null; S.globeKey = "";
+    };
   }
   const LEVEL_TEXT = [ // [up to this level, what it was or would be like, the places]
     [-10000, "The ocean drained to the last drop", "With all the water gone, the sea floor is one great dry landscape: mountain ridges longer than any on land, wide flat plains of mud, and the trenches, the deepest of them the Challenger Deep, about 10,935 m down (the map's depths are averaged over about 10 km, so it shows a little less). Only for imagining: there's nowhere for the water to go."],
@@ -368,7 +421,8 @@
   const AGE_ALPHA = 0.72;
   const drawSeafloor = view => drawRaster(view, E.data.seafloor, AGE_ALPHA, "sea");
   function drawRaster(view, S, alpha, keep) {
-    const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut, RGBA = S.rgba;
+    const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut;
+    let RGBA = S.rgba;
     // drawn on a layer of its own, cut to the sea or the land with the map's own outlines (so the coast stays sharp), then
     // laid on the map
     if (!S.layer) S.layer = document.createElement("canvas");
@@ -378,8 +432,9 @@
     ctx.save(); ctx.imageSmoothingEnabled = true;
     // on the graphics card if it can be (js/glraster.js: smooth at any zoom, sharper tiles where there are some)
     if (!S.pic) S.pic = { src: null, ver: 0, tiles: S.tiles ? { levels: [{ ppd: S.tiles.size / S.tiles.deg, deg: S.tiles.deg, has: k => S.tiles.set.has(k), url: k => `data/earth/drain/1/${k}.jpg` }] } : null };
-    if (S.pic.src !== S.world || S.pic.ver !== S.ver) { S.pic.src = S.world; S.pic.ver = S.ver; }
+    if (S.pic.kind !== "level" && (S.pic.src !== S.world || S.pic.ver !== S.ver)) { S.pic.src = S.world; S.pic.ver = S.ver; }
     const glc = GG.glRaster && GG.glRaster.render(view, S.pic);
+    if (!glc && S.paint) { S.paint(); RGBA = S.rgba; } // (the sea level the old way: coloured now)
     if (glc) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(glc, 0, 0); }
     else if (view.mode === "flat") {
       if (S.flatFor !== view.flat) { // (the coloured world re-drawn into the flat map's own shape, row by row)
@@ -562,7 +617,7 @@
     if (on("seafloor")) drawSeafloor(view);
     if (on("iceage") && D.sealevel) { // (the coasts of the ice age: the sea 120 m lower; its own copy of the heights' colours)
       if (!E.iceSea) E.iceSea = { W: D.sealevel.W, H: D.sealevel.H, codes: D.sealevel.codes, flat: null, flatFor: null, globe: null, globeKey: "", at: null };
-      levelWorld(E.iceSea, -120); drawRaster(view, E.iceSea, 0.85, "none");
+      levelWorld(E.iceSea, -120); drawRaster(view, E.iceSea, 0.85, "sea");
     }
     if (on("iceage")) {
       paint(view, "lgm", D.iceage.features, { fill: col.ice, alpha: 0.82 });
@@ -573,7 +628,7 @@
       paint(view, "ice-today", D.glaciers.features, { fill: col.ice, alpha: 0.95 });
       paint(view, "ice-today", D.glaciers.features, { stroke: col.iceEdge, width: 0.8, alpha: 0.9 });
     }
-    if (on("sealevel")) { levelWorld(D.sealevel, E.level); if (E.level !== 0) drawRaster(view, D.sealevel, 0.85, "none"); }
+    if (on("sealevel")) { levelWorld(D.sealevel, E.level); if (E.level !== 0) drawRaster(view, D.sealevel, 0.85, E.level > 0 ? "land" : "sea"); }
     if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
       const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);

@@ -2,6 +2,7 @@
 // and run tools/make_manifest.py (the files' fingerprints, so an update downloads only what changed; tests/run.py
 // checks they're up to date).
 const CACHE = "gaia-quest-v91";
+const RELIEF_SINCE = 91; // (see activate)
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
   "js/splash.js", "js/names.js", "js/stats.js", "js/geo.js", "js/glraster.js", "js/mapview.js", "js/quakes-live.js", "js/earth.js", "js/app.js", "js/history.js", "js/tutorial.js",
@@ -96,11 +97,12 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    // the sharper terrain tiles (about 9 MB) don't change between versions: keep the ones already on the phone
+    // the sharper terrain tiles rarely change between versions: keep the ones already on the phone (unless they're older than
+    // RELIEF_SINCE, the version that last remade them: v91, all from ETOPO)
     for (const k of await caches.keys()) {
       if (k === CACHE) continue;
-      const old = await caches.open(k);
-      for (const req of await old.keys()) {
+      const old = await caches.open(k), v = +(/-v(\d+)$/.exec(k) || [0, 0])[1];
+      if (v >= RELIEF_SINCE) for (const req of await old.keys()) {
         if (new URL(req.url).pathname.includes("/data/relief/")) { const res = await old.match(req); if (res) await cache.put(req, res); }
       }
       await caches.delete(k);

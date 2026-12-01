@@ -74,7 +74,7 @@
   }
   function hide() {
     gone = true; cancelAnimationFrame(raf);
-    GG.splashShowing = false;
+    GG.splashShowing = false; GG.splashGoneAt = performance.now();
     if (GG.onSplashGone) GG.onSplashGone(); // redraw the map in full detail
     el.classList.add("out");
     setTimeout(() => el.remove(), 450);

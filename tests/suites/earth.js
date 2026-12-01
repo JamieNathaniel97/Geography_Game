@@ -190,6 +190,14 @@ T.run(async () => {
   $("levelBar").querySelector('[data-lv="70"]').click(); await W(400);
   T.eq("all the ice melted: a tap on London", await tapLL([-0.1, 51.5]), "Sea level +70 m");
   T.check("…London flooded", /flooded at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
+  // a rising sea colours only the land, a falling one only the sea (each cut to the map's own coasts)
+  const pxAt = ll => { const c = m.canvas.getContext("2d"), q = T.screenOf(ll); return [...c.getImageData(Math.round(q[0] * m.dpr), Math.round(q[1] * m.dpr), 1, 1).data].slice(0, 3).join(); };
+  const bareThen = async (ll, lv) => { await layers([]); await W(300); const bare = pxAt(ll); await layers(["sealevel"]); $("levelBar").querySelector(`[data-lv="${lv}"]`).click(); await W(500); return [bare, pxAt(ll)]; };
+  m.lookAt(-4, 49, 30, false); await W(500);
+  let [b0, b1] = await bareThen([-8, 48], 70);
+  T.eq("all the ice melted: the open sea off Brittany is left alone", b1, b0);
+  [b0, b1] = await bareThen([2.3, 46.5], -120);
+  T.eq("the ice age: the middle of France is left alone", b1, b0);
   // all the way down and all the way up (the steps: fine near today, coarser further off)
   const rng = $("levelRange");
   rng.value = 0; rng.dispatchEvent(new Event("input")); await W(400);

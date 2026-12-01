@@ -27,7 +27,8 @@ void main() { vUV = aUV; gl_Position = vec4(aPos * uScale + uOff, 0.0, 1.0); }`;
   const FS = `#version 300 es
 precision highp float;
 uniform sampler2D uWorld, uDetail;
-uniform int uGlobe, uHasDetail;
+uniform int uGlobe, uHasDetail, uMode, uRise;
+uniform sampler2D uLut; uniform float uCut;
 uniform vec2 uC; uniform float uR, uH, uLon0, uSp, uCp, uAlpha;
 uniform vec4 uDet; // the detail picture: west longitude, north latitude, width and height in degrees
 in vec2 vUV; out vec4 o;
@@ -48,6 +49,14 @@ void main() {
   vec2 gx = dFdx(uv), gy = dFdy(uv);
   vec2 uw = vec2(fract(uv.x + 0.5), uv.y), gx2 = dFdx(uw), gy2 = dFdy(uw);
   if (abs(gx2.x) + abs(gy2.x) < abs(gx.x) + abs(gy.x)) { gx.x = gx2.x; gy.x = gy2.x; }
+  if (uMode == 1) { // (the sea level: the picture is the heights' steps; the water's edge drawn where they cross uCut)
+    float h = textureGrad(uWorld, uv, gx, gy).r * 255.0, w = max(fwidth(h), 0.02);
+    float a = uRise == 1 ? clamp((uCut - 0.5 - h) / w + 0.5, 0.0, 1.0) : clamp((h - uCut + 0.5) / w + 0.5, 0.0, 1.0);
+    vec4 l = texture(uLut, vec2(((uRise == 1 ? min(h, uCut - 1.0) : max(h, uCut)) + 0.5) / 256.0, 0.5));
+    float al = l.a * a * uAlpha * edge;
+    o = vec4(l.rgb * al, al);
+    return;
+  }
   vec4 c = textureGrad(uWorld, uv, gx, gy);
   if (uHasDetail == 1) {
     float lon = uv.x * 360.0 - 180.0, lat = 90.0 - uv.y * 180.0;
@@ -82,7 +91,7 @@ void main() {
       gl.linkProgram(prog);
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
       U = {};
-      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uDet", "uScale", "uOff"]
+      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uDet", "uScale", "uOff"]
         .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
       quad = mesh(new Float32Array([-1, -1, 0, 0, 1, -1, 0, 0, -1, 1, 0, 0, 1, 1, 0, 0]));
       aniso = gl.getExtension("EXT_texture_filter_anisotropic");
@@ -118,7 +127,7 @@ void main() {
   }
   function drop(R) {
     const s = R._gl; if (!s) return;
-    if (gl) { if (s.tex) gl.deleteTexture(s.tex); s.dets.forEach(d => { if (d.tex) gl.deleteTexture(d.tex); }); }
+    if (gl) { if (s.tex) gl.deleteTexture(s.tex); if (s.lut) gl.deleteTexture(s.lut); s.dets.forEach(d => { if (d.tex) gl.deleteTexture(d.tex); }); }
     R._gl = null; live.delete(R);
   }
 
@@ -196,13 +205,35 @@ void main() {
       cx.imageSmoothingEnabled = true; cx.drawImage(old.cv, dx, dy, old.cw * sc, old.ch * sc);
     }
     const L = p.L, nx = Math.round(360 / L.deg), e = p.w + p.dl, sLat = p.n - p.dh;
+    const done = () => { if (s.dets.get(view) === det) { det.dirty = true; view.requestDraw(); } };
+    // a place the sharp level has no tile for (no detail there at that size, or a level left out): the level below's
+    const lower = R.tiles.levels[R.tiles.levels.indexOf(L) - 1];
+    const fill = (lon0, latT) => {
+      if (!lower || lower.ppd <= R.src.width / 360 * 1.2) return;
+      const D = lower.deg, mx = Math.round(360 / D);
+      for (let ly = Math.floor((90 - latT) / D); ly <= Math.floor((90 - (latT - L.deg) - 1e-9) / D); ly++) {
+        for (let lu = Math.floor((lon0 + 180) / D); lu <= Math.floor((lon0 + L.deg + 180 - 1e-9) / D); lu++) {
+          const k = (((lu % mx) + mx) % mx) + "_" + ly; if (!lower.has(k)) continue;
+          const tw = -180 + lu * D, tn = 90 - ly * D; // (the overlap of the two tiles, in degrees)
+          const w0 = Math.max(lon0, tw), e0 = Math.min(lon0 + L.deg, tw + D), n0 = Math.min(latT, tn), s0 = Math.max(latT - L.deg, tn - D);
+          if (e0 <= w0 || n0 <= s0) continue;
+          const put = im => {
+            const sp = im.naturalWidth / D, dx = (w0 - p.w) * L.ppd, dy = (p.n - n0) * L.ppd, dw = (e0 - w0) * L.ppd, dh = (n0 - s0) * L.ppd;
+            cx.clearRect(dx, dy, dw, dh); cx.imageSmoothingEnabled = true;
+            cx.drawImage(im, (w0 - tw) * sp, (tn - n0) * sp, (e0 - w0) * sp, (n0 - s0) * sp, dx, dy, dw, dh);
+            done();
+          };
+          const im = tileImg(lower.url(k), put); if (im) put(im);
+        }
+      }
+    };
     for (let ty = Math.floor((90 - p.n) / L.deg); ty <= Math.floor((90 - sLat - 1e-9) / L.deg); ty++) {
       for (let tu = Math.floor((p.w + 180) / L.deg); tu <= Math.floor((e + 180 - 1e-9) / L.deg); tu++) {
-        const key = (((tu % nx) + nx) % nx) + "_" + ty; if (!L.has(key)) continue;
+        const key = (((tu % nx) + nx) % nx) + "_" + ty; if (!L.has(key)) { fill(-180 + tu * L.deg, 90 - ty * L.deg); continue; }
         const x = Math.round((-180 + tu * L.deg - p.w) * L.ppd), y = Math.round((p.n - (90 - ty * L.deg)) * L.ppd);
         const put = im => {
           cx.clearRect(x, y, im.naturalWidth, im.naturalHeight); cx.drawImage(im, x, y);
-          if (s.dets.get(view) === det) { det.dirty = true; view.requestDraw(); }
+          done();
         };
         const im = tileImg(L.url(key), put);
         if (im) put(im);
@@ -212,8 +243,17 @@ void main() {
     if (old && old.tex) gl.deleteTexture(old.tex);
   }
 
+  // (not while the splash shows or fades: setting up the graphics card and sending it the pictures takes a moment, which
+  // made the splash's animation jerk; the old drawing does until then, and the map is redrawn once it's gone)
+  let later = 0;
+  function waitSplash(view) {
+    const left = GG.splashShowing ? 700 : GG.splashGoneAt ? GG.splashGoneAt + 650 - performance.now() : 0;
+    if (left <= 0) return false;
+    clearTimeout(later); later = setTimeout(() => view.requestDraw(), Math.max(50, left + 20));
+    return true;
+  }
   function render(view, R, alpha = 1) {
-    if (!R || !R.src || !init()) return null;
+    if (!R || !R.src || waitSplash(view) || !init()) return null;
     if (view.mode === "flat" && !view.wrap) return null;
     const W = view.canvas.width, H = view.canvas.height;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
@@ -247,6 +287,22 @@ void main() {
     gl.uniform1i(U.uHasDetail, det ? 1 : 0);
     if (det) gl.uniform4f(U.uDet, det.w, det.n, det.dl, det.dh);
     gl.uniform1f(U.uAlpha, alpha); gl.uniform1f(U.uH, H);
+    const level = R.kind === "level";
+    gl.uniform1i(U.uMode, level ? 1 : 0);
+    if (level) { // (the sea level's colours: a 256 x 1 picture, sent again when they change)
+      if (!s.lut) {
+        s.lut = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, s.lut);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      }
+      gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.lut);
+      if (s.lutVer !== R.lutVer) {
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 256, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(R.lut.buffer));
+        gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); s.lutVer = R.lutVer;
+      }
+      gl.uniform1i(U.uLut, 2); gl.uniform1f(U.uCut, R.cut); gl.uniform1i(U.uRise, R.rise ? 1 : 0);
+    } else { gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.uniform1i(U.uLut, 2); }
     const dpr = view.dpr;
     if (view.mode === "flat") {
       const t = view.t, m = strips(view);
