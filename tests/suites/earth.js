@@ -167,6 +167,18 @@ T.run(async () => {
   T.check(`the drained ocean is drawn over the sea: the deep Atlantic dark blue (${px.slice(0, 3)})`, px[0] < 110 && px[2] > px[0] + 40);
   const deep = await dep([142.2, 11.35]), shelf = await dep([3, 56]);
   T.check(`the Mariana Trench is deep (${deep} m), the North Sea shallow (${shelf} m)`, deep > 7000 && (shelf === -1 || shelf < 200));
+  // with WebGL 2 (tests/run.py --gl): drawn on the graphics card, with a detail picture from the finer tiles once zoomed in
+  if (GG.glRaster && GG.glRaster.ok()) {
+    const S = E.state.data.drain;
+    T.check("the drained ocean is drawn on the graphics card", !!(S.pic && S.pic._gl && S.pic._gl.tex));
+    const was = m.mode; if (was !== "flat") { m.setMode("flat"); await W(500); }
+    m.lookAt(150, -20, 12, false); await W(2500); m.requestDraw(); await W(400);
+    const d = S.pic._gl.dets.get(m);
+    T.check("zoomed in on the flat map, the finer tiles make a detail picture", !!(d && d.tex && d.L.ppd === 30), d ? `${d.cw}x${d.ch}` : "none");
+    const c = m.canvas.getContext("2d"), q = T.screenOf([153.5, -21]), v = [...c.getImageData(Math.round(q[0] * m.dpr), Math.round(q[1] * m.dpr), 1, 1).data];
+    T.check(`…and the Coral Sea is drawn blue (${v.slice(0, 3)})`, v[2] > v[0] + 40);
+    if (was !== "flat") { m.setMode(was); await W(500); }
+  } else T.check("(no WebGL 2 here: the pictures are drawn the old way)", true);
   // the sea level: a slider from the ice age to all the ice melted
   await E.need("sealevel");
   await layers(["sealevel"]);
@@ -178,6 +190,17 @@ T.run(async () => {
   $("levelBar").querySelector('[data-lv="70"]').click(); await W(400);
   T.eq("all the ice melted: a tap on London", await tapLL([-0.1, 51.5]), "Sea level +70 m");
   T.check("…London flooded", /flooded at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
+  // all the way down and all the way up (the steps: fine near today, coarser further off)
+  const rng = $("levelRange");
+  rng.value = 0; rng.dispatchEvent(new Event("input")); await W(400);
+  T.check("the slider's bottom: the ocean drained", E.state.level === -10500 && /−10,500 m/.test($("levelName").textContent), $("levelName").textContent);
+  T.eq("a tap in the mid-Pacific, drained", await tapLL([-150, 10]), "Sea level −10,500 m");
+  T.check("…dry land", /dry land at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
+  rng.value = rng.max; rng.dispatchEvent(new Event("input")); await W(400);
+  T.check("the slider's top: +6,500 m", E.state.level === 6500 && /\+6,500 m/.test($("levelName").textContent), $("levelName").textContent);
+  T.eq("a tap on Tibet, all flooded", await tapLL([88, 32]), "Sea level +6,500 m");
+  T.check("…under water", /flooded at this level/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 160));
+  T.check("near today the steps are a metre", (rng.value = String(+rng.max >> 1), rng.dispatchEvent(new Event("input")), true) && Math.abs(E.state.level) <= 60);
   await layers(["plates"]);
   T.check("the bar goes with the layer", $("levelBar").hidden);
   // glaciers today, and the ice age's ice sheets and coasts

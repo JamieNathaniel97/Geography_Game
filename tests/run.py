@@ -112,13 +112,18 @@ def messages(run):
     return [tuple(json.loads(l)) for l in f.read_text(encoding="utf8").splitlines() if l.strip()]
 
 
+# no graphics card by default (Chrome still gives the page WebGL 2 in software, as a rule); --gl asks for SwiftShader outright, to
+# test js/glraster.js (slower: not for the timings)
+GPU_FLAGS = ["--disable-gpu"]
+
+
 def run_page(chrome, port, suite, query, timeout):
     """One suite in its own headless Chrome; returns the messages it sent."""
     run = f"{suite}-{query.get('d', '')}-{time.time_ns()}"
     q = urllib.parse.urlencode({**query, "run": run})
     prof = tempfile.mkdtemp(prefix="gqtest_")
     p = subprocess.Popen([chrome, "--headless=new", f"--user-data-dir={prof}", "--window-size=390,844", "--hide-scrollbars",
-                          "--no-first-run", "--no-default-browser-check", "--disable-gpu",
+                          "--no-first-run", "--no-default-browser-check", *GPU_FLAGS,
                           f"http://127.0.0.1:{port}/__test__{suite}.html?{q}"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     t0 = time.time()
     try:
@@ -203,8 +208,11 @@ def main():
     ap.add_argument("--chrome", default="")
     ap.add_argument("--port", type=int, default=8790)
     ap.add_argument("-v", action="store_true")
+    ap.add_argument("--gl", action="store_true", help="WebGL 2 in software, to test the graphics-card drawing (js/glraster.js)")
     ap.add_argument("--serve", action="store_true", help=argparse.SUPPRESS)  # (the server process the runner starts)
     a = ap.parse_args()
+    if a.gl:
+        GPU_FLAGS[:] = ["--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
     RUNDIR.mkdir(exist_ok=True)
     if a.serve:
         http.server.ThreadingHTTPServer(("127.0.0.1", a.port), Handler).serve_forever()

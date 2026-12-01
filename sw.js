@@ -1,10 +1,10 @@
 // Keeps the app working offline. Bump CACHE when releasing a new version, or installed phones keep the old files,
 // and run tools/make_manifest.py (the files' fingerprints, so an update downloads only what changed; tests/run.py
 // checks they're up to date).
-const CACHE = "gaia-quest-v90";
+const CACHE = "gaia-quest-v91";
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/splash.js", "js/names.js", "js/stats.js", "js/geo.js", "js/mapview.js", "js/quakes-live.js", "js/earth.js", "js/app.js", "js/history.js", "js/tutorial.js",
+  "js/splash.js", "js/names.js", "js/stats.js", "js/geo.js", "js/glraster.js", "js/mapview.js", "js/quakes-live.js", "js/earth.js", "js/app.js", "js/history.js", "js/tutorial.js",
   "media/Learning_mode_clip.webm", "media/Learning_mode_clip.mp4", "media/Learning_mode_clip.jpg",
   "media/Learning_mode_clip_light.webm", "media/Learning_mode_clip_light.mp4", "media/Learning_mode_clip_light.jpg",
   "vendor/d3.min.js", "vendor/topojson-client.min.js", "vendor/d3-geo-projection.min.js",
@@ -113,7 +113,8 @@ self.addEventListener("activate", event => {
       const cache = await caches.open(CACHE);
       const ix = await (await fetch("data/relief/index.json")).json();
       await cache.add("data/relief/index.json");
-      const urls = ix.levels.flatMap(l => l.tiles.map(n => `data/relief/${l.w}/${n}.jpg`));
+      // (not the sharpest level, with its own tile size: tens of MB, cached only as it's viewed)
+      const urls = ix.levels.filter(l => !l.tile).flatMap(l => l.tiles.map(n => `data/relief/${l.w}/${n}.jpg`));
       for (const u of urls) if (!(await cache.match(u))) await cache.add(u);
     } catch (e) { /* tiles are optional; they'll be cached as they're viewed */ }
   })();

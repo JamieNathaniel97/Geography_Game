@@ -269,47 +269,67 @@
     }).catch(() => { delete E.loading.drain; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading.drain;
   }
-  // ----- the sea level (data/earth/level.png: the height at 0.1°, grey level = height + 150 m): at a level L, the land below
-  // it is flooded (blue) and the sea floor above it is dry land (sand); coloured afresh when the level changes
-  const LEVEL_FLOOD = [60, 141, 187], LEVEL_LAND = [201, 195, 143];
+  // ----- the sea level (data/earth/level.png: the height at 0.1° as a step of LEVEL_EDGES, code i = a height from
+  // LEVEL_EDGES[i] to LEVEL_EDGES[i + 1]; tools/build_earth4.py has the same list). The slider moves through the same steps:
+  // fine near today's level, coarser further off, from the deepest trench to above the highest ground. At a level L, the
+  // land below it is flooded (blue, darker the deeper the water) and the sea floor above it is dry land (sand, browner the
+  // deeper it was); coloured afresh when the level changes.
+  const LEVEL_EDGES = [[-10500, -2000, 500], [-2000, -500, 100], [-500, -150, 25], [-150, -50, 5], [-50, 50, 1], [50, 200, 5],
+    [200, 500, 25], [500, 2000, 100], [2000, 6500, 500]].flatMap(([a, b, s]) => d3.range(a, b, s)).concat([6500]);
+  const LEVEL_TODAY = LEVEL_EDGES.indexOf(0), LEVEL_MIN = LEVEL_EDGES[0], LEVEL_MAX = LEVEL_EDGES[LEVEL_EDGES.length - 1];
+  const levelIndex = L => { let i = d3.bisectRight(LEVEL_EDGES, L) - 1; if (i < LEVEL_EDGES.length - 1 && L - LEVEL_EDGES[i] > LEVEL_EDGES[i + 1] - L) i++; return Math.max(0, i); };
+  const levelHeight = code => Math.round((LEVEL_EDGES[code] + LEVEL_EDGES[Math.min(code + 1, LEVEL_EDGES.length - 1)]) / 2); // (a step's middle)
+  const LEVEL_FLOOD = d3.scaleLinear([0, 30, 300, 2000, 6000], ["#5fa8d3", "#3c8dbb", "#1f6aa0", "#123f75", "#0a2450"]).clamp(true);
+  const LEVEL_LAND = d3.scaleLinear([0, 150, 2000, 6000, 10500], ["#d9d29c", "#c9c38f", "#b39a6a", "#8e6f48", "#5e4630"]).clamp(true);
   function levelWorld(S, L) {
     if (S.at === L) return;
-    S.at = L; S.flatFor = null; S.globeKey = "";
-    const W = S.W, H = S.H, c = L + 150;
+    S.at = L; S.flatFor = null; S.globeKey = ""; S.ver = (S.ver || 0) + 1;
+    const W = S.W, H = S.H, m = levelIndex(L);
     if (!S.world) { S.world = document.createElement("canvas"); S.world.width = W; S.world.height = H; S.rgba = new Uint8ClampedArray(W * H * 4); }
-    const d = S.rgba;
-    for (let i = 0, o = 0; i < S.codes.length; i++, o += 4) {
-      const v = S.codes[i]; // (150: sea level today)
-      if (v >= 150 && v < c) { d[o] = LEVEL_FLOOD[0]; d[o + 1] = LEVEL_FLOOD[1]; d[o + 2] = LEVEL_FLOOD[2]; d[o + 3] = 235; }
-      else if (v < 150 && v >= c) { d[o] = LEVEL_LAND[0]; d[o + 1] = LEVEL_LAND[1]; d[o + 2] = LEVEL_LAND[2]; d[o + 3] = 255; }
-      else d[o + 3] = 0;
+    // each step's colour at this level, then each pixel's from its step
+    const lut = new Uint8ClampedArray(256 * 4);
+    for (let i = 0; i < LEVEL_EDGES.length - 1; i++) {
+      const h = levelHeight(i);
+      let c = null, a = 255;
+      if (i >= LEVEL_TODAY && i < m) { c = d3.rgb(LEVEL_FLOOD(LEVEL_EDGES[m] - h)); a = 235; } // (land under the sea)
+      else if (i < LEVEL_TODAY && i >= m) c = d3.rgb(LEVEL_LAND(-h)); // (sea floor in the air)
+      if (c) lut.set([c.r, c.g, c.b, a], i * 4);
     }
+    const d = S.rgba, codes = S.codes;
+    for (let i = 0, o = 0; i < codes.length; i++, o += 4) { const k = codes[i] * 4; d[o] = lut[k]; d[o + 1] = lut[k + 1]; d[o + 2] = lut[k + 2]; d[o + 3] = lut[k + 3]; }
     S.world.getContext("2d").putImageData(new ImageData(d, W, H), 0, 0);
   }
   const LEVEL_TEXT = [ // [up to this level, what it was or would be like, the places]
+    [-10000, "The ocean drained to the last drop", "With all the water gone, the sea floor is one great dry landscape: mountain ridges longer than any on land, wide flat plains of mud, and the trenches, the deepest of them the Challenger Deep, about 10,935 m down (the map's depths are averaged over about 10 km, so it shows a little less). Only for imagining: there's nowhere for the water to go."],
+    [-3000, "Only the deep ocean basins left", "The continental shelves and slopes are dry, and the ridges where plates part stand up as long mountain chains; the water lies in the deep basins and trenches. Only for imagining: the sea has never been anywhere near this low."],
+    [-135, "Lower than the sea has been for millions of years", "Even at the coldest of the ice ages the sea was only about 120-130 m lower than today. Lower than that the wide continental shelves dry out, and the oceans pull back towards the steep continental slopes. Only for imagining."],
     [-100, "The last ice age, about 20,000 years ago", "Britain was joined to Europe across Doggerland, Asia to America by the Bering land bridge, Australia to New Guinea (Sahul), and Indonesia's islands to Asia (Sundaland). People walked into the Americas this way."],
     [-50, "The ice melting, about 15,000 to 11,000 years ago", "The great ice sheets melted and the sea rose fast, sometimes several metres a century. The Bering land bridge went under."],
     [-10, "About 10,000 to 8,000 years ago", "Doggerland's last hills sank under the North Sea about 8,000 years ago, making Britain an island; the Black Sea may have flooded then too."],
     [0, "Today's sea level, near enough", "The sea has stayed within a few metres of today's level for about 6,000 years, while the first cities grew."],
     [10, "A rise within reach of this century and the next", "Today's sea is rising about 4 mm a year and speeding up; a metre or more is possible by 2100-2150. A few metres would flood low-lying deltas and coasts: Bangladesh, the Nile delta, the Netherlands, Florida, Shanghai."],
     [40, "If Greenland and West Antarctica melted", "Greenland's ice holds about 7 m of sea-level rise and West Antarctica's about 3-5 m: many coastal cities would be underwater."],
-    [70, "If all the ice melted", "All the ice on Earth would raise the sea by about 70 m: London, New York, Shanghai and much of Florida, the Netherlands, Bangladesh and the Amazon basin would be under the sea. It would take thousands of years."]];
+    [70, "If all the ice melted", "All the ice on Earth would raise the sea by about 70 m: London, New York, Shanghai and much of Florida, the Netherlands, Bangladesh and the Amazon basin would be under the sea. It would take thousands of years."],
+    [300, "As high as the seas of the dinosaurs' time", "In warm ages with no ice at all, like the Cretaceous about 90 million years ago, the sea was up to about 250 m higher than today, and a shallow sea split North America in two. Melting today's ice can't do it: above +70 m it's only for imagining."],
+    [2000, "Only the uplands above water", "The lowlands and plains of every continent are under the sea; what's left are islands of high ground: plateaus and mountain ranges. There isn't this much water on Earth: only for imagining."],
+    [6500, "The last peaks", "Above about 4,000 m only Tibet, the Himalayas and the highest Andes are left above water; Everest, 8,849 m, would be the last land of all. The map's heights are averaged over about 10 km, so its highest ground goes under sooner, at about 6,400 m."]];
   const levelText = L => LEVEL_TEXT.find(x => L <= x[0]) || LEVEL_TEXT[LEVEL_TEXT.length - 1];
   function syncLevelBar() {
     const show = !!E.view && E.on.has("sealevel");
     $("levelBar").hidden = !show; if (!show) return;
     const L = E.level;
-    $("levelName").textContent = `Sea level: ${L > 0 ? "+" : L < 0 ? "−" : ""}${Math.abs(L)} m`;
-    if (+$("levelRange").value !== L) $("levelRange").value = L;
+    $("levelName").textContent = `Sea level: ${L > 0 ? "+" : L < 0 ? "−" : ""}${Math.abs(L).toLocaleString("en-GB")} m`;
+    const i = levelIndex(L); if (+$("levelRange").value !== i) $("levelRange").value = i;
     $("levelBar").querySelectorAll("[data-lv]").forEach(b => b.classList.toggle("on", +b.dataset.lv === L));
     $("levelBar").classList.toggle("below", !$("monthBar").hidden);
   }
   function setLevel(L) {
-    E.level = Math.max(-130, Math.min(70, Math.round(L))); save();
+    E.level = LEVEL_EDGES[levelIndex(Math.max(LEVEL_MIN, Math.min(LEVEL_MAX, Math.round(L))))]; save();
     if (E.sel && E.sel.kind === "sealevel") showCard(E.sel);
     syncLevelBar(); if (E.view) E.view.requestDraw();
   }
-  $("levelRange").addEventListener("input", e => setLevel(+e.target.value));
+  $("levelRange").max = LEVEL_EDGES.length - 1;
+  $("levelRange").addEventListener("input", e => setLevel(LEVEL_EDGES[+e.target.value]));
   $("levelBar").querySelectorAll("[data-lv]").forEach(b => { b.onclick = () => setLevel(+b.dataset.lv); });
   // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude)
   function drawDrainTiles(view, ctx, S) {
@@ -356,7 +376,12 @@
     const ctx = S.layer.getContext("2d");
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W0, H0);
     ctx.save(); ctx.imageSmoothingEnabled = true;
-    if (view.mode === "flat") {
+    // on the graphics card if it can be (js/glraster.js: smooth at any zoom, sharper tiles where there are some)
+    if (!S.pic) S.pic = { src: null, ver: 0, tiles: S.tiles ? { levels: [{ ppd: S.tiles.size / S.tiles.deg, deg: S.tiles.deg, has: k => S.tiles.set.has(k), url: k => `data/earth/drain/1/${k}.jpg` }] } : null };
+    if (S.pic.src !== S.world || S.pic.ver !== S.ver) { S.pic.src = S.world; S.pic.ver = S.ver; }
+    const glc = GG.glRaster && GG.glRaster.render(view, S.pic);
+    if (glc) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(glc, 0, 0); }
+    else if (view.mode === "flat") {
       if (S.flatFor !== view.flat) { // (the coloured world re-drawn into the flat map's own shape, row by row)
         const TW = Math.min(4096, Math.round(view.BW * 4)), TH = Math.round(TW * view.BH / view.BW);
         const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH; const cx = cv.getContext("2d");
@@ -1169,7 +1194,7 @@
       const g = D.glaciers.features.find(f => d3.geoContains(f, ll)); if (g) return { kind: "glacier", o: g, id: g.properties.kind };
     }
     if (on("sealevel")) { // (anywhere: what this level means, and this place's height)
-      const v = rasterCode(D.sealevel, ll); return { kind: "sealevel", o: { h: v - 150 }, ll, id: "level" };
+      const v = rasterCode(D.sealevel, ll); return { kind: "sealevel", o: { h: levelHeight(v) }, ll, id: "level" };
     }
     if (on("drain") && !view.landAt(x, y) && E.data.depth) {
       const v = rasterCode(E.data.depth, ll); if (v !== 255) return { kind: "depth", o: { depth: v * 100 }, ll, id: ll.map(q => q.toFixed(1)).join(",") };
@@ -1277,10 +1302,9 @@
           : "About a tenth of the land is under ice today, most of it in Antarctica (about 90% of all the ice) and Greenland. It holds about two-thirds of the world's fresh water; if it all melted the sea would rise by about 70 m.",
         credit: "Glaciers and ice shelves: Natural Earth (public domain)." });
     } else if (h.kind === "sealevel") {
-      const L = E.level, [, title, text] = levelText(L), hh = h.o.h, sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n);
-      const here = hh >= 104 ? "high ground: dry at any of these levels" : hh <= -150 ? "deep sea: under water at any of these levels"
-        : hh >= 0 ? (hh < L ? `about ${hh} m above today's sea: flooded at this level` : `about ${hh} m above today's sea: still dry`)
-        : (-hh <= -L ? `about ${-hh} m under today's sea: dry land at this level` : `about ${-hh} m under today's sea`);
+      const L = E.level, [, title, text] = levelText(L), hh = h.o.h, sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + num(Math.abs(n));
+      const here = hh >= 0 ? (hh < L ? `about ${num(hh)} m above today's sea: flooded at this level, about ${num(L - hh)} m deep` : `about ${num(hh)} m above today's sea: still dry`)
+        : (hh >= L ? `about ${num(-hh)} m under today's sea: dry land at this level` : `about ${num(-hh)} m under today's sea: at this level about ${num(L - hh)} m deep`);
       card({ name: `Sea level ${sgn(L)} m`, sub: title, rows: [["This spot", here]], note: text,
         credit: "Heights and depths: NOAA ETOPO 2022 (public domain), at about 10 km detail; coasts are rough at this scale." });
     } else if (h.kind === "depth") {

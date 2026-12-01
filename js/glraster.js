@@ -1,0 +1,275 @@
+/* Gaia Quest: whole-world pictures drawn on the graphics card (WebGL 2): the terrain, and Earth mode's drained ocean,
+   seafloor age, climate zones and sea level.
+
+   A picture is a plate carrée image of the whole world (north at the top, from 180°W), with optional sharper tiles. The
+   graphics card reads it with mipmaps (smaller, averaged copies) and blends neighbouring pixels, so fine detail stays
+   smooth instead of flickering as the map moves, at full resolution even while the globe turns.
+
+   - The globe: each screen pixel is turned back into longitude and latitude (inverse orthographic) in the shader.
+   - The flat map (the world's wrapping maps, cylindrical: each row one latitude): the picture is laid on a mesh of thin
+     strips, one per 0.1° of latitude, placed with the map's own projection.
+   - Zoomed in: a "detail" picture of the area on screen, put together from the sharper tiles (loaded as they come on
+     screen), drawn over the world picture where it has them.
+
+   GG.glRaster.render(view, R, alpha) draws picture R for the view onto a canvas the size of the map's canvas and returns
+   it (draw it straight away: the canvas is shared), or null when WebGL 2 isn't available (the callers then draw it the
+   old way). R is the caller's: { src: image or canvas, ver: bump when src changes, tiles: { levels: [{ ppd, deg, has(key),
+   url(key) }] } }, keys "x_y" from 180°W and 90°N. ?nogl=1 turns it off (for comparisons). */
+(function () {
+  "use strict";
+  const GG = (window.GG = window.GG || {});
+  const RAD = Math.PI / 180, DEG = 180 / Math.PI;
+  const VS = `#version 300 es
+in vec2 aPos; in vec2 aUV;
+uniform vec2 uScale, uOff;
+out vec2 vUV;
+void main() { vUV = aUV; gl_Position = vec4(aPos * uScale + uOff, 0.0, 1.0); }`;
+  const FS = `#version 300 es
+precision highp float;
+uniform sampler2D uWorld, uDetail;
+uniform int uGlobe, uHasDetail;
+uniform vec2 uC; uniform float uR, uH, uLon0, uSp, uCp, uAlpha;
+uniform vec4 uDet; // the detail picture: west longitude, north latitude, width and height in degrees
+in vec2 vUV; out vec4 o;
+const float DEG = 57.29577951308232;
+void main() {
+  vec2 uv = vUV; float edge = 1.0;
+  if (uGlobe == 1) {
+    float x = (gl_FragCoord.x - uC.x) / uR, y = (uC.y - (uH - gl_FragCoord.y)) / uR;
+    float rho = sqrt(x * x + y * y);
+    edge = clamp((1.0 - rho) * uR + 0.5, 0.0, 1.0); // (a smooth rim)
+    if (rho > 0.999999) { float s = 0.999999 / rho; x *= s; y *= s; }
+    float cc = sqrt(max(0.0, 1.0 - x * x - y * y));
+    float lat = asin(clamp(cc * uSp + y * uCp, -1.0, 1.0)) * DEG;
+    float lon = uLon0 + atan(x, cc * uCp - y * uSp) * DEG;
+    uv = vec2(fract((lon + 180.0) / 360.0), (90.0 - lat) / 180.0);
+  }
+  // how fast the picture moves across the screen (for the mipmap), without the jump where 180° wraps round
+  vec2 gx = dFdx(uv), gy = dFdy(uv);
+  vec2 uw = vec2(fract(uv.x + 0.5), uv.y), gx2 = dFdx(uw), gy2 = dFdy(uw);
+  if (abs(gx2.x) + abs(gy2.x) < abs(gx.x) + abs(gy.x)) { gx.x = gx2.x; gy.x = gy2.x; }
+  vec4 c = textureGrad(uWorld, uv, gx, gy);
+  if (uHasDetail == 1) {
+    float lon = uv.x * 360.0 - 180.0, lat = 90.0 - uv.y * 180.0;
+    vec2 d = vec2(mod(lon - uDet.x + 720.0, 360.0) / uDet.z, (uDet.y - lat) / uDet.w);
+    if (d.x >= 0.0 && d.x <= 1.0 && d.y >= 0.0 && d.y <= 1.0) {
+      vec2 s = vec2(360.0 / uDet.z, 180.0 / uDet.w);
+      vec4 dc = textureGrad(uDetail, d, gx * s, gy * s);
+      c = dc + c * (1.0 - dc.a);
+    }
+  }
+  o = c * (uAlpha * edge);
+}`;
+  let cv = null, gl = null, prog = null, U = null, quad = null, aniso = null, maxTex = 4096, broken = false;
+  const live = new Set(); // the pictures with textures on the card
+  const off = /[?&]nogl=1/.test(location.search);
+
+  function init() {
+    if (gl) return true;
+    if (broken || off) return false;
+    try {
+      cv = document.createElement("canvas");
+      gl = cv.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, preserveDrawingBuffer: false });
+      if (!gl) throw new Error("no webgl2");
+      const sh = (type, src) => {
+        const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+        if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+        return s;
+      };
+      prog = gl.createProgram();
+      gl.attachShader(prog, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, FS));
+      gl.bindAttribLocation(prog, 0, "aPos"); gl.bindAttribLocation(prog, 1, "aUV");
+      gl.linkProgram(prog);
+      if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
+      U = {};
+      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uDet", "uScale", "uOff"]
+        .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
+      quad = mesh(new Float32Array([-1, -1, 0, 0, 1, -1, 0, 0, -1, 1, 0, 0, 1, 1, 0, 0]));
+      aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+      maxTex = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
+      gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+      cv.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; live.forEach(R => { R._gl = null; }); live.clear(); flatFor = null; });
+      return true;
+    } catch (e) {
+      broken = true; gl = null;
+      return false;
+    }
+  }
+  function mesh(data) {
+    const vao = gl.createVertexArray(), buf = gl.createBuffer();
+    gl.bindVertexArray(vao); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 16, 0);
+    gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 2, gl.FLOAT, false, 16, 8);
+    gl.bindVertexArray(null);
+    return { vao, buf, n: data.length / 4 };
+  }
+  function texture(src, wrapS) {
+    const t = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, wrapS);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, Math.min(8, gl.getParameter(aniso.MAX_TEXTURE_MAX_ANISOTROPY_EXT)));
+    return t;
+  }
+  function drop(R) {
+    const s = R._gl; if (!s) return;
+    if (gl) { if (s.tex) gl.deleteTexture(s.tex); s.dets.forEach(d => { if (d.tex) gl.deleteTexture(d.tex); }); }
+    R._gl = null; live.delete(R);
+  }
+
+  // the flat map's strips: one per 0.1° of latitude between the map's top and bottom, in its zoom-1 coordinates
+  let flatFor = null, flatMesh = null;
+  function strips(view) {
+    if (flatFor === view.flat && flatMesh) return flatMesh;
+    const f = view.flat, BW = view.BW, top = f.invert([BW / 2, 0])[1], bot = f.invert([BW / 2, view.BH])[1];
+    const n = Math.ceil((top - bot) / 0.1), d = new Float32Array((n + 1) * 8);
+    for (let i = 0; i <= n; i++) {
+      const lat = Math.max(bot, top - i * 0.1), y = i === 0 ? 0 : i === n ? view.BH : f([0, lat])[1], v = (90 - lat) / 180;
+      d.set([0, y, 0, v, BW, y, 1, v], i * 8);
+    }
+    if (flatMesh) { gl.deleteBuffer(flatMesh.buf); gl.deleteVertexArray(flatMesh.vao); }
+    flatMesh = mesh(d); flatFor = f;
+    return flatMesh;
+  }
+
+  // ----- the detail picture: the area on screen (and a margin), from the sharpest tiles it needs -----
+  const imgs = new Map(); // url -> Image (the most recently used last)
+  function tileImg(url, done) {
+    let im = imgs.get(url);
+    if (im) { imgs.delete(url); imgs.set(url, im); if (im.complete && im.naturalWidth) return im; }
+    else {
+      im = new Image(); im._wait = [];
+      im.onload = () => { const w = im._wait; im._wait = []; w.forEach(f => f(im)); };
+      im.onerror = () => { imgs.delete(url); };
+      im.src = url; imgs.set(url, im);
+      while (imgs.size > 120) imgs.delete(imgs.keys().next().value);
+    }
+    im._wait.push(done);
+    return null;
+  }
+  // what's on screen: longitudes (unwrapped, w < e) and latitudes, and the screen's pixels per degree
+  function onScreen(view) {
+    const dpr = view.dpr, w = view.w, h = view.h;
+    if (view.mode === "flat") {
+      const t = view.t, BW = view.BW, BH = view.BH, k = t.k;
+      const lw = -t.x / k / BW * 360 - 180, le = (w - t.x) / k / BW * 360 - 180;
+      const y0 = Math.max(0, -t.y / k), y1 = Math.min(BH, (h - t.y) / k);
+      if (y1 <= y0) return null;
+      return { w: lw, e: le, n: view.flat.invert([BW / 2, y0])[1], s: view.flat.invert([BW / 2, y1])[1], ppd: k * BW / 360 * dpr };
+    }
+    const g = view.globeState(), R = g.scale, c = [-g.rotate[0], -g.rotate[1]], half = Math.hypot(w, h) / 2;
+    const ang = half >= R ? 90 : Math.asin(half / R) * DEG, n = c[1] + ang, s = c[1] - ang;
+    let dl = 180;
+    if (n < 90 && s > -90) dl = Math.min(180, Math.asin(Math.min(1, Math.sin(ang * RAD) / Math.cos(c[1] * RAD))) * DEG);
+    return { w: c[0] - dl, e: c[0] + dl, n: Math.min(90, n), s: Math.max(-90, s), ppd: R * RAD * dpr };
+  }
+  function covers(det, b) {
+    const dw = (((b.w - det.w) % 360) + 360) % 360;
+    return dw + (b.e - b.w) <= det.dl + 1e-6 && b.n <= det.n + 1e-6 && b.s >= det.n - det.dh - 1e-6;
+  }
+  function plan(R, b) {
+    const levels = R.tiles.levels, base = R.src.width / 360;
+    if (b.ppd <= base * 1.2) return null;
+    let i = levels.findIndex(l => l.ppd >= b.ppd * 0.75); if (i < 0) i = levels.length - 1;
+    const mw = (b.e - b.w) * 0.2, mh = (b.n - b.s) * 0.2;
+    for (; i >= 0; i--) {
+      const L = levels[i]; if (L.ppd <= base * 1.2) return null;
+      let w = b.w - mw, e = b.e + mw, n = Math.min(90, b.n + mh), s = Math.max(-90, b.s - mh);
+      if (e - w > 360) { w = -180; e = 180; }
+      w = -180 + Math.floor((w + 180) * L.ppd) / L.ppd; n = 90 - Math.floor((90 - n) * L.ppd) / L.ppd;
+      const cw = Math.ceil((e - w) * L.ppd), ch = Math.ceil((n - s) * L.ppd);
+      if (cw <= maxTex && ch <= maxTex) return { L, w, n, dl: cw / L.ppd, dh: ch / L.ppd, cw, ch };
+    }
+    return null;
+  }
+  function build(view, R, p) {
+    const s = R._gl, old = s.dets.get(view), c = document.createElement("canvas"); c.width = p.cw; c.height = p.ch;
+    const cx = c.getContext("2d"), det = Object.assign(p, { cv: c, tex: null, dirty: true, up: 0 });
+    // what the last detail picture had of this area, until the tiles come
+    if (old) {
+      const sc = p.L.ppd / old.L.ppd, dx = ((((old.w - p.w) % 360) + 540) % 360 - 180) * p.L.ppd, dy = (p.n - old.n) * p.L.ppd;
+      cx.imageSmoothingEnabled = true; cx.drawImage(old.cv, dx, dy, old.cw * sc, old.ch * sc);
+    }
+    const L = p.L, nx = Math.round(360 / L.deg), e = p.w + p.dl, sLat = p.n - p.dh;
+    for (let ty = Math.floor((90 - p.n) / L.deg); ty <= Math.floor((90 - sLat - 1e-9) / L.deg); ty++) {
+      for (let tu = Math.floor((p.w + 180) / L.deg); tu <= Math.floor((e + 180 - 1e-9) / L.deg); tu++) {
+        const key = (((tu % nx) + nx) % nx) + "_" + ty; if (!L.has(key)) continue;
+        const x = Math.round((-180 + tu * L.deg - p.w) * L.ppd), y = Math.round((p.n - (90 - ty * L.deg)) * L.ppd);
+        const put = im => {
+          cx.clearRect(x, y, im.naturalWidth, im.naturalHeight); cx.drawImage(im, x, y);
+          if (s.dets.get(view) === det) { det.dirty = true; view.requestDraw(); }
+        };
+        const im = tileImg(L.url(key), put);
+        if (im) put(im);
+      }
+    }
+    s.dets.set(view, det);
+    if (old && old.tex) gl.deleteTexture(old.tex);
+  }
+
+  function render(view, R, alpha = 1) {
+    if (!R || !R.src || !init()) return null;
+    if (view.mode === "flat" && !view.wrap) return null;
+    const W = view.canvas.width, H = view.canvas.height;
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    let s = R._gl;
+    if (!s) { s = R._gl = { tex: null, ver: null, dets: new Map(), src: null }; live.add(R); }
+    if (s.ver !== R.ver || s.src !== R.src) { if (s.tex) gl.deleteTexture(s.tex); s.tex = texture(R.src, gl.REPEAT); s.ver = R.ver; s.src = R.src; }
+    s.used = performance.now();
+    // the detail picture: made afresh when the view settles somewhere it doesn't cover (or needs it sharper)
+    let det = null;
+    if (R.tiles && R.tiles.levels.length) {
+      const b = onScreen(view), p = b && plan(R, b);
+      if (!p) { const d = s.dets.get(view); if (d) { if (d.tex) gl.deleteTexture(d.tex); s.dets.delete(view); } }
+      else {
+        const cur = s.dets.get(view), ok = cur && cur.L === p.L && covers(cur, b);
+        if (!ok && (!view.moving || !cur || cur.L.ppd < p.L.ppd * 0.5)) build(view, R, p);
+        const d = s.dets.get(view); det = d && (d.L === p.L || view.moving) ? d : null;
+      }
+      if (det && det.dirty) {
+        const now = performance.now();
+        if (!det.tex || now - det.up > 150) {
+          if (det.tex) gl.deleteTexture(det.tex);
+          det.tex = texture(det.cv, gl.CLAMP_TO_EDGE); det.dirty = false; det.up = now;
+        } else setTimeout(() => view.requestDraw(), 160);
+      }
+      if (det && !det.tex) det = null;
+    }
+    gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.disable(gl.BLEND); gl.useProgram(prog);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, s.tex); gl.uniform1i(U.uWorld, 0);
+    gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, det ? det.tex : s.tex); gl.uniform1i(U.uDetail, 1);
+    gl.uniform1i(U.uHasDetail, det ? 1 : 0);
+    if (det) gl.uniform4f(U.uDet, det.w, det.n, det.dl, det.dh);
+    gl.uniform1f(U.uAlpha, alpha); gl.uniform1f(U.uH, H);
+    const dpr = view.dpr;
+    if (view.mode === "flat") {
+      const t = view.t, m = strips(view);
+      gl.uniform1i(U.uGlobe, 0); gl.bindVertexArray(m.vao);
+      gl.uniform2f(U.uScale, 2 * t.k / view.w, -2 * t.k / view.h);
+      view.copies().forEach(dx => {
+        if (t.x + dx + view.BW * t.k < 0 || t.x + dx > view.w) return;
+        gl.uniform2f(U.uOff, 2 * (t.x + dx) / view.w - 1, 1 - 2 * t.y / view.h);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, m.n);
+      });
+    } else {
+      const g = view.globeState(), phi0 = -g.rotate[1] * RAD;
+      gl.uniform1i(U.uGlobe, 1); gl.bindVertexArray(quad.vao);
+      gl.uniform2f(U.uScale, 1, 1); gl.uniform2f(U.uOff, 0, 0);
+      gl.uniform2f(U.uC, view.w / 2 * dpr, view.h / 2 * dpr); gl.uniform1f(U.uR, g.scale * dpr);
+      gl.uniform1f(U.uLon0, -g.rotate[0]); gl.uniform1f(U.uSp, Math.sin(phi0)); gl.uniform1f(U.uCp, Math.cos(phi0));
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    gl.bindVertexArray(null);
+    // pictures not drawn for a while give their memory back
+    const now = performance.now();
+    live.forEach(o => { if (o !== R && now - o._gl.used > 20000) drop(o); });
+    return cv;
+  }
+  GG.glRaster = { render, drop, ok: () => init() };
+})();

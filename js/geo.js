@@ -185,7 +185,10 @@
         }
         // sharper tiles for the zoomed-in flat map (optional: terrain still works without them)
         fetch("data/relief/index.json").then(r => r.ok ? r.json() : null).catch(() => null).then(ix => {
-          const tiles = ix && { size: ix.tile, levels: ix.levels.map(l => ({ w: l.w, h: l.h, set: new Set(l.tiles) })) };
+          // (levels with their own tile size are for the graphics-card drawing only: js/glraster.js)
+          const tiles = ix && { size: ix.tile, levels: ix.levels.filter(l => !l.tile).map(l => ({ w: l.w, h: l.h, set: new Set(l.tiles) })),
+            gl: ix.levels.map(l => { const set = new Set(l.tiles), size = l.tile || ix.tile;
+              return { ppd: l.w / 360, deg: size * 360 / l.w, has: k => set.has(k), url: k => "data/relief/" + l.w + "/" + k + ".jpg" }; }) };
           resolve({ img, w, h, grey, levels, tiles });
         });
       };

@@ -112,7 +112,23 @@ def main(out):
     shutil.copytree(ROOT / "data" / "relief", out / "data" / "relief")
     # the finest relief level (16384 px, ~300 tiles) is left out of the preview: the artifact may hold only 512 files
     ri = json.loads((out / "data" / "relief" / "index.json").read_text(encoding="utf8"))
-    ri["levels"] = [lv for lv in ri["levels"] if lv["w"] < 16384]
+    # and the sharpest (43200 px, 5° tiles, ~1,500) only for a few places to try it: the Alps, the Himalayas, the Grand Canyon
+    # and Rockies, Iceland ([west, south, east, north])
+    SHOW = [(5, 44, 15, 48), (75, 26, 95, 36), (-115, 35, -105, 42), (-25, 63, -13, 67)]
+    def shown(n):
+        tx, ty = map(int, n.split("_")); w, nn = -180 + tx * 5, 90 - ty * 5
+        return any(w < e and w + 5 > ww and nn > ss and nn - 5 < no for ww, ss, e, no in SHOW)
+    keep = []
+    for lv in ri["levels"]:
+        if lv["w"] == 43200:
+            lv["tiles"] = [n for n in lv["tiles"] if shown(n)]
+            for f in (out / "data" / "relief" / "43200").glob("*.jpg"):
+                if f.stem not in lv["tiles"]:
+                    f.unlink()
+            keep.append(lv)
+        elif lv["w"] < 16384:
+            keep.append(lv)
+    ri["levels"] = keep
     (out / "data" / "relief" / "index.json").write_text(json.dumps(ri), encoding="utf8")
     shutil.rmtree(out / "data" / "relief" / "16384", ignore_errors=True)
     # country maps' detail levels (tools/detail.py): their tile folders

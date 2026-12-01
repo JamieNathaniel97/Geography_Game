@@ -68,11 +68,11 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <p class="lpcredit">Plates: Peter Bird (2003), PB2002; GeoJSON by Hugo Ahlenius, Nordpil (ODC-By 1.0). Volcanoes: Smithsonian Global Volcanism Program. Seas: Natural Earth. Currents and winds: drawn from the standard circulation maps (NOAA). Earthquakes: US Geological Survey. Mountain ranges: GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0). Wonders, records, craters and fossil sites: positions from Wikidata. Fossils: after the classic map (Snider-Pellegrini, du Toit). Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0); the continental shelves' crust after Hasterok et al. (2022), global_tectonics (GPL-3.0). Climate zones: Beck et al. (2023), Köppen-Geiger (CC BY 4.0). Rivers: Natural Earth. Ocean floor and sea level: NOAA ETOPO 2022. Glaciers: Natural Earth; the ice age's ice sheets drawn from the standard maps.</p>
     </div>
     <!-- Earth mode's month (the currents and winds through the year: js/earth.js): back, the month, on, play or pause -->
-    <!-- Earth mode's sea level (js/earth.js): a slider from the ice age (-130 m) to all the ice melted (+70 m) -->
+    <!-- Earth mode's sea level (js/earth.js): a slider through LEVEL_EDGES, from the deepest trench to above the highest ground -->
     <div class="levelbar" id="levelBar" role="group" aria-label="Sea level" hidden>
       <div class="lbtop"><span class="lbname" id="levelName" aria-live="polite">Sea level: -120 m</span>
         <span class="lbpre"><button type="button" data-lv="-120">Ice age</button><button type="button" data-lv="0">Today</button><button type="button" data-lv="70">Ice melted</button></span></div>
-      <input type="range" id="levelRange" min="-130" max="70" step="5" value="-120" aria-label="Sea level, metres from today's">
+      <input type="range" id="levelRange" min="0" max="231" step="1" value="0" aria-label="Sea level">
     </div>
     <div class="monthbar" id="monthBar" role="group" aria-label="Month" hidden>
       <button class="mbbtn" id="monthPrev" type="button" aria-label="Previous month">‹</button>
@@ -367,6 +367,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 <script src="js/names.js"></script>
 <script src="js/stats.js"></script>
 <script src="js/geo.js"></script>
+<script src="js/glraster.js"></script>
 <script src="js/mapview.js"></script>
 <script src="js/quakes-live.js"></script>
 <script src="js/earth.js"></script>

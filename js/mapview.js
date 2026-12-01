@@ -266,8 +266,18 @@
     // sharper 512 px tiles for just the area on screen (loaded as needed). Both are stacked on a
     // screen-sized layer first, then multiplied onto the map once, so the shading never doubles up.
     drawFlatRelief(dx) {
-      if (!this.flatRelief) this.buildFlatRelief();
       const ctx = this.ctx, t = this.t, dpr = this.dpr, ox = t.x + dx;
+      if (this.glRelief) { // (drawn on the graphics card for the whole screen: this copy's part of it)
+        const W = this.canvas.width, H = this.canvas.height;
+        const x0 = Math.max(0, Math.floor(ox * dpr)), x1 = Math.min(W, Math.ceil((ox + this.BW * t.k) * dpr));
+        const y0 = Math.max(0, Math.floor(t.y * dpr)), y1 = Math.min(H, Math.ceil((t.y + this.BH * t.k) * dpr));
+        if (x1 <= x0 || y1 <= y0) return;
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
+        ctx.drawImage(this.glRelief, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+        ctx.restore();
+        return;
+      }
+      if (!this.flatRelief) this.buildFlatRelief();
       const toMap = c => c.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * ox, dpr * t.y);
       const lvl = this.tileLevel();
       ctx.globalCompositeOperation = "multiply";
@@ -306,6 +316,11 @@
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.drawImage(this.reliefLayer, 0, 0);
       ctx.globalCompositeOperation = "source-over";
+    }
+    // the terrain as a picture for js/glraster.js (the whole-world image and every tile level)
+    reliefPic() {
+      const r = this.relief;
+      return r.pic || (r.pic = { src: r.img, ver: 1, tiles: r.tiles ? { levels: r.tiles.gl } : null });
     }
     // sharpest tile level needed at this zoom, or null when the whole-world image is sharp enough
     tileLevel() {
@@ -913,6 +928,8 @@
       (D ? D.feats : P.features).forEach(({ f, p }) => { const c = this.fillFor(f); if (!groups.has(c)) groups.set(c, []); groups.get(c).push({ f, p }); });
       const lo = t.k < 1.6 && P.coastLo && this.geo.coast110 !== this.geo.coast50;
       const Wk = this.BW * t.k;
+      // the terrain, drawn once for the whole screen on the graphics card (js/glraster.js), if it can be
+      this.glRelief = this.terrain && this.relief && this.wrap && GG.glRaster ? GG.glRaster.render(this, this.reliefPic()) : null;
       this.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < this.w).forEach(dx => { // only copies on screen
         ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
         // the part of the base map on screen for this copy
@@ -976,7 +993,9 @@
       if (this.terrain && this.relief) {
         ctx.globalCompositeOperation = "multiply";
         ctx.imageSmoothingEnabled = true;
-        ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
+        const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic());
+        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gr, 0, 0); ctx.restore(); }
+        else ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.lineJoin = "round";

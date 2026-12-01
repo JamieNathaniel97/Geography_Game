@@ -105,6 +105,30 @@ def _relief_rgb(z, cell_deg, lat):
     return np.clip(rgb, 0, 255).astype("uint8")
 
 
+# the sea-level slider's steps (js/earth.js LEVEL_EDGES is the same list): fine near today's level, coarser further off,
+# from the deepest trench to above the highest peak. level.png's code i: a height from LEVEL_EDGES[i] to LEVEL_EDGES[i+1].
+LEVEL_SEGS = [(-10500, -2000, 500), (-2000, -500, 100), (-500, -150, 25), (-150, -50, 5), (-50, 50, 1), (50, 200, 5),
+              (200, 500, 25), (500, 2000, 100), (2000, 6500, 500)]
+LEVEL_EDGES = [v for a, b, s in LEVEL_SEGS for v in range(a, b, s)] + [LEVEL_SEGS[-1][1]]
+
+
+def level_codes(z):
+    import numpy as np
+    return np.clip(np.searchsorted(np.array(LEVEL_EDGES), z, side="right") - 1, 0, len(LEVEL_EDGES) - 2).astype("uint8")
+
+
+def level():
+    """Only level.png (the sea-level heights), from the 0.1° average of ETOPO."""
+    import rasterio
+    from rasterio.enums import Resampling
+    from PIL import Image
+    tif = fetch(ETOPO, SRC / "etopo" / "etopo60s.tif")
+    with rasterio.open(tif) as r:
+        z0 = r.read(1, out_shape=(1800, 3600), resampling=Resampling.average)
+    Image.fromarray(level_codes(z0), "L").save(OUT / "level.png", optimize=True)
+    print(f"   level.png: {(OUT / 'level.png').stat().st_size // 1024} KB; {len(LEVEL_EDGES) - 1} steps; heights {z0.min():.0f} to {z0.max():.0f} m")
+
+
 def drain():
     import json
     import numpy as np
@@ -120,7 +144,7 @@ def drain():
     Image.fromarray(_relief_rgb(z0, 0.1, lat0)).save(out / "world.jpg", quality=86, optimize=True)
     # the depth for taps, the height near sea level for the slider
     Image.fromarray(np.where(z0 < 0, np.clip(np.round(-z0 / 100), 0, 254), 255).astype("uint8"), "L").save(OUT / "depth.png", optimize=True)
-    Image.fromarray(np.clip(np.round(z0) + 150, 0, 254).astype("uint8"), "L").save(OUT / "level.png", optimize=True)
+    Image.fromarray(level_codes(z0), "L").save(OUT / "level.png", optimize=True)
     # the finer tiles (only where there's sea)
     lat1 = 90 - (np.arange(5400) + 0.5) / 30
     rgb1 = _relief_rgb(z1, 1 / 30, lat1)
