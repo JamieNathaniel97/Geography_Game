@@ -1939,7 +1939,7 @@
     segSelect($("setupTabs"), earth ? "earth" : learn ? "learn" : "game");
     $("setupTitle").textContent = setupName();
     $("segData").hidden = earth;
-    $("earthPanel").hidden = !earth;
+    $("earthPanel").hidden = !earth || !!GG.splashShowing; // (drawing its list held up the splash: it shows once that's gone)
     $("worldPanel").hidden = countries || learn || earth;
     $("learnPanel").hidden = countries || !learn;
     // Learning mode's Countries: just the list (a tap opens that country's map)
@@ -2604,6 +2604,7 @@
     if (q.get("terrain")) $("terrainBtn").click();
     if (q.get("at")) { const [lo, la, sp] = q.get("at").split(",").map(Number); main.lookAt(lo, la, sp, false); }
     GG.onSplashGone = () => { main.requestDraw(); if (resAfterSplash) { resAfterSplash = false; showReserves(); } };
+    if (GG.afterSplash) GG.afterSplash(() => { if (!$("setup").hidden) showData(); }); // (the Earth panel, kept back while the splash played)
     GG.splashDone();
     let lastW = main.w;
     window.addEventListener("resize", () => {

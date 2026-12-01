@@ -162,45 +162,62 @@
   }
 
   // Terrain: data/relief.jpg is a 4096x2048 whole-world shaded relief (plate carree) where white = flat.
-  // Returns the image plus its grey values for the globe, which re-projects it pixel by pixel.
+  // Returns the image; its grey values (`grey`, and `levels`: smaller averaged copies) are worked out only when first asked
+  // for, by the old way of drawing the globe (pixel by pixel): reading the picture back takes a good part of a second,
+  // which the graphics-card drawing (js/glraster.js) doesn't need. Not started until the splash has gone (GG.afterSplash).
   let reliefPromise = null;
+  function reliefLevels(img) {
+    const w = img.naturalWidth, h = img.naturalHeight, cv = document.createElement("canvas");
+    cv.width = w; cv.height = h;
+    const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0);
+    const rgba = cx.getImageData(0, 0, w, h).data, grey = new Uint8Array(w * h);
+    for (let i = 0, j = 0; i < grey.length; i++, j += 4) grey[i] = rgba[j];
+    // smaller, averaged copies (mip levels) so the globe can read the one that suits the zoom
+    const levels = [{ w, h, grey }];
+    while (levels[levels.length - 1].w > 256) {
+      const p = levels[levels.length - 1], nw = p.w >> 1, nh = p.h >> 1, g = new Uint8Array(nw * nh);
+      for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
+        const i = 2 * y * p.w + 2 * x;
+        g[y * nw + x] = (p.grey[i] + p.grey[i + 1] + p.grey[i + p.w] + p.grey[i + p.w + 1] + 2) >> 2;
+      }
+      levels.push({ w: nw, h: nh, grey: g });
+    }
+    return levels;
+  }
   GG.loadRelief = function () {
     if (!reliefPromise) reliefPromise = new Promise((resolve, reject) => {
       const img = new Image();
       img.onload = () => {
-        const w = img.naturalWidth, h = img.naturalHeight, cv = document.createElement("canvas");
-        cv.width = w; cv.height = h;
-        const cx = cv.getContext("2d"); cx.drawImage(img, 0, 0);
-        const rgba = cx.getImageData(0, 0, w, h).data, grey = new Uint8Array(w * h);
-        for (let i = 0, j = 0; i < grey.length; i++, j += 4) grey[i] = rgba[j];
-        // smaller, averaged copies (mip levels) so the globe can read the one that suits the zoom
-        const levels = [{ w, h, grey }];
-        while (levels[levels.length - 1].w > 256) {
-          const p = levels[levels.length - 1], nw = p.w >> 1, nh = p.h >> 1, g = new Uint8Array(nw * nh);
-          for (let y = 0; y < nh; y++) for (let x = 0; x < nw; x++) {
-            const i = 2 * y * p.w + 2 * x;
-            g[y * nw + x] = (p.grey[i] + p.grey[i + 1] + p.grey[i + p.w] + p.grey[i + p.w + 1] + 2) >> 2;
-          }
-          levels.push({ w: nw, h: nh, grey: g });
-        }
+        const w = img.naturalWidth, h = img.naturalHeight;
         // sharper tiles for the zoomed-in flat map (optional: terrain still works without them)
         fetch("data/relief/index.json").then(r => r.ok ? r.json() : null).catch(() => null).then(ix => {
           // (levels with their own tile size are for the graphics-card drawing only: js/glraster.js)
           const tiles = ix && { size: ix.tile, levels: ix.levels.filter(l => !l.tile).map(l => ({ w: l.w, h: l.h, set: new Set(l.tiles) })),
             gl: ix.levels.map(l => { const set = new Set(l.tiles), size = l.tile || ix.tile;
               return { ppd: l.w / 360, deg: size * 360 / l.w, has: k => set.has(k), url: k => "data/relief/" + l.w + "/" + k + ".jpg" }; }) };
-          resolve({ img, w, h, grey, levels, tiles });
+          let lv = null;
+          const r = { img, w, h, tiles };
+          Object.defineProperty(r, "levels", { get: () => lv || (lv = reliefLevels(img)) });
+          Object.defineProperty(r, "grey", { get: () => r.levels[0].grey });
+          resolve(r);
         });
       };
       img.onerror = () => { reliefPromise = null; reject(new Error("Could not load terrain")); };
-      img.src = "data/relief.jpg";
+      (GG.afterSplash || (f => f()))(() => { img.src = "data/relief.jpg"; });
     });
     return reliefPromise;
   };
 
   // Loading is split into small steps with a pause between them, so the splash animation can keep drawing
   // (on a phone, doing it all in one go froze the splash for the best part of a second).
-  const pause = () => new Promise(r => setTimeout(r, 0));
+  // (while the splash shows, a pause waits for the next frame to be drawn: a plain setTimeout let the browser run chunk after
+  // chunk without drawing a frame, and the splash froze for a third of a second; a frame isn't waited for longer than 50 ms,
+  // in case frames have stopped, say with the app in the background)
+  const pause = () => new Promise(r => {
+    if (!GG.splashShowing) { setTimeout(r, 0); return; }
+    let done = false; const go = () => { if (!done) { done = true; setTimeout(r, 0); } };
+    requestAnimationFrame(go); setTimeout(go, 50);
+  });
   // in a long loop: a pause once about 8 ms of work has gone by since the last one (it was every 12 or 25 shapes), so the
   // splash keeps drawing on a slow phone, and a quick one doesn't stop a hundred times to wait for it
   let lastPause = 0;

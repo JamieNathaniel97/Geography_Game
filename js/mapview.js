@@ -267,6 +267,7 @@
     // screen-sized layer first, then multiplied onto the map once, so the shading never doubles up.
     drawFlatRelief(dx) {
       const ctx = this.ctx, t = this.t, dpr = this.dpr, ox = t.x + dx;
+      if (!this.glRelief && GG.glRaster && GG.glRaster.coming()) return; // (the graphics card is getting ready: a moment)
       if (this.glRelief) { // (drawn on the graphics card for the whole screen: this copy's part of it)
         const W = this.canvas.width, H = this.canvas.height;
         const x0 = Math.max(0, Math.floor(ox * dpr)), x1 = Math.min(W, Math.ceil((ox + this.BW * t.k) * dpr));
@@ -728,6 +729,8 @@
       return s ? this.col[s] : (f.c.info && f.c.info.fill) || this.col.land; // (an enclave's own colour: Lesotho, Eswatini)
     }
     draw() {
+      // (nothing while the splash covers the map: drawing it there held up the splash's frames; the app redraws once it goes)
+      if (GG.splashShowing && this.canvas.id === "map") return;
       const ctx = this.ctx, dpr = this.dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = this.col.bg; ctx.fillRect(0, 0, this.w, this.h);
@@ -995,7 +998,7 @@
         ctx.imageSmoothingEnabled = true;
         const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic());
         if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gr, 0, 0); ctx.restore(); }
-        else ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
+        else if (!(GG.glRaster && GG.glRaster.coming())) ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.lineJoin = "round";

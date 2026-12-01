@@ -64,12 +64,17 @@
   // ----- data -----
   function need(id) {
     if (E.data[id] || E.loading[id]) return E.loading[id];
+    // (not while the splash plays: the pictures' loading held it up for most of a second; after it, behind the menu)
+    if (GG.splashShowing && GG.afterSplash) return (E.loading[id] = new Promise(ok => GG.afterSplash(() => { delete E.loading[id]; ok(need(id)); })));
     if (id === "live") return needLive();
     if (id === "seafloor") return needSeafloor();
     if (id === "climate") return loadRaster("climate", "data/earth/climate.png", CLIMATE_LUT);
     if (id === "drain") return needDrain();
     if (id === "iceage") need("sealevel"); // (the ice age's coasts: the sea at -120 m)
-    if (id === "sealevel") { E.loading.sealevel = loadCodes("data/earth/level.png").then(S => { E.data.sealevel = Object.assign(S, { flat: null, flatFor: null, globe: null, globeKey: "", at: null });
+    if (id === "sealevel") { E.loading.sealevel = pixelsOf("data/earth/level.png", true).then(px => {
+      // (from the worker: the heights already carried across the coast both ways; otherwise worked out when first needed)
+      const S = { W: px.W, H: px.H, codes: px.codes || codesOf(px) };
+      if (px.land) { S.codes._land = px.land; S.codes._sea = px.sea; } E.data.sealevel = Object.assign(S, { flat: null, flatFor: null, globe: null, globeKey: "", at: null });
       if (E.view) E.view.requestDraw(); return S; }).catch(() => { delete E.loading.sealevel; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); }); return E.loading.sealevel; }
     E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
@@ -223,46 +228,82 @@
   // 180°W), coloured by a 256-entry table as it's drawn: on the flat map once into the map's own shape (a cylindrical
   // projection: each row one latitude), on the globe pixel by pixel (coarser while it turns). `keep`: "sea" cuts the land
   // and lakes out with the map's own outlines (the seafloor), "land" keeps only the land (the climate zones).
-  function loadRaster(id, src, lut) {
-    E.loading[id] = new Promise((ok, no) => {
-      const img = new Image();
-      img.onload = () => {
-        const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-        const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
-        const px = cx.getImageData(0, 0, W, H).data, codes = new Uint8Array(W * H);
-        for (let i = 0; i < codes.length; i++) codes[i] = px[i * 4];
-        const col = cx.createImageData(W, H);
-        for (let i = 0; i < codes.length; i++) { const a = codes[i]; col.data.set(lut.subarray(a * 4, a * 4 + 4), i * 4); }
-        cx.putImageData(col, 0, 0);
-        E.data[id] = { W, H, codes, ages: codes, lut, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
-        if (E.view) E.view.requestDraw();
-        ok(E.data[id]);
-      };
-      img.onerror = () => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); no(new Error(id)); };
-      img.src = src;
-    });
-    return E.loading[id];
-  }
-  const needSeafloor = () => loadRaster("seafloor", "data/earth/seafloor.png", AGE_LUT);
+  // A picture's pixels (RGBA), read in a worker where the browser has OffscreenCanvas, so the page doesn't stop while a big
+  // picture is decoded and read back (a tenth of a second or more each); otherwise on the page, as before.
+  // (for the sea level's heights, `spread`: the worker also carries them across the coast both ways, levelSpread below)
+  const pixWorker = () => `const LEVEL_TODAY = ${LEVEL_TODAY};
+  ${levelSpread}
+  self.onmessage = async e => {
+    const { id, url, spread } = e.data;
+    try {
+      const b = await (await fetch(url)).blob();
+      const bm = await createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" });
+      const W = bm.width, H = bm.height, c = new OffscreenCanvas(W, H), x = c.getContext("2d", { willReadFrequently: true });
+      x.drawImage(bm, 0, 0);
+      const d = x.getImageData(0, 0, W, H).data;
+      if (!spread) { self.postMessage({ id, W, H, data: d.buffer }, [d.buffer]); return; }
+      const codes = new Uint8Array(W * H); for (let i = 0; i < codes.length; i++) codes[i] = d[i * 4];
+      const land = levelSpread(codes, W, H, true), sea = levelSpread(codes, W, H, false);
+      self.postMessage({ id, W, H, codes: codes.buffer, land: land.buffer, sea: sea.buffer }, [codes.buffer, land.buffer, sea.buffer]);
+    } catch (err) { self.postMessage({ id, error: String(err) }); }
+  };`;
+  let pixW = null, pixN = 0;
+  const pixWait = new Map();
   const loadImg = src => new Promise((ok, no) => { const img = new Image(); img.onload = () => ok(img); img.onerror = no; img.src = src; });
-  function loadCodes(src) { // a grey PNG's codes, without a coloured copy
+  function pixelsHere(src) {
     return loadImg(src).then(img => {
       const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
-      const px = cx.getImageData(0, 0, W, H).data, codes = new Uint8Array(W * H);
-      for (let i = 0; i < codes.length; i++) codes[i] = px[i * 4];
-      return { W, H, codes };
+      return { W, H, data: cx.getImageData(0, 0, W, H).data };
     });
   }
+  function pixelsOf(src, spread) {
+    if (pixW === null) {
+      try {
+        pixW = typeof OffscreenCanvas === "function" && typeof Worker === "function" && typeof createImageBitmap === "function"
+          ? new Worker(URL.createObjectURL(new Blob([pixWorker()], { type: "text/javascript" }))) : false;
+      } catch (err) { pixW = false; }
+      if (pixW) {
+        pixW.onmessage = e => {
+          const w = pixWait.get(e.data.id); if (!w) return;
+          pixWait.delete(e.data.id);
+          const m = e.data;
+          if (m.error) w.no(new Error(m.error));
+          else if (m.codes) w.ok({ W: m.W, H: m.H, codes: new Uint8Array(m.codes), land: new Uint8Array(m.land), sea: new Uint8Array(m.sea) });
+          else w.ok({ W: m.W, H: m.H, data: new Uint8ClampedArray(m.data) });
+        };
+        pixW.onerror = () => { pixW = false; pixWait.forEach(w => w.no(new Error("worker"))); pixWait.clear(); };
+      }
+    }
+    if (!pixW) return pixelsHere(src);
+    const id = ++pixN;
+    return new Promise((ok, no) => { pixWait.set(id, { ok, no }); pixW.postMessage({ id, url: new URL(src, location.href).href, spread: !!spread }); })
+      .catch(() => pixelsHere(src));
+  }
+  const codesOf = px => { const n = px.W * px.H, c = new Uint8Array(n), d = px.data; for (let i = 0, o = 0; i < n; i++, o += 4) c[i] = d[o]; return c; };
+  function loadRaster(id, src, lut) {
+    E.loading[id] = pixelsOf(src).then(px => {
+      const W = px.W, H = px.H, codes = codesOf(px), cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      const cx = cv.getContext("2d"), col = cx.createImageData(W, H), out = new Uint32Array(col.data.buffer), lut32 = new Uint32Array(lut.buffer, lut.byteOffset, 256);
+      for (let i = 0; i < codes.length; i++) out[i] = lut32[codes[i]]; // (each pixel's colour from its code: four bytes at a time)
+      cx.putImageData(col, 0, 0);
+      E.data[id] = { W, H, codes, ages: codes, lut, world: cv, flat: null, flatFor: null, globe: null, globeKey: "" };
+      if (E.view) E.view.requestDraw();
+      return E.data[id];
+    }).catch(err => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); throw err; });
+    return E.loading[id];
+  }
+  const needSeafloor = () => loadRaster("seafloor", "data/earth/seafloor.png", AGE_LUT);
+  const loadCodes = src => pixelsOf(src).then(px => ({ W: px.W, H: px.H, codes: codesOf(px) })); // (a grey PNG's codes)
   // the drained ocean: the world image (0.1°) for the globe and zoomed out, finer tiles (2 arc-minutes, 10° each) on the
   // flat map zoomed in, loaded as they come on screen; the depth grid for taps
   function needDrain() {
-    E.loading.drain = Promise.all([loadImg("data/earth/drain/world.jpg"), loadCodes("data/earth/depth.png"),
-      fetch("data/earth/drain/1/index.json").then(r => r.json()).catch(() => null)]).then(([img, depth, ix]) => {
-      const W = img.width, H = img.height, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
-      const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(img, 0, 0);
+    E.loading.drain = Promise.all([pixelsOf("data/earth/drain/world.jpg"), loadCodes("data/earth/depth.png"),
+      fetch("data/earth/drain/1/index.json").then(r => r.json()).catch(() => null)]).then(([px, depth, ix]) => {
+      const W = px.W, H = px.H, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+      cv.getContext("2d").putImageData(new ImageData(px.data, W, H), 0, 0);
       E.data.depth = depth;
-      E.data.drain = { W, H, rgba: cx.getImageData(0, 0, W, H).data, world: cv, flat: null, flatFor: null, globe: null, globeKey: "",
+      E.data.drain = { W, H, rgba: px.data, world: cv, flat: null, flatFor: null, globe: null, globeKey: "",
         tiles: ix ? { set: new Set(ix.tiles), size: ix.size, deg: ix.deg, img: new Map() } : null };
       if (E.view) E.view.requestDraw();
       return E.data.drain;
@@ -286,29 +327,48 @@
   // sea, drawn only on the map's land; `sea`, the sea's depths carried in over the land (the shallowest neighbour's), for a
   // falling one, drawn only on the map's sea. So the colours reach right to the coast on their own side and never cross it.
   function levelSpread(codes, W, H, fromLand) {
-    const T = LEVEL_TODAY, out = Uint8Array.from(codes), have = new Uint8Array(W * H);
-    for (let i = 0; i < have.length; i++) have[i] = fromLand ? codes[i] >= T : codes[i] < T;
-    let todo = null; // (after the first pass, only the pixels next to the ones just filled)
+    const T = LEVEL_TODAY, N = W * H, out = new Uint8Array(codes), have = new Uint8Array(N);
+    for (let i = 0; i < N; i++) have[i] = fromLand ? (codes[i] >= T ? 1 : 0) : (codes[i] < T ? 1 : 0);
+    // (tight loops over typed arrays: this ran for a fifth of a second as it was first written)
+    const best = (x, y) => { // the lowest (or highest) of the pixel's neighbours that have a value, or -1
+      let b = -1;
+      const xl = x === 0 ? W - 1 : x - 1, xr = x === W - 1 ? 0 : x + 1;
+      for (let yy = y - 1; yy <= y + 1; yy++) {
+        if (yy < 0 || yy >= H) continue;
+        const r = yy * W;
+        let j = r + xl; if (have[j]) { const v = out[j]; if (b < 0 || (fromLand ? v < b : v > b)) b = v; }
+        j = r + x; if (have[j]) { const v = out[j]; if (b < 0 || (fromLand ? v < b : v > b)) b = v; }
+        j = r + xr; if (have[j]) { const v = out[j]; if (b < 0 || (fromLand ? v < b : v > b)) b = v; }
+      }
+      return b;
+    };
+    let todo = null;
     for (let pass = 0; pass < 3; pass++) {
-      const add = [], look = i => {
-        if (have[i]) return;
-        const x = i % W, y = (i - x) / W; let best = -1;
-        for (let dy = -1; dy <= 1; dy++) {
-          const yy = y + dy; if (yy < 0 || yy >= H) continue;
-          for (let dx = -1; dx <= 1; dx++) {
-            const j = yy * W + (x + dx + W) % W; if (!have[j]) continue;
-            const v = out[j]; if (best < 0 || (fromLand ? v < best : v > best)) best = v;
+      const fill = [];
+      if (!todo) { // (first, which pixels are by the coast: the pixels with a value, grown by one each way, row then column)
+        const row = new Uint8Array(N);
+        for (let y = 0; y < H; y++) {
+          const r = y * W;
+          for (let x = 0; x < W; x++) row[r + x] = have[r + x] | have[r + (x === 0 ? W - 1 : x - 1)] | have[r + (x === W - 1 ? 0 : x + 1)];
+        }
+        for (let y = 0; y < H; y++) {
+          const r = y * W, up = y > 0 ? r - W : r, dn = y < H - 1 ? r + W : r;
+          for (let x = 0; x < W; x++) {
+            const i = r + x;
+            if (!have[i] && (row[i] | row[up + x] | row[dn + x])) { const b = best(x, y); if (b >= 0) fill.push(i, b); }
           }
         }
-        if (best >= 0) add.push(i, best);
-      };
-      if (!todo) for (let i = 0; i < have.length; i++) look(i); else todo.forEach(look);
-      const next = new Set();
-      for (let k = 0; k < add.length; k += 2) { out[add[k]] = add[k + 1]; have[add[k]] = 1; }
-      for (let k = 0; k < add.length; k += 2) {
-        const i = add[k], x = i % W, y = (i - x) / W;
-        for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
-          const yy = y + dy; if (yy >= 0 && yy < H) { const j = yy * W + (x + dx + W) % W; if (!have[j]) next.add(j); }
+      }
+      else for (let k = 0; k < todo.length; k++) { const i = todo[k]; if (have[i]) continue; const x = i % W, b = best(x, (i - x) / W); if (b >= 0) fill.push(i, b); }
+      for (let k = 0; k < fill.length; k += 2) { out[fill[k]] = fill[k + 1]; have[fill[k]] = 1; }
+      // (the next pass looks only at the pixels next to the ones just filled)
+      const next = [];
+      for (let k = 0; k < fill.length; k += 2) {
+        const i = fill[k], x = i % W, y = (i - x) / W, xl = x === 0 ? W - 1 : x - 1, xr = x === W - 1 ? 0 : x + 1;
+        for (let yy = y - 1; yy <= y + 1; yy++) {
+          if (yy < 0 || yy >= H) continue;
+          const r = yy * W;
+          if (!have[r + xl]) next.push(r + xl); if (!have[r + x]) next.push(r + x); if (!have[r + xr]) next.push(r + xr);
         }
       }
       todo = next;
@@ -335,7 +395,8 @@
     if (!base[key + "Cv"]) { // (the heights as a picture for the graphics card, once a side)
       const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
       const im = new ImageData(W, H);
-      for (let i = 0, o = 0; i < codes.length; i++, o += 4) { im.data[o] = im.data[o + 1] = im.data[o + 2] = codes[i]; im.data[o + 3] = 255; }
+      const px32 = new Uint32Array(im.data.buffer); // (grey, opaque: four bytes at a time, little-endian)
+      for (let i = 0; i < codes.length; i++) { const v = codes[i]; px32[i] = (0xff000000 | (v << 16) | (v << 8) | v) >>> 0; }
       cv.getContext("2d").putImageData(im, 0, 0); base[key + "Cv"] = cv;
     }
     S.pic = Object.assign(S.pic || {}, { kind: "level", src: base[key + "Cv"], ver: key, lut, lutVer: S.ver, cut: m, rise });
@@ -614,6 +675,7 @@
 
   // ----- the layers, in drawing order -----
   function draw(view) {
+    if (GG.splashShowing) return; // (the map is behind the splash)
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
     if (on("drain")) {

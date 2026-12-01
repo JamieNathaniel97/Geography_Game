@@ -384,5 +384,8 @@ void main() {
     live.forEach(o => { if (o !== R && now - o._gl.used > 20000) drop(o); });
     return cv;
   }
-  GG.glRaster = { render, drop, ok: () => init() };
+  // whether the graphics-card drawing is expected to work here (it may still be starting): the callers then skip a picture
+  // for those few frames rather than draw it the old way
+  const coming = () => !off && !broken && (!!gl || typeof WebGL2RenderingContext !== "undefined");
+  GG.glRaster = { render, drop, ok: () => init(), coming };
 })();

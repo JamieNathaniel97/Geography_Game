@@ -12,6 +12,9 @@
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let feats = null, order = [], start = performance.now(), raf = 0, ready = false, gone = false;
   GG.splashShowing = true; // the map behind draws with light outlines until the splash goes
+  // GG.afterSplash(f): f once the splash has gone and faded (straight away if it has), for work that would make it jerk
+  let waiting = [], faded = false;
+  GG.afterSplash = f => { if (faded) f(); else waiting.push(f); };
 
   fetch("data/world-110m.json").then(r => r.json()).then(t => {
     feats = topojson.feature(t, t.objects.countries).features;
@@ -76,6 +79,8 @@
     gone = true; cancelAnimationFrame(raf);
     GG.splashShowing = false; GG.splashGoneAt = performance.now();
     if (GG.onSplashGone) GG.onSplashGone(); // redraw the map in full detail
+    // then the things kept back so the splash plays smoothly (the terrain), once it has faded
+    setTimeout(() => { faded = true; const q = waiting; waiting = []; q.forEach(f => f()); }, 500);
     el.classList.add("out");
     setTimeout(() => el.remove(), 450);
   }
