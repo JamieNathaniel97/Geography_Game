@@ -205,6 +205,9 @@
     ma: { a3: "MAR", name: "Morocco", noun: "region", nouns: "regions", Nouns: "Regions", style: "morocco", count: 11, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
       credit: "Regions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Amazigh area", "amazigh"], ["Medina or kasbah", "medina"], ["Famous dish", "dish"]] },
+    // Slovakia: 8 self-governing regions; games 5 and 6 use the coats of arms
+    sk: { a3: "SVK", name: "Slovakia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovakia", count: 8, lang: "Slovak", emblems: true,
+      specials: [["Historic region", "region"], ["Castle", "castle"], ["Tatras, mountains or caves", "tatras"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

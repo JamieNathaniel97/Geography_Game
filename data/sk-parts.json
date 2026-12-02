@@ -1,0 +1,475 @@
+[
+{
+"iso": "SK-BC",
+"id": "SK-BC",
+"name": "Banská Bystrica Region",
+"names": [
+"Banská Bystrica Region",
+"Banská Bystrica",
+"Banskobystrický kraj",
+"Banská Bystrica kraj",
+"Banska Bystrica Region",
+"Banska Bystrica",
+"Banskobystricky kraj",
+"Besztercebányai kerület"
+],
+"capitals": [
+"Banská Bystrica",
+"Banska Bystrica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-BC",
+"info": {
+"abbr": "BC",
+"kind": "Region",
+"pop": 607581,
+"popYear": "2025",
+"area": 9454,
+"flag": true,
+"facts": {
+"local": "Banskobystrický kraj",
+"dialect": "Hungarian, in the south (Lučenec, Rimavská Sobota)",
+"dish": "Bryndzové halušky (potato dumplings with sheep's cheese)",
+"river": "Hron, Ipeľ and Rimava",
+"high": "Ďumbier (2,043 m), in the Low Tatras",
+"wonder": "Low Tatras National Park and Muránska planina",
+"historic": "Banská Štiavnica and Kremnica, medieval mining towns of silver and gold",
+"landmark": "Banská Štiavnica and Zvolen Castle",
+"unesco": "Banská Štiavnica and the caves of the Slovak Karst (shared)",
+"known": "The mining towns, Kremnica's mint and the Slovak National Uprising (1944)",
+"company": "Kremnica Mint",
+"region": "Gemer, Novohrad, Hont and Pohronie",
+"castle": "Zvolen Castle and Banská Štiavnica's Old and New Castles",
+"tatras": "The Low Tatras and Ochtinská Aragonite Cave"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "sk/SK-BC",
+"capLL": [
+[
+19.15,
+48.733
+]
+]
+},
+{
+"iso": "SK-BL",
+"id": "SK-BL",
+"name": "Bratislava Region",
+"names": [
+"Bratislava Region",
+"Bratislava",
+"Bratislavský kraj",
+"Bratislava kraj",
+"Bratislavsky kraj",
+"Pozsonyi kerület"
+],
+"capitals": [
+"Bratislava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-BL",
+"info": {
+"abbr": "BL",
+"kind": "Region",
+"pop": 739635,
+"popYear": "2025",
+"area": 2053,
+"flag": true,
+"facts": {
+"local": "Bratislavský kraj",
+"demonym": "Bratislavan",
+"dish": "Bratislava rolls (bratislavské rožky), with poppy seed or walnut",
+"drink": "Little Carpathian wine",
+"festival": "Bratislava Music Festival and the Christmas market",
+"club": "ŠK Slovan Bratislava",
+"river": "Danube and Morava",
+"high": "Vysoká (754 m), in the Little Carpathians",
+"wonder": "The Little Carpathians and the Danube floodplain forests",
+"historic": "Pressburg (Pozsony), the Kingdom of Hungary's capital and coronation town (1536–1783)",
+"landmark": "Bratislava Castle and Devín Castle",
+"person": "Johann Nepomuk Hummel (composer, born in Bratislava)",
+"known": "The capital, on the Danube where Slovakia meets Austria and Hungary",
+"company": "Volkswagen Slovakia and Slovnaft",
+"region": "Záhorie and the Little Carpathians",
+"castle": "Devín Castle, on a rock where the Morava meets the Danube",
+"tatras": "The Little Carpathians, where the Carpathians begin"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Hungary"
+],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "sk/SK-BL",
+"capLL": [
+[
+17.117,
+48.15
+]
+]
+},
+{
+"iso": "SK-KI",
+"id": "SK-KI",
+"name": "Košice Region",
+"names": [
+"Košice Region",
+"Košice",
+"Košický kraj",
+"Košice kraj",
+"Kosice Region",
+"Kosice",
+"Kosicky kraj",
+"Kassai kerület"
+],
+"capitals": [
+"Košice",
+"Kosice"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-KI",
+"info": {
+"abbr": "KI",
+"kind": "Region",
+"pop": 777933,
+"popYear": "2025",
+"area": 6754,
+"flag": true,
+"facts": {
+"local": "Košický kraj",
+"dialect": "Hungarian, in the south",
+"river": "Hornád, Bodrog and Laborec",
+"wonder": "Slovak Paradise National Park and the Slovak Karst",
+"historic": "Košice, a free royal town of medieval Hungary",
+"landmark": "St Elisabeth Cathedral, Košice, the easternmost Gothic cathedral in Europe",
+"unesco": "The Caves of Aggtelek and Slovak Karst (Domica, Dobšinská Ice Cave)",
+"known": "Košice, Slovakia's second city, and the Tokaj vineyards",
+"drink": "Tokaj wine (the Slovak part of the region)",
+"festival": "The Košice Peace Marathon, Europe's oldest marathon (1924)",
+"company": "U.S. Steel Košice",
+"region": "Abov, Gemer and Zemplín",
+"castle": "Krásna Hôrka Castle",
+"tatras": "Dobšinská Ice Cave and the Slovak Paradise gorges"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Ukraine"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "sk/SK-KI",
+"capLL": [
+[
+21.25,
+48.73
+]
+]
+},
+{
+"iso": "SK-NI",
+"id": "SK-NI",
+"name": "Nitra Region",
+"names": [
+"Nitra Region",
+"Nitra",
+"Nitriansky kraj",
+"Nitra kraj",
+"Nyitrai kerület"
+],
+"capitals": [
+"Nitra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-NI",
+"info": {
+"abbr": "NI",
+"kind": "Region",
+"pop": 661995,
+"popYear": "2025",
+"area": 6344,
+"flag": true,
+"facts": {
+"local": "Nitriansky kraj",
+"dialect": "Hungarian, widely spoken in the south (Komárno, Nové Zámky)",
+"river": "Danube, Váh, Nitra and Hron",
+"historic": "The Principality of Nitra, the first Slavic state here (9th century)",
+"landmark": "Nitra Castle and Komárno's fortress",
+"known": "Nitra, Slovakia's oldest town, and the warm farming south",
+"drink": "Wine from the Nitra and South Slovak regions",
+"company": "Jaguar Land Rover (Nitra)",
+"region": "The Danubian Lowland and Ponitrie",
+"castle": "Nitra Castle, with St Emmeram's Cathedral",
+"tatras": "Zobor, the hill above Nitra"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "sk/SK-NI",
+"capLL": [
+[
+18.087,
+48.307
+]
+]
+},
+{
+"iso": "SK-PV",
+"id": "SK-PV",
+"name": "Prešov Region",
+"names": [
+"Prešov Region",
+"Prešov",
+"Prešovský kraj",
+"Prešov kraj",
+"Presov Region",
+"Presov",
+"Presovsky kraj"
+],
+"capitals": [
+"Prešov",
+"Presov"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-PV",
+"info": {
+"abbr": "PV",
+"kind": "Region",
+"pop": 810075,
+"popYear": "2025",
+"area": 8973,
+"flag": true,
+"facts": {
+"local": "Prešovský kraj",
+"dialect": "Rusyn, spoken in the north-east (a recognised minority language)",
+"river": "Poprad, Hornád and Torysa",
+"high": "Gerlachovský štít (2,655 m), Slovakia's highest point",
+"wonder": "Tatra National Park and Pieniny (rafting on the Dunajec)",
+"historic": "Spiš and Šariš, old counties; the Rusyn and Greek Catholic north-east",
+"landmark": "Spiš Castle and Levoča",
+"unesco": "Levoča, Spiš Castle, Bardejov and the wooden churches",
+"person": "Andy Warhol's parents came from Miková",
+"known": "The High Tatras, Spiš Castle and wooden churches",
+"festival": "Východná folk festival",
+"region": "Spiš, Šariš and Zemplín (north)",
+"castle": "Spiš Castle, one of the largest castle ruins in Central Europe",
+"tatras": "The High Tatras: Štrbské Pleso and Lomnický štít"
+},
+"coastal": false,
+"borders": [
+"Poland",
+"Ukraine"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "sk/SK-PV",
+"capLL": [
+[
+21.239,
+49.0
+]
+]
+},
+{
+"iso": "SK-TC",
+"id": "SK-TC",
+"name": "Trenčín Region",
+"names": [
+"Trenčín Region",
+"Trenčín",
+"Trenčiansky kraj",
+"Trenčín kraj",
+"Trencin Region",
+"Trencin",
+"Trenciansky kraj"
+],
+"capitals": [
+"Trenčín",
+"Trencin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-TC",
+"info": {
+"abbr": "TC",
+"kind": "Region",
+"pop": 562536,
+"popYear": "2025",
+"area": 4502,
+"flag": true,
+"facts": {
+"local": "Trenčiansky kraj",
+"river": "Váh and Nitra",
+"wonder": "Strážov Mountains",
+"historic": "Laugaricio, the Roman inscription on Trenčín's castle rock (179 AD), the furthest north the Romans reached here",
+"landmark": "Trenčín Castle and Bojnice Castle",
+"festival": "Pohoda festival, Trenčín",
+"known": "Trenčín Castle, Bojnice Castle and the Pohoda festival",
+"company": "Trenčín's textiles (Merina) and Prievidza's coal",
+"region": "Považie and Horná Nitra",
+"castle": "Bojnice Castle, Slovakia's most visited, rebuilt like a French château"
+},
+"coastal": false,
+"borders": [
+"Czechia"
+],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "sk/SK-TC",
+"capLL": [
+[
+18.044,
+48.894
+]
+]
+},
+{
+"iso": "SK-TA",
+"id": "SK-TA",
+"name": "Trnava Region",
+"names": [
+"Trnava Region",
+"Trnava",
+"Trnavský kraj",
+"Trnava kraj",
+"Trnavsky kraj",
+"Nagyszombati kerület"
+],
+"capitals": [
+"Trnava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-TA",
+"info": {
+"abbr": "TA",
+"kind": "Region",
+"pop": 565462,
+"popYear": "2025",
+"area": 4147,
+"flag": true,
+"facts": {
+"local": "Trnavský kraj",
+"dialect": "Hungarian, spoken by many on Žitný ostrov (Rye Island)",
+"river": "Danube, Váh and Morava",
+"wonder": "Žitný ostrov (Rye Island), the largest river island in Europe",
+"historic": "Trnava, 'the Slovak Rome', with its many churches",
+"landmark": "Smolenice Castle and Piešťany spa",
+"known": "Trnava's churches, Piešťany's spa and car factories",
+"company": "Stellantis (Peugeot and Citroën), Trnava",
+"region": "Záhorie and Žitný ostrov",
+"castle": "Smolenice Castle, a fairytale castle in the Little Carpathians",
+"tatras": "Driny Cave, in the Little Carpathians"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Czechia",
+"Hungary"
+],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "sk/SK-TA",
+"capLL": [
+[
+17.6,
+48.367
+]
+]
+},
+{
+"iso": "SK-ZI",
+"id": "SK-ZI",
+"name": "Žilina Region",
+"names": [
+"Žilina Region",
+"Žilina",
+"Žilinský kraj",
+"Žilina kraj",
+"Zilina Region",
+"Zilina",
+"Zilinsky kraj"
+],
+"capitals": [
+"Žilina",
+"Zilina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SK-ZI",
+"info": {
+"abbr": "ZI",
+"kind": "Region",
+"pop": 684190,
+"popYear": "2025",
+"area": 6809,
+"flag": true,
+"facts": {
+"local": "Žilinský kraj",
+"river": "Váh, Orava and Turiec",
+"high": "Bystrá (2,248 m), in the Western Tatras",
+"wonder": "Malá Fatra National Park (Jánošíkove diery gorges)",
+"historic": "Orava, Liptov, Turiec and Kysuce, old counties of Hungary",
+"landmark": "Orava Castle and the Vlkolínec wooden village",
+"unesco": "Vlkolínec, a village of log houses",
+"person": "Juraj Jánošík (outlaw folk hero, born in Terchová)",
+"known": "Mountains, ski resorts, Orava Castle and folk villages",
+"company": "Kia Slovakia (Žilina)",
+"region": "Orava, Liptov, Turiec and Kysuce",
+"castle": "Orava Castle, high on a rock above the Orava river",
+"tatras": "The Western Tatras, Jasná ski resort and Demänovská Ice Cave"
+},
+"coastal": false,
+"borders": [
+"Czechia",
+"Poland"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "sk/SK-ZI",
+"capLL": [
+[
+18.749,
+49.22
+]
+]
+}
+]

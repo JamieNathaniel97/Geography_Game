@@ -76,3 +76,19 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Slovenia:** dissolve Natural Earth's 193 municipalities into the 12 statistical regions with the membership table in `Statistical regions of Slovenia` (wiki/lists/); the 19 newer municipalities were split from old ones inside one region, so the old 193 dissolve cleanly (check each lands in one region). geoBoundaries SVN ADM2 (213, ODbL) only if that fails.
 - **Coats of arms:** Bulgaria has only 4 on Wikidata: games 5 and 6 stay off unless the province articles' infoboxes give all 28 (as Nigeria's seals). Serbia's districts: 2, so none (as planned).
 - **Slovenia's 212 municipalities:** `tools/downloads/si/` (wikidata.json, wiki/en, wiki/sl, census.json) and SVN_ADM2.
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Slovakia (built 2026-12-02)
+
+- The 8 self-governing regions (kraje): 8 parts. Names in English and Slovak (Bratislavský kraj...), with and without accents; Hungarian names for the southern regions accepted too. `unit`: **"Regions"**.
+- Shapes: Natural Earth's 8 regions (current). Landlocked: the Danube's lakes and reservoirs from the high-resolution shoreline.
+- Population: Statistical Office of the Slovak Republic, 31 December 2025 (via Wikidata); they add up to the national total, 5,409,407.
+- **Games 5 and 6: the regions' coats of arms (8, official).**
+- Tests: `--maps sk`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 8 coats of arms, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Coats of arms (not the flags) for games 5 and 6, as the batch file said; the regional flags are also official and downloaded, if you'd rather have flags.
+  - Population: the 31 December 2025 estimate, the latest official figure (the 2021 census is the alternative).
+  - Highest point left out where it's on a region border and couldn't be pinned to one region (Trenčín, Nitra, Košice), rather than guess.

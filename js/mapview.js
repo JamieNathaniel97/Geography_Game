@@ -131,6 +131,9 @@
     kenya: { name: "Kenya", factory: () => d3.geoTransverseMercator().rotate([-38, 0]), wrap: false, fit: true },
     // Morocco: Lambert conformal conic on 7°W (standard parallels 26° and 34°N), wide enough for Western Sahara
     morocco: { name: "Morocco", factory: () => d3.geoConicConformal().parallels([26, 34]).rotate([7, 0]), wrap: false, fit: true },
+    // the overnight_v9 maps
+    // Slovakia: transverse Mercator on 19.5°E
+    slovakia: { name: "Slovakia", factory: () => d3.geoTransverseMercator().rotate([-19.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
