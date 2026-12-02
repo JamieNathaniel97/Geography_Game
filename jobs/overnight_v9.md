@@ -92,3 +92,17 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
   - Coats of arms (not the flags) for games 5 and 6, as the batch file said; the regional flags are also official and downloaded, if you'd rather have flags.
   - Population: the 31 December 2025 estimate, the latest official figure (the 2021 census is the alternative).
   - Highest point left out where it's on a region border and couldn't be pinned to one region (Trenčín, Nitra, Košice), rather than guess.
+
+### Slovenia (built 2026-12-02)
+
+- The 12 statistical regions (NUTS 3; Slovenia has no official top-level units): 12 parts. Names in English and Slovene (Gorenjska, Obalno-kraška...), with and without accents, and with 'regija'. `unit`: **"Regions"**.
+- The regions have no capitals: the capitals games use each region's main town (as Latvia's), and the card says so.
+- Shapes: Natural Earth's 193 municipalities dissolved into the 12 regions (`SHAPES`), with the membership from the 12 regions' Wikipedia articles (downloaded to tools/downloads/si/wiki/regions/), as since 2015: Litija in Central Sava, Bistrica ob Sotli and Radeče in Lower Sava (the 19 newer municipalities were split inside one region, so the old 193 dissolve cleanly). The coast: Coastal–Karst, from the high-resolution shoreline.
+- Population and area: Statistical Office of the Republic of Slovenia, 1 January 2025 (the regions' table on Wikipedia); they add up to the national total, 2,130,850.
+- **No games 5 and 6** (the statistical regions have no symbols).
+- The 212 municipalities stay downloaded for a possible second set (tools/downloads/si/: Wikidata, articles, census; geoBoundaries SVN ADM2).
+- Tests: `--maps si`: 12 parts, 12 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Region membership from the regions' Wikipedia articles (Wikidata had it for only 5 municipalities); the three municipalities two articles both claimed were settled by the official 2025 areas and populations: Litija in Central Sava (Zasavska's 485 km² and 57,083 only add up with it), Bistrica ob Sotli and Radeče in Lower Sava.
+  - The card's capital line reads 'Koper (the main town: statistical regions have no capital)', showing the town as well as the note. (Latvia's card shows only the note: worth the same change?)
+  - Mura has no caves or Alps: that fact is left out for it; Carinthia has no wine region.

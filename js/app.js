@@ -208,6 +208,9 @@
     // Slovakia: 8 self-governing regions; games 5 and 6 use the coats of arms
     sk: { a3: "SVK", name: "Slovakia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovakia", count: 8, lang: "Slovak", emblems: true,
       specials: [["Historic region", "region"], ["Castle", "castle"], ["Tatras, mountains or caves", "tatras"]] },
+    // Slovenia: the 12 statistical regions (dissolved from Natural Earth's municipalities); no flag games
+    si: { a3: "SVN", name: "Slovenia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovenia", count: 12, noFlags: true, lang: "Slovene",
+      specials: [["Historic region", "region"], ["Caves or Alps", "caves"], ["Wine region", "wine"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

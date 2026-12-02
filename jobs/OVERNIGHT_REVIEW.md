@@ -25,3 +25,14 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: the 31 December 2025 estimate, the latest official figure (the 2021 census is the alternative).
   - Highest point left out where it's on a region border and couldn't be pinned to one region (Trenčín, Nitra, Košice), rather than guess.
 - **Waiting for data:** none. **Problems:** none.
+
+### Slovenia (overnight_v9)
+
+**Built and committed.** The 12 statistical regions (Slovenia has no official top-level units), dissolved from Natural Earth's 193 municipalities with the current membership. Names in English and Slovene. No games 5 and 6; the capitals games use each region's main town. Population: Statistical Office, 1 January 2025, adding up to 2,130,850.
+
+- **Tests:** `--maps si`: 12 parts, 12 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Region membership from the regions' Wikipedia articles (Wikidata had it for only 5 municipalities); the three municipalities two articles both claimed were settled by the official 2025 areas and populations: Litija in Central Sava (Zasavska's 485 km² and 57,083 only add up with it), Bistrica ob Sotli and Radeče in Lower Sava.
+  - The card's capital line reads 'Koper (the main town: statistical regions have no capital)', showing the town as well as the note. (Latvia's card shows only the note: worth the same change?)
+  - Mura has no caves or Alps: that fact is left out for it; Carinthia has no wine region.
+- **Waiting for data:** none. **Problems:** none.
