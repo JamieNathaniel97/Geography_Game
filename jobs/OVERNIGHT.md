@@ -64,7 +64,7 @@ a country here when its commit is made (or mark it "stashed: see the review").
 
 (Done on the night of 2026-11-29: v5 to v8, 22 countries.)
 
-1. [overnight_v9.md](overnight_v9.md): [ ] Croatia, [ ] Serbia, [ ] Bulgaria, [x] Slovakia, [x] Slovenia
+1. [overnight_v9.md](overnight_v9.md): [ ] Croatia, [ ] Serbia, [x] Bulgaria, [x] Slovakia, [x] Slovenia
 2. [overnight_v10.md](overnight_v10.md): [ ] Venezuela, [ ] Ecuador, [ ] Bolivia, [ ] Uruguay, [ ] Cuba
 3. [overnight_v11.md](overnight_v11.md): [ ] Bangladesh, [ ] Sri Lanka, [ ] Nepal, [ ] Kazakhstan, [ ] Uzbekistan
 4. [overnight_v12.md](overnight_v12.md): [ ] Algeria, [ ] Tunisia, [ ] Ghana, [ ] Tanzania, [ ] DR Congo

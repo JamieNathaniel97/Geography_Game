@@ -13,7 +13,7 @@
       .toLowerCase()
       .replace(/ł/g, "l").replace(/ß/g, "ss").replace(/ø/g, "o").replace(/æ/g, "ae").replace(/đ/g, "d") // letters with no accent to drop (Łódź, Straße)
       .replace(/&/g, " and ")
-      .replace(/[^a-z0-9]+/g, " ")
+      .replace(/[^a-z0-9\u0430-\u045f]+/g, " ") // (Cyrillic letters kept: Bulgaria's and Serbia's names in Cyrillic count, overnight_v9)
       .replace(/\bst\b/g, "saint")
       .trim()
       .replace(/^the /, "")

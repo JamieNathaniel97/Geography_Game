@@ -36,3 +36,15 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - The card's capital line reads 'Koper (the main town: statistical regions have no capital)', showing the town as well as the note. (Latvia's card shows only the note: worth the same change?)
   - Mura has no caves or Alps: that fact is left out for it; Carinthia has no wine region.
 - **Waiting for data:** none. **Problems:** none.
+
+### Bulgaria (overnight_v9)
+
+**Built and committed.** 28 provinces, Sofia City and Sofia Province apart. Names in Latin and Cyrillic. No games 5 and 6 (4 of 28 coats of arms on Commons). Population: National Statistical Institute, 31 December 2025, adding up to 6,423,207.
+
+- **Tests:** `--maps bg`: 28 parts, 28 opening their card, names accepted for another part: none, capitals without a dot: none, 4 coats of arms (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - **The name matcher now keeps Cyrillic letters** (js/names.js): before, Cyrillic was stripped, so 'Пловдив' could never count. A one-line change shared by every map; no other map had Cyrillic names, and the quick set passed.
+  - Burgas's 2025 population is the national total less the other 27 provinces (391,500), as Wikidata has every province's 2025 figure but Burgas's; the alternative was the complete 2024 set (6,437,360).
+  - Sofia Province is run from Sofia, outside it: its capital in the capitals games is its largest town, Samokov (the rule used for Hungary's Pest County). The card says so.
+  - The 4 coats of arms on Commons show on their cards; the other 24 cards have none (games 5 and 6 off, as planned).
+- **Waiting for data:** the other 24 provinces' coats of arms (games 5 and 6 would need all 28). **Problems:** none.

@@ -211,6 +211,9 @@
     // Slovenia: the 12 statistical regions (dissolved from Natural Earth's municipalities); no flag games
     si: { a3: "SVN", name: "Slovenia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovenia", count: 12, noFlags: true, lang: "Slovene",
       specials: [["Historic region", "region"], ["Caves or Alps", "caves"], ["Wine region", "wine"]] },
+    // Bulgaria: 28 provinces (Sofia City and Sofia Province apart); no flag games (4 of 28 coats of arms on Commons, shown on their cards)
+    bg: { a3: "BGR", name: "Bulgaria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "bulgaria", count: 28, noFlags: true, lang: "Bulgarian",
+      specials: [["Historic region", "region"], ["Orthodox monastery", "monastery"], ["Rose oil, yoghurt or wine", "rose"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
