@@ -27,6 +27,12 @@ SETS = {
     "SVN": ("si", ["ADM1", "ADM2"]), "SRB": ("rs", ["ADM1", "ADM2"]), "CUB": ("cu", ["ADM1"]), "VEN": ("ve", ["ADM1"]),
     "BGD": ("bd", ["ADM1", "ADM2"]), "LKA": ("lk", ["ADM1", "ADM2"]), "NPL": ("np", ["ADM1"]), "KAZ": ("kz", ["ADM1", "ADM2"]),
     "UZB": ("uz", ["ADM1"]), "DZA": ("dz", ["ADM1", "ADM2"]), "GHA": ("gh", ["ADM1", "ADM2"]), "TZA": ("tz", ["ADM1"]), "COD": ("cd", ["ADM1"]),
+    # overnight_v13..v16 (2026-12-02): current first levels where Natural Earth may be old, and the second levels for later
+    "BIH": ("ba", ["ADM1", "ADM2", "ADM3"]), "MKD": ("mk", ["ADM1", "ADM2"]), "ALB": ("al", ["ADM1"]), "MDA": ("md", ["ADM1"]), "BLR": ("by", ["ADM1"]),
+    "GEO": ("ge", ["ADM1"]), "ARM": ("am", ["ADM1"]), "AZE": ("az", ["ADM1", "ADM2"]), "IRQ": ("iq", ["ADM1"]), "JOR": ("jo", ["ADM1"]),
+    "ARE": ("ae", ["ADM1"]), "OMN": ("om", ["ADM1"]),
+    "GTM": ("gt", ["ADM1"]), "HND": ("hn", ["ADM1"]), "CRI": ("cr", ["ADM1"]), "PAN": ("pa", ["ADM1"]), "DOM": ("do", ["ADM1"]),
+    "UGA": ("ug", ["ADM1", "ADM2"]), "MOZ": ("mz", ["ADM1"]), "CIV": ("ci", ["ADM1", "ADM2"]), "MMR": ("mm", ["ADM1"]), "MNG": ("mn", ["ADM1"]),
 }
 
 

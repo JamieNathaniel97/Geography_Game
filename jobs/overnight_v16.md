@@ -1,6 +1,6 @@
 # Job: overnight v16, five African and Asian country maps
 
-Uganda, Mozambique, Côte d'Ivoire, Myanmar and Mongolia. Chosen by the user on 2026-12-02. **Decided with the user on 2026-12-02 (levels and card facts approved); next the downloads, then the builds.**
+Uganda, Mozambique, Côte d'Ivoire, Myanmar and Mongolia. Chosen by the user on 2026-12-02. **Decided with the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -72,6 +72,32 @@ The same base card and the 17 shared facts as [overnight_v13.md](overnight_v13.m
 - **Myanmar:** pagoda or temple; main ethnic group (Shan, Karen, Rakhine...); lake or river (Inle, the Irrawaddy).
 - **Mongolia:** nomadic life or the ger; desert or steppe (the Gobi...); Naadam sport (wrestling, horse racing, archery).
 
-## Download log
+## Download log (2026-12-02)
 
-(Filled in when the downloads are done.)
+Downloaded on 2026-12-02 (the user asked for the data straight after deciding the batches).
+`python tools/fetch_country_data.py --extras --no-images <codes>`, then `--census`, `python tools/fetch_boundaries.py`
+(geoBoundaries, with each file's licence in its .json), `python tools/fetch_osm_admin.py` where named, then the flags
+and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myanmar in tools/downloads/fonts/ (OFL).
+
+| Country | Wikidata divisions (current, every level with an ISO code) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries (and OSM) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Uganda | 133 | 112 | 133 | – | 8 | 1 | 0 | 0.2 MB | 133 | UGA_ADM1, UGA_ADM2 |
+| Mozambique | 11 | 11 | 11 | 11 (pt) | 7 | 4 | 0 | 1.2 MB | 12 | MOZ_ADM1 |
+| Côte d'Ivoire | 17 | 19 | 17 | 17 (fr) | 8 | 0 | 1 | 0.2 MB | 9 | CIV_ADM1, CIV_ADM2 |
+| Myanmar | 15 | 14 | 15 | 15 (my) | 8 | 15 | 0 | 3.2 MB | 16 | MMR_ADM1; OSM admin4 |
+| Mongolia | 22 | 22 | 22 | 22 (mn) | 7 | 22 | 22 | 0.2 MB | 23 | MNG_ADM1 |
+
+**Shapes to use** (checked 2026-12-02):
+
+- **Uganda:** the 4 regions **dissolved from geoBoundaries UGA ADM2** (public domain, 151 districts as of 2006; the
+  regions haven't changed); geoBoundaries UGA ADM1 (OSM-derived, ODbL) as a check. Wikidata has the 133 current
+  districts (for the second set later). No local-language Wikipedia articles.
+- **Mozambique:** Natural Earth's 11 (current); geoBoundaries' 10 lacks Maputo City.
+- **Côte d'Ivoire:** geoBoundaries **CIV ADM1** (CC BY 4.0, World Bank/OCHA): the 14 districts; CIV ADM2 the 33
+  regions (31 + the 2 autonomous districts; for later). Natural Earth has 19 old regions.
+- **Myanmar:** **OpenStreetMap's 15** (`osm/admin4.geojson`, ODbL: credit it), the only source with Naypyidaw Union
+  Territory; geoBoundaries MMR ADM1 (CC BY 4.0) has 12 and Natural Earth 14. **All 15 flags are on Commons** (the
+  states' and regions' flags): games 5 and 6 can be on, unlike the plan's "none expected" (a judgement call).
+- **Mongolia:** Natural Earth's 22 (21 aimags + Ulaanbaatar; current). All 22 flags and coats of arms: games 5 and 6
+  on (coats of arms, as planned).
+- **Fonts:** Noto Sans Myanmar downloaded; Mongolian Cyrillic is in the subset.

@@ -1,8 +1,7 @@
 # Job: overnight v14, five Caucasus and Middle East country maps
 
 Georgia, Armenia, Azerbaijan, Iraq and Jordan, with two spares (the United Arab Emirates, then Oman). Chosen by the user on
-2026-12-02. **Decided with the user on 2026-12-02 (levels and card facts approved); next the
-downloads, then the builds.**
+2026-12-02. **Decided with the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -85,6 +84,36 @@ The same base card and the 17 shared facts as [overnight_v13.md](overnight_v13.m
 - **Jordan:** ancient site (Petra, Jerash...); desert or the Dead Sea; Bedouin heritage.
 - **The spares:** UAE: landmark tower or island; pearling or oil history; date of joining the federation. Oman: fort; frankincense or dhow heritage; wadi or mountain.
 
-## Download log
+## Download log (2026-12-02)
 
-(Filled in when the downloads are done.)
+Downloaded on 2026-12-02 (the user asked for the data straight after deciding the batches).
+`python tools/fetch_country_data.py --extras --no-images <codes>`, then `--census`, `python tools/fetch_boundaries.py`
+(geoBoundaries, with each file's licence in its .json), `python tools/fetch_osm_admin.py` where named, then the flags
+and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myanmar in tools/downloads/fonts/ (OFL).
+
+| Country | Wikidata divisions (current, every level with an ISO code) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries (and OSM) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Georgia | 17 | 12 | 17 | 17 (ka) | 9 | 8 | 8 | 0.1 MB | 18 | GEO_ADM1 |
+| Armenia | 11 | 11 | 11 | 11 (hy) | 8 | 1 | 4 | 0.0 MB | 12 | ARM_ADM1 |
+| Azerbaijan | 78 | 78 | 77 | 77 (az) | 11 | 2 | 7 | 0.0 MB | 78 | AZE_ADM1, AZE_ADM2 |
+| Iraq | 19 | 18 | 19 | 19 (ar), 19 (ckb) | 11 | 0 | 1 | 0.2 MB | 20 | IRQ_ADM1; OSM admin4, admin5, admin6 |
+| Jordan | 12 | 12 | 12 | 12 (ar) | 8 | 0 | 0 | 0.1 MB | 10 | JOR_ADM1 |
+| UAE | 7 | 9 | 7 | 7 (ar) | 9 | 7 | 7 | 0.5 MB | 8 | ARE_ADM1 |
+| Oman | 12 | 11 | 12 | 12 (ar) | 9 | 0 | 0 | 1.0 MB | 13 | OMN_ADM1 |
+
+**Shapes to use** (checked 2026-12-02):
+
+- **Georgia:** Natural Earth's 12 (9 regions, Adjara, Abkhazia, Tbilisi): Abkhazia drawn grey (disputes layer), South
+  Ossetia cut out of Shida Kartli and its neighbours by the disputes layer's line. 8 flags and coats on Wikidata.
+- **Armenia:** Natural Earth's 11 (current). Only 1 flag and 4 coats: games 5 and 6 off.
+- **Azerbaijan:** Natural Earth's 78 districts and cities (public domain): **dissolve into the 14 economic regions** with
+  the table in "Economic regions of Azerbaijan" (wiki/lists/). geoBoundaries AZE ADM2 is **CC BY-SA: not used**.
+- **Iraq:** Wikidata lists **19 current governorates, Halabja included**: build 19. Natural Earth, geoBoundaries (CC0)
+  and OpenStreetMap's governorates all have 18: **cut Halabja from Sulaymaniyah with OSM's Halabja District**
+  (`osm/admin6.geojson`, ODbL: credit "© OpenStreetMap contributors"); the rest from geoBoundaries IRQ ADM1 (CC0).
+- **Jordan:** Natural Earth's 12. No flags.
+- **UAE:** geoBoundaries ARE ADM1 (7 emirates, OSM-derived, ODbL) or Natural Earth's 9 (the 7 + two "Neutral Zone"
+  pieces, the old Sharjah–Fujairah shared areas: fold them into their emirates): Natural Earth first, OSM to check the
+  exclaves. All 7 flags: games 5 and 6 on.
+- **Oman:** Natural Earth's 11 (current); geoBoundaries' 7 is the old 2010 set. No flags.
+- **Fonts:** Georgian and Armenian downloaded; the Kurdish letters in the Arabic subset still to check.

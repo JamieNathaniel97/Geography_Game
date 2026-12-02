@@ -1,7 +1,7 @@
 # Job: overnight v13, five Eastern European and Balkan country maps
 
 Bosnia and Herzegovina, North Macedonia, Albania, Moldova and Belarus. Chosen by the user on 2026-12-02. **Decided with
-the user on 2026-12-02 (levels and card facts approved); next the downloads, then the builds.**
+the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -83,6 +83,34 @@ famous person from there; known for; famous company; largest city if it isn't th
 - **Moldova:** wine or cellar; monastery; ethnic or language mix (Romanian, Russian, Gagauz, Ukrainian, Bulgarian).
 - **Belarus:** forest or nature reserve; castle; World War II memorial.
 
-## Download log
+## Download log (2026-12-02)
 
-(Filled in when the downloads are done.)
+Downloaded on 2026-12-02 (the user asked for the data straight after deciding the batches).
+`python tools/fetch_country_data.py --extras --no-images <codes>`, then `--census`, `python tools/fetch_boundaries.py`
+(geoBoundaries, with each file's licence in its .json), `python tools/fetch_osm_admin.py` where named, then the flags
+and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myanmar in tools/downloads/fonts/ (OFL).
+
+| Country | Wikidata divisions (current, every level with an ISO code) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries (and OSM) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Bosnia and Herzegovina | 13 | 18 | 13 | 13 (bs), 13 (hr), 13 (sr) | 13 | 11 | 12 | 0.4 MB | 14 | BIH_ADM1, BIH_ADM2, BIH_ADM3 |
+| North Macedonia | 86 | 84 | 85 | 86 (mk), 86 (sq) | 7 | 76 | 68 | 0.0 MB | 83 | MKD_ADM1, MKD_ADM2 |
+| Albania | 37 | 12 | 37 | 37 (sq) | 8 | 10 | 13 | 0.2 MB | 26 | ALB_ADM1 |
+| Moldova | 37 | 40 | 37 | 37 (ro), 37 (ru) | 10 | 34 | 32 | 0.1 MB | 37 | MDA_ADM1 |
+| Belarus | 7 | 7 | 7 | 7 (be), 7 (ru) | 7 | 7 | 7 | 0.2 MB | 8 | BLR_ADM1 |
+
+**Shapes to use** (checked 2026-12-02):
+
+- **Bosnia and Herzegovina:** geoBoundaries **BIH ADM2** (public domain): exactly the 12 parts (10 cantons, Republika
+  Srpska, Brčko District); ADM1 is the 2 entities + Brčko (for the region filter); ADM3 the 142 municipalities (for
+  later). Natural Earth has the 10 cantons and 8 pieces of Republika Srpska: a cross-check only. Flags 11 and coats 12
+  of 13 on Wikidata, but several cantons' symbols are disputed in court: games 5 and 6 stay off as planned.
+- **North Macedonia:** geoBoundaries **MKD ADM1** (CC BY 4.0, EuroGeographics): the 8 statistical regions; ADM2 the 84
+  municipalities (for later; Natural Earth has them too). Landlocked: the coast file is only Lakes Ohrid and Prespa.
+- **Albania:** Natural Earth's 12 counties (current); geoBoundaries ALB ADM1 (public domain) a cross-check. Wikidata
+  also lists the 36 old districts as current: ignore them. Coats of arms 13, flags 10: not all 12 counties: games 5
+  and 6 off unless the county articles' infoboxes complete them.
+- **Moldova:** geoBoundaries **MDA ADM1** (CC BY 3.0 IGO, UNHCR/OCHA): 37 units = the 36 parts + the left bank
+  (Transnistria), which is drawn grey from the disputes layer instead. Natural Earth has 40 (old). District flags 34
+  and coats 32 of 37 on Wikidata: games 5 and 6 possible if the rest are found (a judgement call in the build).
+- **Belarus:** Natural Earth's 7; all 7 flags and coats of arms: games 5 and 6 on (the plan had coats of arms; flags too).
+- **Second levels for later:** Bosnia's 142 municipalities (BIH ADM3), North Macedonia's 84 (MKD ADM2).

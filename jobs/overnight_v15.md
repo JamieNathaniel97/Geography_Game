@@ -1,7 +1,7 @@
 # Job: overnight v15, five Central American and Caribbean country maps
 
 Guatemala, Honduras, Costa Rica, Panama and the Dominican Republic. Chosen by the user on 2026-12-02. **Decided with the
-user on 2026-12-02 (levels and card facts approved); next the downloads, then the builds.**
+user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -70,6 +70,29 @@ The same base card and the 17 shared facts as [overnight_v13.md](overnight_v13.m
 - **Panama:** the canal or a port; Indigenous people (Guna, Emberá, Ngäbe...); islands or rainforest.
 - **Dominican Republic:** beach or resort; colonial heritage (Santo Domingo's Colonial Zone...); baseball player from there.
 
-## Download log
+## Download log (2026-12-02)
 
-(Filled in when the downloads are done.)
+Downloaded on 2026-12-02 (the user asked for the data straight after deciding the batches).
+`python tools/fetch_country_data.py --extras --no-images <codes>`, then `--census`, `python tools/fetch_boundaries.py`
+(geoBoundaries, with each file's licence in its .json), `python tools/fetch_osm_admin.py` where named, then the flags
+and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myanmar in tools/downloads/fonts/ (OFL).
+
+| Country | Wikidata divisions (current, every level with an ISO code) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries (and OSM) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Guatemala | 22 | 22 | 22 | 22 (es) | 8 | 17 | 20 | 0.3 MB | 23 | GTM_ADM1 |
+| Honduras | 18 | 18 | 18 | 18 (es) | 8 | 7 | 4 | 1.0 MB | 19 | HND_ADM1 |
+| Costa Rica | 7 | 7 | 7 | 7 (es) | 8 | 7 | 7 | 0.4 MB | 8 | CRI_ADM1 |
+| Panama | 14 | 12 | 14 | 14 (es) | 9 | 13 | 3 | 1.2 MB | 14 | PAN_ADM1; OSM admin4 |
+| Dominican Republic | 34 | 32 | 32 | 34 (es) | 8 | 1 | 5 | 0.3 MB | 33 | DOM_ADM1 |
+
+**Shapes to use** (checked 2026-12-02):
+
+- **Guatemala, Honduras, Costa Rica:** Natural Earth (22, 18, 7: current); geoBoundaries (OSM-derived) to check.
+- **Panama:** **OpenStreetMap's 14** (`osm/admin4.geojson`, ODbL: credit it): the only source with both Panamá Oeste
+  (2014) and Naso Tjër Di (2020). Natural Earth has 12 (neither), geoBoundaries 13 (no Naso).
+- **Dominican Republic:** Natural Earth's 32 (current; geoBoundaries is the same file).
+- **Flags and coats:** Guatemala 17 flags and 20 coats of 22, Honduras 7 and 4 of 18 (one coat failed: Ocotepeque),
+  Costa Rica all 7 of both, Panama 13 flags and 3 coats of 14, the Dominican Republic 1 and 5 of 32. So games 5 and 6
+  on for **Costa Rica**; Guatemala and Panama only if the articles' infoboxes complete them (a judgement call);
+  off for Honduras and the Dominican Republic.
+- **Cocos Island:** in Costa Rica's coast file (its own window).

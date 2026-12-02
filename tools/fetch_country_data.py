@@ -120,6 +120,33 @@ COUNTRIES = {
     "gh": ("Ghana", "GH-", None, ["Regions of Ghana"], [(-3.3, 4.7, 1.3, 11.2)]),
     "tz": ("Tanzania", "TZ-", "sw", ["Regions of Tanzania"], [(29.3, -11.8, 40.5, -0.9)]),
     "cd": ("DR Congo", "CD-", "fr", ["Provinces of the Democratic Republic of the Congo"], [(12.2, -13.5, 31.4, 5.4)]),
+    # overnight_v13 (Eastern Europe and the Balkans, 2026-12-02)
+    "ba": ("Bosnia and Herzegovina", "BA-", ["bs", "sr", "hr"], ["Cantons of the Federation of Bosnia and Herzegovina", "Political divisions of Bosnia and Herzegovina",
+           "Republika Srpska", "Brčko District", "Municipalities of Bosnia and Herzegovina"], [(15.7, 42.5, 19.7, 45.3)]),
+    "mk": ("North Macedonia", "MK-", ["mk", "sq"], ["Statistical regions of North Macedonia", "Municipalities of North Macedonia"], [(20.4, 40.8, 23.1, 42.4)]),
+    "al": ("Albania", "AL-", "sq", ["Counties of Albania", "Municipalities of Albania"], [(19.2, 39.6, 21.1, 42.7)]),
+    "md": ("Moldova", "MD-", ["ro", "ru"], ["Administrative divisions of Moldova", "Districts of Moldova", "Gagauzia", "Transnistria"], [(26.6, 45.4, 30.2, 48.5)]),
+    "by": ("Belarus", "BY-", ["be", "ru"], ["Regions of Belarus"], [(23.1, 51.2, 32.8, 56.2)]),
+    # overnight_v14 (the Caucasus and the Middle East)
+    "ge": ("Georgia", "GE-", "ka", ["Administrative divisions of Georgia (country)", "Abkhazia", "South Ossetia"], [(39.9, 41.0, 46.8, 43.6)]),
+    "am": ("Armenia", "AM-", "hy", ["Administrative divisions of Armenia"], [(43.4, 38.8, 46.7, 41.3)]),
+    "az": ("Azerbaijan", "AZ-", "az", ["Economic regions of Azerbaijan", "Administrative divisions of Azerbaijan", "Nakhchivan Autonomous Republic"], [(44.7, 38.3, 50.7, 41.95)]),
+    "iq": ("Iraq", "IQ-", ["ar", "ckb"], ["Governorates of Iraq", "Kurdistan Region", "Halabja Governorate", "Disputed territories of Northern Iraq"], [(38.7, 29.0, 48.7, 37.4)]),
+    "jo": ("Jordan", "JO-", "ar", ["Governorates of Jordan"], [(34.9, 29.1, 39.4, 33.4)]),
+    "ae": ("United Arab Emirates", "AE-", "ar", ["Emirates of the United Arab Emirates", "Abu Musa", "Greater and Lesser Tunbs"], [(51.5, 22.6, 56.4, 26.3)]),
+    "om": ("Oman", "OM-", "ar", ["Governorates of Oman", "Musandam Governorate", "Madha"], [(51.9, 16.6, 59.9, 26.4)]),
+    # overnight_v15 (Central America and the Caribbean)
+    "gt": ("Guatemala", "GT-", "es", ["Departments of Guatemala"], [(-92.3, 13.7, -88.2, 17.9)]),
+    "hn": ("Honduras", "HN-", "es", ["Departments of Honduras"], [(-89.4, 12.9, -83.1, 17.5)]),
+    "cr": ("Costa Rica", "CR-", "es", ["Provinces of Costa Rica", "Cocos Island"], [(-86.0, 8.0, -82.5, 11.25), (-87.2, 5.4, -86.9, 5.65)]),
+    "pa": ("Panama", "PA-", "es", ["Provinces of Panama", "Comarcas of Panama", "Naso Tjër Di Comarca"], [(-83.1, 7.1, -77.1, 9.7)]),
+    "do": ("Dominican Republic", "DO-", "es", ["Provinces of the Dominican Republic", "Regions of the Dominican Republic"], [(-72.1, 17.4, -68.3, 20.0)]),
+    # overnight_v16 (Africa and Asia)
+    "ug": ("Uganda", "UG-", None, ["Regions of Uganda", "Districts of Uganda", "Traditional kingdoms of Uganda"], [(29.5, -1.5, 35.1, 4.3)]),
+    "mz": ("Mozambique", "MZ-", "pt", ["Provinces of Mozambique"], [(30.2, -26.9, 41.0, -10.4)]),
+    "ci": ("Côte d'Ivoire", "CI-", "fr", ["Districts of Ivory Coast", "Regions of Ivory Coast"], [(-8.7, 4.3, -2.4, 10.8)]),
+    "mm": ("Myanmar", "MM-", "my", ["Administrative divisions of Myanmar", "States and regions of Myanmar"], [(92.1, 9.5, 101.2, 28.6)]),
+    "mn": ("Mongolia", "MN-", "mn", ["Provinces of Mongolia"], [(87.7, 41.5, 119.95, 52.2)]),
 }
 
 
@@ -284,7 +311,11 @@ COUNTRY_QID = {"at": "Q40", "nl": "Q55", "pl": "Q36", "cz": "Q213", "be": "Q31",
                "hr": "Q224", "rs": "Q403", "bg": "Q219", "sk": "Q214", "si": "Q215",
                "ve": "Q717", "ec": "Q736", "bo": "Q750", "uy": "Q77", "cu": "Q241",
                "bd": "Q902", "lk": "Q854", "np": "Q837", "kz": "Q232", "uz": "Q265",
-               "dz": "Q262", "tn": "Q948", "gh": "Q117", "tz": "Q924", "cd": "Q974"}
+               "dz": "Q262", "tn": "Q948", "gh": "Q117", "tz": "Q924", "cd": "Q974",
+               "ba": "Q225", "mk": "Q221", "al": "Q222", "md": "Q217", "by": "Q184",
+               "ge": "Q230", "am": "Q399", "az": "Q227", "iq": "Q796", "jo": "Q810", "ae": "Q878", "om": "Q842",
+               "gt": "Q774", "hn": "Q783", "cr": "Q800", "pa": "Q804", "do": "Q786",
+               "ug": "Q1036", "mz": "Q1029", "ci": "Q1008", "mm": "Q836", "mn": "Q711"}
 
 
 def census(code):
@@ -394,6 +425,33 @@ EXTRAS = {
     "tz": ["Demographics of Tanzania", "Mount Kilimanjaro", "Serengeti National Park", "Zanzibar", "Tanzanian cuisine", "List of World Heritage Sites in Tanzania"],
     "cd": ["Demographics of the Democratic Republic of the Congo", "Languages of the Democratic Republic of the Congo",
            "Mining industry of the Democratic Republic of the Congo", "Congo River", "List of World Heritage Sites in the Democratic Republic of the Congo"],
+    "ba": ["Demographics of Bosnia and Herzegovina", "Stari Most", "Mehmed Paša Sokolović Bridge", "Una National Park", "Kravica Waterfall",
+           "Ottoman architecture in Bosnia and Herzegovina", "Bosnian cuisine", "List of World Heritage Sites in Bosnia and Herzegovina"],
+    "mk": ["Demographics of North Macedonia", "Lake Ohrid", "Macedonian cuisine", "Albanians in North Macedonia", "List of World Heritage Sites in North Macedonia"],
+    "al": ["Demographics of Albania", "Albanian Riviera", "Butrint", "Bunkers in Albania", "Albanian cuisine", "List of World Heritage Sites in Albania"],
+    "md": ["Demographics of Moldova", "Moldovan wine", "Cricova (winery)", "Gagauz people", "Orheiul Vechi", "Moldovan cuisine"],
+    "by": ["Demographics of Belarus", "Białowieża Forest", "Mir Castle Complex", "Brest Fortress", "Belarusian cuisine", "List of World Heritage Sites in Belarus"],
+    "ge": ["Demographics of Georgia (country)", "Georgian wine", "Svaneti", "Georgian Orthodox Church", "Georgian cuisine", "List of World Heritage Sites in Georgia"],
+    "am": ["Demographics of Armenia", "Mount Ararat", "Lake Sevan", "Khachkar", "Armenian Apostolic Church", "Armenian cuisine", "List of World Heritage Sites in Armenia"],
+    "az": ["Demographics of Azerbaijan", "Gobustan National Park", "Mud volcanoes in Azerbaijan", "Mugham", "Azerbaijani rug", "Azerbaijani cuisine",
+           "Nagorno-Karabakh", "List of World Heritage Sites in Azerbaijan"],
+    "iq": ["Demographics of Iraq", "Mesopotamian Marshes", "Babylon", "Ur", "Iraqi Kurdistan", "Iraqi cuisine", "List of World Heritage Sites in Iraq"],
+    "jo": ["Demographics of Jordan", "Petra", "Wadi Rum", "Dead Sea", "Bedouin", "Jordanian cuisine", "List of World Heritage Sites in Jordan"],
+    "ae": ["Demographics of the United Arab Emirates", "Burj Khalifa", "Pearl hunting", "Trucial States", "Emirati cuisine", "List of World Heritage Sites in the United Arab Emirates"],
+    "om": ["Demographics of Oman", "Frankincense", "Dhow", "Forts of Oman", "Omani cuisine", "List of World Heritage Sites in Oman"],
+    "gt": ["Demographics of Guatemala", "Tikal", "Lake Atitlán", "Mayan languages", "Coffee production in Guatemala", "Guatemalan cuisine", "List of World Heritage Sites in Guatemala"],
+    "hn": ["Demographics of Honduras", "Copán", "Garifuna", "Bay Islands Department", "Banana republic", "Honduran cuisine", "List of World Heritage Sites in Honduras"],
+    "cr": ["Demographics of Costa Rica", "Biodiversity of Costa Rica", "Arenal Volcano", "Coffee production in Costa Rica", "Costa Rican cuisine", "List of World Heritage Sites in Costa Rica"],
+    "pa": ["Demographics of Panama", "Panama Canal", "Darién Gap", "Guna people", "Ngäbe", "Panamanian cuisine", "List of World Heritage Sites in Panama"],
+    "do": ["Demographics of the Dominican Republic", "Ciudad Colonial (Santo Domingo)", "Merengue music", "Baseball in the Dominican Republic", "Punta Cana",
+           "Dominican Republic cuisine", "List of World Heritage Sites in the Dominican Republic"],
+    "ug": ["Demographics of Uganda", "Kingdom of Buganda", "Bwindi Impenetrable National Park", "Source of the Nile", "Ethnic groups in Uganda", "Ugandan cuisine",
+           "List of World Heritage Sites in Uganda"],
+    "mz": ["Demographics of Mozambique", "Island of Mozambique", "Bazaruto Archipelago", "Languages of Mozambique", "Mozambican cuisine", "List of World Heritage Sites in Mozambique"],
+    "ci": ["Demographics of Ivory Coast", "Basilica of Our Lady of Peace of Yamoussoukro", "Cocoa production in Ivory Coast", "Ethnic groups in Ivory Coast",
+           "Coupé-décalé", "Ivorian cuisine", "List of World Heritage Sites in Ivory Coast"],
+    "mm": ["Demographics of Myanmar", "Bagan", "Shwedagon Pagoda", "Inle Lake", "Ethnic groups in Myanmar", "Burmese cuisine", "List of World Heritage Sites in Myanmar"],
+    "mn": ["Demographics of Mongolia", "Gobi Desert", "Naadam", "Yurt", "Mongolian cuisine", "List of World Heritage Sites in Mongolia"],
 }
 FONTS = {"kr": ("NotoSansKR.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"),
          "eg": ("NotoSansArabic.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"),
@@ -404,7 +462,10 @@ FONTS = {"kr": ("NotoSansKR.ttf", "https://github.com/google/fonts/raw/main/ofl/
          "lk": [("NotoSansSinhala.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanssinhala/NotoSansSinhala%5Bwdth%2Cwght%5D.ttf"),
                 ("NotoSansTamil.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanstamil/NotoSansTamil%5Bwdth%2Cwght%5D.ttf")],
          "np": ("NotoSansDevanagari.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansdevanagari/NotoSansDevanagari%5Bwdth%2Cwght%5D.ttf"),
-         "dz": ("NotoSansTifinagh.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanstifinagh/NotoSansTifinagh-Regular.ttf")}
+         "dz": ("NotoSansTifinagh.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanstifinagh/NotoSansTifinagh-Regular.ttf"),
+         "ge": ("NotoSansGeorgian.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansgeorgian/NotoSansGeorgian%5Bwdth%2Cwght%5D.ttf"),
+         "am": ("NotoSansArmenian.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansarmenian/NotoSansArmenian%5Bwdth%2Cwght%5D.ttf"),
+         "mm": ("NotoSansMyanmar.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf")}
 NOTO_JP = "https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf"
 
 
