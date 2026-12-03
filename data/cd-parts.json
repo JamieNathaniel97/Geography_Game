@@ -1,0 +1,1286 @@
+[
+{
+"iso": "CD-BU",
+"id": "CD-BU",
+"name": "Bas-Uélé",
+"names": [
+"Bas-Uélé",
+"Bas-Uélé Province",
+"Province du Bas-Uélé",
+"Province de Bas-Uélé",
+"Bas-Uele",
+"Lower Uele"
+],
+"capitals": [
+"Buta"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-BU",
+"info": {
+"abbr": "BU",
+"kind": "Province",
+"pop": 1369600,
+"popYear": "2020",
+"area": 148331,
+"flag": false,
+"facts": {
+"river": "Uele",
+"known": "Buta, forests and okapi country",
+"lang": "Lingala and Zande",
+"rforest": "The northern rainforest and savanna"
+},
+"coastal": false,
+"borders": [
+"Central African Rep."
+],
+"areaRank": 2,
+"of": 26
+},
+"flagKey": "cd/CD-BU",
+"notTypo": [
+"Haut-Uélé"
+],
+"capLL": [
+[
+24.733,
+2.8
+]
+]
+},
+{
+"iso": "CD-HK",
+"id": "CD-HK",
+"name": "Haut-Katanga",
+"names": [
+"Haut-Katanga",
+"Haut-Katanga Province",
+"Province du Haut-Katanga",
+"Province de Haut-Katanga",
+"Upper Katanga"
+],
+"capitals": [
+"Lubumbashi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-HK",
+"info": {
+"abbr": "HK",
+"kind": "Province",
+"pop": 5718800,
+"popYear": "2020",
+"area": 132425,
+"flag": false,
+"facts": {
+"club": "TP Mazembe (Lubumbashi)",
+"known": "Lubumbashi, the copper capital",
+"company": "Gécamines and the copper mines",
+"lang": "Swahili",
+"mineral": "Copper and cobalt: the Copperbelt",
+"historic": "The Katanga secession (1960–63)"
+},
+"coastal": false,
+"borders": [
+"Zambia"
+],
+"areaRank": 6,
+"of": 26
+},
+"flagKey": "cd/CD-HK",
+"notTypo": [
+"Haut-Lomami"
+],
+"capLL": [
+[
+27.479,
+-11.664
+]
+]
+},
+{
+"iso": "CD-HL",
+"id": "CD-HL",
+"name": "Haut-Lomami",
+"names": [
+"Haut-Lomami",
+"Haut-Lomami Province",
+"Province du Haut-Lomami",
+"Province de Haut-Lomami",
+"Upper Lomami"
+],
+"capitals": [
+"Kamina"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-HL",
+"info": {
+"abbr": "HL",
+"kind": "Province",
+"pop": 3662800,
+"popYear": "2020",
+"area": 108204,
+"flag": false,
+"facts": {
+"wonder": "Upemba National Park",
+"known": "Kamina, lakes and Upemba National Park",
+"lang": "Swahili and Kiluba",
+"historic": "The Luba Kingdom's heartland",
+"mineral": "Copper and cobalt (west)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 26
+},
+"flagKey": "cd/CD-HL",
+"notTypo": [
+"Haut-Katanga",
+"Lomami"
+],
+"capLL": [
+[
+25.0,
+-8.733
+]
+]
+},
+{
+"iso": "CD-HU",
+"id": "CD-HU",
+"name": "Haut-Uélé",
+"names": [
+"Haut-Uélé",
+"Haut-Uélé Province",
+"Province du Haut-Uélé",
+"Province de Haut-Uélé",
+"Haut-Uele",
+"Upper Uele"
+],
+"capitals": [
+"Isiro"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-HU",
+"info": {
+"abbr": "HU",
+"kind": "Province",
+"pop": 2242500,
+"popYear": "2020",
+"area": 89683,
+"flag": false,
+"facts": {
+"wonder": "Garamba National Park",
+"unesco": "Garamba National Park",
+"known": "Gold mines (Kibali) and Garamba's last northern white rhinos (gone since 2008)",
+"company": "Kibali gold mine",
+"lang": "Lingala and Zande",
+"mineral": "Gold (Kibali, one of Africa's largest)"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"S. Sudan"
+],
+"areaRank": 14,
+"of": 26
+},
+"flagKey": "cd/CD-HU",
+"notTypo": [
+"Bas-Uélé"
+],
+"capLL": [
+[
+27.617,
+2.767
+]
+]
+},
+{
+"iso": "CD-IT",
+"id": "CD-IT",
+"name": "Ituri",
+"names": [
+"Ituri",
+"Ituri Province",
+"Province du Ituri",
+"Province de Ituri"
+],
+"capitals": [
+"Bunia"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-IT",
+"info": {
+"abbr": "IT",
+"kind": "Province",
+"pop": 4392200,
+"popYear": "2020",
+"area": 65658,
+"flag": false,
+"facts": {
+"wonder": "The Okapi Wildlife Reserve",
+"unesco": "Okapi Wildlife Reserve",
+"known": "Bunia, gold and the okapi reserve; long troubled by conflict",
+"lang": "Swahili and Lendu",
+"mineral": "Gold",
+"rforest": "The Ituri rainforest, home of the Mbuti"
+},
+"coastal": false,
+"borders": [
+"S. Sudan",
+"Uganda"
+],
+"areaRank": 16,
+"of": 26
+},
+"flagKey": "cd/CD-IT",
+"capLL": [
+[
+30.25,
+1.567
+]
+]
+},
+{
+"iso": "CD-KS",
+"id": "CD-KS",
+"name": "Kasaï",
+"names": [
+"Kasaï",
+"Kasaï Province",
+"Province du Kasaï",
+"Province de Kasaï",
+"Kasai"
+],
+"capitals": [
+"Tshikapa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KS",
+"info": {
+"abbr": "KS",
+"kind": "Province",
+"pop": 3417000,
+"popYear": "2020",
+"area": 95631,
+"flag": false,
+"facts": {
+"known": "Tshikapa and diamond digging",
+"lang": "Tshiluba and Tshokwe",
+"mineral": "Diamonds (artisanal)",
+"historic": "The Kuba Kingdom's lands"
+},
+"coastal": false,
+"borders": [
+"Angola"
+],
+"areaRank": 12,
+"of": 26
+},
+"flagKey": "cd/CD-KS",
+"notTypo": [
+"Kasaï-Central",
+"Kasaï-Oriental"
+],
+"capLL": [
+[
+20.8,
+-6.417
+]
+]
+},
+{
+"iso": "CD-KC",
+"id": "CD-KC",
+"name": "Kasaï-Central",
+"names": [
+"Kasaï-Central",
+"Kasaï-Central Province",
+"Province du Kasaï-Central",
+"Province de Kasaï-Central",
+"Kasai-Central",
+"Central Kasai"
+],
+"capitals": [
+"Kananga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KC",
+"info": {
+"abbr": "KC",
+"kind": "Province",
+"pop": 4045300,
+"popYear": "2020",
+"area": 59111,
+"flag": false,
+"facts": {
+"known": "Kananga and the Kasai river",
+"lang": "Tshiluba",
+"mineral": "Diamonds",
+"river": "Kasai and Lulua"
+},
+"coastal": false,
+"borders": [
+"Angola"
+],
+"areaRank": 19,
+"of": 26
+},
+"flagKey": "cd/CD-KC",
+"notTypo": [
+"Kasaï",
+"Kasaï-Oriental"
+],
+"capLL": [
+[
+22.417,
+-5.896
+]
+]
+},
+{
+"iso": "CD-KE",
+"id": "CD-KE",
+"name": "Kasaï-Oriental",
+"names": [
+"Kasaï-Oriental",
+"Kasaï-Oriental Province",
+"Province du Kasaï-Oriental",
+"Province de Kasaï-Oriental",
+"Kasai-Oriental",
+"East Kasai",
+"Eastern Kasai"
+],
+"capitals": [
+"Mbuji-Mayi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KE",
+"info": {
+"abbr": "KE",
+"kind": "Province",
+"pop": 3864300,
+"popYear": "2020",
+"area": 9545,
+"flag": false,
+"facts": {
+"known": "Mbuji-Mayi, the diamond capital",
+"company": "MIBA (diamonds)",
+"lang": "Tshiluba",
+"mineral": "Diamonds: Mbuji-Mayi's mines",
+"river": "Sankuru"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 26
+},
+"flagKey": "cd/CD-KE",
+"notTypo": [
+"Kasaï",
+"Kasaï-Central"
+],
+"capLL": [
+[
+23.6,
+-6.133
+]
+]
+},
+{
+"iso": "CD-KN",
+"id": "CD-KN",
+"name": "Kinshasa",
+"names": [
+"Kinshasa",
+"Kinshasa city-province",
+"Ville de Kinshasa",
+"Kin"
+],
+"capitals": [
+"Kinshasa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KN",
+"info": {
+"abbr": "KN",
+"kind": "Capital city-province",
+"pop": 14565700,
+"popYear": "2020",
+"area": 9965,
+"flag": false,
+"facts": {
+"dish": "Moambe chicken and fufu",
+"drink": "Primus beer",
+"club": "AS Vita Club and DC Motema Pembe",
+"river": "Congo (the Pool Malebo)",
+"landmark": "The Boulevard du 30 Juin and the Palais du Peuple",
+"known": "Kinshasa, Africa's biggest French-speaking city, across the river from Brazzaville",
+"person": "Papa Wemba and Koffi Olomide (rumba singers)",
+"lang": "Lingala",
+"unesco": "Congolese rumba (intangible heritage)",
+"rforest": "The Pool Malebo, where the river widens between the two capitals"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 25,
+"of": 26
+},
+"flagKey": "cd/CD-KN",
+"capLL": [
+[
+15.307,
+-4.322
+]
+]
+},
+{
+"iso": "CD-BC",
+"id": "CD-BC",
+"name": "Kongo Central",
+"names": [
+"Kongo Central",
+"Kongo Central Province",
+"Province du Kongo Central",
+"Province de Kongo Central",
+"Kongo-Central",
+"Bas-Congo"
+],
+"capitals": [
+"Matadi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-BC",
+"info": {
+"abbr": "BC",
+"kind": "Province",
+"pop": 6838500,
+"popYear": "2020",
+"area": 53920,
+"flag": false,
+"facts": {
+"river": "Congo (its mouth and the Inga falls)",
+"wonder": "The Inga Falls and the Mangroves National Park",
+"known": "Matadi's port, the Inga dams and the only coast",
+"company": "The Inga hydroelectric dams",
+"lang": "Kikongo",
+"historic": "The Kingdom of Kongo (from the 14th century)",
+"mineral": "Cement and the Inga dams' power",
+"rforest": "The Congo's mouth and Mayombe forest"
+},
+"coastal": true,
+"borders": [
+"Angola",
+"Congo"
+],
+"areaRank": 23,
+"of": 26
+},
+"flagKey": "cd/CD-BC",
+"capLL": [
+[
+13.45,
+-5.817
+]
+]
+},
+{
+"iso": "CD-KG",
+"id": "CD-KG",
+"name": "Kwango",
+"names": [
+"Kwango",
+"Kwango Province",
+"Province du Kwango",
+"Province de Kwango"
+],
+"capitals": [
+"Kenge"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KG",
+"info": {
+"abbr": "KG",
+"kind": "Province",
+"pop": 2618700,
+"popYear": "2020",
+"area": 89974,
+"flag": false,
+"facts": {
+"known": "Kenge and the Kwango river's savanna",
+"lang": "Kikongo",
+"river": "Kwango",
+"historic": "The Yaka kingdom"
+},
+"coastal": false,
+"borders": [
+"Angola"
+],
+"areaRank": 13,
+"of": 26
+},
+"flagKey": "cd/CD-KG",
+"notTypo": [
+"Kwilu"
+],
+"capLL": [
+[
+16.817,
+-4.8
+]
+]
+},
+{
+"iso": "CD-KL",
+"id": "CD-KL",
+"name": "Kwilu",
+"names": [
+"Kwilu",
+"Kwilu Province",
+"Province du Kwilu",
+"Province de Kwilu"
+],
+"capitals": [
+"Bandundu",
+"Kikwit"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-KL",
+"info": {
+"abbr": "KL",
+"kind": "Province",
+"pop": 6682300,
+"popYear": "2020",
+"area": 78219,
+"flag": false,
+"facts": {
+"known": "Kikwit and Bandundu, palm oil and the Kwilu river",
+"lang": "Kikongo",
+"river": "Kwilu and Kasai",
+"mineral": "Palm oil"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 26
+},
+"flagKey": "cd/CD-KL",
+"notTypo": [
+"Kwango"
+],
+"capLL": [
+[
+17.367,
+-3.317
+]
+]
+},
+{
+"iso": "CD-LO",
+"id": "CD-LO",
+"name": "Lomami",
+"names": [
+"Lomami",
+"Lomami Province",
+"Province du Lomami",
+"Province de Lomami"
+],
+"capitals": [
+"Kabinda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-LO",
+"info": {
+"abbr": "LO",
+"kind": "Province",
+"pop": 3001900,
+"popYear": "2020",
+"area": 56426,
+"flag": false,
+"facts": {
+"known": "Kabinda and the Lomami river",
+"lang": "Tshiluba and Songye",
+"river": "Lomami"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 26
+},
+"flagKey": "cd/CD-LO",
+"notTypo": [
+"Haut-Lomami"
+],
+"capLL": [
+[
+24.483,
+-6.133
+]
+]
+},
+{
+"iso": "CD-LU",
+"id": "CD-LU",
+"name": "Lualaba",
+"names": [
+"Lualaba",
+"Lualaba Province",
+"Province du Lualaba",
+"Province de Lualaba"
+],
+"capitals": [
+"Kolwezi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-LU",
+"info": {
+"abbr": "LU",
+"kind": "Province",
+"pop": 3183300,
+"popYear": "2020",
+"area": 121308,
+"flag": false,
+"facts": {
+"known": "Kolwezi, the world's largest cobalt mines",
+"company": "Tenke Fungurume and Kamoto mines",
+"lang": "Swahili",
+"mineral": "Cobalt: most of the world's supply"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Zambia"
+],
+"areaRank": 8,
+"of": 26
+},
+"flagKey": "cd/CD-LU",
+"capLL": [
+[
+25.467,
+-10.717
+]
+]
+},
+{
+"iso": "CD-MN",
+"id": "CD-MN",
+"name": "Mai-Ndombe",
+"names": [
+"Mai-Ndombe",
+"Mai-Ndombe Province",
+"Province du Mai-Ndombe",
+"Province de Mai-Ndombe",
+"Mai Ndombe",
+"Maï-Ndombe"
+],
+"capitals": [
+"Inongo"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-MN",
+"info": {
+"abbr": "MN",
+"kind": "Province",
+"pop": 2254100,
+"popYear": "2020",
+"area": 127465,
+"flag": false,
+"facts": {
+"wonder": "Lake Mai-Ndombe",
+"known": "Lake Mai-Ndombe, forests and bonobos",
+"lang": "Lingala",
+"rforest": "The Mai-Ndombe forest, with bonobos"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 7,
+"of": 26
+},
+"flagKey": "cd/CD-MN",
+"capLL": [
+[
+18.267,
+-1.95
+]
+]
+},
+{
+"iso": "CD-MA",
+"id": "CD-MA",
+"name": "Maniema",
+"names": [
+"Maniema",
+"Maniema Province",
+"Province du Maniema",
+"Province de Maniema"
+],
+"capitals": [
+"Kindu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-MA",
+"info": {
+"abbr": "MA",
+"kind": "Province",
+"pop": 2856300,
+"popYear": "2020",
+"area": 132520,
+"flag": false,
+"facts": {
+"river": "Congo (the Lualaba)",
+"known": "Kindu, tin and the upper Congo river",
+"lang": "Swahili",
+"mineral": "Tin and coltan"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 26
+},
+"flagKey": "cd/CD-MA",
+"capLL": [
+[
+25.917,
+-2.95
+]
+]
+},
+{
+"iso": "CD-MO",
+"id": "CD-MO",
+"name": "Mongala",
+"names": [
+"Mongala",
+"Mongala Province",
+"Province du Mongala",
+"Province de Mongala"
+],
+"capitals": [
+"Lisala"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-MO",
+"info": {
+"abbr": "MO",
+"kind": "Province",
+"pop": 2114100,
+"popYear": "2020",
+"area": 58141,
+"flag": false,
+"facts": {
+"river": "Congo",
+"known": "Lisala, on the Congo river; Mobutu's homeland",
+"person": "Mobutu Sese Seko (born in Lisala)",
+"lang": "Lingala"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 26
+},
+"flagKey": "cd/CD-MO",
+"capLL": [
+[
+21.517,
+2.15
+]
+]
+},
+{
+"iso": "CD-NU",
+"id": "CD-NU",
+"name": "Nord-Ubangi",
+"names": [
+"Nord-Ubangi",
+"Nord-Ubangi Province",
+"Province du Nord-Ubangi",
+"Province de Nord-Ubangi",
+"North Ubangi"
+],
+"capitals": [
+"Gbadolite"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-NU",
+"info": {
+"abbr": "NU",
+"kind": "Province",
+"pop": 1542500,
+"popYear": "2020",
+"area": 56644,
+"flag": false,
+"facts": {
+"known": "Gbadolite, Mobutu's 'Versailles of the jungle'",
+"landmark": "Mobutu's palace ruins at Gbadolite",
+"lang": "Lingala and Ngbandi",
+"river": "Ubangi"
+},
+"coastal": false,
+"borders": [
+"Central African Rep."
+],
+"areaRank": 21,
+"of": 26
+},
+"flagKey": "cd/CD-NU",
+"notTypo": [
+"Sud-Ubangi"
+],
+"capLL": [
+[
+21.0,
+4.283
+]
+]
+},
+{
+"iso": "CD-NK",
+"id": "CD-NK",
+"name": "North Kivu",
+"names": [
+"North Kivu",
+"North Kivu Province",
+"Province du North Kivu",
+"Province de North Kivu",
+"Nord-Kivu"
+],
+"capitals": [
+"Goma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-NK",
+"info": {
+"abbr": "NK",
+"kind": "Province",
+"pop": 8147400,
+"popYear": "2020",
+"area": 59483,
+"flag": false,
+"facts": {
+"wonder": "Virunga National Park: mountain gorillas and the Nyiragongo volcano",
+"unesco": "Virunga National Park",
+"known": "Goma, Lake Kivu and the Virunga volcanoes",
+"lang": "Swahili",
+"mineral": "Coltan and tin",
+"rforest": "Virunga's mountain gorillas"
+},
+"coastal": false,
+"borders": [
+"Rwanda",
+"Uganda"
+],
+"areaRank": 18,
+"of": 26
+},
+"flagKey": "cd/CD-NK",
+"notTypo": [
+"South Kivu"
+],
+"capLL": [
+[
+29.229,
+-1.679
+]
+]
+},
+{
+"iso": "CD-SA",
+"id": "CD-SA",
+"name": "Sankuru",
+"names": [
+"Sankuru",
+"Sankuru Province",
+"Province du Sankuru",
+"Province de Sankuru"
+],
+"capitals": [
+"Lusambo"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-SA",
+"info": {
+"abbr": "SA",
+"kind": "Province",
+"pop": 2593400,
+"popYear": "2020",
+"area": 105000,
+"flag": false,
+"facts": {
+"river": "Sankuru and Lomami",
+"known": "Lusambo and the Sankuru river",
+"person": "Patrice Lumumba (first prime minister, born in Onalua)",
+"lang": "Tetela and Tshiluba"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 26
+},
+"flagKey": "cd/CD-SA",
+"capLL": [
+[
+23.45,
+-4.967
+]
+]
+},
+{
+"iso": "CD-SK",
+"id": "CD-SK",
+"name": "South Kivu",
+"names": [
+"South Kivu",
+"South Kivu Province",
+"Province du South Kivu",
+"Province de South Kivu",
+"Sud-Kivu"
+],
+"capitals": [
+"Bukavu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-SK",
+"info": {
+"abbr": "SK",
+"kind": "Province",
+"pop": 7066400,
+"popYear": "2020",
+"area": 64791,
+"flag": false,
+"facts": {
+"wonder": "Kahuzi-Biega National Park (eastern lowland gorillas) and Lake Kivu",
+"unesco": "Kahuzi-Biega National Park",
+"known": "Bukavu, Lake Kivu and gorillas",
+"lang": "Swahili",
+"mineral": "Gold and coltan",
+"rforest": "Kahuzi-Biega's gorillas"
+},
+"coastal": false,
+"borders": [
+"Burundi",
+"Rwanda"
+],
+"areaRank": 17,
+"of": 26
+},
+"flagKey": "cd/CD-SK",
+"notTypo": [
+"North Kivu"
+],
+"capLL": [
+[
+28.857,
+-2.508
+]
+]
+},
+{
+"iso": "CD-SU",
+"id": "CD-SU",
+"name": "Sud-Ubangi",
+"names": [
+"Sud-Ubangi",
+"Sud-Ubangi Province",
+"Province du Sud-Ubangi",
+"Province de Sud-Ubangi",
+"South Ubangi"
+],
+"capitals": [
+"Gemena"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-SU",
+"info": {
+"abbr": "SU",
+"kind": "Province",
+"pop": 2987100,
+"popYear": "2020",
+"area": 51648,
+"flag": false,
+"facts": {
+"known": "Gemena, farming and the Ubangi river",
+"lang": "Lingala and Ngbaka",
+"river": "Ubangi"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Congo"
+],
+"areaRank": 24,
+"of": 26
+},
+"flagKey": "cd/CD-SU",
+"notTypo": [
+"Nord-Ubangi"
+],
+"capLL": [
+[
+19.767,
+3.25
+]
+]
+},
+{
+"iso": "CD-TA",
+"id": "CD-TA",
+"name": "Tanganyika",
+"names": [
+"Tanganyika",
+"Tanganyika Province",
+"Province du Tanganyika",
+"Province de Tanganyika"
+],
+"capitals": [
+"Kalemie"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-TA",
+"info": {
+"abbr": "TA",
+"kind": "Province",
+"pop": 3792200,
+"popYear": "2020",
+"area": 134940,
+"flag": false,
+"facts": {
+"wonder": "Lake Tanganyika, the world's second-deepest lake",
+"known": "Kalemie on Lake Tanganyika",
+"lang": "Swahili",
+"mineral": "Tin and coltan",
+"river": "Lake Tanganyika and the Lukuga"
+},
+"coastal": true,
+"borders": [
+"Zambia"
+],
+"areaRank": 3,
+"of": 26
+},
+"flagKey": "cd/CD-TA",
+"capLL": [
+[
+29.183,
+-5.933
+]
+]
+},
+{
+"iso": "CD-TO",
+"id": "CD-TO",
+"name": "Tshopo",
+"names": [
+"Tshopo",
+"Tshopo Province",
+"Province du Tshopo",
+"Province de Tshopo"
+],
+"capitals": [
+"Kisangani"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-TO",
+"info": {
+"abbr": "TO",
+"kind": "Province",
+"pop": 2829700,
+"popYear": "2020",
+"area": 199567,
+"flag": false,
+"facts": {
+"river": "Congo (Boyoma Falls)",
+"wonder": "Boyoma Falls (Stanley Falls)",
+"known": "Kisangani, the river port where the Congo becomes navigable",
+"lang": "Lingala and Swahili",
+"rforest": "The Boyoma Falls and the central rainforest"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 26
+},
+"flagKey": "cd/CD-TO",
+"notTypo": [
+"Tshuapa"
+],
+"capLL": [
+[
+25.2,
+0.517
+]
+]
+},
+{
+"iso": "CD-TU",
+"id": "CD-TU",
+"name": "Tshuapa",
+"names": [
+"Tshuapa",
+"Tshuapa Province",
+"Province du Tshuapa",
+"Province de Tshuapa"
+],
+"capitals": [
+"Boende"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-TU",
+"info": {
+"abbr": "TU",
+"kind": "Province",
+"pop": 1944500,
+"popYear": "2020",
+"area": 132940,
+"flag": false,
+"facts": {
+"known": "Boende, remote rainforest and bonobos (Salonga)",
+"wonder": "Salonga National Park, Africa's largest tropical rainforest reserve",
+"unesco": "Salonga National Park",
+"lang": "Lingala and Mongo",
+"rforest": "Salonga National Park"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 26
+},
+"flagKey": "cd/CD-TU",
+"notTypo": [
+"Tshopo"
+],
+"capLL": [
+[
+20.867,
+-0.283
+]
+]
+},
+{
+"iso": "CD-EQ",
+"id": "CD-EQ",
+"name": "Équateur",
+"names": [
+"Équateur",
+"Équateur Province",
+"Province du Équateur",
+"Province de Équateur",
+"Equateur",
+"Equator"
+],
+"capitals": [
+"Mbandaka"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "CD-EQ",
+"info": {
+"abbr": "EQ",
+"kind": "Province",
+"pop": 1856000,
+"popYear": "2020",
+"area": 103902,
+"flag": false,
+"facts": {
+"river": "Congo (on the Equator)",
+"known": "Mbandaka, on the Equator, and the Congo river",
+"lang": "Lingala",
+"rforest": "The central rainforest, on the Equator",
+"wonder": "Lake Tumba"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 11,
+"of": 26
+},
+"flagKey": "cd/CD-EQ",
+"capLL": [
+[
+18.267,
+0.05
+]
+]
+}
+]

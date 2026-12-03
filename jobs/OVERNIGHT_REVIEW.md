@@ -202,3 +202,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - **A new dispute in the disputes layer:** Lake Malawi's northern part, drawn from Natural Earth's lake with a hand-drawn middle line (six points); it shows on every map in Learning mode (the world map too). Wording: 'Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore ...; Tanzania says it runs down the middle.'
   - Pemba's populations: the census figures, not Wikidata's projections (which made Tanzania 68,613 too many).
 - **Waiting for data:** none. **Problems:** none.
+
+### DR Congo (overnight_v12)
+
+**Built and committed.** 26 provinces (geoBoundaries, OpenStreetMap-derived, credited). No games 5 and 6. Population: INS estimates for mid-2020 (no census since 1984), adding up to 105,586,600.
+
+- **Tests:** `--maps cd`: 26 parts, 26 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Population: the mid-2020 estimates, the latest complete set by province; Wikipedia's articles mix 2020, 2021 and 2024 figures (Kinshasa's 2021 article figure is 18.6 million against 14.6 million here).
+  - The card's language fact is the main national language (Lingala, Swahili, Kikongo or Tshiluba) with the biggest local one where known.
+- **Waiting for data:** a newer complete population set by province. **Problems:** none.

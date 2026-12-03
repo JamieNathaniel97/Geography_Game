@@ -171,6 +171,8 @@
     ghana: { name: "Ghana", factory: () => d3.geoTransverseMercator().rotate([1, 0]), wrap: false, fit: true },
     // Tanzania: transverse Mercator on 35°E
     tanzania: { name: "Tanzania", factory: () => d3.geoTransverseMercator().rotate([-35, 0]), wrap: false, fit: true },
+    // DR Congo: transverse Mercator on 23.5°E
+    drcongo: { name: "DR Congo", factory: () => d3.geoTransverseMercator().rotate([-23.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

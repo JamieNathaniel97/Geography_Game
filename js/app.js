@@ -264,6 +264,10 @@
     tz: { a3: "TZA", name: "Tanzania", noun: "region", nouns: "regions", Nouns: "Regions", style: "tanzania", count: 31, noFlags: true, lang: "Swahili", cont: "Africa",
       credit: "Regions: geoBoundaries (National Bureau of Statistics), CC BY 4.0.",
       specials: [["Safari park or mountain", "park"], ["Main ethnic group", "ethnic"], ["Swahili coast or spice island", "coast"]] },
+    // DR Congo: 26 provinces since 2015 (geoBoundaries, OpenStreetMap-derived, credited); no flag games
+    cd: { a3: "COD", name: "DR Congo", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "drcongo", count: 26, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Main language", "lang"], ["Mineral", "mineral"], ["River or rainforest", "rforest"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -116,3 +116,15 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - **A new dispute in the disputes layer:** Lake Malawi's northern part, drawn from Natural Earth's lake with a hand-drawn middle line (six points); it shows on every map in Learning mode (the world map too). Wording: 'Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore ...; Tanzania says it runs down the middle.'
   - Pemba's populations: the census figures, not Wikidata's projections (which made Tanzania 68,613 too many).
+
+### DR Congo (built 2026-12-02)
+
+- 26 provinces (since the 2015 split of the old 11), Kinshasa included: 26 parts. French names and English forms (North Kivu, Nord-Kivu) count; the look-alikes (the Kasaïs, the Kivus, the Ubangis, the Uélés, Kwango and Kwilu, Tshopo and Tshuapa, the Lomamis) never count for each other. `unit`: **"Provinces"**.
+- Kinshasa taps correctly at every zoom (100%): no circle needed.
+- Shapes: geoBoundaries COD ADM1 (OpenStreetMap-derived, ODbL), the only source with the 26 (Natural Earth has the 11 before 2015); cut to Natural Earth's outline (`CLIP_A3`).
+- Population: the National Institute of Statistics' estimates for mid-2020 (via Wikidata), the only complete set by province; there has been no census since 1984 (the card says '(2020)'). They add up to 105,586,600.
+- **No games 5 and 6** (1 provincial flag on Commons).
+- Tests: `--maps cd`: 26 parts, 26 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population: the mid-2020 estimates, the latest complete set by province; Wikipedia's articles mix 2020, 2021 and 2024 figures (Kinshasa's 2021 article figure is 18.6 million against 14.6 million here).
+  - The card's language fact is the main national language (Lingala, Swahili, Kikongo or Tshiluba) with the biggest local one where known.
