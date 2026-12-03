@@ -173,3 +173,12 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Almaty Region's capital is Konaev (since 2022; Qonayev and Kunayev count too).
   - The regions are cut to Natural Earth's outline of Kazakhstan, so the borders match the grey neighbours; OpenStreetMap's own outline differs by up to a few kilometres in places.
 - **Waiting for data:** none. **Problems:** none.
+
+### Tunisia (overnight_v12)
+
+**Built and committed.** 24 governorates (OpenStreetMap, credited, since Natural Earth has 23). Arabic names on the cards. No games 5 and 6. Population: the 2024 census, adding up to 11,972,169.
+
+- **Tests:** `--maps tn`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic names checked by eye in the dark theme. The quick set passed.
+- **Decisions to check:**
+  - Shapes: all 24 from OpenStreetMap (credited), rather than Natural Earth's 22 plus OpenStreetMap's Tunis and Ariana: one source, so the governorates fit each other exactly.
+- **Waiting for data:** none. **Problems:** none.

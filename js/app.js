@@ -252,6 +252,10 @@
     kz: { a3: "KAZ", name: "Kazakhstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kazakhstan", count: 20, noFlags: true, lang: "Kazakh", cont: "Asia",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Steppe, desert or mountains", "land"], ["Mineral resource", "mineral"], ["Nomadic heritage or space", "heritage"]] },
+    // Tunisia: 24 governorates (OpenStreetMap, credited: Natural Earth has 23); no flag games
+    tn: { a3: "TUN", name: "Tunisia", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "tunisia", count: 24, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Governorates: © OpenStreetMap contributors (ODbL).",
+      specials: [["Coast, interior or Sahara", "zone"], ["Carthage, Roman or Islamic site", "site"], ["Olive oil or dates", "olive"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

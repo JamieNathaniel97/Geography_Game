@@ -1,0 +1,1139 @@
+[
+{
+"iso": "TN-12",
+"id": "TN-12",
+"name": "Ariana",
+"names": [
+"Ariana",
+"Ariana Governorate",
+"Gouvernorat de Ariana",
+"Wilayat Ariana",
+"Aryanah"
+],
+"capitals": [
+"Ariana",
+"Aryanah"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-12",
+"info": {
+"abbr": "12",
+"kind": "Governorate",
+"pop": 668552,
+"popYear": "2024",
+"area": 482,
+"flag": false,
+"facts": {
+"local": "ولاية أريانة",
+"known": "Tunis's northern suburbs and La Soukra",
+"zone": "Coast",
+"olive": "Market gardens and roses"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 23,
+"of": 24
+},
+"flagKey": "tn/TN-12",
+"capLL": [
+[
+10.193,
+36.862
+]
+]
+},
+{
+"iso": "TN-13",
+"id": "TN-13",
+"name": "Ben Arous",
+"names": [
+"Ben Arous",
+"Ben Arous Governorate",
+"Gouvernorat de Ben Arous",
+"Wilayat Ben Arous"
+],
+"capitals": [
+"Ben Arous"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-13",
+"info": {
+"abbr": "13",
+"kind": "Governorate",
+"pop": 722828,
+"popYear": "2024",
+"area": 761,
+"flag": false,
+"facts": {
+"local": "ولاية بن عروس",
+"known": "Tunis's southern suburbs and industry",
+"zone": "Coast",
+"wonder": "Boukornine National Park"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 24
+},
+"flagKey": "tn/TN-13",
+"capLL": [
+[
+10.228,
+36.754
+]
+]
+},
+{
+"iso": "TN-23",
+"id": "TN-23",
+"name": "Bizerte",
+"names": [
+"Bizerte",
+"Bizerte Governorate",
+"Gouvernorat de Bizerte",
+"Wilayat Bizerte",
+"Banzart"
+],
+"capitals": [
+"Bizerte",
+"Banzart"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-23",
+"info": {
+"abbr": "23",
+"kind": "Governorate",
+"pop": 607388,
+"popYear": "2024",
+"area": 3750,
+"flag": false,
+"facts": {
+"local": "ولاية بنزرت",
+"wonder": "Ichkeul Lake, a wetland for migrating birds",
+"unesco": "Ichkeul National Park",
+"known": "Bizerte's port, the northernmost point of Africa and Ichkeul",
+"zone": "Coast",
+"olive": "Olive oil and fishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 24
+},
+"flagKey": "tn/TN-23",
+"capLL": [
+[
+9.873,
+37.274
+]
+]
+},
+{
+"iso": "TN-31",
+"id": "TN-31",
+"name": "Béja",
+"names": [
+"Béja",
+"Béja Governorate",
+"Gouvernorat de Béja",
+"Wilayat Béja"
+],
+"capitals": [
+"Béja"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-31",
+"info": {
+"abbr": "31",
+"kind": "Governorate",
+"pop": 311417,
+"popYear": "2024",
+"area": 3740,
+"flag": false,
+"facts": {
+"local": "ولاية باجة",
+"known": "Wheat farms: Tunisia's granary",
+"zone": "Interior (the north)",
+"olive": "Wheat and sugar beet"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 24
+},
+"flagKey": "tn/TN-31",
+"capLL": [
+[
+9.182,
+36.725
+]
+]
+},
+{
+"iso": "TN-81",
+"id": "TN-81",
+"name": "Gabès",
+"names": [
+"Gabès",
+"Gabès Governorate",
+"Gouvernorat de Gabès",
+"Wilayat Gabès"
+],
+"capitals": [
+"Gabès"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-81",
+"info": {
+"abbr": "81",
+"kind": "Governorate",
+"pop": 410847,
+"popYear": "2024",
+"area": 7166,
+"flag": false,
+"facts": {
+"local": "ولاية قابس",
+"landmark": "Matmata's underground houses (a Star Wars set)",
+"known": "A seaside oasis, Matmata's troglodyte homes and chemical industry",
+"zone": "Coast and Sahara",
+"olive": "Pomegranates and henna from the oasis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 24
+},
+"flagKey": "tn/TN-81",
+"capLL": [
+[
+10.098,
+33.882
+]
+]
+},
+{
+"iso": "TN-71",
+"id": "TN-71",
+"name": "Gafsa",
+"names": [
+"Gafsa",
+"Gafsa Governorate",
+"Gouvernorat de Gafsa",
+"Wilayat Gafsa"
+],
+"capitals": [
+"Gafsa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-71",
+"info": {
+"abbr": "71",
+"kind": "Governorate",
+"pop": 388776,
+"popYear": "2024",
+"area": 7807,
+"flag": false,
+"facts": {
+"local": "ولاية قفصة",
+"known": "Phosphate mining and the Gafsa oasis",
+"company": "Compagnie des Phosphates de Gafsa",
+"zone": "Interior (the south-west)",
+"olive": "Phosphates and dates"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 24
+},
+"flagKey": "tn/TN-71",
+"capLL": [
+[
+8.784,
+34.425
+]
+]
+},
+{
+"iso": "TN-32",
+"id": "TN-32",
+"name": "Jendouba",
+"names": [
+"Jendouba",
+"Jendouba Governorate",
+"Gouvernorat de Jendouba",
+"Wilayat Jendouba"
+],
+"capitals": [
+"Jendouba"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-32",
+"info": {
+"abbr": "32",
+"kind": "Governorate",
+"pop": 404352,
+"popYear": "2024",
+"area": 3102,
+"flag": false,
+"facts": {
+"local": "ولاية جندوبة",
+"landmark": "Bulla Regia's underground Roman villas",
+"site": "Bulla Regia and Chemtou's marble quarries",
+"known": "Tabarka's coral coast and cork forests",
+"zone": "Interior (the north-west)",
+"olive": "Cork oak forests"
+},
+"coastal": true,
+"borders": [
+"Algeria"
+],
+"areaRank": 15,
+"of": 24
+},
+"flagKey": "tn/TN-32",
+"capLL": [
+[
+8.78,
+36.501
+]
+]
+},
+{
+"iso": "TN-41",
+"id": "TN-41",
+"name": "Kairouan",
+"names": [
+"Kairouan",
+"Kairouan Governorate",
+"Gouvernorat de Kairouan",
+"Wilayat Kairouan",
+"Al Qayrawan"
+],
+"capitals": [
+"Kairouan",
+"Al Qayrawan"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-41",
+"info": {
+"abbr": "41",
+"kind": "Governorate",
+"pop": 600803,
+"popYear": "2024",
+"area": 6712,
+"flag": false,
+"facts": {
+"local": "ولاية القيروان",
+"landmark": "The Great Mosque of Kairouan",
+"unesco": "Kairouan",
+"historic": "Kairouan, founded in 670, the first Muslim city in the Maghreb",
+"known": "Kairouan, Islam's fourth holy city, and its carpets",
+"zone": "Interior",
+"site": "The Great Mosque of Kairouan (Uqba)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 24
+},
+"flagKey": "tn/TN-41",
+"capLL": [
+[
+10.096,
+35.678
+]
+]
+},
+{
+"iso": "TN-42",
+"id": "TN-42",
+"name": "Kasserine",
+"names": [
+"Kasserine",
+"Kasserine Governorate",
+"Gouvernorat de Kasserine",
+"Wilayat Kasserine"
+],
+"capitals": [
+"Kasserine"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-42",
+"info": {
+"abbr": "42",
+"kind": "Governorate",
+"pop": 492741,
+"popYear": "2024",
+"area": 8260,
+"flag": false,
+"facts": {
+"local": "ولاية القصرين",
+"high": "Jebel Chambi (1,544 m), Tunisia's highest point",
+"wonder": "Chambi National Park",
+"site": "Sbeitla (Sufetula), with three Roman temples",
+"known": "Jebel Chambi and Sbeitla's temples",
+"zone": "Interior",
+"olive": "Esparto grass"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 4,
+"of": 24
+},
+"flagKey": "tn/TN-42",
+"capLL": [
+[
+8.836,
+35.168
+]
+]
+},
+{
+"iso": "TN-73",
+"id": "TN-73",
+"name": "Kebili",
+"names": [
+"Kebili",
+"Kebili Governorate",
+"Gouvernorat de Kebili",
+"Wilayat Kebili",
+"Kébili"
+],
+"capitals": [
+"Kebili",
+"Kébili"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-73",
+"info": {
+"abbr": "73",
+"kind": "Governorate",
+"pop": 183201,
+"popYear": "2024",
+"area": 22454,
+"flag": false,
+"facts": {
+"local": "ولاية قبلي",
+"wonder": "The Grand Erg Oriental dunes, from Douz",
+"known": "Douz, 'the gateway to the Sahara', and its desert festival",
+"festival": "The International Festival of the Sahara, Douz",
+"zone": "Sahara",
+"olive": "Dates"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 2,
+"of": 24
+},
+"flagKey": "tn/TN-73",
+"capLL": [
+[
+8.969,
+33.705
+]
+]
+},
+{
+"iso": "TN-33",
+"id": "TN-33",
+"name": "Kef",
+"names": [
+"Kef",
+"Kef Governorate",
+"Gouvernorat de Kef",
+"Wilayat Kef",
+"Le Kef",
+"El Kef"
+],
+"capitals": [
+"El Kef",
+"Le Kef",
+"Kef"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-33",
+"info": {
+"abbr": "33",
+"kind": "Governorate",
+"pop": 237686,
+"popYear": "2024",
+"area": 4965,
+"flag": false,
+"facts": {
+"local": "ولاية الكاف",
+"landmark": "Jugurtha's Table, a flat-topped mountain",
+"known": "El Kef's old fortress and Jugurtha's Table",
+"zone": "Interior (the north-west)",
+"site": "El Kef's kasbah (Sicca Veneria)"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 10,
+"of": 24
+},
+"flagKey": "tn/TN-33",
+"capLL": [
+[
+8.705,
+36.182
+]
+]
+},
+{
+"iso": "TN-53",
+"id": "TN-53",
+"name": "Mahdia",
+"names": [
+"Mahdia",
+"Mahdia Governorate",
+"Gouvernorat de Mahdia",
+"Wilayat Mahdia"
+],
+"capitals": [
+"Mahdia"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-53",
+"info": {
+"abbr": "53",
+"kind": "Governorate",
+"pop": 449985,
+"popYear": "2024",
+"area": 2966,
+"flag": false,
+"facts": {
+"local": "ولاية المهدية",
+"landmark": "El Djem's Roman amphitheatre",
+"unesco": "The Amphitheatre of El Jem",
+"historic": "Mahdia, the first Fatimid capital (921)",
+"known": "El Djem's amphitheatre, Mahdia's beaches and fishing",
+"zone": "Coast (the Sahel)",
+"site": "El Djem, the third-largest Roman amphitheatre"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 24
+},
+"flagKey": "tn/TN-53",
+"capLL": [
+[
+11.063,
+35.505
+]
+]
+},
+{
+"iso": "TN-14",
+"id": "TN-14",
+"name": "Manouba",
+"names": [
+"Manouba",
+"Manouba Governorate",
+"Gouvernorat de Manouba",
+"Wilayat Manouba",
+"La Manouba",
+"Manubah"
+],
+"capitals": [
+"Manouba"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-14",
+"info": {
+"abbr": "14",
+"kind": "Governorate",
+"pop": 418354,
+"popYear": "2024",
+"area": 1137,
+"flag": false,
+"facts": {
+"local": "ولاية منوبة",
+"known": "Farms and the University of Manouba",
+"zone": "Coast (inland of Tunis)",
+"site": "The Bardo, home of Tunisia's mosaic museum (on the border with Tunis)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 24
+},
+"flagKey": "tn/TN-14",
+"capLL": [
+[
+10.097,
+36.808
+]
+]
+},
+{
+"iso": "TN-82",
+"id": "TN-82",
+"name": "Medenine",
+"names": [
+"Medenine",
+"Medenine Governorate",
+"Gouvernorat de Medenine",
+"Wilayat Medenine",
+"Médenine"
+],
+"capitals": [
+"Medenine",
+"Médenine"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-82",
+"info": {
+"abbr": "82",
+"kind": "Governorate",
+"pop": 537255,
+"popYear": "2024",
+"area": 9167,
+"flag": false,
+"facts": {
+"local": "ولاية مدنين",
+"wonder": "Djerba island",
+"landmark": "El Ghriba synagogue, Djerba",
+"unesco": "Djerba: testimony to a settlement pattern in an island territory",
+"known": "Djerba, ksour (fortified granaries) and beaches",
+"zone": "Coast and Sahara",
+"olive": "Olive oil and fishing"
+},
+"coastal": true,
+"borders": [
+"Libya"
+],
+"areaRank": 3,
+"of": 24
+},
+"flagKey": "tn/TN-82",
+"anchorLL": [
+10.898,
+33.298
+],
+"capLL": [
+[
+10.505,
+33.355
+]
+]
+},
+{
+"iso": "TN-52",
+"id": "TN-52",
+"name": "Monastir",
+"names": [
+"Monastir",
+"Monastir Governorate",
+"Gouvernorat de Monastir",
+"Wilayat Monastir"
+],
+"capitals": [
+"Monastir"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-52",
+"info": {
+"abbr": "52",
+"kind": "Governorate",
+"pop": 599769,
+"popYear": "2024",
+"area": 1019,
+"flag": false,
+"facts": {
+"local": "ولاية المنستير",
+"landmark": "The Ribat of Monastir and Bourguiba's mausoleum",
+"person": "Habib Bourguiba (first president, born in Monastir)",
+"known": "Monastir's ribat, beaches and Bourguiba",
+"zone": "Coast (the Sahel)",
+"site": "The Ribat of Monastir"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 24
+},
+"flagKey": "tn/TN-52",
+"capLL": [
+[
+10.826,
+35.778
+]
+]
+},
+{
+"iso": "TN-21",
+"id": "TN-21",
+"name": "Nabeul",
+"names": [
+"Nabeul",
+"Nabeul Governorate",
+"Gouvernorat de Nabeul",
+"Wilayat Nabeul"
+],
+"capitals": [
+"Nabeul"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-21",
+"info": {
+"abbr": "21",
+"kind": "Governorate",
+"pop": 863172,
+"popYear": "2024",
+"area": 2788,
+"flag": false,
+"facts": {
+"local": "ولاية نابل",
+"known": "Cap Bon, Hammamet's beaches and Nabeul's pottery",
+"wonder": "Cap Bon peninsula",
+"site": "Kerkouane, a Punic town",
+"unesco": "The Punic Town of Kerkouane",
+"zone": "Coast",
+"olive": "Oranges, harissa peppers and orange-blossom water"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 24
+},
+"flagKey": "tn/TN-21",
+"capLL": [
+[
+10.735,
+36.451
+]
+]
+},
+{
+"iso": "TN-61",
+"id": "TN-61",
+"name": "Sfax",
+"names": [
+"Sfax",
+"Sfax Governorate",
+"Gouvernorat de Sfax",
+"Wilayat Sfax"
+],
+"capitals": [
+"Sfax"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-61",
+"info": {
+"abbr": "61",
+"kind": "Governorate",
+"pop": 1047468,
+"popYear": "2024",
+"area": 7545,
+"flag": false,
+"facts": {
+"local": "ولاية صفاقس",
+"club": "CS Sfaxien",
+"landmark": "Sfax's walled medina",
+"known": "Sfax, Tunisia's second city, olive oil and the Kerkennah Islands",
+"zone": "Coast",
+"olive": "Olive oil: Sfax is the heart of one of the world's biggest olive-growing regions"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 24
+},
+"flagKey": "tn/TN-61",
+"capLL": [
+[
+10.76,
+34.74
+]
+]
+},
+{
+"iso": "TN-43",
+"id": "TN-43",
+"name": "Sidi Bouzid",
+"names": [
+"Sidi Bouzid",
+"Sidi Bouzid Governorate",
+"Gouvernorat de Sidi Bouzid",
+"Wilayat Sidi Bouzid"
+],
+"capitals": [
+"Sidi Bouzid"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-43",
+"info": {
+"abbr": "43",
+"kind": "Governorate",
+"pop": 489991,
+"popYear": "2024",
+"area": 7405,
+"flag": false,
+"facts": {
+"local": "ولاية سيدي بوزيد",
+"historic": "Where Mohamed Bouazizi's protest began the 2010–11 revolution and the Arab Spring",
+"known": "The start of the Tunisian Revolution, and farming",
+"zone": "Interior",
+"olive": "Olives and vegetables"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 24
+},
+"flagKey": "tn/TN-43",
+"capLL": [
+[
+9.485,
+35.038
+]
+]
+},
+{
+"iso": "TN-34",
+"id": "TN-34",
+"name": "Siliana",
+"names": [
+"Siliana",
+"Siliana Governorate",
+"Gouvernorat de Siliana",
+"Wilayat Siliana"
+],
+"capitals": [
+"Siliana"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-34",
+"info": {
+"abbr": "34",
+"kind": "Governorate",
+"pop": 216242,
+"popYear": "2024",
+"area": 4642,
+"flag": false,
+"facts": {
+"local": "ولاية سليانة",
+"landmark": "Dougga, the best-preserved Roman town in North Africa",
+"unesco": "Dougga / Thugga",
+"known": "Dougga and the Siliana hills",
+"zone": "Interior",
+"site": "Dougga (Thugga)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 24
+},
+"flagKey": "tn/TN-34",
+"capLL": [
+[
+9.37,
+36.085
+]
+]
+},
+{
+"iso": "TN-51",
+"id": "TN-51",
+"name": "Sousse",
+"names": [
+"Sousse",
+"Sousse Governorate",
+"Gouvernorat de Sousse",
+"Wilayat Sousse"
+],
+"capitals": [
+"Sousse"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-51",
+"info": {
+"abbr": "51",
+"kind": "Governorate",
+"pop": 762281,
+"popYear": "2024",
+"area": 2669,
+"flag": false,
+"facts": {
+"local": "ولاية سوسة",
+"club": "Étoile Sportive du Sahel",
+"landmark": "The Ribat of Sousse",
+"unesco": "The Medina of Sousse",
+"known": "Sousse's medina, beaches and Port El Kantaoui",
+"zone": "Coast (the Sahel)",
+"site": "The Ribat and Great Mosque of Sousse",
+"olive": "Sahel olive groves"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 24
+},
+"flagKey": "tn/TN-51",
+"capLL": [
+[
+10.637,
+35.825
+]
+]
+},
+{
+"iso": "TN-83",
+"id": "TN-83",
+"name": "Tataouine",
+"names": [
+"Tataouine",
+"Tataouine Governorate",
+"Gouvernorat de Tataouine",
+"Wilayat Tataouine"
+],
+"capitals": [
+"Tataouine"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-83",
+"info": {
+"abbr": "83",
+"kind": "Governorate",
+"pop": 162654,
+"popYear": "2024",
+"area": 38889,
+"flag": false,
+"facts": {
+"local": "ولاية تطاوين",
+"landmark": "Ksar Ouled Soltane, a fortified granary",
+"known": "Ksour, the desert and dinosaur fossils",
+"zone": "Sahara",
+"olive": "Dates"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Libya"
+],
+"areaRank": 1,
+"of": 24
+},
+"flagKey": "tn/TN-83",
+"capLL": [
+[
+10.452,
+32.93
+]
+]
+},
+{
+"iso": "TN-72",
+"id": "TN-72",
+"name": "Tozeur",
+"names": [
+"Tozeur",
+"Tozeur Governorate",
+"Gouvernorat de Tozeur",
+"Wilayat Tozeur"
+],
+"capitals": [
+"Tozeur"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-72",
+"info": {
+"abbr": "72",
+"kind": "Governorate",
+"pop": 120036,
+"popYear": "2024",
+"area": 4719,
+"flag": false,
+"facts": {
+"local": "ولاية توزر",
+"wonder": "Chott el Djerid salt lake and the mountain oases (Chebika, Tamerza)",
+"known": "Palm groves, desert film sets (Star Wars) and Chott el Djerid",
+"zone": "Sahara",
+"olive": "Deglet Nour dates, Tunisia's finest"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 24
+},
+"flagKey": "tn/TN-72",
+"capLL": [
+[
+8.134,
+33.92
+]
+]
+},
+{
+"iso": "TN-11",
+"id": "TN-11",
+"name": "Tunis",
+"names": [
+"Tunis",
+"Tunis Governorate",
+"Gouvernorat de Tunis",
+"Wilayat Tunis"
+],
+"capitals": [
+"Tunis"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-11",
+"info": {
+"abbr": "11",
+"kind": "Governorate",
+"pop": 1075306,
+"popYear": "2024",
+"area": 346,
+"flag": false,
+"facts": {
+"local": "ولاية تونس",
+"dish": "Couscous and brik",
+"drink": "Mint tea with pine nuts",
+"club": "Espérance de Tunis and Club Africain",
+"landmark": "The Medina of Tunis and the Zitouna Mosque",
+"unesco": "The Medina of Tunis and the Archaeological Site of Carthage",
+"known": "The capital, its medina and the ruins of Carthage",
+"zone": "Coast",
+"site": "Carthage, Rome's great rival, destroyed in 146 BC and rebuilt"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 24,
+"of": 24
+},
+"flagKey": "tn/TN-11",
+"anchorLL": [
+10.095,
+36.759
+],
+"capLL": [
+[
+10.181,
+36.806
+]
+]
+},
+{
+"iso": "TN-22",
+"id": "TN-22",
+"name": "Zaghouan",
+"names": [
+"Zaghouan",
+"Zaghouan Governorate",
+"Gouvernorat de Zaghouan",
+"Wilayat Zaghouan"
+],
+"capitals": [
+"Zaghouan"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TN-22",
+"info": {
+"abbr": "22",
+"kind": "Governorate",
+"pop": 201065,
+"popYear": "2024",
+"area": 2768,
+"flag": false,
+"facts": {
+"local": "ولاية زغوان",
+"landmark": "The Temple of the Waters, start of the Roman aqueduct to Carthage",
+"wonder": "Jebel Zaghouan",
+"known": "The Roman aqueduct and the Zaghouan mountains",
+"zone": "Interior",
+"site": "The Water Temple and the Zaghouan–Carthage aqueduct"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 24
+},
+"flagKey": "tn/TN-22",
+"capLL": [
+[
+10.143,
+36.403
+]
+]
+}
+]

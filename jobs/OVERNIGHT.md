@@ -67,7 +67,7 @@ a country here when its commit is made (or mark it "stashed: see the review").
 1. [overnight_v9.md](overnight_v9.md): [x] Croatia, [x] Serbia, [x] Bulgaria, [x] Slovakia, [x] Slovenia
 2. [overnight_v10.md](overnight_v10.md): [x] Venezuela, [x] Ecuador, [x] Bolivia, [x] Uruguay, [x] Cuba
 3. [overnight_v11.md](overnight_v11.md): [x] Bangladesh, [x] Sri Lanka, [x] Nepal, [x] Kazakhstan, [x] Uzbekistan
-4. [overnight_v12.md](overnight_v12.md): [ ] Algeria, [ ] Tunisia, [ ] Ghana, [ ] Tanzania, [ ] DR Congo
+4. [overnight_v12.md](overnight_v12.md): [ ] Algeria, [x] Tunisia, [ ] Ghana, [ ] Tanzania, [ ] DR Congo
 5. **At the end of the night** (whether the queue is finished or not): bump `CACHE` in sw.js once, run
    `python tools/make_manifest.py`, commit that on `overnight2`; then `python tests/run.py --full` and put its summary
    (passes, fails, anything flaky) at the top of the review.
