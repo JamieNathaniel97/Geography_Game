@@ -30,7 +30,7 @@ T.run(async () => {
   if (bad.length > unexpected.length) T.info("known: " + bad.filter(b => KNOWN.includes(b)).join(", "));
   T.metric("parts opening their card", ok);
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's): a tap on it opens its own dispute card
-  const DSP = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"] }[D];
+  const DSP = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"] }[D];
   if (DSP) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(DSP[0]); T.tap(p[0], p[1]); await W(300);

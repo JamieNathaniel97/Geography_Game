@@ -65,7 +65,7 @@ a country here when its commit is made (or mark it "stashed: see the review").
 (Done on the night of 2026-11-29: v5 to v8, 22 countries.)
 
 1. [overnight_v9.md](overnight_v9.md): [x] Croatia, [x] Serbia, [x] Bulgaria, [x] Slovakia, [x] Slovenia
-2. [overnight_v10.md](overnight_v10.md): [ ] Venezuela, [x] Ecuador, [x] Bolivia, [x] Uruguay, [x] Cuba
+2. [overnight_v10.md](overnight_v10.md): [x] Venezuela, [x] Ecuador, [x] Bolivia, [x] Uruguay, [x] Cuba
 3. [overnight_v11.md](overnight_v11.md): [ ] Bangladesh, [ ] Sri Lanka, [ ] Nepal, [ ] Kazakhstan, [ ] Uzbekistan
 4. [overnight_v12.md](overnight_v12.md): [ ] Algeria, [ ] Tunisia, [ ] Ghana, [ ] Tanzania, [ ] DR Congo
 5. **At the end of the night** (whether the queue is finished or not): bump `CACHE` in sw.js once, run

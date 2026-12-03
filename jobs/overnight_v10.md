@@ -124,3 +124,18 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - The Galápagos inset at three-quarter size, placed just off the coast west of Manabí (its frame's left edge touches the screen's edge at first on a phone).
   - Guayas's flag is the light-blue-and-white flag Wikidata gives it (shared with Guayaquil's).
+
+### Venezuela (built 2026-12-02)
+
+- 23 states and the Capital District: 24 parts. Names with and without 'State' / 'Estado' and accents; La Guaira also as Vargas, its name until 2019. `unit`: **"States"**.
+- **Guayana Esequiba** is a dotted dispute only, not a part: it's the disputes layer's (governed by Guyana, claimed by Venezuela since the 1899 award, the 2023 referendum, the ICJ case), and a tap on it opens its dispute card. Natural Earth doesn't list it as a Venezuelan state.
+- **The Federal Dependencies are left off** (judgement call): some 300 islands spread over 800 km of the Caribbean, too scattered for one tappable oval, with 2,155 people. Natural Earth's unnamed 26th row (a sliver) is left off too.
+- The Capital District and Nueva Esparta tap correctly at every zoom: no circle or oval needed.
+- Shapes: Natural Earth's 23 states and the Capital District; the coast and islands from the high-resolution shoreline.
+- Population: the 2011 census (INE), the last count by state (Wikipedia's state table, with Barinas corrected from 916,264 to INE's 816,264 so the states add up to the census); they add up to the census total less the Federal Dependencies, 27,225,775.
+- **Games 5 and 6: the state flags (all 24).** The Capital District's is Caracas's 2022 flag (from Commons, public domain), the flag its article shows.
+- Tests: `--maps ve`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guayana Esequiba opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - **Population: the 2011 census**, the last official count by state (27.2 million). INE's later projections by state weren't reachable, and later estimates differ widely after the emigration since 2015 (perhaps 7 million people). The card shows '(2011)'.
+  - **The Federal Dependencies left off** (the alternative: one large dashed oval over Los Roques and La Orchila, leaving the rest out).
+  - The Capital District's flag is the 2022 Caracas flag (the alternative: no flag for it, and no flag games).

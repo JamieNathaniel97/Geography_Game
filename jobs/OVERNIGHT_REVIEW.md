@@ -112,3 +112,14 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - The Galápagos inset at three-quarter size, placed just off the coast west of Manabí (its frame's left edge touches the screen's edge at first on a phone).
   - Guayas's flag is the light-blue-and-white flag Wikidata gives it (shared with Guayaquil's).
 - **Waiting for data:** none. **Problems:** none.
+
+### Venezuela (overnight_v10)
+
+**Built and committed.** 23 states and the Capital District. Guayana Esequiba is a dotted dispute with its own card, not a part; the Federal Dependencies are left off. Games 5 and 6: the state flags (24). Population: the 2011 census (INE), the last count by state.
+
+- **Tests:** `--maps ve`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guayana Esequiba opens its dispute card (new check). The quick set passed.
+- **Decisions to check:**
+  - **Population: the 2011 census**, the last official count by state (27.2 million). INE's later projections by state weren't reachable, and later estimates differ widely after the emigration since 2015 (perhaps 7 million people). The card shows '(2011)'.
+  - **The Federal Dependencies left off** (the alternative: one large dashed oval over Los Roques and La Orchila, leaving the rest out).
+  - The Capital District's flag is the 2022 Caracas flag (the alternative: no flag for it, and no flag games).
+- **Waiting for data:** a newer official population by state. **Problems:** none.

@@ -232,6 +232,9 @@
     // Ecuador: 24 provinces, the Galápagos in a framed inset; flags
     ec: { a3: "ECU", name: "Ecuador", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "ecuador", count: 24, lang: "Spanish", cont: "South America",
       specials: [["Region", "region"], ["Volcano", "volcano"], ["Indigenous people", "people"]] },
+    // Venezuela: 23 states and the Capital District (the Federal Dependencies left off); Guayana Esequiba from the disputes layer; flags
+    ve: { a3: "VEN", name: "Venezuela", noun: "state", nouns: "states", Nouns: "States", style: "venezuela", count: 24, lang: "Spanish", cont: "South America",
+      specials: [["Region", "region"], ["Oil or mining", "oil"], ["Waterfall, tepui or lake", "falls"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
