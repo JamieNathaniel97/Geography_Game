@@ -256,6 +256,10 @@
     tn: { a3: "TUN", name: "Tunisia", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "tunisia", count: 24, noFlags: true, lang: "Arabic", cont: "Africa",
       credit: "Governorates: © OpenStreetMap contributors (ODbL).",
       specials: [["Coast, interior or Sahara", "zone"], ["Carthage, Roman or Islamic site", "site"], ["Olive oil or dates", "olive"]] },
+    // Ghana: 16 regions since 2019 (dissolved from geoBoundaries' districts, credited); no flag games
+    gh: { a3: "GHA", name: "Ghana", noun: "region", nouns: "regions", Nouns: "Regions", style: "ghana", count: 16, noFlags: true, lang: "the main local language", cont: "Africa",
+      credit: "Regions: geoBoundaries districts (USAID, Ghana Statistical Service), CC BY 4.0.",
+      specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"], ["Cocoa or gold", "cocoa"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

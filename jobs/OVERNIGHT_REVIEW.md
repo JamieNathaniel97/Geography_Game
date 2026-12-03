@@ -182,3 +182,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
 - **Decisions to check:**
   - Shapes: all 24 from OpenStreetMap (credited), rather than Natural Earth's 22 plus OpenStreetMap's Tunis and Ariana: one source, so the governorates fit each other exactly.
 - **Waiting for data:** none. **Problems:** none.
+
+### Ghana (overnight_v12)
+
+**Built and committed.** 16 regions (since 2019), dissolved from geoBoundaries' districts (CC BY, credited). No games 5 and 6. Population: the 2021 census, adding up to 30,832,019.
+
+- **Tests:** `--maps gh`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Region membership of each district looked up on geoBoundaries' CC BY-SA regions file (only as a lookup, its outlines not used); the alternative was a written district table, which wasn't among the downloads.
+  - No local-language name on the cards (Ghana's regions have no single local name; English is the official language).
+- **Waiting for data:** none. **Problems:** none.

@@ -167,6 +167,8 @@
     // the overnight_v12 maps
     // Tunisia: transverse Mercator on 9.5°E
     tunisia: { name: "Tunisia", factory: () => d3.geoTransverseMercator().rotate([-9.5, 0]), wrap: false, fit: true },
+    // Ghana: transverse Mercator on 1°W (as the Ghana National Grid)
+    ghana: { name: "Ghana", factory: () => d3.geoTransverseMercator().rotate([1, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

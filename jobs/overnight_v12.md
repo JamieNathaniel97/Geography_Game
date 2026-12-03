@@ -92,3 +92,14 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - Tests: `--maps tn`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic names checked by eye in the dark theme; the quick set passed.
 - **Decisions to check:**
   - Shapes: all 24 from OpenStreetMap (credited), rather than Natural Earth's 22 plus OpenStreetMap's Tunis and Ariana: one source, so the governorates fit each other exactly.
+
+### Ghana (built 2026-12-02)
+
+- 16 regions (since the 2018 referendum split 4 of the old 10): 16 parts. Bono and Bono East, Northern and North East, Upper East and Upper West, Western and Western North never count for each other. `unit`: **"Regions"**.
+- Shapes: geoBoundaries GHA ADM2's 260 districts (2019, CC BY 4.0) dissolved into the 16 regions, as the batch file asked (its ADM1 is CC BY-SA). Each district's region was looked up from its inside point on the ADM1 file (used only for the lookup, not drawn); the counts per region match the official ones (Ashanti 43 ... Ahafo 6). Natural Earth has the old 10.
+- Population: the 2021 census (Ghana Statistical Service, from 'Regions of Ghana', whose Greater Accra figure is corrected from 5,445,692 to the census's 5,455,692); they add up to 30,832,019.
+- **No games 5 and 6** (5 of 16 regional flags on Commons, some for the old regions).
+- Tests: `--maps gh`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Region membership of each district looked up on geoBoundaries' CC BY-SA regions file (only as a lookup, its outlines not used); the alternative was a written district table, which wasn't among the downloads.
+  - No local-language name on the cards (Ghana's regions have no single local name; English is the official language).

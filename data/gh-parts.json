@@ -1,0 +1,759 @@
+[
+{
+"iso": "GH-AF",
+"id": "GH-AF",
+"name": "Ahafo Region",
+"names": [
+"Ahafo Region",
+"Ahafo"
+],
+"capitals": [
+"Goaso"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-AF",
+"info": {
+"abbr": "AF",
+"kind": "Region",
+"pop": 564668,
+"popYear": "2021",
+"area": 5196,
+"flag": false,
+"facts": {
+"known": "Cocoa, timber and the Ahafo gold mine",
+"company": "Newmont's Ahafo mine",
+"ethnic": "Akan (Ahafo)",
+"kingdom": "Part of the Ashanti Kingdom's lands",
+"cocoa": "Cocoa and gold"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 16
+},
+"flagKey": "gh/GH-AF",
+"capLL": [
+[
+-2.517,
+6.8
+]
+]
+},
+{
+"iso": "GH-AH",
+"id": "GH-AH",
+"name": "Ashanti Region",
+"names": [
+"Ashanti Region",
+"Ashanti",
+"Asante"
+],
+"capitals": [
+"Kumasi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-AH",
+"info": {
+"abbr": "AH",
+"kind": "Region",
+"pop": 5440463,
+"popYear": "2021",
+"area": 24389,
+"flag": false,
+"facts": {
+"dish": "Fufu with light soup",
+"festival": "Akwasidae, with the Asantehene",
+"club": "Asante Kotoko",
+"landmark": "Manhyia Palace and Kumasi's Kejetia market",
+"unesco": "The Asante Traditional Buildings",
+"historic": "The Ashanti Empire (1701–1902), whose Golden Stool still symbolises the nation",
+"known": "Kumasi, the Asantehene, kente cloth and gold",
+"ethnic": "Akan (Asante)",
+"kingdom": "The Ashanti Kingdom: the Asantehene and the Golden Stool",
+"cocoa": "Gold (Obuasi) and cocoa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 16
+},
+"flagKey": "gh/GH-AH",
+"capLL": [
+[
+-1.624,
+6.688
+]
+]
+},
+{
+"iso": "GH-BE",
+"id": "GH-BE",
+"name": "Bono East Region",
+"names": [
+"Bono East Region",
+"Bono East"
+],
+"capitals": [
+"Techiman"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-BE",
+"info": {
+"abbr": "BE",
+"kind": "Region",
+"pop": 1203400,
+"popYear": "2021",
+"area": 23248,
+"flag": false,
+"facts": {
+"known": "Techiman's huge market and yams",
+"ethnic": "Akan (Bono) and Gonja",
+"kingdom": "Techiman (Bono Manso)",
+"wonder": "Kintampo waterfalls",
+"cocoa": "Yams and maize: Techiman's market"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 16
+},
+"flagKey": "gh/GH-BE",
+"notTypo": [
+"Bono Region"
+],
+"capLL": [
+[
+-1.93,
+7.583
+]
+]
+},
+{
+"iso": "GH-BO",
+"id": "GH-BO",
+"name": "Bono Region",
+"names": [
+"Bono Region",
+"Bono",
+"Brong"
+],
+"capitals": [
+"Sunyani"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-BO",
+"info": {
+"abbr": "BO",
+"kind": "Region",
+"pop": 1208649,
+"popYear": "2021",
+"area": 11113,
+"flag": false,
+"facts": {
+"known": "Sunyani, cocoa and cashews",
+"ethnic": "Akan (Bono)",
+"kingdom": "The Bono state, one of the oldest Akan kingdoms",
+"cocoa": "Cocoa and cashews",
+"wonder": "Bui National Park (part)"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 8,
+"of": 16
+},
+"flagKey": "gh/GH-BO",
+"notTypo": [
+"Bono East Region"
+],
+"capLL": [
+[
+-2.327,
+7.339
+]
+]
+},
+{
+"iso": "GH-CP",
+"id": "GH-CP",
+"name": "Central Region",
+"names": [
+"Central Region",
+"Central"
+],
+"capitals": [
+"Cape Coast"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-CP",
+"info": {
+"abbr": "CP",
+"kind": "Region",
+"pop": 2859821,
+"popYear": "2021",
+"area": 9826,
+"flag": false,
+"facts": {
+"landmark": "Cape Coast and Elmina castles, of the Atlantic slave trade",
+"unesco": "The Forts and Castles of the Gold Coast",
+"wonder": "Kakum National Park's canopy walkway",
+"known": "The slave castles, Kakum and the University of Cape Coast",
+"festival": "Panafest and the Fetu Afahye",
+"ethnic": "Akan (Fante)",
+"kingdom": "The Fante states",
+"cocoa": "Fishing and cocoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 16
+},
+"flagKey": "gh/GH-CP",
+"capLL": [
+[
+-1.246,
+5.106
+]
+]
+},
+{
+"iso": "GH-EP",
+"id": "GH-EP",
+"name": "Eastern Region",
+"names": [
+"Eastern Region",
+"Eastern"
+],
+"capitals": [
+"Koforidua"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-EP",
+"info": {
+"abbr": "EP",
+"kind": "Region",
+"pop": 2925653,
+"popYear": "2021",
+"area": 19323,
+"flag": false,
+"facts": {
+"wonder": "Lake Volta and the Akosombo Dam",
+"landmark": "The Aburi Botanical Gardens",
+"known": "Koforidua's beads, Akosombo and the first cocoa farm (Mampong, 1879)",
+"ethnic": "Akan (Akyem, Akuapem) and Krobo",
+"kingdom": "Akyem Abuakwa and the Krobo states",
+"cocoa": "Ghana's first cocoa farm (Tetteh Quarshie, 1879)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 16
+},
+"flagKey": "gh/GH-EP",
+"capLL": [
+[
+-0.258,
+6.094
+]
+]
+},
+{
+"iso": "GH-AA",
+"id": "GH-AA",
+"name": "Greater Accra Region",
+"names": [
+"Greater Accra Region",
+"Greater Accra",
+"Accra Region"
+],
+"capitals": [
+"Accra"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-AA",
+"info": {
+"abbr": "AA",
+"kind": "Region",
+"pop": 5455692,
+"popYear": "2021",
+"area": 3245,
+"flag": false,
+"facts": {
+"dish": "Kenkey and fried fish, waakye",
+"festival": "Homowo, the Ga harvest festival",
+"club": "Accra Hearts of Oak",
+"landmark": "Independence Square (Black Star Square)",
+"known": "Accra, the capital, and Tema port",
+"company": "Tema Oil Refinery and Accra's banks",
+"person": "Kwame Nkrumah, buried at the Kwame Nkrumah Mausoleum",
+"ethnic": "Ga-Adangbe",
+"kingdom": "The Ga Mantse (the Ga state)",
+"cocoa": "Tema port, where much of the cocoa leaves"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 16
+},
+"flagKey": "gh/GH-AA",
+"capLL": [
+[
+-0.187,
+5.603
+]
+]
+},
+{
+"iso": "GH-NE",
+"id": "GH-NE",
+"name": "North East Region",
+"names": [
+"North East Region",
+"North East",
+"Northeast",
+"North-East"
+],
+"capitals": [
+"Nalerigu"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-NE",
+"info": {
+"abbr": "NE",
+"kind": "Region",
+"pop": 658946,
+"popYear": "2021",
+"area": 9070,
+"flag": false,
+"facts": {
+"known": "Nalerigu, the Mamprusi king's seat, and Gambaga",
+"ethnic": "Mamprusi",
+"kingdom": "The Mamprugu kingdom, one of the oldest in Ghana"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 13,
+"of": 16
+},
+"flagKey": "gh/GH-NE",
+"notTypo": [
+"Northern Region"
+],
+"capLL": [
+[
+-0.366,
+10.527
+]
+]
+},
+{
+"iso": "GH-NP",
+"id": "GH-NP",
+"name": "Northern Region",
+"names": [
+"Northern Region",
+"Northern"
+],
+"capitals": [
+"Tamale"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-NP",
+"info": {
+"abbr": "NP",
+"kind": "Region",
+"pop": 2310939,
+"popYear": "2021",
+"area": 26534,
+"flag": false,
+"facts": {
+"dish": "Tuo zaafi (TZ)",
+"festival": "Damba and the Fire Festival (Bugum)",
+"known": "Tamale, the Dagomba kingdom and shea butter",
+"ethnic": "Dagomba",
+"kingdom": "The Dagbon kingdom (Yaa Naa)",
+"cocoa": "Shea butter"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 2,
+"of": 16
+},
+"flagKey": "gh/GH-NP",
+"notTypo": [
+"North East Region"
+],
+"capLL": [
+[
+-0.839,
+9.401
+]
+]
+},
+{
+"iso": "GH-OT",
+"id": "GH-OT",
+"name": "Oti Region",
+"names": [
+"Oti Region",
+"Oti"
+],
+"capitals": [
+"Dambai"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-OT",
+"info": {
+"abbr": "OT",
+"kind": "Region",
+"pop": 747248,
+"popYear": "2021",
+"area": 11066,
+"flag": false,
+"facts": {
+"known": "Dambai, Lake Volta's eastern shore and yams",
+"ethnic": "Guan, Konkomba and Ewe",
+"wonder": "Lake Volta",
+"cocoa": "Yams"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 9,
+"of": 16
+},
+"flagKey": "gh/GH-OT",
+"capLL": [
+[
+0.181,
+8.069
+]
+]
+},
+{
+"iso": "GH-SV",
+"id": "GH-SV",
+"name": "Savannah Region",
+"names": [
+"Savannah Region",
+"Savannah",
+"Savanna"
+],
+"capitals": [
+"Damongo"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-SV",
+"info": {
+"abbr": "SV",
+"kind": "Region",
+"pop": 653266,
+"popYear": "2021",
+"area": 34790,
+"flag": false,
+"facts": {
+"wonder": "Mole National Park, with elephants",
+"landmark": "The Larabanga Mosque, West Africa's oldest",
+"known": "Mole National Park and the Larabanga Mosque",
+"ethnic": "Gonja",
+"kingdom": "The Gonja kingdom"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Côte d'Ivoire"
+],
+"areaRank": 1,
+"of": 16
+},
+"flagKey": "gh/GH-SV",
+"capLL": [
+[
+-1.818,
+9.083
+]
+]
+},
+{
+"iso": "GH-UE",
+"id": "GH-UE",
+"name": "Upper East Region",
+"names": [
+"Upper East Region",
+"Upper East"
+],
+"capitals": [
+"Bolgatanga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-UE",
+"info": {
+"abbr": "UE",
+"kind": "Region",
+"pop": 1301226,
+"popYear": "2021",
+"area": 8842,
+"flag": false,
+"facts": {
+"landmark": "Paga's crocodile ponds and Sirigu's painted houses",
+"known": "Bolga baskets, Paga's crocodiles and the Tongo hills",
+"ethnic": "Frafra (Gurune) and Kasena",
+"kingdom": "The Nankani and Kasena chiefdoms"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Togo"
+],
+"areaRank": 14,
+"of": 16
+},
+"flagKey": "gh/GH-UE",
+"notTypo": [
+"Upper West Region"
+],
+"capLL": [
+[
+-0.851,
+10.786
+]
+]
+},
+{
+"iso": "GH-UW",
+"id": "GH-UW",
+"name": "Upper West Region",
+"names": [
+"Upper West Region",
+"Upper West"
+],
+"capitals": [
+"Wa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-UW",
+"info": {
+"abbr": "UW",
+"kind": "Region",
+"pop": 901502,
+"popYear": "2021",
+"area": 18476,
+"flag": false,
+"facts": {
+"known": "Wa, the Wa Naa's palace and the hippo sanctuary at Wechiau",
+"landmark": "The Wa Naa's palace",
+"ethnic": "Dagaaba and Sissala",
+"kingdom": "The Wala kingdom (Wa Naa)",
+"cocoa": "Shea and cotton"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso"
+],
+"areaRank": 6,
+"of": 16
+},
+"flagKey": "gh/GH-UW",
+"notTypo": [
+"Upper East Region"
+],
+"capLL": [
+[
+-2.501,
+10.06
+]
+]
+},
+{
+"iso": "GH-TV",
+"id": "GH-TV",
+"name": "Volta Region",
+"names": [
+"Volta Region",
+"Volta"
+],
+"capitals": [
+"Ho"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-TV",
+"info": {
+"abbr": "TV",
+"kind": "Region",
+"pop": 1659040,
+"popYear": "2021",
+"area": 9504,
+"flag": false,
+"facts": {
+"wonder": "Wli Falls, the highest in West Africa, and Mount Afadja",
+"high": "Mount Afadja (885 m), Ghana's highest point",
+"known": "Wli Falls, kente weaving (Ewe) and the Keta lagoon",
+"ethnic": "Ewe",
+"kingdom": "The Ewe states",
+"festival": "Hogbetsotso, the Anlo Ewe festival",
+"cocoa": "Fishing and cocoa"
+},
+"coastal": true,
+"borders": [
+"Togo"
+],
+"areaRank": 12,
+"of": 16
+},
+"flagKey": "gh/GH-TV",
+"capLL": [
+[
+0.471,
+6.601
+]
+]
+},
+{
+"iso": "GH-WN",
+"id": "GH-WN",
+"name": "Western North Region",
+"names": [
+"Western North Region",
+"Western North"
+],
+"capitals": [
+"Sefwi Wiawso",
+"Wiawso"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-WN",
+"info": {
+"abbr": "WN",
+"kind": "Region",
+"pop": 880921,
+"popYear": "2021",
+"area": 10079,
+"flag": false,
+"facts": {
+"known": "Cocoa, timber and the Bia forest",
+"wonder": "Bia National Park",
+"ethnic": "Akan (Sefwi)",
+"kingdom": "The Sefwi states",
+"cocoa": "Cocoa: one of the main growing areas"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 10,
+"of": 16
+},
+"flagKey": "gh/GH-WN",
+"notTypo": [
+"Western Region"
+],
+"capLL": [
+[
+-2.485,
+6.215
+]
+]
+},
+{
+"iso": "GH-WP",
+"id": "GH-WP",
+"name": "Western Region",
+"names": [
+"Western Region",
+"Western"
+],
+"capitals": [
+"Sekondi-Takoradi",
+"Takoradi",
+"Sekondi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "GH-WP",
+"info": {
+"abbr": "WP",
+"kind": "Region",
+"pop": 2060585,
+"popYear": "2021",
+"area": 13842,
+"flag": false,
+"facts": {
+"known": "Takoradi's port, oil (the Jubilee field) and gold mines",
+"company": "The Jubilee offshore oil field",
+"ethnic": "Akan (Ahanta, Nzema, Wassa)",
+"kingdom": "The Ahanta and Nzema states",
+"landmark": "Fort Metal Cross, Dixcove",
+"cocoa": "Gold (Tarkwa), oil and cocoa"
+},
+"coastal": true,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 7,
+"of": 16
+},
+"flagKey": "gh/GH-WP",
+"notTypo": [
+"Western North Region"
+],
+"capLL": [
+[
+-1.759,
+4.934
+]
+]
+}
+]
