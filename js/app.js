@@ -220,6 +220,9 @@
     // Serbia: 24 districts outside Kosovo and the City of Belgrade; Kosovo grey, its whole-country dispute tappable on this map; no flag games
     rs: { a3: "SRB", name: "Serbia", noun: "district", nouns: "districts", Nouns: "Districts", style: "serbia", count: 25, noFlags: true, lang: "Serbian", disputes: { XKX: "T-KOS" },
       specials: [["Historic region", "region"], ["Monastery", "monastery"], ["Danube or river site", "rsite"]] },
+    // Uruguay: 19 departments; no flag games (17 of 19 flags on Commons, shown on their cards)
+    uy: { a3: "URY", name: "Uruguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "uruguay", count: 19, noFlags: true, lang: "Spanish", cont: "South America",
+      specials: [["Coast or interior", "zone"], ["Beach or port", "beach"], ["Gaucho, mate or asado", "gaucho"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

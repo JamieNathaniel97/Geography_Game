@@ -72,3 +72,20 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Venezuela:** Natural Earth (23 states, the Capital District, the Federal Dependencies); its 26th, unnamed unit is probably a lake or a sliver: check and drop it. geoBoundaries VEN ADM1 (OCHA/INE, CC BY 3.0 IGO) as a cross-check. Guayana Esequiba isn't in Venezuela's admin-1 (it's Guyana's): the disputes layer.
 - **Ecuador, Bolivia, Uruguay, Cuba:** Natural Earth, current (Cuba has Artemisa and Mayabeque).
 - **Flags:** Uruguay 17 of 19 (games 5 and 6 only if the last 2 are found in the articles' infoboxes); Ecuador 23 of 24 (find the last one the same way); Cuba none (as planned).
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Uruguay (built 2026-12-02)
+
+- 19 departments: 19 parts. Names with and without 'Department' and accents. `unit`: **"Departments"**.
+- Montevideo (530 km²) taps correctly at every zoom: no circle needed.
+- Shapes: Natural Earth's 19 departments (current); the coast from the high-resolution shoreline.
+- Population: INE's 2023 census with the people imputed for homes that didn't answer (as in 'Departments of Uruguay'); they add up to 3,499,450, one short of INE's published 3,499,451.
+- **No games 5 and 6:** 17 of the 19 department flags are on Commons (Montevideo's and Tacuarembó's aren't, and a search found neither); the 17 show on their cards.
+- Tests: `--maps uy`: 19 parts, 19 opening their card, names accepted for another part: none, capitals without a dot: none, 17 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **Coat-of-arms games instead?** All 19 coats of arms are downloaded (tools/downloads/uy/coats/): games 5 and 6 could use them, as Hungary's and Croatia's do. The batch file said flags or none, so none for now.
+  - Population: the census with imputed non-respondents (3,499,451), INE's headline figure; the people actually counted (3,444,263) is the alternative. The departments add up to one less than INE's total (a rounding in the sources).
+  - Montevideo's card has no flag or arms (its flag isn't on Commons).

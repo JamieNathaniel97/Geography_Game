@@ -71,3 +71,14 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: the 1 January 2025 estimates (via Eurostat), the latest official figures; the 2022 census (6,647,003 without Kosovo) is the alternative.
   - Belgrade's card kind is 'Capital city'; its area is the City of Belgrade's 3,235 km² (its English article wasn't among the downloads).
 - **Waiting for data:** none. **Problems:** none.
+
+### Uruguay (overnight_v10)
+
+**Built and committed.** 19 departments. No games 5 and 6 (17 of 19 flags on Commons). Population: the 2023 census (INE, with imputed non-respondents), adding up to 3,499,450 (INE: 3,499,451).
+
+- **Tests:** `--maps uy`: 19 parts, 19 opening their card, names accepted for another part: none, capitals without a dot: none, 17 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - **Coat-of-arms games instead?** All 19 coats of arms are downloaded (tools/downloads/uy/coats/): games 5 and 6 could use them, as Hungary's and Croatia's do. The batch file said flags or none, so none for now.
+  - Population: the census with imputed non-respondents (3,499,451), INE's headline figure; the people actually counted (3,444,263) is the alternative. The departments add up to one less than INE's total (a rounding in the sources).
+  - Montevideo's card has no flag or arms (its flag isn't on Commons).
+- **Waiting for data:** Montevideo's and Tacuarembó's flags (games 5 and 6 would need all 19). **Problems:** none.
