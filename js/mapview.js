@@ -158,6 +158,8 @@
     srilanka: { name: "Sri Lanka", factory: () => d3.geoTransverseMercator().rotate([-80.77, 0]), wrap: false, fit: true },
     // Bangladesh: transverse Mercator on 90°E (as BTM, its national grid)
     bangladesh: { name: "Bangladesh", factory: () => d3.geoTransverseMercator().rotate([-90, 0]), wrap: false, fit: true },
+    // Nepal: transverse Mercator on 84°E (as MUTM, its national grid)
+    nepal: { name: "Nepal", factory: () => d3.geoTransverseMercator().rotate([-84, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

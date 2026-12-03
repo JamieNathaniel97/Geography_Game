@@ -106,3 +106,16 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Population: the census's enumerated count (165,158,616), which the districts add up to; BBS's final, adjusted total is 169,828,911, but Wikidata doesn't have it by division.
   - **Tap test at ×2.5: 98.8%** (baseline set to that, like Russia's 99.7%): one test point 22 px from the top of the map, inside Rangpur, finds no land in the app's hit test. The shapes have no gap there (checked), so it looks like an edge case of the hit test at the canvas's top edge, not this map: worth a look separately.
+
+### Nepal (built 2026-12-02)
+
+- 7 provinces with their current names (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim); the old 'Province No. 1' to '7' also count. Nepali names in Devanagari on the card. `unit`: **"Provinces"**.
+- **Kalapani** (with Lipulekh and Limpiyadhura: India governs them, Nepal claims them) is India's grey with the disputes layer's dotted outline, and a tap on it opens its dispute card.
+- Shapes: geoBoundaries NPL ADM1 (Survey Department of Nepal, 2020; Natural Earth has the 14 old zones). Its outline is Nepal's official 2020 map, which includes Kalapani: the parts are cut to Natural Earth's outline of Nepal (`CLIP_A3`, a new builder option), so the claimed area isn't drawn as Sudurpashchim.
+- Population: the 2021 census (National Statistics Office, via Wikidata); they add up to 29,164,578.
+- **No games 5 and 6** (some provinces have adopted flags, none on Wikidata or Commons as a set).
+- Fonts: the Devanagari subset gained 2 letters.
+- Tests: `--maps np`: 7 parts, 7 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kalapani opens its dispute card (new check); Devanagari checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - **Kalapani drawn as India governs it**, not as on Nepal's 2020 map (which the geoBoundaries outline follows): the app's rule for disputed areas (grey, with a card). The alternative is to leave Nepal's official outline, with the dispute card added to Sudurpashchim's.
+  - Capitals: Lumbini's is Deukhuri (its permanent capital; Butwal, the former interim one, also counts) and Sudurpashchim's is Godawari (Dhangadhi also counts).

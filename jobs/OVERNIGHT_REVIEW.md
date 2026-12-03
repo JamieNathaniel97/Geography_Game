@@ -143,3 +143,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: the census's enumerated count (165,158,616), which the districts add up to; BBS's final, adjusted total is 169,828,911, but Wikidata doesn't have it by division.
   - **Tap test at ×2.5: 98.8%** (baseline set to that, like Russia's 99.7%): one test point 22 px from the top of the map, inside Rangpur, finds no land in the app's hit test. The shapes have no gap there (checked), so it looks like an edge case of the hit test at the canvas's top edge, not this map: worth a look separately.
 - **Waiting for data:** none. **Problems:** the one ×2.5 tap miss at the canvas's top edge (see Decisions).
+
+### Nepal (overnight_v11)
+
+**Built and committed.** 7 provinces (geoBoundaries, credited). Kalapani is India's grey, dotted, with its own dispute card. Devanagari names on the cards. No games 5 and 6. Population: the 2021 census, 29,164,578.
+
+- **Tests:** `--maps np`: 7 parts, 7 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kalapani opens its dispute card (new check); Devanagari checked by eye in the dark theme. The quick set passed.
+- **Decisions to check:**
+  - **Kalapani drawn as India governs it**, not as on Nepal's 2020 map (which the geoBoundaries outline follows): the app's rule for disputed areas (grey, with a card). The alternative is to leave Nepal's official outline, with the dispute card added to Sudurpashchim's.
+  - Capitals: Lumbini's is Deukhuri (its permanent capital; Butwal, the former interim one, also counts) and Sudurpashchim's is Godawari (Dhangadhi also counts).
+- **Waiting for data:** the provinces' flags (if all 7 are adopted and on Commons, games 5 and 6 could follow). **Problems:** none.

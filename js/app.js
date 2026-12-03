@@ -241,6 +241,10 @@
     // Bangladesh: 8 divisions (geoBoundaries, CC0); no flag games
     bd: { a3: "BGD", name: "Bangladesh", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "bangladesh", count: 8, noFlags: true, lang: "Bengali", cont: "Asia",
       specials: [["Big river", "river"], ["Textiles, jute or tea", "textile"], ["Mangroves, hills or beach", "nature"]] },
+    // Nepal: 7 provinces (geoBoundaries, Survey Department of Nepal, credited); Kalapani from the disputes layer; no flag games
+    np: { a3: "NPL", name: "Nepal", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "nepal", count: 7, noFlags: true, lang: "Nepali", cont: "Asia",
+      credit: "Provinces: geoBoundaries (Survey Department of Nepal), CC BY 3.0 IGO.",
+      specials: [["Himalayan peak", "peak"], ["Main ethnic group", "ethnic"], ["Temple or stupa", "temple"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

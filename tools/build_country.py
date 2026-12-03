@@ -33,6 +33,7 @@ The config module has:
                     dissolved into the 5 planning regions)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
   MIN_PIECE         square degrees: pieces of a part smaller than this are left off (specks in the source)
+  CLIP_A3           True: the parts are cut to Natural Earth's outline of the country (Nepal: its claim to Kalapani, governed by India)
   CONT              the continent (default "Europe")
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
                     the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
@@ -351,6 +352,11 @@ def main(code):
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    if getattr(cfg, "CLIP_A3", False):  # cut to Natural Earth's outline of the country: claimed areas another country governs
+        # (Nepal's official map of 2020 includes Kalapani, which India governs) fall to the neighbour, and the disputes layer's card
+        a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
     if getattr(cfg, "MIN_PIECE", 0):  # specks in the source left off (a 100 m² slip in Bangladesh's Rangpur, on the Brahmaputra)
         parts = {k: polygonal(unary_union([q for q in getattr(v, "geoms", [v]) if q.area >= cfg.MIN_PIECE])) for k, v in parts.items()}
     for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
