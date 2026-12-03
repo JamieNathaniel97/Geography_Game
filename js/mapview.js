@@ -149,6 +149,8 @@
     bolivia: { name: "Bolivia", factory: () => d3.geoTransverseMercator().rotate([64, 0]), wrap: false, fit: true },
     // Cuba: Lambert conformal conic, parallels 20°45′N and 22°45′N (as its national grid, Cuba Norte/Sur)
     cuba: { name: "Cuba", factory: () => d3.geoConicConformal().parallels([20.75, 22.75]).rotate([79.5, 0]), wrap: false, fit: true },
+    // Ecuador: transverse Mercator on 80°W (the Galápagos moved into an inset)
+    ecuador: { name: "Ecuador", factory: () => d3.geoTransverseMercator().rotate([80, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

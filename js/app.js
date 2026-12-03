@@ -229,6 +229,9 @@
     // Cuba: 15 provinces and Isla de la Juventud; Guantánamo Bay from the disputes layer; no flag games (10 coats of arms, on their cards)
     cu: { a3: "CUB", name: "Cuba", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cuba", count: 16, noFlags: true, lang: "Spanish", cont: "North America",
       specials: [["Music or dance", "music"], ["Cigars, sugar or rum", "cigar"], ["Revolution site", "revolution"]] },
+    // Ecuador: 24 provinces, the Galápagos in a framed inset; flags
+    ec: { a3: "ECU", name: "Ecuador", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "ecuador", count: 24, lang: "Spanish", cont: "South America",
+      specials: [["Region", "region"], ["Volcano", "volcano"], ["Indigenous people", "people"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -1,0 +1,1162 @@
+[
+{
+"iso": "EC-A",
+"id": "EC-A",
+"name": "Azuay",
+"names": [
+"Azuay",
+"Azuay Province",
+"Provincia de Azuay",
+"Provincia del Azuay"
+],
+"capitals": [
+"Cuenca"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-A",
+"info": {
+"abbr": "A",
+"kind": "Province",
+"pop": 801609,
+"popYear": "2022",
+"area": 8171,
+"flag": true,
+"facts": {
+"landmark": "Cuenca's blue-domed New Cathedral",
+"unesco": "The Historic Centre of Santa Ana de los Ríos de Cuenca",
+"wonder": "Cajas National Park, with hundreds of lakes",
+"known": "Cuenca, Ecuador's colonial jewel, and Panama hats (made here, not in Panama)",
+"historic": "Tomebamba, an Inca city on Cuenca's site",
+"region": "Sierra",
+"people": "Cañari"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 24
+},
+"flagKey": "ec/EC-A",
+"capLL": [
+[
+-79.005,
+-2.9
+]
+]
+},
+{
+"iso": "EC-B",
+"id": "EC-B",
+"name": "Bolívar",
+"names": [
+"Bolívar",
+"Bolívar Province",
+"Provincia de Bolívar",
+"Provincia del Bolívar"
+],
+"capitals": [
+"Guaranda"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-B",
+"info": {
+"abbr": "B",
+"kind": "Province",
+"pop": 199078,
+"popYear": "2022",
+"area": 3956,
+"flag": true,
+"facts": {
+"known": "Guaranda's carnival and the slopes of Chimborazo",
+"festival": "Carnaval de Guaranda",
+"region": "Sierra",
+"volcano": "Chimborazo's western slopes",
+"people": "Kichwa (Waranka)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 24
+},
+"flagKey": "ec/EC-B",
+"capLL": [
+[
+-79.002,
+-1.592
+]
+]
+},
+{
+"iso": "EC-C",
+"id": "EC-C",
+"name": "Carchi",
+"names": [
+"Carchi",
+"Carchi Province",
+"Provincia de Carchi",
+"Provincia del Carchi"
+],
+"capitals": [
+"Tulcán"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-C",
+"info": {
+"abbr": "C",
+"kind": "Province",
+"pop": 172828,
+"popYear": "2022",
+"area": 3776,
+"flag": true,
+"facts": {
+"landmark": "Tulcán's topiary cemetery",
+"wonder": "El Ángel reserve, with frailejón plants",
+"known": "The topiary cemetery and the border with Colombia",
+"region": "Sierra",
+"people": "Awá and Pasto"
+},
+"coastal": false,
+"borders": [
+"Colombia"
+],
+"areaRank": 21,
+"of": 24
+},
+"flagKey": "ec/EC-C",
+"capLL": [
+[
+-77.717,
+0.812
+]
+]
+},
+{
+"iso": "EC-F",
+"id": "EC-F",
+"name": "Cañar",
+"names": [
+"Cañar",
+"Cañar Province",
+"Provincia de Cañar",
+"Provincia del Cañar"
+],
+"capitals": [
+"Azogues"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-F",
+"info": {
+"abbr": "F",
+"kind": "Province",
+"pop": 227578,
+"popYear": "2022",
+"area": 3647,
+"flag": true,
+"facts": {
+"landmark": "Ingapirca, Ecuador's largest Inca ruins",
+"historic": "Ingapirca, a Cañari and Inca temple",
+"known": "Ingapirca and Panama hats",
+"region": "Sierra",
+"people": "Cañari"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 24
+},
+"flagKey": "ec/EC-F",
+"capLL": [
+[
+-78.847,
+-2.739
+]
+]
+},
+{
+"iso": "EC-H",
+"id": "EC-H",
+"name": "Chimborazo",
+"names": [
+"Chimborazo",
+"Chimborazo Province",
+"Provincia de Chimborazo",
+"Provincia del Chimborazo"
+],
+"capitals": [
+"Riobamba"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-H",
+"info": {
+"abbr": "H",
+"kind": "Province",
+"pop": 471933,
+"popYear": "2022",
+"area": 6110,
+"flag": true,
+"facts": {
+"high": "Chimborazo (6,263 m): its summit is the farthest point from Earth's centre",
+"wonder": "Chimborazo and Sangay",
+"landmark": "The Devil's Nose train",
+"known": "Chimborazo, the Devil's Nose railway and Riobamba",
+"region": "Sierra",
+"volcano": "Chimborazo, the farthest point from Earth's centre",
+"people": "Puruhá Kichwa (the largest Indigenous population)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 24
+},
+"flagKey": "ec/EC-H",
+"capLL": [
+[
+-78.648,
+-1.664
+]
+]
+},
+{
+"iso": "EC-X",
+"id": "EC-X",
+"name": "Cotopaxi",
+"names": [
+"Cotopaxi",
+"Cotopaxi Province",
+"Provincia de Cotopaxi",
+"Provincia del Cotopaxi"
+],
+"capitals": [
+"Latacunga"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-X",
+"info": {
+"abbr": "X",
+"kind": "Province",
+"pop": 470210,
+"popYear": "2022",
+"area": 6185,
+"flag": true,
+"facts": {
+"dish": "Chugchucaras (fried pork)",
+"festival": "La Mama Negra, Latacunga",
+"wonder": "Quilotoa crater lake",
+"high": "Cotopaxi (5,897 m)",
+"known": "Cotopaxi, Quilotoa and the Mama Negra",
+"region": "Sierra",
+"volcano": "Cotopaxi, one of the world's highest active volcanoes",
+"people": "Kichwa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 24
+},
+"flagKey": "ec/EC-X",
+"capLL": [
+[
+-78.616,
+-0.935
+]
+]
+},
+{
+"iso": "EC-O",
+"id": "EC-O",
+"name": "El Oro",
+"names": [
+"El Oro",
+"El Oro Province",
+"Provincia de El Oro",
+"Provincia del El Oro"
+],
+"capitals": [
+"Machala"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-O",
+"info": {
+"abbr": "O",
+"kind": "Province",
+"pop": 714592,
+"popYear": "2022",
+"area": 5873,
+"flag": true,
+"facts": {
+"known": "'The banana capital of the world' (Machala) and Zaruma's gold",
+"landmark": "Zaruma's wooden town",
+"company": "Bananas",
+"region": "Coast"
+},
+"coastal": true,
+"borders": [
+"Peru"
+],
+"areaRank": 17,
+"of": 24
+},
+"flagKey": "ec/EC-O",
+"capLL": [
+[
+-79.955,
+-3.259
+]
+]
+},
+{
+"iso": "EC-E",
+"id": "EC-E",
+"name": "Esmeraldas",
+"names": [
+"Esmeraldas",
+"Esmeraldas Province",
+"Provincia de Esmeraldas",
+"Provincia del Esmeraldas"
+],
+"capitals": [
+"Esmeraldas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-E",
+"info": {
+"abbr": "E",
+"kind": "Province",
+"pop": 553900,
+"popYear": "2022",
+"area": 15841,
+"flag": true,
+"facts": {
+"dish": "Encocado (seafood in coconut)",
+"known": "Afro-Ecuadorian culture, marimba music and mangroves",
+"wonder": "The Cayapas-Mataje mangroves",
+"unesco": "Marimba music of the South Pacific (intangible heritage)",
+"region": "Coast",
+"people": "Chachi, Awá and Épera"
+},
+"coastal": true,
+"borders": [
+"Colombia"
+],
+"areaRank": 7,
+"of": 24
+},
+"flagKey": "ec/EC-E",
+"capLL": [
+[
+-79.652,
+0.968
+]
+]
+},
+{
+"iso": "EC-W",
+"id": "EC-W",
+"name": "Galápagos",
+"names": [
+"Galápagos",
+"Galápagos Province",
+"Provincia de Galápagos",
+"Provincia del Galápagos",
+"Galapagos Islands",
+"Galápagos Islands",
+"Archipiélago de Colón"
+],
+"capitals": [
+"Puerto Baquerizo Moreno"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-W",
+"info": {
+"abbr": "W",
+"kind": "Province",
+"pop": 28583,
+"popYear": "2022",
+"area": 8010,
+"flag": true,
+"facts": {
+"wonder": "Giant tortoises, marine iguanas and blue-footed boobies",
+"unesco": "The Galápagos Islands (the first World Heritage site, 1978)",
+"person": "Charles Darwin, whose 1835 visit helped inspire the theory of evolution",
+"known": "Wildlife found nowhere else and Darwin's theory of evolution",
+"region": "Galápagos",
+"volcano": "Wolf and Sierra Negra, on Isabela"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 24
+},
+"flagKey": "ec/EC-W",
+"anchorLL": [
+-83.018,
+-1.116
+],
+"capLL": [
+[
+-81.82,
+-1.151
+]
+],
+"isles": [
+{
+"center": [
+-82.6,
+-0.4
+],
+"square": true,
+"ring": [
+[
+-83.937,
+-1.85
+],
+[
+-81.262,
+-1.85
+],
+[
+-81.262,
+1.05
+],
+[
+-83.937,
+1.05
+]
+]
+}
+]
+},
+{
+"iso": "EC-G",
+"id": "EC-G",
+"name": "Guayas",
+"names": [
+"Guayas",
+"Guayas Province",
+"Provincia de Guayas",
+"Provincia del Guayas"
+],
+"capitals": [
+"Guayaquil"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-G",
+"info": {
+"abbr": "G",
+"kind": "Province",
+"pop": 4391923,
+"popYear": "2022",
+"area": 16244,
+"flag": true,
+"facts": {
+"dish": "Encebollado (fish soup) and ceviche",
+"club": "Barcelona SC and Emelec",
+"river": "Guayas",
+"landmark": "The Malecón 2000 and Las Peñas",
+"known": "Guayaquil, Ecuador's biggest city and port",
+"company": "Bananas and shrimp exports through the port of Guayaquil",
+"region": "Coast",
+"people": "Montubio coastal farmers (a recognised group)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 24
+},
+"flagKey": "ec/EC-G",
+"anchorLL": [
+-80.013,
+-1.851
+],
+"capLL": [
+[
+-79.887,
+-2.17
+]
+]
+},
+{
+"iso": "EC-I",
+"id": "EC-I",
+"name": "Imbabura",
+"names": [
+"Imbabura",
+"Imbabura Province",
+"Provincia de Imbabura",
+"Provincia del Imbabura"
+],
+"capitals": [
+"Ibarra"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-I",
+"info": {
+"abbr": "I",
+"kind": "Province",
+"pop": 469879,
+"popYear": "2022",
+"area": 4785,
+"flag": true,
+"facts": {
+"landmark": "The Otavalo market",
+"wonder": "Lago San Pablo and Cuicocha crater lake",
+"known": "Otavalo's market, one of South America's largest, and its lakes",
+"festival": "Inti Raymi (June solstice)",
+"region": "Sierra",
+"volcano": "Imbabura and Cotacachi",
+"people": "Otavalo Kichwa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 24
+},
+"flagKey": "ec/EC-I",
+"capLL": [
+[
+-78.123,
+0.351
+]
+]
+},
+{
+"iso": "EC-L",
+"id": "EC-L",
+"name": "Loja",
+"names": [
+"Loja",
+"Loja Province",
+"Provincia de Loja",
+"Provincia del Loja"
+],
+"capitals": [
+"Loja"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-L",
+"info": {
+"abbr": "L",
+"kind": "Province",
+"pop": 485421,
+"popYear": "2022",
+"area": 11066,
+"flag": true,
+"facts": {
+"wonder": "Podocarpus National Park and Vilcabamba, 'the valley of longevity'",
+"known": "Music, coffee and Vilcabamba",
+"region": "Sierra",
+"people": "Saraguro Kichwa"
+},
+"coastal": false,
+"borders": [
+"Peru"
+],
+"areaRank": 9,
+"of": 24
+},
+"flagKey": "ec/EC-L",
+"capLL": [
+[
+-79.204,
+-3.993
+]
+]
+},
+{
+"iso": "EC-R",
+"id": "EC-R",
+"name": "Los Ríos",
+"names": [
+"Los Ríos",
+"Los Ríos Province",
+"Provincia de Los Ríos",
+"Provincia del Los Ríos"
+],
+"capitals": [
+"Babahoyo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-R",
+"info": {
+"abbr": "R",
+"kind": "Province",
+"pop": 898652,
+"popYear": "2022",
+"area": 7238,
+"flag": true,
+"facts": {
+"river": "Babahoyo and Vinces",
+"known": "Bananas, rice and cocoa on the floodplains",
+"region": "Coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 24
+},
+"flagKey": "ec/EC-R",
+"capLL": [
+[
+-79.534,
+-1.802
+]
+]
+},
+{
+"iso": "EC-M",
+"id": "EC-M",
+"name": "Manabí",
+"names": [
+"Manabí",
+"Manabí Province",
+"Provincia de Manabí",
+"Provincia del Manabí"
+],
+"capitals": [
+"Portoviejo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-M",
+"info": {
+"abbr": "M",
+"kind": "Province",
+"pop": 1592840,
+"popYear": "2022",
+"area": 19532,
+"flag": true,
+"facts": {
+"dish": "Viche (fish and peanut soup)",
+"wonder": "Machalilla National Park and Isla de la Plata",
+"known": "Panama hats from Montecristi, beaches and whale watching",
+"landmark": "Montecristi, where Panama hats are woven",
+"unesco": "Traditional weaving of the toquilla straw hat (intangible heritage)",
+"region": "Coast",
+"people": "Manta (pre-Columbian)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 24
+},
+"flagKey": "ec/EC-M",
+"capLL": [
+[
+-80.455,
+-1.055
+]
+]
+},
+{
+"iso": "EC-S",
+"id": "EC-S",
+"name": "Morona Santiago",
+"names": [
+"Morona Santiago",
+"Morona Santiago Province",
+"Provincia de Morona Santiago",
+"Provincia del Morona Santiago",
+"Morona-Santiago"
+],
+"capitals": [
+"Macas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-S",
+"info": {
+"abbr": "S",
+"kind": "Province",
+"pop": 192508,
+"popYear": "2022",
+"area": 25690,
+"flag": true,
+"facts": {
+"wonder": "Sangay National Park",
+"known": "The Amazon rainforest and Shuar culture",
+"region": "Amazon",
+"volcano": "Sangay, one of the world's most active",
+"people": "Shuar and Achuar"
+},
+"coastal": false,
+"borders": [
+"Peru"
+],
+"areaRank": 2,
+"of": 24
+},
+"flagKey": "ec/EC-S",
+"capLL": [
+[
+-78.117,
+-2.308
+]
+]
+},
+{
+"iso": "EC-N",
+"id": "EC-N",
+"name": "Napo",
+"names": [
+"Napo",
+"Napo Province",
+"Provincia de Napo",
+"Provincia del Napo"
+],
+"capitals": [
+"Tena"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-N",
+"info": {
+"abbr": "N",
+"kind": "Province",
+"pop": 131675,
+"popYear": "2022",
+"area": 12513,
+"flag": true,
+"facts": {
+"river": "Napo",
+"wonder": "Sumaco and Antisana volcanoes",
+"known": "Tena, rafting and the Amazon",
+"region": "Amazon",
+"volcano": "Sumaco and Antisana",
+"people": "Kichwa of the Amazon"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 24
+},
+"flagKey": "ec/EC-N",
+"capLL": [
+[
+-77.814,
+-0.993
+]
+]
+},
+{
+"iso": "EC-D",
+"id": "EC-D",
+"name": "Orellana",
+"names": [
+"Orellana",
+"Orellana Province",
+"Provincia de Orellana",
+"Provincia del Orellana"
+],
+"capitals": [
+"Coca",
+"Puerto Francisco de Orellana",
+"Francisco de Orellana"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-D",
+"info": {
+"abbr": "D",
+"kind": "Province",
+"pop": 182166,
+"popYear": "2022",
+"area": 21601,
+"flag": true,
+"facts": {
+"river": "Napo",
+"wonder": "Yasuní National Park, one of the most biodiverse places on Earth",
+"known": "Yasuní, oil and the Amazon rainforest",
+"company": "Oil fields (ITT, in Yasuní)",
+"region": "Amazon",
+"people": "Waorani and Kichwa"
+},
+"coastal": false,
+"borders": [
+"Peru"
+],
+"areaRank": 3,
+"of": 24
+},
+"flagKey": "ec/EC-D",
+"capLL": [
+[
+-76.987,
+-0.462
+]
+]
+},
+{
+"iso": "EC-Y",
+"id": "EC-Y",
+"name": "Pastaza",
+"names": [
+"Pastaza",
+"Pastaza Province",
+"Provincia de Pastaza",
+"Provincia del Pastaza"
+],
+"capitals": [
+"Puyo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-Y",
+"info": {
+"abbr": "Y",
+"kind": "Province",
+"pop": 111915,
+"popYear": "2022",
+"area": 29514,
+"flag": true,
+"facts": {
+"river": "Pastaza",
+"known": "Ecuador's largest province, almost all rainforest",
+"region": "Amazon",
+"people": "Kichwa, Shuar, Achuar, Waorani, Shiwiar, Sápara and Andoa"
+},
+"coastal": false,
+"borders": [
+"Peru"
+],
+"areaRank": 1,
+"of": 24
+},
+"flagKey": "ec/EC-Y",
+"capLL": [
+[
+-78.002,
+-1.486
+]
+]
+},
+{
+"iso": "EC-P",
+"id": "EC-P",
+"name": "Pichincha",
+"names": [
+"Pichincha",
+"Pichincha Province",
+"Provincia de Pichincha",
+"Provincia del Pichincha"
+],
+"capitals": [
+"Quito"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-P",
+"info": {
+"abbr": "P",
+"kind": "Province",
+"pop": 3089473,
+"popYear": "2022",
+"area": 9444,
+"flag": true,
+"facts": {
+"dish": "Locro de papa (potato soup)",
+"festival": "Fiestas de Quito",
+"club": "LDU Quito",
+"landmark": "Quito's Old Town and the Mitad del Mundo",
+"unesco": "The City of Quito, the first World Heritage city (1978)",
+"wonder": "The Mindo cloud forest",
+"high": "Cayambe (5,790 m), on the Equator",
+"known": "Quito, the capital, at 2,850 m, and the Equator line",
+"region": "Sierra",
+"volcano": "Pichincha, above Quito, and Cayambe",
+"people": "Kichwa (Kayambi)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 24
+},
+"flagKey": "ec/EC-P",
+"capLL": [
+[
+-78.512,
+-0.22
+]
+]
+},
+{
+"iso": "EC-SE",
+"id": "EC-SE",
+"name": "Santa Elena",
+"names": [
+"Santa Elena",
+"Santa Elena Province",
+"Provincia de Santa Elena",
+"Provincia del Santa Elena"
+],
+"capitals": [
+"Santa Elena"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-SE",
+"info": {
+"abbr": "SE",
+"kind": "Province",
+"pop": 385735,
+"popYear": "2022",
+"area": 3691,
+"flag": true,
+"facts": {
+"wonder": "Montañita and the Santa Elena peninsula",
+"known": "Montañita's surf beach and Salinas",
+"region": "Coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 24
+},
+"flagKey": "ec/EC-SE",
+"capLL": [
+[
+-80.858,
+-2.227
+]
+]
+},
+{
+"iso": "EC-SD",
+"id": "EC-SD",
+"name": "Santo Domingo de los Tsáchilas",
+"names": [
+"Santo Domingo de los Tsáchilas",
+"Santo Domingo de los Tsáchilas Province",
+"Provincia de Santo Domingo de los Tsáchilas",
+"Provincia del Santo Domingo de los Tsáchilas",
+"Santo Domingo"
+],
+"capitals": [
+"Santo Domingo",
+"Santo Domingo de los Colorados"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-SD",
+"info": {
+"abbr": "SD",
+"kind": "Province",
+"pop": 492969,
+"popYear": "2022",
+"area": 3779,
+"flag": true,
+"facts": {
+"known": "Santo Domingo, a crossroads, and the Tsáchila people's red-painted hair",
+"region": "Coast",
+"people": "Tsáchila"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 24
+},
+"flagKey": "ec/EC-SD",
+"capLL": [
+[
+-79.172,
+-0.254
+]
+]
+},
+{
+"iso": "EC-U",
+"id": "EC-U",
+"name": "Sucumbíos",
+"names": [
+"Sucumbíos",
+"Sucumbíos Province",
+"Provincia de Sucumbíos",
+"Provincia del Sucumbíos"
+],
+"capitals": [
+"Nueva Loja",
+"Lago Agrio"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-U",
+"info": {
+"abbr": "U",
+"kind": "Province",
+"pop": 199014,
+"popYear": "2022",
+"area": 18000,
+"flag": true,
+"facts": {
+"wonder": "Cuyabeno Wildlife Reserve",
+"known": "Oil, Lago Agrio and the Cuyabeno lagoons",
+"company": "Oil (Lago Agrio, the first field)",
+"region": "Amazon",
+"people": "Cofán, Siona and Secoya"
+},
+"coastal": false,
+"borders": [
+"Colombia",
+"Peru"
+],
+"areaRank": 5,
+"of": 24
+},
+"flagKey": "ec/EC-U",
+"capLL": [
+[
+-76.883,
+0.083
+]
+]
+},
+{
+"iso": "EC-T",
+"id": "EC-T",
+"name": "Tungurahua",
+"names": [
+"Tungurahua",
+"Tungurahua Province",
+"Provincia de Tungurahua",
+"Provincia del Tungurahua"
+],
+"capitals": [
+"Ambato"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-T",
+"info": {
+"abbr": "T",
+"kind": "Province",
+"pop": 563532,
+"popYear": "2022",
+"area": 3382,
+"flag": true,
+"facts": {
+"landmark": "Baños de Agua Santa and its swing at the end of the world",
+"wonder": "Pailón del Diablo waterfall",
+"known": "Baños, waterfalls and Ambato's flower festival",
+"festival": "Fiesta de las Flores y las Frutas, Ambato",
+"region": "Sierra",
+"volcano": "Tungurahua, active since 1999",
+"people": "Salasaca"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 24
+},
+"flagKey": "ec/EC-T",
+"capLL": [
+[
+-78.619,
+-1.249
+]
+]
+},
+{
+"iso": "EC-Z",
+"id": "EC-Z",
+"name": "Zamora Chinchipe",
+"names": [
+"Zamora Chinchipe",
+"Zamora Chinchipe Province",
+"Provincia de Zamora Chinchipe",
+"Provincia del Zamora Chinchipe",
+"Zamora-Chinchipe"
+],
+"capitals": [
+"Zamora"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "EC-Z",
+"info": {
+"abbr": "Z",
+"kind": "Province",
+"pop": 110973,
+"popYear": "2022",
+"area": 10559,
+"flag": true,
+"facts": {
+"wonder": "Podocarpus National Park",
+"known": "Gold mines and the 'bird city' of Zamora",
+"region": "Amazon",
+"people": "Shuar and Saraguro"
+},
+"coastal": false,
+"borders": [
+"Peru"
+],
+"areaRank": 10,
+"of": 24
+},
+"flagKey": "ec/EC-Z",
+"capLL": [
+[
+-78.95,
+-4.067
+]
+]
+}
+]

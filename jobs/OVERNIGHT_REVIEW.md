@@ -102,3 +102,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: ONEI's 31 December 2022 estimates by province (taken from City Population's tables of ONEI figures, as ONEI's own site wasn't reachable for a script); ONEI has published a lower national figure since (about 10 million for 2024, after emigration), but not by province.
   - The 10 provincial coats of arms on Commons show on those cards; the other 6 have none.
 - **Waiting for data:** a newer population figure by province (ONEI's 2023 or 2024 yearbook). **Problems:** none.
+
+### Ecuador (overnight_v10)
+
+**Built and committed.** 24 provinces, the Galápagos in a framed inset with its own scale bar. Games 5 and 6: the provincial flags (24). Population: the 2022 census (INEC), adding up to 16,938,986.
+
+- **Tests:** `--maps ec`: 24 parts, 24 opening their card (the Galápagos from its inset), names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the inset's scale bar is in the map file. The quick set passed.
+- **Decisions to check:**
+  - The Galápagos inset at three-quarter size, placed just off the coast west of Manabí (its frame's left edge touches the screen's edge at first on a phone).
+  - Guayas's flag is the light-blue-and-white flag Wikidata gives it (shared with Guayaquil's).
+- **Waiting for data:** none. **Problems:** none.

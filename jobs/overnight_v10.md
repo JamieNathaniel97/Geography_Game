@@ -112,3 +112,15 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Population: ONEI's 31 December 2022 estimates by province (taken from City Population's tables of ONEI figures, as ONEI's own site wasn't reachable for a script); ONEI has published a lower national figure since (about 10 million for 2024, after emigration), but not by province.
   - The 10 provincial coats of arms on Commons show on those cards; the other 6 have none.
+
+### Ecuador (built 2026-12-02)
+
+- 24 provinces: 24 parts. Names with and without 'Province' and accents. `unit`: **"Provinces"**.
+- **The Galápagos** are a framed inset at three-quarter size, west of the mainland, with a square tap area and their own scale bar (100 km / 50 mi), as Portugal's Azores.
+- Shapes: Natural Earth's 24 provinces (current); the mainland coast and the Galápagos from the high-resolution shoreline (two windows).
+- Population: the 2022 census (INEC, via Wikidata); they add up to the national total, 16,938,986.
+- **Games 5 and 6: the provincial flags (all 24).** Pichincha's wasn't in the downloads: fetched from Commons ('Bandera Provincia Pichincha.svg', public domain).
+- Tests: `--maps ec`: 24 parts, 24 opening their card (the Galápagos from its inset), names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the inset's scale bar is in the map file; the quick set passed.
+- **Decisions to check:**
+  - The Galápagos inset at three-quarter size, placed just off the coast west of Manabí (its frame's left edge touches the screen's edge at first on a phone).
+  - Guayas's flag is the light-blue-and-white flag Wikidata gives it (shared with Guayaquil's).
