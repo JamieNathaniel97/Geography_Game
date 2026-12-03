@@ -217,6 +217,9 @@
     // Croatia: 20 counties and the City of Zagreb; games 5 and 6 use the coats of arms
     hr: { a3: "HRV", name: "Croatia", noun: "county", nouns: "counties", Nouns: "Counties", style: "croatia", count: 21, lang: "Croatian", emblems: true,
       specials: [["Historic region", "region"], ["Island or beach", "island"], ["Roman or Venetian heritage", "heritage"]] },
+    // Serbia: 24 districts outside Kosovo and the City of Belgrade; Kosovo grey, its whole-country dispute tappable on this map; no flag games
+    rs: { a3: "SRB", name: "Serbia", noun: "district", nouns: "districts", Nouns: "Districts", style: "serbia", count: 25, noFlags: true, lang: "Serbian", disputes: { XKX: "T-KOS" },
+      specials: [["Historic region", "region"], ["Monastery", "monastery"], ["Danube or river site", "rsite"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -753,6 +756,17 @@
   // Tapping one in Learning mode opens it; the whole-country disputes (Taiwan, Kosovo...) go on that country's card instead.
   let disputesList = [];
   const disputesFor = iso => disputesList.filter(d => d.country === iso);
+  // the disputes drawn (and tappable) on a map in Learning mode: the territories, and on a country map whose NEW_MAPS row
+  // lists them (`disputes`: {country: its grey area's id}), whole-country ones too, shaped as that grey area (Kosovo on
+  // Serbia's map)
+  const mapDisputes = data => {
+    const own = (NEW_MAPS[data] || {}).disputes || {};
+    return disputesList.flatMap(d => {
+      if (!d.country) return [d];
+      const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
+      return f ? [{ ...d, shape: f.geometry }] : [];
+    });
+  };
   const disputeRows = d => [["Governed by", d.admin], ["Claimed by", d.claim], ["Disputed since", d.since]];
   // a card for a place that's (partly) disputed: a short line under the main facts, and the full dispute in More facts;
   // the disputed area is highlighted grey
@@ -775,7 +789,7 @@
     $("focusBtn").hidden = true;
     $("learnCard").hidden = false;
   }
-  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? disputesList.filter(d => !d.country) : null; main.requestDraw(); } });
+  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? mapDisputes(S.data) : null; main.requestDraw(); } });
   // US states: flag, region and abbreviation, capital, population; More facts in groups, like the country card
   const factGroup = (title, rows) => { const h = facts(rows); return h ? `<h4>${title}</h4><dl class="lcfacts">${h}</dl>` : ""; };
   // the UK and Ireland's countries (Learning mode's countries view)
@@ -2551,7 +2565,7 @@
       ? 'Counties: <a href="https://www.county-borders.co.uk" target="_blank" rel="noopener">Historic County Borders Project</a>'
       : "Contains OS data © Crown copyright and database right 2026") +
       '. Ireland © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Flags: UK Flag Registry.';
-    main.disputes = mode === "explore" ? disputesList.filter(d => !d.country) : null; // disputed territories: Learning mode only
+    main.disputes = mode === "explore" ? mapDisputes(data) : null; // disputed territories: Learning mode only
     const ukLearn = mode === "explore" && (data === "uk" || data === "ukc");
     // (and the countries with two sets built by tools/build_country.py: Belgium's provinces and regions)
     const setLearn = mode === "explore" && !!SETS[data] && !!NEW_MAPS[data];

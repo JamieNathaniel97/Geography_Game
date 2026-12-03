@@ -135,3 +135,16 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
   - Zagreb County is run from the City of Zagreb, outside it: its capital in the games is its largest town, Velika Gorica (Hungary's Pest rule). The card says so.
   - No island ovals: no county is mostly islands, and the tap test is 100% at every zoom.
   - `tools/build_country.py`: `NE_FIX` may give a function of the row (for Natural Earth's two HR-12 rows).
+
+### Serbia (built 2026-12-02)
+
+- 24 districts (okruzi) outside Kosovo and the City of Belgrade: 25 parts. Names in Latin and Cyrillic (Nišavski okrug, Нишавски округ), with and without 'District'. `unit`: **"Districts"**.
+- **Kosovo is disputed grey, not a part:** grey and untappable as a part, its edges dotted, and a tap on it in Learning mode opens its dispute card (who governs it, who claims it, since 2008, how many recognise it). Serbia's 5 districts in Kosovo are left out.
+- Shapes: Natural Earth's 24 districts and Belgrade (it keeps Kosovo as its own country, so Kosovo is grey context; nothing to cut).
+- Population: Statistical Office of the Republic of Serbia, 1 January 2025, via Eurostat (NUTS 3); they add up to Serbia's total **without Kosovo**, 6,567,783 (the card says so).
+- **No games 5 and 6** (the districts have no official flags or arms).
+- Tests: `--maps rs`: 25 parts, 25 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kosovo opens its dispute card, and Kosovo isn't one of the parts (a new check in the maps suite); the quick set passed.
+- **Decisions to check:**
+  - Kosovo's dispute card is the world map's existing one (data/disputes.json: 'Declared independence from Serbia in 2008; recognised by about half of UN members, but not by Serbia, Russia or China'). To show it on this map, js/app.js gained `mapDisputes()` and the NEW_MAPS option `disputes` (whole-country disputes shaped as a grey area on that map); every other map's disputes are unchanged.
+  - Population: the 1 January 2025 estimates (via Eurostat), the latest official figures; the 2022 census (6,647,003 without Kosovo) is the alternative.
+  - Belgrade's card kind is 'Capital city'; its area is the City of Belgrade's 3,235 km² (its English article wasn't among the downloads).

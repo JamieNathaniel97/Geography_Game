@@ -60,3 +60,14 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - No island ovals: no county is mostly islands, and the tap test is 100% at every zoom.
   - `tools/build_country.py`: `NE_FIX` may give a function of the row (for Natural Earth's two HR-12 rows).
 - **Waiting for data:** none. **Problems:** none.
+
+### Serbia (overnight_v9)
+
+**Built and committed.** 24 districts outside Kosovo and the City of Belgrade. Kosovo is disputed grey with dotted edges and opens its own dispute card. Names in Latin and Cyrillic. No games 5 and 6. Population: Statistical Office, 1 January 2025 (via Eurostat), without Kosovo: 6,567,783.
+
+- **Tests:** `--maps rs`: 25 parts, 25 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kosovo opens its dispute card, and Kosovo isn't one of the parts (a new check in the maps suite). The quick set passed.
+- **Decisions to check:**
+  - Kosovo's dispute card is the world map's existing one (data/disputes.json: 'Declared independence from Serbia in 2008; recognised by about half of UN members, but not by Serbia, Russia or China'). To show it on this map, js/app.js gained `mapDisputes()` and the NEW_MAPS option `disputes` (whole-country disputes shaped as a grey area on that map); every other map's disputes are unchanged.
+  - Population: the 1 January 2025 estimates (via Eurostat), the latest official figures; the 2022 census (6,647,003 without Kosovo) is the alternative.
+  - Belgrade's card kind is 'Capital city'; its area is the City of Belgrade's 3,235 km² (its English article wasn't among the downloads).
+- **Waiting for data:** none. **Problems:** none.

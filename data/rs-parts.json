@@ -1,0 +1,1340 @@
+[
+{
+"iso": "RS-14",
+"id": "RS-14",
+"name": "Bor District",
+"names": [
+"Bor District",
+"Bor",
+"Borski okrug",
+"Борски управни округ",
+"Борски округ",
+"Borski"
+],
+"capitals": [
+"Bor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-14",
+"info": {
+"abbr": "14",
+"kind": "District",
+"pop": 97353,
+"popYear": "2025",
+"area": 3507,
+"flag": false,
+"facts": {
+"local": "Борски округ (Borski okrug)",
+"dialect": "Vlach, spoken in many villages",
+"river": "Danube (the Iron Gates) and Timok",
+"wonder": "Đerdap National Park and the Iron Gates gorge",
+"landmark": "Lepenski Vir, a Mesolithic settlement",
+"known": "Bor's copper mine, the Iron Gates and Lepenski Vir",
+"company": "Zijin Bor Copper",
+"region": "Eastern Serbia (Timok)",
+"rsite": "The Iron Gates, Europe's deepest river gorge"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Romania"
+],
+"areaRank": 8,
+"of": 25
+},
+"flagKey": "rs/RS-14",
+"capLL": [
+[
+22.096,
+44.075
+]
+]
+},
+{
+"iso": "RS-11",
+"id": "RS-11",
+"name": "Braničevo District",
+"names": [
+"Braničevo District",
+"Braničevo",
+"Braničevski okrug",
+"Браничевски управни округ",
+"Браничевски округ",
+"Braničevski",
+"Branicevo District",
+"Branicevo"
+],
+"capitals": [
+"Požarevac",
+"Pozarevac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-11",
+"info": {
+"abbr": "11",
+"kind": "District",
+"pop": 152211,
+"popYear": "2025",
+"area": 3865,
+"flag": false,
+"facts": {
+"local": "Браничевски округ (Braničevski okrug)",
+"river": "Danube and Velika Morava",
+"wonder": "Silver Lake (Srebrno jezero)",
+"historic": "Viminacium, a Roman legionary town",
+"landmark": "Viminacium's ruins and Golubac Fortress",
+"festival": "Ljubičevo equestrian games, Požarevac",
+"known": "Viminacium, Golubac Fortress at the Iron Gates' entrance and Silver Lake",
+"region": "Eastern Serbia (Stig and Braničevo)",
+"monastery": "Tumane Monastery",
+"rsite": "Golubac Fortress, where the Danube enters the Iron Gates"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 5,
+"of": 25
+},
+"flagKey": "rs/RS-11",
+"capLL": [
+[
+21.188,
+44.62
+]
+]
+},
+{
+"iso": "RS-02",
+"id": "RS-02",
+"name": "Central Banat District",
+"names": [
+"Central Banat District",
+"Central Banat",
+"Srednjobanatski okrug",
+"Средњобанатски управни округ",
+"Средњобанатски округ",
+"Srednjobanatski"
+],
+"capitals": [
+"Zrenjanin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-02",
+"info": {
+"abbr": "02",
+"kind": "District",
+"pop": 154418,
+"popYear": "2025",
+"area": 3256,
+"flag": false,
+"facts": {
+"local": "Средњобанатски округ (Srednjobanatski okrug)",
+"dialect": "Hungarian and Romanian minorities",
+"river": "Tisa and Begej",
+"wonder": "Carska Bara, a marsh reserve",
+"landmark": "Zrenjanin's old town",
+"known": "Zrenjanin and the flat Banat plain",
+"region": "Banat (Vojvodina)",
+"festival": "Days of Beer, Zrenjanin"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 11,
+"of": 25
+},
+"flagKey": "rs/RS-02",
+"capLL": [
+[
+20.389,
+45.381
+]
+]
+},
+{
+"iso": "RS-00",
+"id": "RS-00",
+"name": "City of Belgrade",
+"names": [
+"City of Belgrade",
+"Belgrade",
+"Beograd",
+"Grad Beograd",
+"Београд",
+"Град Београд"
+],
+"capitals": [
+"Belgrade",
+"Beograd",
+"Београд"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-00",
+"info": {
+"abbr": "00",
+"kind": "Capital city",
+"pop": 1682015,
+"popYear": "2025",
+"area": 3235,
+"flag": false,
+"facts": {
+"local": "Град Београд (Grad Beograd)",
+"dish": "Ćevapi and pljeskavica",
+"drink": "Šljivovica (plum rakija)",
+"festival": "Belgrade Beer Fest and BITEF theatre festival",
+"club": "Red Star Belgrade and Partizan",
+"river": "The Sava meeting the Danube",
+"wonder": "Ada Ciganlija and Avala hill",
+"historic": "Singidunum, Roman Belgrade",
+"landmark": "Belgrade Fortress (Kalemegdan) and the Church of Saint Sava",
+"person": "Novak Đoković (tennis player, born in Belgrade)",
+"known": "The capital at the meeting of the Sava and the Danube, and its nightlife",
+"company": "NIS (oil), Telekom Srbija and Delta Holding",
+"region": "Belgrade, between Šumadija and Syrmia",
+"monastery": "Rakovica Monastery",
+"rsite": "Great War Island, where the Sava meets the Danube"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 25
+},
+"flagKey": "rs/RS-00",
+"capLL": [
+[
+20.466,
+44.821
+]
+]
+},
+{
+"iso": "RS-23",
+"id": "RS-23",
+"name": "Jablanica District",
+"names": [
+"Jablanica District",
+"Jablanica",
+"Jablanički okrug",
+"Јабланички управни округ",
+"Јабланички округ",
+"Jablanički"
+],
+"capitals": [
+"Leskovac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-23",
+"info": {
+"abbr": "23",
+"kind": "District",
+"pop": 180035,
+"popYear": "2025",
+"area": 2769,
+"flag": false,
+"facts": {
+"local": "Јабланички округ (Jablanički okrug)",
+"river": "South Morava",
+"dish": "Leskovac's grilled meat (roštilj)",
+"festival": "Leskovac's Roštiljijada grill festival",
+"landmark": "Caričin Grad (Justiniana Prima)",
+"historic": "Justiniana Prima, Emperor Justinian's 6th-century city",
+"known": "Leskovac's grill festival and Caričin Grad",
+"region": "Southern Serbia"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Kosovo"
+],
+"areaRank": 14,
+"of": 25
+},
+"flagKey": "rs/RS-23",
+"capLL": [
+[
+21.946,
+42.998
+]
+]
+},
+{
+"iso": "RS-09",
+"id": "RS-09",
+"name": "Kolubara District",
+"names": [
+"Kolubara District",
+"Kolubara",
+"Kolubarski okrug",
+"Колубарски управни округ",
+"Колубарски округ",
+"Kolubarski"
+],
+"capitals": [
+"Valjevo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-09",
+"info": {
+"abbr": "09",
+"kind": "District",
+"pop": 151616,
+"popYear": "2025",
+"area": 2474,
+"flag": false,
+"facts": {
+"local": "Колубарски округ (Kolubarski okrug)",
+"river": "Kolubara",
+"landmark": "Valjevo's old Tešnjar quarter",
+"historic": "The Battle of Kolubara (1914)",
+"known": "Valjevo, the Kolubara coal mines and the Battle of Kolubara",
+"region": "Western Serbia",
+"monastery": "Ćelije and Lelić monasteries"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 25
+},
+"flagKey": "rs/RS-09",
+"capLL": [
+[
+19.89,
+44.275
+]
+]
+},
+{
+"iso": "RS-08",
+"id": "RS-08",
+"name": "Mačva District",
+"names": [
+"Mačva District",
+"Mačva",
+"Mačvanski okrug",
+"Мачвански управни округ",
+"Мачвански округ",
+"Mačvanski",
+"Macva District",
+"Macva"
+],
+"capitals": [
+"Šabac",
+"Sabac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-08",
+"info": {
+"abbr": "08",
+"kind": "District",
+"pop": 260256,
+"popYear": "2025",
+"area": 3268,
+"flag": false,
+"facts": {
+"local": "Мачвански округ (Mačvanski okrug)",
+"river": "Drina and Sava",
+"landmark": "Tronoša Monastery and Tršić, Vuk Karadžić's birthplace",
+"person": "Vuk Karadžić (reformer of the Serbian language, born in Tršić)",
+"historic": "The Battle of Cer (1914), the Allies' first victory of WWI",
+"known": "Šabac, the Drina and Vuk's Tršić",
+"region": "Mačva and Podrinje",
+"monastery": "Tronoša Monastery"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 10,
+"of": 25
+},
+"flagKey": "rs/RS-08",
+"capLL": [
+[
+19.69,
+44.756
+]
+]
+},
+{
+"iso": "RS-17",
+"id": "RS-17",
+"name": "Moravica District",
+"names": [
+"Moravica District",
+"Moravica",
+"Moravički okrug",
+"Моравички управни округ",
+"Моравички округ",
+"Moravički"
+],
+"capitals": [
+"Čačak",
+"Cacak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-17",
+"info": {
+"abbr": "17",
+"kind": "District",
+"pop": 185913,
+"popYear": "2025",
+"area": 3016,
+"flag": false,
+"facts": {
+"local": "Моравички округ (Moravički okrug)",
+"river": "West Morava",
+"festival": "The Guča Trumpet Festival (Dragačevo)",
+"wonder": "The Ovčar-Kablar gorge",
+"known": "Guča's brass bands, Čačak and the Ovčar-Kablar monasteries",
+"region": "Western Serbia (Dragačevo)",
+"monastery": "The Ovčar-Kablar gorge's monasteries"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 25
+},
+"flagKey": "rs/RS-17",
+"capLL": [
+[
+20.349,
+43.891
+]
+]
+},
+{
+"iso": "RS-20",
+"id": "RS-20",
+"name": "Nišava District",
+"names": [
+"Nišava District",
+"Nišava",
+"Nišavski okrug",
+"Нишавски управни округ",
+"Нишавски округ",
+"Nišavski",
+"Nisava District",
+"Nisava"
+],
+"capitals": [
+"Niš",
+"Nis"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-20",
+"info": {
+"abbr": "20",
+"kind": "District",
+"pop": 340169,
+"popYear": "2025",
+"area": 2729,
+"flag": false,
+"facts": {
+"local": "Нишавски округ (Nišavski okrug)",
+"river": "Nišava",
+"landmark": "Niš Fortress and the Skull Tower (Ćele Kula)",
+"historic": "Naissus, birthplace of Constantine the Great",
+"person": "Constantine the Great (Roman emperor, born in Naissus)",
+"known": "Niš, Serbia's third city, and Constantine's birthplace",
+"festival": "Nišville jazz festival",
+"city": "Niš",
+"region": "Southern Serbia (the Nišava valley)",
+"company": "Niš's Philip Morris and electronics plants"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 25
+},
+"flagKey": "rs/RS-20",
+"capLL": [
+[
+21.9,
+43.33
+]
+]
+},
+{
+"iso": "RS-03",
+"id": "RS-03",
+"name": "North Banat District",
+"names": [
+"North Banat District",
+"North Banat",
+"Severnobanatski okrug",
+"Севернобанатски управни округ",
+"Севернобанатски округ",
+"Severnobanatski"
+],
+"capitals": [
+"Kikinda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-03",
+"info": {
+"abbr": "03",
+"kind": "District",
+"pop": 114991,
+"popYear": "2025",
+"area": 2329,
+"flag": false,
+"facts": {
+"local": "Севернобанатски округ (Severnobanatski okrug)",
+"dialect": "Hungarian, spoken by many",
+"river": "Tisa",
+"known": "Kikinda's mammoth 'Kika' and long-eared owls",
+"landmark": "Kikinda's National Museum (the Kikinda mammoth)",
+"region": "Banat (Vojvodina)"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Romania"
+],
+"areaRank": 22,
+"of": 25
+},
+"flagKey": "rs/RS-03",
+"capLL": [
+[
+20.466,
+45.83
+]
+]
+},
+{
+"iso": "RS-01",
+"id": "RS-01",
+"name": "North Bačka District",
+"names": [
+"North Bačka District",
+"North Bačka",
+"Severnobački okrug",
+"Севернобачки управни округ",
+"Севернобачки округ",
+"Severnobački",
+"North Backa District",
+"North Backa"
+],
+"capitals": [
+"Subotica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-01",
+"info": {
+"abbr": "01",
+"kind": "District",
+"pop": 157170,
+"popYear": "2025",
+"area": 1784,
+"flag": false,
+"facts": {
+"local": "Севернобачки округ (Severnobački okrug)",
+"dialect": "Hungarian, spoken by many (Subotica and the north); Bunjevac",
+"river": "Tisa (border)",
+"wonder": "Lake Palić",
+"landmark": "Subotica's Art Nouveau town hall and synagogue",
+"known": "Subotica's Art Nouveau buildings and Lake Palić",
+"festival": "Palić European Film Festival",
+"region": "Bačka (Vojvodina)"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 24,
+"of": 25
+},
+"flagKey": "rs/RS-01",
+"capLL": [
+[
+19.68,
+46.07
+]
+]
+},
+{
+"iso": "RS-22",
+"id": "RS-22",
+"name": "Pirot District",
+"names": [
+"Pirot District",
+"Pirot",
+"Pirotski okrug",
+"Пиротски управни округ",
+"Пиротски округ",
+"Pirotski"
+],
+"capitals": [
+"Pirot"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-22",
+"info": {
+"abbr": "22",
+"kind": "District",
+"pop": 74424,
+"popYear": "2025",
+"area": 2761,
+"flag": false,
+"facts": {
+"local": "Пиротски округ (Pirotski okrug)",
+"wonder": "Stara Planina Nature Park",
+"landmark": "Pirot fortress (Momčilov grad)",
+"known": "Pirot carpets (ćilim) and its cheese",
+"dish": "Pirot kačkavalj (sheep's cheese)",
+"region": "Eastern Serbia (the Nišava)",
+"monastery": "Poganovo Monastery"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 15,
+"of": 25
+},
+"flagKey": "rs/RS-22",
+"capLL": [
+[
+22.586,
+43.153
+]
+]
+},
+{
+"iso": "RS-10",
+"id": "RS-10",
+"name": "Podunavlje District",
+"names": [
+"Podunavlje District",
+"Podunavlje",
+"Podunavski okrug",
+"Подунавски управни округ",
+"Подунавски округ",
+"Podunavski"
+],
+"capitals": [
+"Smederevo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-10",
+"info": {
+"abbr": "10",
+"kind": "District",
+"pop": 172263,
+"popYear": "2025",
+"area": 1248,
+"flag": false,
+"facts": {
+"local": "Подунавски округ (Podunavski okrug)",
+"river": "Danube",
+"landmark": "Smederevo Fortress, one of Europe's largest lowland fortresses",
+"historic": "Smederevo, the last capital of medieval Serbia (fell 1459)",
+"known": "Smederevo Fortress and its steelworks",
+"region": "Šumadija and Podunavlje",
+"rsite": "Smederevo Fortress, on the Danube"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 25
+},
+"flagKey": "rs/RS-10",
+"capLL": [
+[
+20.93,
+44.665
+]
+]
+},
+{
+"iso": "RS-13",
+"id": "RS-13",
+"name": "Pomoravlje District",
+"names": [
+"Pomoravlje District",
+"Pomoravlje",
+"Pomoravski okrug",
+"Поморавски управни округ",
+"Поморавски округ",
+"Pomoravski"
+],
+"capitals": [
+"Jagodina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-13",
+"info": {
+"abbr": "13",
+"kind": "District",
+"pop": 177228,
+"popYear": "2025",
+"area": 2614,
+"flag": false,
+"facts": {
+"local": "Поморавски округ (Pomoravski okrug)",
+"river": "Velika Morava",
+"landmark": "Manasija Monastery's fortress walls",
+"known": "Jagodina and the Resava valley",
+"wonder": "Resava Cave",
+"region": "Central Serbia (Pomoravlje)",
+"monastery": "Manasija (Resava) Monastery, a fortified 15th-century monastery"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 25
+},
+"flagKey": "rs/RS-13",
+"capLL": [
+[
+21.261,
+43.977
+]
+]
+},
+{
+"iso": "RS-24",
+"id": "RS-24",
+"name": "Pčinja District",
+"names": [
+"Pčinja District",
+"Pčinja",
+"Pčinjski okrug",
+"Пчињски управни округ",
+"Пчињски округ",
+"Pčinjski",
+"Pcinja District",
+"Pcinja"
+],
+"capitals": [
+"Vranje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-24",
+"info": {
+"abbr": "24",
+"kind": "District",
+"pop": 190507,
+"popYear": "2025",
+"area": 3520,
+"flag": false,
+"facts": {
+"local": "Пчињски округ (Pčinjski okrug)",
+"dialect": "Albanian, spoken in Preševo and Bujanovac",
+"river": "South Morava and Pčinja",
+"known": "Vranje's old houses and Bora Stanković's stories",
+"person": "Borisav Stanković (writer)",
+"region": "Southern Serbia (the Pčinja)",
+"monastery": "Prohor Pčinjski Monastery"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Kosovo",
+"North Macedonia"
+],
+"areaRank": 7,
+"of": 25
+},
+"flagKey": "rs/RS-24",
+"capLL": [
+[
+21.9,
+42.551
+]
+]
+},
+{
+"iso": "RS-19",
+"id": "RS-19",
+"name": "Rasina District",
+"names": [
+"Rasina District",
+"Rasina",
+"Rasinski okrug",
+"Расински управни округ",
+"Расински округ",
+"Rasinski"
+],
+"capitals": [
+"Kruševac",
+"Krusevac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-19",
+"info": {
+"abbr": "19",
+"kind": "District",
+"pop": 202252,
+"popYear": "2025",
+"area": 2667,
+"flag": false,
+"facts": {
+"local": "Расински округ (Rasinski okrug)",
+"river": "West and South Morava",
+"historic": "Kruševac, Prince Lazar's capital before the Battle of Kosovo (1389)",
+"landmark": "Lazarica Church, Kruševac",
+"known": "Kruševac, Prince Lazar's town, and Župa's wine",
+"drink": "Župa wine (Aleksandrovac)",
+"festival": "Župa Wine Harvest Festival",
+"region": "Central Serbia (Rasina and Župa)",
+"monastery": "Ljubostinja Monastery"
+},
+"coastal": false,
+"borders": [
+"Kosovo"
+],
+"areaRank": 17,
+"of": 25
+},
+"flagKey": "rs/RS-19",
+"capLL": [
+[
+21.334,
+43.58
+]
+]
+},
+{
+"iso": "RS-18",
+"id": "RS-18",
+"name": "Raška District",
+"names": [
+"Raška District",
+"Raška",
+"Raški okrug",
+"Рашки управни округ",
+"Рашки округ",
+"Raški",
+"Raska District",
+"Raska"
+],
+"capitals": [
+"Kraljevo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-18",
+"info": {
+"abbr": "18",
+"kind": "District",
+"pop": 296153,
+"popYear": "2025",
+"area": 3918,
+"flag": false,
+"facts": {
+"local": "Рашки округ (Raški okrug)",
+"dialect": "Bosnian, spoken in the Novi Pazar area (Sandžak)",
+"river": "Ibar",
+"high": "Pančić's Peak (2,017 m), Kopaonik",
+"wonder": "Kopaonik National Park",
+"landmark": "Studenica and Žiča monasteries",
+"unesco": "Studenica Monastery and Stari Ras with Sopoćani",
+"historic": "Raška, the core of the medieval Serbian state",
+"known": "Kopaonik ski resort, Studenica and Novi Pazar",
+"region": "Raška (Sandžak)",
+"monastery": "Studenica Monastery (1190), the mother church of Serbian monasteries"
+},
+"coastal": false,
+"borders": [
+"Kosovo",
+"Montenegro"
+],
+"areaRank": 4,
+"of": 25
+},
+"flagKey": "rs/RS-18",
+"capLL": [
+[
+20.687,
+43.725
+]
+]
+},
+{
+"iso": "RS-04",
+"id": "RS-04",
+"name": "South Banat District",
+"names": [
+"South Banat District",
+"South Banat",
+"Južnobanatski okrug",
+"Јужнобанатски управни округ",
+"Јужнобанатски округ",
+"Južnobanatski"
+],
+"capitals": [
+"Pančevo",
+"Pancevo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-04",
+"info": {
+"abbr": "04",
+"kind": "District",
+"pop": 256492,
+"popYear": "2025",
+"area": 4245,
+"flag": false,
+"facts": {
+"local": "Јужнобанатски округ (Južnobanatski okrug)",
+"dialect": "Romanian, Hungarian and Slovak minorities",
+"river": "Danube and Tamiš",
+"wonder": "Deliblato Sands, a sandy steppe",
+"landmark": "Vršac's hill fortress",
+"known": "Vršac's vineyards, Pančevo and the Deliblato Sands",
+"drink": "Vršac wine",
+"region": "Banat (Vojvodina)",
+"monastery": "Mesić Monastery"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 2,
+"of": 25
+},
+"flagKey": "rs/RS-04",
+"capLL": [
+[
+20.64,
+44.871
+]
+]
+},
+{
+"iso": "RS-06",
+"id": "RS-06",
+"name": "South Bačka District",
+"names": [
+"South Bačka District",
+"South Bačka",
+"Južnobački okrug",
+"Јужнобачки управни округ",
+"Јужнобачки округ",
+"Južnobački",
+"South Backa District",
+"South Backa"
+],
+"capitals": [
+"Novi Sad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-06",
+"info": {
+"abbr": "06",
+"kind": "District",
+"pop": 607370,
+"popYear": "2025",
+"area": 4016,
+"flag": false,
+"facts": {
+"local": "Јужнобачки округ (Južnobački okrug)",
+"dialect": "Hungarian, Slovak and Rusyn minorities (Rusyn is official in some villages)",
+"festival": "EXIT, at Petrovaradin Fortress",
+"river": "Danube",
+"wonder": "Fruška Gora National Park (part)",
+"landmark": "Petrovaradin Fortress",
+"historic": "Novi Sad, 'the Serbian Athens'",
+"known": "Novi Sad, the EXIT festival and Fruška Gora's monasteries",
+"city": "Novi Sad",
+"region": "Bačka (Vojvodina)",
+"monastery": "Kovilj Monastery",
+"rsite": "Petrovaradin, on the Danube"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 3,
+"of": 25
+},
+"flagKey": "rs/RS-06",
+"capLL": [
+[
+19.85,
+45.25
+]
+]
+},
+{
+"iso": "RS-07",
+"id": "RS-07",
+"name": "Srem District",
+"names": [
+"Srem District",
+"Srem",
+"Sremski okrug",
+"Сремски управни округ",
+"Сремски округ",
+"Sremski",
+"Syrmia District",
+"Syrmia"
+],
+"capitals": [
+"Sremska Mitrovica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-07",
+"info": {
+"abbr": "07",
+"kind": "District",
+"pop": 279669,
+"popYear": "2025",
+"area": 3486,
+"flag": false,
+"facts": {
+"local": "Сремски округ (Sremski okrug)",
+"river": "Sava and Danube",
+"wonder": "Fruška Gora National Park",
+"historic": "Sirmium, one of the four capitals of the Roman Empire",
+"landmark": "Sremski Karlovci's Patriarchate and Sirmium's imperial palace",
+"known": "Fruška Gora's 16 monasteries, Sremski Karlovci and its bermet wine",
+"drink": "Bermet, a fortified wine of Sremski Karlovci",
+"region": "Syrmia (Vojvodina)",
+"monastery": "Krušedol Monastery, on Fruška Gora"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz.",
+"Croatia"
+],
+"areaRank": 9,
+"of": 25
+},
+"flagKey": "rs/RS-07",
+"capLL": [
+[
+19.613,
+44.976
+]
+]
+},
+{
+"iso": "RS-21",
+"id": "RS-21",
+"name": "Toplica District",
+"names": [
+"Toplica District",
+"Toplica",
+"Toplički okrug",
+"Топлички управни округ",
+"Топлички округ",
+"Toplički"
+],
+"capitals": [
+"Prokuplje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-21",
+"info": {
+"abbr": "21",
+"kind": "District",
+"pop": 75591,
+"popYear": "2025",
+"area": 2231,
+"flag": false,
+"facts": {
+"local": "Топлички округ (Toplički okrug)",
+"wonder": "Đavolja Varoš (Devil's Town), rock pillars",
+"known": "Devil's Town and the Toplica uprising (1917)",
+"region": "Southern Serbia (Toplica)"
+},
+"coastal": false,
+"borders": [
+"Kosovo"
+],
+"areaRank": 23,
+"of": 25
+},
+"flagKey": "rs/RS-21",
+"capLL": [
+[
+21.588,
+43.234
+]
+]
+},
+{
+"iso": "RS-05",
+"id": "RS-05",
+"name": "West Bačka District",
+"names": [
+"West Bačka District",
+"West Bačka",
+"Zapadnobački okrug",
+"Западнобачки управни округ",
+"Западнобачки округ",
+"Zapadnobački",
+"West Backa District",
+"West Backa"
+],
+"capitals": [
+"Sombor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-05",
+"info": {
+"abbr": "05",
+"kind": "District",
+"pop": 150317,
+"popYear": "2025",
+"area": 2420,
+"flag": false,
+"facts": {
+"local": "Западнобачки округ (Zapadnobački okrug)",
+"river": "Danube",
+"wonder": "Gornje Podunavlje reserve",
+"known": "Sombor, 'the green town', and the Danube's marshes",
+"region": "Bačka (Vojvodina)"
+},
+"coastal": false,
+"borders": [
+"Croatia",
+"Hungary"
+],
+"areaRank": 20,
+"of": 25
+},
+"flagKey": "rs/RS-05",
+"capLL": [
+[
+19.112,
+45.774
+]
+]
+},
+{
+"iso": "RS-15",
+"id": "RS-15",
+"name": "Zaječar District",
+"names": [
+"Zaječar District",
+"Zaječar",
+"Zaječarski okrug",
+"Зајечарски управни округ",
+"Зајечарски округ",
+"Zaječarski",
+"Zajecar District",
+"Zajecar"
+],
+"capitals": [
+"Zaječar",
+"Zajecar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-15",
+"info": {
+"abbr": "15",
+"kind": "District",
+"pop": 93310,
+"popYear": "2025",
+"area": 3623,
+"flag": false,
+"facts": {
+"local": "Зајечарски округ (Zaječarski okrug)",
+"river": "Timok",
+"landmark": "Felix Romuliana, Emperor Galerius's palace",
+"unesco": "Gamzigrad-Romuliana, Palace of Galerius",
+"known": "Felix Romuliana, Zaječar's Gitarijada rock festival and Negotin's wine cellars",
+"festival": "Gitarijada, Zaječar",
+"region": "Eastern Serbia (Timok)",
+"drink": "Negotin wine (the Rajac cellars)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 6,
+"of": 25
+},
+"flagKey": "rs/RS-15",
+"capLL": [
+[
+22.274,
+43.904
+]
+]
+},
+{
+"iso": "RS-16",
+"id": "RS-16",
+"name": "Zlatibor District",
+"names": [
+"Zlatibor District",
+"Zlatibor",
+"Zlatiborski okrug",
+"Златиборски управни округ",
+"Златиборски округ",
+"Zlatiborski"
+],
+"capitals": [
+"Užice",
+"Uzice"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-16",
+"info": {
+"abbr": "16",
+"kind": "District",
+"pop": 249487,
+"popYear": "2025",
+"area": 6140,
+"flag": false,
+"facts": {
+"local": "Златиборски округ (Zlatiborski okrug)",
+"river": "Drina and Uvac",
+"high": "Zlatibor's Tornik (1,496 m); Tara's peaks",
+"wonder": "Tara National Park and the Uvac meanders",
+"landmark": "Mokra Gora's Šargan Eight railway and Drvengrad",
+"unesco": "Stećci (medieval tombstones, shared) in Bajina Bašta and Prijepolje",
+"known": "Zlatibor's mountain resort, Tara and Mokra Gora",
+"dish": "Zlatibor's pršuta (smoked ham) and kajmak",
+"region": "Western Serbia (Zlatibor and Stari Vlah)",
+"monastery": "Mileševa Monastery (the White Angel fresco)",
+"rsite": "The Uvac canyon's meanders, with griffon vultures"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz.",
+"Montenegro"
+],
+"areaRank": 1,
+"of": 25
+},
+"flagKey": "rs/RS-16",
+"capLL": [
+[
+19.848,
+43.856
+]
+]
+},
+{
+"iso": "RS-12",
+"id": "RS-12",
+"name": "Šumadija District",
+"names": [
+"Šumadija District",
+"Šumadija",
+"Šumadijski okrug",
+"Шумадијски управни округ",
+"Шумадијски округ",
+"Šumadijski",
+"Sumadija District",
+"Sumadija"
+],
+"capitals": [
+"Kragujevac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RS-12",
+"info": {
+"abbr": "12",
+"kind": "District",
+"pop": 266573,
+"popYear": "2025",
+"area": 2387,
+"flag": false,
+"facts": {
+"local": "Шумадијски округ (Šumadijski okrug)",
+"club": "FK Radnički Kragujevac",
+"wonder": "Oplenac hill",
+"historic": "The First Serbian Uprising began at Orašac (1804)",
+"landmark": "Oplenac (the Karađorđević mausoleum) and Kragujevac's Šumarice memorial park",
+"known": "Kragujevac, the Zastava car works (Fiat) and Topola",
+"company": "Stellantis Kragujevac (formerly Zastava)",
+"region": "Šumadija",
+"monastery": "Drača Monastery"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 25
+},
+"flagKey": "rs/RS-12",
+"capLL": [
+[
+20.92,
+44.02
+]
+]
+}
+]

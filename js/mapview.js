@@ -140,6 +140,8 @@
     bulgaria: { name: "Bulgaria", factory: () => d3.geoConicConformal().parallels([42, 43.333]).rotate([-25.5, 0]), wrap: false, fit: true },
     // Croatia: transverse Mercator on 16.5°E (as its national grid, HTRS96/TM)
     croatia: { name: "Croatia", factory: () => d3.geoTransverseMercator().rotate([-16.5, 0]), wrap: false, fit: true },
+    // Serbia: transverse Mercator on 21°E
+    serbia: { name: "Serbia", factory: () => d3.geoTransverseMercator().rotate([-21, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
