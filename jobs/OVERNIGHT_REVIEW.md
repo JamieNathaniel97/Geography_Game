@@ -123,3 +123,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - **The Federal Dependencies left off** (the alternative: one large dashed oval over Los Roques and La Orchila, leaving the rest out).
   - The Capital District's flag is the 2022 Caracas flag (the alternative: no flag for it, and no flag games).
 - **Waiting for data:** a newer official population by state. **Problems:** none.
+
+### Sri Lanka (overnight_v11)
+
+**Built and committed.** 9 provinces, merged from Natural Earth's 25 districts. Sinhala and Tamil names on the cards (a new Sinhala font subset). Games 5 and 6: the provincial flags (9). Population: the 2024 census, adding up to 21,763,170.
+
+- **Tests:** `--maps lk`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Sinhala and Tamil names checked by eye in the dark theme. The quick set passed.
+- **Decisions to check:**
+  - The Sinhala and Tamil names are on the card, not typed answers (as India's scripts): the name matcher only reads Latin and Cyrillic letters.
+  - Western Province's capital in the games is Colombo (Sri Jayawardenepura Kotte, the national capital in the same province, is also accepted).
+- **Waiting for data:** none. **Problems:** none.

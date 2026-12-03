@@ -235,6 +235,9 @@
     // Venezuela: 23 states and the Capital District (the Federal Dependencies left off); Guayana Esequiba from the disputes layer; flags
     ve: { a3: "VEN", name: "Venezuela", noun: "state", nouns: "states", Nouns: "States", style: "venezuela", count: 24, lang: "Spanish", cont: "South America",
       specials: [["Region", "region"], ["Oil or mining", "oil"], ["Waterfall, tepui or lake", "falls"]] },
+    // Sri Lanka: 9 provinces (merged from Natural Earth's 25 districts); flags
+    lk: { a3: "LKA", name: "Sri Lanka", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "srilanka", count: 9, lang: "Sinhala and Tamil", cont: "Asia",
+      specials: [["Main language", "language"], ["Tea", "tea"], ["Ancient city or temple", "ancient"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

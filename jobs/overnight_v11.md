@@ -78,3 +78,19 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Fonts:** `tools/downloads/fonts/` NotoSansBengali, NotoSansSinhala, NotoSansTamil, NotoSansDevanagari.
 - **Bangladesh's 64 and Sri Lanka's 25 districts:** in each country's wikidata.json, wiki/ and census.json (the districts have ISO codes), shapes in geoBoundaries ADM2 / Natural Earth.
 - **Flags:** Sri Lanka 9 of 9 (games 5 and 6 on); Kazakhstan 6 flags, 18 coats of arms (regional emblems: none, as planned, unless all 20 are found).
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Sri Lanka (built 2026-12-02)
+
+- 9 provinces: 9 parts. English names, with the Sinhala and Tamil names on the card (in their scripts). North Western, North Central and Northern never count for each other. `unit`: **"Provinces"**.
+- Shapes: Natural Earth's 25 districts merged into the 9 provinces (`MERGE`: each district's ISO code starts with its province's number). The 25 districts stay downloaded for a possible second set.
+- Population: the 2024 census (Department of Census and Statistics, via Wikidata); they add up to 21,763,170.
+- **Games 5 and 6: the provincial flags (all 9).**
+- **Fonts:** a new Sinhala subset (fonts/gq-sinhala.woff, Noto Sans Sinhala, OFL: its line in fonts/OFL-Noto.txt, its @font-face in css/app.css, in the offline cache). The rebuild also added Tamil letters and **8 Cyrillic letters Bulgaria's and Serbia's names needed** (they had fallen back to a system font); the other subsets are unchanged and kept as they were.
+- Tests: `--maps lk`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Sinhala and Tamil names checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - The Sinhala and Tamil names are on the card, not typed answers (as India's scripts): the name matcher only reads Latin and Cyrillic letters.
+  - Western Province's capital in the games is Colombo (Sri Jayawardenepura Kotte, the national capital in the same province, is also accepted).

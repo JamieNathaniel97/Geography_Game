@@ -13,6 +13,7 @@ Noto Sans JP (fonts/gq-japanese.woff): (c) 2014-2021 Adobe (http://www.adobe.com
 Noto Sans Kannada (fonts/gq-kannada.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/kannada)
 Noto Sans Malayalam (fonts/gq-malayalam.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/malayalam)
 Noto Sans Oriya (fonts/gq-oriya.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/oriya)
+Noto Sans Sinhala (fonts/gq-sinhala.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/sinhala)
 Noto Sans Tamil (fonts/gq-tamil.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
 Noto Sans Telugu (fonts/gq-telugu.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 

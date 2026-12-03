@@ -153,6 +153,9 @@
     ecuador: { name: "Ecuador", factory: () => d3.geoTransverseMercator().rotate([80, 0]), wrap: false, fit: true },
     // Venezuela: transverse Mercator on 66°W
     venezuela: { name: "Venezuela", factory: () => d3.geoTransverseMercator().rotate([66, 0]), wrap: false, fit: true },
+    // the overnight_v11 maps
+    // Sri Lanka: transverse Mercator on 80.77°E (as its national grid, SLD99)
+    srilanka: { name: "Sri Lanka", factory: () => d3.geoTransverseMercator().rotate([-80.77, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
