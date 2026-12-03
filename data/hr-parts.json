@@ -1,0 +1,1102 @@
+[
+{
+"iso": "HR-07",
+"id": "HR-07",
+"name": "Bjelovar-Bilogora County",
+"names": [
+"Bjelovar-Bilogora County",
+"Bjelovar-Bilogora",
+"Bjelovarsko-bilogorska županija",
+"Bjelovarsko-bilogorska"
+],
+"capitals": [
+"Bjelovar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-07",
+"info": {
+"abbr": "07",
+"kind": "County",
+"pop": 98266,
+"popYear": "2025",
+"area": 2640,
+"flag": true,
+"facts": {
+"local": "Bjelovarsko-bilogorska županija",
+"known": "Farmland, the Bilogora hills and Daruvar's spa",
+"landmark": "Daruvar's thermal spa",
+"region": "Central Croatia (Moslavina and Bilogora)",
+"heritage": "Aquae Balissae, the Roman spa at Daruvar"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 21
+},
+"flagKey": "hr/HR-07",
+"capLL": [
+[
+16.842,
+45.899
+]
+]
+},
+{
+"iso": "HR-12",
+"id": "HR-12",
+"name": "Brod-Posavina County",
+"names": [
+"Brod-Posavina County",
+"Brod-Posavina",
+"Brodsko-posavska županija",
+"Brodsko-posavska"
+],
+"capitals": [
+"Slavonski Brod"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-12",
+"info": {
+"abbr": "12",
+"kind": "County",
+"pop": 125978,
+"popYear": "2025",
+"area": 2030,
+"flag": true,
+"facts": {
+"local": "Brodsko-posavska županija",
+"river": "Sava",
+"landmark": "Brod Fortress, Slavonski Brod",
+"historic": "The Military Frontier against the Ottomans",
+"known": "Brod Fortress and Ivana Brlić-Mažuranić, Croatia's 'Andersen'",
+"person": "Ivana Brlić-Mažuranić (writer)",
+"region": "Slavonia (Posavina)",
+"heritage": "Marsonia, Roman Slavonski Brod"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 13,
+"of": 21
+},
+"flagKey": "hr/HR-12",
+"anchorLL": [
+17.361,
+45.272
+],
+"capLL": [
+[
+18.016,
+45.16
+]
+]
+},
+{
+"iso": "HR-21",
+"id": "HR-21",
+"name": "City of Zagreb",
+"names": [
+"City of Zagreb",
+"Zagreb",
+"Grad Zagreb",
+"Zagreb City"
+],
+"capitals": [
+"Zagreb"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-21",
+"info": {
+"abbr": "21",
+"kind": "Capital city (a county in its own right)",
+"pop": 777359,
+"popYear": "2025",
+"area": 641,
+"flag": true,
+"facts": {
+"local": "Grad Zagreb",
+"dish": "Štrukli (cheese pastry)",
+"festival": "Advent in Zagreb",
+"club": "GNK Dinamo Zagreb",
+"river": "Sava",
+"high": "Sljeme (1,035 m), on Medvednica",
+"wonder": "Medvednica Nature Park, on the city's edge",
+"landmark": "Zagreb Cathedral and St Mark's Church",
+"known": "The capital: the Upper Town, the Museum of Broken Relationships and the Dolac market",
+"company": "Ericsson Nikola Tesla, INA and Rimac Automobili (near Zagreb)",
+"person": "Janica Kostelić (skier, four Olympic golds, born in Zagreb)",
+"region": "Central Croatia"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 21
+},
+"flagKey": "hr/HR-21",
+"notTypo": [
+"Zagreb County"
+],
+"capLL": [
+[
+16.0,
+45.8
+]
+]
+},
+{
+"iso": "HR-19",
+"id": "HR-19",
+"name": "Dubrovnik-Neretva County",
+"names": [
+"Dubrovnik-Neretva County",
+"Dubrovnik-Neretva",
+"Dubrovačko-neretvanska županija",
+"Dubrovačko-neretvanska"
+],
+"capitals": [
+"Dubrovnik"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-19",
+"info": {
+"abbr": "19",
+"kind": "County",
+"pop": 116393,
+"popYear": "2025",
+"area": 1781,
+"flag": true,
+"facts": {
+"local": "Dubrovačko-neretvanska županija",
+"river": "Neretva",
+"wonder": "Mljet National Park and the Neretva delta",
+"landmark": "Dubrovnik's city walls",
+"unesco": "The Old City of Dubrovnik",
+"historic": "The Republic of Ragusa (1358–1808)",
+"known": "Dubrovnik, Pelješac's oysters and wine, and Korčula",
+"drink": "Dingač and Plavac Mali wines (Pelješac)",
+"region": "Southern Dalmatia",
+"island": "Korčula, Mljet, Lastovo and the Elaphites",
+"heritage": "Ston's walls and the Republic of Ragusa (rival to Venice)"
+},
+"coastal": true,
+"borders": [
+"Bosnia and Herz.",
+"Montenegro"
+],
+"areaRank": 16,
+"of": 21
+},
+"flagKey": "hr/HR-19",
+"anchorLL": [
+17.779,
+42.857
+],
+"capLL": [
+[
+18.091,
+42.661
+]
+]
+},
+{
+"iso": "HR-18",
+"id": "HR-18",
+"name": "Istria County",
+"names": [
+"Istria County",
+"Istria",
+"Istarska županija",
+"Istarska",
+"Istra",
+"Istrian County"
+],
+"capitals": [
+"Pazin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-18",
+"info": {
+"abbr": "18",
+"kind": "County",
+"pop": 204709,
+"popYear": "2025",
+"area": 2813,
+"flag": true,
+"facts": {
+"local": "Istarska županija",
+"dialect": "Italian is co-official in much of Istria",
+"dish": "Truffles and Istrian prosciutto",
+"drink": "Malvazija wine",
+"landmark": "The Pula Arena",
+"unesco": "The Euphrasian Basilica, Poreč",
+"wonder": "Brijuni National Park",
+"known": "Pula's Roman arena, Rovinj, Motovun and truffles",
+"city": "Pula",
+"region": "Istria",
+"island": "Brijuni",
+"heritage": "Pula Arena (Roman) and Venetian Rovinj and Poreč"
+},
+"coastal": true,
+"borders": [
+"Slovenia"
+],
+"areaRank": 10,
+"of": 21
+},
+"flagKey": "hr/HR-18",
+"capLL": [
+[
+13.937,
+45.24
+]
+]
+},
+{
+"iso": "HR-04",
+"id": "HR-04",
+"name": "Karlovac County",
+"names": [
+"Karlovac County",
+"Karlovac",
+"Karlovačka županija",
+"Karlovačka"
+],
+"capitals": [
+"Karlovac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-04",
+"info": {
+"abbr": "04",
+"kind": "County",
+"pop": 109561,
+"popYear": "2025",
+"area": 3626,
+"flag": true,
+"facts": {
+"local": "Karlovačka županija",
+"river": "Kupa, Korana, Mrežnica and Dobra (four rivers)",
+"wonder": "Plitvice Lakes National Park (part)",
+"landmark": "Karlovac's six-pointed star fortress",
+"known": "Karlovac's four rivers and Karlovačko beer",
+"drink": "Karlovačko beer",
+"unesco": "Plitvice Lakes National Park (shared with Lika-Senj)",
+"region": "Central Croatia (the Military Frontier)"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz.",
+"Slovenia"
+],
+"areaRank": 6,
+"of": 21
+},
+"flagKey": "hr/HR-04",
+"capLL": [
+[
+15.555,
+45.487
+]
+]
+},
+{
+"iso": "HR-06",
+"id": "HR-06",
+"name": "Koprivnica-Križevci County",
+"names": [
+"Koprivnica-Križevci County",
+"Koprivnica-Križevci",
+"Koprivničko-križevačka županija",
+"Koprivničko-križevačka"
+],
+"capitals": [
+"Koprivnica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-06",
+"info": {
+"abbr": "06",
+"kind": "County",
+"pop": 99203,
+"popYear": "2025",
+"area": 1748,
+"flag": true,
+"facts": {
+"local": "Koprivničko-križevačka županija",
+"river": "Drava",
+"known": "Podravka food company (Vegeta) and naïve art at Hlebine",
+"company": "Podravka (food, Vegeta seasoning)",
+"landmark": "Hlebine's naïve art gallery",
+"region": "Podravina and Prigorje"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 17,
+"of": 21
+},
+"flagKey": "hr/HR-06",
+"anchorLL": [
+16.603,
+46.072
+],
+"capLL": [
+[
+16.834,
+46.163
+]
+]
+},
+{
+"iso": "HR-02",
+"id": "HR-02",
+"name": "Krapina-Zagorje County",
+"names": [
+"Krapina-Zagorje County",
+"Krapina-Zagorje",
+"Krapinsko-zagorska županija",
+"Krapinsko-zagorska",
+"Zagorje",
+"Hrvatsko Zagorje"
+],
+"capitals": [
+"Krapina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-02",
+"info": {
+"abbr": "02",
+"kind": "County",
+"pop": 119320,
+"popYear": "2025",
+"area": 1229,
+"flag": true,
+"facts": {
+"local": "Krapinsko-zagorska županija",
+"landmark": "Trakošćan Castle and Veliki Tabor",
+"historic": "The Croatian Peasant Revolt of 1573 (Matija Gubec)",
+"wonder": "Hušnjakovo, where the Krapina Neanderthals were found",
+"person": "Josip Broz Tito (born in Kumrovec)",
+"known": "Hills, castles, spas and the Krapina Neanderthal Museum",
+"region": "Hrvatsko Zagorje"
+},
+"coastal": false,
+"borders": [
+"Slovenia"
+],
+"areaRank": 19,
+"of": 21
+},
+"flagKey": "hr/HR-02",
+"capLL": [
+[
+15.874,
+46.161
+]
+]
+},
+{
+"iso": "HR-09",
+"id": "HR-09",
+"name": "Lika-Senj County",
+"names": [
+"Lika-Senj County",
+"Lika-Senj",
+"Ličko-senjska županija",
+"Ličko-senjska",
+"Lika"
+],
+"capitals": [
+"Gospić"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-09",
+"info": {
+"abbr": "09",
+"kind": "County",
+"pop": 43200,
+"popYear": "2025",
+"area": 5353,
+"flag": true,
+"facts": {
+"local": "Ličko-senjska županija",
+"wonder": "Plitvice Lakes National Park and Northern Velebit",
+"unesco": "Plitvice Lakes National Park",
+"person": "Nikola Tesla (born in Smiljan)",
+"landmark": "Nehaj Fortress, Senj",
+"historic": "The Uskoks of Senj, pirates of the 16th century",
+"known": "Plitvice's lakes, Tesla's birthplace and Pag's cheese",
+"dish": "Paški sir (Pag cheese, from the Lika-Senj half of Pag)",
+"region": "Lika and the Velebit coast",
+"island": "Pag (northern half: Novalja and Zrće beach)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 21
+},
+"flagKey": "hr/HR-09",
+"capLL": [
+[
+15.375,
+44.546
+]
+]
+},
+{
+"iso": "HR-20",
+"id": "HR-20",
+"name": "Međimurje County",
+"names": [
+"Međimurje County",
+"Međimurje",
+"Međimurska županija",
+"Međimurska",
+"Medjimurje"
+],
+"capitals": [
+"Čakovec"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-20",
+"info": {
+"abbr": "20",
+"kind": "County",
+"pop": 105003,
+"popYear": "2025",
+"area": 729,
+"flag": true,
+"facts": {
+"local": "Međimurska županija",
+"dialect": "Kajkavian Croatian",
+"river": "Mura and Drava",
+"landmark": "Zrinski Castle, Čakovec",
+"historic": "The Zrinski family's lands; part of Hungary until 1920",
+"known": "Croatia's smallest and most densely settled county",
+"region": "Međimurje",
+"heritage": "Zrinski Castle"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Slovenia"
+],
+"areaRank": 20,
+"of": 21
+},
+"flagKey": "hr/HR-20",
+"capLL": [
+[
+16.434,
+46.384
+]
+]
+},
+{
+"iso": "HR-14",
+"id": "HR-14",
+"name": "Osijek-Baranja County",
+"names": [
+"Osijek-Baranja County",
+"Osijek-Baranja",
+"Osječko-baranjska županija",
+"Osječko-baranjska"
+],
+"capitals": [
+"Osijek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-14",
+"info": {
+"abbr": "14",
+"kind": "County",
+"pop": 249734,
+"popYear": "2025",
+"area": 4155,
+"flag": true,
+"facts": {
+"local": "Osječko-baranjska županija",
+"club": "NK Osijek",
+"river": "Drava and Danube",
+"wonder": "Kopački Rit Nature Park, a huge wetland",
+"landmark": "Tvrđa, Osijek's Baroque fortress town",
+"known": "Osijek, Kopački Rit, kulen sausage and Baranja's wine",
+"dish": "Kulen (spicy paprika sausage)",
+"region": "Slavonia and Baranja",
+"heritage": "Mursa, Roman Osijek"
+},
+"coastal": false,
+"borders": [
+"Hungary",
+"Serbia"
+],
+"areaRank": 4,
+"of": 21
+},
+"flagKey": "hr/HR-14",
+"capLL": [
+[
+18.68,
+45.55
+]
+]
+},
+{
+"iso": "HR-11",
+"id": "HR-11",
+"name": "Požega-Slavonia County",
+"names": [
+"Požega-Slavonia County",
+"Požega-Slavonia",
+"Požeško-slavonska županija",
+"Požeško-slavonska"
+],
+"capitals": [
+"Požega"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-11",
+"info": {
+"abbr": "11",
+"kind": "County",
+"pop": 60594,
+"popYear": "2025",
+"area": 1823,
+"flag": true,
+"facts": {
+"local": "Požeško-slavonska županija",
+"wonder": "Papuk Nature Park, a UNESCO Global Geopark",
+"known": "The 'Golden Valley' (Vallis Aurea) and Kutjevo's wine",
+"drink": "Kutjevo graševina wine",
+"region": "Slavonia",
+"heritage": "Incerum, Roman Požega"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 21
+},
+"flagKey": "hr/HR-11",
+"capLL": [
+[
+17.675,
+45.34
+]
+]
+},
+{
+"iso": "HR-08",
+"id": "HR-08",
+"name": "Primorje-Gorski Kotar County",
+"names": [
+"Primorje-Gorski Kotar County",
+"Primorje-Gorski Kotar",
+"Primorsko-goranska županija",
+"Primorsko-goranska",
+"Primorje-Gorski kotar"
+],
+"capitals": [
+"Rijeka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-08",
+"info": {
+"abbr": "08",
+"kind": "County",
+"pop": 265990,
+"popYear": "2025",
+"area": 3588,
+"flag": true,
+"facts": {
+"local": "Primorsko-goranska županija",
+"dialect": "Chakavian Croatian",
+"festival": "The Rijeka Carnival",
+"club": "HNK Rijeka",
+"river": "Rječina and Kupa",
+"high": "Bjelolasica (1,534 m), in Gorski Kotar",
+"wonder": "Risnjak National Park and the Učka mountain",
+"landmark": "Opatija's villas and Trsat Castle",
+"known": "Rijeka, Croatia's biggest port, and Opatija's old resorts",
+"region": "The Kvarner and Gorski Kotar",
+"island": "Krk, Cres, Lošinj and Rab",
+"heritage": "Tarsatica, Roman Rijeka; Venetian Cres and Rab"
+},
+"coastal": true,
+"borders": [
+"Slovenia"
+],
+"areaRank": 7,
+"of": 21
+},
+"flagKey": "hr/HR-08",
+"anchorLL": [
+14.793,
+45.304
+],
+"capLL": [
+[
+14.45,
+45.33
+]
+]
+},
+{
+"iso": "HR-03",
+"id": "HR-03",
+"name": "Sisak-Moslavina County",
+"names": [
+"Sisak-Moslavina County",
+"Sisak-Moslavina",
+"Sisačko-moslavačka županija",
+"Sisačko-moslavačka"
+],
+"capitals": [
+"Sisak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-03",
+"info": {
+"abbr": "03",
+"kind": "County",
+"pop": 134008,
+"popYear": "2025",
+"area": 4468,
+"flag": true,
+"facts": {
+"local": "Sisačko-moslavačka županija",
+"river": "Sava, Kupa and Una",
+"wonder": "Lonjsko Polje Nature Park, with storks and wooden villages",
+"historic": "The Battle of Sisak (1593), a turning point against the Ottomans",
+"landmark": "Sisak's old fortress",
+"known": "Lonjsko Polje, oil and the 2020 Petrinja earthquake",
+"region": "Banovina and Moslavina",
+"heritage": "Siscia, a Roman city and mint"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 3,
+"of": 21
+},
+"flagKey": "hr/HR-03",
+"capLL": [
+[
+16.372,
+45.466
+]
+]
+},
+{
+"iso": "HR-17",
+"id": "HR-17",
+"name": "Split-Dalmatia County",
+"names": [
+"Split-Dalmatia County",
+"Split-Dalmatia",
+"Splitsko-dalmatinska županija",
+"Splitsko-dalmatinska"
+],
+"capitals": [
+"Split"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-17",
+"info": {
+"abbr": "17",
+"kind": "County",
+"pop": 430526,
+"popYear": "2025",
+"area": 4540,
+"flag": true,
+"facts": {
+"local": "Splitsko-dalmatinska županija",
+"dialect": "Chakavian and Dalmatian speech",
+"dish": "Pašticada (beef stewed in wine)",
+"club": "HNK Hajduk Split",
+"river": "Cetina",
+"high": "Sveti Jure (1,762 m), in the Biokovo",
+"wonder": "Biokovo Nature Park and Zlatni Rat beach",
+"landmark": "Diocletian's Palace, Split",
+"unesco": "Diocletian's Palace, Trogir and the Stari Grad Plain on Hvar",
+"festival": "Sinjska alka, a knights' tournament",
+"person": "Ivan Meštrović (sculptor)",
+"known": "Split, Diocletian's Palace and the islands",
+"region": "Central Dalmatia",
+"island": "Hvar, Brač (Zlatni Rat) and Vis",
+"heritage": "Diocletian's Palace (Roman) and Venetian Trogir"
+},
+"coastal": true,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 2,
+"of": 21
+},
+"flagKey": "hr/HR-17",
+"capLL": [
+[
+16.47,
+43.52
+]
+]
+},
+{
+"iso": "HR-05",
+"id": "HR-05",
+"name": "Varaždin County",
+"names": [
+"Varaždin County",
+"Varaždin",
+"Varaždinska županija",
+"Varaždinska"
+],
+"capitals": [
+"Varaždin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-05",
+"info": {
+"abbr": "05",
+"kind": "County",
+"pop": 158860,
+"popYear": "2025",
+"area": 1262,
+"flag": true,
+"facts": {
+"local": "Varaždinska županija",
+"river": "Drava",
+"landmark": "Varaždin's old town and castle",
+"historic": "Varaždin, Croatia's capital in 1767–1776",
+"festival": "Špancirfest, Varaždin's street festival",
+"known": "Baroque Varaždin, its cemetery and Špancirfest",
+"region": "Northern Croatia",
+"heritage": "Aquae Iasae, the Roman spa at Varaždinske Toplice"
+},
+"coastal": false,
+"borders": [
+"Slovenia"
+],
+"areaRank": 18,
+"of": 21
+},
+"flagKey": "hr/HR-05",
+"capLL": [
+[
+16.336,
+46.305
+]
+]
+},
+{
+"iso": "HR-10",
+"id": "HR-10",
+"name": "Virovitica-Podravina County",
+"names": [
+"Virovitica-Podravina County",
+"Virovitica-Podravina",
+"Virovitičko-podravska županija",
+"Virovitičko-podravska"
+],
+"capitals": [
+"Virovitica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-10",
+"info": {
+"abbr": "10",
+"kind": "County",
+"pop": 67221,
+"popYear": "2025",
+"area": 2024,
+"flag": true,
+"facts": {
+"local": "Virovitičko-podravska županija",
+"river": "Drava",
+"landmark": "Pejačević Castle, Virovitica",
+"known": "Farmland and the Papuk hills",
+"region": "Slavonia and Podravina"
+},
+"coastal": false,
+"borders": [
+"Hungary"
+],
+"areaRank": 14,
+"of": 21
+},
+"flagKey": "hr/HR-10",
+"capLL": [
+[
+17.384,
+45.832
+]
+]
+},
+{
+"iso": "HR-16",
+"id": "HR-16",
+"name": "Vukovar-Srijem County",
+"names": [
+"Vukovar-Srijem County",
+"Vukovar-Srijem",
+"Vukovarsko-srijemska županija",
+"Vukovarsko-srijemska",
+"Vukovar-Syrmia",
+"Vukovar-Sirmium"
+],
+"capitals": [
+"Vukovar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-16",
+"info": {
+"abbr": "16",
+"kind": "County",
+"pop": 136797,
+"popYear": "2025",
+"area": 2454,
+"flag": true,
+"facts": {
+"local": "Vukovarsko-srijemska županija",
+"river": "Danube and Sava",
+"landmark": "The Vukovar Water Tower",
+"historic": "The Battle of Vukovar (1991)",
+"known": "Vukovar, Vučedol culture and Ilok's wine",
+"drink": "Ilok traminac wine",
+"region": "Syrmia (Srijem) and Slavonia",
+"heritage": "Cibalae, Roman Vinkovci, one of Europe's oldest towns"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz.",
+"Serbia"
+],
+"areaRank": 12,
+"of": 21
+},
+"flagKey": "hr/HR-16",
+"capLL": [
+[
+18.998,
+45.351
+]
+]
+},
+{
+"iso": "HR-13",
+"id": "HR-13",
+"name": "Zadar County",
+"names": [
+"Zadar County",
+"Zadar",
+"Zadarska županija",
+"Zadarska"
+],
+"capitals": [
+"Zadar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-13",
+"info": {
+"abbr": "13",
+"kind": "County",
+"pop": 165766,
+"popYear": "2025",
+"area": 3646,
+"flag": true,
+"facts": {
+"local": "Zadarska županija",
+"wonder": "Paklenica National Park and Kornati (part)",
+"landmark": "Zadar's Sea Organ and Greeting to the Sun",
+"unesco": "Zadar's Venetian walls (Venetian Works of Defence)",
+"known": "Zadar's Sea Organ, Nin's salt and maraschino liqueur",
+"drink": "Maraschino (Zadar)",
+"region": "Northern Dalmatia",
+"island": "Pag (southern half), Ugljan and Dugi Otok",
+"heritage": "Zadar's Roman forum and the Venetian walls"
+},
+"coastal": true,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 5,
+"of": 21
+},
+"flagKey": "hr/HR-13",
+"capLL": [
+[
+15.262,
+44.12
+]
+]
+},
+{
+"iso": "HR-01",
+"id": "HR-01",
+"name": "Zagreb County",
+"names": [
+"Zagreb County",
+"Zagreb",
+"Zagrebačka županija",
+"Zagrebačka",
+"Zagreb county"
+],
+"capitals": [
+"Velika Gorica",
+"Velika Gorica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-01",
+"info": {
+"abbr": "01",
+"kind": "County",
+"pop": 309964,
+"popYear": "2025",
+"area": 3060,
+"flag": true,
+"facts": {
+"local": "Zagrebačka županija",
+"river": "Sava and Kupa",
+"wonder": "Žumberak – Samoborsko gorje Nature Park",
+"landmark": "Samobor's old town",
+"known": "Samobor's kremšnita cream cake and the ring of towns round Zagreb",
+"dish": "Samoborska kremšnita",
+"city": "Velika Gorica",
+"region": "Central Croatia (Prigorje, Turopolje)",
+"heritage": "Andautonia, a Roman town at Ščitarjevo"
+},
+"capNote": "its largest town (the county is run from the City of Zagreb, outside it)",
+"coastal": false,
+"borders": [
+"Slovenia"
+],
+"areaRank": 8,
+"of": 21
+},
+"flagKey": "hr/HR-01",
+"anchorLL": [
+16.34,
+45.91
+],
+"notTypo": [
+"City of Zagreb"
+],
+"capLL": [
+[
+16.075,
+45.713
+]
+]
+},
+{
+"iso": "HR-15",
+"id": "HR-15",
+"name": "Šibenik-Knin County",
+"names": [
+"Šibenik-Knin County",
+"Šibenik-Knin",
+"Šibensko-kninska županija",
+"Šibensko-kninska"
+],
+"capitals": [
+"Šibenik"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HR-15",
+"info": {
+"abbr": "15",
+"kind": "County",
+"pop": 95898,
+"popYear": "2025",
+"area": 2984,
+"flag": true,
+"facts": {
+"local": "Šibensko-kninska županija",
+"river": "Krka",
+"wonder": "Krka National Park's waterfalls and the Kornati islands",
+"unesco": "St James's Cathedral, Šibenik, and St Nicholas Fortress",
+"landmark": "St James's Cathedral and Knin Fortress",
+"known": "Krka's waterfalls, the Kornati and Šibenik's cathedral",
+"region": "Northern Dalmatia",
+"island": "The Kornati, Murter and Zlarin",
+"heritage": "Venetian Šibenik (St Nicholas Fortress)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 21
+},
+"flagKey": "hr/HR-15",
+"capLL": [
+[
+15.894,
+43.735
+]
+]
+}
+]

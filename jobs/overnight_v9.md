@@ -121,3 +121,17 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
   - Burgas's 2025 population is the national total less the other 27 provinces (391,500), as Wikidata has every province's 2025 figure but Burgas's; the alternative was the complete 2024 set (6,437,360).
   - Sofia Province is run from Sofia, outside it: its capital in the capitals games is its largest town, Samokov (the rule used for Hungary's Pest County). The card says so.
   - The 4 coats of arms on Commons show on their cards; the other 24 cards have none (games 5 and 6 off, as planned).
+
+### Croatia (built 2026-12-02)
+
+- 20 counties (županije) and the City of Zagreb: 21 parts. Names in English and Croatian (Splitsko-dalmatinska), with and without accents. `unit`: **"Counties"**.
+- No circles or island ovals needed: Zagreb City (641 km²) and every island county tap correctly at every zoom (100%). The Bay of Piran shows as the disputes layer's dotted ring.
+- Shapes: Natural Earth's 21 (current). Natural Earth files Požega-Slavonia as a second 'Brodsko-Posavska' (HR-12): the builder's `NE_FIX` can now pick a code per row, and the northern row is Požega-Slavonia (checked: it holds Požega, the other holds Slavonski Brod). The coast and islands from the high-resolution shoreline.
+- Population: Croatian Bureau of Statistics, 1 January 2025, via Eurostat (NUTS 3; tools/downloads/hr/eurostat/); they add up to the national total, 3,874,350.
+- **Games 5 and 6: the county coats of arms and the City of Zagreb's (21).**
+- Tests: `--maps hr`: 21 parts, 21 opening their card, names accepted for another part: none, capitals without a dot: none, 21 coats of arms, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population: the Bureau's 1 January 2025 estimates (via Eurostat), the latest official figures; the 2021 census (3,871,833) is the alternative. Wikidata and Wikipedia's county table mix provisional and final census figures, so neither was used.
+  - Zagreb County is run from the City of Zagreb, outside it: its capital in the games is its largest town, Velika Gorica (Hungary's Pest rule). The card says so.
+  - No island ovals: no county is mostly islands, and the tap test is 100% at every zoom.
+  - `tools/build_country.py`: `NE_FIX` may give a function of the row (for Natural Earth's two HR-12 rows).

@@ -33,7 +33,8 @@ The config module has:
                     dissolved into the 5 planning regions)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
   CONT              the continent (default "Europe")
-  NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN")
+  NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
+                    the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
   INSETS            [dict(codes, box, scale, to, frame, pad, part_box, tap, context)]: (part_box: only the part's piece inside
                     the box moves; tap=False: a plain drawn frame, no square tap area (several parts: Malaysia's East
                     Malaysia); context: the neighbours' land in the box moves too (Brunei, the Kalimantan coast); bar="top": its scale bar
@@ -330,6 +331,8 @@ def main(code):
     parts = {}
     for _, r in rows.iterrows():
         c = getattr(cfg, "NE_FIX", {}).get((r["iso_3166_2"], r["name"])) or r["iso_3166_2"].split("-", 1)[1]
+        if callable(c):  # two rows with the same code and name (Croatia's Požega-Slavonia is filed as a second Brod-Posavina)
+            c = c(r)
         if c in getattr(cfg, "DROP", ()) or r["iso_3166_2"].split("-", 1)[0] != prefix:
             continue
         parts[f"{prefix}-{c}"] = polygonal(r.geometry)

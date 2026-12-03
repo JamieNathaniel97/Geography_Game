@@ -48,3 +48,15 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Sofia Province is run from Sofia, outside it: its capital in the capitals games is its largest town, Samokov (the rule used for Hungary's Pest County). The card says so.
   - The 4 coats of arms on Commons show on their cards; the other 24 cards have none (games 5 and 6 off, as planned).
 - **Waiting for data:** the other 24 provinces' coats of arms (games 5 and 6 would need all 28). **Problems:** none.
+
+### Croatia (overnight_v9)
+
+**Built and committed.** 20 counties and the City of Zagreb. Names in English and Croatian. Games 5 and 6: the coats of arms (21). Population: Croatian Bureau of Statistics, 1 January 2025 (via Eurostat), adding up to 3,874,350.
+
+- **Tests:** `--maps hr`: 21 parts, 21 opening their card, names accepted for another part: none, capitals without a dot: none, 21 coats of arms, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Population: the Bureau's 1 January 2025 estimates (via Eurostat), the latest official figures; the 2021 census (3,871,833) is the alternative. Wikidata and Wikipedia's county table mix provisional and final census figures, so neither was used.
+  - Zagreb County is run from the City of Zagreb, outside it: its capital in the games is its largest town, Velika Gorica (Hungary's Pest rule). The card says so.
+  - No island ovals: no county is mostly islands, and the tap test is 100% at every zoom.
+  - `tools/build_country.py`: `NE_FIX` may give a function of the row (for Natural Earth's two HR-12 rows).
+- **Waiting for data:** none. **Problems:** none.

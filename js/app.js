@@ -214,6 +214,9 @@
     // Bulgaria: 28 provinces (Sofia City and Sofia Province apart); no flag games (4 of 28 coats of arms on Commons, shown on their cards)
     bg: { a3: "BGR", name: "Bulgaria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "bulgaria", count: 28, noFlags: true, lang: "Bulgarian",
       specials: [["Historic region", "region"], ["Orthodox monastery", "monastery"], ["Rose oil, yoghurt or wine", "rose"]] },
+    // Croatia: 20 counties and the City of Zagreb; games 5 and 6 use the coats of arms
+    hr: { a3: "HRV", name: "Croatia", noun: "county", nouns: "counties", Nouns: "Counties", style: "croatia", count: 21, lang: "Croatian", emblems: true,
+      specials: [["Historic region", "region"], ["Island or beach", "island"], ["Roman or Venetian heritage", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
