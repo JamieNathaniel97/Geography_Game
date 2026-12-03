@@ -1,0 +1,2003 @@
+[
+{
+"iso": "TZ-01",
+"id": "TZ-01",
+"name": "Arusha Region",
+"names": [
+"Arusha Region",
+"Arusha",
+"Mkoa wa Arusha"
+],
+"capitals": [
+"Arusha"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 2356255,
+"popYear": "2022",
+"area": 37576,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Arusha",
+"wonder": "Ngorongoro Crater and Arusha National Park (Mount Meru)",
+"unesco": "Ngorongoro Conservation Area",
+"known": "The safari capital: Ngorongoro, Serengeti's edge and Tanzanite",
+"high": "Mount Meru (4,562 m)",
+"park": "Ngorongoro Crater",
+"ethnic": "Maasai and Arusha (Waarusha)"
+},
+"coastal": false,
+"borders": [
+"Kenya"
+],
+"areaRank": 9,
+"of": 31
+},
+"flagKey": "tz/TZ-01",
+"capLL": [
+[
+36.683,
+-3.367
+]
+]
+},
+{
+"iso": "TZ-02",
+"id": "TZ-02",
+"name": "Dar es Salaam Region",
+"names": [
+"Dar es Salaam Region",
+"Dar es Salaam",
+"Mkoa wa Dar es Salaam",
+"Dar"
+],
+"capitals": [
+"Dar es Salaam"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 5383728,
+"popYear": "2022",
+"area": 1599,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Dar es Salaam",
+"dish": "Nyama choma and chipsi mayai",
+"club": "Simba SC and Young Africans (Yanga)",
+"landmark": "Kariakoo market and the Askari Monument",
+"known": "Tanzania's biggest city and port, and its former capital",
+"company": "Port of Dar es Salaam",
+"ethnic": "Zaramo (and people from everywhere)",
+"coast": "The Swahili coast: Dar es Salaam, 'haven of peace'"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 26,
+"of": 31
+},
+"flagKey": "tz/TZ-02",
+"anchorLL": [
+39.151,
+-6.781
+],
+"capLL": [
+[
+39.283,
+-6.817
+]
+]
+},
+{
+"iso": "TZ-03",
+"id": "TZ-03",
+"name": "Dodoma Region",
+"names": [
+"Dodoma Region",
+"Dodoma",
+"Mkoa wa Dodoma"
+],
+"capitals": [
+"Dodoma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 3085625,
+"popYear": "2022",
+"area": 41311,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Dodoma",
+"known": "Dodoma, the official capital since 1996, and its vineyards",
+"drink": "Dodoma wine",
+"ethnic": "Gogo"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 31
+},
+"flagKey": "tz/TZ-03",
+"anchorLL": [
+35.992,
+-6.284
+],
+"capLL": [
+[
+35.742,
+-6.173
+]
+]
+},
+{
+"iso": "TZ-27",
+"id": "TZ-27",
+"name": "Geita Region",
+"names": [
+"Geita Region",
+"Geita",
+"Mkoa wa Geita"
+],
+"capitals": [
+"Geita"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-27",
+"info": {
+"abbr": "27",
+"kind": "Region",
+"pop": 2977608,
+"popYear": "2022",
+"area": 20054,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Geita",
+"known": "Gold: the Geita gold mine",
+"company": "Geita Gold Mine",
+"ethnic": "Sukuma",
+"park": "Rubondo Island National Park"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 31
+},
+"flagKey": "tz/TZ-27",
+"capLL": [
+[
+32.231,
+-2.872
+]
+]
+},
+{
+"iso": "TZ-04",
+"id": "TZ-04",
+"name": "Iringa Region",
+"names": [
+"Iringa Region",
+"Iringa",
+"Mkoa wa Iringa"
+],
+"capitals": [
+"Iringa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 1192728,
+"popYear": "2022",
+"area": 35503,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Iringa",
+"wonder": "Ruaha National Park, one of Africa's largest",
+"known": "Ruaha's elephants and Iringa's hills",
+"park": "Ruaha National Park",
+"ethnic": "Hehe",
+"historic": "Chief Mkwawa's Hehe resistance to the Germans (1891–98)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 31
+},
+"flagKey": "tz/TZ-04",
+"capLL": [
+[
+35.693,
+-7.77
+]
+]
+},
+{
+"iso": "TZ-05",
+"id": "TZ-05",
+"name": "Kagera Region",
+"names": [
+"Kagera Region",
+"Kagera",
+"Mkoa wa Kagera"
+],
+"capitals": [
+"Bukoba"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 2989299,
+"popYear": "2022",
+"area": 35686,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Kagera",
+"wonder": "Lake Victoria's western shore",
+"known": "Bukoba, bananas, coffee and Lake Victoria",
+"ethnic": "Haya",
+"park": "Rubondo Island (part)"
+},
+"coastal": true,
+"borders": [
+"Burundi",
+"Rwanda",
+"Uganda"
+],
+"areaRank": 12,
+"of": 31
+},
+"flagKey": "tz/TZ-05",
+"capLL": [
+[
+31.812,
+-1.332
+]
+]
+},
+{
+"iso": "TZ-28",
+"id": "TZ-28",
+"name": "Katavi Region",
+"names": [
+"Katavi Region",
+"Katavi",
+"Mkoa wa Katavi"
+],
+"capitals": [
+"Mpanda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-28",
+"info": {
+"abbr": "28",
+"kind": "Region",
+"pop": 1152958,
+"popYear": "2022",
+"area": 45843,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Katavi",
+"wonder": "Katavi National Park, remote and full of hippos",
+"known": "Katavi National Park",
+"park": "Katavi National Park",
+"ethnic": "Fipa and Konongo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 31
+},
+"flagKey": "tz/TZ-28",
+"capLL": [
+[
+31.067,
+-6.343
+]
+]
+},
+{
+"iso": "TZ-08",
+"id": "TZ-08",
+"name": "Kigoma Region",
+"names": [
+"Kigoma Region",
+"Kigoma",
+"Mkoa wa Kigoma"
+],
+"capitals": [
+"Kigoma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 2470967,
+"popYear": "2022",
+"area": 37040,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Kigoma",
+"wonder": "Gombe Stream and Mahale Mountains, with chimpanzees",
+"known": "Lake Tanganyika, Gombe's chimpanzees (Jane Goodall) and Ujiji",
+"historic": "Ujiji, where Stanley met Livingstone (1871)",
+"park": "Gombe Stream National Park",
+"ethnic": "Ha"
+},
+"coastal": false,
+"borders": [
+"Burundi"
+],
+"areaRank": 10,
+"of": 31
+},
+"flagKey": "tz/TZ-08",
+"capLL": [
+[
+29.627,
+-4.877
+]
+]
+},
+{
+"iso": "TZ-09",
+"id": "TZ-09",
+"name": "Kilimanjaro Region",
+"names": [
+"Kilimanjaro Region",
+"Kilimanjaro",
+"Mkoa wa Kilimanjaro"
+],
+"capitals": [
+"Moshi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 1861934,
+"popYear": "2022",
+"area": 13250,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Kilimanjaro",
+"high": "Kilimanjaro (5,895 m), Africa's highest mountain",
+"unesco": "Kilimanjaro National Park",
+"known": "Kilimanjaro and its coffee",
+"drink": "Kilimanjaro coffee",
+"park": "Mount Kilimanjaro",
+"ethnic": "Chaga"
+},
+"coastal": false,
+"borders": [
+"Kenya"
+],
+"areaRank": 25,
+"of": 31
+},
+"flagKey": "tz/TZ-09",
+"capLL": [
+[
+37.34,
+-3.335
+]
+]
+},
+{
+"iso": "TZ-12",
+"id": "TZ-12",
+"name": "Lindi Region",
+"names": [
+"Lindi Region",
+"Lindi",
+"Mkoa wa Lindi"
+],
+"capitals": [
+"Lindi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 1194028,
+"popYear": "2022",
+"area": 66040,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Lindi",
+"landmark": "Kilwa Kisiwani's ruins",
+"unesco": "The Ruins of Kilwa Kisiwani and Songo Mnara",
+"known": "Kilwa, a medieval Swahili trading city, and Selous (part)",
+"historic": "Kilwa, once the richest town on the Swahili coast",
+"park": "Nyerere (Selous) National Park (part)",
+"ethnic": "Mwera",
+"coast": "Kilwa's Swahili ruins"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 31
+},
+"flagKey": "tz/TZ-12",
+"capLL": [
+[
+39.714,
+-9.997
+]
+]
+},
+{
+"iso": "TZ-26",
+"id": "TZ-26",
+"name": "Manyara Region",
+"names": [
+"Manyara Region",
+"Manyara",
+"Mkoa wa Manyara"
+],
+"capitals": [
+"Babati"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-26",
+"info": {
+"abbr": "26",
+"kind": "Region",
+"pop": 1892502,
+"popYear": "2022",
+"area": 44522,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Manyara",
+"wonder": "Lake Manyara and Tarangire National Park",
+"known": "Tarangire's elephants, Lake Manyara and tanzanite at Mererani",
+"park": "Tarangire National Park",
+"ethnic": "Iraqw and Maasai",
+"company": "Tanzanite mines (Mererani)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 31
+},
+"flagKey": "tz/TZ-26",
+"capLL": [
+[
+35.747,
+-4.212
+]
+]
+},
+{
+"iso": "TZ-13",
+"id": "TZ-13",
+"name": "Mara Region",
+"names": [
+"Mara Region",
+"Mara",
+"Mkoa wa Mara"
+],
+"capitals": [
+"Musoma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 2372015,
+"popYear": "2022",
+"area": 21760,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Mara",
+"wonder": "The Serengeti (part) and Lake Victoria",
+"unesco": "Serengeti National Park",
+"person": "Julius Nyerere (first president, born in Butiama)",
+"known": "The Serengeti's migration, Lake Victoria and Nyerere's birthplace",
+"park": "The Serengeti's northern migration crossing",
+"ethnic": "Kurya and Luo"
+},
+"coastal": true,
+"borders": [
+"Kenya"
+],
+"areaRank": 20,
+"of": 31
+},
+"flagKey": "tz/TZ-13",
+"capLL": [
+[
+33.8,
+-1.5
+]
+]
+},
+{
+"iso": "TZ-14",
+"id": "TZ-14",
+"name": "Mbeya Region",
+"names": [
+"Mbeya Region",
+"Mbeya",
+"Mkoa wa Mbeya"
+],
+"capitals": [
+"Mbeya"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-14",
+"info": {
+"abbr": "14",
+"kind": "Region",
+"pop": 2343754,
+"popYear": "2022",
+"area": 35954,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Mbeya",
+"wonder": "Kitulo Plateau, 'the Serengeti of flowers', and Lake Nyasa's north shore",
+"known": "Tea, coffee and the southern highlands",
+"park": "Kitulo National Park",
+"ethnic": "Nyakyusa and Safwa"
+},
+"coastal": false,
+"borders": [
+"Malawi"
+],
+"areaRank": 11,
+"of": 31
+},
+"flagKey": "tz/TZ-14",
+"capLL": [
+[
+33.46,
+-8.9
+]
+]
+},
+{
+"iso": "TZ-15",
+"id": "TZ-15",
+"name": "Mjini Magharibi Region",
+"names": [
+"Mjini Magharibi Region",
+"Mjini Magharibi",
+"Mkoa wa Unguja Mjini Magharibi",
+"Unguja Mjini Magharibi",
+"Zanzibar Urban/West",
+"Zanzibar West",
+"Urban West"
+],
+"capitals": [
+"Zanzibar City",
+"Zanzibar",
+"Stone Town"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 893169,
+"popYear": "2022",
+"area": 230,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Unguja Mjini Magharibi",
+"landmark": "Stone Town's House of Wonders and the Old Fort",
+"unesco": "Stone Town of Zanzibar",
+"person": "Freddie Mercury (born in Stone Town)",
+"historic": "The Sultanate of Zanzibar, and the 1896 war, the shortest ever (38 minutes)",
+"known": "Stone Town, spices and Zanzibar's history",
+"ethnic": "Zanzibari Swahili",
+"coast": "Stone Town, the Spice Island's old capital"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 31,
+"of": 31
+},
+"flagKey": "tz/TZ-15",
+"anchorLL": [
+39.253,
+-6.228
+],
+"capLL": [
+[
+39.199,
+-6.165
+]
+],
+"isles": [
+{
+"center": [
+39.15,
+-6.16
+],
+"ring": [
+[
+39.27,
+-6.16
+],
+[
+39.266,
+-6.134
+],
+[
+39.254,
+-6.11
+],
+[
+39.235,
+-6.089
+],
+[
+39.21,
+-6.073
+],
+[
+39.181,
+-6.063
+],
+[
+39.15,
+-6.06
+],
+[
+39.119,
+-6.063
+],
+[
+39.09,
+-6.073
+],
+[
+39.065,
+-6.089
+],
+[
+39.046,
+-6.11
+],
+[
+39.034,
+-6.134
+],
+[
+39.03,
+-6.16
+],
+[
+39.034,
+-6.186
+],
+[
+39.046,
+-6.21
+],
+[
+39.065,
+-6.231
+],
+[
+39.09,
+-6.247
+],
+[
+39.119,
+-6.257
+],
+[
+39.15,
+-6.26
+],
+[
+39.181,
+-6.257
+],
+[
+39.21,
+-6.247
+],
+[
+39.235,
+-6.231
+],
+[
+39.254,
+-6.21
+],
+[
+39.266,
+-6.186
+]
+]
+}
+]
+},
+{
+"iso": "TZ-16",
+"id": "TZ-16",
+"name": "Morogoro Region",
+"names": [
+"Morogoro Region",
+"Morogoro",
+"Mkoa wa Morogoro"
+],
+"capitals": [
+"Morogoro"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-16",
+"info": {
+"abbr": "16",
+"kind": "Region",
+"pop": 3197104,
+"popYear": "2022",
+"area": 70624,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Morogoro",
+"wonder": "Mikumi and Udzungwa national parks and Nyerere National Park (part)",
+"known": "The Uluguru mountains, sugar and Mikumi",
+"park": "Mikumi National Park",
+"ethnic": "Luguru"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 31
+},
+"flagKey": "tz/TZ-16",
+"capLL": [
+[
+37.661,
+-6.821
+]
+]
+},
+{
+"iso": "TZ-17",
+"id": "TZ-17",
+"name": "Mtwara Region",
+"names": [
+"Mtwara Region",
+"Mtwara",
+"Mkoa wa Mtwara"
+],
+"capitals": [
+"Mtwara"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-17",
+"info": {
+"abbr": "17",
+"kind": "Region",
+"pop": 1634947,
+"popYear": "2022",
+"area": 16710,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Mtwara",
+"known": "Cashews and the Mnazi Bay marine park, on the Mozambique border",
+"ethnic": "Makonde",
+"coast": "Mikindani, an old Swahili town"
+},
+"coastal": true,
+"borders": [
+"Mozambique"
+],
+"areaRank": 24,
+"of": 31
+},
+"flagKey": "tz/TZ-17",
+"anchorLL": [
+38.626,
+-10.91
+],
+"capLL": [
+[
+40.183,
+-10.267
+]
+]
+},
+{
+"iso": "TZ-18",
+"id": "TZ-18",
+"name": "Mwanza Region",
+"names": [
+"Mwanza Region",
+"Mwanza",
+"Mkoa wa Mwanza"
+],
+"capitals": [
+"Mwanza"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-18",
+"info": {
+"abbr": "18",
+"kind": "Region",
+"pop": 3699872,
+"popYear": "2022",
+"area": 25233,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Mwanza",
+"wonder": "Lake Victoria, Africa's largest lake",
+"landmark": "Bismarck Rock, Mwanza",
+"known": "Mwanza, 'the rock city', fishing and gold",
+"ethnic": "Sukuma",
+"park": "Saanane Island National Park"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 31
+},
+"flagKey": "tz/TZ-18",
+"anchorLL": [
+32.665,
+-2.7
+],
+"capLL": [
+[
+32.9,
+-2.517
+]
+]
+},
+{
+"iso": "TZ-29",
+"id": "TZ-29",
+"name": "Njombe Region",
+"names": [
+"Njombe Region",
+"Njombe",
+"Mkoa wa Njombe"
+],
+"capitals": [
+"Njombe"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-29",
+"info": {
+"abbr": "29",
+"kind": "Region",
+"pop": 889946,
+"popYear": "2022",
+"area": 21347,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Njombe",
+"known": "Tea, potatoes and the Kipengere range; the coldest region",
+"ethnic": "Bena",
+"wonder": "Lake Nyasa's eastern shore (part)"
+},
+"coastal": false,
+"borders": [
+"Malawi"
+],
+"areaRank": 21,
+"of": 31
+},
+"flagKey": "tz/TZ-29",
+"capLL": [
+[
+34.767,
+-9.333
+]
+]
+},
+{
+"iso": "TZ-06",
+"id": "TZ-06",
+"name": "North Pemba Region",
+"names": [
+"North Pemba Region",
+"North Pemba",
+"Mkoa wa Pemba Kaskazini",
+"Pemba Kaskazini",
+"Pemba North",
+"Kaskazini Pemba"
+],
+"capitals": [
+"Wete"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 272091,
+"popYear": "2022",
+"area": 574,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Pemba Kaskazini",
+"known": "Pemba's cloves and diving",
+"ethnic": "Pemba Swahili",
+"coast": "Pemba, 'the green island', most of the world's cloves once came from here"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 28,
+"of": 31
+},
+"flagKey": "tz/TZ-06",
+"anchorLL": [
+39.767,
+-5.02
+],
+"notTypo": [
+"South Pemba Region"
+],
+"capLL": [
+[
+39.722,
+-5.063
+]
+],
+"isles": [
+{
+"center": [
+39.76,
+-5.0
+],
+"ring": [
+[
+39.93,
+-5.0
+],
+[
+39.924,
+-4.966
+],
+[
+39.907,
+-4.935
+],
+[
+39.88,
+-4.908
+],
+[
+39.845,
+-4.887
+],
+[
+39.804,
+-4.874
+],
+[
+39.76,
+-4.87
+],
+[
+39.716,
+-4.874
+],
+[
+39.675,
+-4.887
+],
+[
+39.64,
+-4.908
+],
+[
+39.613,
+-4.935
+],
+[
+39.596,
+-4.966
+],
+[
+39.59,
+-5.0
+],
+[
+39.596,
+-5.034
+],
+[
+39.613,
+-5.065
+],
+[
+39.64,
+-5.092
+],
+[
+39.675,
+-5.113
+],
+[
+39.716,
+-5.126
+],
+[
+39.76,
+-5.13
+],
+[
+39.804,
+-5.126
+],
+[
+39.845,
+-5.113
+],
+[
+39.88,
+-5.092
+],
+[
+39.907,
+-5.065
+],
+[
+39.924,
+-5.034
+]
+]
+}
+]
+},
+{
+"iso": "TZ-07",
+"id": "TZ-07",
+"name": "North Unguja Region",
+"names": [
+"North Unguja Region",
+"North Unguja",
+"Mkoa wa Unguja Kaskazini",
+"Unguja Kaskazini",
+"Unguja North",
+"Zanzibar North",
+"Kaskazini Unguja"
+],
+"capitals": [
+"Mkokotoni"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 257290,
+"popYear": "2022",
+"area": 470,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Unguja Kaskazini",
+"wonder": "Nungwi and Kendwa beaches",
+"known": "Zanzibar's northern beaches and dhow builders",
+"ethnic": "Zanzibari Swahili",
+"coast": "Nungwi's beaches and dhow yards"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 29,
+"of": 31
+},
+"flagKey": "tz/TZ-07",
+"notTypo": [
+"South Unguja Region"
+],
+"capLL": [
+[
+39.252,
+-5.874
+]
+],
+"isles": [
+{
+"center": [
+39.33,
+-5.85
+],
+"ring": [
+[
+39.48,
+-5.85
+],
+[
+39.475,
+-5.816
+],
+[
+39.46,
+-5.785
+],
+[
+39.436,
+-5.758
+],
+[
+39.405,
+-5.737
+],
+[
+39.369,
+-5.724
+],
+[
+39.33,
+-5.72
+],
+[
+39.291,
+-5.724
+],
+[
+39.255,
+-5.737
+],
+[
+39.224,
+-5.758
+],
+[
+39.2,
+-5.785
+],
+[
+39.185,
+-5.816
+],
+[
+39.18,
+-5.85
+],
+[
+39.185,
+-5.884
+],
+[
+39.2,
+-5.915
+],
+[
+39.224,
+-5.942
+],
+[
+39.255,
+-5.963
+],
+[
+39.291,
+-5.976
+],
+[
+39.33,
+-5.98
+],
+[
+39.369,
+-5.976
+],
+[
+39.405,
+-5.963
+],
+[
+39.436,
+-5.942
+],
+[
+39.46,
+-5.915
+],
+[
+39.475,
+-5.884
+]
+]
+}
+]
+},
+{
+"iso": "TZ-19",
+"id": "TZ-19",
+"name": "Pwani Region",
+"names": [
+"Pwani Region",
+"Pwani",
+"Mkoa wa Pwani",
+"Coast Region",
+"Coast"
+],
+"capitals": [
+"Kibaha"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-19",
+"info": {
+"abbr": "19",
+"kind": "Region",
+"pop": 2024947,
+"popYear": "2022",
+"area": 32547,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Pwani",
+"wonder": "Mafia Island's whale sharks",
+"known": "Bagamoyo, the old caravan port, and Mafia Island",
+"historic": "Bagamoyo, end of the slave and ivory caravans",
+"park": "Saadani National Park, where the bush meets the beach",
+"ethnic": "Zaramo and Kwere",
+"coast": "Bagamoyo and Mafia Island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 31
+},
+"flagKey": "tz/TZ-19",
+"capLL": [
+[
+38.917,
+-6.767
+]
+]
+},
+{
+"iso": "TZ-20",
+"id": "TZ-20",
+"name": "Rukwa Region",
+"names": [
+"Rukwa Region",
+"Rukwa",
+"Mkoa wa Rukwa"
+],
+"capitals": [
+"Sumbawanga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-20",
+"info": {
+"abbr": "20",
+"kind": "Region",
+"pop": 1540519,
+"popYear": "2022",
+"area": 27765,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Rukwa",
+"wonder": "Lake Rukwa and Kalambo Falls (on the Zambian border)",
+"known": "Lake Rukwa and the Kalambo Falls",
+"ethnic": "Fipa"
+},
+"coastal": true,
+"borders": [
+"Zambia"
+],
+"areaRank": 15,
+"of": 31
+},
+"flagKey": "tz/TZ-20",
+"capLL": [
+[
+31.617,
+-7.967
+]
+]
+},
+{
+"iso": "TZ-21",
+"id": "TZ-21",
+"name": "Ruvuma Region",
+"names": [
+"Ruvuma Region",
+"Ruvuma",
+"Mkoa wa Ruvuma"
+],
+"capitals": [
+"Songea"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-21",
+"info": {
+"abbr": "21",
+"kind": "Region",
+"pop": 1848794,
+"popYear": "2022",
+"area": 63669,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Ruvuma",
+"known": "Songea, tobacco and the Maji Maji rebellion museum",
+"historic": "The Maji Maji rebellion against German rule (1905–07)",
+"ethnic": "Ngoni"
+},
+"coastal": false,
+"borders": [
+"Malawi",
+"Mozambique"
+],
+"areaRank": 4,
+"of": 31
+},
+"flagKey": "tz/TZ-21",
+"capLL": [
+[
+35.65,
+-10.683
+]
+]
+},
+{
+"iso": "TZ-22",
+"id": "TZ-22",
+"name": "Shinyanga Region",
+"names": [
+"Shinyanga Region",
+"Shinyanga",
+"Mkoa wa Shinyanga"
+],
+"capitals": [
+"Shinyanga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-22",
+"info": {
+"abbr": "22",
+"kind": "Region",
+"pop": 2241299,
+"popYear": "2022",
+"area": 18901,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Shinyanga",
+"known": "Diamonds (the Williamson mine) and cotton",
+"company": "Williamson Diamond Mine (Mwadui)",
+"ethnic": "Sukuma"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 31
+},
+"flagKey": "tz/TZ-22",
+"capLL": [
+[
+33.421,
+-3.662
+]
+]
+},
+{
+"iso": "TZ-30",
+"id": "TZ-30",
+"name": "Simiyu Region",
+"names": [
+"Simiyu Region",
+"Simiyu",
+"Mkoa wa Simiyu"
+],
+"capitals": [
+"Bariadi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-30",
+"info": {
+"abbr": "30",
+"kind": "Region",
+"pop": 2140497,
+"popYear": "2022",
+"area": 25212,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Simiyu",
+"wonder": "The Serengeti (part) and Lake Victoria's shore",
+"known": "Cotton and the Serengeti's western corridor",
+"park": "The Serengeti's western corridor",
+"ethnic": "Sukuma"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 31
+},
+"flagKey": "tz/TZ-30",
+"capLL": [
+[
+33.989,
+-2.8
+]
+]
+},
+{
+"iso": "TZ-23",
+"id": "TZ-23",
+"name": "Singida Region",
+"names": [
+"Singida Region",
+"Singida",
+"Mkoa wa Singida"
+],
+"capitals": [
+"Singida"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-23",
+"info": {
+"abbr": "23",
+"kind": "Region",
+"pop": 2008058,
+"popYear": "2022",
+"area": 49340,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Singida",
+"known": "Lakes Singida and Kindai, sunflowers and onions",
+"ethnic": "Nyaturu (Rimi) and Nyiramba"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 31
+},
+"flagKey": "tz/TZ-23",
+"capLL": [
+[
+34.743,
+-4.816
+]
+]
+},
+{
+"iso": "TZ-31",
+"id": "TZ-31",
+"name": "Songwe Region",
+"names": [
+"Songwe Region",
+"Songwe",
+"Mkoa wa Songwe"
+],
+"capitals": [
+"Vwawa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-31",
+"info": {
+"abbr": "31",
+"kind": "Region",
+"pop": 1344687,
+"popYear": "2022",
+"area": 27656,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Songwe",
+"known": "Coffee and the Mbozi meteorite, one of the world's largest",
+"wonder": "The Mbozi meteorite (16 tonnes)",
+"ethnic": "Nyiha and Nyamwanga"
+},
+"coastal": false,
+"borders": [
+"Malawi"
+],
+"areaRank": 16,
+"of": 31
+},
+"flagKey": "tz/TZ-31",
+"anchorLL": [
+32.556,
+-7.586
+],
+"capLL": [
+[
+32.932,
+-9.111
+]
+]
+},
+{
+"iso": "TZ-10",
+"id": "TZ-10",
+"name": "South Pemba Region",
+"names": [
+"South Pemba Region",
+"South Pemba",
+"Mkoa wa Pemba Kusini",
+"Pemba Kusini",
+"Pemba South",
+"Kusini Pemba"
+],
+"capitals": [
+"Mkoani"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 271350,
+"popYear": "2022",
+"area": 332,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Pemba Kusini",
+"known": "Cloves and the Misali Island reef",
+"ethnic": "Pemba Swahili",
+"coast": "Pemba's cloves and Misali Island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 30,
+"of": 31
+},
+"flagKey": "tz/TZ-10",
+"anchorLL": [
+39.754,
+-5.325
+],
+"notTypo": [
+"North Pemba Region"
+],
+"capLL": [
+[
+39.65,
+-5.367
+]
+],
+"isles": [
+{
+"center": [
+39.72,
+-5.32
+],
+"ring": [
+[
+39.89,
+-5.32
+],
+[
+39.884,
+-5.286
+],
+[
+39.867,
+-5.255
+],
+[
+39.84,
+-5.228
+],
+[
+39.805,
+-5.207
+],
+[
+39.764,
+-5.194
+],
+[
+39.72,
+-5.19
+],
+[
+39.676,
+-5.194
+],
+[
+39.635,
+-5.207
+],
+[
+39.6,
+-5.228
+],
+[
+39.573,
+-5.255
+],
+[
+39.556,
+-5.286
+],
+[
+39.55,
+-5.32
+],
+[
+39.556,
+-5.354
+],
+[
+39.573,
+-5.385
+],
+[
+39.6,
+-5.412
+],
+[
+39.635,
+-5.433
+],
+[
+39.676,
+-5.446
+],
+[
+39.72,
+-5.45
+],
+[
+39.764,
+-5.446
+],
+[
+39.805,
+-5.433
+],
+[
+39.84,
+-5.412
+],
+[
+39.867,
+-5.385
+],
+[
+39.884,
+-5.354
+]
+]
+}
+]
+},
+{
+"iso": "TZ-11",
+"id": "TZ-11",
+"name": "South Unguja Region",
+"names": [
+"South Unguja Region",
+"South Unguja",
+"Mkoa wa Unguja Kusini",
+"Unguja Kusini",
+"Unguja South",
+"Zanzibar South",
+"Kusini Unguja"
+],
+"capitals": [
+"Koani"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 195873,
+"popYear": "2022",
+"area": 854,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Unguja Kusini",
+"wonder": "Jozani Forest, home of the red colobus",
+"known": "Jozani Forest, Paje's beaches and seaweed farming",
+"ethnic": "Zanzibari Swahili",
+"coast": "Spice farms and Jozani Forest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 27,
+"of": 31
+},
+"flagKey": "tz/TZ-11",
+"anchorLL": [
+39.354,
+-6.148
+],
+"notTypo": [
+"North Unguja Region"
+],
+"capLL": [
+[
+39.316,
+-6.133
+]
+],
+"isles": [
+{
+"center": [
+39.48,
+-6.2
+],
+"ring": [
+[
+39.63,
+-6.2
+],
+[
+39.625,
+-6.161
+],
+[
+39.61,
+-6.125
+],
+[
+39.586,
+-6.094
+],
+[
+39.555,
+-6.07
+],
+[
+39.519,
+-6.055
+],
+[
+39.48,
+-6.05
+],
+[
+39.441,
+-6.055
+],
+[
+39.405,
+-6.07
+],
+[
+39.374,
+-6.094
+],
+[
+39.35,
+-6.125
+],
+[
+39.335,
+-6.161
+],
+[
+39.33,
+-6.2
+],
+[
+39.335,
+-6.239
+],
+[
+39.35,
+-6.275
+],
+[
+39.374,
+-6.306
+],
+[
+39.405,
+-6.33
+],
+[
+39.441,
+-6.345
+],
+[
+39.48,
+-6.35
+],
+[
+39.519,
+-6.345
+],
+[
+39.555,
+-6.33
+],
+[
+39.586,
+-6.306
+],
+[
+39.61,
+-6.275
+],
+[
+39.625,
+-6.239
+]
+]
+}
+]
+},
+{
+"iso": "TZ-24",
+"id": "TZ-24",
+"name": "Tabora Region",
+"names": [
+"Tabora Region",
+"Tabora",
+"Mkoa wa Tabora"
+],
+"capitals": [
+"Tabora"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-24",
+"info": {
+"abbr": "24",
+"kind": "Region",
+"pop": 3391679,
+"popYear": "2022",
+"area": 72150,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Tabora",
+"known": "Tabora, an old caravan crossroads, and honey and tobacco",
+"historic": "Kazeh (Tabora), a hub of the 19th-century caravan trade",
+"ethnic": "Nyamwezi"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 31
+},
+"flagKey": "tz/TZ-24",
+"capLL": [
+[
+32.8,
+-5.017
+]
+]
+},
+{
+"iso": "TZ-25",
+"id": "TZ-25",
+"name": "Tanga Region",
+"names": [
+"Tanga Region",
+"Tanga",
+"Mkoa wa Tanga"
+],
+"capitals": [
+"Tanga"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "TZ-25",
+"info": {
+"abbr": "25",
+"kind": "Region",
+"pop": 2615597,
+"popYear": "2022",
+"area": 26677,
+"flag": false,
+"facts": {
+"local": "Mkoa wa Tanga",
+"wonder": "The Usambara mountains and Amboni caves",
+"known": "Sisal, the Usambara mountains and Pangani's beaches",
+"ethnic": "Sambaa and Digo",
+"coast": "Pangani and Tanga, old Swahili ports"
+},
+"coastal": true,
+"borders": [
+"Kenya"
+],
+"areaRank": 17,
+"of": 31
+},
+"flagKey": "tz/TZ-25",
+"capLL": [
+[
+39.1,
+-5.069
+]
+]
+}
+]

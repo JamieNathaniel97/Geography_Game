@@ -103,3 +103,16 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Region membership of each district looked up on geoBoundaries' CC BY-SA regions file (only as a lookup, its outlines not used); the alternative was a written district table, which wasn't among the downloads.
   - No local-language name on the cards (Ghana's regions have no single local name; English is the official language).
+
+### Tanzania (built 2026-12-02)
+
+- 31 regions (26 on the mainland, 5 on Zanzibar), Songwe (2016) included: 31 parts. English and Swahili names (Pemba Kaskazini, Mkoa wa ...) count; the North and South Pemba and Unguja regions never count for each other. `unit`: **"Regions"**.
+- **Zanzibar's 5 regions** (3 on Unguja, 2 on Pemba) have island ovals, and tap right at every zoom.
+- **Lake Malawi's northern part** (Malawi claims the whole lake, Tanzania to its middle) is dotted and opens its dispute card. It wasn't in the disputes layer, so it's added (tools/disputes_facts.py `EXTRA`, built from Natural Earth's lake outline: the strip between the eastern shore and the lake's middle line, from the Songwe to the Mozambique border); the layer's other 93 disputes are unchanged.
+- Shapes: geoBoundaries TZA ADM1 (the 31 regions, NBS 2019; Natural Earth has 30, without Songwe), cut to Natural Earth's outline (`CLIP_A3`).
+- Population: the 2022 census (NBS, via Wikidata, with North and South Pemba from the census: 272,091 and 271,350; Wikidata had projections); they add up to 61,741,120.
+- **No games 5 and 6** (no regional flags).
+- Tests: `--maps tz`: 31 parts, 31 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes), Zanzibar's ovals included; a tap on Lake Malawi's northern part opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - **A new dispute in the disputes layer:** Lake Malawi's northern part, drawn from Natural Earth's lake with a hand-drawn middle line (six points); it shows on every map in Learning mode (the world map too). Wording: 'Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore ...; Tanzania says it runs down the middle.'
+  - Pemba's populations: the census figures, not Wikidata's projections (which made Tanzania 68,613 too many).

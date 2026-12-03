@@ -192,3 +192,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Region membership of each district looked up on geoBoundaries' CC BY-SA regions file (only as a lookup, its outlines not used); the alternative was a written district table, which wasn't among the downloads.
   - No local-language name on the cards (Ghana's regions have no single local name; English is the official language).
 - **Waiting for data:** none. **Problems:** none.
+
+### Tanzania (overnight_v12)
+
+**Built and committed.** 31 regions (geoBoundaries, credited), Zanzibar's 5 in island ovals. Lake Malawi's northern part is a new dotted dispute with its card. No games 5 and 6. Population: the 2022 census, adding up to 61,741,120.
+
+- **Tests:** `--maps tz`: 31 parts, 31 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes), Zanzibar's ovals included; a tap on Lake Malawi's northern part opens its dispute card (new check). The quick set passed.
+- **Decisions to check:**
+  - **A new dispute in the disputes layer:** Lake Malawi's northern part, drawn from Natural Earth's lake with a hand-drawn middle line (six points); it shows on every map in Learning mode (the world map too). Wording: 'Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore ...; Tanzania says it runs down the middle.'
+  - Pemba's populations: the census figures, not Wikidata's projections (which made Tanzania 68,613 too many).
+- **Waiting for data:** none. **Problems:** none.

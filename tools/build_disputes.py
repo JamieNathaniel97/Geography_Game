@@ -20,7 +20,7 @@ from shapely.ops import unary_union
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
-from disputes_facts import DISPUTES  # noqa: E402
+from disputes_facts import DISPUTES, EXTRA  # noqa: E402
 from detail import polygonal  # noqa: E402
 
 SPECK = 0.004   # areas smaller than this (square degrees, about 40 km²) are drawn as rings
@@ -72,6 +72,10 @@ def main():
             else:
                 item["shape"] = rounded(shapely.simplify(geom, 0.01, preserve_topology=True))
         out.append(item)
+    for k, f in EXTRA.items():  # disputes Natural Earth doesn't draw (Lake Malawi's border): after the others, so their ids stay
+        geom = polygonal(f["shape"]())
+        out.append({"id": f"D-{len(out):02d}", **{x: f[x] for x in ("name", "admin", "claim", "since", "info") if x in f},
+                    "shape": rounded(shapely.simplify(geom, 0.01, preserve_topology=True))})
     (ROOT / "data" / "disputes.json").write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     print(f"wrote data/disputes.json: {len(out)} disputes ({sum('ring' in x for x in out)} rings, {sum('shape' in x for x in out)} areas, "
           f"{sum('country' in x for x in out)} on country cards)")

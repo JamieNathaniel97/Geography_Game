@@ -260,6 +260,10 @@
     gh: { a3: "GHA", name: "Ghana", noun: "region", nouns: "regions", Nouns: "Regions", style: "ghana", count: 16, noFlags: true, lang: "the main local language", cont: "Africa",
       credit: "Regions: geoBoundaries districts (USAID, Ghana Statistical Service), CC BY 4.0.",
       specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"], ["Cocoa or gold", "cocoa"]] },
+    // Tanzania: 31 regions (geoBoundaries, NBS, credited), Zanzibar's 5 in island ovals; Lake Malawi from the disputes layer; no flag games
+    tz: { a3: "TZA", name: "Tanzania", noun: "region", nouns: "regions", Nouns: "Regions", style: "tanzania", count: 31, noFlags: true, lang: "Swahili", cont: "Africa",
+      credit: "Regions: geoBoundaries (National Bureau of Statistics), CC BY 4.0.",
+      specials: [["Safari park or mountain", "park"], ["Main ethnic group", "ethnic"], ["Swahili coast or spice island", "coast"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
