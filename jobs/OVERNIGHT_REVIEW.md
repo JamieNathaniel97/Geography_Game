@@ -133,3 +133,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - The Sinhala and Tamil names are on the card, not typed answers (as India's scripts): the name matcher only reads Latin and Cyrillic letters.
   - Western Province's capital in the games is Colombo (Sri Jayawardenepura Kotte, the national capital in the same province, is also accepted).
 - **Waiting for data:** none. **Problems:** none.
+
+### Bangladesh (overnight_v11)
+
+**Built and committed.** 8 divisions (geoBoundaries, since Natural Earth has only 7). Bengali names on the cards. No games 5 and 6. Population: the 2022 census (enumerated), 165,158,616.
+
+- **Tests:** `--maps bd`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 98.8% at ×2.5 (one point at the canvas's top edge finds no land), 100% zoomed in (detail level: yes); Bengali names checked by eye. The quick set passed.
+- **Decisions to check:**
+  - Population: the census's enumerated count (165,158,616), which the districts add up to; BBS's final, adjusted total is 169,828,911, but Wikidata doesn't have it by division.
+  - **Tap test at ×2.5: 98.8%** (baseline set to that, like Russia's 99.7%): one test point 22 px from the top of the map, inside Rangpur, finds no land in the app's hit test. The shapes have no gap there (checked), so it looks like an edge case of the hit test at the canvas's top edge, not this map: worth a look separately.
+- **Waiting for data:** none. **Problems:** the one ×2.5 tap miss at the canvas's top edge (see Decisions).

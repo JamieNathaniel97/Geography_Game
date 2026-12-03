@@ -32,6 +32,7 @@ The config module has:
                     {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
                     dissolved into the 5 planning regions)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
+  MIN_PIECE         square degrees: pieces of a part smaller than this are left off (specks in the source)
   CONT              the continent (default "Europe")
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
                     the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
@@ -350,6 +351,8 @@ def main(code):
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    if getattr(cfg, "MIN_PIECE", 0):  # specks in the source left off (a 100 m² slip in Bangladesh's Rangpur, on the Brahmaputra)
+        parts = {k: polygonal(unary_union([q for q in getattr(v, "geoms", [v]) if q.area >= cfg.MIN_PIECE])) for k, v in parts.items()}
     for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
         parts = {k: polygonal(v.difference(box(*b))) for k, v in parts.items()}
     if getattr(cfg, "CLIP", None):  # far islands left off (South Africa's Prince Edward Islands)

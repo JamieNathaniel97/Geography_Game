@@ -238,6 +238,9 @@
     // Sri Lanka: 9 provinces (merged from Natural Earth's 25 districts); flags
     lk: { a3: "LKA", name: "Sri Lanka", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "srilanka", count: 9, lang: "Sinhala and Tamil", cont: "Asia",
       specials: [["Main language", "language"], ["Tea", "tea"], ["Ancient city or temple", "ancient"]] },
+    // Bangladesh: 8 divisions (geoBoundaries, CC0); no flag games
+    bd: { a3: "BGD", name: "Bangladesh", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "bangladesh", count: 8, noFlags: true, lang: "Bengali", cont: "Asia",
+      specials: [["Big river", "river"], ["Textiles, jute or tea", "textile"], ["Mangroves, hills or beach", "nature"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

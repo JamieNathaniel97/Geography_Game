@@ -156,6 +156,8 @@
     // the overnight_v11 maps
     // Sri Lanka: transverse Mercator on 80.77°E (as its national grid, SLD99)
     srilanka: { name: "Sri Lanka", factory: () => d3.geoTransverseMercator().rotate([-80.77, 0]), wrap: false, fit: true },
+    // Bangladesh: transverse Mercator on 90°E (as BTM, its national grid)
+    bangladesh: { name: "Bangladesh", factory: () => d3.geoTransverseMercator().rotate([-90, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

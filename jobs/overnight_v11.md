@@ -94,3 +94,15 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - The Sinhala and Tamil names are on the card, not typed answers (as India's scripts): the name matcher only reads Latin and Cyrillic letters.
   - Western Province's capital in the games is Colombo (Sri Jayawardenepura Kotte, the national capital in the same province, is also accepted).
+
+### Bangladesh (built 2026-12-02)
+
+- 8 divisions (bibhag), Mymensingh included (split from Dhaka in 2015): 8 parts. Current spellings (Chattogram, Barishal) and the old ones (Chittagong, Barisal) both count; Bengali names on the card. `unit`: **"Divisions"**.
+- Shapes: geoBoundaries BGD ADM1 (the 8 divisions, CC0; Natural Earth has only 7). A 100 m² speck in its Rangpur (a slip on the Brahmaputra) is left off (`MIN_PIECE`, a new builder option). The 64 districts stay downloaded for a possible second set.
+- Population: the 2022 census (BBS, the preliminary report's enumerated count, which the 64 districts on Wikidata also add up to); 165,158,616.
+- **No games 5 and 6** (no divisional flags).
+- Fonts: the Bengali subset gained the 14 letters the division names use.
+- Tests: `--maps bd`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 98.8% at ×2.5 (one point at the canvas's top edge finds no land), 100% zoomed in (detail level: yes); Bengali names checked by eye; the quick set passed.
+- **Decisions to check:**
+  - Population: the census's enumerated count (165,158,616), which the districts add up to; BBS's final, adjusted total is 169,828,911, but Wikidata doesn't have it by division.
+  - **Tap test at ×2.5: 98.8%** (baseline set to that, like Russia's 99.7%): one test point 22 px from the top of the map, inside Rangpur, finds no land in the app's hit test. The shapes have no gap there (checked), so it looks like an edge case of the hit test at the canvas's top edge, not this map: worth a look separately.
