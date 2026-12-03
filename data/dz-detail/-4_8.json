@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-SAH","geometry":{"type":"Polygon","q":[[-9200,25995,0,1005,200,0,0,-1005,-200,0]]}},{"type":"Feature","id":"T-MRT","geometry":{"type":"Polygon","q":[[-9200,25995,200,0,0,-1995,-200,0,0,1995]]}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"LineString","q":[-9000,25995,-200,0]}}

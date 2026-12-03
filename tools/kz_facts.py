@@ -62,6 +62,7 @@ PARTS = {
     "79": C("Shymkent", "Шымкент", 1294050, 1170, "Chimkent"),
 }
 PARTS["75"]["notTypo"] = ["Almaty Region"]
+PARTS["19"]["names"] = [n for n in PARTS["19"]["names"] if n not in ("Almaty", "Алматы")]  # (the city's)
 
 FACTS = {
     "10": dict(local="Абай облысы", known="Semey, Abai Kunanbayev's homeland, and the former Soviet nuclear test site", person="Abai Kunanbayev (poet, born here)",

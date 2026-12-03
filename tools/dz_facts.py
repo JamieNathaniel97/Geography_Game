@@ -18,7 +18,7 @@ import re as _re
 A3, A2 = "DZA", "DZ"
 CONT = "Africa"
 WINDOW = (-14.0, 15.5, 16.5, 39.5)    # Algeria, the Mediterranean and the Sahara round it, with room for a tall phone screen
-DETAIL = (-8.7, 18.9, 12.0, 37.1)     # where the high-resolution shoreline was downloaded
+DETAIL = (-9.2, 18.4, 12.5, 38.0)     # where the high-resolution shoreline was cut (wide enough that the detail level loads round Algiers)
 POP_SOURCE, POP_YEAR, TOTAL = "ONS, 2008 census (the last), by the wilayas of 2025", "2008", 34080030
 FLAGS = "no-flags"
 CLIP_A3 = True
@@ -94,6 +94,8 @@ for _c in sorted(_N):
     PARTS[_c] = dict(name=_n, names=[f"{_n} Province", f"Wilaya de {_n}", f"Wilaya d'{_n}", f"{_n} wilaya"] + _ALT.get(_c, []), capital=_n,
                      capAlt=_ALT.get(_c, []), pop=_POP[_c], area=_AREA[_c], kind=K + (" since 2025" if int(_c) >= 59 else " since 2019" if int(_c) >= 49 else ""))
 PARTS["16"]["kind"] = "Capital province (wilaya)"
+PARTS["43"]["notTypo"] = PARTS["28"]["names"][:] + ["M'Sila", "Msila"]
+PARTS["28"]["notTypo"] = PARTS["43"]["names"][:] + ["Mila"]
 
 _FACTS = {
     "06": dict(dialect="Kabyle Tamazight", wonder="Gouraya National Park", landmark="Béjaïa's Casbah and Cap Carbon lighthouse",

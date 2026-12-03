@@ -12,7 +12,7 @@ and 6: Cuba's provincial flags aren't official; the 10 provincial coats of arms 
 A3, A2 = "CUB", "CU"
 CONT = "North America"
 WINDOW = (-87.5, 16.5, -71.5, 26.0)   # Cuba, the Florida Straits and the neighbours, with room for a tall phone screen
-DETAIL = (-85.0, 19.8, -74.1, 23.3)   # where the high-resolution shoreline was downloaded
+DETAIL = (-85.5, 19.3, -73.6, 24.4)   # where the high-resolution shoreline was cut (wide enough that the detail level loads round Havana)
 POP_SOURCE, POP_YEAR, TOTAL = "ONEI, estimates for 31 December 2022", "2022", 11089511
 FLAGS = "coats"
 CAP_LL = {"Pinar del Río": [-83.698, 22.417], "Havana": [-82.383, 23.133], "Matanzas": [-81.578, 23.041], "Santa Clara": [-79.964, 22.407],

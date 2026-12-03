@@ -33,13 +33,13 @@ def P(short, cap, pop, area, *names, capAlt=(), **kw):
 
 
 PARTS = {
-    "P1": P("Koshi", "Biratnagar", 4961412, 25905, "Kosi", "Province No. 1", "Province 1"),
-    "P2": P("Madhesh", "Janakpur", 6114600, 9661, "Madhesh Pradesh", "Province No. 2", "Province 2", capAlt=["Janakpurdham"]),
-    "P3": P("Bagmati", "Hetauda", 6116866, 20300, "Province No. 3", "Province 3"),
-    "P4": P("Gandaki", "Pokhara", 2466427, 21504, "Province No. 4", "Province 4"),
-    "P5": P("Lumbini", "Deukhuri", 5122078, 22288, "Province No. 5", "Province 5", capAlt=["Butwal", "Rapti Valley"]),
-    "P6": P("Karnali", "Birendranagar", 1688412, 27984, "Province No. 6", "Province 6", capAlt=["Surkhet"]),
-    "P7": P("Sudurpashchim", "Godawari", 2694783, 19999, "Sudurpaschim", "Far-Western", "Province No. 7", "Province 7", capAlt=["Dhangadhi"]),
+    "P1": P("Koshi", "Biratnagar", 4961412, 25905, "Kosi"),
+    "P2": P("Madhesh", "Janakpur", 6114600, 9661, "Madhesh Pradesh", capAlt=["Janakpurdham"]),
+    "P3": P("Bagmati", "Hetauda", 6116866, 20300),
+    "P4": P("Gandaki", "Pokhara", 2466427, 21504),
+    "P5": P("Lumbini", "Deukhuri", 5122078, 22288, capAlt=["Butwal", "Rapti Valley"]),
+    "P6": P("Karnali", "Birendranagar", 1688412, 27984, capAlt=["Surkhet"]),
+    "P7": P("Sudurpashchim", "Godawari", 2694783, 19999, "Sudurpaschim", "Far-Western", capAlt=["Dhangadhi"]),
 }
 
 FACTS = {

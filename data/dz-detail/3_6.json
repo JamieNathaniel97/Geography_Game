@@ -1,1 +1,1 @@
-{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-NER","geometry":{"type":"Polygon","q":[[120,189,-30,0,0,21,30,0,0,-21]],"s":1}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-NER","geometry":{"type":"Polygon","q":[[90,184,0,26,30,0,0,-26,-30,0]],"s":1}}],"coast":{"type":"MultiLineString","q":[],"s":0},"borders":{"type":"MultiLineString","q":[],"s":0}}

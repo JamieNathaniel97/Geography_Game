@@ -1949,6 +1949,13 @@
 "of": 69
 },
 "flagKey": "dz/DZ-28",
+"notTypo": [
+"Mila Province",
+"Wilaya de Mila",
+"Wilaya d'Mila",
+"Mila wilaya",
+"Mila"
+],
 "capLL": [
 [
 4.545,
@@ -2076,6 +2083,15 @@
 "of": 69
 },
 "flagKey": "dz/DZ-43",
+"notTypo": [
+"M'Sila Province",
+"Wilaya de M'Sila",
+"Wilaya d'M'Sila",
+"M'Sila wilaya",
+"Msila",
+"M'Sila",
+"Msila"
+],
 "capLL": [
 [
 6.264,

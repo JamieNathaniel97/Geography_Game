@@ -56,6 +56,8 @@ PARTS = {
                kind="Capital city (a county in its own right)", notTypo=["Zagreb County"]),
 }
 
+PARTS["01"]["names"] = [n for n in PARTS["01"]["names"] if n != "Zagreb"]  # (bare "Zagreb" is the city)
+
 FACTS = {
     "01": dict(local="Zagrebačka županija", river="Sava and Kupa", wonder="Žumberak – Samoborsko gorje Nature Park",
                landmark="Samobor's old town", known="Samobor's kremšnita cream cake and the ring of towns round Zagreb", dish="Samoborska kremšnita",
