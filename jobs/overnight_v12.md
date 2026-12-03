@@ -128,3 +128,19 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Population: the mid-2020 estimates, the latest complete set by province; Wikipedia's articles mix 2020, 2021 and 2024 figures (Kinshasa's 2021 article figure is 18.6 million against 14.6 million here).
   - The card's language fact is the main national language (Lingala, Swahili, Kikongo or Tshiluba) with the biggest local one where known.
+
+### Algeria (built 2026-12-02)
+
+- The **69 wilayas** since the 2025 law (48 until 2019, 58 until 2025; the 11 new ones by the decree's numbers, DZ-59 to DZ-69): 69 parts. English, French and other spellings count (Alger, El Djazaïr; Tipaza, Tipasa). Arabic and Tamazight (Tifinagh) names on the card. `unit`: **"Provinces"**.
+- The small coastal wilayas (Algiers, Boumerdès, Tipaza...) tap correctly at every zoom (100%), with the app's adaptive circles where they're small.
+- Shapes: OpenStreetMap's 68 wilayas (tools/downloads/dz/osm/admin4.geojson; ODbL, credited); **El Aricha (DZ-63)** isn't mapped as a wilaya yet, so it's made from its two daïras, El Aricha and Sidi Djilali (its 4 communes by the law, per its article), and cut from Tlemcen. Cut to Natural Earth's outline (`CLIP_A3`) and carved (`CARVE`).
+- Population: the 2008 census (ONS), Algeria's last: the 48 wilayas of then (via City Population), less the 21 made from them in 2019 and 2025 (their communes' 2008 sums, from their articles; checked: Tamanrasset less In Salah and In Guezzam gives exactly its own article's figure). They add up to 34,080,030; the card says '(2008)'.
+- Areas: worked out from the shapes (most articles still give the areas from before the splits).
+- **No games 5 and 6** (no wilaya flags).
+- Fonts: the Tifinagh subset gained 7 letters and the Arabic one 1.
+- Tests: `--maps dz`: 69 parts, 69 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic and Tifinagh names checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - **Population: the 2008 census**, Algeria's last count (a new one is planned); ONS's later estimates aren't published by the new wilayas. The card shows '(2008)'.
+  - **The card facts are fuller for the better-known wilayas** (Algiers, Oran, Constantine, Kabylie, the Aurès, the M'zab, the Hoggar and the Tassili...) and only the region for many of the 69, rather than guess: worth a pass to add more.
+  - El Aricha's 4 communes (El Aricha, El Gor, Sidi Djillali, El Bouihi) follow its Wikipedia article (citing the law); its 2008 population, 30,614, is theirs.
+  - The new wilayas' card kind says 'since 2019' or 'since 2025'.

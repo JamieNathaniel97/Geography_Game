@@ -268,6 +268,10 @@
     cd: { a3: "COD", name: "DR Congo", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "drcongo", count: 26, noFlags: true, lang: "French", cont: "Africa",
       credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Main language", "lang"], ["Mineral", "mineral"], ["River or rainforest", "rforest"]] },
+    // Algeria: the 69 wilayas since the 2025 law (OpenStreetMap, credited; El Aricha from its daïras); no flag games
+    dz: { a3: "DZA", name: "Algeria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "algeria", count: 69, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
+      credit: "Wilayas: © OpenStreetMap contributors (ODbL).",
+      specials: [["Region", "region"], ["Amazigh area", "amazigh"], ["Roman or ancient ruins", "ruins"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

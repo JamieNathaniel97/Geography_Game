@@ -212,3 +212,15 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: the mid-2020 estimates, the latest complete set by province; Wikipedia's articles mix 2020, 2021 and 2024 figures (Kinshasa's 2021 article figure is 18.6 million against 14.6 million here).
   - The card's language fact is the main national language (Lingala, Swahili, Kikongo or Tshiluba) with the biggest local one where known.
 - **Waiting for data:** a newer complete population set by province. **Problems:** none.
+
+### Algeria (overnight_v12)
+
+**Built and committed.** The 69 wilayas since the 2025 law (OpenStreetMap, credited; El Aricha made from its two daïras). Arabic and Tifinagh names on the cards. No games 5 and 6. Population: the 2008 census (the last), by the wilayas of 2025, adding up to 34,080,030.
+
+- **Tests:** `--maps dz`: 69 parts, 69 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic and Tifinagh names checked by eye in the dark theme. The quick set passed.
+- **Decisions to check:**
+  - **Population: the 2008 census**, Algeria's last count (a new one is planned); ONS's later estimates aren't published by the new wilayas. The card shows '(2008)'.
+  - **The card facts are fuller for the better-known wilayas** (Algiers, Oran, Constantine, Kabylie, the Aurès, the M'zab, the Hoggar and the Tassili...) and only the region for many of the 69, rather than guess: worth a pass to add more.
+  - El Aricha's 4 communes (El Aricha, El Gor, Sidi Djillali, El Bouihi) follow its Wikipedia article (citing the law); its 2008 population, 30,614, is theirs.
+  - The new wilayas' card kind says 'since 2019' or 'since 2025'.
+- **Waiting for data:** a newer official population by wilaya; El Aricha's own outline in OpenStreetMap (then it can come from there). **Problems:** none.
