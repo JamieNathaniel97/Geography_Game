@@ -119,3 +119,15 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - **Kalapani drawn as India governs it**, not as on Nepal's 2020 map (which the geoBoundaries outline follows): the app's rule for disputed areas (grey, with a card). The alternative is to leave Nepal's official outline, with the dispute card added to Sudurpashchim's.
   - Capitals: Lumbini's is Deukhuri (its permanent capital; Butwal, the former interim one, also counts) and Sudurpashchim's is Godawari (Dhangadhi also counts).
+
+### Uzbekistan (built 2026-12-02)
+
+- 12 regions, the Republic of Karakalpakstan and Tashkent city: 14 parts. Uzbek names in Latin (Fargʻona, Xorazm) and Cyrillic, and the usual English spellings, all count; Tashkent city and Tashkent Region never count for each other. `unit`: **"Regions"**.
+- Tashkent city taps correctly at every zoom (100%): no circle needed.
+- Shapes: Natural Earth's 14 (current); the Aral Sea's remains and lakes from the high-resolution shoreline.
+- Population: the Statistics Agency's estimates for 1 January 2025 (via City Population, saved in tools/downloads/uz/stat/); they add up to 37,543,167. Wikidata's were from mixed years.
+- **No games 5 and 6:** only Karakalpakstan's and Tashkent city's flags are on Commons; those two show on their cards.
+- Tests: `--maps uz`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 2 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Tashkent Region's capital is Nurafshon (its seat since 2017).
+  - Tashkent city's area is its article's 631 km² (after the recent expansions; 335 km² before).

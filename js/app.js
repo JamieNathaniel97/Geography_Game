@@ -245,6 +245,9 @@
     np: { a3: "NPL", name: "Nepal", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "nepal", count: 7, noFlags: true, lang: "Nepali", cont: "Asia",
       credit: "Provinces: geoBoundaries (Survey Department of Nepal), CC BY 3.0 IGO.",
       specials: [["Himalayan peak", "peak"], ["Main ethnic group", "ethnic"], ["Temple or stupa", "temple"]] },
+    // Uzbekistan: 12 regions, Karakalpakstan and Tashkent city; no flag games
+    uz: { a3: "UZB", name: "Uzbekistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "uzbekistan", count: 14, noFlags: true, lang: "Uzbek", cont: "Asia",
+      specials: [["Silk Road city", "silk"], ["Craft", "craft"], ["Khanate or empire", "khanate"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

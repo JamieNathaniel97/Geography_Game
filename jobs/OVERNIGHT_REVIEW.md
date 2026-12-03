@@ -153,3 +153,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - **Kalapani drawn as India governs it**, not as on Nepal's 2020 map (which the geoBoundaries outline follows): the app's rule for disputed areas (grey, with a card). The alternative is to leave Nepal's official outline, with the dispute card added to Sudurpashchim's.
   - Capitals: Lumbini's is Deukhuri (its permanent capital; Butwal, the former interim one, also counts) and Sudurpashchim's is Godawari (Dhangadhi also counts).
 - **Waiting for data:** the provinces' flags (if all 7 are adopted and on Commons, games 5 and 6 could follow). **Problems:** none.
+
+### Uzbekistan (overnight_v11)
+
+**Built and committed.** 12 regions, Karakalpakstan and Tashkent city. Latin and Cyrillic names count. No games 5 and 6. Population: the Statistics Agency, 1 January 2025, adding up to 37,543,167.
+
+- **Tests:** `--maps uz`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 2 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Tashkent Region's capital is Nurafshon (its seat since 2017).
+  - Tashkent city's area is its article's 631 km² (after the recent expansions; 335 km² before).
+- **Waiting for data:** none. **Problems:** none.

@@ -1,0 +1,722 @@
+[
+{
+"iso": "UZ-AN",
+"id": "UZ-AN",
+"name": "Andijan Region",
+"names": [
+"Andijan Region",
+"Andijan",
+"Andijon",
+"Андижон",
+"Andijon viloyati",
+"Andizhan"
+],
+"capitals": [
+"Andijan",
+"Andijon"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-AN",
+"info": {
+"abbr": "AN",
+"kind": "Region",
+"pop": 3461003,
+"popYear": "2025",
+"area": 4303,
+"flag": false,
+"facts": {
+"local": "Andijon viloyati",
+"known": "Uzbekistan's most crowded region, cotton and its car factory (Asaka)",
+"company": "UzAuto Motors (Asaka)",
+"person": "Babur (founder of the Mughal Empire, born in Andijan)",
+"silk": "Andijan, in the Fergana Valley",
+"craft": "Atlas silk weaving",
+"khanate": "The Kokand Khanate"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan"
+],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "uz/UZ-AN",
+"capLL": [
+[
+72.344,
+40.783
+]
+]
+},
+{
+"iso": "UZ-BU",
+"id": "UZ-BU",
+"name": "Bukhara Region",
+"names": [
+"Bukhara Region",
+"Bukhara",
+"Buxoro",
+"Бухоро",
+"Buxoro viloyati",
+"Bukhoro"
+],
+"capitals": [
+"Bukhara",
+"Buxoro"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-BU",
+"info": {
+"abbr": "BU",
+"kind": "Region",
+"pop": 2077025,
+"popYear": "2025",
+"area": 40216,
+"flag": false,
+"facts": {
+"local": "Buxoro viloyati",
+"landmark": "The Kalyan Minaret and the Ark fortress",
+"unesco": "The Historic Centre of Bukhara",
+"known": "Bukhara, a holy city of Islam with 140 monuments, and the Kyzylkum desert",
+"silk": "Bukhara",
+"craft": "Gold embroidery and carpets ('Bukhara' rugs)",
+"khanate": "The Emirate of Bukhara (to 1920)"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "uz/UZ-BU",
+"capLL": [
+[
+64.421,
+39.775
+]
+]
+},
+{
+"iso": "UZ-FA",
+"id": "UZ-FA",
+"name": "Fergana Region",
+"names": [
+"Fergana Region",
+"Fergana",
+"Fargʻona",
+"Фарғона",
+"Fargʻona viloyati",
+"Ferghana"
+],
+"capitals": [
+"Fergana",
+"Fargʻona",
+"Ferghana"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-FA",
+"info": {
+"abbr": "FA",
+"kind": "Region",
+"pop": 4144653,
+"popYear": "2025",
+"area": 6760,
+"flag": false,
+"facts": {
+"local": "Fargʻona viloyati",
+"known": "The Fergana Valley's silk, cotton and Rishton's blue pottery",
+"landmark": "Kokand's Khudayar Khan Palace",
+"silk": "Kokand and Margilan",
+"craft": "Rishton ceramics and Margilan's ikat silk",
+"khanate": "The Kokand Khanate (1709–1876)"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan",
+"Tajikistan"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "uz/UZ-FA",
+"capLL": [
+[
+71.784,
+40.387
+]
+]
+},
+{
+"iso": "UZ-JI",
+"id": "UZ-JI",
+"name": "Jizzakh Region",
+"names": [
+"Jizzakh Region",
+"Jizzakh",
+"Jizzax",
+"Жиззах",
+"Jizzax viloyati"
+],
+"capitals": [
+"Jizzakh",
+"Jizzax"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-JI",
+"info": {
+"abbr": "JI",
+"kind": "Region",
+"pop": 1537547,
+"popYear": "2025",
+"area": 21210,
+"flag": false,
+"facts": {
+"local": "Jizzax viloyati",
+"wonder": "Lake Aydar and the Nuratau mountains",
+"known": "The 'Hungry Steppe' farmland and Lake Aydar",
+"khanate": "Part of the Emirate of Bukhara"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan",
+"Tajikistan"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "uz/UZ-JI",
+"capLL": [
+[
+67.842,
+40.116
+]
+]
+},
+{
+"iso": "UZ-QR",
+"id": "UZ-QR",
+"name": "Karakalpakstan",
+"names": [
+"Karakalpakstan",
+"Republic of Karakalpakstan",
+"Qoraqalpogʻiston",
+"Qaraqalpaqstan",
+"Қорақалпоғистон"
+],
+"capitals": [
+"Nukus"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-QR",
+"info": {
+"abbr": "QR",
+"kind": "Autonomous republic",
+"pop": 2029718,
+"popYear": "2025",
+"area": 166590,
+"flag": true,
+"facts": {
+"local": "Qoraqalpogʻiston Respublikasi",
+"dialect": "Karakalpak, a Kazakh-like language, co-official",
+"wonder": "The Aral Sea's dried bed, now the Aralkum desert",
+"landmark": "The Savitsky Museum of Russian avant-garde art in Nukus",
+"known": "The shrinking Aral Sea, the Ustyurt plateau and Moynaq's ship graveyard",
+"craft": "Karakalpak felt and embroidery",
+"khanate": "Part of the Khanate of Khiva"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan",
+"Turkmenistan"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "uz/UZ-QR",
+"capLL": [
+[
+59.603,
+42.46
+]
+]
+},
+{
+"iso": "UZ-NG",
+"id": "UZ-NG",
+"name": "Namangan Region",
+"names": [
+"Namangan Region",
+"Namangan",
+"Наманган",
+"Namangan viloyati"
+],
+"capitals": [
+"Namangan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-NG",
+"info": {
+"abbr": "NG",
+"kind": "Region",
+"pop": 3131706,
+"popYear": "2025",
+"area": 7440,
+"flag": false,
+"facts": {
+"local": "Namangan viloyati",
+"known": "Namangan, Uzbekistan's third city, and its flower festival",
+"festival": "The Namangan Flower Festival",
+"craft": "Chust knives and skullcaps",
+"khanate": "The Kokand Khanate"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan",
+"Tajikistan"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "uz/UZ-NG",
+"capLL": [
+[
+71.673,
+40.998
+]
+]
+},
+{
+"iso": "UZ-NW",
+"id": "UZ-NW",
+"name": "Navoiy Region",
+"names": [
+"Navoiy Region",
+"Navoiy",
+"Навоий",
+"Navoiy viloyati",
+"Navoi"
+],
+"capitals": [
+"Navoiy",
+"Navoi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-NW",
+"info": {
+"abbr": "NW",
+"kind": "Region",
+"pop": 1094705,
+"popYear": "2025",
+"area": 111095,
+"flag": false,
+"facts": {
+"local": "Navoiy viloyati",
+"wonder": "The Kyzylkum desert and Lake Aydar (part)",
+"known": "The Kyzylkum desert, gold (Muruntau) and uranium mines",
+"company": "Navoi Mining and Metallurgical Company (Muruntau, one of the world's largest gold mines)",
+"silk": "Nurata and the caravan route to Bukhara",
+"khanate": "Part of the Emirate of Bukhara"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "uz/UZ-NW",
+"capLL": [
+[
+65.379,
+40.103
+]
+]
+},
+{
+"iso": "UZ-QA",
+"id": "UZ-QA",
+"name": "Qashqadaryo Region",
+"names": [
+"Qashqadaryo Region",
+"Qashqadaryo",
+"Қашқадарё",
+"Qashqadaryo viloyati",
+"Kashkadarya"
+],
+"capitals": [
+"Qarshi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-QA",
+"info": {
+"abbr": "QA",
+"kind": "Region",
+"pop": 3639318,
+"popYear": "2025",
+"area": 28568,
+"flag": false,
+"facts": {
+"local": "Qashqadaryo viloyati",
+"landmark": "Shahrisabz's Ak-Saray Palace",
+"unesco": "The Historic Centre of Shahrisabz",
+"person": "Timur (Tamerlane, born near Shahrisabz)",
+"known": "Timur's birthplace, Shahrisabz, and gas fields",
+"silk": "Shahrisabz",
+"khanate": "The Timurid Empire began here"
+},
+"coastal": false,
+"borders": [
+"Tajikistan",
+"Turkmenistan"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "uz/UZ-QA",
+"capLL": [
+[
+65.789,
+38.86
+]
+]
+},
+{
+"iso": "UZ-SA",
+"id": "UZ-SA",
+"name": "Samarkand Region",
+"names": [
+"Samarkand Region",
+"Samarkand",
+"Samarqand",
+"Самарқанд",
+"Samarqand viloyati"
+],
+"capitals": [
+"Samarkand",
+"Samarqand"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-SA",
+"info": {
+"abbr": "SA",
+"kind": "Region",
+"pop": 4297462,
+"popYear": "2025",
+"area": 16773,
+"flag": false,
+"facts": {
+"local": "Samarqand viloyati",
+"dish": "Samarkand plov and bread (non)",
+"landmark": "The Registan and the Gur-e-Amir, Timur's tomb",
+"unesco": "Samarkand – Crossroad of Cultures",
+"known": "Samarkand, Timur's capital and the jewel of the Silk Road",
+"silk": "Samarkand",
+"craft": "Silk paper (Konigil) and suzani embroidery",
+"khanate": "The Timurid Empire (capital Samarkand)"
+},
+"coastal": false,
+"borders": [
+"Tajikistan"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "uz/UZ-SA",
+"capLL": [
+[
+66.959,
+39.654
+]
+]
+},
+{
+"iso": "UZ-SI",
+"id": "UZ-SI",
+"name": "Sirdaryo Region",
+"names": [
+"Sirdaryo Region",
+"Sirdaryo",
+"Сирдарё",
+"Sirdaryo viloyati",
+"Syrdarya",
+"Syr Darya"
+],
+"capitals": [
+"Guliston",
+"Gulistan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-SI",
+"info": {
+"abbr": "SI",
+"kind": "Region",
+"pop": 930843,
+"popYear": "2025",
+"area": 5276,
+"flag": false,
+"facts": {
+"local": "Sirdaryo viloyati",
+"river": "Syr Darya",
+"known": "Cotton farms on the Syr Darya",
+"khanate": "The Kokand Khanate's western edge"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan",
+"Tajikistan"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "uz/UZ-SI",
+"capLL": [
+[
+68.784,
+40.49
+]
+]
+},
+{
+"iso": "UZ-SU",
+"id": "UZ-SU",
+"name": "Surxondaryo Region",
+"names": [
+"Surxondaryo Region",
+"Surxondaryo",
+"Сурхондарё",
+"Surxondaryo viloyati",
+"Surkhandarya"
+],
+"capitals": [
+"Termez",
+"Termiz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-SU",
+"info": {
+"abbr": "SU",
+"kind": "Region",
+"pop": 2945512,
+"popYear": "2025",
+"area": 20099,
+"flag": false,
+"facts": {
+"local": "Surxondaryo viloyati",
+"river": "Amu Darya (the Afghan border)",
+"high": "Khazret Sultan (4,643 m), Uzbekistan's highest point",
+"landmark": "Termez's Buddhist sites (Fayaz Tepe)",
+"known": "The warmest region, Termez on the Afghan border and old Buddhist ruins",
+"silk": "Termez",
+"khanate": "Ancient Bactria and the Kushan Empire"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"Tajikistan",
+"Turkmenistan"
+],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "uz/UZ-SU",
+"capLL": [
+[
+67.278,
+37.224
+]
+]
+},
+{
+"iso": "UZ-TK",
+"id": "UZ-TK",
+"name": "Tashkent",
+"names": [
+"Tashkent",
+"Tashkent city",
+"Toshkent",
+"Toshkent shahri",
+"Тошкент",
+"Ташкент"
+],
+"capitals": [
+"Tashkent",
+"Toshkent"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-TK",
+"info": {
+"abbr": "TK",
+"kind": "Capital city",
+"pop": 3112748,
+"popYear": "2025",
+"area": 631,
+"flag": true,
+"facts": {
+"local": "Toshkent shahri",
+"dish": "Plov, at the Central Asian Plov Centre",
+"club": "Pakhtakor Tashkent",
+"landmark": "The Tashkent Metro's ornate stations and the Hazrati Imam complex",
+"known": "The capital, Central Asia's largest city, rebuilt after the 1966 earthquake",
+"company": "Uzbekistan Airways and the national companies",
+"silk": "Tashkent (ancient Chach)",
+"khanate": "The Kokand Khanate, then Russian Turkestan's capital"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "uz/UZ-TK",
+"notTypo": [
+"Tashkent Region"
+],
+"capLL": [
+[
+69.279,
+41.311
+]
+]
+},
+{
+"iso": "UZ-TO",
+"id": "UZ-TO",
+"name": "Tashkent Region",
+"names": [
+"Tashkent Region",
+"Toshkent viloyati",
+"Тошкент вилояти",
+"Tashkent Oblast"
+],
+"capitals": [
+"Nurafshon",
+"Nurafshan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-TO",
+"info": {
+"abbr": "TO",
+"kind": "Region",
+"pop": 3108529,
+"popYear": "2025",
+"area": 15250,
+"flag": false,
+"facts": {
+"local": "Toshkent viloyati",
+"wonder": "Chimgan mountains and the Charvak reservoir",
+"known": "Chimgan's mountains, Almalyk's copper and Chirchiq's industry",
+"company": "Almalyk Mining and Metallurgical Complex",
+"khanate": "The Kokand Khanate"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan",
+"Kyrgyzstan",
+"Tajikistan"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "uz/UZ-TO",
+"notTypo": [
+"Tashkent"
+],
+"capLL": [
+[
+69.351,
+41.042
+]
+]
+},
+{
+"iso": "UZ-XO",
+"id": "UZ-XO",
+"name": "Xorazm Region",
+"names": [
+"Xorazm Region",
+"Xorazm",
+"Хоразм",
+"Xorazm viloyati",
+"Khorezm",
+"Khorazm"
+],
+"capitals": [
+"Urgench",
+"Urganch"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "UZ-XO",
+"info": {
+"abbr": "XO",
+"kind": "Region",
+"pop": 2032398,
+"popYear": "2025",
+"area": 6050,
+"flag": false,
+"facts": {
+"local": "Xorazm viloyati",
+"landmark": "Itchan Kala, Khiva's walled inner town",
+"unesco": "Itchan Kala (Khiva)",
+"known": "Khiva, a museum city in the desert, and the Amu Darya delta",
+"silk": "Khiva",
+"craft": "Wood carving (Khiva's carved columns)",
+"khanate": "The Khanate of Khiva (to 1920)"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "uz/UZ-XO",
+"capLL": [
+[
+60.633,
+41.55
+]
+]
+}
+]
