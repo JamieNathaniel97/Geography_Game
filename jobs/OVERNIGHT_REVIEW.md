@@ -82,3 +82,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Population: the census with imputed non-respondents (3,499,451), INE's headline figure; the people actually counted (3,444,263) is the alternative. The departments add up to one less than INE's total (a rounding in the sources).
   - Montevideo's card has no flag or arms (its flag isn't on Commons).
 - **Waiting for data:** Montevideo's and Tacuarembó's flags (games 5 and 6 would need all 19). **Problems:** none.
+
+### Bolivia (overnight_v10)
+
+**Built and committed.** 9 departments. Spanish names with the Quechua name on the card. Games 5 and 6: the department flags (9). Population: the 2024 census (INE), adding up to 11,365,333.
+
+- **Tests:** `--maps bo`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes). The quick set passed.
+- **Decisions to check:**
+  - Chuquisaca's capital is Sucre (Bolivia's constitutional capital) and La Paz Department's is La Paz (the seat of government); the card says which is which in the facts.
+  - The card's local name is the Quechua name (with Guaraní for Beni, Aymara for Oruro), from Wikidata.
+- **Waiting for data:** none. **Problems:** none.

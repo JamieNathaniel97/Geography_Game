@@ -145,6 +145,8 @@
     // the overnight_v10 maps
     // Uruguay: transverse Mercator on 56°W
     uruguay: { name: "Uruguay", factory: () => d3.geoTransverseMercator().rotate([56, 0]), wrap: false, fit: true },
+    // Bolivia: transverse Mercator on 64°W
+    bolivia: { name: "Bolivia", factory: () => d3.geoTransverseMercator().rotate([64, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

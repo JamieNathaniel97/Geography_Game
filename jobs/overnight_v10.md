@@ -89,3 +89,14 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
   - **Coat-of-arms games instead?** All 19 coats of arms are downloaded (tools/downloads/uy/coats/): games 5 and 6 could use them, as Hungary's and Croatia's do. The batch file said flags or none, so none for now.
   - Population: the census with imputed non-respondents (3,499,451), INE's headline figure; the people actually counted (3,444,263) is the alternative. The departments add up to one less than INE's total (a rounding in the sources).
   - Montevideo's card has no flag or arms (its flag isn't on Commons).
+
+### Bolivia (built 2026-12-02)
+
+- 9 departments: 9 parts. Spanish names, with the Quechua (and Aymara or Guaraní) name on the card. `unit`: **"Departments"**.
+- Shapes: Natural Earth's 9 departments (current). Landlocked: Lake Titicaca from the high-resolution shoreline. Sea access (lost to Chile in 1884) is history, not a dispute area.
+- Population: the 2024 census (INE, via Wikidata); they add up to the national total, 11,365,333.
+- **Games 5 and 6: the department flags (official, all 9).**
+- Tests: `--maps bo`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Chuquisaca's capital is Sucre (Bolivia's constitutional capital) and La Paz Department's is La Paz (the seat of government); the card says which is which in the facts.
+  - The card's local name is the Quechua name (with Guaraní for Beni, Aymara for Oruro), from Wikidata.

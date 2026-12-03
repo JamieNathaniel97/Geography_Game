@@ -223,6 +223,9 @@
     // Uruguay: 19 departments; no flag games (17 of 19 flags on Commons, shown on their cards)
     uy: { a3: "URY", name: "Uruguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "uruguay", count: 19, noFlags: true, lang: "Spanish", cont: "South America",
       specials: [["Coast or interior", "zone"], ["Beach or port", "beach"], ["Gaucho, mate or asado", "gaucho"]] },
+    // Bolivia: 9 departments; flags
+    bo: { a3: "BOL", name: "Bolivia", noun: "department", nouns: "departments", Nouns: "Departments", style: "bolivia", count: 9, lang: "Quechua and Aymara", cont: "South America",
+      specials: [["Altiplano, valleys or lowlands", "zone"], ["Indigenous language", "lang"], ["Salt flat, lake or mine", "salt"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
