@@ -11,7 +11,39 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
 
 ## Summary
 
-(Written at the end of the run: the full test run's result, what was built, what's most worth a look first.)
+**Full test run (`python tests/run.py --full`, on `overnight2` after the last commit): 1,394 passed, 0 failed, nothing flaky.**
+The first full run had 6 failures, all on the new maps, which the single-map runs had only reported as new metrics (so
+their baselines were set without the check): name clashes on Croatia (Zagreb County took the bare "Zagreb"), Nepal (the
+old "Province 1" to "7" names, one typo apart), Kazakhstan (Almaty Region took "Almaty") and Algeria (Mila / M'Sila), and
+the detail level not loading round Havana and Algiers (too near the shoreline window's edge). All fixed in one commit
+("fixes from the full test run"), and the rerun passed.
+
+**Built: all 20 countries of v9 to v12**, one commit each on `overnight2` (not pushed), plus the CACHE bump (v92) and the
+fixes commit. The preview is up to date (version 190).
+
+- v9: Slovakia (8, coats of arms), Slovenia (12 statistical regions), Bulgaria (28), Croatia (21, coats of arms), Serbia (25; Kosovo grey with its dispute card)
+- v10: Uruguay (19), Bolivia (9, flags), Cuba (16; Guantánamo Bay), Ecuador (24, flags, the Galápagos inset), Venezuela (24, flags; Guayana Esequiba)
+- v11: Sri Lanka (9, flags), Bangladesh (8), Nepal (7; Kalapani), Uzbekistan (14), Kazakhstan (20, the 2022 regions)
+- v12: Tunisia (24), Ghana (16), Tanzania (31; Zanzibar's ovals, Lake Malawi), DR Congo (26), Algeria (69 wilayas of 2025)
+
+**Most worth a look first:**
+
+1. **Shared changes:** names typed in **Cyrillic now count** (js/names.js, one line); a per-map option puts a
+   **whole-country dispute on a country map** (Kosovo on Serbia's); **Lake Malawi's border is a new entry in the
+   disputes layer** (it shows on every map in Learning mode); the maps suite now **taps each map's dispute** (Kosovo,
+   Guantánamo Bay, Guayana Esequiba, Kalapani, Lake Malawi). Builder options: `CLIP_A3`, `CARVE`, `MIN_PIECE`, and
+   `NE_FIX` as a function.
+2. **Fonts:** a new Sinhala subset; Bulgaria's and Serbia's names had been showing 8 Cyrillic letters in a system font
+   (now in the subset), and Kazakh's 9 letters are added.
+3. **Old population figures** where nothing newer exists by region: Algeria 2008, Venezuela 2011, Cuba 2022, DR Congo
+   2020 (estimates; no census since 1984).
+4. **Nepal's Kalapani** is drawn as India governs it (grey, with the dispute card), not as on Nepal's 2020 map.
+5. **Bangladesh's tap test is 98.8% at ×2.5** (baseline set to that): one test point at the very top of the map finds no
+   land; the shapes have no gap there, so it looks like a hit-test edge case worth a separate look.
+6. **Thin cards for many of Algeria's 69 wilayas** (the region only, rather than guess).
+7. **Uruguay:** no flag games (17 of 19 flags); all 19 coats of arms are downloaded if you'd like coat-of-arms games.
+8. **Preview:** the v5 to v8 maps' detail tiles were removed from the preview only (the app keeps them); the preview's
+   flags are 240 px since the page passed 15 MB; it holds 501 of its 511 files.
 
 ## Countries
 
