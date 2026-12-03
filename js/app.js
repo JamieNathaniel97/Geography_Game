@@ -226,6 +226,9 @@
     // Bolivia: 9 departments; flags
     bo: { a3: "BOL", name: "Bolivia", noun: "department", nouns: "departments", Nouns: "Departments", style: "bolivia", count: 9, lang: "Quechua and Aymara", cont: "South America",
       specials: [["Altiplano, valleys or lowlands", "zone"], ["Indigenous language", "lang"], ["Salt flat, lake or mine", "salt"]] },
+    // Cuba: 15 provinces and Isla de la Juventud; Guantánamo Bay from the disputes layer; no flag games (10 coats of arms, on their cards)
+    cu: { a3: "CUB", name: "Cuba", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cuba", count: 16, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Music or dance", "music"], ["Cigars, sugar or rum", "cigar"], ["Revolution site", "revolution"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

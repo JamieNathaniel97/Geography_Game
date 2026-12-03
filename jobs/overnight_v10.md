@@ -100,3 +100,15 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Chuquisaca's capital is Sucre (Bolivia's constitutional capital) and La Paz Department's is La Paz (the seat of government); the card says which is which in the facts.
   - The card's local name is the Quechua name (with Guaraní for Beni, Aymara for Oruro), from Wikidata.
+
+### Cuba (built 2026-12-02)
+
+- 15 provinces (the 2011 map, with Artemisa and Mayabeque) and the special municipality of Isla de la Juventud: 16 parts. `unit`: **"Provinces"**.
+- **Guantánamo Bay** is the disputes layer's (Natural Earth keeps the naval base apart, so it's grey): a tap on it in Learning mode opens its dispute card (US naval base since 1903; Cuba has refused the rent since 1959).
+- Shapes: Natural Earth's 16 (current, the 2011 map); the coast and cays from the high-resolution shoreline.
+- Population: ONEI's estimates for 31 December 2022, the latest by province (via City Population, saved in tools/downloads/cu/onei/); they add up to 11,089,511. Wikidata had only a few provinces' figures.
+- **No games 5 and 6:** the provincial flags aren't official; the 10 provincial coats of arms on Commons show on their cards.
+- Tests: `--maps cu`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 10 coats of arms (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guantánamo Bay opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - Population: ONEI's 31 December 2022 estimates by province (taken from City Population's tables of ONEI figures, as ONEI's own site wasn't reachable for a script); ONEI has published a lower national figure since (about 10 million for 2024, after emigration), but not by province.
+  - The 10 provincial coats of arms on Commons show on those cards; the other 6 have none.

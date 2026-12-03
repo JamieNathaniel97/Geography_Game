@@ -1,0 +1,728 @@
+[
+{
+"iso": "CU-15",
+"id": "CU-15",
+"name": "Artemisa Province",
+"names": [
+"Artemisa Province",
+"Artemisa",
+"Provincia de Artemisa"
+],
+"capitals": [
+"Artemisa"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 512819,
+"popYear": "2022",
+"area": 4004,
+"flag": false,
+"facts": {
+"known": "Cuba's newest province (2011) and the port of Mariel",
+"landmark": "The Mariel Special Development Zone and the Las Terrazas eco-village",
+"wonder": "Sierra del Rosario Biosphere Reserve",
+"cigar": "Tobacco and sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 16
+},
+"flagKey": "cu/CU-15",
+"capLL": [
+[
+-82.762,
+22.814
+]
+]
+},
+{
+"iso": "CU-09",
+"id": "CU-09",
+"name": "Camagüey Province",
+"names": [
+"Camagüey Province",
+"Camagüey",
+"Provincia de Camagüey"
+],
+"capitals": [
+"Camagüey"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 756064,
+"popYear": "2022",
+"area": 15414,
+"flag": true,
+"facts": {
+"landmark": "Camagüey's maze of streets and its tinajones (clay jars)",
+"unesco": "The Historic Centre of Camagüey",
+"known": "Cattle, a maze-like colonial city and Santa Lucía beach",
+"wonder": "Santa Lucía's coral reef",
+"cigar": "Sugar and cattle"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 16
+},
+"flagKey": "cu/CU-09",
+"capLL": [
+[
+-77.917,
+21.381
+]
+]
+},
+{
+"iso": "CU-08",
+"id": "CU-08",
+"name": "Ciego de Ávila Province",
+"names": [
+"Ciego de Ávila Province",
+"Ciego de Ávila",
+"Provincia de Ciego de Ávila"
+],
+"capitals": [
+"Ciego de Ávila"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 430507,
+"popYear": "2022",
+"area": 6947,
+"flag": false,
+"facts": {
+"wonder": "Cayo Coco and Cayo Guillermo",
+"known": "Beaches on the cays and pineapples",
+"landmark": "Morón's crowing rooster and the Trocha fortifications",
+"cigar": "Pineapples and sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 16
+},
+"flagKey": "cu/CU-08",
+"capLL": [
+[
+-78.763,
+21.84
+]
+]
+},
+{
+"iso": "CU-06",
+"id": "CU-06",
+"name": "Cienfuegos Province",
+"names": [
+"Cienfuegos Province",
+"Cienfuegos",
+"Provincia de Cienfuegos"
+],
+"capitals": [
+"Cienfuegos"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 401738,
+"popYear": "2022",
+"area": 4187,
+"flag": true,
+"facts": {
+"landmark": "Cienfuegos's French-founded centre and the Tomás Terry Theatre",
+"unesco": "The Urban Historic Centre of Cienfuegos",
+"known": "'The Pearl of the South', founded by French settlers in 1819",
+"music": "Benny Moré, the 'Bárbaro del Ritmo', born near Cienfuegos",
+"wonder": "El Nicho waterfalls"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 16
+},
+"flagKey": "cu/CU-06",
+"capLL": [
+[
+-80.435,
+22.146
+]
+]
+},
+{
+"iso": "CU-12",
+"id": "CU-12",
+"name": "Granma Province",
+"names": [
+"Granma Province",
+"Granma",
+"Provincia de Granma"
+],
+"capitals": [
+"Bayamo"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 804331,
+"popYear": "2022",
+"area": 8377,
+"flag": true,
+"facts": {
+"wonder": "Desembarco del Granma National Park",
+"unesco": "Desembarco del Granma National Park",
+"historic": "Bayamo, where the war of independence began (1868)",
+"known": "Where the Granma yacht landed and the national anthem was first sung (Bayamo)",
+"revolution": "The Granma landing (1956) and the Sierra Maestra command post (La Plata)",
+"music": "Changüí and son from the Sierra Maestra"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 16
+},
+"flagKey": "cu/CU-12",
+"capLL": [
+[
+-76.643,
+20.379
+]
+]
+},
+{
+"iso": "CU-14",
+"id": "CU-14",
+"name": "Guantánamo Province",
+"names": [
+"Guantánamo Province",
+"Guantánamo",
+"Provincia de Guantánamo"
+],
+"capitals": [
+"Guantánamo"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 500153,
+"popYear": "2022",
+"area": 6164,
+"flag": false,
+"facts": {
+"wonder": "Alejandro de Humboldt National Park",
+"unesco": "Alejandro de Humboldt National Park",
+"landmark": "Baracoa, Cuba's first Spanish town (1511)",
+"known": "Baracoa's cocoa, the Guantánamo Bay naval base and 'Guantanamera'",
+"music": "Changüí, and the song 'Guantanamera'",
+"cigar": "Baracoa's cocoa and coconuts"
+},
+"coastal": true,
+"borders": [
+"USNB Guantanamo Bay"
+],
+"areaRank": 11,
+"of": 16
+},
+"flagKey": "cu/CU-14",
+"capLL": [
+[
+-75.209,
+20.144
+]
+]
+},
+{
+"iso": "CU-03",
+"id": "CU-03",
+"name": "Havana Province",
+"names": [
+"Havana Province",
+"Havana",
+"Provincia de Havana",
+"La Habana",
+"Ciudad de La Habana",
+"Havana City",
+"Habana"
+],
+"capitals": [
+"Havana",
+"La Habana",
+"Habana"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 2137847,
+"popYear": "2022",
+"area": 728,
+"flag": true,
+"facts": {
+"dish": "Ropa vieja and Cuban sandwiches",
+"drink": "The mojito and the daiquiri (El Floridita)",
+"festival": "Havana Jazz Festival and the Havana Biennial",
+"club": "Industriales (baseball)",
+"landmark": "The Malecón, El Capitolio and the Morro Castle",
+"unesco": "Old Havana and its fortifications",
+"person": "José Martí (poet and independence hero, born in Havana)",
+"known": "The capital: old cars, the Malecón and colonial Old Havana",
+"company": "Havana Club (rum) and the cigar factories",
+"music": "Son, mambo and the Buena Vista Social Club",
+"cigar": "Havana cigars (Partagás, Cohiba)",
+"revolution": "The Museum of the Revolution and the Plaza de la Revolución"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 16
+},
+"flagKey": "cu/CU-03",
+"capLL": [
+[
+-82.383,
+23.133
+]
+]
+},
+{
+"iso": "CU-11",
+"id": "CU-11",
+"name": "Holguín Province",
+"names": [
+"Holguín Province",
+"Holguín",
+"Provincia de Holguín"
+],
+"capitals": [
+"Holguín"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 1006834,
+"popYear": "2022",
+"area": 9210,
+"flag": true,
+"facts": {
+"landmark": "Guardalavaca's beaches and Christopher Columbus's landing place (Bariay, 1492)",
+"historic": "Columbus's first landing in Cuba (1492)",
+"known": "Beaches, nickel mining at Moa and Fidel Castro's birthplace (Birán)",
+"person": "Fidel Castro (born in Birán)",
+"company": "Nickel mines (Moa)",
+"revolution": "Birán, where Fidel and Raúl Castro were born"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 16
+},
+"flagKey": "cu/CU-11",
+"capLL": [
+[
+-76.263,
+20.887
+]
+]
+},
+{
+"iso": "CU-99",
+"id": "CU-99",
+"name": "Isla de la Juventud",
+"names": [
+"Isla de la Juventud",
+"Isle of Youth",
+"Isle of Pines",
+"Isla de Pinos",
+"Municipio Especial Isla de la Juventud"
+],
+"capitals": [
+"Nueva Gerona"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-99",
+"info": {
+"abbr": "99",
+"kind": "Special municipality",
+"pop": 83583,
+"popYear": "2022",
+"area": 2419,
+"flag": true,
+"facts": {
+"known": "The 'Isle of Pines', said to have inspired 'Treasure Island', and its old Presidio prison",
+"landmark": "The Presidio Modelo, where Fidel Castro was jailed",
+"wonder": "Punta Francés marine park, for diving",
+"revolution": "The Presidio Modelo, where Fidel Castro was jailed after Moncada (1953–55)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 16
+},
+"flagKey": "cu/CU-99",
+"capLL": [
+[
+-82.802,
+21.886
+]
+]
+},
+{
+"iso": "CU-10",
+"id": "CU-10",
+"name": "Las Tunas Province",
+"names": [
+"Las Tunas Province",
+"Las Tunas",
+"Provincia de Las Tunas"
+],
+"capitals": [
+"Las Tunas"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 528853,
+"popYear": "2022",
+"area": 6595,
+"flag": true,
+"facts": {
+"known": "The 'Balcony of the East' and its sculptures",
+"festival": "Jornada Cucalambeana, a festival of country poetry (décimas)",
+"music": "Décima and punto guajiro",
+"cigar": "Sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 16
+},
+"flagKey": "cu/CU-10",
+"capLL": [
+[
+-76.951,
+20.962
+]
+]
+},
+{
+"iso": "CU-04",
+"id": "CU-04",
+"name": "Matanzas Province",
+"names": [
+"Matanzas Province",
+"Matanzas",
+"Provincia de Matanzas"
+],
+"capitals": [
+"Matanzas"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 710127,
+"popYear": "2022",
+"area": 11798,
+"flag": true,
+"facts": {
+"wonder": "Varadero beach and the Zapata Swamp (Bay of Pigs)",
+"landmark": "Varadero and Matanzas's bridges",
+"historic": "Matanzas, 'the Athens of Cuba'",
+"known": "Varadero's 20 km beach and the Bay of Pigs",
+"music": "Rumba, born in Matanzas",
+"cigar": "Sugar mills",
+"revolution": "The Bay of Pigs (Playa Girón), 1961"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 16
+},
+"flagKey": "cu/CU-04",
+"capLL": [
+[
+-81.578,
+23.041
+]
+]
+},
+{
+"iso": "CU-16",
+"id": "CU-16",
+"name": "Mayabeque Province",
+"names": [
+"Mayabeque Province",
+"Mayabeque",
+"Provincia de Mayabeque"
+],
+"capitals": [
+"San José de las Lajas"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 381104,
+"popYear": "2022",
+"area": 3733,
+"flag": false,
+"facts": {
+"known": "Cuba's newest province (2011), with farms and the Hershey electric railway",
+"landmark": "The Hershey Train from Havana to Matanzas",
+"cigar": "Sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 16
+},
+"flagKey": "cu/CU-16",
+"capLL": [
+[
+-82.152,
+22.961
+]
+]
+},
+{
+"iso": "CU-01",
+"id": "CU-01",
+"name": "Pinar del Río Province",
+"names": [
+"Pinar del Río Province",
+"Pinar del Río",
+"Provincia de Pinar del Río"
+],
+"capitals": [
+"Pinar del Río"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 575545,
+"popYear": "2022",
+"area": 8885,
+"flag": true,
+"facts": {
+"wonder": "The Viñales Valley, with its limestone mogotes",
+"unesco": "Viñales Valley",
+"known": "The best tobacco in the world (Vuelta Abajo) and Viñales",
+"landmark": "Viñales's mogotes and the Indian Cave",
+"music": "Punto guajiro (country music)",
+"cigar": "Vuelta Abajo tobacco, for Havana's cigars"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 16
+},
+"flagKey": "cu/CU-01",
+"capLL": [
+[
+-83.698,
+22.417
+]
+]
+},
+{
+"iso": "CU-07",
+"id": "CU-07",
+"name": "Sancti Spíritus Province",
+"names": [
+"Sancti Spíritus Province",
+"Sancti Spíritus",
+"Provincia de Sancti Spíritus"
+],
+"capitals": [
+"Sancti Spíritus"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 459173,
+"popYear": "2022",
+"area": 6780,
+"flag": false,
+"facts": {
+"landmark": "Trinidad's colonial town",
+"unesco": "Trinidad and the Valley de los Ingenios (sugar mills)",
+"known": "Trinidad, the Valley of the Sugar Mills and the Escambray",
+"wonder": "Topes de Collantes, in the Escambray mountains",
+"cigar": "Sugar: the Valley de los Ingenios",
+"music": "Trinidad's son and the Escambray's music"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 16
+},
+"flagKey": "cu/CU-07",
+"capLL": [
+[
+-79.443,
+21.93
+]
+]
+},
+{
+"iso": "CU-13",
+"id": "CU-13",
+"name": "Santiago de Cuba Province",
+"names": [
+"Santiago de Cuba Province",
+"Santiago de Cuba",
+"Provincia de Santiago de Cuba"
+],
+"capitals": [
+"Santiago de Cuba",
+"Santiago"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 1037339,
+"popYear": "2022",
+"area": 6277,
+"flag": false,
+"facts": {
+"festival": "The Santiago carnival",
+"landmark": "El Morro (San Pedro de la Roca) and the Cobre basilica",
+"unesco": "San Pedro de la Roca Castle and the first coffee plantations",
+"high": "Pico Turquino (1,974 m), Cuba's highest point",
+"known": "Cuba's second city, the birthplace of son and the carnival",
+"music": "Son and the trova: the cradle of Cuban son",
+"revolution": "The Moncada Barracks attack (26 July 1953)",
+"cigar": "Coffee and rum (the first Bacardí distillery)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 16
+},
+"flagKey": "cu/CU-13",
+"capLL": [
+[
+-75.822,
+20.025
+]
+]
+},
+{
+"iso": "CU-05",
+"id": "CU-05",
+"name": "Villa Clara Province",
+"names": [
+"Villa Clara Province",
+"Villa Clara",
+"Provincia de Villa Clara"
+],
+"capitals": [
+"Santa Clara"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "CU-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 763494,
+"popYear": "2022",
+"area": 8413,
+"flag": true,
+"facts": {
+"landmark": "The Che Guevara Mausoleum, Santa Clara",
+"known": "Santa Clara, Che Guevara's memorial and the Cayo Santa María beaches",
+"revolution": "The Battle of Santa Clara (1958) and the armoured train",
+"music": "Parrandas of Remedios (a Christmas carnival)",
+"cigar": "Tobacco and sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 16
+},
+"flagKey": "cu/CU-05",
+"capLL": [
+[
+-79.964,
+22.407
+]
+]
+}
+]

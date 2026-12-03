@@ -92,3 +92,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Chuquisaca's capital is Sucre (Bolivia's constitutional capital) and La Paz Department's is La Paz (the seat of government); the card says which is which in the facts.
   - The card's local name is the Quechua name (with Guaraní for Beni, Aymara for Oruro), from Wikidata.
 - **Waiting for data:** none. **Problems:** none.
+
+### Cuba (overnight_v10)
+
+**Built and committed.** 15 provinces and Isla de la Juventud. Guantánamo Bay opens its dispute card. No games 5 and 6. Population: ONEI's estimates for 31 December 2022 (the latest by province), adding up to 11,089,511.
+
+- **Tests:** `--maps cu`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 10 coats of arms (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guantánamo Bay opens its dispute card (new check). The quick set passed.
+- **Decisions to check:**
+  - Population: ONEI's 31 December 2022 estimates by province (taken from City Population's tables of ONEI figures, as ONEI's own site wasn't reachable for a script); ONEI has published a lower national figure since (about 10 million for 2024, after emigration), but not by province.
+  - The 10 provincial coats of arms on Commons show on those cards; the other 6 have none.
+- **Waiting for data:** a newer population figure by province (ONEI's 2023 or 2024 yearbook). **Problems:** none.
