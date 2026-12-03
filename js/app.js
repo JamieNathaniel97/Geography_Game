@@ -248,6 +248,10 @@
     // Uzbekistan: 12 regions, Karakalpakstan and Tashkent city; no flag games
     uz: { a3: "UZB", name: "Uzbekistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "uzbekistan", count: 14, noFlags: true, lang: "Uzbek", cont: "Asia",
       specials: [["Silk Road city", "silk"], ["Craft", "craft"], ["Khanate or empire", "khanate"]] },
+    // Kazakhstan: 17 regions (the 2022 map, from OpenStreetMap, credited) and 3 cities; no flag games
+    kz: { a3: "KAZ", name: "Kazakhstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kazakhstan", count: 20, noFlags: true, lang: "Kazakh", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Steppe, desert or mountains", "land"], ["Mineral resource", "mineral"], ["Nomadic heritage or space", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

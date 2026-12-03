@@ -131,3 +131,17 @@ Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
 - **Decisions to check:**
   - Tashkent Region's capital is Nurafshon (its seat since 2017).
   - Tashkent city's area is its article's 631 km² (after the recent expansions; 335 km² before).
+
+### Kazakhstan (built 2026-12-02)
+
+- 17 regions (the 2022 map, with Abai, Jetisu and Ulytau) and the 3 cities of republican significance (Astana, Almaty, Shymkent): 20 parts. Names in Latin (both spellings: Aktobe and Aqtöbe...) and Kazakh Cyrillic count; Kazakh names on the card. Almaty city and Almaty Region never count for each other. `unit`: **"Regions"**.
+- The 3 cities tap correctly at every zoom (100%), with the app's adaptive circles where they're small.
+- Baikonur (leased to Russia) is the disputes layer's ring inside Kyzylorda Region, with its card; Kyzylorda's card mentions the cosmodrome.
+- Shapes: OpenStreetMap's regions (tools/downloads/kz/osm/admin4.geojson; ODbL, credited), the only source with the 2022 regions. Two new builder options: `CARVE` (OpenStreetMap's Akmola, Almaty and Turkistan regions overlap their cities, which the cleaning would otherwise swallow) and `CLIP_A3` (cut to Natural Earth's outline: OpenStreetMap's run out into the Caspian).
+- Population: the Bureau of National Statistics' estimates for 1 January 2026 (via City Population, saved in tools/downloads/kz/stat/); they add up to 20,499,822.
+- **No games 5 and 6** (the regions have emblems, not flags; 6 flags and 18 emblems on Commons).
+- Fonts: the Cyrillic subset gained the 9 Kazakh letters (ә ғ қ ң ө ұ ү һ і).
+- Tests: `--maps kz`: 20 parts, 20 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Kazakh Cyrillic checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - Almaty Region's capital is Konaev (since 2022; Qonayev and Kunayev count too).
+  - The regions are cut to Natural Earth's outline of Kazakhstan, so the borders match the grey neighbours; OpenStreetMap's own outline differs by up to a few kilometres in places.

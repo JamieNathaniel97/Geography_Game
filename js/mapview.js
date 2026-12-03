@@ -162,6 +162,8 @@
     nepal: { name: "Nepal", factory: () => d3.geoTransverseMercator().rotate([-84, 0]), wrap: false, fit: true },
     // Uzbekistan: Lambert conformal conic, parallels 38°N and 44°N
     uzbekistan: { name: "Uzbekistan", factory: () => d3.geoConicConformal().parallels([38, 44]).rotate([-64, 0]), wrap: false, fit: true },
+    // Kazakhstan: Lambert conformal conic, parallels 45°N and 51°N, centre 67°E
+    kazakhstan: { name: "Kazakhstan", factory: () => d3.geoConicConformal().parallels([45, 51]).rotate([-67, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

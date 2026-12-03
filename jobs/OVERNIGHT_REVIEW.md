@@ -163,3 +163,13 @@ calls, with the alternative), **waiting for data** (parts ready to drop in) and 
   - Tashkent Region's capital is Nurafshon (its seat since 2017).
   - Tashkent city's area is its article's 631 km² (after the recent expansions; 335 km² before).
 - **Waiting for data:** none. **Problems:** none.
+
+### Kazakhstan (overnight_v11)
+
+**Built and committed.** 17 regions (the 2022 map, from OpenStreetMap, credited) and Astana, Almaty and Shymkent. No games 5 and 6. Population: the Bureau of National Statistics, 1 January 2026, adding up to 20,499,822.
+
+- **Tests:** `--maps kz`: 20 parts, 20 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Kazakh Cyrillic checked by eye in the dark theme. The quick set passed.
+- **Decisions to check:**
+  - Almaty Region's capital is Konaev (since 2022; Qonayev and Kunayev count too).
+  - The regions are cut to Natural Earth's outline of Kazakhstan, so the borders match the grey neighbours; OpenStreetMap's own outline differs by up to a few kilometres in places.
+- **Waiting for data:** none. **Problems:** none.
