@@ -147,6 +147,31 @@ COUNTRIES = {
     "ci": ("Côte d'Ivoire", "CI-", "fr", ["Districts of Ivory Coast", "Regions of Ivory Coast"], [(-8.7, 4.3, -2.4, 10.8)]),
     "mm": ("Myanmar", "MM-", "my", ["Administrative divisions of Myanmar", "States and regions of Myanmar"], [(92.1, 9.5, 101.2, 28.6)]),
     "mn": ("Mongolia", "MN-", "mn", ["Provinces of Mongolia"], [(87.7, 41.5, 119.95, 52.2)]),
+    # overnight_v17 (Africa I, 2026-12-04)
+    "ao": ("Angola", "AO-", "pt", ["Provinces of Angola", "Cabinda Province", "Icolo e Bengo Province", "Moxico Leste Province"], [(11.6, -18.1, 24.1, -4.3)]),
+    "mg": ("Madagascar", "MG-", ["mg", "fr"], ["Regions of Madagascar", "Provinces of Madagascar"], [(43.1, -25.7, 50.6, -11.9)]),
+    "zm": ("Zambia", "ZM-", None, ["Provinces of Zambia"], [(21.9, -18.1, 33.8, -8.2)]),
+    "cm": ("Cameroon", "CM-", ["fr"], ["Regions of Cameroon", "Anglophone Crisis"], [(8.4, 1.6, 16.2, 13.1)]),
+    "sn": ("Senegal", "SN-", ["fr", "wo"], ["Regions of Senegal", "Departments of Senegal", "Casamance"], [(-17.6, 12.2, -11.3, 16.8)]),
+    # overnight_v18 (Asia)
+    "af": ("Afghanistan", "AF-", ["ps", "fa"], ["Provinces of Afghanistan"], [(60.4, 29.3, 75.0, 38.5)]),
+    "kh": ("Cambodia", "KH-", "km", ["Provinces of Cambodia"], [(102.3, 9.9, 107.7, 14.7)]),
+    "la": ("Laos", "LA-", "lo", ["Provinces of Laos"], [(100.0, 13.9, 107.7, 22.6)]),
+    "tw": ("Taiwan", "TW-", "zh", ["List of administrative divisions of Taiwan", "Kinmen", "Matsu Islands", "Penghu"], [(118.1, 21.8, 122.1, 26.4)]),
+    "kg": ("Kyrgyzstan", "KG-", ["ky", "ru"], ["Regions of Kyrgyzstan", "Sokh District", "Shakhimardan", "Vorukh"], [(69.2, 39.1, 80.3, 43.3)]),
+    # overnight_v19 (the Americas and Oceania)
+    "py": ("Paraguay", "PY-", ["es", "gn"], ["Departments of Paraguay"], [(-62.7, -27.7, -54.2, -19.2)]),
+    "ni": ("Nicaragua", "NI-", "es", ["Departments of Nicaragua", "Corn Islands"], [(-87.7, 10.7, -82.6, 15.1)]),
+    "sv": ("El Salvador", "SV-", "es", ["Departments of El Salvador", "Municipalities of El Salvador"], [(-90.2, 13.1, -87.6, 14.5)]),
+    "ht": ("Haiti", "HT-", ["fr", "ht"], ["Departments of Haiti", "Arrondissements of Haiti", "Navassa Island"], [(-75.1, 17.9, -71.6, 20.1)]),
+    "pg": ("Papua New Guinea", "PG-", None, ["Provinces of Papua New Guinea", "Autonomous Region of Bougainville", "2019 Bougainvillean independence referendum"],
+           [(140.8, -11.7, 156.0, -0.8)]),
+    # overnight_v20 (Africa II)
+    "zw": ("Zimbabwe", "ZW-", None, ["Provinces of Zimbabwe"], [(25.2, -22.5, 33.1, -15.6)]),
+    "sd": ("Sudan", "SD-", "ar", ["States of Sudan", "Abyei", "Hala'ib Triangle"], [(21.8, 8.6, 38.7, 23.2)]),
+    "ml": ("Mali", "ML-", "fr", ["Regions of Mali", "Taoudénit Region", "Ménaka Region"], [(-12.3, 10.1, 4.3, 25.1)]),
+    "rw": ("Rwanda", "RW-", ["rw", "fr"], ["Provinces of Rwanda", "Districts of Rwanda"], [(28.8, -2.9, 30.95, -1.0)]),
+    "na": ("Namibia", "NA-", None, ["Regions of Namibia"], [(11.7, -29.0, 25.3, -16.9)]),
 }
 
 
@@ -160,9 +185,16 @@ def get_json(url, tries=6):
     raise SystemExit("gave up: " + url[:120])
 
 
+# Countries whose current parts have no ISO 3166-2 codes: the parts are picked by their Wikidata class instead, keyed by
+# the prefix and their Wikidata id. Madagascar: ISO still lists the 6 provinces abolished in 2009, not the 23 regions.
+WD_CLASS = {"MG-": "Q971831"}
+
+
 def wikidata(prefix):
+    sel = (f'?item wdt:P31 wd:{WD_CLASS[prefix]} . OPTIONAL {{ ?item wdt:P300 ?iso0 }} BIND(CONCAT("{prefix}", STRAFTER(STR(?item), "entity/")) AS ?iso)'
+           if prefix in WD_CLASS else f'?item wdt:P300 ?iso . FILTER(STRSTARTS(?iso, "{prefix}"))')
     q = f'''SELECT ?item ?iso ?label ?kindLabel ?en ?local ?flag ?coa ?capLabel ?end WHERE {{
-      ?item wdt:P300 ?iso . FILTER(STRSTARTS(?iso, "{prefix}"))
+      {sel}
       OPTIONAL {{ ?item wdt:P31 ?kind }} OPTIONAL {{ ?item wdt:P41 ?flag }} OPTIONAL {{ ?item wdt:P94 ?coa }}
       OPTIONAL {{ ?item wdt:P36 ?cap }} OPTIONAL {{ ?item wdt:P576 ?end }}
       OPTIONAL {{ ?en schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }}
@@ -315,7 +347,11 @@ COUNTRY_QID = {"at": "Q40", "nl": "Q55", "pl": "Q36", "cz": "Q213", "be": "Q31",
                "ba": "Q225", "mk": "Q221", "al": "Q222", "md": "Q217", "by": "Q184",
                "ge": "Q230", "am": "Q399", "az": "Q227", "iq": "Q796", "jo": "Q810", "ae": "Q878", "om": "Q842",
                "gt": "Q774", "hn": "Q783", "cr": "Q800", "pa": "Q804", "do": "Q786",
-               "ug": "Q1036", "mz": "Q1029", "ci": "Q1008", "mm": "Q836", "mn": "Q711"}
+               "ug": "Q1036", "mz": "Q1029", "ci": "Q1008", "mm": "Q836", "mn": "Q711",
+               "ao": "Q916", "mg": "Q1019", "zm": "Q953", "cm": "Q1009", "sn": "Q1041",
+               "af": "Q889", "kh": "Q424", "la": "Q819", "tw": "Q865", "kg": "Q813",
+               "py": "Q733", "ni": "Q811", "sv": "Q792", "ht": "Q790", "pg": "Q691",
+               "zw": "Q954", "sd": "Q1049", "ml": "Q912", "rw": "Q1037", "na": "Q1030"}
 
 
 def census(code):
@@ -452,6 +488,26 @@ EXTRAS = {
            "Coupé-décalé", "Ivorian cuisine", "List of World Heritage Sites in Ivory Coast"],
     "mm": ["Demographics of Myanmar", "Bagan", "Shwedagon Pagoda", "Inle Lake", "Ethnic groups in Myanmar", "Burmese cuisine", "List of World Heritage Sites in Myanmar"],
     "mn": ["Demographics of Mongolia", "Gobi Desert", "Naadam", "Yurt", "Mongolian cuisine", "List of World Heritage Sites in Mongolia"],
+    "ao": ["Demographics of Angola", "Kalandula Falls", "Tundavala Gap", "Kizomba", "Semba", "Petroleum industry in Angola", "Angolan cuisine", "List of World Heritage Sites in Angola"],
+    "mg": ["Demographics of Madagascar", "Avenue of the Baobabs", "Tsingy de Bemaraha National Park", "Lemur", "Vanilla production in Madagascar", "Malagasy cuisine", "Ethnic groups of Madagascar", "List of World Heritage Sites in Madagascar"],
+    "zm": ["Demographics of Zambia", "Victoria Falls", "Copperbelt Province", "Kuomboka", "Languages of Zambia", "Zambian cuisine", "List of World Heritage Sites in Zambia"],
+    "cm": ["Demographics of Cameroon", "Mount Cameroon", "Bamum Kingdom", "Foumban", "Makossa", "Cameroonian cuisine", "Bakassi", "List of World Heritage Sites in Cameroon"],
+    "sn": ["Demographics of Senegal", "Gorée", "Lake Retba", "Touba, Senegal", "Senegalese wrestling", "Mbalax", "Senegalese cuisine", "List of World Heritage Sites in Senegal"],
+    "af": ["Demographics of Afghanistan", "Band-e Amir National Park", "Buddhas of Bamiyan", "Minaret of Jam", "Wakhan Corridor", "Hindu Kush", "Afghan cuisine", "Ethnic groups in Afghanistan", "List of World Heritage Sites in Afghanistan"],
+    "kh": ["Demographics of Cambodia", "Angkor Wat", "Tonlé Sap", "Khmer Empire", "Cambodian cuisine", "Preah Vihear Temple", "List of World Heritage Sites in Cambodia"],
+    "la": ["Demographics of Laos", "Plain of Jars", "Luang Prabang", "Vat Phou", "Khone Phapheng Falls", "Unexploded ordnance in Laos", "Lao cuisine", "Ethnic groups in Laos", "List of World Heritage Sites in Laos"],
+    "tw": ["Demographics of Taiwan", "Taipei 101", "Taroko National Park", "Yushan", "Taiwanese indigenous peoples", "Night markets in Taiwan", "Taiwanese cuisine", "Sun Moon Lake"],
+    "kg": ["Demographics of Kyrgyzstan", "Issyk-Kul", "Kok-boru", "Sulaiman-Too", "Tash Rabat", "Kyrgyz cuisine", "List of World Heritage Sites in Kyrgyzstan"],
+    "py": ["Demographics of Paraguay", "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue", "Itaipu Dam", "Gran Chaco", "Guaraní language", "Paraguayan cuisine", "List of World Heritage Sites in Paraguay"],
+    "ni": ["Demographics of Nicaragua", "Lake Nicaragua", "Ometepe", "Masaya Volcano", "Granada, Nicaragua", "Miskito people", "Nicaraguan cuisine", "List of World Heritage Sites in Nicaragua"],
+    "sv": ["Demographics of El Salvador", "Joya de Cerén", "Ruta de las Flores", "Lake Ilopango", "Coffee production in El Salvador", "Salvadoran cuisine", "List of World Heritage Sites in El Salvador"],
+    "ht": ["Demographics of Haiti", "Citadelle Laferrière", "Haitian Revolution", "Kompa", "Haitian art", "Haitian cuisine", "List of World Heritage Sites in Haiti"],
+    "pg": ["Demographics of Papua New Guinea", "Kokoda Track", "Goroka Show", "Bird-of-paradise", "Sepik River", "Languages of Papua New Guinea", "Papua New Guinean cuisine", "List of World Heritage Sites in Papua New Guinea"],
+    "zw": ["Demographics of Zimbabwe", "Great Zimbabwe", "Victoria Falls", "Matobo National Park", "Hwange National Park", "Zimbabwean cuisine", "List of World Heritage Sites in Zimbabwe"],
+    "sd": ["Demographics of Sudan", "Meroë", "Jebel Barkal", "Suakin", "Gum arabic", "Sudanese cuisine", "War in Sudan (2023–present)", "List of World Heritage Sites in Sudan"],
+    "ml": ["Demographics of Mali", "Timbuktu", "Great Mosque of Djenné", "Bandiagara Escarpment", "Mali Empire", "Music of Mali", "Malian cuisine", "List of World Heritage Sites in Mali"],
+    "rw": ["Demographics of Rwanda", "Lake Kivu", "Volcanoes National Park", "Kigali Genocide Memorial", "Coffee production in Rwanda", "Rwandan cuisine", "List of World Heritage Sites in Rwanda"],
+    "na": ["Demographics of Namibia", "Sossusvlei", "Etosha National Park", "Fish River Canyon", "Skeleton Coast", "Himba people", "Namibian cuisine", "List of World Heritage Sites in Namibia"],
 }
 FONTS = {"kr": ("NotoSansKR.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf"),
          "eg": ("NotoSansArabic.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansarabic/NotoSansArabic%5Bwdth%2Cwght%5D.ttf"),
@@ -465,7 +521,10 @@ FONTS = {"kr": ("NotoSansKR.ttf", "https://github.com/google/fonts/raw/main/ofl/
          "dz": ("NotoSansTifinagh.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanstifinagh/NotoSansTifinagh-Regular.ttf"),
          "ge": ("NotoSansGeorgian.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansgeorgian/NotoSansGeorgian%5Bwdth%2Cwght%5D.ttf"),
          "am": ("NotoSansArmenian.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansarmenian/NotoSansArmenian%5Bwdth%2Cwght%5D.ttf"),
-         "mm": ("NotoSansMyanmar.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf")}
+         "mm": ("NotoSansMyanmar.ttf", "https://github.com/google/fonts/raw/main/ofl/notosansmyanmar/NotoSansMyanmar%5Bwdth%2Cwght%5D.ttf"),
+         "kh": ("NotoSansKhmer.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanskhmer/NotoSansKhmer%5Bwdth%2Cwght%5D.ttf"),
+         "la": ("NotoSansLao.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanslao/NotoSansLao%5Bwdth%2Cwght%5D.ttf"),
+         "tw": ("NotoSansTC.ttf", "https://github.com/google/fonts/raw/main/ofl/notosanstc/NotoSansTC%5Bwght%5D.ttf")}
 NOTO_JP = "https://github.com/google/fonts/raw/main/ofl/notosansjp/NotoSansJP%5Bwght%5D.ttf"
 
 

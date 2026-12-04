@@ -30,7 +30,11 @@ API = "https://overpass-api.de/api/interpreter"
 SETS = {"dz": ("dz", "DZ", 4, "DZ-"), "kz": ("kz", "KZ", 4, "KZ-"), "dz6": ("dz", "DZ", 6, None),
         # overnight_v14..v16 (2026-12-02): the units newer than Natural Earth and geoBoundaries: Iraq's Halabja (2025),
         # Panama's Naso Tjër Di (2020) and Panamá Oeste (2014), Myanmar's Naypyidaw Union Territory (2008)
-        "iq": ("iq", "IQ", 4, "IQ-"), "iq5": ("iq", "IQ", 5, None), "iq6": ("iq", "IQ", 6, None), "pa": ("pa", "PA", 4, "PA-"), "mm": ("mm", "MM", 4, "MM-")}
+        "iq": ("iq", "IQ", 4, "IQ-"), "iq5": ("iq", "IQ", 5, None), "iq6": ("iq", "IQ", 6, None), "pa": ("pa", "PA", 4, "PA-"), "mm": ("mm", "MM", 4, "MM-"),
+        # overnight_v17..v20 (2026-12-04): Angola's 21 provinces (2024), Papua New Guinea's Hela and Jiwaka (2012), Mali's newer
+        # regions, Sudan's 18 states, Taiwan's 22 divisions, Kyrgyzstan's Bishkek and Osh
+        "ao": ("ao", "AO", 4, "AO-"), "pg": ("pg", "PG", 4, "PG-"), "ml": ("ml", "ML", 4, None), "sd": ("sd", "SD", 4, "SD-"), "tw": ("tw", "TW", 4, None),
+        "kg": ("kg", "KG", 4, "KG-")}
 
 
 def fetch(iso, level):
@@ -65,7 +69,7 @@ def assemble(raw, prefix):
             continue
         geom = unary_union(polys)
         feats.append({"type": "Feature", "geometry": mapping(geom),
-                      "properties": {k: t.get(k) for k in ("name", "name:en", "name:fr", "name:ar", "name:kk", "name:ru", "name:es", "name:my", "name:ckb", "ISO3166-2", "wikidata", "ref", "admin_level")} | {"osm_id": el["id"]}})
+                      "properties": {k: t.get(k) for k in ("name", "name:en", "name:fr", "name:ar", "name:kk", "name:ru", "name:es", "name:my", "name:ckb", "name:pt", "name:zh", "ISO3166-2", "wikidata", "ref", "admin_level")} | {"osm_id": el["id"]}})
     return {"type": "FeatureCollection", "features": sorted(feats, key=lambda f: (f["properties"]["ISO3166-2"] or "", f["properties"]["name"] or ""))}
 
 

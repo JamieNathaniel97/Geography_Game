@@ -33,6 +33,11 @@ SETS = {
     "ARE": ("ae", ["ADM1"]), "OMN": ("om", ["ADM1"]),
     "GTM": ("gt", ["ADM1"]), "HND": ("hn", ["ADM1"]), "CRI": ("cr", ["ADM1"]), "PAN": ("pa", ["ADM1"]), "DOM": ("do", ["ADM1"]),
     "UGA": ("ug", ["ADM1", "ADM2"]), "MOZ": ("mz", ["ADM1"]), "CIV": ("ci", ["ADM1", "ADM2"]), "MMR": ("mm", ["ADM1"]), "MNG": ("mn", ["ADM1"]),
+    # overnight_v17..v20 (2026-12-04)
+    "AGO": ("ao", ["ADM1"]), "MDG": ("mg", ["ADM1", "ADM2"]), "ZMB": ("zm", ["ADM1"]), "CMR": ("cm", ["ADM1"]), "SEN": ("sn", ["ADM1", "ADM2"]),
+    "AFG": ("af", ["ADM1"]), "KHM": ("kh", ["ADM1", "ADM2"]), "LAO": ("la", ["ADM1"]), "TWN": ("tw", ["ADM1", "ADM2"]), "KGZ": ("kg", ["ADM1"]),
+    "PRY": ("py", ["ADM1"]), "NIC": ("ni", ["ADM1"]), "SLV": ("sv", ["ADM1", "ADM2"]), "HTI": ("ht", ["ADM1", "ADM2"]), "PNG": ("pg", ["ADM1"]),
+    "ZWE": ("zw", ["ADM1", "ADM2"]), "SDN": ("sd", ["ADM1"]), "MLI": ("ml", ["ADM1"]), "RWA": ("rw", ["ADM1", "ADM2"]), "NAM": ("na", ["ADM1"]),
 }
 
 
