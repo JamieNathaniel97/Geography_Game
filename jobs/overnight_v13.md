@@ -138,3 +138,10 @@ jobs/OVERNIGHT.md rule 6).
   has a dot, 12 coats of arms, tap accuracy 100% / 100% / 100%.
   - Decisions to check: games 5 and 6 are on with the counties' coats of arms: the plan expected some missing, but all
     12 were downloaded.
+- **Moldova** ([Moldova_plan.md](../Moldova_plan.md)): 32 districts, Chișinău, Bălți, Bender and Gagauzia (36),
+  geoBoundaries; the 2024 census (2,409,207) plus Bender's Transnistrian estimate (83,919, 2023); no flag games.
+  Transnistria grey, dotted and labelled, its dispute card on a tap. `--maps md`: 36 parts, all open their card (Bender
+  too), no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the Transnistria tap passes.
+  - Decisions to check: no flag games (34 of 36 flags: Briceni's and Bender's missing; shown on the cards). Bender's
+    population is the Transnistrian authorities' 2023 estimate, as the census didn't count it. Dubăsari District's
+    capital is Cocieri. New builder option: a grey disputed area taken from the boundaries file (`DISPUTED` `shape`).

@@ -181,6 +181,8 @@
     macedonia: { name: "North Macedonia", factory: () => d3.geoTransverseMercator().rotate([-21.7, 0]), wrap: false, fit: true },
     // Albania: transverse Mercator on 20°E
     albania: { name: "Albania", factory: () => d3.geoTransverseMercator().rotate([-20, 0]), wrap: false, fit: true },
+    // Moldova: transverse Mercator on 28.5°E
+    moldova: { name: "Moldova", factory: () => d3.geoTransverseMercator().rotate([-28.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

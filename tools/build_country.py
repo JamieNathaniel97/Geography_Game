@@ -50,7 +50,8 @@ The config module has:
   ENCLAVES          {code: dict(a3, name, capital, kind, fill, about)}: independent countries inside the map (South
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
   DETAIL_TOL        the detail level's simplify tolerance, if not 0.002° (Sweden: its archipelagos made 8 MB of tiles)
-  DISPUTED          [dict(ne, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME). join: added to that part
+  DISPUTED          [dict(ne | shape, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME; or shape = a unit's
+                    name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria). join: added to that part
                     (governed by it), with its land edges dotted (Egypt's Hala'ib Triangle); ring: a dotted circle of that
                     radius instead, for a speck (South Korea's Dokdo); grey: its own grey, untappable area with that id,
                     dotted all round and labelled with `name` (Bir Tawil, claimed by neither Egypt nor Sudan)
@@ -140,13 +141,24 @@ def land_poly(cfg, code):
     return polygonal(unary_union([lp] + extra)) if extra else lp
 
 
+def dkey(x):
+    """A DISPUTED entry's key: its Natural Earth NAME, or its name in the SHAPES file."""
+    return x.get("ne") or x["shape"]
+
+
 def disputed_areas(cfg):
     if not getattr(cfg, "DISPUTED", None):
         return {}
     d = gpd.read_file(NE / "ne_10m_admin_0_disputed_areas.geojson")
-    # (ne = the area's NAME; brk, if given, picks among areas sharing a name: Western Sahara's two sides are both "W. Sahara")
-    return {x["ne"]: polygonal(d[(d["NAME"] == x["ne"]) & ((d["BRK_NAME"] == x["brk"]) if "brk" in x else True)].geometry.iloc[0])
-            for x in cfg.DISPUTED}
+    out = {}
+    for x in cfg.DISPUTED:
+        if x.get("shape"):  # an area that's a unit of the SHAPES file instead (Moldova's Transnistria, which Natural Earth doesn't list)
+            g = gpd.read_file(ROOT / "tools" / "downloads" / cfg.__name__.split("_")[0] / cfg.SHAPES["file"])
+            out[x["shape"]] = polygonal(shapely.make_valid(unary_union(list(g[g[cfg.SHAPES["name"]] == x["shape"]].geometry))))
+            continue
+        # (ne = the area's NAME; brk, if given, picks among areas sharing a name: Western Sahara's two sides are both "W. Sahara")
+        out[x["ne"]] = polygonal(d[(d["NAME"] == x["ne"]) & ((d["BRK_NAME"] == x["brk"]) if "brk" in x else True)].geometry.iloc[0])
+    return out
 
 
 def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
@@ -159,7 +171,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     grey_dsp = {}
     for x in getattr(cfg, "DISPUTED", []):
         if x.get("grey"):
-            grey_dsp[x["grey"]] = dsp[x["ne"]]
+            grey_dsp[x["grey"]] = dsp[dkey(x)]
     skip = {cfg.A3} | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
     country = unary_union(list(areas.values()) + list(grey_dsp.values()))
     fr = unary_union(frames(cfg)) if frames(cfg) else None
@@ -204,7 +216,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     if dsp:
         coast_b = unary_union(coast).buffer(0.01) if coast else None
         for x in cfg.DISPUTED:
-            g = dsp[x["ne"]]
+            g = dsp[dkey(x)]
             if x.get("ring"):
                 c = g.centroid
                 disputed.append(LineString(c.buffer(x["ring"], quad_segs=12).exterior.coords))
@@ -376,7 +388,7 @@ def main(code):
     for x in getattr(cfg, "DISPUTED", []):  # governed by a part: joined to it (Hala'ib to the Red Sea, Dokdo to North Gyeongsang)
         if x.get("join"):
             k = f"{prefix}-{x['join']}"
-            parts[k] = polygonal(unary_union([parts[k], disputed_areas(cfg)[x["ne"]]]))
+            parts[k] = polygonal(unary_union([parts[k], disputed_areas(cfg)[dkey(x)]]))
     moved = {}
     for ins in getattr(cfg, "INSETS", []):
         for c in ins["codes"]:

@@ -281,6 +281,9 @@
     // Albania: 12 counties; games 5 and 6 use the coats of arms
     al: { a3: "ALB", name: "Albania", noun: "county", nouns: "counties", Nouns: "Counties", style: "albania", count: 12, lang: "Albanian", emblems: true,
       specials: [["Beach or coast", "beach"], ["Ottoman or ancient heritage", "heritage"], ["Castle", "castle"]] },
+    // Moldova: 32 districts, Chișinău, Bălți, Bender and Gagauzia; Transnistria disputed grey (its dispute card from the disputes layer); no flag games (34 of 36 flags, on their cards)
+    md: { a3: "MDA", name: "Moldova", noun: "district", nouns: "districts", Nouns: "Districts", style: "moldova", count: 36, noFlags: true, lang: "Romanian",
+      specials: [["Wine or cellar", "wine"], ["Monastery", "monastery"], ["Ethnic and language mix", "mix"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
