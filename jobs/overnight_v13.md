@@ -127,3 +127,9 @@ jobs/OVERNIGHT.md rule 6).
   - Decisions to check: Minsk Region sits out the capitals games (its offices are in Minsk City, a separate part), as
     Czechia's Central Bohemia; the region's bare name "Minsk" goes to the city. The flags are complete too, but the coats
     of arms (the plan's choice) are the games' symbols.
+- **North Macedonia** ([North_Macedonia_plan.md](../North_Macedonia_plan.md)): the 8 statistical regions; 2021 census
+  (1,836,713); no flag games. `--maps mk`: 8 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: geoBoundaries' MKD ADM1 has only 2 of the 8 regions, so the regions are merged from Natural
+    Earth's 84 municipalities by their 2020 ISO codes (first digit = region). The capitals games use each region's
+    main town.

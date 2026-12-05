@@ -1,0 +1,499 @@
+[
+{
+"iso": "MK-EA",
+"id": "MK-EA",
+"name": "Eastern Statistical Region",
+"names": [
+"Eastern Statistical Region",
+"Eastern",
+"Eastern Region",
+"Источен регион",
+"Источен",
+"Rajoni Lindor",
+"East",
+"Istočen region"
+],
+"capitals": [
+"Štip",
+"Штип",
+"Stip",
+"Shtip"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-EA",
+"info": {
+"abbr": "EA",
+"kind": "Statistical region",
+"pop": 150234,
+"popYear": "2021",
+"area": 3537,
+"flag": false,
+"facts": {
+"local": "Источен регион (Istočen region)",
+"river": "Bregalnica",
+"high": "Ruen (2,252 m), Osogovo Mountains",
+"wonder": "Osogovo Mountains",
+"landmark": "Lesnovo Monastery and the ruins of Bargala",
+"historic": "Bargala and Astibo, the Roman towns of the Bregalnica",
+"known": "Štip, Kočani's rice and the Osogovo Mountains",
+"dish": "Kočani rice",
+"lake": "The Osogovo Mountains and Kalimanci Lake",
+"heritage": "Lesnovo Monastery (14th century, Byzantine frescoes) and Štip's Isar fortress",
+"ethnic": "Macedonians, with Turks, Vlachs (Štip) and Roma",
+"company": "Štip's textile factories"
+},
+"coastal": false,
+"borders": [
+"Bulgaria"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "mk/MK-EA",
+"capLL": [
+[
+22.195,
+41.745
+]
+]
+},
+{
+"iso": "MK-NE",
+"id": "MK-NE",
+"name": "Northeastern Statistical Region",
+"names": [
+"Northeastern Statistical Region",
+"Northeastern",
+"Northeastern Region",
+"Североисточен регион",
+"Североисточен",
+"Rajoni Verilindor",
+"North East",
+"North Eastern",
+"Severoistočen region"
+],
+"capitals": [
+"Kumanovo",
+"Куманово",
+"Kumanova"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-NE",
+"info": {
+"abbr": "NE",
+"kind": "Statistical region",
+"pop": 152982,
+"popYear": "2021",
+"area": 2310,
+"flag": false,
+"facts": {
+"local": "Североисточен регион (Severoistočen region)",
+"dialect": "Albanian, spoken by many (Lipkovo, Kumanovo); Serbian minority",
+"river": "Pčinja and Kriva Reka",
+"wonder": "Kokino, a Bronze Age observatory",
+"landmark": "Kokino observatory and Saint Joachim Osogovski Monastery",
+"historic": "The Battle of Kumanovo (1912), in the First Balkan War",
+"known": "Kumanovo, the Kokino observatory and Kratovo's volcano-crater town",
+"lake": "Kratovo, built in an old volcanic crater",
+"heritage": "Kratovo's medieval towers and bridges; Saint George's, Staro Nagoričane (Byzantine frescoes)",
+"ethnic": "Macedonians, Albanians, Serbs and Roma"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Kosovo",
+"Serbia"
+],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "mk/MK-NE",
+"capLL": [
+[
+21.714,
+42.132
+]
+]
+},
+{
+"iso": "MK-PE",
+"id": "MK-PE",
+"name": "Pelagonia Statistical Region",
+"names": [
+"Pelagonia Statistical Region",
+"Pelagonia",
+"Pelagonia Region",
+"Пелагониски регион",
+"Пелагониски",
+"Rajoni i Pellagonisë",
+"Pelagonija",
+"Pelagoniski region"
+],
+"capitals": [
+"Bitola",
+"Битола",
+"Manastir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-PE",
+"info": {
+"abbr": "PE",
+"kind": "Statistical region",
+"pop": 210431,
+"popYear": "2021",
+"area": 4717,
+"flag": false,
+"facts": {
+"local": "Пелагониски регион (Pelagoniski region)",
+"river": "Crna Reka",
+"high": "Pelister (2,601 m), Baba Mountain",
+"wonder": "Pelister National Park, with its Macedonian pines (molika)",
+"historic": "Heraclea Lynkestis, founded by Philip II of Macedon",
+"landmark": "Heraclea Lynkestis's mosaics, Marko's Towers (Prilep) and Treskavec Monastery",
+"festival": "Ilinden Days, Bitola, and Prilep's Beer Festival",
+"known": "Bitola's Širok Sokak street, Prilep's tobacco and Kruševo's Ilinden Uprising (1903)",
+"city": "Bitola",
+"company": "Tutunski Kombinat Prilep (tobacco) and the REK Bitola power station",
+"lake": "Lake Prespa (shared with Albania and Greece) and Pelister",
+"heritage": "Bitola's Ottoman bazaar and clock tower (old Manastir); Varoš and Treskavec monasteries (Byzantine)",
+"ethnic": "Macedonians, with Turks, Albanians, Vlachs (Kruševo) and Roma"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"Greece"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "mk/MK-PE",
+"capLL": [
+[
+21.334,
+41.031
+]
+]
+},
+{
+"iso": "MK-PO",
+"id": "MK-PO",
+"name": "Polog Statistical Region",
+"names": [
+"Polog Statistical Region",
+"Polog",
+"Polog Region",
+"Полошки регион",
+"Полошки",
+"Rajoni i Pollogut",
+"Poloshki region",
+"Pollogu"
+],
+"capitals": [
+"Tetovo",
+"Тетово",
+"Tetova"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-PO",
+"info": {
+"abbr": "PO",
+"kind": "Statistical region",
+"pop": 251552,
+"popYear": "2021",
+"area": 2416,
+"flag": false,
+"facts": {
+"local": "Полошки регион (Pološki region)",
+"dialect": "Albanian, spoken by most",
+"river": "Vardar (rises at Vrutok)",
+"high": "Titov Vrv (2,747 m), Šar Mountains",
+"wonder": "Mavrovo National Park and the Šar Mountains",
+"landmark": "The Painted Mosque of Tetovo and the Arabati Baba Tekke",
+"known": "Tetovo, Gostivar, Mavrovo's ski resort and the Šar Mountains",
+"lake": "Mavrovo Lake and the Šar Mountains",
+"heritage": "The Painted Mosque (Šarena Džamija) and the Arabati Baba Bektashi tekke, Tetovo",
+"ethnic": "Albanians (most), Macedonians and Turks",
+"club": "KF Shkëndija (Tetovo)",
+"city": "Tetovo",
+"dish": "Šar Mountain cheese (Šarplaninsko sirenje)"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"Kosovo"
+],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "mk/MK-PO",
+"capLL": [
+[
+20.971,
+42.01
+]
+]
+},
+{
+"iso": "MK-SK",
+"id": "MK-SK",
+"name": "Skopje Statistical Region",
+"names": [
+"Skopje Statistical Region",
+"Skopje",
+"Skopje Region",
+"Скопски регион",
+"Скопски",
+"Rajoni i Shkupit",
+"Skopski region",
+"Shkupi"
+],
+"capitals": [
+"Skopje",
+"Скопје",
+"Shkup",
+"Shkupi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-SK",
+"info": {
+"abbr": "SK",
+"kind": "Statistical region",
+"pop": 607007,
+"popYear": "2021",
+"area": 1812,
+"flag": false,
+"facts": {
+"local": "Скопски регион (Skopski region)",
+"demonym": "Skopjan",
+"dialect": "Albanian, spoken by about a quarter (Čair, Saraj, Aračinovo)",
+"dish": "Tavče gravče (baked beans) and ajvar",
+"drink": "Skopsko beer and rakija",
+"festival": "Skopje Jazz Festival and Skopje Summer Festival",
+"club": "FK Vardar and Shkupi",
+"river": "Vardar and Treska",
+"high": "Mount Vodno's Krstovar (1,066 m) above the city; Jakupica's peaks to the south",
+"wonder": "Matka Canyon, with its lake and caves",
+"historic": "Scupi, a Roman colony; Skopje, capital of Tsar Dušan's empire (1346)",
+"landmark": "The Stone Bridge, Skopje Fortress (Kale) and the Old Bazaar",
+"person": "Mother Teresa (born in Skopje, 1910)",
+"known": "The capital, its 'Skopje 2014' statues and its Old Bazaar, rebuilt after the 1963 earthquake",
+"company": "Alkaloid (pharmaceuticals) and Makedonski Telekom",
+"lake": "Matka Lake and Mount Vodno",
+"heritage": "The Old Bazaar, Mustafa Pasha Mosque and Daut Pasha's baths (Ottoman); Saint Panteleimon at Gorno Nerezi (Byzantine frescoes)",
+"ethnic": "Macedonians, Albanians, Roma (Šuto Orizari, the only Roma-run municipality in Europe) and others"
+},
+"coastal": false,
+"borders": [
+"Kosovo"
+],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "mk/MK-SK",
+"capLL": [
+[
+21.431,
+41.996
+]
+]
+},
+{
+"iso": "MK-SE",
+"id": "MK-SE",
+"name": "Southeastern Statistical Region",
+"names": [
+"Southeastern Statistical Region",
+"Southeastern",
+"Southeastern Region",
+"Југоисточен регион",
+"Југоисточен",
+"Rajoni Juglindor",
+"South East",
+"South Eastern",
+"Jugoistočen region"
+],
+"capitals": [
+"Strumica",
+"Струмица",
+"Strumitsa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-SE",
+"info": {
+"abbr": "SE",
+"kind": "Statistical region",
+"pop": 148387,
+"popYear": "2021",
+"area": 2739,
+"flag": false,
+"facts": {
+"local": "Југоисточен регион (Jugoistočen region)",
+"river": "Vardar (to Greece) and Strumica",
+"wonder": "Lake Dojran and the Smolare Waterfall",
+"landmark": "Vodoča Monastery and the Holy Mother of God Eleusa at Veljusa",
+"festival": "Strumica Carnival",
+"known": "Strumica's early vegetables, Gevgelija's casinos and Lake Dojran",
+"lake": "Lake Dojran (shared with Greece)",
+"heritage": "The Eleusa Monastery at Veljusa and Vodoča (11th-century Byzantine)",
+"ethnic": "Macedonians, with Turks (Radoviš, Strumica) and Roma",
+"drink": "Tikveš and Bogdanci wines (Bogdanci's vineyards)"
+},
+"coastal": false,
+"borders": [
+"Bulgaria",
+"Greece"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "mk/MK-SE",
+"capLL": [
+[
+22.643,
+41.437
+]
+]
+},
+{
+"iso": "MK-SW",
+"id": "MK-SW",
+"name": "Southwestern Statistical Region",
+"names": [
+"Southwestern Statistical Region",
+"Southwestern",
+"Southwestern Region",
+"Југозападен регион",
+"Југозападен",
+"Rajoni Jugperëndimor",
+"South West",
+"South Western",
+"Jugozapaden region"
+],
+"capitals": [
+"Ohrid",
+"Охрид",
+"Ohri"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-SW",
+"info": {
+"abbr": "SW",
+"kind": "Statistical region",
+"pop": 177398,
+"popYear": "2021",
+"area": 3340,
+"flag": false,
+"facts": {
+"local": "Југозападен регион (Jugozapaden region)",
+"dialect": "Albanian (Struga, Debar, Kičevo) and Turkish",
+"river": "Black Drin (flowing out of Lake Ohrid)",
+"high": "Mount Galičica and the Jablanica range (Crn Kamen, 2,257 m)",
+"wonder": "Lake Ohrid, one of the world's oldest lakes, and Galičica National Park",
+"festival": "Ohrid Summer Festival and the Struga Poetry Evenings",
+"landmark": "Saint John at Kaneo, Samuel's Fortress and Saint Naum Monastery",
+"unesco": "The Natural and Cultural Heritage of the Ohrid region (shared with Albania)",
+"historic": "Ohrid, seat of Tsar Samuel's empire and of Saints Clement and Naum's school (9th century)",
+"person": "Saint Clement of Ohrid (scholar, a creator of the Cyrillic script, worked here)",
+"known": "Lake Ohrid, its churches and the Ohrid trout",
+"dish": "Ohrid trout (letnica)",
+"lake": "Lake Ohrid",
+"heritage": "Ohrid's Byzantine churches (Saint Sophia, Saint Clement's Plaošnik) and Struga's mosques",
+"ethnic": "Macedonians, Albanians and Turks"
+},
+"coastal": false,
+"borders": [
+"Albania"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "mk/MK-SW",
+"capLL": [
+[
+20.802,
+41.117
+]
+]
+},
+{
+"iso": "MK-VA",
+"id": "MK-VA",
+"name": "Vardar Statistical Region",
+"names": [
+"Vardar Statistical Region",
+"Vardar",
+"Vardar Region",
+"Вардарски регион",
+"Вардарски",
+"Rajoni i Vardarit",
+"Vardarski region"
+],
+"capitals": [
+"Veles",
+"Велес",
+"Velesi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MK-VA",
+"info": {
+"abbr": "VA",
+"kind": "Statistical region",
+"pop": 138722,
+"popYear": "2021",
+"area": 4042,
+"flag": false,
+"facts": {
+"local": "Вардарски регион (Vardarski region)",
+"river": "Vardar and Crna Reka",
+"wonder": "Demir Kapija gorge on the Vardar",
+"historic": "Stobi, a Roman city at the Vardar's meeting with the Crna",
+"landmark": "Stobi's ruins and the Tikveš wineries",
+"known": "Veles, Kavadarci and the Tikveš wine region, the country's biggest",
+"drink": "Tikveš wine (Vranec and Smederevka)",
+"festival": "Tikveš Grape Harvest (Kavadarci)",
+"lake": "Tikveš Lake",
+"company": "Tikveš Winery",
+"person": "Kočo Racin (poet, born in Veles)",
+"heritage": "Stobi (Roman and early Byzantine) and Veles's old town",
+"ethnic": "Macedonians, with Turks and Bosniaks"
+},
+"coastal": false,
+"borders": [
+"Greece"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "mk/MK-VA",
+"capLL": [
+[
+21.775,
+41.716
+]
+]
+}
+]

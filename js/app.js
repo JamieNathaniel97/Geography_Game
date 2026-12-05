@@ -275,6 +275,9 @@
     // Belarus: 6 regions and Minsk City; games 5 and 6 use the coats of arms
     by: { a3: "BLR", name: "Belarus", noun: "region", nouns: "regions", Nouns: "Regions", style: "belarus", count: 7, lang: "Belarusian and Russian", emblems: true,
       specials: [["Forest or nature reserve", "forest"], ["Castle", "castle"], ["World War II memorial", "ww2"]] },
+    // North Macedonia: the 8 statistical regions (merged from Natural Earth's municipalities); no flag games
+    mk: { a3: "MKD", name: "North Macedonia", noun: "region", nouns: "regions", Nouns: "Regions", style: "macedonia", count: 8, noFlags: true, lang: "Macedonian and Albanian",
+      specials: [["Lake or mountain", "lake"], ["Ottoman or Byzantine heritage", "heritage"], ["Main ethnic groups", "ethnic"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
