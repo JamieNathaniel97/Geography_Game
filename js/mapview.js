@@ -131,6 +131,50 @@
     kenya: { name: "Kenya", factory: () => d3.geoTransverseMercator().rotate([-38, 0]), wrap: false, fit: true },
     // Morocco: Lambert conformal conic on 7°W (standard parallels 26° and 34°N), wide enough for Western Sahara
     morocco: { name: "Morocco", factory: () => d3.geoConicConformal().parallels([26, 34]).rotate([7, 0]), wrap: false, fit: true },
+    // the overnight_v9 maps
+    // Slovakia: transverse Mercator on 19.5°E
+    slovakia: { name: "Slovakia", factory: () => d3.geoTransverseMercator().rotate([-19.5, 0]), wrap: false, fit: true },
+    // Slovenia: transverse Mercator on 15°E (as its national grid, D96/TM)
+    slovenia: { name: "Slovenia", factory: () => d3.geoTransverseMercator().rotate([-15, 0]), wrap: false, fit: true },
+    // Bulgaria: Lambert conformal conic, parallels 42°N and 43°20′N (as its national grid, BGS2005)
+    bulgaria: { name: "Bulgaria", factory: () => d3.geoConicConformal().parallels([42, 43.333]).rotate([-25.5, 0]), wrap: false, fit: true },
+    // Croatia: transverse Mercator on 16.5°E (as its national grid, HTRS96/TM)
+    croatia: { name: "Croatia", factory: () => d3.geoTransverseMercator().rotate([-16.5, 0]), wrap: false, fit: true },
+    // Serbia: transverse Mercator on 21°E
+    serbia: { name: "Serbia", factory: () => d3.geoTransverseMercator().rotate([-21, 0]), wrap: false, fit: true },
+    // the overnight_v10 maps
+    // Uruguay: transverse Mercator on 56°W
+    uruguay: { name: "Uruguay", factory: () => d3.geoTransverseMercator().rotate([56, 0]), wrap: false, fit: true },
+    // Bolivia: transverse Mercator on 64°W
+    bolivia: { name: "Bolivia", factory: () => d3.geoTransverseMercator().rotate([64, 0]), wrap: false, fit: true },
+    // Cuba: Lambert conformal conic, parallels 20°45′N and 22°45′N (as its national grid, Cuba Norte/Sur)
+    cuba: { name: "Cuba", factory: () => d3.geoConicConformal().parallels([20.75, 22.75]).rotate([79.5, 0]), wrap: false, fit: true },
+    // Ecuador: transverse Mercator on 80°W (the Galápagos moved into an inset)
+    ecuador: { name: "Ecuador", factory: () => d3.geoTransverseMercator().rotate([80, 0]), wrap: false, fit: true },
+    // Venezuela: transverse Mercator on 66°W
+    venezuela: { name: "Venezuela", factory: () => d3.geoTransverseMercator().rotate([66, 0]), wrap: false, fit: true },
+    // the overnight_v11 maps
+    // Sri Lanka: transverse Mercator on 80.77°E (as its national grid, SLD99)
+    srilanka: { name: "Sri Lanka", factory: () => d3.geoTransverseMercator().rotate([-80.77, 0]), wrap: false, fit: true },
+    // Bangladesh: transverse Mercator on 90°E (as BTM, its national grid)
+    bangladesh: { name: "Bangladesh", factory: () => d3.geoTransverseMercator().rotate([-90, 0]), wrap: false, fit: true },
+    // Nepal: transverse Mercator on 84°E (as MUTM, its national grid)
+    nepal: { name: "Nepal", factory: () => d3.geoTransverseMercator().rotate([-84, 0]), wrap: false, fit: true },
+    // Uzbekistan: Lambert conformal conic, parallels 38°N and 44°N
+    uzbekistan: { name: "Uzbekistan", factory: () => d3.geoConicConformal().parallels([38, 44]).rotate([-64, 0]), wrap: false, fit: true },
+    // Kazakhstan: Lambert conformal conic, parallels 45°N and 51°N, centre 67°E
+    kazakhstan: { name: "Kazakhstan", factory: () => d3.geoConicConformal().parallels([45, 51]).rotate([-67, 0]), wrap: false, fit: true },
+    // the overnight_v12 maps
+    // Tunisia: transverse Mercator on 9.5°E
+    tunisia: { name: "Tunisia", factory: () => d3.geoTransverseMercator().rotate([-9.5, 0]), wrap: false, fit: true },
+    // Ghana: transverse Mercator on 1°W (as the Ghana National Grid)
+    ghana: { name: "Ghana", factory: () => d3.geoTransverseMercator().rotate([1, 0]), wrap: false, fit: true },
+    // Tanzania: transverse Mercator on 35°E
+    tanzania: { name: "Tanzania", factory: () => d3.geoTransverseMercator().rotate([-35, 0]), wrap: false, fit: true },
+    // DR Congo: transverse Mercator on 23.5°E
+    drcongo: { name: "DR Congo", factory: () => d3.geoTransverseMercator().rotate([-23.5, 0]), wrap: false, fit: true },
+    // Algeria: Lambert conformal conic, parallels 24°N and 34°N, centre 3°E
+    algeria: { name: "Algeria", factory: () => d3.geoConicConformal().parallels([24, 34]).rotate([-3, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

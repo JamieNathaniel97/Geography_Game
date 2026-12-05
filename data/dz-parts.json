@@ -1,0 +1,3140 @@
+[
+{
+"iso": "DZ-01",
+"id": "DZ-01",
+"name": "Adrar",
+"names": [
+"Adrar",
+"Adrar Province",
+"Wilaya de Adrar",
+"Wilaya d'Adrar",
+"Adrar wilaya"
+],
+"capitals": [
+"Adrar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-01",
+"info": {
+"abbr": "01",
+"kind": "Province (wilaya)",
+"pop": 256765,
+"popYear": "2008",
+"area": 232091,
+"flag": false,
+"facts": {
+"local": "أدرار · ⴰⴷⵔⴰⵔ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 2,
+"of": 69
+},
+"flagKey": "dz/DZ-01",
+"capLL": [
+[
+-0.283,
+27.867
+]
+]
+},
+{
+"iso": "DZ-59",
+"id": "DZ-59",
+"name": "Aflou",
+"names": [
+"Aflou",
+"Aflou Province",
+"Wilaya de Aflou",
+"Wilaya d'Aflou",
+"Aflou wilaya"
+],
+"capitals": [
+"Aflou"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-59",
+"info": {
+"abbr": "59",
+"kind": "Province (wilaya) since 2025",
+"pop": 175843,
+"popYear": "2008",
+"area": 6592,
+"flag": false,
+"facts": {
+"local": "آفلو · ⴰⴼⵍⵓ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 35,
+"of": 69
+},
+"flagKey": "dz/DZ-59",
+"capLL": [
+[
+2.1,
+34.117
+]
+]
+},
+{
+"iso": "DZ-16",
+"id": "DZ-16",
+"name": "Algiers",
+"names": [
+"Algiers",
+"Algiers Province",
+"Wilaya de Algiers",
+"Wilaya d'Algiers",
+"Algiers wilaya",
+"Alger",
+"El Djazaïr"
+],
+"capitals": [
+"Algiers",
+"Alger",
+"El Djazaïr",
+"Algiers Province"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-16",
+"info": {
+"abbr": "16",
+"kind": "Capital province (wilaya)",
+"pop": 2988145,
+"popYear": "2008",
+"area": 772,
+"flag": false,
+"facts": {
+"local": "الجزائر · ⴷⵣⴰⵢⴻⵔ",
+"dish": "Couscous and chorba",
+"club": "MC Alger and USM Alger",
+"landmark": "The Casbah of Algiers and Notre-Dame d'Afrique",
+"unesco": "The Kasbah of Algiers",
+"known": "The capital, 'Alger la Blanche', on its bay",
+"company": "Sonatrach (oil and gas) and Air Algérie",
+"person": "Albert Camus (writer, born near Annaba; grew up in Algiers)",
+"region": "The Tell (the coast)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 69,
+"of": 69
+},
+"flagKey": "dz/DZ-16",
+"capLL": [
+[
+3.059,
+36.754
+]
+]
+},
+{
+"iso": "DZ-23",
+"id": "DZ-23",
+"name": "Annaba",
+"names": [
+"Annaba",
+"Annaba Province",
+"Wilaya de Annaba",
+"Wilaya d'Annaba",
+"Annaba wilaya"
+],
+"capitals": [
+"Annaba"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-23",
+"info": {
+"abbr": "23",
+"kind": "Province (wilaya)",
+"pop": 609499,
+"popYear": "2008",
+"area": 1406,
+"flag": false,
+"facts": {
+"local": "عنابة · ⵄⵏⵏⴰⴱⴰ",
+"landmark": "The Basilica of St Augustine and Hippo's ruins",
+"known": "Annaba, steel (El Hadjar) and St Augustine's Hippo",
+"person": "St Augustine (bishop of Hippo)",
+"ruins": "Hippo Regius",
+"region": "The Tell (the east coast)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 68,
+"of": 69
+},
+"flagKey": "dz/DZ-23",
+"capLL": [
+[
+7.76,
+36.92
+]
+]
+},
+{
+"iso": "DZ-44",
+"id": "DZ-44",
+"name": "Aïn Defla",
+"names": [
+"Aïn Defla",
+"Aïn Defla Province",
+"Wilaya de Aïn Defla",
+"Wilaya d'Aïn Defla",
+"Aïn Defla wilaya"
+],
+"capitals": [
+"Aïn Defla"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-44",
+"info": {
+"abbr": "44",
+"kind": "Province (wilaya)",
+"pop": 766013,
+"popYear": "2008",
+"area": 4542,
+"flag": false,
+"facts": {
+"local": "عين الدفلى · ⵄⵉⵏ ⴷⴻⴼⵍⴰ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 42,
+"of": 69
+},
+"flagKey": "dz/DZ-44",
+"capLL": [
+[
+1.968,
+36.264
+]
+]
+},
+{
+"iso": "DZ-65",
+"id": "DZ-65",
+"name": "Aïn Oussera",
+"names": [
+"Aïn Oussera",
+"Aïn Oussera Province",
+"Wilaya de Aïn Oussera",
+"Wilaya d'Aïn Oussera",
+"Aïn Oussera wilaya",
+"Aïn Oussara",
+"Ain Oussera"
+],
+"capitals": [
+"Aïn Oussera",
+"Aïn Oussara",
+"Ain Oussera"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-65",
+"info": {
+"abbr": "65",
+"kind": "Province (wilaya) since 2025",
+"pop": 251038,
+"popYear": "2008",
+"area": 6323,
+"flag": false,
+"facts": {
+"local": "عين وسارة · ⵄⵉⵏ ⵡⴻⵙⵙⴰⵔⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 36,
+"of": 69
+},
+"flagKey": "dz/DZ-65",
+"capLL": [
+[
+2.9,
+35.45
+]
+]
+},
+{
+"iso": "DZ-46",
+"id": "DZ-46",
+"name": "Aïn Témouchent",
+"names": [
+"Aïn Témouchent",
+"Aïn Témouchent Province",
+"Wilaya de Aïn Témouchent",
+"Wilaya d'Aïn Témouchent",
+"Aïn Témouchent wilaya"
+],
+"capitals": [
+"Aïn Témouchent"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-46",
+"info": {
+"abbr": "46",
+"kind": "Province (wilaya)",
+"pop": 371239,
+"popYear": "2008",
+"area": 2388,
+"flag": false,
+"facts": {
+"local": "عين تموشنت · ⵄⵉⵏ ⵜⵉⵎⵓⵛⴻⵏⵜ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 60,
+"of": 69
+},
+"flagKey": "dz/DZ-46",
+"capLL": [
+[
+-1.14,
+35.297
+]
+]
+},
+{
+"iso": "DZ-60",
+"id": "DZ-60",
+"name": "Barika",
+"names": [
+"Barika",
+"Barika Province",
+"Wilaya de Barika",
+"Wilaya d'Barika",
+"Barika wilaya"
+],
+"capitals": [
+"Barika"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-60",
+"info": {
+"abbr": "60",
+"kind": "Province (wilaya) since 2025",
+"pop": 179210,
+"popYear": "2008",
+"area": 3606,
+"flag": false,
+"facts": {
+"local": "بريكة · ⴱⴰⵔⵉⴽⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 51,
+"of": 69
+},
+"flagKey": "dz/DZ-60",
+"capLL": [
+[
+5.367,
+35.383
+]
+]
+},
+{
+"iso": "DZ-05",
+"id": "DZ-05",
+"name": "Batna",
+"names": [
+"Batna",
+"Batna Province",
+"Wilaya de Batna",
+"Wilaya d'Batna",
+"Batna wilaya"
+],
+"capitals": [
+"Batna"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-05",
+"info": {
+"abbr": "05",
+"kind": "Province (wilaya)",
+"pop": 940581,
+"popYear": "2008",
+"area": 8519,
+"flag": false,
+"facts": {
+"local": "باتنة · ⵜⴱⴰⵜⴻⵏⵜ",
+"region": "The High Plateaus",
+"wonder": "The Aurès mountains",
+"landmark": "Timgad, a Roman town laid out on a grid",
+"unesco": "Timgad",
+"known": "The Aurès, the Chaoui people and Timgad",
+"amazigh": "The Aurès: Chaoui Tamazight",
+"ruins": "Timgad and Lambaesis"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 30,
+"of": 69
+},
+"flagKey": "dz/DZ-05",
+"capLL": [
+[
+6.17,
+35.57
+]
+]
+},
+{
+"iso": "DZ-62",
+"id": "DZ-62",
+"name": "Bir El Ater",
+"names": [
+"Bir El Ater",
+"Bir El Ater Province",
+"Wilaya de Bir El Ater",
+"Wilaya d'Bir El Ater",
+"Bir El Ater wilaya"
+],
+"capitals": [
+"Bir El Ater"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-62",
+"info": {
+"abbr": "62",
+"kind": "Province (wilaya) since 2025",
+"pop": 98441,
+"popYear": "2008",
+"area": 4168,
+"flag": false,
+"facts": {
+"local": "بئر العاتر · ⴱⵉⵔ ⵍⵄⴰⵜⴻⵔ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [
+"Tunisia"
+],
+"areaRank": 45,
+"of": 69
+},
+"flagKey": "dz/DZ-62",
+"anchorLL": [
+7.994,
+34.667
+],
+"capLL": [
+[
+8.067,
+34.75
+]
+]
+},
+{
+"iso": "DZ-07",
+"id": "DZ-07",
+"name": "Biskra",
+"names": [
+"Biskra",
+"Biskra Province",
+"Wilaya de Biskra",
+"Wilaya d'Biskra",
+"Biskra wilaya"
+],
+"capitals": [
+"Biskra"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-07",
+"info": {
+"abbr": "07",
+"kind": "Province (wilaya)",
+"pop": 504027,
+"popYear": "2008",
+"area": 8799,
+"flag": false,
+"facts": {
+"local": "بسكرة · ⵜⵉⴱⴻⵙⴽⴻⵔⵜ",
+"region": "The Ziban oases",
+"known": "Biskra, 'the queen of the Ziban', and Deglet Nour dates"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 29,
+"of": 69
+},
+"flagKey": "dz/DZ-07",
+"capLL": [
+[
+5.73,
+34.86
+]
+]
+},
+{
+"iso": "DZ-09",
+"id": "DZ-09",
+"name": "Blida",
+"names": [
+"Blida",
+"Blida Province",
+"Wilaya de Blida",
+"Wilaya d'Blida",
+"Blida wilaya"
+],
+"capitals": [
+"Blida"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-09",
+"info": {
+"abbr": "09",
+"kind": "Province (wilaya)",
+"pop": 1002937,
+"popYear": "2008",
+"area": 1483,
+"flag": false,
+"facts": {
+"local": "البليدة · ⴱⵍⵉⴷⴰ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 65,
+"of": 69
+},
+"flagKey": "dz/DZ-09",
+"capLL": [
+[
+2.83,
+36.42
+]
+]
+},
+{
+"iso": "DZ-50",
+"id": "DZ-50",
+"name": "Bordj Badji Mokhtar",
+"names": [
+"Bordj Badji Mokhtar",
+"Bordj Badji Mokhtar Province",
+"Wilaya de Bordj Badji Mokhtar",
+"Wilaya d'Bordj Badji Mokhtar",
+"Bordj Badji Mokhtar wilaya",
+"Bordj Baji Mokhtar"
+],
+"capitals": [
+"Bordj Badji Mokhtar",
+"Bordj Baji Mokhtar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-50",
+"info": {
+"abbr": "50",
+"kind": "Province (wilaya) since 2019",
+"pop": 20930,
+"popYear": "2008",
+"area": 135349,
+"flag": false,
+"facts": {
+"local": "برج باجي مختار · ⴱⵓⵔⵊ ⴱⴰⵊⵉ ⵎⵓⵅⵜⴰⵔ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Mauritania"
+],
+"areaRank": 6,
+"of": 69
+},
+"flagKey": "dz/DZ-50",
+"capLL": [
+[
+0.95,
+21.33
+]
+]
+},
+{
+"iso": "DZ-34",
+"id": "DZ-34",
+"name": "Bordj Bou Arréridj",
+"names": [
+"Bordj Bou Arréridj",
+"Bordj Bou Arréridj Province",
+"Wilaya de Bordj Bou Arréridj",
+"Wilaya d'Bordj Bou Arréridj",
+"Bordj Bou Arréridj wilaya",
+"Bordj Bou Arreridj"
+],
+"capitals": [
+"Bordj Bou Arréridj",
+"Bordj Bou Arreridj"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-34",
+"info": {
+"abbr": "34",
+"kind": "Province (wilaya)",
+"pop": 628475,
+"popYear": "2008",
+"area": 3935,
+"flag": false,
+"facts": {
+"local": "برج بوعريريج · ⴱⵓⵔⴵ ⴱⵓ ⵄⵔⵉⵔⵉⴵ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 49,
+"of": 69
+},
+"flagKey": "dz/DZ-34",
+"capLL": [
+[
+4.765,
+36.078
+]
+]
+},
+{
+"iso": "DZ-68",
+"id": "DZ-68",
+"name": "Bou Saâda",
+"names": [
+"Bou Saâda",
+"Bou Saâda Province",
+"Wilaya de Bou Saâda",
+"Wilaya d'Bou Saâda",
+"Bou Saâda wilaya",
+"Bou Saada",
+"Boussaâda"
+],
+"capitals": [
+"Bou Saâda",
+"Bou Saada",
+"Boussaâda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-68",
+"info": {
+"abbr": "68",
+"kind": "Province (wilaya) since 2025",
+"pop": 384045,
+"popYear": "2008",
+"area": 10783,
+"flag": false,
+"facts": {
+"local": "بوسعادة · ⴱⵓⵙⵄⴰⴷⴰ",
+"region": "The High Plateaus (the Hodna)",
+"known": "Bou Saâda, 'the city of happiness', and its oasis painted by Étienne Dinet"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 69
+},
+"flagKey": "dz/DZ-68",
+"capLL": [
+[
+4.183,
+35.217
+]
+]
+},
+{
+"iso": "DZ-35",
+"id": "DZ-35",
+"name": "Boumerdès",
+"names": [
+"Boumerdès",
+"Boumerdès Province",
+"Wilaya de Boumerdès",
+"Wilaya d'Boumerdès",
+"Boumerdès wilaya"
+],
+"capitals": [
+"Boumerdès"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-35",
+"info": {
+"abbr": "35",
+"kind": "Province (wilaya)",
+"pop": 802083,
+"popYear": "2008",
+"area": 1454,
+"flag": false,
+"facts": {
+"local": "بومرداس · ⴱⵓⵎⴻⵔⴷⴰⵙ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 66,
+"of": 69
+},
+"flagKey": "dz/DZ-35",
+"capLL": [
+[
+3.477,
+36.766
+]
+]
+},
+{
+"iso": "DZ-10",
+"id": "DZ-10",
+"name": "Bouïra",
+"names": [
+"Bouïra",
+"Bouïra Province",
+"Wilaya de Bouïra",
+"Wilaya d'Bouïra",
+"Bouïra wilaya",
+"Bouira"
+],
+"capitals": [
+"Bouïra",
+"Bouira"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-10",
+"info": {
+"abbr": "10",
+"kind": "Province (wilaya)",
+"pop": 695583,
+"popYear": "2008",
+"area": 4472,
+"flag": false,
+"facts": {
+"local": "البويرة · ⵜⵓⴱⵉⵔⴻⵜ",
+"region": "Kabylie, in the Tell",
+"dialect": "Kabyle Tamazight",
+"wonder": "Djurdjura (south side)",
+"known": "Bouïra and the Djurdjura's southern slopes",
+"amazigh": "Kabylie (west)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 43,
+"of": 69
+},
+"flagKey": "dz/DZ-10",
+"capLL": [
+[
+3.9,
+36.38
+]
+]
+},
+{
+"iso": "DZ-08",
+"id": "DZ-08",
+"name": "Béchar",
+"names": [
+"Béchar",
+"Béchar Province",
+"Wilaya de Béchar",
+"Wilaya d'Béchar",
+"Béchar wilaya"
+],
+"capitals": [
+"Béchar"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-08",
+"info": {
+"abbr": "08",
+"kind": "Province (wilaya)",
+"pop": 219898,
+"popYear": "2008",
+"area": 49622,
+"flag": false,
+"facts": {
+"local": "بشار · ⴱⴻⵛⵛⴰⵔ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Morocco"
+],
+"areaRank": 13,
+"of": 69
+},
+"flagKey": "dz/DZ-08",
+"capLL": [
+[
+-2.23,
+31.611
+]
+]
+},
+{
+"iso": "DZ-06",
+"id": "DZ-06",
+"name": "Béjaïa",
+"names": [
+"Béjaïa",
+"Béjaïa Province",
+"Wilaya de Béjaïa",
+"Wilaya d'Béjaïa",
+"Béjaïa wilaya"
+],
+"capitals": [
+"Béjaïa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-06",
+"info": {
+"abbr": "06",
+"kind": "Province (wilaya)",
+"pop": 912577,
+"popYear": "2008",
+"area": 3230,
+"flag": false,
+"facts": {
+"local": "بجاية · ⴲⴳⴰⵢⴻⵝ",
+"region": "Kabylie, in the Tell",
+"dialect": "Kabyle Tamazight",
+"wonder": "Gouraya National Park",
+"landmark": "Béjaïa's Casbah and Cap Carbon lighthouse",
+"known": "Béjaïa, Kabylie's port, and its mountains",
+"amazigh": "Kabylie: Kabyle is spoken by most",
+"ruins": "Saldae, Roman Béjaïa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 53,
+"of": 69
+},
+"flagKey": "dz/DZ-06",
+"anchorLL": [
+4.805,
+36.694
+],
+"capLL": [
+[
+5.07,
+36.76
+]
+]
+},
+{
+"iso": "DZ-52",
+"id": "DZ-52",
+"name": "Béni Abbès",
+"names": [
+"Béni Abbès",
+"Béni Abbès Province",
+"Wilaya de Béni Abbès",
+"Wilaya d'Béni Abbès",
+"Béni Abbès wilaya",
+"Beni Abbes"
+],
+"capitals": [
+"Béni Abbès",
+"Beni Abbes"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-52",
+"info": {
+"abbr": "52",
+"kind": "Province (wilaya) since 2019",
+"pop": 50163,
+"popYear": "2008",
+"area": 111264,
+"flag": false,
+"facts": {
+"local": "بني عباس · ⴰⵢⵜ ⵄⴱⴱⴰⵙ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Morocco"
+],
+"areaRank": 8,
+"of": 69
+},
+"flagKey": "dz/DZ-52",
+"capLL": [
+[
+-2.167,
+30.133
+]
+]
+},
+{
+"iso": "DZ-02",
+"id": "DZ-02",
+"name": "Chlef",
+"names": [
+"Chlef",
+"Chlef Province",
+"Wilaya de Chlef",
+"Wilaya d'Chlef",
+"Chlef wilaya",
+"Ech Cheliff"
+],
+"capitals": [
+"Chlef",
+"Ech Cheliff"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-02",
+"info": {
+"abbr": "02",
+"kind": "Province (wilaya)",
+"pop": 1002088,
+"popYear": "2008",
+"area": 4068,
+"flag": false,
+"facts": {
+"local": "الشلف · ⵛⵛⵍⴻⴼ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 47,
+"of": 69
+},
+"flagKey": "dz/DZ-02",
+"capLL": [
+[
+1.32,
+36.17
+]
+]
+},
+{
+"iso": "DZ-25",
+"id": "DZ-25",
+"name": "Constantine",
+"names": [
+"Constantine",
+"Constantine Province",
+"Wilaya de Constantine",
+"Wilaya d'Constantine",
+"Constantine wilaya"
+],
+"capitals": [
+"Constantine"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-25",
+"info": {
+"abbr": "25",
+"kind": "Province (wilaya)",
+"pop": 938475,
+"popYear": "2008",
+"area": 2244,
+"flag": false,
+"facts": {
+"local": "قسنطينة · ⵇⵙⵏⵟⵉⵏⴰ",
+"landmark": "Constantine's bridges over the Rhumel gorge",
+"known": "'The city of bridges', on a rock above a gorge",
+"historic": "Cirta, capital of Numidia",
+"region": "The Tell (the east)",
+"ruins": "Cirta, the Numidian capital, and Tiddis"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 61,
+"of": 69
+},
+"flagKey": "dz/DZ-25",
+"capLL": [
+[
+6.6,
+36.36
+]
+]
+},
+{
+"iso": "DZ-56",
+"id": "DZ-56",
+"name": "Djanet",
+"names": [
+"Djanet",
+"Djanet Province",
+"Wilaya de Djanet",
+"Wilaya d'Djanet",
+"Djanet wilaya"
+],
+"capitals": [
+"Djanet"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-56",
+"info": {
+"abbr": "56",
+"kind": "Province (wilaya) since 2019",
+"pop": 17618,
+"popYear": "2008",
+"area": 88206,
+"flag": false,
+"facts": {
+"local": "جانت · ⵊⴰⵏⴻⵜ",
+"region": "The Sahara",
+"wonder": "The Tassili n'Ajjer, with thousands of rock paintings",
+"unesco": "Tassili n'Ajjer",
+"known": "The Tassili's rock art and Tuareg country",
+"amazigh": "The Tuareg (Tamahaq)",
+"ruins": "Prehistoric rock art of the Tassili n'Ajjer"
+},
+"coastal": false,
+"borders": [
+"Libya",
+"Niger"
+],
+"areaRank": 10,
+"of": 69
+},
+"flagKey": "dz/DZ-56",
+"capLL": [
+[
+9.484,
+24.553
+]
+]
+},
+{
+"iso": "DZ-17",
+"id": "DZ-17",
+"name": "Djelfa",
+"names": [
+"Djelfa",
+"Djelfa Province",
+"Wilaya de Djelfa",
+"Wilaya d'Djelfa",
+"Djelfa wilaya"
+],
+"capitals": [
+"Djelfa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-17",
+"info": {
+"abbr": "17",
+"kind": "Province (wilaya)",
+"pop": 621077,
+"popYear": "2008",
+"area": 10903,
+"flag": false,
+"facts": {
+"local": "الجلفة · ⵍⵊⴻⵍⴼⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 69
+},
+"flagKey": "dz/DZ-17",
+"capLL": [
+[
+3.25,
+34.68
+]
+]
+},
+{
+"iso": "DZ-69",
+"id": "DZ-69",
+"name": "El Abiodh Sidi Cheikh",
+"names": [
+"El Abiodh Sidi Cheikh",
+"El Abiodh Sidi Cheikh Province",
+"Wilaya de El Abiodh Sidi Cheikh",
+"Wilaya d'El Abiodh Sidi Cheikh",
+"El Abiodh Sidi Cheikh wilaya"
+],
+"capitals": [
+"El Abiodh Sidi Cheikh"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-69",
+"info": {
+"abbr": "69",
+"kind": "Province (wilaya) since 2025",
+"pop": 43277,
+"popYear": "2008",
+"area": 41321,
+"flag": false,
+"facts": {
+"local": "الأبيض سيدي الشيخ · ⵍⴻⴱⵢⴻⴹ ⵙⵉⴷⵉ ⵛⵛⵉⵅ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 69
+},
+"flagKey": "dz/DZ-69",
+"capLL": [
+[
+0.533,
+32.9
+]
+]
+},
+{
+"iso": "DZ-63",
+"id": "DZ-63",
+"name": "El Aricha",
+"names": [
+"El Aricha",
+"El Aricha Province",
+"Wilaya de El Aricha",
+"Wilaya d'El Aricha",
+"El Aricha wilaya"
+],
+"capitals": [
+"El Aricha"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-63",
+"info": {
+"abbr": "63",
+"kind": "Province (wilaya) since 2025",
+"pop": 30614,
+"popYear": "2008",
+"area": 3012,
+"flag": false,
+"facts": {
+"local": "العريشة · ⵍⴻⵄⵔⵉⵛⴰ",
+"region": "The High Plateaus",
+"known": "El Aricha's steppe and sheep farms; the newest wilaya (2026)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 55,
+"of": 69
+},
+"flagKey": "dz/DZ-63",
+"capLL": [
+[
+-1.267,
+34.217
+]
+]
+},
+{
+"iso": "DZ-32",
+"id": "DZ-32",
+"name": "El Bayadh",
+"names": [
+"El Bayadh",
+"El Bayadh Province",
+"Wilaya de El Bayadh",
+"Wilaya d'El Bayadh",
+"El Bayadh wilaya"
+],
+"capitals": [
+"El Bayadh"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-32",
+"info": {
+"abbr": "32",
+"kind": "Province (wilaya)",
+"pop": 185347,
+"popYear": "2008",
+"area": 30357,
+"flag": false,
+"facts": {
+"local": "البيض · ⵍⴱⴻⵢⴻⴹ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 69
+},
+"flagKey": "dz/DZ-32",
+"capLL": [
+[
+1.017,
+33.683
+]
+]
+},
+{
+"iso": "DZ-61",
+"id": "DZ-61",
+"name": "El Kantara",
+"names": [
+"El Kantara",
+"El Kantara Province",
+"Wilaya de El Kantara",
+"Wilaya d'El Kantara",
+"El Kantara wilaya"
+],
+"capitals": [
+"El Kantara"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-61",
+"info": {
+"abbr": "61",
+"kind": "Province (wilaya) since 2025",
+"pop": 43110,
+"popYear": "2008",
+"area": 1434,
+"flag": false,
+"facts": {
+"local": "القنطرة · ⵜⵉⵇⴻⵏⵟⵔⴻⵜ",
+"region": "The Saharan Atlas",
+"wonder": "The El Kantara gorge, 'the mouth of the Sahara'",
+"known": "The gorge where the Aurès opens onto the Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 67,
+"of": 69
+},
+"flagKey": "dz/DZ-61",
+"capLL": [
+[
+5.7,
+35.217
+]
+]
+},
+{
+"iso": "DZ-57",
+"id": "DZ-57",
+"name": "El M'Ghair",
+"names": [
+"El M'Ghair",
+"El M'Ghair Province",
+"Wilaya de El M'Ghair",
+"Wilaya d'El M'Ghair",
+"El M'Ghair wilaya",
+"El Meghaier",
+"El Mghair"
+],
+"capitals": [
+"El M'Ghair",
+"El Meghaier",
+"El Mghair"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-57",
+"info": {
+"abbr": "57",
+"kind": "Province (wilaya) since 2019",
+"pop": 162267,
+"popYear": "2008",
+"area": 8088,
+"flag": false,
+"facts": {
+"local": "المغير · ⵍⴻⵎⵖⵉⵢⴻⵔ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 69
+},
+"flagKey": "dz/DZ-57",
+"capLL": [
+[
+5.917,
+33.95
+]
+]
+},
+{
+"iso": "DZ-58",
+"id": "DZ-58",
+"name": "El Menia",
+"names": [
+"El Menia",
+"El Menia Province",
+"Wilaya de El Menia",
+"Wilaya d'El Menia",
+"El Menia wilaya",
+"El Meniaa",
+"El Ménéa"
+],
+"capitals": [
+"El Menia",
+"El Meniaa",
+"El Ménéa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-58",
+"info": {
+"abbr": "58",
+"kind": "Province (wilaya) since 2019",
+"pop": 57276,
+"popYear": "2008",
+"area": 63312,
+"flag": false,
+"facts": {
+"local": "المنيعة · ⵍⴻⵎⵏⵉⵄⴰ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 69
+},
+"flagKey": "dz/DZ-58",
+"capLL": [
+[
+2.883,
+30.583
+]
+]
+},
+{
+"iso": "DZ-39",
+"id": "DZ-39",
+"name": "El Oued",
+"names": [
+"El Oued",
+"El Oued Province",
+"Wilaya de El Oued",
+"Wilaya d'El Oued",
+"El Oued wilaya"
+],
+"capitals": [
+"El Oued"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-39",
+"info": {
+"abbr": "39",
+"kind": "Province (wilaya)",
+"pop": 485281,
+"popYear": "2008",
+"area": 35667,
+"flag": false,
+"facts": {
+"local": "الوادي · ⵍⵡⴰⴷ",
+"region": "The Sahara (the Souf)",
+"known": "El Oued, 'the town of a thousand domes', and dates",
+"wonder": "The Grand Erg Oriental dunes"
+},
+"coastal": false,
+"borders": [
+"Tunisia"
+],
+"areaRank": 15,
+"of": 69
+},
+"flagKey": "dz/DZ-39",
+"capLL": [
+[
+6.86,
+33.37
+]
+]
+},
+{
+"iso": "DZ-36",
+"id": "DZ-36",
+"name": "El Tarf",
+"names": [
+"El Tarf",
+"El Tarf Province",
+"Wilaya de El Tarf",
+"Wilaya d'El Tarf",
+"El Tarf wilaya",
+"El Taref"
+],
+"capitals": [
+"El Tarf",
+"El Taref"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-36",
+"info": {
+"abbr": "36",
+"kind": "Province (wilaya)",
+"pop": 408414,
+"popYear": "2008",
+"area": 2878,
+"flag": false,
+"facts": {
+"local": "الطارف · ⵟⵟⴰⵔⴼ"
+},
+"coastal": true,
+"borders": [
+"Tunisia"
+],
+"areaRank": 57,
+"of": 69
+},
+"flagKey": "dz/DZ-36",
+"capLL": [
+[
+8.314,
+36.767
+]
+]
+},
+{
+"iso": "DZ-47",
+"id": "DZ-47",
+"name": "Ghardaïa",
+"names": [
+"Ghardaïa",
+"Ghardaïa Province",
+"Wilaya de Ghardaïa",
+"Wilaya d'Ghardaïa",
+"Ghardaïa wilaya",
+"Ghardaia"
+],
+"capitals": [
+"Ghardaïa",
+"Ghardaia"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-47",
+"info": {
+"abbr": "47",
+"kind": "Province (wilaya)",
+"pop": 306322,
+"popYear": "2008",
+"area": 21163,
+"flag": false,
+"facts": {
+"local": "غرداية · ⵜⴰⵖⴻⵔⴷⴰⵢⵜ",
+"region": "The Sahara",
+"landmark": "The five walled towns of the M'zab valley",
+"unesco": "M'Zab Valley",
+"known": "The M'zab valley's Ibadi towns",
+"amazigh": "The Mozabite (Tumzabt) speakers"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 69
+},
+"flagKey": "dz/DZ-47",
+"capLL": [
+[
+3.67,
+32.49
+]
+]
+},
+{
+"iso": "DZ-24",
+"id": "DZ-24",
+"name": "Guelma",
+"names": [
+"Guelma",
+"Guelma Province",
+"Wilaya de Guelma",
+"Wilaya d'Guelma",
+"Guelma wilaya"
+],
+"capitals": [
+"Guelma"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-24",
+"info": {
+"abbr": "24",
+"kind": "Province (wilaya)",
+"pop": 482430,
+"popYear": "2008",
+"area": 3684,
+"flag": false,
+"facts": {
+"local": "قالمة · ⴳⴰⵍⵎⴰ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 50,
+"of": 69
+},
+"flagKey": "dz/DZ-24",
+"capLL": [
+[
+7.428,
+36.466
+]
+]
+},
+{
+"iso": "DZ-33",
+"id": "DZ-33",
+"name": "Illizi",
+"names": [
+"Illizi",
+"Illizi Province",
+"Wilaya de Illizi",
+"Wilaya d'Illizi",
+"Illizi wilaya"
+],
+"capitals": [
+"Illizi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-33",
+"info": {
+"abbr": "33",
+"kind": "Province (wilaya)",
+"pop": 34715,
+"popYear": "2008",
+"area": 205811,
+"flag": false,
+"facts": {
+"local": "إليزي · ⵉⵍⵍⵉⵣⵉ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Libya",
+"Tunisia"
+],
+"areaRank": 3,
+"of": 69
+},
+"flagKey": "dz/DZ-33",
+"capLL": [
+[
+8.483,
+26.483
+]
+]
+},
+{
+"iso": "DZ-54",
+"id": "DZ-54",
+"name": "In Guezzam",
+"names": [
+"In Guezzam",
+"In Guezzam Province",
+"Wilaya de In Guezzam",
+"Wilaya d'In Guezzam",
+"In Guezzam wilaya"
+],
+"capitals": [
+"In Guezzam"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-54",
+"info": {
+"abbr": "54",
+"kind": "Province (wilaya) since 2019",
+"pop": 11202,
+"popYear": "2008",
+"area": 97968,
+"flag": false,
+"facts": {
+"local": "إن قزام · ⵉⵏ ⴳⴻⵣⵣⴰⵎ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Niger"
+],
+"areaRank": 9,
+"of": 69
+},
+"flagKey": "dz/DZ-54",
+"capLL": [
+[
+5.767,
+19.567
+]
+]
+},
+{
+"iso": "DZ-53",
+"id": "DZ-53",
+"name": "In Salah",
+"names": [
+"In Salah",
+"In Salah Province",
+"Wilaya de In Salah",
+"Wilaya d'In Salah",
+"In Salah wilaya"
+],
+"capitals": [
+"In Salah"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-53",
+"info": {
+"abbr": "53",
+"kind": "Province (wilaya) since 2019",
+"pop": 50392,
+"popYear": "2008",
+"area": 138132,
+"flag": false,
+"facts": {
+"local": "إن صالح · ⵉⵏ ⵚⴰⵍⴻⵃ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 69
+},
+"flagKey": "dz/DZ-53",
+"capLL": [
+[
+2.467,
+27.197
+]
+]
+},
+{
+"iso": "DZ-18",
+"id": "DZ-18",
+"name": "Jijel",
+"names": [
+"Jijel",
+"Jijel Province",
+"Wilaya de Jijel",
+"Wilaya d'Jijel",
+"Jijel wilaya"
+],
+"capitals": [
+"Jijel"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-18",
+"info": {
+"abbr": "18",
+"kind": "Province (wilaya)",
+"pop": 636948,
+"popYear": "2008",
+"area": 2401,
+"flag": false,
+"facts": {
+"local": "جيجل · ⵊⵉⵊⵍ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 59,
+"of": 69
+},
+"flagKey": "dz/DZ-18",
+"capLL": [
+[
+5.766,
+36.822
+]
+]
+},
+{
+"iso": "DZ-40",
+"id": "DZ-40",
+"name": "Khenchela",
+"names": [
+"Khenchela",
+"Khenchela Province",
+"Wilaya de Khenchela",
+"Wilaya d'Khenchela",
+"Khenchela wilaya"
+],
+"capitals": [
+"Khenchela"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-40",
+"info": {
+"abbr": "40",
+"kind": "Province (wilaya)",
+"pop": 386683,
+"popYear": "2008",
+"area": 9576,
+"flag": false,
+"facts": {
+"local": "خنشلة · ⵅⴻⵏⵛⵍⴻⵜ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 69
+},
+"flagKey": "dz/DZ-40",
+"capLL": [
+[
+7.143,
+35.436
+]
+]
+},
+{
+"iso": "DZ-64",
+"id": "DZ-64",
+"name": "Ksar Chellala",
+"names": [
+"Ksar Chellala",
+"Ksar Chellala Province",
+"Wilaya de Ksar Chellala",
+"Wilaya d'Ksar Chellala",
+"Ksar Chellala wilaya"
+],
+"capitals": [
+"Ksar Chellala"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-64",
+"info": {
+"abbr": "64",
+"kind": "Province (wilaya) since 2025",
+"pop": 120131,
+"popYear": "2008",
+"area": 2869,
+"flag": false,
+"facts": {
+"local": "قصر الشلالة · ⵇⵚⴻⵔ ⵛⴻⵍⵍⴰⵍⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 58,
+"of": 69
+},
+"flagKey": "dz/DZ-64",
+"capLL": [
+[
+2.317,
+35.217
+]
+]
+},
+{
+"iso": "DZ-67",
+"id": "DZ-67",
+"name": "Ksar El Boukhari",
+"names": [
+"Ksar El Boukhari",
+"Ksar El Boukhari Province",
+"Wilaya de Ksar El Boukhari",
+"Wilaya d'Ksar El Boukhari",
+"Ksar El Boukhari wilaya"
+],
+"capitals": [
+"Ksar El Boukhari"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-67",
+"info": {
+"abbr": "67",
+"kind": "Province (wilaya) since 2025",
+"pop": 246920,
+"popYear": "2008",
+"area": 4727,
+"flag": false,
+"facts": {
+"local": "قصر البخاري · ⵇⵚⴻⵔ ⵍⴱⵓⵅⴰⵔⵉ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 41,
+"of": 69
+},
+"flagKey": "dz/DZ-67",
+"capLL": [
+[
+2.75,
+35.883
+]
+]
+},
+{
+"iso": "DZ-03",
+"id": "DZ-03",
+"name": "Laghouat",
+"names": [
+"Laghouat",
+"Laghouat Province",
+"Wilaya de Laghouat",
+"Wilaya d'Laghouat",
+"Laghouat wilaya"
+],
+"capitals": [
+"Laghouat"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-03",
+"info": {
+"abbr": "03",
+"kind": "Province (wilaya)",
+"pop": 279759,
+"popYear": "2008",
+"area": 20958,
+"flag": false,
+"facts": {
+"local": "الأغواط · ⵍⴻⵖⵡⴰⵟ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 69
+},
+"flagKey": "dz/DZ-03",
+"capLL": [
+[
+2.88,
+33.81
+]
+]
+},
+{
+"iso": "DZ-28",
+"id": "DZ-28",
+"name": "M'Sila",
+"names": [
+"M'Sila",
+"M'Sila Province",
+"Wilaya de M'Sila",
+"Wilaya d'M'Sila",
+"M'Sila wilaya",
+"Msila"
+],
+"capitals": [
+"M'Sila",
+"Msila"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-28",
+"info": {
+"abbr": "28",
+"kind": "Province (wilaya)",
+"pop": 606546,
+"popYear": "2008",
+"area": 7135,
+"flag": false,
+"facts": {
+"local": "المسيلة · ⵎⵙⵉⵍⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 69
+},
+"flagKey": "dz/DZ-28",
+"notTypo": [
+"Mila Province",
+"Wilaya de Mila",
+"Wilaya d'Mila",
+"Mila wilaya",
+"Mila"
+],
+"capLL": [
+[
+4.545,
+35.7
+]
+]
+},
+{
+"iso": "DZ-29",
+"id": "DZ-29",
+"name": "Mascara",
+"names": [
+"Mascara",
+"Mascara Province",
+"Wilaya de Mascara",
+"Wilaya d'Mascara",
+"Mascara wilaya"
+],
+"capitals": [
+"Mascara"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-29",
+"info": {
+"abbr": "29",
+"kind": "Province (wilaya)",
+"pop": 784073,
+"popYear": "2008",
+"area": 5677,
+"flag": false,
+"facts": {
+"local": "معسكر · ⵎⵄⴻⵙⴽⴻⵔ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 39,
+"of": 69
+},
+"flagKey": "dz/DZ-29",
+"capLL": [
+[
+0.14,
+35.4
+]
+]
+},
+{
+"iso": "DZ-66",
+"id": "DZ-66",
+"name": "Messaad",
+"names": [
+"Messaad",
+"Messaad Province",
+"Wilaya de Messaad",
+"Wilaya d'Messaad",
+"Messaad wilaya"
+],
+"capitals": [
+"Messaad"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-66",
+"info": {
+"abbr": "66",
+"kind": "Province (wilaya) since 2025",
+"pop": 220069,
+"popYear": "2008",
+"area": 15128,
+"flag": false,
+"facts": {
+"local": "مسعد · ⵎⴻⵙⵄⴻⴷ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 69
+},
+"flagKey": "dz/DZ-66",
+"capLL": [
+[
+3.5,
+34.167
+]
+]
+},
+{
+"iso": "DZ-43",
+"id": "DZ-43",
+"name": "Mila",
+"names": [
+"Mila",
+"Mila Province",
+"Wilaya de Mila",
+"Wilaya d'Mila",
+"Mila wilaya"
+],
+"capitals": [
+"Mila"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-43",
+"info": {
+"abbr": "43",
+"kind": "Province (wilaya)",
+"pop": 766886,
+"popYear": "2008",
+"area": 3502,
+"flag": false,
+"facts": {
+"local": "ميلة · ⵎⵉⵍⴰ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 52,
+"of": 69
+},
+"flagKey": "dz/DZ-43",
+"notTypo": [
+"M'Sila Province",
+"Wilaya de M'Sila",
+"Wilaya d'M'Sila",
+"M'Sila wilaya",
+"Msila",
+"M'Sila",
+"Msila"
+],
+"capLL": [
+[
+6.264,
+36.45
+]
+]
+},
+{
+"iso": "DZ-27",
+"id": "DZ-27",
+"name": "Mostaganem",
+"names": [
+"Mostaganem",
+"Mostaganem Province",
+"Wilaya de Mostaganem",
+"Wilaya d'Mostaganem",
+"Mostaganem wilaya"
+],
+"capitals": [
+"Mostaganem"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-27",
+"info": {
+"abbr": "27",
+"kind": "Province (wilaya)",
+"pop": 737118,
+"popYear": "2008",
+"area": 2206,
+"flag": false,
+"facts": {
+"local": "مستغانم · ⵎⵓⵙⵜⵖⴰⵏⴻⵎ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 62,
+"of": 69
+},
+"flagKey": "dz/DZ-27",
+"capLL": [
+[
+0.09,
+35.94
+]
+]
+},
+{
+"iso": "DZ-26",
+"id": "DZ-26",
+"name": "Médéa",
+"names": [
+"Médéa",
+"Médéa Province",
+"Wilaya de Médéa",
+"Wilaya d'Médéa",
+"Médéa wilaya"
+],
+"capitals": [
+"Médéa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-26",
+"info": {
+"abbr": "26",
+"kind": "Province (wilaya)",
+"pop": 573012,
+"popYear": "2008",
+"area": 3989,
+"flag": false,
+"facts": {
+"local": "المدية · ⵎⴷⵉⵢⵢⴰ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 48,
+"of": 69
+},
+"flagKey": "dz/DZ-26",
+"capLL": [
+[
+2.77,
+36.27
+]
+]
+},
+{
+"iso": "DZ-45",
+"id": "DZ-45",
+"name": "Naâma",
+"names": [
+"Naâma",
+"Naâma Province",
+"Wilaya de Naâma",
+"Wilaya d'Naâma",
+"Naâma wilaya",
+"Naama"
+],
+"capitals": [
+"Naâma",
+"Naama"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-45",
+"info": {
+"abbr": "45",
+"kind": "Province (wilaya)",
+"pop": 192891,
+"popYear": "2008",
+"area": 29749,
+"flag": false,
+"facts": {
+"local": "النعامة · ⵏⵏⵄⴰⵎⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [
+"Morocco"
+],
+"areaRank": 17,
+"of": 69
+},
+"flagKey": "dz/DZ-45",
+"capLL": [
+[
+-0.317,
+33.267
+]
+]
+},
+{
+"iso": "DZ-31",
+"id": "DZ-31",
+"name": "Oran",
+"names": [
+"Oran",
+"Oran Province",
+"Wilaya de Oran",
+"Wilaya d'Oran",
+"Oran wilaya"
+],
+"capitals": [
+"Oran"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-31",
+"info": {
+"abbr": "31",
+"kind": "Province (wilaya)",
+"pop": 1454078,
+"popYear": "2008",
+"area": 2131,
+"flag": false,
+"facts": {
+"local": "وهران · ⵡⴻⵀⵔⴰⵏ",
+"club": "MC Oran",
+"landmark": "Santa Cruz Fort and chapel above the city",
+"known": "Oran, Algeria's second city and the home of raï music",
+"festival": "The Oran raï festival",
+"region": "The Tell (the west coast)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 63,
+"of": 69
+},
+"flagKey": "dz/DZ-31",
+"capLL": [
+[
+-0.622,
+35.712
+]
+]
+},
+{
+"iso": "DZ-30",
+"id": "DZ-30",
+"name": "Ouargla",
+"names": [
+"Ouargla",
+"Ouargla Province",
+"Wilaya de Ouargla",
+"Wilaya d'Ouargla",
+"Ouargla wilaya"
+],
+"capitals": [
+"Ouargla"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-30",
+"info": {
+"abbr": "30",
+"kind": "Province (wilaya)",
+"pop": 311337,
+"popYear": "2008",
+"area": 135310,
+"flag": false,
+"facts": {
+"local": "ورقلة · ⵡⴰⵔⴳⵍⴰ",
+"region": "The Sahara",
+"known": "Ouargla's oasis and the Hassi Messaoud oil field",
+"company": "Hassi Messaoud oil field (Sonatrach)"
+},
+"coastal": false,
+"borders": [
+"Tunisia"
+],
+"areaRank": 7,
+"of": 69
+},
+"flagKey": "dz/DZ-30",
+"capLL": [
+[
+5.34,
+31.97
+]
+]
+},
+{
+"iso": "DZ-51",
+"id": "DZ-51",
+"name": "Ouled Djellal",
+"names": [
+"Ouled Djellal",
+"Ouled Djellal Province",
+"Wilaya de Ouled Djellal",
+"Wilaya d'Ouled Djellal",
+"Ouled Djellal wilaya"
+],
+"capitals": [
+"Ouled Djellal"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-51",
+"info": {
+"abbr": "51",
+"kind": "Province (wilaya) since 2019",
+"pop": 174219,
+"popYear": "2008",
+"area": 11307,
+"flag": false,
+"facts": {
+"local": "أولاد جلال · ⵡⵍⴰⴷ ⵊⴻⵍⴰⵍ",
+"region": "The Saharan Atlas and the Ziban oases"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 69
+},
+"flagKey": "dz/DZ-51",
+"capLL": [
+[
+5.067,
+34.417
+]
+]
+},
+{
+"iso": "DZ-04",
+"id": "DZ-04",
+"name": "Oum El Bouaghi",
+"names": [
+"Oum El Bouaghi",
+"Oum El Bouaghi Province",
+"Wilaya de Oum El Bouaghi",
+"Wilaya d'Oum El Bouaghi",
+"Oum El Bouaghi wilaya"
+],
+"capitals": [
+"Oum El Bouaghi"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-04",
+"info": {
+"abbr": "04",
+"kind": "Province (wilaya)",
+"pop": 621612,
+"popYear": "2008",
+"area": 6263,
+"flag": false,
+"facts": {
+"local": "أم البواقي · ⵓⵎ ⵍⴻⴱⵡⴰⵇⵉ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 37,
+"of": 69
+},
+"flagKey": "dz/DZ-04",
+"capLL": [
+[
+7.15,
+35.85
+]
+]
+},
+{
+"iso": "DZ-48",
+"id": "DZ-48",
+"name": "Relizane",
+"names": [
+"Relizane",
+"Relizane Province",
+"Wilaya de Relizane",
+"Wilaya d'Relizane",
+"Relizane wilaya"
+],
+"capitals": [
+"Relizane"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-48",
+"info": {
+"abbr": "48",
+"kind": "Province (wilaya)",
+"pop": 726180,
+"popYear": "2008",
+"area": 4871,
+"flag": false,
+"facts": {
+"local": "غليزان · ⵉⵖⵉⵍ ⵉⵣⴰⵏ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 40,
+"of": 69
+},
+"flagKey": "dz/DZ-48",
+"capLL": [
+[
+0.556,
+35.737
+]
+]
+},
+{
+"iso": "DZ-20",
+"id": "DZ-20",
+"name": "Saïda",
+"names": [
+"Saïda",
+"Saïda Province",
+"Wilaya de Saïda",
+"Wilaya d'Saïda",
+"Saïda wilaya"
+],
+"capitals": [
+"Saïda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-20",
+"info": {
+"abbr": "20",
+"kind": "Province (wilaya)",
+"pop": 330641,
+"popYear": "2008",
+"area": 6758,
+"flag": false,
+"facts": {
+"local": "سعيدة · ⵙⵄⵉⴷⴰ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 33,
+"of": 69
+},
+"flagKey": "dz/DZ-20",
+"capLL": [
+[
+0.14,
+34.84
+]
+]
+},
+{
+"iso": "DZ-22",
+"id": "DZ-22",
+"name": "Sidi Bel Abbès",
+"names": [
+"Sidi Bel Abbès",
+"Sidi Bel Abbès Province",
+"Wilaya de Sidi Bel Abbès",
+"Wilaya d'Sidi Bel Abbès",
+"Sidi Bel Abbès wilaya",
+"Sidi Bel Abbes"
+],
+"capitals": [
+"Sidi Bel Abbès",
+"Sidi Bel Abbes"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-22",
+"info": {
+"abbr": "22",
+"kind": "Province (wilaya)",
+"pop": 604744,
+"popYear": "2008",
+"area": 9378,
+"flag": false,
+"facts": {
+"local": "سيدي بلعباس · ⵙⵉⴷⵉ ⴱⴻⵍ ⵄⴻⴱⴱⴰⵙ"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 69
+},
+"flagKey": "dz/DZ-22",
+"capLL": [
+[
+-0.64,
+35.19
+]
+]
+},
+{
+"iso": "DZ-21",
+"id": "DZ-21",
+"name": "Skikda",
+"names": [
+"Skikda",
+"Skikda Province",
+"Wilaya de Skikda",
+"Wilaya d'Skikda",
+"Skikda wilaya"
+],
+"capitals": [
+"Skikda"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-21",
+"info": {
+"abbr": "21",
+"kind": "Province (wilaya)",
+"pop": 898680,
+"popYear": "2008",
+"area": 4137,
+"flag": false,
+"facts": {
+"local": "سكيكدة · ⵙⴽⵉⴽⴷⴰ"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 46,
+"of": 69
+},
+"flagKey": "dz/DZ-21",
+"capLL": [
+[
+6.9,
+36.88
+]
+]
+},
+{
+"iso": "DZ-41",
+"id": "DZ-41",
+"name": "Souk Ahras",
+"names": [
+"Souk Ahras",
+"Souk Ahras Province",
+"Wilaya de Souk Ahras",
+"Wilaya d'Souk Ahras",
+"Souk Ahras wilaya"
+],
+"capitals": [
+"Souk Ahras"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-41",
+"info": {
+"abbr": "41",
+"kind": "Province (wilaya)",
+"pop": 438127,
+"popYear": "2008",
+"area": 4233,
+"flag": false,
+"facts": {
+"local": "سوق أهراس · ⵙⵓⵇ ⴰⵀⵔⴰⵙ"
+},
+"coastal": false,
+"borders": [
+"Tunisia"
+],
+"areaRank": 44,
+"of": 69
+},
+"flagKey": "dz/DZ-41",
+"capLL": [
+[
+7.95,
+36.29
+]
+]
+},
+{
+"iso": "DZ-19",
+"id": "DZ-19",
+"name": "Sétif",
+"names": [
+"Sétif",
+"Sétif Province",
+"Wilaya de Sétif",
+"Wilaya d'Sétif",
+"Sétif wilaya"
+],
+"capitals": [
+"Sétif"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-19",
+"info": {
+"abbr": "19",
+"kind": "Province (wilaya)",
+"pop": 1489979,
+"popYear": "2008",
+"area": 6662,
+"flag": false,
+"facts": {
+"local": "سطيف",
+"landmark": "Djémila's Roman ruins",
+"unesco": "Djémila",
+"known": "Sétif and Djémila",
+"ruins": "Djémila (Cuicul), a Roman town in the mountains",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 34,
+"of": 69
+},
+"flagKey": "dz/DZ-19",
+"capLL": [
+[
+5.4,
+36.18
+]
+]
+},
+{
+"iso": "DZ-11",
+"id": "DZ-11",
+"name": "Tamanrasset",
+"names": [
+"Tamanrasset",
+"Tamanrasset Province",
+"Wilaya de Tamanrasset",
+"Wilaya d'Tamanrasset",
+"Tamanrasset wilaya"
+],
+"capitals": [
+"Tamanrasset"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-11",
+"info": {
+"abbr": "11",
+"kind": "Province (wilaya)",
+"pop": 115043,
+"popYear": "2008",
+"area": 365805,
+"flag": false,
+"facts": {
+"local": "تامنغست · ⵜⴰⵎⴰⵏⵖⴰⵙⵜ",
+"region": "The Sahara (the Hoggar)",
+"high": "Mount Tahat (2,908 m), Algeria's highest point, in the Hoggar",
+"wonder": "The Hoggar mountains and Assekrem",
+"known": "The Hoggar and Tuareg culture",
+"amazigh": "The Tuareg (Tamahaq)"
+},
+"coastal": false,
+"borders": [
+"Niger"
+],
+"areaRank": 1,
+"of": 69
+},
+"flagKey": "dz/DZ-11",
+"capLL": [
+[
+5.522,
+22.785
+]
+]
+},
+{
+"iso": "DZ-14",
+"id": "DZ-14",
+"name": "Tiaret",
+"names": [
+"Tiaret",
+"Tiaret Province",
+"Wilaya de Tiaret",
+"Wilaya d'Tiaret",
+"Tiaret wilaya"
+],
+"capitals": [
+"Tiaret"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-14",
+"info": {
+"abbr": "14",
+"kind": "Province (wilaya)",
+"pop": 726692,
+"popYear": "2008",
+"area": 17244,
+"flag": false,
+"facts": {
+"local": "تيارت · ⵜⵢⴰⵔⴻⵜ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 69
+},
+"flagKey": "dz/DZ-14",
+"capLL": [
+[
+1.32,
+35.38
+]
+]
+},
+{
+"iso": "DZ-49",
+"id": "DZ-49",
+"name": "Timimoun",
+"names": [
+"Timimoun",
+"Timimoun Province",
+"Wilaya de Timimoun",
+"Wilaya d'Timimoun",
+"Timimoun wilaya",
+"Timimoune"
+],
+"capitals": [
+"Timimoun",
+"Timimoune"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-49",
+"info": {
+"abbr": "49",
+"kind": "Province (wilaya) since 2019",
+"pop": 122019,
+"popYear": "2008",
+"area": 65445,
+"flag": false,
+"facts": {
+"local": "تيميمون · ⵜⵉⵎⵉⵎⵓⵏ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 69
+},
+"flagKey": "dz/DZ-49",
+"capLL": [
+[
+0.233,
+29.263
+]
+]
+},
+{
+"iso": "DZ-37",
+"id": "DZ-37",
+"name": "Tindouf",
+"names": [
+"Tindouf",
+"Tindouf Province",
+"Wilaya de Tindouf",
+"Wilaya d'Tindouf",
+"Tindouf wilaya"
+],
+"capitals": [
+"Tindouf"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-37",
+"info": {
+"abbr": "37",
+"kind": "Province (wilaya)",
+"pop": 49149,
+"popYear": "2008",
+"area": 161590,
+"flag": false,
+"facts": {
+"local": "تندوف · ⵜⵉⵏⴷⵓⴼ",
+"region": "The Sahara",
+"known": "Tindouf, the Sahrawi refugee camps and iron ore (Gara Djebilet)"
+},
+"coastal": false,
+"borders": [
+"Morocco"
+],
+"areaRank": 4,
+"of": 69
+},
+"flagKey": "dz/DZ-37",
+"capLL": [
+[
+-8.15,
+27.667
+]
+]
+},
+{
+"iso": "DZ-42",
+"id": "DZ-42",
+"name": "Tipaza",
+"names": [
+"Tipaza",
+"Tipaza Province",
+"Wilaya de Tipaza",
+"Wilaya d'Tipaza",
+"Tipaza wilaya",
+"Tipasa"
+],
+"capitals": [
+"Tipaza",
+"Tipasa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-42",
+"info": {
+"abbr": "42",
+"kind": "Province (wilaya)",
+"pop": 591010,
+"popYear": "2008",
+"area": 1732,
+"flag": false,
+"facts": {
+"local": "تيبازة · ⵜⵉⵒⴰⵣⴰ",
+"landmark": "Tipaza's Roman ruins by the sea and the Royal Mausoleum of Mauretania",
+"unesco": "Tipasa",
+"known": "Tipaza's ruins and beaches",
+"ruins": "Tipasa, Punic and Roman",
+"region": "The Tell (the coast)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 64,
+"of": 69
+},
+"flagKey": "dz/DZ-42",
+"capLL": [
+[
+2.447,
+36.589
+]
+]
+},
+{
+"iso": "DZ-38",
+"id": "DZ-38",
+"name": "Tissemsilt",
+"names": [
+"Tissemsilt",
+"Tissemsilt Province",
+"Wilaya de Tissemsilt",
+"Wilaya d'Tissemsilt",
+"Tissemsilt wilaya"
+],
+"capitals": [
+"Tissemsilt"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-38",
+"info": {
+"abbr": "38",
+"kind": "Province (wilaya)",
+"pop": 294476,
+"popYear": "2008",
+"area": 3210,
+"flag": false,
+"facts": {
+"local": "تسمسيلت · ⵜⵉⵙⴻⵎⵙⵉⵍⵜ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 54,
+"of": 69
+},
+"flagKey": "dz/DZ-38",
+"capLL": [
+[
+1.811,
+35.607
+]
+]
+},
+{
+"iso": "DZ-15",
+"id": "DZ-15",
+"name": "Tizi Ouzou",
+"names": [
+"Tizi Ouzou",
+"Tizi Ouzou Province",
+"Wilaya de Tizi Ouzou",
+"Wilaya d'Tizi Ouzou",
+"Tizi Ouzou wilaya"
+],
+"capitals": [
+"Tizi Ouzou"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-15",
+"info": {
+"abbr": "15",
+"kind": "Province (wilaya)",
+"pop": 1127607,
+"popYear": "2008",
+"area": 2967,
+"flag": false,
+"facts": {
+"local": "تيزي وزو · ⵝⵉⵣⵉ ⵡⴻⵣⵣⵓ",
+"region": "Kabylie, in the Tell",
+"dialect": "Kabyle Tamazight",
+"wonder": "Djurdjura National Park",
+"high": "Lalla Khedidja (2,308 m), in the Djurdjura",
+"known": "The heart of Kabylie: mountain villages, olives and figs",
+"festival": "Yennayer, the Amazigh New Year",
+"amazigh": "Kabylie, the largest Amazigh-speaking region",
+"person": "Lounès Matoub (Kabyle singer)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 56,
+"of": 69
+},
+"flagKey": "dz/DZ-15",
+"capLL": [
+[
+4.046,
+36.712
+]
+]
+},
+{
+"iso": "DZ-13",
+"id": "DZ-13",
+"name": "Tlemcen",
+"names": [
+"Tlemcen",
+"Tlemcen Province",
+"Wilaya de Tlemcen",
+"Wilaya d'Tlemcen",
+"Tlemcen wilaya"
+],
+"capitals": [
+"Tlemcen"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-13",
+"info": {
+"abbr": "13",
+"kind": "Province (wilaya)",
+"pop": 918521,
+"popYear": "2008",
+"area": 6056,
+"flag": false,
+"facts": {
+"local": "تلمسان · ⵜⵍⵎⵙⴰⵏ",
+"landmark": "The Great Mosque of Tlemcen and Mansourah's ruins",
+"known": "Tlemcen, 'the pearl of the Maghreb', and Andalusian music",
+"historic": "The Zayyanid kingdom (13th–16th century)",
+"region": "The Tell (the west)",
+"ruins": "Mansourah, a Marinid fortress town"
+},
+"coastal": true,
+"borders": [
+"Morocco"
+],
+"areaRank": 38,
+"of": 69
+},
+"flagKey": "dz/DZ-13",
+"capLL": [
+[
+-1.32,
+34.89
+]
+]
+},
+{
+"iso": "DZ-55",
+"id": "DZ-55",
+"name": "Touggourt",
+"names": [
+"Touggourt",
+"Touggourt Province",
+"Wilaya de Touggourt",
+"Wilaya d'Touggourt",
+"Touggourt wilaya"
+],
+"capitals": [
+"Touggourt"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-55",
+"info": {
+"abbr": "55",
+"kind": "Province (wilaya) since 2019",
+"pop": 247221,
+"popYear": "2008",
+"area": 18833,
+"flag": false,
+"facts": {
+"local": "تقرت · ⵜⵓⴳⴳⵓⵔⵜ",
+"region": "The Sahara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 69
+},
+"flagKey": "dz/DZ-55",
+"capLL": [
+[
+6.067,
+33.1
+]
+]
+},
+{
+"iso": "DZ-12",
+"id": "DZ-12",
+"name": "Tébessa",
+"names": [
+"Tébessa",
+"Tébessa Province",
+"Wilaya de Tébessa",
+"Wilaya d'Tébessa",
+"Tébessa wilaya"
+],
+"capitals": [
+"Tébessa"
+],
+"cont": [
+"Africa"
+],
+"car": false,
+"a2": "DZ-12",
+"info": {
+"abbr": "12",
+"kind": "Province (wilaya)",
+"pop": 550262,
+"popYear": "2008",
+"area": 9058,
+"flag": false,
+"facts": {
+"local": "تبسة · ⵜⴱⴻⵙⴻⵜ",
+"region": "The High Plateaus"
+},
+"coastal": false,
+"borders": [
+"Tunisia"
+],
+"areaRank": 28,
+"of": 69
+},
+"flagKey": "dz/DZ-12",
+"anchorLL": [
+7.649,
+34.932
+],
+"capLL": [
+[
+8.12,
+35.41
+]
+]
+}
+]

@@ -27,7 +27,7 @@ API = "https://overpass-api.de/api/interpreter"
 # key: (our code, ISO 3166-1, admin_level, the ISO 3166-2 prefix the parts must have: None keeps every unit, neighbours'
 # included, for the build to filter). Algeria's daïras (level 6): El Aricha, the 69th wilaya (2025), isn't mapped as a
 # wilaya in OSM yet (2026-11-28), so the build cuts it from Tlemcen with its daïra.
-SETS = {"dz": ("dz", "DZ", 4, "DZ-"), "kz": ("kz", "KZ", 4, "KZ-"), "dz6": ("dz", "DZ", 6, None),
+SETS = {"tn": ("tn", "TN", 4, "TN-"), "dz": ("dz", "DZ", 4, "DZ-"), "kz": ("kz", "KZ", 4, "KZ-"), "dz6": ("dz", "DZ", 6, None),
         # overnight_v14..v16 (2026-12-02): the units newer than Natural Earth and geoBoundaries: Iraq's Halabja (2025),
         # Panama's Naso Tjër Di (2020) and Panamá Oeste (2014), Myanmar's Naypyidaw Union Territory (2008)
         "iq": ("iq", "IQ", 4, "IQ-"), "iq5": ("iq", "IQ", 5, None), "iq6": ("iq", "IQ", 6, None), "pa": ("pa", "PA", 4, "PA-"), "mm": ("mm", "MM", 4, "MM-"),

@@ -76,3 +76,75 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Slovenia:** dissolve Natural Earth's 193 municipalities into the 12 statistical regions with the membership table in `Statistical regions of Slovenia` (wiki/lists/); the 19 newer municipalities were split from old ones inside one region, so the old 193 dissolve cleanly (check each lands in one region). geoBoundaries SVN ADM2 (213, ODbL) only if that fails.
 - **Coats of arms:** Bulgaria has only 4 on Wikidata: games 5 and 6 stay off unless the province articles' infoboxes give all 28 (as Nigeria's seals). Serbia's districts: 2, so none (as planned).
 - **Slovenia's 212 municipalities:** `tools/downloads/si/` (wikidata.json, wiki/en, wiki/sl, census.json) and SVN_ADM2.
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Slovakia (built 2026-12-02)
+
+- The 8 self-governing regions (kraje): 8 parts. Names in English and Slovak (Bratislavský kraj...), with and without accents; Hungarian names for the southern regions accepted too. `unit`: **"Regions"**.
+- Shapes: Natural Earth's 8 regions (current). Landlocked: the Danube's lakes and reservoirs from the high-resolution shoreline.
+- Population: Statistical Office of the Slovak Republic, 31 December 2025 (via Wikidata); they add up to the national total, 5,409,407.
+- **Games 5 and 6: the regions' coats of arms (8, official).**
+- Tests: `--maps sk`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 8 coats of arms, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Coats of arms (not the flags) for games 5 and 6, as the batch file said; the regional flags are also official and downloaded, if you'd rather have flags.
+  - Population: the 31 December 2025 estimate, the latest official figure (the 2021 census is the alternative).
+  - Highest point left out where it's on a region border and couldn't be pinned to one region (Trenčín, Nitra, Košice), rather than guess.
+
+### Slovenia (built 2026-12-02)
+
+- The 12 statistical regions (NUTS 3; Slovenia has no official top-level units): 12 parts. Names in English and Slovene (Gorenjska, Obalno-kraška...), with and without accents, and with 'regija'. `unit`: **"Regions"**.
+- The regions have no capitals: the capitals games use each region's main town (as Latvia's), and the card says so.
+- Shapes: Natural Earth's 193 municipalities dissolved into the 12 regions (`SHAPES`), with the membership from the 12 regions' Wikipedia articles (downloaded to tools/downloads/si/wiki/regions/), as since 2015: Litija in Central Sava, Bistrica ob Sotli and Radeče in Lower Sava (the 19 newer municipalities were split inside one region, so the old 193 dissolve cleanly). The coast: Coastal–Karst, from the high-resolution shoreline.
+- Population and area: Statistical Office of the Republic of Slovenia, 1 January 2025 (the regions' table on Wikipedia); they add up to the national total, 2,130,850.
+- **No games 5 and 6** (the statistical regions have no symbols).
+- The 212 municipalities stay downloaded for a possible second set (tools/downloads/si/: Wikidata, articles, census; geoBoundaries SVN ADM2).
+- Tests: `--maps si`: 12 parts, 12 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Region membership from the regions' Wikipedia articles (Wikidata had it for only 5 municipalities); the three municipalities two articles both claimed were settled by the official 2025 areas and populations: Litija in Central Sava (Zasavska's 485 km² and 57,083 only add up with it), Bistrica ob Sotli and Radeče in Lower Sava.
+  - The card's capital line reads 'Koper (the main town: statistical regions have no capital)', showing the town as well as the note. (Latvia's card shows only the note: worth the same change?)
+  - Mura has no caves or Alps: that fact is left out for it; Carinthia has no wine region.
+
+### Bulgaria (built 2026-12-02)
+
+- 28 provinces (oblasti), Sofia City and Sofia Province apart: 28 parts. Names in Latin and Cyrillic (Plovdiv, Пловдив), with 'Province' or 'oblast'. `unit`: **"Provinces"**.
+- Sofia City (1,344 km²) taps correctly at every zoom, so it has no circle; Sofia City and Sofia Province never count for each other (`notTypo`).
+- Shapes: Natural Earth's 28 provinces (current); the Black Sea coast from the high-resolution shoreline.
+- Population: National Statistical Institute, 31 December 2025 (via Wikidata); Burgas's 2025 figure isn't on Wikidata, so it's the national total less the other 27 (391,500; 388,919 in 2024). They add up to 6,423,207.
+- **No games 5 and 6:** only 4 of the 28 coats of arms are on Commons; those 4 (Blagoevgrad, Veliko Tarnovo, Dobrich, Pleven) show on their cards.
+- Cyrillic names count in the naming games: the name matcher (js/names.js, `GG.normName`) now keeps Cyrillic letters instead of dropping them (no other map had Cyrillic names, so nothing else changes).
+- Tests: `--maps bg`: 28 parts, 28 opening their card, names accepted for another part: none, capitals without a dot: none, 4 coats of arms (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **The name matcher now keeps Cyrillic letters** (js/names.js): before, Cyrillic was stripped, so 'Пловдив' could never count. A one-line change shared by every map; no other map had Cyrillic names, and the quick set passed.
+  - Burgas's 2025 population is the national total less the other 27 provinces (391,500), as Wikidata has every province's 2025 figure but Burgas's; the alternative was the complete 2024 set (6,437,360).
+  - Sofia Province is run from Sofia, outside it: its capital in the capitals games is its largest town, Samokov (the rule used for Hungary's Pest County). The card says so.
+  - The 4 coats of arms on Commons show on their cards; the other 24 cards have none (games 5 and 6 off, as planned).
+
+### Croatia (built 2026-12-02)
+
+- 20 counties (županije) and the City of Zagreb: 21 parts. Names in English and Croatian (Splitsko-dalmatinska), with and without accents. `unit`: **"Counties"**.
+- No circles or island ovals needed: Zagreb City (641 km²) and every island county tap correctly at every zoom (100%). The Bay of Piran shows as the disputes layer's dotted ring.
+- Shapes: Natural Earth's 21 (current). Natural Earth files Požega-Slavonia as a second 'Brodsko-Posavska' (HR-12): the builder's `NE_FIX` can now pick a code per row, and the northern row is Požega-Slavonia (checked: it holds Požega, the other holds Slavonski Brod). The coast and islands from the high-resolution shoreline.
+- Population: Croatian Bureau of Statistics, 1 January 2025, via Eurostat (NUTS 3; tools/downloads/hr/eurostat/); they add up to the national total, 3,874,350.
+- **Games 5 and 6: the county coats of arms and the City of Zagreb's (21).**
+- Tests: `--maps hr`: 21 parts, 21 opening their card, names accepted for another part: none, capitals without a dot: none, 21 coats of arms, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population: the Bureau's 1 January 2025 estimates (via Eurostat), the latest official figures; the 2021 census (3,871,833) is the alternative. Wikidata and Wikipedia's county table mix provisional and final census figures, so neither was used.
+  - Zagreb County is run from the City of Zagreb, outside it: its capital in the games is its largest town, Velika Gorica (Hungary's Pest rule). The card says so.
+  - No island ovals: no county is mostly islands, and the tap test is 100% at every zoom.
+  - `tools/build_country.py`: `NE_FIX` may give a function of the row (for Natural Earth's two HR-12 rows).
+
+### Serbia (built 2026-12-02)
+
+- 24 districts (okruzi) outside Kosovo and the City of Belgrade: 25 parts. Names in Latin and Cyrillic (Nišavski okrug, Нишавски округ), with and without 'District'. `unit`: **"Districts"**.
+- **Kosovo is disputed grey, not a part:** grey and untappable as a part, its edges dotted, and a tap on it in Learning mode opens its dispute card (who governs it, who claims it, since 2008, how many recognise it). Serbia's 5 districts in Kosovo are left out.
+- Shapes: Natural Earth's 24 districts and Belgrade (it keeps Kosovo as its own country, so Kosovo is grey context; nothing to cut).
+- Population: Statistical Office of the Republic of Serbia, 1 January 2025, via Eurostat (NUTS 3); they add up to Serbia's total **without Kosovo**, 6,567,783 (the card says so).
+- **No games 5 and 6** (the districts have no official flags or arms).
+- Tests: `--maps rs`: 25 parts, 25 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kosovo opens its dispute card, and Kosovo isn't one of the parts (a new check in the maps suite); the quick set passed.
+- **Decisions to check:**
+  - Kosovo's dispute card is the world map's existing one (data/disputes.json: 'Declared independence from Serbia in 2008; recognised by about half of UN members, but not by Serbia, Russia or China'). To show it on this map, js/app.js gained `mapDisputes()` and the NEW_MAPS option `disputes` (whole-country disputes shaped as a grey area on that map); every other map's disputes are unchanged.
+  - Population: the 1 January 2025 estimates (via Eurostat), the latest official figures; the 2022 census (6,647,003 without Kosovo) is the alternative.
+  - Belgrade's card kind is 'Capital city'; its area is the City of Belgrade's 3,235 km² (its English article wasn't among the downloads).

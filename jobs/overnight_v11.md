@@ -78,3 +78,70 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Fonts:** `tools/downloads/fonts/` NotoSansBengali, NotoSansSinhala, NotoSansTamil, NotoSansDevanagari.
 - **Bangladesh's 64 and Sri Lanka's 25 districts:** in each country's wikidata.json, wiki/ and census.json (the districts have ISO codes), shapes in geoBoundaries ADM2 / Natural Earth.
 - **Flags:** Sri Lanka 9 of 9 (games 5 and 6 on); Kazakhstan 6 flags, 18 coats of arms (regional emblems: none, as planned, unless all 20 are found).
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Sri Lanka (built 2026-12-02)
+
+- 9 provinces: 9 parts. English names, with the Sinhala and Tamil names on the card (in their scripts). North Western, North Central and Northern never count for each other. `unit`: **"Provinces"**.
+- Shapes: Natural Earth's 25 districts merged into the 9 provinces (`MERGE`: each district's ISO code starts with its province's number). The 25 districts stay downloaded for a possible second set.
+- Population: the 2024 census (Department of Census and Statistics, via Wikidata); they add up to 21,763,170.
+- **Games 5 and 6: the provincial flags (all 9).**
+- **Fonts:** a new Sinhala subset (fonts/gq-sinhala.woff, Noto Sans Sinhala, OFL: its line in fonts/OFL-Noto.txt, its @font-face in css/app.css, in the offline cache). The rebuild also added Tamil letters and **8 Cyrillic letters Bulgaria's and Serbia's names needed** (they had fallen back to a system font); the other subsets are unchanged and kept as they were.
+- Tests: `--maps lk`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Sinhala and Tamil names checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - The Sinhala and Tamil names are on the card, not typed answers (as India's scripts): the name matcher only reads Latin and Cyrillic letters.
+  - Western Province's capital in the games is Colombo (Sri Jayawardenepura Kotte, the national capital in the same province, is also accepted).
+
+### Bangladesh (built 2026-12-02)
+
+- 8 divisions (bibhag), Mymensingh included (split from Dhaka in 2015): 8 parts. Current spellings (Chattogram, Barishal) and the old ones (Chittagong, Barisal) both count; Bengali names on the card. `unit`: **"Divisions"**.
+- Shapes: geoBoundaries BGD ADM1 (the 8 divisions, CC0; Natural Earth has only 7). A 100 m² speck in its Rangpur (a slip on the Brahmaputra) is left off (`MIN_PIECE`, a new builder option). The 64 districts stay downloaded for a possible second set.
+- Population: the 2022 census (BBS, the preliminary report's enumerated count, which the 64 districts on Wikidata also add up to); 165,158,616.
+- **No games 5 and 6** (no divisional flags).
+- Fonts: the Bengali subset gained the 14 letters the division names use.
+- Tests: `--maps bd`: 8 parts, 8 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 98.8% at ×2.5 (one point at the canvas's top edge finds no land), 100% zoomed in (detail level: yes); Bengali names checked by eye; the quick set passed.
+- **Decisions to check:**
+  - Population: the census's enumerated count (165,158,616), which the districts add up to; BBS's final, adjusted total is 169,828,911, but Wikidata doesn't have it by division.
+  - **Tap test at ×2.5: 98.8%** (baseline set to that, like Russia's 99.7%): one test point 22 px from the top of the map, inside Rangpur, finds no land in the app's hit test. The shapes have no gap there (checked), so it looks like an edge case of the hit test at the canvas's top edge, not this map: worth a look separately.
+
+### Nepal (built 2026-12-02)
+
+- 7 provinces with their current names (Koshi, Madhesh, Bagmati, Gandaki, Lumbini, Karnali, Sudurpashchim); the old 'Province No. 1' to '7' also count. Nepali names in Devanagari on the card. `unit`: **"Provinces"**.
+- **Kalapani** (with Lipulekh and Limpiyadhura: India governs them, Nepal claims them) is India's grey with the disputes layer's dotted outline, and a tap on it opens its dispute card.
+- Shapes: geoBoundaries NPL ADM1 (Survey Department of Nepal, 2020; Natural Earth has the 14 old zones). Its outline is Nepal's official 2020 map, which includes Kalapani: the parts are cut to Natural Earth's outline of Nepal (`CLIP_A3`, a new builder option), so the claimed area isn't drawn as Sudurpashchim.
+- Population: the 2021 census (National Statistics Office, via Wikidata); they add up to 29,164,578.
+- **No games 5 and 6** (some provinces have adopted flags, none on Wikidata or Commons as a set).
+- Fonts: the Devanagari subset gained 2 letters.
+- Tests: `--maps np`: 7 parts, 7 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Kalapani opens its dispute card (new check); Devanagari checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - **Kalapani drawn as India governs it**, not as on Nepal's 2020 map (which the geoBoundaries outline follows): the app's rule for disputed areas (grey, with a card). The alternative is to leave Nepal's official outline, with the dispute card added to Sudurpashchim's.
+  - Capitals: Lumbini's is Deukhuri (its permanent capital; Butwal, the former interim one, also counts) and Sudurpashchim's is Godawari (Dhangadhi also counts).
+
+### Uzbekistan (built 2026-12-02)
+
+- 12 regions, the Republic of Karakalpakstan and Tashkent city: 14 parts. Uzbek names in Latin (Fargʻona, Xorazm) and Cyrillic, and the usual English spellings, all count; Tashkent city and Tashkent Region never count for each other. `unit`: **"Regions"**.
+- Tashkent city taps correctly at every zoom (100%): no circle needed.
+- Shapes: Natural Earth's 14 (current); the Aral Sea's remains and lakes from the high-resolution shoreline.
+- Population: the Statistics Agency's estimates for 1 January 2025 (via City Population, saved in tools/downloads/uz/stat/); they add up to 37,543,167. Wikidata's were from mixed years.
+- **No games 5 and 6:** only Karakalpakstan's and Tashkent city's flags are on Commons; those two show on their cards.
+- Tests: `--maps uz`: 14 parts, 14 opening their card, names accepted for another part: none, capitals without a dot: none, 2 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Tashkent Region's capital is Nurafshon (its seat since 2017).
+  - Tashkent city's area is its article's 631 km² (after the recent expansions; 335 km² before).
+
+### Kazakhstan (built 2026-12-02)
+
+- 17 regions (the 2022 map, with Abai, Jetisu and Ulytau) and the 3 cities of republican significance (Astana, Almaty, Shymkent): 20 parts. Names in Latin (both spellings: Aktobe and Aqtöbe...) and Kazakh Cyrillic count; Kazakh names on the card. Almaty city and Almaty Region never count for each other. `unit`: **"Regions"**.
+- The 3 cities tap correctly at every zoom (100%), with the app's adaptive circles where they're small.
+- Baikonur (leased to Russia) is the disputes layer's ring inside Kyzylorda Region, with its card; Kyzylorda's card mentions the cosmodrome.
+- Shapes: OpenStreetMap's regions (tools/downloads/kz/osm/admin4.geojson; ODbL, credited), the only source with the 2022 regions. Two new builder options: `CARVE` (OpenStreetMap's Akmola, Almaty and Turkistan regions overlap their cities, which the cleaning would otherwise swallow) and `CLIP_A3` (cut to Natural Earth's outline: OpenStreetMap's run out into the Caspian).
+- Population: the Bureau of National Statistics' estimates for 1 January 2026 (via City Population, saved in tools/downloads/kz/stat/); they add up to 20,499,822.
+- **No games 5 and 6** (the regions have emblems, not flags; 6 flags and 18 emblems on Commons).
+- Fonts: the Cyrillic subset gained the 9 Kazakh letters (ә ғ қ ң ө ұ ү һ і).
+- Tests: `--maps kz`: 20 parts, 20 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Kazakh Cyrillic checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - Almaty Region's capital is Konaev (since 2022; Qonayev and Kunayev count too).
+  - The regions are cut to Natural Earth's outline of Kazakhstan, so the borders match the grey neighbours; OpenStreetMap's own outline differs by up to a few kilometres in places.

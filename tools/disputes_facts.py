@@ -184,3 +184,25 @@ DISPUTES = {
     "Southern Patagonian Ice Field": dict(name="Southern Patagonian Ice Field", admin="Undefined (under survey)", claim="Chile and Argentina", since="1998",
         info="The last unmarked stretch of the Chile–Argentina border, left 'to be surveyed' by a 1998 agreement."),
 }
+
+# Disputes Natural Earth doesn't draw (tools/build_disputes.py adds them after its own, so the existing ids stay the same):
+# shape(): the area, built from Natural Earth's own data where it can be.
+def _lake_malawi_north():
+    """Lake Malawi's northern part between the eastern shore (the border Malawi claims, by the 1890 Anglo-German treaty)
+    and the lake's middle line (the border Tanzania claims), from the Songwe's mouth to the Mozambique border (about 11°34'S)."""
+    import pathlib, geopandas as gpd
+    from shapely.geometry import Polygon, box
+    lakes = gpd.read_file(pathlib.Path(__file__).resolve().parent / "downloads" / "ne10" / "ne_10m_lakes.geojson")
+    lake = lakes[lakes["name"] == "Lake Malawi"].geometry.iloc[0]
+    middle = [(34.00, -9.30), (34.08, -9.70), (34.28, -10.05), (34.43, -10.50), (34.55, -11.00), (34.62, -11.57)]
+    east = Polygon(middle + [(35.5, -11.57), (35.5, -9.30)])
+    return lake.intersection(east).intersection(box(33.5, -11.57, 35.5, -9.3))
+
+
+EXTRA = {
+    "Lake Malawi": dict(name="Lake Malawi (northern part)", admin="Malawi", claim="Tanzania (to the middle of the lake)", since="1967",
+        info="Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore, so the whole lake is Malawi's; Tanzania "
+             "says it runs down the middle. Talks have gone on since the 1960s, revived by oil exploration in 2012.",
+        shape=_lake_malawi_north),
+}
+

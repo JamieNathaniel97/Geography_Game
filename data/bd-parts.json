@@ -1,0 +1,404 @@
+[
+{
+"iso": "BD-A",
+"id": "BD-A",
+"name": "Barishal Division",
+"names": [
+"Barishal Division",
+"Barishal",
+"Barishal Bibhag",
+"Barisal",
+"Barisal Division"
+],
+"capitals": [
+"Barishal",
+"Barisal"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-A",
+"info": {
+"abbr": "A",
+"kind": "Division",
+"pop": 9100102,
+"popYear": "2022",
+"area": 13225,
+"flag": false,
+"facts": {
+"local": "বরিশাল বিভাগ",
+"dish": "Hilsa fish (ilish) and sweets",
+"known": "Rivers, canals and floating guava markets: 'the Venice of Bengal'",
+"wonder": "Kuakata beach, where you see both sunrise and sunset over the sea",
+"landmark": "The Durga Sagar pond and Kuakata",
+"river": "Meghna, Kirtankhola and the delta's channels",
+"textile": "Rice and betel nut farming",
+"nature": "Kuakata beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "bd/BD-A",
+"capLL": [
+[
+90.353,
+22.701
+]
+]
+},
+{
+"iso": "BD-B",
+"id": "BD-B",
+"name": "Chattogram Division",
+"names": [
+"Chattogram Division",
+"Chattogram",
+"Chattogram Bibhag",
+"Chittagong",
+"Chittagong Division"
+],
+"capitals": [
+"Chattogram",
+"Chittagong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-B",
+"info": {
+"abbr": "B",
+"kind": "Division",
+"pop": 33202326,
+"popYear": "2022",
+"area": 34530,
+"flag": false,
+"facts": {
+"local": "চট্টগ্রাম বিভাগ",
+"dialect": "Chittagonian, and the Chakma and Marma languages of the hills",
+"dish": "Mezban beef feasts",
+"wonder": "Cox's Bazar, the longest natural sea beach in the world, and the Chittagong Hill Tracts",
+"high": "Saka Haphong (1,052 m), Bangladesh's highest point (Bandarban)",
+"landmark": "Cox's Bazar and Saint Martin's Island",
+"known": "Chattogram, the main port, Cox's Bazar and the hill tracts",
+"company": "Chittagong Port and its shipbreaking yards",
+"river": "Karnaphuli",
+"textile": "Tea gardens and the port's garment exports",
+"nature": "Cox's Bazar beach and the Chittagong Hill Tracts"
+},
+"coastal": true,
+"borders": [
+"India",
+"Myanmar"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "bd/BD-B",
+"capLL": [
+[
+91.832,
+22.336
+]
+]
+},
+{
+"iso": "BD-C",
+"id": "BD-C",
+"name": "Dhaka Division",
+"names": [
+"Dhaka Division",
+"Dhaka",
+"Dhaka Bibhag",
+"Dacca"
+],
+"capitals": [
+"Dhaka"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-C",
+"info": {
+"abbr": "C",
+"kind": "Division",
+"pop": 44215107,
+"popYear": "2022",
+"area": 20509,
+"flag": false,
+"facts": {
+"local": "ঢাকা বিভাগ",
+"dish": "Kacchi biryani and Old Dhaka's bakarkhani bread",
+"festival": "Pohela Boishakh, the Bengali New Year, with the Mangal Shobhajatra",
+"club": "Abahani Limited Dhaka and Mohammedan SC",
+"river": "Buriganga and Padma",
+"landmark": "Lalbagh Fort, Ahsan Manzil and the National Parliament (Louis Kahn)",
+"historic": "Dhaka, the Mughal capital of Bengal (17th century)",
+"unesco": "The Mangal Shobhajatra procession (intangible heritage)",
+"known": "Dhaka, one of the world's most crowded cities, its rickshaws and garment factories",
+"company": "Beximco, Square and the garment exporters",
+"textile": "Ready-made garments, Bangladesh's biggest export, and Dhaka muslin",
+"nature": "The Padma and its chars (river islands)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "bd/BD-C",
+"capLL": [
+[
+90.408,
+23.811
+]
+]
+},
+{
+"iso": "BD-D",
+"id": "BD-D",
+"name": "Khulna Division",
+"names": [
+"Khulna Division",
+"Khulna",
+"Khulna Bibhag"
+],
+"capitals": [
+"Khulna"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-D",
+"info": {
+"abbr": "D",
+"kind": "Division",
+"pop": 17416645,
+"popYear": "2022",
+"area": 22284,
+"flag": false,
+"facts": {
+"local": "খুলনা বিভাগ",
+"wonder": "The Sundarbans, the largest mangrove forest, home of the Bengal tiger",
+"unesco": "The Sundarbans and the Mosque City of Bagerhat",
+"landmark": "The Sixty Dome Mosque, Bagerhat",
+"known": "The Sundarbans, shrimp farms and Mongla port",
+"river": "Rupsa and the Sundarbans' channels",
+"textile": "Shrimp and jute mills",
+"nature": "The Sundarbans mangroves",
+"person": "Lalon (Baul mystic poet, of Kushtia)"
+},
+"coastal": true,
+"borders": [
+"India"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "bd/BD-D",
+"capLL": [
+[
+89.568,
+22.816
+]
+]
+},
+{
+"iso": "BD-H",
+"id": "BD-H",
+"name": "Mymensingh Division",
+"names": [
+"Mymensingh Division",
+"Mymensingh",
+"Mymensingh Bibhag"
+],
+"capitals": [
+"Mymensingh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-H",
+"info": {
+"abbr": "H",
+"kind": "Division",
+"pop": 12225498,
+"popYear": "2022",
+"area": 10584,
+"flag": false,
+"facts": {
+"local": "ময়মনসিংহ বিভাগ",
+"known": "The Brahmaputra, Garo hills and Shashi Lodge",
+"landmark": "Shashi Lodge, a zamindar's palace",
+"river": "Old Brahmaputra",
+"textile": "Rice and fish farming",
+"nature": "The Garo hills on the Indian border",
+"historic": "Part of Dhaka Division until 2015"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "bd/BD-H",
+"capLL": [
+[
+90.407,
+24.747
+]
+]
+},
+{
+"iso": "BD-E",
+"id": "BD-E",
+"name": "Rajshahi Division",
+"names": [
+"Rajshahi Division",
+"Rajshahi",
+"Rajshahi Bibhag"
+],
+"capitals": [
+"Rajshahi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-E",
+"info": {
+"abbr": "E",
+"kind": "Division",
+"pop": 20353119,
+"popYear": "2022",
+"area": 18174,
+"flag": false,
+"facts": {
+"local": "রাজশাহী বিভাগ",
+"dish": "Mangoes (Rajshahi and Chapai Nawabganj)",
+"landmark": "Paharpur's Buddhist monastery",
+"unesco": "The Ruins of the Buddhist Vihara at Paharpur",
+"historic": "Pundranagara (Mahasthangarh), one of the oldest cities in Bengal",
+"known": "Mangoes, silk and Paharpur",
+"river": "Padma (the Ganges)",
+"textile": "Rajshahi silk",
+"nature": "The Barind Tract's red soil"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "bd/BD-E",
+"capLL": [
+[
+88.604,
+24.374
+]
+]
+},
+{
+"iso": "BD-F",
+"id": "BD-F",
+"name": "Rangpur Division",
+"names": [
+"Rangpur Division",
+"Rangpur",
+"Rangpur Bibhag"
+],
+"capitals": [
+"Rangpur"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-F",
+"info": {
+"abbr": "F",
+"kind": "Division",
+"pop": 17610956,
+"popYear": "2022",
+"area": 16185,
+"flag": false,
+"facts": {
+"local": "রংপুর বিভাগ",
+"landmark": "Kantajew Temple, Dinajpur",
+"known": "Tobacco, rice and the Kantajew terracotta temple",
+"river": "Teesta",
+"textile": "Tobacco and rice farming",
+"nature": "The Teesta's sandbanks and views of the Himalayas on clear days"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "bd/BD-F",
+"capLL": [
+[
+89.275,
+25.746
+]
+]
+},
+{
+"iso": "BD-G",
+"id": "BD-G",
+"name": "Sylhet Division",
+"names": [
+"Sylhet Division",
+"Sylhet",
+"Sylhet Bibhag"
+],
+"capitals": [
+"Sylhet"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BD-G",
+"info": {
+"abbr": "G",
+"kind": "Division",
+"pop": 11034863,
+"popYear": "2022",
+"area": 12298,
+"flag": false,
+"facts": {
+"local": "সিলেট বিভাগ",
+"dialect": "Sylheti, spoken by most (and by many British Bangladeshis)",
+"wonder": "Ratargul swamp forest and the Jaflong hills",
+"landmark": "The Shrine of Shah Jalal",
+"known": "Tea gardens, Srimangal and Britain's 'curry houses' (many owners came from Sylhet)",
+"river": "Surma and Kushiyara",
+"textile": "Tea: most of Bangladesh's tea gardens",
+"nature": "Tea hills, haors (wetlands) and Ratargul swamp forest"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "bd/BD-G",
+"capLL": [
+[
+91.872,
+24.894
+]
+]
+}
+]

@@ -1,0 +1,367 @@
+[
+{
+"iso": "NP-P3",
+"id": "NP-P3",
+"name": "Bagmati Province",
+"names": [
+"Bagmati Province",
+"Bagmati",
+"Bagmati Pradesh"
+],
+"capitals": [
+"Hetauda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P3",
+"info": {
+"abbr": "P3",
+"kind": "Province",
+"pop": 6116866,
+"popYear": "2021",
+"area": 20300,
+"flag": false,
+"facts": {
+"local": "बागमती प्रदेश",
+"dish": "Momos and dal bhat",
+"drink": "Chiya (milk tea)",
+"festival": "Indra Jatra and Dashain",
+"club": "Manang Marshyangdi Club",
+"river": "Bagmati",
+"high": "Langtang Lirung and Gaurishankar",
+"wonder": "Chitwan National Park (part) and Langtang",
+"unesco": "The Kathmandu Valley's seven monument zones",
+"landmark": "Boudhanath, Swayambhunath and Pashupatinath",
+"historic": "The Malla kingdoms of Kathmandu, Patan and Bhaktapur",
+"known": "Kathmandu, the capital, and its temples",
+"city": "Kathmandu (the province's capital is Hetauda)",
+"peak": "Langtang Lirung and Gaurishankar",
+"ethnic": "Newar, Tamang and Khas (Brahmin and Chhetri)",
+"temple": "Boudhanath stupa and Pashupatinath temple"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "np/NP-P3",
+"capLL": [
+[
+85.032,
+27.428
+]
+]
+},
+{
+"iso": "NP-P4",
+"id": "NP-P4",
+"name": "Gandaki Province",
+"names": [
+"Gandaki Province",
+"Gandaki",
+"Gandaki Pradesh"
+],
+"capitals": [
+"Pokhara"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P4",
+"info": {
+"abbr": "P4",
+"kind": "Province",
+"pop": 2466427,
+"popYear": "2021",
+"area": 21504,
+"flag": false,
+"facts": {
+"local": "गण्डकी प्रदेश",
+"wonder": "The Annapurna range and Phewa Lake",
+"landmark": "Pokhara's Phewa Lake and the World Peace Pagoda",
+"known": "Pokhara, the Annapurna Circuit and Gurkha soldiers",
+"historic": "Gorkha, where King Prithvi Narayan Shah began unifying Nepal (1743)",
+"peak": "Annapurna, Dhaulagiri and Machapuchare",
+"ethnic": "Gurung, Magar and Thakali",
+"temple": "Muktinath, sacred to Hindus and Buddhists"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "np/NP-P4",
+"capLL": [
+[
+83.986,
+28.209
+]
+]
+},
+{
+"iso": "NP-P6",
+"id": "NP-P6",
+"name": "Karnali Province",
+"names": [
+"Karnali Province",
+"Karnali",
+"Karnali Pradesh"
+],
+"capitals": [
+"Birendranagar",
+"Surkhet"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P6",
+"info": {
+"abbr": "P6",
+"kind": "Province",
+"pop": 1688412,
+"popYear": "2021",
+"area": 27984,
+"flag": false,
+"facts": {
+"local": "कर्णाली प्रदेश",
+"river": "Karnali",
+"wonder": "Rara Lake, Nepal's largest, and Shey Phoksundo",
+"known": "Remote mountains, Rara Lake and Dolpo",
+"peak": "Kanjiroba and the Dolpo Himalaya",
+"ethnic": "Khas (Chhetri) and Magar",
+"temple": "Shey Gompa, Dolpo"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "np/NP-P6",
+"capLL": [
+[
+81.633,
+28.602
+]
+]
+},
+{
+"iso": "NP-P1",
+"id": "NP-P1",
+"name": "Koshi Province",
+"names": [
+"Koshi Province",
+"Koshi",
+"Koshi Pradesh",
+"Kosi"
+],
+"capitals": [
+"Biratnagar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P1",
+"info": {
+"abbr": "P1",
+"kind": "Province",
+"pop": 4961412,
+"popYear": "2021",
+"area": 25905,
+"flag": false,
+"facts": {
+"local": "कोशी प्रदेश",
+"river": "Koshi (Sapta Koshi)",
+"high": "Mount Everest (8,849 m), the world's highest, and Kangchenjunga",
+"wonder": "Sagarmatha National Park and Koshi Tappu wetlands",
+"unesco": "Sagarmatha National Park",
+"known": "Everest, Ilam's tea gardens and Biratnagar's industry",
+"drink": "Ilam tea",
+"peak": "Mount Everest (Sagarmatha), Kangchenjunga and Makalu",
+"ethnic": "Rai, Limbu and Sherpa",
+"temple": "Tengboche Monastery, below Everest"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "np/NP-P1",
+"capLL": [
+[
+87.282,
+26.455
+]
+]
+},
+{
+"iso": "NP-P5",
+"id": "NP-P5",
+"name": "Lumbini Province",
+"names": [
+"Lumbini Province",
+"Lumbini",
+"Lumbini Pradesh"
+],
+"capitals": [
+"Deukhuri",
+"Butwal",
+"Rapti Valley"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P5",
+"info": {
+"abbr": "P5",
+"kind": "Province",
+"pop": 5122078,
+"popYear": "2021",
+"area": 22288,
+"flag": false,
+"facts": {
+"local": "लुम्बिनी प्रदेश",
+"unesco": "Lumbini, the birthplace of the Buddha",
+"landmark": "The Maya Devi Temple, Lumbini",
+"wonder": "Bardia National Park (part) and Banke",
+"known": "Lumbini, the Buddha's birthplace, and the Terai's farmland",
+"person": "Siddhartha Gautama, the Buddha (born at Lumbini)",
+"ethnic": "Tharu, Magar and Khas",
+"temple": "Maya Devi Temple, where the Buddha was born",
+"city": "Butwal"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "np/NP-P5",
+"capLL": [
+[
+82.47,
+27.97
+]
+]
+},
+{
+"iso": "NP-P2",
+"id": "NP-P2",
+"name": "Madhesh Province",
+"names": [
+"Madhesh Province",
+"Madhesh",
+"Madhesh Pradesh"
+],
+"capitals": [
+"Janakpur",
+"Janakpurdham"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P2",
+"info": {
+"abbr": "P2",
+"kind": "Province",
+"pop": 6114600,
+"popYear": "2021",
+"area": 9661,
+"flag": false,
+"facts": {
+"local": "मधेश प्रदेश",
+"dialect": "Maithili, Bhojpuri and Bajjika",
+"festival": "Chhath and Vivaha Panchami at Janakpur",
+"known": "The flat Terai plains, Mithila painting and Janakpur",
+"landmark": "Janaki Mandir, Janakpur",
+"historic": "Mithila, the kingdom of Sita's father, King Janaka",
+"ethnic": "Madhesi (Maithili and Bhojpuri speakers) and Tharu",
+"temple": "Janaki Mandir, Sita's birthplace"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "np/NP-P2",
+"capLL": [
+[
+85.925,
+26.729
+]
+]
+},
+{
+"iso": "NP-P7",
+"id": "NP-P7",
+"name": "Sudurpashchim Province",
+"names": [
+"Sudurpashchim Province",
+"Sudurpashchim",
+"Sudurpashchim Pradesh",
+"Sudurpaschim",
+"Far-Western"
+],
+"capitals": [
+"Godawari",
+"Dhangadhi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "NP-P7",
+"info": {
+"abbr": "P7",
+"kind": "Province",
+"pop": 2694783,
+"popYear": "2021",
+"area": 19999,
+"flag": false,
+"facts": {
+"local": "सुदूरपश्चिम प्रदेश",
+"dialect": "Doteli",
+"wonder": "Shuklaphanta National Park, with swamp deer",
+"known": "The far west: Shuklaphanta, Khaptad and Api Himal",
+"peak": "Api and Saipal",
+"ethnic": "Khas (Chhetri and Brahmin) and Tharu",
+"temple": "Khaptad Baba's ashram and Badimalika",
+"city": "Dhangadhi"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "np/NP-P7",
+"capLL": [
+[
+80.62,
+28.97
+]
+]
+}
+]

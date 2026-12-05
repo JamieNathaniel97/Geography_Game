@@ -1,0 +1,1040 @@
+[
+{
+"iso": "KZ-10",
+"id": "KZ-10",
+"name": "Abai Region",
+"names": [
+"Abai Region",
+"Abai",
+"Абай облысы",
+"Абай",
+"Abai Oblast",
+"Abai oblysy",
+"Abay"
+],
+"capitals": [
+"Semey",
+"Semei",
+"Semipalatinsk"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 595720,
+"popYear": "2026",
+"area": 185500,
+"flag": false,
+"facts": {
+"local": "Абай облысы",
+"known": "Semey, Abai Kunanbayev's homeland, and the former Soviet nuclear test site",
+"person": "Abai Kunanbayev (poet, born here)",
+"landmark": "The Polygon memorial to the Semipalatinsk nuclear test site",
+"land": "Steppe and the Kazakh Uplands",
+"mineral": "Coal and gold",
+"heritage": "Abai's home and the 456 Soviet nuclear tests (1949–1989)"
+},
+"coastal": false,
+"borders": [
+"China",
+"Russia"
+],
+"areaRank": 6,
+"of": 20
+},
+"flagKey": "kz/KZ-10",
+"capLL": [
+[
+80.227,
+50.411
+]
+]
+},
+{
+"iso": "KZ-11",
+"id": "KZ-11",
+"name": "Akmola Region",
+"names": [
+"Akmola Region",
+"Akmola",
+"Ақмола облысы",
+"Ақмола",
+"Akmola Oblast",
+"Akmola oblysy",
+"Aqmola"
+],
+"capitals": [
+"Kokshetau",
+"Kokshetaw",
+"Kökshetau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 789608,
+"popYear": "2026",
+"area": 146219,
+"flag": false,
+"facts": {
+"local": "Ақмола облысы",
+"wonder": "Burabay (Borovoe) lakes and pine forests",
+"known": "Wheat farms and the Burabay resort",
+"land": "Steppe and the Burabay hills",
+"mineral": "Gold and uranium",
+"heritage": "The Virgin Lands campaign (1950s)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 20
+},
+"flagKey": "kz/KZ-11",
+"capLL": [
+[
+69.389,
+53.283
+]
+]
+},
+{
+"iso": "KZ-15",
+"id": "KZ-15",
+"name": "Aktobe Region",
+"names": [
+"Aktobe Region",
+"Aktobe",
+"Ақтөбе облысы",
+"Ақтөбе",
+"Aktobe Oblast",
+"Aktobe oblysy",
+"Aqtobe",
+"Aktöbe"
+],
+"capitals": [
+"Aktobe",
+"Aqtobe",
+"Aktöbe"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 955970,
+"popYear": "2026",
+"area": 300629,
+"flag": false,
+"facts": {
+"local": "Ақтөбе облысы",
+"known": "Oil, chromium and Kazakhstan's largest region",
+"land": "Steppe and desert",
+"mineral": "Chromium (most of the world's reserves outside South Africa) and oil",
+"heritage": "The Kazakh Khanate's Junior Zhuz lands"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 1,
+"of": 20
+},
+"flagKey": "kz/KZ-15",
+"capLL": [
+[
+57.167,
+50.283
+]
+]
+},
+{
+"iso": "KZ-75",
+"id": "KZ-75",
+"name": "Almaty",
+"names": [
+"Almaty",
+"Almaty city",
+"Алматы",
+"Alma-Ata"
+],
+"capitals": [
+"Almaty",
+"Алматы"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-75",
+"info": {
+"abbr": "75",
+"kind": "City of republican significance",
+"pop": 2348103,
+"popYear": "2026",
+"area": 752,
+"flag": false,
+"facts": {
+"local": "Алматы",
+"dish": "Beshbarmak and Almaty apples ('father of apples')",
+"club": "FC Kairat",
+"landmark": "Medeu skating rink and Kok Tobe",
+"wonder": "The Zailiysky Alatau mountains and the Big Almaty Lake",
+"known": "The largest city and capital until 1997, under the Tian Shan",
+"land": "Mountains (the Tian Shan foothills)",
+"heritage": "The capital until 1997, and the home of the apple"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 20
+},
+"flagKey": "kz/KZ-75",
+"notTypo": [
+"Almaty Region"
+],
+"capLL": [
+[
+76.946,
+43.238
+]
+]
+},
+{
+"iso": "KZ-19",
+"id": "KZ-19",
+"name": "Almaty Region",
+"names": [
+"Almaty Region",
+"Алматы облысы",
+"Almaty Oblast",
+"Almaty oblysy"
+],
+"capitals": [
+"Konaev",
+"Qonayev",
+"Kunayev",
+"Qonaev"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-19",
+"info": {
+"abbr": "19",
+"kind": "Region",
+"pop": 1596532,
+"popYear": "2026",
+"area": 105411,
+"flag": false,
+"facts": {
+"local": "Алматы облысы",
+"wonder": "Charyn Canyon and the Altyn-Emel park's 'singing dune'",
+"known": "Charyn Canyon, Lake Kapchagay and the Tian Shan foothills",
+"high": "Khan Tengri (7,010 m), Kazakhstan's highest point",
+"land": "Mountains (the Tian Shan) and steppe",
+"heritage": "The Tamgaly petroglyphs",
+"unesco": "The Petroglyphs of Tamgaly"
+},
+"coastal": false,
+"borders": [
+"China",
+"Kyrgyzstan"
+],
+"areaRank": 15,
+"of": 20
+},
+"flagKey": "kz/KZ-19",
+"notTypo": [
+"Almaty"
+],
+"capLL": [
+[
+77.081,
+43.867
+]
+]
+},
+{
+"iso": "KZ-71",
+"id": "KZ-71",
+"name": "Astana",
+"names": [
+"Astana",
+"Astana city",
+"Астана",
+"Nur-Sultan",
+"Akmola city",
+"Tselinograd"
+],
+"capitals": [
+"Astana",
+"Астана"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-71",
+"info": {
+"abbr": "71",
+"kind": "City of republican significance",
+"pop": 1639176,
+"popYear": "2026",
+"area": 810,
+"flag": false,
+"facts": {
+"local": "Астана",
+"landmark": "The Baiterek tower and Khan Shatyr",
+"known": "The capital since 1997, with futuristic buildings on the steppe",
+"club": "FC Astana",
+"land": "Steppe",
+"heritage": "Built up as capital since 1997 (Akmola, then Astana, Nur-Sultan 2019–2022)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 20
+},
+"flagKey": "kz/KZ-71",
+"capLL": [
+[
+71.446,
+51.18
+]
+]
+},
+{
+"iso": "KZ-23",
+"id": "KZ-23",
+"name": "Atyrau Region",
+"names": [
+"Atyrau Region",
+"Atyrau",
+"Атырау облысы",
+"Атырау",
+"Atyrau Oblast",
+"Atyrau oblysy"
+],
+"capitals": [
+"Atyrau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-23",
+"info": {
+"abbr": "23",
+"kind": "Region",
+"pop": 716071,
+"popYear": "2026",
+"area": 118631,
+"flag": false,
+"facts": {
+"local": "Атырау облысы",
+"river": "Ural (the boundary between Europe and Asia)",
+"known": "Oil: the Tengiz and Kashagan fields",
+"company": "Tengizchevroil",
+"land": "Desert and the Caspian lowland, below sea level",
+"mineral": "Oil and gas: Tengiz and Kashagan",
+"heritage": "Saraychik, a Golden Horde capital"
+},
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 12,
+"of": 20
+},
+"flagKey": "kz/KZ-23",
+"capLL": [
+[
+51.883,
+47.117
+]
+]
+},
+{
+"iso": "KZ-63",
+"id": "KZ-63",
+"name": "East Kazakhstan Region",
+"names": [
+"East Kazakhstan Region",
+"East Kazakhstan",
+"Шығыс Қазақстан облысы",
+"Шығыс Қазақстан",
+"East Kazakhstan Oblast",
+"East Kazakhstan oblysy",
+"Shygys Qazaqstan"
+],
+"capitals": [
+"Oskemen",
+"Ust-Kamenogorsk",
+"Öskemen"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-63",
+"info": {
+"abbr": "63",
+"kind": "Region",
+"pop": 718995,
+"popYear": "2026",
+"area": 97726,
+"flag": false,
+"facts": {
+"local": "Шығыс Қазақстан облысы",
+"high": "Belukha (4,506 m), on the Russian border",
+"wonder": "The Altai mountains and Lake Markakol",
+"unesco": "The Golden Mountains of Altai (shared)",
+"known": "The Altai, metals (zinc, lead) and the Irtysh",
+"company": "Kazzinc",
+"land": "Mountains (the Altai)",
+"mineral": "Zinc, lead and titanium",
+"heritage": "The Berel burial mounds of the Scythians"
+},
+"coastal": false,
+"borders": [
+"China",
+"Russia"
+],
+"areaRank": 17,
+"of": 20
+},
+"flagKey": "kz/KZ-63",
+"capLL": [
+[
+82.617,
+49.983
+]
+]
+},
+{
+"iso": "KZ-31",
+"id": "KZ-31",
+"name": "Jambyl Region",
+"names": [
+"Jambyl Region",
+"Jambyl",
+"Жамбыл облысы",
+"Жамбыл",
+"Jambyl Oblast",
+"Jambyl oblysy",
+"Zhambyl"
+],
+"capitals": [
+"Taraz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-31",
+"info": {
+"abbr": "31",
+"kind": "Region",
+"pop": 1215656,
+"popYear": "2026",
+"area": 144264,
+"flag": false,
+"facts": {
+"local": "Жамбыл облысы",
+"landmark": "The Aisha Bibi mausoleum",
+"unesco": "Silk Roads: the Chang'an–Tianshan corridor (Akyrtas, Kulan)",
+"known": "Taraz, one of Kazakhstan's oldest cities",
+"land": "Steppe, desert and the Tian Shan foothills",
+"mineral": "Phosphorite",
+"heritage": "Taraz, on the Silk Road for 2,000 years"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan"
+],
+"areaRank": 10,
+"of": 20
+},
+"flagKey": "kz/KZ-31",
+"capLL": [
+[
+71.367,
+42.9
+]
+]
+},
+{
+"iso": "KZ-33",
+"id": "KZ-33",
+"name": "Jetisu Region",
+"names": [
+"Jetisu Region",
+"Jetisu",
+"Жетісу облысы",
+"Жетісу",
+"Jetisu Oblast",
+"Jetisu oblysy",
+"Zhetisu",
+"Zhetysu"
+],
+"capitals": [
+"Taldykorgan",
+"Taldyqorgan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-33",
+"info": {
+"abbr": "33",
+"kind": "Region",
+"pop": 687701,
+"popYear": "2026",
+"area": 118500,
+"flag": false,
+"facts": {
+"local": "Жетісу облысы",
+"wonder": "Lake Balkhash (east) and the Zhetysu Alatau",
+"known": "'Seven rivers', orchards and the Chinese border",
+"land": "Mountains and steppe",
+"heritage": "Zhetysu (Semirechye), the 'land of seven rivers'"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 13,
+"of": 20
+},
+"flagKey": "kz/KZ-33",
+"capLL": [
+[
+78.367,
+45.017
+]
+]
+},
+{
+"iso": "KZ-35",
+"id": "KZ-35",
+"name": "Karaganda Region",
+"names": [
+"Karaganda Region",
+"Karaganda",
+"Қарағанды облысы",
+"Қарағанды",
+"Karaganda Oblast",
+"Karaganda oblysy",
+"Qaragandy"
+],
+"capitals": [
+"Karaganda",
+"Qaragandy"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-35",
+"info": {
+"abbr": "35",
+"kind": "Region",
+"pop": 1131353,
+"popYear": "2026",
+"area": 239046,
+"flag": false,
+"facts": {
+"local": "Қарағанды облысы",
+"wonder": "Lake Balkhash and the Karkaraly mountains",
+"known": "Coal mining and the Karlag Gulag camps",
+"company": "ArcelorMittal Temirtau (now Qarmet)",
+"land": "Steppe and the Kazakh Uplands",
+"mineral": "Coal and copper (Balkhash)",
+"heritage": "Karlag, a vast Soviet labour camp"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 20
+},
+"flagKey": "kz/KZ-35",
+"capLL": [
+[
+73.1,
+49.833
+]
+]
+},
+{
+"iso": "KZ-39",
+"id": "KZ-39",
+"name": "Kostanay Region",
+"names": [
+"Kostanay Region",
+"Kostanay",
+"Қостанай облысы",
+"Қостанай",
+"Kostanay Oblast",
+"Kostanay oblysy",
+"Qostanay"
+],
+"capitals": [
+"Kostanay",
+"Qostanay"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-39",
+"info": {
+"abbr": "39",
+"kind": "Region",
+"pop": 821473,
+"popYear": "2026",
+"area": 196001,
+"flag": false,
+"facts": {
+"local": "Қостанай облысы",
+"known": "Wheat, iron ore and the Turgai steppe",
+"land": "Steppe",
+"mineral": "Iron ore (Sokolov-Sarbai)",
+"heritage": "The Virgin Lands campaign"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 4,
+"of": 20
+},
+"flagKey": "kz/KZ-39",
+"capLL": [
+[
+63.633,
+53.217
+]
+]
+},
+{
+"iso": "KZ-43",
+"id": "KZ-43",
+"name": "Kyzylorda Region",
+"names": [
+"Kyzylorda Region",
+"Kyzylorda",
+"Қызылорда облысы",
+"Қызылорда",
+"Kyzylorda Oblast",
+"Kyzylorda oblysy",
+"Qyzylorda"
+],
+"capitals": [
+"Kyzylorda",
+"Qyzylorda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-43",
+"info": {
+"abbr": "43",
+"kind": "Region",
+"pop": 846312,
+"popYear": "2026",
+"area": 226019,
+"flag": false,
+"facts": {
+"local": "Қызылорда облысы",
+"river": "Syr Darya",
+"wonder": "The Aral Sea's northern part, recovering since the Kokaral dam",
+"known": "The Syr Darya, rice and the Baikonur Cosmodrome (leased to Russia)",
+"land": "Desert",
+"mineral": "Oil",
+"heritage": "Baikonur Cosmodrome: Sputnik (1957) and Yuri Gagarin (1961) launched from here"
+},
+"coastal": false,
+"borders": [
+"Baikonur",
+"Uzbekistan"
+],
+"areaRank": 3,
+"of": 20
+},
+"flagKey": "kz/KZ-43",
+"capLL": [
+[
+65.509,
+44.853
+]
+]
+},
+{
+"iso": "KZ-47",
+"id": "KZ-47",
+"name": "Mangystau Region",
+"names": [
+"Mangystau Region",
+"Mangystau",
+"Маңғыстау облысы",
+"Маңғыстау",
+"Mangystau Oblast",
+"Mangystau oblysy",
+"Mangghystau",
+"Mangistau"
+],
+"capitals": [
+"Aktau",
+"Aqtau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-47",
+"info": {
+"abbr": "47",
+"kind": "Region",
+"pop": 819824,
+"popYear": "2026",
+"area": 165642,
+"flag": false,
+"facts": {
+"local": "Маңғыстау облысы",
+"wonder": "The Bozzhyra canyons and the Ustyurt plateau",
+"known": "Aktau on the Caspian, oil and underground mosques",
+"land": "Desert and the Ustyurt plateau",
+"mineral": "Oil and uranium",
+"heritage": "The underground mosques of Beket-Ata"
+},
+"coastal": true,
+"borders": [
+"Turkmenistan",
+"Uzbekistan"
+],
+"areaRank": 7,
+"of": 20
+},
+"flagKey": "kz/KZ-47",
+"capLL": [
+[
+51.167,
+43.65
+]
+]
+},
+{
+"iso": "KZ-59",
+"id": "KZ-59",
+"name": "North Kazakhstan Region",
+"names": [
+"North Kazakhstan Region",
+"North Kazakhstan",
+"Солтүстік Қазақстан облысы",
+"Солтүстік Қазақстан",
+"North Kazakhstan Oblast",
+"North Kazakhstan oblysy",
+"Soltustik Qazaqstan"
+],
+"capitals": [
+"Petropavl",
+"Petropavlovsk"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-59",
+"info": {
+"abbr": "59",
+"kind": "Region",
+"pop": 514132,
+"popYear": "2026",
+"area": 97993,
+"flag": false,
+"facts": {
+"local": "Солтүстік Қазақстан облысы",
+"known": "Wheat, lakes and the Russian border",
+"land": "Forest-steppe with many lakes",
+"heritage": "The Botai culture, the first horse domestication (5,500 years ago)"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 16,
+"of": 20
+},
+"flagKey": "kz/KZ-59",
+"capLL": [
+[
+69.15,
+54.867
+]
+]
+},
+{
+"iso": "KZ-55",
+"id": "KZ-55",
+"name": "Pavlodar Region",
+"names": [
+"Pavlodar Region",
+"Pavlodar",
+"Павлодар облысы",
+"Павлодар",
+"Pavlodar Oblast",
+"Pavlodar oblysy"
+],
+"capitals": [
+"Pavlodar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-55",
+"info": {
+"abbr": "55",
+"kind": "Region",
+"pop": 745243,
+"popYear": "2026",
+"area": 124800,
+"flag": false,
+"facts": {
+"local": "Павлодар облысы",
+"river": "Irtysh",
+"wonder": "Bayanaul National Park",
+"known": "Aluminium, coal (Ekibastuz) and the Irtysh",
+"company": "Aluminium of Kazakhstan",
+"land": "Steppe",
+"mineral": "Coal (Ekibastuz, one of the world's largest open-pit mines) and aluminium"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 11,
+"of": 20
+},
+"flagKey": "kz/KZ-55",
+"capLL": [
+[
+76.967,
+52.3
+]
+]
+},
+{
+"iso": "KZ-79",
+"id": "KZ-79",
+"name": "Shymkent",
+"names": [
+"Shymkent",
+"Shymkent city",
+"Шымкент",
+"Chimkent"
+],
+"capitals": [
+"Shymkent",
+"Шымкент"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-79",
+"info": {
+"abbr": "79",
+"kind": "City of republican significance",
+"pop": 1294050,
+"popYear": "2026",
+"area": 1170,
+"flag": false,
+"facts": {
+"local": "Шымкент",
+"known": "Kazakhstan's third city, in the warm south",
+"land": "Steppe and the Tian Shan foothills",
+"heritage": "An old Silk Road town"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 20
+},
+"flagKey": "kz/KZ-79",
+"capLL": [
+[
+69.596,
+42.317
+]
+]
+},
+{
+"iso": "KZ-61",
+"id": "KZ-61",
+"name": "Turkistan Region",
+"names": [
+"Turkistan Region",
+"Turkistan",
+"Түркістан облысы",
+"Түркістан",
+"Turkistan Oblast",
+"Turkistan oblysy",
+"Turkestan"
+],
+"capitals": [
+"Turkistan",
+"Turkestan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-61",
+"info": {
+"abbr": "61",
+"kind": "Region",
+"pop": 2149205,
+"popYear": "2026",
+"area": 117249,
+"flag": false,
+"facts": {
+"local": "Түркістан облысы",
+"landmark": "The Mausoleum of Khoja Ahmed Yasawi",
+"unesco": "The Mausoleum of Khoja Ahmed Yasawi and the Western Tien-Shan",
+"known": "Turkistan's mausoleum, Otrar and cotton",
+"land": "Desert and the Tian Shan foothills",
+"heritage": "Otrar, a Silk Road city destroyed by Genghis Khan (1219)"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan",
+"Uzbekistan"
+],
+"areaRank": 14,
+"of": 20
+},
+"flagKey": "kz/KZ-61",
+"capLL": [
+[
+68.25,
+43.3
+]
+]
+},
+{
+"iso": "KZ-62",
+"id": "KZ-62",
+"name": "Ulytau Region",
+"names": [
+"Ulytau Region",
+"Ulytau",
+"Ұлытау облысы",
+"Ұлытау",
+"Ulytau Oblast",
+"Ulytau oblysy"
+],
+"capitals": [
+"Zhezkazgan",
+"Jezkazgan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-62",
+"info": {
+"abbr": "62",
+"kind": "Region",
+"pop": 219049,
+"popYear": "2026",
+"area": 188936,
+"flag": false,
+"facts": {
+"local": "Ұлытау облысы",
+"known": "The Ulytau mountains, the Kazakh 'golden cradle', and Zhezkazgan's copper",
+"land": "Steppe and the Ulytau hills",
+"mineral": "Copper (Zhezkazgan)",
+"heritage": "Ulytau, where the khans of the Golden Horde gathered"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 20
+},
+"flagKey": "kz/KZ-62",
+"capLL": [
+[
+67.714,
+47.783
+]
+]
+},
+{
+"iso": "KZ-27",
+"id": "KZ-27",
+"name": "West Kazakhstan Region",
+"names": [
+"West Kazakhstan Region",
+"West Kazakhstan",
+"Батыс Қазақстан облысы",
+"Батыс Қазақстан",
+"West Kazakhstan Oblast",
+"West Kazakhstan oblysy",
+"Batys Qazaqstan"
+],
+"capitals": [
+"Oral",
+"Uralsk"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KZ-27",
+"info": {
+"abbr": "27",
+"kind": "Region",
+"pop": 695649,
+"popYear": "2026",
+"area": 151339,
+"flag": false,
+"facts": {
+"local": "Батыс Қазақстан облысы",
+"river": "Ural",
+"known": "Oral, Karachaganak gas field and the Ural River",
+"company": "Karachaganak Petroleum",
+"land": "Steppe",
+"mineral": "Gas (Karachaganak)",
+"heritage": "The Bokey Horde (Inner Horde)"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 8,
+"of": 20
+},
+"flagKey": "kz/KZ-27",
+"capLL": [
+[
+51.367,
+51.233
+]
+]
+}
+]

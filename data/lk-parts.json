@@ -1,0 +1,435 @@
+[
+{
+"iso": "LK-2",
+"id": "LK-2",
+"name": "Central Province",
+"names": [
+"Central Province",
+"Central"
+],
+"capitals": [
+"Kandy"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-2",
+"info": {
+"abbr": "2",
+"kind": "Province",
+"pop": 2712804,
+"popYear": "2024",
+"area": 5674,
+"flag": true,
+"facts": {
+"local": "මධ්‍යම පළාත · மத்திய மாகாணம்",
+"festival": "Esala Perahera, Kandy's procession with elephants",
+"high": "Pidurutalagala (2,524 m), Sri Lanka's highest point",
+"wonder": "Horton Plains and the Central Highlands",
+"unesco": "The Sacred City of Kandy, Sigiriya, Dambulla and the Central Highlands",
+"landmark": "Sigiriya rock fortress and the Temple of the Tooth",
+"historic": "The Kingdom of Kandy, independent until 1815",
+"known": "Kandy, tea estates round Nuwara Eliya and Sigiriya",
+"language": "Sinhala, and Tamil on the tea estates",
+"tea": "Nuwara Eliya's high-grown tea, 'Ceylon tea' at its finest",
+"ancient": "Sigiriya and the Dambulla cave temple"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "lk/LK-2",
+"capLL": [
+[
+80.636,
+7.291
+]
+]
+},
+{
+"iso": "LK-5",
+"id": "LK-5",
+"name": "Eastern Province",
+"names": [
+"Eastern Province",
+"Eastern"
+],
+"capitals": [
+"Trincomalee"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-5",
+"info": {
+"abbr": "5",
+"kind": "Province",
+"pop": 1782050,
+"popYear": "2024",
+"area": 9996,
+"flag": true,
+"facts": {
+"local": "නැගෙනහිර පළාත · கிழக்கு மாகாணம்",
+"wonder": "Trincomalee's natural harbour and Pigeon Island",
+"landmark": "Koneswaram Temple, Trincomalee",
+"known": "Trincomalee's harbour, Arugam Bay's surf and Batticaloa's lagoon",
+"language": "Tamil, Sinhala and Muslim Tamil speakers in near-equal shares",
+"ancient": "Koneswaram, a Hindu temple on a cliff"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "lk/LK-5",
+"capLL": [
+[
+81.233,
+8.587
+]
+]
+},
+{
+"iso": "LK-7",
+"id": "LK-7",
+"name": "North Central Province",
+"names": [
+"North Central Province",
+"North Central",
+"North-Central"
+],
+"capitals": [
+"Anuradhapura"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-7",
+"info": {
+"abbr": "7",
+"kind": "Province",
+"pop": 1406890,
+"popYear": "2024",
+"area": 10472,
+"flag": true,
+"facts": {
+"local": "උතුරු මැද පළාත · வடமத்திய மாகாணம்",
+"unesco": "The Sacred City of Anuradhapura and the Ancient City of Polonnaruwa",
+"landmark": "The Sri Maha Bodhi, grown from the Buddha's tree, and Ruwanweli stupa",
+"historic": "Anuradhapura (from 4th century BC) and Polonnaruwa, the ancient capitals",
+"known": "The ancient capitals, great reservoirs (tanks) and Minneriya's elephant gathering",
+"wonder": "The Minneriya elephant gathering",
+"language": "Sinhala",
+"ancient": "Anuradhapura and Polonnaruwa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "lk/LK-7",
+"notTypo": [
+"Northern Province",
+"North Western Province"
+],
+"capLL": [
+[
+80.403,
+8.335
+]
+]
+},
+{
+"iso": "LK-6",
+"id": "LK-6",
+"name": "North Western Province",
+"names": [
+"North Western Province",
+"North Western",
+"Wayamba",
+"North-Western"
+],
+"capitals": [
+"Kurunegala"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-6",
+"info": {
+"abbr": "6",
+"kind": "Province",
+"pop": 2578894,
+"popYear": "2024",
+"area": 7888,
+"flag": true,
+"facts": {
+"local": "වයඹ පළාත · வடமேல் மாகாணம்",
+"wonder": "Wilpattu National Park, the largest",
+"known": "Coconuts, the 'coconut triangle', and Kalpitiya's dolphins",
+"language": "Sinhala",
+"ancient": "Yapahuwa rock fortress, a medieval capital"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "lk/LK-6",
+"notTypo": [
+"Northern Province",
+"North Central Province"
+],
+"capLL": [
+[
+80.365,
+7.487
+]
+]
+},
+{
+"iso": "LK-4",
+"id": "LK-4",
+"name": "Northern Province",
+"names": [
+"Northern Province",
+"Northern"
+],
+"capitals": [
+"Jaffna"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-4",
+"info": {
+"abbr": "4",
+"kind": "Province",
+"pop": 1149240,
+"popYear": "2024",
+"area": 8884,
+"flag": true,
+"facts": {
+"local": "උතුරු පළාත · வட மாகாணம்",
+"dish": "Jaffna crab curry",
+"landmark": "Nallur Kandaswamy Temple, Jaffna",
+"wonder": "Adam's Bridge, a chain of shoals towards India",
+"historic": "The Jaffna Kingdom (13th–17th century)",
+"known": "Jaffna's Tamil culture, palmyra palms and the end of the civil war (2009)",
+"language": "Tamil",
+"ancient": "Nallur Kandaswamy Temple and Nagadeepa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "lk/LK-4",
+"notTypo": [
+"North Western Province",
+"North Central Province"
+],
+"capLL": [
+[
+80.017,
+9.668
+]
+]
+},
+{
+"iso": "LK-9",
+"id": "LK-9",
+"name": "Sabaragamuwa Province",
+"names": [
+"Sabaragamuwa Province",
+"Sabaragamuwa"
+],
+"capitals": [
+"Ratnapura"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-9",
+"info": {
+"abbr": "9",
+"kind": "Province",
+"pop": 2015039,
+"popYear": "2024",
+"area": 4968,
+"flag": true,
+"facts": {
+"local": "සබරගමුව පළාත · சப்ரகமுவா மாகாணம்",
+"wonder": "Sinharaja Forest Reserve, a rainforest",
+"unesco": "Sinharaja Forest Reserve",
+"known": "Ratnapura, 'city of gems', sapphires and Pinnawala's elephants",
+"company": "Ratnapura's gem mines",
+"language": "Sinhala",
+"tea": "Low-grown tea round Ratnapura",
+"ancient": "Adam's Peak (Sri Pada), a sacred mountain for four religions (on its border)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "lk/LK-9",
+"anchorLL": [
+80.517,
+6.582
+],
+"capLL": [
+[
+80.399,
+6.683
+]
+]
+},
+{
+"iso": "LK-3",
+"id": "LK-3",
+"name": "Southern Province",
+"names": [
+"Southern Province",
+"Southern"
+],
+"capitals": [
+"Galle"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-3",
+"info": {
+"abbr": "3",
+"kind": "Province",
+"pop": 2605506,
+"popYear": "2024",
+"area": 5544,
+"flag": true,
+"facts": {
+"local": "දකුණු පළාත · தென் மாகாணம்",
+"landmark": "Galle Fort",
+"unesco": "The Old Town of Galle and its fortifications",
+"wonder": "Yala National Park, with leopards",
+"known": "Galle Fort, beaches, stilt fishermen and Yala's leopards",
+"language": "Sinhala",
+"tea": "Low-grown tea round Galle and Matara",
+"ancient": "Kataragama, a shrine for Buddhists, Hindus and Muslims"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "lk/LK-3",
+"capLL": [
+[
+80.217,
+6.053
+]
+]
+},
+{
+"iso": "LK-8",
+"id": "LK-8",
+"name": "Uva Province",
+"names": [
+"Uva Province",
+"Uva"
+],
+"capitals": [
+"Badulla"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-8",
+"info": {
+"abbr": "8",
+"kind": "Province",
+"pop": 1399049,
+"popYear": "2024",
+"area": 8628,
+"flag": true,
+"facts": {
+"local": "ඌව පළාත · ஊவா மாகாணம்",
+"wonder": "Ella's Nine Arches Bridge and Little Adam's Peak",
+"landmark": "The Nine Arches Bridge, Ella",
+"known": "Ella, Haputale's tea and the Ella–Kandy train",
+"language": "Sinhala, and Tamil on the tea estates",
+"tea": "Uva tea, from the eastern highlands"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "lk/LK-8",
+"capLL": [
+[
+81.056,
+6.989
+]
+]
+},
+{
+"iso": "LK-1",
+"id": "LK-1",
+"name": "Western Province",
+"names": [
+"Western Province",
+"Western"
+],
+"capitals": [
+"Colombo",
+"Sri Jayawardenepura Kotte",
+"Kotte"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LK-1",
+"info": {
+"abbr": "1",
+"kind": "Province",
+"pop": 6113698,
+"popYear": "2024",
+"area": 3758,
+"flag": true,
+"facts": {
+"local": "බස්නාහිර පළාත · மேல் மாகாணம்",
+"dish": "Kottu roti and hoppers",
+"river": "Kelani",
+"landmark": "Gangaramaya Temple and the Lotus Tower",
+"known": "Colombo, the commercial capital, and Sri Jayawardenepura Kotte, the official one",
+"company": "John Keells and Dialog",
+"city": "Colombo (the capital is Sri Jayawardenepura Kotte, in the same province)",
+"language": "Sinhala",
+"tea": "Low-grown tea round Kalutara",
+"ancient": "Kelaniya Raja Maha Vihara"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "lk/LK-1",
+"capLL": [
+[
+79.861,
+6.927
+]
+]
+}
+]

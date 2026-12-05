@@ -1,0 +1,1075 @@
+[
+{
+"iso": "VE-Z",
+"id": "VE-Z",
+"name": "Amazonas",
+"names": [
+"Amazonas",
+"Amazonas State",
+"Estado Amazonas"
+],
+"capitals": [
+"Puerto Ayacucho"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-Z",
+"info": {
+"abbr": "Z",
+"kind": "State",
+"pop": 146480,
+"popYear": "2011",
+"area": 180145,
+"flag": true,
+"facts": {
+"river": "Orinoco, Casiquiare and Río Negro",
+"wonder": "Autana tepui and Cerro Duida",
+"known": "Rainforest, tepuis and the Casiquiare, linking the Orinoco and the Amazon",
+"region": "Guayana (the Amazon)",
+"falls": "Autana, the tepui with a cave through it"
+},
+"coastal": false,
+"borders": [
+"Brazil",
+"Colombia"
+],
+"areaRank": 2,
+"of": 24
+},
+"flagKey": "ve/VE-Z",
+"capLL": [
+[
+-67.623,
+5.663
+]
+]
+},
+{
+"iso": "VE-B",
+"id": "VE-B",
+"name": "Anzoátegui",
+"names": [
+"Anzoátegui",
+"Anzoátegui State",
+"Estado Anzoátegui"
+],
+"capitals": [
+"Barcelona"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-B",
+"info": {
+"abbr": "B",
+"kind": "State",
+"pop": 1469747,
+"popYear": "2011",
+"area": 43300,
+"flag": true,
+"facts": {
+"known": "Oil, the Orinoco Belt and the beaches of Mochima",
+"wonder": "Mochima National Park (shared with Sucre)",
+"region": "The east",
+"oil": "The Orinoco Belt's heavy oil and the Jose refineries"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 24
+},
+"flagKey": "ve/VE-B",
+"capLL": [
+[
+-64.701,
+10.135
+]
+]
+},
+{
+"iso": "VE-C",
+"id": "VE-C",
+"name": "Apure",
+"names": [
+"Apure",
+"Apure State",
+"Estado Apure"
+],
+"capitals": [
+"San Fernando de Apure"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-C",
+"info": {
+"abbr": "C",
+"kind": "State",
+"pop": 459025,
+"popYear": "2011",
+"area": 76500,
+"flag": true,
+"facts": {
+"river": "Apure, Arauca and Orinoco",
+"wonder": "The Llanos' wetlands, with capybaras and caimans",
+"known": "Cattle ranches and the Llanos' wildlife",
+"region": "The Llanos"
+},
+"coastal": false,
+"borders": [
+"Colombia"
+],
+"areaRank": 3,
+"of": 24
+},
+"flagKey": "ve/VE-C",
+"capLL": [
+[
+-67.473,
+7.894
+]
+]
+},
+{
+"iso": "VE-D",
+"id": "VE-D",
+"name": "Aragua",
+"names": [
+"Aragua",
+"Aragua State",
+"Estado Aragua"
+],
+"capitals": [
+"Maracay"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-D",
+"info": {
+"abbr": "D",
+"kind": "State",
+"pop": 1630308,
+"popYear": "2011",
+"area": 7014,
+"flag": true,
+"facts": {
+"landmark": "Henri Pittier National Park, the oldest in Venezuela",
+"wonder": "Henri Pittier National Park's cloud forest and the beaches of Choroní",
+"known": "Maracay, 'the garden city', and Choroní's beaches",
+"region": "The coast (the central region)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 24
+},
+"flagKey": "ve/VE-D",
+"capLL": [
+[
+-67.596,
+10.247
+]
+]
+},
+{
+"iso": "VE-E",
+"id": "VE-E",
+"name": "Barinas",
+"names": [
+"Barinas",
+"Barinas State",
+"Estado Barinas"
+],
+"capitals": [
+"Barinas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-E",
+"info": {
+"abbr": "E",
+"kind": "State",
+"pop": 816264,
+"popYear": "2011",
+"area": 35200,
+"flag": true,
+"facts": {
+"known": "Cattle, the Llanos and the Andean foothills",
+"person": "Hugo Chávez (born in Sabaneta)",
+"region": "The Llanos",
+"oil": "Oil fields round Barinas"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 24
+},
+"flagKey": "ve/VE-E",
+"capLL": [
+[
+-70.207,
+8.622
+]
+]
+},
+{
+"iso": "VE-F",
+"id": "VE-F",
+"name": "Bolívar",
+"names": [
+"Bolívar",
+"Bolívar State",
+"Estado Bolívar"
+],
+"capitals": [
+"Ciudad Bolívar"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-F",
+"info": {
+"abbr": "F",
+"kind": "State",
+"pop": 1410964,
+"popYear": "2011",
+"area": 238000,
+"flag": true,
+"facts": {
+"river": "Orinoco and Caroní",
+"wonder": "Canaima National Park: Angel Falls and the tepuis",
+"unesco": "Canaima National Park",
+"landmark": "Angel Falls (979 m), the world's highest waterfall",
+"known": "Angel Falls, the tepuis, the Guri dam and Ciudad Guayana's steelworks",
+"region": "Guayana",
+"oil": "Iron, bauxite and gold: Ciudad Guayana's steel and aluminium",
+"falls": "Angel Falls and Roraima, the tepui of 'The Lost World'"
+},
+"coastal": false,
+"borders": [
+"Brazil",
+"Guyana"
+],
+"areaRank": 1,
+"of": 24
+},
+"flagKey": "ve/VE-F",
+"capLL": [
+[
+-63.547,
+8.122
+]
+]
+},
+{
+"iso": "VE-A",
+"id": "VE-A",
+"name": "Capital District",
+"names": [
+"Capital District",
+"Distrito Capital",
+"Caracas",
+"Federal District"
+],
+"capitals": [
+"Caracas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-A",
+"info": {
+"abbr": "A",
+"kind": "Capital district",
+"pop": 1943901,
+"popYear": "2011",
+"area": 433,
+"flag": true,
+"facts": {
+"dish": "Arepas and pabellón criollo",
+"drink": "Venezuelan rum and chicha",
+"club": "Caracas FC",
+"wonder": "El Ávila (Waraira Repano) National Park, above the city",
+"landmark": "The Plaza Bolívar, the Capitolio and the University City",
+"unesco": "Ciudad Universitaria de Caracas",
+"person": "Simón Bolívar (born in Caracas, 1783)",
+"known": "Caracas, the capital, in a valley under El Ávila",
+"region": "The coast (the Caribbean mountains)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 24
+},
+"flagKey": "ve/VE-A",
+"capLL": [
+[
+-66.904,
+10.481
+]
+]
+},
+{
+"iso": "VE-G",
+"id": "VE-G",
+"name": "Carabobo",
+"names": [
+"Carabobo",
+"Carabobo State",
+"Estado Carabobo"
+],
+"capitals": [
+"Valencia"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-G",
+"info": {
+"abbr": "G",
+"kind": "State",
+"pop": 2245744,
+"popYear": "2011",
+"area": 4650,
+"flag": true,
+"facts": {
+"club": "Carabobo FC",
+"historic": "The Battle of Carabobo (1821), which won Venezuela's independence",
+"landmark": "The Campo de Carabobo memorial",
+"known": "Valencia, Venezuela's industrial heart, and the Carabobo battlefield",
+"region": "The coast (the central region)",
+"oil": "El Palito refinery"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 24
+},
+"flagKey": "ve/VE-G",
+"capLL": [
+[
+-68.008,
+10.162
+]
+]
+},
+{
+"iso": "VE-H",
+"id": "VE-H",
+"name": "Cojedes",
+"names": [
+"Cojedes",
+"Cojedes State",
+"Estado Cojedes"
+],
+"capitals": [
+"San Carlos"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-H",
+"info": {
+"abbr": "H",
+"kind": "State",
+"pop": 323165,
+"popYear": "2011",
+"area": 14800,
+"flag": true,
+"facts": {
+"known": "The Llanos and the Cojedes river",
+"region": "The Llanos"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 24
+},
+"flagKey": "ve/VE-H",
+"capLL": [
+[
+-68.584,
+9.66
+]
+]
+},
+{
+"iso": "VE-Y",
+"id": "VE-Y",
+"name": "Delta Amacuro",
+"names": [
+"Delta Amacuro",
+"Delta Amacuro State",
+"Estado Delta Amacuro"
+],
+"capitals": [
+"Tucupita"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-Y",
+"info": {
+"abbr": "Y",
+"kind": "State",
+"pop": 167676,
+"popYear": "2011",
+"area": 40200,
+"flag": true,
+"facts": {
+"river": "Orinoco (its delta)",
+"wonder": "The Orinoco Delta",
+"known": "The Orinoco Delta and the Warao people",
+"region": "Guayana (the delta)"
+},
+"coastal": true,
+"borders": [
+"Guyana"
+],
+"areaRank": 7,
+"of": 24
+},
+"flagKey": "ve/VE-Y",
+"capLL": [
+[
+-62.051,
+9.059
+]
+]
+},
+{
+"iso": "VE-I",
+"id": "VE-I",
+"name": "Falcón",
+"names": [
+"Falcón",
+"Falcón State",
+"Estado Falcón"
+],
+"capitals": [
+"Coro",
+"Santa Ana de Coro"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-I",
+"info": {
+"abbr": "I",
+"kind": "State",
+"pop": 902847,
+"popYear": "2011",
+"area": 24800,
+"flag": true,
+"facts": {
+"landmark": "Coro's adobe colonial town and the Médanos de Coro dunes",
+"unesco": "Coro and its Port",
+"wonder": "Los Médanos de Coro (sand dunes) and Morrocoy's cays",
+"known": "Coro, the dunes, the Paraguaná refinery complex and Morrocoy",
+"region": "The coast (the north-west)",
+"oil": "The Paraguaná Refining Complex, one of the world's largest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 24
+},
+"flagKey": "ve/VE-I",
+"capLL": [
+[
+-69.673,
+11.405
+]
+]
+},
+{
+"iso": "VE-J",
+"id": "VE-J",
+"name": "Guárico",
+"names": [
+"Guárico",
+"Guárico State",
+"Estado Guárico"
+],
+"capitals": [
+"San Juan de Los Morros"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-J",
+"info": {
+"abbr": "J",
+"kind": "State",
+"pop": 747739,
+"popYear": "2011",
+"area": 64986,
+"flag": true,
+"facts": {
+"known": "The heart of the Llanos and joropo music",
+"region": "The Llanos",
+"wonder": "Guatopo National Park"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 24
+},
+"flagKey": "ve/VE-J",
+"capLL": [
+[
+-67.354,
+9.911
+]
+]
+},
+{
+"iso": "VE-X",
+"id": "VE-X",
+"name": "La Guaira",
+"names": [
+"La Guaira",
+"La Guaira State",
+"Estado La Guaira",
+"Vargas",
+"Vargas State"
+],
+"capitals": [
+"La Guaira"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-X",
+"info": {
+"abbr": "X",
+"kind": "State",
+"pop": 352920,
+"popYear": "2011",
+"area": 1496,
+"flag": true,
+"facts": {
+"known": "The coast below El Ávila, Simón Bolívar airport and the port of La Guaira",
+"region": "The coast",
+"landmark": "Simón Bolívar International Airport and the port"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 24
+},
+"flagKey": "ve/VE-X",
+"anchorLL": [
+-67.208,
+10.489
+],
+"capLL": [
+[
+-66.934,
+10.601
+]
+]
+},
+{
+"iso": "VE-K",
+"id": "VE-K",
+"name": "Lara",
+"names": [
+"Lara",
+"Lara State",
+"Estado Lara"
+],
+"capitals": [
+"Barquisimeto"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-K",
+"info": {
+"abbr": "K",
+"kind": "State",
+"pop": 1774867,
+"popYear": "2011",
+"area": 19800,
+"flag": true,
+"facts": {
+"festival": "The Divina Pastora procession, Barquisimeto",
+"known": "Barquisimeto, 'the music capital', and cuatro guitars",
+"region": "The centre-west",
+"dish": "Cocuy (agave spirit)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 24
+},
+"flagKey": "ve/VE-K",
+"capLL": [
+[
+-69.322,
+10.067
+]
+]
+},
+{
+"iso": "VE-M",
+"id": "VE-M",
+"name": "Miranda",
+"names": [
+"Miranda",
+"Miranda State",
+"Estado Miranda"
+],
+"capitals": [
+"Los Teques"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-M",
+"info": {
+"abbr": "M",
+"kind": "State",
+"pop": 2675165,
+"popYear": "2011",
+"area": 7950,
+"flag": true,
+"facts": {
+"known": "Caracas's eastern half, Barlovento's cacao and drumming",
+"wonder": "Guatopo National Park",
+"region": "The coast (the central region)",
+"festival": "The Dancing Devils of Yare",
+"unesco": "The Dancing Devils of Corpus Christi (intangible heritage)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 24
+},
+"flagKey": "ve/VE-M",
+"capLL": [
+[
+-67.036,
+10.344
+]
+]
+},
+{
+"iso": "VE-N",
+"id": "VE-N",
+"name": "Monagas",
+"names": [
+"Monagas",
+"Monagas State",
+"Estado Monagas"
+],
+"capitals": [
+"Maturín"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-N",
+"info": {
+"abbr": "N",
+"kind": "State",
+"pop": 905443,
+"popYear": "2011",
+"area": 28930,
+"flag": true,
+"facts": {
+"river": "Guarapiche",
+"known": "Maturín, oil and the Guácharo Cave nearby",
+"region": "The east",
+"oil": "The El Furrial oil fields"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 24
+},
+"flagKey": "ve/VE-N",
+"capLL": [
+[
+-63.183,
+9.746
+]
+]
+},
+{
+"iso": "VE-L",
+"id": "VE-L",
+"name": "Mérida",
+"names": [
+"Mérida",
+"Mérida State",
+"Estado Mérida"
+],
+"capitals": [
+"Mérida"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-L",
+"info": {
+"abbr": "L",
+"kind": "State",
+"pop": 828592,
+"popYear": "2011",
+"area": 11300,
+"flag": true,
+"facts": {
+"high": "Pico Bolívar (4,978 m), Venezuela's highest point",
+"wonder": "Sierra Nevada National Park and the Mérida cable car (Mukumbarí)",
+"landmark": "The Mukumbarí cable car, the world's highest and longest",
+"known": "The Andes, the cable car and Mérida's university",
+"region": "The Andes",
+"falls": "The Andean páramos and lakes"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 24
+},
+"flagKey": "ve/VE-L",
+"capLL": [
+[
+-71.144,
+8.598
+]
+]
+},
+{
+"iso": "VE-O",
+"id": "VE-O",
+"name": "Nueva Esparta",
+"names": [
+"Nueva Esparta",
+"Nueva Esparta State",
+"Estado Nueva Esparta",
+"Margarita"
+],
+"capitals": [
+"La Asunción"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-O",
+"info": {
+"abbr": "O",
+"kind": "State",
+"pop": 491610,
+"popYear": "2011",
+"area": 1150,
+"flag": true,
+"facts": {
+"landmark": "Castillo de Santa Rosa and Pampatar's fort",
+"wonder": "Margarita Island's beaches and La Restinga lagoon",
+"known": "Margarita Island, beaches and duty-free shopping",
+"region": "The coast (the islands)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 23,
+"of": 24
+},
+"flagKey": "ve/VE-O",
+"anchorLL": [
+-63.919,
+11.023
+],
+"capLL": [
+[
+-63.862,
+11.033
+]
+]
+},
+{
+"iso": "VE-P",
+"id": "VE-P",
+"name": "Portuguesa",
+"names": [
+"Portuguesa",
+"Portuguesa State",
+"Estado Portuguesa"
+],
+"capitals": [
+"Guanare"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-P",
+"info": {
+"abbr": "P",
+"kind": "State",
+"pop": 876496,
+"popYear": "2011",
+"area": 15200,
+"flag": true,
+"facts": {
+"known": "Guanare, the Virgin of Coromoto's shrine, and rice farms",
+"landmark": "The National Shrine of the Virgin of Coromoto",
+"region": "The Llanos"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 24
+},
+"flagKey": "ve/VE-P",
+"capLL": [
+[
+-69.742,
+9.042
+]
+]
+},
+{
+"iso": "VE-R",
+"id": "VE-R",
+"name": "Sucre",
+"names": [
+"Sucre",
+"Sucre State",
+"Estado Sucre"
+],
+"capitals": [
+"Cumaná"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-R",
+"info": {
+"abbr": "R",
+"kind": "State",
+"pop": 896291,
+"popYear": "2011",
+"area": 11800,
+"flag": true,
+"facts": {
+"wonder": "The Cueva del Guácharo, home of oilbirds, and Mochima",
+"landmark": "Cumaná, the oldest Spanish town in South America (1515)",
+"known": "Cumaná, the Araya peninsula's salt flats and the Paria peninsula",
+"region": "The east (the coast)",
+"oil": "The Araya salt flats"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 24
+},
+"flagKey": "ve/VE-R",
+"capLL": [
+[
+-64.167,
+10.453
+]
+]
+},
+{
+"iso": "VE-T",
+"id": "VE-T",
+"name": "Trujillo",
+"names": [
+"Trujillo",
+"Trujillo State",
+"Estado Trujillo"
+],
+"capitals": [
+"Trujillo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-T",
+"info": {
+"abbr": "T",
+"kind": "State",
+"pop": 686367,
+"popYear": "2011",
+"area": 7400,
+"flag": true,
+"facts": {
+"landmark": "The Virgin of Peace monument, taller than the Statue of Liberty",
+"known": "The Virgin of Peace, coffee and the Andean villages",
+"region": "The Andes"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 24
+},
+"flagKey": "ve/VE-T",
+"capLL": [
+[
+-70.436,
+9.367
+]
+]
+},
+{
+"iso": "VE-S",
+"id": "VE-S",
+"name": "Táchira",
+"names": [
+"Táchira",
+"Táchira State",
+"Estado Táchira"
+],
+"capitals": [
+"San Cristóbal"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-S",
+"info": {
+"abbr": "S",
+"kind": "State",
+"pop": 1168908,
+"popYear": "2011",
+"area": 11100,
+"flag": true,
+"facts": {
+"known": "The Andes, coffee and the busy border with Colombia",
+"region": "The Andes",
+"wonder": "El Tamá National Park"
+},
+"coastal": false,
+"borders": [
+"Colombia"
+],
+"areaRank": 16,
+"of": 24
+},
+"flagKey": "ve/VE-S",
+"capLL": [
+[
+-72.225,
+7.767
+]
+]
+},
+{
+"iso": "VE-U",
+"id": "VE-U",
+"name": "Yaracuy",
+"names": [
+"Yaracuy",
+"Yaracuy State",
+"Estado Yaracuy"
+],
+"capitals": [
+"San Felipe"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-U",
+"info": {
+"abbr": "U",
+"kind": "State",
+"pop": 600852,
+"popYear": "2011",
+"area": 7100,
+"flag": true,
+"facts": {
+"wonder": "Sorte mountain, centre of the María Lionza cult",
+"known": "María Lionza's mountain and sugar cane",
+"region": "The centre-west"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 24
+},
+"flagKey": "ve/VE-U",
+"capLL": [
+[
+-68.744,
+10.34
+]
+]
+},
+{
+"iso": "VE-V",
+"id": "VE-V",
+"name": "Zulia",
+"names": [
+"Zulia",
+"Zulia State",
+"Estado Zulia"
+],
+"capitals": [
+"Maracaibo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "VE-V",
+"info": {
+"abbr": "V",
+"kind": "State",
+"pop": 3704404,
+"popYear": "2011",
+"area": 63100,
+"flag": true,
+"facts": {
+"dish": "Patacón (fried plantain sandwich)",
+"club": "Zulia FC",
+"wonder": "The Catatumbo lightning, the world's most frequent lightning",
+"landmark": "The General Rafael Urdaneta Bridge",
+"known": "Maracaibo, Lake Maracaibo's oil and gaita music",
+"region": "The north-west (Lake Maracaibo)",
+"oil": "Lake Maracaibo, where Venezuela's oil boom began (1914)",
+"falls": "Lake Maracaibo, South America's largest lake"
+},
+"coastal": true,
+"borders": [
+"Colombia"
+],
+"areaRank": 5,
+"of": 24
+},
+"flagKey": "ve/VE-V",
+"capLL": [
+[
+-71.64,
+10.654
+]
+]
+}
+]

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-RUS","geometry":{"type":"Polygon","q":[[874000,517602,-86,-16,-12,-38,98,-56,0,-7492,-4000,0,0,30000,4000,0,0,-22398]],"s":4}}],"coast":{"type":"LineString","q":[873950,517593,-36,-7,-12,-38,48,-27],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

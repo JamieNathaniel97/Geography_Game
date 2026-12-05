@@ -32,8 +32,12 @@ The config module has:
                     {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
                     dissolved into the 5 planning regions)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
+  MIN_PIECE         square degrees: pieces of a part smaller than this are left off (specks in the source)
+  CARVE             True: overlapping parts are cut out of the larger ones (Kazakhstan's cities inside their regions)
+  CLIP_A3           True: the parts are cut to Natural Earth's outline of the country (Nepal: its claim to Kalapani, governed by India)
   CONT              the continent (default "Europe")
-  NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN")
+  NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
+                    the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
   INSETS            [dict(codes, box, scale, to, frame, pad, part_box, tap, context)]: (part_box: only the part's piece inside
                     the box moves; tap=False: a plain drawn frame, no square tap area (several parts: Malaysia's East
                     Malaysia); context: the neighbours' land in the box moves too (Brunei, the Kalimantan coast); bar="top": its scale bar
@@ -330,6 +334,8 @@ def main(code):
     parts = {}
     for _, r in rows.iterrows():
         c = getattr(cfg, "NE_FIX", {}).get((r["iso_3166_2"], r["name"])) or r["iso_3166_2"].split("-", 1)[1]
+        if callable(c):  # two rows with the same code and name (Croatia's Požega-Slavonia is filed as a second Brod-Posavina)
+            c = c(r)
         if c in getattr(cfg, "DROP", ()) or r["iso_3166_2"].split("-", 1)[0] != prefix:
             continue
         parts[f"{prefix}-{c}"] = polygonal(r.geometry)
@@ -347,6 +353,20 @@ def main(code):
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    if getattr(cfg, "CARVE", False):  # overlapping parts: each cut out of the larger ones round it (OpenStreetMap's Akmola Region has
+        # no hole for Astana; the cleaning would give the overlap to the region and leave the city empty)
+        order = sorted(parts, key=lambda k: parts[k].area)
+        for i, small in enumerate(order):
+            for big in order[i + 1:]:
+                if parts[big].intersects(parts[small]) and parts[big].intersection(parts[small]).area > 1e-6:
+                    parts[big] = polygonal(parts[big].difference(parts[small]))
+    if getattr(cfg, "CLIP_A3", False):  # cut to Natural Earth's outline of the country: claimed areas another country governs
+        # (Nepal's official map of 2020 includes Kalapani, which India governs) fall to the neighbour, and the disputes layer's card
+        a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
+    if getattr(cfg, "MIN_PIECE", 0):  # specks in the source left off (a 100 m² slip in Bangladesh's Rangpur, on the Brahmaputra)
+        parts = {k: polygonal(unary_union([q for q in getattr(v, "geoms", [v]) if q.area >= cfg.MIN_PIECE])) for k, v in parts.items()}
     for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
         parts = {k: polygonal(v.difference(box(*b))) for k, v in parts.items()}
     if getattr(cfg, "CLIP", None):  # far islands left off (South Africa's Prince Edward Islands)

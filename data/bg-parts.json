@@ -1,0 +1,1490 @@
+[
+{
+"iso": "BG-01",
+"id": "BG-01",
+"name": "Blagoevgrad Province",
+"names": [
+"Blagoevgrad Province",
+"Blagoevgrad",
+"Благоевград",
+"Blagoevgrad oblast",
+"област Благоевград",
+"Oblast Blagoevgrad"
+],
+"capitals": [
+"Blagoevgrad",
+"Благоевград"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 285644,
+"popYear": "2025",
+"area": 6449,
+"flag": true,
+"facts": {
+"local": "Област Благоевград",
+"river": "Struma and Mesta",
+"high": "Vihren (2,914 m), in the Pirin",
+"wonder": "Pirin National Park",
+"unesco": "Pirin National Park",
+"landmark": "Melnik, with its sand pyramids and wine cellars",
+"known": "Pirin, Bansko's ski slopes and Melnik's wine",
+"region": "Pirin Macedonia",
+"monastery": "Rozhen Monastery, near Melnik",
+"rose": "Melnik's Shiroka Melnishka wine",
+"festival": "Bansko Jazz Festival"
+},
+"coastal": false,
+"borders": [
+"Greece",
+"North Macedonia"
+],
+"areaRank": 3,
+"of": 28
+},
+"flagKey": "bg/BG-01",
+"capLL": [
+[
+23.094,
+42.021
+]
+]
+},
+{
+"iso": "BG-02",
+"id": "BG-02",
+"name": "Burgas Province",
+"names": [
+"Burgas Province",
+"Burgas",
+"Бургас",
+"Burgas oblast",
+"област Бургас",
+"Oblast Burgas",
+"Bourgas"
+],
+"capitals": [
+"Burgas",
+"Bourgas",
+"Бургас"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 391500,
+"popYear": "2025",
+"area": 7748,
+"flag": false,
+"facts": {
+"local": "Област Бургас",
+"river": "Ropotamo",
+"wonder": "Strandzha Nature Park and the Burgas lakes",
+"landmark": "Nesebar's old town and Sozopol",
+"unesco": "The Ancient City of Nesebar",
+"known": "The southern Black Sea coast: Sunny Beach, Sozopol and Nesebar",
+"festival": "Spirit of Burgas music festival",
+"region": "Northern Thrace and Strandzha",
+"monastery": "Pomorie Monastery of St George"
+},
+"coastal": true,
+"borders": [
+"Turkey"
+],
+"areaRank": 1,
+"of": 28
+},
+"flagKey": "bg/BG-02",
+"capLL": [
+[
+27.475,
+42.515
+]
+]
+},
+{
+"iso": "BG-08",
+"id": "BG-08",
+"name": "Dobrich Province",
+"names": [
+"Dobrich Province",
+"Dobrich",
+"Добрич",
+"Dobrich oblast",
+"област Добрич",
+"Oblast Dobrich"
+],
+"capitals": [
+"Dobrich",
+"Добрич"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 143858,
+"popYear": "2025",
+"area": 4720,
+"flag": true,
+"facts": {
+"local": "Област Добрич",
+"landmark": "Cape Kaliakra and Balchik Palace",
+"known": "Dobruja's wheat fields, Balchik and Kaliakra",
+"region": "Southern Dobruja (part of Romania until 1940)"
+},
+"coastal": true,
+"borders": [
+"Romania"
+],
+"areaRank": 7,
+"of": 28
+},
+"flagKey": "bg/BG-08",
+"capLL": [
+[
+27.84,
+43.585
+]
+]
+},
+{
+"iso": "BG-07",
+"id": "BG-07",
+"name": "Gabrovo Province",
+"names": [
+"Gabrovo Province",
+"Gabrovo",
+"Габрово",
+"Gabrovo oblast",
+"област Габрово",
+"Oblast Gabrovo"
+],
+"capitals": [
+"Gabrovo",
+"Габрово"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 92722,
+"popYear": "2025",
+"area": 2023,
+"flag": false,
+"facts": {
+"local": "Област Габрово",
+"landmark": "Etar open-air ethnographic museum and the Shipka Memorial",
+"historic": "The Battle of Shipka Pass (1877)",
+"known": "Gabrovo's humour (the House of Humour and Satire) and the Shipka Pass",
+"region": "The Balkan range (Stara Planina)",
+"monastery": "Dryanovo and Sokolski monasteries",
+"festival": "Gabrovo's carnival of humour"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 28
+},
+"flagKey": "bg/BG-07",
+"capLL": [
+[
+25.318,
+42.874
+]
+]
+},
+{
+"iso": "BG-26",
+"id": "BG-26",
+"name": "Haskovo Province",
+"names": [
+"Haskovo Province",
+"Haskovo",
+"Хасково",
+"Haskovo oblast",
+"област Хасково",
+"Oblast Haskovo",
+"Khaskovo"
+],
+"capitals": [
+"Haskovo",
+"Khaskovo",
+"Хасково"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-26",
+"info": {
+"abbr": "26",
+"kind": "Province",
+"pop": 205702,
+"popYear": "2025",
+"area": 5533,
+"flag": false,
+"facts": {
+"local": "Област Хасково",
+"river": "Maritsa",
+"landmark": "Aleksandrovo Thracian tomb and the Virgin Mary statue",
+"known": "The Aleksandrovo tomb's frescoes and the Svilengrad crossing to Turkey and Greece",
+"region": "Thrace",
+"rose": "Haskovo's wines"
+},
+"coastal": false,
+"borders": [
+"Greece",
+"Turkey"
+],
+"areaRank": 5,
+"of": 28
+},
+"flagKey": "bg/BG-26",
+"capLL": [
+[
+25.555,
+41.934
+]
+]
+},
+{
+"iso": "BG-09",
+"id": "BG-09",
+"name": "Kardzhali Province",
+"names": [
+"Kardzhali Province",
+"Kardzhali",
+"Кърджали",
+"Kardzhali oblast",
+"област Кърджали",
+"Oblast Kardzhali",
+"Kardjali",
+"Kurdzhali"
+],
+"capitals": [
+"Kardzhali",
+"Kardjali",
+"Кърджали"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 152028,
+"popYear": "2025",
+"area": 3209,
+"flag": false,
+"facts": {
+"local": "Област Кърджали",
+"dialect": "Turkish, spoken by most of the province",
+"river": "Arda",
+"wonder": "The Stone Mushrooms and Lake Kardzhali",
+"landmark": "Perperikon, a Thracian rock city",
+"historic": "Perperikon, a Thracian sanctuary of Dionysus",
+"known": "Perperikon, the Eastern Rhodopes and its Turkish community",
+"region": "Thrace (the Eastern Rhodopes)",
+"monastery": "St John the Forerunner Monastery, Kardzhali"
+},
+"coastal": false,
+"borders": [
+"Greece"
+],
+"areaRank": 18,
+"of": 28
+},
+"flagKey": "bg/BG-09",
+"capLL": [
+[
+25.378,
+41.65
+]
+]
+},
+{
+"iso": "BG-10",
+"id": "BG-10",
+"name": "Kyustendil Province",
+"names": [
+"Kyustendil Province",
+"Kyustendil",
+"Кюстендил",
+"Kyustendil oblast",
+"област Кюстендил",
+"Oblast Kyustendil"
+],
+"capitals": [
+"Kyustendil",
+"Кюстендил"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 104740,
+"popYear": "2025",
+"area": 3084,
+"flag": false,
+"facts": {
+"local": "Област Кюстендил",
+"river": "Struma",
+"wonder": "Rila's Seven Lakes (part)",
+"landmark": "Kyustendil's Roman baths",
+"known": "Cherries, the Rila Monastery's valley and hot springs",
+"region": "Upper Struma (Western Bulgaria)",
+"monastery": "The Rila Monastery, Bulgaria's largest",
+"unesco": "The Rila Monastery"
+},
+"coastal": false,
+"borders": [
+"North Macedonia",
+"Serbia"
+],
+"areaRank": 20,
+"of": 28
+},
+"flagKey": "bg/BG-10",
+"capLL": [
+[
+22.691,
+42.284
+]
+]
+},
+{
+"iso": "BG-11",
+"id": "BG-11",
+"name": "Lovech Province",
+"names": [
+"Lovech Province",
+"Lovech",
+"Ловеч",
+"Lovech oblast",
+"област Ловеч",
+"Oblast Lovech"
+],
+"capitals": [
+"Lovech",
+"Ловеч"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 109446,
+"popYear": "2025",
+"area": 4128,
+"flag": false,
+"facts": {
+"local": "Област Ловеч",
+"river": "Osam",
+"landmark": "Lovech's covered bridge and Troyan",
+"known": "Troyan's plum rakia and pottery, and the Central Balkan National Park",
+"drink": "Troyan plum rakia",
+"region": "Moesia and the Balkan range",
+"monastery": "Troyan Monastery, Bulgaria's third largest",
+"wonder": "Devetashka cave"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 28
+},
+"flagKey": "bg/BG-11",
+"capLL": [
+[
+24.716,
+43.137
+]
+]
+},
+{
+"iso": "BG-12",
+"id": "BG-12",
+"name": "Montana Province",
+"names": [
+"Montana Province",
+"Montana",
+"Монтана",
+"Montana oblast",
+"област Монтана",
+"Oblast Montana"
+],
+"capitals": [
+"Montana",
+"Монтана"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 110970,
+"popYear": "2025",
+"area": 3636,
+"flag": false,
+"facts": {
+"local": "Област Монтана",
+"river": "Danube and Ogosta",
+"landmark": "The Belogradchik Rocks and fortress",
+"wonder": "The Belogradchik Rocks",
+"known": "The Belogradchik Rocks and the north-west",
+"region": "Moesia (the north-west)",
+"monastery": "Klisura Monastery"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Serbia"
+],
+"areaRank": 13,
+"of": 28
+},
+"flagKey": "bg/BG-12",
+"capLL": [
+[
+23.237,
+43.414
+]
+]
+},
+{
+"iso": "BG-13",
+"id": "BG-13",
+"name": "Pazardzhik Province",
+"names": [
+"Pazardzhik Province",
+"Pazardzhik",
+"Пазарджик",
+"Pazardzhik oblast",
+"област Пазарджик",
+"Oblast Pazardzhik",
+"Pazardjik"
+],
+"capitals": [
+"Pazardzhik",
+"Pazardjik",
+"Пазарджик"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 221176,
+"popYear": "2025",
+"area": 4457,
+"flag": false,
+"facts": {
+"local": "Област Пазарджик",
+"river": "Maritsa",
+"wonder": "The Western Rhodopes and Velingrad's springs",
+"landmark": "Batak's church (the April Uprising, 1876)",
+"known": "Velingrad, 'the spa capital of the Balkans', and Bratsigovo",
+"region": "Upper Thrace"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 28
+},
+"flagKey": "bg/BG-13",
+"capLL": [
+[
+24.333,
+42.193
+]
+]
+},
+{
+"iso": "BG-14",
+"id": "BG-14",
+"name": "Pernik Province",
+"names": [
+"Pernik Province",
+"Pernik",
+"Перник",
+"Pernik oblast",
+"област Перник",
+"Oblast Pernik"
+],
+"capitals": [
+"Pernik",
+"Перник"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 108871,
+"popYear": "2025",
+"area": 2391,
+"flag": false,
+"facts": {
+"local": "Област Перник",
+"river": "Struma",
+"festival": "Surva, the International Festival of the Masquerade Games",
+"known": "Coal mining, steel and the Surva masked festival",
+"region": "Western Bulgaria (Shopluk)",
+"unesco": "Surva folk feast (intangible heritage, Pernik region)"
+},
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 26,
+"of": 28
+},
+"flagKey": "bg/BG-14",
+"capLL": [
+[
+23.023,
+42.61
+]
+]
+},
+{
+"iso": "BG-15",
+"id": "BG-15",
+"name": "Pleven Province",
+"names": [
+"Pleven Province",
+"Pleven",
+"Плевен",
+"Pleven oblast",
+"област Плевен",
+"Oblast Pleven"
+],
+"capitals": [
+"Pleven",
+"Плевен"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 212890,
+"popYear": "2025",
+"area": 4653,
+"flag": true,
+"facts": {
+"local": "Област Плевен",
+"river": "Danube, Vit and Iskar",
+"landmark": "The Pleven Panorama (the siege of Pleven, 1877)",
+"historic": "The Siege of Plevna (1877), in the war that freed Bulgaria",
+"known": "The Plevna siege and Ulpia Oescus, a Roman town",
+"region": "Moesia (the Danubian Plain)",
+"rose": "Pleven's wine institute"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 9,
+"of": 28
+},
+"flagKey": "bg/BG-15",
+"capLL": [
+[
+24.613,
+43.424
+]
+]
+},
+{
+"iso": "BG-16",
+"id": "BG-16",
+"name": "Plovdiv Province",
+"names": [
+"Plovdiv Province",
+"Plovdiv",
+"Пловдив",
+"Plovdiv oblast",
+"област Пловдив",
+"Oblast Plovdiv"
+],
+"capitals": [
+"Plovdiv",
+"Пловдив"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 638290,
+"popYear": "2025",
+"area": 5973,
+"flag": false,
+"facts": {
+"local": "Област Пловдив",
+"club": "Botev Plovdiv and Lokomotiv Plovdiv",
+"river": "Maritsa",
+"wonder": "The Rhodopes' Red Wall reserve",
+"landmark": "Plovdiv's Roman theatre and Old Town",
+"historic": "Philippopolis, one of Europe's oldest continuously inhabited cities",
+"known": "Plovdiv, the European Capital of Culture 2019, and the Thracian Plain",
+"company": "Plovdiv's Trakia economic zone",
+"region": "Upper Thrace",
+"monastery": "Bachkovo Monastery, Bulgaria's second largest",
+"rose": "Karlovo and the Rose Valley (west end), Mavrud red wine"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 28
+},
+"flagKey": "bg/BG-16",
+"capLL": [
+[
+24.754,
+42.154
+]
+]
+},
+{
+"iso": "BG-17",
+"id": "BG-17",
+"name": "Razgrad Province",
+"names": [
+"Razgrad Province",
+"Razgrad",
+"Разград",
+"Razgrad oblast",
+"област Разград",
+"Oblast Razgrad"
+],
+"capitals": [
+"Razgrad",
+"Разград"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 98083,
+"popYear": "2025",
+"area": 2640,
+"flag": false,
+"facts": {
+"local": "Област Разград",
+"dialect": "Turkish, spoken by about half the province",
+"landmark": "Abritus, a Roman town",
+"historic": "The Battle of Abritus (251), where Emperor Decius died",
+"known": "Abritus and the Ludogorie plateau",
+"club": "Ludogorets Razgrad, Bulgaria's champions",
+"region": "Moesia (Ludogorie)",
+"unesco": "The Thracian Tomb of Sveshtari"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 28
+},
+"flagKey": "bg/BG-17",
+"capLL": [
+[
+26.536,
+43.534
+]
+]
+},
+{
+"iso": "BG-18",
+"id": "BG-18",
+"name": "Ruse Province",
+"names": [
+"Ruse Province",
+"Ruse",
+"Русе",
+"Ruse oblast",
+"област Русе",
+"Oblast Ruse",
+"Rousse"
+],
+"capitals": [
+"Ruse",
+"Rousse",
+"Русе"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 184251,
+"popYear": "2025",
+"area": 2803,
+"flag": false,
+"facts": {
+"local": "Област Русе",
+"river": "Danube",
+"landmark": "The Danube Bridge to Giurgiu and the Ivanovo rock-hewn churches",
+"unesco": "The Rock-Hewn Churches of Ivanovo",
+"known": "Ruse, 'Little Vienna' on the Danube",
+"person": "Elias Canetti (Nobel laureate in literature, born in Ruse)",
+"region": "Moesia (the Danube)",
+"monastery": "Basarbovo Monastery, carved into a cliff"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 23,
+"of": 28
+},
+"flagKey": "bg/BG-18",
+"capLL": [
+[
+25.973,
+43.854
+]
+]
+},
+{
+"iso": "BG-27",
+"id": "BG-27",
+"name": "Shumen Province",
+"names": [
+"Shumen Province",
+"Shumen",
+"Шумен",
+"Shumen oblast",
+"област Шумен",
+"Oblast Shumen"
+],
+"capitals": [
+"Shumen",
+"Шумен"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-27",
+"info": {
+"abbr": "27",
+"kind": "Province",
+"pop": 148601,
+"popYear": "2025",
+"area": 3390,
+"flag": false,
+"facts": {
+"local": "Област Шумен",
+"landmark": "The Madara Rider and the Founders of the Bulgarian State Monument",
+"unesco": "The Madara Rider",
+"historic": "Pliska and Preslav, capitals of the First Bulgarian Empire",
+"known": "Pliska, Preslav, the Madara Rider and Shumensko beer",
+"drink": "Shumensko beer",
+"region": "Moesia (north-east)",
+"monastery": "The rock monastery at Madara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 28
+},
+"flagKey": "bg/BG-27",
+"capLL": [
+[
+26.929,
+43.27
+]
+]
+},
+{
+"iso": "BG-19",
+"id": "BG-19",
+"name": "Silistra Province",
+"names": [
+"Silistra Province",
+"Silistra",
+"Силистра",
+"Silistra oblast",
+"област Силистра",
+"Oblast Silistra"
+],
+"capitals": [
+"Silistra",
+"Силистра"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 92365,
+"popYear": "2025",
+"area": 2846,
+"flag": false,
+"facts": {
+"local": "Област Силистра",
+"river": "Danube",
+"wonder": "Srebarna Lake, a pelican reserve",
+"unesco": "Srebarna Nature Reserve",
+"landmark": "Durostorum's Roman tomb",
+"known": "Srebarna's pelicans and apricots",
+"region": "Southern Dobruja"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 22,
+"of": 28
+},
+"flagKey": "bg/BG-19",
+"capLL": [
+[
+27.26,
+44.117
+]
+]
+},
+{
+"iso": "BG-20",
+"id": "BG-20",
+"name": "Sliven Province",
+"names": [
+"Sliven Province",
+"Sliven",
+"Сливен",
+"Sliven oblast",
+"област Сливен",
+"Oblast Sliven"
+],
+"capitals": [
+"Sliven",
+"Сливен"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 168267,
+"popYear": "2025",
+"area": 3544,
+"flag": false,
+"facts": {
+"local": "Област Сливен",
+"wonder": "Sinite Kamani (the Blue Rocks) Nature Park",
+"landmark": "Kotel's old houses",
+"historic": "Sliven, 'the town of a hundred voivodes' (rebels against Ottoman rule)",
+"known": "The Blue Rocks, Kotel's carpets and Zheravna's houses",
+"region": "Northern Thrace and the Balkan range",
+"rose": "Sliven's wines"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 28
+},
+"flagKey": "bg/BG-20",
+"capLL": [
+[
+26.33,
+42.679
+]
+]
+},
+{
+"iso": "BG-21",
+"id": "BG-21",
+"name": "Smolyan Province",
+"names": [
+"Smolyan Province",
+"Smolyan",
+"Смолян",
+"Smolyan oblast",
+"област Смолян",
+"Oblast Smolyan"
+],
+"capitals": [
+"Smolyan",
+"Смолян"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 88816,
+"popYear": "2025",
+"area": 3193,
+"flag": false,
+"facts": {
+"local": "Област Смолян",
+"wonder": "The Trigrad gorge and the Devil's Throat cave",
+"landmark": "Shiroka Laka's houses",
+"known": "Pamporovo ski resort, the Rhodope bagpipes (gaida) and caves",
+"region": "Thrace (the Central Rhodopes)",
+"festival": "Rozhen's folk gathering (Rozhen National Fair)"
+},
+"coastal": false,
+"borders": [
+"Greece"
+],
+"areaRank": 19,
+"of": 28
+},
+"flagKey": "bg/BG-21",
+"capLL": [
+[
+24.702,
+41.575
+]
+]
+},
+{
+"iso": "BG-22",
+"id": "BG-22",
+"name": "Sofia City",
+"names": [
+"Sofia City",
+"Sofia City Province",
+"Sofia-City",
+"Sofia-grad",
+"Sofia Grad",
+"София-град",
+"Столична община",
+"Stolichna"
+],
+"capitals": [
+"Sofia",
+"София"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-22",
+"info": {
+"abbr": "22",
+"kind": "Capital city province",
+"pop": 1303813,
+"popYear": "2025",
+"area": 1344,
+"flag": false,
+"facts": {
+"local": "Столична община (София-град)",
+"club": "CSKA Sofia and Levski Sofia",
+"river": "Iskar",
+"high": "Cherni Vrah (2,290 m), on Vitosha",
+"wonder": "Vitosha Nature Park, the mountain above the city",
+"landmark": "Alexander Nevsky Cathedral",
+"unesco": "Boyana Church",
+"historic": "Serdica, the Roman town where Constantine said 'Serdica is my Rome'",
+"known": "The capital, under Vitosha",
+"company": "Telelink and Sofia's tech companies",
+"region": "The Sofia valley (Shopluk)",
+"monastery": "Dragalevtsi and Boyana"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 28,
+"of": 28
+},
+"flagKey": "bg/BG-22",
+"notTypo": [
+"Sofia Province"
+],
+"capLL": [
+[
+23.315,
+42.685
+]
+]
+},
+{
+"iso": "BG-23",
+"id": "BG-23",
+"name": "Sofia Province",
+"names": [
+"Sofia Province",
+"Sofiyska",
+"Sofia Oblast",
+"Софийска област",
+"Sofiya Province",
+"Sofia region"
+],
+"capitals": [
+"Samokov",
+"Самоков"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 222946,
+"popYear": "2025",
+"area": 7059,
+"flag": false,
+"facts": {
+"local": "Софийска област",
+"river": "Iskar",
+"high": "Musala (2,925 m), the highest peak in the Balkans",
+"wonder": "Rila National Park",
+"landmark": "Borovets ski resort and Koprivshtitsa's houses",
+"historic": "Koprivshtitsa, where the April Uprising began (1876)",
+"known": "Rila and Borovets, Koprivshtitsa and the Iskar gorge",
+"region": "Western Bulgaria and the Sredna Gora",
+"monastery": "Kremikovtsi Monastery",
+"festival": "Koprivshtitsa National Folklore Festival"
+},
+"capNote": "its largest town (the province is run from Sofia, outside it)",
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 2,
+"of": 28
+},
+"flagKey": "bg/BG-23",
+"notTypo": [
+"Sofia City"
+],
+"capLL": [
+[
+23.557,
+42.337
+]
+]
+},
+{
+"iso": "BG-24",
+"id": "BG-24",
+"name": "Stara Zagora Province",
+"names": [
+"Stara Zagora Province",
+"Stara Zagora",
+"Стара Загора",
+"Stara Zagora oblast",
+"област Стара Загора",
+"Oblast Stara Zagora"
+],
+"capitals": [
+"Stara Zagora",
+"Стара Загора"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 286722,
+"popYear": "2025",
+"area": 5152,
+"flag": false,
+"facts": {
+"local": "Област Стара Загора",
+"landmark": "The Kazanlak Thracian tomb",
+"unesco": "The Thracian Tomb of Kazanlak",
+"historic": "The Valley of the Thracian Kings, Kazanlak",
+"known": "The Rose Valley, Kazanlak's Thracian tombs and Maritsa Iztok power stations",
+"festival": "The Kazanlak Rose Festival",
+"company": "Maritsa Iztok power complex",
+"region": "Upper Thrace",
+"monastery": "Shipka Memorial Church",
+"rose": "The Rose Valley, which makes much of the world's rose oil"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 28
+},
+"flagKey": "bg/BG-24",
+"capLL": [
+[
+25.623,
+42.423
+]
+]
+},
+{
+"iso": "BG-25",
+"id": "BG-25",
+"name": "Targovishte Province",
+"names": [
+"Targovishte Province",
+"Targovishte",
+"Търговище",
+"Targovishte oblast",
+"област Търговище",
+"Oblast Targovishte",
+"Turgovishte"
+],
+"capitals": [
+"Targovishte",
+"Turgovishte",
+"Търговище"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 93633,
+"popYear": "2025",
+"area": 2559,
+"flag": false,
+"facts": {
+"local": "Област Търговище",
+"dialect": "Turkish, spoken by many",
+"known": "The Preslav-region forests and wine",
+"region": "Moesia",
+"monastery": "Krasno Gradishte Monastery",
+"rose": "Targovishte's wines"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 28
+},
+"flagKey": "bg/BG-25",
+"capLL": [
+[
+26.572,
+43.251
+]
+]
+},
+{
+"iso": "BG-03",
+"id": "BG-03",
+"name": "Varna Province",
+"names": [
+"Varna Province",
+"Varna",
+"Варна",
+"Varna oblast",
+"област Варна",
+"Oblast Varna"
+],
+"capitals": [
+"Varna",
+"Варна"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 440532,
+"popYear": "2025",
+"area": 3820,
+"flag": false,
+"facts": {
+"local": "Област Варна",
+"club": "Cherno More Varna",
+"wonder": "The Stone Forest (Pobiti Kamani) and Golden Sands",
+"landmark": "The Varna necropolis gold (the oldest worked gold in the world) and the Cathedral of the Assumption",
+"historic": "Odessos, a Greek colony",
+"known": "Varna, the 'sea capital', and the Golden Sands resort",
+"region": "Moesia and the Black Sea coast",
+"monastery": "Aladzha Monastery, carved into a cliff",
+"rose": "Black Sea wines of the Varna region",
+"company": "Port of Varna"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 28
+},
+"flagKey": "bg/BG-03",
+"capLL": [
+[
+27.895,
+43.216
+]
+]
+},
+{
+"iso": "BG-04",
+"id": "BG-04",
+"name": "Veliko Tarnovo Province",
+"names": [
+"Veliko Tarnovo Province",
+"Veliko Tarnovo",
+"Велико Търново",
+"Veliko Tarnovo oblast",
+"област Велико Търново",
+"Oblast Veliko Tarnovo",
+"Veliko Turnovo"
+],
+"capitals": [
+"Veliko Tarnovo",
+"Veliko Turnovo",
+"Tarnovo",
+"Велико Търново"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 198803,
+"popYear": "2025",
+"area": 4662,
+"flag": true,
+"facts": {
+"local": "Област Велико Търново",
+"river": "Yantra",
+"landmark": "Tsarevets fortress",
+"historic": "Tarnovo, capital of the Second Bulgarian Empire (1185–1393)",
+"known": "Tsarevets, Arbanasi and the old capital on the Yantra's bends",
+"region": "Moesia (north of the Balkan range)",
+"monastery": "Preobrazhenski and Kilifarevo monasteries",
+"festival": "The Tsarevets sound-and-light show"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 8,
+"of": 28
+},
+"flagKey": "bg/BG-04",
+"capLL": [
+[
+25.629,
+43.081
+]
+]
+},
+{
+"iso": "BG-05",
+"id": "BG-05",
+"name": "Vidin Province",
+"names": [
+"Vidin Province",
+"Vidin",
+"Видин",
+"Vidin oblast",
+"област Видин",
+"Oblast Vidin"
+],
+"capitals": [
+"Vidin",
+"Видин"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 69465,
+"popYear": "2025",
+"area": 3033,
+"flag": false,
+"facts": {
+"local": "Област Видин",
+"river": "Danube",
+"landmark": "Baba Vida fortress, Bulgaria's best-preserved medieval castle",
+"known": "Baba Vida and the Belogradchik rocks nearby",
+"region": "Moesia (the north-west)",
+"monastery": "Rakovitsa Monastery",
+"rose": "Novo Selo and the north-west's wines"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Serbia"
+],
+"areaRank": 21,
+"of": 28
+},
+"flagKey": "bg/BG-05",
+"capLL": [
+[
+22.876,
+43.99
+]
+]
+},
+{
+"iso": "BG-06",
+"id": "BG-06",
+"name": "Vratsa Province",
+"names": [
+"Vratsa Province",
+"Vratsa",
+"Враца",
+"Vratsa oblast",
+"област Враца",
+"Oblast Vratsa"
+],
+"capitals": [
+"Vratsa",
+"Враца"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 144502,
+"popYear": "2025",
+"area": 3620,
+"flag": false,
+"facts": {
+"local": "Област Враца",
+"river": "Danube and Iskar",
+"wonder": "Vrachanski Balkan Nature Park and the Ledenika cave",
+"historic": "The Rogozen treasure, a Thracian silver hoard",
+"known": "Ledenika cave, the Vratsa Balkan and Hristo Botev's landing at Kozloduy",
+"company": "Kozloduy Nuclear Power Plant",
+"region": "Moesia (the north-west)",
+"monastery": "Cherepish Monastery, in the Iskar gorge"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 14,
+"of": 28
+},
+"flagKey": "bg/BG-06",
+"capLL": [
+[
+23.563,
+43.21
+]
+]
+},
+{
+"iso": "BG-28",
+"id": "BG-28",
+"name": "Yambol Province",
+"names": [
+"Yambol Province",
+"Yambol",
+"Ямбол",
+"Yambol oblast",
+"област Ямбол",
+"Oblast Yambol"
+],
+"capitals": [
+"Yambol",
+"Ямбол"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BG-28",
+"info": {
+"abbr": "28",
+"kind": "Province",
+"pop": 104571,
+"popYear": "2025",
+"area": 3356,
+"flag": false,
+"facts": {
+"local": "Област Ямбол",
+"river": "Tundzha",
+"landmark": "Kabile, a Thracian and Roman town",
+"known": "Kabile and the Tundzha plain",
+"region": "Northern Thrace",
+"rose": "Yambol's wines"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 17,
+"of": 28
+},
+"flagKey": "bg/BG-28",
+"capLL": [
+[
+26.505,
+42.484
+]
+]
+}
+]

@@ -1,0 +1,870 @@
+[
+{
+"iso": "UY-AR",
+"id": "UY-AR",
+"name": "Artigas",
+"names": [
+"Artigas",
+"Artigas Department",
+"Departamento de Artigas"
+],
+"capitals": [
+"Artigas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-AR",
+"info": {
+"abbr": "AR",
+"kind": "Department",
+"pop": 77487,
+"popYear": "2023",
+"area": 11928,
+"flag": true,
+"facts": {
+"river": "Uruguay and Cuareim",
+"known": "Amethyst and agate mines, and the border town of Bella Unión",
+"landmark": "The amethyst mines of Catalán",
+"zone": "Interior (the far north)",
+"gaucho": "Cattle ranching on the northern estancias"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Brazil"
+],
+"areaRank": 5,
+"of": 19
+},
+"flagKey": "uy/UY-AR",
+"capLL": [
+[
+-56.467,
+-30.4
+]
+]
+},
+{
+"iso": "UY-CA",
+"id": "UY-CA",
+"name": "Canelones",
+"names": [
+"Canelones",
+"Canelones Department",
+"Departamento de Canelones"
+],
+"capitals": [
+"Canelones"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-CA",
+"info": {
+"abbr": "CA",
+"kind": "Department",
+"pop": 608956,
+"popYear": "2023",
+"area": 4536,
+"flag": true,
+"facts": {
+"river": "Santa Lucía",
+"known": "Wine, farms and Montevideo's suburbs and beaches (the Costa de Oro)",
+"drink": "Tannat wine (Canelones makes most of Uruguay's wine)",
+"zone": "Coast",
+"beach": "The Costa de Oro beaches (Atlántida)",
+"city": "Las Piedras"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 19
+},
+"flagKey": "uy/UY-CA",
+"capLL": [
+[
+-56.283,
+-34.533
+]
+]
+},
+{
+"iso": "UY-CL",
+"id": "UY-CL",
+"name": "Cerro Largo",
+"names": [
+"Cerro Largo",
+"Cerro Largo Department",
+"Departamento de Cerro Largo"
+],
+"capitals": [
+"Melo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-CL",
+"info": {
+"abbr": "CL",
+"kind": "Department",
+"pop": 91025,
+"popYear": "2023",
+"area": 13648,
+"flag": true,
+"facts": {
+"river": "Yaguarón and Tacuarí",
+"wonder": "Lake Merín (shared with Brazil)",
+"known": "Melo, cattle and the border with Brazil",
+"zone": "Interior",
+"gaucho": "Gaucho country on the Brazilian border"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 4,
+"of": 19
+},
+"flagKey": "uy/UY-CL",
+"capLL": [
+[
+-54.183,
+-32.367
+]
+]
+},
+{
+"iso": "UY-CO",
+"id": "UY-CO",
+"name": "Colonia",
+"names": [
+"Colonia",
+"Colonia Department",
+"Departamento de Colonia"
+],
+"capitals": [
+"Colonia del Sacramento",
+"Colonia"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-CO",
+"info": {
+"abbr": "CO",
+"kind": "Department",
+"pop": 135797,
+"popYear": "2023",
+"area": 6106,
+"flag": true,
+"facts": {
+"river": "Río de la Plata and Uruguay",
+"landmark": "Colonia del Sacramento's old Portuguese quarter",
+"unesco": "The Historic Quarter of Colonia del Sacramento",
+"historic": "Colonia, founded by the Portuguese in 1680 across from Buenos Aires",
+"known": "Colonia's cobbled old town, cheese and the ferries to Buenos Aires",
+"zone": "Coast (the Río de la Plata)",
+"beach": "Colonia's port, the ferry to Buenos Aires"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 19
+},
+"flagKey": "uy/UY-CO",
+"capLL": [
+[
+-57.84,
+-34.471
+]
+]
+},
+{
+"iso": "UY-DU",
+"id": "UY-DU",
+"name": "Durazno",
+"names": [
+"Durazno",
+"Durazno Department",
+"Departamento de Durazno"
+],
+"capitals": [
+"Durazno"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-DU",
+"info": {
+"abbr": "DU",
+"kind": "Department",
+"pop": 62011,
+"popYear": "2023",
+"area": 11643,
+"flag": true,
+"facts": {
+"river": "Yí",
+"festival": "Festival del Durazno, Uruguay's biggest music festival",
+"known": "The Yí river and the country's centre",
+"zone": "Interior (the centre)",
+"gaucho": "Patria Gaucha-style rural shows"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 19
+},
+"flagKey": "uy/UY-DU",
+"capLL": [
+[
+-56.517,
+-33.367
+]
+]
+},
+{
+"iso": "UY-FS",
+"id": "UY-FS",
+"name": "Flores",
+"names": [
+"Flores",
+"Flores Department",
+"Departamento de Flores"
+],
+"capitals": [
+"Trinidad"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-FS",
+"info": {
+"abbr": "FS",
+"kind": "Department",
+"pop": 26271,
+"popYear": "2023",
+"area": 5144,
+"flag": true,
+"facts": {
+"known": "Uruguay's least populous department; the Grutas del Palacio",
+"wonder": "Grutas del Palacio, a geopark of sandstone caves",
+"unesco": "Grutas del Palacio UNESCO Global Geopark",
+"zone": "Interior"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 19
+},
+"flagKey": "uy/UY-FS",
+"capLL": [
+[
+-56.9,
+-33.517
+]
+]
+},
+{
+"iso": "UY-FD",
+"id": "UY-FD",
+"name": "Florida",
+"names": [
+"Florida",
+"Florida Department",
+"Departamento de Florida"
+],
+"capitals": [
+"Florida"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-FD",
+"info": {
+"abbr": "FD",
+"kind": "Department",
+"pop": 70325,
+"popYear": "2023",
+"area": 10417,
+"flag": true,
+"facts": {
+"river": "Santa Lucía",
+"historic": "Florida, where independence from Brazil was declared (25 August 1825)",
+"landmark": "The Piedra Alta, site of the declaration",
+"known": "The 1825 declaration of independence and dairy farms",
+"zone": "Interior",
+"gaucho": "Dairy and cattle farms"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 19
+},
+"flagKey": "uy/UY-FD",
+"capLL": [
+[
+-56.215,
+-34.099
+]
+]
+},
+{
+"iso": "UY-LA",
+"id": "UY-LA",
+"name": "Lavalleja",
+"names": [
+"Lavalleja",
+"Lavalleja Department",
+"Departamento de Lavalleja"
+],
+"capitals": [
+"Minas"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-LA",
+"info": {
+"abbr": "LA",
+"kind": "Department",
+"pop": 59175,
+"popYear": "2023",
+"area": 10016,
+"flag": true,
+"facts": {
+"high": "Cerro Arequita and the Sierras de Minas",
+"wonder": "Cerro Arequita and Salto del Penitente waterfall",
+"known": "Minas, the hills and Salus mineral water",
+"company": "Salus (mineral water)",
+"person": "Juan Antonio Lavalleja (independence leader, born in Minas)",
+"zone": "Interior (the hills)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 19
+},
+"flagKey": "uy/UY-LA",
+"capLL": [
+[
+-55.233,
+-34.367
+]
+]
+},
+{
+"iso": "UY-MA",
+"id": "UY-MA",
+"name": "Maldonado",
+"names": [
+"Maldonado",
+"Maldonado Department",
+"Departamento de Maldonado"
+],
+"capitals": [
+"Maldonado"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-MA",
+"info": {
+"abbr": "MA",
+"kind": "Department",
+"pop": 212951,
+"popYear": "2023",
+"area": 4793,
+"flag": true,
+"facts": {
+"landmark": "Casapueblo and the Hand ('La Mano') sculpture at Punta del Este",
+"known": "Punta del Este, South America's glamorous beach resort",
+"wonder": "Isla de Lobos, with sea lions",
+"zone": "Coast (the Atlantic)",
+"beach": "Punta del Este and José Ignacio"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 19
+},
+"flagKey": "uy/UY-MA",
+"capLL": [
+[
+-54.95,
+-34.9
+]
+]
+},
+{
+"iso": "UY-MO",
+"id": "UY-MO",
+"name": "Montevideo",
+"names": [
+"Montevideo",
+"Montevideo Department",
+"Departamento de Montevideo"
+],
+"capitals": [
+"Montevideo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-MO",
+"info": {
+"abbr": "MO",
+"kind": "Department",
+"pop": 1302954,
+"popYear": "2023",
+"area": 530,
+"flag": false,
+"facts": {
+"dish": "Chivito (a steak sandwich) and asado",
+"drink": "Mate and medio y medio",
+"festival": "Carnival, the world's longest (40 days), with candombe drumming",
+"club": "Peñarol and Nacional",
+"river": "Río de la Plata",
+"landmark": "Palacio Salvo and the Ciudadela gate",
+"unesco": "Candombe (intangible heritage)",
+"person": "Eduardo Galeano (writer, born in Montevideo)",
+"known": "The capital, home to nearly 40% of Uruguayans, and its 22 km Rambla",
+"company": "ANTEL and ANCAP (state companies)",
+"zone": "Coast (the Río de la Plata)",
+"beach": "The Rambla and its city beaches",
+"gaucho": "Asado at the Mercado del Puerto"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 19
+},
+"flagKey": "uy/UY-MO",
+"capLL": [
+[
+-56.173,
+-34.856
+]
+]
+},
+{
+"iso": "UY-PA",
+"id": "UY-PA",
+"name": "Paysandú",
+"names": [
+"Paysandú",
+"Paysandú Department",
+"Departamento de Paysandú"
+],
+"capitals": [
+"Paysandú"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-PA",
+"info": {
+"abbr": "PA",
+"kind": "Department",
+"pop": 121843,
+"popYear": "2023",
+"area": 13922,
+"flag": true,
+"facts": {
+"river": "Uruguay",
+"festival": "Paysandú Beer Week (Semana de la Cerveza)",
+"known": "Paysandú, the Queguay river and the Heroic Defence of 1865",
+"zone": "Interior (the Litoral)",
+"beach": "Paysandú's river port",
+"wonder": "Esteros de Farrapos (shared with Río Negro)"
+},
+"coastal": true,
+"borders": [
+"Argentina"
+],
+"areaRank": 3,
+"of": 19
+},
+"flagKey": "uy/UY-PA",
+"capLL": [
+[
+-58.075,
+-32.317
+]
+]
+},
+{
+"iso": "UY-RV",
+"id": "UY-RV",
+"name": "Rivera",
+"names": [
+"Rivera",
+"Rivera Department",
+"Departamento de Rivera"
+],
+"capitals": [
+"Rivera"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-RV",
+"info": {
+"abbr": "RV",
+"kind": "Department",
+"pop": 109300,
+"popYear": "2023",
+"area": 9370,
+"flag": true,
+"facts": {
+"known": "Rivera and Santana do Livramento, twin towns on the Brazilian border",
+"landmark": "The Plaza Internacional on the border",
+"zone": "Interior",
+"dialect": "Portuñol, a Portuguese–Spanish mix of the border",
+"gaucho": "Border gaucho culture"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 11,
+"of": 19
+},
+"flagKey": "uy/UY-RV",
+"capLL": [
+[
+-55.55,
+-30.9
+]
+]
+},
+{
+"iso": "UY-RO",
+"id": "UY-RO",
+"name": "Rocha",
+"names": [
+"Rocha",
+"Rocha Department",
+"Departamento de Rocha"
+],
+"capitals": [
+"Rocha"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-RO",
+"info": {
+"abbr": "RO",
+"kind": "Department",
+"pop": 80707,
+"popYear": "2023",
+"area": 10551,
+"flag": true,
+"facts": {
+"wonder": "Cabo Polonio, with sea lions and no roads, and Santa Teresa National Park",
+"landmark": "Fortaleza de Santa Teresa",
+"known": "Wild Atlantic beaches: Cabo Polonio, Punta del Diablo and La Paloma",
+"zone": "Coast (the Atlantic)",
+"beach": "Cabo Polonio and Punta del Diablo"
+},
+"coastal": true,
+"borders": [
+"Brazil"
+],
+"areaRank": 7,
+"of": 19
+},
+"flagKey": "uy/UY-RO",
+"capLL": [
+[
+-54.333,
+-34.483
+]
+]
+},
+{
+"iso": "UY-RN",
+"id": "UY-RN",
+"name": "Río Negro",
+"names": [
+"Río Negro",
+"Río Negro Department",
+"Departamento de Río Negro"
+],
+"capitals": [
+"Fray Bentos"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-RN",
+"info": {
+"abbr": "RN",
+"kind": "Department",
+"pop": 57334,
+"popYear": "2023",
+"area": 9282,
+"flag": true,
+"facts": {
+"river": "Río Negro and Uruguay",
+"landmark": "The Anglo meat-packing plant at Fray Bentos",
+"unesco": "The Fray Bentos Industrial Landscape",
+"known": "Fray Bentos's corned beef and meat extract, exported worldwide",
+"zone": "Interior (the Litoral)",
+"company": "Liebig's Extract of Meat Company (historic)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 19
+},
+"flagKey": "uy/UY-RN",
+"capLL": [
+[
+-58.3,
+-33.117
+]
+]
+},
+{
+"iso": "UY-SA",
+"id": "UY-SA",
+"name": "Salto",
+"names": [
+"Salto",
+"Salto Department",
+"Departamento de Salto"
+],
+"capitals": [
+"Salto"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-SA",
+"info": {
+"abbr": "SA",
+"kind": "Department",
+"pop": 136197,
+"popYear": "2023",
+"area": 14163,
+"flag": true,
+"facts": {
+"river": "Uruguay",
+"wonder": "Salto Grande dam and the Daymán hot springs",
+"landmark": "The Salto Grande dam (shared with Argentina)",
+"person": "Luis Suárez and Edinson Cavani (footballers, both born in Salto)",
+"known": "Hot springs, citrus fruit and Salto Grande",
+"zone": "Interior (the Litoral)",
+"beach": "The thermal spas of Daymán and Arapey"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Brazil"
+],
+"areaRank": 2,
+"of": 19
+},
+"flagKey": "uy/UY-SA",
+"capLL": [
+[
+-57.967,
+-31.383
+]
+]
+},
+{
+"iso": "UY-SJ",
+"id": "UY-SJ",
+"name": "San José",
+"names": [
+"San José",
+"San José Department",
+"Departamento de San José"
+],
+"capitals": [
+"San José de Mayo",
+"San José"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-SJ",
+"info": {
+"abbr": "SJ",
+"kind": "Department",
+"pop": 119714,
+"popYear": "2023",
+"area": 4992,
+"flag": true,
+"facts": {
+"river": "Santa Lucía and San José",
+"known": "Dairy farms and the Kiyú beaches",
+"zone": "Coast (the Río de la Plata)",
+"beach": "Kiyú"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 19
+},
+"flagKey": "uy/UY-SJ",
+"capLL": [
+[
+-56.713,
+-34.337
+]
+]
+},
+{
+"iso": "UY-SO",
+"id": "UY-SO",
+"name": "Soriano",
+"names": [
+"Soriano",
+"Soriano Department",
+"Departamento de Soriano"
+],
+"capitals": [
+"Mercedes"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-SO",
+"info": {
+"abbr": "SO",
+"kind": "Department",
+"pop": 83685,
+"popYear": "2023",
+"area": 9008,
+"flag": true,
+"facts": {
+"river": "Río Negro and Uruguay",
+"historic": "The Grito de Asencio (1811), the start of the fight for independence",
+"known": "Mercedes and grain farms",
+"zone": "Interior (the Litoral)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 19
+},
+"flagKey": "uy/UY-SO",
+"capLL": [
+[
+-58.017,
+-33.25
+]
+]
+},
+{
+"iso": "UY-TA",
+"id": "UY-TA",
+"name": "Tacuarembó",
+"names": [
+"Tacuarembó",
+"Tacuarembó Department",
+"Departamento de Tacuarembó"
+],
+"capitals": [
+"Tacuarembó"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-TA",
+"info": {
+"abbr": "TA",
+"kind": "Department",
+"pop": 96013,
+"popYear": "2023",
+"area": 15438,
+"flag": false,
+"facts": {
+"festival": "Fiesta de la Patria Gaucha, a gaucho festival",
+"known": "Uruguay's largest department and the gaucho festival",
+"person": "Carlos Gardel (tango singer: Tacuarembó claims him as its son)",
+"zone": "Interior (the north)",
+"gaucho": "Fiesta de la Patria Gaucha, every March"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 19
+},
+"flagKey": "uy/UY-TA",
+"capLL": [
+[
+-55.983,
+-31.717
+]
+]
+},
+{
+"iso": "UY-TT",
+"id": "UY-TT",
+"name": "Treinta y Tres",
+"names": [
+"Treinta y Tres",
+"Treinta y Tres Department",
+"Departamento de Treinta y Tres",
+"33"
+],
+"capitals": [
+"Treinta y Tres"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "UY-TT",
+"info": {
+"abbr": "TT",
+"kind": "Department",
+"pop": 47705,
+"popYear": "2023",
+"area": 9529,
+"flag": true,
+"facts": {
+"river": "Olimar and Cebollatí",
+"wonder": "Quebrada de los Cuervos, a gorge and protected area",
+"known": "Rice farms and the Quebrada de los Cuervos",
+"zone": "Interior (the east)"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 10,
+"of": 19
+},
+"flagKey": "uy/UY-TT",
+"capLL": [
+[
+-54.383,
+-33.233
+]
+]
+}
+]

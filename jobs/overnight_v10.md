@@ -72,3 +72,70 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Venezuela:** Natural Earth (23 states, the Capital District, the Federal Dependencies); its 26th, unnamed unit is probably a lake or a sliver: check and drop it. geoBoundaries VEN ADM1 (OCHA/INE, CC BY 3.0 IGO) as a cross-check. Guayana Esequiba isn't in Venezuela's admin-1 (it's Guyana's): the disputes layer.
 - **Ecuador, Bolivia, Uruguay, Cuba:** Natural Earth, current (Cuba has Artemisa and Mayabeque).
 - **Flags:** Uruguay 17 of 19 (games 5 and 6 only if the last 2 are found in the articles' infoboxes); Ecuador 23 of 24 (find the last one the same way); Cuba none (as planned).
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Uruguay (built 2026-12-02)
+
+- 19 departments: 19 parts. Names with and without 'Department' and accents. `unit`: **"Departments"**.
+- Montevideo (530 km²) taps correctly at every zoom: no circle needed.
+- Shapes: Natural Earth's 19 departments (current); the coast from the high-resolution shoreline.
+- Population: INE's 2023 census with the people imputed for homes that didn't answer (as in 'Departments of Uruguay'); they add up to 3,499,450, one short of INE's published 3,499,451.
+- **No games 5 and 6:** 17 of the 19 department flags are on Commons (Montevideo's and Tacuarembó's aren't, and a search found neither); the 17 show on their cards.
+- Tests: `--maps uy`: 19 parts, 19 opening their card, names accepted for another part: none, capitals without a dot: none, 17 flags (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - **Coat-of-arms games instead?** All 19 coats of arms are downloaded (tools/downloads/uy/coats/): games 5 and 6 could use them, as Hungary's and Croatia's do. The batch file said flags or none, so none for now.
+  - Population: the census with imputed non-respondents (3,499,451), INE's headline figure; the people actually counted (3,444,263) is the alternative. The departments add up to one less than INE's total (a rounding in the sources).
+  - Montevideo's card has no flag or arms (its flag isn't on Commons).
+
+### Bolivia (built 2026-12-02)
+
+- 9 departments: 9 parts. Spanish names, with the Quechua (and Aymara or Guaraní) name on the card. `unit`: **"Departments"**.
+- Shapes: Natural Earth's 9 departments (current). Landlocked: Lake Titicaca from the high-resolution shoreline. Sea access (lost to Chile in 1884) is history, not a dispute area.
+- Population: the 2024 census (INE, via Wikidata); they add up to the national total, 11,365,333.
+- **Games 5 and 6: the department flags (official, all 9).**
+- Tests: `--maps bo`: 9 parts, 9 opening their card, names accepted for another part: none, capitals without a dot: none, 9 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Chuquisaca's capital is Sucre (Bolivia's constitutional capital) and La Paz Department's is La Paz (the seat of government); the card says which is which in the facts.
+  - The card's local name is the Quechua name (with Guaraní for Beni, Aymara for Oruro), from Wikidata.
+
+### Cuba (built 2026-12-02)
+
+- 15 provinces (the 2011 map, with Artemisa and Mayabeque) and the special municipality of Isla de la Juventud: 16 parts. `unit`: **"Provinces"**.
+- **Guantánamo Bay** is the disputes layer's (Natural Earth keeps the naval base apart, so it's grey): a tap on it in Learning mode opens its dispute card (US naval base since 1903; Cuba has refused the rent since 1959).
+- Shapes: Natural Earth's 16 (current, the 2011 map); the coast and cays from the high-resolution shoreline.
+- Population: ONEI's estimates for 31 December 2022, the latest by province (via City Population, saved in tools/downloads/cu/onei/); they add up to 11,089,511. Wikidata had only a few provinces' figures.
+- **No games 5 and 6:** the provincial flags aren't official; the 10 provincial coats of arms on Commons show on their cards.
+- Tests: `--maps cu`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 10 coats of arms (cards only), tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guantánamo Bay opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - Population: ONEI's 31 December 2022 estimates by province (taken from City Population's tables of ONEI figures, as ONEI's own site wasn't reachable for a script); ONEI has published a lower national figure since (about 10 million for 2024, after emigration), but not by province.
+  - The 10 provincial coats of arms on Commons show on those cards; the other 6 have none.
+
+### Ecuador (built 2026-12-02)
+
+- 24 provinces: 24 parts. Names with and without 'Province' and accents. `unit`: **"Provinces"**.
+- **The Galápagos** are a framed inset at three-quarter size, west of the mainland, with a square tap area and their own scale bar (100 km / 50 mi), as Portugal's Azores.
+- Shapes: Natural Earth's 24 provinces (current); the mainland coast and the Galápagos from the high-resolution shoreline (two windows).
+- Population: the 2022 census (INEC, via Wikidata); they add up to the national total, 16,938,986.
+- **Games 5 and 6: the provincial flags (all 24).** Pichincha's wasn't in the downloads: fetched from Commons ('Bandera Provincia Pichincha.svg', public domain).
+- Tests: `--maps ec`: 24 parts, 24 opening their card (the Galápagos from its inset), names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the inset's scale bar is in the map file; the quick set passed.
+- **Decisions to check:**
+  - The Galápagos inset at three-quarter size, placed just off the coast west of Manabí (its frame's left edge touches the screen's edge at first on a phone).
+  - Guayas's flag is the light-blue-and-white flag Wikidata gives it (shared with Guayaquil's).
+
+### Venezuela (built 2026-12-02)
+
+- 23 states and the Capital District: 24 parts. Names with and without 'State' / 'Estado' and accents; La Guaira also as Vargas, its name until 2019. `unit`: **"States"**.
+- **Guayana Esequiba** is a dotted dispute only, not a part: it's the disputes layer's (governed by Guyana, claimed by Venezuela since the 1899 award, the 2023 referendum, the ICJ case), and a tap on it opens its dispute card. Natural Earth doesn't list it as a Venezuelan state.
+- **The Federal Dependencies are left off** (judgement call): some 300 islands spread over 800 km of the Caribbean, too scattered for one tappable oval, with 2,155 people. Natural Earth's unnamed 26th row (a sliver) is left off too.
+- The Capital District and Nueva Esparta tap correctly at every zoom: no circle or oval needed.
+- Shapes: Natural Earth's 23 states and the Capital District; the coast and islands from the high-resolution shoreline.
+- Population: the 2011 census (INE), the last count by state (Wikipedia's state table, with Barinas corrected from 916,264 to INE's 816,264 so the states add up to the census); they add up to the census total less the Federal Dependencies, 27,225,775.
+- **Games 5 and 6: the state flags (all 24).** The Capital District's is Caracas's 2022 flag (from Commons, public domain), the flag its article shows.
+- Tests: `--maps ve`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 24 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); a tap on Guayana Esequiba opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - **Population: the 2011 census**, the last official count by state (27.2 million). INE's later projections by state weren't reachable, and later estimates differ widely after the emigration since 2015 (perhaps 7 million people). The card shows '(2011)'.
+  - **The Federal Dependencies left off** (the alternative: one large dashed oval over Los Roques and La Orchila, leaving the rest out).
+  - The Capital District's flag is the 2022 Caracas flag (the alternative: no flag for it, and no flag games).

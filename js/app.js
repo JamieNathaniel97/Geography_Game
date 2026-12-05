@@ -205,6 +205,73 @@
     ma: { a3: "MAR", name: "Morocco", noun: "region", nouns: "regions", Nouns: "Regions", style: "morocco", count: 11, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
       credit: "Regions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Amazigh area", "amazigh"], ["Medina or kasbah", "medina"], ["Famous dish", "dish"]] },
+    // Slovakia: 8 self-governing regions; games 5 and 6 use the coats of arms
+    sk: { a3: "SVK", name: "Slovakia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovakia", count: 8, lang: "Slovak", emblems: true,
+      specials: [["Historic region", "region"], ["Castle", "castle"], ["Tatras, mountains or caves", "tatras"]] },
+    // Slovenia: the 12 statistical regions (dissolved from Natural Earth's municipalities); no flag games
+    si: { a3: "SVN", name: "Slovenia", noun: "region", nouns: "regions", Nouns: "Regions", style: "slovenia", count: 12, noFlags: true, lang: "Slovene",
+      specials: [["Historic region", "region"], ["Caves or Alps", "caves"], ["Wine region", "wine"]] },
+    // Bulgaria: 28 provinces (Sofia City and Sofia Province apart); no flag games (4 of 28 coats of arms on Commons, shown on their cards)
+    bg: { a3: "BGR", name: "Bulgaria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "bulgaria", count: 28, noFlags: true, lang: "Bulgarian",
+      specials: [["Historic region", "region"], ["Orthodox monastery", "monastery"], ["Rose oil, yoghurt or wine", "rose"]] },
+    // Croatia: 20 counties and the City of Zagreb; games 5 and 6 use the coats of arms
+    hr: { a3: "HRV", name: "Croatia", noun: "county", nouns: "counties", Nouns: "Counties", style: "croatia", count: 21, lang: "Croatian", emblems: true,
+      specials: [["Historic region", "region"], ["Island or beach", "island"], ["Roman or Venetian heritage", "heritage"]] },
+    // Serbia: 24 districts outside Kosovo and the City of Belgrade; Kosovo grey, its whole-country dispute tappable on this map; no flag games
+    rs: { a3: "SRB", name: "Serbia", noun: "district", nouns: "districts", Nouns: "Districts", style: "serbia", count: 25, noFlags: true, lang: "Serbian", disputes: { XKX: "T-KOS" },
+      specials: [["Historic region", "region"], ["Monastery", "monastery"], ["Danube or river site", "rsite"]] },
+    // Uruguay: 19 departments; no flag games (17 of 19 flags on Commons, shown on their cards)
+    uy: { a3: "URY", name: "Uruguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "uruguay", count: 19, noFlags: true, lang: "Spanish", cont: "South America",
+      specials: [["Coast or interior", "zone"], ["Beach or port", "beach"], ["Gaucho, mate or asado", "gaucho"]] },
+    // Bolivia: 9 departments; flags
+    bo: { a3: "BOL", name: "Bolivia", noun: "department", nouns: "departments", Nouns: "Departments", style: "bolivia", count: 9, lang: "Quechua and Aymara", cont: "South America",
+      specials: [["Altiplano, valleys or lowlands", "zone"], ["Indigenous language", "lang"], ["Salt flat, lake or mine", "salt"]] },
+    // Cuba: 15 provinces and Isla de la Juventud; Guantánamo Bay from the disputes layer; no flag games (10 coats of arms, on their cards)
+    cu: { a3: "CUB", name: "Cuba", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cuba", count: 16, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Music or dance", "music"], ["Cigars, sugar or rum", "cigar"], ["Revolution site", "revolution"]] },
+    // Ecuador: 24 provinces, the Galápagos in a framed inset; flags
+    ec: { a3: "ECU", name: "Ecuador", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "ecuador", count: 24, lang: "Spanish", cont: "South America",
+      specials: [["Region", "region"], ["Volcano", "volcano"], ["Indigenous people", "people"]] },
+    // Venezuela: 23 states and the Capital District (the Federal Dependencies left off); Guayana Esequiba from the disputes layer; flags
+    ve: { a3: "VEN", name: "Venezuela", noun: "state", nouns: "states", Nouns: "States", style: "venezuela", count: 24, lang: "Spanish", cont: "South America",
+      specials: [["Region", "region"], ["Oil or mining", "oil"], ["Waterfall, tepui or lake", "falls"]] },
+    // Sri Lanka: 9 provinces (merged from Natural Earth's 25 districts); flags
+    lk: { a3: "LKA", name: "Sri Lanka", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "srilanka", count: 9, lang: "Sinhala and Tamil", cont: "Asia",
+      specials: [["Main language", "language"], ["Tea", "tea"], ["Ancient city or temple", "ancient"]] },
+    // Bangladesh: 8 divisions (geoBoundaries, CC0); no flag games
+    bd: { a3: "BGD", name: "Bangladesh", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "bangladesh", count: 8, noFlags: true, lang: "Bengali", cont: "Asia",
+      specials: [["Big river", "river"], ["Textiles, jute or tea", "textile"], ["Mangroves, hills or beach", "nature"]] },
+    // Nepal: 7 provinces (geoBoundaries, Survey Department of Nepal, credited); Kalapani from the disputes layer; no flag games
+    np: { a3: "NPL", name: "Nepal", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "nepal", count: 7, noFlags: true, lang: "Nepali", cont: "Asia",
+      credit: "Provinces: geoBoundaries (Survey Department of Nepal), CC BY 3.0 IGO.",
+      specials: [["Himalayan peak", "peak"], ["Main ethnic group", "ethnic"], ["Temple or stupa", "temple"]] },
+    // Uzbekistan: 12 regions, Karakalpakstan and Tashkent city; no flag games
+    uz: { a3: "UZB", name: "Uzbekistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "uzbekistan", count: 14, noFlags: true, lang: "Uzbek", cont: "Asia",
+      specials: [["Silk Road city", "silk"], ["Craft", "craft"], ["Khanate or empire", "khanate"]] },
+    // Kazakhstan: 17 regions (the 2022 map, from OpenStreetMap, credited) and 3 cities; no flag games
+    kz: { a3: "KAZ", name: "Kazakhstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kazakhstan", count: 20, noFlags: true, lang: "Kazakh", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Steppe, desert or mountains", "land"], ["Mineral resource", "mineral"], ["Nomadic heritage or space", "heritage"]] },
+    // Tunisia: 24 governorates (OpenStreetMap, credited: Natural Earth has 23); no flag games
+    tn: { a3: "TUN", name: "Tunisia", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "tunisia", count: 24, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Governorates: © OpenStreetMap contributors (ODbL).",
+      specials: [["Coast, interior or Sahara", "zone"], ["Carthage, Roman or Islamic site", "site"], ["Olive oil or dates", "olive"]] },
+    // Ghana: 16 regions since 2019 (dissolved from geoBoundaries' districts, credited); no flag games
+    gh: { a3: "GHA", name: "Ghana", noun: "region", nouns: "regions", Nouns: "Regions", style: "ghana", count: 16, noFlags: true, lang: "the main local language", cont: "Africa",
+      credit: "Regions: geoBoundaries districts (USAID, Ghana Statistical Service), CC BY 4.0.",
+      specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"], ["Cocoa or gold", "cocoa"]] },
+    // Tanzania: 31 regions (geoBoundaries, NBS, credited), Zanzibar's 5 in island ovals; Lake Malawi from the disputes layer; no flag games
+    tz: { a3: "TZA", name: "Tanzania", noun: "region", nouns: "regions", Nouns: "Regions", style: "tanzania", count: 31, noFlags: true, lang: "Swahili", cont: "Africa",
+      credit: "Regions: geoBoundaries (National Bureau of Statistics), CC BY 4.0.",
+      specials: [["Safari park or mountain", "park"], ["Main ethnic group", "ethnic"], ["Swahili coast or spice island", "coast"]] },
+    // DR Congo: 26 provinces since 2015 (geoBoundaries, OpenStreetMap-derived, credited); no flag games
+    cd: { a3: "COD", name: "DR Congo", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "drcongo", count: 26, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Main language", "lang"], ["Mineral", "mineral"], ["River or rainforest", "rforest"]] },
+    // Algeria: the 69 wilayas since the 2025 law (OpenStreetMap, credited; El Aricha from its daïras); no flag games
+    dz: { a3: "DZA", name: "Algeria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "algeria", count: 69, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
+      credit: "Wilayas: © OpenStreetMap contributors (ODbL).",
+      specials: [["Region", "region"], ["Amazigh area", "amazigh"], ["Roman or ancient ruins", "ruins"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -741,6 +808,17 @@
   // Tapping one in Learning mode opens it; the whole-country disputes (Taiwan, Kosovo...) go on that country's card instead.
   let disputesList = [];
   const disputesFor = iso => disputesList.filter(d => d.country === iso);
+  // the disputes drawn (and tappable) on a map in Learning mode: the territories, and on a country map whose NEW_MAPS row
+  // lists them (`disputes`: {country: its grey area's id}), whole-country ones too, shaped as that grey area (Kosovo on
+  // Serbia's map)
+  const mapDisputes = data => {
+    const own = (NEW_MAPS[data] || {}).disputes || {};
+    return disputesList.flatMap(d => {
+      if (!d.country) return [d];
+      const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
+      return f ? [{ ...d, shape: f.geometry }] : [];
+    });
+  };
   const disputeRows = d => [["Governed by", d.admin], ["Claimed by", d.claim], ["Disputed since", d.since]];
   // a card for a place that's (partly) disputed: a short line under the main facts, and the full dispute in More facts;
   // the disputed area is highlighted grey
@@ -763,7 +841,7 @@
     $("focusBtn").hidden = true;
     $("learnCard").hidden = false;
   }
-  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? disputesList.filter(d => !d.country) : null; main.requestDraw(); } });
+  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? mapDisputes(S.data) : null; main.requestDraw(); } });
   // US states: flag, region and abbreviation, capital, population; More facts in groups, like the country card
   const factGroup = (title, rows) => { const h = facts(rows); return h ? `<h4>${title}</h4><dl class="lcfacts">${h}</dl>` : ""; };
   // the UK and Ireland's countries (Learning mode's countries view)
@@ -2539,7 +2617,7 @@
       ? 'Counties: <a href="https://www.county-borders.co.uk" target="_blank" rel="noopener">Historic County Borders Project</a>'
       : "Contains OS data © Crown copyright and database right 2026") +
       '. Ireland © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Flags: UK Flag Registry.';
-    main.disputes = mode === "explore" ? disputesList.filter(d => !d.country) : null; // disputed territories: Learning mode only
+    main.disputes = mode === "explore" ? mapDisputes(data) : null; // disputed territories: Learning mode only
     const ukLearn = mode === "explore" && (data === "uk" || data === "ukc");
     // (and the countries with two sets built by tools/build_country.py: Belgium's provinces and regions)
     const setLearn = mode === "explore" && !!SETS[data] && !!NEW_MAPS[data];

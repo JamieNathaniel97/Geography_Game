@@ -1,0 +1,701 @@
+[
+{
+"iso": "SI-013",
+"id": "SI-013",
+"name": "Carinthia",
+"names": [
+"Carinthia",
+"Carinthia Statistical Region",
+"Koroška",
+"Koroška regija",
+"Koroška statistična regija",
+"Koroska",
+"Slovenian Carinthia"
+],
+"capitals": [
+"Slovenj Gradec"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-013",
+"info": {
+"abbr": "013",
+"kind": "Statistical region",
+"pop": 70358,
+"popYear": "2025",
+"area": 1041,
+"flag": false,
+"facts": {
+"local": "Koroška regija",
+"river": "Drava and Meža",
+"high": "Peca (2,125 m), on the Austrian border",
+"wonder": "Mount Peca and the Mežica lead mine you can kayak through",
+"historic": "Slovenian Carinthia, the part of the Duchy of Carinthia that joined Yugoslavia in 1920",
+"landmark": "Slovenj Gradec's old town",
+"known": "Forests, the Mežica mine and King Matjaž, who sleeps under Peca",
+"company": "TAB (batteries, Mežica)",
+"region": "Carinthia (Koroška)",
+"caves": "Underground Mežica: the old lead and zinc mine under Mount Peca"
+},
+"capNote": "Slovenj Gradec (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "si/SI-013",
+"capLL": [
+[
+15.08,
+46.51
+]
+]
+},
+{
+"iso": "SI-015",
+"id": "SI-015",
+"name": "Central Sava",
+"names": [
+"Central Sava",
+"Central Sava Statistical Region",
+"Zasavska",
+"Zasavska regija",
+"Zasavska statistična regija",
+"Zasavje"
+],
+"capitals": [
+"Trbovlje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-015",
+"info": {
+"abbr": "015",
+"kind": "Statistical region",
+"pop": 57083,
+"popYear": "2025",
+"area": 485,
+"flag": false,
+"facts": {
+"local": "Zasavska regija",
+"river": "Sava",
+"wonder": "Kum hill, 'the Slovenian Triglav of Zasavje'",
+"historic": "A coal-mining valley since the 18th century (Trbovlje, Hrastnik, Zagorje)",
+"landmark": "Trbovlje power station's chimney (360 m), the tallest in Europe",
+"known": "Coal mining, glassworks and workers' history",
+"company": "Steklarna Hrastnik (glass)",
+"region": "Zasavje, between Carniola and Styria",
+"caves": "Kum and the Sava gorge"
+},
+"capNote": "Trbovlje (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "si/SI-015",
+"capLL": [
+[
+15.054,
+46.155
+]
+]
+},
+{
+"iso": "SI-021",
+"id": "SI-021",
+"name": "Central Slovenia",
+"names": [
+"Central Slovenia",
+"Central Slovenia Statistical Region",
+"Osrednjeslovenska",
+"Osrednjeslovenska regija",
+"Osrednjeslovenska statistična regija"
+],
+"capitals": [
+"Ljubljana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-021",
+"info": {
+"abbr": "021",
+"kind": "Statistical region",
+"pop": 569475,
+"popYear": "2025",
+"area": 2334,
+"flag": false,
+"facts": {
+"local": "Osrednjeslovenska regija",
+"dish": "Kranjska klobasa (Carniolan sausage) and štruklji",
+"drink": "Union beer",
+"festival": "Ljubljana Festival",
+"club": "NK Olimpija Ljubljana",
+"river": "Ljubljanica and Sava",
+"wonder": "Ljubljana Marshes and Mount Krim",
+"historic": "Carniola's capital, Ljubljana; Roman Emona",
+"landmark": "Ljubljana Castle, the Triple Bridge and Prešeren Square",
+"unesco": "Plečnik's works in Ljubljana and the Ljubljana Marshes' pile dwellings",
+"person": "Jože Plečnik (architect)",
+"known": "Ljubljana, the capital, the dragon on its bridges and Plečnik's buildings",
+"company": "Petrol, Krka and Mercator",
+"region": "Upper and Lower Carniola",
+"caves": "Mount Krim and the Iška gorge"
+},
+"capNote": "Ljubljana (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "si/SI-021",
+"capLL": [
+[
+14.515,
+46.055
+]
+]
+},
+{
+"iso": "SI-024",
+"id": "SI-024",
+"name": "Coastal–Karst",
+"names": [
+"Coastal–Karst",
+"Coastal–Karst Statistical Region",
+"Obalno-kraška",
+"Obalno-kraška regija",
+"Obalno-kraška statistična regija",
+"Coastal-Karst",
+"Obalno-kraska"
+],
+"capitals": [
+"Koper",
+"Capodistria"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-024",
+"info": {
+"abbr": "024",
+"kind": "Statistical region",
+"pop": 119627,
+"popYear": "2025",
+"area": 1044,
+"flag": false,
+"facts": {
+"local": "Obalno-kraška regija",
+"dialect": "Italian is official in Koper, Izola and Piran",
+"dish": "Karst prosciutto (kraški pršut)",
+"drink": "Teran, a Karst red wine",
+"wonder": "The Škocjan Caves",
+"historic": "Venetian Istria: Koper, Izola and Piran were Venice's for 500 years",
+"landmark": "Piran's Tartini Square and Lipica stud farm",
+"unesco": "The Škocjan Caves",
+"person": "Giuseppe Tartini (violinist and composer, born in Piran)",
+"known": "Slovenia's 47 km of coast, Piran, the Lipizzaner horses and the Karst",
+"company": "Port of Koper (Luka Koper)",
+"region": "Slovene Istria and the Karst",
+"caves": "The Škocjan Caves, with one of the largest underground canyons in the world",
+"wine": "Karst teran and Slovene Istria's refošk"
+},
+"capNote": "Koper (the main town: statistical regions have no capital)",
+"coastal": true,
+"borders": [
+"Croatia",
+"Italy"
+],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "si/SI-024",
+"anchorLL": [
+13.985,
+45.606
+],
+"capLL": [
+[
+13.729,
+45.548
+]
+]
+},
+{
+"iso": "SI-012",
+"id": "SI-012",
+"name": "Drava",
+"names": [
+"Drava",
+"Drava Statistical Region",
+"Podravska",
+"Podravska regija",
+"Podravska statistična regija",
+"Podravje"
+],
+"capitals": [
+"Maribor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-012",
+"info": {
+"abbr": "012",
+"kind": "Statistical region",
+"pop": 331815,
+"popYear": "2025",
+"area": 2170,
+"flag": false,
+"facts": {
+"local": "Podravska regija",
+"dish": "Ptuj's sausages and Štajerska cuisine",
+"drink": "Wine from the world's oldest vine, Maribor",
+"festival": "Kurentovanje, Ptuj's carnival with the shaggy kurent masks",
+"club": "NK Maribor",
+"river": "Drava",
+"high": "Črni vrh (1,543 m), on the Pohorje",
+"wonder": "Pohorje",
+"historic": "Lower Styria; Ptuj, Slovenia's oldest town (Roman Poetovio)",
+"landmark": "Ptuj Castle and Maribor's Old Vine House",
+"person": "Rudolf Maister (general who secured Maribor for Slovenia, 1918)",
+"known": "Maribor, Slovenia's second city, Ptuj and the Pohorje ski slopes",
+"company": "Talum (aluminium, Kidričevo)",
+"region": "Styria (Štajerska)",
+"caves": "The Pohorje: Maribor's ski slopes host the Golden Fox World Cup race",
+"wine": "Štajerska (Podravje)"
+},
+"capNote": "Maribor (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Austria",
+"Croatia"
+],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "si/SI-012",
+"capLL": [
+[
+15.65,
+46.54
+]
+]
+},
+{
+"iso": "SI-023",
+"id": "SI-023",
+"name": "Gorizia",
+"names": [
+"Gorizia",
+"Gorizia Statistical Region",
+"Goriška",
+"Goriška regija",
+"Goriška statistična regija",
+"Goriska"
+],
+"capitals": [
+"Nova Gorica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-023",
+"info": {
+"abbr": "023",
+"kind": "Statistical region",
+"pop": 118096,
+"popYear": "2025",
+"area": 2325,
+"flag": false,
+"facts": {
+"local": "Goriška regija",
+"river": "Soča",
+"high": "Kanin and Krn above the Soča valley",
+"wonder": "The Soča valley, emerald-green",
+"historic": "The Battles of the Isonzo, World War I's front on the Soča (1915–1917)",
+"landmark": "Kobarid's World War I museum and Solkan Bridge",
+"unesco": "The Idrija mercury mine (with Almadén)",
+"known": "The Soča, Idrija lace, the Vipava and Brda wine hills",
+"city": "Nova Gorica, beside Gorizia in Italy",
+"company": "Hit (casinos, Nova Gorica)",
+"region": "The Slovene Littoral (Goriška)",
+"caves": "The Julian Alps and the Soča gorges",
+"wine": "Goriška Brda and the Vipava valley"
+},
+"capNote": "Nova Gorica (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "si/SI-023",
+"capLL": [
+[
+13.648,
+45.956
+]
+]
+},
+{
+"iso": "SI-018",
+"id": "SI-018",
+"name": "Littoral–Inner Carniola",
+"names": [
+"Littoral–Inner Carniola",
+"Littoral–Inner Carniola Statistical Region",
+"Primorsko-notranjska",
+"Primorsko-notranjska regija",
+"Primorsko-notranjska statistična regija",
+"Littoral-Inner Carniola",
+"Inner Carniola",
+"Notranjsko-kraška"
+],
+"capitals": [
+"Postojna"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-018",
+"info": {
+"abbr": "018",
+"kind": "Statistical region",
+"pop": 53826,
+"popYear": "2025",
+"area": 1456,
+"flag": false,
+"facts": {
+"local": "Primorsko-notranjska regija",
+"wonder": "Lake Cerknica, which fills and drains every year",
+"historic": "Inner Carniola",
+"landmark": "Predjama Castle, built into a cliff",
+"unesco": "Snežnik-Ždrocle forest (the Ancient Beech Forests of Europe)",
+"known": "Postojna Cave, Predjama Castle and Lake Cerknica",
+"region": "Inner Carniola (Notranjska)",
+"caves": "Postojna Cave, with its cave train and the olm (the 'baby dragon')"
+},
+"capNote": "Postojna (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "si/SI-018",
+"capLL": [
+[
+14.215,
+45.776
+]
+]
+},
+{
+"iso": "SI-016",
+"id": "SI-016",
+"name": "Lower Sava",
+"names": [
+"Lower Sava",
+"Lower Sava Statistical Region",
+"Posavska",
+"Posavska regija",
+"Posavska statistična regija",
+"Spodnjeposavska",
+"Posavje"
+],
+"capitals": [
+"Krško",
+"Krsko"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-016",
+"info": {
+"abbr": "016",
+"kind": "Statistical region",
+"pop": 75993,
+"popYear": "2025",
+"area": 968,
+"flag": false,
+"facts": {
+"local": "Posavska regija",
+"river": "Sava, Krka and Sotla",
+"landmark": "Brežice Castle and the Krško nuclear power plant",
+"historic": "Lower Styria and Lower Carniola's border along the Sava",
+"known": "Slovenia's only nuclear power plant, Krško, and cviček wine",
+"company": "Krško Nuclear Power Plant (shared with Croatia)",
+"region": "Lower Carniola and Styria",
+"wine": "Bizeljsko-Sremič and cviček",
+"caves": "Kostanjevica Cave"
+},
+"capNote": "Krško (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "si/SI-016",
+"capLL": [
+[
+15.492,
+45.959
+]
+]
+},
+{
+"iso": "SI-011",
+"id": "SI-011",
+"name": "Mura",
+"names": [
+"Mura",
+"Mura Statistical Region",
+"Pomurska",
+"Pomurska regija",
+"Pomurska statistična regija",
+"Pomurje",
+"Prekmurje"
+],
+"capitals": [
+"Murska Sobota"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-011",
+"info": {
+"abbr": "011",
+"kind": "Statistical region",
+"pop": 113172,
+"popYear": "2025",
+"area": 1337,
+"flag": false,
+"facts": {
+"local": "Pomurska regija",
+"dialect": "Prekmurje Slovene; Hungarian is official round Lendava",
+"dish": "Prekmurska gibanica, a layered cake",
+"river": "Mura",
+"wonder": "The Mura floodplains and the Goričko nature park",
+"historic": "Prekmurje, part of Hungary until 1919",
+"landmark": "Bogojina church (Plečnik) and Grad Castle",
+"known": "Flat farmland, pumpkin-seed oil, thermal spas and storks",
+"drink": "Pumpkin-seed oil is its emblem; Radenska mineral water",
+"company": "Radenska (mineral water)",
+"region": "Prekmurje and Prlekija",
+"wine": "Prekmurje and Ljutomer-Ormož hills"
+},
+"capNote": "Murska Sobota (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Austria",
+"Croatia",
+"Hungary"
+],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "si/SI-011",
+"capLL": [
+[
+16.166,
+46.662
+]
+]
+},
+{
+"iso": "SI-014",
+"id": "SI-014",
+"name": "Savinja",
+"names": [
+"Savinja",
+"Savinja Statistical Region",
+"Savinjska",
+"Savinjska regija",
+"Savinjska statistična regija"
+],
+"capitals": [
+"Celje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-014",
+"info": {
+"abbr": "014",
+"kind": "Statistical region",
+"pop": 262814,
+"popYear": "2025",
+"area": 2301,
+"flag": false,
+"facts": {
+"local": "Savinjska regija",
+"drink": "Laško beer",
+"festival": "Pivo in cvetje (beer and flowers), Laško",
+"club": "NK Celje",
+"river": "Savinja",
+"high": "Ojstrica (2,350 m), above Logar Valley",
+"wonder": "Logar Valley (Logarska dolina)",
+"historic": "The Counts of Celje, who rivalled the Habsburgs in the 15th century",
+"landmark": "Celje Old Castle and Velenje Castle",
+"known": "Celje, hops, Laško beer and Logar Valley",
+"company": "Gorenje (household appliances, Velenje) and Pivovarna Laško",
+"region": "Styria (Štajerska)",
+"caves": "The Kamnik–Savinja Alps and Snežna jama",
+"wine": "Šmarje-Virštanj hills"
+},
+"capNote": "Celje (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Austria",
+"Croatia"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "si/SI-014",
+"capLL": [
+[
+15.267,
+46.231
+]
+]
+},
+{
+"iso": "SI-017",
+"id": "SI-017",
+"name": "Southeast Slovenia",
+"names": [
+"Southeast Slovenia",
+"Southeast Slovenia Statistical Region",
+"Jugovzhodna Slovenija",
+"Jugovzhodna Slovenija regija",
+"Jugovzhodna Slovenija statistična regija",
+"South-East Slovenia",
+"Southeastern Slovenia"
+],
+"capitals": [
+"Novo Mesto",
+"Novo mesto"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-017",
+"info": {
+"abbr": "017",
+"kind": "Statistical region",
+"pop": 148670,
+"popYear": "2025",
+"area": 2675,
+"flag": false,
+"facts": {
+"local": "Jugovzhodna Slovenija",
+"dialect": "Kočevje's old German speakers (Gottscheers) once lived here",
+"drink": "Cviček, a light red blend",
+"river": "Krka and Kolpa",
+"wonder": "Kočevje forests, with brown bears",
+"historic": "Lower Carniola and White Carniola (Bela krajina)",
+"landmark": "Otočec Castle, on an island in the Krka",
+"unesco": "Krokar virgin forest (the Ancient Beech Forests of Europe)",
+"known": "Novo Mesto, Krka pharmaceuticals, forests and bears",
+"company": "Krka (pharmaceuticals) and Revoz (Renault, Novo Mesto)",
+"region": "Lower Carniola and White Carniola",
+"caves": "Karst caves and the Kolpa valley",
+"wine": "Dolenjska (cviček) and Bela krajina"
+},
+"capNote": "Novo Mesto (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "si/SI-017",
+"capLL": [
+[
+15.169,
+45.804
+]
+]
+},
+{
+"iso": "SI-022",
+"id": "SI-022",
+"name": "Upper Carniola",
+"names": [
+"Upper Carniola",
+"Upper Carniola Statistical Region",
+"Gorenjska",
+"Gorenjska regija",
+"Gorenjska statistična regija",
+"Gorenjsko"
+],
+"capitals": [
+"Kranj"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SI-022",
+"info": {
+"abbr": "022",
+"kind": "Statistical region",
+"pop": 209921,
+"popYear": "2025",
+"area": 2137,
+"flag": false,
+"facts": {
+"local": "Gorenjska regija",
+"dish": "Kranjska klobasa and Bled cream cake (kremšnita)",
+"river": "Sava Dolinka and Sava Bohinjka",
+"high": "Triglav (2,864 m), Slovenia's highest point",
+"wonder": "Triglav National Park, Lake Bled and Lake Bohinj",
+"historic": "Upper Carniola",
+"landmark": "Bled Castle and the church on Bled Island",
+"person": "France Prešeren (poet, born in Vrba)",
+"known": "Lake Bled, Triglav, Planica's ski jumps and Kranjska Gora",
+"company": "Sava (Kranj) and Elan (skis, Begunje)",
+"region": "Upper Carniola (Gorenjska)",
+"caves": "The Julian Alps: Triglav and Planica"
+},
+"capNote": "Kranj (the main town: statistical regions have no capital)",
+"coastal": false,
+"borders": [
+"Austria",
+"Italy"
+],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "si/SI-022",
+"capLL": [
+[
+14.355,
+46.239
+]
+]
+}
+]

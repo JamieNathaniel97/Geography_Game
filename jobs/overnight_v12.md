@@ -77,3 +77,70 @@ Downloaded ahead of the run (the user asked for the data first). `python tools/f
 - **Tanzania:** geoBoundaries TZA ADM1 (31, NBS 2019, CC BY 4.0), credited.
 - **DR Congo:** geoBoundaries COD ADM1 (26; OpenStreetMap, ODbL): the only up-to-date source; credit it as above.
 - **Fonts:** Tifinagh in `tools/downloads/fonts/NotoSansTifinagh.ttf`; the Arabic subset exists.
+
+## Results (overnight run from 2026-12-02)
+
+Each country is its own commit on the `overnight2` branch (jobs/OVERNIGHT.md).
+
+### Tunisia (built 2026-12-02)
+
+- 24 governorates: 24 parts. Arabic-derived and French spellings both count (Le Kef, El Kef, Kef); Arabic names on the card, right to left. `unit`: **"Governorates"**.
+- Tunis and its three neighbours (Ariana, Ben Arous, Manouba) tap correctly at every zoom (100%): no circles needed.
+- Shapes: OpenStreetMap's 24 governorates (fetched with `python tools/fetch_osm_admin.py tn`, a new set in that tool): Natural Earth has 23, with Ariana inside Tunis. Cut to Natural Earth's outline (`CLIP_A3`) and carved (`CARVE`), as Kazakhstan's.
+- Population: the 2024 census (INS, via City Population, saved in tools/downloads/tn/stat/); they add up to 11,972,169.
+- **No games 5 and 6** (no governorate flags).
+- Tests: `--maps tn`: 24 parts, 24 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic names checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - Shapes: all 24 from OpenStreetMap (credited), rather than Natural Earth's 22 plus OpenStreetMap's Tunis and Ariana: one source, so the governorates fit each other exactly.
+
+### Ghana (built 2026-12-02)
+
+- 16 regions (since the 2018 referendum split 4 of the old 10): 16 parts. Bono and Bono East, Northern and North East, Upper East and Upper West, Western and Western North never count for each other. `unit`: **"Regions"**.
+- Shapes: geoBoundaries GHA ADM2's 260 districts (2019, CC BY 4.0) dissolved into the 16 regions, as the batch file asked (its ADM1 is CC BY-SA). Each district's region was looked up from its inside point on the ADM1 file (used only for the lookup, not drawn); the counts per region match the official ones (Ashanti 43 ... Ahafo 6). Natural Earth has the old 10.
+- Population: the 2021 census (Ghana Statistical Service, from 'Regions of Ghana', whose Greater Accra figure is corrected from 5,445,692 to the census's 5,455,692); they add up to 30,832,019.
+- **No games 5 and 6** (5 of 16 regional flags on Commons, some for the old regions).
+- Tests: `--maps gh`: 16 parts, 16 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Region membership of each district looked up on geoBoundaries' CC BY-SA regions file (only as a lookup, its outlines not used); the alternative was a written district table, which wasn't among the downloads.
+  - No local-language name on the cards (Ghana's regions have no single local name; English is the official language).
+
+### Tanzania (built 2026-12-02)
+
+- 31 regions (26 on the mainland, 5 on Zanzibar), Songwe (2016) included: 31 parts. English and Swahili names (Pemba Kaskazini, Mkoa wa ...) count; the North and South Pemba and Unguja regions never count for each other. `unit`: **"Regions"**.
+- **Zanzibar's 5 regions** (3 on Unguja, 2 on Pemba) have island ovals, and tap right at every zoom.
+- **Lake Malawi's northern part** (Malawi claims the whole lake, Tanzania to its middle) is dotted and opens its dispute card. It wasn't in the disputes layer, so it's added (tools/disputes_facts.py `EXTRA`, built from Natural Earth's lake outline: the strip between the eastern shore and the lake's middle line, from the Songwe to the Mozambique border); the layer's other 93 disputes are unchanged.
+- Shapes: geoBoundaries TZA ADM1 (the 31 regions, NBS 2019; Natural Earth has 30, without Songwe), cut to Natural Earth's outline (`CLIP_A3`).
+- Population: the 2022 census (NBS, via Wikidata, with North and South Pemba from the census: 272,091 and 271,350; Wikidata had projections); they add up to 61,741,120.
+- **No games 5 and 6** (no regional flags).
+- Tests: `--maps tz`: 31 parts, 31 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes), Zanzibar's ovals included; a tap on Lake Malawi's northern part opens its dispute card (new check); the quick set passed.
+- **Decisions to check:**
+  - **A new dispute in the disputes layer:** Lake Malawi's northern part, drawn from Natural Earth's lake with a hand-drawn middle line (six points); it shows on every map in Learning mode (the world map too). Wording: 'Malawi says the 1890 Anglo-German treaty puts the border on Tanzania's shore ...; Tanzania says it runs down the middle.'
+  - Pemba's populations: the census figures, not Wikidata's projections (which made Tanzania 68,613 too many).
+
+### DR Congo (built 2026-12-02)
+
+- 26 provinces (since the 2015 split of the old 11), Kinshasa included: 26 parts. French names and English forms (North Kivu, Nord-Kivu) count; the look-alikes (the Kasaïs, the Kivus, the Ubangis, the Uélés, Kwango and Kwilu, Tshopo and Tshuapa, the Lomamis) never count for each other. `unit`: **"Provinces"**.
+- Kinshasa taps correctly at every zoom (100%): no circle needed.
+- Shapes: geoBoundaries COD ADM1 (OpenStreetMap-derived, ODbL), the only source with the 26 (Natural Earth has the 11 before 2015); cut to Natural Earth's outline (`CLIP_A3`).
+- Population: the National Institute of Statistics' estimates for mid-2020 (via Wikidata), the only complete set by province; there has been no census since 1984 (the card says '(2020)'). They add up to 105,586,600.
+- **No games 5 and 6** (1 provincial flag on Commons).
+- Tests: `--maps cd`: 26 parts, 26 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); the quick set passed.
+- **Decisions to check:**
+  - Population: the mid-2020 estimates, the latest complete set by province; Wikipedia's articles mix 2020, 2021 and 2024 figures (Kinshasa's 2021 article figure is 18.6 million against 14.6 million here).
+  - The card's language fact is the main national language (Lingala, Swahili, Kikongo or Tshiluba) with the biggest local one where known.
+
+### Algeria (built 2026-12-02)
+
+- The **69 wilayas** since the 2025 law (48 until 2019, 58 until 2025; the 11 new ones by the decree's numbers, DZ-59 to DZ-69): 69 parts. English, French and other spellings count (Alger, El Djazaïr; Tipaza, Tipasa). Arabic and Tamazight (Tifinagh) names on the card. `unit`: **"Provinces"**.
+- The small coastal wilayas (Algiers, Boumerdès, Tipaza...) tap correctly at every zoom (100%), with the app's adaptive circles where they're small.
+- Shapes: OpenStreetMap's 68 wilayas (tools/downloads/dz/osm/admin4.geojson; ODbL, credited); **El Aricha (DZ-63)** isn't mapped as a wilaya yet, so it's made from its two daïras, El Aricha and Sidi Djilali (its 4 communes by the law, per its article), and cut from Tlemcen. Cut to Natural Earth's outline (`CLIP_A3`) and carved (`CARVE`).
+- Population: the 2008 census (ONS), Algeria's last: the 48 wilayas of then (via City Population), less the 21 made from them in 2019 and 2025 (their communes' 2008 sums, from their articles; checked: Tamanrasset less In Salah and In Guezzam gives exactly its own article's figure). They add up to 34,080,030; the card says '(2008)'.
+- Areas: worked out from the shapes (most articles still give the areas from before the splits).
+- **No games 5 and 6** (no wilaya flags).
+- Fonts: the Tifinagh subset gained 7 letters and the Arabic one 1.
+- Tests: `--maps dz`: 69 parts, 69 opening their card, names accepted for another part: none, capitals without a dot: none, 0 flags, tap accuracy 100% whole map, 100% at ×2.5, 100% zoomed in (detail level: yes); Arabic and Tifinagh names checked by eye in the dark theme; the quick set passed.
+- **Decisions to check:**
+  - **Population: the 2008 census**, Algeria's last count (a new one is planned); ONS's later estimates aren't published by the new wilayas. The card shows '(2008)'.
+  - **The card facts are fuller for the better-known wilayas** (Algiers, Oran, Constantine, Kabylie, the Aurès, the M'zab, the Hoggar and the Tassili...) and only the region for many of the 69, rather than guess: worth a pass to add more.
+  - El Aricha's 4 communes (El Aricha, El Gor, Sidi Djillali, El Bouihi) follow its Wikipedia article (citing the law); its 2008 population, 30,614, is theirs.
+  - The new wilayas' card kind says 'since 2019' or 'since 2025'.

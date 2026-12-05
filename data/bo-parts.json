@@ -1,0 +1,461 @@
+[
+{
+"iso": "BO-B",
+"id": "BO-B",
+"name": "Beni",
+"names": [
+"Beni",
+"Beni Department",
+"Departamento de Beni",
+"El Beni"
+],
+"capitals": [
+"Trinidad"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-B",
+"info": {
+"abbr": "B",
+"kind": "Department",
+"pop": 488260,
+"popYear": "2024",
+"area": 213564,
+"flag": true,
+"facts": {
+"local": "Wini suyu (Quechua) · Mbéni Retãvore (Guaraní)",
+"river": "Mamoré and Beni",
+"wonder": "The Llanos de Moxos wetlands and pink river dolphins",
+"historic": "The Jesuit missions of Moxos",
+"known": "Cattle ranches, wetlands and Amazon rivers",
+"festival": "Fiesta de la Santísima Trinidad",
+"zone": "Lowlands (the Amazon plains)",
+"lang": "Mojeño and dozens of small Amazonian languages"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "bo/BO-B",
+"capLL": [
+[
+-64.9,
+-14.833
+]
+]
+},
+{
+"iso": "BO-H",
+"id": "BO-H",
+"name": "Chuquisaca",
+"names": [
+"Chuquisaca",
+"Chuquisaca Department",
+"Departamento de Chuquisaca"
+],
+"capitals": [
+"Sucre"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-H",
+"info": {
+"abbr": "H",
+"kind": "Department",
+"pop": 606027,
+"popYear": "2024",
+"area": 51524,
+"flag": true,
+"facts": {
+"local": "Chuqichaka suyu (Quechua)",
+"landmark": "Sucre's white colonial centre and the Casa de la Libertad",
+"unesco": "The Historic City of Sucre",
+"historic": "Sucre, where Bolivia declared independence (1825), still the constitutional capital",
+"wonder": "Cal Orck'o, a wall with 5,000 dinosaur footprints",
+"known": "Sucre, the 'white city', and its dinosaur tracks",
+"dish": "Chorizos chuquisaqueños",
+"zone": "Valleys",
+"lang": "Quechua"
+},
+"coastal": false,
+"borders": [
+"Paraguay"
+],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "bo/BO-H",
+"capLL": [
+[
+-65.262,
+-19.047
+]
+]
+},
+{
+"iso": "BO-C",
+"id": "BO-C",
+"name": "Cochabamba",
+"names": [
+"Cochabamba",
+"Cochabamba Department",
+"Departamento de Cochabamba"
+],
+"capitals": [
+"Cochabamba"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-C",
+"info": {
+"abbr": "C",
+"kind": "Department",
+"pop": 2016357,
+"popYear": "2024",
+"area": 55631,
+"flag": true,
+"facts": {
+"local": "Quchapampa suyu (Quechua)",
+"dish": "Silpancho and pique macho",
+"drink": "Chicha (maize beer)",
+"festival": "The Virgin of Urkupiña, Quillacollo",
+"club": "Club Jorge Wilstermann",
+"river": "Rocha",
+"wonder": "Tunari National Park",
+"landmark": "Cristo de la Concordia, taller than Rio's",
+"known": "Bolivia's 'garden city', its food and coca-growing Chapare",
+"zone": "Valleys",
+"lang": "Quechua"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "bo/BO-C",
+"capLL": [
+[
+-66.157,
+-17.394
+]
+]
+},
+{
+"iso": "BO-L",
+"id": "BO-L",
+"name": "La Paz",
+"names": [
+"La Paz",
+"La Paz Department",
+"Departamento de La Paz"
+],
+"capitals": [
+"La Paz"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-L",
+"info": {
+"abbr": "L",
+"kind": "Department",
+"pop": 3030917,
+"popYear": "2024",
+"area": 133985,
+"flag": true,
+"facts": {
+"local": "Chuqiyapu suyu (Quechua and Aymara)",
+"dish": "Salteñas and api with pastel",
+"festival": "Gran Poder, La Paz's dance festival",
+"club": "The Strongest and Bolívar",
+"high": "Illimani (6,438 m), above La Paz",
+"wonder": "Lake Titicaca and the Yungas valleys",
+"landmark": "Tiwanaku, the Mi Teleférico cable cars and the Witches' Market",
+"unesco": "Tiwanaku",
+"historic": "Tiwanaku, an Andean empire before the Incas",
+"known": "La Paz, the world's highest seat of government, and Lake Titicaca",
+"city": "El Alto",
+"zone": "Altiplano, with the Yungas valleys and Amazon lowlands",
+"lang": "Aymara",
+"salt": "Lake Titicaca, the highest navigable lake"
+},
+"coastal": false,
+"borders": [
+"Chile",
+"Peru"
+],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "bo/BO-L",
+"capLL": [
+[
+-68.15,
+-16.5
+]
+]
+},
+{
+"iso": "BO-O",
+"id": "BO-O",
+"name": "Oruro",
+"names": [
+"Oruro",
+"Oruro Department",
+"Departamento de Oruro"
+],
+"capitals": [
+"Oruro"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-O",
+"info": {
+"abbr": "O",
+"kind": "Department",
+"pop": 571471,
+"popYear": "2024",
+"area": 53588,
+"flag": true,
+"facts": {
+"local": "Uru Uru suyu (Quechua) · Ururu (Aymara)",
+"festival": "The Oruro Carnival, with the Diablada devil dance",
+"unesco": "The Carnival of Oruro (intangible heritage)",
+"wonder": "Sajama National Park and Lake Poopó",
+"high": "Sajama (6,542 m), Bolivia's highest peak",
+"known": "The Oruro Carnival and tin mining",
+"zone": "Altiplano",
+"lang": "Aymara and Quechua; Uru-Chipaya",
+"salt": "The Coipasa salt flat and Lake Poopó"
+},
+"coastal": false,
+"borders": [
+"Chile"
+],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "bo/BO-O",
+"capLL": [
+[
+-67.111,
+-17.967
+]
+]
+},
+{
+"iso": "BO-N",
+"id": "BO-N",
+"name": "Pando",
+"names": [
+"Pando",
+"Pando Department",
+"Departamento de Pando"
+],
+"capitals": [
+"Cobija"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-N",
+"info": {
+"abbr": "N",
+"kind": "Department",
+"pop": 134194,
+"popYear": "2024",
+"area": 63827,
+"flag": true,
+"facts": {
+"local": "Pando suyu (Quechua)",
+"river": "Madre de Dios, Tahuamanu and Acre",
+"wonder": "Manuripi Amazonian reserve",
+"known": "Brazil nuts and the Amazon rainforest, on the Brazilian border",
+"historic": "The Acre War with Brazil (1899–1903)",
+"zone": "Lowlands (the Amazon)"
+},
+"coastal": false,
+"borders": [
+"Brazil",
+"Peru"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "bo/BO-N",
+"capLL": [
+[
+-68.769,
+-11.026
+]
+]
+},
+{
+"iso": "BO-P",
+"id": "BO-P",
+"name": "Potosí",
+"names": [
+"Potosí",
+"Potosí Department",
+"Departamento de Potosí"
+],
+"capitals": [
+"Potosí"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-P",
+"info": {
+"abbr": "P",
+"kind": "Department",
+"pop": 861292,
+"popYear": "2024",
+"area": 118218,
+"flag": true,
+"facts": {
+"local": "P'utuqsi suyu (Quechua)",
+"landmark": "Cerro Rico and the Casa de la Moneda (the royal mint)",
+"unesco": "The City of Potosí",
+"historic": "Potosí's silver, which funded Spain's empire: once one of the world's largest cities",
+"wonder": "The Salar de Uyuni and the Eduardo Avaroa reserve's red and green lagoons",
+"known": "Cerro Rico's silver mines and the Salar de Uyuni",
+"zone": "Altiplano",
+"lang": "Quechua",
+"salt": "Salar de Uyuni, the world's largest salt flat, and Cerro Rico's mines"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Chile"
+],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "bo/BO-P",
+"capLL": [
+[
+-65.753,
+-19.589
+]
+]
+},
+{
+"iso": "BO-S",
+"id": "BO-S",
+"name": "Santa Cruz",
+"names": [
+"Santa Cruz",
+"Santa Cruz Department",
+"Departamento de Santa Cruz"
+],
+"capitals": [
+"Santa Cruz de la Sierra",
+"Santa Cruz"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-S",
+"info": {
+"abbr": "S",
+"kind": "Department",
+"pop": 3122605,
+"popYear": "2024",
+"area": 370621,
+"flag": true,
+"facts": {
+"local": "Willka Chakata suyu (Quechua)",
+"dish": "Majadito and cuñapé",
+"festival": "The Santa Cruz carnival",
+"club": "Club Blooming and Oriente Petrolero",
+"river": "Piraí, Grande and Paraguay",
+"wonder": "Noel Kempff Mercado National Park and Amboró",
+"unesco": "The Jesuit Missions of Chiquitos and Noel Kempff Mercado National Park",
+"landmark": "El Fuerte de Samaipata",
+"known": "Santa Cruz, Bolivia's biggest and richest city, soy and gas",
+"company": "Bolivia's soy and gas industries",
+"zone": "Lowlands",
+"lang": "Guaraní and Chiquitano"
+},
+"coastal": false,
+"borders": [
+"Brazil",
+"Paraguay"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "bo/BO-S",
+"capLL": [
+[
+-63.182,
+-17.784
+]
+]
+},
+{
+"iso": "BO-T",
+"id": "BO-T",
+"name": "Tarija",
+"names": [
+"Tarija",
+"Tarija Department",
+"Departamento de Tarija"
+],
+"capitals": [
+"Tarija"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "BO-T",
+"info": {
+"abbr": "T",
+"kind": "Department",
+"pop": 534210,
+"popYear": "2024",
+"area": 37623,
+"flag": true,
+"facts": {
+"local": "Tarija suyu (Quechua)",
+"drink": "Singani (grape brandy) and Bolivia's wines",
+"festival": "San Roque, with the chuncho dancers",
+"wonder": "Tariquía reserve",
+"known": "Wine, singani and gas fields in the Chaco",
+"zone": "Valleys and the Chaco lowlands",
+"lang": "Guaraní, Weenhayek and Tapieté"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Paraguay"
+],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "bo/BO-T",
+"capLL": [
+[
+-64.734,
+-21.535
+]
+]
+}
+]

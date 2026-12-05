@@ -107,7 +107,7 @@ COUNTRIES = {
     "ec": ("Ecuador", "EC-", "es", ["Provinces of Ecuador"], [(-81.1, -5.1, -75.1, 1.5), (-92.1, -1.5, -89.2, 1.7)]),
     "bo": ("Bolivia", "BO-", "es", ["Departments of Bolivia"], [(-69.7, -23.0, -57.4, -9.6)]),
     "uy": ("Uruguay", "UY-", "es", ["Departments of Uruguay"], [(-58.5, -35.1, -53.0, -30.0)]),
-    "cu": ("Cuba", "CU-", "es", ["Provinces of Cuba"], [(-85.0, 19.8, -74.1, 23.3)]),
+    "cu": ("Cuba", "CU-", "es", ["Provinces of Cuba"], [(-85.5, 19.3, -73.6, 24.4)]),
     # overnight_v11 (South and Central Asia)
     "bd": ("Bangladesh", "BD-", "bn", ["Divisions of Bangladesh", "Districts of Bangladesh"], [(88.0, 20.6, 92.7, 26.7)]),
     "lk": ("Sri Lanka", "LK-", ["si", "ta"], ["Provinces of Sri Lanka", "Districts of Sri Lanka"], [(79.5, 5.9, 82.0, 9.9)]),
@@ -115,7 +115,7 @@ COUNTRIES = {
     "kz": ("Kazakhstan", "KZ-", ["kk", "ru"], ["Regions of Kazakhstan"], [(46.4, 40.5, 87.4, 55.5)]),
     "uz": ("Uzbekistan", "UZ-", "uz", ["Regions of Uzbekistan"], [(55.9, 37.1, 73.2, 45.6)]),
     # overnight_v12 (Africa)
-    "dz": ("Algeria", "DZ-", ["ar", "fr"], ["Provinces of Algeria"], [(-8.7, 18.9, 12.0, 37.1)]),
+    "dz": ("Algeria", "DZ-", ["ar", "fr"], ["Provinces of Algeria"], [(-9.2, 18.4, 12.5, 38.0)]),
     "tn": ("Tunisia", "TN-", ["ar", "fr"], ["Governorates of Tunisia"], [(7.5, 30.2, 11.6, 37.6)]),
     "gh": ("Ghana", "GH-", None, ["Regions of Ghana"], [(-3.3, 4.7, 1.3, 11.2)]),
     "tz": ("Tanzania", "TZ-", "sw", ["Regions of Tanzania"], [(29.3, -11.8, 40.5, -0.9)]),

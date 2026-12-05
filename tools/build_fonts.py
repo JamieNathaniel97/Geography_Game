@@ -36,6 +36,7 @@ SCRIPTS = {
     "thai": ("NotoSansThai.ttf", 0x0E00, 0x0E7F),  # Thailand's names (tools/th_facts.py)
     "ethiopic": ("NotoSansEthiopic.ttf", 0x1200, 0x137F),  # Ethiopia's Amharic names (tools/et_facts.py)
     "tifinagh": ("NotoSansTifinagh.ttf", 0x2D30, 0x2D7F),  # Morocco's Tamazight names (tools/ma_facts.py)
+    "sinhala": ("NotoSansSinhala.ttf", 0x0D80, 0x0DFF),  # Sri Lanka's Sinhala names (tools/lk_facts.py)
 }
 
 
