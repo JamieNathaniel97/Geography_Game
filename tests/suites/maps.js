@@ -78,4 +78,11 @@ T.run(async () => {
   }
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
+  // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
+  const GRP = { ba: [["fbih", 10], ["rs", 1]] }[D];
+  for (const [key, want] of GRP || []) {
+    await T.start("explore", `${R}-${key}`, "flat", D); await W(700);
+    const on = GG.debug.geo.countries.filter(c => m.active(c)).length;
+    T.check(`the region filter ${key} shows its ${want} part${want === 1 ? "" : "s"}`, on === want, `${on} shown`);
+  }
 });

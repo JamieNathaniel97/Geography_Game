@@ -284,6 +284,10 @@
     // Moldova: 32 districts, Chișinău, Bălți, Bender and Gagauzia; Transnistria disputed grey (its dispute card from the disputes layer); no flag games (34 of 36 flags, on their cards)
     md: { a3: "MDA", name: "Moldova", noun: "district", nouns: "districts", Nouns: "Districts", style: "moldova", count: 36, noFlags: true, lang: "Romanian",
       specials: [["Wine or cellar", "wine"], ["Monastery", "monastery"], ["Ethnic and language mix", "mix"]] },
+    // Bosnia and Herzegovina: the Federation's 10 cantons, Republika Srpska and Brčko District, with the two entities as a region filter; no flag games (disputed symbols; flags and arms on the cards)
+    ba: { a3: "BIH", name: "Bosnia and Herzegovina", noun: "part", nouns: "parts", Nouns: "Cantons and entities", style: "bosnia", count: 12, noFlags: true, lang: "Bosnian, Croatian and Serbian",
+      groupField: "entity", groups: [["fbih", "Federation of Bosnia and Herzegovina"], ["rs", "Republika Srpska"]],
+      specials: [["Entity", "entity"], ["Ottoman or Austro-Hungarian heritage", "heritage"], ["River, waterfall or bridge", "water"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

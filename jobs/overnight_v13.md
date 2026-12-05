@@ -145,3 +145,12 @@ jobs/OVERNIGHT.md rule 6).
   - Decisions to check: no flag games (34 of 36 flags: Briceni's and Bender's missing; shown on the cards). Bender's
     population is the Transnistrian authorities' 2023 estimate, as the census didn't count it. Dubăsari District's
     capital is Cocieri. New builder option: a grey disputed area taken from the boundaries file (`DISPUTED` `shape`).
+- **Bosnia and Herzegovina** ([Bosnia_and_Herzegovina_plan.md](../Bosnia_and_Herzegovina_plan.md)): the 10 cantons,
+  Republika Srpska and Brčko District (12), geoBoundaries ADM2; the 2013 census (BHAS, 3,531,159); no flag games; the
+  two entities as a region filter. `--maps ba`: 12 parts, all open their card (Brčko too), no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; each entity's filter shows its own parts.
+  - Decisions to check: populations are all from the 2013 census (estimates exist for Republika Srpska and Brčko, not
+    the cantons), with Republika Srpska's BHAS figure (its own institute's is lower, 1,170,342). Republika Srpska's
+    capital in the games is Banja Luka. Brčko is in neither entity's filter. The map's unit is "Cantons and entities".
+
+**All five built** (2026-12-05), one commit each on `overnight3`, not pushed.
