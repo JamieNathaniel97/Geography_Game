@@ -1,0 +1,678 @@
+[
+{
+"iso": "CI-AB",
+"id": "CI-AB",
+"name": "Abidjan",
+"names": [
+"Abidjan",
+"Abidjan Autonomous District",
+"District Autonome d'Abidjan"
+],
+"capitals": [
+"Abidjan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-AB",
+"info": {
+"abbr": "AB",
+"kind": "Autonomous district (the largest city)",
+"pop": 4707404,
+"popYear": "2014",
+"area": 2119,
+"flag": false,
+"facts": {
+"local": "District Autonome d'Abidjan",
+"demonym": "Abidjanais",
+"dish": "Attiéké (cassava couscous) with grilled fish, and alloco (fried plantain)",
+"drink": "Bangui (palm wine) and gnamakoudji (ginger juice)",
+"festival": "FEMUA (the Anoumabo urban music festival)",
+"club": "ASEC Mimosas and Africa Sports",
+"landmark": "The Plateau's skyline, the Saint Paul Cathedral and Banco National Park",
+"historic": "The capital from 1934 to 1983, still the seat of government in practice",
+"known": "West Africa's business hub, 'the Manhattan of Africa' on the Ébrié Lagoon, and the biggest port",
+"company": "Port of Abidjan, Orange Côte d'Ivoire and SIFCA",
+"person": "Didier Drogba (footballer, born in Abidjan)",
+"cocoa": "The Port of Abidjan ships much of the world's cocoa",
+"ethnic": "Every group: Akan, Mandé, Krou and Gur",
+"music": "Coupé-décalé and zouglou, born in Abidjan's nightclubs"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "ci/CI-AB",
+"capLL": [
+[
+-4.008,
+5.36
+]
+]
+},
+{
+"iso": "CI-BS",
+"id": "CI-BS",
+"name": "Bas-Sassandra",
+"names": [
+"Bas-Sassandra",
+"Bas-Sassandra District",
+"District du Bas-Sassandra",
+"Lower Sassandra"
+],
+"capitals": [
+"San-Pédro",
+"San-Pedro",
+"San Pedro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-BS",
+"info": {
+"abbr": "BS",
+"kind": "District",
+"pop": 2280548,
+"popYear": "2014",
+"area": 25800,
+"flag": false,
+"facts": {
+"local": "District du Bas-Sassandra",
+"wonder": "Taï National Park, the largest remnant of West Africa's rainforest",
+"unesco": "Taï National Park",
+"known": "San-Pédro, the world's biggest cocoa port, and Taï's rainforest",
+"company": "Port of San-Pédro",
+"cocoa": "San-Pédro's cocoa exports",
+"ethnic": "Krou and Bété"
+},
+"coastal": true,
+"borders": [
+"Liberia"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "ci/CI-BS",
+"capLL": [
+[
+-6.637,
+4.748
+]
+]
+},
+{
+"iso": "CI-CM",
+"id": "CI-CM",
+"name": "Comoé",
+"names": [
+"Comoé",
+"Comoe",
+"Comoé District",
+"District du Comoé",
+"District du Comoe"
+],
+"capitals": [
+"Abengourou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-CM",
+"info": {
+"abbr": "CM",
+"kind": "District",
+"pop": 1203052,
+"popYear": "2014",
+"area": 14173,
+"flag": false,
+"facts": {
+"local": "District du Comoé",
+"landmark": "Grand-Bassam's colonial quarter",
+"unesco": "Historic Town of Grand-Bassam",
+"historic": "Grand-Bassam, the first colonial capital (1893-1896)",
+"known": "Grand-Bassam's beaches and old French town, and Abengourou's Agni kingdom",
+"ethnic": "Agni (Anyi)",
+"cocoa": "Cocoa round Abengourou",
+"music": "The Abissa festival of the N'zima (Grand-Bassam)"
+},
+"coastal": true,
+"borders": [
+"Ghana"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "ci/CI-CM",
+"capLL": [
+[
+-3.496,
+6.73
+]
+]
+},
+{
+"iso": "CI-DN",
+"id": "CI-DN",
+"name": "Denguélé",
+"names": [
+"Denguélé",
+"Denguele",
+"Denguélé District",
+"District du Denguélé",
+"District du Denguele"
+],
+"capitals": [
+"Odienné",
+"Odienne"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-DN",
+"info": {
+"abbr": "DN",
+"kind": "District",
+"pop": 289779,
+"popYear": "2014",
+"area": 20997,
+"flag": false,
+"facts": {
+"local": "District du Denguélé",
+"known": "Odienné and the empty north-west, on the Guinea and Mali borders",
+"ethnic": "Malinké"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Mali"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "ci/CI-DN",
+"capLL": [
+[
+-7.564,
+9.51
+]
+]
+},
+{
+"iso": "CI-GD",
+"id": "CI-GD",
+"name": "Gôh-Djiboua",
+"names": [
+"Gôh-Djiboua",
+"Goh-Djiboua",
+"Gôh-Djiboua District",
+"District du Gôh-Djiboua",
+"District du Goh-Djiboua",
+"Goh Djiboua"
+],
+"capitals": [
+"Gagnoa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-GD",
+"info": {
+"abbr": "GD",
+"kind": "District",
+"pop": 1605286,
+"popYear": "2014",
+"area": 17580,
+"flag": false,
+"facts": {
+"local": "District du Gôh-Djiboua",
+"known": "Gagnoa and Divo, cocoa towns",
+"ethnic": "Bété and Dida",
+"cocoa": "Cocoa round Gagnoa and Divo",
+"music": "Bété music (Ernesto Djédjé's ziglibithy)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "ci/CI-GD",
+"capLL": [
+[
+-5.951,
+6.131
+]
+]
+},
+{
+"iso": "CI-LC",
+"id": "CI-LC",
+"name": "Lacs",
+"names": [
+"Lacs",
+"Lacs District",
+"District des Lacs",
+"Lakes",
+"Lakes District"
+],
+"capitals": [
+"Dimbokro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-LC",
+"info": {
+"abbr": "LC",
+"kind": "District",
+"pop": 1258604,
+"popYear": "2014",
+"area": 28500,
+"flag": false,
+"facts": {
+"local": "District des Lacs",
+"wonder": "Lake Kossou, the largest lake, made by the Kossou dam",
+"known": "Lake Kossou and the Baoulé country",
+"ethnic": "Baoulé",
+"cocoa": "Cocoa and coffee"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "ci/CI-LC",
+"capLL": [
+[
+-4.706,
+6.646
+]
+]
+},
+{
+"iso": "CI-LG",
+"id": "CI-LG",
+"name": "Lagunes",
+"names": [
+"Lagunes",
+"Lagunes District",
+"District des Lagunes",
+"Lagoons",
+"Lagoons District"
+],
+"capitals": [
+"Dabou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-LG",
+"info": {
+"abbr": "LG",
+"kind": "District",
+"pop": 1478047,
+"popYear": "2014",
+"area": 23280,
+"flag": false,
+"facts": {
+"local": "District des Lagunes",
+"known": "The lagoons west of Abidjan, palm oil and rubber",
+"ethnic": "Adjoukrou, Ébrié and Alladian"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "ci/CI-LG",
+"capLL": [
+[
+-4.377,
+5.326
+]
+]
+},
+{
+"iso": "CI-MG",
+"id": "CI-MG",
+"name": "Montagnes",
+"names": [
+"Montagnes",
+"Montagnes District",
+"District des Montagnes",
+"Mountains",
+"Mountains District"
+],
+"capitals": [
+"Man"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-MG",
+"info": {
+"abbr": "MG",
+"kind": "District",
+"pop": 2371920,
+"popYear": "2014",
+"area": 31050,
+"flag": false,
+"facts": {
+"local": "District des Montagnes",
+"high": "Mount Nimba (1,752 m), the highest point, on the Guinea border",
+"wonder": "Mount Nimba and the Dents de Man",
+"unesco": "Mount Nimba Strict Nature Reserve (shared with Guinea)",
+"known": "Man's mountains and waterfalls, and the Dan masks",
+"ethnic": "Dan (Yacouba) and Wè (Guéré)",
+"music": "Dan masks and stilt dancers",
+"cocoa": "Coffee and cocoa of the west"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Liberia"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "ci/CI-MG",
+"capLL": [
+[
+-7.554,
+7.412
+]
+]
+},
+{
+"iso": "CI-SM",
+"id": "CI-SM",
+"name": "Sassandra-Marahoué",
+"names": [
+"Sassandra-Marahoué",
+"Sassandra-Marahoue",
+"Sassandra-Marahoué District",
+"District du Sassandra-Marahoué",
+"District du Sassandra-Marahoue",
+"Sassandra Marahoue"
+],
+"capitals": [
+"Daloa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-SM",
+"info": {
+"abbr": "SM",
+"kind": "District",
+"pop": 2293304,
+"popYear": "2014",
+"area": 23940,
+"flag": false,
+"facts": {
+"local": "District du Sassandra-Marahoué",
+"known": "Daloa, the cocoa heartland and the Marahoué National Park",
+"cocoa": "The cocoa heartland round Daloa",
+"ethnic": "Bété and Gouro",
+"music": "Gouro masks (Zaouli dance, UNESCO intangible heritage)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "ci/CI-SM",
+"capLL": [
+[
+-6.452,
+6.877
+]
+]
+},
+{
+"iso": "CI-SV",
+"id": "CI-SV",
+"name": "Savanes",
+"names": [
+"Savanes",
+"Savanes District",
+"District des Savanes",
+"Savannas",
+"Savannas District"
+],
+"capitals": [
+"Korhogo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-SV",
+"info": {
+"abbr": "SV",
+"kind": "District",
+"pop": 1607497,
+"popYear": "2014",
+"area": 40210,
+"flag": false,
+"facts": {
+"local": "District des Savanes",
+"known": "Korhogo's woven cloth and paintings, and the northern savanna",
+"ethnic": "Senufo",
+"music": "Senufo masks and the Poro society",
+"landmark": "Korhogo's painted cloth (toiles de Korhogo)"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Mali"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "ci/CI-SV",
+"capLL": [
+[
+-5.629,
+9.458
+]
+]
+},
+{
+"iso": "CI-VB",
+"id": "CI-VB",
+"name": "Vallée du Bandama",
+"names": [
+"Vallée du Bandama",
+"Vallee du Bandama",
+"Vallée du Bandama District",
+"District de la Vallée du Bandama",
+"District de la Vallee du Bandama",
+"Bandama Valley"
+],
+"capitals": [
+"Bouaké",
+"Bouake"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-VB",
+"info": {
+"abbr": "VB",
+"kind": "District",
+"pop": 1440826,
+"popYear": "2014",
+"area": 28518,
+"flag": false,
+"facts": {
+"local": "District de la Vallée du Bandama",
+"known": "Bouaké, the second city, and its cotton and textiles",
+"city": "Bouaké",
+"ethnic": "Baoulé",
+"music": "Baoulé masks (Goli dance) and gold weights"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "ci/CI-VB",
+"capLL": [
+[
+-5.031,
+7.69
+]
+]
+},
+{
+"iso": "CI-WR",
+"id": "CI-WR",
+"name": "Woroba",
+"names": [
+"Woroba",
+"Woroba District",
+"District du Woroba"
+],
+"capitals": [
+"Séguéla",
+"Seguela"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-WR",
+"info": {
+"abbr": "WR",
+"kind": "District",
+"pop": 845139,
+"popYear": "2014",
+"area": 31088,
+"flag": false,
+"facts": {
+"local": "District du Woroba",
+"known": "Séguéla's diamonds and the Mandé north-west",
+"ethnic": "Malinké (Mandé)"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "ci/CI-WR",
+"capLL": [
+[
+-6.673,
+7.961
+]
+]
+},
+{
+"iso": "CI-YM",
+"id": "CI-YM",
+"name": "Yamoussoukro",
+"names": [
+"Yamoussoukro",
+"Yamoussoukro Autonomous District",
+"District Autonome de Yamoussoukro",
+"Yamusukro"
+],
+"capitals": [
+"Yamoussoukro",
+"Yamusukro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-YM",
+"info": {
+"abbr": "YM",
+"kind": "Autonomous district (the capital)",
+"pop": 355573,
+"popYear": "2014",
+"area": 3500,
+"flag": false,
+"facts": {
+"local": "District Autonome de Yamoussoukro",
+"landmark": "The Basilica of Our Lady of Peace, one of the largest churches in the world",
+"historic": "Félix Houphouët-Boigny's home village, made the capital in 1983",
+"person": "Félix Houphouët-Boigny (first president, born near Yamoussoukro)",
+"known": "The capital, its basilica and the presidential palace's crocodile lakes",
+"ethnic": "Baoulé",
+"cocoa": "Cocoa farms of the Baoulé country"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "ci/CI-YM",
+"capLL": [
+[
+-5.276,
+6.827
+]
+]
+},
+{
+"iso": "CI-ZZ",
+"id": "CI-ZZ",
+"name": "Zanzan",
+"names": [
+"Zanzan",
+"Zanzan District",
+"District du Zanzan"
+],
+"capitals": [
+"Bondoukou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CI-ZZ",
+"info": {
+"abbr": "ZZ",
+"kind": "District",
+"pop": 934352,
+"popYear": "2014",
+"area": 38251,
+"flag": false,
+"facts": {
+"local": "District du Zanzan",
+"wonder": "Comoé National Park, one of West Africa's largest",
+"unesco": "Comoé National Park",
+"known": "Comoé National Park and Bondoukou's mosques",
+"ethnic": "Abron and Lobi"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Ghana"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "ci/CI-ZZ",
+"capLL": [
+[
+-2.8,
+8.04
+]
+]
+}
+]

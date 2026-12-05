@@ -213,6 +213,8 @@
     mozambique: { name: "Mozambique", factory: () => d3.geoTransverseMercator().rotate([-35, 0]), wrap: false, fit: true },
     // Mongolia: Lambert conformal conic, parallels 42°N and 50°N, centre 103°E
     mongolia: { name: "Mongolia", factory: () => d3.geoConicConformal().parallels([42, 50]).rotate([-103, 0]), wrap: false, fit: true },
+    // Côte d'Ivoire: transverse Mercator on 5.5°W
+    ivorycoast: { name: "Côte d'Ivoire", factory: () => d3.geoTransverseMercator().rotate([5.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

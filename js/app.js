@@ -332,6 +332,10 @@
     // Mongolia: 21 provinces (aimags) and Ulaanbaatar; games 5 and 6 use the coats of arms
     mn: { a3: "MNG", name: "Mongolia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mongolia", count: 22, lang: "Mongolian", cont: "Asia", emblems: true,
       specials: [["Nomadic life or the ger", "nomad"], ["Desert or steppe", "desert"], ["Naadam sport", "naadam"]] },
+    // Côte d'Ivoire: the 14 districts (geoBoundaries, credited); no flag games
+    ci: { a3: "CIV", name: "Côte d'Ivoire", noun: "district", nouns: "districts", Nouns: "Districts", style: "ivorycoast", count: 14, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Districts: geoBoundaries (World Bank, OCHA), CC BY 4.0.",
+      specials: [["Cocoa or coffee", "cocoa"], ["Main ethnic group", "ethnic"], ["Music or masks", "music"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

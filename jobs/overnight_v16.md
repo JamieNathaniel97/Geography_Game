@@ -116,3 +116,7 @@ Built on the `overnight3` branch (the user: "do v16"), one commit per country, n
   every capital has a dot, 22 coats of arms, tap accuracy 100% / 100% / 100%; Ulaanbaatar taps right and shows its
   Cyrillic name.
   - Decisions to check: the 2020 census (the latest in the downloads). The detail level has 55 tiles (a big country).
+- **Côte d'Ivoire** ([Cote_d_Ivoire_plan.md](../Cote_d_Ivoire_plan.md)): the 14 districts, geoBoundaries (credited, fitted
+  to Natural Earth's outline); the 2014 census (22,671,331); no flag games. `--maps ci`: 14 parts, all open their card,
+  no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2014 census (the 2021 one was downloaded for only a few regions).
