@@ -106,3 +106,8 @@ Built on the `overnight3` branch (the user: "do v15"), one commit per country, n
   no names cross-accepted, every capital has a dot, 7 flags, tap accuracy 100% / 100% / 100%; the Cocos inset opens
   Puntarenas.
   - Decisions to check: flags (not the coats of arms, also complete) for games 5 and 6.
+- **Honduras** ([Honduras_plan.md](../Honduras_plan.md)): 18 departments, Natural Earth; the 2013 census (8,303,340);
+  no flag games; the Bay Islands in an oval. `--maps hn`: 18 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; the Bay Islands' oval taps right.
+  - Decisions to check: the 2013 census (the last; projections not downloaded), 431 short of the published total
+    (the sources' gap).

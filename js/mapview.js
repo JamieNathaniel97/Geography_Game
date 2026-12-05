@@ -201,6 +201,8 @@
     oman: { name: "Oman", factory: () => d3.geoTransverseMercator().rotate([-56.5, 0]), wrap: false, fit: true },
     // Costa Rica: transverse Mercator on 84.5°W
     costarica: { name: "Costa Rica", factory: () => d3.geoTransverseMercator().rotate([-84.5, 0]), wrap: false, fit: true },
+    // Honduras: transverse Mercator on 86.5°W
+    honduras: { name: "Honduras", factory: () => d3.geoTransverseMercator().rotate([-86.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

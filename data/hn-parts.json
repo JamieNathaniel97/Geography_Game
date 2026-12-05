@@ -1,0 +1,977 @@
+[
+{
+"iso": "HN-AT",
+"id": "HN-AT",
+"name": "Atlántida",
+"names": [
+"Atlántida",
+"Atlantida",
+"Atlántida Department",
+"Departamento de Atlántida"
+],
+"capitals": [
+"La Ceiba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-AT",
+"info": {
+"abbr": "AT",
+"kind": "Department",
+"pop": 436252,
+"popYear": "2013",
+"area": 4372,
+"flag": false,
+"facts": {
+"local": "Departamento de Atlántida",
+"festival": "The Carnaval de La Ceiba (May)",
+"wonder": "Pico Bonito National Park and Cuero y Salado's manatees",
+"known": "La Ceiba, 'the girlfriend of Honduras', Tela's beaches and the Cangrejal river",
+"club": "Club Deportivo Victoria and Vida",
+"maya": "Garifuna villages of Tela (Triunfo de la Cruz)",
+"reef": "Tela's beaches and Punta Sal",
+"banana": "Standard Fruit (Dole) built La Ceiba; Tela was the United Fruit port"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "hn/HN-AT",
+"capLL": [
+[
+-86.793,
+15.759
+]
+]
+},
+{
+"iso": "HN-IB",
+"id": "HN-IB",
+"name": "Bay Islands",
+"names": [
+"Bay Islands",
+"Bay Islands Department",
+"Departamento de Bay Islands",
+"Islas de la Bahía",
+"Islas de la Bahia"
+],
+"capitals": [
+"Roatán",
+"Roatan",
+"Coxen Hole"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-IB",
+"info": {
+"abbr": "IB",
+"kind": "Department",
+"pop": 62557,
+"popYear": "2013",
+"area": 236,
+"flag": false,
+"facts": {
+"local": "Departamento de Islas de la Bahía",
+"dialect": "Bay Islands English, spoken by most islanders",
+"wonder": "The Mesoamerican Barrier Reef",
+"landmark": "West Bay beach on Roatán and Utila's dive sites",
+"historic": "Pirates' haven; British until 1861",
+"known": "Diving, whale sharks at Utila and cruise ships at Roatán",
+"reef": "The Mesoamerican Barrier Reef, the world's second largest",
+"maya": "Garifuna at Punta Gorda, Roatán, their first landing (1797)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "hn/HN-IB",
+"anchorLL": [
+-86.51,
+16.342
+],
+"capLL": [
+[
+-86.535,
+16.317
+]
+],
+"isles": [
+{
+"center": [
+-86.3,
+16.33
+],
+"ring": [
+[
+-85.75,
+16.33
+],
+[
+-85.769,
+16.392
+],
+[
+-85.824,
+16.45
+],
+[
+-85.911,
+16.5
+],
+[
+-86.025,
+16.538
+],
+[
+-86.158,
+16.562
+],
+[
+-86.3,
+16.57
+],
+[
+-86.442,
+16.562
+],
+[
+-86.575,
+16.538
+],
+[
+-86.689,
+16.5
+],
+[
+-86.776,
+16.45
+],
+[
+-86.831,
+16.392
+],
+[
+-86.85,
+16.33
+],
+[
+-86.831,
+16.268
+],
+[
+-86.776,
+16.21
+],
+[
+-86.689,
+16.16
+],
+[
+-86.575,
+16.122
+],
+[
+-86.442,
+16.098
+],
+[
+-86.3,
+16.09
+],
+[
+-86.158,
+16.098
+],
+[
+-86.025,
+16.122
+],
+[
+-85.911,
+16.16
+],
+[
+-85.824,
+16.21
+],
+[
+-85.769,
+16.268
+]
+]
+}
+]
+},
+{
+"iso": "HN-CH",
+"id": "HN-CH",
+"name": "Choluteca",
+"names": [
+"Choluteca",
+"Choluteca Department",
+"Departamento de Choluteca"
+],
+"capitals": [
+"Choluteca"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-CH",
+"info": {
+"abbr": "CH",
+"kind": "Department",
+"pop": 437618,
+"popYear": "2013",
+"area": 4397,
+"flag": false,
+"facts": {
+"local": "Departamento de Choluteca",
+"river": "Choluteca",
+"known": "The hot southern plain, melons and shrimp farms on the Gulf of Fonseca",
+"landmark": "The Choluteca bridge, left on dry land when Hurricane Mitch moved the river (1998)",
+"reef": "The Gulf of Fonseca's mangroves"
+},
+"coastal": true,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "hn/HN-CH",
+"capLL": [
+[
+-87.192,
+13.3
+]
+]
+},
+{
+"iso": "HN-CL",
+"id": "HN-CL",
+"name": "Colón",
+"names": [
+"Colón",
+"Colon",
+"Colón Department",
+"Departamento de Colón"
+],
+"capitals": [
+"Trujillo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-CL",
+"info": {
+"abbr": "CL",
+"kind": "Department",
+"pop": 309926,
+"popYear": "2013",
+"area": 8276,
+"flag": true,
+"facts": {
+"local": "Departamento de Colón",
+"landmark": "Trujillo's Fortress of Santa Bárbara",
+"historic": "Columbus landed at Trujillo in 1502, his first landing on the American mainland",
+"known": "Trujillo, the Aguán valley's palm oil and Garifuna towns",
+"maya": "Garifuna towns (Santa Fe, Santa Rosa de Aguán)",
+"reef": "Trujillo Bay's beaches",
+"banana": "The Aguán valley's banana and palm-oil plantations"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "hn/HN-CL",
+"capLL": [
+[
+-85.957,
+15.917
+]
+]
+},
+{
+"iso": "HN-CM",
+"id": "HN-CM",
+"name": "Comayagua",
+"names": [
+"Comayagua",
+"Comayagua Department",
+"Departamento de Comayagua"
+],
+"capitals": [
+"Comayagua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-CM",
+"info": {
+"abbr": "CM",
+"kind": "Department",
+"pop": 493466,
+"popYear": "2013",
+"area": 5120,
+"flag": true,
+"facts": {
+"local": "Departamento de Comayagua",
+"landmark": "Comayagua Cathedral, with one of the world's oldest working clocks",
+"historic": "Comayagua, the colonial capital until 1880",
+"known": "Comayagua's colonial centre, the Palmerola air base and its Holy Week carpets",
+"festival": "Holy Week sawdust carpets (alfombras)",
+"banana": "Coffee from the Montecillos hills (Marcala's neighbour)",
+"maya": "Lenca villages"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "hn/HN-CM",
+"capLL": [
+[
+-87.637,
+14.452
+]
+]
+},
+{
+"iso": "HN-CP",
+"id": "HN-CP",
+"name": "Copán",
+"names": [
+"Copán",
+"Copan",
+"Copán Department",
+"Departamento de Copán"
+],
+"capitals": [
+"Santa Rosa de Copán",
+"Santa Rosa de Copan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-CP",
+"info": {
+"abbr": "CP",
+"kind": "Department",
+"pop": 371057,
+"popYear": "2013",
+"area": 3239,
+"flag": true,
+"facts": {
+"local": "Departamento de Copán",
+"landmark": "Copán's ruins: the Hieroglyphic Stairway and the stelae",
+"unesco": "Maya Site of Copán",
+"historic": "Copán, a great Maya city (5th-9th centuries)",
+"known": "The Copán ruins, Santa Rosa's cigars and coffee",
+"drink": "Copán coffee",
+"maya": "Copán, the 'Athens of the Maya world'",
+"banana": "Coffee and Santa Rosa de Copán's tobacco"
+},
+"coastal": false,
+"borders": [
+"Guatemala"
+],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "hn/HN-CP",
+"capLL": [
+[
+-88.779,
+14.767
+]
+]
+},
+{
+"iso": "HN-CR",
+"id": "HN-CR",
+"name": "Cortés",
+"names": [
+"Cortés",
+"Cortes",
+"Cortés Department",
+"Departamento de Cortés"
+],
+"capitals": [
+"San Pedro Sula"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-CR",
+"info": {
+"abbr": "CR",
+"kind": "Department",
+"pop": 1562394,
+"popYear": "2013",
+"area": 3911,
+"flag": false,
+"facts": {
+"local": "Departamento de Cortés",
+"known": "San Pedro Sula, the industrial capital, and Puerto Cortés, Central America's biggest port",
+"club": "Real España and Marathón",
+"company": "The maquila (garment) factories and Puerto Cortés",
+"city": "San Pedro Sula",
+"landmark": "Omoa's Spanish fort (San Fernando)",
+"banana": "The banana boom's railways reached San Pedro Sula",
+"reef": "Omoa's beaches",
+"maya": "Garifuna villages near Puerto Cortés"
+},
+"coastal": true,
+"borders": [
+"Guatemala"
+],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "hn/HN-CR",
+"capLL": [
+[
+-88.025,
+15.505
+]
+]
+},
+{
+"iso": "HN-EP",
+"id": "HN-EP",
+"name": "El Paraíso",
+"names": [
+"El Paraíso",
+"El Paraiso",
+"El Paraíso Department",
+"Departamento de El Paraíso"
+],
+"capitals": [
+"Yuscarán",
+"Yuscaran"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-EP",
+"info": {
+"abbr": "EP",
+"kind": "Department",
+"pop": 444507,
+"popYear": "2013",
+"area": 7218,
+"flag": false,
+"facts": {
+"local": "Departamento de El Paraíso",
+"known": "Danlí's cigars and the Nicaraguan border",
+"festival": "The Danlí Corn Festival (August)",
+"banana": "Coffee and Danlí's cigar factories"
+},
+"coastal": false,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "hn/HN-EP",
+"capLL": [
+[
+-86.851,
+13.944
+]
+]
+},
+{
+"iso": "HN-FM",
+"id": "HN-FM",
+"name": "Francisco Morazán",
+"names": [
+"Francisco Morazán",
+"Francisco Morazan",
+"Francisco Morazán Department",
+"Departamento de Francisco Morazán",
+"Morazán"
+],
+"capitals": [
+"Tegucigalpa",
+"Tegucigalpa M.D.C."
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-FM",
+"info": {
+"abbr": "FM",
+"kind": "Department",
+"pop": 1508906,
+"popYear": "2013",
+"area": 8580,
+"flag": true,
+"facts": {
+"local": "Departamento de Francisco Morazán",
+"demonym": "Capitalino (Tegucigalpa)",
+"dish": "Baleadas (tortillas with beans and cream) and plato típico",
+"drink": "Coffee and horchata",
+"club": "Club Olimpia and Motagua",
+"landmark": "Tegucigalpa's cathedral and the Valle de Ángeles colonial village",
+"historic": "Tegucigalpa, a silver-mining town, capital since 1880",
+"person": "Francisco Morazán (Central American federal president, born in Tegucigalpa)",
+"known": "The capital, Tegucigalpa and Comayagüela, and La Tigra's cloud forest",
+"company": "Banco Atlántida and Hondutel",
+"banana": "Coffee farms in the hills round the capital",
+"wonder": "La Tigra National Park"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "hn/HN-FM",
+"capLL": [
+[
+-87.207,
+14.072
+]
+]
+},
+{
+"iso": "HN-GD",
+"id": "HN-GD",
+"name": "Gracias a Dios",
+"names": [
+"Gracias a Dios",
+"Gracias a Dios Department",
+"Departamento de Gracias a Dios",
+"La Mosquitia",
+"Mosquitia"
+],
+"capitals": [
+"Puerto Lempira"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-GD",
+"info": {
+"abbr": "GD",
+"kind": "Department",
+"pop": 90765,
+"popYear": "2013",
+"area": 15876,
+"flag": false,
+"facts": {
+"local": "Departamento de Gracias a Dios",
+"dialect": "Miskito, spoken by most",
+"wonder": "The Río Plátano Biosphere Reserve",
+"unesco": "Río Plátano Biosphere Reserve",
+"known": "La Mosquitia: rainforest, lagoons and no roads to the rest of the country",
+"maya": "Ciudad Blanca, the 'Lost City of the Monkey God' (found 2015)",
+"reef": "The Caratasca lagoon"
+},
+"coastal": true,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "hn/HN-GD",
+"notTypo": [
+"Gracias"
+],
+"capLL": [
+[
+-83.776,
+15.264
+]
+]
+},
+{
+"iso": "HN-IN",
+"id": "HN-IN",
+"name": "Intibucá",
+"names": [
+"Intibucá",
+"Intibuca",
+"Intibucá Department",
+"Departamento de Intibucá"
+],
+"capitals": [
+"La Esperanza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-IN",
+"info": {
+"abbr": "IN",
+"kind": "Department",
+"pop": 232553,
+"popYear": "2013",
+"area": 3126,
+"flag": false,
+"facts": {
+"local": "Departamento de Intibucá",
+"dialect": "Lenca heritage (the language is gone)",
+"known": "La Esperanza, the highest city, and its Lenca people",
+"maya": "Lenca heritage",
+"banana": "Potatoes and strawberries of the highlands"
+},
+"coastal": false,
+"borders": [
+"El Salvador"
+],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "hn/HN-IN",
+"capLL": [
+[
+-88.177,
+14.311
+]
+]
+},
+{
+"iso": "HN-LP",
+"id": "HN-LP",
+"name": "La Paz",
+"names": [
+"La Paz",
+"La Paz Department",
+"Departamento de La Paz"
+],
+"capitals": [
+"La Paz"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-LP",
+"info": {
+"abbr": "LP",
+"kind": "Department",
+"pop": 198926,
+"popYear": "2013",
+"area": 2534,
+"flag": false,
+"facts": {
+"local": "Departamento de La Paz",
+"known": "Marcala's prized coffee and Lenca villages",
+"maya": "Lenca villages",
+"banana": "Marcala coffee, Honduras's first with a designation of origin"
+},
+"coastal": false,
+"borders": [
+"El Salvador"
+],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "hn/HN-LP",
+"capLL": [
+[
+-87.672,
+14.32
+]
+]
+},
+{
+"iso": "HN-LE",
+"id": "HN-LE",
+"name": "Lempira",
+"names": [
+"Lempira",
+"Lempira Department",
+"Departamento de Lempira"
+],
+"capitals": [
+"Gracias"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-LE",
+"info": {
+"abbr": "LE",
+"kind": "Department",
+"pop": 321179,
+"popYear": "2013",
+"area": 4285,
+"flag": false,
+"facts": {
+"local": "Departamento de Lempira",
+"high": "Cerro Las Minas (2,870 m), Honduras's highest, in Celaque National Park",
+"wonder": "Celaque National Park's cloud forest",
+"historic": "Named after Lempira, the Lenca chief who fought the Spanish",
+"person": "Lempira (Lenca leader, died 1537; the currency is named after him)",
+"known": "Gracias, the first Spanish capital of Central America's audiencia, and Celaque",
+"maya": "Lenca pottery and the Guancascos festivals"
+},
+"coastal": false,
+"borders": [
+"El Salvador"
+],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "hn/HN-LE",
+"notTypo": [
+"Gracias a Dios"
+],
+"capLL": [
+[
+-88.582,
+14.59
+]
+]
+},
+{
+"iso": "HN-OC",
+"id": "HN-OC",
+"name": "Ocotepeque",
+"names": [
+"Ocotepeque",
+"Ocotepeque Department",
+"Departamento de Ocotepeque"
+],
+"capitals": [
+"Nueva Ocotepeque",
+"Ocotepeque"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-OC",
+"info": {
+"abbr": "OC",
+"kind": "Department",
+"pop": 146030,
+"popYear": "2013",
+"area": 1630,
+"flag": true,
+"facts": {
+"local": "Departamento de Ocotepeque",
+"known": "The 'Trifinio' where Honduras, Guatemala and El Salvador meet",
+"wonder": "Montecristo-Trifinio's cloud forest"
+},
+"coastal": false,
+"borders": [
+"El Salvador",
+"Guatemala"
+],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "hn/HN-OC",
+"capLL": [
+[
+-89.183,
+14.433
+]
+]
+},
+{
+"iso": "HN-OL",
+"id": "HN-OL",
+"name": "Olancho",
+"names": [
+"Olancho",
+"Olancho Department",
+"Departamento de Olancho"
+],
+"capitals": [
+"Juticalpa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-OL",
+"info": {
+"abbr": "OL",
+"kind": "Department",
+"pop": 520761,
+"popYear": "2013",
+"area": 24057,
+"flag": true,
+"facts": {
+"local": "Departamento de Olancho",
+"demonym": "Olanchano",
+"known": "The largest department: cattle ranches, forests and the 'Texas of Honduras'",
+"wonder": "Sierra de Agalta National Park",
+"landmark": "The Cuevas de Talgua (the 'Caves of the Glowing Skulls')",
+"historic": "Talgua's 3,000-year-old ossuaries"
+},
+"coastal": false,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "hn/HN-OL",
+"capLL": [
+[
+-86.219,
+14.665
+]
+]
+},
+{
+"iso": "HN-SB",
+"id": "HN-SB",
+"name": "Santa Bárbara",
+"names": [
+"Santa Bárbara",
+"Santa Barbara",
+"Santa Bárbara Department",
+"Departamento de Santa Bárbara"
+],
+"capitals": [
+"Santa Bárbara",
+"Santa Barbara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-SB",
+"info": {
+"abbr": "SB",
+"kind": "Department",
+"pop": 421337,
+"popYear": "2013",
+"area": 5024,
+"flag": true,
+"facts": {
+"local": "Departamento de Santa Bárbara",
+"known": "Jipijapa palm hats and baskets, coffee and Lake Yojoa's west shore",
+"wonder": "Lake Yojoa, the largest lake",
+"banana": "Coffee and the jipijapa crafts"
+},
+"coastal": false,
+"borders": [
+"Guatemala"
+],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "hn/HN-SB",
+"capLL": [
+[
+-88.233,
+14.917
+]
+]
+},
+{
+"iso": "HN-VA",
+"id": "HN-VA",
+"name": "Valle",
+"names": [
+"Valle",
+"Valle Department",
+"Departamento de Valle"
+],
+"capitals": [
+"Nacaome"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-VA",
+"info": {
+"abbr": "VA",
+"kind": "Department",
+"pop": 174511,
+"popYear": "2013",
+"area": 1665,
+"flag": false,
+"facts": {
+"local": "Departamento de Valle",
+"known": "Amapala, a port on Tigre Island in the Gulf of Fonseca",
+"reef": "Amapala and the Gulf of Fonseca islands"
+},
+"coastal": true,
+"borders": [
+"El Salvador"
+],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "hn/HN-VA",
+"capLL": [
+[
+-87.493,
+13.531
+]
+]
+},
+{
+"iso": "HN-YO",
+"id": "HN-YO",
+"name": "Yoro",
+"names": [
+"Yoro",
+"Yoro Department",
+"Departamento de Yoro"
+],
+"capitals": [
+"Yoro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HN-YO",
+"info": {
+"abbr": "YO",
+"kind": "Department",
+"pop": 570595,
+"popYear": "2013",
+"area": 7781,
+"flag": false,
+"facts": {
+"local": "Departamento de Yoro",
+"known": "The 'rain of fish' (Lluvia de Peces), said to fall every year",
+"festival": "The Festival de la Lluvia de Peces",
+"banana": "Banana plantations of El Progreso, a United Fruit town",
+"city": "El Progreso"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "hn/HN-YO",
+"capLL": [
+[
+-87.135,
+15.14
+]
+]
+}
+]

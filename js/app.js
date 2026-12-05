@@ -313,6 +313,9 @@
     // Costa Rica: 7 provinces, Cocos Island in a framed inset; games 5 and 6 use the flags
     cr: { a3: "CRI", name: "Costa Rica", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "costarica", count: 7, lang: "Spanish", cont: "North America",
       specials: [["National park or volcano", "park"], ["Wildlife", "wildlife"], ["Coffee or ecotourism", "coffee"]] },
+    // Honduras: 18 departments, the Bay Islands in an oval; no flag games (7 flags of 18, on their cards)
+    hn: { a3: "HND", name: "Honduras", noun: "department", nouns: "departments", Nouns: "Departments", style: "honduras", count: 18, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Maya site or Garifuna heritage", "maya"], ["Reef, island or beach", "reef"], ["Coffee or banana history", "banana"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
