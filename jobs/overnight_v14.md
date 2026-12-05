@@ -148,3 +148,11 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   - Decisions to check: the capitals games use each region's largest town (Barda for Karabakh, Shamkir for Gazakh-Tovuz,
     Imishli for Mil-Mughan); East Zangezur sits them out. Nagorno-Karabakh's dispute card already reads as history (no
     change). Listed in Europe and Asia.
+- **Iraq** ([Iraq_plan.md](../Iraq_plan.md)): 19 governorates, Halabja included (in force since parliament's vote of 14
+  April 2025): geoBoundaries' 18, Halabja from OpenStreetMap's district (credited) cut out of Sulaymaniyah; the 2024
+  census (46,118,793); no flag games; the Kurdistan Region and Federal Iraq as a region filter. `--maps iq`: 19 parts, all
+  open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the filters show 4
+  and 15.
+  - Decisions to check: two new builder options, `ADD` (a part cut from another file out of its host) and `FILL_A3`
+    (parts fitted to Natural Earth's outline, which closed white slivers along the borders). Kirkuk is in Federal Iraq's
+    filter, with the dispute on its card. The census figures are from the governorates' articles.

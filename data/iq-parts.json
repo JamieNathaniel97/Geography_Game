@@ -1,0 +1,977 @@
+[
+{
+"iso": "IQ-AN",
+"id": "IQ-AN",
+"name": "Al Anbar Governorate",
+"names": [
+"Al Anbar Governorate",
+"Al Anbar",
+"Anbar",
+"Al-Anbar",
+"Anbar Governorate"
+],
+"capitals": [
+"Ramadi",
+"Ar-Ramadi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-AN",
+"info": {
+"abbr": "AN",
+"kind": "Governorate",
+"pop": 2004418,
+"popYear": "2024",
+"area": 138501,
+"flag": false,
+"facts": {
+"local": "محافظة الأنبار (Muhafazat al-Anbar)",
+"wonder": "The western desert and Lake Habbaniyah",
+"landmark": "Haditha's dam and the water wheels (norias) of Hit and Haditha",
+"known": "Iraq's largest governorate, the desert road to Jordan and Syria, Ramadi and Fallujah",
+"site": "Hit's bitumen springs and the ruins of Anah",
+"river": "Euphrates",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Jordan",
+"Saudi Arabia",
+"Syria"
+],
+"areaRank": 1,
+"of": 19
+},
+"flagKey": "iq/IQ-AN",
+"capLL": [
+[
+43.301,
+33.419
+]
+]
+},
+{
+"iso": "IQ-QA",
+"id": "IQ-QA",
+"name": "Al-Qādisiyyah Governorate",
+"names": [
+"Al-Qādisiyyah Governorate",
+"Al-Qādisiyyah",
+"Qadisiyah",
+"Al-Qadisiyah",
+"Al-Qadisiyyah",
+"Diwaniyah"
+],
+"capitals": [
+"Al Diwaniyah",
+"Diwaniyah",
+"Ad-Diwaniyah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-QA",
+"info": {
+"abbr": "QA",
+"kind": "Governorate",
+"pop": 1477310,
+"popYear": "2024",
+"area": 8153,
+"flag": false,
+"facts": {
+"local": "محافظة القادسية (Muhafazat al-Qadisiyyah)",
+"historic": "Nippur, the holy city of Sumer; the Battle of al-Qadisiyyah (636)",
+"known": "Diwaniyah's rice and wheat farms",
+"site": "Nippur",
+"river": "Euphrates",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 19
+},
+"flagKey": "iq/IQ-QA",
+"capLL": [
+[
+44.925,
+31.99
+]
+]
+},
+{
+"iso": "IQ-BB",
+"id": "IQ-BB",
+"name": "Babylon Governorate",
+"names": [
+"Babylon Governorate",
+"Babylon",
+"Babil",
+"Babil Governorate"
+],
+"capitals": [
+"Hillah",
+"Al-Hillah",
+"Hilla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-BB",
+"info": {
+"abbr": "BB",
+"kind": "Governorate",
+"pop": 2482324,
+"popYear": "2024",
+"area": 5119,
+"flag": false,
+"facts": {
+"local": "محافظة بابل (Muhafazat Babil)",
+"landmark": "The ruins of Babylon and the reconstructed Ishtar Gate's foundations",
+"unesco": "Babylon (2019)",
+"historic": "Babylon, Hammurabi's and Nebuchadnezzar's capital, with the legendary Hanging Gardens",
+"known": "Babylon, and Hillah on the Euphrates",
+"site": "Babylon and Kish",
+"river": "Euphrates (the Shatt al-Hillah)",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 19
+},
+"flagKey": "iq/IQ-BB",
+"capLL": [
+[
+44.42,
+32.479
+]
+]
+},
+{
+"iso": "IQ-BG",
+"id": "IQ-BG",
+"name": "Baghdad Governorate",
+"names": [
+"Baghdad Governorate",
+"Baghdad"
+],
+"capitals": [
+"Baghdad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-BG",
+"info": {
+"abbr": "BG",
+"kind": "Governorate",
+"pop": 9780429,
+"popYear": "2024",
+"area": 5200,
+"flag": false,
+"facts": {
+"local": "محافظة بغداد (Muhafazat Baghdad)",
+"demonym": "Baghdadi",
+"dish": "Masgouf (grilled carp) and kebab",
+"drink": "Strong sweet tea (chai)",
+"club": "Al-Zawraa, Al-Quwa Al-Jawiya and Al-Shorta",
+"landmark": "Al-Mustansiriya Madrasa, the Kadhimiya Shrine and the Monument of Liberty",
+"historic": "Baghdad, the Abbasid capital founded in 762, centre of the Islamic Golden Age (the House of Wisdom)",
+"known": "The capital on the Tigris, the 'Round City' of The Thousand and One Nights",
+"company": "Iraqi Airways and Asiacell",
+"site": "Ctesiphon's arch (Taq Kasra), the Persian capital just to the south",
+"river": "Tigris",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 19
+},
+"flagKey": "iq/IQ-BG",
+"capLL": [
+[
+44.366,
+33.315
+]
+]
+},
+{
+"iso": "IQ-BA",
+"id": "IQ-BA",
+"name": "Basra Governorate",
+"names": [
+"Basra Governorate",
+"Basra",
+"Basrah",
+"Al-Basrah"
+],
+"capitals": [
+"Basra",
+"Basrah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-BA",
+"info": {
+"abbr": "BA",
+"kind": "Governorate",
+"pop": 3664168,
+"popYear": "2024",
+"area": 19070,
+"flag": false,
+"facts": {
+"local": "محافظة البصرة (Muhafazat al-Basra)",
+"dialect": "Southern Mesopotamian Arabic",
+"dish": "Masgouf and Basra dates",
+"club": "Al-Minaa",
+"landmark": "The Shatt al-Arab corniche and the old Basra canals",
+"historic": "Basra, founded in 636, the port of Sinbad the Sailor's tales",
+"known": "Iraq's oil capital and only port, Umm Qasr, on the Shatt al-Arab",
+"company": "Basra Oil Company and Rumaila oil field",
+"unesco": "The Ahwar of Southern Iraq (the Hammar marshes, shared)",
+"river": "Shatt al-Arab, where the Tigris and Euphrates meet",
+"site": "Old Basra (Zubayr)",
+"krd": "Federal Iraq"
+},
+"coastal": true,
+"borders": [
+"Iran",
+"Kuwait"
+],
+"areaRank": 7,
+"of": 19
+},
+"flagKey": "iq/IQ-BA",
+"capLL": [
+[
+47.783,
+30.508
+]
+]
+},
+{
+"iso": "IQ-DQ",
+"id": "IQ-DQ",
+"name": "Dhi Qar Governorate",
+"names": [
+"Dhi Qar Governorate",
+"Dhi Qar",
+"Thi Qar"
+],
+"capitals": [
+"Nasiriyah",
+"An-Nasiriyah",
+"Nasiriya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-DQ",
+"info": {
+"abbr": "DQ",
+"kind": "Governorate",
+"pop": 2499468,
+"popYear": "2024",
+"area": 12900,
+"flag": false,
+"facts": {
+"local": "محافظة ذي قار (Muhafazat Dhi Qar)",
+"landmark": "The Great Ziggurat of Ur",
+"unesco": "The Ahwar of Southern Iraq: the marshes and the cities of Ur, Uruk and Eridu",
+"historic": "Ur, Uruk and Eridu, the first cities of Sumer; Ur, Abraham's birthplace in tradition",
+"known": "The Ziggurat of Ur and the central marshes",
+"site": "Ur and Uruk, where writing began",
+"river": "Euphrates and the Central Marshes",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 19
+},
+"flagKey": "iq/IQ-DQ",
+"capLL": [
+[
+46.257,
+31.044
+]
+]
+},
+{
+"iso": "IQ-DI",
+"id": "IQ-DI",
+"name": "Diyala Governorate",
+"names": [
+"Diyala Governorate",
+"Diyala"
+],
+"capitals": [
+"Baqubah",
+"Baquba",
+"Baqouba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-DI",
+"info": {
+"abbr": "DI",
+"kind": "Governorate",
+"pop": 1934504,
+"popYear": "2024",
+"area": 14700,
+"flag": false,
+"facts": {
+"local": "محافظة ديالى (Muhafazat Diyala)",
+"dish": "Diyala's oranges and pomegranates",
+"known": "Its orchards along the Diyala and the road to Iran",
+"site": "Eshnunna (Tell Asmar)",
+"river": "Diyala",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 11,
+"of": 19
+},
+"flagKey": "iq/IQ-DI",
+"capLL": [
+[
+44.655,
+33.746
+]
+]
+},
+{
+"iso": "IQ-DA",
+"id": "IQ-DA",
+"name": "Duhok Governorate",
+"names": [
+"Duhok Governorate",
+"Duhok",
+"Dohuk",
+"Dahuk"
+],
+"capitals": [
+"Duhok",
+"Dohuk",
+"Dahuk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-DA",
+"info": {
+"abbr": "DA",
+"kind": "Governorate",
+"pop": 1599871,
+"popYear": "2024",
+"area": 10956,
+"flag": false,
+"facts": {
+"local": "پارێزگای دھۆک (Duhok)",
+"dialect": "Kurmanji Kurdish (Badini); Assyrian Neo-Aramaic in its villages",
+"landmark": "Amadiya, a town on a mountain top",
+"historic": "Assyrian and Yazidi homeland: Lalish, the Yazidis' holiest shrine",
+"known": "Amadiya, Lalish and the mountain resorts near Turkey",
+"site": "Lalish temple and the Khinis reliefs of Sennacherib",
+"river": "Khabur and Great Zab",
+"krd": "Kurdistan Region"
+},
+"coastal": false,
+"borders": [
+"Syria",
+"Turkey"
+],
+"areaRank": 13,
+"of": 19
+},
+"flagKey": "iq/IQ-DA",
+"capLL": [
+[
+42.999,
+36.867
+]
+]
+},
+{
+"iso": "IQ-AR",
+"id": "IQ-AR",
+"name": "Erbil Governorate",
+"names": [
+"Erbil Governorate",
+"Erbil",
+"Arbil",
+"Hewlêr",
+"Hawler"
+],
+"capitals": [
+"Erbil",
+"Arbil",
+"Hewlêr",
+"Hawler"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-AR",
+"info": {
+"abbr": "AR",
+"kind": "Governorate",
+"pop": 2517534,
+"popYear": "2024",
+"area": 14872,
+"flag": false,
+"facts": {
+"local": "پارێزگای ھەولێر (Hewlêr)",
+"dialect": "Sorani Kurdish",
+"high": "Cheekha Dar (3,611 m), Iraq's highest",
+"landmark": "Erbil Citadel",
+"unesco": "Erbil Citadel",
+"historic": "Arbela, lived in continuously for about 6,000 years",
+"known": "The Kurdistan Region's capital and its citadel",
+"company": "Korek Telecom",
+"club": "Erbil SC",
+"site": "Erbil Citadel",
+"river": "Great Zab and Little Zab",
+"krd": "Kurdistan Region"
+},
+"coastal": false,
+"borders": [
+"Iran",
+"Turkey"
+],
+"areaRank": 10,
+"of": 19
+},
+"flagKey": "iq/IQ-AR",
+"capLL": [
+[
+44.009,
+36.191
+]
+]
+},
+{
+"iso": "IQ-HA",
+"id": "IQ-HA",
+"name": "Halabja Governorate",
+"names": [
+"Halabja Governorate",
+"Halabja",
+"Helebce",
+"Halabjah"
+],
+"capitals": [
+"Halabja",
+"Helebce",
+"Halabjah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-HA",
+"info": {
+"abbr": "HA",
+"kind": "Governorate",
+"pop": 113926,
+"popYear": "2024",
+"area": 889,
+"flag": false,
+"facts": {
+"local": "پارێزگای ھەڵەبجە (Helebce)",
+"dialect": "Sorani Kurdish (Hawrami in the mountains)",
+"landmark": "The Halabja Monument and memorial",
+"historic": "The chemical attack of 16 March 1988 killed about 5,000 people",
+"known": "'The city of peace', its pomegranates and the Hawraman mountains",
+"dish": "Halabja pomegranates",
+"river": "Sirwan",
+"krd": "Kurdistan Region"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 19,
+"of": 19
+},
+"flagKey": "iq/IQ-HA",
+"capLL": [
+[
+45.986,
+35.178
+]
+]
+},
+{
+"iso": "IQ-KA",
+"id": "IQ-KA",
+"name": "Karbala Governorate",
+"names": [
+"Karbala Governorate",
+"Karbala",
+"Kerbala"
+],
+"capitals": [
+"Karbala",
+"Kerbala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-KA",
+"info": {
+"abbr": "KA",
+"kind": "Governorate",
+"pop": 1754065,
+"popYear": "2024",
+"area": 5034,
+"flag": false,
+"facts": {
+"local": "محافظة كربلاء (Muhafazat Karbala)",
+"landmark": "The Imam Husayn and Al-Abbas shrines",
+"historic": "The Battle of Karbala (680), where Husayn was killed",
+"known": "One of Shia Islam's holiest cities; the Arbaeen pilgrimage brings millions",
+"festival": "Arbaeen, one of the largest gatherings in the world",
+"site": "Al-Ukhaidir Fortress (8th century)",
+"river": "Euphrates and Lake Razzaza",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 19
+},
+"flagKey": "iq/IQ-KA",
+"capLL": [
+[
+44.024,
+32.616
+]
+]
+},
+{
+"iso": "IQ-KI",
+"id": "IQ-KI",
+"name": "Kirkuk Governorate",
+"names": [
+"Kirkuk Governorate",
+"Kirkuk",
+"Kerkuk",
+"Ta'mim",
+"At-Ta'mim"
+],
+"capitals": [
+"Kirkuk",
+"Kerkuk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-KI",
+"info": {
+"abbr": "KI",
+"kind": "Governorate",
+"pop": 2034627,
+"popYear": "2024",
+"area": 9679,
+"flag": false,
+"facts": {
+"local": "محافظة كركوك (Muhafazat Kirkuk)",
+"dialect": "Arabic, Kurdish and Turkmen",
+"landmark": "Kirkuk Citadel and Baba Gurgur's eternal flame",
+"historic": "Arrapha; disputed between Baghdad and the Kurdistan Region (Article 140 of the constitution)",
+"known": "Its oil fields and its mix of Kurds, Arabs and Turkmen",
+"company": "North Oil Company (Baba Gurgur field, struck in 1927)",
+"site": "Kirkuk Citadel",
+"river": "Little Zab",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 19
+},
+"flagKey": "iq/IQ-KI",
+"capLL": [
+[
+44.392,
+35.468
+]
+]
+},
+{
+"iso": "IQ-MA",
+"id": "IQ-MA",
+"name": "Maysan Governorate",
+"names": [
+"Maysan Governorate",
+"Maysan",
+"Misan"
+],
+"capitals": [
+"Amarah",
+"Al-Amarah",
+"Amara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-MA",
+"info": {
+"abbr": "MA",
+"kind": "Governorate",
+"pop": 1293636,
+"popYear": "2024",
+"area": 16072,
+"flag": false,
+"facts": {
+"local": "محافظة ميسان (Muhafazat Maysan)",
+"wonder": "The Central and Hawizeh marshes",
+"known": "The Marsh Arabs' reed houses (mudhif) and water buffalo",
+"unesco": "The Ahwar of Southern Iraq (Hawizeh marshes, shared)",
+"site": "The mudhif reed guesthouses",
+"river": "Tigris and the Hawizeh Marshes",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 9,
+"of": 19
+},
+"flagKey": "iq/IQ-MA",
+"capLL": [
+[
+47.164,
+31.836
+]
+]
+},
+{
+"iso": "IQ-MU",
+"id": "IQ-MU",
+"name": "Muthanna Governorate",
+"names": [
+"Muthanna Governorate",
+"Muthanna",
+"Al-Muthanna"
+],
+"capitals": [
+"Samawah",
+"As-Samawah",
+"Samawa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-MU",
+"info": {
+"abbr": "MU",
+"kind": "Governorate",
+"pop": 1043087,
+"popYear": "2024",
+"area": 51740,
+"flag": false,
+"facts": {
+"local": "محافظة المثنى (Muhafazat al-Muthanna)",
+"wonder": "The southern desert (Badiyat al-Sham)",
+"known": "Iraq's emptiest desert, to Saudi Arabia",
+"unesco": "The Ahwar of Southern Iraq: Uruk's ruins (Warka)",
+"site": "Uruk (Warka), Gilgamesh's city",
+"river": "Euphrates",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Kuwait",
+"Saudi Arabia"
+],
+"areaRank": 2,
+"of": 19
+},
+"flagKey": "iq/IQ-MU",
+"capLL": [
+[
+45.294,
+31.332
+]
+]
+},
+{
+"iso": "IQ-NA",
+"id": "IQ-NA",
+"name": "Najaf Governorate",
+"names": [
+"Najaf Governorate",
+"Najaf",
+"An-Najaf"
+],
+"capitals": [
+"Najaf",
+"An-Najaf"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-NA",
+"info": {
+"abbr": "NA",
+"kind": "Governorate",
+"pop": 1950833,
+"popYear": "2024",
+"area": 28824,
+"flag": false,
+"facts": {
+"local": "محافظة النجف (Muhafazat an-Najaf)",
+"landmark": "The Imam Ali Shrine and Wadi al-Salam, the world's largest cemetery",
+"historic": "Najaf, centre of Shia learning (its hawza) for a thousand years",
+"known": "The Imam Ali Shrine and its seminaries",
+"site": "Al-Hirah, the Lakhmid capital",
+"river": "Euphrates (the Kufa branch)",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 19
+},
+"flagKey": "iq/IQ-NA",
+"capLL": [
+[
+44.336,
+32.0
+]
+]
+},
+{
+"iso": "IQ-NI",
+"id": "IQ-NI",
+"name": "Nineveh Governorate",
+"names": [
+"Nineveh Governorate",
+"Nineveh",
+"Ninawa",
+"Ninewa"
+],
+"capitals": [
+"Mosul",
+"Al-Mawsil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-NI",
+"info": {
+"abbr": "NI",
+"kind": "Governorate",
+"pop": 4261980,
+"popYear": "2024",
+"area": 37323,
+"flag": false,
+"facts": {
+"local": "محافظة نينوى (Muhafazat Ninawa)",
+"dialect": "Arabic, Kurdish, Syriac, Turkmen and the Yazidis' Kurmanji",
+"landmark": "The Great Mosque of al-Nuri's leaning minaret (rebuilt)",
+"unesco": "Hatra",
+"historic": "Nineveh, the Assyrian capital, and Nimrud",
+"known": "Mosul, Iraq's second city, retaken from ISIS in 2017, and the Nineveh Plains",
+"city": "Mosul",
+"site": "Nineveh, Nimrud and Hatra",
+"river": "Tigris",
+"dish": "Mosul's kubba",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 3,
+"of": 19
+},
+"flagKey": "iq/IQ-NI",
+"capLL": [
+[
+43.13,
+36.34
+]
+]
+},
+{
+"iso": "IQ-SD",
+"id": "IQ-SD",
+"name": "Saladin Governorate",
+"names": [
+"Saladin Governorate",
+"Saladin",
+"Salah al-Din",
+"Salahuddin",
+"Salah ad-Din"
+],
+"capitals": [
+"Tikrit",
+"Tikrit"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-SD",
+"info": {
+"abbr": "SD",
+"kind": "Governorate",
+"pop": 1774542,
+"popYear": "2024",
+"area": 24751,
+"flag": false,
+"facts": {
+"local": "محافظة صلاح الدين (Muhafazat Salah ad-Din)",
+"landmark": "The Great Mosque of Samarra's spiral minaret (Malwiya)",
+"unesco": "Samarra Archaeological City and Ashur",
+"historic": "Samarra, the Abbasid capital (836-892); Ashur, the first Assyrian capital",
+"known": "Samarra's spiral minaret, Tikrit (Saladin's birthplace) and the Baiji refinery",
+"person": "Saladin (born in Tikrit, 1137)",
+"site": "Samarra and Ashur",
+"river": "Tigris",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 19
+},
+"flagKey": "iq/IQ-SD",
+"capLL": [
+[
+43.678,
+34.607
+]
+]
+},
+{
+"iso": "IQ-SU",
+"id": "IQ-SU",
+"name": "Sulaymaniyah Governorate",
+"names": [
+"Sulaymaniyah Governorate",
+"Sulaymaniyah",
+"Sulaimaniyah",
+"Al-Sulaimaniyah",
+"Slemani",
+"Silêmanî"
+],
+"capitals": [
+"Sulaymaniyah",
+"Sulaimaniyah",
+"Slemani",
+"Sulaymaniya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-SU",
+"info": {
+"abbr": "SU",
+"kind": "Governorate",
+"pop": 2287798,
+"popYear": "2024",
+"area": 19255,
+"flag": false,
+"facts": {
+"local": "پارێزگای سلێمانی (Silêmanî)",
+"dialect": "Sorani Kurdish",
+"landmark": "The Amna Suraka museum and the Grand Bazaar",
+"historic": "Founded in 1784 by the Baban princes",
+"known": "The Kurdistan Region's cultural capital, Dukan Lake and the mountains",
+"festival": "Newroz (Kurdish new year, 21 March)",
+"site": "Jarmo, one of the first farming villages",
+"river": "Little Zab (Lake Dukan) and Diyala (Sirwan)",
+"krd": "Kurdistan Region"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 6,
+"of": 19
+},
+"flagKey": "iq/IQ-SU",
+"capLL": [
+[
+45.435,
+35.557
+]
+]
+},
+{
+"iso": "IQ-WA",
+"id": "IQ-WA",
+"name": "Wasit Governorate",
+"names": [
+"Wasit Governorate",
+"Wasit"
+],
+"capitals": [
+"Kut",
+"Al-Kut"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "IQ-WA",
+"info": {
+"abbr": "WA",
+"kind": "Governorate",
+"pop": 1644273,
+"popYear": "2024",
+"area": 17153,
+"flag": false,
+"facts": {
+"local": "محافظة واسط (Muhafazat Wasit)",
+"historic": "The Siege of Kut (1915-1916)",
+"known": "Kut on the Tigris and its barrage",
+"site": "Wasit, the Umayyad city",
+"river": "Tigris (the Kut Barrage)",
+"krd": "Federal Iraq"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 8,
+"of": 19
+},
+"flagKey": "iq/IQ-WA",
+"capLL": [
+[
+45.819,
+32.512
+]
+]
+}
+]

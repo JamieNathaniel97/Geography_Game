@@ -300,6 +300,10 @@
     // Azerbaijan: the 14 economic regions of 2021 (dissolved from Natural Earth's districts); no flag games
     az: { a3: "AZE", name: "Azerbaijan", noun: "region", nouns: "regions", Nouns: "Economic regions", style: "azerbaijan", count: 14, noFlags: true, lang: "Azerbaijani", cont: ["Europe", "Asia"],
       specials: [["Oil or gas", "oil"], ["Mud volcanoes or nature", "nature"], ["Carpet or mugham", "carpet"]] },
+    // Iraq: 19 governorates (Halabja since 2025, cut from Sulaymaniyah with OpenStreetMap's district, credited), the Kurdistan Region as a region filter; no flag games
+    iq: { a3: "IRQ", name: "Iraq", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "iraq", count: 19, noFlags: true, lang: "Arabic and Kurdish", cont: "Asia",
+      credit: "Halabja: © OpenStreetMap contributors (ODbL).", groupField: "krd", groups: [["krd", "Kurdistan Region"], ["fed", "Federal Iraq"]],
+      specials: [["Ancient site", "site"], ["Tigris, Euphrates or marshes", "river"], ["Kurdistan Region or Federal Iraq", "krd"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

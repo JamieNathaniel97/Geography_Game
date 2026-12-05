@@ -31,10 +31,14 @@ The config module has:
                     (`file` in tools/downloads/<code>/, `name` its name field), each dissolved from its `groups` entry
                     {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
                     dissolved into the 5 planning regions)
+  ADD               {code: dict(file, field, value, within)}: a part taken from another file (in tools/downloads/<code>/) and cut
+                    out of the part it sits in (Iraq's Halabja, from OpenStreetMap's district, out of Sulaymaniyah)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
   MIN_PIECE         square degrees: pieces of a part smaller than this are left off (specks in the source)
   CARVE             True: overlapping parts are cut out of the larger ones (Kazakhstan's cities inside their regions)
   CLIP_A3           True: the parts are cut to Natural Earth's outline of the country (Nepal: its claim to Kalapani, governed by India)
+  FILL_A3           True: the parts are fitted to Natural Earth's outline of the country (cut to it, and the uncovered pieces given
+                    to the part they touch most), so the grey neighbours meet them with no white slivers (Iraq's geoBoundaries borders)
   CONT              the continent (default "Europe")
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
                     the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
@@ -371,6 +375,13 @@ def main(code):
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    for c, a in getattr(cfg, "ADD", {}).items():  # a part cut from another file out of the part it sits in (Iraq's Halabja,
+        # from OpenStreetMap's district, out of Sulaymaniyah: no boundaries file has the 19th governorate of 2025 yet)
+        g = gpd.read_file(dl / a["file"])
+        piece = polygonal(shapely.make_valid(unary_union(list(g[g[a["field"]] == a["value"]].geometry))))
+        host = f"{prefix}-{a['within']}"
+        parts[f"{prefix}-{c}"] = polygonal(piece.intersection(parts[host]))
+        parts[host] = polygonal(parts[host].difference(piece))
     if getattr(cfg, "CARVE", False):  # overlapping parts: each cut out of the larger ones round it (OpenStreetMap's Akmola Region has
         # no hole for Astana; the cleaning would give the overlap to the region and leave the city empty)
         order = sorted(parts, key=lambda k: parts[k].area)
@@ -383,6 +394,18 @@ def main(code):
         a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
         outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
         parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
+    if getattr(cfg, "FILL_A3", False):  # fitted to Natural Earth's outline of the country, so the grey neighbours meet the parts with
+        # no white slivers (Iraq: geoBoundaries' borders and Natural Earth's differ by up to a few km): cut to the outline, and
+        # each piece of the outline no part covers goes to the part it touches most
+        a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
+        left = outline.difference(unary_union(list(parts.values())))
+        for piece in getattr(left, "geoms", [left]):
+            if piece.geom_type != "Polygon" or piece.area < 1e-7:
+                continue
+            best = max(parts, key=lambda k: (piece.buffer(1e-4).intersection(parts[k]).area, -parts[k].distance(piece)))
+            parts[best] = polygonal(unary_union([parts[best], piece]))
     if getattr(cfg, "MIN_PIECE", 0):  # specks in the source left off (a 100 m² slip in Bangladesh's Rangpur, on the Brahmaputra)
         parts = {k: polygonal(unary_union([q for q in getattr(v, "geoms", [v]) if q.area >= cfg.MIN_PIECE])) for k, v in parts.items()}
     for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
