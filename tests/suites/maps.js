@@ -39,6 +39,14 @@ T.run(async () => {
     T.check(`${DSP[1]} isn't one of the parts`, !GG.debug.geo.countries.some(c => c.name === DSP[1]));
     if (!$("learnCard").hidden) $("lcClose").click();
   }
+  // a tap on a particular spot opens a particular part (Cocos Island's inset frame for Puntarenas, the Bay Islands' oval...)
+  const SPOTS = { cr: [[[-86.75, 8.43], "Puntarenas"]] }[D] || [];
+  for (const [ll, want] of SPOTS) {
+    if (!$("learnCard").hidden) $("lcClose").click();
+    await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);
+    T.check(`a tap at ${ll.join(", ")} opens ${want}`, T.card() === want, T.card());
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
   // 2. names: each part's names, unaccented names and capitals are accepted; the old maps' known cross-matches are a metric
   const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L");
   const nBad = [], cross = [];

@@ -1,0 +1,401 @@
+[
+{
+"iso": "CR-A",
+"id": "CR-A",
+"name": "Alajuela",
+"names": [
+"Alajuela",
+"Alajuela Province",
+"Provincia de Alajuela"
+],
+"capitals": [
+"Alajuela"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-A",
+"info": {
+"abbr": "A",
+"kind": "Province",
+"pop": 1035464,
+"popYear": "2022",
+"area": 9757,
+"flag": true,
+"facts": {
+"local": "Provincia de Alajuela",
+"club": "Liga Deportiva Alajuelense",
+"river": "San Carlos and Río Frío",
+"wonder": "Arenal Volcano and Lake Arenal",
+"landmark": "Poás Volcano's crater lake and La Fortuna's waterfall",
+"historic": "Juan Santamaría, the drummer-boy hero of 1856",
+"person": "Juan Santamaría (national hero, born in Alajuela)",
+"known": "The international airport, Arenal and La Fortuna, and Poás",
+"company": "Intel's Belén campus and medical-device plants",
+"park": "Arenal Volcano National Park and Poás Volcano",
+"wildlife": "The Caño Negro wetlands' birds and the Río Celeste",
+"coffee": "Naranjo and Poás coffee"
+},
+"coastal": false,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "cr/CR-A",
+"capLL": [
+[
+-84.217,
+10.017
+]
+]
+},
+{
+"iso": "CR-C",
+"id": "CR-C",
+"name": "Cartago",
+"names": [
+"Cartago",
+"Cartago Province",
+"Provincia de Cartago"
+],
+"capitals": [
+"Cartago"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-C",
+"info": {
+"abbr": "C",
+"kind": "Province",
+"pop": 545092,
+"popYear": "2022",
+"area": 3125,
+"flag": true,
+"facts": {
+"local": "Provincia de Cartago",
+"landmark": "The Basilica of Our Lady of the Angels (La Negrita) and the Irazú crater",
+"historic": "Cartago, the colonial capital until 1823",
+"festival": "The Romería, the pilgrimage to La Negrita on 2 August",
+"known": "La Negrita's basilica, Irazú and the Orosi valley",
+"club": "CS Cartaginés",
+"park": "Irazú Volcano and Tapantí National Parks",
+"wildlife": "Quetzals in Tapantí",
+"coffee": "The Orosi valley's coffee and Ujarrás's colonial ruins"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "cr/CR-C",
+"capLL": [
+[
+-83.917,
+9.867
+]
+]
+},
+{
+"iso": "CR-G",
+"id": "CR-G",
+"name": "Guanacaste",
+"names": [
+"Guanacaste",
+"Guanacaste Province",
+"Provincia de Guanacaste"
+],
+"capitals": [
+"Liberia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-G",
+"info": {
+"abbr": "G",
+"kind": "Province",
+"pop": 412808,
+"popYear": "2022",
+"area": 10141,
+"flag": true,
+"facts": {
+"local": "Provincia de Guanacaste",
+"demonym": "Guanacasteco",
+"dish": "Rosquillas and Guanacaste's corn dishes",
+"festival": "Annexation Day (25 July), with bullfights and marimbas",
+"wonder": "Rincón de la Vieja's volcano and the Pacific beaches",
+"landmark": "Tamarindo and Papagayo beaches",
+"unesco": "Área de Conservación Guanacaste",
+"historic": "Joined Costa Rica from Nicaragua in 1824",
+"known": "Beaches, cowboys (sabaneros) and the dry forest",
+"park": "Santa Rosa and Rincón de la Vieja National Parks",
+"wildlife": "Leatherback turtles at Playa Grande",
+"coffee": "Ecotourism on the Nicoya coast (a 'Blue Zone' of long lives)"
+},
+"coastal": true,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "cr/CR-G",
+"capLL": [
+[
+-85.437,
+10.635
+]
+]
+},
+{
+"iso": "CR-H",
+"id": "CR-H",
+"name": "Heredia",
+"names": [
+"Heredia",
+"Heredia Province",
+"Provincia de Heredia"
+],
+"capitals": [
+"Heredia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-H",
+"info": {
+"abbr": "H",
+"kind": "Province",
+"pop": 479117,
+"popYear": "2022",
+"area": 2657,
+"flag": true,
+"facts": {
+"local": "Provincia de Heredia",
+"known": "'The City of Flowers', universities and Braulio Carrillo's forests",
+"club": "CS Herediano",
+"person": "Óscar Arias (Nobel Peace Prize 1987, born in Heredia)",
+"park": "Braulio Carrillo National Park",
+"wildlife": "La Selva's research forest (Sarapiquí)",
+"coffee": "The Café Britt farm and Heredia's coffee estates"
+},
+"coastal": false,
+"borders": [
+"Nicaragua"
+],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "cr/CR-H",
+"capLL": [
+[
+-84.117,
+10.0
+]
+]
+},
+{
+"iso": "CR-L",
+"id": "CR-L",
+"name": "Limón",
+"names": [
+"Limón",
+"Limón Province",
+"Provincia de Limón",
+"Limon"
+],
+"capitals": [
+"Limón",
+"Limon",
+"Puerto Limón"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-L",
+"info": {
+"abbr": "L",
+"kind": "Province",
+"pop": 470383,
+"popYear": "2022",
+"area": 9189,
+"flag": true,
+"facts": {
+"local": "Provincia de Limón",
+"dialect": "Limonese Creole (English-based), spoken by Afro-Costa Ricans",
+"dish": "Rice and beans in coconut milk, rondón stew",
+"festival": "The Limón Carnival (October)",
+"wonder": "Tortuguero's canals",
+"landmark": "Tortuguero and the Cahuita reef",
+"historic": "Jamaican workers came to build the railway (1870s) and stayed on the banana plantations",
+"known": "Bananas, Caribbean culture, Tortuguero and Puerto Viejo",
+"company": "Moín's container terminal and banana companies",
+"park": "Tortuguero and Cahuita National Parks",
+"wildlife": "Green turtles nesting at Tortuguero, and sloths",
+"coffee": "Ecotourism at Tortuguero and Puerto Viejo"
+},
+"coastal": true,
+"borders": [
+"Nicaragua",
+"Panama"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "cr/CR-L",
+"anchorLL": [
+-83.147,
+9.629
+],
+"capLL": [
+[
+-83.033,
+9.991
+]
+]
+},
+{
+"iso": "CR-P",
+"id": "CR-P",
+"name": "Puntarenas",
+"names": [
+"Puntarenas",
+"Puntarenas Province",
+"Provincia de Puntarenas"
+],
+"capitals": [
+"Puntarenas"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-P",
+"info": {
+"abbr": "P",
+"kind": "Province",
+"pop": 500166,
+"popYear": "2022",
+"area": 11266,
+"flag": true,
+"facts": {
+"local": "Provincia de Puntarenas",
+"wonder": "Corcovado National Park and Cocos Island",
+"landmark": "Manuel Antonio's beaches and Monteverde's cloud forest",
+"unesco": "Cocos Island National Park",
+"known": "Manuel Antonio, Monteverde, the Osa Peninsula and Cocos Island's hammerhead sharks",
+"park": "Corcovado, Manuel Antonio and Cocos Island",
+"wildlife": "Scarlet macaws on the Osa Peninsula and Cocos Island's hammerhead sharks",
+"coffee": "Monteverde's ecotourism and coffee",
+"historic": "The Diquís stone spheres (Palmar Sur), a World Heritage site"
+},
+"coastal": true,
+"borders": [
+"Panama"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "cr/CR-P",
+"anchorLL": [
+-83.244,
+8.972
+],
+"capLL": [
+[
+-84.833,
+9.977
+]
+],
+"isles": [
+{
+"center": [
+-86.7,
+8.4
+],
+"square": true,
+"ring": [
+[
+-87.3,
+7.875
+],
+[
+-86.1,
+7.875
+],
+[
+-86.1,
+8.925
+],
+[
+-87.3,
+8.925
+]
+]
+}
+]
+},
+{
+"iso": "CR-SJ",
+"id": "CR-SJ",
+"name": "San José",
+"names": [
+"San José",
+"San José Province",
+"Provincia de San José",
+"San Jose"
+],
+"capitals": [
+"San José",
+"San Jose"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CR-SJ",
+"info": {
+"abbr": "SJ",
+"kind": "Province",
+"pop": 1601167,
+"popYear": "2022",
+"area": 4966,
+"flag": true,
+"facts": {
+"local": "Provincia de San José",
+"demonym": "Josefino",
+"dish": "Gallo pinto (rice and beans) and casado",
+"drink": "Coffee and guaro (sugar-cane spirit)",
+"festival": "The Festival de la Luz (December parade)",
+"club": "Deportivo Saprissa",
+"river": "Virilla and Tárcoles",
+"high": "Cerro Chirripó (3,821 m), Costa Rica's highest",
+"landmark": "The National Theatre and the gold and jade museums",
+"known": "The capital, the Central Valley's heart and Chirripó's summit",
+"company": "Instituto Costarricense de Electricidad and Banco Nacional",
+"park": "Chirripó National Park",
+"wildlife": "Quetzals in the cloud forests of Los Santos",
+"coffee": "Tarrazú coffee, among the world's finest"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "cr/CR-SJ",
+"capLL": [
+[
+-84.083,
+9.933
+]
+]
+}
+]

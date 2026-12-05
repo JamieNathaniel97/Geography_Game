@@ -96,3 +96,13 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   on for **Costa Rica**; Guatemala and Panama only if the articles' infoboxes complete them (a judgement call);
   off for Honduras and the Dominican Republic.
 - **Cocos Island:** in Costa Rica's coast file (its own window).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v15"), one commit per country, not pushed.
+
+- **Costa Rica** ([Costa_Rica_plan.md](../Costa_Rica_plan.md)): 7 provinces, Natural Earth; INEC 2022 census
+  (5,044,197); flags for games 5 and 6; Cocos Island in a framed inset (×3). `--maps cr`: 7 parts, all open their card,
+  no names cross-accepted, every capital has a dot, 7 flags, tap accuracy 100% / 100% / 100%; the Cocos inset opens
+  Puntarenas.
+  - Decisions to check: flags (not the coats of arms, also complete) for games 5 and 6.

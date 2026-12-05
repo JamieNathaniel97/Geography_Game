@@ -310,6 +310,9 @@
     // Oman: 11 governorates (Musandam and Madha where they are); no flag games
     om: { a3: "OMN", name: "Oman", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "oman", count: 11, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Fort", "fort"], ["Frankincense or dhows", "frankincense"], ["Wadi or mountain", "wadi"]] },
+    // Costa Rica: 7 provinces, Cocos Island in a framed inset; games 5 and 6 use the flags
+    cr: { a3: "CRI", name: "Costa Rica", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "costarica", count: 7, lang: "Spanish", cont: "North America",
+      specials: [["National park or volcano", "park"], ["Wildlife", "wildlife"], ["Coffee or ecotourism", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
