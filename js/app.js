@@ -316,6 +316,9 @@
     // Honduras: 18 departments, the Bay Islands in an oval; no flag games (7 flags of 18, on their cards)
     hn: { a3: "HND", name: "Honduras", noun: "department", nouns: "departments", Nouns: "Departments", style: "honduras", count: 18, noFlags: true, lang: "Spanish", cont: "North America",
       specials: [["Maya site or Garifuna heritage", "maya"], ["Reef, island or beach", "reef"], ["Coffee or banana history", "banana"]] },
+    // Guatemala: 22 departments; no flag games (17 flags of 22, on their cards)
+    gt: { a3: "GTM", name: "Guatemala", noun: "department", nouns: "departments", Nouns: "Departments", style: "guatemala", count: 22, noFlags: true, lang: "Spanish and Maya languages", cont: "North America",
+      specials: [["Maya site", "maya"], ["Volcano or lake", "volcano"], ["Indigenous language", "lang"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

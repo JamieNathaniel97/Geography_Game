@@ -111,3 +111,7 @@ Built on the `overnight3` branch (the user: "do v15"), one commit per country, n
   capital has a dot, tap accuracy 100% / 100% / 100%; the Bay Islands' oval taps right.
   - Decisions to check: the 2013 census (the last; projections not downloaded), 431 short of the published total
     (the sources' gap).
+- **Guatemala** ([Guatemala_plan.md](../Guatemala_plan.md)): 22 departments, Natural Earth; the 2018 census
+  (14,901,286); no flag games (17 flags and 20 coats of 22). `--maps gt`: 22 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: no flag games (incomplete symbols; the flags show on the cards). Sacatepéquez needed no circle.
