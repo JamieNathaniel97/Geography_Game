@@ -37,7 +37,8 @@ T.run(async () => {
   // the world Learning map: a tap on Austria, then Focus on Austria
   await T.start("explore", "world", "flat", "world"); await W(800);
   const m = GG.debug.main, at = GG.debug.geo.byIso.AUT;
-  m.lookAt(14, 47.5, 20, false); await W(500);
+  // (twice, with a longer wait: under load the map could still be settling from the start, and the tap landed elsewhere)
+  m.lookAt(14, 47.5, 20, false); await W(1000); m.lookAt(14, 47.5, 20, false); await W(500);
   const p = T.screenOf(d3.geoCentroid(at.feature)); T.tap(p[0], p[1]); await W(500);
   T.eq("a tap on Austria opens its card", T.card(), "Austria");
   T.eq("the Focus button", $("focusBtn").hidden ? "hidden" : $("focusBtn").textContent, "Focus on Austria ›");
