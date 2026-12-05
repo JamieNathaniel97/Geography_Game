@@ -162,3 +162,10 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   accuracy 100% / 100% / 100%.
   - Decisions to check: the populations are of different years (no census by emirate); the small neutral zone went to
     Fujairah (the larger is Ajman's Masfout).
+- **Oman** (spare 2; [Oman_plan.md](../Oman_plan.md)): 11 governorates, Natural Earth; the 2020 census (4,471,148); no flag
+  games; Musandam and Madha drawn in place. `--maps om`: 11 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the areas are measured from the shapes (the published table's figures don't add up); the
+    populations are the 2020 census, the latest in the downloads.
+
+**All seven built** (2026-12-05: the five and both spares), one commit each on `overnight3`, not pushed.

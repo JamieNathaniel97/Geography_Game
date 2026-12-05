@@ -307,6 +307,9 @@
     // the United Arab Emirates: 7 emirates with their exclaves; games 5 and 6 use their flags
     ae: { a3: "ARE", name: "United Arab Emirates", focus: "the United Arab Emirates", noun: "emirate", nouns: "emirates", Nouns: "Emirates", style: "uae", count: 7, lang: "Arabic", cont: "Asia",
       specials: [["Landmark tower or island", "tower"], ["Pearling or oil history", "pearl"], ["Joined the federation", "joined"]] },
+    // Oman: 11 governorates (Musandam and Madha where they are); no flag games
+    om: { a3: "OMN", name: "Oman", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "oman", count: 11, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Fort", "fort"], ["Frankincense or dhows", "frankincense"], ["Wadi or mountain", "wadi"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
