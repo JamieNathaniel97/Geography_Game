@@ -101,3 +101,13 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
 - **Mongolia:** Natural Earth's 22 (21 aimags + Ulaanbaatar; current). All 22 flags and coats of arms: games 5 and 6
   on (coats of arms, as planned).
 - **Fonts:** Noto Sans Myanmar downloaded; Mongolian Cyrillic is in the subset.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v16"), one commit per country, not pushed.
+
+- **Mozambique** ([Mozambique_plan.md](../Mozambique_plan.md)): 10 provinces and Maputo City, Natural Earth; the 2017
+  census (28,861,863); no flag games. `--maps mz`: 11 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; Maputo City and Maputo Province tap apart.
+  - Decisions to check: the census table used throughout (Wikidata's Tete figure differs); the 2017 census is the latest
+    in the downloads.

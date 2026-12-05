@@ -326,6 +326,9 @@
     pa: { a3: "PAN", name: "Panama", noun: "province", nouns: "provinces", Nouns: "Provinces and comarcas", style: "panama", count: 14, noFlags: true, lang: "Spanish", cont: "North America",
       credit: "Provinces: © OpenStreetMap contributors (ODbL).",
       specials: [["The canal or a port", "canal"], ["Indigenous people", "people"], ["Islands or rainforest", "islands"]] },
+    // Mozambique: 10 provinces and Maputo City; no flag games
+    mz: { a3: "MOZ", name: "Mozambique", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mozambique", count: 11, noFlags: true, lang: "Portuguese", cont: "Africa",
+      specials: [["Beach, island or reef", "beach"], ["Portuguese heritage", "heritage"], ["Main language besides Portuguese", "lang"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

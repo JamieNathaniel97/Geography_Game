@@ -1,0 +1,551 @@
+[
+{
+"iso": "MZ-P",
+"id": "MZ-P",
+"name": "Cabo Delgado",
+"names": [
+"Cabo Delgado",
+"Cabo Delgado Province",
+"Província de Cabo Delgado",
+"Cape Delgado"
+],
+"capitals": [
+"Pemba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-P",
+"info": {
+"abbr": "P",
+"kind": "Province",
+"pop": 2333278,
+"popYear": "2017",
+"area": 86625,
+"flag": true,
+"facts": {
+"local": "Província de Cabo Delgado",
+"wonder": "The Quirimbas Archipelago and National Park",
+"known": "The Quirimbas, Ibo Island, the Rovuma gas fields and an insurgency since 2017",
+"beach": "The Quirimbas Archipelago",
+"heritage": "Ibo Island's Portuguese fort (São João Baptista)",
+"lang": "Makonde and Makhuwa (and Mwani on the coast)",
+"company": "The Rovuma basin's liquefied natural gas projects"
+},
+"coastal": true,
+"borders": [
+"Tanzania"
+],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "mz/MZ-P",
+"capLL": [
+[
+40.517,
+-12.974
+]
+]
+},
+{
+"iso": "MZ-G",
+"id": "MZ-G",
+"name": "Gaza",
+"names": [
+"Gaza",
+"Gaza Province",
+"Província de Gaza"
+],
+"capitals": [
+"Xai-Xai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-G",
+"info": {
+"abbr": "G",
+"kind": "Province",
+"pop": 1446654,
+"popYear": "2017",
+"area": 75709,
+"flag": false,
+"facts": {
+"local": "Província de Gaza",
+"river": "Limpopo",
+"wonder": "Limpopo National Park (part of the Great Limpopo Transfrontier Park)",
+"known": "The Limpopo valley's farms and Bilene's lagoon",
+"beach": "Bilene's lagoon and Xai-Xai's beaches",
+"lang": "Changana",
+"person": "Samora Machel (first president, born in Chilembene)"
+},
+"coastal": true,
+"borders": [
+"South Africa",
+"Zimbabwe"
+],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "mz/MZ-G",
+"capLL": [
+[
+33.644,
+-25.052
+]
+]
+},
+{
+"iso": "MZ-I",
+"id": "MZ-I",
+"name": "Inhambane",
+"names": [
+"Inhambane",
+"Inhambane Province",
+"Província de Inhambane"
+],
+"capitals": [
+"Inhambane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-I",
+"info": {
+"abbr": "I",
+"kind": "Province",
+"pop": 1496824,
+"popYear": "2017",
+"area": 68615,
+"flag": true,
+"facts": {
+"local": "Província de Inhambane",
+"wonder": "The Bazaruto Archipelago and Tofo's whale sharks",
+"landmark": "Inhambane's old town and its cathedral",
+"known": "Tofo, Vilanculos and the Bazaruto islands, and its coconut palms",
+"beach": "Tofo and the Bazaruto Archipelago (dugongs)",
+"heritage": "Inhambane's 18th-century cathedral, one of the oldest towns",
+"lang": "Tsonga, Chopi and Bitonga",
+"festival": "The timbila xylophone orchestras of the Chopi (UNESCO intangible heritage)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "mz/MZ-I",
+"capLL": [
+[
+35.383,
+-23.865
+]
+]
+},
+{
+"iso": "MZ-B",
+"id": "MZ-B",
+"name": "Manica",
+"names": [
+"Manica",
+"Manica Province",
+"Província de Manica"
+],
+"capitals": [
+"Chimoio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-B",
+"info": {
+"abbr": "B",
+"kind": "Province",
+"pop": 1911237,
+"popYear": "2017",
+"area": 61661,
+"flag": false,
+"facts": {
+"local": "Província de Manica",
+"high": "Monte Binga (2,436 m), Mozambique's highest",
+"wonder": "The Chimanimani mountains",
+"known": "Chimoio, the Beira Corridor and the Chimanimani mountains",
+"lang": "Shona (Manyika and Ndau)",
+"heritage": "Gold mining since Great Zimbabwe's time"
+},
+"coastal": false,
+"borders": [
+"Zimbabwe"
+],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "mz/MZ-B",
+"capLL": [
+[
+33.483,
+-19.116
+]
+]
+},
+{
+"iso": "MZ-MPM",
+"id": "MZ-MPM",
+"name": "Maputo City",
+"names": [
+"Maputo City",
+"Maputo",
+"Cidade de Maputo",
+"City of Maputo",
+"Lourenço Marques"
+],
+"capitals": [
+"Maputo",
+"Lourenço Marques"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-MPM",
+"info": {
+"abbr": "MPM",
+"kind": "Capital city",
+"pop": 1101170,
+"popYear": "2017",
+"area": 347,
+"flag": true,
+"facts": {
+"local": "Cidade de Maputo",
+"demonym": "Maputense",
+"dish": "Matapa (cassava leaves with peanuts and coconut) and piri-piri prawns",
+"drink": "2M and Laurentina beers",
+"festival": "Marrabenta Festival",
+"club": "Ferroviário de Maputo and Costa do Sol",
+"landmark": "The Iron House (Casa de Ferro), the railway station and the Fortress",
+"historic": "Lourenço Marques, the Portuguese colonial capital, renamed in 1976",
+"known": "The capital: avenues of acacias and jacarandas, marrabenta music and the seafood market",
+"person": "Eusébio (footballer, born in Maputo)",
+"company": "CFM (ports and railways) and Mcel",
+"beach": "Costa do Sol beach and Inhaca Island across the bay",
+"heritage": "The railway station (1910) and the Fortress of Our Lady of the Conception",
+"lang": "Changana (Tsonga)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "mz/MZ-MPM",
+"anchorLL": [
+32.584,
+-25.922
+],
+"notTypo": [
+"Maputo Province"
+],
+"capLL": [
+[
+32.589,
+-25.966
+]
+]
+},
+{
+"iso": "MZ-L",
+"id": "MZ-L",
+"name": "Maputo Province",
+"names": [
+"Maputo Province",
+"Província de Maputo",
+"Maputo Provincia"
+],
+"capitals": [
+"Matola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-L",
+"info": {
+"abbr": "L",
+"kind": "Province",
+"pop": 2507098,
+"popYear": "2017",
+"area": 26011,
+"flag": false,
+"facts": {
+"local": "Província de Maputo",
+"known": "Matola's industry, the Maputo Special Reserve and Ponta do Ouro's diving",
+"company": "Mozal aluminium smelter",
+"beach": "Ponta do Ouro and the Maputo Special Reserve's coast",
+"lang": "Changana and Ronga",
+"wonder": "Maputo Special Reserve's elephants"
+},
+"coastal": true,
+"borders": [
+"South Africa",
+"eSwatini"
+],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "mz/MZ-L",
+"notTypo": [
+"Maputo City"
+],
+"capLL": [
+[
+32.459,
+-25.962
+]
+]
+},
+{
+"iso": "MZ-N",
+"id": "MZ-N",
+"name": "Nampula",
+"names": [
+"Nampula",
+"Nampula Province",
+"Província de Nampula"
+],
+"capitals": [
+"Nampula"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-N",
+"info": {
+"abbr": "N",
+"kind": "Province",
+"pop": 6102867,
+"popYear": "2017",
+"area": 81606,
+"flag": false,
+"facts": {
+"local": "Província de Nampula",
+"landmark": "The Island of Mozambique's fortress of São Sebastião",
+"unesco": "Island of Mozambique",
+"historic": "The Island of Mozambique, the Portuguese capital of East Africa until 1898",
+"known": "The most populous province, the Island of Mozambique and Nacala's port",
+"beach": "The Island of Mozambique and Nacala's bay",
+"heritage": "The Island of Mozambique's stone town",
+"lang": "Makhuwa",
+"company": "Nacala port"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "mz/MZ-N",
+"capLL": [
+[
+39.267,
+-15.117
+]
+]
+},
+{
+"iso": "MZ-A",
+"id": "MZ-A",
+"name": "Niassa",
+"names": [
+"Niassa",
+"Niassa Province",
+"Província de Niassa"
+],
+"capitals": [
+"Lichinga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-A",
+"info": {
+"abbr": "A",
+"kind": "Province",
+"pop": 1865976,
+"popYear": "2017",
+"area": 129056,
+"flag": false,
+"facts": {
+"local": "Província do Niassa",
+"wonder": "Lake Niassa (Malawi) and the Niassa Special Reserve, one of Africa's largest",
+"known": "The largest and emptiest province, its lake and wild reserve",
+"beach": "Lake Niassa's shores",
+"lang": "Yao and Nyanja"
+},
+"coastal": false,
+"borders": [
+"Malawi",
+"Tanzania"
+],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "mz/MZ-A",
+"capLL": [
+[
+35.242,
+-13.313
+]
+]
+},
+{
+"iso": "MZ-S",
+"id": "MZ-S",
+"name": "Sofala",
+"names": [
+"Sofala",
+"Sofala Province",
+"Província de Sofala"
+],
+"capitals": [
+"Beira"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-S",
+"info": {
+"abbr": "S",
+"kind": "Province",
+"pop": 2221803,
+"popYear": "2017",
+"area": 68018,
+"flag": false,
+"facts": {
+"local": "Província de Sofala",
+"river": "Zambezi (south bank) and Púnguè",
+"wonder": "Gorongosa National Park",
+"known": "Beira, the second city and port, Gorongosa, and Cyclone Idai (2019)",
+"city": "Beira",
+"company": "Port of Beira",
+"beach": "Beira's beaches",
+"heritage": "Sofala, the old gold-trading port of the Swahili and the Portuguese",
+"lang": "Sena and Ndau"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "mz/MZ-S",
+"capLL": [
+[
+34.839,
+-19.844
+]
+]
+},
+{
+"iso": "MZ-T",
+"id": "MZ-T",
+"name": "Tete",
+"names": [
+"Tete",
+"Tete Province",
+"Província de Tete"
+],
+"capitals": [
+"Tete"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-T",
+"info": {
+"abbr": "T",
+"kind": "Province",
+"pop": 2764169,
+"popYear": "2017",
+"area": 100724,
+"flag": false,
+"facts": {
+"local": "Província de Tete",
+"river": "Zambezi",
+"landmark": "The Cahora Bassa dam and its lake",
+"known": "Coal at Moatize, Cahora Bassa's hydropower and the Tete bridge",
+"company": "Hidroeléctrica de Cahora Bassa and the Moatize coal mines",
+"lang": "Nyungwe",
+"heritage": "Tete, a Portuguese trading post on the Zambezi (1531)",
+"beach": "Lake Cahora Bassa"
+},
+"coastal": false,
+"borders": [
+"Malawi",
+"Zambia",
+"Zimbabwe"
+],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "mz/MZ-T",
+"capLL": [
+[
+33.587,
+-16.157
+]
+]
+},
+{
+"iso": "MZ-Q",
+"id": "MZ-Q",
+"name": "Zambezia",
+"names": [
+"Zambezia",
+"Zambezia Province",
+"Província de Zambezia",
+"Zambézia"
+],
+"capitals": [
+"Quelimane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MZ-Q",
+"info": {
+"abbr": "Q",
+"kind": "Province",
+"pop": 5110787,
+"popYear": "2017",
+"area": 105008,
+"flag": true,
+"facts": {
+"local": "Província da Zambézia",
+"river": "Zambezi (north bank)",
+"known": "Quelimane, coconuts and tea at Gurúè, and the Zambezi delta",
+"lang": "Lomwe and Chuabo",
+"drink": "Gurúè tea",
+"beach": "Zalala beach",
+"heritage": "Quelimane, where Vasco da Gama landed (1498)"
+},
+"coastal": true,
+"borders": [
+"Malawi"
+],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "mz/MZ-Q",
+"capLL": [
+[
+36.888,
+-17.878
+]
+]
+}
+]
