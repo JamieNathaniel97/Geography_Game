@@ -15,6 +15,7 @@
     { id: "hotspots", label: "Hotspots", desc: "and the island chains they leave" },
     { id: "ring", label: "Ring of Fire", desc: "round the Pacific" },
     { id: "seas", label: "Seas & oceans", desc: "161 named seas, gulfs and bays" },
+    { id: "straits", label: "Straits & passages", desc: "37 narrow seas between lands, and why they matter" },
     { id: "currents", label: "Ocean currents", desc: "28 warm and cold currents, flowing" },
     { id: "winds", label: "Winds", desc: "the wind belts and jet streams, flowing" },
     { id: "quakes", label: "Earthquakes", desc: "every one of magnitude 7 or more since 1900" },
@@ -26,9 +27,8 @@
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
     { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
     { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
-    { id: "drain", label: "Drain the ocean", desc: "the sea floor without the water" },
-    { id: "sealevel", label: "Sea level", desc: "raise or lower the sea: the ice age to all the ice melted" },
-    { id: "glaciers", label: "Glaciers & ice sheets", desc: "today's ice on land and the Antarctic ice shelves" },
+    { id: "sealevel", label: "Sea level", desc: "raise or lower the sea: down to the drained ocean floor, up to all the ice melted" },
+    { id: "glaciers", label: "Glaciers & ice", desc: "the ice on land and the ice shelves; the sea ice, month by month since 1979" },
     { id: "iceage", label: "Ice age", desc: "the ice sheets and coasts of 20,000 years ago" },
   ];
   // ready-made groups: each ticks exactly its layers (every layer still has its own checkbox)
@@ -36,27 +36,31 @@
     { label: "Plates", on: ["plates", "boundaries", "features"] },
     { label: "Ring of Fire", on: ["ring", "features", "volcanoes", "quakes"] },
     { label: "Volcanoes", on: ["volcanoes", "hotspots"] },
-    { label: "Oceans", on: ["seas", "features", "currents"] },
+    { label: "Oceans", on: ["seas", "straits", "features", "currents"] },
     { label: "Currents & winds", on: ["currents", "winds"] },
     { label: "Earthquakes", on: ["quakes", "live", "boundaries"] },
     { label: "Mountains", on: ["ranges", "boundaries"] },
     { label: "Drift evidence", on: ["fossils", "ranges", "boundaries"] },
     { label: "Seafloor spreading", on: ["seafloor", "features", "boundaries"] },
-    { label: "Water & ice", on: ["drain", "rivers", "glaciers"] },
+    { label: "Drain the ocean", on: ["sealevel", "features"], level: -10500 }, // (the sea level at its lowest: the drained sea floor)
+    { label: "Water & ice", on: ["rivers", "glaciers"] },
     { label: "Ice age", on: ["iceage"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
-    seas: "seas.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", drain: "drain/world.jpg", sealevel: "level.png", glaciers: "ice.json", iceage: "ice.json", live: "(USGS live feed: js/quakes-live.js)" };
+    seas: "seas.json", straits: "straits.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", seaice: "seaice/<year>.json", sealevel: "level.png (and drain/world.jpg below today's level)", glaciers: "ice.json", iceage: "ice.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
-  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries, level: E.level })); } catch (e) { /* private mode */ } };
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries, level: E.level, iceYear: E.iceYear })); } catch (e) { /* private mode */ } };
 
+  const wasDrained = Array.isArray(saved.on) && saved.on.includes("drain"); // ("Drain the ocean" was a layer of its own until 2026-12-05)
   const E = {
-    on: new Set(Array.isArray(saved.on) ? saved.on.map(id => (id === "wonders" || id === "extremes" ? "places" : id)).filter(id => FILES[id]) : DEFAULT), // (the wonders and the extremes were two layers until 2026-11-29)
+    on: new Set(Array.isArray(saved.on) ? saved.on.map(id => (id === "wonders" || id === "extremes" ? "places" : id === "drain" ? "sealevel" : id)).filter(id => FILES[id]) : DEFAULT), // (the wonders and the extremes were two layers until 2026-11-29)
     countries: !!saved.countries, // country borders over the Earth layers (off: coasts only)
-    level: typeof saved.level === "number" ? saved.level : -120, // the sea-level layer's level, metres from today's
+    level: wasDrained ? -10500 : typeof saved.level === "number" ? saved.level : -120,
+    iceYear: typeof saved.iceYear === "number" ? saved.iceYear : null, // the sea ice's year (null: the latest with this month)
+    seaice: { index: null, years: new Map() }, // the sea ice: index.json (each month's area), and each year's outlines as they load // the sea-level layer's level, metres from today's
     data: {}, loading: {}, sel: null, view: null, hooks: {}, col: {}, month: new Date().getMonth() + 1, monthF: new Date().getMonth() + 1, playing: false,
     hits: { volc: [], hot: [], quake: [], live: [], place: [], crater: [] },
   };
@@ -134,12 +138,13 @@
       d.small = d.features.slice().sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest that holds the point)
     }
     if (id === "craters") return d.craters;
+    if (id === "straits") return d.straits;
     if (id === "fossils") { d.fossils.sites = d.sites; return d.fossils; }
     if (id === "rivers") { // (thinned by rank: the great rivers at world zoom, more as you zoom in)
       d.byRank = [[], [], []]; d.features.forEach(f => d.byRank[f.properties.rank <= 3 ? 0 : f.properties.rank <= 5 ? 1 : 2].push(f));
       d.named = d.features.filter(f => f.properties.name && (f.properties.length || f.properties.rank <= 4));
     }
-    if (id === "glaciers") { d.today.features.forEach(fixWinding); return d.today; }
+    if (id === "glaciers") { d.today.features.forEach(fixWinding); needIceIndex(); return d.today; }
     if (id === "iceage") { d.lgm.features.forEach(f => { fixWinding(f); f.properties.label = d3.geoCentroid(f); }); return d.lgm; }
     if (id === "currents") d.byKind = { warm: d.features.filter(f => f.properties.kind === "warm"), cold: d.features.filter(f => f.properties.kind === "cold") };
     if (id === "winds") { d.belts = d.features.filter(f => f.properties.kind !== "jet"); d.jets = d.features.filter(f => f.properties.kind === "jet"); }
@@ -215,8 +220,12 @@
     ["Dfb", "Warm-summer continental", "Cold winters, warm summers, wet all year", "Moscow, Toronto, Stockholm, Warsaw", "#52addf"],
     ["Dfc", "Subarctic", "Long cold winters, short cool summers", "most of Siberia and Canada, Fairbanks, northern Scandinavia", "#3a89c4"],
     ["Dfd", "Subarctic, extreme winters", "Extremely cold winters", "Verkhoyansk and Oymyakon", "#2c6aa1"],
-    ["ET", "Tundra", "Polar: the warmest month above 0 °C", "the Arctic coasts, Greenland's edges, high mountains", "#b8bec5"],
-    ["EF", "Ice cap", "Polar: frozen all year", "Antarctica, Greenland's interior", "#eef1f4"]];
+    ["ET", "Tundra", "Polar: the warmest month above 0 °C", "the Arctic coasts, Greenland's edges, high mountains", "#7d8b99"],
+    ["EF", "Ice cap", "Polar: frozen all year", "Antarctica, Greenland's interior", "#c4b3ea"]];
+  // the lines the climate belts follow, drawn with the climate zones (the polar circles: where the sun doesn't set on
+  // midsummer's day; the tropics: where it's overhead at noon on midsummer's day)
+  const CLIMATE_LINES = [[66.56, "Arctic Circle"], [23.44, "Tropic of Cancer"], [-23.44, "Tropic of Capricorn"], [-66.56, "Antarctic Circle"]]
+    .map(([lat, name]) => ({ type: "Feature", properties: { lat, name }, geometry: { type: "LineString", coordinates: d3.range(-180, 180.1, 2).map(lon => [lon, lat]) } }));
   const CLIMATE_GROUPS = {
     A: ["Tropical", "Every month averages over 18 °C."], B: ["Arid", "More water evaporates than falls as rain."],
     C: ["Temperate", "The coldest month is between about 0 °C and 18 °C."], D: ["Continental (cold)", "The coldest month is below about 0 °C and the warmest over 10 °C."],
@@ -310,6 +319,79 @@
     }).catch(() => { delete E.loading.drain; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading.drain;
   }
+  // ----- the sea ice (NSIDC Sea Ice Index v4, every month since November 1978, both poles): index.json has each month's
+  // area; a year's outlines load when it's shown. Each polygon put the right way round on its own (they come from a
+  // polar projection, and the ones round a pole are easy to get inside out).
+  function needIceIndex() {
+    if (E.seaice.index || E.seaice.loadingIndex) return E.seaice.loadingIndex;
+    return (E.seaice.loadingIndex = fetch("data/earth/seaice/index.json").then(r => r.json()).then(ix => {
+      E.seaice.index = ix; if (E.iceYear == null || E.iceYear > ix.years[1] || E.iceYear < ix.years[0]) E.iceYear = null;
+      syncIceBar(); if (E.view) E.view.requestDraw(); return ix;
+    }).catch(() => { delete E.seaice.loadingIndex; }));
+  }
+  function iceYearData(y) {
+    const Y = E.seaice.years;
+    if (Y.has(y)) return Y.get(y).data || null;
+    const rec = { data: null };
+    Y.set(y, rec);
+    fetch(`data/earth/seaice/${y}.json`).then(r => r.json()).then(d => {
+      GG.unpack(d); // (packed coordinates: tools/geopack.py)
+      for (const H of ["N", "S"]) d[H] = d[H].map(g => {
+        if (!g) return null;
+        g.coordinates.forEach(rings => { if (d3.geoArea({ type: "Polygon", coordinates: rings }) > 2 * Math.PI) rings.forEach(r => r.reverse()); });
+        return { type: "Feature", properties: {}, geometry: g };
+      });
+      rec.data = d; if (E.view) E.view.requestDraw();
+    }).catch(() => Y.delete(y));
+    return null;
+  }
+  const iceArea = (H, y, m) => { const ix = E.seaice.index; if (!ix) return null; const r = ix[H][y - ix.years[0]]; return r ? r[m - 1] : null; };
+  // the year shown: the one chosen, or the latest with this month's figures
+  function iceYearNow() {
+    const ix = E.seaice.index; if (!ix) return null;
+    if (E.iceYear != null) return E.iceYear;
+    for (let y = ix.years[1]; y >= ix.years[0]; y--) if (iceArea("N", y, E.month) != null) return y;
+    return ix.years[1];
+  }
+  const iceShown = () => !!E.view && E.on.has("glaciers") && !!E.seaice.index;
+  function syncIceBar() {
+    const show = iceShown();
+    $("iceBar").hidden = !show; if (!show) return;
+    const ix = E.seaice.index, y = iceYearNow(), m = E.month, n = iceArea("N", y, m), sth = iceArea("S", y, m);
+    $("iceName").textContent = `Sea ice: ${MONTHS[m - 1]} ${y}`;
+    $("iceAreas").textContent = n == null && sth == null ? "no satellite data this month" : `Arctic ${n == null ? "–" : n.toFixed(1)} · Antarctic ${sth == null ? "–" : sth.toFixed(1)} million km²`;
+    const r = $("iceRange"); r.min = ix.years[0]; r.max = ix.years[1]; if (+r.value !== y) r.value = y;
+    $("icePlay").classList.toggle("on", !!icePlaying);
+    $("icePlay").setAttribute("aria-label", icePlaying ? "Stop" : "Play through the years, month by month");
+    $("icePlayIcon").setAttribute("d", icePlaying ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z");
+  }
+  function setIceYear(y) {
+    const ix = E.seaice.index; if (!ix) return;
+    E.iceYear = Math.max(ix.years[0], Math.min(ix.years[1], y)); save();
+    iceYearData(E.iceYear);
+    if (E.sel && E.sel.kind === "seaice") { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
+    syncIceBar(); if (E.view) E.view.requestDraw();
+  }
+  // playing: on a month at a time through the years, from where it is (back to the start at the end)
+  let icePlaying = 0;
+  function iceStep() {
+    const ix = E.seaice.index; if (!ix || document.hidden) return;
+    let y = iceYearNow(), m = E.month + 1;
+    if (m > 12) { m = 1; y++; }
+    if (y > ix.years[1] || (y === ix.years[1] && iceArea("N", y, m) == null)) { y = ix.years[0]; m = 11; } // (the record starts in November 1978)
+    E.iceYear = y; iceYearData(y); if (m === 12 || m === 1) iceYearData(y + 1);
+    setMonth(m);
+    syncIceBar();
+  }
+  function toggleIcePlay(on) {
+    if (on && !icePlaying) { E.playing = false; syncMonthBar(); icePlaying = setInterval(iceStep, 450); }
+    else if (!on && icePlaying) { clearInterval(icePlaying); icePlaying = 0; save(); }
+    syncIceBar();
+  }
+  // (the year read before the playing stops: stopping redraws the bar, which would put the slider back)
+  $("iceRange").addEventListener("input", e => { const y = +e.target.value; toggleIcePlay(false); setIceYear(y); });
+  $("iceBar").querySelectorAll("[data-ystep]").forEach(b => { b.onclick = () => { const y = iceYearNow() + +b.dataset.ystep; toggleIcePlay(false); setIceYear(y); }; });
+  $("icePlay").onclick = () => toggleIcePlay(!icePlaying);
   // ----- the sea level (data/earth/level.png: the height at 0.1° as a step of LEVEL_EDGES, code i = a height from
   // LEVEL_EDGES[i] to LEVEL_EDGES[i + 1]; tools/build_earth4.py has the same list). The slider moves through the same steps:
   // fine near today's level, coarser further off, from the deepest trench to above the highest ground. At a level L, the
@@ -489,7 +571,7 @@
   }
   const AGE_ALPHA = 0.72;
   const drawSeafloor = view => drawRaster(view, E.data.seafloor, AGE_ALPHA, "sea");
-  function drawRaster(view, S, alpha, keep) {
+  function drawRaster(view, S, alpha, keep, how) {
     const main = view.ctx, dpr = view.dpr, t = view.t, W0 = view.canvas.width, H0 = view.canvas.height, LUT = S.lut;
     let RGBA = S.rgba;
     // drawn on a layer of its own, cut to the sea or the land with the map's own outlines (so the coast stays sharp), then
@@ -557,8 +639,12 @@
       ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
       const lakes = light ? G.lakes110 : G.lakes; if (lakes) paint(view, light ? "masklk110" : "masklk", [lakes], { fill: "#000" }, ctx);
     }
+    if (how && how.mask) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(how.mask, 0, 0); }
     ctx.globalCompositeOperation = "source-over";
-    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = alpha; main.drawImage(S.layer, 0, 0); main.restore();
+    main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = alpha;
+    if (how && how.blend) main.globalCompositeOperation = how.blend;
+    if (how && how.filter) main.filter = how.filter;
+    main.drawImage(S.layer, 0, 0); main.restore();
   }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
 
@@ -572,7 +658,7 @@
       shallow: v("--e-q-shallow"), intermediate: v("--e-q-mid"), deep: v("--e-q-deep"),
       ranges: RANGE_KINDS.reduce((o, k) => (o[k] = v("--e-r-" + k), o), {}),
       crater: v("--e-crater"), fossils: FOSSIL_IDS.reduce((o, k) => (o[k] = v("--e-f-" + k), o), {}),
-      wonder: v("--e-wonder"), fossil: v("--e-fossil"), river: v("--e-river"), ice: v("--e-ice"), iceEdge: v("--e-ice-edge"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
+      wonder: v("--e-wonder"), fossil: v("--e-fossil"), river: v("--e-river"), ice: v("--e-ice"), iceEdge: v("--e-ice-edge"), seaIce: v("--e-sea-ice"), x: ["high", "low", "deep", "climate", "other"].reduce((o, k) => (o[k] = v("--e-x-" + k), o), {}) };
   }
 
   // ----- drawing helpers -----
@@ -678,12 +764,8 @@
     if (GG.splashShowing) return; // (the map is behind the splash)
     if (!E.col.fg) readColours();
     const D = E.data, on = id => E.on.has(id) && D[id], col = E.col, ppd = view.pxPerDeg(), sel = E.sel;
-    if (on("drain")) {
-      const now = performance.now(); if (!E.drainT0) E.drainT0 = now;
-      const f = Math.min(1, (now - E.drainT0) / 2200), ease = f * f * (3 - 2 * f);
-      drawRaster(view, D.drain, ease, "sea");
-      if (f < 1) requestAnimationFrame(() => view.requestDraw());
-    } else E.drainT0 = 0;
+    const drained = on("sealevel") && E.level < 0; // (below today's level: the dry sea floor shows its relief)
+    if (drained && !D.drain) need("drain");
     if (on("seafloor")) drawSeafloor(view);
     if (on("iceage") && D.sealevel) { // (the coasts of the ice age: the sea 120 m lower; its own copy of the heights' colours)
       if (!E.iceSea) E.iceSea = { W: D.sealevel.W, H: D.sealevel.H, codes: D.sealevel.codes, flat: null, flatFor: null, globe: null, globeKey: "", at: null };
@@ -694,12 +776,28 @@
       paint(view, "lgm", D.iceage.features, { stroke: col.iceEdge, width: 1.4, alpha: 0.9, dash: [6, 3] });
       if (sel && sel.kind === "icesheet") paint(view, "sel:lgm" + sel.id, [sel.o], { stroke: col.sel, width: 3, alpha: 0.9 });
     }
+    if (on("glaciers") && E.seaice.index) { // (the sea ice this month and year, both poles)
+      const y = iceYearNow(), d = iceYearData(y), m = E.month;
+      if (d) ["N", "S"].forEach(H => { const f = d[H][m - 1]; if (!f) return;
+        const sel = E.sel && E.sel.kind === "seaice" && E.sel.o.H === H;
+        paint(view, `seaice-${H}-${y}-${m}`, [f], { fill: col.seaIce, alpha: sel ? 0.9 : 0.72 });
+        paint(view, `seaice-${H}-${y}-${m}`, [f], { stroke: sel ? col.sel : col.iceEdge, width: sel ? 2.5 : 1, alpha: 0.85, dash: sel ? null : [4, 3] }); });
+    }
     if (on("glaciers")) {
       paint(view, "ice-today", D.glaciers.features, { fill: col.ice, alpha: 0.95 });
       paint(view, "ice-today", D.glaciers.features, { stroke: col.iceEdge, width: 0.8, alpha: 0.9 });
     }
-    if (on("sealevel")) { levelWorld(D.sealevel, E.level); if (E.level !== 0) drawRaster(view, D.sealevel, 0.85, E.level > 0 ? "land" : "sea"); }
-    if (on("climate")) drawRaster(view, D.climate, 0.7, "land");
+    if (on("sealevel")) {
+      levelWorld(D.sealevel, E.level);
+      if (E.level !== 0) drawRaster(view, D.sealevel, drained ? 1 : 0.85, E.level > 0 ? "land" : "sea");
+      // (the drained ocean's picture, in grey, multiplied over the sand: the ridges, plains and trenches of the dry sea
+      // floor, cut to where it's dry; the water that's left stays the map's own sea)
+      if (drained && D.drain) drawRaster(view, D.drain, 0.8, "sea", { mask: D.sealevel.layer, blend: "multiply", filter: "grayscale(1) brightness(1.8)" });
+    }
+    if (on("climate")) {
+      drawRaster(view, D.climate, 0.7, "land");
+      paint(view, "climlines", CLIMATE_LINES, { stroke: col.fg, width: 1.1, alpha: 0.55, dash: [5, 4] });
+    }
     if (sel && sel.kind === "seafloor") screenPts(view, sel.ll, 10).forEach(([x, y]) => {
       const c = view.ctx; c.save(); c.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       c.beginPath(); c.arc(x, y, 7, 0, 2 * Math.PI); c.lineWidth = 3; c.strokeStyle = col.panel; c.stroke(); c.lineWidth = 2; c.strokeStyle = col.sel; c.stroke(); c.restore();
@@ -723,7 +821,7 @@
     if (on("boundaries")) ["divergent", "convergent", "transform"].forEach(t => paint(view, "b-" + t, D.boundaries.byType[t], { stroke: col[t], width: 1.5, alpha: 0.85 }));
     if (on("features")) {
       const all = D.features.features;
-      const thin = on("drain"); // (with the sea drained the relief shows the ridges and trenches: the lines become thin guides)
+      const thin = on("sealevel") && E.level <= -2000; // (with the sea drained the relief shows the ridges and trenches: the lines become thin guides)
       paint(view, "f-halo", all, { stroke: col.halo, width: thin ? 2.6 : 5, alpha: thin ? 0.35 : 0.55 });
       ["divergent", "convergent", "transform"].forEach(g => paint(view, "f-" + g, D.features.byGroup[g], { stroke: col[g], width: thin ? 1.3 : 2.8, alpha: thin ? 0.75 : 0.95 }));
     }
@@ -755,7 +853,13 @@
     if (on("hotspots")) drawHotspots(view, ctx, ppd);
     if (on("places")) { drawPlaces(view, ctx, D.places.wonders, "wonder"); drawPlaces(view, ctx, D.places.extremes, "extreme"); }
     if (on("fossils")) drawFossilSites(view, ctx);
+    if (on("straits")) drawStraits(view, ctx);
     // labels: oceans and plates first, then the named lines, the seas, the volcanoes
+    if (on("climate")) {
+      const mid = view.mode === "flat" ? view.flat.invert([((view.w / 2 - view.t.x) / view.t.k % view.BW + view.BW) % view.BW, view.BH / 2]) : [-view.globeState().rotate[0], 0];
+      CLIMATE_LINES.forEach(f => screenPts(view, [mid ? mid[0] : 0, f.properties.lat], 0).forEach(([x, y]) =>
+        label(ctx, f.properties.name, x, y - 8, fits, { size: 10.5, italic: true, colour: col.fg, alpha: 0.85 })));
+    }
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, true);
     if (on("plates")) drawPlateLabels(view, ctx, ppd, fits);
     if (on("ranges")) drawRangeLabels(view, ctx, ppd, fits);
@@ -769,11 +873,12 @@
     if (on("rivers")) drawLineLabels(view, ctx, fits, D.rivers.named.filter(f => f.properties.rank <= (ppd < 2 ? 2 : ppd < 5 ? 4 : 9)), () => col.river);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
     if (on("hotspots") && ppd > 5) E.hits.hot.forEach(h => label(ctx, h.o.name.replace(/ hotspot$/, ""), h.x + 9, h.y, fits, { colour: col.hot, align: "left" }));
-    if (ppd > 3.5) E.hits.place.forEach(h => label(ctx, h.o.name, h.x + 9, h.y, fits, { colour: col.fg, align: "left", size: 10.5 }));
+    E.hits.place.forEach(h => { if (h.kind === "strait" && (h.o.pri === 0 ? ppd > 1.2 : ppd > 3)) label(ctx, h.o.name, h.x + 10, h.y, fits, { colour: col.sea, align: "left", size: 10.5, italic: true }); });
+    if (ppd > 3.5) E.hits.place.forEach(h => { if (h.kind !== "strait") label(ctx, h.o.name, h.x + 9, h.y, fits, { colour: col.fg, align: "left", size: 10.5 }); });
     if (on("volcanoes") && ppd > 6) E.hits.volc.forEach(h => { if (h.v.pri === 0 || ppd > 25) label(ctx, h.v.name, h.x + 7, h.y + 1, fits, { colour: col.fg, align: "left", size: 10 }); });
     ctx.restore();
     kick(); // (the moving dashes follow the map)
-    syncMonthBar(); syncLevelBar();
+    syncMonthBar(); syncLevelBar(); syncIceBar();
   }
   // ----- the moving currents and winds, on a canvas of their own over the map, so only they are drawn again each frame
   // (about 30 a second; none while the app is hidden; still when the phone asks for less motion). Water: a ribbon with
@@ -998,12 +1103,13 @@
       belts: win.filter(f => f.properties.kind !== "jet"), jets: win.filter(f => f.properties.kind === "jet") };
   }
   let playTimer = 0, target = null;
-  const seasonsShown = () => !!E.view && (E.on.has("currents") || E.on.has("winds"));
+  const seasonsShown = () => !!E.view && (E.on.has("currents") || E.on.has("winds") || E.on.has("glaciers"));
   // the month position changed: a new month's name, its current names and taps
   function monthMoved() {
     const m = Math.floor(wrapM(E.monthF));
     if (m === E.month) return;
     E.month = m;
+    if (E.sel && E.sel.kind === "seaice") { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
     if (E.sel && (E.sel.kind === "current" || E.sel.kind === "wind")) { // (a tapped one gone this month: its card closes)
       const F = flowsFor(m);
       if (!(E.sel.kind === "current" ? F.currents : F.winds).some(f => f.properties.id === E.sel.id)) { E.sel = null; if (E.hooks.hideCard) E.hooks.hideCard(); }
@@ -1032,13 +1138,13 @@
       $("monthPlay").classList.toggle("on", E.playing);
       $("monthPlayIcon").setAttribute("d", E.playing ? "M8 5v14M16 5v14" : "M8 5l11 7-11 7z");
     }
-    const want = show && E.playing && still.matches;
+    const want = show && E.playing && (still.matches || !flowsOn());
     if (want && !playTimer) playTimer = setInterval(() => { if (!document.hidden) setMonth(Math.floor(E.monthF) + 1); }, MONTH_MS);
     else if (!want && playTimer) { clearInterval(playTimer); playTimer = 0; }
   }
   $("monthPrev").onclick = () => stepMonth(-1);
   $("monthNext").onclick = () => stepMonth(1);
-  $("monthPlay").onclick = () => { E.playing = !E.playing; target = null; syncMonthBar(); kick(); };
+  $("monthPlay").onclick = () => { E.playing = !E.playing; target = null; if (E.playing) toggleIcePlay(false); syncMonthBar(); kick(); };
   function frame(now) {
     raf = 0;
     if (!flowsOn()) { clearAnim(); return; }
@@ -1140,6 +1246,20 @@
           else { ctx.arc(x, y, 2.4, 0, 2 * Math.PI); ctx.stroke(); }
         }
         E.hits.place.push({ o, x, y, kind });
+      }
+    }
+  }
+  // the straits: a narrows, two shores bowing in towards each other ")(", in the seas' colour
+  function drawStraits(view, ctx) {
+    const col = E.col;
+    for (const o of E.data.straits) {
+      const c = E.sel && E.sel.o === o ? col.sel : col.sea;
+      for (const [x, y] of screenPts(view, o.ll, 12)) {
+        ctx.beginPath(); ctx.arc(x, y, 7.5, 0, 2 * Math.PI); ctx.fillStyle = col.panel; ctx.globalAlpha = 0.85; ctx.fill(); ctx.globalAlpha = 1;
+        ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.strokeStyle = c; ctx.beginPath();
+        ctx.arc(x - 9, y, 7, -0.75, 0.75); ctx.moveTo(x + 9 + 7 * Math.cos(Math.PI - 0.75), y + 7 * Math.sin(Math.PI - 0.75)); ctx.arc(x + 9, y, 7, Math.PI - 0.75, Math.PI + 0.75);
+        ctx.stroke();
+        E.hits.place.push({ o, x, y, kind: "strait" });
       }
     }
   }
@@ -1274,7 +1394,7 @@
       let cd = 13; E.hits.crater.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < cd) { cd = d; best = { kind: "crater", o: h.o, id: h.o.name }; } });
       if (!best) { const inR = E.hits.crater.filter(h => Math.hypot(h.x - x, h.y - y) < h.r).sort((a, b) => a.r - b.r)[0]; if (inR) best = { kind: "crater", o: inR.o, id: inR.o.name }; }
     }
-    if (!best && (on("places") || on("fossils"))) {
+    if (!best && (on("places") || on("fossils") || on("straits"))) {
       let pd = 13; E.hits.place.forEach(h => { const d = Math.hypot(h.x - x, h.y - y); if (d < pd) { pd = d; best = { kind: h.kind, o: h.o, id: h.o.name }; } });
     }
     if (!best && (on("quakes") || on("live"))) { // (the nearest, or the one the tap is inside: the biggest circles reach furthest)
@@ -1309,6 +1429,7 @@
     if (on("climate") && view.landAt(x, y)) {
       const c = rasterCode(D.climate, ll); if (c && CLIMATES[c]) return { kind: "climate", o: { code: c }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
+    if (on("climate") && !view.landAt(x, y) && Math.abs(ll[1]) >= 60) return { kind: "polar", o: { north: ll[1] > 0 }, ll, id: ll[1] > 0 ? "arctic" : "antarctic" };
     if (on("seafloor") && !view.landAt(x, y)) { // (no age: a continental shelf, or a sea the grid doesn't date; says so)
       const a = ageAt(ll); return { kind: "seafloor", o: a || { age: null }, ll, id: ll.map(v => v.toFixed(1)).join(",") };
     }
@@ -1317,12 +1438,11 @@
     }
     if (on("glaciers")) {
       const g = D.glaciers.features.find(f => d3.geoContains(f, ll)); if (g) return { kind: "glacier", o: g, id: g.properties.kind };
+      const yr = iceYearNow(), d = yr && iceYearData(yr), H = ll[1] > 0 ? "N" : "S", f = d && d[H][E.month - 1];
+      if (f && !view.landAt(x, y) && d3.geoContains(f, ll)) return { kind: "seaice", o: { H, y: yr, m: E.month }, ll, id: H + yr + E.month };
     }
     if (on("sealevel")) { // (anywhere: what this level means, and this place's height)
       const v = rasterCode(D.sealevel, ll); return { kind: "sealevel", o: { h: levelHeight(v) }, ll, id: "level" };
-    }
-    if (on("drain") && !view.landAt(x, y) && E.data.depth) {
-      const v = rasterCode(E.data.depth, ll); if (v !== 255) return { kind: "depth", o: { depth: v * 100 }, ll, id: ll.map(q => q.toFixed(1)).join(",") };
     }
     if (on("seas") && !view.landAt(x, y)) {
       const s = D.seas.features.filter(f => d3.geoContains(f, ll)).sort((a, b) => a.properties.area - b.properties.area)[0];
@@ -1426,6 +1546,16 @@
         note: shelf ? "An ice shelf is the floating edge of an ice sheet, hundreds of metres thick, where glaciers flow out over the sea. When parts break off they become icebergs; the shelves hold back the ice behind them."
           : "About a tenth of the land is under ice today, most of it in Antarctica (about 90% of all the ice) and Greenland. It holds about two-thirds of the world's fresh water; if it all melted the sea would rise by about 70 m.",
         credit: "Glaciers and ice shelves: Natural Earth (public domain)." });
+    } else if (h.kind === "seaice") {
+      const { H, y, m } = h.o, a = iceArea(H, y, m), ix = E.seaice.index, a0 = iceArea(H, 1979, m), N = H === "N";
+      const row = ix[H].map(r => r[m - 1]).filter(v => v != null), lo = Math.min(...row), hi = Math.max(...row);
+      const yLo = ix.years[0] + ix[H].findIndex(r => r[m - 1] === lo), yHi = ix.years[0] + ix[H].findIndex(r => r[m - 1] === hi);
+      card({ name: N ? "Arctic sea ice" : "Antarctic sea ice", sub: `${MONTHS[m - 1]} ${y} · frozen sea, a few metres thick at most`,
+        rows: [["Covering", a == null ? "no data" : `about ${a.toFixed(1)} million km²`], ["In 1979", a0 == null ? "no data" : `about ${a0.toFixed(1)} million km² in ${MONTHS[m - 1]}`],
+          ["Least", `${lo.toFixed(1)} million km² (${MONTHS[m - 1]} ${yLo})`], ["Most", `${hi.toFixed(1)} million km² (${MONTHS[m - 1]} ${yHi})`]],
+        note: N ? "The Arctic Ocean freezes over every winter and partly melts every summer: the ice is at its most in March and its least in September. Since satellites began measuring in 1978 the September ice has shrunk by about 40%, one of the clearest signs of the warming climate. Unlike the ice on land, sea ice melting doesn't raise the sea level: it's already floating."
+          : "The sea round Antarctica freezes every winter, growing to about 18 million km² by September, and melts back to about 3 million by February. Unlike the Arctic, it grew slightly from 1979 until about 2015, then fell sharply, with record lows since 2016. Melting sea ice doesn't raise the sea level: it's already floating.",
+        credit: "Sea ice: NSIDC Sea Ice Index, version 4 (Fetterer et al., doi:10.7265/N5K072F8), where the ice covers at least 15% of the sea." });
     } else if (h.kind === "sealevel") {
       const L = E.level, [, title, text] = levelText(L), hh = h.o.h, sgn = n => (n > 0 ? "+" : n < 0 ? "−" : "") + num(Math.abs(n));
       const here = hh >= 0 ? (hh < L ? `about ${num(hh)} m above today's sea: flooded at this level, about ${num(L - hh)} m deep` : `about ${num(hh)} m above today's sea: still dry`)
@@ -1451,6 +1581,17 @@
       card({ name, sub: `${grp[0]} climate · Köppen ${code}`, rows: [["Means", means], ["Typical places", places]],
         note: `${grp[0]}: ${grp[1]} The Köppen system sorts the world's climates by their temperatures and rainfall through the year; this map is for 1991-2020.`,
         diagram: sw, credit: "Climate zones: Beck et al. (2023), Köppen-Geiger maps, 1991-2020 (CC BY 4.0)." });
+    } else if (h.kind === "polar") {
+      const n = h.o.north;
+      card({ name: n ? "The Arctic" : "The Antarctic", sub: "Polar climate · Köppen E",
+        rows: n ? [["Where", "Around the North Pole: the Arctic Ocean, frozen over most of the year, and the lands round it north of the Arctic Circle (66.56° N)"],
+          ["Coldest", "About −40 °C in winter over the ice; the North Pole is warmer than the South Pole, because it's sea, not high ice"],
+          ["Sun", "North of the Arctic Circle the sun doesn't set on midsummer's day and doesn't rise on midwinter's day"]]
+          : [["Where", "Around the South Pole: Antarctica, a continent under ice up to 4.8 km thick, and the Southern Ocean round it, south of the Antarctic Circle (66.56° S)"],
+          ["Coldest", "The coldest place on Earth: −89.2 °C was measured at Vostok Station in 1983"],
+          ["Sun", "South of the Antarctic Circle the sun doesn't set on midsummer's day (in December) and doesn't rise on midwinter's day"]],
+        note: `The polar climates (Köppen E) are where even the warmest month averages under 10 °C: tundra where it's above 0 °C, ice cap where it's frozen all year. The climate zones here are drawn on land only; ${n ? "the Arctic Ocean is frozen sea ice for most of the year (turn on Glaciers & ice to see it)" : "the sea round Antarctica freezes into sea ice every winter (turn on Glaciers & ice to see it)"}.`,
+        credit: "Climate zones: Beck et al. (2023), Köppen-Geiger maps, 1991-2020 (CC BY 4.0)." });
     } else if (h.kind === "seafloor") {
       const a = h.o.age, ocean = h.o.ocean, credit = "Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0). Continental crust: after Hasterok et al. (2022), global_tectonics (GPL-3.0).";
       if (a == null) {
@@ -1491,6 +1632,10 @@
       const o = h.o;
       card({ name: o.name, sub: "Fossil site · " + o.country, rows: [["Age", o.age], ["Found here", o.found]],
         note: o.note, credit: "Written for Gaia Quest from general reference sources; positions from Wikidata." });
+    } else if (h.kind === "strait") {
+      const o = h.o;
+      card({ name: o.name, sub: `${o.kind} · joins ${o.links}`, rows: [["Between", o.between], ["Narrowest", o.width]], note: o.fact,
+        credit: "Straits: written for Gaia Quest from general reference sources." });
     } else if (h.kind === "wonder") {
       const o = h.o;
       card({ name: o.name, sub: [o.kind, o.country].filter(Boolean).join(" · "), rows: [["How old", o.age || ""], ["Record", ""]],
@@ -1581,7 +1726,8 @@
     });
     for (const box of [$("layerGroups"), $("earthGroups")]) box.addEventListener("click", e => {
       const b = e.target.closest("button[data-g]"); if (!b) return;
-      E.on = new Set(GROUPS[+b.dataset.g].on);
+      const g = GROUPS[+b.dataset.g]; E.on = new Set(g.on);
+      if (g.level != null) { E.level = g.level; syncLevelBar(); }
       changed();
     });
     $("layersBtn").onclick = () => setPanel($("layerPanel").hidden);
@@ -1601,7 +1747,7 @@
   function sync() {
     document.querySelectorAll("#layerList input, #earthLayers input").forEach(i => { i.checked = E.on.has(i.dataset.l); });
     document.querySelectorAll("#layerGroups button, #earthGroups button").forEach(b => {
-      const g = GROUPS[+b.dataset.g], same = g.on.length === E.on.size && g.on.every(id => E.on.has(id));
+      const g = GROUPS[+b.dataset.g], same = g.on.length === E.on.size && g.on.every(id => E.on.has(id)) && (g.level == null || g.level === E.level);
       b.classList.toggle("on", same);
     });
   }
@@ -1627,7 +1773,7 @@
   }
   function leave(view) {
     if (view.earth !== api) return;
-    view.earth = null; view.noMarkers = false; E.sel = null; E.view = null; clearAnim(); syncMonthBar();
+    view.earth = null; view.noMarkers = false; E.sel = null; E.view = null; clearAnim(); toggleIcePlay(false); syncMonthBar(); syncLevelBar(); syncIceBar();
     $("layersBtn").hidden = true; setPanel(false);
     view.requestDraw();
   }

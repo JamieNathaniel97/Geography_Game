@@ -178,6 +178,27 @@ with the ice age, today and all-the-ice-melted buttons), **Glaciers & ice sheets
 tools/build_earth4.py, tools/earth4_facts.py. The world images share one drawing routine with the seafloor age
 (loadRaster/drawRaster in js/earth.js).
 
+## Improvements from the user's list (2026-12-05), on `main`
+
+- **Straits & passages:** a new layer, 37 hand-written (tools/earth5_straits.py: Natural Earth lacks Hormuz, Bering, Dover,
+  Messina and Kerch), each with what it joins, the lands either side, the narrowest width and why it matters; in the
+  Oceans group.
+- **Polar climate:** tundra and ice cap were pale grey and near-white (they looked like no colour at all): now slate grey
+  and lilac. The Arctic and Antarctic Circles and the Tropics are drawn and labelled with the climate zones, and a tap
+  on the polar seas opens "The Arctic" or "The Antarctic".
+- **Drain the ocean is part of the sea-level slider:** below today's level the dry sea floor is the sand colours with the
+  drained ocean's relief laid over them (greyscale, multiplied), the water left the map's own sea; a "Drained" button
+  on the bar and a "Drain the ocean" group (the sea level at −10,500 m). Saved "drain" layers become the sea level at
+  its lowest.
+- **Sea ice in Glaciers & ice:** NSIDC Sea Ice Index v4 (approved by the user 2026-12-05: no licence named, cited as it
+  asks), every month since November 1978, both poles (tools/build_earth5_seaice.py; data/earth/seaice/<year>.json,
+  about 115 KB a year, loaded as shown; only the index and the latest year are pre-cached). The month bar shows with
+  the layer; the sea-ice bar has the year slider and plays through the years month by month; a tap on the ice gives
+  that month's area, 1979's, and the least and most on record.
+- **The sea-level bar** no longer stays over the games after leaving Earth mode (the ice bar goes too).
+- Seen, not fixed: Natural Earth's Antarctica outline has a seam along 180°, drawn as a thin line from the pole to the
+  coast on the glaciers layer (from before).
+
 ## Improvement ideas (parked, to come back to)
 
 From the user's reviews; nothing here is built yet.

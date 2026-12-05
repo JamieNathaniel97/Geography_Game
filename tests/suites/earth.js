@@ -11,15 +11,15 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,drain,sealevel,glaciers,iceage");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,straits,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,sealevel,glaciers,iceage");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
-  T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas");
+  T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas,straits");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);
-  T.eq("…and a checkbox adds one", [...E.state.on].sort().join(","), "currents,features,seas,volcanoes");
+  T.eq("…and a checkbox adds one", [...E.state.on].sort().join(","), "currents,features,seas,straits,volcanoes");
   $("startBtn").click(); await W(400);
   T.eq("Earth mode's banner", $("eyebrow").textContent, "Earth");
-  T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "currents,features,seas,volcanoes");
-  T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "currents,features,seas,volcanoes");
+  T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "currents,features,seas,straits,volcanoes");
+  T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "currents,features,seas,straits,volcanoes");
   T.check("the Layers button and the Borders chip are shown", !$("layersBtn").hidden && !$("bordersBtn").hidden);
   T.check("the map is in Earth mode (layers drawn, no country markers, no borders)", m.earth === E && m.noMarkers && !m.borders);
   const all = ["plates", "boundaries", "features", "volcanoes", "hotspots", "ring", "seas"];
@@ -150,6 +150,16 @@ T.run(async () => {
   T.eq("the Amazon is tropical rainforest", await tapLL([-62, -3]), "Tropical rainforest");
   T.check("…its card shows the family's zones, its own lit", !!$("lcMain").querySelector(".climsw span.on"));
   T.eq("a tap at sea gives no climate card", await tapLL([-30, 30]), "(no card)");
+  T.eq("…but a tap on the Arctic Ocean gives the polar climate's card", await tapLL([0, 80]), "The Arctic");
+  { const was = m.mode; if (was !== "globe") { m.setMode("globe"); await W(500); } // (the flat map stops short of Antarctica)
+    T.eq("…and the Southern Ocean's, the Antarctic's", await tapLL([-120, -68]), "The Antarctic");
+    if (was !== "globe") { m.setMode(was); await W(500); } }
+  // the straits (tools/earth5_straits.py)
+  await E.need("straits");
+  await layers(["straits"]);
+  T.check("the straits: 37, Hormuz and the Drake Passage among them", E.state.data.straits.length === 37 && E.state.data.straits.some(o => o.name === "Drake Passage"));
+  T.eq("a tap on the Strait of Hormuz", await tapLL([56.45, 26.55]), "Strait of Hormuz");
+  T.check("…what it joins, and why it matters", /Persian Gulf/.test($("lcSub").textContent) && /oil/.test($("lcMain").textContent));
   // rivers (Natural Earth), the great ones with their facts
   await E.need("rivers");
   T.metric("rivers", E.state.data.rivers.features.length);
@@ -158,15 +168,17 @@ T.run(async () => {
   T.eq("a tap on the Nile", await tapLL(riv("Nile")), "Nile");
   T.check("…its length and the sea it reaches", /6,650 km/.test($("lcMain").textContent) && /Mediterranean/.test($("lcSub").textContent));
   T.eq("a tap on the Amazon", await tapLL(riv("Amazon")), "Amazon");
-  // drain the ocean (NOAA ETOPO 2022): the sea floor's relief, and its depth under a tap
-  await E.need("drain");
-  await layers(["drain"]); await W(2600);
-  const dep = async ll => { await tapLL(ll); const m0 = /about ([\d,]+) m/.exec($("lcName").textContent); return m0 ? +m0[1].replace(/,/g, "") : -1; };
-  m.lookAt(-35, 30, 40, false); await W(800);
+  // drain the ocean (NOAA ETOPO 2022): the sea level at its lowest, with the sea floor's relief over the dry ground
+  // ("Drain the ocean" was a layer of its own until 2026-12-05; now a ready-made group that sets the level)
+  await E.need("sealevel"); await E.need("drain");
+  const dg = [...$("layerGroups").querySelectorAll("button")].find(b => b.textContent === "Drain the ocean");
+  dg.click(); await W(600);
+  T.check("the Drain the ocean group: the sea level at its lowest", E.state.on.has("sealevel") && E.state.level === -10500 && !$("levelBar").hidden);
+  m.lookAt(-35, 30, 40, false); await W(1200);
   const px = (() => { const c = m.canvas.getContext("2d"), p = T.screenOf([-35, 30]); return [...c.getImageData(Math.round(p[0] * m.dpr), Math.round(p[1] * m.dpr), 1, 1).data]; })();
-  T.check(`the drained ocean is drawn over the sea: the deep Atlantic dark blue (${px.slice(0, 3)})`, px[0] < 110 && px[2] > px[0] + 40);
-  const deep = await dep([142.2, 11.35]), shelf = await dep([3, 56]);
-  T.check(`the Mariana Trench is deep (${deep} m), the North Sea shallow (${shelf} m)`, deep > 7000 && (shelf === -1 || shelf < 200));
+  T.check(`the drained ocean is drawn over the sea: the deep Atlantic's floor brown, not sea blue (${px.slice(0, 3)})`, px[0] > px[2] + 15);
+  T.eq("a tap on the Mariana Trench, drained", await tapLL([142.2, 11.35]), "Sea level −10,500 m");
+  T.check("…its depth", /about ([\d,]+) m under today's sea/.test($("lcMain").textContent) && +/about ([\d,]+) m under/.exec($("lcMain").textContent)[1].replace(/,/g, "") > 7000, $("lcMain").textContent.slice(0, 120));
   // with WebGL 2 (tests/run.py --gl): drawn on the graphics card, with a detail picture from the finer tiles once zoomed in
   if (GG.glRaster && GG.glRaster.ok()) {
     const S = E.state.data.drain;
@@ -176,7 +188,7 @@ T.run(async () => {
     const d = S.pic._gl.dets.get(m);
     T.check("zoomed in on the flat map, the finer tiles make a detail picture", !!(d && d.tex && d.L.ppd === 30), d ? `${d.cw}x${d.ch}` : "none");
     const c = m.canvas.getContext("2d"), q = T.screenOf([153.5, -21]), v = [...c.getImageData(Math.round(q[0] * m.dpr), Math.round(q[1] * m.dpr), 1, 1).data];
-    T.check(`…and the Coral Sea is drawn blue (${v.slice(0, 3)})`, v[2] > v[0] + 40);
+    T.check(`…and the Coral Sea's floor is drawn dry, brown (${v.slice(0, 3)})`, v[0] > v[2] + 15);
     if (was !== "flat") { m.setMode(was); await W(500); }
   } else T.check("(no WebGL 2 here: the pictures are drawn the old way)", true);
   // the sea level: a slider from the ice age to all the ice melted
@@ -222,6 +234,23 @@ T.run(async () => {
   await Promise.all(["glaciers", "iceage", "sealevel"].map(id => E.need(id)));
   await layers(["glaciers"]);
   T.eq("a tap on the Greenland ice sheet", await tapLL([-40, 72]), "Glacier or ice sheet");
+  // the sea ice (NSIDC Sea Ice Index v4): every month since 1978, a year at a time, with the month bar
+  for (let i = 0; i < 30 && !E.state.seaice.index; i++) await W(200);
+  T.check("the sea ice's index loads with the glaciers", !!E.state.seaice.index && E.state.seaice.index.years[0] === 1978);
+  T.check("…and its bar shows, with the month bar", !$("iceBar").hidden && !$("monthBar").hidden);
+  E.setMonth(3); const ir = $("iceRange"); ir.value = 1979; ir.dispatchEvent(new Event("input"));
+  for (let i = 0; i < 30 && !(E.state.seaice.years.get(1979) || {}).data; i++) await W(200);
+  m.requestDraw(); await W(300);
+  T.check("the bar says March 1979, and how much ice", /March 1979/.test($("iceName").textContent) && /Arctic 1\d\.\d/.test($("iceAreas").textContent), $("iceName").textContent + " | " + $("iceAreas").textContent);
+  T.eq("a tap on the Arctic's sea ice in March 1979", await tapLL([0, 80]), "Arctic sea ice");
+  T.check("…its card: the month, the area, the least and most", /March 1979/.test($("lcSub").textContent) && /Least/.test($("lcMain").textContent), $("lcSub").textContent);
+  E.setMonth(9); await W(300);
+  const sep79 = +/Arctic ([\d.]+)/.exec($("iceAreas").textContent)[1];
+  ir.value = ir.max; ir.dispatchEvent(new Event("input")); await W(200);
+  const last = E.state.seaice.index.years[1];
+  for (let i = 0; i < 30 && !(E.state.seaice.years.get(last) || {}).data; i++) await W(200);
+  const sepNow = +((/Arctic ([\d.]+)/.exec($("iceAreas").textContent) || [0, 99])[1]);
+  T.check(`the slider's end: the latest year, with less September ice than 1979 (${sep79} -> ${sepNow} million km²)`, +ir.value === last && sepNow < sep79);
   await layers(["iceage"]);
   T.eq("a tap on Hudson Bay in the ice age", await tapLL([-85, 60]), "Laurentide and Cordilleran ice sheets");
   T.eq("a tap on Sweden in the ice age", await tapLL([16, 62]), "Eurasian ice sheet");
@@ -258,11 +287,15 @@ T.run(async () => {
   T.check("…and hides them again", !m.borders && !E.state.countries);
   const bk = GG.testBack ? GG.testBack() : false; await W(300);
   T.check("back closes the Layers panel", bk && $("layerPanel").hidden);
-  // leaving Earth mode puts the map back
+  // leaving Earth mode puts the map back (the sea level on, so its bar is showing as it's left)
+  $("layerList").querySelector('[data-l="sealevel"]').click(); await W(1000);
+  T.check("(the sea-level bar is showing before leaving)", !$("levelBar").hidden);
   await T.start("find", "world", "globe", "world");
   T.check("leaving Earth mode: layers off, markers back, the games' borders back", !m.earth && !m.noMarkers && !$("bordersBtn").hidden && $("layersBtn").hidden && m.borders);
   T.check("…and the card can't fold outside Earth mode", getComputedStyle($("lcFold")).display === "none");
   T.check("…and the moving currents and winds have gone", (!$("earthAnim") || $("earthAnim").hidden) && $("monthBar").hidden);
+  T.check("…and the sea-level bar has gone (it stayed over the games until 2026-12-05)", $("levelBar").hidden);
+  T.check("…and the sea ice's bar", $("iceBar").hidden);
   await T.start("earth", "world", "flat", "world");
   $("menuBtn").click(); await W(300);
   T.eq("the menu reopens on the Earth tab", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");

@@ -112,10 +112,18 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <!-- Earth mode's sea level (js/earth.js), bottom right above the card: a slider through LEVEL_EDGES, from the deepest trench to above the highest ground -->
       <div class="levelbar" id="levelBar" role="group" aria-label="Sea level" hidden>
         <div class="lbtop"><span class="lbname" id="levelName" aria-live="polite">Sea level: -120 m</span>
-          <span class="lbpre"><button type="button" data-lv="-120">Ice age</button><button type="button" data-lv="0">Today</button><button type="button" data-lv="70">Ice melted</button></span></div>
+          <span class="lbpre"><button type="button" data-lv="-10500">Drained</button><button type="button" data-lv="-120">Ice age</button><button type="button" data-lv="0">Today</button><button type="button" data-lv="70">Ice melted</button></span></div>
         <div class="lbrow"><button class="mbbtn lbstep" type="button" data-step="-1" aria-label="Lower the sea a step">‹</button>
           <input type="range" id="levelRange" min="0" max="231" step="1" value="0" aria-label="Sea level">
           <button class="mbbtn lbstep" type="button" data-step="1" aria-label="Raise the sea a step">›</button></div>
+      </div>
+      <!-- Earth mode's sea ice (js/earth.js): the year (the month is the month bar's), its areas, and playing through the years -->
+      <div class="levelbar icebar" id="iceBar" role="group" aria-label="Sea ice" hidden>
+        <div class="lbtop"><span class="lbname" id="iceName" aria-live="polite">Sea ice</span><span class="ibareas" id="iceAreas"></span></div>
+        <div class="lbrow"><button class="mbbtn lbstep" type="button" data-ystep="-1" aria-label="A year earlier">‹</button>
+          <input type="range" id="iceRange" min="1978" max="2026" step="1" value="2026" aria-label="Year">
+          <button class="mbbtn lbstep" type="button" data-ystep="1" aria-label="A year later">›</button>
+          <button class="mbbtn mbplay" id="icePlay" type="button" aria-label="Play through the years, month by month"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path id="icePlayIcon" d="M8 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
     <button class="chip" id="focusBtn" type="button" hidden>Focus</button>
     <div class="learncard" id="learnCard" hidden>
