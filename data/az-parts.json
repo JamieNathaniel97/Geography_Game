@@ -1,0 +1,772 @@
+[
+{
+"iso": "AZ-AX",
+"id": "AZ-AX",
+"name": "Absheron-Khizi Economic Region",
+"names": [
+"Absheron-Khizi Economic Region",
+"Absheron-Khizi",
+"Absheron-Khizi Region",
+"Abşeron-Xızı",
+"Abseron-Xizi",
+"Absheron-Xizi",
+"Absheron"
+],
+"capitals": [
+"Sumgait",
+"Sumqayıt",
+"Sumqayit"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-AX",
+"info": {
+"abbr": "AX",
+"kind": "Economic region",
+"pop": 880200,
+"popYear": "2026",
+"area": 3730,
+"flag": false,
+"facts": {
+"local": "Abşeron-Xızı iqtisadi rayonu",
+"landmark": "Yanar Dag, a hillside that burns all the time, and the Ateshgah fire temple",
+"known": "Sumgait's industry, the Absheron beaches and Khizi's candy-cane mountains",
+"company": "Sumgait's chemical and aluminium plants",
+"oil": "Neft Daşları ('Oil Rocks'), a city on stilts in the Caspian (1949)",
+"nature": "Khizi's striped Candy Cane Mountains and Absheron National Park",
+"carpet": "Absheron carpets",
+"city": "Sumgait"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "az/AZ-AX",
+"anchorLL": [
+49.315,
+40.687
+],
+"capLL": [
+[
+49.668,
+40.589
+]
+]
+},
+{
+"iso": "AZ-BA",
+"id": "AZ-BA",
+"name": "Baku Economic Region",
+"names": [
+"Baku Economic Region",
+"Baku",
+"Baku Region",
+"Bakı",
+"Baki"
+],
+"capitals": [
+"Baku",
+"Bakı",
+"Baki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-BA",
+"info": {
+"abbr": "BA",
+"kind": "Economic region",
+"pop": 2356200,
+"popYear": "2026",
+"area": 2140,
+"flag": false,
+"facts": {
+"local": "Bakı iqtisadi rayonu",
+"demonym": "Bakuvian",
+"dish": "Plov (pilaf) and dolma",
+"drink": "Black tea with jam",
+"festival": "Novruz and the Baku Formula 1 Grand Prix",
+"club": "Neftçi Baku",
+"landmark": "The Flame Towers, the Maiden Tower and the Heydar Aliyev Centre",
+"unesco": "Walled City of Baku with the Shirvanshahs' Palace and the Maiden Tower",
+"historic": "The Shirvanshahs' Baku; the world's first oil boom (1870s)",
+"person": "Garry Kasparov (chess champion, born in Baku)",
+"known": "The capital on the Caspian, 28 m below sea level, the lowest capital in the world",
+"company": "SOCAR (the state oil company) and Azercell",
+"oil": "Bibi-Heybat, where the first industrial oil well was drilled (1846)",
+"nature": "Yanar Dag's burning hillside is just outside, in Absheron",
+"carpet": "The Azerbaijan Carpet Museum, shaped like a rolled carpet"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "az/AZ-BA",
+"anchorLL": [
+50.005,
+40.462
+],
+"capLL": [
+[
+49.867,
+40.409
+]
+]
+},
+{
+"iso": "AZ-MA",
+"id": "AZ-MA",
+"name": "Central Aran Economic Region",
+"names": [
+"Central Aran Economic Region",
+"Central Aran",
+"Central Aran Region",
+"Mərkəzi Aran",
+"Merkezi Aran",
+"Aran"
+],
+"capitals": [
+"Mingachevir",
+"Mingəçevir",
+"Mingecevir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-MA",
+"info": {
+"abbr": "MA",
+"kind": "Economic region",
+"pop": 727600,
+"popYear": "2026",
+"area": 6129,
+"flag": false,
+"facts": {
+"local": "Mərkəzi Aran iqtisadi rayonu",
+"river": "Kura (the Mingachevir reservoir)",
+"landmark": "The Mingachevir reservoir, the country's largest",
+"known": "Mingachevir's dam and power station, Goychay's pomegranates",
+"festival": "Goychay Pomegranate Festival",
+"dish": "Goychay pomegranates",
+"nature": "The Kura plain",
+"city": "Mingachevir"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "az/AZ-MA",
+"capLL": [
+[
+47.06,
+40.764
+]
+]
+},
+{
+"iso": "AZ-EZ",
+"id": "AZ-EZ",
+"name": "East Zangezur Economic Region",
+"names": [
+"East Zangezur Economic Region",
+"East Zangezur",
+"East Zangezur Region",
+"Şərqi Zəngəzur",
+"Serqi Zengezur",
+"Eastern Zangezur",
+"East Zangazur"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-EZ",
+"info": {
+"abbr": "EZ",
+"kind": "Economic region",
+"pop": 303700,
+"popYear": "2026",
+"area": 7436,
+"flag": false,
+"facts": {
+"local": "Şərqi Zəngəzur iqtisadi rayonu",
+"river": "Araz and Hakari",
+"known": "Lands retaken in the 2020 war, being rebuilt (Zangilan's 'smart village')",
+"nature": "The Basitchay plane-tree reserve",
+"historic": "Armenian-held from 1993 to 2020"
+},
+"capNote": "None yet: its towns, destroyed in the 1990s war, are being rebuilt",
+"coastal": false,
+"borders": [
+"Armenia",
+"Iran"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "az/AZ-EZ",
+"capLL": []
+},
+{
+"iso": "AZ-GD",
+"id": "AZ-GD",
+"name": "Ganja-Dashkasan Economic Region",
+"names": [
+"Ganja-Dashkasan Economic Region",
+"Ganja-Dashkasan",
+"Ganja-Dashkasan Region",
+"Gəncə-Daşkəsən",
+"Gence-Daskesen",
+"Ganja-Dashkesan"
+],
+"capitals": [
+"Ganja",
+"Gəncə",
+"Gence"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-GD",
+"info": {
+"abbr": "GD",
+"kind": "Economic region",
+"pop": 600400,
+"popYear": "2026",
+"area": 5270,
+"flag": false,
+"facts": {
+"local": "Gəncə-Daşkəsən iqtisadi rayonu",
+"river": "Kura and Ganja",
+"landmark": "The Nizami Mausoleum and the Bottle House, Ganja",
+"historic": "Ganja, capital of the Ganja Khanate",
+"person": "Nizami Ganjavi (12th-century poet, born in Ganja)",
+"known": "Ganja, Azerbaijan's second city, and Naftalan's oil baths",
+"city": "Ganja",
+"oil": "Naftalan's medicinal oil baths",
+"nature": "Lake Göygöl, formed by an earthquake in 1139",
+"carpet": "Ganja carpets"
+},
+"coastal": false,
+"borders": [
+"Armenia",
+"Georgia"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "az/AZ-GD",
+"capLL": [
+[
+46.361,
+40.682
+]
+]
+},
+{
+"iso": "AZ-QT",
+"id": "AZ-QT",
+"name": "Gazakh-Tovuz Economic Region",
+"names": [
+"Gazakh-Tovuz Economic Region",
+"Gazakh-Tovuz",
+"Gazakh-Tovuz Region",
+"Qazax-Tovuz",
+"Qazakh-Tovuz",
+"Gazakh Tovuz"
+],
+"capitals": [
+"Shamkir",
+"Şəmkir",
+"Semkir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-QT",
+"info": {
+"abbr": "QT",
+"kind": "Economic region",
+"pop": 683000,
+"popYear": "2026",
+"area": 7033,
+"flag": false,
+"facts": {
+"local": "Qazax-Tovuz iqtisadi rayonu",
+"river": "Kura",
+"known": "The western border with Georgia and Armenia, its vineyards and Gadabay's gold mine",
+"company": "Gadabay gold and copper mine (Anglo Asian Mining)",
+"nature": "The Lesser Caucasus forests",
+"carpet": "Gazakh carpets, among the best-known Caucasian rugs"
+},
+"coastal": false,
+"borders": [
+"Armenia",
+"Georgia"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "az/AZ-QT",
+"capLL": [
+[
+46.019,
+40.83
+]
+]
+},
+{
+"iso": "AZ-QX",
+"id": "AZ-QX",
+"name": "Guba-Khachmaz Economic Region",
+"names": [
+"Guba-Khachmaz Economic Region",
+"Guba-Khachmaz",
+"Guba-Khachmaz Region",
+"Quba-Xaçmaz",
+"Quba-Xacmaz",
+"Quba-Khachmaz",
+"Guba Khachmaz"
+],
+"capitals": [
+"Guba",
+"Quba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-QX",
+"info": {
+"abbr": "QX",
+"kind": "Economic region",
+"pop": 552800,
+"popYear": "2026",
+"area": 6960,
+"flag": false,
+"facts": {
+"local": "Quba-Xaçmaz iqtisadi rayonu",
+"high": "Bazardüzü (4,466 m), Azerbaijan's highest, on the border",
+"wonder": "Khinalug, one of the highest villages in the Caucasus",
+"landmark": "Khinalug village and Krasnaya Sloboda, the Mountain Jews' town",
+"known": "Guba's apples, Khinalug and Shahdag's ski resort",
+"dish": "Guba apples",
+"nature": "Shahdag National Park",
+"carpet": "Guba carpets",
+"dialect": "Lezgin, spoken in Gusar; Juhuri of the Mountain Jews"
+},
+"coastal": true,
+"borders": [
+"Russia"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "az/AZ-QX",
+"capLL": [
+[
+48.513,
+41.361
+]
+]
+},
+{
+"iso": "AZ-QR",
+"id": "AZ-QR",
+"name": "Karabakh Economic Region",
+"names": [
+"Karabakh Economic Region",
+"Karabakh",
+"Karabakh Region",
+"Qarabağ",
+"Qarabag",
+"Garabagh"
+],
+"capitals": [
+"Barda",
+"Bərdə",
+"Berde"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-QR",
+"info": {
+"abbr": "QR",
+"kind": "Economic region",
+"pop": 751100,
+"popYear": "2026",
+"area": 8844,
+"flag": false,
+"facts": {
+"local": "Qarabağ iqtisadi rayonu",
+"river": "Kura, Tartar and Araz",
+"landmark": "Shusha's Govhar Agha Mosque and fortress walls",
+"historic": "Nagorno-Karabakh, fought over 1988-2023; retaken by Azerbaijan in 2020 and 2023",
+"known": "Shusha, the capital of Azerbaijani culture, and the war-ruined Aghdam",
+"nature": "The Topkhana forest and Shusha's plateau",
+"carpet": "Karabakh carpets and Shusha, the cradle of mugham",
+"festival": "Khari Bulbul music festival, Shusha"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "az/AZ-QR",
+"capLL": [
+[
+47.151,
+40.374
+]
+]
+},
+{
+"iso": "AZ-LA",
+"id": "AZ-LA",
+"name": "Lankaran-Astara Economic Region",
+"names": [
+"Lankaran-Astara Economic Region",
+"Lankaran-Astara",
+"Lankaran-Astara Region",
+"Lənkəran-Astara",
+"Lenkeran-Astara",
+"Lenkoran-Astara",
+"Lankaran Astara"
+],
+"capitals": [
+"Lankaran",
+"Lənkəran",
+"Lenkeran",
+"Lenkoran"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-LA",
+"info": {
+"abbr": "LA",
+"kind": "Economic region",
+"pop": 949300,
+"popYear": "2026",
+"area": 6066,
+"flag": false,
+"facts": {
+"local": "Lənkəran-Astara iqtisadi rayonu",
+"dialect": "Talysh, spoken by many",
+"wonder": "Hirkan National Park's ancient forests",
+"known": "Tea, citrus and rice of the subtropical south, and the Talysh mountains",
+"dish": "Lavangi (stuffed chicken or fish)",
+"drink": "Lankaran tea",
+"nature": "Hirkan National Park, with Persian ironwood forests",
+"carpet": "Talysh carpets"
+},
+"coastal": true,
+"borders": [
+"Iran"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "az/AZ-LA",
+"capLL": [
+[
+48.851,
+38.754
+]
+]
+},
+{
+"iso": "AZ-MM",
+"id": "AZ-MM",
+"name": "Mil-Mughan Economic Region",
+"names": [
+"Mil-Mughan Economic Region",
+"Mil-Mughan",
+"Mil-Mughan Region",
+"Mil-Muğan",
+"Mil-Mugan",
+"Mil Mughan"
+],
+"capitals": [
+"Imishli",
+"İmişli",
+"Imisli"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-MM",
+"info": {
+"abbr": "MM",
+"kind": "Economic region",
+"pop": 530500,
+"popYear": "2026",
+"area": 5670,
+"flag": false,
+"facts": {
+"local": "Mil-Muğan iqtisadi rayonu",
+"river": "Kura and Araz",
+"known": "Cotton and grain farms of the Mil and Mughan plains",
+"nature": "The Mil and Mughan steppes",
+"carpet": "Mughan carpets"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "az/AZ-MM",
+"capLL": [
+[
+48.059,
+39.871
+]
+]
+},
+{
+"iso": "AZ-DS",
+"id": "AZ-DS",
+"name": "Mountainous Shirvan Economic Region",
+"names": [
+"Mountainous Shirvan Economic Region",
+"Mountainous Shirvan",
+"Mountainous Shirvan Region",
+"Dağlıq Şirvan",
+"Dagliq Sirvan",
+"Daghlig Shirvan",
+"Mountain Shirvan"
+],
+"capitals": [
+"Shamakhi",
+"Şamaxı",
+"Samaxi",
+"Shemakha"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-DS",
+"info": {
+"abbr": "DS",
+"kind": "Economic region",
+"pop": 324500,
+"popYear": "2026",
+"area": 6130,
+"flag": false,
+"facts": {
+"local": "Dağlıq Şirvan iqtisadi rayonu",
+"landmark": "The Juma Mosque of Shamakhi and the Diri Baba Mausoleum",
+"historic": "Shamakhi, capital of the Shirvanshahs",
+"known": "Shamakhi's wine and observatory, Ismayilli's Lahij copper craftsmen",
+"drink": "Shamakhi's wines (Madrasa grape)",
+"nature": "Pirguli forests and the Shamakhi Astrophysical Observatory",
+"carpet": "Shirvan carpets and Lahij copperware"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "az/AZ-DS",
+"capLL": [
+[
+48.637,
+40.63
+]
+]
+},
+{
+"iso": "AZ-NX",
+"id": "AZ-NX",
+"name": "Nakhchivan Economic Region",
+"names": [
+"Nakhchivan Economic Region",
+"Nakhchivan",
+"Nakhchivan Region",
+"Naxçıvan",
+"Naxcivan",
+"Nakhichevan",
+"Nakhchivan Autonomous Republic"
+],
+"capitals": [
+"Nakhchivan",
+"Naxçıvan",
+"Naxcivan",
+"Nakhichevan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-NX",
+"info": {
+"abbr": "NX",
+"kind": "Autonomous republic (economic region)",
+"pop": 472400,
+"popYear": "2026",
+"area": 5500,
+"flag": false,
+"facts": {
+"local": "Naxçıvan Muxtar Respublikası",
+"river": "Araz",
+"high": "Kapudzhukh (3,906 m), on the Armenian border",
+"wonder": "Duzdag salt mine and Batabat's lakes",
+"landmark": "The Momine Khatun Mausoleum (1186) and Alinja Castle",
+"historic": "Nakhchivan, an exclave cut off from the rest of Azerbaijan by Armenia",
+"known": "The exclave between Armenia, Iran and Turkey",
+"person": "Heydar Aliyev (president, born in Nakhchivan)",
+"nature": "The Duzdag salt cave, used for asthma treatment",
+"carpet": "Nakhchivan carpets"
+},
+"coastal": false,
+"borders": [
+"Armenia",
+"Iran",
+"Turkey"
+],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "az/AZ-NX",
+"capLL": [
+[
+45.413,
+39.209
+]
+]
+},
+{
+"iso": "AZ-SZ",
+"id": "AZ-SZ",
+"name": "Shaki-Zagatala Economic Region",
+"names": [
+"Shaki-Zagatala Economic Region",
+"Shaki-Zagatala",
+"Shaki-Zagatala Region",
+"Şəki-Zaqatala",
+"Seki-Zaqatala",
+"Sheki-Zagatala",
+"Shaki Zagatala"
+],
+"capitals": [
+"Shaki",
+"Şəki",
+"Seki",
+"Sheki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-SZ",
+"info": {
+"abbr": "SZ",
+"kind": "Economic region",
+"pop": 630900,
+"popYear": "2026",
+"area": 8842,
+"flag": false,
+"facts": {
+"local": "Şəki-Zaqatala iqtisadi rayonu",
+"wonder": "Zagatala State Reserve and the Greater Caucasus forests",
+"landmark": "The Palace of the Shaki Khans, with its shebeke stained glass",
+"unesco": "Historic Centre of Sheki with the Khan's Palace",
+"historic": "The Shaki Khanate; Caucasian Albania's church at Kish",
+"known": "Shaki's palace, its halva and silk, and Gabala's resorts",
+"dish": "Shaki halva and piti (lamb stew)",
+"nature": "Zagatala and Ilisu reserves",
+"carpet": "Shaki silk and kelaghayi (silk scarves, UNESCO intangible heritage)",
+"dialect": "Avar and Tsakhur in Zagatala and Balakan"
+},
+"coastal": false,
+"borders": [
+"Georgia",
+"Russia"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "az/AZ-SZ",
+"capLL": [
+[
+47.17,
+41.198
+]
+]
+},
+{
+"iso": "AZ-SS",
+"id": "AZ-SS",
+"name": "Shirvan-Salyan Economic Region",
+"names": [
+"Shirvan-Salyan Economic Region",
+"Shirvan-Salyan",
+"Shirvan-Salyan Region",
+"Şirvan-Salyan",
+"Sirvan-Salyan",
+"Shirvan Salyan"
+],
+"capitals": [
+"Shirvan",
+"Şirvan",
+"Sirvan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AZ-SS",
+"info": {
+"abbr": "SS",
+"kind": "Economic region",
+"pop": 499800,
+"popYear": "2026",
+"area": 6079,
+"flag": false,
+"facts": {
+"local": "Şirvan-Salyan iqtisadi rayonu",
+"river": "Kura (its delta)",
+"known": "The Kura delta, Shirvan National Park's gazelles and Neftchala's oil",
+"nature": "Shirvan National Park, home of goitered gazelles, and its mud volcanoes",
+"oil": "Neftchala's oil and iodine works",
+"carpet": "Salyan carpets"
+},
+"coastal": true,
+"borders": [
+"Iran"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "az/AZ-SS",
+"anchorLL": [
+49.075,
+39.481
+],
+"capLL": [
+[
+48.929,
+39.932
+]
+]
+}
+]

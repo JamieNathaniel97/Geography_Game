@@ -191,6 +191,8 @@
     jordan: { name: "Jordan", factory: () => d3.geoTransverseMercator().rotate([-36.5, 0]), wrap: false, fit: true },
     // Georgia: transverse Mercator on 43.5°E
     georgia: { name: "Georgia", factory: () => d3.geoTransverseMercator().rotate([-43.5, 0]), wrap: false, fit: true },
+    // Azerbaijan: transverse Mercator on 47.5°E
+    azerbaijan: { name: "Azerbaijan", factory: () => d3.geoTransverseMercator().rotate([-47.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

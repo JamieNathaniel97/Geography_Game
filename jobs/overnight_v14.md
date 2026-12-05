@@ -142,3 +142,9 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   - Decisions to check: Kvemo Kartli's population is the census total less the other ten (441,630), since its own figure
     wasn't downloaded. Georgia is listed in Europe and Asia. The plan's light and dark theme check is covered by the
     font check (the card's colours are the theme's, as for every script).
+- **Azerbaijan** ([Azerbaijan_plan.md](../Azerbaijan_plan.md)): the 14 economic regions, dissolved from Natural Earth's 78
+  districts and cities; State Statistical Committee 2026 estimates (10,262,400); no flag games. `--maps az`: 14 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the capitals games use each region's largest town (Barda for Karabakh, Shamkir for Gazakh-Tovuz,
+    Imishli for Mil-Mughan); East Zangezur sits them out. Nagorno-Karabakh's dispute card already reads as history (no
+    change). Listed in Europe and Asia.

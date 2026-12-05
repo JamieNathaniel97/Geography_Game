@@ -297,6 +297,9 @@
     // Georgia: 9 regions, Adjara and Tbilisi; Abkhazia and South Ossetia disputed grey (their dispute cards from the disputes layer); Georgian script on the cards; no flag games
     ge: { a3: "GEO", name: "Georgia", noun: "region", nouns: "regions", Nouns: "Regions", style: "georgia", count: 11, noFlags: true, lang: "Georgian", cont: ["Europe", "Asia"],
       specials: [["Wine region or grape", "wine"], ["Monastery or church", "church"], ["Mountains", "mountains"]] },
+    // Azerbaijan: the 14 economic regions of 2021 (dissolved from Natural Earth's districts); no flag games
+    az: { a3: "AZE", name: "Azerbaijan", noun: "region", nouns: "regions", Nouns: "Economic regions", style: "azerbaijan", count: 14, noFlags: true, lang: "Azerbaijani", cont: ["Europe", "Asia"],
+      specials: [["Oil or gas", "oil"], ["Mud volcanoes or nature", "nature"], ["Carpet or mugham", "carpet"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
