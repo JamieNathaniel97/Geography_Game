@@ -304,6 +304,9 @@
     iq: { a3: "IRQ", name: "Iraq", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "iraq", count: 19, noFlags: true, lang: "Arabic and Kurdish", cont: "Asia",
       credit: "Halabja: © OpenStreetMap contributors (ODbL).", groupField: "krd", groups: [["krd", "Kurdistan Region"], ["fed", "Federal Iraq"]],
       specials: [["Ancient site", "site"], ["Tigris, Euphrates or marshes", "river"], ["Kurdistan Region or Federal Iraq", "krd"]] },
+    // the United Arab Emirates: 7 emirates with their exclaves; games 5 and 6 use their flags
+    ae: { a3: "ARE", name: "United Arab Emirates", focus: "the United Arab Emirates", noun: "emirate", nouns: "emirates", Nouns: "Emirates", style: "uae", count: 7, lang: "Arabic", cont: "Asia",
+      specials: [["Landmark tower or island", "tower"], ["Pearling or oil history", "pearl"], ["Joined the federation", "joined"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -195,6 +195,8 @@
     azerbaijan: { name: "Azerbaijan", factory: () => d3.geoTransverseMercator().rotate([-47.5, 0]), wrap: false, fit: true },
     // Iraq: Lambert conformal conic, parallels 30°N and 36°N, centre 44°E
     iraq: { name: "Iraq", factory: () => d3.geoConicConformal().parallels([30, 36]).rotate([-44, 0]), wrap: false, fit: true },
+    // the United Arab Emirates: transverse Mercator on 54.5°E
+    uae: { name: "United Arab Emirates", factory: () => d3.geoTransverseMercator().rotate([-54.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

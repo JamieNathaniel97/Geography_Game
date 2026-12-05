@@ -1,0 +1,378 @@
+[
+{
+"iso": "AE-AZ",
+"id": "AE-AZ",
+"name": "Abu Dhabi",
+"names": [
+"Abu Dhabi",
+"Emirate of Abu Dhabi",
+"Abu Zabi",
+"Abu Dabi"
+],
+"capitals": [
+"Abu Dhabi",
+"Abu Zabi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-AZ",
+"info": {
+"abbr": "AZ",
+"kind": "Emirate",
+"pop": 4135985,
+"popYear": "2024",
+"area": 67340,
+"flag": true,
+"facts": {
+"local": "إمارة أبو ظبي (Imarat Abu Zabi)",
+"demonym": "Abu Dhabian",
+"dish": "Machboos (spiced rice with meat) and luqaimat",
+"drink": "Gahwa (cardamom coffee) and dates",
+"festival": "The Abu Dhabi Grand Prix (Yas Marina) and the Al Dhafra camel festival",
+"club": "Al Ain FC and Al Jazira",
+"wonder": "The Empty Quarter's dunes at Liwa and the Al Ain oasis",
+"landmark": "The Sheikh Zayed Grand Mosque and the Louvre Abu Dhabi",
+"unesco": "The Cultural Sites of Al Ain (Hafit, Hili, Bidaa Bint Saud and the oases)",
+"historic": "The Bani Yas tribe and the Al Nahyan family, from Liwa",
+"known": "The federal capital, about 9 in 10 of the UAE's oil, and Al Ain's oases",
+"company": "ADNOC (the national oil company), Etihad Airways and Mubadala",
+"person": "Sheikh Zayed bin Sultan Al Nahyan (the UAE's founding president, born in Al Ain)",
+"tower": "Yas Island and Saadiyat Island's museums",
+"pearl": "Pearling at Dalma and the islands until oil was struck at Umm Shaif (1958) and Murban (1960)",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [
+"Oman",
+"Saudi Arabia"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "ae/AE-AZ",
+"capLL": [
+[
+54.367,
+24.467
+]
+]
+},
+{
+"iso": "AE-AJ",
+"id": "AE-AJ",
+"name": "Ajman",
+"names": [
+"Ajman",
+"Emirate of Ajman",
+"Ujman"
+],
+"capitals": [
+"Ajman"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-AJ",
+"info": {
+"abbr": "AJ",
+"kind": "Emirate",
+"pop": 504846,
+"popYear": "2017",
+"area": 259,
+"flag": true,
+"facts": {
+"local": "إمارة عجمان (Imarat Ajman)",
+"landmark": "Ajman Museum, in an 18th-century fort",
+"known": "The smallest emirate, a dhow-building town, with exclaves at Masfout and Manama",
+"pearl": "Dhow-building and pearling",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "ae/AE-AJ",
+"anchorLL": [
+55.521,
+25.403
+],
+"capLL": [
+[
+55.445,
+25.405
+]
+]
+},
+{
+"iso": "AE-DU",
+"id": "AE-DU",
+"name": "Dubai",
+"names": [
+"Dubai",
+"Emirate of Dubai",
+"Dubay"
+],
+"capitals": [
+"Dubai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-DU",
+"info": {
+"abbr": "DU",
+"kind": "Emirate",
+"pop": 3825000,
+"popYear": "2025",
+"area": 4114,
+"flag": true,
+"facts": {
+"local": "إمارة دبي (Imarat Dubai)",
+"festival": "The Dubai Shopping Festival and the Dubai World Cup (horse racing)",
+"club": "Al Ahli Shabab and Al Wasl",
+"wonder": "The Hatta mountains (an exclave) and the Ras Al Khor flamingos",
+"landmark": "The Burj Khalifa, the world's tallest building (828 m), and the Dubai Creek",
+"historic": "Founded by the Al Maktoum family in 1833; a free port from 1902",
+"known": "The Burj Khalifa, the Palm Jumeirah, Emirates airline and the world's busiest international airport",
+"company": "Emirates, DP World and Emaar",
+"city": "Dubai",
+"tower": "The Burj Khalifa and the Palm Jumeirah",
+"pearl": "Pearling and the Creek's trade, then oil from 1966 (now under a tenth of its economy)",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "ae/AE-DU",
+"capLL": [
+[
+55.296,
+25.276
+]
+]
+},
+{
+"iso": "AE-FU",
+"id": "AE-FU",
+"name": "Fujairah",
+"names": [
+"Fujairah",
+"Emirate of Fujairah",
+"Al Fujayrah",
+"Fujeirah"
+],
+"capitals": [
+"Fujairah",
+"Al Fujayrah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-FU",
+"info": {
+"abbr": "FU",
+"kind": "Emirate",
+"pop": 256256,
+"popYear": "2019",
+"area": 1450,
+"flag": true,
+"facts": {
+"local": "إمارة الفجيرة (Imarat al-Fujayrah)",
+"wonder": "The Hajar Mountains and the Gulf of Oman's reefs at Dibba",
+"landmark": "Al Bidya Mosque, the UAE's oldest (15th century), and Fujairah Fort",
+"known": "The only emirate wholly on the Gulf of Oman, and a giant oil-bunkering port",
+"company": "Port of Fujairah, a world hub for ship fuel",
+"festival": "Bull-butting on Fridays",
+"tower": "Snoopy Island, Dibba",
+"pearl": "Fishing and dates; oil storage since the 1980s",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "ae/AE-FU",
+"anchorLL": [
+56.244,
+25.486
+],
+"capLL": [
+[
+56.326,
+25.128
+]
+]
+},
+{
+"iso": "AE-RK",
+"id": "AE-RK",
+"name": "Ras Al Khaimah",
+"names": [
+"Ras Al Khaimah",
+"Emirate of Ras Al Khaimah",
+"Ras al-Khaimah",
+"Ras al Khaymah",
+"RAK"
+],
+"capitals": [
+"Ras Al Khaimah",
+"Ras al-Khaimah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-RK",
+"info": {
+"abbr": "RK",
+"kind": "Emirate",
+"pop": 345000,
+"popYear": "2015",
+"area": 1684,
+"flag": true,
+"facts": {
+"local": "إمارة رأس الخيمة (Imarat Ras al-Khaymah)",
+"high": "Jebel Jais (1,934 m), the UAE's highest peak",
+"wonder": "The Hajar Mountains and Jebel Jais",
+"landmark": "Jebel Jais's zipline, the world's longest, and Dhayah Fort",
+"historic": "Julfar, a medieval port; the Al Qasimi naval power of the Gulf",
+"known": "Jebel Jais, its ceramics and cement, and its date palms",
+"company": "RAK Ceramics and Julphar (pharmaceuticals)",
+"tower": "Marjan Island",
+"pearl": "Julfar's pearl trade, recorded since the Middle Ages",
+"joined": "10 February 1972, the last to join"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "ae/AE-RK",
+"capLL": [
+[
+55.943,
+25.789
+]
+]
+},
+{
+"iso": "AE-SH",
+"id": "AE-SH",
+"name": "Sharjah",
+"names": [
+"Sharjah",
+"Emirate of Sharjah",
+"Ash Shariqah",
+"Shariqah"
+],
+"capitals": [
+"Sharjah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-SH",
+"info": {
+"abbr": "SH",
+"kind": "Emirate",
+"pop": 1808000,
+"popYear": "2022",
+"area": 2590,
+"flag": true,
+"facts": {
+"local": "إمارة الشارقة (Imarat ash-Shariqah)",
+"wonder": "The Kalba mangroves on the east coast (an exclave) and Mleiha's desert",
+"landmark": "The Sharjah Museum of Islamic Civilization and Al Noor Mosque",
+"historic": "The Al Qasimi family's seaport; Mleiha's Stone Age sites",
+"known": "The UAE's 'cultural capital' (UNESCO's Arab Capital of Culture, 1998), and its alcohol ban",
+"company": "Air Arabia",
+"club": "Sharjah FC",
+"tower": "Al Noor Island and Sir Abu Nu'ayr island",
+"pearl": "Pearling, and the Mubarak oil field off Abu Musa",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "ae/AE-SH",
+"capLL": [
+[
+55.412,
+25.357
+]
+]
+},
+{
+"iso": "AE-UQ",
+"id": "AE-UQ",
+"name": "Umm Al Quwain",
+"names": [
+"Umm Al Quwain",
+"Emirate of Umm Al Quwain",
+"Umm al-Qaiwain",
+"Umm al Qaywayn",
+"Umm al-Quwain",
+"UAQ"
+],
+"capitals": [
+"Umm Al Quwain",
+"Umm al-Qaiwain",
+"Umm al-Quwain"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AE-UQ",
+"info": {
+"abbr": "UQ",
+"kind": "Emirate",
+"pop": 73000,
+"popYear": "2015",
+"area": 720,
+"flag": true,
+"facts": {
+"local": "إمارة أم القيوين (Imarat Umm al-Qaywayn)",
+"wonder": "The Khor Al Beida mangroves and Sinniyah Island's cormorants",
+"historic": "Ed-Dur, a 1st-century trading town",
+"known": "The least populated emirate, its lagoon, Dreamland water park and the old fort",
+"tower": "Sinniyah Island",
+"pearl": "Pearling and fishing",
+"joined": "2 December 1971, a founding member"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "ae/AE-UQ",
+"capLL": [
+[
+55.555,
+25.565
+]
+]
+}
+]

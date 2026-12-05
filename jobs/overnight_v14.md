@@ -156,3 +156,9 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   - Decisions to check: two new builder options, `ADD` (a part cut from another file out of its host) and `FILL_A3`
     (parts fitted to Natural Earth's outline, which closed white slivers along the borders). Kirkuk is in Federal Iraq's
     filter, with the dispute on its card. The census figures are from the governorates' articles.
+- **The United Arab Emirates** (spare 1; [United_Arab_Emirates_plan.md](../United_Arab_Emirates_plan.md)): 7 emirates,
+  Natural Earth with its two neutral-zone pieces folded in; each emirate's latest figure (sum 10,948,087); flags for games
+  5 and 6. `--maps ae`: 7 parts, all open their card, no names cross-accepted, every capital has a dot, 7 flags, tap
+  accuracy 100% / 100% / 100%.
+  - Decisions to check: the populations are of different years (no census by emirate); the small neutral zone went to
+    Fujairah (the larger is Ajman's Masfout).
