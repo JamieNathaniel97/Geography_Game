@@ -1,0 +1,720 @@
+[
+{
+"iso": "AL-01",
+"id": "AL-01",
+"name": "Berat County",
+"names": [
+"Berat County",
+"Berat",
+"Berati",
+"Beratit",
+"Berati County",
+"Qarku i Beratit"
+],
+"capitals": [
+"Berat",
+"Berati"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-01",
+"info": {
+"abbr": "01",
+"kind": "County",
+"pop": 140956,
+"popYear": "2023",
+"area": 1798,
+"flag": true,
+"facts": {
+"local": "Qarku i Beratit",
+"dialect": "Tosk Albanian",
+"river": "Osum",
+"high": "Mount Tomorr (2,416 m)",
+"wonder": "The Osum Canyon and Mount Tomorr",
+"landmark": "Berat Castle and the Mangalem quarter",
+"unesco": "Historic Centres of Berat and Gjirokastra",
+"known": "'The town of a thousand windows'",
+"drink": "Berat wine (Shesh i zi)",
+"festival": "The Bektashi pilgrimage to Mount Tomorr (August)",
+"heritage": "Berat's Ottoman quarters and the Byzantine churches of its castle (Onufri's icons)",
+"castle": "Berat Castle, still lived in"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "al/AL-01",
+"capLL": [
+[
+19.952,
+40.705
+]
+]
+},
+{
+"iso": "AL-09",
+"id": "AL-09",
+"name": "Dibër County",
+"names": [
+"Dibër County",
+"Dibër",
+"Dibra",
+"Dibrës",
+"Dibra County",
+"Qarku i Dibrës",
+"Diber County",
+"Diber",
+"Dibrë"
+],
+"capitals": [
+"Peshkopi",
+"Peshkopia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-09",
+"info": {
+"abbr": "09",
+"kind": "County",
+"pop": 107178,
+"popYear": "2023",
+"area": 2586,
+"flag": true,
+"facts": {
+"local": "Qarku i Dibrës",
+"dialect": "Gheg Albanian",
+"river": "Black Drin and Mat",
+"high": "Mount Korab (2,764 m), on the border",
+"wonder": "Lura National Park and its glacial lakes",
+"landmark": "Peshkopi's hot springs",
+"known": "Lura's lakes, Peshkopi's spa and chromium mines (Bulqizë)",
+"company": "Bulqizë chromium mine",
+"heritage": "Skanderbeg's Mat valley"
+},
+"coastal": false,
+"borders": [
+"North Macedonia"
+],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "al/AL-09",
+"capLL": [
+[
+20.428,
+41.685
+]
+]
+},
+{
+"iso": "AL-02",
+"id": "AL-02",
+"name": "Durrës County",
+"names": [
+"Durrës County",
+"Durrës",
+"Durrësi",
+"Durrësit",
+"Durrësi County",
+"Qarku i Durrësit",
+"Durres County",
+"Durres",
+"Durazzo"
+],
+"capitals": [
+"Durrës",
+"Durresi",
+"Durres",
+"Durazzo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-02",
+"info": {
+"abbr": "02",
+"kind": "County",
+"pop": 226863,
+"popYear": "2023",
+"area": 766,
+"flag": true,
+"facts": {
+"local": "Qarku i Durrësit",
+"dialect": "Gheg Albanian",
+"wonder": "Durrës's long sandy coast",
+"landmark": "Durrës Amphitheatre and Krujë Castle",
+"historic": "Epidamnos (Dyrrachium), founded by Greek colonists in 627 BC; the Via Egnatia began here",
+"known": "Albania's main port, its Roman amphitheatre and Krujë, Skanderbeg's stronghold",
+"club": "KF Teuta",
+"beach": "Durrës beach, the busiest in Albania",
+"heritage": "Durrës Amphitheatre (Roman, 2nd century) and Krujë's Ottoman bazaar",
+"castle": "Krujë Castle, Skanderbeg's stronghold against the Ottomans",
+"company": "Port of Durrës"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "al/AL-02",
+"anchorLL": [
+19.527,
+41.389
+],
+"capLL": [
+[
+19.449,
+41.323
+]
+]
+},
+{
+"iso": "AL-03",
+"id": "AL-03",
+"name": "Elbasan County",
+"names": [
+"Elbasan County",
+"Elbasan",
+"Elbasani",
+"Elbasanit",
+"Elbasani County",
+"Qarku i Elbasanit"
+],
+"capitals": [
+"Elbasan",
+"Elbasani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-03",
+"info": {
+"abbr": "03",
+"kind": "County",
+"pop": 232580,
+"popYear": "2023",
+"area": 3199,
+"flag": true,
+"facts": {
+"local": "Qarku i Elbasanit",
+"dialect": "Tosk and Gheg (the Shkumbin river divides them)",
+"river": "Shkumbin",
+"landmark": "Elbasan Castle",
+"historic": "Scampa, a Roman station on the Via Egnatia",
+"festival": "Dita e Verës (Summer Day), 14 March",
+"known": "Summer Day's festival and its ballakume cookies, and the old steelworks",
+"dish": "Ballakume (cornmeal cookies for Summer Day)",
+"company": "Kombinati Metalurgjik (the steelworks)",
+"heritage": "Elbasan Castle (Roman and Ottoman) and its King Mosque",
+"castle": "Elbasan Castle"
+},
+"coastal": false,
+"borders": [
+"North Macedonia"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "al/AL-03",
+"capLL": [
+[
+20.082,
+41.113
+]
+]
+},
+{
+"iso": "AL-04",
+"id": "AL-04",
+"name": "Fier County",
+"names": [
+"Fier County",
+"Fier",
+"Fieri",
+"Fierit",
+"Fieri County",
+"Qarku i Fierit"
+],
+"capitals": [
+"Fier",
+"Fieri"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-04",
+"info": {
+"abbr": "04",
+"kind": "County",
+"pop": 240377,
+"popYear": "2023",
+"area": 1890,
+"flag": true,
+"facts": {
+"local": "Qarku i Fierit",
+"dialect": "Tosk Albanian",
+"river": "Seman and Vjosë",
+"wonder": "Divjakë-Karavasta National Park, with its Dalmatian pelicans",
+"landmark": "Apollonia's ruins and Ardenica Monastery",
+"historic": "Apollonia, the Greek city where the young Augustus studied",
+"known": "Apollonia, the Karavasta lagoon's pelicans and the oil fields of Patos-Marinza",
+"company": "Bankers Petroleum (Patos-Marinza oil field)",
+"beach": "Divjakë beach and the Karavasta lagoon",
+"heritage": "Apollonia (Greek and Roman) and Byllis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "al/AL-04",
+"capLL": [
+[
+19.556,
+40.724
+]
+]
+},
+{
+"iso": "AL-05",
+"id": "AL-05",
+"name": "Gjirokastër County",
+"names": [
+"Gjirokastër County",
+"Gjirokastër",
+"Gjirokastra",
+"Gjirokastrës",
+"Gjirokastra County",
+"Qarku i Gjirokastrës",
+"Gjirokaster County",
+"Gjirokaster",
+"Argyrokastro"
+],
+"capitals": [
+"Gjirokastër",
+"Gjirokastra",
+"Gjirokaster",
+"Argyrokastro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-05",
+"info": {
+"abbr": "05",
+"kind": "County",
+"pop": 60013,
+"popYear": "2023",
+"area": 2884,
+"flag": true,
+"facts": {
+"local": "Qarku i Gjirokastrës",
+"dialect": "Tosk Albanian; Greek, spoken by the Greek minority (Dropull)",
+"river": "Drino and Vjosë",
+"wonder": "The Blue Eye spring (Syri i Kaltër)",
+"landmark": "Gjirokastër Castle and the stone-roofed old town",
+"unesco": "Historic Centres of Berat and Gjirokastra",
+"person": "Ismail Kadare (novelist, born in Gjirokastër)",
+"known": "'The city of stone', Kadare's birthplace and the National Folklore Festival",
+"festival": "National Folklore Festival, Gjirokastër Castle",
+"dish": "Qifqi (rice balls)",
+"heritage": "Gjirokastër's Ottoman tower-houses and Antigonea (ancient Greek)",
+"castle": "Gjirokastër Castle"
+},
+"coastal": false,
+"borders": [
+"Greece"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "al/AL-05",
+"capLL": [
+[
+20.139,
+40.076
+]
+]
+},
+{
+"iso": "AL-06",
+"id": "AL-06",
+"name": "Korçë County",
+"names": [
+"Korçë County",
+"Korçë",
+"Korça",
+"Korçës",
+"Korça County",
+"Qarku i Korçës",
+"Korce County",
+"Korce",
+"Korca",
+"Koritsa"
+],
+"capitals": [
+"Korçë",
+"Korça",
+"Korce",
+"Korca",
+"Koritsa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-06",
+"info": {
+"abbr": "06",
+"kind": "County",
+"pop": 173091,
+"popYear": "2023",
+"area": 3711,
+"flag": true,
+"facts": {
+"local": "Qarku i Korçës",
+"dialect": "Tosk Albanian; Macedonian (Pustec) and Aromanian",
+"river": "Devoll",
+"wonder": "Lake Prespa and Lake Ohrid (Pogradec)",
+"landmark": "Korçë's Resurrection Cathedral and the Old Bazaar",
+"historic": "The first Albanian-language school (1887)",
+"known": "Korçë's serenades, its beer and the Voskopojë churches",
+"drink": "Birra Korça, Albania's oldest beer (1928)",
+"festival": "Korçë Beer Festival",
+"dish": "Lakror (a layered pie)",
+"beach": "Lake Ohrid's shore at Pogradec",
+"heritage": "Voskopojë's 18th-century churches and Maliq's prehistoric lake dwellings"
+},
+"coastal": false,
+"borders": [
+"Greece",
+"North Macedonia"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "al/AL-06",
+"capLL": [
+[
+20.781,
+40.618
+]
+]
+},
+{
+"iso": "AL-07",
+"id": "AL-07",
+"name": "Kukës County",
+"names": [
+"Kukës County",
+"Kukës",
+"Kukësi",
+"Kukësit",
+"Kukësi County",
+"Qarku i Kukësit",
+"Kukes County",
+"Kukes"
+],
+"capitals": [
+"Kukës",
+"Kukësi",
+"Kukes"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-07",
+"info": {
+"abbr": "07",
+"kind": "County",
+"pop": 61998,
+"popYear": "2023",
+"area": 2374,
+"flag": true,
+"facts": {
+"local": "Qarku i Kukësit",
+"dialect": "Gheg Albanian",
+"river": "White and Black Drin, meeting in Lake Fierza",
+"high": "Mount Korab (2,764 m), Albania's highest",
+"wonder": "Valbona Valley National Park",
+"known": "Valbona, the Korab-Koritnik mountains and the 1999 refugee camps for Kosovars",
+"landmark": "Lake Fierza and the Komani-Fierza ferry",
+"heritage": "Tropojë's kullas (stone tower-houses)"
+},
+"coastal": false,
+"borders": [
+"Kosovo",
+"Montenegro",
+"North Macedonia"
+],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "al/AL-07",
+"anchorLL": [
+20.39,
+42.094
+],
+"capLL": [
+[
+20.421,
+42.077
+]
+]
+},
+{
+"iso": "AL-08",
+"id": "AL-08",
+"name": "Lezhë County",
+"names": [
+"Lezhë County",
+"Lezhë",
+"Lezha",
+"Lezhës",
+"Lezha County",
+"Qarku i Lezhës",
+"Lezhe County",
+"Lezhe",
+"Alessio"
+],
+"capitals": [
+"Lezhë",
+"Lezha",
+"Lezhe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-08",
+"info": {
+"abbr": "08",
+"kind": "County",
+"pop": 99384,
+"popYear": "2023",
+"area": 1620,
+"flag": true,
+"facts": {
+"local": "Qarku i Lezhës",
+"dialect": "Gheg Albanian",
+"river": "Drin and Mat",
+"wonder": "Kune-Vain lagoon",
+"landmark": "Skanderbeg's memorial and Lezhë Castle",
+"historic": "The League of Lezhë (1444), where Skanderbeg united the Albanian princes",
+"person": "Skanderbeg (buried in Lezhë)",
+"known": "Skanderbeg's grave, Shëngjin's beach and Mirditë's Catholic highlands",
+"beach": "Shëngjin beach",
+"heritage": "Lissus, the Illyrian and Roman town, and Skanderbeg's memorial",
+"castle": "Lezhë Castle"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "al/AL-08",
+"capLL": [
+[
+19.643,
+41.782
+]
+]
+},
+{
+"iso": "AL-10",
+"id": "AL-10",
+"name": "Shkodër County",
+"names": [
+"Shkodër County",
+"Shkodër",
+"Shkodra",
+"Shkodrës",
+"Shkodra County",
+"Qarku i Shkodrës",
+"Shkoder County",
+"Shkoder",
+"Scutari"
+],
+"capitals": [
+"Shkodër",
+"Shkodra",
+"Shkoder",
+"Scutari"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-10",
+"info": {
+"abbr": "10",
+"kind": "County",
+"pop": 154479,
+"popYear": "2023",
+"area": 3562,
+"flag": true,
+"facts": {
+"local": "Qarku i Shkodrës",
+"dialect": "Gheg Albanian",
+"river": "Buna and Drin",
+"high": "Maja Jezercë (2,694 m), the Accursed Mountains",
+"wonder": "Lake Shkodër and the Theth valley in the Accursed Mountains (Albanian Alps)",
+"landmark": "Rozafa Castle and the Lead Mosque",
+"historic": "Scodra, capital of the Illyrian king Gentius",
+"person": "Gjergj Fishta (poet and priest)",
+"known": "Rozafa Castle, Lake Shkodër, Theth's mountain villages and photography (the Marubi archive)",
+"club": "KF Vllaznia",
+"beach": "Velipojë beach, at the Buna's mouth",
+"heritage": "Rozafa Castle (Illyrian, Venetian and Ottoman) and the Lead Mosque (Ottoman)",
+"castle": "Rozafa Castle"
+},
+"coastal": true,
+"borders": [
+"Montenegro"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "al/AL-10",
+"capLL": [
+[
+19.512,
+42.068
+]
+]
+},
+{
+"iso": "AL-11",
+"id": "AL-11",
+"name": "Tirana County",
+"names": [
+"Tirana County",
+"Tiranë",
+"Tirana",
+"Tiranës",
+"Qarku i Tiranës",
+"Tirane County",
+"Tirane"
+],
+"capitals": [
+"Tirana",
+"Tiranë",
+"Tirane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-11",
+"info": {
+"abbr": "11",
+"kind": "County",
+"pop": 758513,
+"popYear": "2023",
+"area": 1652,
+"flag": true,
+"facts": {
+"local": "Qarku i Tiranës",
+"dialect": "Gheg and Tosk meet here (the Shkumbin divides them)",
+"dish": "Tavë kosi (baked lamb with yoghurt)",
+"drink": "Raki and Tirana's own beer, Birra Tirana",
+"club": "KF Tirana and Partizani",
+"river": "Lanë, Tiranë and Erzen",
+"high": "Mount Dajti (1,613 m) above the city",
+"wonder": "Dajti Mountain National Park, with its cable car",
+"landmark": "Skanderbeg Square, the Et'hem Bey Mosque and the Pyramid of Tirana",
+"historic": "Tirana, the capital since 1920",
+"known": "The capital, its painted blocks and the communist-era bunkers of Bunk'Art",
+"company": "Air Albania and Albtelecom",
+"beach": "Golem and Mali i Robit beaches, Kavajë",
+"heritage": "The Et'hem Bey Mosque (Ottoman, 1823) and Petrelë Castle",
+"castle": "Petrelë Castle and Tirana Castle",
+"city": "Tirana"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "al/AL-11",
+"capLL": [
+[
+19.819,
+41.328
+]
+]
+},
+{
+"iso": "AL-12",
+"id": "AL-12",
+"name": "Vlorë County",
+"names": [
+"Vlorë County",
+"Vlorë",
+"Vlora",
+"Vlorës",
+"Vlora County",
+"Qarku i Vlorës",
+"Vlore County",
+"Vlore",
+"Valona",
+"Vlona"
+],
+"capitals": [
+"Vlorë",
+"Vlora",
+"Vlore",
+"Valona"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AL-12",
+"info": {
+"abbr": "12",
+"kind": "County",
+"pop": 146681,
+"popYear": "2023",
+"area": 2706,
+"flag": true,
+"facts": {
+"local": "Qarku i Vlorës",
+"dialect": "Tosk Albanian (and Greek in Himarë)",
+"river": "Vjosë",
+"high": "Maja e Çikës (2,044 m), Ceraunian Mountains",
+"wonder": "The Llogara Pass and Karaburun-Sazan Marine Park",
+"landmark": "The Independence Monument and Zvërnec Monastery",
+"historic": "Albania's independence was declared here (28 November 1912)",
+"person": "Ismail Qemali (declared independence in Vlorë)",
+"known": "Independence, the Albanian Riviera and Sazan Island",
+"beach": "The Albanian Riviera: Dhërmi, Himarë and Jalë",
+"heritage": "Amantia (Illyrian) and the Muradie Mosque (Ottoman)",
+"castle": "Porto Palermo Castle (Ali Pasha's)"
+},
+"coastal": true,
+"borders": [
+"Greece"
+],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "al/AL-12",
+"capLL": [
+[
+19.489,
+40.466
+]
+]
+}
+]

@@ -133,3 +133,8 @@ jobs/OVERNIGHT.md rule 6).
   - Decisions to check: geoBoundaries' MKD ADM1 has only 2 of the 8 regions, so the regions are merged from Natural
     Earth's 84 municipalities by their 2020 ISO codes (first digit = region). The capitals games use each region's
     main town.
+- **Albania** ([Albania_plan.md](../Albania_plan.md)): 12 counties, Natural Earth; INSTAT 2023 census (2,402,113);
+  coats of arms for games 5 and 6. `--maps al`: 12 parts, all open their card, no names cross-accepted, every capital
+  has a dot, 12 coats of arms, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: games 5 and 6 are on with the counties' coats of arms: the plan expected some missing, but all
+    12 were downloaded.

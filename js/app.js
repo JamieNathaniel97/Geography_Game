@@ -278,6 +278,9 @@
     // North Macedonia: the 8 statistical regions (merged from Natural Earth's municipalities); no flag games
     mk: { a3: "MKD", name: "North Macedonia", noun: "region", nouns: "regions", Nouns: "Regions", style: "macedonia", count: 8, noFlags: true, lang: "Macedonian and Albanian",
       specials: [["Lake or mountain", "lake"], ["Ottoman or Byzantine heritage", "heritage"], ["Main ethnic groups", "ethnic"]] },
+    // Albania: 12 counties; games 5 and 6 use the coats of arms
+    al: { a3: "ALB", name: "Albania", noun: "county", nouns: "counties", Nouns: "Counties", style: "albania", count: 12, lang: "Albanian", emblems: true,
+      specials: [["Beach or coast", "beach"], ["Ottoman or ancient heritage", "heritage"], ["Castle", "castle"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
