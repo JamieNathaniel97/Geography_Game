@@ -207,6 +207,8 @@
     guatemala: { name: "Guatemala", factory: () => d3.geoTransverseMercator().rotate([-90.3, 0]), wrap: false, fit: true },
     // the Dominican Republic: transverse Mercator on 70.3°W
     dominican: { name: "Dominican Republic", factory: () => d3.geoTransverseMercator().rotate([-70.3, 0]), wrap: false, fit: true },
+    // Panama: transverse Mercator on 80°W
+    panama: { name: "Panama", factory: () => d3.geoTransverseMercator().rotate([-80, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

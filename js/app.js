@@ -322,6 +322,10 @@
     // the Dominican Republic: 31 provinces and the National District; no flag games
     do: { a3: "DOM", name: "Dominican Republic", focus: "the Dominican Republic", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "dominican", count: 32, noFlags: true, lang: "Spanish", cont: "North America",
       specials: [["Beach or resort", "beach"], ["Colonial heritage", "colonial"], ["Baseball", "baseball"]] },
+    // Panama: 10 provinces and 4 comarcas (OpenStreetMap, credited: Panamá Oeste and Naso Tjër Di); no flag games (13 flags of 14, on their cards)
+    pa: { a3: "PAN", name: "Panama", noun: "province", nouns: "provinces", Nouns: "Provinces and comarcas", style: "panama", count: 14, noFlags: true, lang: "Spanish", cont: "North America",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["The canal or a port", "canal"], ["Indigenous people", "people"], ["Islands or rainforest", "islands"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

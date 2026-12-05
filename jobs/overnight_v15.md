@@ -121,3 +121,10 @@ Built on the `overnight3` branch (the user: "do v15"), one commit per country, n
   Domingo Province tap apart.
   - Decisions to check: Barahona's population is the total less the other 31 (150,884), its census figure not being in
     the downloads. Santo Domingo Province's capital is Santo Domingo Este.
+- **Panama** ([Panama_plan.md](../Panama_plan.md)): **14 parts built** (10 provinces and 4 comarcas, Panamá Oeste and Naso
+  Tjër Di included), OpenStreetMap (credited); the 2023 census (4,064,780); no flag games (13 flags of 14). `--maps pa`:
+  14 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Naso Tjër Di has no population of its own in the 2023 census (counted with Bocas del Toro): its
+    card shows none and says so. The map's unit is "Provinces and comarcas".
+
+**All five built** (2026-12-05), one commit each on `overnight3`, not pushed.

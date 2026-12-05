@@ -1,0 +1,699 @@
+[
+{
+"iso": "PA-1",
+"id": "PA-1",
+"name": "Bocas del Toro",
+"names": [
+"Bocas del Toro",
+"Bocas del Toro Province",
+"Provincia de Bocas del Toro"
+],
+"capitals": [
+"Bocas del Toro",
+"Bocas Town"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-1",
+"info": {
+"abbr": "1",
+"kind": "Province",
+"pop": 159228,
+"popYear": "2023",
+"area": 4654,
+"flag": true,
+"facts": {
+"local": "Provincia de Bocas del Toro",
+"dialect": "Guari-guari (Bocas Creole English)",
+"wonder": "The Bocas del Toro archipelago and Bastimentos National Marine Park",
+"known": "Island beaches, surfing and banana plantations",
+"company": "Chiquita's banana farms at Changuinola",
+"canal": "Almirante port",
+"people": "Ngäbe, Naso and Bribri",
+"islands": "Isla Colón, Bastimentos and Red Frog Beach",
+"unesco": "La Amistad International Park (shared with Costa Rica)"
+},
+"coastal": true,
+"borders": [
+"Costa Rica"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "pa/PA-1",
+"capLL": [
+[
+-82.249,
+9.34
+]
+]
+},
+{
+"iso": "PA-4",
+"id": "PA-4",
+"name": "Chiriquí",
+"names": [
+"Chiriquí",
+"Chiriqui",
+"Chiriquí Province",
+"Provincia de Chiriquí"
+],
+"capitals": [
+"David"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-4",
+"info": {
+"abbr": "4",
+"kind": "Province",
+"pop": 471071,
+"popYear": "2023",
+"area": 6584,
+"flag": true,
+"facts": {
+"local": "Provincia de Chiriquí",
+"high": "Volcán Barú (3,474 m), Panama's highest",
+"wonder": "Volcán Barú, from whose top both oceans can be seen",
+"known": "Boquete's Geisha coffee, David and the highlands",
+"drink": "Boquete's Geisha coffee, among the world's most expensive",
+"canal": "Puerto Armuelles and Pedregal",
+"people": "Ngäbe workers on the coffee farms",
+"islands": "The Gulf of Chiriquí National Marine Park"
+},
+"coastal": true,
+"borders": [
+"Costa Rica"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "pa/PA-4",
+"capLL": [
+[
+-82.431,
+8.427
+]
+]
+},
+{
+"iso": "PA-2",
+"id": "PA-2",
+"name": "Coclé",
+"names": [
+"Coclé",
+"Cocle",
+"Coclé Province",
+"Provincia de Coclé"
+],
+"capitals": [
+"Penonomé",
+"Penonome"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-2",
+"info": {
+"abbr": "2",
+"kind": "Province",
+"pop": 268264,
+"popYear": "2023",
+"area": 4943,
+"flag": true,
+"facts": {
+"local": "Provincia de Coclé",
+"landmark": "El Valle de Antón, in a volcanic crater",
+"historic": "Sitio Conte's pre-Columbian gold",
+"known": "El Valle, Penonomé's sombrero pintao hats and sugar",
+"festival": "The sombrero pintao (Panama's own hat, UNESCO intangible heritage)",
+"islands": "Farallón's beaches",
+"people": "Ngäbe and the old Coclé chiefdoms"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "pa/PA-2",
+"capLL": [
+[
+-80.357,
+8.519
+]
+]
+},
+{
+"iso": "PA-3",
+"id": "PA-3",
+"name": "Colón",
+"names": [
+"Colón",
+"Colon",
+"Colón Province",
+"Provincia de Colón"
+],
+"capitals": [
+"Colón",
+"Colon",
+"Colón City"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-3",
+"info": {
+"abbr": "3",
+"kind": "Province",
+"pop": 281956,
+"popYear": "2023",
+"area": 4605,
+"flag": true,
+"facts": {
+"local": "Provincia de Colón",
+"landmark": "The Agua Clara and Gatún locks and Portobelo's forts",
+"unesco": "The Fortifications of Portobelo and San Lorenzo",
+"historic": "Portobelo, the treasure fleets' port, sacked by Drake and Morgan",
+"known": "Colón's Free Trade Zone, the canal's Atlantic end and Portobelo",
+"company": "Colón Free Trade Zone, the largest in the Americas",
+"canal": "The Gatún and Agua Clara locks and Manzanillo port",
+"people": "Congo culture of Portobelo (Afro-Panamanian)",
+"islands": "Isla Grande and Portobelo's coast",
+"festival": "The Festival of the Black Christ of Portobelo (21 October)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "pa/PA-3",
+"capLL": [
+[
+-79.9,
+9.359
+]
+]
+},
+{
+"iso": "PA-5",
+"id": "PA-5",
+"name": "Darién",
+"names": [
+"Darién",
+"Darien",
+"Darién Province",
+"Provincia de Darién"
+],
+"capitals": [
+"La Palma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-5",
+"info": {
+"abbr": "5",
+"kind": "Province",
+"pop": 54235,
+"popYear": "2023",
+"area": 12403,
+"flag": true,
+"facts": {
+"local": "Provincia de Darién",
+"wonder": "Darién National Park and the Darién Gap",
+"unesco": "Darién National Park",
+"known": "The Darién Gap, where the Pan-American Highway stops, crossed by many migrants",
+"people": "Emberá and Wounaan villages",
+"islands": "The Darién rainforest, one of the wettest places on Earth"
+},
+"coastal": true,
+"borders": [
+"Colombia"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "pa/PA-5",
+"capLL": [
+[
+-78.142,
+8.405
+]
+]
+},
+{
+"iso": "PA-EM",
+"id": "PA-EM",
+"name": "Emberá-Wounaan",
+"names": [
+"Emberá-Wounaan",
+"Embera-Wounaan",
+"Emberá-Wounaan Comarca",
+"Comarca Emberá-Wounaan",
+"Emberá",
+"Embera Wounaan"
+],
+"capitals": [
+"Unión Chocó",
+"Union Choco"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-EM",
+"info": {
+"abbr": "EM",
+"kind": "Comarca indígena (province-level)",
+"pop": 12358,
+"popYear": "2023",
+"area": 4366,
+"flag": true,
+"facts": {
+"local": "Comarca Emberá-Wounaan (Embera Drua)",
+"dialect": "Emberá and Wounaan",
+"known": "Riverside villages in the Darién rainforest, created in 1983",
+"people": "Emberá and Wounaan",
+"islands": "The Darién rainforest along the Chucunaque and Sambú rivers"
+},
+"coastal": false,
+"borders": [
+"Colombia"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "pa/PA-EM",
+"capLL": [
+[
+-77.565,
+8.077
+]
+]
+},
+{
+"iso": "PA-KY",
+"id": "PA-KY",
+"name": "Guna Yala",
+"names": [
+"Guna Yala",
+"Guna Yala Comarca",
+"Comarca Guna Yala",
+"Kuna Yala",
+"San Blas",
+"Gunayala"
+],
+"capitals": [
+"Gaigirgordub",
+"El Porvenir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-KY",
+"info": {
+"abbr": "KY",
+"kind": "Comarca indígena (province-level)",
+"pop": 32016,
+"popYear": "2023",
+"area": 2308,
+"flag": true,
+"facts": {
+"local": "Guna Yala (Comarca Guna Yala)",
+"dialect": "Guna (Dulegaya)",
+"wonder": "The San Blas Islands, about 365 of them",
+"historic": "The Guna Revolution of 1925 won self-rule",
+"known": "The San Blas Islands and the Guna women's molas (layered cloth)",
+"people": "Guna",
+"islands": "The San Blas archipelago"
+},
+"coastal": true,
+"borders": [
+"Colombia"
+],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "pa/PA-KY",
+"anchorLL": [
+-79.063,
+9.386
+],
+"capLL": [
+[
+-78.95,
+9.556
+]
+]
+},
+{
+"iso": "PA-6",
+"id": "PA-6",
+"name": "Herrera",
+"names": [
+"Herrera",
+"Herrera Province",
+"Provincia de Herrera"
+],
+"capitals": [
+"Chitré",
+"Chitre"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-6",
+"info": {
+"abbr": "6",
+"kind": "Province",
+"pop": 122071,
+"popYear": "2023",
+"area": 2363,
+"flag": true,
+"facts": {
+"local": "Provincia de Herrera",
+"known": "Chitré, the Azuero peninsula's main town, and Parita's colonial church",
+"drink": "Seco Herrerano, the national spirit, distilled at Pesé",
+"festival": "Corpus Christi in Parita"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "pa/PA-6",
+"capLL": [
+[
+-80.43,
+7.962
+]
+]
+},
+{
+"iso": "PA-7",
+"id": "PA-7",
+"name": "Los Santos",
+"names": [
+"Los Santos",
+"Los Santos Province",
+"Provincia de Los Santos"
+],
+"capitals": [
+"Las Tablas"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-7",
+"info": {
+"abbr": "7",
+"kind": "Province",
+"pop": 98466,
+"popYear": "2023",
+"area": 3812,
+"flag": true,
+"facts": {
+"local": "Provincia de Los Santos",
+"known": "Las Tablas' carnival, polleras and Panama's folk heartland",
+"festival": "Las Tablas' Carnival and the Corpus Christi devil dances (La Villa)",
+"historic": "The First Cry of Independence at La Villa de Los Santos (10 November 1821)",
+"islands": "Isla Iguana and the turtles of Isla de Cañas"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "pa/PA-7",
+"capLL": [
+[
+-80.276,
+7.765
+]
+]
+},
+{
+"iso": "PA-NT",
+"id": "PA-NT",
+"name": "Naso Tjër Di",
+"names": [
+"Naso Tjër Di",
+"Naso Tjer Di",
+"Naso Tjër Di Comarca",
+"Comarca Naso Tjër Di",
+"Naso"
+],
+"capitals": [
+"Sieyic"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-NT",
+"info": {
+"abbr": "NT",
+"kind": "Comarca indígena (province-level)",
+"pop": 0,
+"popYear": "2023",
+"area": 1606,
+"flag": true,
+"facts": {
+"local": "Naso Tjër Di",
+"dialect": "Naso (Teribe)",
+"known": "Panama's newest comarca (2020), the land of the Naso, one of the last peoples in the Americas with a king; counted with Bocas del Toro in the 2023 census",
+"people": "Naso (Teribe)",
+"islands": "La Amistad's rainforest on the Teribe river"
+},
+"coastal": false,
+"borders": [
+"Costa Rica"
+],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "pa/PA-NT",
+"capLL": [
+[
+-82.509,
+9.341
+]
+]
+},
+{
+"iso": "PA-NB",
+"id": "PA-NB",
+"name": "Ngäbe-Buglé",
+"names": [
+"Ngäbe-Buglé",
+"Ngabe-Bugle",
+"Ngäbe-Buglé Comarca",
+"Comarca Ngäbe-Buglé",
+"Ngobe-Bugle",
+"Ngöbe-Buglé"
+],
+"capitals": [
+"Llano Tugrí",
+"Llano Tugri",
+"Buäbti",
+"Buabti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-NB",
+"info": {
+"abbr": "NB",
+"kind": "Comarca indígena (province-level)",
+"pop": 212084,
+"popYear": "2023",
+"area": 6830,
+"flag": true,
+"facts": {
+"local": "Comarca Ngäbe-Buglé (Ngäbe-Buglé Ngöbere)",
+"dialect": "Ngäbere and Buglere",
+"known": "The largest comarca, in the Cordillera Central, created in 1997",
+"people": "Ngäbe and Buglé",
+"islands": "The Cordillera Central's forests"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "pa/PA-NB",
+"capLL": [
+[
+-81.77,
+8.59
+]
+]
+},
+{
+"iso": "PA-8",
+"id": "PA-8",
+"name": "Panamá",
+"names": [
+"Panamá",
+"Panama",
+"Panamá Province",
+"Provincia de Panamá"
+],
+"capitals": [
+"Panama City",
+"Panamá",
+"Ciudad de Panamá"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-8",
+"info": {
+"abbr": "8",
+"kind": "Province",
+"pop": 1439575,
+"popYear": "2023",
+"area": 8479,
+"flag": false,
+"facts": {
+"local": "Provincia de Panamá",
+"demonym": "Panameño",
+"dish": "Sancocho (chicken soup) and ceviche",
+"drink": "Seco Herrerano and coffee",
+"festival": "Carnival (four days before Lent)",
+"club": "Tauro FC and Plaza Amador",
+"river": "Chagres (part)",
+"landmark": "Casco Viejo, the Biomuseo and the Bridge of the Americas",
+"unesco": "Panamá Viejo and the Casco Viejo (historic district)",
+"historic": "Panamá Viejo, founded in 1519, the first Spanish city on the Pacific",
+"known": "Panama City's skyline, the canal's Miraflores locks and the Pearl Islands",
+"company": "Copa Airlines and Banco General",
+"canal": "The Miraflores locks and the Port of Balboa",
+"people": "Guna of Madungandí and Wargandí",
+"islands": "The Pearl Islands and Taboga"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "pa/PA-8",
+"notTypo": [
+"Panamá Oeste"
+],
+"capLL": [
+[
+-79.519,
+8.983
+]
+]
+},
+{
+"iso": "PA-10",
+"id": "PA-10",
+"name": "Panamá Oeste",
+"names": [
+"Panamá Oeste",
+"Panama Oeste",
+"Panamá Oeste Province",
+"Provincia de Panamá Oeste",
+"West Panama"
+],
+"capitals": [
+"La Chorrera"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 653665,
+"popYear": "2023",
+"area": 2892,
+"flag": true,
+"facts": {
+"local": "Provincia de Panamá Oeste",
+"known": "La Chorrera, the capital's commuter towns and Pacific beaches (Coronado)",
+"historic": "Split from Panamá Province in 2014",
+"canal": "The Panama Canal's west bank and the Atlantic Bridge",
+"islands": "Coronado's beaches",
+"dish": "Chicheme and the bollos of La Chorrera"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "pa/PA-10",
+"notTypo": [
+"Panamá"
+],
+"capLL": [
+[
+-79.785,
+8.88
+]
+]
+},
+{
+"iso": "PA-9",
+"id": "PA-9",
+"name": "Veraguas",
+"names": [
+"Veraguas",
+"Veraguas Province",
+"Provincia de Veraguas"
+],
+"capitals": [
+"Santiago de Veraguas",
+"Santiago"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PA-9",
+"info": {
+"abbr": "9",
+"kind": "Province",
+"pop": 259791,
+"popYear": "2023",
+"area": 10598,
+"flag": true,
+"facts": {
+"local": "Provincia de Veraguas",
+"wonder": "Coiba National Park and Santa Catalina's surf",
+"unesco": "Coiba National Park and its Special Zone of Marine Protection",
+"known": "The only province on both oceans, Coiba Island and Santa Fe's cloud forest",
+"islands": "Coiba, once a prison island, now a marine park",
+"people": "Ngäbe of the north"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "pa/PA-9",
+"capLL": [
+[
+-80.973,
+8.1
+]
+]
+}
+]
