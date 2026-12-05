@@ -1,0 +1,435 @@
+[
+{
+"iso": "BY-BR",
+"id": "BY-BR",
+"name": "Brest Region",
+"names": [
+"Brest Region",
+"Brest",
+"Брэсцкая вобласць",
+"Брестская область",
+"Брэсцкая",
+"Брестская",
+"Bresckaja voblasc",
+"Brest Oblast"
+],
+"capitals": [
+"Brest",
+"Brest-Litovsk",
+"Брэст",
+"Брест"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-BR",
+"info": {
+"abbr": "BR",
+"kind": "Region",
+"pop": 1290628,
+"popYear": "2026",
+"area": 32786,
+"flag": true,
+"facts": {
+"local": "Брэсцкая вобласць (Brestskaya voblasts)",
+"dialect": "West Polesian, spoken in Polesia's villages",
+"river": "Bug (border) and Pripyat",
+"wonder": "Białowieża Forest",
+"landmark": "Brest Fortress",
+"unesco": "Białowieża Forest (shared with Poland) and the Struve Geodetic Arc (shared)",
+"historic": "Polesia, the land of marshes",
+"person": "Tadeusz Kościuszko (born near Kosava)",
+"known": "Brest Fortress, the Białowieża bison and the Polesian marshes",
+"forest": "Białowieża Forest, home of the European bison",
+"castle": "Kosava Palace and Ruzhany Palace",
+"ww2": "The Brest Fortress memorial (its defence in June 1941)",
+"festival": "Brest's 'Belaya Vezha' theatre festival"
+},
+"coastal": false,
+"borders": [
+"Poland",
+"Ukraine"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "by/BY-BR",
+"capLL": [
+[
+23.686,
+52.098
+]
+]
+},
+{
+"iso": "BY-HO",
+"id": "BY-HO",
+"name": "Gomel Region",
+"names": [
+"Gomel Region",
+"Gomel",
+"Гомельская вобласць",
+"Гомельская область",
+"Гомельская",
+"Homiel Region",
+"Homiel",
+"Homyel",
+"Gomel Oblast"
+],
+"capitals": [
+"Gomel",
+"Homiel",
+"Homyel",
+"Гомель"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-HO",
+"info": {
+"abbr": "HO",
+"kind": "Region",
+"pop": 1316666,
+"popYear": "2026",
+"area": 40372,
+"flag": true,
+"facts": {
+"local": "Гомельская вобласць (Homielskaya voblasts)",
+"dialect": "East Polesian",
+"river": "Dnieper, Sozh and Pripyat",
+"wonder": "Pripyatsky National Park",
+"landmark": "The Rumyantsev-Paskevich Palace, Gomel",
+"historic": "Polesia",
+"known": "Gomel, the Pripyat marshes and the Polesie State Radioecological Reserve, Chernobyl's Belarusian zone",
+"company": "Gomselmash (combine harvesters) and the Mozyr oil refinery",
+"forest": "Pripyatsky National Park ('the lungs of Europe')",
+"castle": "The Rumyantsev-Paskevich Palace and park, Gomel"
+},
+"coastal": false,
+"borders": [
+"Russia",
+"Ukraine"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "by/BY-HO",
+"capLL": [
+[
+30.984,
+52.441
+]
+]
+},
+{
+"iso": "BY-HR",
+"id": "BY-HR",
+"name": "Grodno Region",
+"names": [
+"Grodno Region",
+"Grodno",
+"Гродзенская вобласць",
+"Гродненская область",
+"Гродзенская",
+"Гродненская",
+"Hrodna Region",
+"Hrodna",
+"Grodno Oblast"
+],
+"capitals": [
+"Grodno",
+"Hrodna",
+"Гродна",
+"Гродно"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-HR",
+"info": {
+"abbr": "HR",
+"kind": "Region",
+"pop": 976218,
+"popYear": "2026",
+"area": 25127,
+"flag": true,
+"facts": {
+"local": "Гродзенская вобласць (Hrodzienskaya voblasts)",
+"dialect": "Polish, spoken by the Polish minority (about a fifth of the region)",
+"river": "Neman",
+"wonder": "Augustów Canal (shared with Poland)",
+"landmark": "Mir Castle and Grodno's Old and New Castles",
+"unesco": "Mir Castle Complex",
+"historic": "Black Ruthenia, a heartland of the Grand Duchy of Lithuania",
+"person": "Eliza Orzeszkowa (writer, lived in Grodno)",
+"known": "Mir Castle, Grodno's old town and the Polish and Catholic heritage",
+"forest": "Augustów Forest and the Neman's woods",
+"castle": "Mir Castle and Lida Castle",
+"festival": "Grodno's Festival of National Cultures"
+},
+"coastal": false,
+"borders": [
+"Lithuania",
+"Poland"
+],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "by/BY-HR",
+"capLL": [
+[
+23.83,
+53.678
+]
+]
+},
+{
+"iso": "BY-HM",
+"id": "BY-HM",
+"name": "Minsk City",
+"names": [
+"Minsk City",
+"City of Minsk",
+"Minsk",
+"Мінск",
+"Минск",
+"Horad Minsk",
+"Gorod Minsk"
+],
+"capitals": [
+"Minsk",
+"Мінск",
+"Минск"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-HM",
+"info": {
+"abbr": "HM",
+"kind": "Capital city",
+"pop": 1995091,
+"popYear": "2026",
+"area": 409,
+"flag": true,
+"facts": {
+"local": "Мінск (Minsk)",
+"demonym": "Minsker",
+"dish": "Draniki (potato pancakes)",
+"drink": "Kvass and Belarusian krambambula",
+"festival": "Minsk City Day and the Slavianski Bazaar's concerts",
+"club": "FC Dinamo Minsk",
+"river": "Svislach",
+"landmark": "Independence Avenue, the National Library and the Island of Tears",
+"historic": "Mensk, first mentioned in 1067",
+"person": "Victoria Azarenka (tennis player, born in Minsk)",
+"known": "The capital, rebuilt after 1944 in grand Stalinist style",
+"company": "MAZ (lorries) and MTZ (Belarus tractors)",
+"ww2": "The Belarusian Great Patriotic War Museum and Victory Square"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "by/BY-HM",
+"notTypo": [
+"Minsk Region"
+],
+"capLL": [
+[
+27.567,
+53.902
+]
+]
+},
+{
+"iso": "BY-MI",
+"id": "BY-MI",
+"name": "Minsk Region",
+"names": [
+"Minsk Region",
+"Мінская вобласць",
+"Минская область",
+"Minskaya voblasts",
+"Minsk Oblast",
+"Мінская",
+"Минская"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-MI",
+"info": {
+"abbr": "MI",
+"kind": "Region",
+"pop": 1454737,
+"popYear": "2026",
+"area": 39854,
+"flag": true,
+"facts": {
+"local": "Мінская вобласць (Minskaya voblasts)",
+"river": "Neman (rises here), Berezina and Viliya",
+"high": "Dzyarzhynskaya Hara (345 m), Belarus's highest point",
+"wonder": "Lake Narach, Belarus's largest lake",
+"landmark": "Nesvizh Castle and Mir Castle (just over the border)",
+"unesco": "Nesvizh Castle (the Radziwiłł residence) and the Struve Geodetic Arc (shared)",
+"historic": "The Radziwiłł lands of the Grand Duchy of Lithuania",
+"known": "Lake Narach, Nesvizh, the BelAZ giant dump trucks of Zhodino and the Soligorsk potash mines",
+"company": "BelAZ (mining trucks, Zhodino) and Belaruskali (potash, Soligorsk)",
+"forest": "Narachanski National Park and the Berezinsky Biosphere Reserve (part)",
+"castle": "Nesvizh Castle",
+"ww2": "Khatyn, the memorial to the villages burnt in the war"
+},
+"capNote": "Minsk (its offices are in Minsk, which isn't part of the region)",
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "by/BY-MI",
+"anchorLL": [
+27.484,
+53.181
+],
+"notTypo": [
+"Minsk City"
+],
+"capLL": []
+},
+{
+"iso": "BY-MA",
+"id": "BY-MA",
+"name": "Mogilev Region",
+"names": [
+"Mogilev Region",
+"Mogilev",
+"Магілёўская вобласць",
+"Могилёвская область",
+"Магілёўская",
+"Могилёвская",
+"Mahilyow Region",
+"Mahilyow",
+"Mahilioŭ",
+"Mogilev Oblast",
+"Могилевская область"
+],
+"capitals": [
+"Mogilev",
+"Mahilyow",
+"Mahilioŭ",
+"Магілёў",
+"Могилёв",
+"Могилев"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-MA",
+"info": {
+"abbr": "MA",
+"kind": "Region",
+"pop": 962053,
+"popYear": "2026",
+"area": 29068,
+"flag": true,
+"facts": {
+"local": "Магілёўская вобласць (Mahilyowskaya voblasts)",
+"river": "Dnieper",
+"landmark": "Mogilev's town hall and Saint Nicholas Monastery",
+"historic": "The Dnieper towns of the Grand Duchy of Lithuania",
+"known": "Bobruisk's fortress, Mogilev on the Dnieper and the Buynichi Field",
+"company": "Belshina (tyres, Bobruisk) and MogilevLiftMash (lifts)",
+"forest": "The Berezina's woods",
+"castle": "Bobruisk Fortress",
+"ww2": "The Buynichi Field memorial, where Mogilev's defenders held out in July 1941"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "by/BY-MA",
+"capLL": [
+[
+30.33,
+53.9
+]
+]
+},
+{
+"iso": "BY-VI",
+"id": "BY-VI",
+"name": "Vitebsk Region",
+"names": [
+"Vitebsk Region",
+"Vitebsk",
+"Віцебская вобласць",
+"Витебская область",
+"Віцебская",
+"Витебская",
+"Viciebsk Region",
+"Viciebsk",
+"Vitsebsk",
+"Vitebsk Oblast"
+],
+"capitals": [
+"Vitebsk",
+"Viciebsk",
+"Vitsebsk",
+"Віцебск",
+"Витебск"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BY-VI",
+"info": {
+"abbr": "VI",
+"kind": "Region",
+"pop": 1060687,
+"popYear": "2026",
+"area": 40051,
+"flag": true,
+"facts": {
+"local": "Віцебская вобласць (Viciebskaya voblasts)",
+"river": "Western Dvina (Daugava)",
+"wonder": "The Braslaw Lakes",
+"landmark": "Polotsk's Saint Sophia Cathedral and the Saviour-Euphrosyne Convent",
+"historic": "The Principality of Polotsk, one of the first East Slavic states",
+"person": "Marc Chagall (painter, born in Vitebsk)",
+"known": "Polotsk, the country's oldest town, Chagall's Vitebsk and the Slavianski Bazaar festival",
+"festival": "Slavianski Bazaar in Vitebsk",
+"unesco": "The Struve Geodetic Arc (shared)",
+"forest": "Braslaw Lakes National Park and the Berezinsky Biosphere Reserve (part)",
+"castle": "Polotsk's Upper Castle, with Saint Sophia Cathedral",
+"ww2": "The Three Bayonets memorial on Vitebsk's Victory Square"
+},
+"coastal": false,
+"borders": [
+"Latvia",
+"Lithuania",
+"Russia"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "by/BY-VI",
+"capLL": [
+[
+30.204,
+55.19
+]
+]
+}
+]

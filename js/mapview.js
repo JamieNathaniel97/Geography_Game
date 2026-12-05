@@ -175,6 +175,8 @@
     drcongo: { name: "DR Congo", factory: () => d3.geoTransverseMercator().rotate([-23.5, 0]), wrap: false, fit: true },
     // Algeria: Lambert conformal conic, parallels 24°N and 34°N, centre 3°E
     algeria: { name: "Algeria", factory: () => d3.geoConicConformal().parallels([24, 34]).rotate([-3, 0]), wrap: false, fit: true },
+    // Belarus: transverse Mercator on 28°E
+    belarus: { name: "Belarus", factory: () => d3.geoTransverseMercator().rotate([-28, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

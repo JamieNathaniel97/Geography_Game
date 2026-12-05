@@ -1,7 +1,7 @@
 # Job: overnight v13, five Eastern European and Balkan country maps
 
 Bosnia and Herzegovina, North Macedonia, Albania, Moldova and Belarus. Chosen by the user on 2026-12-02. **Decided with
-the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
+the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); **builds started 2026-12-05** (the user: "do v13"), one commit per country on the `overnight3` branch, not pushed: see Results at the end.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -114,3 +114,16 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   and coats 32 of 37 on Wikidata: games 5 and 6 possible if the rest are found (a judgement call in the build).
 - **Belarus:** Natural Earth's 7; all 7 flags and coats of arms: games 5 and 6 on (the plan had coats of arms; flags too).
 - **Second levels for later:** Bosnia's 142 municipalities (BIH ADM3), North Macedonia's 84 (MKD ADM2).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch, one commit per country, not pushed. Quick test set before the first build: all passed
+except perf's startup time (1,739 ms against a baseline of 781 ms), the known failure on this machine (it fails on main too:
+jobs/OVERNIGHT.md rule 6).
+
+- **Belarus** ([Belarus_plan.md](../Belarus_plan.md)): 6 regions and Minsk City, Natural Earth; Belstat 1 January 2026
+  (9,056,080); coats of arms for games 5 and 6. `--maps by`: 7 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 7 coats of arms, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Minsk Region sits out the capitals games (its offices are in Minsk City, a separate part), as
+    Czechia's Central Bohemia; the region's bare name "Minsk" goes to the city. The flags are complete too, but the coats
+    of arms (the plan's choice) are the games' symbols.

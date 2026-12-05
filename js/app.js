@@ -272,6 +272,9 @@
     dz: { a3: "DZA", name: "Algeria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "algeria", count: 69, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
       credit: "Wilayas: © OpenStreetMap contributors (ODbL).",
       specials: [["Region", "region"], ["Amazigh area", "amazigh"], ["Roman or ancient ruins", "ruins"]] },
+    // Belarus: 6 regions and Minsk City; games 5 and 6 use the coats of arms
+    by: { a3: "BLR", name: "Belarus", noun: "region", nouns: "regions", Nouns: "Regions", style: "belarus", count: 7, lang: "Belarusian and Russian", emblems: true,
+      specials: [["Forest or nature reserve", "forest"], ["Castle", "castle"], ["World War II memorial", "ww2"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
