@@ -294,6 +294,9 @@
     // Jordan: 12 governorates; no flag games
     jo: { a3: "JOR", name: "Jordan", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "jordan", count: 12, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Ancient site", "site"], ["Desert or the Dead Sea", "desert"], ["Bedouin heritage", "bedouin"]] },
+    // Georgia: 9 regions, Adjara and Tbilisi; Abkhazia and South Ossetia disputed grey (their dispute cards from the disputes layer); Georgian script on the cards; no flag games
+    ge: { a3: "GEO", name: "Georgia", noun: "region", nouns: "regions", Nouns: "Regions", style: "georgia", count: 11, noFlags: true, lang: "Georgian", cont: ["Europe", "Asia"],
+      specials: [["Wine region or grape", "wine"], ["Monastery or church", "church"], ["Mountains", "mountains"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -133,3 +133,12 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   no flag games. `--maps jo`: 12 parts, all open their card, no names cross-accepted, every capital has a dot, tap
   accuracy 100% / 99% (a tap on the Dead Sea) / 100%.
   - Decisions to check: the populations are DOS's end-2022 estimates (the latest in the downloads).
+- **Georgia** ([Georgia_plan.md](../Georgia_plan.md)): 9 regions, Adjara and Tbilisi, Natural Earth; Geostat 2024
+  census (3,929,581, without the two breakaway areas); no flag games. Abkhazia and South Ossetia grey, dotted and
+  labelled, from the disputes layer's shapes (new builder option `DISPUTED` `dispute` with `cut`), each opening its
+  dispute card. New font subset: Noto Sans Georgian. `--maps ge`: 11 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; both dispute taps pass; Tbilisi's card shows
+  თბილისი with the font.
+  - Decisions to check: Kvemo Kartli's population is the census total less the other ten (441,630), since its own figure
+    wasn't downloaded. Georgia is listed in Europe and Asia. The plan's light and dark theme check is covered by the
+    font check (the card's colours are the theme's, as for every script).

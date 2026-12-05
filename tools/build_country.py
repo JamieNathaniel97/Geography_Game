@@ -51,7 +51,8 @@ The config module has:
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
   DETAIL_TOL        the detail level's simplify tolerance, if not 0.002° (Sweden: its archipelagos made 8 MB of tiles)
   DISPUTED          [dict(ne | shape, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME; or shape = a unit's
-                    name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria). join: added to that part
+                    name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria; or dispute = its id
+                    on the disputes layer, data/disputes.json: Georgia's South Ossetia; cut=True: the parts are cut by it). join: added to that part
                     (governed by it), with its land edges dotted (Egypt's Hala'ib Triangle); ring: a dotted circle of that
                     radius instead, for a speck (South Korea's Dokdo); grey: its own grey, untappable area with that id,
                     dotted all round and labelled with `name` (Bir Tawil, claimed by neither Egypt nor Sudan)
@@ -142,8 +143,8 @@ def land_poly(cfg, code):
 
 
 def dkey(x):
-    """A DISPUTED entry's key: its Natural Earth NAME, or its name in the SHAPES file."""
-    return x.get("ne") or x["shape"]
+    """A DISPUTED entry's key: its Natural Earth NAME, its name in the SHAPES file, or its id on the disputes layer."""
+    return x.get("ne") or x.get("shape") or x["dispute"]
 
 
 def disputed_areas(cfg):
@@ -152,6 +153,11 @@ def disputed_areas(cfg):
     d = gpd.read_file(NE / "ne_10m_admin_0_disputed_areas.geojson")
     out = {}
     for x in cfg.DISPUTED:
+        if x.get("dispute"):  # the disputes layer's own shape (data/disputes.json; Georgia's South Ossetia, which Natural Earth doesn't list)
+            from shapely.geometry import shape as _shape
+            ds = {e["id"]: e for e in json.loads((ROOT / "data" / "disputes.json").read_text(encoding="utf8"))}
+            out[x["dispute"]] = polygonal(shapely.make_valid(_shape(geopack.unpack(ds[x["dispute"]]["shape"]))))
+            continue
         if x.get("shape"):  # an area that's a unit of the SHAPES file instead (Moldova's Transnistria, which Natural Earth doesn't list)
             g = gpd.read_file(ROOT / "tools" / "downloads" / cfg.__name__.split("_")[0] / cfg.SHAPES["file"])
             out[x["shape"]] = polygonal(shapely.make_valid(unary_union(list(g[g[cfg.SHAPES["name"]] == x["shape"]].geometry))))
@@ -385,6 +391,10 @@ def main(code):
         boxes = cfg.CLIP if isinstance(cfg.CLIP[0], (list, tuple)) else [cfg.CLIP]  # one box, or several
         keep = unary_union([box(*b) for b in boxes])
         parts = {k: polygonal(v.intersection(keep)) for k, v in parts.items()}
+    for x in getattr(cfg, "DISPUTED", []):  # a grey area that overlaps the parts (South Ossetia over Shida Kartli and its neighbours): cut out
+        if x.get("grey") and x.get("cut"):
+            g = disputed_areas(cfg)[dkey(x)]
+            parts = {k: polygonal(v.difference(g)) for k, v in parts.items()}
     for x in getattr(cfg, "DISPUTED", []):  # governed by a part: joined to it (Hala'ib to the Red Sea, Dokdo to North Gyeongsang)
         if x.get("join"):
             k = f"{prefix}-{x['join']}"
