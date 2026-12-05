@@ -53,7 +53,7 @@ history. The user chose on 2026-12-02 to run all of v9 to v12, over as many nigh
    (`GG.afterSplash`): nothing a country map needs, but don't load country data during the splash either. Don't bump
    `CACHE` per country: once, in the last item (to `gaia-quest-v92`, or one above whatever main has then).
 8. **Stay in scope:** only the queue below. Not tonight: timelines (after all the countries: jobs/README.md), Earth
-   mode, the History and airport games, batches v13 to v20 (still being planned), the other future ideas.
+   mode, the History and airport games, batches v13 to v33 (still being planned), the other future ideas.
 9. Housekeeping: kill only headless Chrome processes (`--headless` in the command line) and the test servers you
    start; temporary bench files (`_bench*`, `_shot*`) go when done.
 

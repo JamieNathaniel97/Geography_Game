@@ -1,0 +1,88 @@
+# Job: overnight v30, six Caribbean and Guianan country maps
+
+Jamaica, The Bahamas, Trinidad and Tobago, Belize, Guyana and Suriname. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
+countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
+aren't done; the builds aren't started.**
+
+**Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
+or push until the user says so.
+
+It works like [overnight_v17.md](overnight_v17.md): the shared builder (`tools/build_country.py`, `tools/<code>_facts.py`),
+one `NEW_MAPS` row and a projection style each (add the style first), the same tests. Where this file and the earlier
+ones differ, this file wins.
+
+## The countries (proposed 2026-12-04)
+
+| Country | Code | Parts (proposed) | Games 5 and 6 | Small parts |
+| --- | --- | --- | --- | --- |
+| Jamaica | `jm` | 14 parishes, with the 3 counties as a region filter | none expected | circles for Kingston |
+| The Bahamas | `bs` | **check the count:** 31 districts + New Providence: 32 | none expected | island ovals |
+| Trinidad and Tobago | `tt` | 14 regional corporations + Tobago: 15 | none expected | circles for Port of Spain and the boroughs |
+| Belize | `bz` | 6 districts | none expected | the cayes inside their districts (Ambergris an oval if needed) |
+| Guyana | `gy` | 10 regions | none expected | – |
+| Suriname | `sr` | 10 districts | none expected | a circle for Paramaribo |
+
+- **Jamaica:** 14 parishes in the 3 historic counties (Cornwall, Middlesex, Surrey) as a region filter; Kingston and
+  St Andrew are separate parishes (tiny Kingston gets a circle).
+- **The Bahamas (check the count):** 31 local government districts and New Providence (governed directly): build what's
+  drawn, each island group an oval where it's too small.
+- **Trinidad and Tobago:** the 14 regional corporations and municipalities (cities and boroughs among them) and the
+  Tobago House of Assembly.
+- **Belize:** 6 districts. **Guatemala's claim** (whole-country, on the disputes layer; the ICJ case): a line on the
+  country card. The Sapodilla Cayes (claimed by Honduras too, on the layer): grey with their card if they fall in the
+  window.
+- **Guyana:** 10 regions. **Venezuela's claim to Guayana Esequiba** (on the layer; grey on Venezuela's map since v10):
+  on Guyana's map the six regions west of the Essequibo are Guyana's, with a line on their cards. The Tigri area (New
+  River Triangle, held by Guyana, claimed by Suriname; on the layer): part of East Berbice, with a line on its card.
+- **Suriname:** 10 districts. The Tigri area (on the layer, held by Guyana): grey with its card, drawn as held; the Marowijne-Lawa area
+  (claimed from French Guiana): a line on Sipaliwini's card. Dutch names, Sranan Tongo where found.
+
+Every country: Find and Name for the parts and capitals (games 5 and 6 where the table says), the Learning card, Focus
+on, a stats tab, the high-resolution coast. No timelines or layers.
+
+## Part 1: downloads
+
+1. Add the six to `tools/fetch_country_data.py` (local Wikipedia languages: en, en, en, en (and es), en, nl (and srn)) and `COUNTRY_QID`.
+2. `--extras` and `--census`, with searches for the facts below (for example "Blue Mountains (Jamaica)", "Dunn's River Falls", "Port Royal", "Reggae", "Exuma", "Andros, Bahamas", "Dean's Blue Hole", "Pitch Lake", "Trinidad and Tobago Carnival", "Steelpan", "Belize Barrier Reef", "Great Blue Hole", "Caracol (archaeological site)", "Kaieteur Falls", "Iwokrama Forest", "Rupununi", "Central Suriname Nature Reserve", "Inner City of Paramaribo").
+3. **Fonts:** Latin covers everything.
+4. **Shapes:** Natural Earth admin-1 where current; geoBoundaries ADM1 (or ADM2 dissolved) or OSM where not. Check every
+   count (14, 32, 15, 6, 10, 10). Licences: public domain, CC0 or CC BY; ODbL (OSM) with its credit; anything share-alike needs the
+   user's approval.
+5. **Populations: the latest official figure by default:** STATIN (the 2011 census or the latest estimate; the 2022 census if out), the BNSO Bahamas (the 2022 census), the CSO Trinidad and Tobago (the 2011 census or later), the SIB Belize (the 2022 census), the Guyana Bureau of Statistics (the 2012 census or later), the ABS Suriname (the 2024 census if out, otherwise 2012); each checked against the national total.
+6. The second levels for later: Guyana's neighbourhood councils (if a source has them).
+7. Download log at the end of this file.
+
+## Part 2: builds
+
+Order: **Suriname, Guyana, Belize, Jamaica, Trinidad and Tobago, The Bahamas (the Bahamas last: its islands)**.
+
+1. Plans first: `<Country>_plan.md` for each, with no open questions.
+2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
+3. **Tests also check:** every Bahamian district taps at the start zoom (ovals); Kingston, Port of Spain and Paramaribo tap right; Guyana's Essequibo regions tap as Guyana's.
+
+## Learning card facts (proposed 2026-12-04)
+
+Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
+where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
+on one card (the user, 2026-12-04: Rwanda's memorials).
+
+**All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
+
+**Plus three for each country (proposed):**
+
+- **Jamaica:** beach, falls or mountain (Dunn's River, the Blue Mountains...); music (reggae, ska, dancehall; Bob
+  Marley's Nine Mile); historic town or plantation (Port Royal, Spanish Town...).
+- **The Bahamas:** beach, blue hole or reef (Dean's Blue Hole, the Exumas' swimming pigs...); island history (Columbus'
+  landfall, pirates, Loyalists); tourism or fishing.
+- **Trinidad and Tobago:** carnival, steelpan or calypso; nature (the Pitch Lake, the Caroni swamp's scarlet ibis,
+  Tobago's reefs); oil, gas or industry.
+- **Belize:** reef, caye or blue hole; Maya site (Caracol, Xunantunich, Lamanai...); main people (Mestizo, Kriol, Maya,
+  Garifuna, Mennonite...).
+- **Guyana:** waterfall, river or savannah (Kaieteur, the Rupununi...); main people (Indo-Guyanese, Afro-Guyanese,
+  Amerindian...); oil, gold, sugar or bauxite.
+- **Suriname:** rainforest or river (the Central Suriname Nature Reserve, the Maroni...); main people (Hindustani, Maroon,
+  Creole, Javanese...); gold, bauxite or rice.
+
+## Download log
+
+Not started.
