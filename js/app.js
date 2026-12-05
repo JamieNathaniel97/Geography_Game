@@ -319,6 +319,9 @@
     // Guatemala: 22 departments; no flag games (17 flags of 22, on their cards)
     gt: { a3: "GTM", name: "Guatemala", noun: "department", nouns: "departments", Nouns: "Departments", style: "guatemala", count: 22, noFlags: true, lang: "Spanish and Maya languages", cont: "North America",
       specials: [["Maya site", "maya"], ["Volcano or lake", "volcano"], ["Indigenous language", "lang"]] },
+    // the Dominican Republic: 31 provinces and the National District; no flag games
+    do: { a3: "DOM", name: "Dominican Republic", focus: "the Dominican Republic", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "dominican", count: 32, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Beach or resort", "beach"], ["Colonial heritage", "colonial"], ["Baseball", "baseball"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

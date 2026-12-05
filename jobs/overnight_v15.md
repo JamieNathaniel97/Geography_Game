@@ -115,3 +115,9 @@ Built on the `overnight3` branch (the user: "do v15"), one commit per country, n
   (14,901,286); no flag games (17 flags and 20 coats of 22). `--maps gt`: 22 parts, all open their card, no names
   cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
   - Decisions to check: no flag games (incomplete symbols; the flags show on the cards). Sacatepéquez needed no circle.
+- **The Dominican Republic** ([Dominican_Republic_plan.md](../Dominican_Republic_plan.md)): 31 provinces and the National
+  District, Natural Earth; the 2022 census (10,760,028); no flag games. `--maps do`: 32 parts, all open their card, no
+  names cross-accepted, every capital has a dot, tap accuracy 100% / 99.5% / 100%; the National District and Santo
+  Domingo Province tap apart.
+  - Decisions to check: Barahona's population is the total less the other 31 (150,884), its census figure not being in
+    the downloads. Santo Domingo Province's capital is Santo Domingo Este.

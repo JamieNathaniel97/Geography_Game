@@ -40,7 +40,7 @@ T.run(async () => {
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // a tap on a particular spot opens a particular part (Cocos Island's inset frame for Puntarenas, the Bay Islands' oval...)
-  const SPOTS = { cr: [[[-86.75, 8.43], "Puntarenas"]], hn: [[[-86.15, 16.12], "Bay Islands"]] }[D] || [];
+  const SPOTS = { cr: [[[-86.75, 8.43], "Puntarenas"]], hn: [[[-86.15, 16.12], "Bay Islands"]], do: [[[-69.93, 18.47], "National District"], [[-69.75, 18.6], "Santo Domingo"]] }[D] || [];
   for (const [ll, want] of SPOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);
