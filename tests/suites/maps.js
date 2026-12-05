@@ -41,7 +41,8 @@ T.run(async () => {
   }
   // a tap on a particular spot opens a particular part (Cocos Island's inset frame for Puntarenas, the Bay Islands' oval...)
   const SPOTS = { cr: [[[-86.75, 8.43], "Puntarenas"]], hn: [[[-86.15, 16.12], "Bay Islands"]], do: [[[-69.93, 18.47], "National District"], [[-69.75, 18.6], "Santo Domingo"]],
-    mz: [[[32.58, -25.92], "Maputo City"], [[32.3, -25.5], "Maputo Province"]] }[D] || [];
+    mz: [[[32.58, -25.92], "Maputo City"], [[32.3, -25.5], "Maputo Province"]],
+    mn: [[[106.92, 47.92], "Ulaanbaatar"]] }[D] || [];
   for (const [ll, want] of SPOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);
@@ -89,7 +90,7 @@ T.run(async () => {
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
-  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"] }[D];
+  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     await settle(); const p = pointOf(c); T.tap(p[0], p[1]); await W(300);

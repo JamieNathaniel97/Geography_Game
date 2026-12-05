@@ -111,3 +111,8 @@ Built on the `overnight3` branch (the user: "do v16"), one commit per country, n
   has a dot, tap accuracy 100% / 100% / 100%; Maputo City and Maputo Province tap apart.
   - Decisions to check: the census table used throughout (Wikidata's Tete figure differs); the 2017 census is the latest
     in the downloads.
+- **Mongolia** ([Mongolia_plan.md](../Mongolia_plan.md)): 21 aimags and Ulaanbaatar, Natural Earth; the 2020 census
+  (3,296,866); coats of arms for games 5 and 6. `--maps mn`: 22 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 22 coats of arms, tap accuracy 100% / 100% / 100%; Ulaanbaatar taps right and shows its
+  Cyrillic name.
+  - Decisions to check: the 2020 census (the latest in the downloads). The detail level has 55 tiles (a big country).

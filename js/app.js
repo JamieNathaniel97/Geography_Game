@@ -329,6 +329,9 @@
     // Mozambique: 10 provinces and Maputo City; no flag games
     mz: { a3: "MOZ", name: "Mozambique", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mozambique", count: 11, noFlags: true, lang: "Portuguese", cont: "Africa",
       specials: [["Beach, island or reef", "beach"], ["Portuguese heritage", "heritage"], ["Main language besides Portuguese", "lang"]] },
+    // Mongolia: 21 provinces (aimags) and Ulaanbaatar; games 5 and 6 use the coats of arms
+    mn: { a3: "MNG", name: "Mongolia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mongolia", count: 22, lang: "Mongolian", cont: "Asia", emblems: true,
+      specials: [["Nomadic life or the ger", "nomad"], ["Desert or steppe", "desert"], ["Naadam sport", "naadam"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
