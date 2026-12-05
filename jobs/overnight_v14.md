@@ -117,3 +117,15 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   exclaves. All 7 flags: games 5 and 6 on.
 - **Oman:** Natural Earth's 11 (current); geoBoundaries' 7 is the old 2010 set. No flags.
 - **Fonts:** Georgian and Armenian downloaded; the Kurdish letters in the Arabic subset still to check.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v14"), one commit per country, not pushed.
+
+- **Armenia** ([Armenia_plan.md](../Armenia_plan.md)): 10 provinces and Yerevan, Natural Earth; Armstat 2022 census
+  (2,932,731); no flag games (1 flag, 4 coats of arms). New font subset: Noto Sans Armenian (fonts/gq-armenian.woff, its
+  line in fonts/OFL-Noto.txt). `--maps am`: 11 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 99% / 100%; Yerevan's card shows Երևան with the font.
+  - Decisions to check: the 2022 census for all (a newer estimate only for Yerevan); the Armenian script is on the cards
+    only (the name games don't take it, as Greece's Greek); one test tap at ×2.5 lands in Lake Sevan and finds no part
+    (99%, as lakes behave on every map).

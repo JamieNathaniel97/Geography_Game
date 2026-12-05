@@ -78,6 +78,16 @@ T.run(async () => {
   }
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
+  // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
+  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"] }[D];
+  if (SCRIPT) {
+    const c = g.countries.find(x => x.name === SCRIPT[0]);
+    await settle(); const p = pointOf(c); T.tap(p[0], p[1]); await W(300);
+    const txt = $("learnCard").textContent;
+    await document.fonts.load('16px "GQ Scripts"', SCRIPT[1]);
+    T.check(`${SCRIPT[0]}'s card shows its name in its own script, and the font has it`, txt.includes(SCRIPT[1]) && document.fonts.check('16px "GQ Scripts"', SCRIPT[1]), txt.slice(0, 80));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]] }[D];
   for (const [key, want] of GRP || []) {
