@@ -129,3 +129,7 @@ Built on the `overnight3` branch (the user: "do v14"), one commit per country, n
   - Decisions to check: the 2022 census for all (a newer estimate only for Yerevan); the Armenian script is on the cards
     only (the name games don't take it, as Greece's Greek); one test tap at ×2.5 lands in Lake Sevan and finds no part
     (99%, as lakes behave on every map).
+- **Jordan** ([Jordan_plan.md](../Jordan_plan.md)): 12 governorates, Natural Earth; DOS end-2022 estimates (11,057,000);
+  no flag games. `--maps jo`: 12 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 99% (a tap on the Dead Sea) / 100%.
+  - Decisions to check: the populations are DOS's end-2022 estimates (the latest in the downloads).

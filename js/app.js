@@ -291,6 +291,9 @@
     // Armenia: 10 provinces and Yerevan; Armenian script on the cards; no flag games (1 flag, 4 coats of arms)
     am: { a3: "ARM", name: "Armenia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "armenia", count: 11, noFlags: true, lang: "Armenian", cont: "Asia",
       specials: [["Monastery or church", "monastery"], ["Mount Ararat or Lake Sevan", "ararat"], ["Khachkar or script heritage", "khachkar"]] },
+    // Jordan: 12 governorates; no flag games
+    jo: { a3: "JOR", name: "Jordan", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "jordan", count: 12, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Ancient site", "site"], ["Desert or the Dead Sea", "desert"], ["Bedouin heritage", "bedouin"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
