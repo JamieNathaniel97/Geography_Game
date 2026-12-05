@@ -1,8 +1,8 @@
 # Job: overnight v23, five Central African country maps
 
 Central African Republic, Republic of the Congo, Gabon, Equatorial Guinea and Burundi. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -57,7 +57,7 @@ Order: **Gabon, Equatorial Guinea, Republic of the Congo, Central African Republ
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** Bangui, Brazzaville and Pointe-Noire tap right; Bioko, Corisco and the Annobón inset tap right.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -65,7 +65,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Central African Republic:** forest or wildlife park (Dzanga-Sangha, Manovo-Gounda...); main ethnic group (Gbaya,
   Banda...); river or waterfall (the Ubangi, Boali).
@@ -78,6 +78,26 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Burundi:** lake or river (Tanganyika, the Nile's southernmost source); drum tradition (the royal drummers); coffee or
   tea.
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Central African Republic | 17 of 17 | 17 | 17 | 17 (fr), 17 (sg) | 4 | 0 | 0 | 0.0 MB | 18 | ADM1 17 (CC BY); ADM2 72 (CC BY); OSM admin4 17 |
+| Republic of the Congo | 11 of 11 | 12 | 10 | 10 (fr) | 4 | 0 | 0 | 0.1 MB | 11 | ADM1 12 (CC BY); ADM2 46 (PD); OSM admin4 12 |
+| Gabon | 9 of 9 | 9 | 9 | 9 (fr) | 4 | 1 | 9 | 0.3 MB | 10 | ADM1 9 (CC BY-SA); ADM2 49 (CC BY) |
+| Equatorial Guinea | 10 of 10 | 7 | 10 | 10 (es), 10 (fr) | 5 | 1 | 1 | 0.2 MB | 5 | ADM1 7 (ODbL); ADM2 28 (CC BY); OSM admin4 8 |
+| Burundi | 2 of 18 | 17 | 2 | 2 (fr), 2 (rn) | 4 | 0 | 0 | 0.0 MB | 3 | ADM1 18 (PD); ADM2 119 (PD); OSM admin4 18 |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Central African Republic:** **To check: the 2020 reform's 20 prefectures aren't drawn anywhere yet** (OSM, geoBoundaries and Natural Earth have the 16 and Bangui, 17): build the 17 and record it.
+- **Republic of the Congo:** **To check: the 2024 departments (15) aren't drawn yet**: OSM and geoBoundaries have the 12 (with Brazzaville and Pointe-Noire): build the 12 and record it.
+- **Gabon:** Natural Earth's 9 (geoBoundaries' are CC BY-SA: not used). **All 9 province coats of arms on Commons**: games 5 and 6 possible with coats of arms (the plan said none).
+- **Equatorial Guinea:** **OSM admin level 4** (ODbL): the 8 provinces with Djibloho; geoBoundaries 7, Natural Earth 7. Annobón's inset: its own coast window was downloaded.
+- **Burundi:** **To check: the 2025 reform's 5 provinces aren't drawn anywhere yet** (Wikidata marks the 18 as ended, but only 2 of the new 5 have ISO codes; OSM and geoBoundaries have the 18): build the 18, the plan's fallback, and record it.

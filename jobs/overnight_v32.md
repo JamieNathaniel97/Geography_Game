@@ -1,8 +1,8 @@
 # Job: overnight v32, five Pacific country maps
 
 Fiji, Solomon Islands, Vanuatu, Samoa and Tonga. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -54,7 +54,7 @@ Order: **Samoa, Tonga, Vanuatu, Solomon Islands, Fiji (Fiji last: the antimeridi
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** Fiji's map draws right across the 180th meridian and its parts tap on both sides; every island oval and inset taps right.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -62,7 +62,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Fiji:** island, beach or reef; Fijian or Indo-Fijian heritage (villages, temples, the girmit history); sugar,
   tourism or rugby.
@@ -74,6 +74,26 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Tonga:** ancient site or royal tombs (the Ha'amonga, the langi); whales, reef or island; volcano (Hunga Tonga–Hunga
   Ha'apai, 2022).
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Fiji | 19 of 19 | 5 | 19 | 19 (en), 3 (fj), 19 (hif) | 5 | 0 | 0 | 0.8 MB | 8 | ADM1 4 (CC BY); ADM2 15 (CC BY) |
+| Solomon Islands | 10 of 10 | 10 | 10 | 10 (en) | 4 | 10 | 0 | 1.7 MB | 4 | ADM1 10 (PD); ADM2 50 (CC BY) |
+| Vanuatu | 6 of 6 | 6 | 6 | 6 (en), 6 (fr), 6 (bi) | 4 | 6 | 0 | 0.5 MB | 3 | ADM1 6 (ODbL); ADM2 66 (CC BY) |
+| Samoa | 11 of 11 | 11 | 11 | 11 (sm) | 3 | 0 | 0 | 0.1 MB | 3 | ADM1 11 (CC BY-SA); ADM2 43 (CC BY) |
+| Tonga | 5 of 5 | 5 | 1 | 0 (to) | 3 | 0 | 0 | 0.2 MB | 2 | ADM1 5 (ODbL); ADM2 23 (CC BY) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Fiji:** geoBoundaries **FJI ADM2** (CC BY): the 14 provinces and Rotuma (15); ADM1 the 4 divisions (the filter). Natural Earth 5.
+- **Solomon Islands:** Natural Earth's 10 and geoBoundaries SLB ADM1 (public domain) agree. **All 10 province flags on Commons.**
+- **Vanuatu:** Natural Earth's 6 and geoBoundaries VUT ADM1 (ODbL) agree. **All 6 province flags on Commons.**
+- **Samoa:** Natural Earth's 11 (geoBoundaries' are CC BY-SA: not used).
+- **Tonga:** Natural Earth's 5 and geoBoundaries TON ADM1 (ODbL) agree (few English articles: 1).

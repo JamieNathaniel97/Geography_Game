@@ -1,8 +1,8 @@
 # Job: overnight v25, eight maps of southern Africa and Africa's island nations
 
 Botswana, Lesotho, Eswatini, Cabo Verde, São Tomé and Príncipe, Comoros, Mauritius and Seychelles. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -66,7 +66,7 @@ Order: **Eswatini, Lesotho, Botswana, São Tomé and Príncipe, Comoros, Cabo Ve
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** every island oval and inset taps right; Mayotte is grey and opens its dispute card; Lesotho's map isn't affected by South Africa's enclave setting.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -74,7 +74,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Botswana:** delta, pan or desert (the Okavango, Makgadikgadi, the Kalahari); main group (Tswana, Kalanga, San...);
   diamonds or cattle.
@@ -90,6 +90,32 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Seychelles:** beach or reef; wildlife (giant tortoises, coco de mer, Aldabra); island group's history (pirates,
   plantations).
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Botswana | 16 of 17 | 15 | 16 | 16 (en), 16 (tn) | 5 | 2 | 0 | 0.0 MB | 14 | ADM1 10 (CC BY-SA); ADM2 25 (PD) |
+| Lesotho | 10 of 10 | 10 | 10 | 10 (en), 10 (st) | 5 | 0 | 0 | 0.0 MB | 11 | ADM1 10 (ODbL); ADM2 80 (Other - Direct Permi) |
+| Eswatini | 4 of 4 | 4 | 4 | 4 (en), 4 (ss) | 4 | 0 | 0 | 0.0 MB | 5 | ADM1 4 (ODbL); ADM2 53 (ODbL) |
+| Cabo Verde | 24 of 24 | 22 | 23 | 24 (pt) | 4 | 13 | 7 | 0.2 MB | 12 | ADM1 22 (ODbL); ADM2 32 (CC BY) |
+| São Tomé and Príncipe | 7 of 7 | 2 | 7 | 6 (pt) | 3 | 5 | 1 | 0.0 MB | 8 | ADM1 2 (ODbL); ADM2 7 (ODbL); OSM admin4 1 |
+| Comoros | 3 of 3 | 3 | 3 | 3 (fr), 3 (ar) | 3 | 3 | 0 | 0.1 MB | 4 | ADM1 3 (ODbL); ADM2 17 (CC BY) |
+| Mauritius | 12 of 12 | 16 | 12 | 12 (en), 12 (fr) | 4 | 1 | 1 | 0.1 MB | 9 | ADM1 12 (ODbL) |
+| Seychelles | 27 of 27 | 26 | 25 | 25 (en), 25 (fr) | 4 | 0 | 0 | 0.2 MB | 3 | ADM1 27 (CC BY); ADM2 8 (CC BY) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Botswana:** Natural Earth's 15 or geoBoundaries ADM2's 25 (public domain): **to check** which make the 10 districts (geoBoundaries ADM1's 10 are CC BY-SA: not used).
+- **Lesotho:** Natural Earth's 10 and geoBoundaries LSO ADM1 (ODbL) agree (its ADM2 has a direct-permission licence: not used).
+- **Eswatini:** Natural Earth's 4 and geoBoundaries SWZ ADM1 (ODbL) agree.
+- **Cabo Verde:** geoBoundaries **CPV ADM1** (ODbL): the 22 municipalities, to group into the 10 islands (each municipality is on one island). 13 flags, 7 coats.
+- **São Tomé and Príncipe:** geoBoundaries **STP ADM2** (ODbL): the 6 districts and Príncipe (7).
+- **Comoros:** Natural Earth's 3 and geoBoundaries COM ADM1 (ODbL) agree. Mayotte grey from the disputes layer. **All 3 island flags on Commons.**
+- **Mauritius:** geoBoundaries **MUS ADM1** (ODbL): the 9 districts, Rodrigues, Agaléga and Cargados Carajos (12); Natural Earth 16 (old). The Chagos: check the treaty at build time.
+- **Seychelles:** geoBoundaries **SYC ADM2** (CC BY): 8 units (check they're the island groups); ADM1 the 27 districts (CC BY, for later).

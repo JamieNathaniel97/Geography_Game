@@ -1,8 +1,8 @@
 # Job: overnight v33, six Pacific small-state maps
 
 Kiribati, Marshall Islands, Micronesia, Nauru, Palau and Tuvalu. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -57,7 +57,7 @@ Order: **Nauru, Tuvalu, Palau, Micronesia, Marshall Islands, Kiribati (Kiribati 
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** Kiribati's map draws right across the 180th meridian; every atoll oval taps at the start zoom.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -65,7 +65,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)) (the country-wide facts go on the country card, not on every part).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 **The same three for all six:**
 
@@ -73,6 +73,28 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - World War II or nuclear history, or an ancient site (Tarawa, Bikini, Nan Madol...) where there is one;
 - island life (fishing, canoes, the rai stones...) or the threat from the sea.
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Kiribati | 3 of 3 | 2 | 2 | 2 (en), 0 (gil) | 4 | 0 | 0 | 0.4 MB | 4 | ADM1 3 (ODbL); ADM2 24 (ODbL) |
+| Marshall Islands | 26 of 26 | 2 | 26 | 26 (en), 0 (mh) | 4 | 2 | 0 | 0.5 MB | 16 | ADM1 24 (ODbL) |
+| Micronesia | 4 of 4 | 4 | 3 | 3 (en) | 5 | 4 | 0 | 0.3 MB | 5 | ADM1 4 (CC BY); ADM2 75 (CC BY) |
+| Nauru | 14 of 14 | 14 | 14 | 14 (en), 0 (na) | 2 | 0 | 0 | 0.0 MB | 10 | ADM1 14 (PD) |
+| Palau | 16 of 16 | 16 | 16 | 16 (en) | 3 | 15 | 0 | 0.1 MB | 7 | ADM1 16 (ODbL); ADM2 77 (CC BY) |
+| Tuvalu | 8 of 8 | 1 | 8 | 8 (en) | 3 | 0 | 0 | 0.0 MB | 3 | ADM1 8 (ODbL); ADM2 34 (CC BY) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Kiribati:** geoBoundaries **KIR ADM1** (ODbL): the 3 island groups; Natural Earth 2.
+- **Marshall Islands:** geoBoundaries **MHL ADM1** (ODbL): the 24 atolls and islands (Natural Earth 2, the chains).
+- **Micronesia:** Natural Earth's 4 and geoBoundaries FSM ADM1 (CC BY) agree. **All 4 state flags.**
+- **Nauru:** Natural Earth's 14 and geoBoundaries NRU ADM1 (public domain) agree.
+- **Palau:** Natural Earth's 16 and geoBoundaries PLW ADM1 (ODbL) agree. 15 of 16 state flags.
+- **Tuvalu:** geoBoundaries **TUV ADM1** (ODbL): 8 units (**check**: the plan's 9 islands; Niulakita may be inside Niutao's); Natural Earth 1.

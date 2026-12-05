@@ -1,8 +1,8 @@
 # Job: overnight v29, ten small-state maps (the European microstates and five small Asian states)
 
 Andorra, Liechtenstein, San Marino, Monaco, Vatican City, Qatar, Bahrain, Singapore, Brunei and Maldives. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -75,7 +75,7 @@ Order: **Liechtenstein, Andorra, San Marino, Bahrain, Qatar, Brunei, Singapore, 
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** every part of the microstates taps at their start zoom; the Maldives' atoll ovals and Bahrain's Hawar oval tap right; Thaana names show in light and dark themes.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -83,7 +83,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)) (on these tiny maps many will be the same for every part: put the country-wide ones on the country card, not on every part, so the cards don't repeat).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Andorra:** ski area or mountain; church or historic house (the Romanesque churches, Casa de la Vall); shopping or
   tourism.
@@ -103,6 +103,36 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Maldives:** reef, dive site or resort; island life (fishing, the boduberu drum); what's built there (the airport, the
   capital, Hulhumalé...).
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Andorra | 7 of 7 | 7 | 6 | 6 (ca) | 3 | 3 | 6 | 0.0 MB | 8 | ADM1 7 (PD) |
+| Liechtenstein | 11 of 11 | 11 | 11 | 11 (de) | 3 | 11 | 11 | 0.0 MB | 12 | ADM1 11 (ODbL) |
+| San Marino | 9 of 9 | 9 | 9 | 9 (it) | 3 | 9 | 9 | 0.0 MB | 10 | ADM1 9 (ODbL) |
+| Monaco | 16 of 17 | 1 | 10 | 10 (fr) | 4 | 1 | 1 | 0.0 MB | 4 | ADM1 1 (ODbL); ADM2 9 (ODbL); OSM admin10 9 |
+| Vatican City | – | 1 | – | – | – | – | – | 0.0 MB | – | OSM landmarks 78 |
+| Qatar | 8 of 8 | 7 | 8 | 8 (ar) | 3 | 0 | 0 | 0.2 MB | 7 | ADM1 8 (CC BY); ADM2 79 (CC BY) |
+| Bahrain | 4 of 5 | 5 | 4 | 4 (ar) | 4 | 4 | 0 | 0.1 MB | 5 | ADM1 4 (ODbL) |
+| Singapore | 5 of 5 | 5 | 5 | 5 (en), 5 (zh), 0 (ms), 0 (ta) | 4 | 0 | 0 | 0.1 MB | 1 | ADM1 5 (ODbL); ADM2 55 (Singapore Open Data ) |
+| Brunei | 4 of 4 | 4 | 4 | 4 (ms) | 4 | 0 | 0 | 0.1 MB | 5 | ADM1 4 (PD); ADM2 38 (PD) |
+| Maldives | 28 of 28 | 21 | 22 | 21 (dv) | 4 | 0 | 0 | 0.4 MB | 6 | ADM1 21 (ODbL); ADM2 21 (CC BY) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Andorra:** Natural Earth's 7 and geoBoundaries AND ADM1 (public domain) agree. 6 of 7 coats of arms (3 flags): find the last for games 5 and 6.
+- **Liechtenstein:** Natural Earth's 11 and geoBoundaries LIE ADM1 (ODbL) agree. **All 11 flags and coats of arms.**
+- **San Marino:** Natural Earth's 9 and geoBoundaries SMR ADM1 (ODbL) agree. **All 9 flags and coats of arms.**
+- **Monaco:** **OSM admin level 10** (ODbL): the 9 wards (geoBoundaries MCO ADM2 the same 9).
+- **Vatican City:** **OSM landmarks** (ODbL, tools/fetch_osm_landmarks.py): 78 named buildings, squares and gardens, largest first (the Vatican Museums, St Peter's Square, St Peter's Basilica, the Apostolic Palace, the Belvedere Courtyard...): the build picks about 10. No ISO codes: no Wikidata parts.
+- **Qatar:** geoBoundaries **QAT ADM1** (CC BY): the 8 municipalities; Natural Earth 7 (before Al-Shahaniya).
+- **Bahrain:** geoBoundaries **BHR ADM1** (ODbL): the 4 governorates (Natural Earth 5, old).
+- **Singapore:** geoBoundaries **SGP ADM1** (ODbL): the 5 regions; ADM2 the 55 planning areas (Singapore Open Data Licence: **check it** before the second set).
+- **Brunei:** Natural Earth's 4 and geoBoundaries BRN ADM1 (public domain) agree.
+- **Maldives:** geoBoundaries **MDV ADM1** (ODbL): 21 (the atolls and Malé); Wikidata has 28 current (the atolls and cities): **to check** which cities the build adds. Font: Noto Sans Thaana downloaded.

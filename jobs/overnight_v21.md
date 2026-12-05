@@ -1,8 +1,8 @@
 # Job: overnight v21, five Saharan and Sahel country maps
 
 Libya, Chad, Niger, Burkina Faso and Mauritania. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -57,7 +57,7 @@ Order: **Mauritania, Niger, Libya, Chad, Burkina Faso (Burkina Faso last: its co
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** Niamey, N'Djamena and Nouakchott's three regions tap right; Libya's region filter shows each historical region.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -65,7 +65,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Libya:** ancient site (Greek, Roman, Garamantian...); desert or oasis (the Sahara, Ghadames, the Ubari lakes);
   oil field or port.
@@ -78,6 +78,26 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Mauritania:** desert town or caravan heritage (Chinguetti, Ouadane...); main group (Moors, Haalpulaar, Soninke,
   Wolof...); fishing, iron ore or the coast.
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Libya | 22 of 22 | 22 | 22 | 22 (ar) | 6 | 0 | 0 | 0.3 MB | 5 | ADM1 22 (PD) |
+| Chad | 23 of 24 | 22 | 23 | 23 (fr), 23 (ar) | 5 | 0 | 1 | 0.0 MB | 24 | ADM1 23 (CC BY); ADM2 70 (CC BY) |
+| Niger | 8 of 8 | 8 | 8 | 8 (fr), 8 (ha) | 5 | 0 | 0 | 0.1 MB | 9 | ADM1 6 (ODbL); ADM2 67 (CC BY); OSM admin4 8 |
+| Burkina Faso | 58 of 58 | 45 | 58 | 58 (fr) | 5 | 0 | 0 | 0.0 MB | 12 | ADM1 13 (CC BY); ADM2 45 (CC BY); OSM admin4 13 |
+| Mauritania | 16 of 16 | 13 | 16 | 16 (ar), 16 (fr) | 5 | 0 | 0 | 0.4 MB | 16 | ADM1 13 (CC BY-SA); ADM2 57 (CC BY); OSM admin4 15 |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Libya:** Natural Earth's 22 and geoBoundaries LBY ADM1 (public domain) agree: the 22 districts.
+- **Chad:** geoBoundaries **TCD ADM1** (CC BY 4.0, UNHCR): 23 provinces; Natural Earth 22. Wikidata has 23 current: check N'Djamena is among them (the plan's 23 or 24).
+- **Niger:** **OSM admin level 4** (ODbL): the 7 regions and Niamey (8); geoBoundaries has only 6, Natural Earth 8.
+- **Burkina Faso:** **To check: the 2025 reform's 17 regions aren't drawn anywhere yet** (OSM and geoBoundaries both have the 13): build the 13, as the plan's fallback, and record it. ADM2 the 45 provinces (CC BY, for later).
+- **Mauritania:** **OSM admin level 4** (ODbL): the 15 regions with Nouakchott's three; geoBoundaries' 13 are CC BY-SA (not used), Natural Earth 13.

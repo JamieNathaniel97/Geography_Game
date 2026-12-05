@@ -1,8 +1,8 @@
 # Job: overnight v30, six Caribbean and Guianan country maps
 
 Jamaica, The Bahamas, Trinidad and Tobago, Belize, Guyana and Suriname. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -60,7 +60,7 @@ Order: **Suriname, Guyana, Belize, Jamaica, Trinidad and Tobago, The Bahamas (th
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** every Bahamian district taps at the start zoom (ovals); Kingston, Port of Spain and Paramaribo tap right; Guyana's Essequibo regions tap as Guyana's.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -68,7 +68,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Jamaica:** beach, falls or mountain (Dunn's River, the Blue Mountains...); music (reggae, ska, dancehall; Bob
   Marley's Nine Mile); historic town or plantation (Port Royal, Spanish Town...).
@@ -83,6 +83,28 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Suriname:** rainforest or river (the Central Suriname Nature Reserve, the Maroni...); main people (Hindustani, Maroon,
   Creole, Javanese...); gold, bauxite or rice.
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Jamaica | 14 of 14 | 14 | 14 | 14 (en) | 5 | 0 | 0 | 0.1 MB | 15 | ADM1 14 (CC BY-SA); ADM2 827 (ODbL) |
+| The Bahamas | 43 of 43 | 30 | 38 | 38 (en) | 4 | 1 | 0 | 3.2 MB | 16 | ADM1 32 (CC BY); ADM2 33 (ODbL) |
+| Trinidad and Tobago | 17 of 17 | 16 | 15 | 15 (en) | 4 | 1 | 0 | 0.1 MB | 7 | ADM1 14 (ODbL) |
+| Belize | 6 of 6 | 6 | 6 | 6 (en), 6 (es) | 4 | 0 | 0 | 0.6 MB | 7 | ADM1 6 (CC BY); ADM2 31 (PD) |
+| Guyana | 10 of 10 | 10 | 10 | 10 (en) | 4 | 0 | 0 | 0.2 MB | 11 | ADM1 10 (ODbL); ADM2 27 (CC BY) |
+| Suriname | 10 of 10 | 10 | 10 | 10 (nl) | 3 | 1 | 0 | 0.1 MB | 5 | ADM1 10 (ODbL); ADM2 62 (PD) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Jamaica:** Natural Earth's 14 (public domain; geoBoundaries' are CC BY-SA: not used).
+- **The Bahamas:** geoBoundaries **BHS ADM1** (CC BY): the 31 districts and New Providence (32); Natural Earth 30.
+- **Trinidad and Tobago:** geoBoundaries **TTO ADM1** (ODbL): 14 units: **check** it has Tobago and all the corporations (the plan's 15); Natural Earth 16.
+- **Belize:** Natural Earth's 6 and geoBoundaries BLZ ADM1 (CC BY) agree.
+- **Guyana:** Natural Earth's 10 and geoBoundaries GUY ADM1 (ODbL) agree.
+- **Suriname:** Natural Earth's 10 and geoBoundaries SUR ADM1 (ODbL) agree.

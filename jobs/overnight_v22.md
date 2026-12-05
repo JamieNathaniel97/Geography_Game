@@ -1,8 +1,8 @@
 # Job: overnight v22, seven West African country maps
 
 Guinea, Sierra Leone, Liberia, Benin, Togo, The Gambia and Guinea-Bissau. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
-countries are tiny"). **Proposed 2026-12-04: the levels and card facts below wait for the user's approval; the downloads
-aren't done; the builds aren't started.**
+countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
+are done (2026-12-05, see the log at the end); the builds aren't started.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -61,7 +61,7 @@ Order: **Togo, Benin, Liberia, The Gambia, Guinea-Bissau, Guinea, Sierra Leone (
 2. Build, wire, test (all must pass), preview, PLAN.md, results and decisions to check at the end of this file.
 3. **Tests also check:** Conakry, Banjul, Kanifing, Bissau and Western Area Urban tap right; the Bijagós oval taps as Bolama.
 
-## Learning card facts (proposed 2026-12-04)
+## Learning card facts (approved by the user 2026-12-05)
 
 Every card also has the name, kind, capital, population (latest figure), area and rank, and the flag or coat of arms
 where there is one. Leave out any fact that isn't found rather than guess, and never repeat a fact under two headings
@@ -69,7 +69,7 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 
 **All of them: the same 17 as every batch since v5** (see [overnight_v13.md](overnight_v13.md)).
 
-**Plus three for each country (proposed):**
+**Plus three for each country (approved 2026-12-05):**
 
 - **Guinea:** river source or highland (the Fouta Djallon, the Niger's and Gambia's sources); main ethnic group (Fula,
   Malinke, Susu...); bauxite or other mining.
@@ -84,6 +84,30 @@ on one card (the user, 2026-12-04: Rwanda's memorials).
 - **Guinea-Bissau:** island or archipelago (the Bijagós...); main ethnic group (Balanta, Fula, Mandinka...); cashews or
   other crop.
 
-## Download log
+## Download log (2026-12-05)
 
-Not started.
+Downloaded overnight on 2026-12-05 (jobs/OVERNIGHT_DOWNLOADS.md). `python tools/fetch_country_data.py --extras --no-images <codes>`,
+then `--census`, `python tools/fetch_boundaries.py` (ADM1 and ADM2 for every country, with each file's licence in its .json),
+`python tools/fetch_osm_admin.py` where named (and tools/fetch_osm_landmarks.py for the Vatican), then the flags and coats of
+arms. Licences in the table: PD public domain, CC0, CC BY, ODbL (credit OpenStreetMap), CC BY-SA (not to be used without the
+user's approval).
+
+| Country | Wikidata divisions (current of all) | Natural Earth admin-1 | English articles | Local articles | List articles | Flags | Coats of arms | Coast | Census items | geoBoundaries and OSM |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Guinea | 41 of 41 | 34 | 41 | 41 (fr) | 4 | 0 | 0 | 0.5 MB | 9 | ADM1 8 (CC BY); ADM2 34 (CC BY) |
+| Sierra Leone | 5 of 5 | 4 | 5 | 5 (en) | 5 | 0 | 0 | 0.3 MB | 6 | ADM1 4 (CC BY); ADM2 14 (CC BY) |
+| Liberia | 15 of 15 | 15 | 15 | 15 (en) | 4 | 15 | 0 | 0.1 MB | 16 | ADM1 15 (CC BY); ADM2 136 (CC BY) |
+| Benin | 12 of 12 | 12 | 12 | 12 (fr) | 5 | 0 | 0 | 0.1 MB | 5 | ADM1 12 (PD); ADM2 77 (PD) |
+| Togo | 5 of 5 | 5 | 5 | 5 (fr) | 4 | 0 | 0 | 0.1 MB | 6 | ADM1 5 (ODbL); ADM2 37 (CC BY-SA) |
+| The Gambia | 6 of 6 | 6 | 6 | 6 (en) | 4 | 1 | 1 | 0.1 MB | 3 | ADM1 8 (CC BY); ADM2 48 (CC BY) |
+| Guinea-Bissau | 12 of 12 | 9 | 12 | 12 (pt) | 3 | 1 | 1 | 0.6 MB | 10 | ADM1 9 (ODbL); ADM2 39 (ODbL) |
+
+**Shapes to use** (checked 2026-12-05):
+
+- **Guinea:** geoBoundaries **GIN ADM1** (CC BY 3.0 IGO): the 7 regions and Conakry (8); ADM2 the 34 prefectures (for later).
+- **Sierra Leone:** **To check: the 16 districts:** geoBoundaries ADM2 has 14 (2017, before Karene and Falaba) and ADM1 4 provinces (before North West): the two new districts to cut by hand or from OSM at build time; or the plan's alternative, the 5 provinces.
+- **Liberia:** Natural Earth's 15 and geoBoundaries LBR ADM1 (CC BY 3.0 IGO) agree. **All 15 county flags on Commons**: games 5 and 6 possible with flags (as the plan hoped).
+- **Benin:** Natural Earth's 12 and geoBoundaries BEN ADM1 (public domain) agree; ADM2 the 77 communes (for later).
+- **Togo:** Natural Earth's 5 and geoBoundaries TGO ADM1 (ODbL) agree.
+- **The Gambia:** geoBoundaries **GMB ADM1** (CC BY): 8 units: check they're the 7 local government areas (5 regions, Banjul, Kanifing) plus one split; Natural Earth has 6.
+- **Guinea-Bissau:** geoBoundaries **GNB ADM1** (ODbL): the 8 regions and Bissau (9); Natural Earth 9.
