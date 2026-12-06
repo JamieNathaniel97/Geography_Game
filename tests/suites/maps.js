@@ -90,7 +90,7 @@ T.run(async () => {
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
-  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"] }[D];
+  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     await settle(); const p = pointOf(c); T.tap(p[0], p[1]); await W(300);

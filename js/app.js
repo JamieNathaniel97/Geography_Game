@@ -336,6 +336,10 @@
     ci: { a3: "CIV", name: "Côte d'Ivoire", noun: "district", nouns: "districts", Nouns: "Districts", style: "ivorycoast", count: 14, noFlags: true, lang: "French", cont: "Africa",
       credit: "Districts: geoBoundaries (World Bank, OCHA), CC BY 4.0.",
       specials: [["Cocoa or coffee", "cocoa"], ["Main ethnic group", "ethnic"], ["Music or masks", "music"]] },
+    // Myanmar: 7 regions, 7 states and the Naypyidaw Union Territory (OpenStreetMap, credited); Burmese script on the cards; games 5 and 6 use the flags
+    mm: { a3: "MMR", name: "Myanmar", noun: "region", nouns: "regions", Nouns: "States and regions", style: "myanmar", count: 15, lang: "Burmese", cont: "Asia",
+      credit: "States and regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Pagoda or temple", "pagoda"], ["Main ethnic group", "ethnic"], ["Lake or river", "river"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

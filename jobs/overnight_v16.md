@@ -120,3 +120,9 @@ Built on the `overnight3` branch (the user: "do v16"), one commit per country, n
   to Natural Earth's outline); the 2014 census (22,671,331); no flag games. `--maps ci`: 14 parts, all open their card,
   no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
   - Decisions to check: the 2014 census (the 2021 one was downloaded for only a few regions).
+- **Myanmar** ([Myanmar_plan.md](../Myanmar_plan.md)): 15 parts (7 regions, 7 states, Naypyidaw), OpenStreetMap (credited,
+  fitted to Natural Earth's outline); the 2024 census (51,316,756); flags for games 5 and 6. New font subset: Noto Sans
+  Myanmar. `--maps mm`: 15 parts, all open their card, no names cross-accepted, every capital has a dot, 15 flags, tap
+  accuracy 100% / 100% / 100%; Yangon's card shows its Burmese name.
+  - Decisions to check: games 5 and 6 on with the 15 flags (the plan expected none). The 2024 census was held under
+    military rule and partly estimated (its card source says so). The detail level is 702 KB (a long, intricate coast).

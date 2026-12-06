@@ -215,6 +215,8 @@
     mongolia: { name: "Mongolia", factory: () => d3.geoConicConformal().parallels([42, 50]).rotate([-103, 0]), wrap: false, fit: true },
     // Côte d'Ivoire: transverse Mercator on 5.5°W
     ivorycoast: { name: "Côte d'Ivoire", factory: () => d3.geoTransverseMercator().rotate([5.5, 0]), wrap: false, fit: true },
+    // Myanmar: transverse Mercator on 96°E
+    myanmar: { name: "Myanmar", factory: () => d3.geoTransverseMercator().rotate([-96, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
