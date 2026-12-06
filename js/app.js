@@ -400,6 +400,10 @@
     na: { a3: "NAM", name: "Namibia", noun: "region", nouns: "regions", Nouns: "Regions", style: "namibia", count: 14, noFlags: true, lang: "English", cont: "Africa",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Desert or canyon", "desert"], ["Main ethnic group", "ethnic"], ["Diamonds, uranium or mining", "mining"]] },
+    // Zimbabwe: 8 provinces, Harare and Bulawayo (geoBoundaries, credited); no flag games
+    zw: { a3: "ZWE", name: "Zimbabwe", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zimbabwe", count: 10, noFlags: true, lang: "Shona and Ndebele", cont: "Africa",
+      credit: "Provinces: geoBoundaries (ZimStat), CC BY 3.0 IGO.",
+      specials: [["Ancient site", "site"], ["Main language", "lang"], ["Mining or farming", "mining"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

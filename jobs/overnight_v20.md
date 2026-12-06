@@ -125,3 +125,6 @@ Built on the `overnight3` branch (the user: "do v20"), one commit per country, n
   census (3,022,401); no flag games. `--maps na`: 14 parts, all open their card, no names cross-accepted, every capital
   has a dot, tap accuracy 100% / 100% / 100%.
   - Decisions to check: OpenStreetMap instead of geoBoundaries (whose file has the old single Kavango).
+- **Zimbabwe** ([Zimbabwe_plan.md](../Zimbabwe_plan.md)): 8 provinces, Harare and Bulawayo, geoBoundaries (credited); the
+  2022 census (15,178,957); no flag games. `--maps zw`: 10 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Harare and Bulawayo tap right.

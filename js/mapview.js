@@ -251,6 +251,8 @@
     png: { name: "Papua New Guinea", factory: () => d3.geoTransverseMercator().rotate([-148, 0]), wrap: false, fit: true },
     // Namibia: transverse Mercator on 18°E
     namibia: { name: "Namibia", factory: () => d3.geoTransverseMercator().rotate([-18, 0]), wrap: false, fit: true },
+    // Zimbabwe: transverse Mercator on 29.8°E
+    zimbabwe: { name: "Zimbabwe", factory: () => d3.geoTransverseMercator().rotate([-29.8, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

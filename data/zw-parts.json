@@ -1,0 +1,486 @@
+[
+{
+"iso": "ZW-BU",
+"id": "ZW-BU",
+"name": "Bulawayo",
+"names": [
+"Bulawayo",
+"Bulawayo Province",
+"Bulawayo City"
+],
+"capitals": [
+"Bulawayo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-BU",
+"info": {
+"abbr": "BU",
+"kind": "City with provincial status",
+"pop": 665952,
+"popYear": "2022",
+"area": 900,
+"flag": false,
+"facts": {
+"landmark": "Bulawayo's colonial city centre and the Natural History Museum",
+"historic": "Founded by King Lobengula as his royal town (1870s)",
+"known": "The second city, 'the City of Kings', and its railways",
+"club": "Highlanders FC",
+"company": "National Railways of Zimbabwe",
+"lang": "Ndebele",
+"site": "Khami Ruins (on the edge of the city)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "zw/ZW-BU",
+"capLL": [
+[
+28.583,
+-20.15
+]
+]
+},
+{
+"iso": "ZW-HA",
+"id": "ZW-HA",
+"name": "Harare",
+"names": [
+"Harare",
+"Harare Province",
+"Salisbury"
+],
+"capitals": [
+"Harare",
+"Salisbury"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-HA",
+"info": {
+"abbr": "HA",
+"kind": "City with provincial status (the capital)",
+"pop": 2427231,
+"popYear": "2022",
+"area": 872,
+"flag": false,
+"facts": {
+"demonym": "Zimbabwean",
+"dish": "Sadza (maize porridge) with nyama (meat) and muriwo (greens)",
+"drink": "Mazoe orange crush and Zambezi lager",
+"festival": "HIFA, the Harare International Festival of the Arts",
+"club": "Dynamos and CAPS United",
+"landmark": "The National Heroes' Acre and the Eastgate Centre",
+"historic": "Founded as Fort Salisbury (1890); renamed Harare in 1982",
+"known": "The capital, its jacaranda-lined avenues and Mbare market",
+"company": "Econet Wireless and Delta Corporation",
+"lang": "Shona",
+"mining": "Tobacco auctions, the world's biggest, at the Harare floors"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "zw/ZW-HA",
+"notTypo": [
+"Mashonaland East"
+],
+"capLL": [
+[
+31.053,
+-17.829
+]
+]
+},
+{
+"iso": "ZW-MA",
+"id": "ZW-MA",
+"name": "Manicaland",
+"names": [
+"Manicaland",
+"Manicaland Province"
+],
+"capitals": [
+"Mutare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MA",
+"info": {
+"abbr": "MA",
+"kind": "Province",
+"pop": 2037703,
+"popYear": "2022",
+"area": 36459,
+"flag": false,
+"facts": {
+"high": "Mount Nyangani (2,592 m), Zimbabwe's highest",
+"wonder": "The Eastern Highlands: Nyanga, Bvumba and Chimanimani",
+"known": "Mutare, the Eastern Highlands' tea, coffee and forests, and the Marange diamonds",
+"lang": "Shona (Manyika, Ndau)",
+"mining": "Diamonds at Marange, and tea and coffee in the highlands",
+"site": "Ziwa ruins in Nyanga"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "zw/ZW-MA",
+"capLL": [
+[
+32.67,
+-18.971
+]
+]
+},
+{
+"iso": "ZW-MC",
+"id": "ZW-MC",
+"name": "Mashonaland Central",
+"names": [
+"Mashonaland Central",
+"Mashonaland Central Province"
+],
+"capitals": [
+"Bindura"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MC",
+"info": {
+"abbr": "MC",
+"kind": "Province",
+"pop": 1384891,
+"popYear": "2022",
+"area": 28347,
+"flag": false,
+"facts": {
+"known": "Bindura, tobacco and the Mavuradonha mountains",
+"lang": "Shona (Korekore)",
+"mining": "Tobacco, gold and the Great Dyke's platinum"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"Zambia"
+],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "zw/ZW-MC",
+"notTypo": [
+"Mashonaland East",
+"Mashonaland West"
+],
+"capLL": [
+[
+31.33,
+-17.302
+]
+]
+},
+{
+"iso": "ZW-ME",
+"id": "ZW-ME",
+"name": "Mashonaland East",
+"names": [
+"Mashonaland East",
+"Mashonaland East Province"
+],
+"capitals": [
+"Marondera"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-ME",
+"info": {
+"abbr": "ME",
+"kind": "Province",
+"pop": 1731173,
+"popYear": "2022",
+"area": 32230,
+"flag": false,
+"facts": {
+"known": "Marondera, farms and the Imire wildlife reserve",
+"lang": "Shona (Zezuru)",
+"mining": "Tobacco and horticulture",
+"site": "Domboshava's rock paintings"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "zw/ZW-ME",
+"notTypo": [
+"Mashonaland Central",
+"Mashonaland West"
+],
+"capLL": [
+[
+31.551,
+-18.185
+]
+]
+},
+{
+"iso": "ZW-MW",
+"id": "ZW-MW",
+"name": "Mashonaland West",
+"names": [
+"Mashonaland West",
+"Mashonaland West Province"
+],
+"capitals": [
+"Chinhoyi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MW",
+"info": {
+"abbr": "MW",
+"kind": "Province",
+"pop": 1893584,
+"popYear": "2022",
+"area": 57441,
+"flag": false,
+"facts": {
+"wonder": "Lake Kariba and Mana Pools National Park",
+"unesco": "Mana Pools National Park and the Sapi and Chewore safari areas",
+"known": "Kariba's dam and lake, Mana Pools and Chinhoyi Caves",
+"lang": "Shona",
+"mining": "Platinum (Ngezi) and tobacco",
+"site": "Chinhoyi Caves' blue pool"
+},
+"coastal": false,
+"borders": [
+"Zambia"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "zw/ZW-MW",
+"notTypo": [
+"Mashonaland Central",
+"Mashonaland East"
+],
+"capLL": [
+[
+30.2,
+-17.367
+]
+]
+},
+{
+"iso": "ZW-MV",
+"id": "ZW-MV",
+"name": "Masvingo",
+"names": [
+"Masvingo",
+"Masvingo Province"
+],
+"capitals": [
+"Masvingo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MV",
+"info": {
+"abbr": "MV",
+"kind": "Province",
+"pop": 1638528,
+"popYear": "2022",
+"area": 56566,
+"flag": false,
+"facts": {
+"landmark": "Great Zimbabwe, the stone city that gave the country its name",
+"unesco": "Great Zimbabwe National Monument",
+"historic": "Great Zimbabwe, capital of a trading kingdom (11th-15th centuries)",
+"wonder": "Lake Mutirikwi and Gonarezhou National Park",
+"known": "Great Zimbabwe, Gonarezhou and the lowveld's sugar",
+"lang": "Shona (Karanga)",
+"site": "Great Zimbabwe",
+"mining": "Sugar cane at Chiredzi and Triangle",
+"city": "Masvingo"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"South Africa"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "zw/ZW-MV",
+"capLL": [
+[
+30.833,
+-20.067
+]
+]
+},
+{
+"iso": "ZW-MN",
+"id": "ZW-MN",
+"name": "Matabeleland North",
+"names": [
+"Matabeleland North",
+"Matabeleland North Province"
+],
+"capitals": [
+"Lupane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MN",
+"info": {
+"abbr": "MN",
+"kind": "Province",
+"pop": 827645,
+"popYear": "2022",
+"area": 75025,
+"flag": false,
+"facts": {
+"wonder": "Victoria Falls and Hwange National Park",
+"landmark": "Victoria Falls and its bridge",
+"unesco": "Mosi-oa-Tunya / Victoria Falls (shared with Zambia)",
+"known": "Victoria Falls, Hwange's elephants and Lake Kariba's west",
+"lang": "Ndebele and Tonga",
+"site": "Victoria Falls' Mosi-oa-Tunya",
+"mining": "Hwange's coal"
+},
+"coastal": false,
+"borders": [
+"Botswana",
+"Zambia"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "zw/ZW-MN",
+"notTypo": [
+"Matabeleland South"
+],
+"capLL": [
+[
+27.808,
+-18.931
+]
+]
+},
+{
+"iso": "ZW-MS",
+"id": "ZW-MS",
+"name": "Matabeleland South",
+"names": [
+"Matabeleland South",
+"Matabeleland South Province"
+],
+"capitals": [
+"Gwanda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MS",
+"info": {
+"abbr": "MS",
+"kind": "Province",
+"pop": 760345,
+"popYear": "2022",
+"area": 54172,
+"flag": false,
+"facts": {
+"wonder": "The Matobo Hills' granite boulders",
+"unesco": "Matobo Hills (with rock art and Cecil Rhodes's grave)",
+"known": "The Matobo Hills, Gwanda and gold mines",
+"lang": "Ndebele, Kalanga and Venda",
+"site": "The Matobo Hills' rock paintings",
+"mining": "Gold"
+},
+"coastal": false,
+"borders": [
+"Botswana",
+"South Africa"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "zw/ZW-MS",
+"notTypo": [
+"Matabeleland North"
+],
+"capLL": [
+[
+29.0,
+-20.933
+]
+]
+},
+{
+"iso": "ZW-MI",
+"id": "ZW-MI",
+"name": "Midlands",
+"names": [
+"Midlands",
+"Midlands Province"
+],
+"capitals": [
+"Gweru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZW-MI",
+"info": {
+"abbr": "MI",
+"kind": "Province",
+"pop": 1811905,
+"popYear": "2022",
+"area": 49166,
+"flag": false,
+"facts": {
+"known": "Gweru, Kwekwe's gold and the Great Dyke's chrome and platinum",
+"lang": "Shona and Ndebele",
+"mining": "Gold (Kwekwe), chrome and platinum on the Great Dyke"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "zw/ZW-MI",
+"capLL": [
+[
+29.817,
+-19.45
+]
+]
+}
+]
