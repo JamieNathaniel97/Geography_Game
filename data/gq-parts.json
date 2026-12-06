@@ -1,0 +1,525 @@
+[
+{
+"iso": "GQ-AN",
+"id": "GQ-AN",
+"name": "Annobón",
+"names": [
+"Annobón",
+"Annobon",
+"Annobón Province",
+"Provincia de Annobón",
+"Pagalu"
+],
+"capitals": [
+"San Antonio de Palé",
+"San Antonio de Pale",
+"Palé"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-AN",
+"info": {
+"abbr": "AN",
+"kind": "Province",
+"pop": 5314,
+"popYear": "2015",
+"area": 17,
+"flag": false,
+"facts": {
+"island": "Annobón, a volcanic island 600 km to the south-west",
+"known": "San Antonio de Palé and the island's crater lake",
+"ethnic": "Annobonese, who speak Fa d'Ambô, a Portuguese creole",
+"historic": "Portuguese until 1778, then Spanish"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "gq/GQ-AN",
+"anchorLL": [
+7.724,
+0.379
+],
+"capLL": [
+[
+5.632,
+-1.407
+]
+],
+"isles": [
+{
+"center": [
+7.7,
+0.4
+],
+"square": true,
+"ring": [
+[
+7.325,
+-0.005
+],
+[
+8.075,
+-0.005
+],
+[
+8.075,
+0.805
+],
+[
+7.325,
+0.805
+]
+]
+}
+]
+},
+{
+"iso": "GQ-BN",
+"id": "GQ-BN",
+"name": "Bioko Norte",
+"names": [
+"Bioko Norte",
+"Bioko Norte Province",
+"Provincia de Bioko Norte",
+"North Bioko",
+"Bioko North"
+],
+"capitals": [
+"Malabo",
+"Rebola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-BN",
+"info": {
+"abbr": "BN",
+"kind": "Province",
+"pop": 300374,
+"popYear": "2015",
+"area": 776,
+"flag": false,
+"facts": {
+"demonym": "Equatoguinean",
+"dialect": "Spanish, French and Portuguese (official); Fang, Bubi and Pichinglis (the island's creole)",
+"dish": "Pepesup (pepper soup) and fish with cassava",
+"drink": "Malamba (sugar-cane drink) and palm wine",
+"landmark": "Santa Isabel Cathedral and the colonial old town of Malabo",
+"historic": "Port Clarence, founded by the British in 1827, later Santa Isabel, now Malabo",
+"known": "Malabo, the capital until the move to Ciudad de la Paz",
+"high": "Pico Basilé (3,011 m), the country's highest",
+"island": "Bioko, a volcanic island in the Gulf of Guinea",
+"ethnic": "Bubi and Fang",
+"trade": "Liquefied natural gas from Punta Europa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "gq/GQ-BN",
+"notTypo": [
+"Bioko Sur"
+],
+"capLL": [
+[
+8.783,
+3.75
+]
+]
+},
+{
+"iso": "GQ-BS",
+"id": "GQ-BS",
+"name": "Bioko Sur",
+"names": [
+"Bioko Sur",
+"Bioko Sur Province",
+"Provincia de Bioko Sur",
+"South Bioko",
+"Bioko South"
+],
+"capitals": [
+"Luba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-BS",
+"info": {
+"abbr": "BS",
+"kind": "Province",
+"pop": 34674,
+"popYear": "2015",
+"area": 1241,
+"flag": false,
+"facts": {
+"wonder": "The Gran Caldera de Luba and its rare monkeys",
+"island": "Bioko's wild south, where turtles nest on the beaches of Ureca",
+"known": "Luba and the Moka highlands",
+"ethnic": "Bubi"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "gq/GQ-BS",
+"notTypo": [
+"Bioko Norte"
+],
+"capLL": [
+[
+8.555,
+3.457
+]
+]
+},
+{
+"iso": "GQ-CS",
+"id": "GQ-CS",
+"name": "Centro Sur",
+"names": [
+"Centro Sur",
+"Centro Sur Province",
+"Provincia de Centro Sur",
+"Centre South",
+"Center South"
+],
+"capitals": [
+"Evinayong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-CS",
+"info": {
+"abbr": "CS",
+"kind": "Province",
+"pop": 141986,
+"popYear": "2015",
+"area": 9931,
+"flag": false,
+"facts": {
+"wonder": "Monte Alén National Park",
+"known": "Evinayong and the forests of Monte Alén",
+"ethnic": "Fang"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Gabon"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "gq/GQ-CS",
+"capLL": [
+[
+10.567,
+1.433
+]
+]
+},
+{
+"iso": "GQ-DJ",
+"id": "GQ-DJ",
+"name": "Djibloho",
+"names": [
+"Djibloho",
+"Djibloho Province",
+"Provincia de Djibloho"
+],
+"capitals": [
+"Ciudad de la Paz",
+"Oyala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-DJ",
+"info": {
+"abbr": "DJ",
+"kind": "Province",
+"pop": 2000,
+"popYear": "2022",
+"area": 453,
+"flag": false,
+"facts": {
+"known": "Ciudad de la Paz, the new capital being built in the forest",
+"ethnic": "Fang"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "gq/GQ-DJ",
+"anchorLL": [
+10.815,
+1.634
+],
+"capLL": [
+[
+10.817,
+1.6
+]
+]
+},
+{
+"iso": "GQ-KN",
+"id": "GQ-KN",
+"name": "Kié-Ntem",
+"names": [
+"Kié-Ntem",
+"Kie-Ntem",
+"Kié-Ntem Province",
+"Provincia de Kié-Ntem",
+"Kie Ntem"
+],
+"capitals": [
+"Ebibeyin",
+"Ebebiyín",
+"Ebebiyin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-KN",
+"info": {
+"abbr": "KN",
+"kind": "Province",
+"pop": 183664,
+"popYear": "2015",
+"area": 3943,
+"flag": false,
+"facts": {
+"known": "Ebibeyin, where the borders with Cameroon and Gabon meet",
+"ethnic": "Fang",
+"trade": "Cross-border trade at Ebibeyin, and cocoa"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Gabon"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "gq/GQ-KN",
+"capLL": [
+[
+11.335,
+2.152
+]
+]
+},
+{
+"iso": "GQ-LI",
+"id": "GQ-LI",
+"name": "Litoral",
+"names": [
+"Litoral",
+"Litoral Province",
+"Provincia de Litoral",
+"Coastal"
+],
+"capitals": [
+"Bata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-LI",
+"info": {
+"abbr": "LI",
+"kind": "Province",
+"pop": 367348,
+"popYear": "2015",
+"area": 6666,
+"flag": false,
+"facts": {
+"known": "Bata, the biggest city",
+"island": "Corisco and the Elobey islands",
+"ethnic": "Fang and Ndowe",
+"trade": "Bata's port, shipping timber"
+},
+"coastal": true,
+"borders": [
+"Cameroon",
+"Gabon"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "gq/GQ-LI",
+"capLL": [
+[
+9.767,
+1.863
+]
+],
+"isles": [
+{
+"center": [
+9.4,
+0.95
+],
+"ring": [
+[
+9.56,
+0.95
+],
+[
+9.555,
+0.978
+],
+[
+9.539,
+1.005
+],
+[
+9.513,
+1.028
+],
+[
+9.48,
+1.045
+],
+[
+9.441,
+1.056
+],
+[
+9.4,
+1.06
+],
+[
+9.359,
+1.056
+],
+[
+9.32,
+1.045
+],
+[
+9.287,
+1.028
+],
+[
+9.261,
+1.005
+],
+[
+9.245,
+0.978
+],
+[
+9.24,
+0.95
+],
+[
+9.245,
+0.922
+],
+[
+9.261,
+0.895
+],
+[
+9.287,
+0.872
+],
+[
+9.32,
+0.855
+],
+[
+9.359,
+0.844
+],
+[
+9.4,
+0.84
+],
+[
+9.441,
+0.844
+],
+[
+9.48,
+0.855
+],
+[
+9.513,
+0.872
+],
+[
+9.539,
+0.895
+],
+[
+9.555,
+0.922
+]
+]
+}
+]
+},
+{
+"iso": "GQ-WN",
+"id": "GQ-WN",
+"name": "Wele-Nzas",
+"names": [
+"Wele-Nzas",
+"Wele-Nzas Province",
+"Provincia de Wele-Nzas",
+"Wele Nzas"
+],
+"capitals": [
+"Mongomo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GQ-WN",
+"info": {
+"abbr": "WN",
+"kind": "Province",
+"pop": 192017,
+"popYear": "2015",
+"area": 5026,
+"flag": false,
+"facts": {
+"known": "Mongomo and Añisok",
+"landmark": "Mongomo's Basilica of the Immaculate Conception",
+"person": "Teodoro Obiang Nguema, president since 1979, born near Mongomo",
+"ethnic": "Fang (the Esangui clan)"
+},
+"coastal": false,
+"borders": [
+"Gabon"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "gq/GQ-WN",
+"capLL": [
+[
+11.317,
+1.627
+]
+]
+}
+]

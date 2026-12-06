@@ -464,6 +464,10 @@
     // Gabon: 9 provinces (Natural Earth); coat-of-arms games
     ga: { a3: "GAB", name: "Gabon", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "gabon", count: 9, lang: "French", cont: "Africa", emblems: true,
       specials: [["National park or wildlife", "park"], ["Main ethnic group", "ethnic"], ["Oil, manganese or timber", "resource"]] },
+    // Equatorial Guinea: 8 provinces (OpenStreetMap, credited), Annobón in an inset; no flag games
+    gq: { a3: "GNQ", name: "Equatorial Guinea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "eqguinea", count: 8, noFlags: true, lang: "Spanish", cont: "Africa",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Island or volcano", "island"], ["Main ethnic group", "ethnic"], ["Oil or other trade", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

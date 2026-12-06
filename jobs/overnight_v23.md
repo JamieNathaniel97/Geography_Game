@@ -111,3 +111,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   card, no names cross-accepted, every capital has a dot, 9 coats of arms load, tap accuracy 100% / 100% / 100%.
   - Decisions to check: the 2013 census, as the 2026 census (3,518,621, validated in August 2026) isn't published by province
     yet; Estuaire's capital is Libreville (Wikidata has Akanda); coat-of-arms games on (the plan expected none).
+- **Equatorial Guinea** ([Equatorial_Guinea_plan.md](../Equatorial_Guinea_plan.md)): 8 provinces (Djibloho among them),
+  OpenStreetMap (credited); Annobón in a framed inset, Corisco and the Elobeys in an island oval; the 2015 census (Djibloho
+  about 2,000, from Le Monde); no flag games. `--maps gq`: 8 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Bioko, Corisco, the Annobón inset and Djibloho tap right.
+  - Decisions to check: Djibloho's population is a newspaper's estimate (no official figure); Bioko Norte's capital is
+    Malabo (the provinces table says Rebola, accepted too).
