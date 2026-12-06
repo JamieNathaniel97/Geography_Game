@@ -21,6 +21,7 @@ Noto Sans TC (fonts/gq-chinese-tc.woff): (c) 2014-2021 Adobe (http://www.adobe.c
 Noto Sans Khmer (fonts/gq-khmer.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
 Noto Sans Lao (fonts/gq-lao.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
 Noto Sans Hebrew (fonts/gq-hebrew.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/hebrew)
+Noto Serif Tibetan (fonts/gq-tibetan.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tibetan)
 Noto Sans Tamil (fonts/gq-tamil.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
 Noto Sans Telugu (fonts/gq-telugu.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 

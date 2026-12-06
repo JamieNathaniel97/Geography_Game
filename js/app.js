@@ -547,6 +547,9 @@
     ps: { a3: "PSE", name: "Palestine", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "palestine", count: 16, noFlags: true, lang: "Arabic and Hebrew", cont: "Asia",
       credit: "Governorates: geoBoundaries, from Open Data Watch (CC BY 4.0).", groups: [["wb", "West Bank"], ["gz", "Gaza Strip"]],
       specials: [["Holy or historic site", "holy"], ["Olive, craft or food", "craft"], ["Refugee camp or modern history", "camp"]] },
+    // Bhutan: 20 districts (Natural Earth); Dzongkha on the cards; no flag games
+    bt: { a3: "BTN", name: "Bhutan", noun: "district", nouns: "districts", Nouns: "Districts", style: "bhutan", count: 20, noFlags: true, lang: "Dzongkha", cont: "Asia",
+      specials: [["Dzong or monastery", "dzong"], ["Festival (tshechu)", "tshechu"], ["Mountain, valley or wildlife", "wild"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

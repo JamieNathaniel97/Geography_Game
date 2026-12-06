@@ -102,3 +102,12 @@ user's approval).
 - **North Korea:** **OSM admin level 4** (ODbL): 13 (the 9 provinces, Pyongyang, Rason, Nampo and Kaesong): check Kaesong (made a special city in 2003, merged back into North Hwanghae since; record it); geoBoundaries 11.
 - **Bhutan:** Natural Earth's 20 and geoBoundaries BTN ADM1 (CC BY) agree. Font: Noto Serif Tibetan downloaded.
 - **Timor-Leste:** **OSM admin level 4** (ODbL): the 13 municipalities and Atauro (14); geoBoundaries and Natural Earth 13.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Bhutan** ([Bhutan_plan.md](../Bhutan_plan.md)): 20 districts, Natural Earth (public domain); the 2017 census (727,145);
+  Dzongkha names (Noto Serif Tibetan added); no flag games. `--maps bt`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **Doklam isn't grey**: the app's dispute card (and Natural Earth) has it governed by Bhutan, claimed
+    by China, so a tap there shows Haa's card with the dispute (the batch file said "held by China").
