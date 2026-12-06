@@ -263,6 +263,8 @@
     mauritania: { name: "Mauritania", factory: () => d3.geoTransverseMercator().rotate([10.5, 0]), wrap: false, fit: true },
     // Niger: transverse Mercator on 8.5°E
     niger: { name: "Niger", factory: () => d3.geoTransverseMercator().rotate([-8.5, 0]), wrap: false, fit: true },
+    // Libya: transverse Mercator on 17.5°E
+    libya: { name: "Libya", factory: () => d3.geoTransverseMercator().rotate([-17.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

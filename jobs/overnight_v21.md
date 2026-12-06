@@ -117,3 +117,9 @@ Built on the `overnight4` branch (the user: "do v21"), one commit per country, n
   their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Niamey taps right with no
   circle needed.
   - Decisions to check: the 2020 estimates (the latest set for all eight) rather than Wikidata's 2024 figure for Niamey alone.
+- **Libya** ([Libya_plan.md](../Libya_plan.md)): 22 districts, Natural Earth (public domain; five renamed from their 2001
+  codes); the Bureau of Statistics' 2020 figures (6,931,061; the last census is 2006); no flag games. Tripolitania,
+  Cyrenaica and Fezzan as a region filter. `--maps ly`: 22 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Tripoli, Jafara and Zawiya tap right; the filters show 9, 7 and 6.
+  - Decisions to check: Natural Earth's shapes, though the 2007 boundaries are poorly documented (no source agrees with
+    the official areas; OpenStreetMap's 23 are a muddle); Tifinagh names on three western districts' cards.
