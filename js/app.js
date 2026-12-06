@@ -531,6 +531,9 @@
     // Lebanon: 9 governorates (geoBoundaries), the Shebaa Farms grey; no flag games
     lb: { a3: "LBN", name: "Lebanon", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "lebanon", count: 9, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Ancient site", "ancient"], ["Mountain, cedar or grotto", "cedar"], ["Religious communities", "faith"]] },
+    // Syria: 14 governorates (geoBoundaries), the Golan Heights grey; no flag games
+    sy: { a3: "SYR", name: "Syria", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "syria", count: 14, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Ancient or Crusader site", "ancient"], ["River or mountain", "nature"], ["Souk, craft or food", "souk"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

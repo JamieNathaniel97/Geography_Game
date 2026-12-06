@@ -121,3 +121,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   2017 estimates (no census since 1932; 5,416,225); a circle for Beirut; the Shebaa Farms grey with their dispute card; no flag games.
   `--maps lb`: all pass, tap accuracy 100% / 100% / 100%. **Also fixed:** a map's own card heading that reuses a shared fact's key
   (Iraq's rivers, Ukraine's dishes, Thailand's festivals and 7 more) showed the fact twice; now once. Kuwait's "landmark" heading renamed `sight`.
+- **Syria** ([Syria_plan.md](../Syria_plan.md)): 14 governorates, geoBoundaries (CC BY); the CBS estimates for mid-2021 (no census
+  since 2004; 22,922,000); a circle for Damascus; the Golan grey with its dispute card; no flag games. `--maps sy`: all pass,
+  tap accuracy 100% / 100% / 100%.

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-IRQ","geometry":{"type":"Polygon","q":[[424,330,-4,0,0,30,4,0,0,-30]],"s":1}}],"coast":{"type":"LineString","q":[424,360,0,-30],"s":1},"borders":{"type":"MultiLineString","q":[],"s":0}}
