@@ -2,7 +2,7 @@
 
 South Sudan, Somalia, Eritrea, Djibouti and Malawi. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all five built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -133,3 +133,5 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   tap accuracy 100% / 100% / 100%; Banaadir taps right; the filters show 5 and 13.
   - Decisions to check: the clan-family lines are broad (the main family or clan per region); areas measured from the
     shapes; Sool's card names the fighting since 2023 at Las Anod.
+
+**All five built** (2026-12-06), one commit each on `overnight4`, not pushed.
