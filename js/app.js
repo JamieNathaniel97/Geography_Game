@@ -340,6 +340,9 @@
     mm: { a3: "MMR", name: "Myanmar", noun: "region", nouns: "regions", Nouns: "States and regions", style: "myanmar", count: 15, lang: "Burmese", cont: "Asia",
       credit: "States and regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Pagoda or temple", "pagoda"], ["Main ethnic group", "ethnic"], ["Lake or river", "river"]] },
+    // Uganda: the 4 regions (dissolved from geoBoundaries' counties); no flag games
+    ug: { a3: "UGA", name: "Uganda", noun: "region", nouns: "regions", Nouns: "Regions", style: "uganda", count: 4, noFlags: true, lang: "English, Swahili and Luganda", cont: "Africa",
+      specials: [["Traditional kingdom", "kingdom"], ["Wildlife, the Nile or lakes", "wildlife"], ["Main ethnic group", "ethnic"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

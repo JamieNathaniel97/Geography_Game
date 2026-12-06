@@ -126,3 +126,10 @@ Built on the `overnight3` branch (the user: "do v16"), one commit per country, n
   accuracy 100% / 100% / 100%; Yangon's card shows its Burmese name.
   - Decisions to check: games 5 and 6 on with the 15 flags (the plan expected none). The 2024 census was held under
     military rule and partly estimated (its card source says so). The detail level is 702 KB (a long, intricate coast).
+- **Uganda** ([Uganda_plan.md](../Uganda_plan.md)): the 4 regions, dissolved from geoBoundaries' 151 counties (each
+  placed by its centre in the ADM1 regions); the 2014 census (34,634,650); no flag games. `--maps ug`: 4 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2014 census (the 2024 one's regional figures weren't downloaded). The regions' capitals in
+    the games are their chief towns (Kampala, Mbale, Gulu, Mbarara).
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

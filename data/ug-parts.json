@@ -1,0 +1,219 @@
+[
+{
+"iso": "UG-C",
+"id": "UG-C",
+"name": "Central Region",
+"names": [
+"Central Region",
+"Central",
+"Central Uganda",
+"Buganda"
+],
+"capitals": [
+"Kampala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UG-C",
+"info": {
+"abbr": "C",
+"kind": "Region",
+"pop": 9529227,
+"popYear": "2014",
+"area": 61403,
+"flag": false,
+"facts": {
+"local": "Central Region (Buganda)",
+"demonym": "Muganda (plural Baganda)",
+"dialect": "Luganda, Uganda's most spoken language",
+"dish": "Matooke (steamed green bananas) with groundnut sauce, and the Rolex (a chapati egg roll)",
+"drink": "Waragi (banana or millet gin) and Nile Special beer",
+"festival": "The Kabaka's coronation anniversary and the Kampala City Festival",
+"club": "KCCA FC and Express FC",
+"river": "Lake Victoria and the Victoria Nile",
+"landmark": "The Kasubi Tombs, the Kabaka's palace (Lubiri) and the Gaddafi Mosque",
+"unesco": "Tombs of Buganda Kings at Kasubi",
+"historic": "The Kingdom of Buganda, whose name Uganda takes",
+"known": "Kampala, the capital on its seven hills, Entebbe's airport and Lake Victoria's islands",
+"company": "MTN Uganda and Stanbic Bank",
+"kingdom": "Buganda, under its Kabaka",
+"wildlife": "Lake Victoria and the Ssese Islands, and the Mabamba shoebill swamp",
+"ethnic": "Baganda"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 4
+},
+"flagKey": "ug/UG-C",
+"capLL": [
+[
+32.582,
+0.347
+]
+]
+},
+{
+"iso": "UG-E",
+"id": "UG-E",
+"name": "Eastern Region",
+"names": [
+"Eastern Region",
+"Eastern",
+"Eastern Uganda"
+],
+"capitals": [
+"Mbale"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UG-E",
+"info": {
+"abbr": "E",
+"kind": "Region",
+"pop": 9042422,
+"popYear": "2014",
+"area": 39479,
+"flag": false,
+"facts": {
+"local": "Eastern Region",
+"dialect": "Lusoga, Lugisu, Ateso and others",
+"high": "Mount Elgon's Wagagai peak (4,321 m) on the Kenyan border",
+"wonder": "Mount Elgon and Sipi Falls",
+"landmark": "The Source of the Nile at Jinja and Sipi Falls",
+"historic": "Jinja, where the Nile leaves Lake Victoria",
+"known": "The Source of the Nile, white-water rafting at Jinja and Mount Elgon's coffee",
+"drink": "Bugisu Arabica coffee from Mount Elgon",
+"kingdom": "Busoga, under its Kyabazinga",
+"wildlife": "The Nile's source and Mount Elgon National Park",
+"ethnic": "Basoga, Bagisu and Iteso",
+"city": "Jinja"
+},
+"coastal": false,
+"borders": [
+"Kenya"
+],
+"areaRank": 4,
+"of": 4
+},
+"flagKey": "ug/UG-E",
+"capLL": [
+[
+34.175,
+1.081
+]
+]
+},
+{
+"iso": "UG-N",
+"id": "UG-N",
+"name": "Northern Region",
+"names": [
+"Northern Region",
+"Northern",
+"Northern Uganda"
+],
+"capitals": [
+"Gulu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UG-N",
+"info": {
+"abbr": "N",
+"kind": "Region",
+"pop": 7188139,
+"popYear": "2014",
+"area": 85392,
+"flag": false,
+"facts": {
+"local": "Northern Region",
+"dialect": "Acholi, Lango, Lugbara, Karimojong and others",
+"wonder": "Murchison Falls and Kidepo Valley National Parks",
+"landmark": "Murchison Falls, where the Nile forces through a 7 m gap",
+"historic": "The Lord's Resistance Army war (1987-2006)",
+"known": "Murchison Falls, Kidepo's wildlife, the Karamoja herders and Gulu",
+"kingdom": "The Acholi chiefdoms (Ker Kwaro Acholi) and the Alur kingdom",
+"wildlife": "Murchison Falls' Nile crocodiles and Kidepo Valley's lions",
+"ethnic": "Acholi, Langi, Lugbara and Karimojong"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Kenya",
+"S. Sudan"
+],
+"areaRank": 1,
+"of": 4
+},
+"flagKey": "ug/UG-N",
+"capLL": [
+[
+32.299,
+2.777
+]
+]
+},
+{
+"iso": "UG-W",
+"id": "UG-W",
+"name": "Western Region",
+"names": [
+"Western Region",
+"Western",
+"Western Uganda"
+],
+"capitals": [
+"Mbarara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "UG-W",
+"info": {
+"abbr": "W",
+"kind": "Region",
+"pop": 8874862,
+"popYear": "2014",
+"area": 55277,
+"flag": false,
+"facts": {
+"local": "Western Region",
+"dialect": "Runyankole, Rukiga, Runyoro and Rutooro",
+"high": "Mount Stanley's Margherita Peak (5,109 m), Africa's third highest, in the Rwenzori",
+"wonder": "Bwindi Impenetrable Forest and the Rwenzori, the 'Mountains of the Moon'",
+"unesco": "Bwindi Impenetrable National Park and Rwenzori Mountains National Park",
+"landmark": "Queen Elizabeth National Park's tree-climbing lions and Lake Bunyonyi",
+"historic": "The kingdoms of Bunyoro-Kitara, Tooro and Ankole",
+"known": "Mountain gorillas, the Rwenzori, Queen Elizabeth National Park and the cattle of Ankole",
+"dish": "Ankole's long-horned cattle and their ghee",
+"kingdom": "Bunyoro-Kitara and Tooro (and Ankole, not restored)",
+"wildlife": "Mountain gorillas in Bwindi and chimpanzees in Kibale",
+"ethnic": "Banyankole, Bakiga, Banyoro and Batooro",
+"city": "Mbarara"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Rwanda",
+"Tanzania"
+],
+"areaRank": 3,
+"of": 4
+},
+"flagKey": "ug/UG-W",
+"capLL": [
+[
+30.658,
+-0.607
+]
+]
+}
+]
