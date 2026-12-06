@@ -111,3 +111,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
 - **Djibouti** ([Djibouti_plan.md](../Djibouti_plan.md)): 5 regions and the city of Djibouti, Natural Earth (public
   domain); **the 2024 census** (1,066,809); no flag games. `--maps dj`: 6 parts, all open their card, no names cross-accepted,
   every capital has a dot, tap accuracy 100% / 100% / 100%; Djibouti city taps right with no circle needed.
+- **Eritrea** ([Eritrea_plan.md](../Eritrea_plan.md)): 6 regions, Natural Earth (public domain); the statistics office's
+  undated estimates (5,822,875; Eritrea has never held a census); no flag games; the Ethiopic font rebuilt for Tigrinya.
+  Badme on Gash-Barka's card. `--maps er`: 6 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; the Tigrinya name shows in its font (Libya's Tifinagh now checked too).
+  - Decisions to check: the populations, the only official ones by region, but undated and well above the UN's estimate
+    of the total (about 3.6 million).

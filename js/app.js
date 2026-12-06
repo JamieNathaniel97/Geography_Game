@@ -482,6 +482,9 @@
     // Djibouti: 5 regions and the city of Djibouti (Natural Earth); no flag games
     dj: { a3: "DJI", name: "Djibouti", noun: "region", nouns: "regions", Nouns: "Regions", style: "djibouti", count: 6, noFlags: true, lang: "French", cont: "Africa",
       specials: [["Salt lake or volcanic landscape", "salt"], ["Main group", "group"], ["Port or shipping", "port"]] },
+    // Eritrea: 6 regions (Natural Earth); no flag games
+    er: { a3: "ERI", name: "Eritrea", noun: "region", nouns: "regions", Nouns: "Regions", style: "eritrea", count: 6, noFlags: true, lang: "Tigrinya", cont: "Africa",
+      specials: [["Italian colonial or ancient heritage", "heritage"], ["Main ethnic group", "ethnic"], ["Coast, islands or highland", "coast"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

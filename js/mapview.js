@@ -295,6 +295,8 @@
     burundi: { name: "Burundi", factory: () => d3.geoTransverseMercator().rotate([-29.9, 0]), wrap: false, fit: true },
     // Djibouti: transverse Mercator on 42.6°E
     djibouti: { name: "Djibouti", factory: () => d3.geoTransverseMercator().rotate([-42.6, 0]), wrap: false, fit: true },
+    // Eritrea: transverse Mercator on 39.5°E
+    eritrea: { name: "Eritrea", factory: () => d3.geoTransverseMercator().rotate([-39.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

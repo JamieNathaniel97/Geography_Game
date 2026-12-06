@@ -1,0 +1,301 @@
+[
+{
+"iso": "ER-AN",
+"id": "ER-AN",
+"name": "Anseba",
+"names": [
+"Anseba",
+"Anseba Region"
+],
+"capitals": [
+"Keren"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-AN",
+"info": {
+"abbr": "AN",
+"kind": "Region",
+"pop": 893587,
+"popYear": "estimate",
+"area": 23200,
+"flag": false,
+"facts": {
+"local": "ዞባ ዓንሰባ / إقليم عنسبا",
+"known": "Keren, a market town with its Monday camel market",
+"historic": "Senhit",
+"ethnic": "Tigre and Bilen",
+"heritage": "Keren's Italian fort and the war cemeteries of the Battle of Keren (1941)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "er/ER-AN",
+"capLL": [
+[
+38.451,
+15.778
+]
+]
+},
+{
+"iso": "ER-DU",
+"id": "ER-DU",
+"name": "Debub",
+"names": [
+"Debub",
+"Debub Region",
+"Southern",
+"Southern Region"
+],
+"capitals": [
+"Mendefera"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-DU",
+"info": {
+"abbr": "DU",
+"kind": "Region",
+"pop": 1476765,
+"popYear": "estimate",
+"area": 8000,
+"flag": false,
+"facts": {
+"local": "ዞባ ደቡብ / المنطقة الجنوبية",
+"high": "Emba Soira (3,018 m), Eritrea's highest",
+"heritage": "Qohaito and Metera, ancient towns of the Aksumite era",
+"known": "Mendefera, Adi Keyh and Dekemhare",
+"historic": "Seraye and Akele Guzay",
+"ethnic": "Tigrinya and Saho",
+"coast": "The edge of the highland escarpment"
+},
+"coastal": true,
+"borders": [
+"Ethiopia",
+"Sudan"
+],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "er/ER-DU",
+"capLL": [
+[
+38.815,
+14.886
+]
+]
+},
+{
+"iso": "ER-GB",
+"id": "ER-GB",
+"name": "Gash-Barka",
+"names": [
+"Gash-Barka",
+"Gash-Barka Region",
+"Gash Barka"
+],
+"capitals": [
+"Barentu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-GB",
+"info": {
+"abbr": "GB",
+"kind": "Region",
+"pop": 1103742,
+"popYear": "estimate",
+"area": 33200,
+"flag": false,
+"facts": {
+"local": "ዞባ ጋሽ ባርካ / منطقة القاش وبركا",
+"known": "Barentu, Tesseney and the farmland of the west; Badme, awarded to Eritrea by the 2002 boundary ruling and handed over in 2018",
+"historic": "Barka and Gash-Setit",
+"ethnic": "Tigre, Kunama, Nara and Hidareb"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Sudan"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "er/ER-GB",
+"capLL": [
+[
+37.59,
+15.107
+]
+]
+},
+{
+"iso": "ER-MA",
+"id": "ER-MA",
+"name": "Maekel",
+"names": [
+"Maekel",
+"Maekel Region",
+"Central",
+"Central Region",
+"Ma'ekel"
+],
+"capitals": [
+"Asmara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-MA",
+"info": {
+"abbr": "MA",
+"kind": "Region",
+"pop": 1053254,
+"popYear": "estimate",
+"area": 1300,
+"flag": false,
+"facts": {
+"local": "ዞባ ማእከል / إقليم المركزية",
+"demonym": "Eritrean",
+"dialect": "Tigrinya; Arabic and English widely used",
+"dish": "Injera with zigni (spicy stew) and shiro",
+"drink": "The coffee ceremony (bun) and suwa (sorghum beer)",
+"club": "Red Sea FC",
+"unesco": "Asmara: A Modernist African City",
+"landmark": "The Fiat Tagliero service station (1938) and the Cathedral of St Mary",
+"historic": "Hamasien",
+"known": "Asmara, the capital, 2,325 m up on the highland plateau",
+"ethnic": "Tigrinya",
+"heritage": "The Italian colonial capital, nicknamed 'Piccola Roma'",
+"coast": "The highland plateau (the kebessa)"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "er/ER-MA",
+"capLL": [
+[
+38.925,
+15.322
+]
+]
+},
+{
+"iso": "ER-SK",
+"id": "ER-SK",
+"name": "Northern Red Sea",
+"names": [
+"Northern Red Sea",
+"Northern Red Sea Region",
+"Semienawi Keyih Bahri",
+"Semenawi Keyih Bahri"
+],
+"capitals": [
+"Massawa",
+"Mitsiwa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-SK",
+"info": {
+"abbr": "SK",
+"kind": "Region",
+"pop": 897454,
+"popYear": "estimate",
+"area": 27800,
+"flag": false,
+"facts": {
+"local": "ዞባ ሰሜናዊ ቀይሕ ባሕሪ / منطقة البحر الأحمر الشمالية",
+"heritage": "Massawa's Ottoman and Italian old town",
+"historic": "Adulis, the Red Sea port of the kingdom of Aksum",
+"known": "Massawa, the main port, and the Dahlak islands",
+"ethnic": "Tigre and Rashaida",
+"coast": "The Dahlak Archipelago's islands and coral reefs"
+},
+"coastal": false,
+"borders": [
+"Sudan"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "er/ER-SK",
+"notTypo": [
+"Southern Red Sea"
+],
+"capLL": [
+[
+39.449,
+15.609
+]
+]
+},
+{
+"iso": "ER-DK",
+"id": "ER-DK",
+"name": "Southern Red Sea",
+"names": [
+"Southern Red Sea",
+"Southern Red Sea Region",
+"Debubawi Keyih Bahri"
+],
+"capitals": [
+"Assab",
+"Asseb",
+"Aseb"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ER-DK",
+"info": {
+"abbr": "DK",
+"kind": "Region",
+"pop": 398073,
+"popYear": "estimate",
+"area": 27600,
+"flag": false,
+"facts": {
+"local": "ዞባ ደቡባዊ ቀይሕ ባሕሪ / منطقة البحر الأحمر الجنوبية",
+"known": "Assab, the southern port",
+"historic": "Denkalia",
+"ethnic": "Afar",
+"coast": "The Danakil coast, one of the hottest places on Earth"
+},
+"coastal": true,
+"borders": [
+"Djibouti",
+"Ethiopia"
+],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "er/ER-DK",
+"notTypo": [
+"Northern Red Sea"
+],
+"capLL": [
+[
+42.742,
+13.009
+]
+]
+}
+]
