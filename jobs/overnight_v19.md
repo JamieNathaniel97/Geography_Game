@@ -104,3 +104,36 @@ and coats of arms (the same command without `--no-images`).
   time (Wikidata has 1).
 - **Papua New Guinea:** **22 in both geoBoundaries PNG ADM1** (CC BY 3.0 IGO, the NSO and OCHA: use it) and OSM; Natural
   Earth's 20 are old. **All 22 flags on Commons**: games 5 and 6 can be on with flags, unlike the plan's "if all 22".
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v19"), one commit per country, not pushed.
+
+- **El Salvador** ([El_Salvador_plan.md](../El_Salvador_plan.md)): 14 departments, Natural Earth; the 2024 census
+  (5,922,921, the departments' sum); no flag games. `--maps sv`: 14 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 97% / 100%.
+  - Decisions to check: the departments' census figures are 107,055 below the national total (their sum used); the 97%
+    at ×2.5 is taps on the lakes (Cerrón Grande, Ilopango's edge).
+- **Haiti** ([Haiti_plan.md](../Haiti_plan.md)): 10 departments, Natural Earth; IHSI's 2015 estimates (10,911,819); no flag
+  games; Navassa Island in the window with its dispute card. `--maps ht`: 10 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Navassa's tap opens its dispute card.
+  - Decisions to check: the 2015 estimates (the latest by department in the downloads; the last census was 2003).
+- **Paraguay** ([Paraguay_plan.md](../Paraguay_plan.md)): 17 departments and Asunción, Natural Earth; the 2022 census's
+  final results (6,109,903); flags for games 5 and 6. `--maps py`: 18 parts, all open their card, no names
+  cross-accepted, every capital has a dot, 18 flags, tap accuracy 100% / 100% / 100%; Asunción taps right.
+  - Decisions to check: the census's final figures from the list article (Wikidata's are the preliminary ones). The
+    Guaraní meanings are given only where well known.
+- **Nicaragua** ([Nicaragua_plan.md](../Nicaragua_plan.md)): 15 departments and 2 autonomous regions, Natural Earth cut
+  to the land (its departments cover the lakes); INIDE's 2023 estimates (6,803,888); no flag games; the Corn Islands in
+  an oval. `--maps ni`: 17 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; the Corn Islands tap right.
+  - Decisions to check: the parts are cut to the land (FIT_LIGHT); without it, 11% of the mid-zoom taps landed on Lake
+    Nicaragua or Lake Managua. The same option could lift El Salvador's (97%) and Armenia's and Jordan's (99%) lake taps.
+- **Papua New Guinea** ([Papua_New_Guinea_plan.md](../Papua_New_Guinea_plan.md)): **22 parts built** (20 provinces,
+  Bougainville, the National Capital District), geoBoundaries (credited); the 2011 census (7,265,067); flags for games 5
+  and 6. `--maps pg`: 22 parts, all open their card, no names cross-accepted, every capital has a dot, 22 flags, tap
+  accuracy 100% / 100% / 100%; the capital district and the island provinces tap right.
+  - Decisions to check: the 2011 census (the 2024 one only for Bougainville in the downloads); Central Province sits out
+    the capitals games; games 5 and 6 on with the 22 flags.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

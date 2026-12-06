@@ -1,0 +1,543 @@
+[
+{
+"iso": "HT-AR",
+"id": "HT-AR",
+"name": "Artibonite",
+"names": [
+"Artibonite",
+"Artibonite Department",
+"Département du Artibonite",
+"Département de l'Artibonite",
+"L'Artibonite",
+"Latibonit"
+],
+"capitals": [
+"Gonaïves",
+"Gonaives",
+"Gonayiv"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-AR",
+"info": {
+"abbr": "AR",
+"kind": "Department",
+"pop": 1727524,
+"popYear": "2015",
+"area": 4987,
+"flag": false,
+"facts": {
+"local": "Depatman Latibonit",
+"river": "Artibonite, the longest river",
+"known": "Gonaïves, where independence was declared, and the Artibonite's rice",
+"historic": "Independence declared at Gonaïves (1 January 1804)",
+"revolution": "Gonaïves, where Dessalines declared independence (1 January 1804)",
+"art": "Vodou ceremonies of Souvenance and Soukri",
+"beach": "The Côte des Arcadins' north end"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "ht/HT-AR",
+"capLL": [
+[
+-72.689,
+19.447
+]
+]
+},
+{
+"iso": "HT-CE",
+"id": "HT-CE",
+"name": "Centre",
+"names": [
+"Centre",
+"Centre Department",
+"Département du Centre",
+"Département de l'Centre",
+"Center",
+"Sant"
+],
+"capitals": [
+"Hinche"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-CE",
+"info": {
+"abbr": "CE",
+"kind": "Department",
+"pop": 746236,
+"popYear": "2015",
+"area": 3487,
+"flag": false,
+"facts": {
+"local": "Depatman Sant",
+"wonder": "Saut-d'Eau's waterfall, a Vodou and Catholic pilgrimage site",
+"known": "The central plateau, Hinche and the Péligre dam",
+"festival": "The Saut-d'Eau pilgrimage (July)",
+"art": "Vodou pilgrimage at Saut-d'Eau",
+"beach": "Lake Péligre"
+},
+"coastal": false,
+"borders": [
+"Dominican Rep."
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "ht/HT-CE",
+"capLL": [
+[
+-72.017,
+19.15
+]
+]
+},
+{
+"iso": "HT-GA",
+"id": "HT-GA",
+"name": "Grand'Anse",
+"names": [
+"Grand'Anse",
+"Grand'Anse Department",
+"Département du Grand'Anse",
+"Département de l'Grand'Anse",
+"Grand Anse",
+"Grandans"
+],
+"capitals": [
+"Jérémie",
+"Jeremie",
+"Jeremi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-GA",
+"info": {
+"abbr": "GA",
+"kind": "Department",
+"pop": 468301,
+"popYear": "2015",
+"area": 1912,
+"flag": false,
+"facts": {
+"local": "Depatman Grandans",
+"known": "Jérémie, 'the city of poets', and the wild western tip",
+"wonder": "Pic Macaya's cloud forest and Anse d'Azur",
+"beach": "Anse d'Azur and Abricots",
+"person": "Thomas-Alexandre Dumas (general, father of the novelist, born near Jérémie)",
+"art": "Jérémie's poets"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "ht/HT-GA",
+"capLL": [
+[
+-74.117,
+18.65
+]
+]
+},
+{
+"iso": "HT-NI",
+"id": "HT-NI",
+"name": "Nippes",
+"names": [
+"Nippes",
+"Nippes Department",
+"Département du Nippes",
+"Département de l'Nippes",
+"Nip"
+],
+"capitals": [
+"Miragoâne",
+"Miragoane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-NI",
+"info": {
+"abbr": "NI",
+"kind": "Department",
+"pop": 342525,
+"popYear": "2015",
+"area": 1268,
+"flag": false,
+"facts": {
+"local": "Depatman Nip",
+"known": "The newest department (2003, from Grand'Anse) and the port of Miragoâne"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "ht/HT-NI",
+"capLL": [
+[
+-73.088,
+18.446
+]
+]
+},
+{
+"iso": "HT-ND",
+"id": "HT-ND",
+"name": "Nord",
+"names": [
+"Nord",
+"Nord Department",
+"Département du Nord",
+"Département de l'Nord",
+"North",
+"Nò"
+],
+"capitals": [
+"Cap-Haïtien",
+"Cap-Haitien",
+"Okap",
+"Cap Haitien"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-ND",
+"info": {
+"abbr": "ND",
+"kind": "Department",
+"pop": 1067177,
+"popYear": "2015",
+"area": 2115,
+"flag": false,
+"facts": {
+"local": "Depatman Nò",
+"landmark": "The Citadelle Laferrière, the largest fortress in the Americas, and the Sans-Souci Palace",
+"unesco": "National History Park – Citadel, Sans Souci, Ramiers",
+"historic": "Cap-Français, the colonial capital; Henri Christophe's Kingdom of Haiti (1811-1820)",
+"known": "Cap-Haïtien, the Citadelle and Labadee's beaches",
+"city": "Cap-Haïtien",
+"revolution": "Bois Caïman, where the slave uprising began (August 1791), and Vertières, the last battle (1803)",
+"art": "Rara bands at Easter",
+"beach": "Labadee and Cormier beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "ht/HT-ND",
+"anchorLL": [
+-72.453,
+19.692
+],
+"notTypo": [
+"Nord-Est",
+"Nord-Ouest"
+],
+"capLL": [
+[
+-72.207,
+19.757
+]
+]
+},
+{
+"iso": "HT-NE",
+"id": "HT-NE",
+"name": "Nord-Est",
+"names": [
+"Nord-Est",
+"Nord-Est Department",
+"Département du Nord-Est",
+"Département de l'Nord-Est",
+"North-East",
+"Northeast",
+"Nòdès"
+],
+"capitals": [
+"Fort-Liberté",
+"Fort-Liberte"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-NE",
+"info": {
+"abbr": "NE",
+"kind": "Department",
+"pop": 393967,
+"popYear": "2015",
+"area": 1623,
+"flag": false,
+"facts": {
+"local": "Depatman Nòdès",
+"landmark": "Fort-Liberté's colonial forts",
+"known": "Fort-Liberté's bay and the border town of Ouanaminthe",
+"revolution": "Fort-Liberté, renamed at independence (from Fort-Dauphin)",
+"beach": "The bay of Fort-Liberté"
+},
+"coastal": true,
+"borders": [
+"Dominican Rep."
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "ht/HT-NE",
+"notTypo": [
+"Nord",
+"Nord-Ouest"
+],
+"capLL": [
+[
+-71.838,
+19.663
+]
+]
+},
+{
+"iso": "HT-NO",
+"id": "HT-NO",
+"name": "Nord-Ouest",
+"names": [
+"Nord-Ouest",
+"Nord-Ouest Department",
+"Département du Nord-Ouest",
+"Département de l'Nord-Ouest",
+"North-West",
+"Northwest",
+"Nòdwès"
+],
+"capitals": [
+"Port-de-Paix"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-NO",
+"info": {
+"abbr": "NO",
+"kind": "Department",
+"pop": 728807,
+"popYear": "2015",
+"area": 2103,
+"flag": false,
+"facts": {
+"local": "Depatman Nòdwès",
+"wonder": "Tortuga island (Île de la Tortue)",
+"known": "Port-de-Paix and Tortuga, the pirates' island",
+"historic": "Tortuga, a buccaneer base in the 17th century",
+"beach": "Tortuga's beaches",
+"revolution": "Môle Saint-Nicolas, coveted by the US Navy"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "ht/HT-NO",
+"notTypo": [
+"Nord",
+"Nord-Est"
+],
+"capLL": [
+[
+-72.832,
+19.939
+]
+]
+},
+{
+"iso": "HT-OU",
+"id": "HT-OU",
+"name": "Ouest",
+"names": [
+"Ouest",
+"Ouest Department",
+"Département du Ouest",
+"Département de l'Ouest",
+"West",
+"Lwès"
+],
+"capitals": [
+"Port-au-Prince",
+"Pòtoprens"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-OU",
+"info": {
+"abbr": "OU",
+"kind": "Department",
+"pop": 4029705,
+"popYear": "2015",
+"area": 4983,
+"flag": false,
+"facts": {
+"local": "Depatman Lwès",
+"demonym": "Haitian",
+"dialect": "Haitian Creole (Kreyòl), spoken by everyone, and French",
+"dish": "Griot (fried pork) with pikliz, and diri ak djon djon (black mushroom rice)",
+"drink": "Barbancourt rum and Prestige beer",
+"festival": "Kanaval, Port-au-Prince's carnival before Lent",
+"club": "Violette AC and Racing Club Haïtien",
+"landmark": "The Champ de Mars and the Marché en Fer (Iron Market)",
+"historic": "Port-au-Prince, the capital since 1770; struck by the 2010 earthquake",
+"known": "Port-au-Prince, the Gonâve island and the 2010 earthquake",
+"company": "Digicel Haiti and Barbancourt",
+"revolution": "The Champ de Mars's statues of the revolution's heroes (the Neg Mawon, the unknown runaway slave)",
+"art": "Haitian naïve painting and the Iron Market's crafts",
+"beach": "Île de la Gonâve and the Côte des Arcadins"
+},
+"coastal": true,
+"borders": [
+"Dominican Rep."
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "ht/HT-OU",
+"anchorLL": [
+-72.17,
+18.528
+],
+"capLL": [
+[
+-72.335,
+18.543
+]
+]
+},
+{
+"iso": "HT-SD",
+"id": "HT-SD",
+"name": "Sud",
+"names": [
+"Sud",
+"Sud Department",
+"Département du Sud",
+"Département de l'Sud",
+"South",
+"Sid"
+],
+"capitals": [
+"Les Cayes",
+"Cayes",
+"Okay"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-SD",
+"info": {
+"abbr": "SD",
+"kind": "Department",
+"pop": 774976,
+"popYear": "2015",
+"area": 2654,
+"flag": false,
+"facts": {
+"local": "Depatman Sid",
+"wonder": "Île-à-Vache and Pic Macaya National Park",
+"known": "Les Cayes, Port-Salut's beaches and Île-à-Vache",
+"beach": "Port-Salut and Île-à-Vache",
+"revolution": "The south's free colored generals (André Rigaud)",
+"art": "Les Cayes's rara and troubadour music"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "ht/HT-SD",
+"notTypo": [
+"Sud-Est"
+],
+"capLL": [
+[
+-73.75,
+18.193
+]
+]
+},
+{
+"iso": "HT-SE",
+"id": "HT-SE",
+"name": "Sud-Est",
+"names": [
+"Sud-Est",
+"Sud-Est Department",
+"Département du Sud-Est",
+"Département de l'Sud-Est",
+"South-East",
+"Southeast",
+"Sidès"
+],
+"capitals": [
+"Jacmel",
+"Jakmèl"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "HT-SE",
+"info": {
+"abbr": "SE",
+"kind": "Department",
+"pop": 632601,
+"popYear": "2015",
+"area": 2034,
+"flag": false,
+"facts": {
+"local": "Depatman Sidès",
+"landmark": "Jacmel's old French quarter and Bassin Bleu's pools",
+"known": "Jacmel's carnival masks and papier-mâché, and its old town",
+"festival": "The Jacmel Carnival, with papier-mâché masks",
+"art": "Papier-mâché masks of Jacmel",
+"beach": "Ti Mouillage and Raymond-les-Bains",
+"revolution": "Jacmel, where Bolívar was helped by Pétion (1816)"
+},
+"coastal": true,
+"borders": [
+"Dominican Rep."
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "ht/HT-SE",
+"anchorLL": [
+-72.474,
+18.306
+],
+"notTypo": [
+"Sud"
+],
+"capLL": [
+[
+-72.535,
+18.234
+]
+]
+}
+]

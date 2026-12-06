@@ -1,0 +1,936 @@
+[
+{
+"iso": "ML-BKO",
+"id": "ML-BKO",
+"name": "Bamako",
+"names": [
+"Bamako",
+"Bamako Capital District",
+"District de Bamako",
+"Bamakɔ"
+],
+"capitals": [
+"Bamako"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-BKO",
+"info": {
+"abbr": "BKO",
+"kind": "Capital district",
+"pop": 4227569,
+"popYear": "2022",
+"area": 252,
+"flag": false,
+"facts": {
+"local": "Bamakɔ",
+"demonym": "Malian",
+"dialect": "Bambara (Bamanankan), the lingua franca; French",
+"dish": "Tô (millet porridge) and riz au gras (jollof-like rice)",
+"drink": "Bissap (hibiscus) and ginger juice",
+"festival": "The Bamako Encounters, the African photography biennale",
+"club": "Stade Malien and Djoliba AC",
+"landmark": "The National Museum, the Grand Market and the Niger bridges",
+"historic": "Bamako, a small town that became the French capital (1908)",
+"known": "The capital on the Niger, one of Africa's fastest-growing cities",
+"company": "Orange Mali and Banque de Développement du Mali",
+"empire": "The old Mali Empire's heartland lay just upriver",
+"ethnic": "Bambara, with every group",
+"music": "Salif Keita, Amadou & Mariam and the griots of the Mandé"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 20
+},
+"flagKey": "ml/ML-BKO",
+"anchorLL": [
+-7.975,
+12.625
+],
+"capLL": [
+[
+-8.0,
+12.65
+]
+]
+},
+{
+"iso": "ML-19",
+"id": "ML-19",
+"name": "Bandiagara",
+"names": [
+"Bandiagara",
+"Bandiagara Region",
+"Région de Bandiagara"
+],
+"capitals": [
+"Bandiagara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-19",
+"info": {
+"abbr": "19",
+"kind": "Region",
+"pop": 868916,
+"popYear": "2022",
+"area": 24850,
+"flag": false,
+"facts": {
+"landmark": "The Bandiagara Escarpment's cliff villages",
+"unesco": "Cliff of Bandiagara (Land of the Dogons)",
+"known": "One of the regions of the 2012 law, in force since 2023: the Dogon country",
+"ethnic": "Dogon",
+"music": "Dogon masked dances (dama)",
+"empire": "The Tellem cliff dwellings, before the Dogon"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso"
+],
+"areaRank": 12,
+"of": 20
+},
+"flagKey": "ml/ML-19",
+"capLL": [
+[
+-3.617,
+14.35
+]
+]
+},
+{
+"iso": "ML-15",
+"id": "ML-15",
+"name": "Bougouni",
+"names": [
+"Bougouni",
+"Bougouni Region",
+"Région de Bougouni"
+],
+"capitals": [
+"Bougouni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 1570979,
+"popYear": "2022",
+"area": 15964,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Bougouni, gold and cotton",
+"ethnic": "Bambara and Fulani",
+"company": "Gold mines (Morila, Kalana)"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Guinea"
+],
+"areaRank": 16,
+"of": 20
+},
+"flagKey": "ml/ML-15",
+"capLL": [
+[
+-7.483,
+11.417
+]
+]
+},
+{
+"iso": "ML-13",
+"id": "ML-13",
+"name": "Dioïla",
+"names": [
+"Dioïla",
+"Dioila",
+"Dioïla Region",
+"Région de Dioïla"
+],
+"capitals": [
+"Dioïla",
+"Dioila"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 675965,
+"popYear": "2022",
+"area": 12330,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Dioïla, cotton and gold",
+"ethnic": "Bambara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 20
+},
+"flagKey": "ml/ML-13",
+"capLL": [
+[
+-6.783,
+12.5
+]
+]
+},
+{
+"iso": "ML-18",
+"id": "ML-18",
+"name": "Douentza",
+"names": [
+"Douentza",
+"Douentza Region",
+"Région de Douentza"
+],
+"capitals": [
+"Douentza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-18",
+"info": {
+"abbr": "18",
+"kind": "Region",
+"pop": 446179,
+"popYear": "2022",
+"area": 23310,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Douentza and the Gourma's elephants",
+"ethnic": "Fulani and Dogon",
+"wonder": "The Gourma's desert elephants and the Hombori mountains (Hand of Fatima)"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso"
+],
+"areaRank": 14,
+"of": 20
+},
+"flagKey": "ml/ML-18",
+"capLL": [
+[
+-2.95,
+15.0
+]
+]
+},
+{
+"iso": "ML-7",
+"id": "ML-7",
+"name": "Gao",
+"names": [
+"Gao",
+"Gao Region",
+"Région de Gao"
+],
+"capitals": [
+"Gao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-7",
+"info": {
+"abbr": "7",
+"kind": "Region",
+"pop": 727517,
+"popYear": "2022",
+"area": 94846,
+"flag": false,
+"facts": {
+"landmark": "The Tomb of Askia",
+"unesco": "Tomb of Askia",
+"historic": "Gao, capital of the Songhai Empire (15th-16th centuries)",
+"known": "Gao, the Askia's tomb and the Niger bend",
+"empire": "The Songhai Empire of Sonni Ali and Askia Muhammad",
+"ethnic": "Songhai and Tuareg",
+"river": "Niger"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Niger"
+],
+"areaRank": 4,
+"of": 20
+},
+"flagKey": "ml/ML-7",
+"capLL": [
+[
+-0.05,
+16.267
+]
+]
+},
+{
+"iso": "ML-1",
+"id": "ML-1",
+"name": "Kayes",
+"names": [
+"Kayes",
+"Kayes Region",
+"Région de Kayes"
+],
+"capitals": [
+"Kayes"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-1",
+"info": {
+"abbr": "1",
+"kind": "Region",
+"pop": 1840329,
+"popYear": "2022",
+"area": 63210,
+"flag": false,
+"facts": {
+"known": "Kayes, the hottest town, and the Senegal river",
+"river": "Senegal",
+"empire": "The Ghana Empire's lands to the north",
+"ethnic": "Soninke and Khassonké",
+"landmark": "Médine's fort and the Félou and Gouina falls"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Mauritania",
+"Senegal"
+],
+"areaRank": 6,
+"of": 20
+},
+"flagKey": "ml/ML-1",
+"capLL": [
+[
+-11.433,
+14.45
+]
+]
+},
+{
+"iso": "ML-8",
+"id": "ML-8",
+"name": "Kidal",
+"names": [
+"Kidal",
+"Kidal Region",
+"Région de Kidal"
+],
+"capitals": [
+"Kidal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-8",
+"info": {
+"abbr": "8",
+"kind": "Region",
+"pop": 83192,
+"popYear": "2022",
+"area": 151430,
+"flag": false,
+"facts": {
+"known": "Kidal, the Tuareg Adrar des Ifoghas, and the north's rebellions",
+"ethnic": "Tuareg",
+"music": "Tinariwen, the Tuareg desert-blues band, formed by fighters from Kidal",
+"wonder": "The Adrar des Ifoghas mountains"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Niger"
+],
+"areaRank": 3,
+"of": 20
+},
+"flagKey": "ml/ML-8",
+"capLL": [
+[
+1.4,
+18.433
+]
+]
+},
+{
+"iso": "ML-12",
+"id": "ML-12",
+"name": "Kita",
+"names": [
+"Kita",
+"Kita Region",
+"Région de Kita"
+],
+"capitals": [
+"Kita"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 681671,
+"popYear": "2022",
+"area": 35680,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Kita and the Manding mountains",
+"ethnic": "Malinké"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 9,
+"of": 20
+},
+"flagKey": "ml/ML-12",
+"capLL": [
+[
+-9.483,
+13.033
+]
+]
+},
+{
+"iso": "ML-2",
+"id": "ML-2",
+"name": "Koulikoro",
+"names": [
+"Koulikoro",
+"Koulikoro Region",
+"Région de Koulikoro"
+],
+"capitals": [
+"Koulikoro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-2",
+"info": {
+"abbr": "2",
+"kind": "Region",
+"pop": 2255157,
+"popYear": "2022",
+"area": 47040,
+"flag": false,
+"facts": {
+"known": "Koulikoro, the Niger river port, and the farmland round Bamako",
+"empire": "Kangaba, the Mali Empire's first capital (Sundiata Keita)",
+"ethnic": "Bambara and Malinké",
+"river": "Niger",
+"music": "The Kamablon of Kangaba, a sacred house re-roofed every seven years (UNESCO intangible heritage)"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 8,
+"of": 20
+},
+"flagKey": "ml/ML-2",
+"capLL": [
+[
+-7.567,
+12.867
+]
+]
+},
+{
+"iso": "ML-16",
+"id": "ML-16",
+"name": "Koutiala",
+"names": [
+"Koutiala",
+"Koutiala Region",
+"Région de Koutiala"
+],
+"capitals": [
+"Koutiala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-16",
+"info": {
+"abbr": "16",
+"kind": "Region",
+"pop": 1169882,
+"popYear": "2022",
+"area": 14600,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Koutiala, the cotton capital",
+"ethnic": "Minianka and Bambara"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso"
+],
+"areaRank": 17,
+"of": 20
+},
+"flagKey": "ml/ML-16",
+"capLL": [
+[
+-5.467,
+12.383
+]
+]
+},
+{
+"iso": "ML-5",
+"id": "ML-5",
+"name": "Mopti",
+"names": [
+"Mopti",
+"Mopti Region",
+"Région de Mopti"
+],
+"capitals": [
+"Mopti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-5",
+"info": {
+"abbr": "5",
+"kind": "Region",
+"pop": 935579,
+"popYear": "2022",
+"area": 26550,
+"flag": false,
+"facts": {
+"landmark": "The Great Mosque of Djenné, the largest mud-brick building",
+"unesco": "Old Towns of Djenné",
+"known": "Djenné's mosque, Mopti's port on the Niger and the inner delta",
+"empire": "Djenné-Djenno, one of the oldest cities south of the Sahara",
+"ethnic": "Fulani, Bozo and Bambara",
+"river": "Niger and Bani (the inner delta)",
+"festival": "The Crépissage, the yearly re-plastering of Djenné's mosque"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 20
+},
+"flagKey": "ml/ML-5",
+"capLL": [
+[
+-4.2,
+14.483
+]
+]
+},
+{
+"iso": "ML-9",
+"id": "ML-9",
+"name": "Ménaka",
+"names": [
+"Ménaka",
+"Menaka",
+"Ménaka Region",
+"Région de Ménaka"
+],
+"capitals": [
+"Ménaka",
+"Menaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-9",
+"info": {
+"abbr": "9",
+"kind": "Region",
+"pop": 318876,
+"popYear": "2022",
+"area": 78100,
+"flag": false,
+"facts": {
+"known": "Ménaka, created in 2016, on the Niger border",
+"ethnic": "Tuareg and Fulani"
+},
+"coastal": false,
+"borders": [
+"Niger"
+],
+"areaRank": 5,
+"of": 20
+},
+"flagKey": "ml/ML-9",
+"capLL": [
+[
+2.4,
+15.917
+]
+]
+},
+{
+"iso": "ML-14",
+"id": "ML-14",
+"name": "Nara",
+"names": [
+"Nara",
+"Nara Region",
+"Région de Nara"
+],
+"capitals": [
+"Nara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-14",
+"info": {
+"abbr": "14",
+"kind": "Region",
+"pop": 307777,
+"popYear": "2022",
+"area": 31250,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Nara, near the Mauritanian border",
+"ethnic": "Soninke, Fulani and Moors",
+"empire": "Koumbi Saleh, capital of the Ghana Empire, is across the border"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 10,
+"of": 20
+},
+"flagKey": "ml/ML-14",
+"capLL": [
+[
+-7.283,
+15.167
+]
+]
+},
+{
+"iso": "ML-11",
+"id": "ML-11",
+"name": "Nioro",
+"names": [
+"Nioro",
+"Nioro Region",
+"Région de Nioro"
+],
+"capitals": [
+"Nioro du Sahel",
+"Nioro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 678061,
+"popYear": "2022",
+"area": 23350,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: Nioro du Sahel and the Sahel's herders",
+"ethnic": "Soninke, Fulani and Moors",
+"empire": "The Kaarta kingdom"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 13,
+"of": 20
+},
+"flagKey": "ml/ML-11",
+"capLL": [
+[
+-9.6,
+15.233
+]
+]
+},
+{
+"iso": "ML-17",
+"id": "ML-17",
+"name": "San",
+"names": [
+"San",
+"San Region",
+"Région de San"
+],
+"capitals": [
+"San"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-17",
+"info": {
+"abbr": "17",
+"kind": "Region",
+"pop": 820807,
+"popYear": "2022",
+"area": 14200,
+"flag": false,
+"facts": {
+"known": "One of the regions of the 2012 law, in force since 2023: San and the Bani river",
+"ethnic": "Bobo and Bambara",
+"river": "Bani"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso"
+],
+"areaRank": 18,
+"of": 20
+},
+"flagKey": "ml/ML-17",
+"capLL": [
+[
+-4.9,
+13.3
+]
+]
+},
+{
+"iso": "ML-3",
+"id": "ML-3",
+"name": "Sikasso",
+"names": [
+"Sikasso",
+"Sikasso Region",
+"Région de Sikasso"
+],
+"capitals": [
+"Sikasso"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-3",
+"info": {
+"abbr": "3",
+"kind": "Region",
+"pop": 1533123,
+"popYear": "2022",
+"area": 20800,
+"flag": false,
+"facts": {
+"known": "Sikasso, 'the city of the Kénédougou', and the green, fruit-growing south",
+"ethnic": "Senufo",
+"empire": "The Kénédougou kingdom's Tata (walls) of Sikasso",
+"music": "Balafon music of the Senufo (UNESCO intangible heritage)"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Côte d'Ivoire"
+],
+"areaRank": 15,
+"of": 20
+},
+"flagKey": "ml/ML-3",
+"capLL": [
+[
+-5.667,
+11.317
+]
+]
+},
+{
+"iso": "ML-4",
+"id": "ML-4",
+"name": "Ségou",
+"names": [
+"Ségou",
+"Segou",
+"Ségou Region",
+"Région de Ségou"
+],
+"capitals": [
+"Ségou",
+"Segou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-4",
+"info": {
+"abbr": "4",
+"kind": "Region",
+"pop": 2455263,
+"popYear": "2022",
+"area": 52100,
+"flag": false,
+"facts": {
+"known": "Ségou, the Bambara kingdom's capital, and its river festival",
+"festival": "The Festival sur le Niger (February)",
+"historic": "Ségou, capital of the Bambara Empire (18th-19th centuries)",
+"empire": "The Bambara Empire of Ségou",
+"ethnic": "Bambara",
+"music": "The Festival sur le Niger's concerts",
+"river": "Niger",
+"company": "Office du Niger (rice irrigation)"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 7,
+"of": 20
+},
+"flagKey": "ml/ML-4",
+"capLL": [
+[
+-6.267,
+13.433
+]
+]
+},
+{
+"iso": "ML-10",
+"id": "ML-10",
+"name": "Taoudénit",
+"names": [
+"Taoudénit",
+"Taoudenit",
+"Taoudénit Region",
+"Région de Taoudénit",
+"Taoudeni"
+],
+"capitals": [
+"Taoudenni",
+"Taoudénit"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 100358,
+"popYear": "2022",
+"area": 292000,
+"flag": false,
+"facts": {
+"known": "Taoudénit, the empty far north and its salt mines, created in 2016",
+"ethnic": "Moors and Tuareg",
+"empire": "The Taoudenni salt caravans (the azalai)"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Mauritania"
+],
+"areaRank": 1,
+"of": 20
+},
+"flagKey": "ml/ML-10",
+"capLL": [
+[
+-3.983,
+22.683
+]
+]
+},
+{
+"iso": "ML-6",
+"id": "ML-6",
+"name": "Timbuktu",
+"names": [
+"Timbuktu",
+"Timbuktu Region",
+"Région de Timbuktu",
+"Tombouctou"
+],
+"capitals": [
+"Timbuktu",
+"Tombouctou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ML-6",
+"info": {
+"abbr": "6",
+"kind": "Region",
+"pop": 974278,
+"popYear": "2022",
+"area": 206000,
+"flag": false,
+"facts": {
+"local": "Tumbutu",
+"landmark": "The Djinguereber Mosque and Timbuktu's manuscripts",
+"unesco": "Timbuktu",
+"historic": "Timbuktu, a centre of Islamic learning and the trans-Saharan trade (14th-16th centuries)",
+"known": "Timbuktu, its mud mosques and its manuscripts",
+"empire": "Timbuktu, under the Mali and Songhai empires",
+"ethnic": "Tuareg, Songhai and Moors",
+"music": "Desert blues (Ali Farka Touré, Tinariwen)",
+"river": "Niger"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Mauritania"
+],
+"areaRank": 2,
+"of": 20
+},
+"flagKey": "ml/ML-6",
+"capLL": [
+[
+-3.0,
+16.767
+]
+]
+}
+]

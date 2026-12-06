@@ -1,0 +1,1003 @@
+[
+{
+"iso": "PG-NSB",
+"id": "PG-NSB",
+"name": "Bougainville",
+"names": [
+"Bougainville",
+"Autonomous Region of Bougainville",
+"North Solomons",
+"Bogenvil",
+"AROB"
+],
+"capitals": [
+"Buka",
+"Arawa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-NSB",
+"info": {
+"abbr": "NSB",
+"kind": "Autonomous region",
+"pop": 249358,
+"popYear": "2011",
+"area": 9384,
+"flag": true,
+"facts": {
+"local": "Bogenvil",
+"known": "Buka and Arawa, the Panguna copper mine and the 2019 vote for independence (97.7%)",
+"lang": "Nasioi, Halia and Tok Pisin",
+"ww2": "Admiral Yamamoto's crash site near Buin (1943)",
+"wildlife": "Bougainville's forests and reefs",
+"historic": "The civil war (1988-1998) over the Panguna mine"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "pg/PG-NSB",
+"capLL": [
+[
+154.667,
+-5.433
+]
+]
+},
+{
+"iso": "PG-CPM",
+"id": "PG-CPM",
+"name": "Central",
+"names": [
+"Central",
+"Central Province"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-CPM",
+"info": {
+"abbr": "CPM",
+"kind": "Province",
+"pop": 269756,
+"popYear": "2011",
+"area": 29998,
+"flag": true,
+"facts": {
+"known": "The coast round the capital, the Kokoda Track's start and Varirata National Park",
+"lang": "Motu, Mekeo and Koiari",
+"ww2": "The Kokoda Track (1942), from Owers' Corner to Kokoda",
+"wildlife": "Varirata National Park's birds-of-paradise",
+"wonder": "The Owen Stanley Range"
+},
+"capNote": "Port Moresby (in the National Capital District, a separate part)",
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "pg/PG-CPM",
+"notTypo": [
+"National Capital District"
+],
+"capLL": []
+},
+{
+"iso": "PG-CPK",
+"id": "PG-CPK",
+"name": "Chimbu",
+"names": [
+"Chimbu",
+"Chimbu Province",
+"Simbu"
+],
+"capitals": [
+"Kundiawa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-CPK",
+"info": {
+"abbr": "CPK",
+"kind": "Province",
+"pop": 376473,
+"popYear": "2011",
+"area": 6112,
+"flag": true,
+"facts": {
+"high": "Mount Wilhelm (4,509 m), PNG's highest",
+"known": "Mount Wilhelm, Kundiawa and the Chimbu (Simbu) people",
+"lang": "Kuman",
+"wildlife": "Mount Wilhelm's alpine grasslands"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "pg/PG-CPK",
+"capLL": [
+[
+144.965,
+-6.023
+]
+]
+},
+{
+"iso": "PG-EBR",
+"id": "PG-EBR",
+"name": "East New Britain",
+"names": [
+"East New Britain",
+"East New Britain Province"
+],
+"capitals": [
+"Kokopo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-EBR",
+"info": {
+"abbr": "EBR",
+"kind": "Province",
+"pop": 328369,
+"popYear": "2011",
+"area": 15274,
+"flag": true,
+"facts": {
+"known": "Rabaul, buried by the 1994 volcano, and Kokopo",
+"lang": "Kuanua (Tolai)",
+"ww2": "Rabaul, Japan's main South Pacific base, with tunnels and wrecks",
+"wildlife": "Rabaul's volcanoes and the Duke of York Islands' reefs",
+"festival": "The Warwagira festival and Tolai dukduk masks"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "pg/PG-EBR",
+"notTypo": [
+"West New Britain"
+],
+"capLL": [
+[
+152.267,
+-4.35
+]
+]
+},
+{
+"iso": "PG-ESW",
+"id": "PG-ESW",
+"name": "East Sepik",
+"names": [
+"East Sepik",
+"East Sepik Province",
+"Is Sepik"
+],
+"capitals": [
+"Wewak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-ESW",
+"info": {
+"abbr": "ESW",
+"kind": "Province",
+"pop": 450530,
+"popYear": "2011",
+"area": 43426,
+"flag": true,
+"facts": {
+"river": "Sepik",
+"known": "The Sepik river's villages, carvings and haus tambaran spirit houses",
+"lang": "Sepik languages (Iatmul, Boiken...)",
+"ww2": "Wewak, where the Japanese 18th Army surrendered (1945)",
+"wildlife": "The Sepik's crocodiles",
+"festival": "The Crocodile Festival at Ambunti"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "pg/PG-ESW",
+"notTypo": [
+"West Sepik"
+],
+"capLL": [
+[
+143.633,
+-3.55
+]
+]
+},
+{
+"iso": "PG-EHG",
+"id": "PG-EHG",
+"name": "Eastern Highlands",
+"names": [
+"Eastern Highlands",
+"Eastern Highlands Province",
+"Isten Hailans"
+],
+"capitals": [
+"Goroka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-EHG",
+"info": {
+"abbr": "EHG",
+"kind": "Province",
+"pop": 579825,
+"popYear": "2011",
+"area": 11157,
+"flag": true,
+"facts": {
+"known": "Goroka, its coffee and the Goroka Show",
+"festival": "The Goroka Show, a gathering of highland 'sing-sing' groups (September)",
+"lang": "Kamano-Kafe, Gimi and others",
+"ww2": "The Kainantu airstrip",
+"wildlife": "Mount Gahavisuka's birds-of-paradise",
+"drink": "Eastern Highlands Arabica coffee"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "pg/PG-EHG",
+"capLL": [
+[
+145.388,
+-6.083
+]
+]
+},
+{
+"iso": "PG-EPW",
+"id": "PG-EPW",
+"name": "Enga",
+"names": [
+"Enga",
+"Enga Province"
+],
+"capitals": [
+"Wabag"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-EPW",
+"info": {
+"abbr": "EPW",
+"kind": "Province",
+"pop": 432045,
+"popYear": "2011",
+"area": 11704,
+"flag": true,
+"facts": {
+"known": "Wabag, the Porgera gold mine and the Enga Show",
+"company": "Porgera gold mine",
+"lang": "Enga",
+"festival": "The Enga Cultural Show",
+"wildlife": "The highland forests' parrots"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "pg/PG-EPW",
+"capLL": [
+[
+143.717,
+-5.483
+]
+]
+},
+{
+"iso": "PG-GPK",
+"id": "PG-GPK",
+"name": "Gulf",
+"names": [
+"Gulf",
+"Gulf Province"
+],
+"capitals": [
+"Kerema"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-GPK",
+"info": {
+"abbr": "GPK",
+"kind": "Province",
+"pop": 158194,
+"popYear": "2011",
+"area": 34472,
+"flag": true,
+"facts": {
+"known": "Kerema, the Purari delta and sago",
+"lang": "Toaripi and others",
+"wildlife": "The Purari delta's mangroves"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "pg/PG-GPK",
+"capLL": [
+[
+145.767,
+-7.967
+]
+]
+},
+{
+"iso": "PG-HLA",
+"id": "PG-HLA",
+"name": "Hela",
+"names": [
+"Hela",
+"Hela Province"
+],
+"capitals": [
+"Tari"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-HLA",
+"info": {
+"abbr": "HLA",
+"kind": "Province",
+"pop": 249449,
+"popYear": "2011",
+"area": 10498,
+"flag": true,
+"facts": {
+"known": "Tari and the Huli wigmen, and the PNG LNG gas fields",
+"company": "ExxonMobil's PNG LNG Hides gas field",
+"lang": "Huli",
+"wildlife": "Ambua's birds-of-paradise",
+"festival": "The Huli wigmen's sing-sings"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "pg/PG-HLA",
+"capLL": [
+[
+142.95,
+-5.85
+]
+]
+},
+{
+"iso": "PG-JWK",
+"id": "PG-JWK",
+"name": "Jiwaka",
+"names": [
+"Jiwaka",
+"Jiwaka Province"
+],
+"capitals": [
+"Banz",
+"Minj"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-JWK",
+"info": {
+"abbr": "JWK",
+"kind": "Province",
+"pop": 343987,
+"popYear": "2011",
+"area": 4798,
+"flag": true,
+"facts": {
+"known": "One of the newest provinces (2012, from Western Highlands), tea and coffee",
+"lang": "Melpa and Wahgi",
+"drink": "Wahgi valley tea"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "pg/PG-JWK",
+"capLL": [
+[
+144.617,
+-5.783
+]
+]
+},
+{
+"iso": "PG-MPM",
+"id": "PG-MPM",
+"name": "Madang",
+"names": [
+"Madang",
+"Madang Province"
+],
+"capitals": [
+"Madang"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-MPM",
+"info": {
+"abbr": "MPM",
+"kind": "Province",
+"pop": 493906,
+"popYear": "2011",
+"area": 28886,
+"flag": true,
+"facts": {
+"known": "Madang's lagoons, diving and the Ramu valley's sugar",
+"lang": "Over 170 languages, the most of any province",
+"ww2": "Madang's wartime wrecks, now dive sites",
+"wildlife": "Madang's reefs and lagoons",
+"company": "Ramu Nickel mine and Ramu Sugar"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "pg/PG-MPM",
+"capLL": [
+[
+145.783,
+-5.217
+]
+]
+},
+{
+"iso": "PG-MRL",
+"id": "PG-MRL",
+"name": "Manus",
+"names": [
+"Manus",
+"Manus Province"
+],
+"capitals": [
+"Lorengau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-MRL",
+"info": {
+"abbr": "MRL",
+"kind": "Province",
+"pop": 50231,
+"popYear": "2011",
+"area": 2000,
+"flag": true,
+"facts": {
+"known": "Lorengau, the Admiralty Islands and Australia's former detention centre",
+"lang": "Titan and others",
+"ww2": "Lombrum, a big US naval base (1944)",
+"wildlife": "The Manus green tree snail"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "pg/PG-MRL",
+"capLL": [
+[
+147.267,
+-2.033
+]
+]
+},
+{
+"iso": "PG-MBA",
+"id": "PG-MBA",
+"name": "Milne Bay",
+"names": [
+"Milne Bay",
+"Milne Bay Province"
+],
+"capitals": [
+"Alotau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-MBA",
+"info": {
+"abbr": "MBA",
+"kind": "Province",
+"pop": 276512,
+"popYear": "2011",
+"area": 14345,
+"flag": true,
+"facts": {
+"known": "Alotau, the Trobriand Islands and the Kula ring of shell trading",
+"lang": "Kilivila (Trobriands), Dobu and others",
+"ww2": "The Battle of Milne Bay (1942), the first land defeat of Japan",
+"wildlife": "Milne Bay's reefs and dugongs",
+"festival": "The Kenu and Kundu canoe festival"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "pg/PG-MBA",
+"anchorLL": [
+149.515,
+-9.781
+],
+"capLL": [
+[
+150.45,
+-10.317
+]
+]
+},
+{
+"iso": "PG-MPL",
+"id": "PG-MPL",
+"name": "Morobe",
+"names": [
+"Morobe",
+"Morobe Province"
+],
+"capitals": [
+"Lae"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-MPL",
+"info": {
+"abbr": "MPL",
+"kind": "Province",
+"pop": 674810,
+"popYear": "2011",
+"area": 33705,
+"flag": true,
+"facts": {
+"known": "Lae, the second city and industrial port, and the Huon Peninsula",
+"city": "Lae",
+"company": "Port of Lae",
+"lang": "Yabem, Kâte and over 100 others",
+"ww2": "Lae and Salamaua, Japanese bases recaptured in 1943",
+"wildlife": "Tree kangaroos of the Huon Peninsula (YUS conservation area)",
+"wonder": "The Wau and Bulolo goldfields"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "pg/PG-MPL",
+"capLL": [
+[
+146.983,
+-6.733
+]
+]
+},
+{
+"iso": "PG-NCD",
+"id": "PG-NCD",
+"name": "National Capital District",
+"names": [
+"National Capital District",
+"NCD",
+"Port Moresby",
+"Pot Mosbi"
+],
+"capitals": [
+"Port Moresby",
+"Pot Mosbi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-NCD",
+"info": {
+"abbr": "NCD",
+"kind": "National Capital District",
+"pop": 364125,
+"popYear": "2011",
+"area": 240,
+"flag": true,
+"facts": {
+"local": "Pot Mosbi",
+"demonym": "Papua New Guinean",
+"dish": "Mumu (food cooked on hot stones in an earth oven) and sago",
+"drink": "Coffee and SP lager",
+"festival": "The Hiri Moale festival, remembering the trading canoe voyages",
+"club": "Hekari United",
+"landmark": "Parliament House (built like a haus tambaran) and the National Museum",
+"historic": "Port Moresby, named in 1873; capital at independence (1975)",
+"known": "The capital, on Fairfax Harbour, and its stilt villages (Hanuabada)",
+"company": "Oil Search (Santos), Bank South Pacific and Air Niugini",
+"lang": "Tok Pisin, Hiri Motu and English",
+"ww2": "Bomana War Cemetery, for the Kokoda campaign",
+"wildlife": "The Port Moresby Nature Park's birds-of-paradise"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "pg/PG-NCD",
+"notTypo": [
+"Central"
+],
+"capLL": [
+[
+147.18,
+-9.443
+]
+]
+},
+{
+"iso": "PG-NIK",
+"id": "PG-NIK",
+"name": "New Ireland",
+"names": [
+"New Ireland",
+"New Ireland Province",
+"Niu Ailan"
+],
+"capitals": [
+"Kavieng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-NIK",
+"info": {
+"abbr": "NIK",
+"kind": "Province",
+"pop": 194067,
+"popYear": "2011",
+"area": 9557,
+"flag": true,
+"facts": {
+"known": "Kavieng, surf, and malagan carvings",
+"lang": "Tigak, Notsi and others",
+"ww2": "Kavieng's Japanese base",
+"wildlife": "Shark-calling at Kontu and the reefs",
+"festival": "Malagan memorial carvings"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "pg/PG-NIK",
+"anchorLL": [
+152.903,
+-4.311
+],
+"capLL": [
+[
+150.8,
+-2.567
+]
+]
+},
+{
+"iso": "PG-NPP",
+"id": "PG-NPP",
+"name": "Oro",
+"names": [
+"Oro",
+"Oro Province",
+"Northern",
+"Northern Province",
+"Oro (Northern)"
+],
+"capitals": [
+"Popondetta"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-NPP",
+"info": {
+"abbr": "NPP",
+"kind": "Province",
+"pop": 186309,
+"popYear": "2011",
+"area": 22735,
+"flag": true,
+"facts": {
+"known": "Popondetta, the Kokoda Track's northern end and Mount Lamington",
+"lang": "Orokaiva",
+"ww2": "Kokoda, Buna and Gona (1942-1943)",
+"wildlife": "Queen Alexandra's birdwing, the world's largest butterfly"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "pg/PG-NPP",
+"capLL": [
+[
+148.233,
+-8.767
+]
+]
+},
+{
+"iso": "PG-SHM",
+"id": "PG-SHM",
+"name": "Southern Highlands",
+"names": [
+"Southern Highlands",
+"Southern Highlands Province",
+"Sauten Hailans"
+],
+"capitals": [
+"Mendi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-SHM",
+"info": {
+"abbr": "SHM",
+"kind": "Province",
+"pop": 510245,
+"popYear": "2011",
+"area": 15089,
+"flag": true,
+"facts": {
+"known": "Mendi and the Southern Highlands' gas fields",
+"company": "The PNG LNG project's gas fields (shared with Hela)",
+"lang": "Huli, Kewa and Imbonggu",
+"wildlife": "Lake Kutubu's endemic fish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "pg/PG-SHM",
+"notTypo": [
+"Western Highlands"
+],
+"capLL": [
+[
+143.65,
+-6.15
+]
+]
+},
+{
+"iso": "PG-WBK",
+"id": "PG-WBK",
+"name": "West New Britain",
+"names": [
+"West New Britain",
+"West New Britain Province"
+],
+"capitals": [
+"Kimbe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-WBK",
+"info": {
+"abbr": "WBK",
+"kind": "Province",
+"pop": 264264,
+"popYear": "2011",
+"area": 20387,
+"flag": true,
+"facts": {
+"known": "Kimbe Bay's reefs and palm oil",
+"lang": "Nakanai and others",
+"ww2": "Cape Gloucester (1943)",
+"wildlife": "Kimbe Bay, one of the world's richest coral reefs",
+"company": "New Britain Palm Oil"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "pg/PG-WBK",
+"notTypo": [
+"East New Britain"
+],
+"capLL": [
+[
+150.15,
+-5.55
+]
+]
+},
+{
+"iso": "PG-SAN",
+"id": "PG-SAN",
+"name": "West Sepik",
+"names": [
+"West Sepik",
+"West Sepik Province",
+"Sandaun",
+"Sandaun Province"
+],
+"capitals": [
+"Vanimo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-SAN",
+"info": {
+"abbr": "SAN",
+"kind": "Province",
+"pop": 248411,
+"popYear": "2011",
+"area": 35820,
+"flag": true,
+"facts": {
+"known": "Vanimo, surf and the Indonesian border",
+"lang": "Over 50 languages",
+"ww2": "Aitape's wartime airfields",
+"wildlife": "Tree kangaroos of the Torricelli range"
+},
+"coastal": true,
+"borders": [
+"Indonesia"
+],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "pg/PG-SAN",
+"notTypo": [
+"East Sepik"
+],
+"capLL": [
+[
+141.3,
+-2.683
+]
+]
+},
+{
+"iso": "PG-WHM",
+"id": "PG-WHM",
+"name": "Western",
+"names": [
+"Western",
+"Western Province",
+"Fly",
+"Western (Fly)",
+"Fly River"
+],
+"capitals": [
+"Daru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-WHM",
+"info": {
+"abbr": "WHM",
+"kind": "Province",
+"pop": 201351,
+"popYear": "2011",
+"area": 98189,
+"flag": true,
+"facts": {
+"river": "Fly",
+"known": "The Fly river, the Ok Tedi mine and the Torres Strait at Daru",
+"company": "Ok Tedi copper and gold mine",
+"lang": "Kiwai, Gogodala and others",
+"wildlife": "Tonda wildlife area's wallabies"
+},
+"coastal": true,
+"borders": [
+"Indonesia"
+],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "pg/PG-WHM",
+"capLL": [
+[
+143.2,
+-9.067
+]
+]
+},
+{
+"iso": "PG-WPD",
+"id": "PG-WPD",
+"name": "Western Highlands",
+"names": [
+"Western Highlands",
+"Western Highlands Province"
+],
+"capitals": [
+"Mount Hagen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PG-WPD",
+"info": {
+"abbr": "WPD",
+"kind": "Province",
+"pop": 362850,
+"popYear": "2011",
+"area": 4299,
+"flag": true,
+"facts": {
+"known": "Mount Hagen, the highlands' market town, and its show",
+"festival": "The Mount Hagen Show (August)",
+"lang": "Melpa (Medlpa)",
+"wildlife": "Birds-of-paradise in the Kubor and Hagen ranges",
+"drink": "Western Highlands coffee and tea"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "pg/PG-WPD",
+"notTypo": [
+"Southern Highlands"
+],
+"capLL": [
+[
+144.233,
+-5.867
+]
+]
+}
+]

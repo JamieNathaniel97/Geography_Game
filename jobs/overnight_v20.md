@@ -116,3 +116,33 @@ and coats of arms (the same command without `--no-images`).
 - **Rwanda:** geoBoundaries **RWA ADM1** (CC BY 4.0): the 5; ADM2 the 30 districts (CC BY 4.0, for later).
 - **Namibia:** geoBoundaries **NAM ADM1** (public domain, Natural Earth 2022): the 14 with Kavango East and West; the
   ne10 file here has 13 (older).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v20"), one commit per country, not pushed.
+
+- **Namibia** ([Namibia_plan.md](../Namibia_plan.md)): 14 regions, OpenStreetMap (fetched at build time, credited); the 2023
+  census (3,022,401); no flag games. `--maps na`: 14 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: OpenStreetMap instead of geoBoundaries (whose file has the old single Kavango).
+- **Zimbabwe** ([Zimbabwe_plan.md](../Zimbabwe_plan.md)): 8 provinces, Harare and Bulawayo, geoBoundaries (credited); the
+  2022 census (15,178,957); no flag games. `--maps zw`: 10 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Harare and Bulawayo tap right.
+- **Rwanda** ([Rwanda_plan.md](../Rwanda_plan.md)): 4 provinces and Kigali, geoBoundaries (credited, cut to the land);
+  the 2022 census (13,246,394); no flag games. The memorials on Kigali's, Southern's, Eastern's and Western's cards only,
+  not repeated as UNESCO (Western's UNESCO line is Nyungwe). `--maps rw`: 5 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Kigali taps right.
+  - Decisions to check: Northern's capital is Byumba (Gicumbi).
+- **Sudan** ([Sudan_plan.md](../Sudan_plan.md)): 18 states, OpenStreetMap (credited); the CBS projections by state
+  (48,016,211); no flag games. The Hala'ib Triangle (Egypt's land) and Abyei (cut from West Kordofan) grey, each opening its
+  dispute card. `--maps sd`: 18 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; both dispute taps pass.
+  - Decisions to check: no flag games (the 18 emblems' official status unconfirmed); the population projections are of
+    mixed years (the 2008 census is the last).
+- **Mali** ([Mali_plan.md](../Mali_plan.md)): **20 parts built** (the 19 regions of the 2012 law and Bamako), OpenStreetMap
+  (credited); the 2022 census by region (22,671,478); no flag games. `--maps ml`: 20 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bamako taps right.
+  - Decisions to check: the 20 parts (in force and drawn) rather than the old 8 and Bamako; the regional census figures
+    add up to about 276,000 more than the report's national total.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

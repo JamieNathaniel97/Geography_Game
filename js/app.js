@@ -380,6 +380,42 @@
     tw: { a3: "TWN", name: "Taiwan", noun: "division", nouns: "divisions", Nouns: "Counties and cities", style: "taiwan", count: 22, noFlags: true, lang: "Mandarin (Traditional Chinese)", cont: "Asia", nativeFont: "tc",
       credit: "Divisions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Night market or snack", "market"], ["Indigenous people", "indigenous"], ["Mountain, gorge or island", "mountain"]] },
+    // El Salvador: 14 departments; no flag games (11 flags of 14, on their cards)
+    sv: { a3: "SLV", name: "El Salvador", noun: "department", nouns: "departments", Nouns: "Departments", style: "elsalvador", count: 14, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Volcano or lake", "volcano"], ["Maya or colonial site", "site"], ["Surf beach or coffee", "surf"]] },
+    // Haiti: 10 departments (Navassa Island from the disputes layer); no flag games
+    ht: { a3: "HTI", name: "Haiti", noun: "department", nouns: "departments", Nouns: "Departments", style: "haiti", count: 10, noFlags: true, lang: "Haitian Creole", cont: "North America",
+      specials: [["The Revolution (1791-1804)", "revolution"], ["Art or music", "art"], ["Beach or island", "beach"]] },
+    // Paraguay: 17 departments and Asunción; games 5 and 6 use the flags
+    py: { a3: "PRY", name: "Paraguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "paraguay", count: 18, lang: "Guaraní", cont: "South America",
+      specials: [["Guaraní name", "guarani"], ["Jesuit mission or colonial heritage", "mission"], ["Chaco, river or wetland", "chaco"]] },
+    // Nicaragua: 15 departments and 2 autonomous regions, the Corn Islands in an oval; no flag games (15 flags of 17, on their cards)
+    ni: { a3: "NIC", name: "Nicaragua", noun: "department", nouns: "departments", Nouns: "Departments", style: "nicaragua", count: 17, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Volcano or lake", "volcano"], ["Colonial city", "colonial"], ["Caribbean coast peoples", "coast"]] },
+    // Papua New Guinea: 20 provinces, Bougainville and the National Capital District (geoBoundaries, credited); games 5 and 6 use the flags
+    pg: { a3: "PNG", name: "Papua New Guinea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "png", count: 22, lang: "Tok Pisin", cont: "Oceania",
+      credit: "Provinces: geoBoundaries (NSO, OCHA), CC BY 3.0 IGO.",
+      specials: [["Languages", "lang"], ["World War II site", "ww2"], ["Wildlife or reef", "wildlife"]] },
+    // Namibia: 14 regions (OpenStreetMap, credited: Kavango East and West); no flag games
+    na: { a3: "NAM", name: "Namibia", noun: "region", nouns: "regions", Nouns: "Regions", style: "namibia", count: 14, noFlags: true, lang: "English", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or canyon", "desert"], ["Main ethnic group", "ethnic"], ["Diamonds, uranium or mining", "mining"]] },
+    // Zimbabwe: 8 provinces, Harare and Bulawayo (geoBoundaries, credited); no flag games
+    zw: { a3: "ZWE", name: "Zimbabwe", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zimbabwe", count: 10, noFlags: true, lang: "Shona and Ndebele", cont: "Africa",
+      credit: "Provinces: geoBoundaries (ZimStat), CC BY 3.0 IGO.",
+      specials: [["Ancient site", "site"], ["Main language", "lang"], ["Mining or farming", "mining"]] },
+    // Rwanda: 4 provinces and Kigali (geoBoundaries, credited); no flag games
+    rw: { a3: "RWA", name: "Rwanda", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "rwanda", count: 5, noFlags: true, lang: "Kinyarwanda", cont: "Africa",
+      credit: "Provinces: geoBoundaries, CC BY 4.0.",
+      specials: [["Lake or volcano", "lake"], ["Genocide memorial", "memorial"], ["Coffee or tea", "coffee"]] },
+    // Sudan: 18 states (OpenStreetMap, credited); the Halaib Triangle and Abyei disputed grey with their dispute cards; no flag games
+    sd: { a3: "SDN", name: "Sudan", noun: "state", nouns: "states", Nouns: "States", style: "sudan", count: 18, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "States: © OpenStreetMap contributors (ODbL).",
+      specials: [["Ancient Nubian site", "nubia"], ["The Nile", "nile"], ["Gum arabic, cotton or crop", "crop"]] },
+    // Mali: the 19 regions of the 2012 law and Bamako (OpenStreetMap, credited); no flag games
+    ml: { a3: "MLI", name: "Mali", noun: "region", nouns: "regions", Nouns: "Regions", style: "mali", count: 20, noFlags: true, lang: "Bambara", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Old empire or trading city", "empire"], ["Main ethnic group", "ethnic"], ["Music tradition", "music"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

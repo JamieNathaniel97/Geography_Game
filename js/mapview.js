@@ -239,6 +239,26 @@
     afghanistan: { name: "Afghanistan", factory: () => d3.geoConicConformal().parallels([31, 37]).rotate([-66.5, 0]), wrap: false, fit: true },
     // Taiwan: transverse Mercator on 120.5°E
     taiwan: { name: "Taiwan", factory: () => d3.geoTransverseMercator().rotate([-120.5, 0]), wrap: false, fit: true },
+    // El Salvador: transverse Mercator on 88.9°W
+    elsalvador: { name: "El Salvador", factory: () => d3.geoTransverseMercator().rotate([88.9, 0]), wrap: false, fit: true },
+    // Haiti: transverse Mercator on 72.7°W
+    haiti: { name: "Haiti", factory: () => d3.geoTransverseMercator().rotate([72.7, 0]), wrap: false, fit: true },
+    // Paraguay: transverse Mercator on 58°W
+    paraguay: { name: "Paraguay", factory: () => d3.geoTransverseMercator().rotate([58, 0]), wrap: false, fit: true },
+    // Nicaragua: transverse Mercator on 85°W
+    nicaragua: { name: "Nicaragua", factory: () => d3.geoTransverseMercator().rotate([85, 0]), wrap: false, fit: true },
+    // Papua New Guinea: transverse Mercator on 148°E
+    png: { name: "Papua New Guinea", factory: () => d3.geoTransverseMercator().rotate([-148, 0]), wrap: false, fit: true },
+    // Namibia: transverse Mercator on 18°E
+    namibia: { name: "Namibia", factory: () => d3.geoTransverseMercator().rotate([-18, 0]), wrap: false, fit: true },
+    // Zimbabwe: transverse Mercator on 29.8°E
+    zimbabwe: { name: "Zimbabwe", factory: () => d3.geoTransverseMercator().rotate([-29.8, 0]), wrap: false, fit: true },
+    // Rwanda: transverse Mercator on 29.9°E
+    rwanda: { name: "Rwanda", factory: () => d3.geoTransverseMercator().rotate([-29.9, 0]), wrap: false, fit: true },
+    // Sudan: transverse Mercator on 30°E
+    sudan: { name: "Sudan", factory: () => d3.geoTransverseMercator().rotate([-30, 0]), wrap: false, fit: true },
+    // Mali: transverse Mercator on 3.5°W
+    mali: { name: "Mali", factory: () => d3.geoTransverseMercator().rotate([3.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

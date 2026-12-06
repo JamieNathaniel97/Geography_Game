@@ -1,0 +1,860 @@
+[
+{
+"iso": "PY-16",
+"id": "PY-16",
+"name": "Alto Paraguay",
+"names": [
+"Alto Paraguay",
+"Alto Paraguay Department",
+"Departamento de Alto Paraguay"
+],
+"capitals": [
+"Fuerte Olimpo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-16",
+"info": {
+"abbr": "16",
+"kind": "Department",
+"pop": 17195,
+"popYear": "2022",
+"area": 82349,
+"flag": true,
+"facts": {
+"wonder": "The Pantanal and the Chaco",
+"known": "The emptiest department, Fuerte Olimpo and the Pantanal",
+"chaco": "The Paraguayan Pantanal and the Paraguay river",
+"local": "Yvate Paraguái Tetãvore"
+},
+"coastal": false,
+"borders": [
+"Bolivia",
+"Brazil"
+],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "py/PY-16",
+"capLL": [
+[
+-57.867,
+-21.05
+]
+]
+},
+{
+"iso": "PY-10",
+"id": "PY-10",
+"name": "Alto Paraná",
+"names": [
+"Alto Paraná",
+"Alto Parana",
+"Alto Paraná Department",
+"Departamento de Alto Paraná"
+],
+"capitals": [
+"Ciudad del Este"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-10",
+"info": {
+"abbr": "10",
+"kind": "Department",
+"pop": 763702,
+"popYear": "2022",
+"area": 14895,
+"flag": true,
+"facts": {
+"landmark": "The Itaipú Dam on the Paraná, shared with Brazil",
+"known": "Ciudad del Este's free-trade shops, Itaipú and the Triple Frontier",
+"company": "Itaipú Binacional",
+"city": "Ciudad del Este",
+"wonder": "The Monday Falls (Saltos del Monday)",
+"guarani": "Paraná, 'like the sea'",
+"chaco": "The Paraná river and Itaipú's lake",
+"local": "Tetãvore Alto Parana"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Brazil"
+],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "py/PY-10",
+"anchorLL": [
+-55.018,
+-25.72
+],
+"capLL": [
+[
+-54.611,
+-25.516
+]
+]
+},
+{
+"iso": "PY-13",
+"id": "PY-13",
+"name": "Amambay",
+"names": [
+"Amambay",
+"Amambay Department",
+"Departamento de Amambay"
+],
+"capitals": [
+"Pedro Juan Caballero"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-13",
+"info": {
+"abbr": "13",
+"kind": "Department",
+"pop": 179412,
+"popYear": "2022",
+"area": 12933,
+"flag": true,
+"facts": {
+"known": "Pedro Juan Caballero, twinned across the street with Brazil's Ponta Porã",
+"wonder": "Cerro Corá National Park",
+"historic": "Cerro Corá, where Francisco Solano López died (1870)",
+"chaco": "The Amambay hills",
+"local": "Tetãvore Amambái"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "py/PY-13",
+"capLL": [
+[
+-55.733,
+-22.55
+]
+]
+},
+{
+"iso": "PY-ASU",
+"id": "PY-ASU",
+"name": "Asunción",
+"names": [
+"Asunción",
+"Asuncion",
+"Distrito Capital",
+"Capital District"
+],
+"capitals": [
+"Asunción",
+"Asuncion"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-ASU",
+"info": {
+"abbr": "ASU",
+"kind": "Capital district",
+"pop": 462241,
+"popYear": "2022",
+"area": 117,
+"flag": true,
+"facts": {
+"demonym": "Asunceño",
+"dish": "Sopa paraguaya (a solid corn bread) and chipa",
+"drink": "Tereré (iced yerba mate) and mate",
+"festival": "San Juan's night fire festival (June)",
+"club": "Olimpia and Cerro Porteño",
+"river": "Paraguay",
+"landmark": "The Palacio de los López and the National Pantheon of the Heroes",
+"historic": "Asunción, founded in 1537, 'the mother of cities' of the Río de la Plata",
+"known": "The capital on the Paraguay river and its bay",
+"company": "Banco Nacional de Fomento and Tigo Paraguay",
+"guarani": "Paraguay: the country's Guaraní name for its capital",
+"mission": "The Cathedral and the Casa de la Independencia",
+"chaco": "The Paraguay river and the Bay of Asunción",
+"local": "Paraguay"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "py/PY-ASU",
+"notTypo": [
+"Central"
+],
+"capLL": [
+[
+-57.636,
+-25.282
+]
+]
+},
+{
+"iso": "PY-19",
+"id": "PY-19",
+"name": "Boquerón",
+"names": [
+"Boquerón",
+"Boqueron",
+"Boquerón Department",
+"Departamento de Boquerón"
+],
+"capitals": [
+"Filadelfia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-19",
+"info": {
+"abbr": "19",
+"kind": "Department",
+"pop": 71078,
+"popYear": "2022",
+"area": 91669,
+"flag": true,
+"facts": {
+"wonder": "The Gran Chaco's dry forest",
+"known": "Filadelfia and the Mennonite colonies of the Chaco, and the Chaco War's battlefields",
+"historic": "The Chaco War with Bolivia (1932-1935)",
+"dialect": "Plautdietsch (Mennonite Low German) and Indigenous languages",
+"chaco": "The Dry Chaco",
+"guarani": "Boquerón, a Chaco War fort",
+"local": "Tetãvore Vokerón"
+},
+"coastal": false,
+"borders": [
+"Argentina",
+"Bolivia"
+],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "py/PY-19",
+"capLL": [
+[
+-60.033,
+-22.35
+]
+]
+},
+{
+"iso": "PY-5",
+"id": "PY-5",
+"name": "Caaguazú",
+"names": [
+"Caaguazú",
+"Caaguazu",
+"Caaguazú Department",
+"Departamento de Caaguazú"
+],
+"capitals": [
+"Coronel Oviedo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-5",
+"info": {
+"abbr": "5",
+"kind": "Department",
+"pop": 431519,
+"popYear": "2022",
+"area": 11474,
+"flag": true,
+"facts": {
+"known": "Coronel Oviedo, a crossroads, and soy and cotton farms",
+"chaco": "The Tebicuary's sources",
+"local": "Tetãvore Ka'aguasu"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "py/PY-5",
+"capLL": [
+[
+-56.433,
+-25.45
+]
+]
+},
+{
+"iso": "PY-6",
+"id": "PY-6",
+"name": "Caazapá",
+"names": [
+"Caazapá",
+"Caazapa",
+"Caazapá Department",
+"Departamento de Caazapá"
+],
+"capitals": [
+"Caazapá",
+"Caazapa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-6",
+"info": {
+"abbr": "6",
+"kind": "Department",
+"pop": 139479,
+"popYear": "2022",
+"area": 9496,
+"flag": true,
+"facts": {
+"known": "Caazapá's Franciscan towns",
+"mission": "The Franciscan reductions of Caazapá and Yuty",
+"chaco": "The Tebicuary river",
+"local": "Tetãvore Ka'asapa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "py/PY-6",
+"capLL": [
+[
+-56.367,
+-26.2
+]
+]
+},
+{
+"iso": "PY-14",
+"id": "PY-14",
+"name": "Canindeyú",
+"names": [
+"Canindeyú",
+"Canindeyu",
+"Canindeyú Department",
+"Departamento de Canindeyú"
+],
+"capitals": [
+"Salto del Guairá",
+"Salto del Guaira",
+"Saltos del Guairá"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-14",
+"info": {
+"abbr": "14",
+"kind": "Department",
+"pop": 191114,
+"popYear": "2022",
+"area": 14667,
+"flag": true,
+"facts": {
+"known": "Salto del Guairá, on the Brazilian border, and soy farms",
+"wonder": "Mbaracayú Forest Nature Reserve",
+"chaco": "The Paraná and the Mbaracayú forest",
+"local": "Tetãvore Kanindeju"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "py/PY-14",
+"capLL": [
+[
+-54.283,
+-24.067
+]
+]
+},
+{
+"iso": "PY-11",
+"id": "PY-11",
+"name": "Central",
+"names": [
+"Central",
+"Central Department",
+"Departamento de Central"
+],
+"capitals": [
+"Areguá",
+"Aregua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-11",
+"info": {
+"abbr": "11",
+"kind": "Department",
+"pop": 1883927,
+"popYear": "2022",
+"area": 2465,
+"flag": true,
+"facts": {
+"known": "The capital's suburbs: San Lorenzo, Luque, Capiatá, and Areguá's strawberries",
+"landmark": "Areguá's pottery and Lake Ypacaraí",
+"festival": "Areguá's Strawberry Festival",
+"chaco": "Lake Ypacaraí",
+"city": "San Lorenzo",
+"local": "Tetãvore Sentral"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "py/PY-11",
+"notTypo": [
+"Asunción"
+],
+"capLL": [
+[
+-57.385,
+-25.312
+]
+]
+},
+{
+"iso": "PY-1",
+"id": "PY-1",
+"name": "Concepción",
+"names": [
+"Concepción",
+"Concepcion",
+"Concepción Department",
+"Departamento de Concepción"
+],
+"capitals": [
+"Concepción",
+"Concepcion"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-1",
+"info": {
+"abbr": "1",
+"kind": "Department",
+"pop": 206181,
+"popYear": "2022",
+"area": 18051,
+"flag": true,
+"facts": {
+"known": "Concepción, a river port and gateway to the north",
+"chaco": "The Paraguay river and the Aquidabán",
+"mission": "Concepción's old port",
+"local": "Tetãvore Konsepsiõ"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "py/PY-1",
+"capLL": [
+[
+-57.433,
+-23.4
+]
+]
+},
+{
+"iso": "PY-3",
+"id": "PY-3",
+"name": "Cordillera",
+"names": [
+"Cordillera",
+"Cordillera Department",
+"Departamento de Cordillera"
+],
+"capitals": [
+"Caacupé",
+"Caacupe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-3",
+"info": {
+"abbr": "3",
+"kind": "Department",
+"pop": 268037,
+"popYear": "2022",
+"area": 4948,
+"flag": true,
+"facts": {
+"landmark": "The Basilica of Caacupé",
+"known": "Caacupé's Virgin, Paraguay's patroness, and San Bernardino by Lake Ypacaraí",
+"festival": "The Caacupé pilgrimage (8 December)",
+"mission": "Caacupé's basilica",
+"chaco": "Lake Ypacaraí's north shore",
+"local": "Cordillera"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "py/PY-3",
+"capLL": [
+[
+-57.15,
+-25.383
+]
+]
+},
+{
+"iso": "PY-4",
+"id": "PY-4",
+"name": "Guairá",
+"names": [
+"Guairá",
+"Guaira",
+"Guairá Department",
+"Departamento de Guairá"
+],
+"capitals": [
+"Villarrica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-4",
+"info": {
+"abbr": "4",
+"kind": "Department",
+"pop": 179555,
+"popYear": "2022",
+"area": 3846,
+"flag": true,
+"facts": {
+"known": "Villarrica, the 'city of poets', and Ybytyruzú's hills",
+"mission": "Villarrica's colonial church",
+"chaco": "The Ybytyruzú hills' streams",
+"local": "Tetãvore Guaira"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "py/PY-4",
+"capLL": [
+[
+-56.433,
+-25.75
+]
+]
+},
+{
+"iso": "PY-7",
+"id": "PY-7",
+"name": "Itapúa",
+"names": [
+"Itapúa",
+"Itapua",
+"Itapúa Department",
+"Departamento de Itapúa"
+],
+"capitals": [
+"Encarnación",
+"Encarnacion"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-7",
+"info": {
+"abbr": "7",
+"kind": "Department",
+"pop": 449642,
+"popYear": "2022",
+"area": 16525,
+"flag": true,
+"facts": {
+"landmark": "The Jesuit missions of Trinidad and Jesús",
+"unesco": "Jesuit Missions of La Santísima Trinidad de Paraná and Jesús de Tavarangue",
+"known": "Encarnación's carnival and beaches on the Paraná, and the Jesuit ruins",
+"festival": "The Encarnación Carnival",
+"city": "Encarnación",
+"mission": "La Santísima Trinidad de Paraná and Jesús de Tavarangue (18th century)",
+"chaco": "The Paraná river",
+"local": "Itapúa"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "py/PY-7",
+"capLL": [
+[
+-55.867,
+-27.333
+]
+]
+},
+{
+"iso": "PY-8",
+"id": "PY-8",
+"name": "Misiones",
+"names": [
+"Misiones",
+"Misiones Department",
+"Departamento de Misiones"
+],
+"capitals": [
+"San Juan Bautista"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-8",
+"info": {
+"abbr": "8",
+"kind": "Department",
+"pop": 111142,
+"popYear": "2022",
+"area": 9556,
+"flag": true,
+"facts": {
+"known": "San Ignacio Guazú, the first Jesuit reduction, and its museum",
+"mission": "San Ignacio Guazú (1609) and Santa María de Fe",
+"chaco": "The Tebicuary river",
+"local": "Tetãvore Misiónes"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "py/PY-8",
+"capLL": [
+[
+-57.15,
+-26.667
+]
+]
+},
+{
+"iso": "PY-9",
+"id": "PY-9",
+"name": "Paraguarí",
+"names": [
+"Paraguarí",
+"Paraguari",
+"Paraguarí Department",
+"Departamento de Paraguarí"
+],
+"capitals": [
+"Paraguarí",
+"Paraguari"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-9",
+"info": {
+"abbr": "9",
+"kind": "Department",
+"pop": 200472,
+"popYear": "2022",
+"area": 8705,
+"flag": true,
+"facts": {
+"known": "Paraguarí's hills and Yaguarón's colonial church",
+"mission": "The Church of San Buenaventura de Yaguarón (18th century)",
+"chaco": "The Cordillera de los Altos",
+"local": "Tetãvore Paraguari"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "py/PY-9",
+"capLL": [
+[
+-57.15,
+-25.617
+]
+]
+},
+{
+"iso": "PY-15",
+"id": "PY-15",
+"name": "Presidente Hayes",
+"names": [
+"Presidente Hayes",
+"Presidente Hayes Department",
+"Departamento de Presidente Hayes"
+],
+"capitals": [
+"Villa Hayes"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-15",
+"info": {
+"abbr": "15",
+"kind": "Department",
+"pop": 123313,
+"popYear": "2022",
+"area": 72907,
+"flag": true,
+"facts": {
+"known": "The Lower Chaco's cattle ranches and Villa Hayes, named after a US president who arbitrated the Chaco",
+"historic": "US President Rutherford Hayes's arbitration (1878)",
+"chaco": "The Humid Chaco and its palm savannas",
+"local": "Tetãvore Presidente Hayes"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "py/PY-15",
+"capLL": [
+[
+-57.567,
+-25.1
+]
+]
+},
+{
+"iso": "PY-2",
+"id": "PY-2",
+"name": "San Pedro",
+"names": [
+"San Pedro",
+"San Pedro Department",
+"Departamento de San Pedro"
+],
+"capitals": [
+"San Pedro de Ycuamandiyú",
+"San Pedro de Ycuamandiyu",
+"San Pedro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-2",
+"info": {
+"abbr": "2",
+"kind": "Department",
+"pop": 355175,
+"popYear": "2022",
+"area": 20002,
+"flag": true,
+"facts": {
+"known": "San Pedro's farms and the Paraguay river's east bank",
+"chaco": "The Jejuí and Paraguay rivers",
+"local": "Tetãvore San Pedro"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "py/PY-2",
+"capLL": [
+[
+-57.083,
+-24.083
+]
+]
+},
+{
+"iso": "PY-12",
+"id": "PY-12",
+"name": "Ñeembucú",
+"names": [
+"Ñeembucú",
+"Neembucu",
+"Ñeembucú Department",
+"Departamento de Ñeembucú"
+],
+"capitals": [
+"Pilar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "PY-12",
+"info": {
+"abbr": "12",
+"kind": "Department",
+"pop": 76719,
+"popYear": "2022",
+"area": 12147,
+"flag": true,
+"facts": {
+"known": "Pilar and the wetlands of the south; Humaitá's ruined church from the Paraguayan War",
+"historic": "Humaitá's fortress in the War of the Triple Alliance (1864-1870)",
+"chaco": "The Ñeembucú wetlands",
+"guarani": "Ñeembucú, 'long murmur'",
+"local": "Tetãvore Ñe'ẽmbuku"
+},
+"coastal": false,
+"borders": [
+"Argentina"
+],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "py/PY-12",
+"capLL": [
+[
+-58.3,
+-26.867
+]
+]
+}
+]

@@ -1,0 +1,876 @@
+[
+{
+"iso": "SD-GD",
+"id": "SD-GD",
+"name": "Al Qadarif",
+"names": [
+"Al Qadarif",
+"Al Qadarif State",
+"Gedaref",
+"Qadarif"
+],
+"capitals": [
+"Al Qadarif",
+"Gedaref"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-GD",
+"info": {
+"abbr": "GD",
+"kind": "State",
+"pop": 2208385,
+"popYear": "2018",
+"area": 75263,
+"flag": true,
+"facts": {
+"local": "ولاية القضارف",
+"known": "The sorghum granary of the east",
+"crop": "Sorghum and sesame, mechanised farming",
+"nile": "The Atbara and Rahad rivers"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "sd/SD-GD",
+"capLL": [
+[
+35.383,
+14.033
+]
+]
+},
+{
+"iso": "SD-NB",
+"id": "SD-NB",
+"name": "Blue Nile",
+"names": [
+"Blue Nile",
+"Blue Nile State",
+"An Nil al Azraq"
+],
+"capitals": [
+"Ad-Damazin",
+"Ed Damazin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-NB",
+"info": {
+"abbr": "NB",
+"kind": "State",
+"pop": 1108391,
+"popYear": "2018",
+"area": 45844,
+"flag": true,
+"facts": {
+"local": "ولاية النيل الأزرق",
+"landmark": "The Roseires Dam",
+"known": "Ad-Damazin, the Roseires dam and the Ethiopian border",
+"nile": "The Blue Nile, just after it leaves Ethiopia",
+"crop": "Gum arabic and sorghum"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"S. Sudan"
+],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "sd/SD-NB",
+"notTypo": [
+"White Nile"
+],
+"capLL": [
+[
+34.367,
+11.783
+]
+]
+},
+{
+"iso": "SD-DC",
+"id": "SD-DC",
+"name": "Central Darfur",
+"names": [
+"Central Darfur",
+"Central Darfur State"
+],
+"capitals": [
+"Zalingei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-DC",
+"info": {
+"abbr": "DC",
+"kind": "State",
+"pop": 2499000,
+"popYear": "2018",
+"area": 46729,
+"flag": true,
+"facts": {
+"local": "ولاية وسط دارفور",
+"high": "Jebel Marra (3,042 m), Sudan's highest, a volcanic massif",
+"wonder": "Jebel Marra's crater lakes",
+"known": "Jebel Marra and Zalingei; the war since April 2023 between the army and the RSF",
+"crop": "Fruit from Jebel Marra"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "sd/SD-DC",
+"capLL": [
+[
+23.467,
+12.9
+]
+]
+},
+{
+"iso": "SD-DE",
+"id": "SD-DE",
+"name": "East Darfur",
+"names": [
+"East Darfur",
+"East Darfur State"
+],
+"capitals": [
+"Ed Daein",
+"Ad Du'ayn"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-DE",
+"info": {
+"abbr": "DE",
+"kind": "State",
+"pop": 1587200,
+"popYear": "2018",
+"area": 52867,
+"flag": true,
+"facts": {
+"local": "ولاية شرق دارفور",
+"known": "Ed Daein and the cattle-herding Rizeigat; the war since April 2023 between the army and the RSF",
+"crop": "Livestock"
+},
+"coastal": false,
+"borders": [
+"S. Sudan"
+],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "sd/SD-DE",
+"capLL": [
+[
+26.133,
+11.467
+]
+]
+},
+{
+"iso": "SD-GZ",
+"id": "SD-GZ",
+"name": "Gezira",
+"names": [
+"Gezira",
+"Gezira State",
+"Al Jazirah",
+"Jazira"
+],
+"capitals": [
+"Wad Madani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-GZ",
+"info": {
+"abbr": "GZ",
+"kind": "State",
+"pop": 5096920,
+"popYear": "2018",
+"area": 27549,
+"flag": true,
+"facts": {
+"local": "ولاية الجزيرة",
+"known": "The Gezira Scheme, one of the world's largest irrigation projects; Wad Madani, fought over in the war since April 2023 between the army and the RSF",
+"crop": "Cotton of the Gezira Scheme (since 1925)",
+"nile": "Between the Blue and White Nile"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "sd/SD-GZ",
+"capLL": [
+[
+33.517,
+14.4
+]
+]
+},
+{
+"iso": "SD-KA",
+"id": "SD-KA",
+"name": "Kassala",
+"names": [
+"Kassala",
+"Kassala State"
+],
+"capitals": [
+"Kassala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-KA",
+"info": {
+"abbr": "KA",
+"kind": "State",
+"pop": 2519071,
+"popYear": "2018",
+"area": 52949,
+"flag": true,
+"facts": {
+"local": "ولاية كسلا",
+"landmark": "The Taka Mountains",
+"known": "Kassala, its fruit gardens and the Taka mountains",
+"crop": "Fruit, sorghum and cotton (the Gash delta)",
+"nile": "The Gash and Atbara rivers",
+"dialect": "Beja and Tigre"
+},
+"coastal": false,
+"borders": [
+"Eritrea",
+"Ethiopia"
+],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "sd/SD-KA",
+"capLL": [
+[
+36.4,
+15.45
+]
+]
+},
+{
+"iso": "SD-KH",
+"id": "SD-KH",
+"name": "Khartoum",
+"names": [
+"Khartoum",
+"Khartoum State",
+"Al Khartum"
+],
+"capitals": [
+"Khartoum"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-KH",
+"info": {
+"abbr": "KH",
+"kind": "State",
+"pop": 7993900,
+"popYear": "2018",
+"area": 22142,
+"flag": true,
+"facts": {
+"local": "ولاية الخرطوم",
+"demonym": "Sudanese",
+"dish": "Ful medames (stewed beans) and kisra (sorghum flatbread)",
+"drink": "Karkadeh (hibiscus) and spiced coffee (jebena)",
+"club": "Al-Hilal and Al-Merrikh (Omdurman)",
+"landmark": "The confluence of the Blue and White Nile (al-Mogran) and Omdurman's Mahdi's Tomb",
+"historic": "Khartoum, founded by the Egyptians (1821); the siege of 1885 and Omdurman (1898)",
+"known": "The capital where the two Niles meet; ravaged in the war since April 2023 between the army and the RSF",
+"company": "Sudatel and the Khartoum refinery",
+"nile": "The confluence of the Blue and White Nile",
+"crop": "Gezira's cotton passes through",
+"city": "Omdurman"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "sd/SD-KH",
+"capLL": [
+[
+32.533,
+15.583
+]
+]
+},
+{
+"iso": "SD-DN",
+"id": "SD-DN",
+"name": "North Darfur",
+"names": [
+"North Darfur",
+"North Darfur State"
+],
+"capitals": [
+"Al-Fashir",
+"El Fasher",
+"Al Fashir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-DN",
+"info": {
+"abbr": "DN",
+"kind": "State",
+"pop": 2304950,
+"popYear": "2018",
+"area": 296420,
+"flag": true,
+"facts": {
+"local": "ولاية شمال دارفور",
+"wonder": "Jebel Marra's northern foothills and the Sahara",
+"known": "Al-Fashir, the Darfur conflict since 2003 and the war since April 2023 between the army and the RSF",
+"crop": "Millet and livestock",
+"historic": "The Darfur Sultanate (to 1916), with Al-Fashir as capital"
+},
+"coastal": false,
+"borders": [
+"Chad",
+"Libya"
+],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "sd/SD-DN",
+"notTypo": [
+"South Darfur"
+],
+"capLL": [
+[
+25.35,
+13.633
+]
+]
+},
+{
+"iso": "SD-KN",
+"id": "SD-KN",
+"name": "North Kordofan",
+"names": [
+"North Kordofan",
+"North Kordofan State",
+"North Kurdufan"
+],
+"capitals": [
+"El-Obeid",
+"El Obeid",
+"Al-Ubayyid"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-KN",
+"info": {
+"abbr": "KN",
+"kind": "State",
+"pop": 3174029,
+"popYear": "2018",
+"area": 185302,
+"flag": true,
+"facts": {
+"local": "ولاية شمال كردفان",
+"known": "El-Obeid and the gum arabic belt",
+"crop": "Gum arabic: Sudan grows most of the world's supply"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "sd/SD-KN",
+"notTypo": [
+"South Kordofan",
+"West Kordofan"
+],
+"capLL": [
+[
+30.217,
+13.183
+]
+]
+},
+{
+"iso": "SD-NO",
+"id": "SD-NO",
+"name": "Northern",
+"names": [
+"Northern",
+"Northern State",
+"Ash Shamaliyah"
+],
+"capitals": [
+"Dongola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-NO",
+"info": {
+"abbr": "NO",
+"kind": "State",
+"pop": 936255,
+"popYear": "2018",
+"area": 348765,
+"flag": true,
+"facts": {
+"local": "الولاية الشمالية",
+"landmark": "Jebel Barkal, the 'Holy Mountain'",
+"unesco": "Gebel Barkal and the Sites of the Napatan Region",
+"historic": "Napata and Kerma, the earliest Kushite capitals",
+"known": "Jebel Barkal, Kerma, Old Dongola and the Merowe Dam",
+"nubia": "Jebel Barkal, Nuri's pyramids, Kerma and Old Dongola",
+"nile": "The Nile's great bend and the Merowe Dam",
+"crop": "Dates and wheat on the Nile banks",
+"company": "Merowe Dam",
+"dialect": "Nubian languages (Dongolawi, Nobiin)"
+},
+"coastal": false,
+"borders": [
+"Egypt",
+"Libya"
+],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "sd/SD-NO",
+"capLL": [
+[
+30.483,
+19.167
+]
+]
+},
+{
+"iso": "SD-RS",
+"id": "SD-RS",
+"name": "Red Sea",
+"names": [
+"Red Sea",
+"Red Sea State",
+"Al Bahr al Ahmar"
+],
+"capitals": [
+"Port Sudan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-RS",
+"info": {
+"abbr": "RS",
+"kind": "State",
+"pop": 1482053,
+"popYear": "2018",
+"area": 218887,
+"flag": true,
+"facts": {
+"local": "ولاية البحر الأحمر",
+"landmark": "Suakin's coral-stone ruins",
+"unesco": "Sanganeb Marine National Park and Dungonab Bay – Mukkawar Island",
+"known": "Port Sudan, Suakin and Red Sea reefs; the government's seat during the war",
+"company": "Port Sudan",
+"dialect": "Beja (Bedawi)",
+"historic": "Suakin, an Ottoman Red Sea port"
+},
+"coastal": true,
+"borders": [
+"Bir Tawil",
+"Egypt",
+"Eritrea"
+],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "sd/SD-RS",
+"capLL": [
+[
+37.217,
+19.617
+]
+]
+},
+{
+"iso": "SD-NR",
+"id": "SD-NR",
+"name": "River Nile",
+"names": [
+"River Nile",
+"River Nile State",
+"Nahr an Nil"
+],
+"capitals": [
+"Ad-Damir",
+"Ed Damer",
+"Al Damir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-NR",
+"info": {
+"abbr": "NR",
+"kind": "State",
+"pop": 1511442,
+"popYear": "2018",
+"area": 122123,
+"flag": true,
+"facts": {
+"local": "ولاية نهر النيل",
+"landmark": "The Pyramids of Meroë",
+"unesco": "Archaeological Sites of the Island of Meroë",
+"historic": "Meroë, capital of the Kingdom of Kush (about 590 BC-350 AD)",
+"known": "Meroë's 200 pyramids and Atbara, the railway town",
+"nubia": "Meroë's pyramids, Naqa and Musawwarat es-Sufra",
+"nile": "The Nile and the Atbara river",
+"city": "Atbara"
+},
+"coastal": false,
+"borders": [
+"Bir Tawil",
+"Egypt"
+],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "sd/SD-NR",
+"capLL": [
+[
+33.983,
+17.583
+]
+]
+},
+{
+"iso": "SD-SI",
+"id": "SD-SI",
+"name": "Sennar",
+"names": [
+"Sennar",
+"Sennar State",
+"Sinnar"
+],
+"capitals": [
+"Singa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-SI",
+"info": {
+"abbr": "SI",
+"kind": "State",
+"pop": 1918692,
+"popYear": "2018",
+"area": 37844,
+"flag": true,
+"facts": {
+"local": "ولاية سنار",
+"landmark": "The Sennar Dam",
+"historic": "Sennar, capital of the Funj Sultanate (1504-1821)",
+"known": "The Sennar dam and the Funj Sultanate's old capital",
+"nile": "The Blue Nile",
+"crop": "Sugar (Kenana) and cotton",
+"wonder": "Dinder National Park"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "sd/SD-SI",
+"capLL": [
+[
+33.933,
+13.15
+]
+]
+},
+{
+"iso": "SD-DS",
+"id": "SD-DS",
+"name": "South Darfur",
+"names": [
+"South Darfur",
+"South Darfur State"
+],
+"capitals": [
+"Nyala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-DS",
+"info": {
+"abbr": "DS",
+"kind": "State",
+"pop": 5353025,
+"popYear": "2018",
+"area": 81000,
+"flag": true,
+"facts": {
+"local": "ولاية جنوب دارفور",
+"known": "Nyala, Darfur's biggest city, and the war since April 2023 between the army and the RSF",
+"crop": "Livestock and gum arabic",
+"historic": "The Darfur conflict since 2003"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Chad",
+"S. Sudan"
+],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "sd/SD-DS",
+"notTypo": [
+"North Darfur"
+],
+"capLL": [
+[
+24.883,
+12.05
+]
+]
+},
+{
+"iso": "SD-KS",
+"id": "SD-KS",
+"name": "South Kordofan",
+"names": [
+"South Kordofan",
+"South Kordofan State",
+"South Kurdufan"
+],
+"capitals": [
+"Kadugli",
+"Kaduqli"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-KS",
+"info": {
+"abbr": "KS",
+"kind": "State",
+"pop": 2107623,
+"popYear": "2018",
+"area": 158355,
+"flag": true,
+"facts": {
+"local": "ولاية جنوب كردفان",
+"known": "The Nuba Mountains",
+"crop": "Sorghum and gum arabic",
+"dialect": "Nuba languages (many)",
+"historic": "Conflict in the Nuba Mountains since 2011"
+},
+"coastal": false,
+"borders": [
+"S. Sudan"
+],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "sd/SD-KS",
+"notTypo": [
+"North Kordofan",
+"West Kordofan"
+],
+"capLL": [
+[
+29.717,
+11.017
+]
+]
+},
+{
+"iso": "SD-DW",
+"id": "SD-DW",
+"name": "West Darfur",
+"names": [
+"West Darfur",
+"West Darfur State"
+],
+"capitals": [
+"El Geneina",
+"Geneina",
+"Al Junaynah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-DW",
+"info": {
+"abbr": "DW",
+"kind": "State",
+"pop": 1775945,
+"popYear": "2018",
+"area": 23550,
+"flag": true,
+"facts": {
+"local": "ولاية غرب دارفور",
+"known": "El Geneina on the Chad border, the Masalit and the war since April 2023 between the army and the RSF",
+"historic": "The Masalit Sultanate",
+"crop": "Millet and livestock"
+},
+"coastal": false,
+"borders": [
+"Chad"
+],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "sd/SD-DW",
+"capLL": [
+[
+22.45,
+13.45
+]
+]
+},
+{
+"iso": "SD-GK",
+"id": "SD-GK",
+"name": "West Kordofan",
+"names": [
+"West Kordofan",
+"West Kordofan State",
+"West Kurdufan"
+],
+"capitals": [
+"Al-Fulah",
+"Al Fula",
+"El Fula"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-GK",
+"info": {
+"abbr": "GK",
+"kind": "State",
+"pop": 1945450,
+"popYear": "2018",
+"area": 111373,
+"flag": true,
+"facts": {
+"local": "ولاية غرب كردفان",
+"known": "Al-Fulah and the oil fields of the south; Abyei, on its border, is disputed with South Sudan",
+"crop": "Livestock and gum arabic",
+"company": "The Heglig and Balila oil fields"
+},
+"coastal": false,
+"borders": [
+"Abyei",
+"S. Sudan"
+],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "sd/SD-GK",
+"notTypo": [
+"North Kordofan",
+"South Kordofan"
+],
+"capLL": [
+[
+28.35,
+11.733
+]
+]
+},
+{
+"iso": "SD-NW",
+"id": "SD-NW",
+"name": "White Nile",
+"names": [
+"White Nile",
+"White Nile State",
+"An Nil al Abyad"
+],
+"capitals": [
+"Rabak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SD-NW",
+"info": {
+"abbr": "NW",
+"kind": "State",
+"pop": 2493880,
+"popYear": "2018",
+"area": 39701,
+"flag": true,
+"facts": {
+"local": "ولاية النيل الأبيض",
+"known": "Kosti and Rabak, sugar and the White Nile",
+"nile": "The White Nile",
+"crop": "Sugar (Kenana, the world's largest integrated sugar estate)"
+},
+"coastal": false,
+"borders": [
+"S. Sudan"
+],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "sd/SD-NW",
+"notTypo": [
+"Blue Nile"
+],
+"capLL": [
+[
+32.733,
+13.183
+]
+]
+}
+]
