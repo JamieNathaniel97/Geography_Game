@@ -131,3 +131,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   the Northern District less the Golan); the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards;
   Hebrew and Arabic names (Noto Sans Hebrew added); no flag games. `--maps il`: all pass (the dispute taps, Hebrew in light and
   dark), tap accuracy 100% / 100% / 100%.
+- **Palestine** ([Palestine_plan.md](../Palestine_plan.md)): 16 governorates, geoBoundaries (CC BY 4.0); the PCBS projections
+  for mid-2023 (5,483,450; Gaza's uncertain since the war); West Bank and Gaza filters; Arabic and Hebrew names; no flag games.
+  `--maps ps`: all pass, tap accuracy 100% / 100% / 100%. **Also:** credit lines added for Syria's (CC BY 3.0 IGO) and Yemen's
+  (ODbL; the populations CC BY) sources.

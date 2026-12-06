@@ -533,14 +533,20 @@
       specials: [["Ancient site", "ancient"], ["Mountain, cedar or grotto", "cedar"], ["Religious communities", "faith"]] },
     // Syria: 14 governorates (geoBoundaries), the Golan Heights grey; no flag games
     sy: { a3: "SYR", name: "Syria", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "syria", count: 14, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from UN OCHA (CC BY 3.0 IGO).",
       specials: [["Ancient or Crusader site", "ancient"], ["River or mountain", "nature"], ["Souk, craft or food", "souk"]] },
     // Yemen: 22 governorates (geoBoundaries), Socotra in an inset; no flag games
     ye: { a3: "YEM", name: "Yemen", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "yemen", count: 22, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from © OpenStreetMap contributors (ODbL). Populations: the Yemen Population Taskforce (CSO, UNFPA, IOM, OCHA), CC BY.",
       specials: [["Old city or architecture", "oldcity"], ["Island, mountain or wadi", "wild"], ["Coffee, honey or qat", "coffee"]] },
     // Israel: 6 districts (Natural Earth) within the Green Line; the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards; no flag games
     il: { a3: "ISR", name: "Israel", noun: "district", nouns: "districts", Nouns: "Districts", style: "israel", count: 6, noFlags: true, lang: "Hebrew and Arabic", cont: "Asia",
       disputes: { "D-89": "T-WBK", "D-32": "T-GAZ" },
       specials: [["Holy or historic site", "holy"], ["Sea, lake or desert", "sea"], ["Tech or industry hub", "tech"]] },
+    // Palestine: 16 governorates (geoBoundaries), the West Bank and Gaza as region filters; no flag games
+    ps: { a3: "PSE", name: "Palestine", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "palestine", count: 16, noFlags: true, lang: "Arabic and Hebrew", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from Open Data Watch (CC BY 4.0).", groups: [["wb", "West Bank"], ["gz", "Gaza Strip"]],
+      specials: [["Holy or historic site", "holy"], ["Olive, craft or food", "craft"], ["Refugee camp or modern history", "camp"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
