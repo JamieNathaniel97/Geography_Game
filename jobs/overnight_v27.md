@@ -120,3 +120,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Turkmenistan** ([Turkmenistan_plan.md](../Turkmenistan_plan.md)): 5 regions and Ashgabat, OpenStreetMap (ODbL); the 2022 census
   (7,057,841; doubted); a circle for Ashgabat; no flag games. `--maps tm`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: **Arkadag isn't drawn** (no outline in OpenStreetMap yet; 567 people in the census): Ahal's seat and a line on its card.
+- **North Korea** ([North_Korea_plan.md](../North_Korea_plan.md)): 9 provinces and 4 special cities, OpenStreetMap (ODbL); the 2008
+  census (23,349,859, the three cities taken out of their provinces); no flag games. `--maps kp`: all pass, tap accuracy 100% /
+  100% / 100%. **Also:** Turkmenistan's source line now says its census figures are doubted.

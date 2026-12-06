@@ -14,7 +14,7 @@ No games 5 and 6 (no flags; Ashgabat's coat of arms only).
 A3, A2 = "TKM", "TM"
 WINDOW = (51.8, 34.8, 67.0, 43.2)     # Turkmenistan and its neighbours, with room for a tall phone screen
 DETAIL = (52.4, 35.1, 66.7, 42.8)     # where the high-resolution shoreline (the Caspian) was downloaded
-POP_SOURCE, POP_YEAR, TOTAL = "State Committee for Statistics, 2022 census", "2022", 7057841
+POP_SOURCE, POP_YEAR, TOTAL = "State Committee for Statistics, 2022 census (its figures are doubted)", "2022", 7057841
 FLAGS = "no-flags"
 CONT = "Asia"
 FILL_A3 = True

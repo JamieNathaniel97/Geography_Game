@@ -561,6 +561,10 @@
     tm: { a3: "TKM", name: "Turkmenistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "turkmenistan", count: 6, noFlags: true, lang: "Turkmen", cont: "Asia",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Desert or crater", "desert"], ["Ancient Silk Road city", "silk"], ["Horse, carpet or gas", "horse"]] },
+    // North Korea: 9 provinces and 4 special cities (OpenStreetMap); no flag games
+    kp: { a3: "PRK", name: "North Korea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "northkorea", count: 13, noFlags: true, lang: "Korean", cont: "Asia",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Mountain or scenery", "scenery"], ["Historic site", "site"], ["Industry or port", "industry"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
