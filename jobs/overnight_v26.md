@@ -135,3 +135,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   for mid-2023 (5,483,450; Gaza's uncertain since the war); West Bank and Gaza filters; Arabic and Hebrew names; no flag games.
   `--maps ps`: all pass, tap accuracy 100% / 100% / 100%. **Also:** credit lines added for Syria's (CC BY 3.0 IGO) and Yemen's
   (ODbL; the populations CC BY) sources.
+
+**All six built** (2026-12-06), one commit each on `overnight5`, not pushed.
