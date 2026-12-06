@@ -380,6 +380,9 @@
     tw: { a3: "TWN", name: "Taiwan", noun: "division", nouns: "divisions", Nouns: "Counties and cities", style: "taiwan", count: 22, noFlags: true, lang: "Mandarin (Traditional Chinese)", cont: "Asia", nativeFont: "tc",
       credit: "Divisions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Night market or snack", "market"], ["Indigenous people", "indigenous"], ["Mountain, gorge or island", "mountain"]] },
+    // El Salvador: 14 departments; no flag games (11 flags of 14, on their cards)
+    sv: { a3: "SLV", name: "El Salvador", noun: "department", nouns: "departments", Nouns: "Departments", style: "elsalvador", count: 14, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Volcano or lake", "volcano"], ["Maya or colonial site", "site"], ["Surf beach or coffee", "surf"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

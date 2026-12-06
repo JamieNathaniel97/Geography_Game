@@ -104,3 +104,13 @@ and coats of arms (the same command without `--no-images`).
   time (Wikidata has 1).
 - **Papua New Guinea:** **22 in both geoBoundaries PNG ADM1** (CC BY 3.0 IGO, the NSO and OCHA: use it) and OSM; Natural
   Earth's 20 are old. **All 22 flags on Commons**: games 5 and 6 can be on with flags, unlike the plan's "if all 22".
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v19"), one commit per country, not pushed.
+
+- **El Salvador** ([El_Salvador_plan.md](../El_Salvador_plan.md)): 14 departments, Natural Earth; the 2024 census
+  (5,922,921, the departments' sum); no flag games. `--maps sv`: 14 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 97% / 100%.
+  - Decisions to check: the departments' census figures are 107,055 below the national total (their sum used); the 97%
+    at ×2.5 is taps on the lakes (Cerrón Grande, Ilopango's edge).

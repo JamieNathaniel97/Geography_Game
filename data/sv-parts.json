@@ -1,0 +1,637 @@
+[
+{
+"iso": "SV-AH",
+"id": "SV-AH",
+"name": "Ahuachapán",
+"names": [
+"Ahuachapán",
+"Ahuachapan",
+"Ahuachapán Department",
+"Departamento de Ahuachapán"
+],
+"capitals": [
+"Ahuachapán",
+"Ahuachapan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-AH",
+"info": {
+"abbr": "AH",
+"kind": "Department",
+"pop": 348880,
+"popYear": "2024",
+"area": 1240,
+"flag": false,
+"facts": {
+"known": "Apaneca and Ataco on the Ruta de las Flores, and geothermal power",
+"volcano": "The Apaneca range and the Laguna Verde",
+"site": "Concepción de Ataco's colonial town",
+"surf": "Apaneca's coffee",
+"company": "LaGeo geothermal plant"
+},
+"coastal": true,
+"borders": [
+"Guatemala"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "sv/SV-AH",
+"capLL": [
+[
+-89.845,
+13.921
+]
+]
+},
+{
+"iso": "SV-CA",
+"id": "SV-CA",
+"name": "Cabañas",
+"names": [
+"Cabañas",
+"Cabanas",
+"Cabañas Department",
+"Departamento de Cabañas"
+],
+"capitals": [
+"Sensuntepeque"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-CA",
+"info": {
+"abbr": "CA",
+"kind": "Department",
+"pop": 143049,
+"popYear": "2024",
+"area": 1104,
+"flag": true,
+"facts": {
+"known": "Sensuntepeque and Ilobasco's ceramics",
+"site": "Ilobasco's miniature pottery (sorpresas)",
+"volcano": "The Lempa river's reservoirs"
+},
+"coastal": false,
+"borders": [
+"Honduras"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "sv/SV-CA",
+"capLL": [
+[
+-88.63,
+13.88
+]
+]
+},
+{
+"iso": "SV-CH",
+"id": "SV-CH",
+"name": "Chalatenango",
+"names": [
+"Chalatenango",
+"Chalatenango Department",
+"Departamento de Chalatenango"
+],
+"capitals": [
+"Chalatenango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-CH",
+"info": {
+"abbr": "CH",
+"kind": "Department",
+"pop": 185930,
+"popYear": "2024",
+"area": 2017,
+"flag": true,
+"facts": {
+"high": "Cerro El Pital (2,730 m), El Salvador's highest",
+"known": "Mountains, La Palma's painted folk art and the Cerrón Grande reservoir",
+"site": "La Palma's Fernando Llort folk art",
+"volcano": "El Pital"
+},
+"coastal": false,
+"borders": [
+"Honduras"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "sv/SV-CH",
+"capLL": [
+[
+-88.935,
+14.036
+]
+]
+},
+{
+"iso": "SV-CU",
+"id": "SV-CU",
+"name": "Cuscatlán",
+"names": [
+"Cuscatlán",
+"Cuscatlan",
+"Cuscatlán Department",
+"Departamento de Cuscatlán"
+],
+"capitals": [
+"Cojutepeque"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-CU",
+"info": {
+"abbr": "CU",
+"kind": "Department",
+"pop": 244901,
+"popYear": "2024",
+"area": 756,
+"flag": true,
+"facts": {
+"known": "Suchitoto's colonial streets and Lake Suchitlán",
+"site": "Suchitoto, the best-kept colonial town",
+"volcano": "Lake Suchitlán (Cerrón Grande reservoir)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "sv/SV-CU",
+"capLL": [
+[
+-88.933,
+13.717
+]
+]
+},
+{
+"iso": "SV-LI",
+"id": "SV-LI",
+"name": "La Libertad",
+"names": [
+"La Libertad",
+"La Libertad Department",
+"Departamento de La Libertad"
+],
+"capitals": [
+"Santa Tecla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-LI",
+"info": {
+"abbr": "LI",
+"kind": "Department",
+"pop": 765879,
+"popYear": "2024",
+"area": 1653,
+"flag": true,
+"facts": {
+"known": "Santa Tecla, the surf coast and the Surf City project",
+"volcano": "The San Salvador volcano's west side",
+"site": "Joya de Cerén, the 'Pompeii of the Americas'",
+"unesco": "Joya de Cerén Archaeological Site, a Maya village buried by ash about 600 AD",
+"surf": "El Tunco and El Zonte (Bitcoin Beach) surf breaks",
+"city": "Santa Tecla"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "sv/SV-LI",
+"capLL": [
+[
+-89.279,
+13.674
+]
+]
+},
+{
+"iso": "SV-PA",
+"id": "SV-PA",
+"name": "La Paz",
+"names": [
+"La Paz",
+"La Paz Department",
+"Departamento de La Paz"
+],
+"capitals": [
+"Zacatecoluca"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-PA",
+"info": {
+"abbr": "PA",
+"kind": "Department",
+"pop": 318374,
+"popYear": "2024",
+"area": 1224,
+"flag": true,
+"facts": {
+"known": "Zacatecoluca, the international airport and the Costa del Sol",
+"surf": "The Costa del Sol beaches",
+"volcano": "San Vicente volcano's south side"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "sv/SV-PA",
+"capLL": [
+[
+-88.868,
+13.508
+]
+]
+},
+{
+"iso": "SV-UN",
+"id": "SV-UN",
+"name": "La Unión",
+"names": [
+"La Unión",
+"La Union",
+"La Unión Department",
+"Departamento de La Unión"
+],
+"capitals": [
+"La Unión",
+"La Union"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-UN",
+"info": {
+"abbr": "UN",
+"kind": "Department",
+"pop": 224375,
+"popYear": "2024",
+"area": 2074,
+"flag": true,
+"facts": {
+"known": "The Gulf of Fonseca, La Unión's port and the Conchagua volcano; its islands are shared and disputed with Honduras and Nicaragua",
+"volcano": "Conchagua volcano over the gulf",
+"surf": "Las Tunas beach and the gulf's islands (Meanguera)"
+},
+"coastal": true,
+"borders": [
+"Honduras"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "sv/SV-UN",
+"capLL": [
+[
+-87.844,
+13.337
+]
+]
+},
+{
+"iso": "SV-MO",
+"id": "SV-MO",
+"name": "Morazán",
+"names": [
+"Morazán",
+"Morazan",
+"Morazán Department",
+"Departamento de Morazán"
+],
+"capitals": [
+"San Francisco Gotera",
+"Gotera"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-MO",
+"info": {
+"abbr": "MO",
+"kind": "Department",
+"pop": 169784,
+"popYear": "2024",
+"area": 1447,
+"flag": true,
+"facts": {
+"known": "The El Mozote memorial, the war's worst massacre (1981), and Perquín's revolution museum",
+"site": "El Mozote and the Museum of the Revolution in Perquín",
+"volcano": "The Morazán highlands"
+},
+"coastal": false,
+"borders": [
+"Honduras"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "sv/SV-MO",
+"capLL": [
+[
+-88.104,
+13.697
+]
+]
+},
+{
+"iso": "SV-SM",
+"id": "SV-SM",
+"name": "San Miguel",
+"names": [
+"San Miguel",
+"San Miguel Department",
+"Departamento de San Miguel"
+],
+"capitals": [
+"San Miguel"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-SM",
+"info": {
+"abbr": "SM",
+"kind": "Department",
+"pop": 447634,
+"popYear": "2024",
+"area": 2077,
+"flag": false,
+"facts": {
+"known": "San Miguel, the east's hub, and its carnival",
+"festival": "The Carnaval de San Miguel (November)",
+"volcano": "San Miguel volcano (Chaparrastique)",
+"site": "Quelepa's ruins",
+"surf": "El Cuco beach",
+"city": "San Miguel"
+},
+"coastal": false,
+"borders": [
+"Honduras"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "sv/SV-SM",
+"capLL": [
+[
+-88.178,
+13.483
+]
+]
+},
+{
+"iso": "SV-SS",
+"id": "SV-SS",
+"name": "San Salvador",
+"names": [
+"San Salvador",
+"San Salvador Department",
+"Departamento de San Salvador"
+],
+"capitals": [
+"San Salvador"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-SS",
+"info": {
+"abbr": "SS",
+"kind": "Department",
+"pop": 1563371,
+"popYear": "2024",
+"area": 886,
+"flag": true,
+"facts": {
+"demonym": "Salvadoran (Guanaco)",
+"dish": "Pupusas (stuffed corn tortillas), the national dish",
+"drink": "Coffee and horchata de morro",
+"festival": "The Fiestas Agostinas for the Divino Salvador del Mundo (August)",
+"club": "Alianza FC",
+"landmark": "The Metropolitan Cathedral and the National Palace",
+"historic": "San Salvador, founded in 1525",
+"known": "The capital, in the 'Valley of the Hammocks' under the San Salvador volcano",
+"person": "Saint Óscar Romero (archbishop of San Salvador, killed in 1980)",
+"company": "Banco Agrícola and Grupo Poma",
+"volcano": "San Salvador volcano (El Boquerón) and Lake Ilopango",
+"site": "The Metropolitan Cathedral, Romero's tomb"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "sv/SV-SS",
+"capLL": [
+[
+-89.188,
+13.699
+]
+]
+},
+{
+"iso": "SV-SV",
+"id": "SV-SV",
+"name": "San Vicente",
+"names": [
+"San Vicente",
+"San Vicente Department",
+"Departamento de San Vicente"
+],
+"capitals": [
+"San Vicente"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-SV",
+"info": {
+"abbr": "SV",
+"kind": "Department",
+"pop": 161857,
+"popYear": "2024",
+"area": 1184,
+"flag": true,
+"facts": {
+"known": "San Vicente and its twin-peaked volcano",
+"volcano": "San Vicente volcano (Chichontepec)",
+"site": "San Vicente's clock tower and El Pilar church"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "sv/SV-SV",
+"capLL": [
+[
+-88.785,
+13.641
+]
+]
+},
+{
+"iso": "SV-SA",
+"id": "SV-SA",
+"name": "Santa Ana",
+"names": [
+"Santa Ana",
+"Santa Ana Department",
+"Departamento de Santa Ana"
+],
+"capitals": [
+"Santa Ana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-SA",
+"info": {
+"abbr": "SA",
+"kind": "Department",
+"pop": 552938,
+"popYear": "2024",
+"area": 2023,
+"flag": true,
+"facts": {
+"volcano": "Santa Ana volcano (Ilamatepec), the highest, and Lake Coatepeque",
+"site": "Tazumal and Casa Blanca (Maya), and Santa Ana's Gothic cathedral",
+"known": "The second city, coffee and Lake Coatepeque",
+"surf": "Coffee of the Apaneca-Ilamatepec range"
+},
+"coastal": false,
+"borders": [
+"Guatemala",
+"Honduras"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "sv/SV-SA",
+"capLL": [
+[
+-89.559,
+13.994
+]
+]
+},
+{
+"iso": "SV-SO",
+"id": "SV-SO",
+"name": "Sonsonate",
+"names": [
+"Sonsonate",
+"Sonsonate Department",
+"Departamento de Sonsonate"
+],
+"capitals": [
+"Sonsonate"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-SO",
+"info": {
+"abbr": "SO",
+"kind": "Department",
+"pop": 470455,
+"popYear": "2024",
+"area": 1225,
+"flag": false,
+"facts": {
+"known": "Sonsonate, Juayúa's food fair and the Ruta de las Flores",
+"festival": "Juayúa's weekend food festival",
+"volcano": "Izalco, 'the Lighthouse of the Pacific'",
+"site": "Izalco's colonial churches",
+"surf": "Los Cóbanos reef and coffee on the Ruta de las Flores"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "sv/SV-SO",
+"capLL": [
+[
+-89.724,
+13.719
+]
+]
+},
+{
+"iso": "SV-US",
+"id": "SV-US",
+"name": "Usulután",
+"names": [
+"Usulután",
+"Usulutan",
+"Usulután Department",
+"Departamento de Usulután"
+],
+"capitals": [
+"Usulután",
+"Usulutan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SV-US",
+"info": {
+"abbr": "US",
+"kind": "Department",
+"pop": 325494,
+"popYear": "2024",
+"area": 2130,
+"flag": true,
+"facts": {
+"known": "The Bay of Jiquilisco's mangroves and coffee",
+"volcano": "Usulután volcano and Laguna de Alegría",
+"surf": "Jiquilisco Bay and Las Flores beach",
+"site": "Usulután's colonial church"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "sv/SV-US",
+"capLL": [
+[
+-88.443,
+13.345
+]
+]
+}
+]
