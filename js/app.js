@@ -521,6 +521,10 @@
     mu: { a3: "MUS", name: "Mauritius", noun: "district", nouns: "districts", Nouns: "Districts and islands", style: "mauritius", count: 12, noFlags: true, lang: "Mauritian Creole", cont: "Africa",
       credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Mountain, lagoon or reef", "nature"], ["Heritage of the people", "heritage"], ["Sugar, tourism or the dodo", "trade"]] },
+    // Seychelles: the 4 island groups of the census (geoBoundaries, credited), the outer groups in insets; no flag games
+    sc: { a3: "SYC", name: "Seychelles", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "seychelles", count: 4, noFlags: true, lang: "Seychellois Creole", cont: "Africa",
+      credit: "Island groups: geoBoundaries, CC BY 4.0.",
+      specials: [["Beach or reef", "beach"], ["Wildlife", "wildlife"], ["The island group's history", "history"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

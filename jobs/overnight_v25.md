@@ -156,3 +156,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   taps right.
   - Decisions to check: **the Chagos treaty isn't in force** (checked 2026-12-06), so the Chagos isn't drawn as Mauritius;
     the plan's grey Chagos and Tromelin are a line on Port Louis's card instead (too far for the builder's insets).
+- **Seychelles** ([Seychelles_plan.md](../Seychelles_plan.md)): **4 island groups** (Mahé, Praslin, La Digue and the Inner
+  Islands, the Outer Islands, its far groups in 4 insets), geoBoundaries (credited); **the 2022 census** by group (119,878);
+  no flag games. `--maps sc`: 4 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; the insets and islands tap right.
+  - Decisions to check: the outer groups as one part (the census counts them together), not four.

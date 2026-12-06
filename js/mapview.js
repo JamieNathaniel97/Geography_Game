@@ -317,6 +317,8 @@
     caboverde: { name: "Cabo Verde", factory: () => d3.geoTransverseMercator().rotate([24, 0]), wrap: false, fit: true },
     // Mauritius: transverse Mercator on 57.6°E
     mauritius: { name: "Mauritius", factory: () => d3.geoTransverseMercator().rotate([-57.6, 0]), wrap: false, fit: true },
+    // Seychelles: transverse Mercator on 55.5°E
+    seychelles: { name: "Seychelles", factory: () => d3.geoTransverseMercator().rotate([-55.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

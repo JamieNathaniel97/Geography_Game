@@ -1,0 +1,293 @@
+[
+{
+"iso": "SC-LD",
+"id": "SC-LD",
+"name": "La Digue and Inner Islands",
+"names": [
+"La Digue and Inner Islands",
+"La Digue",
+"Inner Islands"
+],
+"capitals": [
+"La Passe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SC-LD",
+"info": {
+"abbr": "LD",
+"kind": "Island group",
+"pop": 3934,
+"popYear": "2022",
+"area": 41,
+"flag": false,
+"facts": {
+"beach": "Anse Source d'Argent's granite boulders",
+"wildlife": "The paradise flycatcher of La Digue's Veuve Reserve",
+"known": "La Passe, ox carts and bicycles on La Digue; Silhouette, North and Frégate islands"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 4
+},
+"flagKey": "sc/SC-LD",
+"anchorLL": [
+55.232,
+-4.488
+],
+"capLL": [
+[
+55.829,
+-4.356
+]
+]
+},
+{
+"iso": "SC-MA",
+"id": "SC-MA",
+"name": "Mahé",
+"names": [
+"Mahé",
+"Mahe",
+"Mahé Island"
+],
+"capitals": [
+"Victoria"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SC-MA",
+"info": {
+"abbr": "MA",
+"kind": "Island (the capital)",
+"pop": 105505,
+"popYear": "2022",
+"area": 159,
+"flag": false,
+"facts": {
+"demonym": "Seychellois",
+"dialect": "Seychellois Creole (Kreol), English and French",
+"dish": "Fish curry with rice, and ladob (plantain in coconut milk)",
+"drink": "SeyBrew beer and bacca (cane spirit)",
+"club": "St Michel United",
+"landmark": "Victoria's Clock Tower (1903), modelled on London's 'Little Ben'",
+"high": "Morne Seychellois (905 m), the highest point",
+"known": "Victoria, one of the world's smallest capitals, and nine in ten Seychellois",
+"beach": "Beau Vallon and Anse Intendance",
+"wildlife": "Morne Seychellois National Park's mist forest",
+"history": "Settled by the French from 1770; British from 1814"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 4
+},
+"flagKey": "sc/SC-MA",
+"anchorLL": [
+55.441,
+-4.65
+],
+"capLL": [
+[
+55.452,
+-4.62
+]
+]
+},
+{
+"iso": "SC-OU",
+"id": "SC-OU",
+"name": "Outer Islands",
+"names": [
+"Outer Islands",
+"Outer Islands of Seychelles",
+"Aldabra",
+"Amirantes"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SC-OU",
+"info": {
+"abbr": "OU",
+"kind": "Island group",
+"pop": 1032,
+"popYear": "2022",
+"area": 207,
+"flag": false,
+"facts": {
+"unesco": "Aldabra Atoll",
+"wildlife": "Aldabra's 100,000 giant tortoises",
+"known": "Coral islands and atolls from the Amirantes to Aldabra, 1,100 km from Mahé; Bird and Denis to the north",
+"history": "Old coconut plantations on Coëtivy and Alphonse",
+"beach": "Alphonse's flats and Desroches' beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 4
+},
+"flagKey": "sc/SC-OU",
+"anchorLL": [
+54.863,
+-5.328
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+55.0,
+-5.45
+],
+"square": true,
+"ring": [
+[
+54.712,
+-5.65
+],
+[
+55.287,
+-5.65
+],
+[
+55.287,
+-5.25
+],
+[
+54.712,
+-5.25
+]
+]
+},
+{
+"center": [
+55.55,
+-5.45
+],
+"square": true,
+"ring": [
+[
+55.365,
+-5.695
+],
+[
+55.735,
+-5.695
+],
+[
+55.735,
+-5.205
+],
+[
+55.365,
+-5.205
+]
+]
+},
+{
+"center": [
+54.85,
+-4.1
+],
+"square": true,
+"ring": [
+[
+54.673,
+-4.345
+],
+[
+55.027,
+-4.345
+],
+[
+55.027,
+-3.855
+],
+[
+54.673,
+-3.855
+]
+]
+},
+{
+"center": [
+56.05,
+-5.35
+],
+"square": true,
+"ring": [
+[
+55.87,
+-5.57
+],
+[
+56.23,
+-5.57
+],
+[
+56.23,
+-5.13
+],
+[
+55.87,
+-5.13
+]
+]
+}
+]
+},
+{
+"iso": "SC-PR",
+"id": "SC-PR",
+"name": "Praslin",
+"names": [
+"Praslin",
+"Praslin Island"
+],
+"capitals": [
+"Baie Sainte Anne",
+"Grand'Anse"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SC-PR",
+"info": {
+"abbr": "PR",
+"kind": "Island group",
+"pop": 9407,
+"popYear": "2022",
+"area": 41,
+"flag": false,
+"facts": {
+"unesco": "Vallée de Mai Nature Reserve",
+"wildlife": "The coco de mer palm and the black parrot of the Vallée de Mai",
+"beach": "Anse Lazio",
+"known": "Baie Sainte Anne and Grand'Anse; Curieuse island's giant tortoises"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 4
+},
+"flagKey": "sc/SC-PR",
+"anchorLL": [
+55.742,
+-4.332
+],
+"capLL": [
+[
+55.763,
+-4.328
+]
+]
+}
+]
