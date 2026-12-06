@@ -114,3 +114,7 @@ Built on the `overnight3` branch (the user: "do v19"), one commit per country, n
   every capital has a dot, tap accuracy 100% / 97% / 100%.
   - Decisions to check: the departments' census figures are 107,055 below the national total (their sum used); the 97%
     at ×2.5 is taps on the lakes (Cerrón Grande, Ilopango's edge).
+- **Haiti** ([Haiti_plan.md](../Haiti_plan.md)): 10 departments, Natural Earth; IHSI's 2015 estimates (10,911,819); no flag
+  games; Navassa Island in the window with its dispute card. `--maps ht`: 10 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Navassa's tap opens its dispute card.
+  - Decisions to check: the 2015 estimates (the latest by department in the downloads; the last census was 2003).
