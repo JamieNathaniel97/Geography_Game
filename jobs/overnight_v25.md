@@ -132,3 +132,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (2,007,201); no flag games. `--maps ls`: 10 parts, all open their card, no names cross-accepted, every capital has a dot,
   tap accuracy 100% / 100% / 100%; South Africa's map (Lesotho as an enclave) still passes.
   - Decisions to check: Quthing's capital is Moyeni (Quthing town, accepted too).
+- **Botswana** ([Botswana_plan.md](../Botswana_plan.md)): 10 districts, geoBoundaries' sub-districts grouped (public
+  domain); the 2022 census, the towns added to their districts (2,359,609); no flag games. `--maps bw`: 10 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Gaborone sits in South-East (whose seat is Ramotswa), as the plan's towns-in-districts rule gives.

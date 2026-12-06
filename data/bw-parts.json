@@ -1,0 +1,464 @@
+[
+{
+"iso": "BW-CE",
+"id": "BW-CE",
+"name": "Central",
+"names": [
+"Central",
+"Central District"
+],
+"capitals": [
+"Serowe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-CE",
+"info": {
+"abbr": "CE",
+"kind": "District",
+"pop": 706135,
+"popYear": "2022",
+"area": 147730,
+"flag": false,
+"facts": {
+"nature": "The Makgadikgadi Pans, among the largest salt flats on Earth",
+"known": "Serowe, the Bangwato capital, and Palapye",
+"person": "Seretse Khama, the first president, born at Serowe",
+"wonder": "The Khama Rhino Sanctuary",
+"group": "Tswana (Bangwato) and Kalanga",
+"trade": "Diamonds at Orapa and Letlhakane, and copper-nickel at Selebi-Phikwe"
+},
+"coastal": false,
+"borders": [
+"South Africa",
+"Zimbabwe"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "bw/BW-CE",
+"capLL": [
+[
+26.711,
+-22.388
+]
+]
+},
+{
+"iso": "BW-CH",
+"id": "BW-CH",
+"name": "Chobe",
+"names": [
+"Chobe",
+"Chobe District"
+],
+"capitals": [
+"Kasane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-CH",
+"info": {
+"abbr": "CH",
+"kind": "District",
+"pop": 28743,
+"popYear": "2022",
+"area": 20800,
+"flag": false,
+"facts": {
+"wonder": "Chobe National Park's elephant herds",
+"known": "Kasane, near Kazungula, where four countries almost meet",
+"nature": "The Chobe river and its floodplains",
+"group": "Basubiya"
+},
+"coastal": false,
+"borders": [
+"Namibia",
+"Zimbabwe"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "bw/BW-CH",
+"capLL": [
+[
+25.15,
+-17.817
+]
+]
+},
+{
+"iso": "BW-GH",
+"id": "BW-GH",
+"name": "Ghanzi",
+"names": [
+"Ghanzi",
+"Ghanzi District"
+],
+"capitals": [
+"Ghanzi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-GH",
+"info": {
+"abbr": "GH",
+"kind": "District",
+"pop": 56555,
+"popYear": "2022",
+"area": 117910,
+"flag": false,
+"facts": {
+"nature": "The Central Kalahari Game Reserve",
+"known": "Ghanzi, the cattle town of the Kalahari",
+"group": "San (Basarwa) and Bakgalagadi",
+"trade": "Cattle ranching"
+},
+"coastal": false,
+"borders": [
+"Namibia",
+"South Africa"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "bw/BW-GH",
+"capLL": [
+[
+21.783,
+-21.7
+]
+]
+},
+{
+"iso": "BW-KG",
+"id": "BW-KG",
+"name": "Kgalagadi",
+"names": [
+"Kgalagadi",
+"Kgalagadi District"
+],
+"capitals": [
+"Tsabong",
+"Tshabong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-KG",
+"info": {
+"abbr": "KG",
+"kind": "District",
+"pop": 58857,
+"popYear": "2022",
+"area": 105200,
+"flag": false,
+"facts": {
+"nature": "The red dunes of the Kgalagadi Transfrontier Park",
+"known": "Tsabong and the southern Kalahari",
+"group": "Bakgalagadi and San"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "bw/BW-KG",
+"capLL": [
+[
+22.4,
+-26.017
+]
+]
+},
+{
+"iso": "BW-KL",
+"id": "BW-KL",
+"name": "Kgatleng",
+"names": [
+"Kgatleng",
+"Kgatleng District"
+],
+"capitals": [
+"Mochudi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-KL",
+"info": {
+"abbr": "KL",
+"kind": "District",
+"pop": 121882,
+"popYear": "2022",
+"area": 7960,
+"flag": false,
+"facts": {
+"known": "Mochudi, the Bakgatla capital",
+"group": "Tswana (Bakgatla)",
+"trade": "Cattle"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "bw/BW-KL",
+"capLL": [
+[
+26.15,
+-24.383
+]
+]
+},
+{
+"iso": "BW-KW",
+"id": "BW-KW",
+"name": "Kweneng",
+"names": [
+"Kweneng",
+"Kweneng District"
+],
+"capitals": [
+"Molepolole"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-KW",
+"info": {
+"abbr": "KW",
+"kind": "District",
+"pop": 387983,
+"popYear": "2022",
+"area": 31100,
+"flag": false,
+"facts": {
+"known": "Molepolole, one of the largest villages in Africa",
+"historic": "Livingstone's mission at Kolobeng (1847)",
+"group": "Tswana (Bakwena)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "bw/BW-KW",
+"capLL": [
+[
+25.495,
+-24.407
+]
+]
+},
+{
+"iso": "BW-NE",
+"id": "BW-NE",
+"name": "North-East",
+"names": [
+"North-East",
+"North-East District",
+"North East",
+"Northeast"
+],
+"capitals": [
+"Masunga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-NE",
+"info": {
+"abbr": "NE",
+"kind": "District",
+"pop": 172769,
+"popYear": "2022",
+"area": 5120,
+"flag": false,
+"facts": {
+"known": "Masunga, and Francistown, the second city",
+"group": "Kalanga",
+"trade": "Gold, mined in the Tati district since the 1860s"
+},
+"coastal": false,
+"borders": [
+"Zimbabwe"
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "bw/BW-NE",
+"notTypo": [
+"North-West",
+"South-East"
+],
+"capLL": [
+[
+27.448,
+-20.624
+]
+]
+},
+{
+"iso": "BW-NW",
+"id": "BW-NW",
+"name": "North-West",
+"names": [
+"North-West",
+"North-West District",
+"North West",
+"Northwest",
+"Ngamiland"
+],
+"capitals": [
+"Maun"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-NW",
+"info": {
+"abbr": "NW",
+"kind": "District",
+"pop": 198436,
+"popYear": "2022",
+"area": 109130,
+"flag": false,
+"facts": {
+"unesco": "Okavango Delta; Tsodilo",
+"nature": "The Okavango Delta, the world's largest inland delta",
+"known": "Maun, the gateway to the Okavango",
+"group": "Tswana (Batawana), Bayei and Hambukushu",
+"trade": "Cattle and safari tourism"
+},
+"coastal": false,
+"borders": [
+"Namibia"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "bw/BW-NW",
+"notTypo": [
+"North-East"
+],
+"capLL": [
+[
+23.416,
+-19.983
+]
+]
+},
+{
+"iso": "BW-SE",
+"id": "BW-SE",
+"name": "South-East",
+"names": [
+"South-East",
+"South-East District",
+"South East",
+"Southeast"
+],
+"capitals": [
+"Ramotswa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-SE",
+"info": {
+"abbr": "SE",
+"kind": "District",
+"pop": 387537,
+"popYear": "2022",
+"area": 1780,
+"flag": false,
+"facts": {
+"demonym": "Motswana (plural Batswana)",
+"dialect": "Setswana and English",
+"dish": "Seswaa (pounded beef) with pap",
+"drink": "Chibuku (sorghum beer) and ginger beer",
+"club": "Township Rollers and Gaborone United",
+"landmark": "The Three Dikgosi Monument in Gaborone",
+"known": "Ramotswa, and Gaborone, the capital, with Lobatse",
+"company": "Debswana (diamonds) and Botswana Railways",
+"group": "Tswana (Balete and Batlokwa), with every group"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "bw/BW-SE",
+"notTypo": [
+"North-East"
+],
+"capLL": [
+[
+25.87,
+-24.871
+]
+]
+},
+{
+"iso": "BW-SO",
+"id": "BW-SO",
+"name": "Southern",
+"names": [
+"Southern",
+"Southern District"
+],
+"capitals": [
+"Kanye"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BW-SO",
+"info": {
+"abbr": "SO",
+"kind": "District",
+"pop": 240712,
+"popYear": "2022",
+"area": 28470,
+"flag": false,
+"facts": {
+"known": "Kanye, the Bangwaketse capital",
+"group": "Tswana (Bangwaketse and Barolong)",
+"trade": "Diamonds at Jwaneng, the world's richest diamond mine by value"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "bw/BW-SO",
+"capLL": [
+[
+25.332,
+-24.982
+]
+]
+}
+]

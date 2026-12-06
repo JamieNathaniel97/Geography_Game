@@ -503,6 +503,9 @@
     // Lesotho: 10 districts (Natural Earth); no flag games
     ls: { a3: "LSO", name: "Lesotho", noun: "district", nouns: "districts", Nouns: "Districts", style: "lesotho", count: 10, noFlags: true, lang: "Sesotho", cont: "Africa",
       specials: [["Mountain, pass or waterfall", "mountain"], ["Basotho heritage", "heritage"], ["Water or wool", "water"]] },
+    // Botswana: 10 districts (geoBoundaries sub-districts, public domain); no flag games
+    bw: { a3: "BWA", name: "Botswana", noun: "district", nouns: "districts", Nouns: "Districts", style: "botswana", count: 10, noFlags: true, lang: "Setswana", cont: "Africa",
+      specials: [["Delta, pan or desert", "nature"], ["Main group", "group"], ["Diamonds or cattle", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
