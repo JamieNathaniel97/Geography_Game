@@ -432,6 +432,10 @@
     td: { a3: "TCD", name: "Chad", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "chad", count: 23, noFlags: true, lang: "Arabic", cont: "Africa",
       credit: "Provinces: geoBoundaries (UNHCR), CC BY 4.0.",
       specials: [["Lake, desert or plateau", "feature"], ["Main ethnic group", "ethnic"], ["Wildlife park", "park"]] },
+    // Burkina Faso: the 17 regions of the July 2025 decree, dissolved from geoBoundaries provinces (credited); no flag games
+    bf: { a3: "BFA", name: "Burkina Faso", noun: "region", nouns: "regions", Nouns: "Regions", style: "burkina", count: 17, noFlags: true, lang: "Mooré", cont: "Africa",
+      credit: "Regions: geoBoundaries provinces, CC BY 4.0.",
+      specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom or chief", "kingdom"], ["Craft, film or festival", "craft"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

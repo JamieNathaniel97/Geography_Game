@@ -2,7 +2,7 @@
 
 Libya, Chad, Niger, Burkina Faso and Mauritania. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all five built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -129,3 +129,13 @@ Built on the `overnight4` branch (the user: "do v21"), one commit per country, n
   accuracy 100% / 100% / 100%; N'Djamena taps right with no circle needed.
   - Decisions to check: the 2023 projections come from a Wikipedia table that cites no source for the column (the latest
     set for all 23; Wikidata's 2019 ones lack three provinces).
+- **Burkina Faso** ([Burkina_Faso_plan.md](../Burkina_Faso_plan.md)): **the 17 regions of the July 2025 decree built** (not the
+  13: the decree made the regions of whole provinces, so geoBoundaries' 45 provinces (credited) are dissolved into them), under
+  their new names with the old ones accepted; the 2019 census by province, added up (20,487,979); no flag games. `--maps
+  bf`: 17 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%;
+  Kadiogo taps right.
+  - Decisions to check: the 17 rather than the plan's fallback of 13 (no source draws them, but they're exact from the
+    provinces); the old names Boucle du Mouhoun, Est and Sahel accepted for Bankui, Goulmou and Liptako, the regions that
+    kept their seats.
+
+**All five built** (2026-12-06), one commit each on `overnight4`, not pushed.

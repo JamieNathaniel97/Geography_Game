@@ -1,0 +1,806 @@
+[
+{
+"iso": "BF-01",
+"id": "BF-01",
+"name": "Bankui",
+"names": [
+"Bankui",
+"Bankui Region",
+"Région du Bankui",
+"Boucle du Mouhoun"
+],
+"capitals": [
+"Dédougou",
+"Dedougou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 1034441,
+"popYear": "2019",
+"area": 19722,
+"flag": false,
+"facts": {
+"known": "Dédougou and the cotton country of the Mouhoun's bend (most of the old Boucle du Mouhoun)",
+"river": "Mouhoun (Black Volta)",
+"ethnic": "Bwa and Marka",
+"craft": "FESTIMA, the festival of masks at Dédougou"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 4,
+"of": 17
+},
+"flagKey": "bf/BF-01",
+"capLL": [
+[
+-3.461,
+12.463
+]
+]
+},
+{
+"iso": "BF-13",
+"id": "BF-13",
+"name": "Djôrô",
+"names": [
+"Djôrô",
+"Djoro",
+"Djôrô Region",
+"Région du Djôrô",
+"Sud-Ouest",
+"Sud-Ouest Region"
+],
+"capitals": [
+"Gaoua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 874030,
+"popYear": "2019",
+"area": 16153,
+"flag": false,
+"facts": {
+"unesco": "Ruins of Loropéni",
+"known": "Gaoua and the Lobi country; formerly Sud-Ouest",
+"ethnic": "Lobi, Dagara and Birifor",
+"craft": "The djoro, the Lobi initiation that gave the region its name"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Ghana"
+],
+"areaRank": 9,
+"of": 17
+},
+"flagKey": "bf/BF-13",
+"capLL": [
+[
+-3.183,
+10.333
+]
+]
+},
+{
+"iso": "BF-08",
+"id": "BF-08",
+"name": "Goulmou",
+"names": [
+"Goulmou",
+"Goulmou Region",
+"Région du Goulmou",
+"Est"
+],
+"capitals": [
+"Fada N'Gourma",
+"Fada",
+"Fada N'gourma",
+"Fada Ngourma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 554914,
+"popYear": "2019",
+"area": 18143,
+"flag": false,
+"facts": {
+"known": "Fada N'Gourma, the gateway to the east (the heart of the old Est)",
+"ethnic": "Gourmantché",
+"kingdom": "The Gulmu kingdom of the Gourmantché, at Fada N'Gourma"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Togo"
+],
+"areaRank": 7,
+"of": 17
+},
+"flagKey": "bf/BF-08",
+"capLL": [
+[
+0.349,
+12.062
+]
+]
+},
+{
+"iso": "BF-09",
+"id": "BF-09",
+"name": "Guiriko",
+"names": [
+"Guiriko",
+"Guiriko Region",
+"Région du Guiriko",
+"Hauts-Bassins",
+"Hauts-Bassins Region",
+"Gwiriko"
+],
+"capitals": [
+"Bobo-Dioulasso",
+"Bobo Dioulasso",
+"Bobo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 2238375,
+"popYear": "2019",
+"area": 25343,
+"flag": false,
+"facts": {
+"kingdom": "The Gwiriko kingdom of the Ouattara (18th century), which gave the region its name",
+"landmark": "The Grand Mosque of Bobo-Dioulasso (mud brick, about 1893)",
+"known": "Bobo-Dioulasso, the second city, and its old quarter (Kibidwé); formerly Hauts-Bassins",
+"ethnic": "Bobo and Dioula",
+"craft": "The National Culture Week (Semaine Nationale de la Culture), every two years",
+"company": "SOFITEX, the cotton company"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 1,
+"of": 17
+},
+"flagKey": "bf/BF-09",
+"capLL": [
+[
+-4.297,
+11.178
+]
+]
+},
+{
+"iso": "BF-03",
+"id": "BF-03",
+"name": "Kadiogo",
+"names": [
+"Kadiogo",
+"Kadiogo Region",
+"Région du Kadiogo",
+"Centre",
+"Centre Region"
+],
+"capitals": [
+"Ouagadougou",
+"Ouaga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 3032668,
+"popYear": "2019",
+"area": 2869,
+"flag": false,
+"facts": {
+"demonym": "Burkinabè",
+"dialect": "Mooré, Dioula and Fulfulde; French",
+"dish": "Tô (millet or sorghum porridge) with sauce, and riz gras",
+"drink": "Dolo (millet beer) and bissap",
+"club": "Étoile Filante and ASFA Yennenga",
+"festival": "FESPACO, Africa's biggest film festival (every two years)",
+"landmark": "The Place des Cinéastes and the Mogho Naba's palace",
+"known": "The capital, Ouagadougou ('Ouaga'); formerly the Centre region",
+"company": "SONABEL and Air Burkina",
+"historic": "The Mossi kingdom of Ouagadougou",
+"ethnic": "Mossi, with every group",
+"kingdom": "The Mogho Naba, king of the Mossi, and his Friday morning ceremony",
+"craft": "SIAO, the international arts and crafts fair"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 17
+},
+"flagKey": "bf/BF-03",
+"capLL": [
+[
+-1.52,
+12.37
+]
+]
+},
+{
+"iso": "BF-05",
+"id": "BF-05",
+"name": "Kuilsé",
+"names": [
+"Kuilsé",
+"Kuilse",
+"Kuilsé Region",
+"Région du Kuilsé",
+"Centre-Nord",
+"Centre-Nord Region"
+],
+"capitals": [
+"Kaya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 1872126,
+"popYear": "2019",
+"area": 19677,
+"flag": false,
+"facts": {
+"known": "Kaya, its leatherwork, and families displaced by the conflict; formerly Centre-Nord",
+"wonder": "Lake Bam, the largest natural lake",
+"ethnic": "Mossi",
+"craft": "Kaya's leatherwork"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 17
+},
+"flagKey": "bf/BF-05",
+"capLL": [
+[
+-1.084,
+13.092
+]
+]
+},
+{
+"iso": "BF-12",
+"id": "BF-12",
+"name": "Liptako",
+"names": [
+"Liptako",
+"Liptako Region",
+"Région du Liptako",
+"Sahel"
+],
+"capitals": [
+"Dori"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 731274,
+"popYear": "2019",
+"area": 23155,
+"flag": false,
+"facts": {
+"known": "Dori and Gorom-Gorom in the Sahel, hit by jihadist attacks (the heart of the old Sahel)",
+"historic": "The Fulani emirate of Liptako (19th century), at Dori",
+"ethnic": "Fulani and Tuareg",
+"craft": "Gorom-Gorom's Thursday market"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Niger"
+],
+"areaRank": 2,
+"of": 17
+},
+"flagKey": "bf/BF-12",
+"capLL": [
+[
+-0.034,
+14.035
+]
+]
+},
+{
+"iso": "BF-04",
+"id": "BF-04",
+"name": "Nakambé",
+"names": [
+"Nakambé",
+"Nakambe",
+"Nakambé Region",
+"Région du Nakambé",
+"Centre-Est",
+"Centre-Est Region"
+],
+"capitals": [
+"Tenkodogo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 1578075,
+"popYear": "2019",
+"area": 14710,
+"flag": false,
+"facts": {
+"river": "Nakambé (White Volta)",
+"known": "Tenkodogo and the Bissa country; formerly Centre-Est",
+"ethnic": "Bissa and Mossi",
+"kingdom": "Tenkodogo, one of the oldest Mossi kingdoms"
+},
+"coastal": false,
+"borders": [
+"Ghana",
+"Togo"
+],
+"areaRank": 10,
+"of": 17
+},
+"flagKey": "bf/BF-04",
+"capLL": [
+[
+-0.37,
+11.78
+]
+]
+},
+{
+"iso": "BF-06",
+"id": "BF-06",
+"name": "Nando",
+"names": [
+"Nando",
+"Nando Region",
+"Région du Nando",
+"Centre-Ouest",
+"Centre-Ouest Region"
+],
+"capitals": [
+"Koudougou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 1659339,
+"popYear": "2019",
+"area": 21752,
+"flag": false,
+"facts": {
+"known": "Koudougou, the third city; formerly Centre-Ouest",
+"ethnic": "Gurunsi (Lyele, Nuni) and Mossi"
+},
+"coastal": false,
+"borders": [
+"Ghana"
+],
+"areaRank": 3,
+"of": 17
+},
+"flagKey": "bf/BF-06",
+"capLL": [
+[
+-2.363,
+12.253
+]
+]
+},
+{
+"iso": "BF-07",
+"id": "BF-07",
+"name": "Nazinon",
+"names": [
+"Nazinon",
+"Nazinon Region",
+"Région du Nazinon",
+"Centre-Sud",
+"Centre-Sud Region"
+],
+"capitals": [
+"Manga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 788341,
+"popYear": "2019",
+"area": 11457,
+"flag": false,
+"facts": {
+"known": "Manga, Pô and the Kassena country; formerly Centre-Sud",
+"wonder": "The elephants of the Nazinga game ranch",
+"ethnic": "Kassena and Mossi",
+"craft": "The painted houses of the Kassena at Tiébélé"
+},
+"coastal": false,
+"borders": [
+"Ghana"
+],
+"areaRank": 15,
+"of": 17
+},
+"flagKey": "bf/BF-07",
+"capLL": [
+[
+-1.073,
+11.664
+]
+]
+},
+{
+"iso": "BF-11",
+"id": "BF-11",
+"name": "Oubri",
+"names": [
+"Oubri",
+"Oubri Region",
+"Région du Oubri",
+"Plateau-Central",
+"Plateau-Central Region",
+"Plateau Central"
+],
+"capitals": [
+"Ziniaré",
+"Ziniare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 977510,
+"popYear": "2019",
+"area": 8545,
+"flag": false,
+"facts": {
+"known": "Ziniaré and the Laongo granite sculpture park; formerly Plateau-Central",
+"ethnic": "Mossi",
+"kingdom": "Oubri, grandson of Ouédraogo and founder of the kingdom of Ouagadougou",
+"craft": "The Laongo granite sculpture symposium"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 17
+},
+"flagKey": "bf/BF-11",
+"capLL": [
+[
+-1.298,
+12.582
+]
+]
+},
+{
+"iso": "BF-SIR",
+"id": "BF-SIR",
+"name": "Sirba",
+"names": [
+"Sirba",
+"Sirba Region",
+"Région du Sirba"
+],
+"capitals": [
+"Bogandé",
+"Bogande"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-SIR",
+"info": {
+"abbr": "SIR",
+"kind": "Region",
+"pop": 781481,
+"popYear": "2019",
+"area": 13513,
+"flag": false,
+"facts": {
+"known": "One of the regions of the July 2025 decree: Bogandé and the Gnagna",
+"ethnic": "Gourmantché and Fulani"
+},
+"coastal": false,
+"borders": [
+"Niger"
+],
+"areaRank": 13,
+"of": 17
+},
+"flagKey": "bf/BF-SIR",
+"capLL": [
+[
+-0.138,
+12.969
+]
+]
+},
+{
+"iso": "BF-SOM",
+"id": "BF-SOM",
+"name": "Soum",
+"names": [
+"Soum",
+"Soum Region",
+"Région du Soum"
+],
+"capitals": [
+"Djibo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-SOM",
+"info": {
+"abbr": "SOM",
+"kind": "Region",
+"pop": 363633,
+"popYear": "2019",
+"area": 12205,
+"flag": false,
+"facts": {
+"known": "One of the regions of the July 2025 decree: Djibo, besieged in the jihadist conflict",
+"ethnic": "Fulani"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 14,
+"of": 17
+},
+"flagKey": "bf/BF-SOM",
+"capLL": [
+[
+-1.631,
+14.102
+]
+]
+},
+{
+"iso": "BF-SRU",
+"id": "BF-SRU",
+"name": "Sourou",
+"names": [
+"Sourou",
+"Sourou Region",
+"Région du Sourou"
+],
+"capitals": [
+"Tougan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-SRU",
+"info": {
+"abbr": "SRU",
+"kind": "Region",
+"pop": 863692,
+"popYear": "2019",
+"area": 14611,
+"flag": false,
+"facts": {
+"known": "One of the regions of the July 2025 decree: Tougan and the Sourou valley's irrigated farms",
+"river": "Sourou",
+"ethnic": "San (Samo) and Marka"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 11,
+"of": 17
+},
+"flagKey": "bf/BF-SRU",
+"capLL": [
+[
+-3.067,
+13.067
+]
+]
+},
+{
+"iso": "BF-02",
+"id": "BF-02",
+"name": "Tannounyan",
+"names": [
+"Tannounyan",
+"Tannounyan Region",
+"Région du Tannounyan",
+"Cascades",
+"Cascades Region"
+],
+"capitals": [
+"Banfora"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 812062,
+"popYear": "2019",
+"area": 18424,
+"flag": false,
+"facts": {
+"wonder": "The Karfiguéla falls (the Banfora cascades) and the Sindou Peaks",
+"known": "Banfora, its sugar cane and waterfalls; formerly Cascades",
+"company": "SN-SOSUCO, the sugar company",
+"ethnic": "Senufo, Turka and Gouin"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Mali"
+],
+"areaRank": 6,
+"of": 17
+},
+"flagKey": "bf/BF-02",
+"capLL": [
+[
+-4.758,
+10.633
+]
+]
+},
+{
+"iso": "BF-TAP",
+"id": "BF-TAP",
+"name": "Tapoa",
+"names": [
+"Tapoa",
+"Tapoa Region",
+"Région du Tapoa"
+],
+"capitals": [
+"Diapaga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-TAP",
+"info": {
+"abbr": "TAP",
+"kind": "Region",
+"pop": 605110,
+"popYear": "2019",
+"area": 14572,
+"flag": false,
+"facts": {
+"known": "One of the regions of the July 2025 decree: Diapaga and W National Park",
+"unesco": "W-Arly-Pendjari Complex",
+"wonder": "W and Arly National Parks, with elephants and lions",
+"ethnic": "Gourmantché"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Niger"
+],
+"areaRank": 12,
+"of": 17
+},
+"flagKey": "bf/BF-TAP",
+"capLL": [
+[
+1.789,
+12.071
+]
+]
+},
+{
+"iso": "BF-10",
+"id": "BF-10",
+"name": "Yaadga",
+"names": [
+"Yaadga",
+"Yaadga Region",
+"Région du Yaadga",
+"Nord",
+"Nord Region"
+],
+"capitals": [
+"Ouahigouya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BF-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 1720908,
+"popYear": "2019",
+"area": 16414,
+"flag": false,
+"facts": {
+"known": "Ouahigouya, capital of the Yatenga kingdom; formerly Nord",
+"ethnic": "Mossi and Fulani",
+"kingdom": "The Mossi kingdom of Yatenga, ruled from Ouahigouya"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 8,
+"of": 17
+},
+"flagKey": "bf/BF-10",
+"capLL": [
+[
+-2.421,
+13.583
+]
+]
+}
+]
