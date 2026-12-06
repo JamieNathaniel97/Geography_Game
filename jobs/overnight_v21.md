@@ -2,7 +2,7 @@
 
 Libya, Chad, Niger, Burkina Faso and Mauritania. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all five built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -101,3 +101,41 @@ user's approval).
 - **Niger:** **OSM admin level 4** (ODbL): the 7 regions and Niamey (8); geoBoundaries has only 6, Natural Earth 8.
 - **Burkina Faso:** **To check: the 2025 reform's 17 regions aren't drawn anywhere yet** (OSM and geoBoundaries both have the 13): build the 13, as the plan's fallback, and record it. ADM2 the 45 provinces (CC BY, for later).
 - **Mauritania:** **OSM admin level 4** (ODbL): the 15 regions with Nouakchott's three; geoBoundaries' 13 are CC BY-SA (not used), Natural Earth 13.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "do v21"), one commit per country, not pushed.
+
+- **Mauritania** ([Mauritania_plan.md](../Mauritania_plan.md)): 15 regions (Nouakchott in three), OpenStreetMap (credited); the
+  2023 census (4,927,532; Tagant's figure from the list article); no flag games. `--maps mr`: 15 parts, all open their
+  card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Nouakchott's three regions tap
+  right with no circles needed.
+  - Decisions to check: the three Nouakchott regions' seats are given as their main communes (Tevragh Zeina, Dar Naim,
+    Arafat).
+- **Niger** ([Niger_plan.md](../Niger_plan.md)): 7 regions and Niamey, OpenStreetMap (credited; Niamey cut out of Tillabéri);
+  INS Niger's 2020 estimates by region (24,166,090; the census is 2012); no flag games. `--maps ne`: 8 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Niamey taps right with no
+  circle needed.
+  - Decisions to check: the 2020 estimates (the latest set for all eight) rather than Wikidata's 2024 figure for Niamey alone.
+- **Libya** ([Libya_plan.md](../Libya_plan.md)): 22 districts, Natural Earth (public domain; five renamed from their 2001
+  codes); the Bureau of Statistics' 2020 figures (6,931,061; the last census is 2006); no flag games. Tripolitania,
+  Cyrenaica and Fezzan as a region filter. `--maps ly`: 22 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Tripoli, Jafara and Zawiya tap right; the filters show 9, 7 and 6.
+  - Decisions to check: Natural Earth's shapes, though the 2007 boundaries are poorly documented (no source agrees with
+    the official areas; OpenStreetMap's 23 are a muddle); Tifinagh names on three western districts' cards.
+- **Chad** ([Chad_plan.md](../Chad_plan.md)): **23 provinces built** (N'Djamena among them; the old single Ennedi was split in
+  2012), geoBoundaries (UNHCR, credited); INSEED's projections for 1 July 2023 (16,822,485); no flag games. The Aouzou Strip
+  on Tibesti's card. `--maps td`: 23 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; N'Djamena taps right with no circle needed.
+  - Decisions to check: the 2023 projections come from a Wikipedia table that cites no source for the column (the latest
+    set for all 23; Wikidata's 2019 ones lack three provinces).
+- **Burkina Faso** ([Burkina_Faso_plan.md](../Burkina_Faso_plan.md)): **the 17 regions of the July 2025 decree built** (not the
+  13: the decree made the regions of whole provinces, so geoBoundaries' 45 provinces (credited) are dissolved into them), under
+  their new names with the old ones accepted; the 2019 census by province, added up (20,487,979); no flag games. `--maps
+  bf`: 17 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%;
+  Kadiogo taps right.
+  - Decisions to check: the 17 rather than the plan's fallback of 13 (no source draws them, but they're exact from the
+    provinces); the old names Boucle du Mouhoun, Est and Sahel accepted for Bankui, Goulmou and Liptako, the regions that
+    kept their seats.
+
+**All five built** (2026-12-06), one commit each on `overnight4`, not pushed.

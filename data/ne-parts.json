@@ -1,0 +1,404 @@
+[
+{
+"iso": "NE-1",
+"id": "NE-1",
+"name": "Agadez",
+"names": [
+"Agadez",
+"Agadez Region",
+"Région de Agadez",
+"Yankin Agadez"
+],
+"capitals": [
+"Agadez",
+"Agades"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-1",
+"info": {
+"abbr": "1",
+"kind": "Region",
+"pop": 687540,
+"popYear": "2020",
+"area": 667799,
+"flag": false,
+"facts": {
+"local": "Yankin Agadez",
+"unesco": "Air and Ténéré Natural Reserves; Historic Centre of Agadez",
+"landmark": "The Grand Mosque of Agadez and its 27 m mud-brick minaret",
+"high": "Mont Idoukal-n-Taghès (2,022 m), Niger's highest",
+"wonder": "The Ténéré's dunes, where the Tree of Ténéré once stood alone",
+"historic": "The Sultanate of Agadez (from the 15th century), on the caravan routes",
+"known": "Agadez, the Aïr Mountains, the Ténéré and Arlit's uranium",
+"company": "The uranium mines at Arlit",
+"desert": "The Aïr Mountains and the Ténéré desert",
+"ethnic": "Tuareg",
+"town": "Agadez, gateway to the Sahara; the Cure Salée at In-Gall"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Chad",
+"Libya",
+"Mali"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "ne/NE-1",
+"capLL": [
+[
+7.991,
+16.974
+]
+]
+},
+{
+"iso": "NE-2",
+"id": "NE-2",
+"name": "Diffa",
+"names": [
+"Diffa",
+"Diffa Region",
+"Région de Diffa",
+"Yankin Diffa"
+],
+"capitals": [
+"Diffa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-2",
+"info": {
+"abbr": "2",
+"kind": "Region",
+"pop": 837290,
+"popYear": "2020",
+"area": 156906,
+"flag": false,
+"facts": {
+"local": "Yankin Diffa",
+"known": "Diffa, the Komadougou Yobé river and the Lake Chad basin; attacks by Boko Haram since 2015",
+"river": "Komadougou Yobé",
+"company": "The Agadem oil fields",
+"ethnic": "Kanuri, Fulani and Toubou",
+"desert": "The Sahara's southern edge"
+},
+"coastal": false,
+"borders": [
+"Chad",
+"Nigeria"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "ne/NE-2",
+"capLL": [
+[
+12.611,
+13.316
+]
+]
+},
+{
+"iso": "NE-3",
+"id": "NE-3",
+"name": "Dosso",
+"names": [
+"Dosso",
+"Dosso Region",
+"Région de Dosso",
+"Yankin Dosso"
+],
+"capitals": [
+"Dosso"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-3",
+"info": {
+"abbr": "3",
+"kind": "Region",
+"pop": 2873180,
+"popYear": "2020",
+"area": 33850,
+"flag": false,
+"facts": {
+"local": "Yankin Dosso",
+"known": "Dosso and its traditional ruler, the Djermakoye",
+"historic": "The Zarma chiefdom of Dosso, ruled by the Djermakoye",
+"river": "Niger",
+"ethnic": "Zarma",
+"town": "Gaya, the border market with Benin and Nigeria"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Nigeria"
+],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "ne/NE-3",
+"capLL": [
+[
+3.194,
+13.049
+]
+]
+},
+{
+"iso": "NE-4",
+"id": "NE-4",
+"name": "Maradi",
+"names": [
+"Maradi",
+"Maradi Region",
+"Région de Maradi",
+"Yankin Maradi"
+],
+"capitals": [
+"Maradi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-4",
+"info": {
+"abbr": "4",
+"kind": "Region",
+"pop": 4796950,
+"popYear": "2020",
+"area": 41796,
+"flag": false,
+"facts": {
+"local": "Yankin Maradi",
+"known": "Maradi, Niger's trading capital, linked to Kano in Nigeria",
+"historic": "Maradi, founded by Hausa rulers of Katsina in exile (19th century)",
+"ethnic": "Hausa",
+"town": "Maradi, the economic capital"
+},
+"coastal": false,
+"borders": [
+"Nigeria"
+],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "ne/NE-4",
+"capLL": [
+[
+7.102,
+13.5
+]
+]
+},
+{
+"iso": "NE-8",
+"id": "NE-8",
+"name": "Niamey",
+"names": [
+"Niamey",
+"Niamey Capital District",
+"Communauté urbaine de Niamey"
+],
+"capitals": [
+"Niamey"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-8",
+"info": {
+"abbr": "8",
+"kind": "Capital district",
+"pop": 1447860,
+"popYear": "2020",
+"area": 402,
+"flag": false,
+"facts": {
+"local": "Niamey",
+"demonym": "Nigerien",
+"dialect": "Zarma (Djerma) and Hausa; French",
+"dish": "Dambou (millet couscous with moringa) and kilishi (spiced dried meat)",
+"drink": "Bissap (hibiscus) and strong green tea",
+"club": "AS FAN and Sahel SC",
+"landmark": "The Grand Mosque and the National Museum (with the Tree of Ténéré's trunk)",
+"historic": "Niamey, a village made the colony's capital in 1926",
+"known": "The capital on the Niger river",
+"river": "Niger",
+"ethnic": "Zarma, with every group",
+"town": "The Grand Marché and the Petit Marché"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "ne/NE-8",
+"capLL": [
+[
+2.111,
+13.512
+]
+]
+},
+{
+"iso": "NE-5",
+"id": "NE-5",
+"name": "Tahoua",
+"names": [
+"Tahoua",
+"Tahoua Region",
+"Région de Tahoua",
+"Yankin Tahoua"
+],
+"capitals": [
+"Tahoua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-5",
+"info": {
+"abbr": "5",
+"kind": "Region",
+"pop": 4692990,
+"popYear": "2020",
+"area": 113371,
+"flag": false,
+"facts": {
+"local": "Yankin Tahoua",
+"known": "Tahoua and the farmland and herders of the Ader",
+"ethnic": "Hausa and Tuareg"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Nigeria"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "ne/NE-5",
+"capLL": [
+[
+5.269,
+14.889
+]
+]
+},
+{
+"iso": "NE-6",
+"id": "NE-6",
+"name": "Tillabéri",
+"names": [
+"Tillabéri",
+"Tillaberi",
+"Tillabéri Region",
+"Région de Tillabéri",
+"Yankin Tillabéri",
+"Tillabery"
+],
+"capitals": [
+"Tillabéri",
+"Tillaberi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-6",
+"info": {
+"abbr": "6",
+"kind": "Region",
+"pop": 3839210,
+"popYear": "2020",
+"area": 97251,
+"flag": false,
+"facts": {
+"local": "Yankin Tillabéri",
+"unesco": "W-Arly-Pendjari Complex (W National Park)",
+"wonder": "The last West African giraffes, at Kouré",
+"river": "Niger",
+"known": "Tillabéri, W National Park and the Kouré giraffes; attacks in the 'three borders' area",
+"ethnic": "Zarma and Songhai",
+"town": "Ayorou's Sunday market on the Niger"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Burkina Faso",
+"Mali"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "ne/NE-6",
+"capLL": [
+[
+1.453,
+14.212
+]
+]
+},
+{
+"iso": "NE-7",
+"id": "NE-7",
+"name": "Zinder",
+"names": [
+"Zinder",
+"Zinder Region",
+"Région de Zinder",
+"Yankin Zinder"
+],
+"capitals": [
+"Zinder"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NE-7",
+"info": {
+"abbr": "7",
+"kind": "Region",
+"pop": 4991070,
+"popYear": "2020",
+"area": 155778,
+"flag": false,
+"facts": {
+"local": "Yankin Zinder",
+"historic": "Zinder, capital of the Sultanate of Damagaram and of the colony until 1926",
+"landmark": "The Sultan's Palace in Zinder's old quarter (Birni)",
+"known": "Zinder, the old capital, and its Birni and Zengou quarters",
+"company": "SORAZ, Niger's oil refinery",
+"ethnic": "Hausa and Kanuri",
+"town": "Zinder's Birni, the old walled town"
+},
+"coastal": false,
+"borders": [
+"Nigeria"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "ne/NE-7",
+"capLL": [
+[
+8.988,
+13.805
+]
+]
+}
+]

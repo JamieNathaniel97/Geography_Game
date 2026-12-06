@@ -48,6 +48,11 @@ T.run(async () => {
     la: [[[102.6, 17.97], "Vientiane Prefecture"]], af: [[[69.6, 35.35], "Panjshir"], [[66.0, 33.8], "Daykundi"], [[69.3, 33.6], "Paktia"]],
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
+    ne: [[[2.11, 13.52], "Niamey"]],
+    bf: [[[-1.54, 12.37], "Kadiogo"]],
+    td: [[[15.05, 12.12], "N'Djamena"]],
+    ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
+    mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
   for (const [ll, want] of SPOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
@@ -118,6 +123,7 @@ T.run(async () => {
   }
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
+    ly: [["tri", 9], ["cyr", 7], ["fez", 6]],
     mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];
   for (const [key, want] of GRP || []) {
     await T.start("explore", `${R}-${key}`, "flat", D); await W(700);

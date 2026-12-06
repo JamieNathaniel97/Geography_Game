@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-SEN","geometry":{"type":"Polygon","q":[[-171000,147000,0,2646,46,78,38,30,136,138,8,24,74,84,20698,0,0,-3000,-21000,0]],"s":4}}],"coast":{"type":"LineString","q":[-150000,147000,-21000,0,0,2646,46,78,38,30,136,138,8,24,74,84],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

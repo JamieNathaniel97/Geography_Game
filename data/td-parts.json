@@ -1,0 +1,1085 @@
+[
+{
+"iso": "TD-BG",
+"id": "TD-BG",
+"name": "Bahr el Gazel",
+"names": [
+"Bahr el Gazel",
+"Bahr el Gazel Province",
+"Barh el Gazel",
+"Bahr el-Gazel",
+"Barh-el-Ghazal",
+"Bahr el Ghazal"
+],
+"capitals": [
+"Moussoro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-BG",
+"info": {
+"abbr": "BG",
+"kind": "Province",
+"pop": 407256,
+"popYear": "2023",
+"area": 58525,
+"flag": false,
+"facts": {
+"local": "بحر الغزال",
+"feature": "The Bahr el Gazel, a dry valley that once carried Lake Chad's water north",
+"ethnic": "Daza (Goran) and Arabs",
+"known": "Moussoro and the Sahel's camel herders"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 23
+},
+"flagKey": "td/TD-BG",
+"capLL": [
+[
+16.49,
+13.641
+]
+]
+},
+{
+"iso": "TD-BA",
+"id": "TD-BA",
+"name": "Batha",
+"names": [
+"Batha",
+"Batha Province"
+],
+"capitals": [
+"Ati"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-BA",
+"info": {
+"abbr": "BA",
+"kind": "Province",
+"pop": 748395,
+"popYear": "2023",
+"area": 93732,
+"flag": false,
+"facts": {
+"local": "البطحاء",
+"feature": "Lake Fitri, a Sahel lake and wetland",
+"known": "Ati and Lake Fitri",
+"ethnic": "Arabs and Bilala"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 23
+},
+"flagKey": "td/TD-BA",
+"capLL": [
+[
+18.334,
+13.212
+]
+]
+},
+{
+"iso": "TD-BO",
+"id": "TD-BO",
+"name": "Borkou",
+"names": [
+"Borkou",
+"Borkou Province"
+],
+"capitals": [
+"Faya-Largeau",
+"Faya",
+"Faya Largeau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-BO",
+"info": {
+"abbr": "BO",
+"kind": "Province",
+"pop": 154865,
+"popYear": "2023",
+"area": 271513,
+"flag": false,
+"facts": {
+"local": "بوركو",
+"wonder": "The Bodélé Depression, the dustiest place on Earth",
+"feature": "The Djourab desert and Faya's palm groves",
+"ethnic": "Tebu (Daza)",
+"known": "Faya-Largeau, the oasis town of the north, and the Djourab, where the skull of Toumaï (about 7 million years old) was found in 2001"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 23
+},
+"flagKey": "td/TD-BO",
+"capLL": [
+[
+19.11,
+17.924
+]
+]
+},
+{
+"iso": "TD-CB",
+"id": "TD-CB",
+"name": "Chari-Baguirmi",
+"names": [
+"Chari-Baguirmi",
+"Chari-Baguirmi Province",
+"Chari Baguirmi"
+],
+"capitals": [
+"Massenya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-CB",
+"info": {
+"abbr": "CB",
+"kind": "Province",
+"pop": 884924,
+"popYear": "2023",
+"area": 47226,
+"flag": false,
+"facts": {
+"local": "شاري باقرمي",
+"historic": "The Sultanate of Baguirmi, ruled from Massenya",
+"river": "Chari",
+"known": "Massenya, the old Baguirmi capital"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 11,
+"of": 23
+},
+"flagKey": "td/TD-CB",
+"capLL": [
+[
+16.17,
+11.403
+]
+]
+},
+{
+"iso": "TD-EE",
+"id": "TD-EE",
+"name": "Ennedi-Est",
+"names": [
+"Ennedi-Est",
+"Ennedi-Est Province",
+"Ennedi Est",
+"East Ennedi",
+"Ennedi East"
+],
+"capitals": [
+"Amdjarass",
+"Am Djarass"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-EE",
+"info": {
+"abbr": "EE",
+"kind": "Province",
+"pop": 175321,
+"popYear": "2023",
+"area": 81696,
+"flag": false,
+"facts": {
+"local": "إنيدي الشرقية",
+"unesco": "Ennedi Massif: Natural and Cultural Landscape",
+"feature": "The Ennedi plateau's eastern side",
+"known": "Amdjarass, on the way to the Sudan border",
+"ethnic": "Zaghawa and Bideyat"
+},
+"coastal": false,
+"borders": [
+"Libya",
+"Sudan"
+],
+"areaRank": 5,
+"of": 23
+},
+"flagKey": "td/TD-EE",
+"notTypo": [
+"Ennedi-Ouest"
+],
+"capLL": [
+[
+22.833,
+16.067
+]
+]
+},
+{
+"iso": "TD-EO",
+"id": "TD-EO",
+"name": "Ennedi-Ouest",
+"names": [
+"Ennedi-Ouest",
+"Ennedi-Ouest Province",
+"Ennedi Ouest",
+"West Ennedi",
+"Ennedi West"
+],
+"capitals": [
+"Fada"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-EO",
+"info": {
+"abbr": "EO",
+"kind": "Province",
+"pop": 109753,
+"popYear": "2023",
+"area": 117686,
+"flag": false,
+"facts": {
+"local": "إنيدي الغربية",
+"unesco": "Lakes of Ounianga; Ennedi Massif: Natural and Cultural Landscape",
+"feature": "The Ennedi plateau's sandstone arches and the Ounianga lakes",
+"wonder": "The Guelta d'Archei, a desert pool, home to some of the Sahara's last crocodiles",
+"known": "Fada, the Ennedi plateau and the Ounianga lakes",
+"ethnic": "Tebu and Bideyat"
+},
+"coastal": false,
+"borders": [
+"Libya"
+],
+"areaRank": 3,
+"of": 23
+},
+"flagKey": "td/TD-EO",
+"notTypo": [
+"Ennedi-Est"
+],
+"capLL": [
+[
+21.583,
+17.183
+]
+]
+},
+{
+"iso": "TD-GR",
+"id": "TD-GR",
+"name": "Guéra",
+"names": [
+"Guéra",
+"Guera",
+"Guéra Province"
+],
+"capitals": [
+"Mongo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-GR",
+"info": {
+"abbr": "GR",
+"kind": "Province",
+"pop": 824161,
+"popYear": "2023",
+"area": 62678,
+"flag": false,
+"facts": {
+"local": "قيرا",
+"known": "Mongo and the granite hills of the Guéra",
+"ethnic": "Hadjerai peoples"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 23
+},
+"flagKey": "td/TD-GR",
+"capLL": [
+[
+18.693,
+12.184
+]
+]
+},
+{
+"iso": "TD-HL",
+"id": "TD-HL",
+"name": "Hadjer-Lamis",
+"names": [
+"Hadjer-Lamis",
+"Hadjer-Lamis Province",
+"Hadjer Lamis"
+],
+"capitals": [
+"Massakory",
+"Massakori"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-HL",
+"info": {
+"abbr": "HL",
+"kind": "Province",
+"pop": 870231,
+"popYear": "2023",
+"area": 31376,
+"flag": false,
+"facts": {
+"local": "حجر لميس",
+"known": "Massakory and the farmland north of the capital",
+"ethnic": "Arabs and Kotoko"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 14,
+"of": 23
+},
+"flagKey": "td/TD-HL",
+"capLL": [
+[
+15.729,
+12.996
+]
+]
+},
+{
+"iso": "TD-KA",
+"id": "TD-KA",
+"name": "Kanem",
+"names": [
+"Kanem",
+"Kanem Province"
+],
+"capitals": [
+"Mao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-KA",
+"info": {
+"abbr": "KA",
+"kind": "Province",
+"pop": 505839,
+"popYear": "2023",
+"area": 70516,
+"flag": false,
+"facts": {
+"local": "كانم",
+"historic": "The Kanem Empire (from about the 9th century)",
+"ethnic": "Kanembu and Arabs",
+"known": "Mao, seat of the Alifa (sultan) of Kanem"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Niger",
+"Nigeria"
+],
+"areaRank": 6,
+"of": 23
+},
+"flagKey": "td/TD-KA",
+"capLL": [
+[
+15.313,
+14.119
+]
+]
+},
+{
+"iso": "TD-LC",
+"id": "TD-LC",
+"name": "Lac",
+"names": [
+"Lac",
+"Lac Province",
+"Lake"
+],
+"capitals": [
+"Bol"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-LC",
+"info": {
+"abbr": "LC",
+"kind": "Province",
+"pop": 509258,
+"popYear": "2023",
+"area": 20543,
+"flag": false,
+"facts": {
+"local": "البحيرة",
+"feature": "Lake Chad, a tenth of its size in the 1960s, with its islands",
+"ethnic": "Kanembu and Buduma (Yedina)",
+"known": "Bol and the islands of Lake Chad; attacks by Boko Haram"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 17,
+"of": 23
+},
+"flagKey": "td/TD-LC",
+"capLL": [
+[
+14.714,
+13.459
+]
+]
+},
+{
+"iso": "TD-LO",
+"id": "TD-LO",
+"name": "Logone Occidental",
+"names": [
+"Logone Occidental",
+"Logone Occidental Province",
+"Logone-Occidental",
+"West Logone",
+"Western Logone"
+],
+"capitals": [
+"Moundou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-LO",
+"info": {
+"abbr": "LO",
+"kind": "Province",
+"pop": 1053958,
+"popYear": "2023",
+"area": 8969,
+"flag": false,
+"facts": {
+"local": "لوقون الغربية",
+"known": "Moundou, Chad's second city, and its brewery (Gala beer)",
+"company": "Brasseries du Logone (Gala)",
+"river": "Logone",
+"ethnic": "Ngambaye (Sara)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 23
+},
+"flagKey": "td/TD-LO",
+"notTypo": [
+"Logone Oriental"
+],
+"capLL": [
+[
+16.084,
+8.567
+]
+]
+},
+{
+"iso": "TD-LR",
+"id": "TD-LR",
+"name": "Logone Oriental",
+"names": [
+"Logone Oriental",
+"Logone Oriental Province",
+"Logone-Oriental",
+"East Logone",
+"Eastern Logone"
+],
+"capitals": [
+"Doba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-LR",
+"info": {
+"abbr": "LR",
+"kind": "Province",
+"pop": 1184567,
+"popYear": "2023",
+"area": 24119,
+"flag": false,
+"facts": {
+"local": "لوقون الشرقية",
+"known": "Doba and the oil fields of the south",
+"company": "The Doba oil fields and the Chad–Cameroon pipeline",
+"ethnic": "Sara"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Central African Rep."
+],
+"areaRank": 16,
+"of": 23
+},
+"flagKey": "td/TD-LR",
+"notTypo": [
+"Logone Occidental"
+],
+"capLL": [
+[
+16.851,
+8.66
+]
+]
+},
+{
+"iso": "TD-MA",
+"id": "TD-MA",
+"name": "Mandoul",
+"names": [
+"Mandoul",
+"Mandoul Province"
+],
+"capitals": [
+"Koumra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-MA",
+"info": {
+"abbr": "MA",
+"kind": "Province",
+"pop": 1002346,
+"popYear": "2023",
+"area": 17761,
+"flag": false,
+"facts": {
+"local": "ماندول",
+"known": "Koumra and the cotton country",
+"ethnic": "Sara"
+},
+"coastal": false,
+"borders": [
+"Central African Rep."
+],
+"areaRank": 20,
+"of": 23
+},
+"flagKey": "td/TD-MA",
+"capLL": [
+[
+17.553,
+8.912
+]
+]
+},
+{
+"iso": "TD-ME",
+"id": "TD-ME",
+"name": "Mayo-Kebbi Est",
+"names": [
+"Mayo-Kebbi Est",
+"Mayo-Kebbi Est Province",
+"Mayo-Kebbi East",
+"Mayo Kebbi Est"
+],
+"capitals": [
+"Bongor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-ME",
+"info": {
+"abbr": "ME",
+"kind": "Province",
+"pop": 1179260,
+"popYear": "2023",
+"area": 18458,
+"flag": false,
+"facts": {
+"local": "مايو كيبي الشرقية",
+"known": "Bongor, on the Logone opposite Cameroon",
+"river": "Logone",
+"ethnic": "Massa and Moussey"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 18,
+"of": 23
+},
+"flagKey": "td/TD-ME",
+"notTypo": [
+"Mayo-Kebbi Ouest"
+],
+"capLL": [
+[
+15.372,
+10.281
+]
+]
+},
+{
+"iso": "TD-MO",
+"id": "TD-MO",
+"name": "Mayo-Kebbi Ouest",
+"names": [
+"Mayo-Kebbi Ouest",
+"Mayo-Kebbi Ouest Province",
+"Mayo-Kebbi West",
+"Mayo Kebbi Ouest"
+],
+"capitals": [
+"Pala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-MO",
+"info": {
+"abbr": "MO",
+"kind": "Province",
+"pop": 858593,
+"popYear": "2023",
+"area": 12787,
+"flag": false,
+"facts": {
+"local": "مايو كيبي الغربية",
+"feature": "Lake Léré and the Gauthiot Falls",
+"known": "Pala, Léré and the Gauthiot Falls",
+"ethnic": "Moundang"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 21,
+"of": 23
+},
+"flagKey": "td/TD-MO",
+"notTypo": [
+"Mayo-Kebbi Est"
+],
+"capLL": [
+[
+14.925,
+9.364
+]
+]
+},
+{
+"iso": "TD-MC",
+"id": "TD-MC",
+"name": "Moyen-Chari",
+"names": [
+"Moyen-Chari",
+"Moyen-Chari Province",
+"Middle Chari",
+"Moyen Chari"
+],
+"capitals": [
+"Sarh"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-MC",
+"info": {
+"abbr": "MC",
+"kind": "Province",
+"pop": 902311,
+"popYear": "2023",
+"area": 42307,
+"flag": false,
+"facts": {
+"local": "شاري الأوسط",
+"known": "Sarh, the third city, its sugar and cotton",
+"park": "Manda National Park, near Sarh",
+"river": "Chari",
+"ethnic": "Sara",
+"company": "Compagnie Sucrière du Tchad (sugar, at Banda)"
+},
+"coastal": false,
+"borders": [
+"Central African Rep."
+],
+"areaRank": 12,
+"of": 23
+},
+"flagKey": "td/TD-MC",
+"capLL": [
+[
+18.392,
+9.143
+]
+]
+},
+{
+"iso": "TD-ND",
+"id": "TD-ND",
+"name": "N'Djamena",
+"names": [
+"N'Djamena",
+"NDjamena",
+"N'Djaména",
+"Ndjamena",
+"Ville de N'Djamena"
+],
+"capitals": [
+"N'Djamena",
+"NDjamena",
+"Ndjamena"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-ND",
+"info": {
+"abbr": "ND",
+"kind": "Province (the capital)",
+"pop": 1434592,
+"popYear": "2023",
+"area": 408,
+"flag": false,
+"facts": {
+"local": "انجمينا",
+"demonym": "Chadian",
+"dialect": "Chadian Arabic and French, the official languages; Sara and over 120 others",
+"dish": "Boule (millet or sorghum porridge) with gombo (okra) sauce",
+"drink": "Karkanji (hibiscus) and bili-bili (millet beer)",
+"club": "Renaissance FC and Elect-Sport",
+"landmark": "The Grand Mosque and the Place de la Nation",
+"historic": "Fort-Lamy, founded by the French in 1900, renamed N'Djamena in 1973",
+"known": "The capital where the Chari meets the Logone, opposite Cameroon",
+"river": "Chari and Logone",
+"ethnic": "Every group of the country"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 23,
+"of": 23
+},
+"flagKey": "td/TD-ND",
+"anchorLL": [
+15.054,
+12.163
+],
+"capLL": [
+[
+15.044,
+12.107
+]
+]
+},
+{
+"iso": "TD-OD",
+"id": "TD-OD",
+"name": "Ouaddaï",
+"names": [
+"Ouaddaï",
+"Ouaddai",
+"Ouaddaï Province",
+"Wadai"
+],
+"capitals": [
+"Abéché",
+"Abeche"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-OD",
+"info": {
+"abbr": "OD",
+"kind": "Province",
+"pop": 1102467,
+"popYear": "2023",
+"area": 30790,
+"flag": false,
+"facts": {
+"local": "وداي",
+"historic": "The Sultanate of Wadai, ruled from Abéché until the French took it (1909)",
+"known": "Abéché, the east's main town, and camps for refugees from Sudan's war",
+"ethnic": "Maba"
+},
+"coastal": false,
+"borders": [
+"Sudan"
+],
+"areaRank": 15,
+"of": 23
+},
+"flagKey": "td/TD-OD",
+"capLL": [
+[
+20.832,
+13.829
+]
+]
+},
+{
+"iso": "TD-SA",
+"id": "TD-SA",
+"name": "Salamat",
+"names": [
+"Salamat",
+"Salamat Province"
+],
+"capitals": [
+"Am Timan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-SA",
+"info": {
+"abbr": "SA",
+"kind": "Province",
+"pop": 470256,
+"popYear": "2023",
+"area": 69631,
+"flag": false,
+"facts": {
+"local": "سلامات",
+"park": "Zakouma National Park, where the elephants are recovering",
+"wonder": "Zakouma's herds of elephants and buffalo",
+"known": "Am Timan and Zakouma National Park",
+"ethnic": "Salamat Arabs"
+},
+"coastal": false,
+"borders": [
+"Central African Rep."
+],
+"areaRank": 7,
+"of": 23
+},
+"flagKey": "td/TD-SA",
+"capLL": [
+[
+20.283,
+10.987
+]
+]
+},
+{
+"iso": "TD-SI",
+"id": "TD-SI",
+"name": "Sila",
+"names": [
+"Sila",
+"Sila Province"
+],
+"capitals": [
+"Goz Beïda",
+"Goz Beida"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-SI",
+"info": {
+"abbr": "SI",
+"kind": "Province",
+"pop": 591300,
+"popYear": "2023",
+"area": 36745,
+"flag": false,
+"facts": {
+"local": "سيلا",
+"historic": "The Dar Sila Sultanate",
+"known": "Goz Beïda and the camps for refugees from Darfur",
+"ethnic": "Dadjo and Masalit"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Sudan"
+],
+"areaRank": 13,
+"of": 23
+},
+"flagKey": "td/TD-SI",
+"capLL": [
+[
+21.414,
+12.224
+]
+]
+},
+{
+"iso": "TD-TA",
+"id": "TD-TA",
+"name": "Tandjilé",
+"names": [
+"Tandjilé",
+"Tandjile",
+"Tandjilé Province"
+],
+"capitals": [
+"Laï",
+"Lai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-TA",
+"info": {
+"abbr": "TA",
+"kind": "Province",
+"pop": 1007812,
+"popYear": "2023",
+"area": 17891,
+"flag": false,
+"facts": {
+"local": "تانجيلي",
+"known": "Laï on the Logone and its rice fields",
+"river": "Logone",
+"ethnic": "Sara"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 23
+},
+"flagKey": "td/TD-TA",
+"capLL": [
+[
+16.3,
+9.398
+]
+]
+},
+{
+"iso": "TD-TI",
+"id": "TD-TI",
+"name": "Tibesti",
+"names": [
+"Tibesti",
+"Tibesti Province"
+],
+"capitals": [
+"Bardaï",
+"Bardai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-TI",
+"info": {
+"abbr": "TI",
+"kind": "Province",
+"pop": 52626,
+"popYear": "2023",
+"area": 135896,
+"flag": false,
+"facts": {
+"local": "تبستي",
+"high": "Emi Koussi (3,415 m), Chad's and the Sahara's highest",
+"feature": "The Tibesti Mountains' volcanoes",
+"wonder": "Trou au Natron, a vast volcanic crater",
+"known": "The Tibesti and the Aouzou Strip, claimed by Libya until the International Court of Justice ruled for Chad (1994)",
+"ethnic": "Tebu (Teda)"
+},
+"coastal": false,
+"borders": [
+"Libya",
+"Niger"
+],
+"areaRank": 2,
+"of": 23
+},
+"flagKey": "td/TD-TI",
+"capLL": [
+[
+17.0,
+21.354
+]
+]
+},
+{
+"iso": "TD-WF",
+"id": "TD-WF",
+"name": "Wadi Fira",
+"names": [
+"Wadi Fira",
+"Wadi Fira Province"
+],
+"capitals": [
+"Biltine"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TD-WF",
+"info": {
+"abbr": "WF",
+"kind": "Province",
+"pop": 792394,
+"popYear": "2023",
+"area": 56362,
+"flag": false,
+"facts": {
+"local": "وادي فيرا",
+"known": "Biltine and Iriba; camps for refugees from Darfur",
+"ethnic": "Zaghawa and Tama"
+},
+"coastal": false,
+"borders": [
+"Sudan"
+],
+"areaRank": 10,
+"of": 23
+},
+"flagKey": "td/TD-WF",
+"capLL": [
+[
+20.923,
+14.533
+]
+]
+}
+]

@@ -1,0 +1,731 @@
+[
+{
+"iso": "MR-07",
+"id": "MR-07",
+"name": "Adrar",
+"names": [
+"Adrar",
+"Adrar Region"
+],
+"capitals": [
+"Atar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 71623,
+"popYear": "2023",
+"area": 235000,
+"flag": false,
+"facts": {
+"local": "أدرار",
+"unesco": "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
+"wonder": "The Richat Structure, the 'Eye of the Sahara'",
+"landmark": "Chinguetti's Friday mosque",
+"known": "Atar, Chinguetti's libraries and the Adrar plateau's dunes and palm groves",
+"caravan": "Chinguetti and Ouadane, old caravan towns with libraries of manuscripts",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic",
+"historic": "The Almoravids, who set out from the western Sahara in the 11th century"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"W. Sahara"
+],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "mr/MR-07",
+"capLL": [
+[
+-13.05,
+20.517
+]
+]
+},
+{
+"iso": "MR-03",
+"id": "MR-03",
+"name": "Assaba",
+"names": [
+"Assaba",
+"Assaba Region"
+],
+"capitals": [
+"Kiffa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 451804,
+"popYear": "2023",
+"area": 36600,
+"flag": false,
+"facts": {
+"local": "لعصابة",
+"known": "Kiffa, a market town famous for its glass beads",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "mr/MR-03",
+"capLL": [
+[
+-11.4,
+16.617
+]
+]
+},
+{
+"iso": "MR-05",
+"id": "MR-05",
+"name": "Brakna",
+"names": [
+"Brakna",
+"Brakna Region"
+],
+"capitals": [
+"Aleg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 391310,
+"popYear": "2023",
+"area": 33000,
+"flag": false,
+"facts": {
+"local": "لبراكنة",
+"known": "Aleg, Boghé and the Senegal river valley",
+"river": "Senegal",
+"group": "Moors and Haalpulaar"
+},
+"coastal": false,
+"borders": [
+"Senegal"
+],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "mr/MR-05",
+"capLL": [
+[
+-13.917,
+17.05
+]
+]
+},
+{
+"iso": "MR-08",
+"id": "MR-08",
+"name": "Dakhlet Nouadhibou",
+"names": [
+"Dakhlet Nouadhibou",
+"Dakhlet Nouadhibou Region",
+"Nouadhibou"
+],
+"capitals": [
+"Nouadhibou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-08",
+"info": {
+"abbr": "08",
+"kind": "Region",
+"pop": 184459,
+"popYear": "2023",
+"area": 23090,
+"flag": false,
+"facts": {
+"local": "داخلة نواذيبو",
+"unesco": "Banc d'Arguin National Park",
+"wonder": "Banc d'Arguin's flats, with millions of wintering birds, and Cap Blanc's monk seals",
+"known": "Nouadhibou, the fishing capital, and its ship graveyard",
+"company": "SNIM, the iron-ore company",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic",
+"coast": "Nouadhibou's fishing port and the iron-ore terminal, where the ore train ends",
+"caravan": "The Imraguen, who fish Banc d'Arguin with the help of dolphins"
+},
+"coastal": true,
+"borders": [
+"W. Sahara"
+],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "mr/MR-08",
+"capLL": [
+[
+-17.03,
+20.93
+]
+]
+},
+{
+"iso": "MR-04",
+"id": "MR-04",
+"name": "Gorgol",
+"names": [
+"Gorgol",
+"Gorgol Region"
+],
+"capitals": [
+"Kaédi",
+"Kaedi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 442490,
+"popYear": "2023",
+"area": 13600,
+"flag": false,
+"facts": {
+"local": "كوركول",
+"known": "Kaédi, farming the Senegal river's floodplain",
+"river": "Senegal and Gorgol",
+"group": "Haalpulaar (Fulani) and Moors"
+},
+"coastal": false,
+"borders": [
+"Senegal"
+],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "mr/MR-04",
+"capLL": [
+[
+-13.5,
+16.15
+]
+]
+},
+{
+"iso": "MR-10",
+"id": "MR-10",
+"name": "Guidimaka",
+"names": [
+"Guidimaka",
+"Guidimaka Region",
+"Guidimakha"
+],
+"capitals": [
+"Sélibaby",
+"Selibaby"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-10",
+"info": {
+"abbr": "10",
+"kind": "Region",
+"pop": 363075,
+"popYear": "2023",
+"area": 10300,
+"flag": false,
+"facts": {
+"local": "غيديماغا",
+"known": "Sélibaby, the greenest corner, on the borders with Senegal and Mali",
+"river": "Senegal",
+"group": "Soninke"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Senegal"
+],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "mr/MR-10",
+"capLL": [
+[
+-12.183,
+15.15
+]
+]
+},
+{
+"iso": "MR-01",
+"id": "MR-01",
+"name": "Hodh Ech Chargui",
+"names": [
+"Hodh Ech Chargui",
+"Hodh Ech Chargui Region",
+"Hodh El Chargui",
+"Hodh Ech Chargi"
+],
+"capitals": [
+"Néma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 625643,
+"popYear": "2023",
+"area": 182700,
+"flag": false,
+"facts": {
+"local": "الحوض الشرقي",
+"unesco": "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
+"caravan": "Oualata, a caravan town with painted houses",
+"historic": "Koumbi Saleh, probably the capital of the Ghana Empire",
+"known": "Néma, Oualata, and the Mbera camp for refugees from Mali",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "mr/MR-01",
+"notTypo": [
+"Hodh El Gharbi"
+],
+"capLL": [
+[
+-7.25,
+16.617
+]
+]
+},
+{
+"iso": "MR-02",
+"id": "MR-02",
+"name": "Hodh El Gharbi",
+"names": [
+"Hodh El Gharbi",
+"Hodh El Gharbi Region",
+"Hodh el Gharbi"
+],
+"capitals": [
+"Ayoun el Atrous",
+"Aioun",
+"Ayoun"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 403091,
+"popYear": "2023",
+"area": 53400,
+"flag": false,
+"facts": {
+"local": "الحوض الغربي",
+"known": "Ayoun el Atrous and the Sahel's herders",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": false,
+"borders": [
+"Mali"
+],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "mr/MR-02",
+"notTypo": [
+"Hodh Ech Chargui"
+],
+"capLL": [
+[
+-9.617,
+16.667
+]
+]
+},
+{
+"iso": "MR-12",
+"id": "MR-12",
+"name": "Inchiri",
+"names": [
+"Inchiri",
+"Inchiri Region"
+],
+"capitals": [
+"Akjoujt"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-12",
+"info": {
+"abbr": "12",
+"kind": "Region",
+"pop": 29484,
+"popYear": "2023",
+"area": 46800,
+"flag": false,
+"facts": {
+"local": "إينشيري",
+"known": "Akjoujt and its copper and gold mine, in the least-populated region",
+"company": "The Guelb Moghrein copper and gold mine at Akjoujt",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "mr/MR-12",
+"capLL": [
+[
+-14.383,
+19.75
+]
+]
+},
+{
+"iso": "MR-14",
+"id": "MR-14",
+"name": "Nouakchott-Nord",
+"names": [
+"Nouakchott-Nord",
+"Nouakchott-Nord Region",
+"Nouakchott Nord",
+"Nouakchott North",
+"North Nouakchott"
+],
+"capitals": [
+"Dar Naim",
+"Dar-Naim",
+"Dar Naïm"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-14",
+"info": {
+"abbr": "14",
+"kind": "Region",
+"pop": 614465,
+"popYear": "2023",
+"area": 306,
+"flag": false,
+"facts": {
+"local": "نواكشوط الشمالية",
+"known": "Dar Naim, Teyarett and Toujounine, the capital's fast-growing north",
+"group": "Every group of the country"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "mr/MR-14",
+"anchorLL": [
+-15.917,
+18.094
+],
+"notTypo": [
+"Nouakchott-Ouest",
+"Nouakchott-Sud"
+],
+"capLL": [
+[
+-15.93,
+18.115
+]
+]
+},
+{
+"iso": "MR-13",
+"id": "MR-13",
+"name": "Nouakchott-Ouest",
+"names": [
+"Nouakchott-Ouest",
+"Nouakchott-Ouest Region",
+"Nouakchott Ouest",
+"Nouakchott West",
+"West Nouakchott"
+],
+"capitals": [
+"Tevragh Zeina",
+"Tevragh-Zeina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-13",
+"info": {
+"abbr": "13",
+"kind": "Region",
+"pop": 204881,
+"popYear": "2023",
+"area": 146,
+"flag": false,
+"facts": {
+"local": "نواكشوط الغربية",
+"demonym": "Mauritanian",
+"dialect": "Hassaniya Arabic; Pulaar, Soninke and Wolof; French",
+"dish": "Thieboudienne (fish and rice) and méchoui (roast lamb)",
+"drink": "Mint tea, poured in three rounds (atai)",
+"club": "ASC Tevragh-Zeïna",
+"landmark": "The Saudi Mosque and the National Museum",
+"historic": "Nouakchott, built from a small village as the new capital from 1958",
+"known": "Tevragh Zeina, Ksar and Sebkha: the capital's government quarter and old town",
+"company": "Mauritania Airlines and Mauritel",
+"group": "Every group of the country",
+"coast": "The fishermen's beach at Sebkha, lined with hundreds of painted pirogues"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "mr/MR-13",
+"anchorLL": [
+-15.992,
+18.135
+],
+"notTypo": [
+"Nouakchott-Nord",
+"Nouakchott-Sud"
+],
+"capLL": [
+[
+-15.99,
+18.105
+]
+]
+},
+{
+"iso": "MR-15",
+"id": "MR-15",
+"name": "Nouakchott-Sud",
+"names": [
+"Nouakchott-Sud",
+"Nouakchott-Sud Region",
+"Nouakchott Sud",
+"Nouakchott South",
+"South Nouakchott"
+],
+"capitals": [
+"Arafat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-15",
+"info": {
+"abbr": "15",
+"kind": "Region",
+"pop": 627415,
+"popYear": "2023",
+"area": 252,
+"flag": false,
+"facts": {
+"local": "نواكشوط الجنوبية",
+"known": "Arafat, El Mina and Riyad, the capital's most populous south",
+"group": "Every group of the country",
+"coast": "The Port of Friendship (Port de l'Amitié), Nouakchott's deep-water port, built with China (1986)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "mr/MR-15",
+"anchorLL": [
+-15.986,
+18.019
+],
+"notTypo": [
+"Nouakchott-Ouest",
+"Nouakchott-Nord"
+],
+"capLL": [
+[
+-15.955,
+18.045
+]
+]
+},
+{
+"iso": "MR-09",
+"id": "MR-09",
+"name": "Tagant",
+"names": [
+"Tagant",
+"Tagant Region"
+],
+"capitals": [
+"Tidjikja",
+"Tidjika"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-09",
+"info": {
+"abbr": "09",
+"kind": "Region",
+"pop": 114760,
+"popYear": "2023",
+"area": 98340,
+"flag": false,
+"facts": {
+"local": "تكانت",
+"unesco": "Ancient Ksour of Ouadane, Chinguetti, Tichitt and Oualata",
+"caravan": "Tichitt, an old caravan town of stone houses",
+"historic": "Dhar Tichitt, stone villages built some 4,000 years ago",
+"known": "Tidjikja and Tichitt on the Tagant plateau",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "mr/MR-09",
+"capLL": [
+[
+-11.417,
+18.55
+]
+]
+},
+{
+"iso": "MR-11",
+"id": "MR-11",
+"name": "Tiris Zemmour",
+"names": [
+"Tiris Zemmour",
+"Tiris Zemmour Region",
+"Tiris Zemour"
+],
+"capitals": [
+"Zouérat",
+"Zouerat",
+"Zouérate"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-11",
+"info": {
+"abbr": "11",
+"kind": "Region",
+"pop": 79129,
+"popYear": "2023",
+"area": 252900,
+"flag": false,
+"facts": {
+"local": "تيرس زمور",
+"high": "Kediet ej Jill (915 m), Mauritania's highest",
+"known": "Zouérat's iron mines and the iron ore train",
+"company": "SNIM's iron-ore mines at Zouérat and F'Derick",
+"coast": "Iron ore from Zouérat, carried to Nouadhibou on one of the world's longest trains",
+"group": "Moors (Beidane and Haratine), speaking Hassaniya Arabic"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Mali",
+"W. Sahara"
+],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "mr/MR-11",
+"capLL": [
+[
+-12.467,
+22.733
+]
+]
+},
+{
+"iso": "MR-06",
+"id": "MR-06",
+"name": "Trarza",
+"names": [
+"Trarza",
+"Trarza Region"
+],
+"capitals": [
+"Rosso"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MR-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 323903,
+"popYear": "2023",
+"area": 67800,
+"flag": false,
+"facts": {
+"local": "الترارزه",
+"known": "Rosso, the ferry to Senegal, and the Senegal delta",
+"river": "Senegal",
+"wonder": "Diawling National Park, wetlands of the Senegal delta",
+"group": "Moors and Wolof"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "mr/MR-06",
+"capLL": [
+[
+-15.8,
+16.5
+]
+]
+}
+]

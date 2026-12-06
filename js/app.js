@@ -416,6 +416,26 @@
     ml: { a3: "MLI", name: "Mali", noun: "region", nouns: "regions", Nouns: "Regions", style: "mali", count: 20, noFlags: true, lang: "Bambara", cont: "Africa",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Old empire or trading city", "empire"], ["Main ethnic group", "ethnic"], ["Music tradition", "music"]] },
+    // Mauritania: 15 regions, Nouakchott in three (OpenStreetMap, credited); no flag games
+    mr: { a3: "MRT", name: "Mauritania", noun: "region", nouns: "regions", Nouns: "Regions", style: "mauritania", count: 15, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert town or caravan heritage", "caravan"], ["Main group", "group"], ["Fishing, iron ore or the coast", "coast"]] },
+    // Niger: 7 regions and Niamey (OpenStreetMap, credited); no flag games
+    ne: { a3: "NER", name: "Niger", noun: "region", nouns: "regions", Nouns: "Regions", style: "niger", count: 8, noFlags: true, lang: "Hausa", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or mountains", "desert"], ["Main ethnic group", "ethnic"], ["Trade or festival town", "town"]] },
+    // Libya: 22 districts (Natural Earth), the 3 historical regions as a region filter; no flag games
+    ly: { a3: "LBY", name: "Libya", noun: "district", nouns: "districts", Nouns: "Districts", style: "libya", count: 22, noFlags: true, lang: "Arabic", cont: "Africa",
+      groupField: "historic", groups: [["tri", "Tripolitania"], ["cyr", "Cyrenaica"], ["fez", "Fezzan"]],
+      specials: [["Ancient site", "site"], ["Desert or oasis", "oasis"], ["Oil field or port", "oil"]] },
+    // Chad: 23 provinces, the capital among them (geoBoundaries, credited); no flag games
+    td: { a3: "TCD", name: "Chad", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "chad", count: 23, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Provinces: geoBoundaries (UNHCR), CC BY 4.0.",
+      specials: [["Lake, desert or plateau", "feature"], ["Main ethnic group", "ethnic"], ["Wildlife park", "park"]] },
+    // Burkina Faso: the 17 regions of the July 2025 decree, dissolved from geoBoundaries provinces (credited); no flag games
+    bf: { a3: "BFA", name: "Burkina Faso", noun: "region", nouns: "regions", Nouns: "Regions", style: "burkina", count: 17, noFlags: true, lang: "Mooré", cont: "Africa",
+      credit: "Regions: geoBoundaries provinces, CC BY 4.0.",
+      specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom or chief", "kingdom"], ["Craft, film or festival", "craft"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

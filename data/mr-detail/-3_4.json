@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-MLI","geometry":{"type":"Polygon","q":[[-90,147,0,3,30,0,0,-3,-30,0]],"s":1}}],"coast":{"type":"LineString","q":[-60,147,-30,0],"s":1},"borders":{"type":"MultiLineString","q":[],"s":0}}

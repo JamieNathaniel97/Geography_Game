@@ -1,0 +1,1052 @@
+[
+{
+"iso": "LY-WA",
+"id": "LY-WA",
+"name": "Al Wahat",
+"names": [
+"Al Wahat",
+"Al Wahat District",
+"Wahat"
+],
+"capitals": [
+"Ajdabiya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-WA",
+"info": {
+"abbr": "WA",
+"kind": "District",
+"pop": 213728,
+"popYear": "2020",
+"area": 103143,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "الواحات",
+"oasis": "The Jalu and Awjila oases",
+"oil": "Brega's oil port and the Sirte Basin's fields",
+"known": "Ajdabiya, the Brega oil port and the Jalu and Awjila oases"
+},
+"coastal": true,
+"borders": [
+"Egypt"
+],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "ly/LY-WA",
+"capLL": [
+[
+20.225,
+30.755
+]
+]
+},
+{
+"iso": "LY-BA",
+"id": "LY-BA",
+"name": "Benghazi",
+"names": [
+"Benghazi",
+"Benghazi District"
+],
+"capitals": [
+"Benghazi",
+"Banghazi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-BA",
+"info": {
+"abbr": "BA",
+"kind": "District",
+"pop": 807255,
+"popYear": "2020",
+"area": 11372,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "بنغازي",
+"club": "Al-Ahly Benghazi and Al-Nasr",
+"known": "Libya's second city, where the 2011 revolution began",
+"site": "Euesperides and Berenice, the Greek cities under Benghazi",
+"company": "The Arabian Gulf Oil Company (AGOCO)",
+"oil": "AGOCO's head office"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "ly/LY-BA",
+"anchorLL": [
+20.825,
+31.311
+],
+"capLL": [
+[
+20.067,
+32.117
+]
+]
+},
+{
+"iso": "LY-BU",
+"id": "LY-BU",
+"name": "Butnan",
+"names": [
+"Butnan",
+"Butnan District",
+"Al Butnan",
+"Al Boutnan"
+],
+"capitals": [
+"Tobruk",
+"Tubruq"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-BU",
+"info": {
+"abbr": "BU",
+"kind": "District",
+"pop": 195088,
+"popYear": "2020",
+"area": 84996,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "البطنان",
+"known": "Tobruk, besieged in the Second World War (1941), and the seat of the eastern parliament",
+"oil": "Tobruk's Marsa al-Hariga oil terminal"
+},
+"coastal": true,
+"borders": [
+"Egypt"
+],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "ly/LY-BU",
+"capLL": [
+[
+23.961,
+32.083
+]
+]
+},
+{
+"iso": "LY-DR",
+"id": "LY-DR",
+"name": "Derna",
+"names": [
+"Derna",
+"Derna District",
+"Darnah"
+],
+"capitals": [
+"Derna",
+"Darnah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-DR",
+"info": {
+"abbr": "DR",
+"kind": "District",
+"pop": 201639,
+"popYear": "2020",
+"area": 31511,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "درنة",
+"known": "Derna, devastated when two dams burst in the 2023 flood"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "ly/LY-DR",
+"capLL": [
+[
+22.637,
+32.767
+]
+]
+},
+{
+"iso": "LY-GT",
+"id": "LY-GT",
+"name": "Ghat",
+"names": [
+"Ghat",
+"Ghat District"
+],
+"capitals": [
+"Ghat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-GT",
+"info": {
+"abbr": "GT",
+"kind": "District",
+"pop": 27675,
+"popYear": "2020",
+"area": 68482,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "غات",
+"unesco": "Rock-Art Sites of Tadrart Acacus",
+"wonder": "The Acacus Mountains' rock art and sandstone arches",
+"oasis": "Ghat, a Tuareg oasis town",
+"known": "Ghat and the Acacus Mountains",
+"dialect": "Tuareg (Tamasheq) and Arabic"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "ly/LY-GT",
+"capLL": [
+[
+10.173,
+24.964
+]
+]
+},
+{
+"iso": "LY-JA",
+"id": "LY-JA",
+"name": "Jabal al Akhdar",
+"names": [
+"Jabal al Akhdar",
+"Jabal al Akhdar District",
+"Al Jabal al Akhdar",
+"Jebel Akhdar",
+"Green Mountain"
+],
+"capitals": [
+"Bayda",
+"Al Bayda",
+"Beida"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-JA",
+"info": {
+"abbr": "JA",
+"kind": "District",
+"pop": 250020,
+"popYear": "2020",
+"area": 11429,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "الجبل الأخضر",
+"unesco": "Archaeological Site of Cyrene",
+"site": "Cyrene, a Greek city founded about 630 BC, and its port Apollonia",
+"wonder": "The Green Mountain, the wettest and greenest part of Libya",
+"known": "Bayda, the Green Mountain and Cyrene"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "ly/LY-JA",
+"notTypo": [
+"Jabal al Gharbi"
+],
+"capLL": [
+[
+21.755,
+32.762
+]
+]
+},
+{
+"iso": "LY-JG",
+"id": "LY-JG",
+"name": "Jabal al Gharbi",
+"names": [
+"Jabal al Gharbi",
+"Jabal al Gharbi District",
+"Al Jabal al Gharbi",
+"Nafusa Mountains",
+"Jebel Nafusa"
+],
+"capitals": [
+"Gharyan",
+"Gharian"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-JG",
+"info": {
+"abbr": "JG",
+"kind": "District",
+"pop": 374911,
+"popYear": "2020",
+"area": 76717,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "الجبل الغربي / ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ",
+"known": "The Nafusa Mountains, Gharyan and the Amazigh towns (Yefren, Jadu)",
+"dialect": "Tamazight (Nafusi) and Arabic",
+"landmark": "Gharyan's underground troglodyte houses",
+"high": "The Nafusa Mountains (about 980 m)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "ly/LY-JG",
+"notTypo": [
+"Jabal al Akhdar"
+],
+"capLL": [
+[
+13.02,
+32.172
+]
+]
+},
+{
+"iso": "LY-JI",
+"id": "LY-JI",
+"name": "Jafara",
+"names": [
+"Jafara",
+"Jafara District",
+"Al Jifarah",
+"Jafarah"
+],
+"capitals": [
+"Aziziya",
+"Al Aziziya",
+"'Aziziya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-JI",
+"info": {
+"abbr": "JI",
+"kind": "District",
+"pop": 548855,
+"popYear": "2020",
+"area": 835,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "الجفارة",
+"known": "Al Aziziya, once credited with the world's hottest temperature (58 °C, 1922), a record struck out in 2012"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "ly/LY-JI",
+"capLL": [
+[
+13.018,
+32.531
+]
+]
+},
+{
+"iso": "LY-JU",
+"id": "LY-JU",
+"name": "Jufra",
+"names": [
+"Jufra",
+"Jufra District",
+"Al Jufrah",
+"Al Jufra"
+],
+"capitals": [
+"Hun",
+"Houn"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-JU",
+"info": {
+"abbr": "JU",
+"kind": "District",
+"pop": 60853,
+"popYear": "2020",
+"area": 117410,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "الجفرة",
+"oasis": "Hun, Waddan and Sokna, the oases of the Jufra",
+"known": "The Jufra oases and their date palms"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "ly/LY-JU",
+"capLL": [
+[
+15.947,
+29.127
+]
+]
+},
+{
+"iso": "LY-KF",
+"id": "LY-KF",
+"name": "Kufra",
+"names": [
+"Kufra",
+"Kufra District",
+"Al Kufrah",
+"Koufra"
+],
+"capitals": [
+"Al Jawf"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-KF",
+"info": {
+"abbr": "KF",
+"kind": "District",
+"pop": 55495,
+"popYear": "2020",
+"area": 453161,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "الكفرة",
+"high": "Bikku Bitti (2,267 m), Libya's highest, in the Tibesti",
+"oasis": "The Kufra oasis and its desert farms of round fields",
+"known": "Kufra, the oasis of the far south-east, and its circular irrigated fields"
+},
+"coastal": false,
+"borders": [
+"Chad",
+"Egypt",
+"Sudan"
+],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "ly/LY-KF",
+"capLL": [
+[
+23.29,
+24.2
+]
+]
+},
+{
+"iso": "LY-MJ",
+"id": "LY-MJ",
+"name": "Marj",
+"names": [
+"Marj",
+"Marj District",
+"Al Marj"
+],
+"capitals": [
+"Marj",
+"Al Marj"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-MJ",
+"info": {
+"abbr": "MJ",
+"kind": "District",
+"pop": 286045,
+"popYear": "2020",
+"area": 13515,
+"flag": false,
+"facts": {
+"historic": "Cyrenaica",
+"local": "المرج",
+"site": "Ptolemais (Tolmeita), a Greek and Roman port city",
+"known": "Al Marj, rebuilt after the 1963 earthquake"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "ly/LY-MJ",
+"capLL": [
+[
+20.833,
+32.492
+]
+]
+},
+{
+"iso": "LY-MI",
+"id": "LY-MI",
+"name": "Misrata",
+"names": [
+"Misrata",
+"Misrata District",
+"Misratah",
+"Misurata"
+],
+"capitals": [
+"Misrata",
+"Misratah",
+"Misurata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-MI",
+"info": {
+"abbr": "MI",
+"kind": "District",
+"pop": 663853,
+"popYear": "2020",
+"area": 29172,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "مصراتة",
+"known": "Misrata, the port and steel city, besieged in 2011",
+"company": "The Libyan Iron and Steel Company",
+"oil": "Misrata's free-trade port"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "ly/LY-MI",
+"capLL": [
+[
+15.092,
+32.375
+]
+]
+},
+{
+"iso": "LY-MB",
+"id": "LY-MB",
+"name": "Murqub",
+"names": [
+"Murqub",
+"Murqub District",
+"Al Marqab",
+"Al Murqub"
+],
+"capitals": [
+"Khoms",
+"Al Khums",
+"Homs"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-MB",
+"info": {
+"abbr": "MB",
+"kind": "District",
+"pop": 532227,
+"popYear": "2020",
+"area": 6796,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "المرقب",
+"unesco": "Archaeological Site of Leptis Magna",
+"site": "Leptis Magna, one of the grandest Roman cities",
+"known": "Al Khums and Leptis Magna",
+"person": "Septimius Severus, the Roman emperor born at Leptis Magna"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "ly/LY-MB",
+"capLL": [
+[
+14.262,
+32.649
+]
+]
+},
+{
+"iso": "LY-MQ",
+"id": "LY-MQ",
+"name": "Murzuq",
+"names": [
+"Murzuq",
+"Murzuq District",
+"Murzuk",
+"Mourzouq"
+],
+"capitals": [
+"Murzuq",
+"Murzuk"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-MQ",
+"info": {
+"abbr": "MQ",
+"kind": "District",
+"pop": 94088,
+"popYear": "2020",
+"area": 356308,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "مرزق",
+"oasis": "The Murzuq Sand Sea",
+"oil": "The Murzuq Basin's oil fields (El Sharara, El Feel)",
+"known": "Murzuq, an old Fezzan capital, and its sand sea"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Chad",
+"Niger"
+],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "ly/LY-MQ",
+"capLL": [
+[
+13.917,
+25.917
+]
+]
+},
+{
+"iso": "LY-NL",
+"id": "LY-NL",
+"name": "Nalut",
+"names": [
+"Nalut",
+"Nalut District",
+"Nalout"
+],
+"capitals": [
+"Nalut"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-NL",
+"info": {
+"abbr": "NL",
+"kind": "District",
+"pop": 113886,
+"popYear": "2020",
+"area": 67191,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "نالوت / ⵏⴰⵍⵓⵜ",
+"unesco": "Old Town of Ghadamès",
+"oasis": "Ghadames, the 'pearl of the desert', with its covered streets",
+"landmark": "Nalut's ksar, a fortified granary",
+"known": "Nalut's granary and the oasis town of Ghadames",
+"dialect": "Tamazight and Arabic"
+},
+"coastal": false,
+"borders": [
+"Algeria",
+"Tunisia"
+],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "ly/LY-NL",
+"capLL": [
+[
+10.982,
+31.868
+]
+]
+},
+{
+"iso": "LY-NQ",
+"id": "LY-NQ",
+"name": "Nuqat al Khams",
+"names": [
+"Nuqat al Khams",
+"Nuqat al Khams District",
+"An Nuqat al Khams",
+"Nuqat al-Khams"
+],
+"capitals": [
+"Zuwara",
+"Zuwarah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-NQ",
+"info": {
+"abbr": "NQ",
+"kind": "District",
+"pop": 349755,
+"popYear": "2020",
+"area": 6089,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "النقاط الخمس / ⵍⵏⵇⴰⵟ ⵍⵅⵎⵙ",
+"known": "Zuwara, an Amazigh port town, and the coast to Tunisia",
+"dialect": "Tamazight (Zuwara) and Arabic",
+"oil": "The Mellitah gas and oil complex"
+},
+"coastal": true,
+"borders": [
+"Tunisia"
+],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "ly/LY-NQ",
+"capLL": [
+[
+12.082,
+32.931
+]
+]
+},
+{
+"iso": "LY-SB",
+"id": "LY-SB",
+"name": "Sabha",
+"names": [
+"Sabha",
+"Sabha District",
+"Sebha"
+],
+"capitals": [
+"Sabha",
+"Sebha"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-SB",
+"info": {
+"abbr": "SB",
+"kind": "District",
+"pop": 153454,
+"popYear": "2020",
+"area": 15330,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "سبها",
+"known": "Sabha, the Fezzan's main city",
+"landmark": "Sabha's Italian-era fort"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "ly/LY-SB",
+"capLL": [
+[
+14.429,
+27.038
+]
+]
+},
+{
+"iso": "LY-SR",
+"id": "LY-SR",
+"name": "Sirte",
+"names": [
+"Sirte",
+"Sirte District",
+"Surt",
+"Syrte"
+],
+"capitals": [
+"Sirte",
+"Surt"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-SR",
+"info": {
+"abbr": "SR",
+"kind": "District",
+"pop": 170869,
+"popYear": "2020",
+"area": 77660,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "سرت",
+"known": "Sirte, Gaddafi's hometown, on the Gulf of Sidra",
+"oil": "The Sirte Basin, Libya's richest oil region"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "ly/LY-SR",
+"capLL": [
+[
+16.589,
+31.205
+]
+]
+},
+{
+"iso": "LY-TB",
+"id": "LY-TB",
+"name": "Tripoli",
+"names": [
+"Tripoli",
+"Tripoli District",
+"Tarabulus"
+],
+"capitals": [
+"Tripoli",
+"Tarabulus"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-TB",
+"info": {
+"abbr": "TB",
+"kind": "District",
+"pop": 1293016,
+"popYear": "2020",
+"area": 2666,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "طرابلس",
+"demonym": "Libyan",
+"dialect": "Libyan Arabic; Tamazight in the western mountains and Zuwara",
+"dish": "Bazeen (barley dough with a spicy stew) and couscous",
+"drink": "Strong green tea, often with peanuts or almonds",
+"club": "Al-Ittihad and Al-Ahly Tripoli",
+"landmark": "The Red Castle (Assaraya al-Hamra) and the Arch of Marcus Aurelius",
+"known": "The capital, its old medina and Martyrs' Square",
+"company": "The National Oil Corporation and Libyan Airlines",
+"site": "Oea, the Roman city under Tripoli (the Arch of Marcus Aurelius)",
+"oil": "The National Oil Corporation's head office"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "ly/LY-TB",
+"capLL": [
+[
+13.191,
+32.888
+]
+]
+},
+{
+"iso": "LY-WD",
+"id": "LY-WD",
+"name": "Wadi al Hayaa",
+"names": [
+"Wadi al Hayaa",
+"Wadi al Hayaa District",
+"Wadi al Hayat",
+"Wadi al Hayat District"
+],
+"capitals": [
+"Ubari",
+"Awbari",
+"Obari"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-WD",
+"info": {
+"abbr": "WD",
+"kind": "District",
+"pop": 91749,
+"popYear": "2020",
+"area": 31485,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "وادي الحياة",
+"oasis": "The Ubari lakes, salt lakes among the dunes of the Ubari Sand Sea",
+"site": "Germa (Garama), capital of the Garamantes",
+"known": "Ubari, Germa and the lakes of the Ubari Sand Sea"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "ly/LY-WD",
+"notTypo": [
+"Wadi al Shatii"
+],
+"capLL": [
+[
+12.78,
+26.59
+]
+]
+},
+{
+"iso": "LY-WS",
+"id": "LY-WS",
+"name": "Wadi al Shatii",
+"names": [
+"Wadi al Shatii",
+"Wadi al Shatii District",
+"Wadi ash Shati'",
+"Wadi al Shati",
+"Ash Shati'"
+],
+"capitals": [
+"Brak",
+"Brach"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-WS",
+"info": {
+"abbr": "WS",
+"kind": "District",
+"pop": 95294,
+"popYear": "2020",
+"area": 97160,
+"flag": false,
+"facts": {
+"historic": "Fezzan",
+"local": "وادي الشاطئ",
+"oasis": "The oases along the Wadi al Shatii",
+"known": "Brak and the oases of the Wadi al Shatii"
+},
+"coastal": false,
+"borders": [
+"Algeria"
+],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "ly/LY-WS",
+"notTypo": [
+"Wadi al Hayaa"
+],
+"capLL": [
+[
+14.273,
+27.55
+]
+]
+},
+{
+"iso": "LY-ZA",
+"id": "LY-ZA",
+"name": "Zawiya",
+"names": [
+"Zawiya",
+"Zawiya District",
+"Az Zawiyah",
+"Zawiyah"
+],
+"capitals": [
+"Zawiya",
+"Az Zawiyah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LY-ZA",
+"info": {
+"abbr": "ZA",
+"kind": "District",
+"pop": 351306,
+"popYear": "2020",
+"area": 2753,
+"flag": false,
+"facts": {
+"historic": "Tripolitania",
+"local": "الزاوية",
+"unesco": "Archaeological Site of Sabratha",
+"site": "Sabratha, a Roman city with a theatre by the sea",
+"known": "Zawiya, its oil refinery, and Sabratha",
+"oil": "The Zawiya oil refinery and terminal"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "ly/LY-ZA",
+"capLL": [
+[
+12.728,
+32.757
+]
+]
+}
+]
