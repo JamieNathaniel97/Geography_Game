@@ -114,3 +114,14 @@ and coats of arms (the same command without `--no-images`).
   said flags or coats if all 9 are there).
 - **Fonts:** Noto Sans Khmer, Lao and TC in tools/downloads/fonts/ (OFL). TC is 11.7 MB: the subset keeps only the
   characters used.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v18"), one commit per country, not pushed.
+
+- **Kyrgyzstan** ([Kyrgyzstan_plan.md](../Kyrgyzstan_plan.md)): 7 regions, Bishkek and Osh, OpenStreetMap (fetched at
+  build time, credited; the cities cut out of their regions); 1 January 2025 estimates (7,281,800); flags for games 5
+  and 6. `--maps kg`: 9 parts, all open their card, no names cross-accepted, every capital has a dot, 9 flags, tap
+  accuracy 100% / 100% / 100%; the three enclaves open no region.
+  - Decisions to check: Chüy and Osh regions sit out the capitals games (their capitals are the separate city parts).
+    The builder now skips empty line pieces (the enclaves left a zero-length coast line).

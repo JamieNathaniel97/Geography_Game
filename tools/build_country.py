@@ -93,7 +93,9 @@ SIMPLIFY = 0.002   # these countries are small: half Germany's tolerance
 
 def rounded(geom, nd=3):
     def r(c):
-        return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
+        if not c:  # (an empty piece: Kyrgyzstan's coast lines, where the enclaves' edges leave a zero-length line)
+            return c
+        return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c if x]
     m = mapping(geom)
     return {"type": m["type"], "coordinates": r(json.loads(json.dumps(m["coordinates"])))}
 

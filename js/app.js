@@ -361,6 +361,10 @@
     ao: { a3: "AGO", name: "Angola", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "angola", count: 21, noFlags: true, lang: "Portuguese", cont: "Africa",
       credit: "Provinces: © OpenStreetMap contributors (ODbL).",
       specials: [["Oil, diamonds or coffee", "oil"], ["Main ethnic group", "ethnic"], ["Music or dance", "music"]] },
+    // Kyrgyzstan: 7 regions, Bishkek and Osh (OpenStreetMap, credited); the Uzbek and Tajik enclaves are their own countries; games 5 and 6 use the flags
+    kg: { a3: "KGZ", name: "Kyrgyzstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kyrgyzstan", count: 9, lang: "Kyrgyz and Russian", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Lake or mountain", "lake"], ["Nomadic tradition", "nomad"], ["Silk Road heritage", "silk"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

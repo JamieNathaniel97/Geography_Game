@@ -50,8 +50,8 @@ T.run(async () => {
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // a tap on a neighbour inside the map (the Gambia in Senegal) opens none of the parts
-  const NOT = { sn: [[-15.4, 13.45], "the Gambia"] }[D];
-  if (NOT) {
+  const NOTS = { sn: [[[-15.4, 13.45], "the Gambia"]], kg: [[[71.09, 40.0], "Sokh (Uzbekistan)"], [[71.73, 39.94], "Shakhimardan (Uzbekistan)"], [[70.58, 39.86], "Vorukh (Tajikistan)"]] }[D] || [];
+  for (const NOT of NOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(NOT[0]); T.tap(p[0], p[1]); await W(300);
     const got = $("learnCard").hidden ? "" : T.card();
