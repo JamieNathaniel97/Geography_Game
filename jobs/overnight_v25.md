@@ -150,3 +150,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   no flag games. `--maps cv`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
   100% / 100% / 100%; all 10 islands tap right with no ovals needed.
   - Decisions to check: each island's main town stands in for a capital (Porto Novo for Santo Antão, Espargos for Sal...).
+- **Mauritius** ([Mauritius_plan.md](../Mauritius_plan.md)): 9 districts, and Rodrigues, Agaléga and Cargados Carajos in
+  framed insets, geoBoundaries (from OpenStreetMap, credited); **the 2022 census** (1,233,427); no flag games. `--maps mu`: 12
+  parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; every inset
+  taps right.
+  - Decisions to check: **the Chagos treaty isn't in force** (checked 2026-12-06), so the Chagos isn't drawn as Mauritius;
+    the plan's grey Chagos and Tromelin are a line on Port Louis's card instead (too far for the builder's insets).

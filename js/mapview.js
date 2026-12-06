@@ -315,6 +315,8 @@
     comoros: { name: "Comoros", factory: () => d3.geoTransverseMercator().rotate([-43.9, 0]), wrap: false, fit: true },
     // Cabo Verde: transverse Mercator on 24°W
     caboverde: { name: "Cabo Verde", factory: () => d3.geoTransverseMercator().rotate([24, 0]), wrap: false, fit: true },
+    // Mauritius: transverse Mercator on 57.6°E
+    mauritius: { name: "Mauritius", factory: () => d3.geoTransverseMercator().rotate([-57.6, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

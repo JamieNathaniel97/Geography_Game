@@ -517,6 +517,10 @@
     cv: { a3: "CPV", name: "Cabo Verde", noun: "island", nouns: "islands", Nouns: "Islands", style: "caboverde", count: 10, noFlags: true, lang: "Portuguese", cont: "Africa",
       credit: "Islands: grouped from geoBoundaries municipalities, from © OpenStreetMap contributors (ODbL).",
       specials: [["Volcano, beach or island landscape", "landscape"], ["Music", "music"], ["Fishing, salt or tourism", "trade"]] },
+    // Mauritius: 9 districts and the 3 outer islands in insets (geoBoundaries, from OpenStreetMap, credited); no flag games
+    mu: { a3: "MUS", name: "Mauritius", noun: "district", nouns: "districts", Nouns: "Districts and islands", style: "mauritius", count: 12, noFlags: true, lang: "Mauritian Creole", cont: "Africa",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Mountain, lagoon or reef", "nature"], ["Heritage of the people", "heritage"], ["Sugar, tourism or the dodo", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

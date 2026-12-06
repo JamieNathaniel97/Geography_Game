@@ -1,0 +1,631 @@
+[
+{
+"iso": "MU-AG",
+"id": "MU-AG",
+"name": "Agaléga",
+"names": [
+"Agaléga",
+"Agaléga District",
+"Agalega"
+],
+"capitals": [
+"Vingt Cinq",
+"Vingt-Cinq"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-AG",
+"info": {
+"abbr": "AG",
+"kind": "Outer island",
+"pop": 330,
+"popYear": "2022",
+"area": 27,
+"flag": false,
+"facts": {
+"known": "Two islands 1,100 km to the north, with an airstrip and jetty built with India",
+"trade": "Coconuts (copra)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "mu/MU-AG",
+"anchorLL": [
+56.891,
+-18.604
+],
+"capLL": [
+[
+56.615,
+-10.375
+]
+],
+"isles": [
+{
+"center": [
+57.0,
+-18.75
+],
+"square": true,
+"ring": [
+[
+56.68,
+-19.12
+],
+[
+57.32,
+-19.12
+],
+[
+57.32,
+-18.38
+],
+[
+56.68,
+-18.38
+]
+]
+}
+]
+},
+{
+"iso": "MU-BL",
+"id": "MU-BL",
+"name": "Black River",
+"names": [
+"Black River",
+"Black River District",
+"Rivière Noire",
+"Riviere Noire"
+],
+"capitals": [
+"Tamarin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-BL",
+"info": {
+"abbr": "BL",
+"kind": "District",
+"pop": 87701,
+"popYear": "2022",
+"area": 257,
+"flag": false,
+"facts": {
+"unesco": "Le Morne Cultural Landscape, a refuge of escaped slaves",
+"high": "Piton de la Petite Rivière Noire (828 m), Mauritius's highest",
+"nature": "Black River Gorges National Park",
+"wonder": "Chamarel's seven-coloured earth",
+"known": "Tamarin and the resorts of the west coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "mu/MU-BL",
+"anchorLL": [
+57.406,
+-20.291
+],
+"capLL": [
+[
+57.371,
+-20.326
+]
+]
+},
+{
+"iso": "MU-CC",
+"id": "MU-CC",
+"name": "Cargados Carajos",
+"names": [
+"Cargados Carajos",
+"Cargados Carajos District",
+"St. Brandon",
+"Saint Brandon",
+"St Brandon"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-CC",
+"info": {
+"abbr": "CC",
+"kind": "Outer island (no permanent population)",
+"pop": 0,
+"popYear": "2022",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "St Brandon's reefs and islets, visited by a few fishermen",
+"nature": "The coral shoals of the Cargados Carajos",
+"trade": "Fishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "mu/MU-CC",
+"anchorLL": [
+58.246,
+-18.741
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+58.25,
+-18.75
+],
+"square": true,
+"ring": [
+[
+57.88,
+-19.17
+],
+[
+58.62,
+-19.17
+],
+[
+58.62,
+-18.33
+],
+[
+57.88,
+-18.33
+]
+]
+}
+]
+},
+{
+"iso": "MU-FL",
+"id": "MU-FL",
+"name": "Flacq",
+"names": [
+"Flacq",
+"Flacq District"
+],
+"capitals": [
+"Centre de Flacq"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-FL",
+"info": {
+"abbr": "FL",
+"kind": "District",
+"pop": 138529,
+"popYear": "2022",
+"area": 299,
+"flag": false,
+"facts": {
+"known": "Centre de Flacq's market and the east coast",
+"nature": "Île aux Cerfs, an island in the lagoon",
+"trade": "Sugar cane"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "mu/MU-FL",
+"capLL": [
+[
+57.717,
+-20.19
+]
+]
+},
+{
+"iso": "MU-GP",
+"id": "MU-GP",
+"name": "Grand Port",
+"names": [
+"Grand Port",
+"Grand Port District"
+],
+"capitals": [
+"Mahébourg",
+"Mahebourg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-GP",
+"info": {
+"abbr": "GP",
+"kind": "District",
+"pop": 110783,
+"popYear": "2022",
+"area": 261,
+"flag": false,
+"facts": {
+"historic": "The Battle of Grand Port (1810), the French navy's only victory over the British in the Napoleonic Wars",
+"known": "Mahébourg and the international airport",
+"nature": "Île aux Aigrettes nature reserve",
+"trade": "The dodo: its bones were dug up at the Mare aux Songes"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "mu/MU-GP",
+"anchorLL": [
+57.631,
+-20.4
+],
+"capLL": [
+[
+57.7,
+-20.408
+]
+]
+},
+{
+"iso": "MU-MO",
+"id": "MU-MO",
+"name": "Moka",
+"names": [
+"Moka",
+"Moka District"
+],
+"capitals": [
+"Moka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-MO",
+"info": {
+"abbr": "MO",
+"kind": "District",
+"pop": 85538,
+"popYear": "2022",
+"area": 234,
+"flag": false,
+"facts": {
+"known": "Moka and Le Réduit, seat of the President and the university",
+"nature": "Le Pouce and Pieter Both mountains",
+"heritage": "Eureka, a Creole colonial house"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "mu/MU-MO",
+"anchorLL": [
+57.594,
+-20.277
+],
+"capLL": [
+[
+57.496,
+-20.219
+]
+]
+},
+{
+"iso": "MU-PA",
+"id": "MU-PA",
+"name": "Pamplemousses",
+"names": [
+"Pamplemousses",
+"Pamplemousses District"
+],
+"capitals": [
+"Pamplemousses",
+"Triolet"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-PA",
+"info": {
+"abbr": "PA",
+"kind": "District",
+"pop": 140856,
+"popYear": "2022",
+"area": 180,
+"flag": false,
+"facts": {
+"landmark": "The Sir Seewoosagur Ramgoolam Botanical Garden, with its giant water lilies",
+"known": "Pamplemousses and Triolet, the largest village",
+"heritage": "The Maheswarnath temple at Triolet"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "mu/MU-PA",
+"anchorLL": [
+57.566,
+-20.105
+],
+"capLL": [
+[
+57.57,
+-20.104
+]
+]
+},
+{
+"iso": "MU-PW",
+"id": "MU-PW",
+"name": "Plaines Wilhems",
+"names": [
+"Plaines Wilhems",
+"Plaines Wilhems District"
+],
+"capitals": [
+"Beau Bassin-Rose Hill",
+"Rose Hill",
+"Beau Bassin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-PW",
+"info": {
+"abbr": "PW",
+"kind": "District",
+"pop": 340780,
+"popYear": "2022",
+"area": 196,
+"flag": false,
+"facts": {
+"known": "Curepipe, Vacoas-Phoenix, Quatre Bornes and Rose Hill, the towns of the central plateau",
+"nature": "Trou aux Cerfs, a dormant crater in Curepipe"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "mu/MU-PW",
+"anchorLL": [
+57.515,
+-20.343
+],
+"capLL": [
+[
+57.472,
+-20.237
+]
+]
+},
+{
+"iso": "MU-PL",
+"id": "MU-PL",
+"name": "Port Louis",
+"names": [
+"Port Louis",
+"Port Louis District"
+],
+"capitals": [
+"Port Louis"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-PL",
+"info": {
+"abbr": "PL",
+"kind": "District (the capital)",
+"pop": 106332,
+"popYear": "2022",
+"area": 40,
+"flag": false,
+"facts": {
+"demonym": "Mauritian",
+"dialect": "Mauritian Creole (Kreol), with English and French; Bhojpuri",
+"dish": "Dholl puri and rougaille",
+"drink": "Alouda and Phoenix beer",
+"landmark": "The Citadel (Fort Adelaide) and the Caudan Waterfront",
+"unesco": "Aapravasi Ghat, where half a million indentured labourers landed (1849–1923)",
+"historic": "Founded by the French governor Mahé de La Bourdonnais (1735)",
+"known": "Port Louis, the capital and port. Mauritius also claims the Chagos Archipelago (the 2025 handover treaty isn't yet in force) and Tromelin (French)",
+"heritage": "Chinatown and the Jummah Mosque"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "mu/MU-PL",
+"anchorLL": [
+57.53,
+-20.175
+],
+"capLL": [
+[
+57.504,
+-20.162
+]
+]
+},
+{
+"iso": "MU-RR",
+"id": "MU-RR",
+"name": "Rivière du Rempart",
+"names": [
+"Rivière du Rempart",
+"Rivière du Rempart District",
+"Riviere du Rempart"
+],
+"capitals": [
+"Poudre d'Or"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-RR",
+"info": {
+"abbr": "RR",
+"kind": "District",
+"pop": 111195,
+"popYear": "2022",
+"area": 154,
+"flag": false,
+"facts": {
+"known": "Grand Baie and Poudre d'Or",
+"nature": "Grand Baie's lagoon and the northern islets (Coin de Mire)",
+"trade": "Tourism at Grand Baie"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "mu/MU-RR",
+"anchorLL": [
+57.647,
+-20.056
+],
+"capLL": [
+[
+57.682,
+-20.052
+]
+]
+},
+{
+"iso": "MU-RO",
+"id": "MU-RO",
+"name": "Rodrigues",
+"names": [
+"Rodrigues",
+"Rodrigues District",
+"Rodrigues Island"
+],
+"capitals": [
+"Port Mathurin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-RO",
+"info": {
+"abbr": "RO",
+"kind": "Autonomous island",
+"pop": 43604,
+"popYear": "2022",
+"area": 110,
+"flag": false,
+"facts": {
+"known": "Port Mathurin; autonomous since 2002",
+"nature": "The lagoon, about twice the size of the island",
+"wonder": "The François Leguat giant tortoise and cave reserve",
+"heritage": "Rodriguan Creoles, mostly Catholic",
+"trade": "Octopus fishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "mu/MU-RO",
+"capLL": [
+[
+63.42,
+-19.683
+]
+],
+"isles": [
+{
+"center": [
+58.25,
+-20.3
+],
+"square": true,
+"ring": [
+[
+57.9,
+-20.58
+],
+[
+58.6,
+-20.58
+],
+[
+58.6,
+-20.02
+],
+[
+57.9,
+-20.02
+]
+]
+}
+]
+},
+{
+"iso": "MU-SA",
+"id": "MU-SA",
+"name": "Savanne",
+"names": [
+"Savanne",
+"Savanne District"
+],
+"capitals": [
+"Souillac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MU-SA",
+"info": {
+"abbr": "SA",
+"kind": "District",
+"pop": 67779,
+"popYear": "2022",
+"area": 246,
+"flag": false,
+"facts": {
+"known": "Souillac and the wild south coast",
+"nature": "The Rochester Falls",
+"heritage": "Grand Bassin (Ganga Talao), the sacred lake of the Maha Shivaratri pilgrimage",
+"trade": "Sugar estates"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "mu/MU-SA",
+"anchorLL": [
+57.525,
+-20.462
+],
+"capLL": [
+[
+57.517,
+-20.517
+]
+]
+}
+]
