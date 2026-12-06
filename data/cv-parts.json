@@ -1,0 +1,474 @@
+[
+{
+"iso": "CV-BV",
+"id": "CV-BV",
+"name": "Boa Vista",
+"names": [
+"Boa Vista",
+"Boa Vista Island",
+"Ilha de Boa Vista",
+"Boavista",
+"Bubista"
+],
+"capitals": [
+"Sal Rei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-BV",
+"info": {
+"abbr": "BV",
+"kind": "Island",
+"pop": 12798,
+"popYear": "2021",
+"area": 620,
+"flag": false,
+"facts": {
+"landscape": "The dunes of the Viana desert",
+"wonder": "Loggerhead turtles nesting on its beaches",
+"known": "Sal Rei and the long beaches",
+"trade": "Beach tourism"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "cv/CV-BV",
+"capLL": [
+[
+-22.916,
+16.178
+]
+]
+},
+{
+"iso": "CV-BR",
+"id": "CV-BR",
+"name": "Brava",
+"names": [
+"Brava",
+"Brava Island",
+"Ilha de Brava"
+],
+"capitals": [
+"Nova Sintra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-BR",
+"info": {
+"abbr": "BR",
+"kind": "Island",
+"pop": 5647,
+"popYear": "2021",
+"area": 67,
+"flag": false,
+"facts": {
+"known": "Nova Sintra, the 'island of flowers'",
+"music": "Eugénio Tavares, the poet of the morna, from Brava"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "cv/CV-BR",
+"anchorLL": [
+-24.715,
+14.846
+],
+"capLL": [
+[
+-24.696,
+14.871
+]
+]
+},
+{
+"iso": "CV-FO",
+"id": "CV-FO",
+"name": "Fogo",
+"names": [
+"Fogo",
+"Fogo Island",
+"Ilha de Fogo"
+],
+"capitals": [
+"São Filipe",
+"Sao Filipe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-FO",
+"info": {
+"abbr": "FO",
+"kind": "Island",
+"pop": 33754,
+"popYear": "2021",
+"area": 476,
+"flag": false,
+"facts": {
+"high": "Pico do Fogo (2,829 m), Cabo Verde's highest, an active volcano",
+"landscape": "Chã das Caldeiras, the crater plain, rebuilt after the 2014 eruption",
+"known": "São Filipe's colonial old town",
+"trade": "Wine and coffee grown in the crater"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "cv/CV-FO",
+"capLL": [
+[
+-24.497,
+14.896
+]
+]
+},
+{
+"iso": "CV-MA",
+"id": "CV-MA",
+"name": "Maio",
+"names": [
+"Maio",
+"Maio Island",
+"Ilha de Maio",
+"Mayo"
+],
+"capitals": [
+"Porto Inglês",
+"Porto Ingles",
+"Vila do Maio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-MA",
+"info": {
+"abbr": "MA",
+"kind": "Island",
+"pop": 6330,
+"popYear": "2021",
+"area": 269,
+"flag": false,
+"facts": {
+"known": "Porto Inglês (Vila do Maio)",
+"landscape": "Long, empty beaches",
+"trade": "Salt from the salt pans, once shipped by English traders"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "cv/CV-MA",
+"capLL": [
+[
+-23.212,
+15.139
+]
+]
+},
+{
+"iso": "CV-SL",
+"id": "CV-SL",
+"name": "Sal",
+"names": [
+"Sal",
+"Sal Island",
+"Ilha de Sal"
+],
+"capitals": [
+"Espargos"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-SL",
+"info": {
+"abbr": "SL",
+"kind": "Island",
+"pop": 33615,
+"popYear": "2021",
+"area": 216,
+"flag": false,
+"facts": {
+"landscape": "The Pedra de Lume salt crater",
+"known": "Espargos and Santa Maria, the beach resort, with the main international airport",
+"trade": "Tourism at Santa Maria's beaches, and salt from Pedra de Lume"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "cv/CV-SL",
+"anchorLL": [
+-22.949,
+16.789
+],
+"capLL": [
+[
+-22.946,
+16.756
+]
+]
+},
+{
+"iso": "CV-LU",
+"id": "CV-LU",
+"name": "Santa Luzia",
+"names": [
+"Santa Luzia",
+"Santa Luzia Island",
+"Ilha de Santa Luzia",
+"Santa Lucia"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-LU",
+"info": {
+"abbr": "LU",
+"kind": "Island (uninhabited)",
+"pop": 0,
+"popYear": "2021",
+"area": 44,
+"flag": false,
+"facts": {
+"known": "Uninhabited, with the islets Branco and Raso: a nature reserve",
+"wonder": "The Raso lark, found nowhere else"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "cv/CV-LU",
+"anchorLL": [
+-24.756,
+16.774
+],
+"capLL": []
+},
+{
+"iso": "CV-ST",
+"id": "CV-ST",
+"name": "Santiago",
+"names": [
+"Santiago",
+"Santiago Island",
+"Ilha de Santiago",
+"Santiagu"
+],
+"capitals": [
+"Praia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-ST",
+"info": {
+"abbr": "ST",
+"kind": "Island",
+"pop": 273988,
+"popYear": "2021",
+"area": 991,
+"flag": false,
+"facts": {
+"demonym": "Cape Verdean",
+"dialect": "Cape Verdean Creole (Kabuverdianu) and Portuguese",
+"dish": "Cachupa (maize and bean stew)",
+"drink": "Grogue (sugar-cane spirit) and ponche",
+"club": "Sporting Clube da Praia and Boavista FC (Praia)",
+"unesco": "Cidade Velha, Historic Centre of Ribeira Grande",
+"historic": "Cidade Velha (Ribeira Grande), the first European town in the tropics (1462)",
+"landmark": "The Tarrafal prison camp, now a museum",
+"known": "Praia, the capital, and Assomada's market",
+"music": "Batuque and funaná, the island's own rhythms",
+"landscape": "The Serra Malagueta and Tarrafal's beach"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "cv/CV-ST",
+"capLL": [
+[
+-23.513,
+14.918
+]
+]
+},
+{
+"iso": "CV-SA",
+"id": "CV-SA",
+"name": "Santo Antão",
+"names": [
+"Santo Antão",
+"Santo Antao",
+"Santo Antão Island",
+"Ilha de Santo Antão",
+"Santu Anton"
+],
+"capitals": [
+"Porto Novo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-SA",
+"info": {
+"abbr": "SA",
+"kind": "Island",
+"pop": 36950,
+"popYear": "2021",
+"area": 779,
+"flag": false,
+"facts": {
+"high": "Topo da Coroa (1,979 m)",
+"landscape": "Green valleys and mountain trails (Paul, Ribeira Grande)",
+"known": "Porto Novo, Ribeira Grande and Ponta do Sol",
+"trade": "Grogue, distilled from the Paul valley's sugar cane"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "cv/CV-SA",
+"notTypo": [
+"São Vicente"
+],
+"capLL": [
+[
+-25.065,
+17.019
+]
+]
+},
+{
+"iso": "CV-SN",
+"id": "CV-SN",
+"name": "São Nicolau",
+"names": [
+"São Nicolau",
+"Sao Nicolau",
+"São Nicolau Island",
+"Ilha de São Nicolau",
+"San Nikolau"
+],
+"capitals": [
+"Ribeira Brava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-SN",
+"info": {
+"abbr": "SN",
+"kind": "Island",
+"pop": 12306,
+"popYear": "2021",
+"area": 343,
+"flag": false,
+"facts": {
+"landscape": "Monte Gordo Natural Park",
+"known": "Ribeira Brava and Tarrafal de São Nicolau",
+"trade": "Fishing and tuna canning at Tarrafal"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "cv/CV-SN",
+"anchorLL": [
+-24.325,
+16.601
+],
+"capLL": [
+[
+-24.299,
+16.616
+]
+]
+},
+{
+"iso": "CV-SV",
+"id": "CV-SV",
+"name": "São Vicente",
+"names": [
+"São Vicente",
+"Sao Vicente",
+"São Vicente Island",
+"Ilha de São Vicente",
+"Son Visenti"
+],
+"capitals": [
+"Mindelo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CV-SV",
+"info": {
+"abbr": "SV",
+"kind": "Island",
+"pop": 75845,
+"popYear": "2021",
+"area": 227,
+"flag": false,
+"facts": {
+"known": "Mindelo, the cultural capital, and its harbour, Porto Grande",
+"festival": "Mindelo's Carnival and the Baía das Gatas music festival",
+"music": "Morna, and Cesária Évora, the 'barefoot diva', from Mindelo",
+"landscape": "Monte Cara, a mountain shaped like a face"
+},
+"capNote": "The island's main town (islands have no capitals of their own)",
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "cv/CV-SV",
+"anchorLL": [
+-24.977,
+16.847
+],
+"notTypo": [
+"Santo Antão"
+],
+"capLL": [
+[
+-24.98,
+16.886
+]
+]
+}
+]

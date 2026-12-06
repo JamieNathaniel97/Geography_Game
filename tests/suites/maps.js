@@ -31,7 +31,7 @@ T.run(async () => {
   T.metric("parts opening their card", ok);
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
-    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"],
+    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
@@ -49,6 +49,11 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    sc: [[[55.492, -4.686], "Mahé"], [[55.735, -4.324], "Praslin"], [[55.838, -4.355], "La Digue and Inner Islands"], [[55.232, -4.488], "La Digue and Inner Islands"], [[54.855, -5.332], "Outer Islands"], [[55.668, -3.807], "Outer Islands"]],
+    mu: [[[57.515, -20.169], "Port Louis"], [[58.256, -20.299], "Rodrigues"], [[57.078, -18.832], "Agaléga"], [[58.246, -18.741], "Cargados Carajos"]],
+    cv: [[[-25.18, 17.062], "Santo Antão"], [[-24.981, 16.856], "São Vicente"], [[-24.756, 16.768], "Santa Luzia"], [[-24.103, 16.584], "São Nicolau"], [[-22.943, 16.73], "Sal"], [[-22.803, 16.113], "Boa Vista"], [[-23.18, 15.227], "Maio"], [[-23.643, 15.121], "Santiago"], [[-24.41, 14.938], "Fogo"], [[-24.719, 14.854], "Brava"]],
+    km: [[[43.315, -11.649], "Grande Comore"], [[44.419, -12.226], "Anjouan"], [[43.711, -12.303], "Mohéli"]],
+    st: [[[6.722, 0.345], "Água Grande"], [[7.393, 1.618], "Príncipe"], [[6.599, 0.147], "Caué"]],
     so: [[[45.378, 2.077], "Banaadir"]],
     ss: [[[31.46, 4.89], "Central Equatoria"], [[33.58, 6.71], "Greater Pibor"], [[30.1, 9.8], "Ruweng"]],
     mw: [[[34.73, -12.07], "Likoma"], [[34.62, -12.02], "Likoma"]],

@@ -9,7 +9,9 @@
 //     ice at the poles only once it formed: Antarctica's from 34 Ma, the Arctic's from 3 Ma), pale continental shelves
 //   - options: globe or flat map, the fossils that prove the drift (they line up as the continents close), names of the
 //     continents and oceans, today's coastlines for comparison
-//   - the globe follows Pangea's heart (Africa) until you turn it; drag to turn, double-tap to centre again
+//   - the globe follows Pangea's heart (Africa) until you turn it; drag to turn, double-tap to centre again; pinch or the
+//     mouse wheel to zoom (2026-12-06)
+//   - the continental crust between today's coasts is land while the continents were joined (2026-12-06)
 (() => {
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
@@ -46,7 +48,7 @@
   const SPEEDS = [[12, "1×"], [24, "2×"], [48, "4×"]];   // millions of years a second
 
   const P = { D: null, loading: null, T: MAX, anim: null, playing: false, speed: 0, last: 0, view: "globe",
-    rot: [-15, -12], follow: true, show: { fossils: true, names: true, today: false }, rafId: 0, open: false };
+    rot: [-15, -12], zoom: 1, flatY: 0, follow: true, show: { fossils: true, names: true, today: false }, rafId: 0, open: false };
 
   // ---------- the data ----------
   const toV = (lo, la) => { const a = la * Math.PI / 180, b = lo * Math.PI / 180, c = Math.cos(a); return [c * Math.cos(b), c * Math.sin(b), Math.sin(a)]; };
@@ -74,7 +76,7 @@
       GG.unpack(d);
       const sc = d.qscale || 1;
       d.seqs = d.seqs.map(s => s.map(q => (q ? q.map(c => c / sc) : null)));
-      ["land", "shelf", "fossils"].forEach(k => d[k].forEach(f => { f.v = prepGeom(f.g); f.caps = f.v.map(poly => capOf([poly])); delete f.g; }));
+      ["land", "shelf", "crust", "fossils"].forEach(k => (d[k] || []).forEach(f => { f.v = prepGeom(f.g); f.caps = f.v.map(poly => capOf([poly])); delete f.g; }));
       d.labels.forEach(l => { l.v = toV(l.ll[0], l.ll[1]); });
       P.D = d;
       return d;
@@ -232,9 +234,15 @@
     }
     const globe = P.view === "globe";
     const tilt = globe ? Math.round(P.rot[1] * 4) / 4 : 0; // (in quarter degrees: the belts' image is redrawn only when it changes)
-    const mk = lon => globe
-      ? d3.geoOrthographic().rotate([lon, tilt]).translate([W / 2, H / 2]).scale(Math.min(W, H) * 0.46).clipAngle(90)
-      : d3.geoEqualEarth().rotate([lon, 0]).fitExtent([[8, 8], [W - 8, H - 8]], { type: "Sphere" });
+    // zoomed in (pinch, or the mouse wheel): the globe or the map grows round the middle; the flat map can be dragged up and down
+    const Z = P.zoom;
+    const mk = lon => {
+      if (globe) return d3.geoOrthographic().rotate([lon, tilt]).translate([W / 2, H / 2]).scale(Math.min(W, H) * 0.46 * Z).clipAngle(90);
+      const pr = d3.geoEqualEarth().rotate([lon, 0]).fitExtent([[8, 8], [W - 8, H - 8]], { type: "Sphere" });
+      const tr = pr.translate(), half = (pr([0, 90])[1] - tr[1]) * Z, room = Math.max(0, Math.abs(half) - H / 2);
+      P.flatY = Math.max(-room, Math.min(room, P.flatY));
+      return pr.scale(pr.scale() * Z).translate([tr[0], tr[1] + P.flatY]);
+    };
     const proj = mk(P.rot[0]).precision(0.5), fast = mk(P.rot[0]).precision(0); // (the land's points are close: no resampling)
     P.proj = proj;
     const V = globe ? viewOf(P.rot[0], tilt, proj.scale(), W / 2, H / 2) : null;
@@ -252,11 +260,18 @@
     const lc = L.land.getContext("2d");
     lc.globalCompositeOperation = "source-over"; lc.globalAlpha = 1;
     lc.setTransform(1, 0, 0, 1, 0, 0); lc.clearRect(0, 0, cw, ch); lc.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // the continental crust round today's coasts (the shelves and the stretched margins between them): land while the continents
+    // were joined, fading to sea as the oceans opened, so Pangaea is one mass, not today's coastlines side by side
+    const crustA = P.D.crust ? Math.max(0, Math.min(1, (t - 60) / 120)) : 0;
+    if (crustA > 0.01) {
+      const crust = trace(P.D.crust, t);
+      lc.globalAlpha = crustA; lc.fillStyle = "#000"; lc.fill(crust); lc.lineWidth = 1; lc.strokeStyle = "#000"; lc.stroke(crust); lc.globalAlpha = 1;
+    }
     const land = trace(P.D.land, t);
     lc.fillStyle = "#000"; lc.fill(land); lc.lineWidth = 0.8; lc.strokeStyle = "#000"; lc.stroke(land);
     lc.globalCompositeOperation = "source-in";
     lc.setTransform(1, 0, 0, 1, 0, 0);
-    lc.drawImage(beltImage(mk(0).precision(0.5), `${P.view}|${cw}x${ch}|${tilt}`, cw, ch, dpr), 0, 0);
+    lc.drawImage(beltImage(mk(0).precision(0.5), `${P.view}|${cw}x${ch}|${tilt}|${Z}|${globe ? 0 : Math.round(P.flatY)}`, cw, ch, dpr), 0, 0);
     lc.setTransform(dpr, 0, 0, dpr, 0, 0);
     // ice: Antarctica's sheet from about 34 million years ago, the Arctic's from about 3 (growing in as they formed; soft edged)
     const iceS = t < 34 ? Math.min(1, (34 - t) / 6) : 0, iceN = t < 3 ? Math.min(1, (3 - t) / 1.2) : 0;
@@ -283,7 +298,7 @@
     }
     // the globe's light: bright to the top left, darker to the edge (so it reads as a ball)
     if (globe) {
-      const r = Math.min(W, H) * 0.46, g = ctx.createRadialGradient(W / 2 - r * 0.35, H / 2 - r * 0.4, r * 0.05, W / 2, H / 2, r);
+      const r = Math.min(W, H) * 0.46 * Z, g = ctx.createRadialGradient(W / 2 - r * 0.35, H / 2 - r * 0.4, r * 0.05, W / 2, H / 2, r);
       g.addColorStop(0, "rgba(255,255,255,.14)"); g.addColorStop(0.45, "rgba(255,255,255,0)"); g.addColorStop(0.85, "rgba(0,12,30,.12)"); g.addColorStop(1, "rgba(0,12,30,.42)");
       ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = g; ctx.fill();
       ctx.strokeStyle = "rgba(140,180,220,.45)"; ctx.lineWidth = 1.2; ctx.stroke();
@@ -414,25 +429,35 @@
     document.querySelectorAll("#pgOpts input").forEach(i => { i.checked = P.show[i.dataset.k]; i.onchange = () => { P.show[i.dataset.k] = i.checked; requestDraw(); }; });
     // turn the globe by dragging (and stop following Africa); double-tap to follow again
     const cv = $("pgCanvas");
-    let drag = null, lastTap = 0;
+    // pinch (two fingers) or the mouse wheel to zoom, 1 to 8 times
+    let drag = null, lastTap = 0, pinch = null;
+    const pts = new Map(), ZMAX = 8;
+    const setZoom = z => { P.zoom = Math.max(1, Math.min(ZMAX, z)); requestDraw(); };
+    const spread = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
     cv.addEventListener("pointerdown", e => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      cv.setPointerCapture(e.pointerId);
+      if (pts.size === 2) { pinch = { d: spread(), z: P.zoom }; drag = null; return; }
       const now = performance.now();
       if (now - lastTap < 320) { P.follow = true; requestDraw(); }
       lastTap = now;
-      drag = { x: e.clientX, y: e.clientY, rot: P.rot.slice(), moved: false };
-      cv.setPointerCapture(e.pointerId);
+      drag = { x: e.clientX, y: e.clientY, rot: P.rot.slice(), flatY: P.flatY, moved: false };
     });
     cv.addEventListener("pointermove", e => {
+      if (pts.has(e.pointerId)) pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pinch && pts.size === 2) { setZoom(pinch.z * spread() / pinch.d); return; }
       if (!drag) return;
       const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
       if (!drag.moved && Math.hypot(dx, dy) < 4) return;
       drag.moved = true; P.follow = false;
-      const k = 180 / Math.max(240, cv.clientWidth);
-      P.rot = [drag.rot[0] + dx * k, P.view === "globe" ? Math.max(-80, Math.min(80, drag.rot[1] - dy * k)) : 0];
+      const k = 180 / Math.max(240, cv.clientWidth) / P.zoom; // (zoomed in: the same finger movement turns it less)
+      if (P.view === "globe") P.rot = [drag.rot[0] + dx * k, Math.max(-80, Math.min(80, drag.rot[1] - dy * k))];
+      else { P.rot = [drag.rot[0] + dx * k, 0]; P.flatY = drag.flatY + dy; }
       requestDraw();
     });
-    const end = () => { drag = null; };
+    const end = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
     cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+    cv.addEventListener("wheel", e => { e.preventDefault(); setZoom(P.zoom * Math.exp(-e.deltaY * 0.0015)); }, { passive: false });
     new ResizeObserver(requestDraw).observe(cv.parentElement);
   }
   let built = false;

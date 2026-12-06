@@ -260,7 +260,9 @@
 "Мінская",
 "Минская"
 ],
-"capitals": [],
+"capitals": [
+"Minsk"
+],
 "cont": [
 "Europe"
 ],
@@ -301,7 +303,12 @@
 "notTypo": [
 "Minsk City"
 ],
-"capLL": []
+"capLL": [
+[
+27.567,
+53.902
+]
+]
 },
 {
 "iso": "BY-MA",

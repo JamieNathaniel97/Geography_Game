@@ -12,6 +12,9 @@ Review of Earth and Planetary Sciences 44, 2016):
              own plate and shows only once it exists
     shelf    the same for the shallow seas round the land, down to 200 m (NOAA ETOPO 2022): the continental shelves, drawn
              pale round the land
+    crust    the model's continental crust (its static polygons of type ClosedContinentalBoundary): the land, the shelves and
+             the stretched margins between them, which filled the gaps between today's coastlines while the continents were
+             joined; the app paints it as land through Pangaea's time and fades it to sea as the oceans open
     fossils  the Fossils layer's four Permian and Triassic fossil areas (Mesosaurus, Glossopteris, Lystrosaurus, Cynognathus),
              cut the same way, so they line up as the continents close
     labels   continent and ocean names, each a present-day point carried by a plate, shown over a span of time
@@ -148,6 +151,14 @@ def main():
     tree = STRtree(list(static.geometry))
     print("  land..."); land = land_geom()
     print("  shelves..."); shelf = shelf_geom().difference(land.buffer(0.01))
+    crust_p = []
+    for i, r in static[static.GPGIM_TYPE == "gpml:ClosedContinentalBoundary"].iterrows():
+        ps = [q.simplify(0.08, preserve_topology=True) for q in polys(r.geometry) if q.area >= 0.02]
+        ps = [q for q in ps if q.is_valid and not q.is_empty]
+        ps = [c for q in ps for c in split(q, 0.02)]
+        if ps:
+            from shapely.geometry import MultiPolygon
+            crust_p.append((int(r.PLATEID1), float(r.FROMAGE), MultiPolygon(ps) if len(ps) > 1 else ps[0]))
     land_p = cut(land, static, tree, 0.06, 0.004)
     shelf_p = cut(shelf, static, tree, 0.12, 0.015)
     # the fossils (the Fossils layer's areas)
@@ -156,7 +167,7 @@ def main():
     for f in fos:
         for p, a, g in cut(shape(f["geometry"]), static, tree, 0.05, 0.0001):
             fossils.append({"id": f["properties"]["id"], "p": p, "g": rnd(g, 2)})
-    plates = sorted({p for p, _, _ in land_p + shelf_p} | {f["p"] for f in fossils} | {l[4] for l in LABELS if l[4]})
+    plates = sorted({p for p, _, _ in land_p + shelf_p + crust_p} | {f["p"] for f in fossils} | {l[4] for l in LABELS if l[4]})
     # rotations as whole numbers (x 10,000: about 0.6 km on the ground), each different sequence stored once (many small
     # plates move exactly with a bigger one): rot maps a plate to its sequence in `seqs`
     rot, missing, seqs_out, index = {}, [], [], {}
@@ -176,13 +187,14 @@ def main():
         "steps": STEPS, "rot": rot, "seqs": seqs_out, "qscale": 10000,
         "land": [{"p": p, "a": round(a, 1), "g": rnd(g, 2)} for p, a, g in keep(land_p)],
         "shelf": [{"p": p, "a": round(a, 1), "g": rnd(g, 2)} for p, a, g in keep(shelf_p)],
+        "crust": [{"p": p, "a": round(a, 1), "g": rnd(g, 2)} for p, a, g in keep(crust_p)],
         "fossils": [f for f in fossils if str(f["p"]) in rot],
         "labels": [{"name": n, "kind": k, "ll": [lo, la], "p": p, "from": f, "to": t} for n, k, lo, la, p, f, t in LABELS],
-        "credit": "Plate model: Müller et al. (2016), EarthByte (CC BY 4.0). Land: Natural Earth. Shelves: NOAA ETOPO 2022.",
+        "credit": "Plate model and continental crust: Müller et al. (2016), EarthByte (CC BY 4.0). Land: Natural Earth. Shelves: NOAA ETOPO 2022.",
     }
     path = ROOT / "data" / "earth" / "pangea.json"
     path.write_text(geopack.dumps(out, separators=(",", ":")), encoding="utf8")
-    print(f"  pangea.json: {path.stat().st_size // 1024} KB; {len(out['land'])} land and {len(out['shelf'])} shelf pieces on {len(rot)} plates; "
+    print(f"  pangea.json: {path.stat().st_size // 1024} KB; {len(out['land'])} land, {len(out['shelf'])} shelf and {len(out['crust'])} crust pieces on {len(rot)} plates; "
           f"{len(out['fossils'])} fossil pieces; no rotation for {missing[:20]}{'...' if len(missing) > 20 else ''} ({len(missing)})")
 
 

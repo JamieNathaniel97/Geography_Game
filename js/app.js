@@ -497,6 +497,34 @@
     so: { a3: "SOM", name: "Somalia", noun: "region", nouns: "regions", Nouns: "Regions", style: "somalia", count: 18, noFlags: true, lang: "Somali", cont: "Africa",
       credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "status", groups: [["sl", "Somaliland"], ["fed", "Federal Somalia"]],
       specials: [["Coast, port or old city", "coast"], ["Clan family or ancient site", "clan"], ["Livestock, frankincense or fishing", "livestock"]] },
+    // Eswatini: 4 regions (Natural Earth); no flag games
+    sz: { a3: "SWZ", name: "Eswatini", noun: "region", nouns: "regions", Nouns: "Regions", style: "eswatini", count: 4, noFlags: true, lang: "siSwati", cont: "Africa",
+      specials: [["Ceremony", "ceremony"], ["Nature reserve", "reserve"], ["Sugar or forestry", "crop"]] },
+    // Lesotho: 10 districts (Natural Earth); no flag games
+    ls: { a3: "LSO", name: "Lesotho", noun: "district", nouns: "districts", Nouns: "Districts", style: "lesotho", count: 10, noFlags: true, lang: "Sesotho", cont: "Africa",
+      specials: [["Mountain, pass or waterfall", "mountain"], ["Basotho heritage", "heritage"], ["Water or wool", "water"]] },
+    // Botswana: 10 districts (geoBoundaries sub-districts, public domain); no flag games
+    bw: { a3: "BWA", name: "Botswana", noun: "district", nouns: "districts", Nouns: "Districts", style: "botswana", count: 10, noFlags: true, lang: "Setswana", cont: "Africa",
+      specials: [["Delta, pan or desert", "nature"], ["Main group", "group"], ["Diamonds or cattle", "trade"]] },
+    // São Tomé and Príncipe: 6 districts and Príncipe (geoBoundaries, from OpenStreetMap, credited); no flag games
+    st: { a3: "STP", name: "São Tomé and Príncipe", noun: "district", nouns: "districts", Nouns: "Districts", style: "saotome", count: 7, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Volcanic peak or forest", "peak"], ["Cocoa plantation (roça)", "roca"], ["Beach or island", "beach"]] },
+    // Comoros: the 3 islands (Natural Earth), Mayotte disputed grey with its dispute card; flag games
+    km: { a3: "COM", name: "Comoros", noun: "island", nouns: "islands", Nouns: "Islands", style: "comoros", count: 3, lang: "Comorian", cont: "Africa",
+      specials: [["Volcano", "volcano"], ["Spice or perfume crop", "spice"], ["Old town or sultanate", "town"]] },
+    // Cabo Verde: the 10 islands (grouped from geoBoundaries municipalities, from OpenStreetMap, credited); no flag games
+    cv: { a3: "CPV", name: "Cabo Verde", noun: "island", nouns: "islands", Nouns: "Islands", style: "caboverde", count: 10, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Islands: grouped from geoBoundaries municipalities, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Volcano, beach or island landscape", "landscape"], ["Music", "music"], ["Fishing, salt or tourism", "trade"]] },
+    // Mauritius: 9 districts and the 3 outer islands in insets (geoBoundaries, from OpenStreetMap, credited); no flag games
+    mu: { a3: "MUS", name: "Mauritius", noun: "district", nouns: "districts", Nouns: "Districts and islands", style: "mauritius", count: 12, noFlags: true, lang: "Mauritian Creole", cont: "Africa",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Mountain, lagoon or reef", "nature"], ["Heritage of the people", "heritage"], ["Sugar, tourism or the dodo", "trade"]] },
+    // Seychelles: the 4 island groups of the census (geoBoundaries, credited), the outer groups in insets; no flag games
+    sc: { a3: "SYC", name: "Seychelles", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "seychelles", count: 4, noFlags: true, lang: "Seychellois Creole", cont: "Africa",
+      credit: "Island groups: geoBoundaries, CC BY 4.0.",
+      specials: [["Beach or reef", "beach"], ["Wildlife", "wildlife"], ["The island group's history", "history"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -673,10 +701,23 @@
   // `order` holds the countries still to answer. Find the country: the arrows move through it with no penalty.
   let order = [], idx = 0, target = null, nGood = 0, nBad = 0, finished = false, gaveUp = false, total = 0, reviewSel = null;
   let startTime = 0, endTime = 0;
+  // capitals games: parts that share their capital are one question (Greater London and the City of London; Aberdeen City
+  // and Aberdeenshire; Minsk City and Minsk Region, run from Minsk; the user, 2026-12-06): either part answers it, and
+  // both turn green or red together. `order` holds one of them.
+  let capTwins = new Map();
+  const twinsOf = c => capTwins.get(c.iso) || [c];
+  const mark = (c, st) => twinsOf(c).forEach(t => { if (!state[t.iso]) state[t.iso] = st; });
 
   function newGame() {
     Object.keys(state).forEach(k => delete state[k]);
     let list = regionCountries();
+    capTwins = new Map();
+    if (caps() && !isAirports()) {
+      const by = new Map();
+      list.forEach(c => { const k = capital(c).trim().toLowerCase(); if (k) { if (!by.has(k)) by.set(k, []); by.get(k).push(c); } });
+      by.forEach(g => { if (g.length > 1) g.forEach(c => capTwins.set(c.iso, g)); });
+      list = list.filter(c => twinsOf(c)[0] === c);
+    }
     if (S.weak && isFind()) list = weakest(list, WEAK_COUNT);
     total = list.length;
     order = d3.shuffle(list); idx = 0; nGood = nBad = 0; finished = gaveUp = false; selected = null; reviewSel = null; $("reviewBar").hidden = true;
@@ -723,7 +764,7 @@
     if (timeLimit && !finished && shown <= 0) timeUp();
   }
   function timeUp() {
-    order.forEach(c => { if (!state[c.iso]) { state[c.iso] = "bad"; nBad++; } });
+    order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
     order = []; gaveUp = "time"; selected = null; $("nameInput").blur();
     finish();
   }
@@ -821,13 +862,14 @@
     if (isName()) { tapName(c, view); return; }
     if (!target || state[c.iso] === "good" || state[c.iso] === "bad") return; // already-correct (green) and missed (red) countries do nothing
     // the next country appears instantly; the map keeps the green/red result
-    GG.Stats.answer(S.mode, target.iso, c === target);
-    if (c === target) { state[c.iso] = "good"; nGood++; }
+    const hit = twinsOf(target).includes(c); // (a capital two parts share: either part)
+    GG.Stats.answer(S.mode, target.iso, hit);
+    if (hit) { mark(target, "good"); nGood++; }
     else {
-      state[target.iso] = "bad"; nBad++;
+      mark(target, "bad"); nBad++;
       flashing[c.iso] = true; // the tapped country flashes yellow once
       setTimeout(() => { delete flashing[c.iso]; redraw(); }, 450);
-      toast(isAirports() ? `Missed: ${target.code} is ${target.info.full}` : S.mode === "findflag" ? `Missed: that was the ${emblem()} of ${target.name}` : caps() ? `Missed: ${capital(target)} is in ${target.name}` : "Missed: " + target.name,
+      toast(isAirports() ? `Missed: ${target.code} is ${target.info.full}` : S.mode === "findflag" ? `Missed: that was the ${emblem()} of ${target.name}` : caps() ? `Missed: ${capital(target)} is in ${twinsOf(target).map(t => t.name).join(" and ")}` : "Missed: " + target.name,
         caps() || S.mode === "findflag" ? 2400 : 1800);
     }
     if (inset && view === inset) closeInset();
@@ -929,8 +971,9 @@
     if (!match) return; // no reaction until it's right
     // accepted with a typo: show how it was typed and how it's spelled
     if (!match.exact) toast(`You typed “${typed.trim()}” — it's spelled “${match.name}”`, 4000);
-    state[selected.iso] = "good"; nGood++;
-    order = order.filter(c => c !== selected);
+    const tw = twinsOf(selected);
+    mark(selected, "good"); nGood++;
+    order = order.filter(c => !tw.includes(c));
     selected = null;
     $("nameInput").value = "";
     if (!prompted()) $("nameInput").blur();
@@ -961,7 +1004,7 @@
       giveUpTimer = setTimeout(resetGiveUp, 3000);
       return;
     }
-    order.forEach(c => { if (!state[c.iso]) { state[c.iso] = "bad"; nBad++; } });
+    order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
     order = []; gaveUp = true; selected = null; $("nameInput").blur();
     finish();
   };
@@ -978,7 +1021,7 @@
   let learnMore = false;
   function showLearnCard(c) {
     const i = c.info || {};
-    if (main && main.selDispute) { main.selDispute = null; main.requestDraw(); } // (a disputed territory's grey highlight goes)
+    if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
     // the map it's a part of (none: a country of the world map), and that map's card
@@ -1039,7 +1082,7 @@
   const mapDisputes = data => {
     const own = (NEW_MAPS[data] || {}).disputes || {};
     return disputesList.flatMap(d => {
-      if (!d.country) return [d];
+      if (!d.country) return [data === "world" && d.wshape ? { ...d, shape: d.wshape } : d]; // (the world map: fitted to its own borders)
       const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
       return f ? [{ ...d, shape: f.geometry }] : [];
     });
@@ -1053,6 +1096,49 @@
       (d.info ? `<p class="dspnote">${esc(d.info)}</p>` : "") + "</dl>");
     $("lcMoreBtn").hidden = false;
     main.selDispute = d;
+  }
+  // the world map's grey territories (shapes with no country of their own): tapped in Learning mode, a small card with whose
+  // they are (the user, 2026-12-06); a disputed one opens its dispute card instead
+  const UK = "United Kingdom", US = "United States", FR = "France", NL = "Netherlands", AU = "Australia", NZ = "New Zealand";
+  const TERRITORIES = {
+    "T-010": ["Antarctica", "", "Governed by the Antarctic Treaty (1959): seven countries' territorial claims are frozen"],
+    "T-016": ["American Samoa", US, "An unincorporated territory"], "T-060": ["Bermuda", UK, "A British Overseas Territory"],
+    "T-086": ["British Indian Ocean Territory", UK, "", "D-16"], "T-092": ["British Virgin Islands", UK, "A British Overseas Territory"],
+    "T-136": ["Cayman Islands", UK, "A British Overseas Territory"], "T-184": ["Cook Islands", NZ, "A self-governing state in free association with New Zealand"],
+    "T-234": ["Faroe Islands", "Denmark", "A self-governing part of the Kingdom of Denmark"], "T-238": ["Falkland Islands", UK, "", "D-31"],
+    "T-239": ["South Georgia and the South Sandwich Islands", UK, "", "D-66"], "T-248": ["Åland Islands", "Finland", "An autonomous, demilitarised region of Finland"],
+    "T-258": ["French Polynesia", FR, "An overseas collectivity"], "T-260": ["French Southern and Antarctic Lands", FR, "An overseas territory"],
+    "T-304": ["Greenland", "Denmark", "A self-governing part of the Kingdom of Denmark"], "T-316": ["Guam", US, "An unincorporated territory"],
+    "T-334": ["Heard Island and McDonald Islands", AU, "An external territory"], "T-344": ["Hong Kong", "China", "A special administrative region"],
+    "T-446": ["Macau", "China", "A special administrative region"], "T-500": ["Montserrat", UK, "A British Overseas Territory"],
+    "T-531": ["Curaçao", NL, "A constituent country of the Kingdom of the Netherlands"], "T-533": ["Aruba", NL, "A constituent country of the Kingdom of the Netherlands"],
+    "T-534": ["Sint Maarten", NL, "A constituent country of the Kingdom of the Netherlands"], "T-540": ["New Caledonia", FR, "A special collectivity"],
+    "T-570": ["Niue", NZ, "A self-governing state in free association with New Zealand"], "T-574": ["Norfolk Island", AU, "An external territory"],
+    "T-580": ["Northern Mariana Islands", US, "A commonwealth"], "T-612": ["Pitcairn Islands", UK, "A British Overseas Territory"],
+    "T-630": ["Puerto Rico", US, "A commonwealth"], "T-652": ["Saint Barthélemy", FR, "An overseas collectivity"],
+    "T-654": ["Saint Helena, Ascension and Tristan da Cunha", UK, "A British Overseas Territory"], "T-660": ["Anguilla", UK, "A British Overseas Territory"],
+    "T-663": ["Saint Martin", FR, "An overseas collectivity"], "T-666": ["Saint Pierre and Miquelon", FR, "An overseas collectivity"],
+    "T-732": ["Western Sahara", "", "", "D-86"], "T-796": ["Turks and Caicos Islands", UK, "A British Overseas Territory"],
+    "T-831": ["Guernsey", UK, "A Crown Dependency (not part of the United Kingdom)"], "T-832": ["Jersey", UK, "A Crown Dependency (not part of the United Kingdom)"],
+    "T-833": ["Isle of Man", UK, "A Crown Dependency (not part of the United Kingdom)"], "T-850": ["United States Virgin Islands", US, "An unincorporated territory"],
+    "T-876": ["Wallis and Futuna", FR, "An overseas collectivity"], "T-Ashmore": ["Ashmore and Cartier Islands", AU, "An external territory"],
+    "T-Caribbean Netherlands": ["Caribbean Netherlands (Bonaire, Sint Eustatius, Saba)", NL, "Special municipalities of the Netherlands"],
+    "T-France overseas": ["France's overseas regions (French Guiana, Guadeloupe, Martinique, Réunion, Mayotte)", FR, "Overseas regions: parts of France and the EU"],
+    "T-Indian Ocean Ter.": ["Christmas Island and the Cocos (Keeling) Islands", AU, "Australia's Indian Ocean Territories"],
+    "T-Siachen Glacier": ["Siachen Glacier", "", "", "D-74"], "T-Tokelau": ["Tokelau", NZ, "A dependent territory"],
+  };
+  function showTerritoryCard(t) {
+    const [name, sov, status] = t;
+    selected = null;
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = name;
+    $("lcSub").textContent = sov ? "Territory" : "Not a country";
+    $("lcMain").innerHTML = facts([["Belongs to", sov], ["Status", status]]);
+    $("lcMore").innerHTML = "";
+    $("lcMoreBtn").hidden = true;
+    setLearnMore(false);
+    $("focusBtn").hidden = true;
+    $("learnCard").hidden = false;
   }
   function showDisputeCard(d) {
     selected = null;
@@ -1709,7 +1795,7 @@
       + (c && c.credit ? `<p class="hint2">${esc(c.credit)}</p>` : "");
     $("lcMoreBtn").hidden = !(rows || text);
   }
-  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && main.selDispute) { main.selDispute = null; main.requestDraw(); } } // the next card opens collapsed
+  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
   // Focus: a button above the card that opens a country's own map in Learning mode ("Focus on <name> ›").
   // Only the US has its own map so far; the plan is one for every country (PLAN.md).
   // Countries with their own map: the Countries tab in the New game menu and the Focus button both use this list.
@@ -2378,12 +2464,15 @@
     pick.learn = S.mode === "explore"; pick.earth = S.mode === "earth";
     pick.mode = S.mode === "explore" ? (prefs.game && prefs.game.mode !== "explore" ? prefs.game.mode : "find") : S.mode;
     pick.region = S.region; pick.view = S.region === "world" ? main.mode : "globe"; pick.data = S.data;
-    pick.tab = "world"; // the menu always opens on Game › World (2026-11-18)
     const mapData = S.data === "ukc" ? "uk" : S.data; // both county sets are one entry in the list
     pick.country = S.data === "world" ? null : /-ire$/.test(S.region) ? "IRL"
-      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData) || null;
+      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || COUNTRY_MAPS[k].data === S.data) || null;
     pick.cd = !!S.cd; pick.ut = S.ut !== false;
-    if (S.data !== "world") { pick.data = "world"; pick.region = "world"; pick.view = "globe"; pick.country = null; }
+    // a game on a country's map: the menu opens on that country's page, with the region played (the user, 2026-12-06);
+    // anything else opens on Game › World
+    const inCountry = !!pick.country && !pick.learn && !pick.earth;
+    pick.tab = inCountry ? "countries" : "world";
+    if (S.data !== "world" && !inCountry) { pick.data = "world"; pick.region = "world"; pick.view = "globe"; pick.country = null; }
     if (!MODE_NAMES[pick.mode]) pick.mode = "find"; // (after a History game)
     if (!$("countryList").childElementCount) buildCountryList();
     segSelect($("segGame"), pick.mode); segSelect($("regions"), pick.region); setViewSwitch();
@@ -2881,7 +2970,15 @@
     // flat map is Patterson (chosen 2026-11-14); ?proj= still picks another style for testing
     const q = new URLSearchParams(location.search);
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
-    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; redraw(); } },
+    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; main.selGrey = null; redraw(); } },
+      onGrey: (f) => {
+        const t = TERRITORIES[f.id];
+        if (S.mode !== "explore" || S.data !== "world" || !t) return false;
+        Object.keys(state).forEach(k => delete state[k]);
+        const d = t[3] && ((main.disputes || []).find(x => x.id === t[3]) || disputesList.find(x => x.id === t[3]));
+        if (d) { showDisputeCard(d); main.selDispute = d; main.selGrey = null; } else { showTerritoryCard(t); main.selDispute = null; main.selGrey = f.id; }
+        redraw(); return true;
+      },
       isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, isUnformed,
       dotShown: c => S.apDots || finished || !!state[c.iso] || apShown.has(c) });
     main.lookAt(15, 25, 120, false);
@@ -2889,7 +2986,8 @@
     buildRegionButtons();
     GG.debug = { main, geo, startGame, preload: d => DATASETS[d].load(), inset: () => insetView,
       datasets: () => Object.keys(DATASETS).filter(isCountryMap).map(d => [d, DATASETS[d].region]), // (tests/: every country map)
-      get geoUS() { return geos.us || null; }, get geoCA() { return geos.ca || null; } };
+      get geoUS() { return geos.us || null; }, get geoCA() { return geos.ca || null; },
+      quiz: () => ({ order, total, target, state, twins: c => twinsOf(c) }) };
     setViewButton();
     // testing hooks: ?region=europe&view=flat starts that game; ?at=lon,lat,span and ?terrain=1 adjust the view
     if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {

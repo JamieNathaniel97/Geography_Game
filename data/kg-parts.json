@@ -119,7 +119,9 @@
 "Чүй облусу",
 "Чүй"
 ],
-"capitals": [],
+"capitals": [
+"Bishkek"
+],
 "cont": [
 "Europe"
 ],
@@ -151,7 +153,12 @@
 "of": 9
 },
 "flagKey": "kg/KG-C",
-"capLL": []
+"capLL": [
+[
+74.59,
+42.875
+]
+]
 },
 {
 "iso": "KG-Y",
@@ -379,7 +386,9 @@
 "Ош облусу",
 "Osh Oblast"
 ],
-"capitals": [],
+"capitals": [
+"Osh"
+],
 "cont": [
 "Europe"
 ],
@@ -416,7 +425,12 @@
 "notTypo": [
 "Osh"
 ],
-"capLL": []
+"capLL": [
+[
+72.798,
+40.528
+]
+]
 },
 {
 "iso": "KG-T",

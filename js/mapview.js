@@ -303,6 +303,22 @@
     southsudan: { name: "South Sudan", factory: () => d3.geoTransverseMercator().rotate([-30, 0]), wrap: false, fit: true },
     // Somalia: transverse Mercator on 46°E
     somalia: { name: "Somalia", factory: () => d3.geoTransverseMercator().rotate([-46, 0]), wrap: false, fit: true },
+    // Eswatini: transverse Mercator on 31.5°E
+    eswatini: { name: "Eswatini", factory: () => d3.geoTransverseMercator().rotate([-31.5, 0]), wrap: false, fit: true },
+    // Lesotho: transverse Mercator on 28.2°E
+    lesotho: { name: "Lesotho", factory: () => d3.geoTransverseMercator().rotate([-28.2, 0]), wrap: false, fit: true },
+    // Botswana: transverse Mercator on 24.5°E
+    botswana: { name: "Botswana", factory: () => d3.geoTransverseMercator().rotate([-24.5, 0]), wrap: false, fit: true },
+    // São Tomé and Príncipe: transverse Mercator on 7°E
+    saotome: { name: "São Tomé and Príncipe", factory: () => d3.geoTransverseMercator().rotate([-7, 0]), wrap: false, fit: true },
+    // Comoros: transverse Mercator on 43.9°E
+    comoros: { name: "Comoros", factory: () => d3.geoTransverseMercator().rotate([-43.9, 0]), wrap: false, fit: true },
+    // Cabo Verde: transverse Mercator on 24°W
+    caboverde: { name: "Cabo Verde", factory: () => d3.geoTransverseMercator().rotate([24, 0]), wrap: false, fit: true },
+    // Mauritius: transverse Mercator on 57.6°E
+    mauritius: { name: "Mauritius", factory: () => d3.geoTransverseMercator().rotate([-57.6, 0]), wrap: false, fit: true },
+    // Seychelles: transverse Mercator on 55.5°E
+    seychelles: { name: "Seychelles", factory: () => d3.geoTransverseMercator().rotate([-55.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
@@ -894,7 +910,7 @@
     // an airport's dot, when Location dots are off: only once it's been answered (or shown by the hint)
     dotShown(c) { return !c.dot || !this.opts.dotShown || this.opts.dotShown(c); }
     fillFor(f) {
-      if (!f.c) return this.geo && this.geo.shaded && this.geo.shaded.includes(f.id) ? this.col.terr2 : this.col.terr;
+      if (!f.c) return f.id === this.selGrey ? this.col.sel : this.geo && this.geo.shaded && this.geo.shaded.includes(f.id) ? this.col.terr2 : this.col.terr;
       if (this.opts.isUnformed && this.opts.isUnformed(f.c)) return this.col.unformed; // statehood timeline: not a state yet
       if (!this.active(f.c)) return this.col.off; // outside the quiz region
       const s = this.opts.getState(f.c);
@@ -937,6 +953,20 @@
           const sel = d === this.selDispute, shape = d.shape && !(off && off(d.shape, dx));
           if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
           if (shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
+          // a speck's islands (the Spratlys, Senkaku...: the world map's shapes leave them out), in the land's colour, grey
+          // when picked; from close enough that they're more than a dot
+          const rp = d.isles && d.ring && this.pxPerDeg() >= 25 && this.visible(d.ring) && P(d.ring); // (only near the screen)
+          if (rp && rp[0] + dx > -300 && rp[0] + dx < this.w + 300 && rp[1] > -300 && rp[1] < this.h + 300) {
+            ctx.save(); ctx.globalAlpha = 1; ctx.setLineDash([]); ctx.fillStyle = sel ? grey : this.col.land;
+            ctx.strokeStyle = this.col.coast || this.col.fg; ctx.lineWidth = 0.6;
+            if (globe) { const g = this.globePath(d.isles); ctx.fill(g); ctx.stroke(g); } else { ctx.beginPath(); path(d.isles); ctx.fill(); ctx.stroke(); }
+            // (most are far smaller than a pixel: each island at least a dot, so you can see where they are)
+            if (!d.isleDots) d.isleDots = (d.isles.type === "Polygon" ? [d.isles.coordinates] : d.isles.coordinates).map(c => d3.geoCentroid({ type: "Polygon", coordinates: c }));
+            ctx.beginPath();
+            d.isleDots.forEach(ll => { if (!this.visible(ll)) return; const q = P(ll); if (q) { ctx.moveTo(q[0] + 2.2, q[1]); ctx.arc(q[0], q[1], 2.2, 0, 2 * Math.PI); } });
+            ctx.fill(); ctx.stroke();
+            ctx.restore();
+          }
           if (d.ring && this.visible(d.ring)) {
             const p = P(d.ring); if (!p || p[0] + dx < -20 || p[0] + dx > this.w + 20) return;
             ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
@@ -974,10 +1004,21 @@
       const P = this.projection(), path = d3.geoPath(P);
       const ll = this.mode === "flat" ? this.lonLatAt(x, y) : P.invert([x, y]);
       // 1. inside an area's own shape
-      if (ll) for (const d of ds) if (d.shape && d3.geoContains(d.shape, ll)) return d;
+      if (ll) for (const d of ds) if ((d.shape && d3.geoContains(d.shape, ll)) || (d.isles && d3.geoContains(d.isles, ll))) return d;
+      const onLand = !!(this.landAt && this.landAt(x, y));
+      // 1b. a speck's island dots (drawn from close enough), within a finger's reach over the sea
+      if (!onLand && this.pxPerDeg() >= 25) {
+        let bi = null, bdi = 12;
+        for (const d of ds) if (d.isles && d.ring && this.visible(d.ring)) {
+          const rp = P(d.ring); if (!rp || Math.abs(rp[1] - y) > 400) continue;
+          if (!d.isleDots) d.isleDots = (d.isles.type === "Polygon" ? [d.isles.coordinates] : d.isles.coordinates).map(c => d3.geoCentroid({ type: "Polygon", coordinates: c }));
+          for (const ll of d.isleDots) { const q = this.visible(ll) && P(ll); if (!q) continue;
+            for (const dx of this.copies()) { const dd = Math.hypot(q[0] + dx - x, q[1] - y); if (dd < bdi) { bdi = dd; bi = d; } } }
+        }
+        if (bi) return bi;
+      }
       // 2. the nearest ring: anywhere in reach over the sea, but only near its centre over a country's land (so a tap on
       //    Taiwan or Somaliland at world zoom isn't taken by a neighbouring speck's ring)
-      const onLand = !!(this.landAt && this.landAt(x, y));
       let best = null, bd = onLand ? (this.pxPerDeg() >= 15 ? 6 : 0) : 14; // (over land, not at all when zoomed right out)
       const copies = this.copies(); // (each copy of the world: the world's wrapping flat map)
       for (const d of ds) if (d.ring && this.visible(d.ring)) {
@@ -1598,6 +1639,11 @@
       const under = dsp ? this.landAt(x, y) : null;
       this.lastDispute = dsp && under && under.info !== undefined && open(under) ? dsp : null;
       if (dsp && !this.lastDispute) { this.lastTap = [x, y]; this.opts.onDispute(dsp, this); return; }
+      // a grey territory (Learning mode on the world map: Greenland, Puerto Rico, the Falklands...): its own small card
+      if (this.opts.onGrey && !dsp) {
+        const g = this.greyAt(x, y);
+        if (g && this.opts.onGrey(g, this)) { this.lastTap = [x, y]; return; }
+      }
       const c = this.lastDispute ? under : this.resolveTap(x, y);
       this.lastTap = [x, y];
       if (c) this.opts.onTap(c, this);
@@ -1670,6 +1716,13 @@
       return best;
     }
     // the country whose land is under the point (true borders only, no circles or ovals)
+    // the grey territory (a shape with no country of its own) under a tap, or null; a country's land comes first
+    greyAt(x, y) {
+      if (this.landAt(x, y)) return null;
+      const ll = this.lonLatAt(x, y);
+      if (!ll || !this.geo.f50) return null;
+      return this.geo.f50.find(f => !f.c && d3.geoContains(f, ll)) || null;
+    }
     landAt(x, y) {
       const ll = this.lonLatAt(x, y);
       if (!ll) return null;

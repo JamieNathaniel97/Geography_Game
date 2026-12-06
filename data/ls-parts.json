@@ -1,0 +1,459 @@
+[
+{
+"iso": "LS-D",
+"id": "LS-D",
+"name": "Berea",
+"names": [
+"Berea",
+"Berea District"
+],
+"capitals": [
+"Teyateyaneng",
+"TY"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-D",
+"info": {
+"abbr": "D",
+"kind": "District",
+"pop": 262616,
+"popYear": "2016",
+"area": 2222,
+"flag": false,
+"facts": {
+"known": "Teyateyaneng, the weaving and craft town",
+"heritage": "Mohair tapestries woven at Teyateyaneng",
+"water": "Mohair and wool",
+"local": "Setereke sa Berea"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "ls/LS-D",
+"capLL": [
+[
+27.749,
+-29.147
+]
+]
+},
+{
+"iso": "LS-B",
+"id": "LS-B",
+"name": "Butha-Buthe",
+"names": [
+"Butha-Buthe",
+"Butha-Buthe District",
+"Botha-Bothe",
+"Butha Buthe"
+],
+"capitals": [
+"Butha-Buthe",
+"Botha-Bothe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-B",
+"info": {
+"abbr": "B",
+"kind": "District",
+"pop": 118242,
+"popYear": "2016",
+"area": 1767,
+"flag": false,
+"facts": {
+"known": "Butha-Buthe and the Afriski slopes",
+"mountain": "The Maloti mountains",
+"water": "The Muela hydropower station of the Lesotho Highlands Water Project",
+"local": "Setereke sa Botha-Bothe"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "ls/LS-B",
+"capLL": [
+[
+28.25,
+-28.767
+]
+]
+},
+{
+"iso": "LS-C",
+"id": "LS-C",
+"name": "Leribe",
+"names": [
+"Leribe",
+"Leribe District"
+],
+"capitals": [
+"Hlotse",
+"Leribe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-C",
+"info": {
+"abbr": "C",
+"kind": "District",
+"pop": 337521,
+"popYear": "2016",
+"area": 2828,
+"flag": false,
+"facts": {
+"known": "Hlotse and Maputsoe, the textile town",
+"wonder": "Dinosaur footprints at Subeng",
+"local": "Setereke sa Leribe"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "ls/LS-C",
+"capLL": [
+[
+28.047,
+-28.878
+]
+]
+},
+{
+"iso": "LS-E",
+"id": "LS-E",
+"name": "Mafeteng",
+"names": [
+"Mafeteng",
+"Mafeteng District"
+],
+"capitals": [
+"Mafeteng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-E",
+"info": {
+"abbr": "E",
+"kind": "District",
+"pop": 178222,
+"popYear": "2016",
+"area": 2119,
+"flag": false,
+"facts": {
+"known": "Mafeteng, on the western lowlands",
+"club": "Bantu FC",
+"local": "Setereke sa Mafeteng"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "ls/LS-E",
+"capLL": [
+[
+27.237,
+-29.823
+]
+]
+},
+{
+"iso": "LS-A",
+"id": "LS-A",
+"name": "Maseru",
+"names": [
+"Maseru",
+"Maseru District"
+],
+"capitals": [
+"Maseru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-A",
+"info": {
+"abbr": "A",
+"kind": "District",
+"pop": 519186,
+"popYear": "2016",
+"area": 4279,
+"flag": false,
+"facts": {
+"demonym": "Mosotho (plural Basotho)",
+"dialect": "Sesotho and English",
+"dish": "Papa (maize porridge) with moroho (greens)",
+"drink": "Maluti beer and joala (sorghum beer)",
+"club": "Matlama FC",
+"landmark": "The Basotho Hat building in Maseru",
+"known": "Maseru, the capital, on the Caledon",
+"river": "Caledon (Mohokare)",
+"heritage": "Thaba Bosiu, Moshoeshoe I's mountain fortress and the birthplace of the Basotho nation (1824)",
+"mountain": "The Maletsunyane Falls at Semonkong, a single drop of about 190 m",
+"local": "Setereke sa Maseru"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "ls/LS-A",
+"capLL": [
+[
+27.483,
+-29.317
+]
+]
+},
+{
+"iso": "LS-F",
+"id": "LS-F",
+"name": "Mohale's Hoek",
+"names": [
+"Mohale's Hoek",
+"Mohale's Hoek District",
+"Mohales Hoek"
+],
+"capitals": [
+"Mohale's Hoek",
+"Mohales Hoek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-F",
+"info": {
+"abbr": "F",
+"kind": "District",
+"pop": 165590,
+"popYear": "2016",
+"area": 3530,
+"flag": false,
+"facts": {
+"known": "Mohale's Hoek, named after Mohale, Moshoeshoe's brother",
+"water": "Wool and mohair from the mountain sheep and goats",
+"local": "Setereke sa Mohale's Hoek"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "ls/LS-F",
+"capLL": [
+[
+27.477,
+-30.151
+]
+]
+},
+{
+"iso": "LS-J",
+"id": "LS-J",
+"name": "Mokhotlong",
+"names": [
+"Mokhotlong",
+"Mokhotlong District"
+],
+"capitals": [
+"Mokhotlong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-J",
+"info": {
+"abbr": "J",
+"kind": "District",
+"pop": 100442,
+"popYear": "2016",
+"area": 4075,
+"flag": false,
+"facts": {
+"high": "Thabana Ntlenyana (3,482 m), the highest point in southern Africa",
+"mountain": "Sani Pass, the road down the Drakensberg to South Africa",
+"known": "Mokhotlong, the mountain district",
+"water": "The sources of the Orange (Senqu)",
+"local": "Setereke sa Mokhotlong"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "ls/LS-J",
+"capLL": [
+[
+29.067,
+-29.289
+]
+]
+},
+{
+"iso": "LS-H",
+"id": "LS-H",
+"name": "Qacha's Nek",
+"names": [
+"Qacha's Nek",
+"Qacha's Nek District",
+"Qachas Nek"
+],
+"capitals": [
+"Qacha's Nek",
+"Qachas Nek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-H",
+"info": {
+"abbr": "H",
+"kind": "District",
+"pop": 74566,
+"popYear": "2016",
+"area": 2349,
+"flag": false,
+"facts": {
+"known": "Qacha's Nek, on the South African border",
+"unesco": "Maloti-Drakensberg Park (Sehlabathebe National Park)",
+"wonder": "Sehlabathebe National Park's rock pools and arches",
+"local": "Setereke sa Qacha's Nek"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "ls/LS-H",
+"capLL": [
+[
+28.683,
+-30.117
+]
+]
+},
+{
+"iso": "LS-G",
+"id": "LS-G",
+"name": "Quthing",
+"names": [
+"Quthing",
+"Quthing District"
+],
+"capitals": [
+"Moyeni",
+"Quthing"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-G",
+"info": {
+"abbr": "G",
+"kind": "District",
+"pop": 115469,
+"popYear": "2016",
+"area": 2916,
+"flag": false,
+"facts": {
+"known": "Moyeni (Quthing town) and its dinosaur footprints",
+"heritage": "San rock art at Masitise",
+"river": "Orange (Senqu)",
+"local": "Setereke sa Quthing"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "ls/LS-G",
+"capLL": [
+[
+27.7,
+-30.4
+]
+]
+},
+{
+"iso": "LS-K",
+"id": "LS-K",
+"name": "Thaba-Tseka",
+"names": [
+"Thaba-Tseka",
+"Thaba-Tseka District",
+"Thaba Tseka"
+],
+"capitals": [
+"Thaba-Tseka",
+"Thaba Tseka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LS-K",
+"info": {
+"abbr": "K",
+"kind": "District",
+"pop": 135347,
+"popYear": "2016",
+"area": 4270,
+"flag": false,
+"facts": {
+"known": "Thaba-Tseka and the Katse Dam",
+"mountain": "The Maloti mountains",
+"water": "Katse Dam, which sends water to Gauteng",
+"local": "Setereke sa Thaba-Tseka"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "ls/LS-K",
+"capLL": [
+[
+28.608,
+-29.522
+]
+]
+}
+]

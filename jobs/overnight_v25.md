@@ -2,7 +2,7 @@
 
 Botswana, Lesotho, Eswatini, Cabo Verde, São Tomé and Príncipe, Comoros, Mauritius and Seychelles. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all eight built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -119,3 +119,47 @@ user's approval).
 - **Comoros:** Natural Earth's 3 and geoBoundaries COM ADM1 (ODbL) agree. Mayotte grey from the disputes layer. **All 3 island flags on Commons.**
 - **Mauritius:** geoBoundaries **MUS ADM1** (ODbL): the 9 districts, Rodrigues, Agaléga and Cargados Carajos (12); Natural Earth 16 (old). The Chagos: check the treaty at build time.
 - **Seychelles:** geoBoundaries **SYC ADM2** (CC BY): 8 units (check they're the island groups); ADM1 the 27 districts (CC BY, for later).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Eswatini** ([Eswatini_plan.md](../Eswatini_plan.md)): 4 regions, Natural Earth (public domain); the 2017 census
+  (1,093,238); no flag games. `--maps sz`: 4 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; South Africa's map still passes.
+  - Decisions to check: the 2017 census rather than the list article's unexplained "2023" figures.
+- **Lesotho** ([Lesotho_plan.md](../Lesotho_plan.md)): 10 districts, Natural Earth (public domain); the 2016 census
+  (2,007,201); no flag games. `--maps ls`: 10 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; South Africa's map (Lesotho as an enclave) still passes.
+  - Decisions to check: Quthing's capital is Moyeni (Quthing town, accepted too).
+- **Botswana** ([Botswana_plan.md](../Botswana_plan.md)): 10 districts, geoBoundaries' sub-districts grouped (public
+  domain); the 2022 census, the towns added to their districts (2,359,609); no flag games. `--maps bw`: 10 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Gaborone sits in South-East (whose seat is Ramotswa), as the plan's towns-in-districts rule gives.
+- **São Tomé and Príncipe** ([São_Tomé_and_Príncipe_plan.md](../São_Tomé_and_Príncipe_plan.md)): 6 districts and Príncipe,
+  geoBoundaries (from OpenStreetMap, credited); **the 2024 census** (209,607); no flag games. `--maps st`: 7 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Príncipe taps right with no
+  oval needed.
+- **Comoros** ([Comoros_plan.md](../Comoros_plan.md)): the 3 islands, Natural Earth (public domain); Mayotte grey with its
+  dispute card; the 2017 census (758,316); **flag games** (all 3 island flags). `--maps km`: 3 parts, all open their card, no
+  names cross-accepted, every capital has a dot, 3 flags load, tap accuracy 100% / 100% / 100%; every island and the Mayotte
+  tests pass.
+  - Decisions to check: the populations of Anjouan and Mohéli worked from the 2017 densities (they add up to the census total).
+- **Cabo Verde** ([Cabo_Verde_plan.md](../Cabo_Verde_plan.md)): **the 10 islands** (the plan's default), grouped from
+  geoBoundaries' municipalities (from OpenStreetMap, credited), Santa Luzia split off; the 2021 census by island (491,233);
+  no flag games. `--maps cv`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; all 10 islands tap right with no ovals needed.
+  - Decisions to check: each island's main town stands in for a capital (Porto Novo for Santo Antão, Espargos for Sal...).
+- **Mauritius** ([Mauritius_plan.md](../Mauritius_plan.md)): 9 districts, and Rodrigues, Agaléga and Cargados Carajos in
+  framed insets, geoBoundaries (from OpenStreetMap, credited); **the 2022 census** (1,233,427); no flag games. `--maps mu`: 12
+  parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; every inset
+  taps right.
+  - Decisions to check: **the Chagos treaty isn't in force** (checked 2026-12-06), so the Chagos isn't drawn as Mauritius;
+    the plan's grey Chagos and Tromelin are a line on Port Louis's card instead (too far for the builder's insets).
+- **Seychelles** ([Seychelles_plan.md](../Seychelles_plan.md)): **4 island groups** (Mahé, Praslin, La Digue and the Inner
+  Islands, the Outer Islands, its far groups in 4 insets), geoBoundaries (credited); **the 2022 census** by group (119,878);
+  no flag games. `--maps sc`: 4 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; the insets and islands tap right.
+  - Decisions to check: the outer groups as one part (the census counts them together), not four.
+
+**All eight built** (2026-12-06), one commit each on `overnight4`, not pushed.
