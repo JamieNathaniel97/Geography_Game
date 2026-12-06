@@ -449,6 +449,9 @@
     gm: { a3: "GMB", name: "The Gambia", noun: "area", nouns: "areas", Nouns: "Local government areas", style: "gambia", count: 8, noFlags: true, lang: "English", cont: "Africa",
       credit: "Local government areas: geoBoundaries (World Bank), CC BY 4.0.",
       specials: [["River island or stretch", "stretch"], ["Main ethnic group", "ethnic"], ["Birds, beaches or tourism", "tourism"]] },
+    // Guinea-Bissau: 8 regions and Bissau (Natural Earth); no flag games
+    gw: { a3: "GNB", name: "Guinea-Bissau", noun: "region", nouns: "regions", Nouns: "Regions", style: "guineabissau", count: 9, noFlags: true, lang: "Portuguese", cont: "Africa",
+      specials: [["Island or archipelago", "island"], ["Main ethnic group", "ethnic"], ["Cashews or other crop", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -277,6 +277,8 @@
     liberia: { name: "Liberia", factory: () => d3.geoTransverseMercator().rotate([9.4, 0]), wrap: false, fit: true },
     // The Gambia: transverse Mercator on 15.3°W
     gambia: { name: "The Gambia", factory: () => d3.geoTransverseMercator().rotate([15.3, 0]), wrap: false, fit: true },
+    // Guinea-Bissau: transverse Mercator on 15°W
+    guineabissau: { name: "Guinea-Bissau", factory: () => d3.geoTransverseMercator().rotate([15, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

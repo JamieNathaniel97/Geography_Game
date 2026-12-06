@@ -133,3 +133,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   GBoS's preliminary report (2,422,712); no flag games. `--maps gm`: 8 parts, all open their card, no names cross-accepted,
   every capital has a dot, tap accuracy 100% / 100% / 100%; Banjul and Kanifing tap right.
   - Decisions to check: 8 parts rather than 7; Kuntaur's and Janjanbureh's areas worked out from the census densities.
+- **Guinea-Bissau** ([Guinea-Bissau_plan.md](../Guinea-Bissau_plan.md)): 8 regions and Bissau, Natural Earth (public domain);
+  INE's projections for 2026 (1,890,252; table 14 of its 2022 projections report); no flag games. `--maps gw`: 9 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bissau and two
+  Bijagós islands (as Bolama) tap right with no circle or oval needed.
+  - Decisions to check: the 2026 projection (this year's) as the latest figure.
