@@ -1,0 +1,549 @@
+[
+{
+"iso": "BJ-AL",
+"id": "BJ-AL",
+"name": "Alibori",
+"names": [
+"Alibori",
+"Alibori Department"
+],
+"capitals": [
+"Kandi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-AL",
+"info": {
+"abbr": "AL",
+"kind": "Department",
+"pop": 868046,
+"popYear": "2013",
+"area": 26242,
+"flag": false,
+"facts": {
+"unesco": "W-Arly-Pendjari Complex (W National Park)",
+"wonder": "W National Park's elephants",
+"known": "Kandi, Malanville's market on the Niger, and the cotton fields",
+"river": "Niger",
+"ethnic": "Bariba, Dendi and Fulani"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Niger",
+"Nigeria"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "bj/BJ-AL",
+"capLL": [
+[
+2.938,
+11.134
+]
+]
+},
+{
+"iso": "BJ-AK",
+"id": "BJ-AK",
+"name": "Atakora",
+"names": [
+"Atakora",
+"Atakora Department",
+"Atacora"
+],
+"capitals": [
+"Natitingou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-AK",
+"info": {
+"abbr": "AK",
+"kind": "Department",
+"pop": 769337,
+"popYear": "2013",
+"area": 20499,
+"flag": false,
+"facts": {
+"unesco": "W-Arly-Pendjari Complex (Pendjari National Park)",
+"wonder": "Pendjari National Park's lions and elephants",
+"known": "Natitingou and the Tata Somba, fortified houses of earth",
+"ethnic": "Betammaribe (Somba)"
+},
+"coastal": false,
+"borders": [
+"Burkina Faso",
+"Togo"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "bj/BJ-AK",
+"capLL": [
+[
+1.383,
+10.304
+]
+]
+},
+{
+"iso": "BJ-AQ",
+"id": "BJ-AQ",
+"name": "Atlantique",
+"names": [
+"Atlantique",
+"Atlantique Department",
+"Atlantic"
+],
+"capitals": [
+"Allada"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-AQ",
+"info": {
+"abbr": "AQ",
+"kind": "Department",
+"pop": 1396548,
+"popYear": "2013",
+"area": 3233,
+"flag": false,
+"facts": {
+"landmark": "The Door of No Return on Ouidah's beach",
+"historic": "Ouidah, a slave-trading port from the 17th century",
+"wonder": "Ganvié, the stilt village on Lake Nokoué",
+"known": "Ouidah, Allada and Ganvié",
+"kingdom": "The Kingdom of Allada, from which Dahomey and Porto-Novo came",
+"vodun": "Ouidah's Python Temple and the Vodun festival (10 January)",
+"ethnic": "Fon and Aïzo"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "bj/BJ-AQ",
+"capLL": [
+[
+2.151,
+6.665
+]
+]
+},
+{
+"iso": "BJ-BO",
+"id": "BJ-BO",
+"name": "Borgou",
+"names": [
+"Borgou",
+"Borgou Department"
+],
+"capitals": [
+"Parakou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-BO",
+"info": {
+"abbr": "BO",
+"kind": "Department",
+"pop": 1202095,
+"popYear": "2013",
+"area": 25856,
+"flag": false,
+"facts": {
+"known": "Parakou, the north's main city",
+"kingdom": "The Bariba kingdom of Nikki, and its Gaani festival",
+"ethnic": "Bariba and Fulani"
+},
+"coastal": false,
+"borders": [
+"Nigeria"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "bj/BJ-BO",
+"capLL": [
+[
+2.63,
+9.337
+]
+]
+},
+{
+"iso": "BJ-CO",
+"id": "BJ-CO",
+"name": "Collines",
+"names": [
+"Collines",
+"Collines Department",
+"Hills"
+],
+"capitals": [
+"Dassa-Zoumé",
+"Dassa-Zoume",
+"Dassa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-CO",
+"info": {
+"abbr": "CO",
+"kind": "Department",
+"pop": 716558,
+"popYear": "2013",
+"area": 13931,
+"flag": false,
+"facts": {
+"known": "Dassa-Zoumé's hills (the 41 hills) and its Marian shrine",
+"landmark": "The pilgrimage to Our Lady of Arigbo at Dassa",
+"ethnic": "Yoruba (Nago) and Mahi"
+},
+"coastal": false,
+"borders": [
+"Nigeria",
+"Togo"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "bj/BJ-CO",
+"capLL": [
+[
+2.183,
+7.75
+]
+]
+},
+{
+"iso": "BJ-DO",
+"id": "BJ-DO",
+"name": "Donga",
+"names": [
+"Donga",
+"Donga Department"
+],
+"capitals": [
+"Djougou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-DO",
+"info": {
+"abbr": "DO",
+"kind": "Department",
+"pop": 542605,
+"popYear": "2013",
+"area": 11126,
+"flag": false,
+"facts": {
+"high": "Mont Sokbaro (658 m), Benin's highest",
+"known": "Djougou, an old caravan town",
+"ethnic": "Yom and Lokpa"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "bj/BJ-DO",
+"capLL": [
+[
+1.666,
+9.708
+]
+]
+},
+{
+"iso": "BJ-KO",
+"id": "BJ-KO",
+"name": "Kouffo",
+"names": [
+"Kouffo",
+"Kouffo Department",
+"Couffo"
+],
+"capitals": [
+"Aplahoué",
+"Aplahoue"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-KO",
+"info": {
+"abbr": "KO",
+"kind": "Department",
+"pop": 741895,
+"popYear": "2013",
+"area": 2404,
+"flag": false,
+"facts": {
+"known": "Aplahoué and Dogbo on the Adja plateau",
+"ethnic": "Adja"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "bj/BJ-KO",
+"capLL": [
+[
+1.68,
+6.933
+]
+]
+},
+{
+"iso": "BJ-LI",
+"id": "BJ-LI",
+"name": "Littoral",
+"names": [
+"Littoral",
+"Littoral Department"
+],
+"capitals": [
+"Cotonou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-LI",
+"info": {
+"abbr": "LI",
+"kind": "Department",
+"pop": 678874,
+"popYear": "2013",
+"area": 79,
+"flag": false,
+"facts": {
+"known": "Cotonou, the seat of government and biggest city",
+"landmark": "The Dantokpa market, one of West Africa's biggest",
+"company": "The Port of Cotonou",
+"club": "Requins de l'Atlantique",
+"ethnic": "Fon, with every group"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "bj/BJ-LI",
+"anchorLL": [
+2.427,
+6.367
+],
+"capLL": [
+[
+2.418,
+6.365
+]
+]
+},
+{
+"iso": "BJ-MO",
+"id": "BJ-MO",
+"name": "Mono",
+"names": [
+"Mono",
+"Mono Department"
+],
+"capitals": [
+"Lokossa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-MO",
+"info": {
+"abbr": "MO",
+"kind": "Department",
+"pop": 495307,
+"popYear": "2013",
+"area": 1605,
+"flag": false,
+"facts": {
+"known": "Lokossa and Grand-Popo's beaches",
+"river": "Mono",
+"wonder": "The Bouche du Roy, where the Mono meets the sea",
+"ethnic": "Adja and Mina"
+},
+"coastal": true,
+"borders": [
+"Togo"
+],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "bj/BJ-MO",
+"capLL": [
+[
+1.717,
+6.639
+]
+]
+},
+{
+"iso": "BJ-OU",
+"id": "BJ-OU",
+"name": "Ouémé",
+"names": [
+"Ouémé",
+"Oueme",
+"Ouémé Department"
+],
+"capitals": [
+"Porto-Novo",
+"Porto Novo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-OU",
+"info": {
+"abbr": "OU",
+"kind": "Department",
+"pop": 1096850,
+"popYear": "2013",
+"area": 1281,
+"flag": false,
+"facts": {
+"demonym": "Beninese",
+"dialect": "Gun, Fon and Yoruba; French",
+"dish": "Amiwo (red maize paste) and pâte with sauce",
+"drink": "Sodabi (palm spirit) and tchoukoutou (sorghum beer)",
+"landmark": "Porto-Novo's Great Mosque, in the Afro-Brazilian style, and the royal palace of Honmè",
+"known": "Porto-Novo, the official capital, on its lagoon",
+"kingdom": "The Kingdom of Porto-Novo (Hogbonou)",
+"vodun": "The Zangbeto, Porto-Novo's masked night guardians",
+"ethnic": "Gun and Yoruba"
+},
+"coastal": true,
+"borders": [
+"Nigeria"
+],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "bj/BJ-OU",
+"capLL": [
+[
+2.628,
+6.497
+]
+]
+},
+{
+"iso": "BJ-PL",
+"id": "BJ-PL",
+"name": "Plateau",
+"names": [
+"Plateau",
+"Plateau Department"
+],
+"capitals": [
+"Pobè",
+"Pobe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-PL",
+"info": {
+"abbr": "PL",
+"kind": "Department",
+"pop": 624146,
+"popYear": "2013",
+"area": 3264,
+"flag": false,
+"facts": {
+"known": "Pobè and Kétou, an old Yoruba kingdom",
+"kingdom": "The Yoruba kingdom of Kétou",
+"vodun": "The Gèlèdè masks of the Yoruba",
+"ethnic": "Yoruba (Nago) and Holli"
+},
+"coastal": false,
+"borders": [
+"Nigeria"
+],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "bj/BJ-PL",
+"capLL": [
+[
+2.665,
+6.98
+]
+]
+},
+{
+"iso": "BJ-ZO",
+"id": "BJ-ZO",
+"name": "Zou",
+"names": [
+"Zou",
+"Zou Department"
+],
+"capitals": [
+"Abomey"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BJ-ZO",
+"info": {
+"abbr": "ZO",
+"kind": "Department",
+"pop": 851623,
+"popYear": "2013",
+"area": 5243,
+"flag": false,
+"facts": {
+"unesco": "Royal Palaces of Abomey",
+"known": "Abomey, Dahomey's royal capital, and its women warriors (the Agojie)",
+"kingdom": "The Kingdom of Dahomey, ruled from Abomey (about 1600 to 1894)",
+"ethnic": "Fon"
+},
+"coastal": false,
+"borders": [
+"Togo"
+],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "bj/BJ-ZO",
+"capLL": [
+[
+1.991,
+7.183
+]
+]
+}
+]

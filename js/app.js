@@ -439,6 +439,9 @@
     // Togo: 5 regions (Natural Earth); no flag games
     tg: { a3: "TGO", name: "Togo", noun: "region", nouns: "regions", Nouns: "Regions", style: "togo", count: 5, noFlags: true, lang: "French", cont: "Africa",
       specials: [["Main ethnic group", "ethnic"], ["Market, craft or tradition", "market"], ["Cocoa, coffee or phosphate", "crop"]] },
+    // Benin: 12 departments (Natural Earth); no flag games
+    bj: { a3: "BEN", name: "Benin", noun: "department", nouns: "departments", Nouns: "Departments", style: "benin", count: 12, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Old kingdom", "kingdom"], ["Vodun site or festival", "vodun"], ["Main ethnic group", "ethnic"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

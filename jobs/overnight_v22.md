@@ -120,3 +120,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   flag games. `--maps tg`: 5 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
   100% / 100% / 100%.
   - Decisions to check: Maritime's capital is Tsévié (the official table), with Lomé as its largest city.
+- **Benin** ([Benin_plan.md](../Benin_plan.md)): 12 departments, Natural Earth (public domain); the 2013 census
+  (9,983,884); no flag games. `--maps bj`: 12 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Littoral (Cotonou) taps right.
+  - Decisions to check: the 2013 census, as no department-level projection was found (INStaD's are national only).
