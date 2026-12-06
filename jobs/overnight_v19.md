@@ -118,3 +118,8 @@ Built on the `overnight3` branch (the user: "do v19"), one commit per country, n
   games; Navassa Island in the window with its dispute card. `--maps ht`: 10 parts, all open their card, no names
   cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Navassa's tap opens its dispute card.
   - Decisions to check: the 2015 estimates (the latest by department in the downloads; the last census was 2003).
+- **Paraguay** ([Paraguay_plan.md](../Paraguay_plan.md)): 17 departments and Asunción, Natural Earth; the 2022 census's
+  final results (6,109,903); flags for games 5 and 6. `--maps py`: 18 parts, all open their card, no names
+  cross-accepted, every capital has a dot, 18 flags, tap accuracy 100% / 100% / 100%; Asunción taps right.
+  - Decisions to check: the census's final figures from the list article (Wikidata's are the preliminary ones). The
+    Guaraní meanings are given only where well known.

@@ -386,6 +386,9 @@
     // Haiti: 10 departments (Navassa Island from the disputes layer); no flag games
     ht: { a3: "HTI", name: "Haiti", noun: "department", nouns: "departments", Nouns: "Departments", style: "haiti", count: 10, noFlags: true, lang: "Haitian Creole", cont: "North America",
       specials: [["The Revolution (1791-1804)", "revolution"], ["Art or music", "art"], ["Beach or island", "beach"]] },
+    // Paraguay: 17 departments and Asunción; games 5 and 6 use the flags
+    py: { a3: "PRY", name: "Paraguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "paraguay", count: 18, lang: "Guaraní", cont: "South America",
+      specials: [["Guaraní name", "guarani"], ["Jesuit mission or colonial heritage", "mission"], ["Chaco, river or wetland", "chaco"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

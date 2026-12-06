@@ -243,6 +243,8 @@
     elsalvador: { name: "El Salvador", factory: () => d3.geoTransverseMercator().rotate([88.9, 0]), wrap: false, fit: true },
     // Haiti: transverse Mercator on 72.7°W
     haiti: { name: "Haiti", factory: () => d3.geoTransverseMercator().rotate([72.7, 0]), wrap: false, fit: true },
+    // Paraguay: transverse Mercator on 58°W
+    paraguay: { name: "Paraguay", factory: () => d3.geoTransverseMercator().rotate([58, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
