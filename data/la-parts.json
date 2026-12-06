@@ -1,0 +1,891 @@
+[
+{
+"iso": "LA-AT",
+"id": "LA-AT",
+"name": "Attapeu",
+"names": [
+"Attapeu",
+"Attapeu Province",
+"Khoueng Attapeu",
+"Attapu"
+],
+"capitals": [
+"Samakkhixay",
+"Attapeu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-AT",
+"info": {
+"abbr": "AT",
+"kind": "Province",
+"pop": 167000,
+"popYear": "2023",
+"area": 10320,
+"flag": false,
+"facts": {
+"known": "The far southeast, the Ho Chi Minh Trail's remnants and the 2018 dam collapse",
+"river": "The Xe Kong and Xe Kaman",
+"ethnic": "Lao and Mon-Khmer peoples",
+"local": "ແຂວງອັດຕະປື (Attapeu)"
+},
+"coastal": false,
+"borders": [
+"Cambodia",
+"Vietnam"
+],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "la/LA-AT",
+"capLL": [
+[
+106.833,
+14.808
+]
+]
+},
+{
+"iso": "LA-BK",
+"id": "LA-BK",
+"name": "Bokeo",
+"names": [
+"Bokeo",
+"Bokeo Province",
+"Khoueng Bokeo"
+],
+"capitals": [
+"Houayxay",
+"Huay Xai",
+"Ban Houayxay"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-BK",
+"info": {
+"abbr": "BK",
+"kind": "Province",
+"pop": 213300,
+"popYear": "2023",
+"area": 6196,
+"flag": false,
+"facts": {
+"known": "The Golden Triangle, the Gibbon Experience and the Thai border at Houayxay",
+"river": "The Mekong at the Golden Triangle",
+"ethnic": "Lao, Tai Lue and Akha",
+"local": "ແຂວງບໍ່ແກ້ວ (Bokeo)"
+},
+"coastal": false,
+"borders": [
+"Myanmar",
+"Thailand"
+],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "la/LA-BK",
+"capLL": [
+[
+100.417,
+20.267
+]
+]
+},
+{
+"iso": "LA-BL",
+"id": "LA-BL",
+"name": "Bolikhamsai",
+"names": [
+"Bolikhamsai",
+"Bolikhamsai Province",
+"Khoueng Bolikhamsai",
+"Bolikhamxai",
+"Borikhamxay"
+],
+"capitals": [
+"Pakxan",
+"Paksan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-BL",
+"info": {
+"abbr": "BL",
+"kind": "Province",
+"pop": 330700,
+"popYear": "2023",
+"area": 14863,
+"flag": false,
+"facts": {
+"known": "The Annamite range and Nakai-Nam Theun's forests",
+"river": "The Nam Kading",
+"ethnic": "Lao",
+"local": "ແຂວງບໍລິຄຳໄຊ (Bolikhamsai)"
+},
+"coastal": false,
+"borders": [
+"Thailand",
+"Vietnam"
+],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "la/LA-BL",
+"capLL": [
+[
+103.659,
+18.395
+]
+]
+},
+{
+"iso": "LA-CH",
+"id": "LA-CH",
+"name": "Champasak",
+"names": [
+"Champasak",
+"Champasak Province",
+"Khoueng Champasak",
+"Champassak"
+],
+"capitals": [
+"Pakse",
+"Pakxe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-CH",
+"info": {
+"abbr": "CH",
+"kind": "Province",
+"pop": 781200,
+"popYear": "2023",
+"area": 15415,
+"flag": false,
+"facts": {
+"landmark": "Vat Phou, a pre-Angkorian Khmer temple",
+"unesco": "Vat Phou and Associated Ancient Settlements",
+"known": "Vat Phou, the 4,000 Islands and Khone Phapheng",
+"temple": "Vat Phou",
+"river": "Khone Phapheng, the largest waterfall in Southeast Asia by volume, and the Si Phan Don ('4,000 Islands')",
+"ethnic": "Lao",
+"wonder": "Irrawaddy dolphins near the Cambodian border",
+"city": "Pakse",
+"local": "ແຂວງຈຳປາສັກ (Champasak)"
+},
+"coastal": false,
+"borders": [
+"Cambodia",
+"Thailand"
+],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "la/LA-CH",
+"capLL": [
+[
+105.783,
+15.117
+]
+]
+},
+{
+"iso": "LA-HO",
+"id": "LA-HO",
+"name": "Houaphanh",
+"names": [
+"Houaphanh",
+"Houaphanh Province",
+"Khoueng Houaphanh",
+"Houaphan",
+"Hua Phan"
+],
+"capitals": [
+"Xam Neua",
+"Sam Neua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-HO",
+"info": {
+"abbr": "HO",
+"kind": "Province",
+"pop": 317100,
+"popYear": "2023",
+"area": 16500,
+"flag": false,
+"facts": {
+"landmark": "The Vieng Xay caves, the Pathet Lao's wartime headquarters",
+"known": "The Vieng Xay caves and the remote northeast",
+"ethnic": "Hmong, Lao and Tai Daeng",
+"local": "ແຂວງຫົວພັນ (Houaphanh)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "la/LA-HO",
+"capLL": [
+[
+104.05,
+20.417
+]
+]
+},
+{
+"iso": "LA-KH",
+"id": "LA-KH",
+"name": "Khammouane",
+"names": [
+"Khammouane",
+"Khammouane Province",
+"Khoueng Khammouane",
+"Khammuan"
+],
+"capitals": [
+"Thakhek",
+"Thakhaek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-KH",
+"info": {
+"abbr": "KH",
+"kind": "Province",
+"pop": 451300,
+"popYear": "2023",
+"area": 16315,
+"flag": false,
+"facts": {
+"wonder": "The Kong Lor cave, a 7 km river cave",
+"known": "Thakhek's 'Loop' road through karst hills and Kong Lor",
+"temple": "That Sikhottabong",
+"river": "The Nam Hinboun through Kong Lor",
+"ethnic": "Lao",
+"local": "ແຂວງຄຳມ່ວນ (Khammouane)"
+},
+"coastal": false,
+"borders": [
+"Thailand",
+"Vietnam"
+],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "la/LA-KH",
+"capLL": [
+[
+104.817,
+17.4
+]
+]
+},
+{
+"iso": "LA-LM",
+"id": "LA-LM",
+"name": "Luang Namtha",
+"names": [
+"Luang Namtha",
+"Luang Namtha Province",
+"Khoueng Luang Namtha"
+],
+"capitals": [
+"Luang Namtha",
+"Namtha"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-LM",
+"info": {
+"abbr": "LM",
+"kind": "Province",
+"pop": 208900,
+"popYear": "2023",
+"area": 9325,
+"flag": false,
+"facts": {
+"wonder": "Nam Ha National Protected Area",
+"known": "Trekking in Nam Ha and the Boten border town with China",
+"ethnic": "Akha, Khmu and Tai Lue",
+"local": "ແຂວງຫຼວງນໍ້າທາ (Luang Namtha)"
+},
+"coastal": false,
+"borders": [
+"China",
+"Myanmar"
+],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "la/LA-LM",
+"capLL": [
+[
+101.4,
+20.95
+]
+]
+},
+{
+"iso": "LA-LP",
+"id": "LA-LP",
+"name": "Luang Prabang",
+"names": [
+"Luang Prabang",
+"Luang Prabang Province",
+"Khoueng Luang Prabang",
+"Louangphabang"
+],
+"capitals": [
+"Luang Prabang"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-LP",
+"info": {
+"abbr": "LP",
+"kind": "Province",
+"pop": 477700,
+"popYear": "2023",
+"area": 16875,
+"flag": false,
+"facts": {
+"landmark": "Wat Xieng Thong and the morning alms-giving",
+"unesco": "Town of Luang Prabang",
+"historic": "Luang Prabang, the royal capital of Lan Xang and of the kingdom until 1975",
+"known": "Luang Prabang's temples and saffron-robed monks, and the Kuang Si falls",
+"temple": "Wat Xieng Thong (1560)",
+"river": "The Mekong and the Kuang Si waterfalls",
+"ethnic": "Lao, Khmu and Hmong",
+"local": "ແຂວງຫຼວງພະບາງ (Luang Prabang)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "la/LA-LP",
+"capLL": [
+[
+102.135,
+19.886
+]
+]
+},
+{
+"iso": "LA-OU",
+"id": "LA-OU",
+"name": "Oudomxay",
+"names": [
+"Oudomxay",
+"Oudomxay Province",
+"Khoueng Oudomxay",
+"Oudomxai",
+"Udomxay"
+],
+"capitals": [
+"Xay",
+"Muang Xay"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-OU",
+"info": {
+"abbr": "OU",
+"kind": "Province",
+"pop": 360800,
+"popYear": "2023",
+"area": 15370,
+"flag": false,
+"facts": {
+"known": "Muang Xay, the northern crossroads",
+"temple": "Phou That stupa",
+"ethnic": "Khmu",
+"local": "ແຂວງອຸດົມໄຊ (Oudomxay)"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "la/LA-OU",
+"capLL": [
+[
+101.983,
+20.7
+]
+]
+},
+{
+"iso": "LA-PH",
+"id": "LA-PH",
+"name": "Phongsaly",
+"names": [
+"Phongsaly",
+"Phongsaly Province",
+"Khoueng Phongsaly",
+"Phongsali"
+],
+"capitals": [
+"Phongsaly"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-PH",
+"info": {
+"abbr": "PH",
+"kind": "Province",
+"pop": 197600,
+"popYear": "2023",
+"area": 16270,
+"flag": false,
+"facts": {
+"known": "The far north, its tea and Akha villages",
+"ethnic": "Akha, Phunoi and Khmu",
+"river": "The Nam Ou",
+"local": "ແຂວງຜົ້ງສາລີ (Phongsaly)"
+},
+"coastal": false,
+"borders": [
+"China",
+"Vietnam"
+],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "la/LA-PH",
+"capLL": [
+[
+102.1,
+21.683
+]
+]
+},
+{
+"iso": "LA-XA",
+"id": "LA-XA",
+"name": "Sainyabuli",
+"names": [
+"Sainyabuli",
+"Sainyabuli Province",
+"Khoueng Sainyabuli",
+"Xayabury",
+"Xaignabouli",
+"Sayaboury"
+],
+"capitals": [
+"Xayabury",
+"Sainyabuli",
+"Xaignabouli"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-XA",
+"info": {
+"abbr": "XA",
+"kind": "Province",
+"pop": 439400,
+"popYear": "2023",
+"area": 16389,
+"flag": false,
+"facts": {
+"known": "Sainyabuli's elephant festival and the Xayaburi dam on the Mekong",
+"festival": "The Lao Elephant Festival",
+"river": "The Mekong (the Xayaburi dam)",
+"ethnic": "Lao and Khmu",
+"local": "ແຂວງໄຊຍະບູລີ (Sainyabuli)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "la/LA-XA",
+"capLL": [
+[
+101.75,
+19.25
+]
+]
+},
+{
+"iso": "LA-SL",
+"id": "LA-SL",
+"name": "Salavan",
+"names": [
+"Salavan",
+"Salavan Province",
+"Khoueng Salavan",
+"Saravane"
+],
+"capitals": [
+"Salavan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-SL",
+"info": {
+"abbr": "SL",
+"kind": "Province",
+"pop": 464800,
+"popYear": "2023",
+"area": 10691,
+"flag": false,
+"facts": {
+"known": "The Bolaven Plateau's coffee and waterfalls",
+"drink": "Bolaven Plateau coffee",
+"river": "The Xe Don and the Bolaven falls",
+"ethnic": "Lao and Mon-Khmer peoples",
+"local": "ແຂວງສາລະວັນ (Salavan)"
+},
+"coastal": false,
+"borders": [
+"Thailand",
+"Vietnam"
+],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "la/LA-SL",
+"capLL": [
+[
+106.417,
+15.717
+]
+]
+},
+{
+"iso": "LA-SV",
+"id": "LA-SV",
+"name": "Savannakhet",
+"names": [
+"Savannakhet",
+"Savannakhet Province",
+"Khoueng Savannakhet"
+],
+"capitals": [
+"Kaysone Phomvihane",
+"Savannakhet"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-SV",
+"info": {
+"abbr": "SV",
+"kind": "Province",
+"pop": 1117500,
+"popYear": "2023",
+"area": 21774,
+"flag": false,
+"facts": {
+"known": "The most populous province, Savannakhet's colonial quarter and the bridge to Thailand",
+"temple": "That Inghang stupa",
+"river": "The Mekong",
+"ethnic": "Lao, Phu Thai and Katang",
+"city": "Savannakhet",
+"person": "Kaysone Phomvihane (Lao revolutionary leader, born here)",
+"local": "ແຂວງສະຫວັນນະເຂດ (Savannakhet)"
+},
+"coastal": false,
+"borders": [
+"Thailand",
+"Vietnam"
+],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "la/LA-SV",
+"capLL": [
+[
+104.75,
+16.55
+]
+]
+},
+{
+"iso": "LA-XE",
+"id": "LA-XE",
+"name": "Sekong",
+"names": [
+"Sekong",
+"Sekong Province",
+"Khoueng Sekong",
+"Xekong"
+],
+"capitals": [
+"Lamam",
+"Sekong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-XE",
+"info": {
+"abbr": "XE",
+"kind": "Province",
+"pop": 136700,
+"popYear": "2023",
+"area": 7665,
+"flag": false,
+"facts": {
+"known": "The Bolaven Plateau's east and the Xe Kong river",
+"river": "The Xe Kong",
+"ethnic": "Mon-Khmer peoples (Alak, Katu...)",
+"local": "ແຂວງເຊກອງ (Sekong)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "la/LA-XE",
+"capLL": [
+[
+106.717,
+15.333
+]
+]
+},
+{
+"iso": "LA-VT",
+"id": "LA-VT",
+"name": "Vientiane Prefecture",
+"names": [
+"Vientiane Prefecture",
+"Vientiane Capital",
+"Vientiane City",
+"Nakhonluang Vientiane",
+"Kampheng Nakhon Vientiane"
+],
+"capitals": [
+"Vientiane",
+"Viangchan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-VT",
+"info": {
+"abbr": "VT",
+"kind": "Prefecture (the capital)",
+"pop": 1009300,
+"popYear": "2023",
+"area": 3920,
+"flag": false,
+"facts": {
+"demonym": "Lao",
+"dish": "Larb (minced meat salad), sticky rice and tam mak hoong (papaya salad)",
+"drink": "Beerlao and lao-lao rice whisky",
+"festival": "Boun That Luang (November) and Pi Mai, the Lao New Year (April)",
+"club": "Ezra FC and Young Elephants",
+"landmark": "Pha That Luang, Patuxai and the Buddha Park",
+"historic": "Vientiane, capital of the Lan Xang kingdom from 1563",
+"known": "The quiet capital on the Mekong",
+"company": "Lao Brewery (Beerlao) and Électricité du Laos",
+"temple": "Pha That Luang, the golden stupa and national symbol",
+"river": "The Mekong, across from Thailand (the Friendship Bridge)",
+"ethnic": "Lao",
+"local": "ນະຄອນຫຼວງວຽງຈັນ (Vientiane Prefecture)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "la/LA-VT",
+"notTypo": [
+"Vientiane Province"
+],
+"capLL": [
+[
+102.6,
+17.967
+]
+]
+},
+{
+"iso": "LA-VI",
+"id": "LA-VI",
+"name": "Vientiane Province",
+"names": [
+"Vientiane Province",
+"Khoueng Vientiane",
+"Vientiane (province)"
+],
+"capitals": [
+"Phonhong",
+"Phon Hong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-VI",
+"info": {
+"abbr": "VI",
+"kind": "Province",
+"pop": 479400,
+"popYear": "2023",
+"area": 15610,
+"flag": false,
+"facts": {
+"wonder": "Vang Vieng's karst hills",
+"known": "Vang Vieng, the Nam Ngum reservoir and the high-speed railway to China",
+"river": "The Nam Song and the Nam Ngum dam",
+"ethnic": "Lao and Khmu",
+"local": "ແຂວງວຽງຈັນ (Vientiane Province)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "la/LA-VI",
+"notTypo": [
+"Vientiane Prefecture"
+],
+"capLL": [
+[
+102.41,
+18.49
+]
+]
+},
+{
+"iso": "LA-XS",
+"id": "LA-XS",
+"name": "Xaisomboun",
+"names": [
+"Xaisomboun",
+"Xaisomboun Province",
+"Khoueng Xaisomboun",
+"Saysomboun"
+],
+"capitals": [
+"Anouvong",
+"Long Chaeng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-XS",
+"info": {
+"abbr": "XS",
+"kind": "Province",
+"pop": 116800,
+"popYear": "2023",
+"area": 8551,
+"flag": false,
+"facts": {
+"known": "Re-made in 2013 from Vientiane and Xiangkhouang provinces; Long Tieng, the CIA's secret wartime base",
+"ethnic": "Hmong",
+"local": "ແຂວງໄຊສົມບູນ (Xaisomboun)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "la/LA-XS",
+"capLL": [
+[
+102.95,
+18.9
+]
+]
+},
+{
+"iso": "LA-XI",
+"id": "LA-XI",
+"name": "Xiangkhouang",
+"names": [
+"Xiangkhouang",
+"Xiangkhouang Province",
+"Khoueng Xiangkhouang",
+"Xiengkhouang",
+"Xieng Khouang"
+],
+"capitals": [
+"Phonsavan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LA-XI",
+"info": {
+"abbr": "XI",
+"kind": "Province",
+"pop": 274400,
+"popYear": "2023",
+"area": 14751,
+"flag": false,
+"facts": {
+"landmark": "The Plain of Jars",
+"unesco": "Megalithic Jar Sites in Xiengkhuang – Plain of Jars",
+"historic": "The Plain of Jars, over 2,000 stone jars made 1,500-2,500 years ago",
+"known": "The Plain of Jars and the bombing of the 'Secret War' (1964-1973): unexploded bombs still lie in the fields",
+"temple": "Muang Khoun's ruined Wat Phia Wat",
+"river": "The Nam Ngum's upper reaches",
+"ethnic": "Hmong, Lao and Khmu",
+"local": "ແຂວງຊຽງຂວາງ (Xiangkhouang)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "la/LA-XI",
+"capLL": [
+[
+103.2,
+19.45
+]
+]
+}
+]

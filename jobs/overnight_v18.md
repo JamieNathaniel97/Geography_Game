@@ -130,3 +130,7 @@ Built on the `overnight3` branch (the user: "do v18"), one commit per country, n
   their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Siem Reap's card shows
   its Khmer name.
   - Decisions to check: the 2024 inter-censal survey rather than the 2019 census (Wikidata's 2019 figures had an error).
+- **Laos** ([Laos_plan.md](../Laos_plan.md)): 17 provinces and Vientiane Prefecture, geoBoundaries (credited); the mid-2023
+  estimates (7,543,900); no flag games. New font subset: Noto Sans Lao. `--maps la`: 18 parts, all open their card, no
+  names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Vientiane Prefecture taps right;
+  Luang Prabang's card shows its Lao name. (The maps suite's script check now resets the zoom first.)

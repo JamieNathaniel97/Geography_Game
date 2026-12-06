@@ -18,6 +18,7 @@ Noto Sans Armenian (fonts/gq-armenian.woff): Copyright 2022 The Noto Project Aut
 Noto Sans Georgian (fonts/gq-georgian.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/georgian)
 Noto Sans Myanmar (fonts/gq-myanmar.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/myanmar)
 Noto Sans Khmer (fonts/gq-khmer.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/khmer)
+Noto Sans Lao (fonts/gq-lao.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/lao)
 Noto Sans Tamil (fonts/gq-tamil.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/tamil)
 Noto Sans Telugu (fonts/gq-telugu.woff): Copyright 2022 The Noto Project Authors (https://github.com/notofonts/telugu)
 

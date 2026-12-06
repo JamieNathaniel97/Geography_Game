@@ -369,6 +369,10 @@
     kh: { a3: "KHM", name: "Cambodia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cambodia", count: 25, noFlags: true, lang: "Khmer", cont: "Asia",
       credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Temple", "temple"], ["River or lake", "river"], ["Khmer Empire or modern history", "history"]] },
+    // Laos: 17 provinces and Vientiane Prefecture (geoBoundaries, OpenStreetMap-derived, credited); Lao script on the cards; no flag games
+    la: { a3: "LAO", name: "Laos", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "laos", count: 18, noFlags: true, lang: "Lao", cont: "Asia",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Temple or stupa", "temple"], ["River or waterfall", "river"], ["Main ethnic group", "ethnic"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

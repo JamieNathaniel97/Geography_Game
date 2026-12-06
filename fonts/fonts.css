@@ -20,3 +20,4 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-georgian.woff") format("woff"); unicode-range: U+10A0-10FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-myanmar.woff") format("woff"); unicode-range: U+1000-109F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-khmer.woff") format("woff"); unicode-range: U+1780-17FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-lao.woff") format("woff"); unicode-range: U+0E80-0EFF; font-display: swap; }
