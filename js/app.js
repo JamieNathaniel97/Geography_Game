@@ -420,6 +420,10 @@
     mr: { a3: "MRT", name: "Mauritania", noun: "region", nouns: "regions", Nouns: "Regions", style: "mauritania", count: 15, noFlags: true, lang: "Arabic", cont: "Africa",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Desert town or caravan heritage", "caravan"], ["Main group", "group"], ["Fishing, iron ore or the coast", "coast"]] },
+    // Niger: 7 regions and Niamey (OpenStreetMap, credited); no flag games
+    ne: { a3: "NER", name: "Niger", noun: "region", nouns: "regions", Nouns: "Regions", style: "niger", count: 8, noFlags: true, lang: "Hausa", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or mountains", "desert"], ["Main ethnic group", "ethnic"], ["Trade or festival town", "town"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

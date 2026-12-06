@@ -112,3 +112,8 @@ Built on the `overnight4` branch (the user: "do v21"), one commit per country, n
   right with no circles needed.
   - Decisions to check: the three Nouakchott regions' seats are given as their main communes (Tevragh Zeina, Dar Naim,
     Arafat).
+- **Niger** ([Niger_plan.md](../Niger_plan.md)): 7 regions and Niamey, OpenStreetMap (credited; Niamey cut out of Tillabéri);
+  INS Niger's 2020 estimates by region (24,166,090; the census is 2012); no flag games. `--maps ne`: 8 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Niamey taps right with no
+  circle needed.
+  - Decisions to check: the 2020 estimates (the latest set for all eight) rather than Wikidata's 2024 figure for Niamey alone.
