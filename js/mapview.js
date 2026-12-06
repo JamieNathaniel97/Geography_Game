@@ -221,6 +221,8 @@
     uganda: { name: "Uganda", factory: () => d3.geoTransverseMercator().rotate([-32.3, 0]), wrap: false, fit: true },
     // Zambia: transverse Mercator on 28°E
     zambia: { name: "Zambia", factory: () => d3.geoTransverseMercator().rotate([-28, 0]), wrap: false, fit: true },
+    // Senegal: transverse Mercator on 14.5°W
+    senegal: { name: "Senegal", factory: () => d3.geoTransverseMercator().rotate([14.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

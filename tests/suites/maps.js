@@ -49,6 +49,15 @@ T.run(async () => {
     T.check(`a tap at ${ll.join(", ")} opens ${want}`, T.card() === want, T.card());
     if (!$("learnCard").hidden) $("lcClose").click();
   }
+  // a tap on a neighbour inside the map (the Gambia in Senegal) opens none of the parts
+  const NOT = { sn: [[-15.4, 13.45], "the Gambia"] }[D];
+  if (NOT) {
+    if (!$("learnCard").hidden) $("lcClose").click();
+    await settle(); const p = m.projection()(NOT[0]); T.tap(p[0], p[1]); await W(300);
+    const got = $("learnCard").hidden ? "" : T.card();
+    T.check(`a tap on ${NOT[1]} opens none of the parts`, !GG.debug.geo.countries.some(c => c.name === got), got || "(no card)");
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
   // 2. names: each part's names, unaccented names and capitals are accepted; the old maps' known cross-matches are a metric
   const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/ł/g, "l").replace(/Ł/g, "L");
   const nBad = [], cross = [];

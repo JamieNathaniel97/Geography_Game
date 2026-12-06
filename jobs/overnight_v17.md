@@ -125,3 +125,7 @@ Built on the `overnight3` branch (the user: "do v17"), one commit per country, n
 - **Zambia** ([Zambia_plan.md](../Zambia_plan.md)): 10 provinces, Natural Earth; the 2022 census (19,610,769); no flag
   games. `--maps zm`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
   100% / 100% / 100%.
+- **Senegal** ([Senegal_plan.md](../Senegal_plan.md)): 14 regions, Natural Earth; the 2023 census (18,032,474); no flag
+  games; the Gambia grey, not a part. `--maps sn`: 14 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; a tap on the Gambia opens no region.
+  - Decisions to check: Wikidata's 2023 figures (the list article's Diourbel is older), one more than the published total.

@@ -1,0 +1,684 @@
+[
+{
+"iso": "SN-DK",
+"id": "SN-DK",
+"name": "Dakar",
+"names": [
+"Dakar",
+"Dakar Region",
+"Région de Dakar"
+],
+"capitals": [
+"Dakar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-DK",
+"info": {
+"abbr": "DK",
+"kind": "Region",
+"pop": 3896564,
+"popYear": "2023",
+"area": 547,
+"flag": false,
+"facts": {
+"local": "Région de Dakar (Ndakaaru)",
+"demonym": "Dakarois",
+"dish": "Thiéboudienne (fish and rice), the national dish, and yassa",
+"drink": "Bissap (hibiscus) and café Touba",
+"festival": "Dak'Art, the Dakar Biennale of African art",
+"club": "ASC Jaraaf and Génération Foot",
+"landmark": "The African Renaissance Monument and the House of Slaves on Gorée",
+"unesco": "Island of Gorée",
+"historic": "Dakar, capital of French West Africa (1902-1960)",
+"known": "The capital on the Cap-Vert peninsula, Africa's westernmost point, and Lake Retba's pink water",
+"company": "Sonatel (Orange Senegal) and the Port of Dakar",
+"person": "Youssou N'Dour (singer, born in Dakar)",
+"wonder": "Lake Retba (Lac Rose), pink with algae",
+"ethnic": "Wolof and Lebou",
+"music": "Mbalax, Youssou N'Dour's music, and laamb wrestling in its arenas",
+"trade": "The Port of Dakar and Soumbédioune's fishing canoes"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "sn/SN-DK",
+"capLL": [
+[
+-17.447,
+14.693
+]
+]
+},
+{
+"iso": "SN-DB",
+"id": "SN-DB",
+"name": "Diourbel",
+"names": [
+"Diourbel",
+"Diourbel Region",
+"Région de Diourbel"
+],
+"capitals": [
+"Diourbel"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-DB",
+"info": {
+"abbr": "DB",
+"kind": "Region",
+"pop": 2080811,
+"popYear": "2023",
+"area": 4824,
+"flag": false,
+"facts": {
+"local": "Région de Diourbel",
+"landmark": "The Great Mosque of Touba",
+"historic": "Touba, founded by Cheikh Amadou Bamba (1887), holy city of the Mouride brotherhood",
+"festival": "The Grand Magal of Touba, a pilgrimage of millions",
+"known": "Touba, Senegal's second city, and the Mourides",
+"city": "Touba",
+"ethnic": "Wolof",
+"trade": "Groundnuts of the old 'peanut basin'"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "sn/SN-DB",
+"capLL": [
+[
+-16.233,
+14.655
+]
+]
+},
+{
+"iso": "SN-FK",
+"id": "SN-FK",
+"name": "Fatick",
+"names": [
+"Fatick",
+"Fatick Region",
+"Région de Fatick"
+],
+"capitals": [
+"Fatick"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-FK",
+"info": {
+"abbr": "FK",
+"kind": "Region",
+"pop": 908858,
+"popYear": "2023",
+"area": 6849,
+"flag": false,
+"facts": {
+"local": "Région de Fatick",
+"wonder": "The Saloum Delta's mangroves and islands",
+"unesco": "Saloum Delta",
+"known": "The Saloum Delta and Joal-Fadiouth's shell island",
+"person": "Léopold Sédar Senghor (first president and poet, born in Joal)",
+"ethnic": "Serer",
+"music": "Serer wrestling and the Sine's griots",
+"trade": "Fishing and oysters in the delta"
+},
+"coastal": true,
+"borders": [
+"Gambia"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "sn/SN-FK",
+"anchorLL": [
+-16.412,
+14.431
+],
+"capLL": [
+[
+-16.411,
+14.339
+]
+]
+},
+{
+"iso": "SN-KA",
+"id": "SN-KA",
+"name": "Kaffrine",
+"names": [
+"Kaffrine",
+"Kaffrine Region",
+"Région de Kaffrine"
+],
+"capitals": [
+"Kaffrine"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-KA",
+"info": {
+"abbr": "KA",
+"kind": "Region",
+"pop": 821287,
+"popYear": "2023",
+"area": 11262,
+"flag": false,
+"facts": {
+"local": "Région de Kaffrine",
+"known": "A newer region (2008) of groundnuts and millet",
+"ethnic": "Wolof",
+"trade": "Groundnuts"
+},
+"coastal": false,
+"borders": [
+"Gambia"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "sn/SN-KA",
+"capLL": [
+[
+-15.551,
+14.106
+]
+]
+},
+{
+"iso": "SN-KL",
+"id": "SN-KL",
+"name": "Kaolack",
+"names": [
+"Kaolack",
+"Kaolack Region",
+"Région de Kaolack"
+],
+"capitals": [
+"Kaolack"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-KL",
+"info": {
+"abbr": "KL",
+"kind": "Region",
+"pop": 1338671,
+"popYear": "2023",
+"area": 5357,
+"flag": false,
+"facts": {
+"local": "Région de Kaolack",
+"known": "Kaolack's salt pans and groundnut trade, and the Sine-Saloum's edge",
+"ethnic": "Wolof and Serer",
+"trade": "Groundnuts and salt (Kaolack's market, one of West Africa's largest)"
+},
+"coastal": false,
+"borders": [
+"Gambia"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "sn/SN-KL",
+"capLL": [
+[
+-16.073,
+14.147
+]
+]
+},
+{
+"iso": "SN-KD",
+"id": "SN-KD",
+"name": "Kolda",
+"names": [
+"Kolda",
+"Kolda Region",
+"Région de Kolda"
+],
+"capitals": [
+"Kolda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-KD",
+"info": {
+"abbr": "KD",
+"kind": "Region",
+"pop": 916513,
+"popYear": "2023",
+"area": 13771,
+"flag": false,
+"facts": {
+"local": "Région de Kolda",
+"known": "Upper Casamance's farms and forests",
+"ethnic": "Fula",
+"trade": "Cotton and rice"
+},
+"coastal": false,
+"borders": [
+"Gambia",
+"Guinea",
+"Guinea-Bissau"
+],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "sn/SN-KD",
+"capLL": [
+[
+-14.95,
+12.883
+]
+]
+},
+{
+"iso": "SN-KE",
+"id": "SN-KE",
+"name": "Kédougou",
+"names": [
+"Kédougou",
+"Kedougou",
+"Kédougou Region",
+"Région de Kédougou"
+],
+"capitals": [
+"Kédougou",
+"Kedougou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-KE",
+"info": {
+"abbr": "KE",
+"kind": "Region",
+"pop": 245288,
+"popYear": "2023",
+"area": 16800,
+"flag": false,
+"facts": {
+"local": "Région de Kédougou",
+"wonder": "The Dindéfélo waterfall and the Bassari hills",
+"unesco": "Bassari Country: Bassari, Fula and Bedik cultural landscapes",
+"known": "Gold mining, the Bassari and Bedik villages and the Dindéfélo falls",
+"ethnic": "Fula, Bassari and Bedik",
+"trade": "Gold (Sabodala)"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Mali"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "sn/SN-KE",
+"capLL": [
+[
+-12.175,
+12.556
+]
+]
+},
+{
+"iso": "SN-LG",
+"id": "SN-LG",
+"name": "Louga",
+"names": [
+"Louga",
+"Louga Region",
+"Région de Louga"
+],
+"capitals": [
+"Louga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-LG",
+"info": {
+"abbr": "LG",
+"kind": "Region",
+"pop": 1127119,
+"popYear": "2023",
+"area": 24889,
+"flag": false,
+"facts": {
+"local": "Région de Louga",
+"known": "The Ferlo's herders and the north's savanna",
+"ethnic": "Wolof and Fula (Pulaar)",
+"trade": "Livestock and groundnuts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "sn/SN-LG",
+"capLL": [
+[
+-16.217,
+15.617
+]
+]
+},
+{
+"iso": "SN-MT",
+"id": "SN-MT",
+"name": "Matam",
+"names": [
+"Matam",
+"Matam Region",
+"Région de Matam"
+],
+"capitals": [
+"Matam"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-MT",
+"info": {
+"abbr": "MT",
+"kind": "Region",
+"pop": 833657,
+"popYear": "2023",
+"area": 29445,
+"flag": false,
+"facts": {
+"local": "Région de Matam",
+"known": "The Senegal river valley and the Fouta Toro",
+"ethnic": "Fula (Toucouleur)",
+"trade": "Livestock and remittances from abroad",
+"river": "Senegal"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "sn/SN-MT",
+"capLL": [
+[
+-13.256,
+15.656
+]
+]
+},
+{
+"iso": "SN-SL",
+"id": "SN-SL",
+"name": "Saint-Louis",
+"names": [
+"Saint-Louis",
+"Saint-Louis Region",
+"Région de Saint-Louis",
+"Saint Louis",
+"St. Louis",
+"Ndar"
+],
+"capitals": [
+"Saint-Louis",
+"Saint Louis",
+"Ndar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-SL",
+"info": {
+"abbr": "SL",
+"kind": "Region",
+"pop": 1204863,
+"popYear": "2023",
+"area": 19241,
+"flag": false,
+"facts": {
+"local": "Région de Saint-Louis",
+"landmark": "Saint-Louis's island town and the Faidherbe Bridge",
+"unesco": "Island of Saint-Louis and the Djoudj National Bird Sanctuary",
+"historic": "Saint-Louis, the French colonial capital (1659-1902)",
+"known": "Saint-Louis's old town, its jazz festival and the Djoudj's pelicans",
+"festival": "The Saint-Louis Jazz Festival",
+"ethnic": "Wolof and Fula",
+"trade": "Guet Ndar's fishing fleet and rice of the Senegal river valley",
+"river": "Senegal"
+},
+"coastal": false,
+"borders": [
+"Mauritania"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "sn/SN-SL",
+"capLL": [
+[
+-16.489,
+16.018
+]
+]
+},
+{
+"iso": "SN-SE",
+"id": "SN-SE",
+"name": "Sédhiou",
+"names": [
+"Sédhiou",
+"Sedhiou",
+"Sédhiou Region",
+"Région de Sédhiou"
+],
+"capitals": [
+"Sédhiou",
+"Sedhiou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-SE",
+"info": {
+"abbr": "SE",
+"kind": "Region",
+"pop": 590784,
+"popYear": "2023",
+"area": 7341,
+"flag": false,
+"facts": {
+"local": "Région de Sédhiou",
+"known": "Middle Casamance, on the Casamance river; touched by the separatist conflict",
+"ethnic": "Mandinka and Balanta",
+"trade": "Rice and cashew",
+"river": "Casamance"
+},
+"coastal": true,
+"borders": [
+"Gambia",
+"Guinea-Bissau"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "sn/SN-SE",
+"capLL": [
+[
+-15.557,
+12.708
+]
+]
+},
+{
+"iso": "SN-TC",
+"id": "SN-TC",
+"name": "Tambacounda",
+"names": [
+"Tambacounda",
+"Tambacounda Region",
+"Région de Tambacounda"
+],
+"capitals": [
+"Tambacounda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-TC",
+"info": {
+"abbr": "TC",
+"kind": "Region",
+"pop": 988193,
+"popYear": "2023",
+"area": 42364,
+"flag": false,
+"facts": {
+"local": "Région de Tambacounda",
+"wonder": "Niokolo-Koba National Park (shared with Kédougou)",
+"unesco": "Niokolo-Koba National Park",
+"known": "The largest region, the east's savanna and Niokolo-Koba",
+"ethnic": "Fula and Mandinka",
+"trade": "Cotton"
+},
+"coastal": false,
+"borders": [
+"Gambia",
+"Mali",
+"Mauritania"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "sn/SN-TC",
+"capLL": [
+[
+-13.668,
+13.771
+]
+]
+},
+{
+"iso": "SN-TH",
+"id": "SN-TH",
+"name": "Thiès",
+"names": [
+"Thiès",
+"Thies",
+"Thiès Region",
+"Région de Thiès"
+],
+"capitals": [
+"Thiès",
+"Thies"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-TH",
+"info": {
+"abbr": "TH",
+"kind": "Region",
+"pop": 2467523,
+"popYear": "2023",
+"area": 6670,
+"flag": false,
+"facts": {
+"local": "Région de Thiès",
+"landmark": "The Bandia reserve and the resorts of Saly",
+"known": "Thiès, the railway town, Saly's beaches and Mbour's fishing port",
+"city": "Mbour",
+"ethnic": "Wolof and Serer",
+"music": "Laamb wrestling",
+"trade": "Mbour and Kayar's fishing, and phosphates at Taïba",
+"company": "Industries Chimiques du Sénégal (phosphates)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "sn/SN-TH",
+"capLL": [
+[
+-16.926,
+14.791
+]
+]
+},
+{
+"iso": "SN-ZG",
+"id": "SN-ZG",
+"name": "Ziguinchor",
+"names": [
+"Ziguinchor",
+"Ziguinchor Region",
+"Région de Ziguinchor"
+],
+"capitals": [
+"Ziguinchor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SN-ZG",
+"info": {
+"abbr": "ZG",
+"kind": "Region",
+"pop": 612343,
+"popYear": "2023",
+"area": 7352,
+"flag": false,
+"facts": {
+"local": "Région de Ziguinchor",
+"wonder": "The Casamance's mangroves and Cap Skirring's beaches",
+"known": "Lower Casamance: Cap Skirring, the Diola and a separatist conflict since 1982",
+"ethnic": "Diola (Jola)",
+"music": "Diola initiation rites and the bougarabou drum",
+"trade": "Rice, cashew and fishing",
+"river": "Casamance"
+},
+"coastal": true,
+"borders": [
+"Gambia",
+"Guinea-Bissau"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "sn/SN-ZG",
+"capLL": [
+[
+-16.272,
+12.583
+]
+]
+}
+]

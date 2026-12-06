@@ -346,6 +346,9 @@
     // Zambia: 10 provinces; no flag games
     zm: { a3: "ZMB", name: "Zambia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zambia", count: 10, noFlags: true, lang: "English", cont: "Africa",
       specials: [["Copper or mining", "mining"], ["Main language", "lang"], ["Traditional ceremony", "ceremony"]] },
+    // Senegal: 14 regions (the Gambia its own country, grey); no flag games
+    sn: { a3: "SEN", name: "Senegal", noun: "region", nouns: "regions", Nouns: "Regions", style: "senegal", count: 14, noFlags: true, lang: "French and Wolof", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Music or wrestling", "music"], ["Fishing, groundnuts or trade", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
