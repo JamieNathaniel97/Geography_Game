@@ -475,6 +475,10 @@
     // Central African Republic: the 16 prefectures before 2020 and Bangui (Natural Earth); no flag games
     cf: { a3: "CAF", name: "Central African Republic", noun: "prefecture", nouns: "prefectures", Nouns: "Prefectures", style: "car", count: 17, noFlags: true, lang: "Sango", cont: "Africa",
       specials: [["Forest or wildlife park", "park"], ["Main ethnic group", "ethnic"], ["River or waterfall", "water"]] },
+    // Burundi: the 5 provinces of the 2025 reform (dissolved from geoBoundaries communes, credited); no flag games
+    bi: { a3: "BDI", name: "Burundi", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "burundi", count: 5, noFlags: true, lang: "Kirundi", cont: "Africa",
+      credit: "Provinces: dissolved from geoBoundaries communes, CC BY 4.0.",
+      specials: [["Lake or river", "lake"], ["Drum tradition", "drum"], ["Coffee or tea", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

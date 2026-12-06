@@ -128,3 +128,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bangui taps right.
   - Decisions to check: the 17 rather than the 20; Ombella-M'Poko's capital is Boali (the table; Bimbo, the old one,
     accepted too).
+- **Burundi** ([Burundi_plan.md](../Burundi_plan.md)): **the 5 provinces of the 2025 reform built** (not the 18: the
+  2024 census is by the 5, and the 18 are abolished), dissolved from geoBoundaries' old communes (credited); the 2024 census
+  (12,332,788); no flag games. `--maps bi`: 5 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 5 rather than the plan's fallback of 18; three zones smaller than a commune (about 300 km²)
+    drawn in Gitega instead of Bujumbura, Butanyerera and Burunga.
