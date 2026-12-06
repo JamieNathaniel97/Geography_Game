@@ -85,6 +85,7 @@ T.run(async () => {
     ps: [[[34.46, 31.51], "Gaza"], [[34.30, 31.34], "Khan Yunis"], [[35.33, 31.803], "Jerusalem"], [[35.1, 31.5], "Hebron"]],
     bt: [[[89.64, 27.47], "Thimphu"], [[89.35, 27.5], "Paro"], [[90.2, 28.21], "Gasa"]],
     tl: [[[124.3, -9.3], "Oecusse"], [[125.6, -8.24], "Atauro"], [[125.57, -8.58], "Dili"], [[127.0, -8.5], "Lautém"]],
+    tj: [[[68.78, 38.56], "Dushanbe"], [[70.592, 39.831], "Sughd"], [[72.5, 38.0], "Gorno-Badakhshan"], [[70.0, 39.0], "Districts of Republican Subordination"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
@@ -145,7 +146,7 @@ T.run(async () => {
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
   const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
-    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"] }[D];
+    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"], tj: ["Gorno-Badakhshan", "Вилояти Мухтори Кӯҳистони Бадахшон"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)

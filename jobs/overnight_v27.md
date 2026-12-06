@@ -114,3 +114,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Timor-Leste** ([Timor-Leste_plan.md](../Timor-Leste_plan.md)): 14 municipalities, OpenStreetMap (ODbL); the 2022 census
   (1,341,737); Oecusse drawn as an exclave, Atauro an island oval; no flag games. `--maps tl`: all pass (Oecusse and Atauro tap
   right), tap accuracy 100% / 100% / 100%.
+- **Tajikistan** ([Tajikistan_plan.md](../Tajikistan_plan.md)): 5 units, Natural Earth (public domain); the 2024 estimates
+  (10,288,300); a circle for Dushanbe; Vorukh drawn as Sughd's; Tajik Cyrillic names; no flag games. `--maps tj`: all pass,
+  tap accuracy 100% / 100% / 100%.

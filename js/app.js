@@ -554,6 +554,9 @@
     tl: { a3: "TLS", name: "Timor-Leste", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "timorleste", count: 14, noFlags: true, lang: "Tetum", cont: "Asia",
       credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
       specials: [["Island, reef or mountain", "isle"], ["Portuguese or resistance history", "history"], ["Coffee or oil", "coffee"]] },
+    // Tajikistan: 2 regions, Gorno-Badakhshan, Dushanbe and the Districts of Republican Subordination (Natural Earth); no flag games
+    tj: { a3: "TJK", name: "Tajikistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "tajikistan", count: 5, noFlags: true, lang: "Tajik", cont: "Asia",
+      specials: [["Mountain, lake or road", "peak"], ["Main group", "ethnic"], ["River or dam", "dam"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
