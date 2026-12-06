@@ -357,6 +357,10 @@
       credit: "Regions: geoBoundaries districts (BNGRC, OCHA), CC BY 3.0 IGO.", groupField: "province",
       groups: [["tn", "Antananarivo"], ["ts", "Antsiranana"], ["mj", "Mahajanga"], ["tm", "Toamasina"], ["fn", "Fianarantsoa"], ["tl", "Toliara"]],
       specials: [["Wildlife found only there", "wildlife"], ["Main ethnic group", "ethnic"], ["Vanilla, cloves or crop", "crop"]] },
+    // Angola: the 21 provinces of 2025 (OpenStreetMap, credited; Icolo e Bengo as the hole among the 20 mapped), Cabinda drawn in place; no flag games
+    ao: { a3: "AGO", name: "Angola", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "angola", count: 21, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Oil, diamonds or coffee", "oil"], ["Main ethnic group", "ethnic"], ["Music or dance", "music"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

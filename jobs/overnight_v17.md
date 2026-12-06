@@ -140,3 +140,11 @@ Built on the `overnight3` branch (the user: "do v17"), one commit per country, n
   accuracy 100% / 100% / 100%; each province filter shows its regions.
   - Decisions to check: the districts of the three newer regions were moved by name (Ambatosoa, Vatovavy, Fitovinany);
     the census figures are the provisional ones by region (the final total is 93,762 lower).
+- **Angola** ([Angola_plan.md](../Angola_plan.md)): **the 21 provinces of 2025**, OpenStreetMap's 20 (credited) and Icolo
+  e Bengo as the hole among them; the 2024 census (36,604,681); no flag games; Cabinda in place. `--maps ao`: 21 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Cabinda and
+  Icolo e Bengo tap right.
+  - Decisions to check: Icolo e Bengo's shape is the unmapped hole in OpenStreetMap's provinces (its area matches the
+    article's within 1%); the municipalities fetched at build time (set `ao6`) didn't have it either.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

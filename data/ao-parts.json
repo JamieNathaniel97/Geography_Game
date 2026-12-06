@@ -1,0 +1,1045 @@
+[
+{
+"iso": "AO-BGO",
+"id": "AO-BGO",
+"name": "Bengo",
+"names": [
+"Bengo",
+"Bengo Province",
+"Província de Bengo",
+"Província do Bengo"
+],
+"capitals": [
+"Caxito"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-BGO",
+"info": {
+"abbr": "BGO",
+"kind": "Province",
+"pop": 716335,
+"popYear": "2024",
+"area": 20300,
+"flag": false,
+"facts": {
+"local": "Província do Bengo",
+"known": "Caxito and the Dande river",
+"ethnic": "Mbundu",
+"oil": "Coffee in the Dembos hills"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 21
+},
+"flagKey": "ao/AO-BGO",
+"notTypo": [
+"Icolo e Bengo"
+],
+"capLL": [
+[
+13.664,
+-8.578
+]
+]
+},
+{
+"iso": "AO-BGU",
+"id": "AO-BGU",
+"name": "Benguela",
+"names": [
+"Benguela",
+"Benguela Province",
+"Província de Benguela",
+"Província do Benguela"
+],
+"capitals": [
+"Benguela"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-BGU",
+"info": {
+"abbr": "BGU",
+"kind": "Province",
+"pop": 2597638,
+"popYear": "2024",
+"area": 39124,
+"flag": false,
+"facts": {
+"local": "Província de Benguela",
+"landmark": "Lobito's port and Baía Azul",
+"known": "Benguela and Lobito, the Benguela Railway's port",
+"company": "Lobito port and the Benguela Railway (CFB)",
+"ethnic": "Ovimbundu",
+"music": "The Benguela carnival"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 21
+},
+"flagKey": "ao/AO-BGU",
+"capLL": [
+[
+13.407,
+-12.578
+]
+]
+},
+{
+"iso": "AO-BIE",
+"id": "AO-BIE",
+"name": "Bié",
+"names": [
+"Bié",
+"Bie",
+"Bié Province",
+"Província de Bié",
+"Província do Bié"
+],
+"capitals": [
+"Cuíto",
+"Cuito",
+"Kuito"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-BIE",
+"info": {
+"abbr": "BIE",
+"kind": "Province",
+"pop": 2264874,
+"popYear": "2024",
+"area": 70745,
+"flag": false,
+"facts": {
+"local": "Província do Bié",
+"known": "Cuíto, the central plateau and the war's sieges",
+"ethnic": "Ovimbundu (Bieno)",
+"oil": "Maize and beans on the plateau"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 21
+},
+"flagKey": "ao/AO-BIE",
+"capLL": [
+[
+16.933,
+-12.383
+]
+]
+},
+{
+"iso": "AO-CAB",
+"id": "AO-CAB",
+"name": "Cabinda",
+"names": [
+"Cabinda",
+"Cabinda Province",
+"Província de Cabinda",
+"Província do Cabinda"
+],
+"capitals": [
+"Cabinda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CAB",
+"info": {
+"abbr": "CAB",
+"kind": "Province",
+"pop": 903370,
+"popYear": "2024",
+"area": 7290,
+"flag": false,
+"facts": {
+"local": "Província de Cabinda",
+"wonder": "The Maiombe forest",
+"known": "The exclave north of the Congo River, most of Angola's oil, and a separatist claim (FLEC)",
+"oil": "Offshore oil: about half of Angola's",
+"ethnic": "Bakongo (Woyo, Yombe)",
+"company": "Cabinda Gulf Oil Company (Chevron)"
+},
+"coastal": true,
+"borders": [
+"Congo",
+"Dem. Rep. Congo"
+],
+"areaRank": 20,
+"of": 21
+},
+"flagKey": "ao/AO-CAB",
+"anchorLL": [
+12.547,
+-4.761
+],
+"capLL": [
+[
+12.2,
+-5.55
+]
+]
+},
+{
+"iso": "AO-CDO",
+"id": "AO-CDO",
+"name": "Cuando",
+"names": [
+"Cuando",
+"Cuando Province",
+"Província de Cuando",
+"Província do Cuando",
+"Kuando"
+],
+"capitals": [
+"Mavinga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CDO",
+"info": {
+"abbr": "CDO",
+"kind": "Province",
+"pop": 138770,
+"popYear": "2024",
+"area": 109346,
+"flag": false,
+"facts": {
+"local": "Província do Cuando",
+"wonder": "Luengue-Luiana and Mavinga national parks (part of KAZA)",
+"known": "One of the three provinces made by the 2024 law (in force from September 2024), from Cuando Cubango; Mavinga and the KAZA wildlife area",
+"ethnic": "Nganguela and San"
+},
+"coastal": false,
+"borders": [
+"Namibia",
+"Zambia"
+],
+"areaRank": 2,
+"of": 21
+},
+"flagKey": "ao/AO-CDO",
+"notTypo": [
+"Cubango"
+],
+"capLL": [
+[
+20.354,
+-15.792
+]
+]
+},
+{
+"iso": "AO-CNO",
+"id": "AO-CNO",
+"name": "Cuanza Norte",
+"names": [
+"Cuanza Norte",
+"Cuanza Norte Province",
+"Província de Cuanza Norte",
+"Província do Cuanza Norte",
+"Kwanza Norte"
+],
+"capitals": [
+"N'dalatando",
+"Ndalatando"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CNO",
+"info": {
+"abbr": "CNO",
+"kind": "Province",
+"pop": 659097,
+"popYear": "2024",
+"area": 20426,
+"flag": false,
+"facts": {
+"local": "Província do Cuanza Norte",
+"wonder": "Kalandula Falls on the Lucala, among Africa's largest",
+"known": "N'dalatando and coffee",
+"ethnic": "Mbundu",
+"oil": "Robusta coffee"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 21
+},
+"flagKey": "ao/AO-CNO",
+"notTypo": [
+"Cuanza Sul"
+],
+"capLL": [
+[
+14.912,
+-9.297
+]
+]
+},
+{
+"iso": "AO-CUS",
+"id": "AO-CUS",
+"name": "Cuanza Sul",
+"names": [
+"Cuanza Sul",
+"Cuanza Sul Province",
+"Província de Cuanza Sul",
+"Província do Cuanza Sul",
+"Kwanza Sul"
+],
+"capitals": [
+"Sumbe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CUS",
+"info": {
+"abbr": "CUS",
+"kind": "Province",
+"pop": 2327981,
+"popYear": "2024",
+"area": 55554,
+"flag": false,
+"facts": {
+"local": "Província do Cuanza Sul",
+"known": "Sumbe, Porto Amboim and the coffee of Gabela",
+"ethnic": "Ovimbundu and Mbundu",
+"oil": "Gabela coffee"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 21
+},
+"flagKey": "ao/AO-CUS",
+"notTypo": [
+"Cuanza Norte"
+],
+"capLL": [
+[
+13.84,
+-11.206
+]
+]
+},
+{
+"iso": "AO-CGO",
+"id": "AO-CGO",
+"name": "Cubango",
+"names": [
+"Cubango",
+"Cubango Province",
+"Província de Cubango",
+"Província do Cubango",
+"Kubango"
+],
+"capitals": [
+"Menongue"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CGO",
+"info": {
+"abbr": "CGO",
+"kind": "Province",
+"pop": 570447,
+"popYear": "2024",
+"area": 91466,
+"flag": false,
+"facts": {
+"local": "Província do Cubango",
+"known": "One of the three provinces made by the 2024 law (in force from September 2024), from Cuando Cubango; Menongue and the Cuito Cuanavale battle site (1987-1988)",
+"historic": "The Battle of Cuito Cuanavale (1987-1988)",
+"ethnic": "Nganguela",
+"oil": "Timber and farming"
+},
+"coastal": false,
+"borders": [
+"Namibia"
+],
+"areaRank": 4,
+"of": 21
+},
+"flagKey": "ao/AO-CGO",
+"notTypo": [
+"Cuando"
+],
+"capLL": [
+[
+17.691,
+-14.659
+]
+]
+},
+{
+"iso": "AO-CNN",
+"id": "AO-CNN",
+"name": "Cunene",
+"names": [
+"Cunene",
+"Cunene Province",
+"Província de Cunene",
+"Província do Cunene",
+"Kunene"
+],
+"capitals": [
+"Ondjiva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-CNN",
+"info": {
+"abbr": "CNN",
+"kind": "Province",
+"pop": 1806417,
+"popYear": "2024",
+"area": 77156,
+"flag": false,
+"facts": {
+"local": "Província do Cunene",
+"known": "Ondjiva, the Namibian border and the Ruacaná falls",
+"ethnic": "Ovambo (Kwanyama)",
+"oil": "Cattle herding"
+},
+"coastal": false,
+"borders": [
+"Namibia"
+],
+"areaRank": 8,
+"of": 21
+},
+"flagKey": "ao/AO-CNN",
+"capLL": [
+[
+15.733,
+-17.067
+]
+]
+},
+{
+"iso": "AO-HUA",
+"id": "AO-HUA",
+"name": "Huambo",
+"names": [
+"Huambo",
+"Huambo Province",
+"Província de Huambo",
+"Província do Huambo"
+],
+"capitals": [
+"Huambo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-HUA",
+"info": {
+"abbr": "HUA",
+"kind": "Province",
+"pop": 2691902,
+"popYear": "2024",
+"area": 33296,
+"flag": false,
+"facts": {
+"local": "Província do Huambo",
+"known": "Huambo, the central plateau's city, once Nova Lisboa",
+"ethnic": "Ovimbundu",
+"oil": "Maize and potatoes",
+"historic": "Huambo, planned as Nova Lisboa, the intended capital"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 21
+},
+"flagKey": "ao/AO-HUA",
+"notTypo": [
+"Huíla"
+],
+"capLL": [
+[
+15.739,
+-12.776
+]
+]
+},
+{
+"iso": "AO-HUI",
+"id": "AO-HUI",
+"name": "Huíla",
+"names": [
+"Huíla",
+"Huila",
+"Huíla Province",
+"Província de Huíla",
+"Província do Huíla"
+],
+"capitals": [
+"Lubango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-HUI",
+"info": {
+"abbr": "HUI",
+"kind": "Province",
+"pop": 3302866,
+"popYear": "2024",
+"area": 78897,
+"flag": false,
+"facts": {
+"local": "Província da Huíla",
+"wonder": "The Tundavala Gap and the Serra da Leba road",
+"landmark": "The Christ the King statue over Lubango",
+"known": "Lubango, the Tundavala Gap and the Serra da Leba's hairpins",
+"ethnic": "Nyaneka-Nkhumbi and Ovimbundu",
+"oil": "Cattle and farming"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 21
+},
+"flagKey": "ao/AO-HUI",
+"notTypo": [
+"Huambo"
+],
+"capLL": [
+[
+13.492,
+-14.917
+]
+]
+},
+{
+"iso": "AO-ICB",
+"id": "AO-ICB",
+"name": "Icolo e Bengo",
+"names": [
+"Icolo e Bengo",
+"Icolo e Bengo Province",
+"Província de Icolo e Bengo",
+"Província do Icolo e Bengo",
+"Ícolo e Bengo",
+"Icolo and Bengo"
+],
+"capitals": [
+"Catete"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-ICB",
+"info": {
+"abbr": "ICB",
+"kind": "Province",
+"pop": 1372670,
+"popYear": "2024",
+"area": 17223,
+"flag": false,
+"facts": {
+"local": "Província de Icolo e Bengo",
+"wonder": "Quiçama National Park",
+"known": "One of the three provinces made by the 2024 law (in force from September 2024), cut from Luanda: Catete, Quiçama National Park and the Kwanza river",
+"person": "Agostinho Neto (first president, born in Kaxicane, Icolo e Bengo)",
+"ethnic": "Mbundu",
+"oil": "Sugar and farms on the Bengo and Kwanza",
+"music": "Semba"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 21
+},
+"flagKey": "ao/AO-ICB",
+"notTypo": [
+"Bengo"
+],
+"capLL": [
+[
+13.689,
+-9.098
+]
+]
+},
+{
+"iso": "AO-LUA",
+"id": "AO-LUA",
+"name": "Luanda",
+"names": [
+"Luanda",
+"Luanda Province",
+"Província de Luanda",
+"Província do Luanda"
+],
+"capitals": [
+"Luanda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-LUA",
+"info": {
+"abbr": "LUA",
+"kind": "Province",
+"pop": 8816297,
+"popYear": "2024",
+"area": 1655,
+"flag": false,
+"facts": {
+"local": "Província de Luanda",
+"demonym": "Luandense (Kaluanda)",
+"dish": "Muamba de galinha (chicken in palm oil) and funge",
+"drink": "Cuca beer",
+"festival": "The Luanda Carnival on the Marginal",
+"club": "Petro de Luanda and Primeiro de Agosto",
+"landmark": "The Fortress of São Miguel and the Agostinho Neto mausoleum",
+"historic": "Founded by the Portuguese in 1576, the capital and slave port of Portuguese Angola",
+"known": "The capital, one of the most expensive cities in the world, and its Marginal seafront",
+"company": "Sonangol (the state oil company) and TAAG Angola Airlines",
+"oil": "Sonangol's headquarters; the offshore oil fields",
+"ethnic": "Mbundu, with every group",
+"music": "Semba and kuduro, born in Luanda's musseques"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 21
+},
+"flagKey": "ao/AO-LUA",
+"capLL": [
+[
+13.234,
+-8.838
+]
+]
+},
+{
+"iso": "AO-LNO",
+"id": "AO-LNO",
+"name": "Lunda Norte",
+"names": [
+"Lunda Norte",
+"Lunda Norte Province",
+"Província de Lunda Norte",
+"Província do Lunda Norte"
+],
+"capitals": [
+"Dundo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-LNO",
+"info": {
+"abbr": "LNO",
+"kind": "Province",
+"pop": 1742217,
+"popYear": "2024",
+"area": 99197,
+"flag": false,
+"facts": {
+"local": "Província da Lunda Norte",
+"known": "Diamonds, Dundo and the Lunda chiefs",
+"oil": "Diamonds (the Lulo and Cuango fields)",
+"ethnic": "Chokwe and Lunda",
+"music": "Chokwe masks (Mwana Pwo)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 3,
+"of": 21
+},
+"flagKey": "ao/AO-LNO",
+"notTypo": [
+"Lunda Sul"
+],
+"capLL": [
+[
+20.833,
+-7.383
+]
+]
+},
+{
+"iso": "AO-LSU",
+"id": "AO-LSU",
+"name": "Lunda Sul",
+"names": [
+"Lunda Sul",
+"Lunda Sul Province",
+"Província de Lunda Sul",
+"Província do Lunda Sul"
+],
+"capitals": [
+"Saurimo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-LSU",
+"info": {
+"abbr": "LSU",
+"kind": "Province",
+"pop": 893936,
+"popYear": "2024",
+"area": 82443,
+"flag": false,
+"facts": {
+"local": "Província da Lunda Sul",
+"known": "Saurimo and the Catoca diamond mine, one of the world's largest",
+"company": "Catoca diamond mine",
+"oil": "Diamonds (Catoca)",
+"ethnic": "Chokwe and Lunda"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 6,
+"of": 21
+},
+"flagKey": "ao/AO-LSU",
+"notTypo": [
+"Lunda Norte"
+],
+"capLL": [
+[
+20.4,
+-9.65
+]
+]
+},
+{
+"iso": "AO-MAL",
+"id": "AO-MAL",
+"name": "Malanje",
+"names": [
+"Malanje",
+"Malanje Province",
+"Província de Malanje",
+"Província do Malanje",
+"Malange"
+],
+"capitals": [
+"Malanje",
+"Malange"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-MAL",
+"info": {
+"abbr": "MAL",
+"kind": "Province",
+"pop": 1298250,
+"popYear": "2024",
+"area": 87136,
+"flag": false,
+"facts": {
+"local": "Província de Malanje",
+"wonder": "Kalandula Falls and the Black Rocks of Pungo Andongo",
+"known": "The giant sable antelope of Cangandala and the Black Rocks",
+"ethnic": "Mbundu",
+"historic": "Queen Nzinga of Ndongo and Matamba (17th century)",
+"oil": "Cotton and cassava"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 5,
+"of": 21
+},
+"flagKey": "ao/AO-MAL",
+"capLL": [
+[
+16.341,
+-9.545
+]
+]
+},
+{
+"iso": "AO-MOX",
+"id": "AO-MOX",
+"name": "Moxico",
+"names": [
+"Moxico",
+"Moxico Province",
+"Província de Moxico",
+"Província do Moxico"
+],
+"capitals": [
+"Luena"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-MOX",
+"info": {
+"abbr": "MOX",
+"kind": "Province",
+"pop": 574253,
+"popYear": "2024",
+"area": 126432,
+"flag": false,
+"facts": {
+"local": "Província do Moxico",
+"known": "Luena and the Zambezi's upper reaches; split in 2024",
+"river": "Zambezi",
+"ethnic": "Chokwe, Luvale and Lunda",
+"oil": "Timber and honey"
+},
+"coastal": false,
+"borders": [
+"Zambia"
+],
+"areaRank": 1,
+"of": 21
+},
+"flagKey": "ao/AO-MOX",
+"notTypo": [
+"Moxico Leste"
+],
+"capLL": [
+[
+19.917,
+-11.783
+]
+]
+},
+{
+"iso": "AO-MLE",
+"id": "AO-MLE",
+"name": "Moxico Leste",
+"names": [
+"Moxico Leste",
+"Moxico Leste Province",
+"Província de Moxico Leste",
+"Província do Moxico Leste",
+"East Moxico"
+],
+"capitals": [
+"Cazombo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-MLE",
+"info": {
+"abbr": "MLE",
+"kind": "Province",
+"pop": 411074,
+"popYear": "2024",
+"area": 75421,
+"flag": false,
+"facts": {
+"local": "Província do Moxico Leste",
+"known": "One of the three provinces made by the 2024 law (in force from September 2024), from Moxico; Cazombo and the far east",
+"river": "Zambezi",
+"ethnic": "Luvale and Lunda"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Zambia"
+],
+"areaRank": 9,
+"of": 21
+},
+"flagKey": "ao/AO-MLE",
+"notTypo": [
+"Moxico"
+],
+"capLL": [
+[
+22.917,
+-11.883
+]
+]
+},
+{
+"iso": "AO-NAM",
+"id": "AO-NAM",
+"name": "Namibe",
+"names": [
+"Namibe",
+"Namibe Province",
+"Província de Namibe",
+"Província do Namibe"
+],
+"capitals": [
+"Moçâmedes",
+"Mocamedes",
+"Namibe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-NAM",
+"info": {
+"abbr": "NAM",
+"kind": "Province",
+"pop": 815708,
+"popYear": "2024",
+"area": 57170,
+"flag": false,
+"facts": {
+"local": "Província do Namibe",
+"wonder": "Iona National Park and the Namib desert's welwitschia",
+"landmark": "The Arco lagoon and Moçâmedes's bay",
+"known": "The Namib desert, Iona and fishing",
+"ethnic": "Herero and Mucubal",
+"oil": "Fishing and marble"
+},
+"coastal": true,
+"borders": [
+"Namibia"
+],
+"areaRank": 12,
+"of": 21
+},
+"flagKey": "ao/AO-NAM",
+"capLL": [
+[
+12.152,
+-15.196
+]
+]
+},
+{
+"iso": "AO-UIG",
+"id": "AO-UIG",
+"name": "Uíge",
+"names": [
+"Uíge",
+"Uige",
+"Uíge Province",
+"Província de Uíge",
+"Província do Uíge"
+],
+"capitals": [
+"Uíge",
+"Uige"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-UIG",
+"info": {
+"abbr": "UIG",
+"kind": "Province",
+"pop": 2017921,
+"popYear": "2024",
+"area": 62920,
+"flag": false,
+"facts": {
+"local": "Província do Uíge",
+"known": "Coffee country of the north, and Uíge city",
+"ethnic": "Bakongo",
+"oil": "Coffee (once Angola was the world's fourth exporter)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 11,
+"of": 21
+},
+"flagKey": "ao/AO-UIG",
+"capLL": [
+[
+15.061,
+-7.609
+]
+]
+},
+{
+"iso": "AO-ZAI",
+"id": "AO-ZAI",
+"name": "Zaire",
+"names": [
+"Zaire",
+"Zaire Province",
+"Província de Zaire",
+"Província do Zaire"
+],
+"capitals": [
+"M'banza-Kongo",
+"Mbanza Kongo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AO-ZAI",
+"info": {
+"abbr": "ZAI",
+"kind": "Province",
+"pop": 682658,
+"popYear": "2024",
+"area": 37327,
+"flag": false,
+"facts": {
+"local": "Província do Zaire",
+"landmark": "M'banza-Kongo's cathedral ruins (Kulumbimbi)",
+"unesco": "Mbanza Kongo, Vestiges of the Capital of the former Kingdom of Kongo",
+"historic": "M'banza-Kongo, capital of the Kingdom of Kongo",
+"known": "M'banza-Kongo, Soyo's oil and gas, and the Congo river's mouth",
+"company": "Angola LNG (Soyo)",
+"oil": "Soyo's oil and liquefied natural gas",
+"ethnic": "Bakongo"
+},
+"coastal": true,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 15,
+"of": 21
+},
+"flagKey": "ao/AO-ZAI",
+"capLL": [
+[
+14.243,
+-6.267
+]
+]
+}
+]
