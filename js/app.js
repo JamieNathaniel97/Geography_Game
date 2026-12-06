@@ -537,6 +537,10 @@
     // Yemen: 22 governorates (geoBoundaries), Socotra in an inset; no flag games
     ye: { a3: "YEM", name: "Yemen", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "yemen", count: 22, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Old city or architecture", "oldcity"], ["Island, mountain or wadi", "wild"], ["Coffee, honey or qat", "coffee"]] },
+    // Israel: 6 districts (Natural Earth) within the Green Line; the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards; no flag games
+    il: { a3: "ISR", name: "Israel", noun: "district", nouns: "districts", Nouns: "Districts", style: "israel", count: 6, noFlags: true, lang: "Hebrew and Arabic", cont: "Asia",
+      disputes: { "D-89": "T-WBK", "D-32": "T-GAZ" },
+      specials: [["Holy or historic site", "holy"], ["Sea, lake or desert", "sea"], ["Tech or industry hub", "tech"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -1095,7 +1099,8 @@
     const own = (NEW_MAPS[data] || {}).disputes || {};
     return disputesList.flatMap(d => {
       if (!d.country) return [data === "world" && d.wshape ? { ...d, shape: d.wshape } : d]; // (the world map: fitted to its own borders)
-      const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
+      const fid = own[d.id] || own[d.country]; // (by the dispute's id where one country holds two: Israel's West Bank and Gaza, both Palestine's)
+      const f = fid && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === fid);
       return f ? [{ ...d, shape: f.geometry }] : [];
     });
   };

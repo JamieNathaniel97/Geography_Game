@@ -32,6 +32,7 @@ T.run(async () => {
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"], lb: [[35.688, 33.3], "Shebaa Farms"], sy: [[35.729, 33.034], "Golan Heights"],
+    il: [[[35.267, 32.159], "West Bank"], [[34.40, 31.45], "Gaza Strip"], [[35.744, 32.958], "Golan Heights"]],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
@@ -72,6 +73,7 @@ T.run(async () => {
     lb: [[[35.505, 33.885], "Beirut"], [[35.6, 33.75], "Mount Lebanon"], [[35.65, 34.0], "Keserwan-Jbeil"]],
     sy: [[[36.29, 33.51], "Damascus"], [[36.6, 33.4], "Rif Dimashq"], [[35.85, 33.1], "Quneitra"], [[37.2, 36.2], "Aleppo"]],
     ye: [[[51.97, 13.71], "Socotra"], [[44.21, 15.36], "Sanaa City"], [[44.6, 15.6], "Sanaa"], [[45.0, 12.85], "Aden"]],
+    il: [[[34.78, 32.08], "Tel Aviv"], [[35.1, 31.75], "Jerusalem"], [[34.9, 30.5], "Southern"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
@@ -132,7 +134,7 @@ T.run(async () => {
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
   const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
-    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"] }[D];
+    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)
@@ -141,6 +143,15 @@ T.run(async () => {
     const fam = `16px "${SCRIPT[2] || "GQ Scripts"}"`; // (Taiwan's Traditional Chinese has its own family, "GQ TC")
     await document.fonts.load(fam, SCRIPT[1]);
     T.check(`${SCRIPT[0]}'s card shows its name in its own script, and the font has it`, txt.includes(SCRIPT[1]) && document.fonts.check(fam, SCRIPT[1]), txt.slice(0, 80));
+    // (and readable in both themes: the name's colour stands out from the card's background, light and dark; Israel's Hebrew, v26)
+    const nat = $("learnCard").querySelector(".native"), lum = c => { const v = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number); return v.length < 3 ? NaN : 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const bgOf = el => { for (; el; el = el.parentElement) { const b = getComputedStyle(el).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; } return "rgb(255, 255, 255)"; };
+    for (const th of ["light", "dark"]) {
+      document.documentElement.dataset.theme = th; await W(150);
+      const d = nat ? Math.abs(lum(getComputedStyle(nat).color) - lum(bgOf(nat))) : 0;
+      T.check(`…readable in the ${th} theme`, d > 90, `${nat && getComputedStyle(nat).color} on ${nat && bgOf(nat)}`);
+    }
+    delete document.documentElement.dataset.theme; await W(100);
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts

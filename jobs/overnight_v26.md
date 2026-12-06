@@ -127,3 +127,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Yemen** ([Yemen_plan.md](../Yemen_plan.md)): 22 governorates, geoBoundaries (ODbL); the CSO's projections for 2025 (via
   the Population Taskforce on HDX, CC BY; 34,052,616); Socotra in an inset, a circle for Sanaa city; no flag games.
   `--maps ye`: all pass, tap accuracy 100% / 100% / 100%.
+- **Israel** ([Israel_plan.md](../Israel_plan.md)): 6 districts, Natural Earth (public domain); the CBS, end of 2024 (9,408,097,
+  the Northern District less the Golan); the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards;
+  Hebrew and Arabic names (Noto Sans Hebrew added); no flag games. `--maps il`: all pass (the dispute taps, Hebrew in light and
+  dark), tap accuracy 100% / 100% / 100%.
