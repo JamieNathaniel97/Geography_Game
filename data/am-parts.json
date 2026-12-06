@@ -1,0 +1,574 @@
+[
+{
+"iso": "AM-AG",
+"id": "AM-AG",
+"name": "Aragatsotn Province",
+"names": [
+"Aragatsotn Province",
+"Aragatsotn",
+"Aragacotn"
+],
+"capitals": [
+"Ashtarak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-AG",
+"info": {
+"abbr": "AG",
+"kind": "Province",
+"pop": 128941,
+"popYear": "2022",
+"area": 2773,
+"flag": false,
+"facts": {
+"local": "Արագածոտնի մարզ (Aragatsotni marz)",
+"high": "Mount Aragats (4,090 m), Armenia's highest",
+"wonder": "Mount Aragats and Lake Kari",
+"landmark": "Amberd fortress and Saghmosavank",
+"known": "Mount Aragats, the Armenian Alphabet Monument and Byurakan's observatory",
+"monastery": "Saghmosavank and Hovhannavank on the Kasagh gorge",
+"ararat": "Ararat's view from Mount Aragats",
+"khachkar": "The Armenian Alphabet Monument (giant letters, Artashavan) and Oshakan, where Mesrop Mashtots is buried",
+"dialect": "Yazidi (Kurmanji), spoken in its villages"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "am/AM-AG",
+"capLL": [
+[
+44.362,
+40.299
+]
+]
+},
+{
+"iso": "AM-AR",
+"id": "AM-AR",
+"name": "Ararat Province",
+"names": [
+"Ararat Province",
+"Ararat"
+],
+"capitals": [
+"Artashat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-AR",
+"info": {
+"abbr": "AR",
+"kind": "Province",
+"pop": 248982,
+"popYear": "2022",
+"area": 2090,
+"flag": false,
+"facts": {
+"local": "Արարատի մարզ (Araratu marz)",
+"river": "Araks (the border)",
+"landmark": "Khor Virap Monastery, below Mount Ararat",
+"historic": "Artashat, capital of ancient Armenia (founded 176 BC)",
+"known": "Khor Virap, the closest view of Ararat, and its vineyards and apricots",
+"wonder": "Khosrov Forest State Reserve",
+"monastery": "Khor Virap, where Gregory the Illuminator was imprisoned",
+"ararat": "The closest view of Mount Ararat, across the border",
+"drink": "Ararat valley wine and apricot brandy"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan",
+"Turkey"
+],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "am/AM-AR",
+"notTypo": [
+"Armavir Province"
+],
+"capLL": [
+[
+44.55,
+39.954
+]
+]
+},
+{
+"iso": "AM-AV",
+"id": "AM-AV",
+"name": "Armavir Province",
+"names": [
+"Armavir Province",
+"Armavir"
+],
+"capitals": [
+"Armavir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-AV",
+"info": {
+"abbr": "AV",
+"kind": "Province",
+"pop": 253493,
+"popYear": "2022",
+"area": 1231,
+"flag": false,
+"facts": {
+"local": "Արմավիրի մարզ (Armaviri marz)",
+"river": "Araks and Metsamor",
+"landmark": "Etchmiadzin Cathedral",
+"unesco": "The Cathedral and Churches of Echmiatsin and Zvartnots",
+"historic": "Armavir, Urartian and ancient Armenian capital",
+"known": "Etchmiadzin, seat of the Armenian Apostolic Church, and the Metsamor nuclear power plant",
+"company": "Metsamor Nuclear Power Plant",
+"monastery": "Etchmiadzin Cathedral (4th century), the oldest cathedral in the world",
+"ararat": "Ararat's view over the plain",
+"khachkar": "Zvartnots Cathedral's ruins (7th century)"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "am/AM-AV",
+"notTypo": [
+"Ararat Province"
+],
+"capLL": [
+[
+44.038,
+40.155
+]
+]
+},
+{
+"iso": "AM-GR",
+"id": "AM-GR",
+"name": "Gegharkunik Province",
+"names": [
+"Gegharkunik Province",
+"Gegharkunik",
+"Gegharkunik'",
+"Geghark'unik'"
+],
+"capitals": [
+"Gavar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-GR",
+"info": {
+"abbr": "GR",
+"kind": "Province",
+"pop": 209669,
+"popYear": "2022",
+"area": 5351,
+"flag": false,
+"facts": {
+"local": "Գեղարքունիքի մարզ (Gegharkunik'i marz)",
+"wonder": "Lake Sevan, one of the world's largest high lakes",
+"landmark": "Sevanavank and Noratus cemetery",
+"known": "Lake Sevan, its trout (ishkhan) and beaches",
+"dish": "Sevan trout (ishkhan)",
+"monastery": "Sevanavank, on the Sevan peninsula",
+"ararat": "Lake Sevan",
+"khachkar": "Noratus cemetery, the largest field of khachkars"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan"
+],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "am/AM-GR",
+"capLL": [
+[
+45.127,
+40.359
+]
+]
+},
+{
+"iso": "AM-KT",
+"id": "AM-KT",
+"name": "Kotayk Province",
+"names": [
+"Kotayk Province",
+"Kotayk",
+"Kotaik",
+"Kotayk'"
+],
+"capitals": [
+"Hrazdan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-KT",
+"info": {
+"abbr": "KT",
+"kind": "Province",
+"pop": 269883,
+"popYear": "2022",
+"area": 2076,
+"flag": false,
+"facts": {
+"local": "Կոտայքի մարզ (Kotayk'i marz)",
+"river": "Hrazdan and Azat",
+"landmark": "The Temple of Garni and Geghard Monastery",
+"unesco": "Monastery of Geghard and the Upper Azat Valley",
+"historic": "Garni, the only standing Greco-Roman temple in the former Soviet Union",
+"known": "Garni, Geghard and Tsaghkadzor's ski resort",
+"drink": "Bjni and Arzni mineral water",
+"monastery": "Geghard, carved into the cliff",
+"ararat": "Ararat's view from Garni",
+"khachkar": "Geghard's rock-cut khachkars"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "am/AM-KT",
+"capLL": [
+[
+44.766,
+40.497
+]
+]
+},
+{
+"iso": "AM-LO",
+"id": "AM-LO",
+"name": "Lori Province",
+"names": [
+"Lori Province",
+"Lori"
+],
+"capitals": [
+"Vanadzor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-LO",
+"info": {
+"abbr": "LO",
+"kind": "Province",
+"pop": 222805,
+"popYear": "2022",
+"area": 3799,
+"flag": false,
+"facts": {
+"local": "Լոռու մարզ (Lorru marz)",
+"river": "Debed",
+"landmark": "Haghpat and Sanahin monasteries",
+"unesco": "Monasteries of Haghpat and Sanahin",
+"known": "The Debed canyon's monasteries, Vanadzor and Alaverdi's copper",
+"person": "Hovhannes Tumanyan (poet, born in Dsegh)",
+"monastery": "Haghpat and Sanahin",
+"khachkar": "Haghpat's Amenaprkich khachkar (1273)"
+},
+"coastal": false,
+"borders": [
+"Georgia"
+],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "am/AM-LO",
+"capLL": [
+[
+44.488,
+40.813
+]
+]
+},
+{
+"iso": "AM-SH",
+"id": "AM-SH",
+"name": "Shirak Province",
+"names": [
+"Shirak Province",
+"Shirak"
+],
+"capitals": [
+"Gyumri",
+"Giumri",
+"Leninakan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-SH",
+"info": {
+"abbr": "SH",
+"kind": "Province",
+"pop": 235484,
+"popYear": "2022",
+"area": 2680,
+"flag": false,
+"facts": {
+"local": "Շիրակի մարզ (Shiraku marz)",
+"river": "Akhurian (the border)",
+"landmark": "Gyumri's Kumayri historic district and Marmashen",
+"historic": "Ani, the medieval capital, is just across the Turkish border",
+"known": "Gyumri, Armenia's second city, and the 1988 earthquake",
+"city": "Gyumri",
+"monastery": "Marmashen Monastery",
+"ararat": "Mount Aragats and Ararat from the Shirak plain",
+"khachkar": "Harichavank's manuscripts school"
+},
+"coastal": false,
+"borders": [
+"Georgia",
+"Turkey"
+],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "am/AM-SH",
+"capLL": [
+[
+43.847,
+40.789
+]
+]
+},
+{
+"iso": "AM-SU",
+"id": "AM-SU",
+"name": "Syunik Province",
+"names": [
+"Syunik Province",
+"Syunik",
+"Siunik",
+"Syunik'",
+"Zangezur"
+],
+"capitals": [
+"Kapan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-SU",
+"info": {
+"abbr": "SU",
+"kind": "Province",
+"pop": 114488,
+"popYear": "2022",
+"area": 4506,
+"flag": false,
+"facts": {
+"local": "Սյունիքի մարզ (Syunik'i marz)",
+"river": "Vorotan",
+"high": "Mount Kaputjugh (3,906 m)",
+"wonder": "Shikahogh reserve and the Vorotan gorge",
+"landmark": "Tatev Monastery and the Wings of Tatev, the world's longest reversible cable car",
+"historic": "Zorats Karer (Carahunge), standing stones",
+"known": "Tatev, Goris's cave dwellings, Kajaran's copper and molybdenum",
+"company": "Zangezur Copper Molybdenum Combine (Kajaran)",
+"monastery": "Tatev Monastery",
+"khachkar": "Zorats Karer's standing stones and Tatev's medieval university"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan",
+"Iran"
+],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "am/AM-SU",
+"capLL": [
+[
+46.406,
+39.208
+]
+]
+},
+{
+"iso": "AM-TV",
+"id": "AM-TV",
+"name": "Tavush Province",
+"names": [
+"Tavush Province",
+"Tavush"
+],
+"capitals": [
+"Ijevan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-TV",
+"info": {
+"abbr": "TV",
+"kind": "Province",
+"pop": 114940,
+"popYear": "2022",
+"area": 2704,
+"flag": false,
+"facts": {
+"local": "Տավուշի մարզ (Tavushi marz)",
+"river": "Aghstev",
+"wonder": "Dilijan National Park, 'Armenia's Switzerland', and Lake Parz",
+"landmark": "Haghartsin and Goshavank monasteries",
+"known": "Dilijan's forests and spa town",
+"monastery": "Haghartsin and Goshavank",
+"ararat": "Lake Parz",
+"khachkar": "Goshavank's lace-carved khachkar (1291)"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan",
+"Georgia"
+],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "am/AM-TV",
+"capLL": [
+[
+45.149,
+40.879
+]
+]
+},
+{
+"iso": "AM-VD",
+"id": "AM-VD",
+"name": "Vayots Dzor Province",
+"names": [
+"Vayots Dzor Province",
+"Vayots Dzor",
+"Vayk",
+"Vayots' Dzor"
+],
+"capitals": [
+"Yeghegnadzor",
+"Eghegnadzor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-VD",
+"info": {
+"abbr": "VD",
+"kind": "Province",
+"pop": 47369,
+"popYear": "2022",
+"area": 2310,
+"flag": false,
+"facts": {
+"local": "Վայոց ձորի մարզ (Vayots' dzori marz)",
+"river": "Arpa",
+"wonder": "Jermuk's waterfall and springs",
+"landmark": "Noravank Monastery and Areni-1 cave",
+"historic": "Areni-1, with the world's oldest known winery (about 4100 BC) and leather shoe",
+"known": "Noravank, Areni wine and Jermuk's mineral water",
+"drink": "Areni wine and Jermuk mineral water",
+"festival": "Areni Wine Festival",
+"monastery": "Noravank, in a red-rock gorge",
+"khachkar": "Momik's carvings at Noravank"
+},
+"coastal": false,
+"borders": [
+"Azerbaijan"
+],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "am/AM-VD",
+"capLL": [
+[
+45.35,
+39.761
+]
+]
+},
+{
+"iso": "AM-ER",
+"id": "AM-ER",
+"name": "Yerevan",
+"names": [
+"Yerevan",
+"Erevan",
+"Yerevan City",
+"Erivan"
+],
+"capitals": [
+"Yerevan",
+"Erevan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AM-ER",
+"info": {
+"abbr": "ER",
+"kind": "Capital city",
+"pop": 1086677,
+"popYear": "2022",
+"area": 223,
+"flag": true,
+"facts": {
+"local": "Երևան (Yerevan)",
+"demonym": "Yerevantsi",
+"dish": "Khorovats (barbecue) and lavash",
+"drink": "Ararat brandy",
+"festival": "Yerevan's birthday, Erebuni-Yerevan (October)",
+"club": "FC Pyunik and FC Ararat Yerevan",
+"river": "Hrazdan",
+"landmark": "Republic Square, the Cascade and Tsitsernakaberd, the Armenian Genocide Memorial",
+"historic": "Erebuni, the Urartian fortress founded in 782 BC",
+"person": "Arno Babajanyan (composer, born in Yerevan)",
+"known": "'The Pink City' of tuff stone, one of the world's oldest continuously lived-in cities",
+"company": "The Yerevan Brandy Company (Ararat)",
+"monastery": "Saint Gregory the Illuminator Cathedral",
+"ararat": "Mount Ararat fills the skyline across the Turkish border",
+"khachkar": "The Matenadaran, the library of ancient manuscripts in Mesrop Mashtots's alphabet"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "am/AM-ER",
+"anchorLL": [
+44.522,
+40.152
+],
+"capLL": [
+[
+44.514,
+40.182
+]
+]
+}
+]

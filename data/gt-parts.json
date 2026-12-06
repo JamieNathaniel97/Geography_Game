@@ -1,0 +1,1038 @@
+[
+{
+"iso": "GT-AV",
+"id": "GT-AV",
+"name": "Alta Verapaz",
+"names": [
+"Alta Verapaz",
+"Alta Verapaz Department",
+"Departamento de Alta Verapaz"
+],
+"capitals": [
+"Cobán",
+"Coban"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-AV",
+"info": {
+"abbr": "AV",
+"kind": "Department",
+"pop": 1215038,
+"popYear": "2018",
+"area": 8686,
+"flag": true,
+"facts": {
+"local": "Departamento de Alta Verapaz",
+"wonder": "Semuc Champey's turquoise pools",
+"known": "Semuc Champey, cardamom and coffee, and Cobán's orchids",
+"drink": "Cobán coffee and cardamom",
+"lang": "Q'eqchi' and Poqomchi'",
+"maya": "Cancuén",
+"festival": "Rabin Ajau, the Maya beauty pageant of Cobán"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "gt/GT-AV",
+"capLL": [
+[
+-90.371,
+15.47
+]
+]
+},
+{
+"iso": "GT-BV",
+"id": "GT-BV",
+"name": "Baja Verapaz",
+"names": [
+"Baja Verapaz",
+"Baja Verapaz Department",
+"Departamento de Baja Verapaz"
+],
+"capitals": [
+"Salamá",
+"Salama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-BV",
+"info": {
+"abbr": "BV",
+"kind": "Department",
+"pop": 299476,
+"popYear": "2018",
+"area": 3124,
+"flag": true,
+"facts": {
+"local": "Departamento de Baja Verapaz",
+"known": "Rabinal's Achí dance-drama and the quetzal reserve",
+"festival": "Rabinal Achí, a Maya dance-drama (UNESCO intangible heritage)",
+"lang": "Achi and Poqomchi'"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "gt/GT-BV",
+"capLL": [
+[
+-90.317,
+15.103
+]
+]
+},
+{
+"iso": "GT-CM",
+"id": "GT-CM",
+"name": "Chimaltenango",
+"names": [
+"Chimaltenango",
+"Chimaltenango Department",
+"Departamento de Chimaltenango"
+],
+"capitals": [
+"Chimaltenango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-CM",
+"info": {
+"abbr": "CM",
+"kind": "Department",
+"pop": 615776,
+"popYear": "2018",
+"area": 1979,
+"flag": true,
+"facts": {
+"local": "Departamento de Chimaltenango",
+"landmark": "Iximché, the Kaqchikel capital",
+"historic": "Iximché, Guatemala's first Spanish capital (1524)",
+"known": "Vegetables for export and the giant kites of Sumpango (1 November)",
+"festival": "Sumpango's giant kite festival (All Saints' Day)",
+"maya": "Iximché",
+"volcano": "Acatenango (shared)",
+"lang": "Kaqchikel"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "gt/GT-CM",
+"capLL": [
+[
+-90.819,
+14.661
+]
+]
+},
+{
+"iso": "GT-CQ",
+"id": "GT-CQ",
+"name": "Chiquimula",
+"names": [
+"Chiquimula",
+"Chiquimula Department",
+"Departamento de Chiquimula"
+],
+"capitals": [
+"Chiquimula"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-CQ",
+"info": {
+"abbr": "CQ",
+"kind": "Department",
+"pop": 415063,
+"popYear": "2018",
+"area": 2376,
+"flag": false,
+"facts": {
+"local": "Departamento de Chiquimula",
+"landmark": "The Basilica of Esquipulas, home of the Black Christ",
+"known": "Esquipulas's pilgrimage (15 January)",
+"festival": "The Black Christ of Esquipulas pilgrimage",
+"lang": "Ch'orti'"
+},
+"coastal": false,
+"borders": [
+"El Salvador",
+"Honduras"
+],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "gt/GT-CQ",
+"capLL": [
+[
+-89.545,
+14.8
+]
+]
+},
+{
+"iso": "GT-PR",
+"id": "GT-PR",
+"name": "El Progreso",
+"names": [
+"El Progreso",
+"El Progreso Department",
+"Departamento de El Progreso",
+"Progreso"
+],
+"capitals": [
+"Guastatoya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-PR",
+"info": {
+"abbr": "PR",
+"kind": "Department",
+"pop": 176632,
+"popYear": "2018",
+"area": 1922,
+"flag": true,
+"facts": {},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "gt/GT-PR",
+"capLL": [
+[
+-90.068,
+14.854
+]
+]
+},
+{
+"iso": "GT-ES",
+"id": "GT-ES",
+"name": "Escuintla",
+"names": [
+"Escuintla",
+"Escuintla Department",
+"Departamento de Escuintla"
+],
+"capitals": [
+"Escuintla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-ES",
+"info": {
+"abbr": "ES",
+"kind": "Department",
+"pop": 733181,
+"popYear": "2018",
+"area": 4384,
+"flag": true,
+"facts": {
+"local": "Departamento de Escuintla",
+"known": "Sugar cane, Puerto Quetzal and the Pacific beaches",
+"company": "Puerto Quetzal and the sugar mills",
+"volcano": "Fuego and Pacaya (shared)",
+"maya": "Monte Alto's pot-bellied stone heads",
+"lang": "Spanish"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "gt/GT-ES",
+"capLL": [
+[
+-90.785,
+14.305
+]
+]
+},
+{
+"iso": "GT-GU",
+"id": "GT-GU",
+"name": "Guatemala",
+"names": [
+"Guatemala",
+"Guatemala Department",
+"Departamento de Guatemala"
+],
+"capitals": [
+"Guatemala City",
+"Guatemala",
+"Ciudad de Guatemala",
+"Guate"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-GU",
+"info": {
+"abbr": "GU",
+"kind": "Department",
+"pop": 3015081,
+"popYear": "2018",
+"area": 2126,
+"flag": true,
+"facts": {
+"local": "Departamento de Guatemala",
+"demonym": "Chapín (all Guatemalans)",
+"dish": "Pepián (a spiced stew) and tamales",
+"drink": "Coffee and atol de elote",
+"club": "CSD Municipal and Comunicaciones",
+"landmark": "The National Palace and Kaminaljuyú's mounds",
+"historic": "Kaminaljuyú, a Maya city now under the capital",
+"known": "Guatemala City, Central America's largest city",
+"company": "Cementos Progreso and Pollo Campero",
+"maya": "Kaminaljuyú",
+"volcano": "Pacaya Volcano and Lake Amatitlán",
+"lang": "Spanish and Kaqchikel"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "gt/GT-GU",
+"capLL": [
+[
+-90.513,
+14.641
+]
+]
+},
+{
+"iso": "GT-HU",
+"id": "GT-HU",
+"name": "Huehuetenango",
+"names": [
+"Huehuetenango",
+"Huehuetenango Department",
+"Departamento de Huehuetenango"
+],
+"capitals": [
+"Huehuetenango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-HU",
+"info": {
+"abbr": "HU",
+"kind": "Department",
+"pop": 1170669,
+"popYear": "2018",
+"area": 7403,
+"flag": false,
+"facts": {
+"local": "Departamento de Huehuetenango",
+"landmark": "Zaculeu, the Mam capital",
+"known": "The Cuchumatanes mountains, coffee and Todos Santos Cuchumatán's horse race",
+"festival": "Todos Santos Cuchumatán's horse race (1 November)",
+"drink": "Huehuetenango coffee",
+"maya": "Zaculeu",
+"volcano": "The Cuchumatanes, Central America's highest non-volcanic range",
+"lang": "Mam, Q'anjob'al, Chuj, Jakaltek and more"
+},
+"coastal": false,
+"borders": [
+"Mexico"
+],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "gt/GT-HU",
+"capLL": [
+[
+-91.473,
+15.32
+]
+]
+},
+{
+"iso": "GT-IZ",
+"id": "GT-IZ",
+"name": "Izabal",
+"names": [
+"Izabal",
+"Izabal Department",
+"Departamento de Izabal"
+],
+"capitals": [
+"Puerto Barrios"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-IZ",
+"info": {
+"abbr": "IZ",
+"kind": "Department",
+"pop": 408688,
+"popYear": "2018",
+"area": 9038,
+"flag": false,
+"facts": {
+"local": "Departamento de Izabal",
+"dialect": "Garifuna, spoken in Lívingston",
+"wonder": "Río Dulce's canyon and Lake Izabal",
+"landmark": "Quiriguá's stelae and the Castillo de San Felipe",
+"unesco": "Archaeological Park and Ruins of Quiriguá",
+"known": "Lívingston's Garifuna culture, Río Dulce and the banana port of Puerto Barrios",
+"maya": "Quiriguá, with the tallest Maya stelae",
+"volcano": "Lake Izabal, the largest lake",
+"lang": "Q'eqchi' and Garifuna"
+},
+"coastal": true,
+"borders": [
+"Belize",
+"Honduras"
+],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "gt/GT-IZ",
+"capLL": [
+[
+-88.594,
+15.728
+]
+]
+},
+{
+"iso": "GT-JA",
+"id": "GT-JA",
+"name": "Jalapa",
+"names": [
+"Jalapa",
+"Jalapa Department",
+"Departamento de Jalapa"
+],
+"capitals": [
+"Jalapa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-JA",
+"info": {
+"abbr": "JA",
+"kind": "Department",
+"pop": 342923,
+"popYear": "2018",
+"area": 2063,
+"flag": true,
+"facts": {
+"local": "Departamento de Jalapa",
+"known": "Cattle, dairy and the eastern highlands",
+"lang": "Poqomam and Xinca heritage"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "gt/GT-JA",
+"capLL": [
+[
+-89.989,
+14.634
+]
+]
+},
+{
+"iso": "GT-JU",
+"id": "GT-JU",
+"name": "Jutiapa",
+"names": [
+"Jutiapa",
+"Jutiapa Department",
+"Departamento de Jutiapa"
+],
+"capitals": [
+"Jutiapa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-JU",
+"info": {
+"abbr": "JU",
+"kind": "Department",
+"pop": 488395,
+"popYear": "2018",
+"area": 3219,
+"flag": false,
+"facts": {
+"local": "Departamento de Jutiapa",
+"known": "The border with El Salvador and its cattle farms",
+"volcano": "Lake Güija and the Chingo volcano",
+"lang": "Xinca heritage"
+},
+"coastal": true,
+"borders": [
+"El Salvador"
+],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "gt/GT-JU",
+"capLL": [
+[
+-89.895,
+14.293
+]
+]
+},
+{
+"iso": "GT-PE",
+"id": "GT-PE",
+"name": "Petén",
+"names": [
+"Petén",
+"Peten",
+"Petén Department",
+"Departamento de Petén",
+"El Petén"
+],
+"capitals": [
+"Flores"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-PE",
+"info": {
+"abbr": "PE",
+"kind": "Department",
+"pop": 545600,
+"popYear": "2018",
+"area": 35854,
+"flag": true,
+"facts": {
+"local": "Departamento de Petén",
+"wonder": "The Maya Biosphere Reserve and Lake Petén Itzá",
+"landmark": "Tikal's temples",
+"unesco": "Tikal National Park",
+"historic": "Tikal, one of the greatest Maya cities; Flores, the Itza capital Nojpetén, the last Maya kingdom (1697)",
+"known": "Tikal, El Mirador and the rainforest",
+"maya": "Tikal, El Mirador, Uaxactún and Yaxhá",
+"volcano": "Lake Petén Itzá",
+"lang": "Q'eqchi' and Itza'"
+},
+"coastal": false,
+"borders": [
+"Belize",
+"Mexico"
+],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "gt/GT-PE",
+"capLL": [
+[
+-89.893,
+16.93
+]
+]
+},
+{
+"iso": "GT-QZ",
+"id": "GT-QZ",
+"name": "Quetzaltenango",
+"names": [
+"Quetzaltenango",
+"Quetzaltenango Department",
+"Departamento de Quetzaltenango",
+"Quezaltenango",
+"Xelajú"
+],
+"capitals": [
+"Quetzaltenango",
+"Xela",
+"Xelajú",
+"Quezaltenango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-QZ",
+"info": {
+"abbr": "QZ",
+"kind": "Department",
+"pop": 799101,
+"popYear": "2018",
+"area": 1951,
+"flag": true,
+"facts": {
+"local": "Departamento de Quetzaltenango",
+"landmark": "Xela's Central Park and the Fuentes Georginas hot springs",
+"known": "Xela, the second city, its language schools and hot springs",
+"club": "Xelajú MC",
+"city": "Quetzaltenango",
+"volcano": "Santa María Volcano and the active Santiaguito dome",
+"lang": "K'iche' and Mam",
+"maya": "The K'iche' Xelajú"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "gt/GT-QZ",
+"capLL": [
+[
+-91.518,
+14.835
+]
+]
+},
+{
+"iso": "GT-QC",
+"id": "GT-QC",
+"name": "Quiché",
+"names": [
+"Quiché",
+"Quiche",
+"Quiché Department",
+"Departamento de Quiché",
+"El Quiché"
+],
+"capitals": [
+"Santa Cruz del Quiché",
+"Santa Cruz del Quiche"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-QC",
+"info": {
+"abbr": "QC",
+"kind": "Department",
+"pop": 949261,
+"popYear": "2018",
+"area": 8378,
+"flag": true,
+"facts": {
+"local": "Departamento de Quiché",
+"landmark": "Chichicastenango's market and Santo Tomás church",
+"historic": "Q'umarkaj, the K'iche' capital; the Popol Vuh's homeland",
+"known": "Chichicastenango's market, the Ixil Triangle and the civil war's massacres",
+"maya": "Q'umarkaj (Utatlán)",
+"lang": "K'iche' and Ixil",
+"person": "Rigoberta Menchú (Nobel Peace Prize 1992, born in Uspantán)"
+},
+"coastal": false,
+"borders": [
+"Mexico"
+],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "gt/GT-QC",
+"capLL": [
+[
+-91.15,
+15.031
+]
+]
+},
+{
+"iso": "GT-RE",
+"id": "GT-RE",
+"name": "Retalhuleu",
+"names": [
+"Retalhuleu",
+"Retalhuleu Department",
+"Departamento de Retalhuleu",
+"Retalhuléu"
+],
+"capitals": [
+"Retalhuleu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-RE",
+"info": {
+"abbr": "RE",
+"kind": "Department",
+"pop": 326828,
+"popYear": "2018",
+"area": 1856,
+"flag": true,
+"facts": {
+"local": "Departamento de Retalhuleu",
+"landmark": "Takalik Abaj and the Xocomil water park",
+"unesco": "National Archaeological Park Tak'alik Ab'aj",
+"historic": "Tak'alik Ab'aj, where Olmec and Maya styles meet",
+"known": "Tak'alik Ab'aj and Xetulul theme park",
+"maya": "Tak'alik Ab'aj",
+"lang": "K'iche' and Mam"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "gt/GT-RE",
+"capLL": [
+[
+-91.682,
+14.536
+]
+]
+},
+{
+"iso": "GT-SA",
+"id": "GT-SA",
+"name": "Sacatepéquez",
+"names": [
+"Sacatepéquez",
+"Sacatepequez",
+"Sacatepéquez Department",
+"Departamento de Sacatepéquez"
+],
+"capitals": [
+"Antigua Guatemala",
+"Antigua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-SA",
+"info": {
+"abbr": "SA",
+"kind": "Department",
+"pop": 330469,
+"popYear": "2018",
+"area": 465,
+"flag": true,
+"facts": {
+"local": "Departamento de Sacatepéquez",
+"landmark": "Antigua Guatemala's ruined churches and the Arch of Santa Catalina",
+"unesco": "Antigua Guatemala",
+"historic": "Antigua, the colonial capital until the earthquakes of 1773",
+"known": "Antigua's Holy Week processions and coffee farms",
+"festival": "Holy Week in Antigua, with carpets of coloured sawdust (alfombras)",
+"drink": "Antigua coffee",
+"volcano": "Volcán de Agua, Fuego and Acatenango",
+"lang": "Kaqchikel"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "gt/GT-SA",
+"capLL": [
+[
+-90.734,
+14.557
+]
+]
+},
+{
+"iso": "GT-SM",
+"id": "GT-SM",
+"name": "San Marcos",
+"names": [
+"San Marcos",
+"San Marcos Department",
+"Departamento de San Marcos"
+],
+"capitals": [
+"San Marcos"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-SM",
+"info": {
+"abbr": "SM",
+"kind": "Department",
+"pop": 1032277,
+"popYear": "2018",
+"area": 2397,
+"flag": true,
+"facts": {
+"local": "Departamento de San Marcos",
+"high": "Volcán Tajumulco (4,220 m), Central America's highest",
+"known": "Tajumulco and the Mexican border at Tecún Umán",
+"volcano": "Tajumulco and Tacaná",
+"lang": "Mam"
+},
+"coastal": true,
+"borders": [
+"Mexico"
+],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "gt/GT-SM",
+"capLL": [
+[
+-91.794,
+14.963
+]
+]
+},
+{
+"iso": "GT-SR",
+"id": "GT-SR",
+"name": "Santa Rosa",
+"names": [
+"Santa Rosa",
+"Santa Rosa Department",
+"Departamento de Santa Rosa"
+],
+"capitals": [
+"Cuilapa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-SR",
+"info": {
+"abbr": "SR",
+"kind": "Department",
+"pop": 396607,
+"popYear": "2018",
+"area": 2295,
+"flag": false,
+"facts": {
+"local": "Departamento de Santa Rosa",
+"known": "Monterrico's black-sand beaches and sea turtles",
+"volcano": "Tecuamburro and Lake Ayarza",
+"lang": "Xinca heritage"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "gt/GT-SR",
+"capLL": [
+[
+-90.299,
+14.276
+]
+]
+},
+{
+"iso": "GT-SO",
+"id": "GT-SO",
+"name": "Sololá",
+"names": [
+"Sololá",
+"Solola",
+"Sololá Department",
+"Departamento de Sololá"
+],
+"capitals": [
+"Sololá",
+"Solola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-SO",
+"info": {
+"abbr": "SO",
+"kind": "Department",
+"pop": 421583,
+"popYear": "2018",
+"area": 1061,
+"flag": true,
+"facts": {
+"local": "Departamento de Sololá",
+"wonder": "Lake Atitlán, ringed by three volcanoes",
+"known": "Lake Atitlán and its Maya towns (Panajachel, Santiago Atitlán)",
+"volcano": "Lake Atitlán and the Atitlán, Tolimán and San Pedro volcanoes",
+"lang": "Kaqchikel and Tz'utujil (K'iche' too)",
+"maya": "Lake Atitlán's sunken Samabaj"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "gt/GT-SO",
+"capLL": [
+[
+-91.183,
+14.773
+]
+]
+},
+{
+"iso": "GT-SU",
+"id": "GT-SU",
+"name": "Suchitepéquez",
+"names": [
+"Suchitepéquez",
+"Suchitepequez",
+"Suchitepéquez Department",
+"Departamento de Suchitepéquez"
+],
+"capitals": [
+"Mazatenango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-SU",
+"info": {
+"abbr": "SU",
+"kind": "Department",
+"pop": 554695,
+"popYear": "2018",
+"area": 2510,
+"flag": true,
+"facts": {
+"local": "Departamento de Suchitepéquez",
+"known": "Mazatenango's carnival and the Pacific coast's farms",
+"festival": "Mazatenango Carnival",
+"lang": "K'iche'"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "gt/GT-SU",
+"anchorLL": [
+-91.466,
+14.48
+],
+"capLL": [
+[
+-91.504,
+14.534
+]
+]
+},
+{
+"iso": "GT-TO",
+"id": "GT-TO",
+"name": "Totonicapán",
+"names": [
+"Totonicapán",
+"Totonicapan",
+"Totonicapán Department",
+"Departamento de Totonicapán"
+],
+"capitals": [
+"Totonicapán",
+"Totonicapan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-TO",
+"info": {
+"abbr": "TO",
+"kind": "Department",
+"pop": 418569,
+"popYear": "2018",
+"area": 1061,
+"flag": true,
+"facts": {
+"local": "Departamento de Totonicapán",
+"known": "Weaving, pottery and wooden masks, and its K'iche' community government (the 48 Cantons)",
+"lang": "K'iche' (almost all)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "gt/GT-TO",
+"capLL": [
+[
+-91.361,
+14.911
+]
+]
+},
+{
+"iso": "GT-ZA",
+"id": "GT-ZA",
+"name": "Zacapa",
+"names": [
+"Zacapa",
+"Zacapa Department",
+"Departamento de Zacapa"
+],
+"capitals": [
+"Zacapa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GT-ZA",
+"info": {
+"abbr": "ZA",
+"kind": "Department",
+"pop": 245374,
+"popYear": "2018",
+"area": 2690,
+"flag": true,
+"facts": {
+"local": "Departamento de Zacapa",
+"known": "The dry Motagua valley, melons and Zacapa rum",
+"drink": "Ron Zacapa",
+"lang": "Spanish"
+},
+"coastal": false,
+"borders": [
+"Honduras"
+],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "gt/GT-ZA",
+"capLL": [
+[
+-89.53,
+14.973
+]
+]
+}
+]

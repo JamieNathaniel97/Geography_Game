@@ -117,3 +117,34 @@ and coats of arms (the same command without `--no-images`).
 - **Senegal:** Natural Earth's 14; geoBoundaries SEN ADM2 the 45 departments (for later; the 46th, Keur Massar, 2021,
   is missing).
 - **Games 5 and 6 off for all five**, as planned (no full flag or coat sets).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v17"), one commit per country, not pushed.
+
+- **Zambia** ([Zambia_plan.md](../Zambia_plan.md)): 10 provinces, Natural Earth; the 2022 census (19,610,769); no flag
+  games. `--maps zm`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%.
+- **Senegal** ([Senegal_plan.md](../Senegal_plan.md)): 14 regions, Natural Earth; the 2023 census (18,032,474); no flag
+  games; the Gambia grey, not a part. `--maps sn`: 14 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; a tap on the Gambia opens no region.
+  - Decisions to check: Wikidata's 2023 figures (the list article's Diourbel is older), one more than the published total.
+- **Cameroon** ([Cameroon_plan.md](../Cameroon_plan.md)): 10 regions, Natural Earth; INS projections for 1 January 2025
+  (29,442,300); no flag games. `--maps cm`: 10 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the populations were looked up at build time (citypopulation.de's table of the INS projections
+    from the 2005 census), as the downloads' figures were from 2007 or didn't add up.
+- **Madagascar** ([Madagascar_plan.md](../Madagascar_plan.md)): **24 regions** (Ambatosoa included), dissolved from
+  geoBoundaries' 119 districts (credited); the 2018 census by region (25,767,958); no flag games; the 6 former provinces
+  as a region filter. `--maps mg`: 24 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; each province filter shows its regions.
+  - Decisions to check: the districts of the three newer regions were moved by name (Ambatosoa, Vatovavy, Fitovinany);
+    the census figures are the provisional ones by region (the final total is 93,762 lower).
+- **Angola** ([Angola_plan.md](../Angola_plan.md)): **the 21 provinces of 2025**, OpenStreetMap's 20 (credited) and Icolo
+  e Bengo as the hole among them; the 2024 census (36,604,681); no flag games; Cabinda in place. `--maps ao`: 21 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Cabinda and
+  Icolo e Bengo tap right.
+  - Decisions to check: Icolo e Bengo's shape is the unmapped hole in OpenStreetMap's provinces (its area matches the
+    article's within 1%); the municipalities fetched at build time (set `ao6`) didn't have it either.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

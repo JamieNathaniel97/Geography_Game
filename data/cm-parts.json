@@ -1,0 +1,519 @@
+[
+{
+"iso": "CM-AD",
+"id": "CM-AD",
+"name": "Adamawa",
+"names": [
+"Adamawa",
+"Adamawa Region",
+"Adamaoua",
+"Région Adamaoua"
+],
+"capitals": [
+"Ngaoundéré",
+"Ngaoundere"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-AD",
+"info": {
+"abbr": "AD",
+"kind": "Region",
+"pop": 1541800,
+"popYear": "2025",
+"area": 63701,
+"flag": false,
+"facts": {
+"local": "Région de l'Adamaoua",
+"wonder": "The Adamawa plateau, the 'water tower' of Cameroon",
+"known": "Ngaoundéré, cattle herding and the railway's end",
+"lang": "Francophone",
+"ethnic": "Fulani (Fulbe) and Mbum",
+"kingdom": "The Lamidat of Ngaoundéré"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Nigeria"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "cm/CM-AD",
+"capLL": [
+[
+13.584,
+7.327
+]
+]
+},
+{
+"iso": "CM-CE",
+"id": "CM-CE",
+"name": "Centre",
+"names": [
+"Centre",
+"Centre Region",
+"Région Centre",
+"Central",
+"Center"
+],
+"capitals": [
+"Yaoundé",
+"Yaounde"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-CE",
+"info": {
+"abbr": "CE",
+"kind": "Region",
+"pop": 5487600,
+"popYear": "2025",
+"area": 68953,
+"flag": false,
+"facts": {
+"local": "Région du Centre",
+"dish": "Ndolé (bitterleaf stew with peanuts) and plantains",
+"drink": "Castel and '33' Export beers, and palm wine",
+"club": "Canon Yaoundé and Tonnerre Yaoundé",
+"landmark": "The Reunification Monument and the Mvog-Betsi zoo",
+"historic": "Yaoundé, a German fort (1889), the capital since independence (1960)",
+"known": "Yaoundé, the capital on its seven hills",
+"person": "Roger Milla (footballer, born in Yaoundé)",
+"lang": "Francophone",
+"ethnic": "Beti (Ewondo, Eton, Bulu...)",
+"kingdom": "The Beti chiefdoms",
+"company": "Société Nationale des Hydrocarbures (SNH)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "cm/CM-CE",
+"capLL": [
+[
+11.502,
+3.848
+]
+]
+},
+{
+"iso": "CM-ES",
+"id": "CM-ES",
+"name": "East",
+"names": [
+"East",
+"East Region",
+"Est",
+"Région Est",
+"Eastern"
+],
+"capitals": [
+"Bertoua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-ES",
+"info": {
+"abbr": "ES",
+"kind": "Region",
+"pop": 1283800,
+"popYear": "2025",
+"area": 109002,
+"flag": false,
+"facts": {
+"local": "Région de l'Est",
+"wonder": "Lobéké and Boumba-Bek national parks' forests",
+"unesco": "Sangha Trinational (Lobéké, shared) and Dja Faunal Reserve (with South)",
+"known": "The rainforest, timber and the Baka people",
+"lang": "Francophone",
+"ethnic": "Gbaya, Maka and the Baka (Pygmies)",
+"kingdom": "Gbaya chiefdoms"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Congo"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "cm/CM-ES",
+"capLL": [
+[
+13.685,
+4.578
+]
+]
+},
+{
+"iso": "CM-EN",
+"id": "CM-EN",
+"name": "Far North",
+"names": [
+"Far North",
+"Far North Region",
+"Extrême-Nord",
+"Extreme-Nord",
+"Région Extrême-Nord",
+"Extreme North"
+],
+"capitals": [
+"Maroua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-EN",
+"info": {
+"abbr": "EN",
+"kind": "Region",
+"pop": 5499100,
+"popYear": "2025",
+"area": 34263,
+"flag": false,
+"facts": {
+"local": "Région de l'Extrême-Nord",
+"wonder": "Waza National Park and the Mandara mountains",
+"landmark": "Rhumsiki's volcanic peaks and the Diy-Gid-Biy sites",
+"unesco": "Diy-Gid-Biy Cultural Landscape of the Mandara Mountains",
+"known": "Maroua, Waza's wildlife, the Lake Chad shore and Boko Haram's attacks",
+"lang": "Francophone",
+"ethnic": "Fulani, Kotoko and Mafa",
+"kingdom": "The sultanates of the Kotoko and the Lamidat of Maroua"
+},
+"coastal": false,
+"borders": [
+"Chad",
+"Nigeria"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "cm/CM-EN",
+"capLL": [
+[
+14.316,
+10.591
+]
+]
+},
+{
+"iso": "CM-LT",
+"id": "CM-LT",
+"name": "Littoral",
+"names": [
+"Littoral",
+"Littoral Region",
+"Région Littoral"
+],
+"capitals": [
+"Douala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-LT",
+"info": {
+"abbr": "LT",
+"kind": "Region",
+"pop": 4498900,
+"popYear": "2025",
+"area": 20248,
+"flag": false,
+"facts": {
+"local": "Région du Littoral",
+"known": "Douala, the largest city and main port, and makossa music, born there",
+"club": "Union Douala and Les Astres",
+"company": "Port of Douala",
+"city": "Douala",
+"festival": "The Ngondo of the Sawa peoples (December)",
+"lang": "Francophone",
+"ethnic": "Sawa (Duala)",
+"kingdom": "The Duala kings (Bell, Akwa, Deido)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "cm/CM-LT",
+"capLL": [
+[
+9.704,
+4.051
+]
+]
+},
+{
+"iso": "CM-NO",
+"id": "CM-NO",
+"name": "North",
+"names": [
+"North",
+"North Region",
+"Nord",
+"Région Nord",
+"Northern"
+],
+"capitals": [
+"Garoua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-NO",
+"info": {
+"abbr": "NO",
+"kind": "Region",
+"pop": 3485900,
+"popYear": "2025",
+"area": 66090,
+"flag": false,
+"facts": {
+"local": "Région du Nord",
+"river": "Benue",
+"wonder": "Bénoué and Faro national parks",
+"known": "Garoua, a Benue river port, cotton and cattle",
+"lang": "Francophone",
+"ethnic": "Fulani",
+"kingdom": "The Lamidats of Garoua and Rey Bouba",
+"club": "Cotonsport Garoua"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Chad",
+"Nigeria"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "cm/CM-NO",
+"capLL": [
+[
+13.399,
+9.301
+]
+]
+},
+{
+"iso": "CM-NW",
+"id": "CM-NW",
+"name": "North-West",
+"names": [
+"North-West",
+"North-West Region",
+"Nord-Ouest",
+"Région Nord-Ouest",
+"Northwest",
+"North West"
+],
+"capitals": [
+"Bamenda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-NW",
+"info": {
+"abbr": "NW",
+"kind": "Region",
+"pop": 2428200,
+"popYear": "2025",
+"area": 17300,
+"flag": false,
+"facts": {
+"local": "North-West Region (the Grassfields)",
+"dialect": "Cameroonian Pidgin English and many Grassfields languages",
+"wonder": "The Ring Road's highlands and Lake Oku",
+"known": "Bamenda, the Grassfields' kingdoms, and the Anglophone crisis since 2016",
+"lang": "Anglophone (English-speaking, under the common-law tradition)",
+"ethnic": "Grassfields peoples (Tikar, Nso...)",
+"kingdom": "The fondoms of Nso, Kom and Bafut (the Fon's palace at Bafut)"
+},
+"coastal": false,
+"borders": [
+"Nigeria"
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "cm/CM-NW",
+"capLL": [
+[
+10.146,
+5.96
+]
+]
+},
+{
+"iso": "CM-SU",
+"id": "CM-SU",
+"name": "South",
+"names": [
+"South",
+"South Region",
+"Sud",
+"Région Sud",
+"Southern"
+],
+"capitals": [
+"Ebolowa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-SU",
+"info": {
+"abbr": "SU",
+"kind": "Region",
+"pop": 885700,
+"popYear": "2025",
+"area": 47191,
+"flag": false,
+"facts": {
+"local": "Région du Sud",
+"wonder": "Campo Ma'an National Park and Kribi's Lobé Falls, where a waterfall drops into the sea",
+"unesco": "Dja Faunal Reserve",
+"known": "Kribi's beaches, the deep-water port and the rainforest",
+"person": "Paul Biya (president since 1982, born in Mvomeka'a)",
+"lang": "Francophone",
+"ethnic": "Bulu and Fang",
+"company": "Kribi deep-water port"
+},
+"coastal": true,
+"borders": [
+"Congo",
+"Eq. Guinea",
+"Gabon"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "cm/CM-SU",
+"capLL": [
+[
+11.15,
+2.9
+]
+]
+},
+{
+"iso": "CM-SW",
+"id": "CM-SW",
+"name": "South-West",
+"names": [
+"South-West",
+"South-West Region",
+"Sud-Ouest",
+"Région Sud-Ouest",
+"Southwest",
+"South West"
+],
+"capitals": [
+"Buea",
+"Buéa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-SW",
+"info": {
+"abbr": "SW",
+"kind": "Region",
+"pop": 2098500,
+"popYear": "2025",
+"area": 25410,
+"flag": false,
+"facts": {
+"local": "South-West Region",
+"high": "Mount Cameroon (4,040 m), West Africa's highest, still active",
+"wonder": "Mount Cameroon and Korup National Park",
+"landmark": "Limbe's botanical garden and black-sand beaches",
+"historic": "Buea, the capital of German Kamerun; Bakassi, Cameroon's since the ICJ ruling (2008)",
+"known": "Mount Cameroon's race, Limbe and tea and banana plantations; the Anglophone crisis since 2016",
+"lang": "Anglophone (English-speaking, under the common-law tradition)",
+"ethnic": "Bakweri and others",
+"kingdom": "The Bakweri chiefdoms",
+"festival": "The Mount Cameroon Race of Hope",
+"company": "Cameroon Development Corporation (plantations)"
+},
+"coastal": true,
+"borders": [
+"Nigeria"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "cm/CM-SW",
+"capLL": [
+[
+9.241,
+4.155
+]
+]
+},
+{
+"iso": "CM-OU",
+"id": "CM-OU",
+"name": "West",
+"names": [
+"West",
+"West Region",
+"Ouest",
+"Région Ouest",
+"Western"
+],
+"capitals": [
+"Bafoussam"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CM-OU",
+"info": {
+"abbr": "OU",
+"kind": "Region",
+"pop": 2232800,
+"popYear": "2025",
+"area": 13892,
+"flag": false,
+"facts": {
+"local": "Région de l'Ouest",
+"landmark": "The Sultan's Palace in Foumban",
+"historic": "The Bamum kingdom, whose King Njoya invented a script (about 1896)",
+"known": "Foumban's palace and crafts, Bafoussam and Dschang's highlands",
+"lang": "Francophone",
+"ethnic": "Bamileke and Bamum",
+"kingdom": "The Bamum sultanate and the Bamileke chiefdoms (Bandjoun)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "cm/CM-OU",
+"capLL": [
+[
+10.418,
+5.478
+]
+]
+}
+]

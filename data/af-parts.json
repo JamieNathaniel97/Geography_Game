@@ -1,0 +1,1613 @@
+[
+{
+"iso": "AF-BDS",
+"id": "AF-BDS",
+"name": "Badakhshan",
+"names": [
+"Badakhshan",
+"Badakhshan Province",
+"Wilayat-e Badakhshan"
+],
+"capitals": [
+"Fayzabad",
+"Faizabad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-BDS",
+"info": {
+"abbr": "BDS",
+"kind": "Province",
+"pop": 1130535,
+"popYear": "2024",
+"area": 44836,
+"flag": false,
+"facts": {
+"high": "Noshaq (7,492 m), Afghanistan's highest, in the Hindu Kush",
+"wonder": "The Wakhan Corridor and Lake Shiva",
+"known": "Lapis lazuli mines, the Wakhan Corridor to China and the Pamirs",
+"ethnic": "Tajik (and Wakhi and Kyrgyz in the Wakhan)",
+"silk": "The lapis lazuli of Sar-e Sang, traded for 6,000 years",
+"mountain": "The Pamirs, the Hindu Kush and the Wakhan Corridor",
+"local": "بدخشان ولايت (Badakhshan)"
+},
+"coastal": false,
+"borders": [
+"China",
+"Pakistan",
+"Tajikistan"
+],
+"areaRank": 5,
+"of": 34
+},
+"flagKey": "af/AF-BDS",
+"anchorLL": [
+70.778,
+36.896
+],
+"capLL": [
+[
+70.58,
+37.116
+]
+]
+},
+{
+"iso": "AF-BDG",
+"id": "AF-BDG",
+"name": "Badghis",
+"names": [
+"Badghis",
+"Badghis Province",
+"Wilayat-e Badghis"
+],
+"capitals": [
+"Qala i Naw",
+"Qala-e-Naw",
+"Qala e Naw"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-BDG",
+"info": {
+"abbr": "BDG",
+"kind": "Province",
+"pop": 575212,
+"popYear": "2024",
+"area": 20794,
+"flag": false,
+"facts": {
+"known": "Qala i Naw and pistachio forests",
+"ethnic": "Tajik (Aimaq) and Pashtun",
+"mountain": "The Paropamisus range",
+"local": "بادغيس ولايت (Badghis)"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 10,
+"of": 34
+},
+"flagKey": "af/AF-BDG",
+"capLL": [
+[
+63.132,
+34.985
+]
+]
+},
+{
+"iso": "AF-BGL",
+"id": "AF-BGL",
+"name": "Baghlan",
+"names": [
+"Baghlan",
+"Baghlan Province",
+"Wilayat-e Baghlan"
+],
+"capitals": [
+"Pul-e Khumri",
+"Pul-i-Khumri",
+"Puli Khumri"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-BGL",
+"info": {
+"abbr": "BGL",
+"kind": "Province",
+"pop": 1093013,
+"popYear": "2024",
+"area": 18255,
+"flag": false,
+"facts": {
+"known": "Pul-e Khumri, coal and the Salang road's north side",
+"ethnic": "Tajik, Pashtun and Hazara",
+"silk": "Surkh Kotal, a Kushan temple",
+"mountain": "The Hindu Kush",
+"local": "بغلان ولايت (Baghlan)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 34
+},
+"flagKey": "af/AF-BGL",
+"capLL": [
+[
+68.708,
+35.945
+]
+]
+},
+{
+"iso": "AF-BAL",
+"id": "AF-BAL",
+"name": "Balkh",
+"names": [
+"Balkh",
+"Balkh Province",
+"Wilayat-e Balkh"
+],
+"capitals": [
+"Mazar-i-Sharif",
+"Mazar-e Sharif",
+"Mazar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-BAL",
+"info": {
+"abbr": "BAL",
+"kind": "Province",
+"pop": 1560365,
+"popYear": "2024",
+"area": 16186,
+"flag": false,
+"facts": {
+"landmark": "The Blue Mosque of Mazar-i-Sharif (the Shrine of Ali)",
+"historic": "Balkh, 'the mother of cities', ancient Bactra",
+"city": "Mazar-i-Sharif",
+"known": "Mazar-i-Sharif, the northern hub, Balkh's ruins and buzkashi",
+"festival": "Nowruz at the Blue Mosque (the Jahenda flag-raising)",
+"ethnic": "Tajik, Uzbek and Pashtun",
+"silk": "Balkh (Bactra), crossroads of the Silk Road",
+"mountain": "The Amu Darya plain to Uzbekistan",
+"local": "بلخ ولايت (Balkh)"
+},
+"coastal": false,
+"borders": [
+"Tajikistan",
+"Turkmenistan",
+"Uzbekistan"
+],
+"areaRank": 17,
+"of": 34
+},
+"flagKey": "af/AF-BAL",
+"capLL": [
+[
+67.11,
+36.709
+]
+]
+},
+{
+"iso": "AF-BAM",
+"id": "AF-BAM",
+"name": "Bamyan",
+"names": [
+"Bamyan",
+"Bamyan Province",
+"Wilayat-e Bamyan",
+"Bamiyan"
+],
+"capitals": [
+"Bamyan",
+"Bamiyan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-BAM",
+"info": {
+"abbr": "BAM",
+"kind": "Province",
+"pop": 531344,
+"popYear": "2024",
+"area": 18029,
+"flag": false,
+"facts": {
+"landmark": "The empty niches of the Buddhas of Bamyan, destroyed in 2001",
+"unesco": "Cultural Landscape and Archaeological Remains of the Bamiyan Valley",
+"wonder": "Band-e Amir National Park's blue lakes",
+"known": "The Bamyan Buddhas' niches, Band-e Amir and the Hazarajat highlands",
+"ethnic": "Hazara",
+"silk": "The Bamyan valley, a Buddhist stop on the Silk Road",
+"mountain": "The Koh-i-Baba range",
+"local": "باميان ولايت (Bamyan)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 34
+},
+"flagKey": "af/AF-BAM",
+"capLL": [
+[
+67.827,
+34.821
+]
+]
+},
+{
+"iso": "AF-DAY",
+"id": "AF-DAY",
+"name": "Daykundi",
+"names": [
+"Daykundi",
+"Daykundi Province",
+"Wilayat-e Daykundi",
+"Daikundi",
+"Daykondi"
+],
+"capitals": [
+"Nili"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-DAY",
+"info": {
+"abbr": "DAY",
+"kind": "Province",
+"pop": 553372,
+"popYear": "2024",
+"area": 17501,
+"flag": false,
+"facts": {
+"known": "A Hazara highland province made in 2004 from Uruzgan",
+"ethnic": "Hazara",
+"mountain": "The central highlands (Hazarajat)",
+"river": "Helmand's upper reaches",
+"local": "دايکندي ولايت (Daykundi)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 34
+},
+"flagKey": "af/AF-DAY",
+"capLL": [
+[
+66.143,
+33.723
+]
+]
+},
+{
+"iso": "AF-FRA",
+"id": "AF-FRA",
+"name": "Farah",
+"names": [
+"Farah",
+"Farah Province",
+"Wilayat-e Farah"
+],
+"capitals": [
+"Farah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-FRA",
+"info": {
+"abbr": "FRA",
+"kind": "Province",
+"pop": 604420,
+"popYear": "2024",
+"area": 49339,
+"flag": false,
+"facts": {
+"known": "Farah and the Iranian border",
+"ethnic": "Pashtun and Tajik",
+"silk": "Farah's old citadel, said to be Alexander's",
+"mountain": "The Sistan basin",
+"local": "فراه ولايت (Farah)"
+},
+"coastal": false,
+"borders": [
+"Iran"
+],
+"areaRank": 4,
+"of": 34
+},
+"flagKey": "af/AF-FRA",
+"capLL": [
+[
+62.117,
+32.374
+]
+]
+},
+{
+"iso": "AF-FYB",
+"id": "AF-FYB",
+"name": "Faryab",
+"names": [
+"Faryab",
+"Faryab Province",
+"Wilayat-e Faryab"
+],
+"capitals": [
+"Maymana",
+"Meymaneh"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-FYB",
+"info": {
+"abbr": "FYB",
+"kind": "Province",
+"pop": 1192381,
+"popYear": "2024",
+"area": 20798,
+"flag": false,
+"facts": {
+"known": "Maymana and carpets",
+"ethnic": "Uzbek and Turkmen",
+"silk": "Turkmen carpet-weaving",
+"mountain": "The Band-e Turkestan range",
+"local": "فارياب ولايت (Faryab)"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 9,
+"of": 34
+},
+"flagKey": "af/AF-FYB",
+"capLL": [
+[
+64.783,
+35.917
+]
+]
+},
+{
+"iso": "AF-GHA",
+"id": "AF-GHA",
+"name": "Ghazni",
+"names": [
+"Ghazni",
+"Ghazni Province",
+"Wilayat-e Ghazni"
+],
+"capitals": [
+"Ghazni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-GHA",
+"info": {
+"abbr": "GHA",
+"kind": "Province",
+"pop": 1461703,
+"popYear": "2024",
+"area": 22461,
+"flag": false,
+"facts": {
+"landmark": "Ghazni's minarets and citadel",
+"historic": "Ghazni, capital of the Ghaznavid Empire (Mahmud of Ghazni, 11th century)",
+"known": "Ghazni, the old Ghaznavid capital",
+"ethnic": "Pashtun and Hazara",
+"silk": "The Ghaznavid minarets",
+"mountain": "The Gul Koh range",
+"local": "غزني ولايت (Ghazni)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 34
+},
+"flagKey": "af/AF-GHA",
+"capLL": [
+[
+68.42,
+33.549
+]
+]
+},
+{
+"iso": "AF-GHO",
+"id": "AF-GHO",
+"name": "Ghor",
+"names": [
+"Ghor",
+"Ghor Province",
+"Wilayat-e Ghor"
+],
+"capitals": [
+"Chaghcharan",
+"Firozkoh",
+"Firuzkoh"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-GHO",
+"info": {
+"abbr": "GHO",
+"kind": "Province",
+"pop": 833304,
+"popYear": "2024",
+"area": 36657,
+"flag": false,
+"facts": {
+"landmark": "The Minaret of Jam (12th century, 65 m)",
+"unesco": "Minaret and Archaeological Remains of Jam",
+"known": "The Minaret of Jam in a remote gorge, and the Ghurid dynasty",
+"ethnic": "Tajik (Aimaq)",
+"silk": "The Minaret of Jam, from the Ghurids' lost capital Firozkoh",
+"mountain": "The Hindu Kush's western ranges (Selseleh-ye Safid Kuh)",
+"local": "غور ولايت (Ghor)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 34
+},
+"flagKey": "af/AF-GHO",
+"capLL": [
+[
+65.25,
+34.517
+]
+]
+},
+{
+"iso": "AF-HEL",
+"id": "AF-HEL",
+"name": "Helmand",
+"names": [
+"Helmand",
+"Helmand Province",
+"Wilayat-e Helmand",
+"Hilmand"
+],
+"capitals": [
+"Lashkar Gah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-HEL",
+"info": {
+"abbr": "HEL",
+"kind": "Province",
+"pop": 1552838,
+"popYear": "2024",
+"area": 58305,
+"flag": false,
+"facts": {
+"river": "Helmand",
+"known": "The Helmand valley's farms, opium and the British and US campaigns",
+"ethnic": "Pashtun and Baloch",
+"silk": "Bost (Lashkari Bazar), the Ghaznavid winter capital",
+"mountain": "The Dasht-e Margo ('Desert of Death')",
+"local": "هلمند ولايت (Helmand)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 1,
+"of": 34
+},
+"flagKey": "af/AF-HEL",
+"capLL": [
+[
+64.367,
+31.583
+]
+]
+},
+{
+"iso": "AF-HER",
+"id": "AF-HER",
+"name": "Herat",
+"names": [
+"Herat",
+"Herat Province",
+"Wilayat-e Herat",
+"Hirat"
+],
+"capitals": [
+"Herat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-HER",
+"info": {
+"abbr": "HER",
+"kind": "Province",
+"pop": 2332654,
+"popYear": "2024",
+"area": 55869,
+"flag": false,
+"facts": {
+"landmark": "The Friday Mosque of Herat and the Citadel (Qala Ikhtiyaruddin)",
+"historic": "Herat, capital of the Timurid renaissance (15th century)",
+"city": "Herat",
+"known": "Herat, the western city, its blue-tiled mosque and saffron",
+"ethnic": "Tajik and Pashtun",
+"silk": "Herat, a Silk Road city since antiquity",
+"mountain": "The Paropamisus (Safed Koh)",
+"drink": "Herat saffron",
+"local": "هرات ولايت (Herat)"
+},
+"coastal": false,
+"borders": [
+"Iran",
+"Turkmenistan"
+],
+"areaRank": 2,
+"of": 34
+},
+"flagKey": "af/AF-HER",
+"capLL": [
+[
+62.204,
+34.348
+]
+]
+},
+{
+"iso": "AF-JOW",
+"id": "AF-JOW",
+"name": "Jowzjan",
+"names": [
+"Jowzjan",
+"Jowzjan Province",
+"Wilayat-e Jowzjan",
+"Jawzjan",
+"Juzjan"
+],
+"capitals": [
+"Sheberghan",
+"Shibirghan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-JOW",
+"info": {
+"abbr": "JOW",
+"kind": "Province",
+"pop": 648804,
+"popYear": "2024",
+"area": 11293,
+"flag": false,
+"facts": {
+"known": "Sheberghan, gas fields and Tillya Tepe's Bactrian gold",
+"ethnic": "Uzbek and Turkmen",
+"silk": "Tillya Tepe's Bactrian gold hoard",
+"mountain": "The northern steppe",
+"local": "جوزجان ولايت (Jowzjan)"
+},
+"coastal": false,
+"borders": [
+"Turkmenistan"
+],
+"areaRank": 21,
+"of": 34
+},
+"flagKey": "af/AF-JOW",
+"capLL": [
+[
+65.75,
+36.667
+]
+]
+},
+{
+"iso": "AF-KAB",
+"id": "AF-KAB",
+"name": "Kabul",
+"names": [
+"Kabul",
+"Kabul Province",
+"Wilayat-e Kabul"
+],
+"capitals": [
+"Kabul"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KAB",
+"info": {
+"abbr": "KAB",
+"kind": "Province",
+"pop": 5966395,
+"popYear": "2024",
+"area": 4524,
+"flag": false,
+"facts": {
+"local": "کابل (Kabul)",
+"demonym": "Kabuli",
+"dish": "Kabuli palaw (rice with carrots, raisins and lamb) and mantu",
+"drink": "Green tea (chai sabz)",
+"festival": "Nowruz (the Persian new year) and the kite-flying of Kabul",
+"landmark": "Babur's Gardens, the Darul Aman Palace and the Kabul Museum",
+"historic": "Kabul, capital since 1776; Babur, founder of the Mughal Empire, is buried here",
+"known": "The capital in its mountain bowl, home of a sixth of Afghans",
+"company": "Ariana Afghan Airlines and Roshan",
+"ethnic": "Tajik, Pashtun and Hazara",
+"silk": "Babur's Gardens (Bagh-e Babur)",
+"mountain": "The Hindu Kush foothills and the Paghman range"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 30,
+"of": 34
+},
+"flagKey": "af/AF-KAB",
+"capLL": [
+[
+69.178,
+34.528
+]
+]
+},
+{
+"iso": "AF-KAN",
+"id": "AF-KAN",
+"name": "Kandahar",
+"names": [
+"Kandahar",
+"Kandahar Province",
+"Wilayat-e Kandahar",
+"Qandahar"
+],
+"capitals": [
+"Kandahar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KAN",
+"info": {
+"abbr": "KAN",
+"kind": "Province",
+"pop": 1532662,
+"popYear": "2024",
+"area": 54845,
+"flag": false,
+"facts": {
+"landmark": "The Shrine of the Cloak of the Prophet Muhammad",
+"historic": "Kandahar, founded by Ahmad Shah Durrani as the first capital of modern Afghanistan (1747)",
+"city": "Kandahar",
+"known": "Kandahar, the Pashtun south's heart, its pomegranates and the Taliban's birthplace",
+"dish": "Kandahari pomegranates",
+"ethnic": "Pashtun",
+"silk": "Old Kandahar's Achaemenid and Greek past (Alexandria Arachosia)",
+"mountain": "The Registan desert to the south",
+"local": "کندهار ولايت (Kandahar)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 3,
+"of": 34
+},
+"flagKey": "af/AF-KAN",
+"capLL": [
+[
+65.71,
+31.613
+]
+]
+},
+{
+"iso": "AF-KAP",
+"id": "AF-KAP",
+"name": "Kapisa",
+"names": [
+"Kapisa",
+"Kapisa Province",
+"Wilayat-e Kapisa"
+],
+"capitals": [
+"Mahmud-i-Raqi",
+"Mahmud Raqi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KAP",
+"info": {
+"abbr": "KAP",
+"kind": "Province",
+"pop": 523201,
+"popYear": "2024",
+"area": 1908,
+"flag": false,
+"facts": {
+"known": "The smallest province, Mahmud-i-Raqi",
+"ethnic": "Tajik and Pashtun",
+"mountain": "The Hindu Kush foothills",
+"local": "کاپیسا (Kapisa)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 34,
+"of": 34
+},
+"flagKey": "af/AF-KAP",
+"capLL": [
+[
+69.333,
+35.017
+]
+]
+},
+{
+"iso": "AF-KHO",
+"id": "AF-KHO",
+"name": "Khost",
+"names": [
+"Khost",
+"Khost Province",
+"Wilayat-e Khost",
+"Khowst"
+],
+"capitals": [
+"Khost"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KHO",
+"info": {
+"abbr": "KHO",
+"kind": "Province",
+"pop": 682333,
+"popYear": "2024",
+"area": 4235,
+"flag": false,
+"facts": {
+"known": "Khost and the Pakistani border",
+"ethnic": "Pashtun",
+"mountain": "The Sulaiman hills",
+"local": "خوست ولايت (Khost)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 31,
+"of": 34
+},
+"flagKey": "af/AF-KHO",
+"capLL": [
+[
+69.92,
+33.339
+]
+]
+},
+{
+"iso": "AF-KNR",
+"id": "AF-KNR",
+"name": "Kunar",
+"names": [
+"Kunar",
+"Kunar Province",
+"Wilayat-e Kunar",
+"Konar"
+],
+"capitals": [
+"Asadabad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KNR",
+"info": {
+"abbr": "KNR",
+"kind": "Province",
+"pop": 535488,
+"popYear": "2024",
+"area": 4926,
+"flag": false,
+"facts": {
+"river": "Kunar",
+"known": "The Kunar valley's forests by the Pakistani border",
+"ethnic": "Pashtun and Pashai",
+"mountain": "The Hindu Kush and the Korengal valley",
+"local": "کونړ ولايت (Kunar)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 28,
+"of": 34
+},
+"flagKey": "af/AF-KNR",
+"capLL": [
+[
+71.15,
+34.867
+]
+]
+},
+{
+"iso": "AF-KDZ",
+"id": "AF-KDZ",
+"name": "Kunduz",
+"names": [
+"Kunduz",
+"Kunduz Province",
+"Wilayat-e Kunduz",
+"Kondoz"
+],
+"capitals": [
+"Kunduz"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-KDZ",
+"info": {
+"abbr": "KDZ",
+"kind": "Province",
+"pop": 1233223,
+"popYear": "2024",
+"area": 8081,
+"flag": false,
+"facts": {
+"river": "Amu Darya and Kunduz",
+"known": "Kunduz, cotton and rice",
+"ethnic": "Pashtun, Uzbek and Tajik",
+"silk": "Ai-Khanoum (in Takhar), the Greek city nearby",
+"mountain": "The northern plains",
+"local": "قندوز ولايت (Kunduz)"
+},
+"coastal": false,
+"borders": [
+"Tajikistan"
+],
+"areaRank": 24,
+"of": 34
+},
+"flagKey": "af/AF-KDZ",
+"capLL": [
+[
+68.861,
+36.729
+]
+]
+},
+{
+"iso": "AF-LAG",
+"id": "AF-LAG",
+"name": "Laghman",
+"names": [
+"Laghman",
+"Laghman Province",
+"Wilayat-e Laghman"
+],
+"capitals": [
+"Mehtar Lam",
+"Mihtarlam"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-LAG",
+"info": {
+"abbr": "LAG",
+"kind": "Province",
+"pop": 528879,
+"popYear": "2024",
+"area": 3978,
+"flag": false,
+"facts": {
+"known": "Mehtar Lam and the Laghman valley's rice and oranges",
+"ethnic": "Pashtun and Pashai",
+"mountain": "The Hindu Kush foothills",
+"local": "لغمان ولايت (Laghman)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 34
+},
+"flagKey": "af/AF-LAG",
+"capLL": [
+[
+70.2,
+34.65
+]
+]
+},
+{
+"iso": "AF-LOG",
+"id": "AF-LOG",
+"name": "Logar",
+"names": [
+"Logar",
+"Logar Province",
+"Wilayat-e Logar"
+],
+"capitals": [
+"Pul-i-Alam",
+"Pul-e Alam"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-LOG",
+"info": {
+"abbr": "LOG",
+"kind": "Province",
+"pop": 465698,
+"popYear": "2024",
+"area": 4568,
+"flag": false,
+"facts": {
+"landmark": "Mes Aynak, a Buddhist city over a copper mine",
+"known": "Mes Aynak's Buddhist ruins and copper",
+"ethnic": "Pashtun and Tajik",
+"silk": "Mes Aynak's monasteries",
+"mountain": "The Logar valley's hills",
+"local": "لوګر ولایت (Logar)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 29,
+"of": 34
+},
+"flagKey": "af/AF-LOG",
+"capLL": [
+[
+69.017,
+33.983
+]
+]
+},
+{
+"iso": "AF-NAN",
+"id": "AF-NAN",
+"name": "Nangarhar",
+"names": [
+"Nangarhar",
+"Nangarhar Province",
+"Wilayat-e Nangarhar"
+],
+"capitals": [
+"Jalalabad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-NAN",
+"info": {
+"abbr": "NAN",
+"kind": "Province",
+"pop": 1840831,
+"popYear": "2024",
+"area": 7641,
+"flag": false,
+"facts": {
+"known": "Jalalabad, oranges and the road to the Khyber Pass",
+"ethnic": "Pashtun",
+"silk": "Hadda's Gandharan Buddhist monasteries",
+"mountain": "The Spin Ghar (Safed Koh) and the Khyber Pass",
+"city": "Jalalabad",
+"local": "ننګرهار ولايت (Nangarhar)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 25,
+"of": 34
+},
+"flagKey": "af/AF-NAN",
+"capLL": [
+[
+70.449,
+34.434
+]
+]
+},
+{
+"iso": "AF-NIM",
+"id": "AF-NIM",
+"name": "Nimruz",
+"names": [
+"Nimruz",
+"Nimruz Province",
+"Wilayat-e Nimruz",
+"Nimroz"
+],
+"capitals": [
+"Zaranj"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-NIM",
+"info": {
+"abbr": "NIM",
+"kind": "Province",
+"pop": 197513,
+"popYear": "2024",
+"area": 42410,
+"flag": false,
+"facts": {
+"known": "Zaranj, the Iranian border crossing and the Sistan desert",
+"ethnic": "Baloch and Pashtun",
+"mountain": "The Dasht-e Margo and the Helmand's lakes (Hamun)",
+"local": "نیمروز ولایت (Nimruz)"
+},
+"coastal": false,
+"borders": [
+"Iran",
+"Pakistan"
+],
+"areaRank": 6,
+"of": 34
+},
+"flagKey": "af/AF-NIM",
+"capLL": [
+[
+61.883,
+30.96
+]
+]
+},
+{
+"iso": "AF-NUR",
+"id": "AF-NUR",
+"name": "Nuristan",
+"names": [
+"Nuristan",
+"Nuristan Province",
+"Wilayat-e Nuristan"
+],
+"capitals": [
+"Parun"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-NUR",
+"info": {
+"abbr": "NUR",
+"kind": "Province",
+"pop": 175507,
+"popYear": "2024",
+"area": 9267,
+"flag": false,
+"facts": {
+"dialect": "Nuristani languages (Kati, Waigali...)",
+"known": "Forested valleys, once Kafiristan, converted in 1896",
+"ethnic": "Nuristani",
+"mountain": "The Hindu Kush's eastern valleys",
+"local": "نورستان ولايت (Nuristan)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 23,
+"of": 34
+},
+"flagKey": "af/AF-NUR",
+"capLL": [
+[
+70.917,
+35.417
+]
+]
+},
+{
+"iso": "AF-PKA",
+"id": "AF-PKA",
+"name": "Paktia",
+"names": [
+"Paktia",
+"Paktia Province",
+"Wilayat-e Paktia",
+"Paktya",
+"Paktiya"
+],
+"capitals": [
+"Gardez"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-PKA",
+"info": {
+"abbr": "PKA",
+"kind": "Province",
+"pop": 830994,
+"popYear": "2024",
+"area": 5583,
+"flag": false,
+"facts": {
+"known": "Gardez and the Zadran tribes' mountains",
+"ethnic": "Pashtun",
+"mountain": "The Spin Ghar's southern hills",
+"local": "پکتيا ولايت (Paktia)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 27,
+"of": 34
+},
+"flagKey": "af/AF-PKA",
+"notTypo": [
+"Paktika"
+],
+"capLL": [
+[
+69.222,
+33.598
+]
+]
+},
+{
+"iso": "AF-PIA",
+"id": "AF-PIA",
+"name": "Paktika",
+"names": [
+"Paktika",
+"Paktika Province",
+"Wilayat-e Paktika"
+],
+"capitals": [
+"Sharana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-PIA",
+"info": {
+"abbr": "PIA",
+"kind": "Province",
+"pop": 656430,
+"popYear": "2024",
+"area": 19516,
+"flag": false,
+"facts": {
+"known": "The southeastern borderland and its tribes",
+"ethnic": "Pashtun",
+"mountain": "The Sulaiman range",
+"local": "پکتيکا ولايت (Paktika)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 11,
+"of": 34
+},
+"flagKey": "af/AF-PIA",
+"notTypo": [
+"Paktia"
+],
+"capLL": [
+[
+68.733,
+33.183
+]
+]
+},
+{
+"iso": "AF-PAN",
+"id": "AF-PAN",
+"name": "Panjshir",
+"names": [
+"Panjshir",
+"Panjshir Province",
+"Wilayat-e Panjshir",
+"Panjsher"
+],
+"capitals": [
+"Bazarak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-PAN",
+"info": {
+"abbr": "PAN",
+"kind": "Province",
+"pop": 182054,
+"popYear": "2024",
+"area": 3772,
+"flag": false,
+"facts": {
+"wonder": "The Panjshir valley",
+"known": "The Panjshir valley, home of Ahmad Shah Massoud and its resistance",
+"person": "Ahmad Shah Massoud (commander, born in Panjshir)",
+"ethnic": "Tajik",
+"mountain": "The Hindu Kush and the Anjoman pass",
+"silk": "Emeralds of the Panjshir",
+"local": "پنجشیر ولایت (Panjshir)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 33,
+"of": 34
+},
+"flagKey": "af/AF-PAN",
+"capLL": [
+[
+69.517,
+35.317
+]
+]
+},
+{
+"iso": "AF-PAR",
+"id": "AF-PAR",
+"name": "Parwan",
+"names": [
+"Parwan",
+"Parwan Province",
+"Wilayat-e Parwan",
+"Parvan"
+],
+"capitals": [
+"Charikar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-PAR",
+"info": {
+"abbr": "PAR",
+"kind": "Province",
+"pop": 792273,
+"popYear": "2024",
+"area": 5715,
+"flag": false,
+"facts": {
+"landmark": "Bagram's old airbase",
+"known": "Charikar, the Salang Pass road and Bagram",
+"ethnic": "Tajik and Pashtun",
+"silk": "Begram, the ancient Kushan city of Kapisi, and its ivories",
+"mountain": "The Salang Pass and tunnel through the Hindu Kush",
+"local": "پروان ولايت (Parwan)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 34
+},
+"flagKey": "af/AF-PAR",
+"capLL": [
+[
+69.169,
+35.013
+]
+]
+},
+{
+"iso": "AF-SAM",
+"id": "AF-SAM",
+"name": "Samangan",
+"names": [
+"Samangan",
+"Samangan Province",
+"Wilayat-e Samangan"
+],
+"capitals": [
+"Aybak",
+"Samangan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-SAM",
+"info": {
+"abbr": "SAM",
+"kind": "Province",
+"pop": 552763,
+"popYear": "2024",
+"area": 13438,
+"flag": false,
+"facts": {
+"landmark": "Takht-e Rostam, a rock-cut Buddhist stupa",
+"known": "Aybak and Takht-e Rostam",
+"ethnic": "Uzbek and Tajik",
+"silk": "Takht-e Rostam (Buddhist, 4th-5th century)",
+"mountain": "The Hindu Kush's northern foothills",
+"local": "سمنگان ولايت (Samangan)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 34
+},
+"flagKey": "af/AF-SAM",
+"capLL": [
+[
+68.017,
+36.267
+]
+]
+},
+{
+"iso": "AF-SAR",
+"id": "AF-SAR",
+"name": "Sar-e Pol",
+"names": [
+"Sar-e Pol",
+"Sar-e Pol Province",
+"Wilayat-e Sar-e Pol",
+"Sari Pul",
+"Sar-i-Pul"
+],
+"capitals": [
+"Sar-e Pol"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-SAR",
+"info": {
+"abbr": "SAR",
+"kind": "Province",
+"pop": 666737,
+"popYear": "2024",
+"area": 16386,
+"flag": false,
+"facts": {
+"known": "Sar-e Pol, oil fields and the northern hills",
+"ethnic": "Uzbek, Hazara and Pashtun",
+"mountain": "The Band-e Turkestan range",
+"local": "سرپل ولايت (Sar-e Pol)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 34
+},
+"flagKey": "af/AF-SAR",
+"capLL": [
+[
+65.933,
+36.217
+]
+]
+},
+{
+"iso": "AF-TAK",
+"id": "AF-TAK",
+"name": "Takhar",
+"names": [
+"Takhar",
+"Takhar Province",
+"Wilayat-e Takhar"
+],
+"capitals": [
+"Taloqan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-TAK",
+"info": {
+"abbr": "TAK",
+"kind": "Province",
+"pop": 1175306,
+"popYear": "2024",
+"area": 12459,
+"flag": false,
+"facts": {
+"known": "Taloqan and the Amu Darya border with Tajikistan",
+"ethnic": "Uzbek and Tajik",
+"silk": "Ai-Khanoum, a Greco-Bactrian city (3rd century BC)",
+"mountain": "The Hindu Kush's northern slopes",
+"local": "تخار ولايت (Takhar)"
+},
+"coastal": false,
+"borders": [
+"Tajikistan"
+],
+"areaRank": 19,
+"of": 34
+},
+"flagKey": "af/AF-TAK",
+"capLL": [
+[
+69.533,
+36.733
+]
+]
+},
+{
+"iso": "AF-URU",
+"id": "AF-URU",
+"name": "Uruzgan",
+"names": [
+"Uruzgan",
+"Uruzgan Province",
+"Wilayat-e Uruzgan",
+"Oruzgan"
+],
+"capitals": [
+"Tarinkot"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-URU",
+"info": {
+"abbr": "URU",
+"kind": "Province",
+"pop": 467659,
+"popYear": "2024",
+"area": 11474,
+"flag": false,
+"facts": {
+"known": "Tarinkot and the Pashtun south",
+"ethnic": "Pashtun and Hazara",
+"mountain": "The central highlands' southern edge",
+"local": "اروزګان ولایت (Uruzgan)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 34
+},
+"flagKey": "af/AF-URU",
+"capLL": [
+[
+65.867,
+32.633
+]
+]
+},
+{
+"iso": "AF-WAR",
+"id": "AF-WAR",
+"name": "Wardak",
+"names": [
+"Wardak",
+"Wardak Province",
+"Wilayat-e Wardak",
+"Maidan Wardak"
+],
+"capitals": [
+"Maidan Shar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-WAR",
+"info": {
+"abbr": "WAR",
+"kind": "Province",
+"pop": 707486,
+"popYear": "2024",
+"area": 10348,
+"flag": false,
+"facts": {
+"known": "Maidan Shar and the Kabul–Kandahar highway",
+"ethnic": "Pashtun and Hazara",
+"mountain": "The Paghman and Koh-i-Baba foothills",
+"local": "وردګ ولايت (Wardak)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 34
+},
+"flagKey": "af/AF-WAR",
+"capLL": [
+[
+68.867,
+34.4
+]
+]
+},
+{
+"iso": "AF-ZAB",
+"id": "AF-ZAB",
+"name": "Zabul",
+"names": [
+"Zabul",
+"Zabul Province",
+"Wilayat-e Zabul"
+],
+"capitals": [
+"Qalat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AF-ZAB",
+"info": {
+"abbr": "ZAB",
+"kind": "Province",
+"pop": 412150,
+"popYear": "2024",
+"area": 17472,
+"flag": false,
+"facts": {
+"known": "Qalat and the highway from Kabul to Kandahar",
+"ethnic": "Pashtun",
+"mountain": "The Tarnak valley",
+"local": "زابل ولايت (Zabul)"
+},
+"coastal": false,
+"borders": [
+"Pakistan"
+],
+"areaRank": 15,
+"of": 34
+},
+"flagKey": "af/AF-ZAB",
+"capLL": [
+[
+66.9,
+32.1
+]
+]
+}
+]

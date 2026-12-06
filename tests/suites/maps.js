@@ -29,13 +29,35 @@ T.run(async () => {
   T.check("every part opens its own card", !unexpected.length, unexpected.slice(0, 8).join(", "));
   if (bad.length > unexpected.length) T.info("known: " + bad.filter(b => KNOWN.includes(b)).join(", "));
   T.metric("parts opening their card", ok);
-  // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's): a tap on it opens its own dispute card
-  const DSP = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"] }[D];
-  if (DSP) {
+  // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
+  const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"],
+    ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
+  for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(DSP[0]); T.tap(p[0], p[1]); await W(300);
     T.check(`a tap on ${DSP[1]} opens its dispute card`, T.card() === DSP[1] && $("lcSub").textContent === "Disputed territory", T.card() + " · " + $("lcSub").textContent);
     T.check(`${DSP[1]} isn't one of the parts`, !GG.debug.geo.countries.some(c => c.name === DSP[1]));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
+  // a tap on a particular spot opens a particular part (Cocos Island's inset frame for Puntarenas, the Bay Islands' oval...)
+  const SPOTS = { cr: [[[-86.75, 8.43], "Puntarenas"]], hn: [[[-86.15, 16.12], "Bay Islands"]], do: [[[-69.93, 18.47], "National District"], [[-69.75, 18.6], "Santo Domingo"]],
+    mz: [[[32.58, -25.92], "Maputo City"], [[32.3, -25.5], "Maputo Province"]],
+    mn: [[[106.92, 47.92], "Ulaanbaatar"]], ao: [[[12.4, -5.0], "Cabinda"], [[13.7, -9.6], "Icolo e Bengo"]],
+    la: [[[102.6, 17.97], "Vientiane Prefecture"]], af: [[[69.6, 35.35], "Panjshir"], [[66.0, 33.8], "Daykundi"], [[69.3, 33.6], "Paktia"]],
+    tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
+  for (const [ll, want] of SPOTS) {
+    if (!$("learnCard").hidden) $("lcClose").click();
+    await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);
+    T.check(`a tap at ${ll.join(", ")} opens ${want}`, T.card() === want, T.card());
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
+  // a tap on a neighbour inside the map (the Gambia in Senegal) opens none of the parts
+  const NOTS = { sn: [[[-15.4, 13.45], "the Gambia"]], kg: [[[71.09, 40.0], "Sokh (Uzbekistan)"], [[71.73, 39.94], "Shakhimardan (Uzbekistan)"], [[70.58, 39.86], "Vorukh (Tajikistan)"]] }[D] || [];
+  for (const NOT of NOTS) {
+    if (!$("learnCard").hidden) $("lcClose").click();
+    await settle(); const p = m.projection()(NOT[0]); T.tap(p[0], p[1]); await W(300);
+    const got = $("learnCard").hidden ? "" : T.card();
+    T.check(`a tap on ${NOT[1]} opens none of the parts`, !GG.debug.geo.countries.some(c => c.name === got), got || "(no card)");
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // 2. names: each part's names, unaccented names and capitals are accepted; the old maps' known cross-matches are a metric
@@ -78,4 +100,24 @@ T.run(async () => {
   }
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
+  // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
+  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"] }[D];
+  if (SCRIPT) {
+    const c = g.countries.find(x => x.name === SCRIPT[0]);
+    m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)
+    await settle(); const p = pointOf(c); T.tap(p[0], p[1]); await W(300);
+    const txt = $("learnCard").textContent;
+    const fam = `16px "${SCRIPT[2] || "GQ Scripts"}"`; // (Taiwan's Traditional Chinese has its own family, "GQ TC")
+    await document.fonts.load(fam, SCRIPT[1]);
+    T.check(`${SCRIPT[0]}'s card shows its name in its own script, and the font has it`, txt.includes(SCRIPT[1]) && document.fonts.check(fam, SCRIPT[1]), txt.slice(0, 80));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
+  // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
+  const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
+    mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];
+  for (const [key, want] of GRP || []) {
+    await T.start("explore", `${R}-${key}`, "flat", D); await W(700);
+    const on = GG.debug.geo.countries.filter(c => m.active(c)).length;
+    T.check(`the region filter ${key} shows its ${want} part${want === 1 ? "" : "s"}`, on === want, `${on} shown`);
+  }
 });

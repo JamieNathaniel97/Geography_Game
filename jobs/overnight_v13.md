@@ -1,7 +1,7 @@
 # Job: overnight v13, five Eastern European and Balkan country maps
 
 Bosnia and Herzegovina, North Macedonia, Albania, Moldova and Belarus. Chosen by the user on 2026-12-02. **Decided with
-the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); the builds aren't started.**
+the user on 2026-12-02 (levels and card facts approved); the downloads are done (2026-12-02, see the log at the end); **builds started 2026-12-05** (the user: "do v13"), one commit per country on the `overnight3` branch, not pushed: see Results at the end.**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -114,3 +114,43 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   and coats 32 of 37 on Wikidata: games 5 and 6 possible if the rest are found (a judgement call in the build).
 - **Belarus:** Natural Earth's 7; all 7 flags and coats of arms: games 5 and 6 on (the plan had coats of arms; flags too).
 - **Second levels for later:** Bosnia's 142 municipalities (BIH ADM3), North Macedonia's 84 (MKD ADM2).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch, one commit per country, not pushed. Quick test set before the first build: all passed
+except perf's startup time (1,739 ms against a baseline of 781 ms), the known failure on this machine (it fails on main too:
+jobs/OVERNIGHT.md rule 6).
+
+- **Belarus** ([Belarus_plan.md](../Belarus_plan.md)): 6 regions and Minsk City, Natural Earth; Belstat 1 January 2026
+  (9,056,080); coats of arms for games 5 and 6. `--maps by`: 7 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 7 coats of arms, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Minsk Region sits out the capitals games (its offices are in Minsk City, a separate part), as
+    Czechia's Central Bohemia; the region's bare name "Minsk" goes to the city. The flags are complete too, but the coats
+    of arms (the plan's choice) are the games' symbols.
+- **North Macedonia** ([North_Macedonia_plan.md](../North_Macedonia_plan.md)): the 8 statistical regions; 2021 census
+  (1,836,713); no flag games. `--maps mk`: 8 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: geoBoundaries' MKD ADM1 has only 2 of the 8 regions, so the regions are merged from Natural
+    Earth's 84 municipalities by their 2020 ISO codes (first digit = region). The capitals games use each region's
+    main town.
+- **Albania** ([Albania_plan.md](../Albania_plan.md)): 12 counties, Natural Earth; INSTAT 2023 census (2,402,113);
+  coats of arms for games 5 and 6. `--maps al`: 12 parts, all open their card, no names cross-accepted, every capital
+  has a dot, 12 coats of arms, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: games 5 and 6 are on with the counties' coats of arms: the plan expected some missing, but all
+    12 were downloaded.
+- **Moldova** ([Moldova_plan.md](../Moldova_plan.md)): 32 districts, Chișinău, Bălți, Bender and Gagauzia (36),
+  geoBoundaries; the 2024 census (2,409,207) plus Bender's Transnistrian estimate (83,919, 2023); no flag games.
+  Transnistria grey, dotted and labelled, its dispute card on a tap. `--maps md`: 36 parts, all open their card (Bender
+  too), no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the Transnistria tap passes.
+  - Decisions to check: no flag games (34 of 36 flags: Briceni's and Bender's missing; shown on the cards). Bender's
+    population is the Transnistrian authorities' 2023 estimate, as the census didn't count it. Dubăsari District's
+    capital is Cocieri. New builder option: a grey disputed area taken from the boundaries file (`DISPUTED` `shape`).
+- **Bosnia and Herzegovina** ([Bosnia_and_Herzegovina_plan.md](../Bosnia_and_Herzegovina_plan.md)): the 10 cantons,
+  Republika Srpska and Brčko District (12), geoBoundaries ADM2; the 2013 census (BHAS, 3,531,159); no flag games; the
+  two entities as a region filter. `--maps ba`: 12 parts, all open their card (Brčko too), no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; each entity's filter shows its own parts.
+  - Decisions to check: populations are all from the 2013 census (estimates exist for Republika Srpska and Brčko, not
+    the cantons), with Republika Srpska's BHAS figure (its own institute's is lower, 1,170,342). Republika Srpska's
+    capital in the games is Banja Luka. Brčko is in neither entity's filter. The map's unit is "Cantons and entities".
+
+**All five built** (2026-12-05), one commit each on `overnight3`, not pushed.

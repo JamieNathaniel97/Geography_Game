@@ -101,3 +101,35 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
 - **Mongolia:** Natural Earth's 22 (21 aimags + Ulaanbaatar; current). All 22 flags and coats of arms: games 5 and 6
   on (coats of arms, as planned).
 - **Fonts:** Noto Sans Myanmar downloaded; Mongolian Cyrillic is in the subset.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v16"), one commit per country, not pushed.
+
+- **Mozambique** ([Mozambique_plan.md](../Mozambique_plan.md)): 10 provinces and Maputo City, Natural Earth; the 2017
+  census (28,861,863); no flag games. `--maps mz`: 11 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; Maputo City and Maputo Province tap apart.
+  - Decisions to check: the census table used throughout (Wikidata's Tete figure differs); the 2017 census is the latest
+    in the downloads.
+- **Mongolia** ([Mongolia_plan.md](../Mongolia_plan.md)): 21 aimags and Ulaanbaatar, Natural Earth; the 2020 census
+  (3,296,866); coats of arms for games 5 and 6. `--maps mn`: 22 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 22 coats of arms, tap accuracy 100% / 100% / 100%; Ulaanbaatar taps right and shows its
+  Cyrillic name.
+  - Decisions to check: the 2020 census (the latest in the downloads). The detail level has 55 tiles (a big country).
+- **Côte d'Ivoire** ([Cote_d_Ivoire_plan.md](../Cote_d_Ivoire_plan.md)): the 14 districts, geoBoundaries (credited, fitted
+  to Natural Earth's outline); the 2014 census (22,671,331); no flag games. `--maps ci`: 14 parts, all open their card,
+  no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2014 census (the 2021 one was downloaded for only a few regions).
+- **Myanmar** ([Myanmar_plan.md](../Myanmar_plan.md)): 15 parts (7 regions, 7 states, Naypyidaw), OpenStreetMap (credited,
+  fitted to Natural Earth's outline); the 2024 census (51,316,756); flags for games 5 and 6. New font subset: Noto Sans
+  Myanmar. `--maps mm`: 15 parts, all open their card, no names cross-accepted, every capital has a dot, 15 flags, tap
+  accuracy 100% / 100% / 100%; Yangon's card shows its Burmese name.
+  - Decisions to check: games 5 and 6 on with the 15 flags (the plan expected none). The 2024 census was held under
+    military rule and partly estimated (its card source says so). The detail level is 702 KB (a long, intricate coast).
+- **Uganda** ([Uganda_plan.md](../Uganda_plan.md)): the 4 regions, dissolved from geoBoundaries' 151 counties (each
+  placed by its centre in the ADM1 regions); the 2014 census (34,634,650); no flag games. `--maps ug`: 4 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2014 census (the 2024 one's regional figures weren't downloaded). The regions' capitals in
+    the games are their chief towns (Kampala, Mbale, Gulu, Mbarara).
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

@@ -1,0 +1,740 @@
+[
+{
+"iso": "MM-07",
+"id": "MM-07",
+"name": "Ayeyarwady Region",
+"names": [
+"Ayeyarwady Region",
+"Ayeyarwady",
+"Irrawaddy",
+"Irrawaddy Region",
+"Ayeyarwaddy"
+],
+"capitals": [
+"Pathein",
+"Bassein"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-07",
+"info": {
+"abbr": "07",
+"kind": "Region",
+"pop": 5546281,
+"popYear": "2024",
+"area": 35032,
+"flag": true,
+"facts": {
+"local": "ဧရာဝတီတိုင်းဒေသကြီး (Ayeyarwady)",
+"wonder": "The Irrawaddy delta",
+"known": "The rice bowl of Myanmar, Chaungtha beach, and Cyclone Nargis (2008)",
+"ethnic": "Bamar and Karen",
+"river": "The Irrawaddy delta",
+"pagoda": "Pathein's Shwemokhtaw Pagoda",
+"festival": "Pathein's parasols"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "mm/MM-07",
+"capLL": [
+[
+94.733,
+16.783
+]
+]
+},
+{
+"iso": "MM-02",
+"id": "MM-02",
+"name": "Bago Region",
+"names": [
+"Bago Region",
+"Bago",
+"Pegu",
+"Pegu Region"
+],
+"capitals": [
+"Bago",
+"Pegu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-02",
+"info": {
+"abbr": "02",
+"kind": "Region",
+"pop": 4453691,
+"popYear": "2024",
+"area": 39405,
+"flag": true,
+"facts": {
+"local": "ပဲခူးတိုင်းဒေသကြီး (Bago)",
+"landmark": "The Shwemawdaw Pagoda and the Shwethalyaung reclining Buddha",
+"historic": "Bago (Pegu), capital of the Mon and Taungoo kingdoms",
+"unesco": "Pyu Ancient Cities (Sri Ksetra, near Pyay)",
+"known": "Bago's pagodas, Pyay and the teak of the Bago Yoma",
+"pagoda": "The Shwemawdaw, Myanmar's tallest pagoda",
+"ethnic": "Bamar, with Karen",
+"river": "Sittaung and Irrawaddy"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "mm/MM-02",
+"capLL": [
+[
+96.479,
+17.336
+]
+]
+},
+{
+"iso": "MM-14",
+"id": "MM-14",
+"name": "Chin State",
+"names": [
+"Chin State",
+"Chin"
+],
+"capitals": [
+"Hakha",
+"Haka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-14",
+"info": {
+"abbr": "14",
+"kind": "State",
+"pop": 373024,
+"popYear": "2024",
+"area": 36019,
+"flag": true,
+"facts": {
+"local": "ချင်းပြည်နယ် (Chin)",
+"high": "Mount Victoria (Nat Ma Taung, 3,053 m)",
+"known": "Mountains, the women's old face tattoos and the poorest state",
+"ethnic": "Chin (many groups)",
+"river": "Kaladan and the heart-shaped Rih Lake"
+},
+"coastal": false,
+"borders": [
+"Bangladesh",
+"India"
+],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "mm/MM-14",
+"capLL": [
+[
+93.611,
+22.648
+]
+]
+},
+{
+"iso": "MM-11",
+"id": "MM-11",
+"name": "Kachin State",
+"names": [
+"Kachin State",
+"Kachin"
+],
+"capitals": [
+"Myitkyina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-11",
+"info": {
+"abbr": "11",
+"kind": "State",
+"pop": 2197283,
+"popYear": "2024",
+"area": 89042,
+"flag": true,
+"facts": {
+"local": "ကချင်ပြည်နယ် (Kachin)",
+"high": "Hkakabo Razi (5,881 m), Southeast Asia's highest",
+"wonder": "Indawgyi Lake and Hkakabo Razi",
+"known": "Jade from Hpakant, the Manau festival and the Himalaya's tail",
+"company": "The Hpakant jade mines, the world's largest",
+"festival": "The Manau festival",
+"ethnic": "Kachin (Jingpo)",
+"river": "The Irrawaddy's source at Myitsone"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "mm/MM-11",
+"capLL": [
+[
+97.395,
+25.383
+]
+]
+},
+{
+"iso": "MM-12",
+"id": "MM-12",
+"name": "Kayah State",
+"names": [
+"Kayah State",
+"Kayah",
+"Karenni",
+"Karenni State"
+],
+"capitals": [
+"Loikaw"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-12",
+"info": {
+"abbr": "12",
+"kind": "State",
+"pop": 296903,
+"popYear": "2024",
+"area": 11732,
+"flag": true,
+"facts": {
+"local": "ကယားပြည်နယ် (Kayah)",
+"known": "The smallest state, and the Kayan 'long-neck' women",
+"ethnic": "Karenni (Kayah) and Kayan",
+"river": "Balu Chaung and the Lawpita falls",
+"pagoda": "Taung Kwe Pagoda, Loikaw"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "mm/MM-12",
+"capLL": [
+[
+97.209,
+19.674
+]
+]
+},
+{
+"iso": "MM-13",
+"id": "MM-13",
+"name": "Kayin State",
+"names": [
+"Kayin State",
+"Kayin",
+"Karen",
+"Karen State"
+],
+"capitals": [
+"Hpa-An",
+"Hpa An",
+"Pa-an"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-13",
+"info": {
+"abbr": "13",
+"kind": "State",
+"pop": 1490968,
+"popYear": "2024",
+"area": 30383,
+"flag": true,
+"facts": {
+"local": "ကရင်ပြည်နယ် (Kayin)",
+"landmark": "Mount Zwegabin and the Kyauk Kalat pagoda",
+"known": "Hpa-An's limestone karsts and caves, and the Thai border",
+"ethnic": "Karen (Kayin)",
+"river": "Thanlwin (Salween)",
+"pagoda": "Kyauk Kalat, a pagoda on a rock pillar in a lake"
+},
+"coastal": true,
+"borders": [
+"Thailand"
+],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "mm/MM-13",
+"capLL": [
+[
+97.633,
+16.883
+]
+]
+},
+{
+"iso": "MM-03",
+"id": "MM-03",
+"name": "Magway Region",
+"names": [
+"Magway Region",
+"Magway",
+"Magwe"
+],
+"capitals": [
+"Magway",
+"Magwe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-03",
+"info": {
+"abbr": "03",
+"kind": "Region",
+"pop": 4078504,
+"popYear": "2024",
+"area": 44821,
+"flag": true,
+"facts": {
+"local": "မကွေးတိုင်းဒေသကြီး (Magway)",
+"known": "The dry zone's oil fields at Yenangyaung and peanuts",
+"company": "Yenangyaung's oil fields, among the oldest in the world",
+"pagoda": "The Mya Tha Lun Pagoda",
+"ethnic": "Bamar",
+"river": "Irrawaddy"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "mm/MM-03",
+"capLL": [
+[
+94.933,
+20.15
+]
+]
+},
+{
+"iso": "MM-04",
+"id": "MM-04",
+"name": "Mandalay Region",
+"names": [
+"Mandalay Region",
+"Mandalay"
+],
+"capitals": [
+"Mandalay"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-04",
+"info": {
+"abbr": "04",
+"kind": "Region",
+"pop": 6283663,
+"popYear": "2024",
+"area": 30888,
+"flag": true,
+"facts": {
+"local": "မန္တလေးတိုင်းဒေသကြီး (Mandalay)",
+"landmark": "Mandalay Palace, Mandalay Hill and Bagan's temples",
+"unesco": "Bagan",
+"historic": "Mandalay, the last royal capital (1857-1885); Bagan, the Pagan Kingdom's capital",
+"known": "Mandalay, Bagan's plain of 2,000 temples and the U Bein teak bridge",
+"pagoda": "Bagan's Ananda and Shwezigon temples, and the Mahamuni Buddha",
+"ethnic": "Bamar",
+"river": "Irrawaddy, and the U Bein Bridge over Taungthaman Lake",
+"club": "Yadanarbon FC"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "mm/MM-04",
+"capLL": [
+[
+96.083,
+21.975
+]
+]
+},
+{
+"iso": "MM-15",
+"id": "MM-15",
+"name": "Mon State",
+"names": [
+"Mon State",
+"Mon"
+],
+"capitals": [
+"Mawlamyine",
+"Moulmein"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-15",
+"info": {
+"abbr": "15",
+"kind": "State",
+"pop": 1717166,
+"popYear": "2024",
+"area": 12297,
+"flag": true,
+"facts": {
+"local": "မွန်ပြည်နယ် (Mon)",
+"landmark": "The Golden Rock (Kyaiktiyo Pagoda)",
+"known": "The Golden Rock, Mawlamyine and the world's longest reclining Buddha (Win Sein Taw Ya)",
+"pagoda": "Kyaiktiyo, a gilded boulder balanced on a cliff",
+"ethnic": "Mon",
+"river": "Thanlwin (Salween) mouth at Mawlamyine"
+},
+"coastal": true,
+"borders": [
+"Thailand"
+],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "mm/MM-15",
+"anchorLL": [
+97.96,
+15.308
+],
+"capLL": [
+[
+97.625,
+16.491
+]
+]
+},
+{
+"iso": "MM-18",
+"id": "MM-18",
+"name": "Naypyidaw Union Territory",
+"names": [
+"Naypyidaw Union Territory",
+"Naypyidaw",
+"Nay Pyi Taw",
+"Naypyitaw",
+"Nay Pyi Taw Union Territory",
+"Naypyitaw Union Territory"
+],
+"capitals": [
+"Naypyidaw",
+"Nay Pyi Taw",
+"Naypyitaw"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-18",
+"info": {
+"abbr": "18",
+"kind": "Union territory (the capital)",
+"pop": 1129344,
+"popYear": "2024",
+"area": 7057,
+"flag": true,
+"facts": {
+"local": "နေပြည်တော် (Nay Pyi Taw)",
+"landmark": "The Uppatasanti Pagoda and the 20-lane boulevards",
+"historic": "Built in secret and made the capital in 2005",
+"known": "The purpose-built capital, with wide empty roads",
+"pagoda": "The Uppatasanti Pagoda, a copy of the Shwedagon",
+"ethnic": "Bamar"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "mm/MM-18",
+"capLL": [
+[
+96.13,
+19.745
+]
+]
+},
+{
+"iso": "MM-16",
+"id": "MM-16",
+"name": "Rakhine State",
+"names": [
+"Rakhine State",
+"Rakhine",
+"Arakan",
+"Arakan State"
+],
+"capitals": [
+"Sittwe",
+"Akyab"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-16",
+"info": {
+"abbr": "16",
+"kind": "State",
+"pop": 2466385,
+"popYear": "2024",
+"area": 36778,
+"flag": true,
+"facts": {
+"local": "ရခိုင်ပြည်နယ် (Rakhine)",
+"landmark": "Mrauk U's temples and Ngapali beach",
+"historic": "Mrauk U, capital of the Arakan kingdom (1430-1785)",
+"known": "Mrauk U, Ngapali beach and the Rohingya crisis (2017)",
+"ethnic": "Rakhine, and the Rohingya",
+"pagoda": "Mrauk U's Shittaung Temple",
+"river": "Kaladan and the Bay of Bengal coast"
+},
+"coastal": true,
+"borders": [
+"Bangladesh"
+],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "mm/MM-16",
+"anchorLL": [
+93.567,
+20.37
+],
+"capLL": [
+[
+92.9,
+20.15
+]
+]
+},
+{
+"iso": "MM-01",
+"id": "MM-01",
+"name": "Sagaing Region",
+"names": [
+"Sagaing Region",
+"Sagaing"
+],
+"capitals": [
+"Sagaing"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-01",
+"info": {
+"abbr": "01",
+"kind": "Region",
+"pop": 6015590,
+"popYear": "2024",
+"area": 93703,
+"flag": true,
+"facts": {
+"local": "စစ်ကိုင်းတိုင်းဒေသကြီး (Sagaing)",
+"landmark": "Sagaing Hill's pagodas and monasteries",
+"known": "Sagaing Hill, the Chindwin and the Naga hills in the north",
+"pagoda": "Sagaing Hill's hundreds of stupas",
+"ethnic": "Bamar, with Naga and Shanni in the north",
+"river": "Chindwin and Irrawaddy"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "mm/MM-01",
+"capLL": [
+[
+95.986,
+21.88
+]
+]
+},
+{
+"iso": "MM-17",
+"id": "MM-17",
+"name": "Shan State",
+"names": [
+"Shan State",
+"Shan"
+],
+"capitals": [
+"Taunggyi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-17",
+"info": {
+"abbr": "17",
+"kind": "State",
+"pop": 6517377,
+"popYear": "2024",
+"area": 155802,
+"flag": true,
+"facts": {
+"local": "ရှမ်းပြည်နယ် (Shan)",
+"wonder": "Inle Lake's floating gardens",
+"landmark": "Inle Lake, Pindaya Caves and Kalaw's hill station",
+"known": "Inle Lake, tea hills and the Golden Triangle",
+"ethnic": "Shan, with Pa-O, Intha, Wa, Palaung and others",
+"river": "Inle Lake and the Thanlwin (Salween)",
+"pagoda": "The Pindaya Caves' 8,000 Buddha images",
+"festival": "The Phaung Daw Oo Pagoda festival on Inle Lake"
+},
+"coastal": false,
+"borders": [
+"China",
+"Laos",
+"Thailand"
+],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "mm/MM-17",
+"capLL": [
+[
+97.033,
+20.783
+]
+]
+},
+{
+"iso": "MM-05",
+"id": "MM-05",
+"name": "Tanintharyi Region",
+"names": [
+"Tanintharyi Region",
+"Tanintharyi",
+"Tenasserim"
+],
+"capitals": [
+"Dawei",
+"Tavoy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-05",
+"info": {
+"abbr": "05",
+"kind": "Region",
+"pop": 1380567,
+"popYear": "2024",
+"area": 43345,
+"flag": true,
+"facts": {
+"local": "တနင်္သာရီတိုင်းဒေသကြီး (Tanintharyi)",
+"wonder": "The Mergui Archipelago, about 800 islands",
+"known": "The long southern tail, the Mergui islands and the Moken sea nomads",
+"ethnic": "Bamar, Dawei and the Moken (sea nomads)",
+"river": "Tanintharyi River and the Andaman Sea's islands",
+"pagoda": "Dawei's Shin Mokhti Pagoda"
+},
+"coastal": true,
+"borders": [
+"Thailand"
+],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "mm/MM-05",
+"capLL": [
+[
+98.198,
+14.083
+]
+]
+},
+{
+"iso": "MM-06",
+"id": "MM-06",
+"name": "Yangon Region",
+"names": [
+"Yangon Region",
+"Yangon",
+"Rangoon",
+"Rangoon Region"
+],
+"capitals": [
+"Yangon",
+"Rangoon"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MM-06",
+"info": {
+"abbr": "06",
+"kind": "Region",
+"pop": 7370010,
+"popYear": "2024",
+"area": 10277,
+"flag": true,
+"facts": {
+"local": "ရန်ကုန်တိုင်းဒေသကြီး (Yangon)",
+"dish": "Mohinga (fish noodle soup) and lahpet thoke (tea-leaf salad)",
+"drink": "Laphet yay (milky tea) and Myanmar Beer",
+"festival": "Thingyan, the water festival of the Burmese New Year (April)",
+"club": "Yangon United",
+"landmark": "The Shwedagon Pagoda and the colonial downtown",
+"historic": "Rangoon, the British colonial capital and the capital until 2005",
+"known": "The largest city and commercial capital, and the Shwedagon",
+"company": "Myanma Airways and the Port of Yangon",
+"person": "Aung San Suu Kyi (Nobel Peace Prize 1991, born in Yangon)",
+"pagoda": "The Shwedagon Pagoda, gilded, about 2,500 years old by tradition",
+"ethnic": "Bamar",
+"river": "Yangon River and Inya Lake",
+"city": "Yangon"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "mm/MM-06",
+"capLL": [
+[
+96.156,
+16.806
+]
+]
+}
+]

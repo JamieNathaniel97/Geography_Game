@@ -175,6 +175,70 @@
     drcongo: { name: "DR Congo", factory: () => d3.geoTransverseMercator().rotate([-23.5, 0]), wrap: false, fit: true },
     // Algeria: Lambert conformal conic, parallels 24°N and 34°N, centre 3°E
     algeria: { name: "Algeria", factory: () => d3.geoConicConformal().parallels([24, 34]).rotate([-3, 0]), wrap: false, fit: true },
+    // Belarus: transverse Mercator on 28°E
+    belarus: { name: "Belarus", factory: () => d3.geoTransverseMercator().rotate([-28, 0]), wrap: false, fit: true },
+    // North Macedonia: transverse Mercator on 21.7°E
+    macedonia: { name: "North Macedonia", factory: () => d3.geoTransverseMercator().rotate([-21.7, 0]), wrap: false, fit: true },
+    // Albania: transverse Mercator on 20°E
+    albania: { name: "Albania", factory: () => d3.geoTransverseMercator().rotate([-20, 0]), wrap: false, fit: true },
+    // Moldova: transverse Mercator on 28.5°E
+    moldova: { name: "Moldova", factory: () => d3.geoTransverseMercator().rotate([-28.5, 0]), wrap: false, fit: true },
+    // Bosnia and Herzegovina: transverse Mercator on 17.8°E
+    bosnia: { name: "Bosnia and Herzegovina", factory: () => d3.geoTransverseMercator().rotate([-17.8, 0]), wrap: false, fit: true },
+    // Armenia: transverse Mercator on 45°E
+    armenia: { name: "Armenia", factory: () => d3.geoTransverseMercator().rotate([-45, 0]), wrap: false, fit: true },
+    // Jordan: transverse Mercator on 36.5°E
+    jordan: { name: "Jordan", factory: () => d3.geoTransverseMercator().rotate([-36.5, 0]), wrap: false, fit: true },
+    // Georgia: transverse Mercator on 43.5°E
+    georgia: { name: "Georgia", factory: () => d3.geoTransverseMercator().rotate([-43.5, 0]), wrap: false, fit: true },
+    // Azerbaijan: transverse Mercator on 47.5°E
+    azerbaijan: { name: "Azerbaijan", factory: () => d3.geoTransverseMercator().rotate([-47.5, 0]), wrap: false, fit: true },
+    // Iraq: Lambert conformal conic, parallels 30°N and 36°N, centre 44°E
+    iraq: { name: "Iraq", factory: () => d3.geoConicConformal().parallels([30, 36]).rotate([-44, 0]), wrap: false, fit: true },
+    // the United Arab Emirates: transverse Mercator on 54.5°E
+    uae: { name: "United Arab Emirates", factory: () => d3.geoTransverseMercator().rotate([-54.5, 0]), wrap: false, fit: true },
+    // Oman: transverse Mercator on 56.5°E
+    oman: { name: "Oman", factory: () => d3.geoTransverseMercator().rotate([-56.5, 0]), wrap: false, fit: true },
+    // Costa Rica: transverse Mercator on 84.5°W
+    costarica: { name: "Costa Rica", factory: () => d3.geoTransverseMercator().rotate([-84.5, 0]), wrap: false, fit: true },
+    // Honduras: transverse Mercator on 86.5°W
+    honduras: { name: "Honduras", factory: () => d3.geoTransverseMercator().rotate([-86.5, 0]), wrap: false, fit: true },
+    // Guatemala: transverse Mercator on 90.3°W
+    guatemala: { name: "Guatemala", factory: () => d3.geoTransverseMercator().rotate([-90.3, 0]), wrap: false, fit: true },
+    // the Dominican Republic: transverse Mercator on 70.3°W
+    dominican: { name: "Dominican Republic", factory: () => d3.geoTransverseMercator().rotate([-70.3, 0]), wrap: false, fit: true },
+    // Panama: transverse Mercator on 80°W
+    panama: { name: "Panama", factory: () => d3.geoTransverseMercator().rotate([-80, 0]), wrap: false, fit: true },
+    // Mozambique: transverse Mercator on 35°E
+    mozambique: { name: "Mozambique", factory: () => d3.geoTransverseMercator().rotate([-35, 0]), wrap: false, fit: true },
+    // Mongolia: Lambert conformal conic, parallels 42°N and 50°N, centre 103°E
+    mongolia: { name: "Mongolia", factory: () => d3.geoConicConformal().parallels([42, 50]).rotate([-103, 0]), wrap: false, fit: true },
+    // Côte d'Ivoire: transverse Mercator on 5.5°W
+    ivorycoast: { name: "Côte d'Ivoire", factory: () => d3.geoTransverseMercator().rotate([5.5, 0]), wrap: false, fit: true },
+    // Myanmar: transverse Mercator on 96°E
+    myanmar: { name: "Myanmar", factory: () => d3.geoTransverseMercator().rotate([-96, 0]), wrap: false, fit: true },
+    // Uganda: transverse Mercator on 32.3°E
+    uganda: { name: "Uganda", factory: () => d3.geoTransverseMercator().rotate([-32.3, 0]), wrap: false, fit: true },
+    // Zambia: transverse Mercator on 28°E
+    zambia: { name: "Zambia", factory: () => d3.geoTransverseMercator().rotate([-28, 0]), wrap: false, fit: true },
+    // Senegal: transverse Mercator on 14.5°W
+    senegal: { name: "Senegal", factory: () => d3.geoTransverseMercator().rotate([14.5, 0]), wrap: false, fit: true },
+    // Cameroon: transverse Mercator on 12.5°E
+    cameroon: { name: "Cameroon", factory: () => d3.geoTransverseMercator().rotate([-12.5, 0]), wrap: false, fit: true },
+    // Madagascar: transverse Mercator on 47°E
+    madagascar: { name: "Madagascar", factory: () => d3.geoTransverseMercator().rotate([-47, 0]), wrap: false, fit: true },
+    // Angola: transverse Mercator on 17.5°E
+    angola: { name: "Angola", factory: () => d3.geoTransverseMercator().rotate([-17.5, 0]), wrap: false, fit: true },
+    // Kyrgyzstan: transverse Mercator on 74.5°E
+    kyrgyzstan: { name: "Kyrgyzstan", factory: () => d3.geoTransverseMercator().rotate([-74.5, 0]), wrap: false, fit: true },
+    // Cambodia: transverse Mercator on 105°E
+    cambodia: { name: "Cambodia", factory: () => d3.geoTransverseMercator().rotate([-105, 0]), wrap: false, fit: true },
+    // Laos: transverse Mercator on 104°E
+    laos: { name: "Laos", factory: () => d3.geoTransverseMercator().rotate([-104, 0]), wrap: false, fit: true },
+    // Afghanistan: Lambert conformal conic, parallels 31°N and 37°N, centre 66.5°E
+    afghanistan: { name: "Afghanistan", factory: () => d3.geoConicConformal().parallels([31, 37]).rotate([-66.5, 0]), wrap: false, fit: true },
+    // Taiwan: transverse Mercator on 120.5°E
+    taiwan: { name: "Taiwan", factory: () => d3.geoTransverseMercator().rotate([-120.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

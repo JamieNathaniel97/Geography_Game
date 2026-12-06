@@ -96,3 +96,35 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   on for **Costa Rica**; Guatemala and Panama only if the articles' infoboxes complete them (a judgement call);
   off for Honduras and the Dominican Republic.
 - **Cocos Island:** in Costa Rica's coast file (its own window).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v15"), one commit per country, not pushed.
+
+- **Costa Rica** ([Costa_Rica_plan.md](../Costa_Rica_plan.md)): 7 provinces, Natural Earth; INEC 2022 census
+  (5,044,197); flags for games 5 and 6; Cocos Island in a framed inset (×3). `--maps cr`: 7 parts, all open their card,
+  no names cross-accepted, every capital has a dot, 7 flags, tap accuracy 100% / 100% / 100%; the Cocos inset opens
+  Puntarenas.
+  - Decisions to check: flags (not the coats of arms, also complete) for games 5 and 6.
+- **Honduras** ([Honduras_plan.md](../Honduras_plan.md)): 18 departments, Natural Earth; the 2013 census (8,303,340);
+  no flag games; the Bay Islands in an oval. `--maps hn`: 18 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; the Bay Islands' oval taps right.
+  - Decisions to check: the 2013 census (the last; projections not downloaded), 431 short of the published total
+    (the sources' gap).
+- **Guatemala** ([Guatemala_plan.md](../Guatemala_plan.md)): 22 departments, Natural Earth; the 2018 census
+  (14,901,286); no flag games (17 flags and 20 coats of 22). `--maps gt`: 22 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: no flag games (incomplete symbols; the flags show on the cards). Sacatepéquez needed no circle.
+- **The Dominican Republic** ([Dominican_Republic_plan.md](../Dominican_Republic_plan.md)): 31 provinces and the National
+  District, Natural Earth; the 2022 census (10,760,028); no flag games. `--maps do`: 32 parts, all open their card, no
+  names cross-accepted, every capital has a dot, tap accuracy 100% / 99.5% / 100%; the National District and Santo
+  Domingo Province tap apart.
+  - Decisions to check: Barahona's population is the total less the other 31 (150,884), its census figure not being in
+    the downloads. Santo Domingo Province's capital is Santo Domingo Este.
+- **Panama** ([Panama_plan.md](../Panama_plan.md)): **14 parts built** (10 provinces and 4 comarcas, Panamá Oeste and Naso
+  Tjër Di included), OpenStreetMap (credited); the 2023 census (4,064,780); no flag games (13 flags of 14). `--maps pa`:
+  14 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Naso Tjër Di has no population of its own in the 2023 census (counted with Bocas del Toro): its
+    card shows none and says so. The map's unit is "Provinces and comarcas".
+
+**All five built** (2026-12-05), one commit each on `overnight3`, not pushed.

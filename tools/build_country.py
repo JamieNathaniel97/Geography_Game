@@ -31,10 +31,14 @@ The config module has:
                     (`file` in tools/downloads/<code>/, `name` its name field), each dissolved from its `groups` entry
                     {code: [the file's names]}; every name must be used (Latvia: geoBoundaries' municipalities of 2021
                     dissolved into the 5 planning regions)
+  ADD               {code: dict(file, field, value, within)}: a part taken from another file (in tools/downloads/<code>/) and cut
+                    out of the part it sits in (Iraq's Halabja, from OpenStreetMap's district, out of Sulaymaniyah)
   CLIP              lon/lat box (or a list of boxes) the parts are cut to (far islands left off)
   MIN_PIECE         square degrees: pieces of a part smaller than this are left off (specks in the source)
   CARVE             True: overlapping parts are cut out of the larger ones (Kazakhstan's cities inside their regions)
   CLIP_A3           True: the parts are cut to Natural Earth's outline of the country (Nepal: its claim to Kalapani, governed by India)
+  FILL_A3           True: the parts are fitted to Natural Earth's outline of the country (cut to it, and the uncovered pieces given
+                    to the part they touch most), so the grey neighbours meet them with no white slivers (Iraq's geoBoundaries borders)
   CONT              the continent (default "Europe")
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
                     the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
@@ -50,7 +54,9 @@ The config module has:
   ENCLAVES          {code: dict(a3, name, capital, kind, fill, about)}: independent countries inside the map (South
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
   DETAIL_TOL        the detail level's simplify tolerance, if not 0.002° (Sweden: its archipelagos made 8 MB of tiles)
-  DISPUTED          [dict(ne, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME). join: added to that part
+  DISPUTED          [dict(ne | shape, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME; or shape = a unit's
+                    name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria; or dispute = its id
+                    on the disputes layer, data/disputes.json: Georgia's South Ossetia; cut=True: the parts are cut by it). join: added to that part
                     (governed by it), with its land edges dotted (Egypt's Hala'ib Triangle); ring: a dotted circle of that
                     radius instead, for a speck (South Korea's Dokdo); grey: its own grey, untappable area with that id,
                     dotted all round and labelled with `name` (Bir Tawil, claimed by neither Egypt nor Sudan)
@@ -87,7 +93,9 @@ SIMPLIFY = 0.002   # these countries are small: half Germany's tolerance
 
 def rounded(geom, nd=3):
     def r(c):
-        return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
+        if not c:  # (an empty piece: Kyrgyzstan's coast lines, where the enclaves' edges leave a zero-length line)
+            return c
+        return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c if x]
     m = mapping(geom)
     return {"type": m["type"], "coordinates": r(json.loads(json.dumps(m["coordinates"])))}
 
@@ -140,13 +148,29 @@ def land_poly(cfg, code):
     return polygonal(unary_union([lp] + extra)) if extra else lp
 
 
+def dkey(x):
+    """A DISPUTED entry's key: its Natural Earth NAME, its name in the SHAPES file, or its id on the disputes layer."""
+    return x.get("ne") or x.get("shape") or x["dispute"]
+
+
 def disputed_areas(cfg):
     if not getattr(cfg, "DISPUTED", None):
         return {}
     d = gpd.read_file(NE / "ne_10m_admin_0_disputed_areas.geojson")
-    # (ne = the area's NAME; brk, if given, picks among areas sharing a name: Western Sahara's two sides are both "W. Sahara")
-    return {x["ne"]: polygonal(d[(d["NAME"] == x["ne"]) & ((d["BRK_NAME"] == x["brk"]) if "brk" in x else True)].geometry.iloc[0])
-            for x in cfg.DISPUTED}
+    out = {}
+    for x in cfg.DISPUTED:
+        if x.get("dispute"):  # the disputes layer's own shape (data/disputes.json; Georgia's South Ossetia, which Natural Earth doesn't list)
+            from shapely.geometry import shape as _shape
+            ds = {e["id"]: e for e in json.loads((ROOT / "data" / "disputes.json").read_text(encoding="utf8"))}
+            out[x["dispute"]] = polygonal(shapely.make_valid(_shape(geopack.unpack(ds[x["dispute"]]["shape"]))))
+            continue
+        if x.get("shape"):  # an area that's a unit of the SHAPES file instead (Moldova's Transnistria, which Natural Earth doesn't list)
+            g = gpd.read_file(ROOT / "tools" / "downloads" / cfg.__name__.split("_")[0] / cfg.SHAPES["file"])
+            out[x["shape"]] = polygonal(shapely.make_valid(unary_union(list(g[g[cfg.SHAPES["name"]] == x["shape"]].geometry))))
+            continue
+        # (ne = the area's NAME; brk, if given, picks among areas sharing a name: Western Sahara's two sides are both "W. Sahara")
+        out[x["ne"]] = polygonal(d[(d["NAME"] == x["ne"]) & ((d["BRK_NAME"] == x["brk"]) if "brk" in x else True)].geometry.iloc[0])
+    return out
 
 
 def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
@@ -159,7 +183,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     grey_dsp = {}
     for x in getattr(cfg, "DISPUTED", []):
         if x.get("grey"):
-            grey_dsp[x["grey"]] = dsp[x["ne"]]
+            grey_dsp[x["grey"]] = dsp[dkey(x)]
     skip = {cfg.A3} | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
     country = unary_union(list(areas.values()) + list(grey_dsp.values()))
     fr = unary_union(frames(cfg)) if frames(cfg) else None
@@ -204,7 +228,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     if dsp:
         coast_b = unary_union(coast).buffer(0.01) if coast else None
         for x in cfg.DISPUTED:
-            g = dsp[x["ne"]]
+            g = dsp[dkey(x)]
             if x.get("ring"):
                 c = g.centroid
                 disputed.append(LineString(c.buffer(x["ring"], quad_segs=12).exterior.coords))
@@ -353,6 +377,13 @@ def main(code):
         if missing or unused:
             sys.exit(f"SHAPES: names not in {sh['file']}: {missing}; names not in any group: {unused}")
         parts = {f"{prefix}-{c}": polygonal(unary_union(list(g[g[sh['name']].isin(ns)].geometry))) for c, ns in sh["groups"].items()}
+    for c, a in getattr(cfg, "ADD", {}).items():  # a part cut from another file out of the part it sits in (Iraq's Halabja,
+        # from OpenStreetMap's district, out of Sulaymaniyah: no boundaries file has the 19th governorate of 2025 yet)
+        g = gpd.read_file(dl / a["file"])
+        piece = polygonal(shapely.make_valid(unary_union(list(g[g[a["field"]] == a["value"]].geometry))))
+        host = f"{prefix}-{a['within']}"
+        parts[f"{prefix}-{c}"] = polygonal(piece.intersection(parts[host]))
+        parts[host] = polygonal(parts[host].difference(piece))
     if getattr(cfg, "CARVE", False):  # overlapping parts: each cut out of the larger ones round it (OpenStreetMap's Akmola Region has
         # no hole for Astana; the cleaning would give the overlap to the region and leave the city empty)
         order = sorted(parts, key=lambda k: parts[k].area)
@@ -365,6 +396,18 @@ def main(code):
         a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
         outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
         parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
+    if getattr(cfg, "FILL_A3", False):  # fitted to Natural Earth's outline of the country, so the grey neighbours meet the parts with
+        # no white slivers (Iraq: geoBoundaries' borders and Natural Earth's differ by up to a few km): cut to the outline, and
+        # each piece of the outline no part covers goes to the part it touches most
+        a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
+        left = outline.difference(unary_union(list(parts.values())))
+        for piece in getattr(left, "geoms", [left]):
+            if piece.geom_type != "Polygon" or piece.area < 1e-7:
+                continue
+            best = max(parts, key=lambda k: (piece.buffer(1e-4).intersection(parts[k]).area, -parts[k].distance(piece)))
+            parts[best] = polygonal(unary_union([parts[best], piece]))
     if getattr(cfg, "MIN_PIECE", 0):  # specks in the source left off (a 100 m² slip in Bangladesh's Rangpur, on the Brahmaputra)
         parts = {k: polygonal(unary_union([q for q in getattr(v, "geoms", [v]) if q.area >= cfg.MIN_PIECE])) for k, v in parts.items()}
     for b in getattr(cfg, "CUT", []):  # cut at a border the data doesn't have (Morocco's regions at 27°40'N, Western Sahara)
@@ -373,10 +416,14 @@ def main(code):
         boxes = cfg.CLIP if isinstance(cfg.CLIP[0], (list, tuple)) else [cfg.CLIP]  # one box, or several
         keep = unary_union([box(*b) for b in boxes])
         parts = {k: polygonal(v.intersection(keep)) for k, v in parts.items()}
+    for x in getattr(cfg, "DISPUTED", []):  # a grey area that overlaps the parts (South Ossetia over Shida Kartli and its neighbours): cut out
+        if x.get("grey") and x.get("cut"):
+            g = disputed_areas(cfg)[dkey(x)]
+            parts = {k: polygonal(v.difference(g)) for k, v in parts.items()}
     for x in getattr(cfg, "DISPUTED", []):  # governed by a part: joined to it (Hala'ib to the Red Sea, Dokdo to North Gyeongsang)
         if x.get("join"):
             k = f"{prefix}-{x['join']}"
-            parts[k] = polygonal(unary_union([parts[k], disputed_areas(cfg)[x["ne"]]]))
+            parts[k] = polygonal(unary_union([parts[k], disputed_areas(cfg)[dkey(x)]]))
     moved = {}
     for ins in getattr(cfg, "INSETS", []):
         for c in ins["codes"]:

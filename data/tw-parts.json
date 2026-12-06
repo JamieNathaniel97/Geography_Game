@@ -1,0 +1,1357 @@
+[
+{
+"iso": "TW-CHA",
+"id": "TW-CHA",
+"name": "Changhua County",
+"names": [
+"Changhua County",
+"Changhua",
+"Zhanghua"
+],
+"capitals": [
+"Changhua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-CHA",
+"info": {
+"abbr": "CHA",
+"kind": "County",
+"pop": 1204630,
+"popYear": "2026 (May)",
+"area": 1074,
+"flag": true,
+"facts": {
+"known": "Lukang's old town and the Great Buddha of Changhua",
+"landmark": "Lukang's Longshan Temple",
+"market": "Changhua's ba-wan (meatball dumplings)",
+"mountain": "The Changhua coast's mudflats",
+"local": "彰化縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "tw/TW-CHA",
+"capLL": [
+[
+120.542,
+24.081
+]
+]
+},
+{
+"iso": "TW-CYI",
+"id": "TW-CYI",
+"name": "Chiayi City",
+"names": [
+"Chiayi City",
+"Jiayi City"
+],
+"capitals": [
+"Chiayi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-CYI",
+"info": {
+"abbr": "CYI",
+"kind": "Provincial city",
+"pop": 261626,
+"popYear": "2026",
+"area": 60,
+"flag": true,
+"facts": {
+"known": "Chiayi city, the gateway to Alishan",
+"market": "Chiayi turkey rice (jirou fan)",
+"mountain": "The Alishan Forest Railway starts here",
+"local": "嘉義市"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "tw/TW-CYI",
+"anchorLL": [
+120.449,
+23.479
+],
+"notTypo": [
+"Chiayi County"
+],
+"capLL": [
+[
+120.449,
+23.48
+]
+]
+},
+{
+"iso": "TW-CYQ",
+"id": "TW-CYQ",
+"name": "Chiayi County",
+"names": [
+"Chiayi County",
+"Jiayi County"
+],
+"capitals": [
+"Taibao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-CYQ",
+"info": {
+"abbr": "CYQ",
+"kind": "County",
+"pop": 471253,
+"popYear": "2026",
+"area": 1904,
+"flag": true,
+"facts": {
+"wonder": "Alishan's forests and sunrise",
+"known": "Alishan's tea, railway and sacred trees",
+"indigenous": "Tsou",
+"mountain": "Alishan",
+"market": "Alishan high-mountain tea",
+"local": "嘉義縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "tw/TW-CYQ",
+"anchorLL": [
+120.649,
+23.432
+],
+"notTypo": [
+"Chiayi City"
+],
+"capLL": [
+[
+120.333,
+23.459
+]
+]
+},
+{
+"iso": "TW-HSZ",
+"id": "TW-HSZ",
+"name": "Hsinchu City",
+"names": [
+"Hsinchu City",
+"Xinzhu City"
+],
+"capitals": [
+"Hsinchu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-HSZ",
+"info": {
+"abbr": "HSZ",
+"kind": "Provincial city",
+"pop": 455871,
+"popYear": "2026",
+"area": 104,
+"flag": false,
+"facts": {
+"known": "'The windy city' and the Hsinchu Science Park, home of TSMC",
+"company": "TSMC, the world's largest chipmaker",
+"market": "Hsinchu's rice noodles and meatballs (gongwan)",
+"mountain": "The Nanliao coast",
+"local": "新竹市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "tw/TW-HSZ",
+"anchorLL": [
+120.951,
+24.797
+],
+"notTypo": [
+"Hsinchu County"
+],
+"capLL": [
+[
+120.969,
+24.804
+]
+]
+},
+{
+"iso": "TW-HSQ",
+"id": "TW-HSQ",
+"name": "Hsinchu County",
+"names": [
+"Hsinchu County",
+"Xinzhu County"
+],
+"capitals": [
+"Zhubei",
+"Jhubei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-HSQ",
+"info": {
+"abbr": "HSQ",
+"kind": "County",
+"pop": 597286,
+"popYear": "2026",
+"area": 1428,
+"flag": true,
+"facts": {
+"known": "Zhubei, Hakka towns and the science park's suburbs",
+"market": "Beipu's Hakka lei cha (pounded tea)",
+"indigenous": "Atayal and Saisiyat",
+"mountain": "Smangus's ancient trees",
+"local": "新竹縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "tw/TW-HSQ",
+"notTypo": [
+"Hsinchu City"
+],
+"capLL": [
+[
+121.004,
+24.839
+]
+]
+},
+{
+"iso": "TW-HUA",
+"id": "TW-HUA",
+"name": "Hualien County",
+"names": [
+"Hualien County",
+"Hualien"
+],
+"capitals": [
+"Hualien"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-HUA",
+"info": {
+"abbr": "HUA",
+"kind": "County",
+"pop": 311615,
+"popYear": "2026",
+"area": 4629,
+"flag": true,
+"facts": {
+"wonder": "Taroko Gorge's marble cliffs",
+"known": "Taroko, the largest county, and the Pacific coast",
+"indigenous": "Amis and Truku",
+"mountain": "Taroko Gorge",
+"market": "Hualien's mochi",
+"local": "花蓮縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "tw/TW-HUA",
+"capLL": [
+[
+121.601,
+23.977
+]
+]
+},
+{
+"iso": "TW-KHH",
+"id": "TW-KHH",
+"name": "Kaohsiung",
+"names": [
+"Kaohsiung",
+"Kaohsiung City",
+"Gaoxiong"
+],
+"capitals": [
+"Kaohsiung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-KHH",
+"info": {
+"abbr": "KHH",
+"kind": "Special municipality",
+"pop": 2713032,
+"popYear": "2026",
+"area": 2952,
+"flag": true,
+"facts": {
+"known": "The southern port city and heavy industry; the Pratas and Spratly islands Taiwan holds are part of it (not drawn)",
+"landmark": "Lotus Pond's pagodas and the Pier-2 Art Center",
+"company": "Port of Kaohsiung and China Steel",
+"market": "Liuhe and Ruifeng night markets",
+"indigenous": "Bunun and Rukai in the mountains",
+"mountain": "Shoushan and the Maolin valley",
+"local": "高雄市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "tw/TW-KHH",
+"capLL": [
+[
+120.301,
+22.627
+]
+]
+},
+{
+"iso": "TW-KEE",
+"id": "TW-KEE",
+"name": "Keelung",
+"names": [
+"Keelung",
+"Keelung City",
+"Jilong"
+],
+"capitals": [
+"Keelung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-KEE",
+"info": {
+"abbr": "KEE",
+"kind": "Provincial city",
+"pop": 359102,
+"popYear": "2026",
+"area": 133,
+"flag": true,
+"facts": {
+"known": "The rainy northern port",
+"market": "Miaokou night market",
+"mountain": "Heping Island's sea-eroded rocks",
+"local": "基隆市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "tw/TW-KEE",
+"anchorLL": [
+121.7,
+25.121
+],
+"capLL": [
+[
+121.742,
+25.128
+]
+]
+},
+{
+"iso": "TW-KIN",
+"id": "TW-KIN",
+"name": "Kinmen County",
+"names": [
+"Kinmen County",
+"Kinmen",
+"Quemoy",
+"Jinmen"
+],
+"capitals": [
+"Jincheng",
+"Jincheng Township"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-KIN",
+"info": {
+"abbr": "KIN",
+"kind": "County",
+"pop": 138253,
+"popYear": "2026",
+"area": 152,
+"flag": true,
+"facts": {
+"known": "Islands 2 km from Xiamen, a Cold War front line, famous for kaoliang liquor and knives made from shells",
+"landmark": "The Juguang Tower and the Zhaishan tunnel",
+"drink": "Kinmen kaoliang liquor",
+"mountain": "Kinmen's granite tunnels",
+"market": "Kinmen's knives forged from old artillery shells",
+"local": "金門縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "tw/TW-KIN",
+"anchorLL": [
+118.418,
+24.464
+],
+"capLL": [
+[
+118.317,
+24.433
+]
+],
+"isles": [
+{
+"center": [
+118.35,
+24.45
+],
+"ring": [
+[
+118.63,
+24.45
+],
+[
+118.62,
+24.502
+],
+[
+118.592,
+24.55
+],
+[
+118.548,
+24.591
+],
+[
+118.49,
+24.623
+],
+[
+118.422,
+24.643
+],
+[
+118.35,
+24.65
+],
+[
+118.278,
+24.643
+],
+[
+118.21,
+24.623
+],
+[
+118.152,
+24.591
+],
+[
+118.108,
+24.55
+],
+[
+118.08,
+24.502
+],
+[
+118.07,
+24.45
+],
+[
+118.08,
+24.398
+],
+[
+118.108,
+24.35
+],
+[
+118.152,
+24.309
+],
+[
+118.21,
+24.277
+],
+[
+118.278,
+24.257
+],
+[
+118.35,
+24.25
+],
+[
+118.422,
+24.257
+],
+[
+118.49,
+24.277
+],
+[
+118.548,
+24.309
+],
+[
+118.592,
+24.35
+],
+[
+118.62,
+24.398
+]
+]
+}
+]
+},
+{
+"iso": "TW-LIE",
+"id": "TW-LIE",
+"name": "Lienchiang County",
+"names": [
+"Lienchiang County",
+"Lienchiang",
+"Matsu",
+"Matsu Islands",
+"Lianjiang County"
+],
+"capitals": [
+"Nangan",
+"Nangan Township"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-LIE",
+"info": {
+"abbr": "LIE",
+"kind": "County",
+"pop": 13646,
+"popYear": "2026",
+"area": 29,
+"flag": false,
+"facts": {
+"known": "The Matsu Islands off Fuzhou, their 'blue tears' glowing plankton and old military tunnels",
+"landmark": "The Beihai Tunnel and Qinbi's stone houses",
+"drink": "Matsu laojiu wine",
+"mountain": "The Matsu Islands' granite coast",
+"market": "Matsu's fish noodles",
+"local": "連江縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "tw/TW-LIE",
+"anchorLL": [
+119.93,
+26.15
+],
+"capLL": [
+[
+119.933,
+26.15
+]
+],
+"isles": [
+{
+"center": [
+120.2,
+26.2
+],
+"ring": [
+[
+120.6,
+26.2
+],
+[
+120.586,
+26.278
+],
+[
+120.546,
+26.35
+],
+[
+120.483,
+26.412
+],
+[
+120.4,
+26.46
+],
+[
+120.304,
+26.49
+],
+[
+120.2,
+26.5
+],
+[
+120.096,
+26.49
+],
+[
+120.0,
+26.46
+],
+[
+119.917,
+26.412
+],
+[
+119.854,
+26.35
+],
+[
+119.814,
+26.278
+],
+[
+119.8,
+26.2
+],
+[
+119.814,
+26.122
+],
+[
+119.854,
+26.05
+],
+[
+119.917,
+25.988
+],
+[
+120.0,
+25.94
+],
+[
+120.096,
+25.91
+],
+[
+120.2,
+25.9
+],
+[
+120.304,
+25.91
+],
+[
+120.4,
+25.94
+],
+[
+120.483,
+25.988
+],
+[
+120.546,
+26.05
+],
+[
+120.586,
+26.122
+]
+]
+}
+]
+},
+{
+"iso": "TW-MIA",
+"id": "TW-MIA",
+"name": "Miaoli County",
+"names": [
+"Miaoli County",
+"Miaoli"
+],
+"capitals": [
+"Miaoli"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-MIA",
+"info": {
+"abbr": "MIA",
+"kind": "County",
+"pop": 530213,
+"popYear": "2026",
+"area": 1820,
+"flag": true,
+"facts": {
+"known": "Hakka hill towns and strawberries",
+"market": "Dahu's strawberries",
+"indigenous": "Saisiyat and Atayal",
+"mountain": "Shei-Pa National Park (part)",
+"local": "苗栗縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "tw/TW-MIA",
+"capLL": [
+[
+120.821,
+24.56
+]
+]
+},
+{
+"iso": "TW-NAN",
+"id": "TW-NAN",
+"name": "Nantou County",
+"names": [
+"Nantou County",
+"Nantou"
+],
+"capitals": [
+"Nantou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-NAN",
+"info": {
+"abbr": "NAN",
+"kind": "County",
+"pop": 467424,
+"popYear": "2026",
+"area": 4106,
+"flag": true,
+"facts": {
+"high": "Yushan (Jade Mountain, 3,952 m), Taiwan's highest, on its border",
+"wonder": "Sun Moon Lake",
+"known": "Sun Moon Lake, the only county without a coast, and tea",
+"indigenous": "Thao (at Sun Moon Lake) and Bunun",
+"mountain": "Yushan National Park and Hehuanshan",
+"market": "Dongding oolong tea",
+"local": "南投縣"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "tw/TW-NAN",
+"capLL": [
+[
+120.684,
+23.916
+]
+]
+},
+{
+"iso": "TW-NWT",
+"id": "TW-NWT",
+"name": "New Taipei",
+"names": [
+"New Taipei",
+"New Taipei City",
+"Xinbei"
+],
+"capitals": [
+"Banqiao",
+"Banqiao District",
+"Panchiao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-NWT",
+"info": {
+"abbr": "NWT",
+"kind": "Special municipality",
+"pop": 4041149,
+"popYear": "2026",
+"area": 2053,
+"flag": true,
+"facts": {
+"known": "The most populous division, ringing Taipei, with Jiufen and Tamsui",
+"landmark": "Jiufen's old gold-mining streets and Tamsui's Fort San Domingo",
+"market": "Jiufen's taro balls",
+"indigenous": "Atayal at Wulai",
+"mountain": "The Pingxi sky lanterns' hills and Yehliu's rock formations",
+"city": "New Taipei",
+"local": "新北市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "tw/TW-NWT",
+"anchorLL": [
+121.526,
+24.868
+],
+"capLL": [
+[
+121.459,
+25.014
+]
+]
+},
+{
+"iso": "TW-PEN",
+"id": "TW-PEN",
+"name": "Penghu County",
+"names": [
+"Penghu County",
+"Penghu",
+"Pescadores"
+],
+"capitals": [
+"Magong",
+"Makung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-PEN",
+"info": {
+"abbr": "PEN",
+"kind": "County",
+"pop": 106662,
+"popYear": "2026",
+"area": 127,
+"flag": true,
+"facts": {
+"known": "The Penghu islands' basalt columns, wind and fireworks",
+"landmark": "The Twin Hearts stone weir and Magong's Matsu temple",
+"mountain": "The basalt columns of Penghu",
+"market": "Penghu's cactus ice and squid",
+"festival": "The Penghu International Fireworks Festival",
+"local": "澎湖縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "tw/TW-PEN",
+"anchorLL": [
+119.61,
+23.559
+],
+"capLL": [
+[
+119.567,
+23.567
+]
+],
+"isles": [
+{
+"center": [
+119.58,
+23.55
+],
+"ring": [
+[
+119.88,
+23.55
+],
+[
+119.87,
+23.633
+],
+[
+119.84,
+23.71
+],
+[
+119.792,
+23.776
+],
+[
+119.73,
+23.827
+],
+[
+119.658,
+23.859
+],
+[
+119.58,
+23.87
+],
+[
+119.502,
+23.859
+],
+[
+119.43,
+23.827
+],
+[
+119.368,
+23.776
+],
+[
+119.32,
+23.71
+],
+[
+119.29,
+23.633
+],
+[
+119.28,
+23.55
+],
+[
+119.29,
+23.467
+],
+[
+119.32,
+23.39
+],
+[
+119.368,
+23.324
+],
+[
+119.43,
+23.273
+],
+[
+119.502,
+23.241
+],
+[
+119.58,
+23.23
+],
+[
+119.658,
+23.241
+],
+[
+119.73,
+23.273
+],
+[
+119.792,
+23.324
+],
+[
+119.84,
+23.39
+],
+[
+119.87,
+23.467
+]
+]
+}
+]
+},
+{
+"iso": "TW-PIF",
+"id": "TW-PIF",
+"name": "Pingtung County",
+"names": [
+"Pingtung County",
+"Pingtung"
+],
+"capitals": [
+"Pingtung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-PIF",
+"info": {
+"abbr": "PIF",
+"kind": "County",
+"pop": 780101,
+"popYear": "2026",
+"area": 2776,
+"flag": true,
+"facts": {
+"wonder": "Kenting National Park, Taiwan's southern tip",
+"known": "Kenting's beaches, Little Liuqiu island and the Paiwan villages",
+"indigenous": "Paiwan and Rukai",
+"mountain": "Kenting and Little Liuqiu's coral island",
+"market": "Donggang's bluefin tuna",
+"local": "屏東縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "tw/TW-PIF",
+"capLL": [
+[
+120.488,
+22.674
+]
+]
+},
+{
+"iso": "TW-TXG",
+"id": "TW-TXG",
+"name": "Taichung",
+"names": [
+"Taichung",
+"Taichung City",
+"Taizhong"
+],
+"capitals": [
+"Taichung",
+"Xitun District"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-TXG",
+"info": {
+"abbr": "TXG",
+"kind": "Special municipality",
+"pop": 2868452,
+"popYear": "2026",
+"area": 2215,
+"flag": true,
+"facts": {
+"known": "The second-largest city, central Taiwan's hub, and bubble tea's birthplace",
+"landmark": "The National Taichung Theater and the Rainbow Village",
+"market": "Fengjia night market",
+"drink": "Bubble tea, said to be invented here in the 1980s",
+"indigenous": "Atayal in Heping",
+"mountain": "Lishan and the Central Mountain Range",
+"local": "臺中市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "tw/TW-TXG",
+"capLL": [
+[
+120.647,
+24.162
+]
+]
+},
+{
+"iso": "TW-TNN",
+"id": "TW-TNN",
+"name": "Tainan",
+"names": [
+"Tainan",
+"Tainan City"
+],
+"capitals": [
+"Tainan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-TNN",
+"info": {
+"abbr": "TNN",
+"kind": "Special municipality",
+"pop": 1849762,
+"popYear": "2026",
+"area": 2192,
+"flag": true,
+"facts": {
+"historic": "Tainan, Taiwan's oldest city and capital until 1887; the Dutch Fort Zeelandia (1624)",
+"landmark": "Fort Zeelandia, Chihkan Tower and the Confucius Temple",
+"known": "The old capital: temples, snacks and Koxinga's history",
+"market": "Tainan's dan zai noodles and milkfish",
+"indigenous": "Siraya (historic)",
+"mountain": "The salt fields of Qigu",
+"local": "臺南市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "tw/TW-TNN",
+"capLL": [
+[
+120.213,
+22.999
+]
+]
+},
+{
+"iso": "TW-TPE",
+"id": "TW-TPE",
+"name": "Taipei",
+"names": [
+"Taipei",
+"Taipei City",
+"Taibei"
+],
+"capitals": [
+"Taipei",
+"Taibei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-TPE",
+"info": {
+"abbr": "TPE",
+"kind": "Special municipality",
+"pop": 2429429,
+"popYear": "2026",
+"area": 272,
+"flag": true,
+"facts": {
+"demonym": "Taipeier",
+"dish": "Beef noodle soup and xiaolongbao (Din Tai Fung began here)",
+"drink": "Bubble tea and oolong",
+"festival": "The Lantern Festival and New Year's Eve fireworks from Taipei 101",
+"landmark": "Taipei 101, the National Palace Museum and Chiang Kai-shek Memorial Hall",
+"historic": "Taipei, the capital since 1949",
+"known": "The capital: Taipei 101, the night markets and the National Palace Museum's treasures",
+"market": "Shilin and Raohe night markets",
+"indigenous": "Ketagalan (historic)",
+"mountain": "Yangmingshan National Park's volcanoes",
+"local": "臺北市"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "tw/TW-TPE",
+"anchorLL": [
+121.541,
+25.12
+],
+"capLL": [
+[
+121.565,
+25.033
+]
+]
+},
+{
+"iso": "TW-TTT",
+"id": "TW-TTT",
+"name": "Taitung County",
+"names": [
+"Taitung County",
+"Taitung"
+],
+"capitals": [
+"Taitung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-TTT",
+"info": {
+"abbr": "TTT",
+"kind": "County",
+"pop": 208068,
+"popYear": "2026",
+"area": 3515,
+"flag": true,
+"facts": {
+"known": "The quiet east coast, Green Island and Orchid Island",
+"indigenous": "Amis, Puyuma and the Tao of Orchid Island",
+"mountain": "Green Island and Orchid Island (Lanyu)",
+"festival": "The Taitung hot-air balloon festival",
+"market": "Chishang rice boxes",
+"local": "臺東縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "tw/TW-TTT",
+"capLL": [
+[
+121.144,
+22.756
+]
+]
+},
+{
+"iso": "TW-TAO",
+"id": "TW-TAO",
+"name": "Taoyuan",
+"names": [
+"Taoyuan",
+"Taoyuan City"
+],
+"capitals": [
+"Taoyuan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-TAO",
+"info": {
+"abbr": "TAO",
+"kind": "Special municipality",
+"pop": 2356795,
+"popYear": "2026",
+"area": 1221,
+"flag": true,
+"facts": {
+"known": "Taiwan's main airport and factories",
+"company": "Taoyuan International Airport and its electronics plants",
+"market": "Zhongli's night market",
+"indigenous": "Atayal in Fuxing",
+"mountain": "Lalashan's giant trees",
+"local": "桃園市"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "tw/TW-TAO",
+"capLL": [
+[
+121.301,
+24.993
+]
+]
+},
+{
+"iso": "TW-ILA",
+"id": "TW-ILA",
+"name": "Yilan County",
+"names": [
+"Yilan County",
+"Yilan",
+"Ilan"
+],
+"capitals": [
+"Yilan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-ILA",
+"info": {
+"abbr": "ILA",
+"kind": "County",
+"pop": 448763,
+"popYear": "2026",
+"area": 2144,
+"flag": true,
+"facts": {
+"known": "The Lanyang plain, hot springs and Turtle Island",
+"market": "Luodong night market",
+"indigenous": "Atayal",
+"mountain": "Turtle Island (Guishan) and Taipingshan",
+"local": "宜蘭縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "tw/TW-ILA",
+"capLL": [
+[
+121.753,
+24.757
+]
+]
+},
+{
+"iso": "TW-YUN",
+"id": "TW-YUN",
+"name": "Yunlin County",
+"names": [
+"Yunlin County",
+"Yunlin"
+],
+"capitals": [
+"Douliu",
+"Douliou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TW-YUN",
+"info": {
+"abbr": "YUN",
+"kind": "County",
+"pop": 648459,
+"popYear": "2026",
+"area": 1291,
+"flag": true,
+"facts": {
+"known": "Farming country and the Beigang Chaotian Temple",
+"market": "Douliu's peanuts",
+"mountain": "The Zhuoshui river's plain",
+"local": "雲林縣"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "tw/TW-YUN",
+"capLL": [
+[
+120.544,
+23.709
+]
+]
+}
+]

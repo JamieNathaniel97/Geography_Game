@@ -1,0 +1,472 @@
+[
+{
+"iso": "KG-B",
+"id": "KG-B",
+"name": "Batken Region",
+"names": [
+"Batken Region",
+"Batken",
+"Баткен облусу",
+"Баткен",
+"Batken Oblast"
+],
+"capitals": [
+"Batken"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-B",
+"info": {
+"abbr": "B",
+"kind": "Region",
+"pop": 594700,
+"popYear": "2025",
+"area": 17048,
+"flag": true,
+"facts": {
+"local": "Баткен облусу (Batken)",
+"known": "The south-west, with the enclaves of Uzbekistan and Tajikistan and apricot orchards",
+"lake": "The Turkestan range",
+"silk": "The Fergana Valley's southern road",
+"nomad": "Herders in the Turkestan range"
+},
+"coastal": false,
+"borders": [
+"Tajikistan",
+"Uzbekistan"
+],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "kg/KG-B",
+"capLL": [
+[
+70.819,
+40.063
+]
+]
+},
+{
+"iso": "KG-GB",
+"id": "KG-GB",
+"name": "Bishkek",
+"names": [
+"Bishkek",
+"Бишкек",
+"Frunze",
+"Bishkek City"
+],
+"capitals": [
+"Bishkek",
+"Бишкек",
+"Frunze"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-GB",
+"info": {
+"abbr": "GB",
+"kind": "City (the capital)",
+"pop": 1191000,
+"popYear": "2025",
+"area": 127,
+"flag": true,
+"facts": {
+"local": "Бишкек (Bishkek)",
+"demonym": "Bishkeker",
+"dish": "Beshbarmak (noodles with boiled meat) and plov",
+"drink": "Kymyz (fermented mare's milk) and Maksym",
+"club": "FC Dordoi Bishkek and Alga",
+"landmark": "Ala-Too Square, the Manas statue and Osh Bazaar",
+"historic": "Pishpek, a Kokand fortress (1825); Frunze in Soviet times (1926-1991)",
+"known": "The capital, leafy and Soviet-planned, under the Kyrgyz Ala-Too range",
+"company": "Kyrgyz Telecom and Optima Bank",
+"lake": "The Ala-Archa gorge just south",
+"nomad": "The Manas epic (UNESCO intangible heritage) and the Kyrgyz National Philharmonic",
+"silk": "The Dordoi bazaar, Central Asia's great trading market"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "kg/KG-GB",
+"notTypo": [
+"Chüy Region"
+],
+"capLL": [
+[
+74.59,
+42.875
+]
+]
+},
+{
+"iso": "KG-C",
+"id": "KG-C",
+"name": "Chüy Region",
+"names": [
+"Chüy Region",
+"Chüy",
+"Chui Region",
+"Chuy Region",
+"Chui",
+"Chuy",
+"Чүй облусу",
+"Чүй"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-C",
+"info": {
+"abbr": "C",
+"kind": "Region",
+"pop": 1102100,
+"popYear": "2025",
+"area": 20200,
+"flag": true,
+"facts": {
+"local": "Чүй облусу (Chüy)",
+"wonder": "Ala Archa National Park",
+"landmark": "The Burana Tower, a 9th-11th-century minaret",
+"unesco": "Silk Roads: the Chang'an-Tianshan Corridor (Burana, Ak-Beshim, Krasnaya Rechka)",
+"historic": "Balasagun, capital of the Kara-Khanids",
+"known": "The farmland round the capital, Burana Tower and Ala Archa",
+"lake": "Ala Archa's peaks and glaciers",
+"silk": "The Burana Tower and Suyab (Ak-Beshim), Silk Road cities"
+},
+"capNote": "Bishkek (its offices are in the capital, which isn't part of the region)",
+"coastal": false,
+"borders": [
+"Kazakhstan"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "kg/KG-C",
+"capLL": []
+},
+{
+"iso": "KG-Y",
+"id": "KG-Y",
+"name": "Issyk-Kul Region",
+"names": [
+"Issyk-Kul Region",
+"Issyk-Kul",
+"Ысык-Көл облусу",
+"Ысык-Көл",
+"Issyk-Kul Oblast",
+"Ysyk-Köl",
+"Issyk Kul",
+"Ysyk-Kol"
+],
+"capitals": [
+"Karakol"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-Y",
+"info": {
+"abbr": "Y",
+"kind": "Region",
+"pop": 549800,
+"popYear": "2025",
+"area": 43100,
+"flag": true,
+"facts": {
+"local": "Ысык-Көл облусу (Ysyk-Köl)",
+"wonder": "Issyk-Kul, the world's second-largest mountain lake, which never freezes",
+"landmark": "Jeti-Ögüz's red rocks and Karakol's wooden mosque",
+"high": "Jengish Chokusu (Pobeda Peak, 7,439 m), Kyrgyzstan's highest",
+"known": "Issyk-Kul's beaches, the World Nomad Games and Karakol",
+"festival": "The World Nomad Games (Cholpon-Ata)",
+"company": "Kumtor gold mine",
+"lake": "Issyk-Kul",
+"nomad": "Eagle hunting (berkutchi) and kok-boru at the World Nomad Games",
+"silk": "The Cholpon-Ata petroglyphs and Issyk-Kul's Silk Road towns"
+},
+"coastal": false,
+"borders": [
+"China",
+"Kazakhstan"
+],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "kg/KG-Y",
+"capLL": [
+[
+78.394,
+42.491
+]
+]
+},
+{
+"iso": "KG-J",
+"id": "KG-J",
+"name": "Jalal-Abad Region",
+"names": [
+"Jalal-Abad Region",
+"Jalal-Abad",
+"Жалал-Абад облусу",
+"Жалал-Абад",
+"Jalal-Abad Oblast",
+"Jalalabad",
+"Djalal-Abad"
+],
+"capitals": [
+"Jalal-Abad",
+"Jalalabad",
+"Жалал-Абад"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-J",
+"info": {
+"abbr": "J",
+"kind": "Region",
+"pop": 1358500,
+"popYear": "2025",
+"area": 33700,
+"flag": true,
+"facts": {
+"local": "Жалал-Абад облусу (Jalal-Abad)",
+"wonder": "Arslanbob's walnut forest, the world's largest",
+"landmark": "Sary-Chelek lake and reserve",
+"known": "Arslanbob's walnuts, Sary-Chelek and the Toktogul reservoir",
+"company": "Toktogul hydroelectric station",
+"lake": "Sary-Chelek and the Toktogul reservoir",
+"nomad": "Walnut harvest camps in Arslanbob",
+"silk": "The Fergana Valley's northern road"
+},
+"coastal": false,
+"borders": [
+"Uzbekistan"
+],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "kg/KG-J",
+"capLL": [
+[
+72.993,
+40.933
+]
+]
+},
+{
+"iso": "KG-N",
+"id": "KG-N",
+"name": "Naryn Region",
+"names": [
+"Naryn Region",
+"Naryn",
+"Нарын облусу",
+"Нарын",
+"Naryn Oblast"
+],
+"capitals": [
+"Naryn"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-N",
+"info": {
+"abbr": "N",
+"kind": "Region",
+"pop": 314900,
+"popYear": "2025",
+"area": 45200,
+"flag": true,
+"facts": {
+"local": "Нарын облусу (Naryn)",
+"landmark": "Tash Rabat, a 15th-century stone caravanserai",
+"known": "Song-Kul's summer pastures, Tash Rabat and the road to China (Torugart)",
+"lake": "Song-Kul, a high mountain lake (3,016 m)",
+"nomad": "Yurt camps on Song-Kul's summer pastures",
+"silk": "Tash Rabat caravanserai on the route to Kashgar"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "kg/KG-N",
+"capLL": [
+[
+75.991,
+41.429
+]
+]
+},
+{
+"iso": "KG-GO",
+"id": "KG-GO",
+"name": "Osh",
+"names": [
+"Osh",
+"Ош",
+"Osh City"
+],
+"capitals": [
+"Osh",
+"Ош"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-GO",
+"info": {
+"abbr": "GO",
+"kind": "City of republican significance",
+"pop": 375400,
+"popYear": "2025",
+"area": 182,
+"flag": true,
+"facts": {
+"local": "Ош (Osh)",
+"landmark": "Sulaiman-Too, a sacred mountain in the city",
+"unesco": "Sulaiman-Too Sacred Mountain",
+"historic": "Osh, over 3,000 years old, a Silk Road town of the Fergana Valley",
+"known": "Osh, the 'southern capital', its bazaar and Sulaiman-Too",
+"dialect": "Uzbek, spoken by many",
+"club": "Alay Osh",
+"lake": "Sulaiman-Too",
+"silk": "The Jayma bazaar, on the Silk Road for 2,000 years"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "kg/KG-GO",
+"anchorLL": [
+72.721,
+40.462
+],
+"notTypo": [
+"Osh Region"
+],
+"capLL": [
+[
+72.798,
+40.528
+]
+]
+},
+{
+"iso": "KG-O",
+"id": "KG-O",
+"name": "Osh Region",
+"names": [
+"Osh Region",
+"Ош облусу",
+"Osh Oblast"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-O",
+"info": {
+"abbr": "O",
+"kind": "Region",
+"pop": 1514900,
+"popYear": "2025",
+"area": 29200,
+"flag": true,
+"facts": {
+"local": "Ош облусу (Osh)",
+"high": "Lenin Peak (7,134 m) on the Tajik border",
+"wonder": "The Alay valley and Lenin Peak",
+"known": "The Fergana Valley's south, cotton and the Alay mountains",
+"dialect": "Uzbek, spoken by many",
+"lake": "Lenin Peak (Ibn Sina Peak)",
+"nomad": "Yaks and yurts in the Alay valley",
+"silk": "The road over the Taldyk pass to Kashgar"
+},
+"capNote": "Osh (its offices are in Osh city, a separate part)",
+"coastal": false,
+"borders": [
+"China",
+"Tajikistan",
+"Uzbekistan"
+],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "kg/KG-O",
+"notTypo": [
+"Osh"
+],
+"capLL": []
+},
+{
+"iso": "KG-T",
+"id": "KG-T",
+"name": "Talas Region",
+"names": [
+"Talas Region",
+"Talas",
+"Талас облусу",
+"Талас",
+"Talas Oblast"
+],
+"capitals": [
+"Talas"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KG-T",
+"info": {
+"abbr": "T",
+"kind": "Region",
+"pop": 280500,
+"popYear": "2025",
+"area": 11400,
+"flag": true,
+"facts": {
+"local": "Талас облусу (Talas)",
+"landmark": "The Manas Ordo complex, the legendary hero's mausoleum",
+"historic": "The Battle of Talas (751), where Arab and Chinese armies met",
+"known": "Manas's homeland in legend, and beans",
+"lake": "The Talas Ala-Too range",
+"nomad": "The Manas epic",
+"silk": "The Battle of Talas (751) on the Silk Road"
+},
+"coastal": false,
+"borders": [
+"Kazakhstan",
+"Uzbekistan"
+],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "kg/KG-T",
+"capLL": [
+[
+72.243,
+42.522
+]
+]
+}
+]

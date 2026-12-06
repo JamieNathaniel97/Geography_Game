@@ -1,0 +1,690 @@
+[
+{
+"iso": "BA-05",
+"id": "BA-05",
+"name": "Bosnian-Podrinje Canton Goražde",
+"names": [
+"Bosnian-Podrinje Canton Goražde",
+"Bosnian-Podrinje Goražde",
+"Canton 5",
+"Kanton 5",
+"Bosansko-podrinjski kanton Goražde",
+"Bosansko-podrinjska županija Goražde",
+"Bosnian-Podrinje Canton",
+"Bosnian Podrinje",
+"Goražde Canton",
+"Gorazde Canton",
+"Podrinje"
+],
+"capitals": [
+"Goražde",
+"Gorazde"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-05",
+"info": {
+"abbr": "05",
+"kind": "Canton",
+"pop": 23734,
+"popYear": "2013",
+"area": 505,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Bosansko-podrinjski kanton Goražde",
+"river": "Drina",
+"known": "Goražde on the Drina, a UN 'safe area' in the war",
+"water": "The Drina at Goražde"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "ba/BA-05",
+"capLL": [
+[
+18.976,
+43.668
+]
+]
+},
+{
+"iso": "BA-BRC",
+"id": "BA-BRC",
+"name": "Brčko District",
+"names": [
+"Brčko District",
+"Brcko District",
+"Brčko",
+"Brcko",
+"Brčko distrikt",
+"Брчко дистрикт",
+"Distrikt Brčko"
+],
+"capitals": [
+"Brčko",
+"Brcko",
+"Брчко"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-BRC",
+"info": {
+"abbr": "BRC",
+"kind": "Self-governing district",
+"pop": 83516,
+"popYear": "2013",
+"area": 493,
+"flag": true,
+"facts": {
+"entity": "Brčko District (held jointly by both entities)",
+"local": "Brčko distrikt / Брчко дистрикт",
+"dialect": "Bosnian, Serbian and Croatian (no group a majority)",
+"river": "Sava (the border with Croatia)",
+"historic": "Arbitration in 1999 made it a district held by both entities, under international supervision until 2012",
+"known": "A multi-ethnic, self-governing town on the Sava, and the Arizona Market",
+"heritage": "Brčko's Austro-Hungarian town hall",
+"water": "The Sava at Brčko"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "ba/BA-BRC",
+"capLL": [
+[
+18.809,
+44.873
+]
+]
+},
+{
+"iso": "BA-10",
+"id": "BA-10",
+"name": "Canton 10",
+"names": [
+"Canton 10",
+"Kanton 10",
+"Hercegbosanska županija",
+"Herzeg-Bosnia Canton",
+"Livno Canton",
+"Hercegbosanski kanton",
+"Tenth Canton"
+],
+"capitals": [
+"Livno"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-10",
+"info": {
+"abbr": "10",
+"kind": "Canton",
+"pop": 84127,
+"popYear": "2013",
+"area": 4935,
+"flag": false,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Hercegbosanska županija",
+"dialect": "Croatian, the language of most",
+"river": "Cetina's sources and the Buško lake",
+"high": "Mount Cincar and Vran (2,074 m)",
+"wonder": "Livno's wild horses on Cincar and Buško Blato lake",
+"known": "Livno cheese, Livno's wild horses and the vast karst fields",
+"dish": "Livanjski sir (Livno cheese)",
+"heritage": "Livno's Ottoman mosques and its Franciscan Gorica",
+"water": "Buško Blato, one of Europe's largest reservoirs"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "ba/BA-10",
+"capLL": [
+[
+17.008,
+43.827
+]
+]
+},
+{
+"iso": "BA-06",
+"id": "BA-06",
+"name": "Central Bosnia Canton",
+"names": [
+"Central Bosnia Canton",
+"Central Bosnia",
+"Canton 6",
+"Kanton 6",
+"Srednjobosanski kanton",
+"Županija Središnja Bosna"
+],
+"capitals": [
+"Travnik"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-06",
+"info": {
+"abbr": "06",
+"kind": "Canton",
+"pop": 254686,
+"popYear": "2013",
+"area": 3189,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Srednjobosanski kanton",
+"dialect": "Bosnian and Croatian",
+"river": "Vrbas and Lašva",
+"wonder": "The Pliva lakes and Jajce's waterfall",
+"landmark": "Jajce's citadel and waterfall; the Travnik painted mosque",
+"historic": "Jajce, the last seat of the Bosnian kings (1463)",
+"person": "Ivo Andrić (Nobel Prize in Literature, born in Travnik)",
+"known": "Jajce's waterfall, Travnik's viziers and Kraljeva Sutjeska's monastery",
+"heritage": "Travnik, the Ottoman viziers' seat, and Jajce's Ottoman and medieval town",
+"dish": "Travnik cheese (travnički sir)",
+"water": "The Pliva waterfall in the middle of Jajce",
+"unesco": "The Stećci medieval tombstones (several sites, shared)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "ba/BA-06",
+"capLL": [
+[
+17.666,
+44.226
+]
+]
+},
+{
+"iso": "BA-07",
+"id": "BA-07",
+"name": "Herzegovina-Neretva Canton",
+"names": [
+"Herzegovina-Neretva Canton",
+"Herzegovina-Neretva",
+"Canton 7",
+"Kanton 7",
+"Hercegovačko-neretvanski kanton",
+"Hercegovačko-neretvanska županija",
+"Herzegovina Neretva Canton",
+"Hercegovacko-neretvanski kanton",
+"Neretva Canton"
+],
+"capitals": [
+"Mostar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-07",
+"info": {
+"abbr": "07",
+"kind": "Canton",
+"pop": 222007,
+"popYear": "2013",
+"area": 4401,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Hercegovačko-neretvanski kanton",
+"dialect": "Bosnian and Croatian (Mostar is divided east and west)",
+"drink": "Žilavka and Blatina wines",
+"club": "HŠK Zrinjski and FK Velež (Mostar)",
+"river": "Neretva",
+"high": "Prenj's Zelena Glava (2,155 m)",
+"wonder": "The Neretva's canyon, Blidinje and the Buna spring at Blagaj",
+"landmark": "Stari Most and the Blagaj Tekke",
+"unesco": "The Old Bridge Area of the Old City of Mostar",
+"historic": "Herzegovina, the duchy of Herceg Stjepan Vukčić (15th century)",
+"known": "Mostar's Old Bridge and its divers, Međugorje's pilgrims and Neum, the country's only coast",
+"company": "Aluminij Mostar",
+"heritage": "Stari Most (1566), the Blagaj Tekke and Počitelj (Ottoman)",
+"city": "Mostar",
+"water": "Stari Most over the Neretva, rebuilt in 2004"
+},
+"coastal": true,
+"borders": [
+"Croatia"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "ba/BA-07",
+"capLL": [
+[
+17.808,
+43.343
+]
+]
+},
+{
+"iso": "BA-02",
+"id": "BA-02",
+"name": "Posavina Canton",
+"names": [
+"Posavina Canton",
+"Posavina",
+"Canton 2",
+"Kanton 2",
+"Kanton Posavina",
+"Posavska županija",
+"Posavski kanton"
+],
+"capitals": [
+"Orašje",
+"Orasje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-02",
+"info": {
+"abbr": "02",
+"kind": "Canton",
+"pop": 43453,
+"popYear": "2013",
+"area": 325,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Posavska županija",
+"dialect": "Croatian, the language of most",
+"river": "Sava (the border with Croatia)",
+"known": "The smallest canton, in two pieces along the Sava",
+"water": "The Sava at Orašje"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "ba/BA-02",
+"anchorLL": [
+18.643,
+45.023
+],
+"capLL": [
+[
+18.693,
+45.037
+]
+]
+},
+{
+"iso": "BA-SRP",
+"id": "BA-SRP",
+"name": "Republika Srpska",
+"names": [
+"Republika Srpska",
+"Republic of Srpska",
+"Serb Republic",
+"Република Српска",
+"RS"
+],
+"capitals": [
+"Banja Luka",
+"Бања Лука",
+"Banjaluka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-SRP",
+"info": {
+"abbr": "SRP",
+"kind": "Entity",
+"pop": 1228423,
+"popYear": "2013",
+"area": 24641,
+"flag": true,
+"facts": {
+"entity": "Republika Srpska",
+"local": "Република Српска (Republika Srpska)",
+"dialect": "Serbian (Cyrillic and Latin)",
+"dish": "Ćevapi of Banja Luka (in squares)",
+"drink": "Šljivovica (plum brandy) and Nektar beer",
+"festival": "Kočićev zbor and Banja Luka's Demofest",
+"club": "FK Borac Banja Luka",
+"river": "Drina, Vrbas and Sava",
+"high": "Maglić (2,386 m), Bosnia and Herzegovina's highest point",
+"wonder": "Sutjeska National Park with Perućica, one of Europe's last primeval forests",
+"landmark": "Višegrad's bridge and Banja Luka's Ferhadija Mosque",
+"unesco": "The Mehmed Paša Sokolović Bridge in Višegrad",
+"historic": "The 1995 Dayton Agreement made it one of the two entities",
+"person": "Petar Kočić (writer, born near Banja Luka)",
+"known": "Banja Luka, Višegrad's bridge, Trebinje and the Drina",
+"company": "Telekom Srpske and Elektroprivreda RS",
+"heritage": "The Ferhadija Mosque (rebuilt 2016) and Višegrad's Ottoman bridge",
+"water": "The Mehmed Paša Sokolović Bridge over the Drina (1577)"
+},
+"capNote": "Banja Luka (the seat of its government; its constitution names Sarajevo)",
+"coastal": false,
+"borders": [
+"Croatia",
+"Montenegro",
+"Serbia"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "ba/BA-SRP",
+"anchorLL": [
+18.269,
+43.175
+],
+"capLL": [
+[
+17.191,
+44.772
+]
+]
+},
+{
+"iso": "BA-09",
+"id": "BA-09",
+"name": "Sarajevo Canton",
+"names": [
+"Sarajevo Canton",
+"Sarajevo",
+"Canton 9",
+"Kanton 9",
+"Kanton Sarajevo",
+"Sarajevska županija"
+],
+"capitals": [
+"Sarajevo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-09",
+"info": {
+"abbr": "09",
+"kind": "Canton",
+"pop": 413593,
+"popYear": "2013",
+"area": 1277,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Kanton Sarajevo",
+"demonym": "Sarajlija (Sarajevan)",
+"dish": "Ćevapi in somun bread and burek",
+"drink": "Bosnian coffee",
+"festival": "Sarajevo Film Festival",
+"club": "FK Sarajevo and FK Željezničar",
+"river": "Miljacka and Bosna (whose spring, Vrelo Bosne, is here)",
+"high": "Mount Bjelašnica (2,067 m), an Olympic venue of 1984",
+"wonder": "Vrelo Bosne park and the Olympic mountains Igman, Bjelašnica and Trebević",
+"landmark": "Baščaršija, the Gazi Husrev-beg Mosque and the Latin Bridge",
+"historic": "Sarajevo, founded by the Ottomans in the 1460s",
+"person": "Emir Kusturica (film director, born in Sarajevo)",
+"known": "The 1914 assassination of Archduke Franz Ferdinand, the 1984 Winter Olympics and the siege of 1992-1996",
+"company": "BH Telecom and Bosnalijek",
+"heritage": "Baščaršija's Ottoman bazaar and the Austro-Hungarian City Hall (Vijećnica)",
+"water": "The Latin Bridge, where Franz Ferdinand was shot"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "ba/BA-09",
+"anchorLL": [
+18.222,
+43.769
+],
+"capLL": [
+[
+18.413,
+43.856
+]
+]
+},
+{
+"iso": "BA-03",
+"id": "BA-03",
+"name": "Tuzla Canton",
+"names": [
+"Tuzla Canton",
+"Tuzla",
+"Canton 3",
+"Kanton 3",
+"Tuzlanski kanton",
+"Tuzlanska županija"
+],
+"capitals": [
+"Tuzla"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-03",
+"info": {
+"abbr": "03",
+"kind": "Canton",
+"pop": 445028,
+"popYear": "2013",
+"area": 2649,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Tuzlanski kanton",
+"river": "Jala and Spreča",
+"wonder": "Pannonian salt lakes in the heart of Tuzla",
+"landmark": "The Pannonian Lakes and Srebrenik Fortress",
+"historic": "Usora and Soli, medieval Bosnian lands; Tuzla means 'salt' in Turkish",
+"known": "Salt, coal and its Pannonian salt lakes, the country's third city",
+"company": "Sisecam Soda Lukavac and the Tuzla power station",
+"club": "FK Sloboda Tuzla",
+"heritage": "Srebrenik Fortress and the Turalibeg Mosque",
+"water": "The Pannonian salt lakes"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "ba/BA-03",
+"capLL": [
+[
+18.676,
+44.538
+]
+]
+},
+{
+"iso": "BA-01",
+"id": "BA-01",
+"name": "Una-Sana Canton",
+"names": [
+"Una-Sana Canton",
+"Una-Sana",
+"Canton 1",
+"Kanton 1",
+"Unsko-sanski kanton",
+"Unsko-sanska županija"
+],
+"capitals": [
+"Bihać",
+"Bihac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-01",
+"info": {
+"abbr": "01",
+"kind": "Canton",
+"pop": 273261,
+"popYear": "2013",
+"area": 4125,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Unsko-sanski kanton",
+"river": "Una and Sana",
+"wonder": "Una National Park and the Štrbački Buk falls",
+"landmark": "Ostrožac Castle and Bihać's Captain's Tower",
+"historic": "The Bosnian Krajina, frontier of the Ottoman and Habsburg empires",
+"known": "The Una's rafting, Štrbački Buk and the Bihać pocket of the war",
+"heritage": "Ostrožac Castle and Bihać's Fethija Mosque (a converted Gothic church)",
+"water": "Štrbački Buk, the Una's great waterfall"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "ba/BA-01",
+"capLL": [
+[
+15.87,
+44.817
+]
+]
+},
+{
+"iso": "BA-08",
+"id": "BA-08",
+"name": "West Herzegovina Canton",
+"names": [
+"West Herzegovina Canton",
+"West Herzegovina",
+"Canton 8",
+"Kanton 8",
+"Zapadnohercegovački kanton",
+"Županija Zapadnohercegovačka",
+"Western Herzegovina",
+"Zapadnohercegovacki kanton"
+],
+"capitals": [
+"Široki Brijeg",
+"Siroki Brijeg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-08",
+"info": {
+"abbr": "08",
+"kind": "Canton",
+"pop": 94898,
+"popYear": "2013",
+"area": 1362,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Županija Zapadnohercegovačka",
+"dialect": "Croatian, the language of almost all",
+"river": "Lištica and Trebižat",
+"wonder": "Kravica Waterfall (on the border with Herzegovina-Neretva)",
+"known": "Široki Brijeg's Franciscan monastery, Kravica and Herzegovinian wine",
+"drink": "Žilavka wine and travarica (herb brandy)",
+"club": "NK Široki Brijeg",
+"heritage": "The Franciscan monastery of Široki Brijeg",
+"water": "Kravica Waterfall on the Trebižat"
+},
+"coastal": false,
+"borders": [
+"Croatia"
+],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "ba/BA-08",
+"capLL": [
+[
+17.594,
+43.383
+]
+]
+},
+{
+"iso": "BA-04",
+"id": "BA-04",
+"name": "Zenica-Doboj Canton",
+"names": [
+"Zenica-Doboj Canton",
+"Zenica-Doboj",
+"Canton 4",
+"Kanton 4",
+"Zeničko-dobojski kanton",
+"Zeničko-dobojska županija",
+"Zenica Doboj Canton",
+"Zenicko-dobojski kanton"
+],
+"capitals": [
+"Zenica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BA-04",
+"info": {
+"abbr": "04",
+"kind": "Canton",
+"pop": 364433,
+"popYear": "2013",
+"area": 3334,
+"flag": true,
+"facts": {
+"entity": "Federation of Bosnia and Herzegovina",
+"local": "Zeničko-dobojski kanton",
+"river": "Bosna",
+"landmark": "Vranduk Fortress and the Tešanj Fortress",
+"historic": "Visoko and Bobovac, centres of the medieval Bosnian kingdom",
+"known": "Zenica's steelworks, Visoko's 'pyramids' and Vranduk",
+"company": "ArcelorMittal Zenica",
+"club": "NK Čelik Zenica",
+"heritage": "Vranduk, Tešanj and Maglaj's Ottoman fortresses",
+"water": "The Bosna's gorge at Vranduk"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "ba/BA-04",
+"capLL": [
+[
+17.907,
+44.202
+]
+]
+}
+]

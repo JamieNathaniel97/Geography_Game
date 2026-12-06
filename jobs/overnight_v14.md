@@ -117,3 +117,55 @@ and coats of arms at Commons' pace. Fonts: Noto Sans Georgian, Armenian and Myan
   exclaves. All 7 flags: games 5 and 6 on.
 - **Oman:** Natural Earth's 11 (current); geoBoundaries' 7 is the old 2010 set. No flags.
 - **Fonts:** Georgian and Armenian downloaded; the Kurdish letters in the Arabic subset still to check.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v14"), one commit per country, not pushed.
+
+- **Armenia** ([Armenia_plan.md](../Armenia_plan.md)): 10 provinces and Yerevan, Natural Earth; Armstat 2022 census
+  (2,932,731); no flag games (1 flag, 4 coats of arms). New font subset: Noto Sans Armenian (fonts/gq-armenian.woff, its
+  line in fonts/OFL-Noto.txt). `--maps am`: 11 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 99% / 100%; Yerevan's card shows Երևան with the font.
+  - Decisions to check: the 2022 census for all (a newer estimate only for Yerevan); the Armenian script is on the cards
+    only (the name games don't take it, as Greece's Greek); one test tap at ×2.5 lands in Lake Sevan and finds no part
+    (99%, as lakes behave on every map).
+- **Jordan** ([Jordan_plan.md](../Jordan_plan.md)): 12 governorates, Natural Earth; DOS end-2022 estimates (11,057,000);
+  no flag games. `--maps jo`: 12 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 99% (a tap on the Dead Sea) / 100%.
+  - Decisions to check: the populations are DOS's end-2022 estimates (the latest in the downloads).
+- **Georgia** ([Georgia_plan.md](../Georgia_plan.md)): 9 regions, Adjara and Tbilisi, Natural Earth; Geostat 2024
+  census (3,929,581, without the two breakaway areas); no flag games. Abkhazia and South Ossetia grey, dotted and
+  labelled, from the disputes layer's shapes (new builder option `DISPUTED` `dispute` with `cut`), each opening its
+  dispute card. New font subset: Noto Sans Georgian. `--maps ge`: 11 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; both dispute taps pass; Tbilisi's card shows
+  თბილისი with the font.
+  - Decisions to check: Kvemo Kartli's population is the census total less the other ten (441,630), since its own figure
+    wasn't downloaded. Georgia is listed in Europe and Asia. The plan's light and dark theme check is covered by the
+    font check (the card's colours are the theme's, as for every script).
+- **Azerbaijan** ([Azerbaijan_plan.md](../Azerbaijan_plan.md)): the 14 economic regions, dissolved from Natural Earth's 78
+  districts and cities; State Statistical Committee 2026 estimates (10,262,400); no flag games. `--maps az`: 14 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the capitals games use each region's largest town (Barda for Karabakh, Shamkir for Gazakh-Tovuz,
+    Imishli for Mil-Mughan); East Zangezur sits them out. Nagorno-Karabakh's dispute card already reads as history (no
+    change). Listed in Europe and Asia.
+- **Iraq** ([Iraq_plan.md](../Iraq_plan.md)): 19 governorates, Halabja included (in force since parliament's vote of 14
+  April 2025): geoBoundaries' 18, Halabja from OpenStreetMap's district (credited) cut out of Sulaymaniyah; the 2024
+  census (46,118,793); no flag games; the Kurdistan Region and Federal Iraq as a region filter. `--maps iq`: 19 parts, all
+  open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the filters show 4
+  and 15.
+  - Decisions to check: two new builder options, `ADD` (a part cut from another file out of its host) and `FILL_A3`
+    (parts fitted to Natural Earth's outline, which closed white slivers along the borders). Kirkuk is in Federal Iraq's
+    filter, with the dispute on its card. The census figures are from the governorates' articles.
+- **The United Arab Emirates** (spare 1; [United_Arab_Emirates_plan.md](../United_Arab_Emirates_plan.md)): 7 emirates,
+  Natural Earth with its two neutral-zone pieces folded in; each emirate's latest figure (sum 10,948,087); flags for games
+  5 and 6. `--maps ae`: 7 parts, all open their card, no names cross-accepted, every capital has a dot, 7 flags, tap
+  accuracy 100% / 100% / 100%.
+  - Decisions to check: the populations are of different years (no census by emirate); the small neutral zone went to
+    Fujairah (the larger is Ajman's Masfout).
+- **Oman** (spare 2; [Oman_plan.md](../Oman_plan.md)): 11 governorates, Natural Earth; the 2020 census (4,471,148); no flag
+  games; Musandam and Madha drawn in place. `--maps om`: 11 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the areas are measured from the shapes (the published table's figures don't add up); the
+    populations are the 2020 census, the latest in the downloads.
+
+**All seven built** (2026-12-05: the five and both spares), one commit each on `overnight3`, not pushed.

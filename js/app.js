@@ -272,6 +272,114 @@
     dz: { a3: "DZA", name: "Algeria", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "algeria", count: 69, noFlags: true, lang: "Arabic and Tamazight", cont: "Africa",
       credit: "Wilayas: © OpenStreetMap contributors (ODbL).",
       specials: [["Region", "region"], ["Amazigh area", "amazigh"], ["Roman or ancient ruins", "ruins"]] },
+    // Belarus: 6 regions and Minsk City; games 5 and 6 use the coats of arms
+    by: { a3: "BLR", name: "Belarus", noun: "region", nouns: "regions", Nouns: "Regions", style: "belarus", count: 7, lang: "Belarusian and Russian", emblems: true,
+      specials: [["Forest or nature reserve", "forest"], ["Castle", "castle"], ["World War II memorial", "ww2"]] },
+    // North Macedonia: the 8 statistical regions (merged from Natural Earth's municipalities); no flag games
+    mk: { a3: "MKD", name: "North Macedonia", noun: "region", nouns: "regions", Nouns: "Regions", style: "macedonia", count: 8, noFlags: true, lang: "Macedonian and Albanian",
+      specials: [["Lake or mountain", "lake"], ["Ottoman or Byzantine heritage", "heritage"], ["Main ethnic groups", "ethnic"]] },
+    // Albania: 12 counties; games 5 and 6 use the coats of arms
+    al: { a3: "ALB", name: "Albania", noun: "county", nouns: "counties", Nouns: "Counties", style: "albania", count: 12, lang: "Albanian", emblems: true,
+      specials: [["Beach or coast", "beach"], ["Ottoman or ancient heritage", "heritage"], ["Castle", "castle"]] },
+    // Moldova: 32 districts, Chișinău, Bălți, Bender and Gagauzia; Transnistria disputed grey (its dispute card from the disputes layer); no flag games (34 of 36 flags, on their cards)
+    md: { a3: "MDA", name: "Moldova", noun: "district", nouns: "districts", Nouns: "Districts", style: "moldova", count: 36, noFlags: true, lang: "Romanian",
+      specials: [["Wine or cellar", "wine"], ["Monastery", "monastery"], ["Ethnic and language mix", "mix"]] },
+    // Bosnia and Herzegovina: the Federation's 10 cantons, Republika Srpska and Brčko District, with the two entities as a region filter; no flag games (disputed symbols; flags and arms on the cards)
+    ba: { a3: "BIH", name: "Bosnia and Herzegovina", noun: "part", nouns: "parts", Nouns: "Cantons and entities", style: "bosnia", count: 12, noFlags: true, lang: "Bosnian, Croatian and Serbian",
+      groupField: "entity", groups: [["fbih", "Federation of Bosnia and Herzegovina"], ["rs", "Republika Srpska"]],
+      specials: [["Entity", "entity"], ["Ottoman or Austro-Hungarian heritage", "heritage"], ["River, waterfall or bridge", "water"]] },
+    // Armenia: 10 provinces and Yerevan; Armenian script on the cards; no flag games (1 flag, 4 coats of arms)
+    am: { a3: "ARM", name: "Armenia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "armenia", count: 11, noFlags: true, lang: "Armenian", cont: "Asia",
+      specials: [["Monastery or church", "monastery"], ["Mount Ararat or Lake Sevan", "ararat"], ["Khachkar or script heritage", "khachkar"]] },
+    // Jordan: 12 governorates; no flag games
+    jo: { a3: "JOR", name: "Jordan", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "jordan", count: 12, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Ancient site", "site"], ["Desert or the Dead Sea", "desert"], ["Bedouin heritage", "bedouin"]] },
+    // Georgia: 9 regions, Adjara and Tbilisi; Abkhazia and South Ossetia disputed grey (their dispute cards from the disputes layer); Georgian script on the cards; no flag games
+    ge: { a3: "GEO", name: "Georgia", noun: "region", nouns: "regions", Nouns: "Regions", style: "georgia", count: 11, noFlags: true, lang: "Georgian", cont: ["Europe", "Asia"],
+      specials: [["Wine region or grape", "wine"], ["Monastery or church", "church"], ["Mountains", "mountains"]] },
+    // Azerbaijan: the 14 economic regions of 2021 (dissolved from Natural Earth's districts); no flag games
+    az: { a3: "AZE", name: "Azerbaijan", noun: "region", nouns: "regions", Nouns: "Economic regions", style: "azerbaijan", count: 14, noFlags: true, lang: "Azerbaijani", cont: ["Europe", "Asia"],
+      specials: [["Oil or gas", "oil"], ["Mud volcanoes or nature", "nature"], ["Carpet or mugham", "carpet"]] },
+    // Iraq: 19 governorates (Halabja since 2025, cut from Sulaymaniyah with OpenStreetMap's district, credited), the Kurdistan Region as a region filter; no flag games
+    iq: { a3: "IRQ", name: "Iraq", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "iraq", count: 19, noFlags: true, lang: "Arabic and Kurdish", cont: "Asia",
+      credit: "Halabja: © OpenStreetMap contributors (ODbL).", groupField: "krd", groups: [["krd", "Kurdistan Region"], ["fed", "Federal Iraq"]],
+      specials: [["Ancient site", "site"], ["Tigris, Euphrates or marshes", "river"], ["Kurdistan Region or Federal Iraq", "krd"]] },
+    // the United Arab Emirates: 7 emirates with their exclaves; games 5 and 6 use their flags
+    ae: { a3: "ARE", name: "United Arab Emirates", focus: "the United Arab Emirates", noun: "emirate", nouns: "emirates", Nouns: "Emirates", style: "uae", count: 7, lang: "Arabic", cont: "Asia",
+      specials: [["Landmark tower or island", "tower"], ["Pearling or oil history", "pearl"], ["Joined the federation", "joined"]] },
+    // Oman: 11 governorates (Musandam and Madha where they are); no flag games
+    om: { a3: "OMN", name: "Oman", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "oman", count: 11, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Fort", "fort"], ["Frankincense or dhows", "frankincense"], ["Wadi or mountain", "wadi"]] },
+    // Costa Rica: 7 provinces, Cocos Island in a framed inset; games 5 and 6 use the flags
+    cr: { a3: "CRI", name: "Costa Rica", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "costarica", count: 7, lang: "Spanish", cont: "North America",
+      specials: [["National park or volcano", "park"], ["Wildlife", "wildlife"], ["Coffee or ecotourism", "coffee"]] },
+    // Honduras: 18 departments, the Bay Islands in an oval; no flag games (7 flags of 18, on their cards)
+    hn: { a3: "HND", name: "Honduras", noun: "department", nouns: "departments", Nouns: "Departments", style: "honduras", count: 18, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Maya site or Garifuna heritage", "maya"], ["Reef, island or beach", "reef"], ["Coffee or banana history", "banana"]] },
+    // Guatemala: 22 departments; no flag games (17 flags of 22, on their cards)
+    gt: { a3: "GTM", name: "Guatemala", noun: "department", nouns: "departments", Nouns: "Departments", style: "guatemala", count: 22, noFlags: true, lang: "Spanish and Maya languages", cont: "North America",
+      specials: [["Maya site", "maya"], ["Volcano or lake", "volcano"], ["Indigenous language", "lang"]] },
+    // the Dominican Republic: 31 provinces and the National District; no flag games
+    do: { a3: "DOM", name: "Dominican Republic", focus: "the Dominican Republic", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "dominican", count: 32, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Beach or resort", "beach"], ["Colonial heritage", "colonial"], ["Baseball", "baseball"]] },
+    // Panama: 10 provinces and 4 comarcas (OpenStreetMap, credited: Panamá Oeste and Naso Tjër Di); no flag games (13 flags of 14, on their cards)
+    pa: { a3: "PAN", name: "Panama", noun: "province", nouns: "provinces", Nouns: "Provinces and comarcas", style: "panama", count: 14, noFlags: true, lang: "Spanish", cont: "North America",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["The canal or a port", "canal"], ["Indigenous people", "people"], ["Islands or rainforest", "islands"]] },
+    // Mozambique: 10 provinces and Maputo City; no flag games
+    mz: { a3: "MOZ", name: "Mozambique", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mozambique", count: 11, noFlags: true, lang: "Portuguese", cont: "Africa",
+      specials: [["Beach, island or reef", "beach"], ["Portuguese heritage", "heritage"], ["Main language besides Portuguese", "lang"]] },
+    // Mongolia: 21 provinces (aimags) and Ulaanbaatar; games 5 and 6 use the coats of arms
+    mn: { a3: "MNG", name: "Mongolia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "mongolia", count: 22, lang: "Mongolian", cont: "Asia", emblems: true,
+      specials: [["Nomadic life or the ger", "nomad"], ["Desert or steppe", "desert"], ["Naadam sport", "naadam"]] },
+    // Côte d'Ivoire: the 14 districts (geoBoundaries, credited); no flag games
+    ci: { a3: "CIV", name: "Côte d'Ivoire", noun: "district", nouns: "districts", Nouns: "Districts", style: "ivorycoast", count: 14, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Districts: geoBoundaries (World Bank, OCHA), CC BY 4.0.",
+      specials: [["Cocoa or coffee", "cocoa"], ["Main ethnic group", "ethnic"], ["Music or masks", "music"]] },
+    // Myanmar: 7 regions, 7 states and the Naypyidaw Union Territory (OpenStreetMap, credited); Burmese script on the cards; games 5 and 6 use the flags
+    mm: { a3: "MMR", name: "Myanmar", noun: "region", nouns: "regions", Nouns: "States and regions", style: "myanmar", count: 15, lang: "Burmese", cont: "Asia",
+      credit: "States and regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Pagoda or temple", "pagoda"], ["Main ethnic group", "ethnic"], ["Lake or river", "river"]] },
+    // Uganda: the 4 regions (dissolved from geoBoundaries' counties); no flag games
+    ug: { a3: "UGA", name: "Uganda", noun: "region", nouns: "regions", Nouns: "Regions", style: "uganda", count: 4, noFlags: true, lang: "English, Swahili and Luganda", cont: "Africa",
+      specials: [["Traditional kingdom", "kingdom"], ["Wildlife, the Nile or lakes", "wildlife"], ["Main ethnic group", "ethnic"]] },
+    // Zambia: 10 provinces; no flag games
+    zm: { a3: "ZMB", name: "Zambia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zambia", count: 10, noFlags: true, lang: "English", cont: "Africa",
+      specials: [["Copper or mining", "mining"], ["Main language", "lang"], ["Traditional ceremony", "ceremony"]] },
+    // Senegal: 14 regions (the Gambia its own country, grey); no flag games
+    sn: { a3: "SEN", name: "Senegal", noun: "region", nouns: "regions", Nouns: "Regions", style: "senegal", count: 14, noFlags: true, lang: "French and Wolof", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Music or wrestling", "music"], ["Fishing, groundnuts or trade", "trade"]] },
+    // Cameroon: 10 regions; no flag games
+    cm: { a3: "CMR", name: "Cameroon", noun: "region", nouns: "regions", Nouns: "Regions", style: "cameroon", count: 10, noFlags: true, lang: "French and English", cont: "Africa",
+      specials: [["Anglophone or Francophone", "lang"], ["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"]] },
+    // Madagascar: the 24 regions (dissolved from geoBoundaries' districts, credited), the 6 former provinces as a region filter; no flag games
+    mg: { a3: "MDG", name: "Madagascar", noun: "region", nouns: "regions", Nouns: "Regions", style: "madagascar", count: 24, noFlags: true, lang: "Malagasy and French", cont: "Africa",
+      credit: "Regions: geoBoundaries districts (BNGRC, OCHA), CC BY 3.0 IGO.", groupField: "province",
+      groups: [["tn", "Antananarivo"], ["ts", "Antsiranana"], ["mj", "Mahajanga"], ["tm", "Toamasina"], ["fn", "Fianarantsoa"], ["tl", "Toliara"]],
+      specials: [["Wildlife found only there", "wildlife"], ["Main ethnic group", "ethnic"], ["Vanilla, cloves or crop", "crop"]] },
+    // Angola: the 21 provinces of 2025 (OpenStreetMap, credited; Icolo e Bengo as the hole among the 20 mapped), Cabinda drawn in place; no flag games
+    ao: { a3: "AGO", name: "Angola", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "angola", count: 21, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Oil, diamonds or coffee", "oil"], ["Main ethnic group", "ethnic"], ["Music or dance", "music"]] },
+    // Kyrgyzstan: 7 regions, Bishkek and Osh (OpenStreetMap, credited); the Uzbek and Tajik enclaves are their own countries; games 5 and 6 use the flags
+    kg: { a3: "KGZ", name: "Kyrgyzstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kyrgyzstan", count: 9, lang: "Kyrgyz and Russian", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Lake or mountain", "lake"], ["Nomadic tradition", "nomad"], ["Silk Road heritage", "silk"]] },
+    // Cambodia: 24 provinces and Phnom Penh (geoBoundaries, OpenStreetMap-derived, credited); Khmer script on the cards; no flag games
+    kh: { a3: "KHM", name: "Cambodia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cambodia", count: 25, noFlags: true, lang: "Khmer", cont: "Asia",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Temple", "temple"], ["River or lake", "river"], ["Khmer Empire or modern history", "history"]] },
+    // Laos: 17 provinces and Vientiane Prefecture (geoBoundaries, OpenStreetMap-derived, credited); Lao script on the cards; no flag games
+    la: { a3: "LAO", name: "Laos", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "laos", count: 18, noFlags: true, lang: "Lao", cont: "Asia",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Temple or stupa", "temple"], ["River or waterfall", "river"], ["Main ethnic group", "ethnic"]] },
+    // Afghanistan: 34 provinces; no flag games
+    af: { a3: "AFG", name: "Afghanistan", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "afghanistan", count: 34, noFlags: true, lang: "Pashto and Dari", cont: "Asia",
+      specials: [["Main ethnic group", "ethnic"], ["Ancient or Silk Road site", "silk"], ["Mountains or pass", "mountain"]] },
+    // Taiwan: 6 special municipalities, 13 counties and 3 provincial cities (geoBoundaries, OpenStreetMap-derived, credited); Kinmen, Matsu and Penghu as ovals in place; Traditional Chinese on the cards in its own font; no flag games
+    tw: { a3: "TWN", name: "Taiwan", noun: "division", nouns: "divisions", Nouns: "Counties and cities", style: "taiwan", count: 22, noFlags: true, lang: "Mandarin (Traditional Chinese)", cont: "Asia", nativeFont: "tc",
+      credit: "Divisions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Night market or snack", "market"], ["Indigenous people", "indigenous"], ["Mountain, gorge or island", "mountain"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -1243,13 +1351,14 @@
       return;
     }
     $("lcSub").textContent = [i.kind, f.local && f.local !== c.name ? f.local : ""].filter(Boolean).join(" · ");
+    $("lcSub").classList.toggle("sub-tc", m.nativeFont === "tc"); // (Taiwan's Traditional Chinese, in its own font: the shared one draws mainland forms)
     const capNote = i.capNote || c.capitals[0] || "";
     $("lcMain").innerHTML = facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote],
       ["Population", fmtPop(i.pop, i.popYear)]]);
     $("lcMore").innerHTML =
       factGroup("People and culture", [
         // (a name in another script, such as Hangul or Arabic, in the cards' script font, laid out right to left where needed)
-        [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native" dir="auto">${esc(f.local)}</span>` : f.local,
+        [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native${m.nativeFont ? " native-" + m.nativeFont : ""}" dir="auto">${esc(f.local)}</span>` : f.local,
           /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", f.demonym], ["Dialect or language", f.dialect],
         ["Largest city", f.city || ""], ["Famous dish", f.dish], ["Famous drink", f.drink], ["Biggest festival", f.festival],
         ["Football", f.club], ["Famous person", f.person],

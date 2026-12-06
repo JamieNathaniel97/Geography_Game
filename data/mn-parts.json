@@ -1,0 +1,1126 @@
+[
+{
+"iso": "MN-073",
+"id": "MN-073",
+"name": "Arkhangai Province",
+"names": [
+"Arkhangai Province",
+"Arkhangai",
+"Архангай аймаг",
+"Архангай",
+"Arhangay"
+],
+"capitals": [
+"Tsetserleg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-073",
+"info": {
+"abbr": "073",
+"kind": "Province",
+"pop": 94994,
+"popYear": "2020",
+"area": 55314,
+"flag": true,
+"facts": {
+"local": "Архангай аймаг",
+"wonder": "Terkhiin Tsagaan Lake and the Khorgo volcano",
+"landmark": "Tsetserleg's Zayain Gegeenii monastery",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Khangai mountains' forests and steppe",
+"naadam": "Horse racing on the Khangai pastures",
+"unesco": "Orkhon Valley Cultural Landscape (shared)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "mn/MN-073",
+"capLL": [
+[
+101.454,
+47.476
+]
+]
+},
+{
+"iso": "MN-071",
+"id": "MN-071",
+"name": "Bayan-Ölgii Province",
+"names": [
+"Bayan-Ölgii Province",
+"Bayan-Ölgii",
+"Баян-Өлгий аймаг",
+"Баян-Өлгий",
+"Bayan-Olgii",
+"Bayan-Ölgiy"
+],
+"capitals": [
+"Ölgii",
+"Olgii"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-071",
+"info": {
+"abbr": "071",
+"kind": "Province",
+"pop": 108530,
+"popYear": "2020",
+"area": 45705,
+"flag": true,
+"facts": {
+"local": "Баян-Өлгий аймаг",
+"dialect": "Kazakh, spoken by most",
+"high": "Khüiten Peak (4,374 m), Mongolia's highest, in the Altai Tavan Bogd",
+"wonder": "Altai Tavan Bogd National Park and its glaciers",
+"landmark": "The Golden Eagle Festival",
+"unesco": "Petroglyphic Complexes of the Mongolian Altai",
+"festival": "The Golden Eagle Festival (October)",
+"known": "Kazakh eagle hunters and the Altai mountains",
+"nomad": "Kazakh eagle hunters",
+"naadam": "Eagle hunting (a Kazakh tradition)"
+},
+"coastal": false,
+"borders": [
+"China",
+"Russia"
+],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "mn/MN-071",
+"capLL": [
+[
+89.966,
+48.968
+]
+]
+},
+{
+"iso": "MN-069",
+"id": "MN-069",
+"name": "Bayankhongor Province",
+"names": [
+"Bayankhongor Province",
+"Bayankhongor",
+"Баянхонгор аймаг",
+"Баянхонгор",
+"Bayanhongor"
+],
+"capitals": [
+"Bayankhongor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-069",
+"info": {
+"abbr": "069",
+"kind": "Province",
+"pop": 88672,
+"popYear": "2020",
+"area": 115978,
+"flag": true,
+"facts": {
+"local": "Баянхонгор аймаг",
+"known": "From the Khangai to the Gobi, and its hot springs",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Gobi Desert's north edge",
+"naadam": "Camel herding and racing in the south"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "mn/MN-069",
+"capLL": [
+[
+100.718,
+46.196
+]
+]
+},
+{
+"iso": "MN-067",
+"id": "MN-067",
+"name": "Bulgan Province",
+"names": [
+"Bulgan Province",
+"Bulgan",
+"Булган аймаг",
+"Булган"
+],
+"capitals": [
+"Bulgan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-067",
+"info": {
+"abbr": "067",
+"kind": "Province",
+"pop": 62089,
+"popYear": "2020",
+"area": 48733,
+"flag": true,
+"facts": {
+"local": "Булган аймаг",
+"known": "Forests and the Khogno Khan mountain",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "Forest steppe",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "mn/MN-067",
+"capLL": [
+[
+103.534,
+48.812
+]
+]
+},
+{
+"iso": "MN-037",
+"id": "MN-037",
+"name": "Darkhan-Uul Province",
+"names": [
+"Darkhan-Uul Province",
+"Darkhan-Uul",
+"Дархан-Уул аймаг",
+"Дархан-Уул",
+"Darhan-Uul"
+],
+"capitals": [
+"Darkhan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-037",
+"info": {
+"abbr": "037",
+"kind": "Province",
+"pop": 107018,
+"popYear": "2020",
+"area": 3275,
+"flag": true,
+"facts": {
+"local": "Дархан-Уул аймаг",
+"known": "Darkhan, the second-largest industrial city",
+"city": "Darkhan",
+"company": "Darkhan's metallurgical plant",
+"nomad": "The Orkhon-Selenge farmland",
+"desert": "Steppe and farmland",
+"naadam": "Wrestling"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "mn/MN-037",
+"capLL": [
+[
+105.95,
+49.487
+]
+]
+},
+{
+"iso": "MN-061",
+"id": "MN-061",
+"name": "Dornod Province",
+"names": [
+"Dornod Province",
+"Dornod",
+"Дорнод аймаг",
+"Дорнод"
+],
+"capitals": [
+"Choibalsan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-061",
+"info": {
+"abbr": "061",
+"kind": "Province",
+"pop": 82054,
+"popYear": "2020",
+"area": 123597,
+"flag": true,
+"facts": {
+"local": "Дорнод аймаг",
+"river": "Kherlen",
+"wonder": "The eastern steppe's gazelle herds and Lake Buir",
+"historic": "The Battle of Khalkhin Gol (1939)",
+"known": "The great eastern steppe, Mongolian gazelles and Choibalsan",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The eastern steppe, one of the world's largest grasslands",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [
+"China",
+"Russia"
+],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "mn/MN-061",
+"capLL": [
+[
+114.531,
+48.072
+]
+]
+},
+{
+"iso": "MN-063",
+"id": "MN-063",
+"name": "Dornogovi Province",
+"names": [
+"Dornogovi Province",
+"Dornogovi",
+"Дорноговь аймаг",
+"Дорноговь",
+"Dornogobi"
+],
+"capitals": [
+"Sainshand"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-063",
+"info": {
+"abbr": "063",
+"kind": "Province",
+"pop": 71014,
+"popYear": "2020",
+"area": 109472,
+"flag": true,
+"facts": {
+"local": "Дорноговь аймаг",
+"landmark": "Khamaryn Khiid monastery and its 'energy centre'",
+"known": "The railway to China at Zamyn-Üüd and the eastern Gobi",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The eastern Gobi",
+"naadam": "Camel racing"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "mn/MN-063",
+"capLL": [
+[
+110.14,
+44.892
+]
+]
+},
+{
+"iso": "MN-059",
+"id": "MN-059",
+"name": "Dundgovi Province",
+"names": [
+"Dundgovi Province",
+"Dundgovi",
+"Дундговь аймаг",
+"Дундговь",
+"Dundgobi"
+],
+"capitals": [
+"Mandalgovi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-059",
+"info": {
+"abbr": "059",
+"kind": "Province",
+"pop": 47104,
+"popYear": "2020",
+"area": 74690,
+"flag": true,
+"facts": {
+"local": "Дундговь аймаг",
+"wonder": "Tsagaan Suvarga, the 'White Stupa' cliffs",
+"known": "The Middle Gobi's cliffs and Baga Gazryn Chuluu",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Middle Gobi",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "mn/MN-059",
+"capLL": [
+[
+106.27,
+45.763
+]
+]
+},
+{
+"iso": "MN-065",
+"id": "MN-065",
+"name": "Govi-Altai Province",
+"names": [
+"Govi-Altai Province",
+"Govi-Altai",
+"Говь-Алтай аймаг",
+"Говь-Алтай",
+"Govi-Altay",
+"Gobi-Altai"
+],
+"capitals": [
+"Altai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-065",
+"info": {
+"abbr": "065",
+"kind": "Province",
+"pop": 57748,
+"popYear": "2020",
+"area": 141448,
+"flag": true,
+"facts": {
+"local": "Говь-Алтай аймаг",
+"wonder": "The Great Gobi Strictly Protected Area (Gobi bears, wild camels)",
+"known": "Mongolia's second-largest aimag, its mountains and the Gobi bear",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Great Gobi Reserve, home of the last Gobi bears",
+"naadam": "Camel racing"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "mn/MN-065",
+"capLL": [
+[
+96.255,
+46.373
+]
+]
+},
+{
+"iso": "MN-064",
+"id": "MN-064",
+"name": "Govisümber Province",
+"names": [
+"Govisümber Province",
+"Govisümber",
+"Говьсүмбэр аймаг",
+"Говьсүмбэр",
+"Govisumber",
+"Govĭ-Sümber",
+"Govi-Sumber"
+],
+"capitals": [
+"Choir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-064",
+"info": {
+"abbr": "064",
+"kind": "Province",
+"pop": 17928,
+"popYear": "2020",
+"area": 5542,
+"flag": true,
+"facts": {
+"local": "Говьсүмбэр аймаг",
+"known": "The smallest aimag by population, on the railway at Choir",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "Gobi steppe",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "mn/MN-064",
+"capLL": [
+[
+108.36,
+46.358
+]
+]
+},
+{
+"iso": "MN-039",
+"id": "MN-039",
+"name": "Khentii Province",
+"names": [
+"Khentii Province",
+"Khentii",
+"Хэнтий аймаг",
+"Хэнтий",
+"Hentiy",
+"Khentiy"
+],
+"capitals": [
+"Chinggis City",
+"Chinggis",
+"Öndörkhaan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-039",
+"info": {
+"abbr": "039",
+"kind": "Province",
+"pop": 77957,
+"popYear": "2020",
+"area": 80325,
+"flag": true,
+"facts": {
+"local": "Хэнтий аймаг",
+"river": "Onon and Kherlen",
+"wonder": "The Khentii mountains and Burkhan Khaldun",
+"unesco": "Great Burkhan Khaldun Mountain and its sacred landscape",
+"historic": "The birthplace of Genghis Khan (Temüjin) on the Onon",
+"person": "Genghis Khan (born near the Onon, about 1162)",
+"known": "Genghis Khan's homeland and Chinggis City",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Khentii forests and the steppe",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "mn/MN-039",
+"capLL": [
+[
+110.656,
+47.317
+]
+]
+},
+{
+"iso": "MN-043",
+"id": "MN-043",
+"name": "Khovd Province",
+"names": [
+"Khovd Province",
+"Khovd",
+"Ховд аймаг",
+"Ховд",
+"Hovd"
+],
+"capitals": [
+"Khovd",
+"Hovd"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-043",
+"info": {
+"abbr": "043",
+"kind": "Province",
+"pop": 89712,
+"popYear": "2020",
+"area": 76060,
+"flag": true,
+"facts": {
+"local": "Ховд аймаг",
+"wonder": "Khar Us Lake and the Altai",
+"known": "Mongolia's most ethnically varied aimag (Khalkha, Zakhchin, Torguud, Kazakh...)",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Great Lakes Depression",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "mn/MN-043",
+"notTypo": [
+"Khövsgöl Province"
+],
+"capLL": [
+[
+91.642,
+48.005
+]
+]
+},
+{
+"iso": "MN-041",
+"id": "MN-041",
+"name": "Khövsgöl Province",
+"names": [
+"Khövsgöl Province",
+"Khövsgöl",
+"Хөвсгөл аймаг",
+"Хөвсгөл",
+"Khovsgol",
+"Hövsgöl",
+"Huvsgul"
+],
+"capitals": [
+"Mörön",
+"Moron",
+"Muren"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-041",
+"info": {
+"abbr": "041",
+"kind": "Province",
+"pop": 135095,
+"popYear": "2020",
+"area": 100629,
+"flag": true,
+"facts": {
+"local": "Хөвсгөл аймаг",
+"wonder": "Lake Khövsgöl, holding about 70% of Mongolia's fresh water",
+"known": "Lake Khövsgöl and the Tsaatan reindeer herders",
+"nomad": "The Dukha (Tsaatan) reindeer herders of the taiga",
+"desert": "The taiga and Lake Khövsgöl",
+"naadam": "Horse racing and wrestling",
+"landmark": "Uushigiin Uver's deer stones"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "mn/MN-041",
+"notTypo": [
+"Khovd Province"
+],
+"capLL": [
+[
+100.154,
+49.635
+]
+]
+},
+{
+"iso": "MN-035",
+"id": "MN-035",
+"name": "Orkhon Province",
+"names": [
+"Orkhon Province",
+"Orkhon",
+"Орхон аймаг",
+"Орхон",
+"Orhon"
+],
+"capitals": [
+"Erdenet"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-035",
+"info": {
+"abbr": "035",
+"kind": "Province",
+"pop": 107634,
+"popYear": "2020",
+"area": 844,
+"flag": true,
+"facts": {
+"local": "Орхон аймаг",
+"known": "Erdenet, one of the world's largest copper mines",
+"company": "Erdenet Mining Corporation",
+"city": "Erdenet",
+"nomad": "The copper town of Erdenet",
+"desert": "Forest steppe",
+"naadam": "Wrestling"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "mn/MN-035",
+"capLL": [
+[
+104.044,
+49.027
+]
+]
+},
+{
+"iso": "MN-049",
+"id": "MN-049",
+"name": "Selenge Province",
+"names": [
+"Selenge Province",
+"Selenge",
+"Сэлэнгэ аймаг",
+"Сэлэнгэ"
+],
+"capitals": [
+"Sükhbaatar",
+"Sukhbaatar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-049",
+"info": {
+"abbr": "049",
+"kind": "Province",
+"pop": 110110,
+"popYear": "2020",
+"area": 41153,
+"flag": true,
+"facts": {
+"local": "Сэлэнгэ аймаг",
+"river": "Selenge and Orkhon",
+"landmark": "Amarbayasgalant Monastery",
+"known": "Mongolia's breadbasket and Amarbayasgalant",
+"nomad": "Wheat farms of the north",
+"desert": "Forest steppe",
+"naadam": "Wrestling"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "mn/MN-049",
+"anchorLL": [
+105.264,
+49.4
+],
+"notTypo": [
+"Sükhbaatar Province"
+],
+"capLL": [
+[
+106.197,
+50.231
+]
+]
+},
+{
+"iso": "MN-051",
+"id": "MN-051",
+"name": "Sükhbaatar Province",
+"names": [
+"Sükhbaatar Province",
+"Sükhbaatar",
+"Сүхбаатар аймаг",
+"Сүхбаатар",
+"Sukhbaatar",
+"Sühbaatar"
+],
+"capitals": [
+"Baruun-Urt"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-051",
+"info": {
+"abbr": "051",
+"kind": "Province",
+"pop": 63182,
+"popYear": "2020",
+"area": 82287,
+"flag": true,
+"facts": {
+"local": "Сүхбаатар аймаг",
+"wonder": "Shiliin Bogd, an extinct volcano on the steppe",
+"known": "The eastern steppe's horses, the Dariganga region",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The eastern steppe",
+"naadam": "Horse racing (the region's famous racehorses)"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "mn/MN-051",
+"notTypo": [
+"Selenge Province"
+],
+"capLL": [
+[
+113.279,
+46.681
+]
+]
+},
+{
+"iso": "MN-047",
+"id": "MN-047",
+"name": "Töv Province",
+"names": [
+"Töv Province",
+"Töv",
+"Төв аймаг",
+"Төв",
+"Tov",
+"Central Province"
+],
+"capitals": [
+"Zuunmod"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-047",
+"info": {
+"abbr": "047",
+"kind": "Province",
+"pop": 94250,
+"popYear": "2020",
+"area": 74042,
+"flag": true,
+"facts": {
+"local": "Төв аймаг",
+"landmark": "The Genghis Khan equestrian statue and Gorkhi-Terelj National Park",
+"known": "The aimag round Ulaanbaatar, Terelj and the giant Genghis statue",
+"wonder": "Gorkhi-Terelj National Park and Turtle Rock",
+"nomad": "Tourist ger camps at Terelj",
+"desert": "The Khentii foothills",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "mn/MN-047",
+"capLL": [
+[
+106.708,
+47.707
+]
+]
+},
+{
+"iso": "MN-1",
+"id": "MN-1",
+"name": "Ulaanbaatar",
+"names": [
+"Ulaanbaatar",
+"Ulan Bator",
+"Улаанбаатар",
+"Ulaanbaatar City",
+"UB"
+],
+"capitals": [
+"Ulaanbaatar",
+"Ulan Bator"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-1",
+"info": {
+"abbr": "1",
+"kind": "Capital city",
+"pop": 1539810,
+"popYear": "2020",
+"area": 4704,
+"flag": true,
+"facts": {
+"local": "Улаанбаатар (Ulaanbaatar)",
+"demonym": "Ulaanbaatarian",
+"dish": "Buuz (steamed dumplings) and khuushuur",
+"drink": "Airag (fermented mare's milk) and suutei tsai (milk tea)",
+"festival": "Naadam's opening at the National Sports Stadium (11 July)",
+"club": "Erchim FC",
+"river": "Tuul",
+"landmark": "Sükhbaatar Square, Gandan Monastery and the Zaisan memorial",
+"historic": "Founded as a moving monastery, Örgöö, in 1639; settled here in 1778",
+"known": "The world's coldest capital, home to half of all Mongolians",
+"company": "MIAT Mongolian Airlines and Mongolian Mining Corporation",
+"nomad": "The ger districts round the city",
+"desert": "The Bogd Khan mountain, a protected area since 1778",
+"naadam": "The national Naadam's wrestling and archery",
+"wonder": "Bogd Khan Uul and the Genghis Khan equestrian statue (Töv, nearby)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "mn/MN-1",
+"capLL": [
+[
+106.917,
+47.919
+]
+]
+},
+{
+"iso": "MN-046",
+"id": "MN-046",
+"name": "Uvs Province",
+"names": [
+"Uvs Province",
+"Uvs",
+"Увс аймаг",
+"Увс"
+],
+"capitals": [
+"Ulaangom"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-046",
+"info": {
+"abbr": "046",
+"kind": "Province",
+"pop": 83223,
+"popYear": "2020",
+"area": 69585,
+"flag": true,
+"facts": {
+"local": "Увс аймаг",
+"wonder": "Uvs Lake, Mongolia's largest lake",
+"unesco": "Uvs Nuur Basin (shared with Russia)",
+"known": "Uvs Lake and the far northwest",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "Desert, steppe and taiga round Uvs Lake",
+"naadam": "Wrestling"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "mn/MN-046",
+"capLL": [
+[
+92.067,
+49.981
+]
+]
+},
+{
+"iso": "MN-057",
+"id": "MN-057",
+"name": "Zavkhan Province",
+"names": [
+"Zavkhan Province",
+"Zavkhan",
+"Завхан аймаг",
+"Завхан",
+"Dzavhan",
+"Zavhan"
+],
+"capitals": [
+"Uliastai"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-057",
+"info": {
+"abbr": "057",
+"kind": "Province",
+"pop": 72823,
+"popYear": "2020",
+"area": 82456,
+"flag": true,
+"facts": {
+"local": "Завхан аймаг",
+"wonder": "Otgontenger, the sacred peak of the Khangai",
+"known": "Uliastai, an old Qing garrison town",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Khangai and sand dunes",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [
+"Russia"
+],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "mn/MN-057",
+"capLL": [
+[
+96.85,
+47.742
+]
+]
+},
+{
+"iso": "MN-053",
+"id": "MN-053",
+"name": "Ömnögovi Province",
+"names": [
+"Ömnögovi Province",
+"Ömnögovi",
+"Өмнөговь аймаг",
+"Өмнөговь",
+"Omnogovi",
+"South Gobi",
+"Ömnögobi"
+],
+"capitals": [
+"Dalanzadgad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-053",
+"info": {
+"abbr": "053",
+"kind": "Province",
+"pop": 69187,
+"popYear": "2020",
+"area": 165380,
+"flag": true,
+"facts": {
+"local": "Өмнөговь аймаг",
+"wonder": "Khongoryn Els sand dunes, the Flaming Cliffs (Bayanzag) and Yolyn Am's ice gorge",
+"historic": "Bayanzag, where the first dinosaur eggs were found (1923)",
+"known": "The Gobi's dunes, dinosaurs and the Oyu Tolgoi copper-gold mine",
+"company": "Oyu Tolgoi (copper and gold) and Tavan Tolgoi (coal)",
+"nomad": "Camel herders of the Gobi",
+"desert": "The Gobi: Khongoryn Els, the 'singing dunes'",
+"naadam": "Camel racing"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "mn/MN-053",
+"capLL": [
+[
+104.43,
+43.57
+]
+]
+},
+{
+"iso": "MN-055",
+"id": "MN-055",
+"name": "Övörkhangai Province",
+"names": [
+"Övörkhangai Province",
+"Övörkhangai",
+"Өвөрхангай аймаг",
+"Өвөрхангай",
+"Ovorkhangai",
+"Övörhangay"
+],
+"capitals": [
+"Arvaikheer"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MN-055",
+"info": {
+"abbr": "055",
+"kind": "Province",
+"pop": 116732,
+"popYear": "2020",
+"area": 62895,
+"flag": true,
+"facts": {
+"local": "Өвөрхангай аймаг",
+"landmark": "Erdene Zuu Monastery and Karakorum",
+"unesco": "Orkhon Valley Cultural Landscape",
+"historic": "Karakorum, the Mongol Empire's capital (13th century)",
+"known": "Karakorum, Erdene Zuu and the Orkhon waterfall",
+"nomad": "Herders on horseback in gers; about a quarter of Mongolians still live nomadic lives",
+"desert": "The Khangai mountains and the Orkhon valley",
+"naadam": "Horse racing"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "mn/MN-055",
+"capLL": [
+[
+102.775,
+46.264
+]
+]
+}
+]

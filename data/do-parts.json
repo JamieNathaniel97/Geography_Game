@@ -1,0 +1,1462 @@
+[
+{
+"iso": "DO-02",
+"id": "DO-02",
+"name": "Azua",
+"names": [
+"Azua",
+"Azua Province",
+"Provincia de Azua"
+],
+"capitals": [
+"Azua",
+"Azua de Compostela"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 236478,
+"popYear": "2022",
+"area": 2532,
+"flag": false,
+"facts": {
+"local": "Provincia de Azua",
+"known": "The dry south's melons and the Battle of 19 March (1844)",
+"colonial": "Azua de Compostela, founded in 1504"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 32
+},
+"flagKey": "do/DO-02",
+"capLL": [
+[
+-70.736,
+18.453
+]
+]
+},
+{
+"iso": "DO-03",
+"id": "DO-03",
+"name": "Baoruco",
+"names": [
+"Baoruco",
+"Baoruco Province",
+"Provincia de Baoruco",
+"Bahoruco"
+],
+"capitals": [
+"Neiba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 108717,
+"popYear": "2022",
+"area": 1282,
+"flag": false,
+"facts": {
+"local": "Provincia de Baoruco",
+"known": "Neiba's grapes, near Lake Enriquillo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 32
+},
+"flagKey": "do/DO-03",
+"capLL": [
+[
+-71.42,
+18.483
+]
+]
+},
+{
+"iso": "DO-04",
+"id": "DO-04",
+"name": "Barahona",
+"names": [
+"Barahona",
+"Barahona Province",
+"Provincia de Barahona"
+],
+"capitals": [
+"Barahona",
+"Santa Cruz de Barahona"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 150884,
+"popYear": "2022",
+"area": 1739,
+"flag": false,
+"facts": {
+"local": "Provincia de Barahona",
+"known": "Larimar, a blue stone found only here, and the southwest's coast",
+"beach": "San Rafael and Los Patos beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 32
+},
+"flagKey": "do/DO-04",
+"capLL": [
+[
+-71.1,
+18.208
+]
+]
+},
+{
+"iso": "DO-05",
+"id": "DO-05",
+"name": "Dajabón",
+"names": [
+"Dajabón",
+"Dajabon",
+"Dajabón Province",
+"Provincia de Dajabón"
+],
+"capitals": [
+"Dajabón",
+"Dajabon"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 74809,
+"popYear": "2022",
+"area": 1021,
+"flag": false,
+"facts": {
+"local": "Provincia de Dajabón",
+"known": "The binational market with Haiti at Dajabón and the Massacre River"
+},
+"coastal": false,
+"borders": [
+"Haiti"
+],
+"areaRank": 23,
+"of": 32
+},
+"flagKey": "do/DO-05",
+"capLL": [
+[
+-71.708,
+19.549
+]
+]
+},
+{
+"iso": "DO-06",
+"id": "DO-06",
+"name": "Duarte",
+"names": [
+"Duarte",
+"Duarte Province",
+"Provincia de Duarte"
+],
+"capitals": [
+"San Francisco de Macorís",
+"San Francisco de Macoris"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 308353,
+"popYear": "2022",
+"area": 1605,
+"flag": false,
+"facts": {
+"local": "Provincia de Duarte",
+"known": "San Francisco de Macorís, cocoa and rice",
+"baseball": "Gigantes del Cibao"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 32
+},
+"flagKey": "do/DO-06",
+"capLL": [
+[
+-70.253,
+19.301
+]
+]
+},
+{
+"iso": "DO-08",
+"id": "DO-08",
+"name": "El Seibo",
+"names": [
+"El Seibo",
+"El Seibo Province",
+"Provincia de El Seibo",
+"El Seybo"
+],
+"capitals": [
+"El Seibo",
+"Santa Cruz del Seibo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 99168,
+"popYear": "2022",
+"area": 1787,
+"flag": false,
+"facts": {
+"local": "Provincia de El Seibo",
+"known": "Cattle ranches and sugar; one of the oldest towns (1502)",
+"colonial": "Santa Cruz del Seibo, founded in 1502"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 32
+},
+"flagKey": "do/DO-08",
+"capLL": [
+[
+-69.039,
+18.765
+]
+]
+},
+{
+"iso": "DO-07",
+"id": "DO-07",
+"name": "Elías Piña",
+"names": [
+"Elías Piña",
+"Elias Pina",
+"Elías Piña Province",
+"Provincia de Elías Piña",
+"La Estrelleta"
+],
+"capitals": [
+"Comendador"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 64615,
+"popYear": "2022",
+"area": 1426,
+"flag": false,
+"facts": {
+"local": "Provincia de Elías Piña",
+"known": "The border market of Comendador"
+},
+"coastal": false,
+"borders": [
+"Haiti"
+],
+"areaRank": 14,
+"of": 32
+},
+"flagKey": "do/DO-07",
+"anchorLL": [
+-71.55,
+19.172
+],
+"capLL": [
+[
+-71.698,
+18.877
+]
+]
+},
+{
+"iso": "DO-09",
+"id": "DO-09",
+"name": "Espaillat",
+"names": [
+"Espaillat",
+"Espaillat Province",
+"Provincia de Espaillat"
+],
+"capitals": [
+"Moca"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 233636,
+"popYear": "2022",
+"area": 839,
+"flag": false,
+"facts": {
+"local": "Provincia de Espaillat",
+"known": "Moca, home of the 1858 Moca Constitution"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 27,
+"of": 32
+},
+"flagKey": "do/DO-09",
+"anchorLL": [
+-70.512,
+19.437
+],
+"capLL": [
+[
+-70.521,
+19.394
+]
+]
+},
+{
+"iso": "DO-30",
+"id": "DO-30",
+"name": "Hato Mayor",
+"names": [
+"Hato Mayor",
+"Hato Mayor Province",
+"Provincia de Hato Mayor"
+],
+"capitals": [
+"Hato Mayor del Rey",
+"Hato Mayor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-30",
+"info": {
+"abbr": "30",
+"kind": "Province",
+"pop": 100134,
+"popYear": "2022",
+"area": 1329,
+"flag": false,
+"facts": {
+"local": "Provincia de Hato Mayor",
+"known": "Citrus and cattle, and Los Haitises's edge"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 32
+},
+"flagKey": "do/DO-30",
+"anchorLL": [
+-69.331,
+18.734
+],
+"capLL": [
+[
+-69.257,
+18.763
+]
+]
+},
+{
+"iso": "DO-19",
+"id": "DO-19",
+"name": "Hermanas Mirabal",
+"names": [
+"Hermanas Mirabal",
+"Hermanas Mirabal Province",
+"Provincia de Hermanas Mirabal",
+"Hermanas",
+"Salcedo Province"
+],
+"capitals": [
+"Salcedo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 96442,
+"popYear": "2022",
+"area": 440,
+"flag": false,
+"facts": {
+"local": "Provincia de Hermanas Mirabal",
+"known": "The Mirabal sisters, murdered under Trujillo in 1960 (25 November, the International Day against violence against women)",
+"landmark": "The Mirabal Sisters Museum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 31,
+"of": 32
+},
+"flagKey": "do/DO-19",
+"anchorLL": [
+-70.378,
+19.429
+],
+"capLL": [
+[
+-70.418,
+19.377
+]
+]
+},
+{
+"iso": "DO-10",
+"id": "DO-10",
+"name": "Independencia",
+"names": [
+"Independencia",
+"Independencia Province",
+"Provincia de Independencia"
+],
+"capitals": [
+"Jimaní",
+"Jimani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 60692,
+"popYear": "2022",
+"area": 2006,
+"flag": false,
+"facts": {
+"local": "Provincia de Independencia",
+"wonder": "Lake Enriquillo, 40 m below sea level, with crocodiles and iguanas",
+"known": "Lake Enriquillo, the lowest point in the Caribbean"
+},
+"coastal": false,
+"borders": [
+"Haiti"
+],
+"areaRank": 8,
+"of": 32
+},
+"flagKey": "do/DO-10",
+"capLL": [
+[
+-71.85,
+18.493
+]
+]
+},
+{
+"iso": "DO-11",
+"id": "DO-11",
+"name": "La Altagracia",
+"names": [
+"La Altagracia",
+"La Altagracia Province",
+"Provincia de La Altagracia"
+],
+"capitals": [
+"Higüey",
+"Higuey",
+"Salvaleón de Higüey"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 446060,
+"popYear": "2022",
+"area": 3010,
+"flag": false,
+"facts": {
+"local": "Provincia de La Altagracia",
+"landmark": "Punta Cana's beaches and Higüey's basilica",
+"known": "Punta Cana and Bávaro, the Caribbean's biggest resort area",
+"beach": "Punta Cana and Bávaro",
+"colonial": "The Basilica of Our Lady of Altagracia, patroness of the nation",
+"wonder": "Isla Saona (East National Park)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 32
+},
+"flagKey": "do/DO-11",
+"capLL": [
+[
+-68.707,
+18.615
+]
+]
+},
+{
+"iso": "DO-12",
+"id": "DO-12",
+"name": "La Romana",
+"names": [
+"La Romana",
+"La Romana Province",
+"Provincia de La Romana"
+],
+"capitals": [
+"La Romana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-12",
+"info": {
+"abbr": "12",
+"kind": "Province",
+"pop": 287915,
+"popYear": "2022",
+"area": 654,
+"flag": false,
+"facts": {
+"local": "Provincia de La Romana",
+"landmark": "Altos de Chavón, a replica Mediterranean village",
+"known": "Casa de Campo, sugar and Altos de Chavón",
+"beach": "Bayahíbe and Isla Saona",
+"baseball": "Toros del Este",
+"company": "Central Romana (sugar)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 30,
+"of": 32
+},
+"flagKey": "do/DO-12",
+"capLL": [
+[
+-68.973,
+18.427
+]
+]
+},
+{
+"iso": "DO-13",
+"id": "DO-13",
+"name": "La Vega",
+"names": [
+"La Vega",
+"La Vega Province",
+"Provincia de La Vega"
+],
+"capitals": [
+"La Vega",
+"Concepción de La Vega"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 442720,
+"popYear": "2022",
+"area": 2287,
+"flag": false,
+"facts": {
+"local": "Provincia de La Vega",
+"high": "Pico Duarte (3,098 m), the Caribbean's highest, on the border with San Juan",
+"landmark": "Jarabacoa's mountains and La Vega Vieja's ruins",
+"festival": "La Vega's Carnival, the country's most famous",
+"known": "Its Carnival, Jarabacoa and Constanza's 'Dominican Alps'",
+"colonial": "La Vega Vieja, Columbus's fort"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 32
+},
+"flagKey": "do/DO-13",
+"capLL": [
+[
+-70.529,
+19.222
+]
+]
+},
+{
+"iso": "DO-14",
+"id": "DO-14",
+"name": "María Trinidad Sánchez",
+"names": [
+"María Trinidad Sánchez",
+"Maria Trinidad Sanchez",
+"María Trinidad Sánchez Province",
+"Provincia de María Trinidad Sánchez"
+],
+"capitals": [
+"Nagua"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 156633,
+"popYear": "2022",
+"area": 1272,
+"flag": false,
+"facts": {
+"local": "Provincia de María Trinidad Sánchez",
+"known": "Nagua and the northeast coast",
+"beach": "Playa Grande and Cabrera's coves"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 32
+},
+"flagKey": "do/DO-14",
+"capLL": [
+[
+-69.848,
+19.383
+]
+]
+},
+{
+"iso": "DO-28",
+"id": "DO-28",
+"name": "Monseñor Nouel",
+"names": [
+"Monseñor Nouel",
+"Monsenor Nouel",
+"Monseñor Nouel Province",
+"Provincia de Monseñor Nouel"
+],
+"capitals": [
+"Bonao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-28",
+"info": {
+"abbr": "28",
+"kind": "Province",
+"pop": 195547,
+"popYear": "2022",
+"area": 992,
+"flag": true,
+"facts": {
+"local": "Provincia de Monseñor Nouel",
+"known": "Bonao's nickel mine (Falconbridge) and rivers"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 32
+},
+"flagKey": "do/DO-28",
+"capLL": [
+[
+-70.409,
+18.936
+]
+]
+},
+{
+"iso": "DO-15",
+"id": "DO-15",
+"name": "Monte Cristi",
+"names": [
+"Monte Cristi",
+"Monte Cristi Province",
+"Provincia de Monte Cristi",
+"Montecristi"
+],
+"capitals": [
+"Monte Cristi",
+"San Fernando de Monte Cristi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 123519,
+"popYear": "2022",
+"area": 1924,
+"flag": false,
+"facts": {
+"local": "Provincia de Monte Cristi",
+"landmark": "El Morro, a flat-topped mesa by the sea",
+"known": "El Morro, salt pans and Montecristi National Park",
+"beach": "Cayos Siete Hermanos"
+},
+"coastal": true,
+"borders": [
+"Haiti"
+],
+"areaRank": 9,
+"of": 32
+},
+"flagKey": "do/DO-15",
+"capLL": [
+[
+-71.645,
+19.848
+]
+]
+},
+{
+"iso": "DO-29",
+"id": "DO-29",
+"name": "Monte Plata",
+"names": [
+"Monte Plata",
+"Monte Plata Province",
+"Provincia de Monte Plata"
+],
+"capitals": [
+"Monte Plata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-29",
+"info": {
+"abbr": "29",
+"kind": "Province",
+"pop": 205499,
+"popYear": "2022",
+"area": 2632,
+"flag": false,
+"facts": {
+"local": "Provincia de Monte Plata",
+"known": "Salto Alto waterfall and cocoa",
+"wonder": "Los Haitises National Park (part)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 32
+},
+"flagKey": "do/DO-29",
+"capLL": [
+[
+-69.784,
+18.807
+]
+]
+},
+{
+"iso": "DO-01",
+"id": "DO-01",
+"name": "National District",
+"names": [
+"National District",
+"Distrito Nacional",
+"DN",
+"Santo Domingo de Guzmán",
+"Santo Domingo de Guzman"
+],
+"capitals": [
+"Santo Domingo",
+"Santo Domingo de Guzmán"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-01",
+"info": {
+"abbr": "01",
+"kind": "National District (the capital city)",
+"pop": 1029110,
+"popYear": "2022",
+"area": 104,
+"flag": false,
+"facts": {
+"local": "Distrito Nacional",
+"demonym": "Capitaleño",
+"dish": "La bandera (rice, beans and meat) and sancocho",
+"drink": "Mamajuana and Presidente beer",
+"festival": "Carnival in February and the Merengue Festival",
+"club": "Tigres del Licey and Leones del Escogido (baseball)",
+"river": "Ozama",
+"landmark": "The Colonial Zone: the first cathedral and the Alcázar de Colón",
+"unesco": "Colonial City of Santo Domingo",
+"historic": "Founded in 1496, the oldest European city in the Americas",
+"known": "The capital and its Colonial Zone",
+"company": "Banco Popular and Cervecería Nacional Dominicana",
+"colonial": "The Cathedral of Santa María la Menor (1540), the oldest in the Americas",
+"baseball": "Licey and Escogido play at the Estadio Quisqueya",
+"beach": "The Malecón seafront"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 32,
+"of": 32
+},
+"flagKey": "do/DO-01",
+"anchorLL": [
+-69.945,
+18.474
+],
+"notTypo": [
+"Santo Domingo"
+],
+"capLL": [
+[
+-69.931,
+18.486
+]
+]
+},
+{
+"iso": "DO-16",
+"id": "DO-16",
+"name": "Pedernales",
+"names": [
+"Pedernales",
+"Pedernales Province",
+"Provincia de Pedernales"
+],
+"capitals": [
+"Pedernales"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 34375,
+"popYear": "2022",
+"area": 2075,
+"flag": false,
+"facts": {
+"local": "Provincia de Pedernales",
+"wonder": "Bahía de las Águilas and Jaragua National Park",
+"known": "The wild southwest, its empty beaches and new tourism",
+"beach": "Bahía de las Águilas"
+},
+"coastal": true,
+"borders": [
+"Haiti"
+],
+"areaRank": 7,
+"of": 32
+},
+"flagKey": "do/DO-16",
+"capLL": [
+[
+-71.744,
+18.038
+]
+]
+},
+{
+"iso": "DO-17",
+"id": "DO-17",
+"name": "Peravia",
+"names": [
+"Peravia",
+"Peravia Province",
+"Provincia de Peravia"
+],
+"capitals": [
+"Baní",
+"Bani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 209372,
+"popYear": "2022",
+"area": 792,
+"flag": false,
+"facts": {
+"local": "Provincia de Peravia",
+"wonder": "The Baní sand dunes",
+"known": "Baní's mangoes and dunes",
+"person": "Máximo Gómez (Cuban independence general, born in Baní)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 29,
+"of": 32
+},
+"flagKey": "do/DO-17",
+"capLL": [
+[
+-70.331,
+18.28
+]
+]
+},
+{
+"iso": "DO-18",
+"id": "DO-18",
+"name": "Puerto Plata",
+"names": [
+"Puerto Plata",
+"Puerto Plata Province",
+"Provincia de Puerto Plata"
+],
+"capitals": [
+"Puerto Plata",
+"San Felipe de Puerto Plata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 388354,
+"popYear": "2022",
+"area": 1853,
+"flag": false,
+"facts": {
+"local": "Provincia de Puerto Plata",
+"landmark": "The Mount Isabel de Torres cable car and Fort San Felipe",
+"known": "The Amber Coast's resorts, Cabarete's kitesurfing and the 27 waterfalls of Damajagua",
+"beach": "Sosúa and Cabarete",
+"colonial": "Fort San Felipe (1577)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 32
+},
+"flagKey": "do/DO-18",
+"capLL": [
+[
+-70.694,
+19.793
+]
+]
+},
+{
+"iso": "DO-20",
+"id": "DO-20",
+"name": "Samaná",
+"names": [
+"Samaná",
+"Samana",
+"Samaná Province",
+"Provincia de Samaná"
+],
+"capitals": [
+"Samaná",
+"Samana",
+"Santa Bárbara de Samaná"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 111990,
+"popYear": "2022",
+"area": 854,
+"flag": false,
+"facts": {
+"local": "Provincia de Samaná",
+"wonder": "Humpback whales in Samaná Bay (January to March) and Los Haitises National Park",
+"known": "Whales, Las Terrenas' beaches and El Limón waterfall",
+"beach": "Las Terrenas and Playa Rincón",
+"dialect": "Samaná English, from freed African-Americans who came in 1824"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 26,
+"of": 32
+},
+"flagKey": "do/DO-20",
+"anchorLL": [
+-69.406,
+19.255
+],
+"capLL": [
+[
+-69.336,
+19.206
+]
+]
+},
+{
+"iso": "DO-21",
+"id": "DO-21",
+"name": "San Cristóbal",
+"names": [
+"San Cristóbal",
+"San Cristobal",
+"San Cristóbal Province",
+"Provincia de San Cristóbal"
+],
+"capitals": [
+"San Cristóbal",
+"San Cristobal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 688828,
+"popYear": "2022",
+"area": 1266,
+"flag": false,
+"facts": {
+"local": "Provincia de San Cristóbal",
+"known": "Its Constitution (signed here in 1844) and Najayo beach",
+"person": "Rafael Trujillo (dictator, born in San Cristóbal)",
+"beach": "Najayo and Palenque"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 32
+},
+"flagKey": "do/DO-21",
+"capLL": [
+[
+-70.107,
+18.417
+]
+]
+},
+{
+"iso": "DO-31",
+"id": "DO-31",
+"name": "San José de Ocoa",
+"names": [
+"San José de Ocoa",
+"San Jose de Ocoa",
+"San José de Ocoa Province",
+"Provincia de San José de Ocoa",
+"Ocoa"
+],
+"capitals": [
+"San José de Ocoa",
+"San Jose de Ocoa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-31",
+"info": {
+"abbr": "31",
+"kind": "Province",
+"pop": 69081,
+"popYear": "2022",
+"area": 855,
+"flag": false,
+"facts": {
+"local": "Provincia de San José de Ocoa",
+"known": "Mountain coffee and potatoes"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 25,
+"of": 32
+},
+"flagKey": "do/DO-31",
+"capLL": [
+[
+-70.506,
+18.546
+]
+]
+},
+{
+"iso": "DO-22",
+"id": "DO-22",
+"name": "San Juan",
+"names": [
+"San Juan",
+"San Juan Province",
+"Provincia de San Juan"
+],
+"capitals": [
+"San Juan de la Maguana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 244668,
+"popYear": "2022",
+"area": 3569,
+"flag": false,
+"facts": {
+"local": "Provincia de San Juan",
+"high": "Pico Duarte (shared)",
+"known": "The San Juan valley's beans and the Corral de los Indios",
+"colonial": "San Juan de la Maguana, Anacaona's chiefdom"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 32
+},
+"flagKey": "do/DO-22",
+"capLL": [
+[
+-71.23,
+18.806
+]
+]
+},
+{
+"iso": "DO-23",
+"id": "DO-23",
+"name": "San Pedro de Macorís",
+"names": [
+"San Pedro de Macorís",
+"San Pedro de Macoris",
+"San Pedro de Macorís Province",
+"Provincia de San Pedro de Macorís"
+],
+"capitals": [
+"San Pedro de Macorís",
+"San Pedro de Macoris"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 337145,
+"popYear": "2022",
+"area": 1255,
+"flag": false,
+"facts": {
+"local": "Provincia de San Pedro de Macorís",
+"known": "'The cradle of shortstops', sugar mills and Cocolo culture",
+"festival": "The Guloya dance-drama (UNESCO intangible heritage)",
+"baseball": "Sammy Sosa and Robinson Canó came from here",
+"beach": "Juan Dolio",
+"dialect": "Cocolo heritage (English-speaking Caribbean migrants)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 32
+},
+"flagKey": "do/DO-23",
+"anchorLL": [
+-69.479,
+18.562
+],
+"capLL": [
+[
+-69.307,
+18.461
+]
+]
+},
+{
+"iso": "DO-25",
+"id": "DO-25",
+"name": "Santiago",
+"names": [
+"Santiago",
+"Santiago Province",
+"Provincia de Santiago"
+],
+"capitals": [
+"Santiago de los Caballeros",
+"Santiago"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 1074684,
+"popYear": "2022",
+"area": 2837,
+"flag": false,
+"facts": {
+"local": "Provincia de Santiago",
+"landmark": "The Monument to the Heroes of the Restoration",
+"known": "Santiago de los Caballeros, the second city and tobacco capital",
+"city": "Santiago de los Caballeros",
+"company": "Cigar factories and the free-trade zones",
+"festival": "Santiago's Carnival with its lechones masks",
+"baseball": "The Águilas Cibaeñas",
+"colonial": "Santiago, founded in 1495"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 32
+},
+"flagKey": "do/DO-25",
+"capLL": [
+[
+-70.697,
+19.451
+]
+]
+},
+{
+"iso": "DO-26",
+"id": "DO-26",
+"name": "Santiago Rodríguez",
+"names": [
+"Santiago Rodríguez",
+"Santiago Rodriguez",
+"Santiago Rodríguez Province",
+"Provincia de Santiago Rodríguez"
+],
+"capitals": [
+"Sabaneta",
+"San Ignacio de Sabaneta"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-26",
+"info": {
+"abbr": "26",
+"kind": "Province",
+"pop": 64635,
+"popYear": "2022",
+"area": 1111,
+"flag": false,
+"facts": {
+"local": "Provincia de Santiago Rodríguez",
+"known": "Sabaneta and its 1863 Restoration War history"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 32
+},
+"flagKey": "do/DO-26",
+"capLL": [
+[
+-71.343,
+19.476
+]
+]
+},
+{
+"iso": "DO-32",
+"id": "DO-32",
+"name": "Santo Domingo",
+"names": [
+"Santo Domingo",
+"Santo Domingo Province",
+"Provincia de Santo Domingo"
+],
+"capitals": [
+"Santo Domingo Este"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-32",
+"info": {
+"abbr": "32",
+"kind": "Province",
+"pop": 2769589,
+"popYear": "2022",
+"area": 1302,
+"flag": false,
+"facts": {
+"local": "Provincia de Santo Domingo",
+"landmark": "The Columbus Lighthouse (Faro a Colón) and Los Tres Ojos caves",
+"known": "The capital's suburbs round the National District, and Boca Chica's beach",
+"beach": "Boca Chica",
+"colonial": "The Columbus Lighthouse, said to hold his remains"
+},
+"capNote": "Santo Domingo Este (the National District, the capital, is a separate part)",
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 32
+},
+"flagKey": "do/DO-32",
+"notTypo": [
+"National District"
+],
+"capLL": [
+[
+-69.857,
+18.488
+]
+]
+},
+{
+"iso": "DO-24",
+"id": "DO-24",
+"name": "Sánchez Ramírez",
+"names": [
+"Sánchez Ramírez",
+"Sanchez Ramirez",
+"Sánchez Ramírez Province",
+"Provincia de Sánchez Ramírez"
+],
+"capitals": [
+"Cotuí",
+"Cotui"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 162638,
+"popYear": "2022",
+"area": 1196,
+"flag": false,
+"facts": {
+"local": "Provincia de Sánchez Ramírez",
+"known": "Pueblo Viejo, one of the world's largest gold mines, and Hatillo dam"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 32
+},
+"flagKey": "do/DO-24",
+"capLL": [
+[
+-70.152,
+19.054
+]
+]
+},
+{
+"iso": "DO-27",
+"id": "DO-27",
+"name": "Valverde",
+"names": [
+"Valverde",
+"Valverde Province",
+"Provincia de Valverde"
+],
+"capitals": [
+"Mao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DO-27",
+"info": {
+"abbr": "27",
+"kind": "Province",
+"pop": 183738,
+"popYear": "2022",
+"area": 823,
+"flag": false,
+"facts": {
+"local": "Provincia de Valverde",
+"known": "Mao's rice and bananas"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 28,
+"of": 32
+},
+"flagKey": "do/DO-27",
+"capLL": [
+[
+-71.078,
+19.552
+]
+]
+}
+]

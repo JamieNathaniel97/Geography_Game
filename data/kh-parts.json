@@ -1,0 +1,1159 @@
+[
+{
+"iso": "KH-1",
+"id": "KH-1",
+"name": "Banteay Meanchey",
+"names": [
+"Banteay Meanchey",
+"Banteay Meanchey Province",
+"Bantey Meanchey",
+"Banteay Mean Chey"
+],
+"capitals": [
+"Serei Saophoan",
+"Sisophon"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-1",
+"info": {
+"abbr": "1",
+"kind": "Province",
+"pop": 898484,
+"popYear": "2024",
+"area": 6679,
+"flag": false,
+"facts": {
+"known": "The Poipet border crossing to Thailand and Banteay Chhmar",
+"temple": "Banteay Chhmar's carved temple",
+"history": "Banteay Chhmar, Jayavarman VII's temple",
+"local": "បន្ទាយមានជ័យ (Banteay Meanchey)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 12,
+"of": 25
+},
+"flagKey": "kh/KH-1",
+"capLL": [
+[
+102.974,
+13.585
+]
+]
+},
+{
+"iso": "KH-2",
+"id": "KH-2",
+"name": "Battambang",
+"names": [
+"Battambang",
+"Battambang Province",
+"Batdambang"
+],
+"capitals": [
+"Battambang"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-2",
+"info": {
+"abbr": "2",
+"kind": "Province",
+"pop": 1132017,
+"popYear": "2024",
+"area": 11702,
+"flag": false,
+"facts": {
+"landmark": "The bamboo train and Wat Banan",
+"known": "Battambang, the rice bowl, its colonial houses and the Phare circus",
+"temple": "Wat Banan and Phnom Sampov",
+"river": "The Sangkae river",
+"history": "Phnom Sampov's Killing Caves",
+"city": "Battambang",
+"local": "បាត់ដំបង (Battambang)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 5,
+"of": 25
+},
+"flagKey": "kh/KH-2",
+"capLL": [
+[
+103.198,
+13.095
+]
+]
+},
+{
+"iso": "KH-3",
+"id": "KH-3",
+"name": "Kampong Cham",
+"names": [
+"Kampong Cham",
+"Kampong Cham Province",
+"Kompong Cham"
+],
+"capitals": [
+"Kampong Cham"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-3",
+"info": {
+"abbr": "3",
+"kind": "Province",
+"pop": 1062914,
+"popYear": "2024",
+"area": 4549,
+"flag": false,
+"facts": {
+"known": "Kampong Cham on the Mekong and the bamboo bridge to Koh Paen",
+"temple": "Wat Nokor",
+"river": "The Mekong",
+"local": "កំពង់ចាម (Kampong Cham)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 25
+},
+"flagKey": "kh/KH-3",
+"notTypo": [
+"Kampong Chhnang"
+],
+"capLL": [
+[
+105.465,
+11.993
+]
+]
+},
+{
+"iso": "KH-4",
+"id": "KH-4",
+"name": "Kampong Chhnang",
+"names": [
+"Kampong Chhnang",
+"Kampong Chhnang Province",
+"Kompong Chhnang"
+],
+"capitals": [
+"Kampong Chhnang"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-4",
+"info": {
+"abbr": "4",
+"kind": "Province",
+"pop": 604895,
+"popYear": "2024",
+"area": 5521,
+"flag": false,
+"facts": {
+"known": "Pottery and the Tonlé Sap's floating villages",
+"river": "The Tonlé Sap river",
+"local": "កំពង់ឆ្នាំង (Kampong Chhnang)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 25
+},
+"flagKey": "kh/KH-4",
+"notTypo": [
+"Kampong Cham"
+],
+"capLL": [
+[
+104.667,
+12.25
+]
+]
+},
+{
+"iso": "KH-5",
+"id": "KH-5",
+"name": "Kampong Speu",
+"names": [
+"Kampong Speu",
+"Kampong Speu Province",
+"Kompong Speu"
+],
+"capitals": [
+"Chbar Mon",
+"Kampong Speu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-5",
+"info": {
+"abbr": "5",
+"kind": "Province",
+"pop": 924175,
+"popYear": "2024",
+"area": 7017,
+"flag": false,
+"facts": {
+"known": "Chbar Mon, palm sugar, Kirirom and Oudong, the old royal capital (1618-1866)",
+"wonder": "Kirirom National Park's pine forest",
+"river": "The Prek Thnot",
+"local": "កំពង់ស្ពឺ (Kampong Speu)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 25
+},
+"flagKey": "kh/KH-5",
+"capLL": [
+[
+104.531,
+11.459
+]
+]
+},
+{
+"iso": "KH-6",
+"id": "KH-6",
+"name": "Kampong Thom",
+"names": [
+"Kampong Thom",
+"Kampong Thom Province",
+"Kompong Thom"
+],
+"capitals": [
+"Kampong Thom",
+"Stueng Saen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-6",
+"info": {
+"abbr": "6",
+"kind": "Province",
+"pop": 807254,
+"popYear": "2024",
+"area": 13814,
+"flag": false,
+"facts": {
+"unesco": "Sambor Prei Kuk, the pre-Angkorian capital of Isanapura",
+"known": "Sambor Prei Kuk and the Tonlé Sap's east shore",
+"temple": "Sambor Prei Kuk's brick temples",
+"river": "The Stung Sen and the Tonlé Sap",
+"history": "Isanapura, capital of the Chenla kingdom (7th century)",
+"local": "កំពង់ធំ (Kampong Thom)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 25
+},
+"flagKey": "kh/KH-6",
+"capLL": [
+[
+104.889,
+12.712
+]
+]
+},
+{
+"iso": "KH-7",
+"id": "KH-7",
+"name": "Kampot",
+"names": [
+"Kampot",
+"Kampot Province"
+],
+"capitals": [
+"Kampot"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-7",
+"info": {
+"abbr": "7",
+"kind": "Province",
+"pop": 682987,
+"popYear": "2024",
+"area": 4873,
+"flag": false,
+"facts": {
+"wonder": "Bokor National Park and its abandoned hill station",
+"known": "Kampot pepper, salt pans and the Bokor hill station",
+"temple": "The caves of Phnom Chhnork",
+"river": "The Kampong Bay river",
+"history": "The French Bokor hill station (1920s)",
+"drink": "Kampot pepper (a protected origin) with crab at Kep",
+"local": "កំពត (Kampot)"
+},
+"coastal": true,
+"borders": [
+"Vietnam"
+],
+"areaRank": 17,
+"of": 25
+},
+"flagKey": "kh/KH-7",
+"capLL": [
+[
+104.181,
+10.61
+]
+]
+},
+{
+"iso": "KH-8",
+"id": "KH-8",
+"name": "Kandal",
+"names": [
+"Kandal",
+"Kandal Province"
+],
+"capitals": [
+"Ta Khmau",
+"Takhmao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-8",
+"info": {
+"abbr": "8",
+"kind": "Province",
+"pop": 1352198,
+"popYear": "2024",
+"area": 3179,
+"flag": false,
+"facts": {
+"known": "The province round Phnom Penh, Ta Khmau and silk-weaving islands",
+"river": "The Mekong and the Bassac",
+"local": "កណ្ដាល (Kandal)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 20,
+"of": 25
+},
+"flagKey": "kh/KH-8",
+"capLL": [
+[
+104.944,
+11.483
+]
+]
+},
+{
+"iso": "KH-23",
+"id": "KH-23",
+"name": "Kep",
+"names": [
+"Kep",
+"Kep Province",
+"Kaeb"
+],
+"capitals": [
+"Kep"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-23",
+"info": {
+"abbr": "23",
+"kind": "Province",
+"pop": 48772,
+"popYear": "2024",
+"area": 336,
+"flag": false,
+"facts": {
+"known": "Kep's crab market and old seaside villas",
+"wonder": "Rabbit Island (Koh Tonsay)",
+"river": "The Gulf of Thailand",
+"history": "Kep-sur-Mer, the French resort",
+"local": "កែប (Kep)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 25,
+"of": 25
+},
+"flagKey": "kh/KH-23",
+"anchorLL": [
+104.34,
+10.534
+],
+"capLL": [
+[
+104.317,
+10.483
+]
+]
+},
+{
+"iso": "KH-9",
+"id": "KH-9",
+"name": "Koh Kong",
+"names": [
+"Koh Kong",
+"Koh Kong Province",
+"Kaoh Kong"
+],
+"capitals": [
+"Koh Kong",
+"Khemarak Phoumin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-9",
+"info": {
+"abbr": "9",
+"kind": "Province",
+"pop": 140962,
+"popYear": "2024",
+"area": 10090,
+"flag": false,
+"facts": {
+"wonder": "The Cardamom Mountains and the Koh Kong coast's mangroves",
+"known": "The Cardamoms, Koh Kong island and the Thai border",
+"river": "The Tatai river's waterfall",
+"local": "កោះកុង (Koh Kong)"
+},
+"coastal": true,
+"borders": [
+"Thailand"
+],
+"areaRank": 10,
+"of": 25
+},
+"flagKey": "kh/KH-9",
+"capLL": [
+[
+102.983,
+11.617
+]
+]
+},
+{
+"iso": "KH-10",
+"id": "KH-10",
+"name": "Kratié",
+"names": [
+"Kratié",
+"Kratie",
+"Kratié Province",
+"Kratie Province",
+"Kracheh"
+],
+"capitals": [
+"Kratié",
+"Kratie"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 441078,
+"popYear": "2024",
+"area": 11094,
+"flag": false,
+"facts": {
+"known": "Irrawaddy dolphins in the Mekong at Kampi",
+"wonder": "The Mekong's Irrawaddy dolphins",
+"river": "The Mekong",
+"temple": "Wat Sasar Muoy Roy (the 100-pillar pagoda)",
+"local": "ក្រចេះ (Kratié)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 6,
+"of": 25
+},
+"flagKey": "kh/KH-10",
+"capLL": [
+[
+106.017,
+12.483
+]
+]
+},
+{
+"iso": "KH-11",
+"id": "KH-11",
+"name": "Mondulkiri",
+"names": [
+"Mondulkiri",
+"Mondulkiri Province",
+"Mondul Kiri"
+],
+"capitals": [
+"Senmonorom",
+"Saen Monourom",
+"Sen Monorom"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-11",
+"info": {
+"abbr": "11",
+"kind": "Province",
+"pop": 93657,
+"popYear": "2024",
+"area": 14288,
+"flag": false,
+"facts": {
+"dialect": "Bunong (Phnong), the main highland people",
+"wonder": "Bou Sra waterfall",
+"known": "The highland province of the Bunong, elephants and waterfalls",
+"river": "The Srepok",
+"local": "មណ្ឌលគិរី (Mondulkiri)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 1,
+"of": 25
+},
+"flagKey": "kh/KH-11",
+"capLL": [
+[
+107.2,
+12.45
+]
+]
+},
+{
+"iso": "KH-22",
+"id": "KH-22",
+"name": "Oddar Meanchey",
+"names": [
+"Oddar Meanchey",
+"Oddar Meanchey Province",
+"Otdar Mean Chey"
+],
+"capitals": [
+"Samraong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-22",
+"info": {
+"abbr": "22",
+"kind": "Province",
+"pop": 267703,
+"popYear": "2024",
+"area": 6158,
+"flag": false,
+"facts": {
+"known": "The Dângrêk mountains on the Thai border and Anlong Veng",
+"history": "Anlong Veng, the Khmer Rouge's last stronghold and Pol Pot's grave",
+"local": "ឧត្ដរមានជ័យ (Oddar Meanchey)"
+},
+"coastal": false,
+"borders": [
+"Thailand"
+],
+"areaRank": 13,
+"of": 25
+},
+"flagKey": "kh/KH-22",
+"capLL": [
+[
+103.517,
+14.183
+]
+]
+},
+{
+"iso": "KH-24",
+"id": "KH-24",
+"name": "Pailin",
+"names": [
+"Pailin",
+"Pailin Province"
+],
+"capitals": [
+"Pailin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-24",
+"info": {
+"abbr": "24",
+"kind": "Province",
+"pop": 79445,
+"popYear": "2024",
+"area": 803,
+"flag": false,
+"facts": {
+"known": "Gem mines and a former Khmer Rouge zone",
+"history": "A Khmer Rouge stronghold until 1996",
+"local": "ប៉ៃលិន (Pailin)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 25
+},
+"flagKey": "kh/KH-24",
+"capLL": [
+[
+102.617,
+12.85
+]
+]
+},
+{
+"iso": "KH-12",
+"id": "KH-12",
+"name": "Phnom Penh",
+"names": [
+"Phnom Penh",
+"Phnom Penh Capital",
+"Phnum Penh"
+],
+"capitals": [
+"Phnom Penh"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-12",
+"info": {
+"abbr": "12",
+"kind": "Capital (autonomous municipality)",
+"pop": 2352851,
+"popYear": "2024",
+"area": 679,
+"flag": false,
+"facts": {
+"demonym": "Khmer (Cambodian)",
+"dish": "Fish amok (curried fish steamed in banana leaf) and kuy teav noodle soup",
+"drink": "Angkor and Cambodia beers, and sugar-palm juice",
+"festival": "Bon Om Touk, the Water Festival's boat races on the Tonlé Sap (November)",
+"club": "Phnom Penh Crown and Visakha",
+"landmark": "The Royal Palace with its Silver Pagoda, Wat Phnom and the Independence Monument",
+"historic": "The capital since 1434; emptied by the Khmer Rouge in 1975",
+"known": "The capital where the Mekong meets the Tonlé Sap, its riverside and its markets",
+"company": "ACLEDA Bank and Cambodia Angkor Air",
+"temple": "The Silver Pagoda, with its floor of 5,000 silver tiles",
+"river": "The Mekong and the Tonlé Sap meeting at the Chaktomuk",
+"history": "Tuol Sleng (S-21) prison museum and the Choeung Ek Killing Fields, memorials to the Khmer Rouge years",
+"local": "ភ្នំពេញ (Phnom Penh)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 25
+},
+"flagKey": "kh/KH-12",
+"capLL": [
+[
+104.917,
+11.55
+]
+]
+},
+{
+"iso": "KH-18",
+"id": "KH-18",
+"name": "Preah Sihanouk",
+"names": [
+"Preah Sihanouk",
+"Preah Sihanouk Province",
+"Sihanoukville",
+"Kampong Saom"
+],
+"capitals": [
+"Sihanoukville",
+"Kampong Som"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-18",
+"info": {
+"abbr": "18",
+"kind": "Province",
+"pop": 234702,
+"popYear": "2024",
+"area": 1938,
+"flag": false,
+"facts": {
+"known": "Sihanoukville, the deep-water port, beaches and the Koh Rong islands",
+"wonder": "The Koh Rong islands",
+"company": "Sihanoukville Autonomous Port",
+"river": "The Gulf of Thailand coast",
+"history": "Ream National Park",
+"local": "ព្រះសីហនុ (Preah Sihanouk)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 25
+},
+"flagKey": "kh/KH-18",
+"capLL": [
+[
+103.523,
+10.627
+]
+]
+},
+{
+"iso": "KH-13",
+"id": "KH-13",
+"name": "Preah Vihear",
+"names": [
+"Preah Vihear",
+"Preah Vihear Province"
+],
+"capitals": [
+"Tbeng Meanchey",
+"Preah Vihear",
+"Phnom Tbeng Meanchey"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-13",
+"info": {
+"abbr": "13",
+"kind": "Province",
+"pop": 249973,
+"popYear": "2024",
+"area": 13788,
+"flag": false,
+"facts": {
+"landmark": "The Preah Vihear temple on its cliff",
+"unesco": "Temple of Preah Vihear and the Koh Ker temples",
+"historic": "Koh Ker, the Khmer capital (928-944)",
+"known": "Preah Vihear and Koh Ker; the temple's border area, ruled Cambodia's by the ICJ (1962, 2013)",
+"temple": "Preah Vihear and Koh Ker's Prasat Thom pyramid",
+"history": "The ICJ rulings on Preah Vihear (1962 and 2013)",
+"local": "ព្រះវិហារ (Preah Vihear)"
+},
+"coastal": false,
+"borders": [
+"Laos",
+"Thailand"
+],
+"areaRank": 3,
+"of": 25
+},
+"flagKey": "kh/KH-13",
+"capLL": [
+[
+104.983,
+13.817
+]
+]
+},
+{
+"iso": "KH-14",
+"id": "KH-14",
+"name": "Prey Veng",
+"names": [
+"Prey Veng",
+"Prey Veng Province"
+],
+"capitals": [
+"Prey Veng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-14",
+"info": {
+"abbr": "14",
+"kind": "Province",
+"pop": 1277867,
+"popYear": "2024",
+"area": 4883,
+"flag": false,
+"facts": {
+"known": "Prey Veng's rice fields on the Mekong's east bank",
+"river": "The Mekong",
+"history": "Ba Phnom, cradle of Funan",
+"local": "ព្រៃវែង (Prey Veng)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 16,
+"of": 25
+},
+"flagKey": "kh/KH-14",
+"capLL": [
+[
+105.325,
+11.486
+]
+]
+},
+{
+"iso": "KH-15",
+"id": "KH-15",
+"name": "Pursat",
+"names": [
+"Pursat",
+"Pursat Province",
+"Pouthisat"
+],
+"capitals": [
+"Pursat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-15",
+"info": {
+"abbr": "15",
+"kind": "Province",
+"pop": 516072,
+"popYear": "2024",
+"area": 12692,
+"flag": false,
+"facts": {
+"known": "The Cardamom Mountains and marble carving",
+"wonder": "The Cardamom Mountains, one of Asia's last great forests",
+"river": "The Pursat river and the Tonlé Sap",
+"local": "ពោធិ៍សាត់ (Pursat)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 25
+},
+"flagKey": "kh/KH-15",
+"capLL": [
+[
+103.917,
+12.533
+]
+]
+},
+{
+"iso": "KH-16",
+"id": "KH-16",
+"name": "Ratanakiri",
+"names": [
+"Ratanakiri",
+"Ratanakiri Province",
+"Ratanak Kiri",
+"Rotanak Kiri"
+],
+"capitals": [
+"Banlung"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-16",
+"info": {
+"abbr": "16",
+"kind": "Province",
+"pop": 235852,
+"popYear": "2024",
+"area": 10782,
+"flag": false,
+"facts": {
+"dialect": "Tampuan, Jarai and other highland languages",
+"wonder": "Yeak Laom crater lake",
+"known": "Banlung, Yeak Laom lake and Virachey National Park",
+"river": "The Sesan and Srepok",
+"local": "រតនគិរី (Ratanakiri)"
+},
+"coastal": false,
+"borders": [
+"Laos",
+"Vietnam"
+],
+"areaRank": 8,
+"of": 25
+},
+"flagKey": "kh/KH-16",
+"capLL": [
+[
+106.983,
+13.733
+]
+]
+},
+{
+"iso": "KH-17",
+"id": "KH-17",
+"name": "Siem Reap",
+"names": [
+"Siem Reap",
+"Siem Reap Province",
+"Siemreab"
+],
+"capitals": [
+"Siem Reap"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-17",
+"info": {
+"abbr": "17",
+"kind": "Province",
+"pop": 1099825,
+"popYear": "2024",
+"area": 10299,
+"flag": false,
+"facts": {
+"wonder": "The Tonlé Sap lake's floating villages",
+"landmark": "Angkor Wat, Bayon and Ta Prohm",
+"unesco": "Angkor",
+"historic": "Angkor, capital of the Khmer Empire (9th-15th centuries)",
+"known": "Angkor Wat, the largest religious monument in the world, and Siem Reap's tourism",
+"temple": "Angkor Wat, Bayon's smiling faces and Ta Prohm's jungle roots",
+"river": "The Tonlé Sap",
+"history": "The Khmer Empire at Angkor",
+"local": "សៀមរាប (Siem Reap)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 25
+},
+"flagKey": "kh/KH-17",
+"capLL": [
+[
+103.86,
+13.362
+]
+]
+},
+{
+"iso": "KH-19",
+"id": "KH-19",
+"name": "Stung Treng",
+"names": [
+"Stung Treng",
+"Stung Treng Province",
+"Stoeng Traeng"
+],
+"capitals": [
+"Stung Treng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-19",
+"info": {
+"abbr": "19",
+"kind": "Province",
+"pop": 176488,
+"popYear": "2024",
+"area": 11092,
+"flag": false,
+"facts": {
+"known": "The Mekong's rapids, the Laos border and the Sekong",
+"river": "The Mekong, the Sekong and the Sesan",
+"local": "ស្ទឹងត្រែង (Stung Treng)"
+},
+"coastal": false,
+"borders": [
+"Laos"
+],
+"areaRank": 7,
+"of": 25
+},
+"flagKey": "kh/KH-19",
+"capLL": [
+[
+105.967,
+13.517
+]
+]
+},
+{
+"iso": "KH-20",
+"id": "KH-20",
+"name": "Svay Rieng",
+"names": [
+"Svay Rieng",
+"Svay Rieng Province"
+],
+"capitals": [
+"Svay Rieng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-20",
+"info": {
+"abbr": "20",
+"kind": "Province",
+"pop": 613159,
+"popYear": "2024",
+"area": 2966,
+"flag": false,
+"facts": {
+"known": "Svay Rieng, rice and the Bavet border casinos with Vietnam",
+"river": "The Vaico",
+"local": "ស្វាយរៀង (Svay Rieng)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 21,
+"of": 25
+},
+"flagKey": "kh/KH-20",
+"capLL": [
+[
+105.8,
+11.083
+]
+]
+},
+{
+"iso": "KH-21",
+"id": "KH-21",
+"name": "Takéo",
+"names": [
+"Takéo",
+"Takeo",
+"Takéo Province",
+"Takeo Province",
+"Takev"
+],
+"capitals": [
+"Takéo",
+"Takeo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-21",
+"info": {
+"abbr": "21",
+"kind": "Province",
+"pop": 1097243,
+"popYear": "2024",
+"area": 3563,
+"flag": false,
+"facts": {
+"known": "Takéo and Angkor Borei, an early capital of Funan",
+"temple": "Phnom Chisor and Ta Prohm of Tonle Bati",
+"river": "The Bassac's floodplain",
+"history": "Angkor Borei, Funan's capital",
+"local": "តាកែវ (Takéo)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 19,
+"of": 25
+},
+"flagKey": "kh/KH-21",
+"capLL": [
+[
+104.783,
+10.983
+]
+]
+},
+{
+"iso": "KH-25",
+"id": "KH-25",
+"name": "Tbong Khmum",
+"names": [
+"Tbong Khmum",
+"Tbong Khmum Province",
+"Tboung Khmum",
+"Tbaung Khmum"
+],
+"capitals": [
+"Suong"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KH-25",
+"info": {
+"abbr": "25",
+"kind": "Province",
+"pop": 889970,
+"popYear": "2024",
+"area": 5250,
+"flag": false,
+"facts": {
+"known": "The newest province (2013, split from Kampong Cham), rubber and cashew",
+"river": "The Mekong's east bank",
+"history": "Split from Kampong Cham in 2013",
+"local": "ត្បូងឃ្មុំ (Tbong Khmum)"
+},
+"coastal": false,
+"borders": [
+"Vietnam"
+],
+"areaRank": 15,
+"of": 25
+},
+"flagKey": "kh/KH-25",
+"capLL": [
+[
+105.65,
+11.917
+]
+]
+}
+]

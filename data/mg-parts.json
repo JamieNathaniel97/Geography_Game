@@ -1,0 +1,1141 @@
+[
+{
+"iso": "MG-AM",
+"id": "MG-AM",
+"name": "Alaotra-Mangoro",
+"names": [
+"Alaotra-Mangoro",
+"Alaotra-Mangoro Region",
+"Faritra Alaotra-Mangoro",
+"Alaotra Mangoro"
+],
+"capitals": [
+"Ambatondrazaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AM",
+"info": {
+"abbr": "AM",
+"kind": "Region",
+"pop": 1255514,
+"popYear": "2018",
+"area": 31948,
+"flag": false,
+"facts": {
+"local": "Faritra Alaotra-Mangoro",
+"wonder": "Lake Alaotra and Andasibe-Mantadia National Park",
+"known": "Lake Alaotra, the rice basket, and Andasibe's indri",
+"wildlife": "The indri, the largest lemur, whose song carries 2 km, and the Alaotra gentle lemur found only in the lake's reeds",
+"ethnic": "Sihanaka and Bezanozano",
+"crop": "Rice (the island's granary)",
+"company": "Ambatovy nickel and cobalt mine (Moramanga)",
+"province": "Toamasina"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 24
+},
+"flagKey": "mg/MG-AM",
+"capLL": [
+[
+48.417,
+-17.833
+]
+]
+},
+{
+"iso": "MG-AB",
+"id": "MG-AB",
+"name": "Ambatosoa",
+"names": [
+"Ambatosoa",
+"Ambatosoa Region",
+"Faritra Ambatosoa"
+],
+"capitals": [
+"Maroantsetra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AB",
+"info": {
+"abbr": "AB",
+"kind": "Region",
+"pop": 491077,
+"popYear": "2018",
+"area": 11196,
+"flag": false,
+"facts": {
+"local": "Faritra Ambatosoa",
+"wonder": "Masoala National Park and Nosy Mangabe",
+"unesco": "Rainforests of the Atsinanana (Masoala)",
+"known": "The newest region (cut from Analanjirofo), Masoala and Antongil Bay's whales",
+"wildlife": "The aye-aye on Nosy Mangabe and humpback whales in Antongil Bay",
+"ethnic": "Betsimisaraka",
+"crop": "Vanilla and cloves",
+"province": "Toamasina"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 24
+},
+"flagKey": "mg/MG-AB",
+"capLL": [
+[
+49.733,
+-15.433
+]
+]
+},
+{
+"iso": "MG-MA",
+"id": "MG-MA",
+"name": "Amoron'i Mania",
+"names": [
+"Amoron'i Mania",
+"Amoron'i Mania Region",
+"Faritra Amoron'i Mania",
+"Amoron i Mania",
+"Amoroni Mania"
+],
+"capitals": [
+"Ambositra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-MA",
+"info": {
+"abbr": "MA",
+"kind": "Region",
+"pop": 833919,
+"popYear": "2018",
+"area": 16141,
+"flag": false,
+"facts": {
+"local": "Faritra Amoron'i Mania",
+"landmark": "Ambositra's Zafimaniry woodcarving",
+"unesco": "Woodcrafting knowledge of the Zafimaniry (intangible heritage)",
+"known": "Ambositra, the woodcarving capital",
+"ethnic": "Betsileo and Zafimaniry",
+"crop": "Rice terraces and silk",
+"province": "Fianarantsoa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 24
+},
+"flagKey": "mg/MG-MA",
+"capLL": [
+[
+47.25,
+-20.533
+]
+]
+},
+{
+"iso": "MG-AN",
+"id": "MG-AN",
+"name": "Analamanga",
+"names": [
+"Analamanga",
+"Analamanga Region",
+"Faritra Analamanga"
+],
+"capitals": [
+"Antananarivo",
+"Tana",
+"Tananarive"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AN",
+"info": {
+"abbr": "AN",
+"kind": "Region",
+"pop": 3618128,
+"popYear": "2018",
+"area": 16911,
+"flag": false,
+"facts": {
+"local": "Faritra Analamanga",
+"demonym": "Malagasy",
+"dish": "Romazava (beef and greens stew) and ravitoto (cassava leaves with pork)",
+"drink": "Ranon'apango (rice-crust water) and THB beer",
+"festival": "Famadihana, the 'turning of the bones' (winter, in the highlands)",
+"landmark": "The Rova (Queen's Palace) of Antananarivo and the Royal Hill of Ambohimanga",
+"unesco": "Royal Hill of Ambohimanga",
+"historic": "The Merina kingdom, which united most of the island in the 19th century",
+"known": "Antananarivo, the capital on its twelve hills",
+"company": "Air Madagascar (Madagascar Airlines) and Telma",
+"wildlife": "Lemurs at Tsimbazaza zoo; the highlands are mostly farmland",
+"ethnic": "Merina",
+"crop": "Rice terraces",
+"province": "Antananarivo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 24
+},
+"flagKey": "mg/MG-AN",
+"capLL": [
+[
+47.521,
+-18.91
+]
+]
+},
+{
+"iso": "MG-AL",
+"id": "MG-AL",
+"name": "Analanjirofo",
+"names": [
+"Analanjirofo",
+"Analanjirofo Region",
+"Faritra Analanjirofo"
+],
+"capitals": [
+"Fenoarivo Atsinanana",
+"Fénérive Est",
+"Fenerive Est"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AL",
+"info": {
+"abbr": "AL",
+"kind": "Region",
+"pop": 659012,
+"popYear": "2018",
+"area": 11188,
+"flag": false,
+"facts": {
+"local": "Faritra Analanjirofo",
+"landmark": "Île Sainte-Marie (Nosy Boraha), a pirates' haven",
+"known": "Sainte-Marie's whales and pirate cemetery, and cloves",
+"wildlife": "Humpback whales off Sainte-Marie (July-September)",
+"ethnic": "Betsimisaraka",
+"crop": "Cloves: the 'region of the cloves'",
+"province": "Toamasina"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 22,
+"of": 24
+},
+"flagKey": "mg/MG-AL",
+"capLL": [
+[
+49.4,
+-17.383
+]
+]
+},
+{
+"iso": "MG-AD",
+"id": "MG-AD",
+"name": "Androy",
+"names": [
+"Androy",
+"Androy Region",
+"Faritra Androy"
+],
+"capitals": [
+"Ambovombe",
+"Ambovombe-Androy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AD",
+"info": {
+"abbr": "AD",
+"kind": "Region",
+"pop": 903376,
+"popYear": "2018",
+"area": 19317,
+"flag": false,
+"facts": {
+"local": "Faritra Androy",
+"known": "The dry far south, the Antandroy and recurring famine (kere)",
+"wildlife": "The spiny forest's octopus trees",
+"ethnic": "Antandroy",
+"crop": "Sisal and cassava",
+"province": "Toliara"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 24
+},
+"flagKey": "mg/MG-AD",
+"capLL": [
+[
+46.083,
+-25.167
+]
+]
+},
+{
+"iso": "MG-AY",
+"id": "MG-AY",
+"name": "Anosy",
+"names": [
+"Anosy",
+"Anosy Region",
+"Faritra Anosy"
+],
+"capitals": [
+"Tôlanaro",
+"Tolanaro",
+"Fort-Dauphin",
+"Taolagnaro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AY",
+"info": {
+"abbr": "AY",
+"kind": "Region",
+"pop": 809313,
+"popYear": "2018",
+"area": 25731,
+"flag": false,
+"facts": {
+"local": "Faritra Anosy",
+"wonder": "Berenty reserve and the Andohahela forests",
+"landmark": "Fort-Dauphin (Tôlanaro), the first French settlement (1643)",
+"known": "Fort-Dauphin's bays, Berenty's 'dancing' sifakas and ilmenite mining",
+"wildlife": "Verreaux's sifakas dancing at Berenty",
+"ethnic": "Antanosy",
+"crop": "Lobster and sisal",
+"company": "QIT Madagascar Minerals (Rio Tinto)",
+"province": "Toliara"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 24
+},
+"flagKey": "mg/MG-AY",
+"capLL": [
+[
+46.983,
+-25.033
+]
+]
+},
+{
+"iso": "MG-AS",
+"id": "MG-AS",
+"name": "Atsimo-Andrefana",
+"names": [
+"Atsimo-Andrefana",
+"Atsimo-Andrefana Region",
+"Faritra Atsimo-Andrefana",
+"Atsimo Andrefana"
+],
+"capitals": [
+"Toliara",
+"Tuléar",
+"Tulear",
+"Toliary"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AS",
+"info": {
+"abbr": "AS",
+"kind": "Region",
+"pop": 1799088,
+"popYear": "2018",
+"area": 66236,
+"flag": false,
+"facts": {
+"local": "Faritra Atsimo-Andrefana",
+"wonder": "The spiny forest and the Ifaty reef",
+"known": "Toliara, the spiny desert, Anakao and Ifaty's beaches",
+"wildlife": "Radiated tortoises and the spiny forest",
+"ethnic": "Vezo (sea nomads), Mahafaly and Masikoro",
+"crop": "Fishing and sisal",
+"province": "Toliara"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 24
+},
+"flagKey": "mg/MG-AS",
+"capLL": [
+[
+43.667,
+-23.35
+]
+]
+},
+{
+"iso": "MG-AA",
+"id": "MG-AA",
+"name": "Atsimo-Atsinanana",
+"names": [
+"Atsimo-Atsinanana",
+"Atsimo-Atsinanana Region",
+"Faritra Atsimo-Atsinanana",
+"Atsimo Atsinanana"
+],
+"capitals": [
+"Farafangana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AA",
+"info": {
+"abbr": "AA",
+"kind": "Region",
+"pop": 1026674,
+"popYear": "2018",
+"area": 18863,
+"flag": false,
+"facts": {
+"local": "Faritra Atsimo-Atsinanana",
+"known": "Farafangana and the southeast coast",
+"ethnic": "Antaisaka",
+"crop": "Coffee and cloves",
+"province": "Fianarantsoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 24
+},
+"flagKey": "mg/MG-AA",
+"capLL": [
+[
+47.833,
+-22.817
+]
+]
+},
+{
+"iso": "MG-AT",
+"id": "MG-AT",
+"name": "Atsinanana",
+"names": [
+"Atsinanana",
+"Atsinanana Region",
+"Faritra Atsinanana"
+],
+"capitals": [
+"Toamasina",
+"Tamatave"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-AT",
+"info": {
+"abbr": "AT",
+"kind": "Region",
+"pop": 1484403,
+"popYear": "2018",
+"area": 21934,
+"flag": false,
+"facts": {
+"local": "Faritra Atsinanana",
+"known": "Toamasina (Tamatave), the main port, and the Pangalanes canal",
+"company": "Port of Toamasina",
+"city": "Toamasina",
+"ethnic": "Betsimisaraka",
+"crop": "Cloves, lychees and coffee",
+"wildlife": "The Pangalanes lagoons",
+"province": "Toamasina"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 24
+},
+"flagKey": "mg/MG-AT",
+"anchorLL": [
+48.877,
+-18.562
+],
+"capLL": [
+[
+49.4,
+-18.15
+]
+]
+},
+{
+"iso": "MG-BT",
+"id": "MG-BT",
+"name": "Betsiboka",
+"names": [
+"Betsiboka",
+"Betsiboka Region",
+"Faritra Betsiboka"
+],
+"capitals": [
+"Maevatanana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-BT",
+"info": {
+"abbr": "BT",
+"kind": "Region",
+"pop": 394561,
+"popYear": "2018",
+"area": 30025,
+"flag": false,
+"facts": {
+"local": "Faritra Betsiboka",
+"river": "Betsiboka (its red silt reaches the sea)",
+"known": "The red Betsiboka river and gold panning",
+"ethnic": "Sakalava and Tsimihety",
+"crop": "Rice",
+"province": "Mahajanga"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 24
+},
+"flagKey": "mg/MG-BT",
+"capLL": [
+[
+46.833,
+-16.95
+]
+]
+},
+{
+"iso": "MG-BE",
+"id": "MG-BE",
+"name": "Boeny",
+"names": [
+"Boeny",
+"Boeny Region",
+"Faritra Boeny"
+],
+"capitals": [
+"Mahajanga",
+"Majunga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-BE",
+"info": {
+"abbr": "BE",
+"kind": "Region",
+"pop": 931171,
+"popYear": "2018",
+"area": 31046,
+"flag": false,
+"facts": {
+"local": "Faritra Boeny",
+"wonder": "Ankarafantsika National Park and the Cirque Rouge",
+"landmark": "Mahajanga's giant baobab and seafront",
+"known": "Mahajanga, the northwest's port, and its baobab",
+"wildlife": "Coquerel's sifaka and the mongoose lemur in Ankarafantsika",
+"ethnic": "Sakalava",
+"crop": "Rice and cashew",
+"province": "Mahajanga"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 24
+},
+"flagKey": "mg/MG-BE",
+"capLL": [
+[
+46.317,
+-15.717
+]
+]
+},
+{
+"iso": "MG-BO",
+"id": "MG-BO",
+"name": "Bongolava",
+"names": [
+"Bongolava",
+"Bongolava Region",
+"Faritra Bongolava"
+],
+"capitals": [
+"Tsiroanomandidy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-BO",
+"info": {
+"abbr": "BO",
+"kind": "Region",
+"pop": 674474,
+"popYear": "2018",
+"area": 16688,
+"flag": false,
+"facts": {
+"local": "Faritra Bongolava",
+"known": "Cattle markets of Tsiroanomandidy",
+"ethnic": "Merina and Sakalava",
+"crop": "Zebu cattle and rice",
+"province": "Antananarivo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 24
+},
+"flagKey": "mg/MG-BO",
+"capLL": [
+[
+46.05,
+-18.767
+]
+]
+},
+{
+"iso": "MG-DI",
+"id": "MG-DI",
+"name": "Diana",
+"names": [
+"Diana",
+"Diana Region",
+"Faritra Diana"
+],
+"capitals": [
+"Antsiranana",
+"Diego Suarez",
+"Diego-Suarez"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-DI",
+"info": {
+"abbr": "DI",
+"kind": "Region",
+"pop": 889736,
+"popYear": "2018",
+"area": 19266,
+"flag": false,
+"facts": {
+"local": "Faritra Diana",
+"wonder": "Amber Mountain and Ankarana's tsingy, and Nosy Be island",
+"landmark": "Diego Suarez Bay, one of the world's largest natural harbours",
+"known": "Nosy Be's beaches, the Emerald Sea and Ankarana",
+"wildlife": "Crowned lemurs in Ankarana and the tiny Brookesia chameleons of Amber Mountain",
+"ethnic": "Antakarana and Sakalava",
+"crop": "Ylang-ylang (for perfume) on Nosy Be, and cocoa at Ambanja",
+"province": "Antsiranana"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 24
+},
+"flagKey": "mg/MG-DI",
+"capLL": [
+[
+49.292,
+-12.278
+]
+]
+},
+{
+"iso": "MG-FI",
+"id": "MG-FI",
+"name": "Fitovinany",
+"names": [
+"Fitovinany",
+"Fitovinany Region",
+"Faritra Fitovinany"
+],
+"capitals": [
+"Manakara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-FI",
+"info": {
+"abbr": "FI",
+"kind": "Region",
+"pop": 801504,
+"popYear": "2018",
+"area": 7943,
+"flag": false,
+"facts": {
+"local": "Faritra Fitovinany",
+"known": "Manakara, the end of the Fianarantsoa–Côte Est railway",
+"ethnic": "Antemoro",
+"crop": "Coffee and pepper",
+"province": "Fianarantsoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 23,
+"of": 24
+},
+"flagKey": "mg/MG-FI",
+"capLL": [
+[
+48.017,
+-22.15
+]
+]
+},
+{
+"iso": "MG-HM",
+"id": "MG-HM",
+"name": "Haute Matsiatra",
+"names": [
+"Haute Matsiatra",
+"Haute Matsiatra Region",
+"Faritra Haute Matsiatra",
+"Matsiatra Ambony",
+"Upper Matsiatra"
+],
+"capitals": [
+"Fianarantsoa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-HM",
+"info": {
+"abbr": "HM",
+"kind": "Region",
+"pop": 1447296,
+"popYear": "2018",
+"area": 21080,
+"flag": false,
+"facts": {
+"local": "Faritra Matsiatra Ambony",
+"landmark": "Fianarantsoa's old town and Andringitra National Park",
+"known": "Fianarantsoa, the Betsileo capital, wine and tea, and Andringitra",
+"wildlife": "Ring-tailed lemurs at Anja reserve",
+"ethnic": "Betsileo",
+"crop": "Wine, tea (Sahambavy) and rice",
+"high": "Pic Boby (2,658 m) in Andringitra, the second highest",
+"province": "Fianarantsoa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 24
+},
+"flagKey": "mg/MG-HM",
+"capLL": [
+[
+47.083,
+-21.45
+]
+]
+},
+{
+"iso": "MG-IH",
+"id": "MG-IH",
+"name": "Ihorombe",
+"names": [
+"Ihorombe",
+"Ihorombe Region",
+"Faritra Ihorombe"
+],
+"capitals": [
+"Ihosy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-IH",
+"info": {
+"abbr": "IH",
+"kind": "Region",
+"pop": 418520,
+"popYear": "2018",
+"area": 26391,
+"flag": false,
+"facts": {
+"local": "Faritra Ihorombe",
+"wonder": "Isalo National Park's sandstone canyons",
+"known": "Isalo and the zebu cattle country",
+"wildlife": "Ring-tailed lemurs in Isalo",
+"ethnic": "Bara",
+"crop": "Zebu cattle",
+"province": "Fianarantsoa"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 24
+},
+"flagKey": "mg/MG-IH",
+"capLL": [
+[
+46.117,
+-22.4
+]
+]
+},
+{
+"iso": "MG-IT",
+"id": "MG-IT",
+"name": "Itasy",
+"names": [
+"Itasy",
+"Itasy Region",
+"Faritra Itasy"
+],
+"capitals": [
+"Miarinarivo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-IT",
+"info": {
+"abbr": "IT",
+"kind": "Region",
+"pop": 897962,
+"popYear": "2018",
+"area": 6993,
+"flag": false,
+"facts": {
+"local": "Faritra Itasy",
+"wonder": "Lake Itasy and the Lily waterfalls",
+"known": "Lake Itasy and volcanic hills",
+"ethnic": "Merina",
+"crop": "Rice and fish farming",
+"province": "Antananarivo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 24
+},
+"flagKey": "mg/MG-IT",
+"capLL": [
+[
+46.9,
+-18.95
+]
+]
+},
+{
+"iso": "MG-ME",
+"id": "MG-ME",
+"name": "Melaky",
+"names": [
+"Melaky",
+"Melaky Region",
+"Faritra Melaky"
+],
+"capitals": [
+"Maintirano"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-ME",
+"info": {
+"abbr": "ME",
+"kind": "Region",
+"pop": 309805,
+"popYear": "2018",
+"area": 38852,
+"flag": false,
+"facts": {
+"local": "Faritra Melaky",
+"wonder": "Tsingy de Bemaraha's stone forest",
+"unesco": "Tsingy de Bemaraha Strict Nature Reserve",
+"known": "The Tsingy de Bemaraha and the emptiest region",
+"wildlife": "Decken's sifaka leaping across the tsingy",
+"ethnic": "Sakalava",
+"crop": "Zebu cattle",
+"province": "Mahajanga"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 24
+},
+"flagKey": "mg/MG-ME",
+"capLL": [
+[
+44.017,
+-18.05
+]
+]
+},
+{
+"iso": "MG-MN",
+"id": "MG-MN",
+"name": "Menabe",
+"names": [
+"Menabe",
+"Menabe Region",
+"Faritra Menabe"
+],
+"capitals": [
+"Morondava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-MN",
+"info": {
+"abbr": "MN",
+"kind": "Region",
+"pop": 700577,
+"popYear": "2018",
+"area": 46121,
+"flag": false,
+"facts": {
+"local": "Faritra Menabe",
+"landmark": "The Avenue of the Baobabs",
+"wonder": "Kirindy forest and the Avenue of the Baobabs",
+"known": "Morondava's Avenue of the Baobabs and Kirindy's fossa",
+"wildlife": "Grandidier's baobabs and the fossa",
+"ethnic": "Sakalava",
+"crop": "Rice and sugar",
+"province": "Toliara"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 24
+},
+"flagKey": "mg/MG-MN",
+"capLL": [
+[
+44.283,
+-20.283
+]
+]
+},
+{
+"iso": "MG-SV",
+"id": "MG-SV",
+"name": "Sava",
+"names": [
+"Sava",
+"Sava Region",
+"Faritra Sava"
+],
+"capitals": [
+"Sambava"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-SV",
+"info": {
+"abbr": "SV",
+"kind": "Region",
+"pop": 1123013,
+"popYear": "2018",
+"area": 25518,
+"flag": false,
+"facts": {
+"local": "Faritra Sava",
+"wonder": "Marojejy National Park and Masoala's rainforest (shared)",
+"known": "The vanilla capital: Sambava, Antalaha, Andapa and Vohemar",
+"wildlife": "Silky sifakas in Marojejy",
+"ethnic": "Betsimisaraka and Tsimihety",
+"crop": "Vanilla: about 80% of the world's supply comes from Madagascar, most from here",
+"province": "Antsiranana"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 24
+},
+"flagKey": "mg/MG-SV",
+"capLL": [
+[
+50.167,
+-14.267
+]
+]
+},
+{
+"iso": "MG-SO",
+"id": "MG-SO",
+"name": "Sofia",
+"names": [
+"Sofia",
+"Sofia Region",
+"Faritra Sofia"
+],
+"capitals": [
+"Antsohihy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-SO",
+"info": {
+"abbr": "SO",
+"kind": "Region",
+"pop": 1500227,
+"popYear": "2018",
+"area": 50100,
+"flag": false,
+"facts": {
+"local": "Faritra Sofia",
+"known": "The largest region, Antsohihy and the Mandritsara highlands",
+"ethnic": "Tsimihety and Sakalava",
+"crop": "Rice, coffee and raffia",
+"wildlife": "Coquerel's sifakas",
+"province": "Mahajanga"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 24
+},
+"flagKey": "mg/MG-SO",
+"capLL": [
+[
+47.983,
+-14.883
+]
+]
+},
+{
+"iso": "MG-VA",
+"id": "MG-VA",
+"name": "Vakinankaratra",
+"names": [
+"Vakinankaratra",
+"Vakinankaratra Region",
+"Faritra Vakinankaratra"
+],
+"capitals": [
+"Antsirabe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-VA",
+"info": {
+"abbr": "VA",
+"kind": "Region",
+"pop": 2074358,
+"popYear": "2018",
+"area": 16599,
+"flag": false,
+"facts": {
+"local": "Faritra Vakinankaratra",
+"landmark": "Antsirabe's spa town and Lake Andraikiba",
+"known": "Antsirabe, its rickshaws (pousse-pousse) and the brewery",
+"company": "STAR brewery (THB)",
+"ethnic": "Merina and Betsileo",
+"crop": "Rice, potatoes and fruit",
+"wildlife": "Lake Tritriva, a crater lake",
+"province": "Antananarivo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 24
+},
+"flagKey": "mg/MG-VA",
+"capLL": [
+[
+47.033,
+-19.867
+]
+]
+},
+{
+"iso": "MG-VV",
+"id": "MG-VV",
+"name": "Vatovavy",
+"names": [
+"Vatovavy",
+"Vatovavy Region",
+"Faritra Vatovavy"
+],
+"capitals": [
+"Mananjary"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MG-VV",
+"info": {
+"abbr": "VV",
+"kind": "Region",
+"pop": 724250,
+"popYear": "2018",
+"area": 11662,
+"flag": false,
+"facts": {
+"local": "Faritra Vatovavy",
+"wonder": "Ranomafana National Park",
+"known": "Mananjary and Ranomafana's rainforest",
+"wildlife": "The golden bamboo lemur in Ranomafana",
+"ethnic": "Antambahoaka and Tanala",
+"crop": "Coffee, lychees and pepper",
+"festival": "The Sambatra circumcision festival of Mananjary (every seven years)",
+"province": "Fianarantsoa"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 20,
+"of": 24
+},
+"flagKey": "mg/MG-VV",
+"capLL": [
+[
+48.333,
+-21.217
+]
+]
+}
+]

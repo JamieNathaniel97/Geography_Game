@@ -114,3 +114,38 @@ and coats of arms (the same command without `--no-images`).
   said flags or coats if all 9 are there).
 - **Fonts:** Noto Sans Khmer, Lao and TC in tools/downloads/fonts/ (OFL). TC is 11.7 MB: the subset keeps only the
   characters used.
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v18"), one commit per country, not pushed.
+
+- **Kyrgyzstan** ([Kyrgyzstan_plan.md](../Kyrgyzstan_plan.md)): 7 regions, Bishkek and Osh, OpenStreetMap (fetched at
+  build time, credited; the cities cut out of their regions); 1 January 2025 estimates (7,281,800); flags for games 5
+  and 6. `--maps kg`: 9 parts, all open their card, no names cross-accepted, every capital has a dot, 9 flags, tap
+  accuracy 100% / 100% / 100%; the three enclaves open no region.
+  - Decisions to check: Chüy and Osh regions sit out the capitals games (their capitals are the separate city parts).
+    The builder now skips empty line pieces (the enclaves left a zero-length coast line).
+- **Cambodia** ([Cambodia_plan.md](../Cambodia_plan.md)): 24 provinces and Phnom Penh, geoBoundaries (credited); the 2024
+  inter-censal survey (17,280,543); no flag games. New font subset: Noto Sans Khmer. `--maps kh`: 25 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Siem Reap's card shows
+  its Khmer name.
+  - Decisions to check: the 2024 inter-censal survey rather than the 2019 census (Wikidata's 2019 figures had an error).
+- **Laos** ([Laos_plan.md](../Laos_plan.md)): 17 provinces and Vientiane Prefecture, geoBoundaries (credited); the mid-2023
+  estimates (7,543,900); no flag games. New font subset: Noto Sans Lao. `--maps la`: 18 parts, all open their card, no
+  names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Vientiane Prefecture taps right;
+  Luang Prabang's card shows its Lao name. (The maps suite's script check now resets the zoom first.)
+- **Afghanistan** ([Afghanistan_plan.md](../Afghanistan_plan.md)): 34 provinces, Natural Earth; NSIA estimates for 2024
+  (34,195,527); no flag games; Pashto names on the cards. `--maps af`: 34 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Panjshir, Daykundi and Paktia tap right.
+  - Decisions to check: Natural Earth's codes fixed by place (Panjshir and Daykundi share their neighbours' codes;
+    Paktia's and Paktika's are swapped).
+- **Taiwan** ([Taiwan_plan.md](../Taiwan_plan.md)): 6 special municipalities, 13 counties and 3 provincial cities,
+  geoBoundaries (credited); the April 2026 registers (23,261,591); no flag games (20 of 22 flags). Kinmen, Matsu and
+  Penghu as ovals in place, the Fujian coast in view. A new Traditional Chinese font family ("GQ TC", Noto Sans TC) for its
+  cards, set by a new NEW_MAPS option, `nativeFont`. `--maps tw`: 22 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the island ovals and Hsinchu City tap right;
+  Taipei's card shows 臺北市 in the TC font.
+  - Decisions to check: no flag games (Hsinchu City's and Lienchiang's flags missing). The registers are 953 short of
+    the national total (Changhua's figure is May's).
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

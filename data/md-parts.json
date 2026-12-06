@@ -1,0 +1,1795 @@
+[
+{
+"iso": "MD-AN",
+"id": "MD-AN",
+"name": "Anenii Noi District",
+"names": [
+"Anenii Noi District",
+"Anenii Noi",
+"Raionul Anenii Noi"
+],
+"capitals": [
+"Anenii Noi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-AN",
+"info": {
+"abbr": "AN",
+"kind": "District",
+"pop": 57687,
+"popYear": "2024",
+"area": 888,
+"flag": true,
+"facts": {
+"local": "Raionul Anenii Noi",
+"river": "Dniester",
+"landmark": "Castel Mimi, a winery château at Bulboaca",
+"wine": "Castel Mimi (Bulboaca)",
+"known": "Castel Mimi and the Dniester villages near the security zone",
+"mix": "Moldovans, with Russians and Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 16,
+"of": 36
+},
+"flagKey": "md/MD-AN",
+"capLL": [
+[
+29.231,
+46.88
+]
+]
+},
+{
+"iso": "MD-BS",
+"id": "MD-BS",
+"name": "Basarabeasca District",
+"names": [
+"Basarabeasca District",
+"Basarabeasca",
+"Raionul Basarabeasca"
+],
+"capitals": [
+"Basarabeasca"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-BS",
+"info": {
+"abbr": "BS",
+"kind": "District",
+"pop": 14914,
+"popYear": "2024",
+"area": 295,
+"flag": true,
+"facts": {
+"local": "Raionul Basarabeasca",
+"known": "A railway junction town, once German and Bulgarian colonists'",
+"mix": "Moldovans, Bulgarians, Gagauz and Russians"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 34,
+"of": 36
+},
+"flagKey": "md/MD-BS",
+"anchorLL": [
+28.928,
+46.338
+],
+"capLL": [
+[
+28.963,
+46.333
+]
+]
+},
+{
+"iso": "MD-BD",
+"id": "MD-BD",
+"name": "Bender",
+"names": [
+"Bender",
+"Tighina",
+"Bender Municipality",
+"Municipiul Bender",
+"Bendery",
+"Бендеры",
+"Tighina Municipality"
+],
+"capitals": [
+"Bender",
+"Tighina",
+"Bendery"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-BD",
+"info": {
+"abbr": "BD",
+"kind": "Municipality (governed by Transnistria)",
+"pop": 83919,
+"popYear": "2023",
+"area": 97,
+"flag": false,
+"facts": {
+"local": "Municipiul Bender / Tighina (Бендеры)",
+"dialect": "Russian, the main language",
+"river": "Dniester",
+"landmark": "Bender Fortress (Tighina Fortress)",
+"historic": "Charles XII of Sweden's camp after Poltava (1709-1713); the 1992 war's fiercest fighting",
+"known": "Bender Fortress, and being governed by Transnistria though on the right bank",
+"mix": "Russians, Ukrainians and Moldovans"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 35,
+"of": 36
+},
+"flagKey": "md/MD-BD",
+"anchorLL": [
+29.47,
+46.826
+],
+"capLL": [
+[
+29.479,
+46.832
+]
+]
+},
+{
+"iso": "MD-BR",
+"id": "MD-BR",
+"name": "Briceni District",
+"names": [
+"Briceni District",
+"Briceni",
+"Raionul Briceni"
+],
+"capitals": [
+"Briceni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-BR",
+"info": {
+"abbr": "BR",
+"kind": "District",
+"pop": 46894,
+"popYear": "2024",
+"area": 814,
+"flag": false,
+"facts": {
+"local": "Raionul Briceni",
+"river": "Prut",
+"known": "The far north, Lipcani's Prut crossing",
+"mix": "Moldovans and Ukrainians (about a third)"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Ukraine"
+],
+"areaRank": 19,
+"of": 36
+},
+"flagKey": "md/MD-BR",
+"capLL": [
+[
+27.081,
+48.362
+]
+]
+},
+{
+"iso": "MD-BA",
+"id": "MD-BA",
+"name": "Bălți",
+"names": [
+"Bălți",
+"Balti",
+"Bălți Municipality",
+"Municipiul Bălți",
+"Beltsy",
+"Бельцы"
+],
+"capitals": [
+"Bălți",
+"Balti",
+"Beltsy"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-BA",
+"info": {
+"abbr": "BA",
+"kind": "Municipality",
+"pop": 94546,
+"popYear": "2024",
+"area": 78,
+"flag": true,
+"facts": {
+"local": "Municipiul Bălți",
+"dialect": "Russian, widely spoken",
+"river": "Răut",
+"known": "The 'northern capital', Moldova's second city, and its sugar and food industries",
+"club": "FC Bălți (formerly Zaria and Olimpia)",
+"landmark": "The Saint Nicholas Cathedral",
+"mix": "Moldovans, Ukrainians and Russians (Russian widely spoken)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 36,
+"of": 36
+},
+"flagKey": "md/MD-BA",
+"anchorLL": [
+27.925,
+47.769
+],
+"capLL": [
+[
+27.929,
+47.762
+]
+]
+},
+{
+"iso": "MD-CA",
+"id": "MD-CA",
+"name": "Cahul District",
+"names": [
+"Cahul District",
+"Cahul",
+"Raionul Cahul"
+],
+"capitals": [
+"Cahul"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CA",
+"info": {
+"abbr": "CA",
+"kind": "District",
+"pop": 72775,
+"popYear": "2024",
+"area": 1545,
+"flag": true,
+"facts": {
+"local": "Raionul Cahul",
+"river": "Prut",
+"wonder": "Lake Beleu in the Lower Prut reserve",
+"landmark": "Giurgiulești, Moldova's only port, on the Danube",
+"known": "The south's main town, the Lower Prut reserve and Giurgiulești's Danube port",
+"company": "Giurgiulești International Free Port",
+"mix": "Moldovans, with Bulgarians, Gagauz and Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Romania",
+"Ukraine"
+],
+"areaRank": 2,
+"of": 36
+},
+"flagKey": "md/MD-CA",
+"capLL": [
+[
+28.194,
+45.904
+]
+]
+},
+{
+"iso": "MD-CT",
+"id": "MD-CT",
+"name": "Cantemir District",
+"names": [
+"Cantemir District",
+"Cantemir",
+"Raionul Cantemir"
+],
+"capitals": [
+"Cantemir"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CT",
+"info": {
+"abbr": "CT",
+"kind": "District",
+"pop": 33181,
+"popYear": "2024",
+"area": 869,
+"flag": true,
+"facts": {
+"local": "Raionul Cantemir",
+"river": "Prut",
+"known": "Named after Prince Dimitrie Cantemir",
+"mix": "Moldovans, with Bulgarians and Gagauz"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 17,
+"of": 36
+},
+"flagKey": "md/MD-CT",
+"capLL": [
+[
+28.201,
+46.278
+]
+]
+},
+{
+"iso": "MD-CU",
+"id": "MD-CU",
+"name": "Chișinău",
+"names": [
+"Chișinău",
+"Chisinau",
+"Chișinău Municipality",
+"Municipiul Chișinău",
+"Kishinev",
+"Кишинёв",
+"Кишинев"
+],
+"capitals": [
+"Chișinău",
+"Chisinau",
+"Kishinev"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CU",
+"info": {
+"abbr": "CU",
+"kind": "Municipality (the capital)",
+"pop": 720128,
+"popYear": "2024",
+"area": 572,
+"flag": true,
+"facts": {
+"local": "Municipiul Chișinău",
+"demonym": "Chișinăuian",
+"dish": "Mămăligă with brânză and smântână; plăcinte",
+"drink": "Cricova sparkling wine and Divin brandy",
+"festival": "National Wine Day (first weekend of October)",
+"club": "Zimbru Chișinău",
+"river": "Bîc",
+"landmark": "The Arch of Triumph, the Nativity Cathedral and Stephen the Great's monument",
+"historic": "Bessarabia, Russian from 1812, Romanian 1918-1940",
+"person": "Dan Bălan (singer of O-Zone's 'Dragostea din tei', born in Chișinău)",
+"known": "The capital, its parks and Cricova's underground wine city",
+"company": "Moldtelecom, Orange Moldova and Cricova",
+"wine": "Cricova, with 120 km of underground cellars",
+"monastery": "Condrița Monastery",
+"mix": "Romanians/Moldovans, Russians, Ukrainians and others"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 32,
+"of": 36
+},
+"flagKey": "md/MD-CU",
+"capLL": [
+[
+28.835,
+47.01
+]
+]
+},
+{
+"iso": "MD-CM",
+"id": "MD-CM",
+"name": "Cimișlia District",
+"names": [
+"Cimișlia District",
+"Cimișlia",
+"Cimislia",
+"Cimislia District",
+"Raionul Cimișlia",
+"Raionul Cimislia"
+],
+"capitals": [
+"Cimișlia",
+"Cimislia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CM",
+"info": {
+"abbr": "CM",
+"kind": "District",
+"pop": 30986,
+"popYear": "2024",
+"area": 924,
+"flag": true,
+"facts": {
+"local": "Raionul Cimișlia",
+"river": "Cogîlnic",
+"known": "Farming country of the south",
+"mix": "Moldovans, with Bulgarians"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 15,
+"of": 36
+},
+"flagKey": "md/MD-CM",
+"capLL": [
+[
+28.784,
+46.52
+]
+]
+},
+{
+"iso": "MD-CR",
+"id": "MD-CR",
+"name": "Criuleni District",
+"names": [
+"Criuleni District",
+"Criuleni",
+"Raionul Criuleni"
+],
+"capitals": [
+"Criuleni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CR",
+"info": {
+"abbr": "CR",
+"kind": "District",
+"pop": 52926,
+"popYear": "2024",
+"area": 688,
+"flag": true,
+"facts": {
+"local": "Raionul Criuleni",
+"river": "Dniester",
+"known": "Dniester beaches and the wine cellars of Cricova's neighbours",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 25,
+"of": 36
+},
+"flagKey": "md/MD-CR",
+"capLL": [
+[
+29.04,
+47.214
+]
+]
+},
+{
+"iso": "MD-CL",
+"id": "MD-CL",
+"name": "Călărași District",
+"names": [
+"Călărași District",
+"Călărași",
+"Calarasi",
+"Calarasi District",
+"Raionul Călărași",
+"Raionul Calarasi"
+],
+"capitals": [
+"Călărași",
+"Calarasi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CL",
+"info": {
+"abbr": "CL",
+"kind": "District",
+"pop": 43864,
+"popYear": "2024",
+"area": 754,
+"flag": true,
+"facts": {
+"local": "Raionul Călărași",
+"wonder": "Codri forests",
+"known": "Călărași's Divin brandy and the monasteries of the Codri hills",
+"drink": "Călărași Divin (brandy)",
+"monastery": "Hârjauca, Răciula and Frumoasa monasteries",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 36
+},
+"flagKey": "md/MD-CL",
+"capLL": [
+[
+28.307,
+47.256
+]
+]
+},
+{
+"iso": "MD-CS",
+"id": "MD-CS",
+"name": "Căușeni District",
+"names": [
+"Căușeni District",
+"Căușeni",
+"Causeni",
+"Causeni District",
+"Raionul Căușeni",
+"Raionul Causeni"
+],
+"capitals": [
+"Căușeni",
+"Causeni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-CS",
+"info": {
+"abbr": "CS",
+"kind": "District",
+"pop": 57261,
+"popYear": "2024",
+"area": 1185,
+"flag": true,
+"facts": {
+"local": "Raionul Căușeni",
+"river": "Dniester and Botna",
+"landmark": "The Church of the Assumption, half sunk in the ground (17th-century frescoes)",
+"known": "The sunken Church of the Assumption and its Dniester villages",
+"monastery": "Noul Neamț (Chițcani), in the Transnistrian-held part",
+"mix": "Moldovans, with Russians, Ukrainians and Bulgarians"
+},
+"coastal": false,
+"borders": [
+"Transnistria",
+"Ukraine"
+],
+"areaRank": 5,
+"of": 36
+},
+"flagKey": "md/MD-CS",
+"capLL": [
+[
+29.405,
+46.637
+]
+]
+},
+{
+"iso": "MD-DO",
+"id": "MD-DO",
+"name": "Dondușeni District",
+"names": [
+"Dondușeni District",
+"Dondușeni",
+"Donduseni",
+"Donduseni District",
+"Raionul Dondușeni",
+"Raionul Donduseni"
+],
+"capitals": [
+"Dondușeni",
+"Donduseni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-DO",
+"info": {
+"abbr": "DO",
+"kind": "District",
+"pop": 28108,
+"popYear": "2024",
+"area": 644,
+"flag": true,
+"facts": {
+"local": "Raionul Dondușeni",
+"known": "The northern plain's farms and sugar beet",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 27,
+"of": 36
+},
+"flagKey": "md/MD-DO",
+"anchorLL": [
+27.618,
+48.231
+],
+"capLL": [
+[
+27.585,
+48.224
+]
+]
+},
+{
+"iso": "MD-DR",
+"id": "MD-DR",
+"name": "Drochia District",
+"names": [
+"Drochia District",
+"Drochia",
+"Raionul Drochia"
+],
+"capitals": [
+"Drochia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-DR",
+"info": {
+"abbr": "DR",
+"kind": "District",
+"pop": 53738,
+"popYear": "2024",
+"area": 1000,
+"flag": true,
+"facts": {
+"local": "Raionul Drochia",
+"river": "Răut",
+"known": "Its sugar factory and the northern plain",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 36
+},
+"flagKey": "md/MD-DR",
+"capLL": [
+[
+27.813,
+48.035
+]
+]
+},
+{
+"iso": "MD-DU",
+"id": "MD-DU",
+"name": "Dubăsari District",
+"names": [
+"Dubăsari District",
+"Dubăsari",
+"Dubasari",
+"Dubasari District",
+"Raionul Dubăsari",
+"Raionul Dubasari"
+],
+"capitals": [
+"Cocieri"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-DU",
+"info": {
+"abbr": "DU",
+"kind": "District",
+"pop": 21781,
+"popYear": "2024",
+"area": 309,
+"flag": true,
+"facts": {
+"local": "Raionul Dubăsari",
+"river": "Dniester (the Dubăsari reservoir)",
+"wonder": "Iagorlîc reserve, on the Dniester's bend",
+"known": "The right-bank villages of the old Dubăsari district (the town itself is in Transnistria), run from Cocieri",
+"mix": "Moldovans (most)"
+},
+"capNote": "Cocieri (the town of Dubăsari is on the left bank, governed by Transnistria)",
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 33,
+"of": 36
+},
+"flagKey": "md/MD-DU",
+"anchorLL": [
+29.099,
+47.339
+],
+"capLL": [
+[
+29.12,
+47.3
+]
+]
+},
+{
+"iso": "MD-ED",
+"id": "MD-ED",
+"name": "Edineț District",
+"names": [
+"Edineț District",
+"Edineț",
+"Edinet",
+"Edinet District",
+"Raionul Edineț",
+"Raionul Edinet"
+],
+"capitals": [
+"Edineț",
+"Edinet"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-ED",
+"info": {
+"abbr": "ED",
+"kind": "District",
+"pop": 50429,
+"popYear": "2024",
+"area": 933,
+"flag": true,
+"facts": {
+"local": "Raionul Edineț",
+"river": "Prut",
+"known": "Edineț town and the Prut valley's limestone reefs (toltry)",
+"mix": "Moldovans and Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 14,
+"of": 36
+},
+"flagKey": "md/MD-ED",
+"capLL": [
+[
+27.304,
+48.169
+]
+]
+},
+{
+"iso": "MD-FL",
+"id": "MD-FL",
+"name": "Florești District",
+"names": [
+"Florești District",
+"Florești",
+"Floresti",
+"Floresti District",
+"Raionul Florești",
+"Raionul Floresti"
+],
+"capitals": [
+"Florești",
+"Floresti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-FL",
+"info": {
+"abbr": "FL",
+"kind": "District",
+"pop": 53264,
+"popYear": "2024",
+"area": 1108,
+"flag": true,
+"facts": {
+"local": "Raionul Florești",
+"river": "Răut and Dniester",
+"known": "Japca Monastery, never closed in Soviet times",
+"monastery": "Japca Monastery",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 6,
+"of": 36
+},
+"flagKey": "md/MD-FL",
+"capLL": [
+[
+28.299,
+47.894
+]
+]
+},
+{
+"iso": "MD-FA",
+"id": "MD-FA",
+"name": "Fălești District",
+"names": [
+"Fălești District",
+"Fălești",
+"Falesti",
+"Falesti District",
+"Raionul Fălești",
+"Raionul Falesti"
+],
+"capitals": [
+"Fălești",
+"Falesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-FA",
+"info": {
+"abbr": "FA",
+"kind": "District",
+"pop": 56039,
+"popYear": "2024",
+"area": 1073,
+"flag": true,
+"facts": {
+"local": "Raionul Fălești",
+"river": "Prut",
+"known": "Farming country of the north",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 8,
+"of": 36
+},
+"flagKey": "md/MD-FA",
+"capLL": [
+[
+27.712,
+47.573
+]
+]
+},
+{
+"iso": "MD-GA",
+"id": "MD-GA",
+"name": "Gagauzia",
+"names": [
+"Gagauzia",
+"Găgăuzia",
+"Gagauz Yeri",
+"Gagauz Autonomy",
+"UTA Găgăuzia",
+"Гагаузия"
+],
+"capitals": [
+"Comrat",
+"Komrat",
+"Комрат"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-GA",
+"info": {
+"abbr": "GA",
+"kind": "Autonomous territorial unit",
+"pop": 103668,
+"popYear": "2024",
+"area": 1849,
+"flag": true,
+"facts": {
+"local": "Gagauz Yeri (Găgăuzia)",
+"demonym": "Gagauz",
+"dialect": "Gagauz, a Turkic language (official here, with Romanian and Russian)",
+"dish": "Gagauz kaurma and şorpa",
+"festival": "Hederlez (Saint George's Day), a Gagauz spring festival",
+"river": "Ialpug",
+"historic": "The Gagauz, Orthodox Turkic people, settled here from the Balkans in the early 1800s",
+"landmark": "Comrat's Saint John the Baptist Cathedral",
+"known": "Moldova's Turkic autonomy since 1994, its wine and its Russian-speaking politics",
+"wine": "Comrat and Ceadîr-Lunga wineries (the south's Valul lui Traian)",
+"mix": "Gagauz (about 4 in 5), Bulgarians, Moldovans and Russians",
+"person": "Mihail Ceachir (priest who first wrote Gagauz)"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 1,
+"of": 36
+},
+"flagKey": "md/MD-GA",
+"capLL": [
+[
+28.656,
+46.297
+]
+]
+},
+{
+"iso": "MD-GL",
+"id": "MD-GL",
+"name": "Glodeni District",
+"names": [
+"Glodeni District",
+"Glodeni",
+"Raionul Glodeni"
+],
+"capitals": [
+"Glodeni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-GL",
+"info": {
+"abbr": "GL",
+"kind": "District",
+"pop": 35829,
+"popYear": "2024",
+"area": 754,
+"flag": true,
+"facts": {
+"local": "Raionul Glodeni",
+"river": "Prut",
+"wonder": "Pădurea Domnească ('the Lords' Forest') reserve, with its bison",
+"known": "Pădurea Domnească reserve on the Prut",
+"mix": "Moldovans, with Ukrainians and Russians"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 23,
+"of": 36
+},
+"flagKey": "md/MD-GL",
+"capLL": [
+[
+27.515,
+47.771
+]
+]
+},
+{
+"iso": "MD-HI",
+"id": "MD-HI",
+"name": "Hîncești District",
+"names": [
+"Hîncești District",
+"Hîncești",
+"Hincesti",
+"Hincesti District",
+"Raionul Hîncești",
+"Raionul Hincesti",
+"Hânceşti",
+"Hâncești"
+],
+"capitals": [
+"Hîncești",
+"Hincesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-HI",
+"info": {
+"abbr": "HI",
+"kind": "District",
+"pop": 69462,
+"popYear": "2024",
+"area": 1472,
+"flag": true,
+"facts": {
+"local": "Raionul Hîncești",
+"landmark": "Manuc Bey's Palace",
+"club": "Petrocub Hîncești",
+"person": "Grigory Kotovsky (Soviet commander, born in Hîncești)",
+"known": "Manuc Bey's 19th-century palace and the Codri hills",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 3,
+"of": 36
+},
+"flagKey": "md/MD-HI",
+"capLL": [
+[
+28.59,
+46.829
+]
+]
+},
+{
+"iso": "MD-IA",
+"id": "MD-IA",
+"name": "Ialoveni District",
+"names": [
+"Ialoveni District",
+"Ialoveni",
+"Raionul Ialoveni"
+],
+"capitals": [
+"Ialoveni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-IA",
+"info": {
+"abbr": "IA",
+"kind": "District",
+"pop": 74458,
+"popYear": "2024",
+"area": 784,
+"flag": true,
+"facts": {
+"local": "Raionul Ialoveni",
+"landmark": "Mileștii Mici's cellars",
+"wine": "Mileștii Mici, the world's largest wine collection (Guinness record, 2005)",
+"known": "Mileștii Mici's 200 km of cellars and the Asconi winery",
+"monastery": "Suruceni Monastery",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 36
+},
+"flagKey": "md/MD-IA",
+"anchorLL": [
+28.958,
+46.771
+],
+"capLL": [
+[
+28.782,
+46.944
+]
+]
+},
+{
+"iso": "MD-LE",
+"id": "MD-LE",
+"name": "Leova District",
+"names": [
+"Leova District",
+"Leova",
+"Raionul Leova"
+],
+"capitals": [
+"Leova"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-LE",
+"info": {
+"abbr": "LE",
+"kind": "District",
+"pop": 28835,
+"popYear": "2024",
+"area": 765,
+"flag": true,
+"facts": {
+"local": "Raionul Leova",
+"river": "Prut",
+"known": "Its Prut wetlands and southern vineyards",
+"mix": "Moldovans, with Bulgarians and Gagauz"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 21,
+"of": 36
+},
+"flagKey": "md/MD-LE",
+"capLL": [
+[
+28.256,
+46.479
+]
+]
+},
+{
+"iso": "MD-NI",
+"id": "MD-NI",
+"name": "Nisporeni District",
+"names": [
+"Nisporeni District",
+"Nisporeni",
+"Raionul Nisporeni"
+],
+"capitals": [
+"Nisporeni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-NI",
+"info": {
+"abbr": "NI",
+"kind": "District",
+"pop": 36413,
+"popYear": "2024",
+"area": 629,
+"flag": true,
+"facts": {
+"local": "Raionul Nisporeni",
+"high": "Bălănești Hill (430 m), Moldova's highest point",
+"wonder": "The Codri hills",
+"known": "Bălănești Hill and the Codri forests",
+"monastery": "Hîncu Monastery",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 28,
+"of": 36
+},
+"flagKey": "md/MD-NI",
+"capLL": [
+[
+28.175,
+47.082
+]
+]
+},
+{
+"iso": "MD-OC",
+"id": "MD-OC",
+"name": "Ocnița District",
+"names": [
+"Ocnița District",
+"Ocnița",
+"Ocnita",
+"Ocnita District",
+"Raionul Ocnița",
+"Raionul Ocnita"
+],
+"capitals": [
+"Ocnița",
+"Ocnita"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-OC",
+"info": {
+"abbr": "OC",
+"kind": "District",
+"pop": 31610,
+"popYear": "2024",
+"area": 599,
+"flag": true,
+"facts": {
+"local": "Raionul Ocnița",
+"river": "Dniester",
+"known": "The northernmost district, on the Ukrainian border",
+"mix": "Moldovans and Ukrainians (about a third)"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 30,
+"of": 36
+},
+"flagKey": "md/MD-OC",
+"anchorLL": [
+27.44,
+48.337
+],
+"capLL": [
+[
+27.483,
+48.413
+]
+]
+},
+{
+"iso": "MD-OR",
+"id": "MD-OR",
+"name": "Orhei District",
+"names": [
+"Orhei District",
+"Orhei",
+"Raionul Orhei"
+],
+"capitals": [
+"Orhei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-OR",
+"info": {
+"abbr": "OR",
+"kind": "District",
+"pop": 79242,
+"popYear": "2024",
+"area": 1228,
+"flag": true,
+"facts": {
+"local": "Raionul Orhei",
+"river": "Răut",
+"wonder": "Orhei National Park",
+"landmark": "Orheiul Vechi, a cave monastery in a limestone gorge",
+"historic": "Old Orhei: Getic, Golden Horde and Moldavian towns in the Răut's loop",
+"club": "Milsami Orhei",
+"known": "Orheiul Vechi, the country's best-known sight",
+"wine": "Château Vartely",
+"monastery": "Orheiul Vechi's cave monastery and Curchi Monastery",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 4,
+"of": 36
+},
+"flagKey": "md/MD-OR",
+"capLL": [
+[
+28.824,
+47.384
+]
+]
+},
+{
+"iso": "MD-RE",
+"id": "MD-RE",
+"name": "Rezina District",
+"names": [
+"Rezina District",
+"Rezina",
+"Raionul Rezina"
+],
+"capitals": [
+"Rezina"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-RE",
+"info": {
+"abbr": "RE",
+"kind": "District",
+"pop": 30243,
+"popYear": "2024",
+"area": 622,
+"flag": true,
+"facts": {
+"local": "Raionul Rezina",
+"river": "Dniester",
+"wonder": "Saharna's waterfalls",
+"landmark": "Saharna and Țipova monasteries on the Dniester cliffs",
+"known": "Saharna and Țipova, monasteries in the Dniester's limestone cliffs",
+"monastery": "Țipova, Moldova's largest cave monastery",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 29,
+"of": 36
+},
+"flagKey": "md/MD-RE",
+"capLL": [
+[
+28.963,
+47.747
+]
+]
+},
+{
+"iso": "MD-RI",
+"id": "MD-RI",
+"name": "Rîșcani District",
+"names": [
+"Rîșcani District",
+"Rîșcani",
+"Riscani",
+"Riscani District",
+"Raionul Rîșcani",
+"Raionul Riscani",
+"Râșcani"
+],
+"capitals": [
+"Rîșcani",
+"Riscani"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-RI",
+"info": {
+"abbr": "RI",
+"kind": "District",
+"pop": 43652,
+"popYear": "2024",
+"area": 936,
+"flag": true,
+"facts": {
+"local": "Raionul Rîșcani",
+"river": "Prut",
+"known": "The northern plain's farms",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 13,
+"of": 36
+},
+"flagKey": "md/MD-RI",
+"capLL": [
+[
+27.554,
+47.957
+]
+]
+},
+{
+"iso": "MD-SO",
+"id": "MD-SO",
+"name": "Soroca District",
+"names": [
+"Soroca District",
+"Soroca",
+"Raionul Soroca"
+],
+"capitals": [
+"Soroca"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-SO",
+"info": {
+"abbr": "SO",
+"kind": "District",
+"pop": 58609,
+"popYear": "2024",
+"area": 1040,
+"flag": true,
+"facts": {
+"local": "Raionul Soroca",
+"river": "Dniester",
+"landmark": "Soroca Fortress (1499), Stephen the Great's round fort",
+"known": "Soroca Fortress and the 'Roma capital', Soroca's hill of Roma palaces",
+"monastery": "Cosăuți Monastery",
+"mix": "Moldovans, with Ukrainians, Russians and Roma"
+},
+"coastal": false,
+"borders": [
+"Transnistria",
+"Ukraine"
+],
+"areaRank": 9,
+"of": 36
+},
+"flagKey": "md/MD-SO",
+"capLL": [
+[
+28.296,
+48.158
+]
+]
+},
+{
+"iso": "MD-ST",
+"id": "MD-ST",
+"name": "Strășeni District",
+"names": [
+"Strășeni District",
+"Strășeni",
+"Straseni",
+"Straseni District",
+"Raionul Strășeni",
+"Raionul Straseni"
+],
+"capitals": [
+"Strășeni",
+"Straseni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-ST",
+"info": {
+"abbr": "ST",
+"kind": "District",
+"pop": 61362,
+"popYear": "2024",
+"area": 729,
+"flag": true,
+"facts": {
+"local": "Raionul Strășeni",
+"wonder": "Codrii Reserve, Moldova's oldest nature reserve",
+"landmark": "Căpriana Monastery",
+"known": "Căpriana Monastery, the Codrii Reserve and the Romanești and Cojușna wineries",
+"wine": "Romanești winery (once the tsars' and the Soviet leaders' cellar)",
+"monastery": "Căpriana Monastery (1429)",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 24,
+"of": 36
+},
+"flagKey": "md/MD-ST",
+"capLL": [
+[
+28.611,
+47.142
+]
+]
+},
+{
+"iso": "MD-SI",
+"id": "MD-SI",
+"name": "Sîngerei District",
+"names": [
+"Sîngerei District",
+"Sîngerei",
+"Singerei",
+"Singerei District",
+"Raionul Sîngerei",
+"Raionul Singerei",
+"Sângerei"
+],
+"capitals": [
+"Sîngerei",
+"Singerei"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-SI",
+"info": {
+"abbr": "SI",
+"kind": "District",
+"pop": 55933,
+"popYear": "2024",
+"area": 1034,
+"flag": true,
+"facts": {
+"local": "Raionul Sîngerei",
+"known": "Farming country of the north",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 36
+},
+"flagKey": "md/MD-SI",
+"capLL": [
+[
+28.142,
+47.637
+]
+]
+},
+{
+"iso": "MD-TA",
+"id": "MD-TA",
+"name": "Taraclia District",
+"names": [
+"Taraclia District",
+"Taraclia",
+"Raionul Taraclia"
+],
+"capitals": [
+"Taraclia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-TA",
+"info": {
+"abbr": "TA",
+"kind": "District",
+"pop": 26435,
+"popYear": "2024",
+"area": 674,
+"flag": true,
+"facts": {
+"local": "Raionul Taraclia",
+"dialect": "Bulgarian, spoken by most",
+"known": "The Bulgarian heart of Moldova, with Taraclia State University",
+"wine": "Vinăria Ciumai",
+"mix": "Bulgarians (about 2 in 3), Gagauz, Moldovans and Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Ukraine"
+],
+"areaRank": 26,
+"of": 36
+},
+"flagKey": "md/MD-TA",
+"anchorLL": [
+28.549,
+45.904
+],
+"capLL": [
+[
+28.669,
+45.9
+]
+]
+},
+{
+"iso": "MD-TE",
+"id": "MD-TE",
+"name": "Telenești District",
+"names": [
+"Telenești District",
+"Telenești",
+"Telenesti",
+"Telenesti District",
+"Raionul Telenești",
+"Raionul Telenesti"
+],
+"capitals": [
+"Telenești",
+"Telenesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-TE",
+"info": {
+"abbr": "TE",
+"kind": "District",
+"pop": 41452,
+"popYear": "2024",
+"area": 849,
+"flag": true,
+"facts": {
+"local": "Raionul Telenești",
+"river": "Răut",
+"known": "The Codri hills' villages",
+"mix": "Moldovans (most)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 36
+},
+"flagKey": "md/MD-TE",
+"capLL": [
+[
+28.365,
+47.5
+]
+]
+},
+{
+"iso": "MD-UN",
+"id": "MD-UN",
+"name": "Ungheni District",
+"names": [
+"Ungheni District",
+"Ungheni",
+"Raionul Ungheni"
+],
+"capitals": [
+"Ungheni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-UN",
+"info": {
+"abbr": "UN",
+"kind": "District",
+"pop": 75804,
+"popYear": "2024",
+"area": 1083,
+"flag": true,
+"facts": {
+"local": "Raionul Ungheni",
+"river": "Prut",
+"landmark": "The 'Eiffel bridge' over the Prut to Romania",
+"known": "The main rail crossing to Romania and its Eiffel bridge",
+"mix": "Moldovans, with Ukrainians and Russians"
+},
+"coastal": false,
+"borders": [
+"Romania"
+],
+"areaRank": 7,
+"of": 36
+},
+"flagKey": "md/MD-UN",
+"capLL": [
+[
+27.798,
+47.211
+]
+]
+},
+{
+"iso": "MD-SD",
+"id": "MD-SD",
+"name": "Șoldănești District",
+"names": [
+"Șoldănești District",
+"Șoldănești",
+"Soldanesti",
+"Soldanesti District",
+"Raionul Șoldănești",
+"Raionul Soldanesti"
+],
+"capitals": [
+"Șoldănești",
+"Soldanesti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-SD",
+"info": {
+"abbr": "SD",
+"kind": "District",
+"pop": 25394,
+"popYear": "2024",
+"area": 598,
+"flag": true,
+"facts": {
+"local": "Raionul Șoldănești",
+"river": "Dniester",
+"known": "The Dniester hills of the northeast",
+"monastery": "Dobrușa Monastery",
+"mix": "Moldovans, with Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Transnistria"
+],
+"areaRank": 31,
+"of": 36
+},
+"flagKey": "md/MD-SD",
+"capLL": [
+[
+28.797,
+47.816
+]
+]
+},
+{
+"iso": "MD-SV",
+"id": "MD-SV",
+"name": "Ștefan Vodă District",
+"names": [
+"Ștefan Vodă District",
+"Ștefan Vodă",
+"Stefan Voda",
+"Stefan Voda District",
+"Raionul Ștefan Vodă",
+"Raionul Stefan Voda"
+],
+"capitals": [
+"Ștefan Vodă",
+"Stefan Voda"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MD-SV",
+"info": {
+"abbr": "SV",
+"kind": "District",
+"pop": 42285,
+"popYear": "2024",
+"area": 998,
+"flag": true,
+"facts": {
+"local": "Raionul Ștefan Vodă",
+"river": "Dniester",
+"wonder": "Lower Dniester National Park",
+"person": "Maria Bieșu (opera singer, born in Volintiri)",
+"known": "Purcari's red wines and the Lower Dniester wetlands",
+"wine": "Purcari (its Negru de Purcari, once served at the British court)",
+"mix": "Moldovans, with Russians and Ukrainians"
+},
+"coastal": false,
+"borders": [
+"Transnistria",
+"Ukraine"
+],
+"areaRank": 12,
+"of": 36
+},
+"flagKey": "md/MD-SV",
+"anchorLL": [
+29.582,
+46.522
+],
+"capLL": [
+[
+29.663,
+46.513
+]
+]
+}
+]

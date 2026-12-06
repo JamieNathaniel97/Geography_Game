@@ -1,0 +1,558 @@
+[
+{
+"iso": "OM-DA",
+"id": "OM-DA",
+"name": "Ad Dakhiliyah Governorate",
+"names": [
+"Ad Dakhiliyah Governorate",
+"Ad Dakhiliyah",
+"Dakhiliyah",
+"Ad Dakhliyah",
+"Al Dakhiliyah",
+"Interior"
+],
+"capitals": [
+"Nizwa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-DA",
+"info": {
+"abbr": "DA",
+"kind": "Governorate",
+"pop": 478501,
+"popYear": "2020",
+"area": 31515,
+"flag": false,
+"facts": {
+"local": "محافظة الداخلية (Muhafazat ad-Dakhiliyah)",
+"high": "Jebel Shams (3,009 m), Oman's highest",
+"wonder": "Jebel Akhdar's terraces and the Al Hoota Cave",
+"landmark": "Nizwa Fort and Bahla Fort",
+"unesco": "Bahla Fort and the Aflaj Irrigation Systems (Falaj Daris)",
+"historic": "Nizwa, the old capital of the Imamate",
+"known": "Nizwa's fort and Friday goat market, Jebel Akhdar's roses and Misfat al Abriyeen",
+"dish": "Halwa from Nizwa",
+"fort": "Nizwa Fort's great round tower and Jabrin Castle",
+"wadi": "Jebel Shams and Wadi Ghul, 'Oman's Grand Canyon'"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "om/OM-DA",
+"capLL": [
+[
+57.531,
+22.933
+]
+]
+},
+{
+"iso": "OM-ZA",
+"id": "OM-ZA",
+"name": "Ad Dhahirah Governorate",
+"names": [
+"Ad Dhahirah Governorate",
+"Ad Dhahirah",
+"Dhahirah",
+"Al Dhahirah",
+"Adh Dhahirah",
+"Az Zahirah"
+],
+"capitals": [
+"Ibri"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-ZA",
+"info": {
+"abbr": "ZA",
+"kind": "Governorate",
+"pop": 213043,
+"popYear": "2020",
+"area": 28941,
+"flag": false,
+"facts": {
+"local": "محافظة الظاهرة (Muhafazat adh-Dhahirah)",
+"unesco": "The Archaeological Sites of Bat, Al-Khutm and Al-Ayn (Bronze Age tombs)",
+"historic": "Bat's 5,000-year-old beehive tombs",
+"known": "Ibri and the Bronze Age tombs of Bat",
+"fort": "Ibri's fort",
+"wadi": "Wadi Damm and the desert edge"
+},
+"coastal": false,
+"borders": [
+"Saudi Arabia",
+"United Arab Emirates"
+],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "om/OM-ZA",
+"capLL": [
+[
+56.515,
+23.226
+]
+]
+},
+{
+"iso": "OM-BS",
+"id": "OM-BS",
+"name": "Al Batinah North Governorate",
+"names": [
+"Al Batinah North Governorate",
+"Al Batinah North",
+"North Batinah",
+"Batinah North",
+"Shamal al-Batinah"
+],
+"capitals": [
+"Sohar",
+"Suhar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-BS",
+"info": {
+"abbr": "BS",
+"kind": "Governorate",
+"pop": 784681,
+"popYear": "2020",
+"area": 7824,
+"flag": false,
+"facts": {
+"local": "محافظة شمال الباطنة (Shamal al-Batinah)",
+"landmark": "Sohar Fort",
+"historic": "Sohar, said to be Sinbad the Sailor's home port, and a copper town since ancient Magan",
+"known": "Sohar's port and industry, and the Batinah's date and lime farms",
+"company": "Sohar Port and Freezone",
+"city": "Sohar",
+"fort": "Sohar Fort",
+"frankincense": "Sohar's ancient copper and sea trade (Magan)",
+"wadi": "Wadi Hibi and the Batinah plain"
+},
+"coastal": true,
+"borders": [
+"United Arab Emirates"
+],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "om/OM-BS",
+"capLL": [
+[
+56.709,
+24.342
+]
+]
+},
+{
+"iso": "OM-BJ",
+"id": "OM-BJ",
+"name": "Al Batinah South Governorate",
+"names": [
+"Al Batinah South Governorate",
+"Al Batinah South",
+"South Batinah",
+"Batinah South",
+"Janub al-Batinah"
+],
+"capitals": [
+"Rustaq",
+"Ar Rustaq"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-BJ",
+"info": {
+"abbr": "BJ",
+"kind": "Governorate",
+"pop": 465550,
+"popYear": "2020",
+"area": 4309,
+"flag": false,
+"facts": {
+"local": "محافظة جنوب الباطنة (Janub al-Batinah)",
+"landmark": "Rustaq Fort and Nakhal Fort",
+"known": "Its forts, the Nakhal hot springs and the Batinah's coast",
+"fort": "Nakhal Fort and Rustaq Fort",
+"wadi": "Wadi Bani Awf and the Snake Gorge"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "om/OM-BJ",
+"capLL": [
+[
+57.424,
+23.391
+]
+]
+},
+{
+"iso": "OM-BU",
+"id": "OM-BU",
+"name": "Al Buraimi Governorate",
+"names": [
+"Al Buraimi Governorate",
+"Al Buraimi",
+"Buraimi",
+"Al Buraymi"
+],
+"capitals": [
+"Al Buraimi",
+"Buraimi",
+"Al Buraymi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-BU",
+"info": {
+"abbr": "BU",
+"kind": "Governorate",
+"pop": 121802,
+"popYear": "2020",
+"area": 5652,
+"flag": false,
+"facts": {
+"local": "محافظة البريمي (Muhafazat al-Buraimi)",
+"landmark": "Al Khandaq Fort",
+"historic": "The Buraimi oasis, shared with Al Ain (UAE)",
+"known": "Its oasis on the UAE border",
+"fort": "Al Khandaq Fort",
+"wadi": "The Buraimi oasis's falaj channels"
+},
+"coastal": false,
+"borders": [
+"United Arab Emirates"
+],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "om/OM-BU",
+"anchorLL": [
+56.019,
+24.422
+],
+"capLL": [
+[
+55.789,
+24.251
+]
+]
+},
+{
+"iso": "OM-WU",
+"id": "OM-WU",
+"name": "Al Wusta Governorate",
+"names": [
+"Al Wusta Governorate",
+"Al Wusta",
+"Wusta"
+],
+"capitals": [
+"Haima",
+"Hayma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-WU",
+"info": {
+"abbr": "WU",
+"kind": "Governorate",
+"pop": 52344,
+"popYear": "2020",
+"area": 65057,
+"flag": false,
+"facts": {
+"local": "محافظة الوسطى (Muhafazat al-Wusta)",
+"wonder": "The Arabian Oryx Sanctuary and the Duqm rock garden",
+"known": "The empty middle of Oman, Duqm's new port and refinery",
+"company": "Duqm Refinery and Port of Duqm",
+"wadi": "The Jiddat al-Harasis plateau"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "om/OM-WU",
+"capLL": [
+[
+56.276,
+19.959
+]
+]
+},
+{
+"iso": "OM-SS",
+"id": "OM-SS",
+"name": "Ash Sharqiyah North Governorate",
+"names": [
+"Ash Sharqiyah North Governorate",
+"Ash Sharqiyah North",
+"North Sharqiyah",
+"Sharqiyah North",
+"Shamal ash-Sharqiyah"
+],
+"capitals": [
+"Ibra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-SS",
+"info": {
+"abbr": "SS",
+"kind": "Governorate",
+"pop": 271822,
+"popYear": "2020",
+"area": 15986,
+"flag": false,
+"facts": {
+"local": "محافظة شمال الشرقية (Shamal ash-Sharqiyah)",
+"wonder": "The Wahiba Sands (Sharqiya Sands)",
+"landmark": "Ibra's old houses and souq",
+"known": "The Wahiba Sands' desert camps and Wadi Bani Khalid",
+"wadi": "Wadi Bani Khalid's pools"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "om/OM-SS",
+"capLL": [
+[
+58.531,
+22.691
+]
+]
+},
+{
+"iso": "OM-SJ",
+"id": "OM-SJ",
+"name": "Ash Sharqiyah South Governorate",
+"names": [
+"Ash Sharqiyah South Governorate",
+"Ash Sharqiyah South",
+"South Sharqiyah",
+"Sharqiyah South",
+"Janub ash-Sharqiyah"
+],
+"capitals": [
+"Sur"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-SJ",
+"info": {
+"abbr": "SJ",
+"kind": "Governorate",
+"pop": 315445,
+"popYear": "2020",
+"area": 17436,
+"flag": false,
+"facts": {
+"local": "محافظة جنوب الشرقية (Janub ash-Sharqiyah)",
+"wonder": "Ras al-Jinz's nesting green turtles",
+"landmark": "Sur's dhow yard and Ras al-Hadd",
+"historic": "Sur, a dhow-building port for the East African trade",
+"known": "Sur's dhows, Wadi Shab and the turtles of Ras al-Jinz",
+"fort": "Sunaysilah Fort, Sur",
+"frankincense": "Sur's dhow-building, still by hand",
+"wadi": "Wadi Shab and Wadi Tiwi"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "om/OM-SJ",
+"capLL": [
+[
+59.529,
+22.566
+]
+]
+},
+{
+"iso": "OM-ZU",
+"id": "OM-ZU",
+"name": "Dhofar Governorate",
+"names": [
+"Dhofar Governorate",
+"Dhofar",
+"Zufar",
+"Dhufar"
+],
+"capitals": [
+"Salalah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-ZU",
+"info": {
+"abbr": "ZU",
+"kind": "Governorate",
+"pop": 416458,
+"popYear": "2020",
+"area": 128194,
+"flag": false,
+"facts": {
+"local": "محافظة ظفار (Muhafazat Zufar)",
+"dialect": "Jibbali and Mehri, Modern South Arabian languages",
+"wonder": "The khareef (monsoon) that turns the mountains green, and Wadi Darbat",
+"landmark": "Al Baleed, Sumhuram and the Wadi Dawkah frankincense trees",
+"unesco": "The Land of Frankincense (Al Baleed, Khor Rori, Wadi Dawkah, Shisr)",
+"historic": "The frankincense trade; the Dhofar Rebellion (1963-1976)",
+"known": "Salalah's coconut palms and the summer khareef festival",
+"festival": "The Salalah Khareef Festival",
+"person": "Sultan Qaboos bin Said (born in Salalah)",
+"fort": "Taqah Castle and Mirbat Fort",
+"frankincense": "The world's finest frankincense (Hojari), from Dhofar's Boswellia trees",
+"wadi": "Wadi Darbat's waterfalls in the khareef"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia",
+"Yemen"
+],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "om/OM-ZU",
+"capLL": [
+[
+54.092,
+17.015
+]
+]
+},
+{
+"iso": "OM-MU",
+"id": "OM-MU",
+"name": "Musandam Governorate",
+"names": [
+"Musandam Governorate",
+"Musandam",
+"Ru'us al-Jibal"
+],
+"capitals": [
+"Khasab"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-MU",
+"info": {
+"abbr": "MU",
+"kind": "Governorate",
+"pop": 49062,
+"popYear": "2020",
+"area": 1678,
+"flag": false,
+"facts": {
+"local": "محافظة مسندم (Muhafazat Musandam)",
+"dialect": "Kumzari, an Iranian language spoken only here",
+"wonder": "The fjord-like khors ('Norway of Arabia')",
+"landmark": "Khasab Castle and Khor Ash Sham",
+"known": "The exclave on the Strait of Hormuz, its fjords and dolphins, and the Madha exclave inside the UAE",
+"fort": "Khasab Castle (Portuguese, 17th century)",
+"wadi": "Jebel Harim and the Hajar's northern tip"
+},
+"coastal": true,
+"borders": [
+"United Arab Emirates"
+],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "om/OM-MU",
+"capLL": [
+[
+56.247,
+26.18
+]
+]
+},
+{
+"iso": "OM-MA",
+"id": "OM-MA",
+"name": "Muscat Governorate",
+"names": [
+"Muscat Governorate",
+"Muscat",
+"Masqat"
+],
+"capitals": [
+"Muscat",
+"Masqat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "OM-MA",
+"info": {
+"abbr": "MA",
+"kind": "Governorate",
+"pop": 1302440,
+"popYear": "2020",
+"area": 4622,
+"flag": false,
+"facts": {
+"local": "محافظة مسقط (Muhafazat Masqat)",
+"demonym": "Muscati",
+"dish": "Shuwa (slow-cooked lamb) and halwa",
+"drink": "Kahwa (cardamom coffee) with dates",
+"festival": "The Muscat Nights festival",
+"club": "Al-Seeb and Oman Club",
+"wonder": "The Bandar Khayran coves and the Hajar foothills",
+"landmark": "The Sultan Qaboos Grand Mosque, the Royal Opera House and Al Alam Palace",
+"historic": "Muscat, held by Portugal 1507-1650, then the Omani empire's capital",
+"known": "The capital between mountains and sea, its whitewashed buildings and Mutrah's souq",
+"company": "Oman Air and Omantel",
+"fort": "Al Jalali and Al Mirani forts, guarding Muscat's harbour",
+"frankincense": "Mutrah souq's incense and dhows",
+"wadi": "Wadi Al Khoud and the Hajar foothills"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "om/OM-MA",
+"capLL": [
+[
+58.405,
+23.588
+]
+]
+}
+]

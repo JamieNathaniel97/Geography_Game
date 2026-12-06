@@ -16,3 +16,8 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-ethiopic.woff") format("woff"); unicode-range: U+1200-137F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-tifinagh.woff") format("woff"); unicode-range: U+2D30-2D7F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-sinhala.woff") format("woff"); unicode-range: U+0D80-0DFF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-armenian.woff") format("woff"); unicode-range: U+0530-058F; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-georgian.woff") format("woff"); unicode-range: U+10A0-10FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-myanmar.woff") format("woff"); unicode-range: U+1000-109F; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-khmer.woff") format("woff"); unicode-range: U+1780-17FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-lao.woff") format("woff"); unicode-range: U+0E80-0EFF; font-display: swap; }
