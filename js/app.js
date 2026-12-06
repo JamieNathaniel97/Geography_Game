@@ -352,6 +352,11 @@
     // Cameroon: 10 regions; no flag games
     cm: { a3: "CMR", name: "Cameroon", noun: "region", nouns: "regions", Nouns: "Regions", style: "cameroon", count: 10, noFlags: true, lang: "French and English", cont: "Africa",
       specials: [["Anglophone or Francophone", "lang"], ["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"]] },
+    // Madagascar: the 24 regions (dissolved from geoBoundaries' districts, credited), the 6 former provinces as a region filter; no flag games
+    mg: { a3: "MDG", name: "Madagascar", noun: "region", nouns: "regions", Nouns: "Regions", style: "madagascar", count: 24, noFlags: true, lang: "Malagasy and French", cont: "Africa",
+      credit: "Regions: geoBoundaries districts (BNGRC, OCHA), CC BY 3.0 IGO.", groupField: "province",
+      groups: [["tn", "Antananarivo"], ["ts", "Antsiranana"], ["mj", "Mahajanga"], ["tm", "Toamasina"], ["fn", "Fianarantsoa"], ["tl", "Toliara"]],
+      specials: [["Wildlife found only there", "wildlife"], ["Main ethnic group", "ethnic"], ["Vanilla, cloves or crop", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

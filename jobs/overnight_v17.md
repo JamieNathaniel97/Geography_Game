@@ -134,3 +134,9 @@ Built on the `overnight3` branch (the user: "do v17"), one commit per country, n
   dot, tap accuracy 100% / 100% / 100%.
   - Decisions to check: the populations were looked up at build time (citypopulation.de's table of the INS projections
     from the 2005 census), as the downloads' figures were from 2007 or didn't add up.
+- **Madagascar** ([Madagascar_plan.md](../Madagascar_plan.md)): **24 regions** (Ambatosoa included), dissolved from
+  geoBoundaries' 119 districts (credited); the 2018 census by region (25,767,958); no flag games; the 6 former provinces
+  as a region filter. `--maps mg`: 24 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; each province filter shows its regions.
+  - Decisions to check: the districts of the three newer regions were moved by name (Ambatosoa, Vatovavy, Fitovinany);
+    the census figures are the provisional ones by region (the final total is 93,762 lower).

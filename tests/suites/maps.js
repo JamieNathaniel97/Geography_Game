@@ -109,7 +109,8 @@ T.run(async () => {
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
-  const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]] }[D];
+  const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
+    mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];
   for (const [key, want] of GRP || []) {
     await T.start("explore", `${R}-${key}`, "flat", D); await W(700);
     const on = GG.debug.geo.countries.filter(c => m.active(c)).length;
