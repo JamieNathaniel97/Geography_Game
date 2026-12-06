@@ -373,6 +373,9 @@
     la: { a3: "LAO", name: "Laos", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "laos", count: 18, noFlags: true, lang: "Lao", cont: "Asia",
       credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
       specials: [["Temple or stupa", "temple"], ["River or waterfall", "river"], ["Main ethnic group", "ethnic"]] },
+    // Afghanistan: 34 provinces; no flag games
+    af: { a3: "AFG", name: "Afghanistan", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "afghanistan", count: 34, noFlags: true, lang: "Pashto and Dari", cont: "Asia",
+      specials: [["Main ethnic group", "ethnic"], ["Ancient or Silk Road site", "silk"], ["Mountains or pass", "mountain"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -134,3 +134,8 @@ Built on the `overnight3` branch (the user: "do v18"), one commit per country, n
   estimates (7,543,900); no flag games. New font subset: Noto Sans Lao. `--maps la`: 18 parts, all open their card, no
   names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Vientiane Prefecture taps right;
   Luang Prabang's card shows its Lao name. (The maps suite's script check now resets the zoom first.)
+- **Afghanistan** ([Afghanistan_plan.md](../Afghanistan_plan.md)): 34 provinces, Natural Earth; NSIA estimates for 2024
+  (34,195,527); no flag games; Pashto names on the cards. `--maps af`: 34 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Panjshir, Daykundi and Paktia tap right.
+  - Decisions to check: Natural Earth's codes fixed by place (Panjshir and Daykundi share their neighbours' codes;
+    Paktia's and Paktika's are swapped).

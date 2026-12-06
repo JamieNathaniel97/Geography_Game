@@ -235,6 +235,8 @@
     cambodia: { name: "Cambodia", factory: () => d3.geoTransverseMercator().rotate([-105, 0]), wrap: false, fit: true },
     // Laos: transverse Mercator on 104°E
     laos: { name: "Laos", factory: () => d3.geoTransverseMercator().rotate([-104, 0]), wrap: false, fit: true },
+    // Afghanistan: Lambert conformal conic, parallels 31°N and 37°N, centre 66.5°E
+    afghanistan: { name: "Afghanistan", factory: () => d3.geoConicConformal().parallels([31, 37]).rotate([-66.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
