@@ -416,6 +416,10 @@
     ml: { a3: "MLI", name: "Mali", noun: "region", nouns: "regions", Nouns: "Regions", style: "mali", count: 20, noFlags: true, lang: "Bambara", cont: "Africa",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Old empire or trading city", "empire"], ["Main ethnic group", "ethnic"], ["Music tradition", "music"]] },
+    // Mauritania: 15 regions, Nouakchott in three (OpenStreetMap, credited); no flag games
+    mr: { a3: "MRT", name: "Mauritania", noun: "region", nouns: "regions", Nouns: "Regions", style: "mauritania", count: 15, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert town or caravan heritage", "caravan"], ["Main group", "group"], ["Fishing, iron ore or the coast", "coast"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -101,3 +101,14 @@ user's approval).
 - **Niger:** **OSM admin level 4** (ODbL): the 7 regions and Niamey (8); geoBoundaries has only 6, Natural Earth 8.
 - **Burkina Faso:** **To check: the 2025 reform's 17 regions aren't drawn anywhere yet** (OSM and geoBoundaries both have the 13): build the 13, as the plan's fallback, and record it. ADM2 the 45 provinces (CC BY, for later).
 - **Mauritania:** **OSM admin level 4** (ODbL): the 15 regions with Nouakchott's three; geoBoundaries' 13 are CC BY-SA (not used), Natural Earth 13.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "do v21"), one commit per country, not pushed.
+
+- **Mauritania** ([Mauritania_plan.md](../Mauritania_plan.md)): 15 regions (Nouakchott in three), OpenStreetMap (credited); the
+  2023 census (4,927,532; Tagant's figure from the list article); no flag games. `--maps mr`: 15 parts, all open their
+  card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Nouakchott's three regions tap
+  right with no circles needed.
+  - Decisions to check: the three Nouakchott regions' seats are given as their main communes (Tevragh Zeina, Dar Naim,
+    Arafat).
