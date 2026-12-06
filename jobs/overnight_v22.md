@@ -111,3 +111,12 @@ user's approval).
 - **Togo:** Natural Earth's 5 and geoBoundaries TGO ADM1 (ODbL) agree.
 - **The Gambia:** geoBoundaries **GMB ADM1** (CC BY): 8 units: check they're the 7 local government areas (5 regions, Banjul, Kanifing) plus one split; Natural Earth has 6.
 - **Guinea-Bissau:** geoBoundaries **GNB ADM1** (ODbL): the 8 regions and Bissau (9); Natural Earth 9.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Togo** ([Togo_plan.md](../Togo_plan.md)): 5 regions, Natural Earth (public domain); the 2022 census (8,095,498); no
+  flag games. `--maps tg`: 5 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%.
+  - Decisions to check: Maritime's capital is Tsévié (the official table), with Lomé as its largest city.

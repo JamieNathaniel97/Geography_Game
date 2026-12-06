@@ -269,6 +269,8 @@
     chad: { name: "Chad", factory: () => d3.geoTransverseMercator().rotate([-19, 0]), wrap: false, fit: true },
     // Burkina Faso: transverse Mercator on 1.5°W
     burkina: { name: "Burkina Faso", factory: () => d3.geoTransverseMercator().rotate([1.5, 0]), wrap: false, fit: true },
+    // Togo: transverse Mercator on 1°E
+    togo: { name: "Togo", factory: () => d3.geoTransverseMercator().rotate([-1, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -436,6 +436,9 @@
     bf: { a3: "BFA", name: "Burkina Faso", noun: "region", nouns: "regions", Nouns: "Regions", style: "burkina", count: 17, noFlags: true, lang: "Mooré", cont: "Africa",
       credit: "Regions: geoBoundaries provinces, CC BY 4.0.",
       specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom or chief", "kingdom"], ["Craft, film or festival", "craft"]] },
+    // Togo: 5 regions (Natural Earth); no flag games
+    tg: { a3: "TGO", name: "Togo", noun: "region", nouns: "regions", Nouns: "Regions", style: "togo", count: 5, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Market, craft or tradition", "market"], ["Cocoa, coffee or phosphate", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
