@@ -1021,7 +1021,7 @@
   let learnMore = false;
   function showLearnCard(c) {
     const i = c.info || {};
-    if (main && main.selDispute) { main.selDispute = null; main.requestDraw(); } // (a disputed territory's grey highlight goes)
+    if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
     // the map it's a part of (none: a country of the world map), and that map's card
@@ -1082,7 +1082,7 @@
   const mapDisputes = data => {
     const own = (NEW_MAPS[data] || {}).disputes || {};
     return disputesList.flatMap(d => {
-      if (!d.country) return [d];
+      if (!d.country) return [data === "world" && d.wshape ? { ...d, shape: d.wshape } : d]; // (the world map: fitted to its own borders)
       const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
       return f ? [{ ...d, shape: f.geometry }] : [];
     });
@@ -1096,6 +1096,49 @@
       (d.info ? `<p class="dspnote">${esc(d.info)}</p>` : "") + "</dl>");
     $("lcMoreBtn").hidden = false;
     main.selDispute = d;
+  }
+  // the world map's grey territories (shapes with no country of their own): tapped in Learning mode, a small card with whose
+  // they are (the user, 2026-12-06); a disputed one opens its dispute card instead
+  const UK = "United Kingdom", US = "United States", FR = "France", NL = "Netherlands", AU = "Australia", NZ = "New Zealand";
+  const TERRITORIES = {
+    "T-010": ["Antarctica", "", "Governed by the Antarctic Treaty (1959): seven countries' territorial claims are frozen"],
+    "T-016": ["American Samoa", US, "An unincorporated territory"], "T-060": ["Bermuda", UK, "A British Overseas Territory"],
+    "T-086": ["British Indian Ocean Territory", UK, "", "D-16"], "T-092": ["British Virgin Islands", UK, "A British Overseas Territory"],
+    "T-136": ["Cayman Islands", UK, "A British Overseas Territory"], "T-184": ["Cook Islands", NZ, "A self-governing state in free association with New Zealand"],
+    "T-234": ["Faroe Islands", "Denmark", "A self-governing part of the Kingdom of Denmark"], "T-238": ["Falkland Islands", UK, "", "D-31"],
+    "T-239": ["South Georgia and the South Sandwich Islands", UK, "", "D-66"], "T-248": ["Åland Islands", "Finland", "An autonomous, demilitarised region of Finland"],
+    "T-258": ["French Polynesia", FR, "An overseas collectivity"], "T-260": ["French Southern and Antarctic Lands", FR, "An overseas territory"],
+    "T-304": ["Greenland", "Denmark", "A self-governing part of the Kingdom of Denmark"], "T-316": ["Guam", US, "An unincorporated territory"],
+    "T-334": ["Heard Island and McDonald Islands", AU, "An external territory"], "T-344": ["Hong Kong", "China", "A special administrative region"],
+    "T-446": ["Macau", "China", "A special administrative region"], "T-500": ["Montserrat", UK, "A British Overseas Territory"],
+    "T-531": ["Curaçao", NL, "A constituent country of the Kingdom of the Netherlands"], "T-533": ["Aruba", NL, "A constituent country of the Kingdom of the Netherlands"],
+    "T-534": ["Sint Maarten", NL, "A constituent country of the Kingdom of the Netherlands"], "T-540": ["New Caledonia", FR, "A special collectivity"],
+    "T-570": ["Niue", NZ, "A self-governing state in free association with New Zealand"], "T-574": ["Norfolk Island", AU, "An external territory"],
+    "T-580": ["Northern Mariana Islands", US, "A commonwealth"], "T-612": ["Pitcairn Islands", UK, "A British Overseas Territory"],
+    "T-630": ["Puerto Rico", US, "A commonwealth"], "T-652": ["Saint Barthélemy", FR, "An overseas collectivity"],
+    "T-654": ["Saint Helena, Ascension and Tristan da Cunha", UK, "A British Overseas Territory"], "T-660": ["Anguilla", UK, "A British Overseas Territory"],
+    "T-663": ["Saint Martin", FR, "An overseas collectivity"], "T-666": ["Saint Pierre and Miquelon", FR, "An overseas collectivity"],
+    "T-732": ["Western Sahara", "", "", "D-86"], "T-796": ["Turks and Caicos Islands", UK, "A British Overseas Territory"],
+    "T-831": ["Guernsey", UK, "A Crown Dependency (not part of the United Kingdom)"], "T-832": ["Jersey", UK, "A Crown Dependency (not part of the United Kingdom)"],
+    "T-833": ["Isle of Man", UK, "A Crown Dependency (not part of the United Kingdom)"], "T-850": ["United States Virgin Islands", US, "An unincorporated territory"],
+    "T-876": ["Wallis and Futuna", FR, "An overseas collectivity"], "T-Ashmore": ["Ashmore and Cartier Islands", AU, "An external territory"],
+    "T-Caribbean Netherlands": ["Caribbean Netherlands (Bonaire, Sint Eustatius, Saba)", NL, "Special municipalities of the Netherlands"],
+    "T-France overseas": ["France's overseas regions (French Guiana, Guadeloupe, Martinique, Réunion, Mayotte)", FR, "Overseas regions: parts of France and the EU"],
+    "T-Indian Ocean Ter.": ["Christmas Island and the Cocos (Keeling) Islands", AU, "Australia's Indian Ocean Territories"],
+    "T-Siachen Glacier": ["Siachen Glacier", "", "", "D-74"], "T-Tokelau": ["Tokelau", NZ, "A dependent territory"],
+  };
+  function showTerritoryCard(t) {
+    const [name, sov, status] = t;
+    selected = null;
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = name;
+    $("lcSub").textContent = sov ? "Territory" : "Not a country";
+    $("lcMain").innerHTML = facts([["Belongs to", sov], ["Status", status]]);
+    $("lcMore").innerHTML = "";
+    $("lcMoreBtn").hidden = true;
+    setLearnMore(false);
+    $("focusBtn").hidden = true;
+    $("learnCard").hidden = false;
   }
   function showDisputeCard(d) {
     selected = null;
@@ -1752,7 +1795,7 @@
       + (c && c.credit ? `<p class="hint2">${esc(c.credit)}</p>` : "");
     $("lcMoreBtn").hidden = !(rows || text);
   }
-  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && main.selDispute) { main.selDispute = null; main.requestDraw(); } } // the next card opens collapsed
+  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
   // Focus: a button above the card that opens a country's own map in Learning mode ("Focus on <name> ›").
   // Only the US has its own map so far; the plan is one for every country (PLAN.md).
   // Countries with their own map: the Countries tab in the New game menu and the Focus button both use this list.
@@ -2927,7 +2970,15 @@
     // flat map is Patterson (chosen 2026-11-14); ?proj= still picks another style for testing
     const q = new URLSearchParams(location.search);
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
-    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; redraw(); } },
+    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; main.selGrey = null; redraw(); } },
+      onGrey: (f) => {
+        const t = TERRITORIES[f.id];
+        if (S.mode !== "explore" || S.data !== "world" || !t) return false;
+        Object.keys(state).forEach(k => delete state[k]);
+        const d = t[3] && ((main.disputes || []).find(x => x.id === t[3]) || disputesList.find(x => x.id === t[3]));
+        if (d) { showDisputeCard(d); main.selDispute = d; main.selGrey = null; } else { showTerritoryCard(t); main.selDispute = null; main.selGrey = f.id; }
+        redraw(); return true;
+      },
       isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, isUnformed,
       dotShown: c => S.apDots || finished || !!state[c.iso] || apShown.has(c) });
     main.lookAt(15, 25, 120, false);

@@ -81,4 +81,15 @@ T.run(async () => {
   $("menuBtn").click(); await W(300);
   T.check("the menu goes back to the UK's page", !$("countryPage").hidden && $("cpName").textContent === "Britain & Ireland", $("cpName").textContent);
   $("setupClose").click(); await W(300);
+  // 2026-12-06: the world map's grey territories open a card in Learning mode (a disputed one its dispute card), and the
+  // small disputed islands are drawn and tappable
+  await T.start("explore", "world", "flat", "world"); await W(1500);
+  const tapAt = async (lo, la, span, tlo = lo, tla = la) => { m.lookAt(lo, la, span, false); await W(900); const p = T.screenOf([tlo, tla]); T.tap(p[0], p[1]); await W(700); return T.card(); };
+  T.eq("Learning mode: a tap on Greenland (grey) opens its card", await tapAt(-42, 72, 40), "Greenland");
+  T.eq("…which says whose it is", $("lcMain").textContent.includes("Denmark"), true);
+  T.check("…and Greenland is highlighted", m.selGrey === "T-304", m.selGrey);
+  T.eq("a tap on the Falklands' grey opens their dispute card", await tapAt(-59, -51.7, 8), "Falkland Islands (Malvinas)");
+  T.eq("a tap on one of the Paracel Islands opens their card", await tapAt(111.6, 16.2, 1.5, 111.201, 15.783), "Paracel Islands");
+  const fk = (m.disputes || []).find(d => d.id === "D-31");
+  T.check("the world map's disputed areas follow its own borders (the Falklands: the grey territory's outline)", !!fk && fk.shape === fk.wshape, fk && Object.keys(fk).join(","));
 });
