@@ -265,6 +265,8 @@
     niger: { name: "Niger", factory: () => d3.geoTransverseMercator().rotate([-8.5, 0]), wrap: false, fit: true },
     // Libya: transverse Mercator on 17.5°E
     libya: { name: "Libya", factory: () => d3.geoTransverseMercator().rotate([-17.5, 0]), wrap: false, fit: true },
+    // Chad: transverse Mercator on 19°E
+    chad: { name: "Chad", factory: () => d3.geoTransverseMercator().rotate([-19, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

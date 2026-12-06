@@ -428,6 +428,10 @@
     ly: { a3: "LBY", name: "Libya", noun: "district", nouns: "districts", Nouns: "Districts", style: "libya", count: 22, noFlags: true, lang: "Arabic", cont: "Africa",
       groupField: "historic", groups: [["tri", "Tripolitania"], ["cyr", "Cyrenaica"], ["fez", "Fezzan"]],
       specials: [["Ancient site", "site"], ["Desert or oasis", "oasis"], ["Oil field or port", "oil"]] },
+    // Chad: 23 provinces, the capital among them (geoBoundaries, credited); no flag games
+    td: { a3: "TCD", name: "Chad", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "chad", count: 23, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "Provinces: geoBoundaries (UNHCR), CC BY 4.0.",
+      specials: [["Lake, desert or plateau", "feature"], ["Main ethnic group", "ethnic"], ["Wildlife park", "park"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

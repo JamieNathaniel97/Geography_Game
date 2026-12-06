@@ -123,3 +123,9 @@ Built on the `overnight4` branch (the user: "do v21"), one commit per country, n
   capital has a dot, tap accuracy 100% / 100% / 100%; Tripoli, Jafara and Zawiya tap right; the filters show 9, 7 and 6.
   - Decisions to check: Natural Earth's shapes, though the 2007 boundaries are poorly documented (no source agrees with
     the official areas; OpenStreetMap's 23 are a muddle); Tifinagh names on three western districts' cards.
+- **Chad** ([Chad_plan.md](../Chad_plan.md)): **23 provinces built** (N'Djamena among them; the old single Ennedi was split in
+  2012), geoBoundaries (UNHCR, credited); INSEED's projections for 1 July 2023 (16,822,485); no flag games. The Aouzou Strip
+  on Tibesti's card. `--maps td`: 23 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; N'Djamena taps right with no circle needed.
+  - Decisions to check: the 2023 projections come from a Wikipedia table that cites no source for the column (the latest
+    set for all 23; Wikidata's 2019 ones lack three provinces).
