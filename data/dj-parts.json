@@ -1,0 +1,283 @@
+[
+{
+"iso": "DJ-AS",
+"id": "DJ-AS",
+"name": "Ali Sabieh",
+"names": [
+"Ali Sabieh",
+"Ali Sabieh Region",
+"Région de Ali Sabieh",
+"Ali-Sabieh"
+],
+"capitals": [
+"Ali Sabieh",
+"Ali-Sabieh"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-AS",
+"info": {
+"abbr": "AS",
+"kind": "Region",
+"pop": 76414,
+"popYear": "2024",
+"area": 2400,
+"flag": false,
+"facts": {
+"known": "Ali Sabieh, on the railway to Ethiopia",
+"group": "Somali (Issa)"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Somaliland"
+],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "dj/DJ-AS",
+"capLL": [
+[
+42.712,
+11.156
+]
+]
+},
+{
+"iso": "DJ-AR",
+"id": "DJ-AR",
+"name": "Arta",
+"names": [
+"Arta",
+"Arta Region",
+"Région de Arta"
+],
+"capitals": [
+"Arta"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-AR",
+"info": {
+"abbr": "AR",
+"kind": "Region",
+"pop": 48922,
+"popYear": "2024",
+"area": 1800,
+"flag": false,
+"facts": {
+"known": "Arta, a cool hill town above the Gulf of Tadjoura",
+"wonder": "Whale sharks off Arta's beach (November to February)",
+"group": "Somali (Issa) and Afar"
+},
+"coastal": true,
+"borders": [
+"Somaliland"
+],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "dj/DJ-AR",
+"capLL": [
+[
+42.849,
+11.526
+]
+]
+},
+{
+"iso": "DJ-DI",
+"id": "DJ-DI",
+"name": "Dikhil",
+"names": [
+"Dikhil",
+"Dikhil Region",
+"Région de Dikhil"
+],
+"capitals": [
+"Dikhil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-DI",
+"info": {
+"abbr": "DI",
+"kind": "Region",
+"pop": 66196,
+"popYear": "2024",
+"area": 7200,
+"flag": false,
+"facts": {
+"salt": "Lake Abbe, with its smoking limestone chimneys",
+"known": "Dikhil and Lake Abbe, by the Ethiopian border",
+"group": "Afar and Somali (Issa)"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "dj/DJ-DI",
+"capLL": [
+[
+42.373,
+11.104
+]
+]
+},
+{
+"iso": "DJ-DJ",
+"id": "DJ-DJ",
+"name": "Djibouti",
+"names": [
+"Djibouti",
+"Djibouti City",
+"Djibouti-Ville",
+"Ville de Djibouti"
+],
+"capitals": [
+"Djibouti",
+"Djibouti City"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-DJ",
+"info": {
+"abbr": "DJ",
+"kind": "City (the capital)",
+"pop": 767250,
+"popYear": "2024",
+"area": 200,
+"flag": false,
+"facts": {
+"demonym": "Djiboutian",
+"dialect": "Somali and Afar; French and Arabic (official)",
+"dish": "Skoudehkaris (spiced rice with lamb)",
+"drink": "Spiced tea and coffee",
+"landmark": "The Hamoudi Mosque (1906) and Place Menelik",
+"historic": "Founded by the French in 1888 as the capital of French Somaliland",
+"known": "Djibouti City, home to seven in ten Djiboutians, and the foreign military bases (France, the United States, China, Japan)",
+"group": "Somali (Issa) and Afar, with every group",
+"port": "The ports of Djibouti and Doraleh, Ethiopia's main gateway to the sea"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "dj/DJ-DJ",
+"anchorLL": [
+43.062,
+11.557
+],
+"capLL": [
+[
+43.145,
+11.588
+]
+]
+},
+{
+"iso": "DJ-OB",
+"id": "DJ-OB",
+"name": "Obock",
+"names": [
+"Obock",
+"Obock Region",
+"Région de Obock"
+],
+"capitals": [
+"Obock"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-OB",
+"info": {
+"abbr": "OB",
+"kind": "Region",
+"pop": 47382,
+"popYear": "2024",
+"area": 4700,
+"flag": false,
+"facts": {
+"known": "Obock, where the French first settled (1862)",
+"wonder": "The Sept Frères islands' coral reefs",
+"group": "Afar"
+},
+"coastal": true,
+"borders": [
+"Eritrea"
+],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "dj/DJ-OB",
+"capLL": [
+[
+43.29,
+11.963
+]
+]
+},
+{
+"iso": "DJ-TA",
+"id": "DJ-TA",
+"name": "Tadjourah",
+"names": [
+"Tadjourah",
+"Tadjourah Region",
+"Région de Tadjourah",
+"Tadjoura"
+],
+"capitals": [
+"Tadjoura",
+"Tadjourah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "DJ-TA",
+"info": {
+"abbr": "TA",
+"kind": "Region",
+"pop": 60645,
+"popYear": "2024",
+"area": 7100,
+"flag": false,
+"facts": {
+"salt": "Lake Assal, 155 m below sea level, the lowest point in Africa",
+"high": "Moussa Ali (2,028 m), Djibouti's highest",
+"wonder": "The Day forest, a rare juniper forest in the Goda mountains",
+"known": "Tadjoura, the oldest town, with its white houses",
+"group": "Afar"
+},
+"coastal": true,
+"borders": [
+"Eritrea",
+"Ethiopia"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "dj/DJ-TA",
+"capLL": [
+[
+42.885,
+11.786
+]
+]
+}
+]

@@ -479,6 +479,9 @@
     bi: { a3: "BDI", name: "Burundi", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "burundi", count: 5, noFlags: true, lang: "Kirundi", cont: "Africa",
       credit: "Provinces: dissolved from geoBoundaries communes, CC BY 4.0.",
       specials: [["Lake or river", "lake"], ["Drum tradition", "drum"], ["Coffee or tea", "coffee"]] },
+    // Djibouti: 5 regions and the city of Djibouti (Natural Earth); no flag games
+    dj: { a3: "DJI", name: "Djibouti", noun: "region", nouns: "regions", Nouns: "Regions", style: "djibouti", count: 6, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Salt lake or volcanic landscape", "salt"], ["Main group", "group"], ["Port or shipping", "port"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

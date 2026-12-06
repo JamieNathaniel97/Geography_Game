@@ -103,3 +103,11 @@ user's approval).
 - **Eritrea:** Natural Earth's 6 and geoBoundaries ERI ADM1 (ODbL) agree.
 - **Djibouti:** Natural Earth's 6 and geoBoundaries DJI ADM1 (public domain) agree.
 - **Malawi:** **Natural Earth's 28 districts** (public domain); geoBoundaries ADM1 is the 3 regions (for the filter), ADM2 only 16 (old).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Djibouti** ([Djibouti_plan.md](../Djibouti_plan.md)): 5 regions and the city of Djibouti, Natural Earth (public
+  domain); **the 2024 census** (1,066,809); no flag games. `--maps dj`: 6 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 100% / 100%; Djibouti city taps right with no circle needed.
