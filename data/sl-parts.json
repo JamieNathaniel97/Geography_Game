@@ -1,0 +1,719 @@
+[
+{
+"iso": "SL-BO",
+"id": "SL-BO",
+"name": "Bo",
+"names": [
+"Bo",
+"Bo District"
+],
+"capitals": [
+"Bo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-BO",
+"info": {
+"abbr": "BO",
+"kind": "District",
+"pop": 756975,
+"popYear": "2021",
+"area": 5463,
+"flag": false,
+"facts": {
+"known": "Bo, the second city, and Bo School (1906)",
+"ethnic": "Mende",
+"province": "Southern Province"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 16
+},
+"flagKey": "sl/SL-BO",
+"capLL": [
+[
+-11.738,
+7.965
+]
+]
+},
+{
+"iso": "SL-BM",
+"id": "SL-BM",
+"name": "Bombali",
+"names": [
+"Bombali",
+"Bombali District"
+],
+"capitals": [
+"Makeni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-BM",
+"info": {
+"abbr": "BM",
+"kind": "District",
+"pop": 387236,
+"popYear": "2021",
+"area": 3876,
+"flag": false,
+"facts": {
+"known": "Makeni, the north's biggest city",
+"person": "Ernest Bai Koroma, president from 2007 to 2018, from Makeni",
+"ethnic": "Temne and Limba",
+"province": "Northern Province"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 16
+},
+"flagKey": "sl/SL-BM",
+"capLL": [
+[
+-12.044,
+8.882
+]
+]
+},
+{
+"iso": "SL-BN",
+"id": "SL-BN",
+"name": "Bonthe",
+"names": [
+"Bonthe",
+"Bonthe District"
+],
+"capitals": [
+"Bonthe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-BN",
+"info": {
+"abbr": "BN",
+"kind": "District",
+"pop": 297561,
+"popYear": "2021",
+"area": 3547,
+"flag": false,
+"facts": {
+"beach": "Sherbro Island and the Turtle Islands",
+"known": "Bonthe town on Sherbro Island",
+"ethnic": "Sherbro and Mende",
+"mining": "Rutile, mined by Sierra Rutile",
+"province": "Southern Province"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 16
+},
+"flagKey": "sl/SL-BN",
+"capLL": [
+[
+-12.505,
+7.526
+]
+]
+},
+{
+"iso": "SL-FA",
+"id": "SL-FA",
+"name": "Falaba",
+"names": [
+"Falaba",
+"Falaba District"
+],
+"capitals": [
+"Bendugu",
+"Mongo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-FA",
+"info": {
+"abbr": "FA",
+"kind": "District",
+"pop": 166205,
+"popYear": "2021",
+"area": 7423,
+"flag": false,
+"facts": {
+"known": "Bendugu, the district made in 2017 from northern Koinadugu; Falaba, an old Yalunka capital",
+"ethnic": "Yalunka, Kuranko and Fula",
+"province": "Northern Province"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 1,
+"of": 16
+},
+"flagKey": "sl/SL-FA",
+"anchorLL": [
+-11.425,
+9.821
+],
+"capLL": [
+[
+-10.991,
+9.439
+]
+]
+},
+{
+"iso": "SL-KL",
+"id": "SL-KL",
+"name": "Kailahun",
+"names": [
+"Kailahun",
+"Kailahun District"
+],
+"capitals": [
+"Kailahun"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KL",
+"info": {
+"abbr": "KL",
+"kind": "District",
+"pop": 550435,
+"popYear": "2021",
+"area": 3940,
+"flag": false,
+"facts": {
+"known": "Kailahun, where the civil war began (1991)",
+"ethnic": "Mende and Kissi",
+"province": "Eastern Province"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Liberia"
+],
+"areaRank": 11,
+"of": 16
+},
+"flagKey": "sl/SL-KL",
+"capLL": [
+[
+-10.574,
+8.277
+]
+]
+},
+{
+"iso": "SL-KM",
+"id": "SL-KM",
+"name": "Kambia",
+"names": [
+"Kambia",
+"Kambia District"
+],
+"capitals": [
+"Kambia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KM",
+"info": {
+"abbr": "KM",
+"kind": "District",
+"pop": 367699,
+"popYear": "2021",
+"area": 3031,
+"flag": false,
+"facts": {
+"known": "Kambia on the Great Scarcies, by the Guinea border",
+"river": "Great Scarcies",
+"ethnic": "Temne and Susu",
+"province": "North West Province"
+},
+"coastal": true,
+"borders": [
+"Guinea"
+],
+"areaRank": 14,
+"of": 16
+},
+"flagKey": "sl/SL-KM",
+"capLL": [
+[
+-12.918,
+9.126
+]
+]
+},
+{
+"iso": "SL-KR",
+"id": "SL-KR",
+"name": "Karene",
+"names": [
+"Karene",
+"Karene District"
+],
+"capitals": [
+"Kamakwie"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KR",
+"info": {
+"abbr": "KR",
+"kind": "District",
+"pop": 290313,
+"popYear": "2021",
+"area": 5828,
+"flag": false,
+"facts": {
+"known": "Kamakwie, the district made in 2017",
+"ethnic": "Limba, Temne and Loko",
+"province": "North West Province"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 5,
+"of": 16
+},
+"flagKey": "sl/SL-KR",
+"capLL": [
+[
+-12.241,
+9.497
+]
+]
+},
+{
+"iso": "SL-KE",
+"id": "SL-KE",
+"name": "Kenema",
+"names": [
+"Kenema",
+"Kenema District"
+],
+"capitals": [
+"Kenema"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KE",
+"info": {
+"abbr": "KE",
+"kind": "District",
+"pop": 772472,
+"popYear": "2021",
+"area": 6345,
+"flag": false,
+"facts": {
+"wonder": "Gola Rainforest National Park",
+"known": "Kenema, the east's main city, a diamond and timber town",
+"ethnic": "Mende",
+"mining": "Diamonds at Tongo Field",
+"province": "Eastern Province"
+},
+"coastal": false,
+"borders": [
+"Liberia"
+],
+"areaRank": 3,
+"of": 16
+},
+"flagKey": "sl/SL-KE",
+"capLL": [
+[
+-11.19,
+7.877
+]
+]
+},
+{
+"iso": "SL-KO",
+"id": "SL-KO",
+"name": "Koinadugu",
+"names": [
+"Koinadugu",
+"Koinadugu District"
+],
+"capitals": [
+"Kabala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KO",
+"info": {
+"abbr": "KO",
+"kind": "District",
+"pop": 206133,
+"popYear": "2021",
+"area": 4951,
+"flag": false,
+"facts": {
+"known": "Kabala, the cattle and hill country of the north",
+"ethnic": "Kuranko and Fula",
+"province": "Northern Province"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 9,
+"of": 16
+},
+"flagKey": "sl/SL-KO",
+"capLL": [
+[
+-11.553,
+9.589
+]
+]
+},
+{
+"iso": "SL-KN",
+"id": "SL-KN",
+"name": "Kono",
+"names": [
+"Kono",
+"Kono District"
+],
+"capitals": [
+"Koidu",
+"Koidu Town",
+"Sefadu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-KN",
+"info": {
+"abbr": "KN",
+"kind": "District",
+"pop": 620703,
+"popYear": "2021",
+"area": 5391,
+"flag": false,
+"facts": {
+"known": "Koidu, the diamond capital, at the heart of the war's 'blood diamonds'",
+"ethnic": "Kono",
+"mining": "Diamonds, mined since the 1930s",
+"province": "Eastern Province"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 8,
+"of": 16
+},
+"flagKey": "sl/SL-KN",
+"capLL": [
+[
+-10.971,
+8.644
+]
+]
+},
+{
+"iso": "SL-MY",
+"id": "SL-MY",
+"name": "Moyamba",
+"names": [
+"Moyamba",
+"Moyamba District"
+],
+"capitals": [
+"Moyamba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-MY",
+"info": {
+"abbr": "MY",
+"kind": "District",
+"pop": 346771,
+"popYear": "2021",
+"area": 7012,
+"flag": false,
+"facts": {
+"known": "Moyamba and the coast round Shenge",
+"ethnic": "Mende and Sherbro",
+"mining": "Bauxite at Mokanji",
+"province": "Southern Province"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 16
+},
+"flagKey": "sl/SL-MY",
+"capLL": [
+[
+-12.432,
+8.16
+]
+]
+},
+{
+"iso": "SL-PL",
+"id": "SL-PL",
+"name": "Port Loko",
+"names": [
+"Port Loko",
+"Port Loko District"
+],
+"capitals": [
+"Port Loko"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-PL",
+"info": {
+"abbr": "PL",
+"kind": "District",
+"pop": 528038,
+"popYear": "2021",
+"area": 5719,
+"flag": false,
+"facts": {
+"known": "Port Loko and Lungi, home of the international airport",
+"ethnic": "Temne",
+"mining": "Iron ore shipped from Pepel",
+"province": "North West Province"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 16
+},
+"flagKey": "sl/SL-PL",
+"capLL": [
+[
+-12.787,
+8.767
+]
+]
+},
+{
+"iso": "SL-PU",
+"id": "SL-PU",
+"name": "Pujehun",
+"names": [
+"Pujehun",
+"Pujehun District"
+],
+"capitals": [
+"Pujehun"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-PU",
+"info": {
+"abbr": "PU",
+"kind": "District",
+"pop": 429574,
+"popYear": "2021",
+"area": 4179,
+"flag": false,
+"facts": {
+"known": "Pujehun, in the far south by Liberia",
+"wonder": "Tiwai Island, an island of rainforest in the Moa river, rich in primates",
+"ethnic": "Mende",
+"province": "Southern Province"
+},
+"coastal": true,
+"borders": [
+"Liberia"
+],
+"areaRank": 10,
+"of": 16
+},
+"flagKey": "sl/SL-PU",
+"capLL": [
+[
+-11.719,
+7.358
+]
+]
+},
+{
+"iso": "SL-TO",
+"id": "SL-TO",
+"name": "Tonkolili",
+"names": [
+"Tonkolili",
+"Tonkolili District"
+],
+"capitals": [
+"Magburaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-TO",
+"info": {
+"abbr": "TO",
+"kind": "District",
+"pop": 557257,
+"popYear": "2021",
+"area": 6288,
+"flag": false,
+"facts": {
+"known": "Magburaka and the Bumbuna dam",
+"ethnic": "Temne",
+"mining": "Iron ore in the Tonkolili hills",
+"province": "Northern Province"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 16
+},
+"flagKey": "sl/SL-TO",
+"capLL": [
+[
+-11.949,
+8.723
+]
+]
+},
+{
+"iso": "SL-WR",
+"id": "SL-WR",
+"name": "Western Area Rural",
+"names": [
+"Western Area Rural",
+"Western Area Rural District",
+"Western Rural",
+"Rural Western Area"
+],
+"capitals": [
+"Waterloo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-WR",
+"info": {
+"abbr": "WR",
+"kind": "District",
+"pop": 662156,
+"popYear": "2021",
+"area": 1228,
+"flag": false,
+"facts": {
+"beach": "The Freetown peninsula's beaches: River No. 2, Tokeh and Bureh",
+"wonder": "The Western Area Peninsula National Park's rainforest",
+"landmark": "Tacugama Chimpanzee Sanctuary",
+"known": "Waterloo and the fast-growing towns round Freetown",
+"ethnic": "Temne, Krio and Limba",
+"province": "Western Area"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 16
+},
+"flagKey": "sl/SL-WR",
+"notTypo": [
+"Western Area Urban"
+],
+"capLL": [
+[
+-13.071,
+8.339
+]
+]
+},
+{
+"iso": "SL-WU",
+"id": "SL-WU",
+"name": "Western Area Urban",
+"names": [
+"Western Area Urban",
+"Western Area Urban District",
+"Western Urban",
+"Freetown",
+"Urban Western Area"
+],
+"capitals": [
+"Freetown"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SL-WU",
+"info": {
+"abbr": "WU",
+"kind": "District",
+"pop": 609174,
+"popYear": "2021",
+"area": 82,
+"flag": false,
+"facts": {
+"demonym": "Sierra Leonean",
+"dialect": "Krio, the lingua franca; English",
+"dish": "Cassava leaves (plasas) with rice, and groundnut soup",
+"drink": "Ginger beer and poyo (palm wine)",
+"club": "East End Lions and Mighty Blackpool",
+"landmark": "The site of the Cotton Tree (felled by a storm in 2023) and the National Railway Museum",
+"historic": "Freetown, founded in 1792 for freed slaves from Nova Scotia",
+"known": "Freetown, the capital, its harbour and Fourah Bay College (1827)",
+"ethnic": "Krio, Temne, Limba and every group",
+"beach": "Lumley Beach",
+"province": "Western Area"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 16
+},
+"flagKey": "sl/SL-WU",
+"anchorLL": [
+-13.238,
+8.435
+],
+"notTypo": [
+"Western Area Rural"
+],
+"capLL": [
+[
+-13.234,
+8.484
+]
+]
+}
+]

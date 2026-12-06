@@ -142,3 +142,10 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (17,521,167); no flag games. `--maps gn`: 8 parts, all open their card, no names cross-accepted, every capital has a dot,
   tap accuracy 100% / 100% / 100%; Conakry taps right with no circle needed.
   - Decisions to check: the 2025 census figures come via citypopulation.de (probably provisional).
+- **Sierra Leone** ([Sierra_Leone_plan.md](../Sierra_Leone_plan.md)): **16 districts** with the 5 provinces as a region filter;
+  OpenStreetMap's 15 with Falaba cut out of Koinadugu from geoBoundaries' chiefdoms (both credited); the 2021 mid-term
+  census (7,548,702); no flag games. `--maps sl`: 16 parts, all open their card, no names cross-accepted, every capital has
+  a dot, tap accuracy 100% / 100% / 100%; Western Area Urban and Rural and Falaba tap right; the filters show 3, 4, 3, 4, 2.
+  - Decisions to check: Falaba drawn from its five whole chiefdoms (about 1,900 km² short: two newer chiefdoms from Nieni
+    and Sengbe aren't drawn anywhere); the disputed 2021 mid-term census as the latest official figures; Bendugu's dot
+    placed in Mongo chiefdom.

@@ -456,6 +456,11 @@
     gn: { a3: "GIN", name: "Guinea", noun: "region", nouns: "regions", Nouns: "Regions", style: "guinea", count: 8, noFlags: true, lang: "French", cont: "Africa",
       credit: "Regions: geoBoundaries (WFP, OCHA), CC BY 3.0 IGO.",
       specials: [["River source or highland", "highland"], ["Main ethnic group", "ethnic"], ["Bauxite or other mining", "mining"]] },
+    // Sierra Leone: 16 districts (OpenStreetMap, Falaba from geoBoundaries chiefdoms; credited), the 5 provinces as a region filter; no flag games
+    sl: { a3: "SLE", name: "Sierra Leone", noun: "district", nouns: "districts", Nouns: "Districts", style: "sierraleone", count: 16, noFlags: true, lang: "Krio", cont: "Africa",
+      credit: "Districts: © OpenStreetMap contributors (ODbL); Falaba from geoBoundaries chiefdoms, CC BY 4.0.", groupField: "province",
+      groups: [["e", "Eastern Province"], ["n", "Northern Province"], ["nw", "North West Province"], ["s", "Southern Province"], ["w", "Western Area"]],
+      specials: [["Beach, island or peninsula", "beach"], ["Main ethnic group", "ethnic"], ["Diamonds or other mining", "mining"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
