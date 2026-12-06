@@ -349,6 +349,9 @@
     // Senegal: 14 regions (the Gambia its own country, grey); no flag games
     sn: { a3: "SEN", name: "Senegal", noun: "region", nouns: "regions", Nouns: "Regions", style: "senegal", count: 14, noFlags: true, lang: "French and Wolof", cont: "Africa",
       specials: [["Main ethnic group", "ethnic"], ["Music or wrestling", "music"], ["Fishing, groundnuts or trade", "trade"]] },
+    // Cameroon: 10 regions; no flag games
+    cm: { a3: "CMR", name: "Cameroon", noun: "region", nouns: "regions", Nouns: "Regions", style: "cameroon", count: 10, noFlags: true, lang: "French and English", cont: "Africa",
+      specials: [["Anglophone or Francophone", "lang"], ["Main ethnic group", "ethnic"], ["Traditional kingdom", "kingdom"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

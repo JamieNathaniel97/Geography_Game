@@ -129,3 +129,8 @@ Built on the `overnight3` branch (the user: "do v17"), one commit per country, n
   games; the Gambia grey, not a part. `--maps sn`: 14 parts, all open their card, no names cross-accepted, every capital
   has a dot, tap accuracy 100% / 100% / 100%; a tap on the Gambia opens no region.
   - Decisions to check: Wikidata's 2023 figures (the list article's Diourbel is older), one more than the published total.
+- **Cameroon** ([Cameroon_plan.md](../Cameroon_plan.md)): 10 regions, Natural Earth; INS projections for 1 January 2025
+  (29,442,300); no flag games. `--maps cm`: 10 parts, all open their card, no names cross-accepted, every capital has a
+  dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the populations were looked up at build time (citypopulation.de's table of the INS projections
+    from the 2005 census), as the downloads' figures were from 2007 or didn't add up.
