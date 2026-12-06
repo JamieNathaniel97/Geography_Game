@@ -247,6 +247,8 @@
     paraguay: { name: "Paraguay", factory: () => d3.geoTransverseMercator().rotate([58, 0]), wrap: false, fit: true },
     // Nicaragua: transverse Mercator on 85°W
     nicaragua: { name: "Nicaragua", factory: () => d3.geoTransverseMercator().rotate([85, 0]), wrap: false, fit: true },
+    // Papua New Guinea: transverse Mercator on 148°E
+    png: { name: "Papua New Guinea", factory: () => d3.geoTransverseMercator().rotate([-148, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -129,3 +129,11 @@ Built on the `overnight3` branch (the user: "do v19"), one commit per country, n
   100% / 100% / 100%; the Corn Islands tap right.
   - Decisions to check: the parts are cut to the land (FIT_LIGHT); without it, 11% of the mid-zoom taps landed on Lake
     Nicaragua or Lake Managua. The same option could lift El Salvador's (97%) and Armenia's and Jordan's (99%) lake taps.
+- **Papua New Guinea** ([Papua_New_Guinea_plan.md](../Papua_New_Guinea_plan.md)): **22 parts built** (20 provinces,
+  Bougainville, the National Capital District), geoBoundaries (credited); the 2011 census (7,265,067); flags for games 5
+  and 6. `--maps pg`: 22 parts, all open their card, no names cross-accepted, every capital has a dot, 22 flags, tap
+  accuracy 100% / 100% / 100%; the capital district and the island provinces tap right.
+  - Decisions to check: the 2011 census (the 2024 one only for Bougainville in the downloads); Central Province sits out
+    the capitals games; games 5 and 6 on with the 22 flags.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.
