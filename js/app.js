@@ -472,6 +472,9 @@
     cg: { a3: "COG", name: "Republic of the Congo", noun: "department", nouns: "departments", Nouns: "Departments", style: "congo", count: 12, noFlags: true, lang: "French", cont: "Africa",
       credit: "Departments: © OpenStreetMap contributors (ODbL).",
       specials: [["River or forest", "nature"], ["Main ethnic group", "ethnic"], ["Oil, timber or other trade", "trade"]] },
+    // Central African Republic: the 16 prefectures before 2020 and Bangui (Natural Earth); no flag games
+    cf: { a3: "CAF", name: "Central African Republic", noun: "prefecture", nouns: "prefectures", Nouns: "Prefectures", style: "car", count: 17, noFlags: true, lang: "Sango", cont: "Africa",
+      specials: [["Forest or wildlife park", "park"], ["Main ethnic group", "ethnic"], ["River or waterfall", "water"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

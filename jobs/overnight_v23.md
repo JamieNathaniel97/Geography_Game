@@ -122,3 +122,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   boundaries (6,142,180); no flag games. `--maps cg`: 12 parts, all open their card, no names cross-accepted, every capital
   has a dot, tap accuracy 100% / 100% / 100%; Brazzaville and Pointe-Noire tap right.
   - Decisions to check: the 12 rather than the 15 (no shapes yet for Congo-Oubangui, Nkéni-Alima and Djoué-Léfini).
+- **Central African Republic** ([Central_African_Republic_plan.md](../Central_African_Republic_plan.md)): **17 parts built**
+  (the 16 prefectures before 2020 and Bangui: the 2020 law's 3 new ones aren't drawn anywhere), Natural Earth (public
+  domain); ICASEES's 2024 estimates, the new prefectures added back (6,470,307); no flag games. `--maps cf`: 17 parts, all
+  open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bangui taps right.
+  - Decisions to check: the 17 rather than the 20; Ombella-M'Poko's capital is Boali (the table; Bimbo, the old one,
+    accepted too).
