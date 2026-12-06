@@ -343,6 +343,9 @@
     // Uganda: the 4 regions (dissolved from geoBoundaries' counties); no flag games
     ug: { a3: "UGA", name: "Uganda", noun: "region", nouns: "regions", Nouns: "Regions", style: "uganda", count: 4, noFlags: true, lang: "English, Swahili and Luganda", cont: "Africa",
       specials: [["Traditional kingdom", "kingdom"], ["Wildlife, the Nile or lakes", "wildlife"], ["Main ethnic group", "ethnic"]] },
+    // Zambia: 10 provinces; no flag games
+    zm: { a3: "ZMB", name: "Zambia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zambia", count: 10, noFlags: true, lang: "English", cont: "Africa",
+      specials: [["Copper or mining", "mining"], ["Main language", "lang"], ["Traditional ceremony", "ceremony"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

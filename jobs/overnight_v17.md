@@ -117,3 +117,11 @@ and coats of arms (the same command without `--no-images`).
 - **Senegal:** Natural Earth's 14; geoBoundaries SEN ADM2 the 45 departments (for later; the 46th, Keur Massar, 2021,
   is missing).
 - **Games 5 and 6 off for all five**, as planned (no full flag or coat sets).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v17"), one commit per country, not pushed.
+
+- **Zambia** ([Zambia_plan.md](../Zambia_plan.md)): 10 provinces, Natural Earth; the 2022 census (19,610,769); no flag
+  games. `--maps zm`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%.

@@ -1,0 +1,486 @@
+[
+{
+"iso": "ZM-02",
+"id": "ZM-02",
+"name": "Central",
+"names": [
+"Central",
+"Central Province"
+],
+"capitals": [
+"Kabwe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 2252483,
+"popYear": "2022",
+"area": 94394,
+"flag": false,
+"facts": {
+"local": "Central Province",
+"wonder": "Kasanka National Park's bat migration (10 million straw-coloured fruit bats)",
+"landmark": "Kabwe's old lead mine",
+"known": "Kabwe (Broken Hill), farming and the bats of Kasanka",
+"historic": "Broken Hill Man (Kabwe skull), found in 1921",
+"mining": "Kabwe's lead and zinc (closed 1994)",
+"lang": "Bemba and Lenje"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "zm/ZM-02",
+"capLL": [
+[
+28.446,
+-14.447
+]
+]
+},
+{
+"iso": "ZM-08",
+"id": "ZM-08",
+"name": "Copperbelt",
+"names": [
+"Copperbelt",
+"Copperbelt Province"
+],
+"capitals": [
+"Ndola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 2757539,
+"popYear": "2022",
+"area": 31328,
+"flag": false,
+"facts": {
+"local": "Copperbelt Province",
+"landmark": "The Chingola open-pit mine (Nchanga) and the Chimfunshi chimpanzee sanctuary",
+"known": "Africa's copper heartland: Ndola, Kitwe, Chingola and Mufulira",
+"company": "ZCCM, Konkola Copper Mines and Mopani",
+"club": "Power Dynamos and Nkana FC",
+"mining": "Copper and cobalt, Zambia's main export since the 1920s",
+"lang": "Bemba",
+"city": "Kitwe"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "zm/ZM-08",
+"capLL": [
+[
+28.637,
+-12.959
+]
+]
+},
+{
+"iso": "ZM-03",
+"id": "ZM-03",
+"name": "Eastern",
+"names": [
+"Eastern",
+"Eastern Province"
+],
+"capitals": [
+"Chipata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 2454788,
+"popYear": "2022",
+"area": 51476,
+"flag": false,
+"facts": {
+"local": "Eastern Province",
+"wonder": "South Luangwa National Park, the home of the walking safari",
+"known": "South Luangwa and the Luangwa valley, maize and tobacco",
+"lang": "Nyanja (Chewa) and Ngoni",
+"ceremony": "The Ncwala of the Ngoni (February) and the Kulamba of the Chewa"
+},
+"coastal": false,
+"borders": [
+"Malawi",
+"Mozambique"
+],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "zm/ZM-03",
+"capLL": [
+[
+32.646,
+-13.633
+]
+]
+},
+{
+"iso": "ZM-04",
+"id": "ZM-04",
+"name": "Luapula",
+"names": [
+"Luapula",
+"Luapula Province"
+],
+"capitals": [
+"Mansa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 1514011,
+"popYear": "2022",
+"area": 50567,
+"flag": false,
+"facts": {
+"local": "Luapula Province",
+"wonder": "Lake Bangweulu's swamps, with shoebills and black lechwe, and Lake Mweru",
+"known": "Fishing on its lakes and the Luapula river's waterfalls",
+"lang": "Bemba (Luapula dialects)",
+"ceremony": "The Mutomboko of the Lunda (July)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "zm/ZM-04",
+"anchorLL": [
+29.249,
+-11.686
+],
+"capLL": [
+[
+28.893,
+-11.2
+]
+]
+},
+{
+"iso": "ZM-09",
+"id": "ZM-09",
+"name": "Lusaka",
+"names": [
+"Lusaka",
+"Lusaka Province"
+],
+"capitals": [
+"Lusaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 3079964,
+"popYear": "2022",
+"area": 21896,
+"flag": false,
+"facts": {
+"local": "Lusaka Province",
+"demonym": "Zambian",
+"dish": "Nshima (maize porridge) with relish (ifisashi)",
+"drink": "Mosi lager and munkoyo (a root brew)",
+"club": "Green Buffaloes and Zanaco",
+"landmark": "The Freedom Statue and the Kabwata Cultural Village",
+"known": "Lusaka, the capital and fastest-growing city, and the Lower Zambezi",
+"company": "Zambia National Commercial Bank and Zambeef",
+"wonder": "Lower Zambezi National Park",
+"lang": "Nyanja"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"Zimbabwe"
+],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "zm/ZM-09",
+"capLL": [
+[
+28.283,
+-15.417
+]
+]
+},
+{
+"iso": "ZM-10",
+"id": "ZM-10",
+"name": "Muchinga",
+"names": [
+"Muchinga",
+"Muchinga Province"
+],
+"capitals": [
+"Chinsali"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 918296,
+"popYear": "2022",
+"area": 87806,
+"flag": false,
+"facts": {
+"local": "Muchinga Province",
+"wonder": "North Luangwa National Park",
+"landmark": "Shiwa Ng'andu, an English manor house in the bush",
+"person": "Kenneth Kaunda (first president, grew up in Chinsali)",
+"known": "Shiwa Ng'andu and the Muchinga escarpment",
+"lang": "Bemba"
+},
+"coastal": false,
+"borders": [
+"Malawi",
+"Tanzania"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "zm/ZM-10",
+"capLL": [
+[
+32.068,
+-10.551
+]
+]
+},
+{
+"iso": "ZM-06",
+"id": "ZM-06",
+"name": "North-Western",
+"names": [
+"North-Western",
+"North-Western Province",
+"North Western",
+"Northwestern"
+],
+"capitals": [
+"Solwezi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 1270028,
+"popYear": "2022",
+"area": 125826,
+"flag": false,
+"facts": {
+"local": "North-Western Province",
+"river": "Zambezi (its source)",
+"wonder": "The source of the Zambezi and Kafue's northern reaches",
+"known": "Copper at Kansanshi and Lumwana, and the Zambezi's source",
+"company": "Kansanshi and Lumwana copper mines (First Quantum, Barrick)",
+"mining": "Kansanshi, Africa's largest copper mine by output",
+"lang": "Lunda, Luvale and Kaonde",
+"ceremony": "The Likumbi lya Mize of the Luvale (Makishi masks)"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Dem. Rep. Congo"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "zm/ZM-06",
+"capLL": [
+[
+26.398,
+-12.183
+]
+]
+},
+{
+"iso": "ZM-05",
+"id": "ZM-05",
+"name": "Northern",
+"names": [
+"Northern",
+"Northern Province"
+],
+"capitals": [
+"Kasama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 1618412,
+"popYear": "2022",
+"area": 77650,
+"flag": false,
+"facts": {
+"local": "Northern Province",
+"wonder": "Kalambo Falls (235 m, one of Africa's highest single drops) and Lake Tanganyika",
+"known": "Kasama's rock art, Lake Tanganyika and Mbala",
+"lang": "Bemba",
+"ceremony": "The Ukusefya pa Ng'wena of the Bemba (August)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Tanzania"
+],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "zm/ZM-05",
+"capLL": [
+[
+31.18,
+-10.213
+]
+]
+},
+{
+"iso": "ZM-07",
+"id": "ZM-07",
+"name": "Southern",
+"names": [
+"Southern",
+"Southern Province"
+],
+"capitals": [
+"Choma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 2381728,
+"popYear": "2022",
+"area": 85283,
+"flag": false,
+"facts": {
+"local": "Southern Province",
+"wonder": "Victoria Falls (Mosi-oa-Tunya, 'the smoke that thunders') and Lake Kariba",
+"landmark": "Victoria Falls and the Victoria Falls Bridge",
+"unesco": "Mosi-oa-Tunya / Victoria Falls (shared with Zimbabwe)",
+"known": "Livingstone, Victoria Falls and the Kariba dam",
+"city": "Livingstone",
+"lang": "Tonga",
+"ceremony": "The Lwiindi of the Tonga",
+"mining": "Maamba coal"
+},
+"coastal": false,
+"borders": [
+"Namibia",
+"Zimbabwe"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "zm/ZM-07",
+"capLL": [
+[
+26.985,
+-16.807
+]
+]
+},
+{
+"iso": "ZM-01",
+"id": "ZM-01",
+"name": "Western",
+"names": [
+"Western",
+"Western Province",
+"Barotseland"
+],
+"capitals": [
+"Mongu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ZM-01",
+"info": {
+"abbr": "01",
+"kind": "Province",
+"pop": 1363520,
+"popYear": "2022",
+"area": 126386,
+"flag": false,
+"facts": {
+"local": "Western Province (Barotseland)",
+"river": "Zambezi (the Barotse floodplain)",
+"wonder": "Liuwa Plain National Park's wildebeest migration",
+"historic": "The Barotse kingdom of the Lozi (Litunga)",
+"known": "The Barotse floodplain and the Kuomboka",
+"lang": "Lozi",
+"ceremony": "The Kuomboka, the Litunga's royal barge leaving the flooding plain (about March-April)"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Namibia"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "zm/ZM-01",
+"capLL": [
+[
+23.133,
+-15.278
+]
+]
+}
+]
