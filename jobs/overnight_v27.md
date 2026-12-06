@@ -123,3 +123,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **North Korea** ([North_Korea_plan.md](../North_Korea_plan.md)): 9 provinces and 4 special cities, OpenStreetMap (ODbL); the 2008
   census (23,349,859, the three cities taken out of their provinces); no flag games. `--maps kp`: all pass, tap accuracy 100% /
   100% / 100%. **Also:** Turkmenistan's source line now says its census figures are doubted.
+
+**All five built** (2026-12-06), one commit each on `overnight5`, not pushed.
