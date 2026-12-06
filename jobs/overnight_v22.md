@@ -2,7 +2,7 @@
 
 Guinea, Sierra Leone, Liberia, Benin, Togo, The Gambia and Guinea-Bissau. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all seven built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -149,3 +149,5 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   - Decisions to check: Falaba drawn from its five whole chiefdoms (about 1,900 km² short: two newer chiefdoms from Nieni
     and Sengbe aren't drawn anywhere); the disputed 2021 mid-term census as the latest official figures; Bendugu's dot
     placed in Mongo chiefdom.
+
+**All seven built** (2026-12-06), one commit each on `overnight4`, not pushed.
