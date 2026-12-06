@@ -138,3 +138,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bissau and two
   Bijagós islands (as Bolama) tap right with no circle or oval needed.
   - Decisions to check: the 2026 projection (this year's) as the latest figure.
+- **Guinea** ([Guinea_plan.md](../Guinea_plan.md)): 7 regions and Conakry, geoBoundaries (credited); **the 2025 census**
+  (17,521,167); no flag games. `--maps gn`: 8 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Conakry taps right with no circle needed.
+  - Decisions to check: the 2025 census figures come via citypopulation.de (probably provisional).

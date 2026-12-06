@@ -1,0 +1,387 @@
+[
+{
+"iso": "GN-B",
+"id": "GN-B",
+"name": "Boké",
+"names": [
+"Boké",
+"Boke",
+"Boké Region",
+"Région de Boké"
+],
+"capitals": [
+"Boké",
+"Boke"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-B",
+"info": {
+"abbr": "B",
+"kind": "Region",
+"pop": 1628656,
+"popYear": "2025",
+"area": 31186,
+"flag": false,
+"facts": {
+"known": "Boké, the port of Kamsar and the bauxite boom",
+"ethnic": "Susu, Baga, Nalu and Landuma",
+"mining": "Bauxite at Sangarédi and Kamsar: Guinea has the world's biggest reserves"
+},
+"coastal": true,
+"borders": [
+"Guinea-Bissau",
+"Senegal"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "gn/GN-B",
+"anchorLL": [
+-13.261,
+11.872
+],
+"capLL": [
+[
+-14.293,
+10.94
+]
+]
+},
+{
+"iso": "GN-C",
+"id": "GN-C",
+"name": "Conakry",
+"names": [
+"Conakry",
+"Conakry Special Zone",
+"Zone spéciale de Conakry"
+],
+"capitals": [
+"Conakry"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-C",
+"info": {
+"abbr": "C",
+"kind": "Special zone (the capital)",
+"pop": 3407327,
+"popYear": "2025",
+"area": 450,
+"flag": false,
+"facts": {
+"demonym": "Guinean",
+"dialect": "Susu, Pular and Maninka; French",
+"dish": "Rice with peanut sauce or leaf sauce (sauce feuille)",
+"drink": "Ginger juice (gnamakoudji) and bissap",
+"club": "Horoya AC and Hafia FC",
+"landmark": "The Grand Mosque and the Palais du Peuple",
+"wonder": "The Îles de Los, off the capital's shore",
+"known": "The capital, on the Kaloum peninsula",
+"ethnic": "Susu, with every group"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "gn/GN-C",
+"capLL": [
+[
+-13.712,
+9.509
+]
+]
+},
+{
+"iso": "GN-F",
+"id": "GN-F",
+"name": "Faranah",
+"names": [
+"Faranah",
+"Faranah Region",
+"Région de Faranah"
+],
+"capitals": [
+"Faranah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-F",
+"info": {
+"abbr": "F",
+"kind": "Region",
+"pop": 1460931,
+"popYear": "2025",
+"area": 35581,
+"flag": false,
+"facts": {
+"highland": "The source of the Niger, near the Sierra Leone border",
+"wonder": "Haut Niger National Park",
+"known": "Faranah and the Niger's upper reaches",
+"river": "Niger",
+"person": "Ahmed Sékou Touré, the first president, born in Faranah (1922)",
+"ethnic": "Maninka and Kissi"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Sierra Leone"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "gn/GN-F",
+"capLL": [
+[
+-10.742,
+10.041
+]
+]
+},
+{
+"iso": "GN-K",
+"id": "GN-K",
+"name": "Kankan",
+"names": [
+"Kankan",
+"Kankan Region",
+"Région de Kankan"
+],
+"capitals": [
+"Kankan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-K",
+"info": {
+"abbr": "K",
+"kind": "Region",
+"pop": 4110215,
+"popYear": "2025",
+"area": 72145,
+"flag": false,
+"facts": {
+"known": "Kankan, the second city and the Maninka heartland",
+"historic": "Samori Touré's Wassoulou Empire (1878–1898)",
+"river": "Niger and Milo",
+"ethnic": "Maninka (Malinke)",
+"mining": "Gold at Siguiri"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Mali"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "gn/GN-K",
+"capLL": [
+[
+-9.306,
+10.385
+]
+]
+},
+{
+"iso": "GN-D",
+"id": "GN-D",
+"name": "Kindia",
+"names": [
+"Kindia",
+"Kindia Region",
+"Région de Kindia"
+],
+"capitals": [
+"Kindia"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-D",
+"info": {
+"abbr": "D",
+"kind": "Region",
+"pop": 2275620,
+"popYear": "2025",
+"area": 28873,
+"flag": false,
+"facts": {
+"wonder": "The Voile de la Mariée (Bride's Veil) waterfall",
+"known": "Kindia, Guinea's fruit garden, and Mount Gangan",
+"ethnic": "Susu",
+"mining": "Bauxite at Débélé"
+},
+"coastal": true,
+"borders": [
+"Sierra Leone"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "gn/GN-D",
+"capLL": [
+[
+-12.863,
+10.057
+]
+]
+},
+{
+"iso": "GN-L",
+"id": "GN-L",
+"name": "Labé",
+"names": [
+"Labé",
+"Labe",
+"Labé Region",
+"Région de Labé"
+],
+"capitals": [
+"Labé",
+"Labe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-L",
+"info": {
+"abbr": "L",
+"kind": "Region",
+"pop": 1239897,
+"popYear": "2025",
+"area": 22869,
+"flag": false,
+"facts": {
+"highland": "The Fouta Djallon highlands, the 'water tower of West Africa'",
+"historic": "Labé, the chief province of the Imamate of Futa Jallon",
+"known": "Labé, the Fouta Djallon's main town",
+"ethnic": "Fula (Peul)"
+},
+"coastal": false,
+"borders": [
+"Mali",
+"Senegal"
+],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "gn/GN-L",
+"capLL": [
+[
+-12.283,
+11.318
+]
+]
+},
+{
+"iso": "GN-M",
+"id": "GN-M",
+"name": "Mamou",
+"names": [
+"Mamou",
+"Mamou Region",
+"Région de Mamou"
+],
+"capitals": [
+"Mamou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-M",
+"info": {
+"abbr": "M",
+"kind": "Region",
+"pop": 916535,
+"popYear": "2025",
+"area": 17074,
+"flag": false,
+"facts": {
+"historic": "Timbo, capital of the Imamate of Futa Jallon (18th–19th centuries)",
+"highland": "The Fouta Djallon plateau, where the Bafing (the Senegal river) rises",
+"known": "Mamou, the gateway to the Fouta Djallon",
+"ethnic": "Fula (Peul)"
+},
+"coastal": false,
+"borders": [
+"Sierra Leone"
+],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "gn/GN-M",
+"capLL": [
+[
+-12.091,
+10.375
+]
+]
+},
+{
+"iso": "GN-N",
+"id": "GN-N",
+"name": "Nzérékoré",
+"names": [
+"Nzérékoré",
+"Nzerekore",
+"Nzérékoré Region",
+"Région de Nzérékoré",
+"N'Zérékoré"
+],
+"capitals": [
+"Nzérékoré",
+"Nzerekore",
+"N'Zérékoré"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GN-N",
+"info": {
+"abbr": "N",
+"kind": "Region",
+"pop": 2481986,
+"popYear": "2025",
+"area": 37658,
+"flag": false,
+"facts": {
+"high": "Mount Nimba (1,752 m), Guinea's highest",
+"unesco": "Mount Nimba Strict Nature Reserve",
+"wonder": "The tool-using chimpanzees of Bossou",
+"known": "Nzérékoré and the forest region",
+"ethnic": "Kpelle (Guerzé), Toma and Kono",
+"mining": "Iron ore in the Simandou range, one of the world's richest deposits"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Liberia",
+"Sierra Leone"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "gn/GN-N",
+"capLL": [
+[
+-8.818,
+7.756
+]
+]
+}
+]

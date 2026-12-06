@@ -452,6 +452,10 @@
     // Guinea-Bissau: 8 regions and Bissau (Natural Earth); no flag games
     gw: { a3: "GNB", name: "Guinea-Bissau", noun: "region", nouns: "regions", Nouns: "Regions", style: "guineabissau", count: 9, noFlags: true, lang: "Portuguese", cont: "Africa",
       specials: [["Island or archipelago", "island"], ["Main ethnic group", "ethnic"], ["Cashews or other crop", "crop"]] },
+    // Guinea: 7 regions and Conakry (geoBoundaries, credited); no flag games
+    gn: { a3: "GIN", name: "Guinea", noun: "region", nouns: "regions", Nouns: "Regions", style: "guinea", count: 8, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Regions: geoBoundaries (WFP, OCHA), CC BY 3.0 IGO.",
+      specials: [["River source or highland", "highland"], ["Main ethnic group", "ethnic"], ["Bauxite or other mining", "mining"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
