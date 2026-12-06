@@ -1,0 +1,430 @@
+[
+{
+"iso": "GW-BA",
+"id": "GW-BA",
+"name": "Bafatá",
+"names": [
+"Bafatá",
+"Bafata",
+"Bafatá Region",
+"Região de Bafatá"
+],
+"capitals": [
+"Bafatá",
+"Bafata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-BA",
+"info": {
+"abbr": "BA",
+"kind": "Region",
+"pop": 261989,
+"popYear": "2026",
+"area": 5981,
+"flag": false,
+"facts": {
+"known": "Bafatá, on the Geba river",
+"person": "Amílcar Cabral, leader of the independence struggle, born here in 1924",
+"river": "Geba",
+"ethnic": "Fula and Mandinka"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "gw/GW-BA",
+"capLL": [
+[
+-14.662,
+12.167
+]
+]
+},
+{
+"iso": "GW-BM",
+"id": "GW-BM",
+"name": "Biombo",
+"names": [
+"Biombo",
+"Biombo Region",
+"Região de Biombo"
+],
+"capitals": [
+"Quinhámel",
+"Quinhamel"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-BM",
+"info": {
+"abbr": "BM",
+"kind": "Region",
+"pop": 121354,
+"popYear": "2026",
+"area": 839,
+"flag": false,
+"facts": {
+"known": "Quinhámel and the Papel country beside Bissau",
+"ethnic": "Papel",
+"crop": "Cashews and rice"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "gw/GW-BM",
+"anchorLL": [
+-15.813,
+11.942
+],
+"capLL": [
+[
+-15.853,
+11.883
+]
+]
+},
+{
+"iso": "GW-BS",
+"id": "GW-BS",
+"name": "Bissau",
+"names": [
+"Bissau",
+"Autonomous Sector of Bissau",
+"Setor Autónomo de Bissau",
+"SAB"
+],
+"capitals": [
+"Bissau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-BS",
+"info": {
+"abbr": "BS",
+"kind": "Autonomous sector (the capital)",
+"pop": 476154,
+"popYear": "2026",
+"area": 78,
+"flag": false,
+"facts": {
+"demonym": "Bissau-Guinean",
+"dialect": "Guinea-Bissau Creole (Kriol), spoken by most; Portuguese",
+"dish": "Jollof rice and caldo de mancarra (peanut stew)",
+"drink": "Cashew wine and palm wine",
+"club": "Sporting Clube de Bissau and Benfica de Bissau",
+"landmark": "The Fortaleza de São José da Amura and the Pidjiguiti memorial",
+"historic": "The Pidjiguiti massacre of striking dockworkers (1959), which set off the independence struggle",
+"known": "The capital, on the Geba estuary",
+"company": "The Port of Bissau",
+"ethnic": "Every group (Balanta, Fula, Papel and more)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "gw/GW-BS",
+"anchorLL": [
+-15.613,
+11.887
+],
+"capLL": [
+[
+-15.598,
+11.864
+]
+]
+},
+{
+"iso": "GW-BL",
+"id": "GW-BL",
+"name": "Bolama",
+"names": [
+"Bolama",
+"Bolama Region",
+"Região de Bolama",
+"Bolama-Bijagós",
+"Bolama/Bijagós",
+"Bijagós"
+],
+"capitals": [
+"Bolama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-BL",
+"info": {
+"abbr": "BL",
+"kind": "Region",
+"pop": 42342,
+"popYear": "2026",
+"area": 2624,
+"flag": false,
+"facts": {
+"wonder": "Orango's saltwater hippos and the green turtles of Poilão",
+"island": "The Bijagós Archipelago, a UNESCO biosphere reserve of some 88 islands",
+"historic": "Bolama, capital of Portuguese Guinea until 1941",
+"known": "Bolama's ruined colonial town and the Bijagós islands",
+"ethnic": "Bijagó"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "gw/GW-BL",
+"anchorLL": [
+-16.121,
+11.119
+],
+"capLL": [
+[
+-15.477,
+11.577
+]
+]
+},
+{
+"iso": "GW-CA",
+"id": "GW-CA",
+"name": "Cacheu",
+"names": [
+"Cacheu",
+"Cacheu Region",
+"Região de Cacheu"
+],
+"capitals": [
+"Cacheu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-CA",
+"info": {
+"abbr": "CA",
+"kind": "Region",
+"pop": 241385,
+"popYear": "2026",
+"area": 5175,
+"flag": false,
+"facts": {
+"historic": "Cacheu, a Portuguese trading post (and slave port) from 1588",
+"wonder": "The Cacheu River Mangroves Natural Park",
+"known": "Cacheu, São Domingos and Varela's beaches",
+"ethnic": "Manjaco and Felupe (Jola)",
+"crop": "Cashews"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "gw/GW-CA",
+"capLL": [
+[
+-16.165,
+12.274
+]
+]
+},
+{
+"iso": "GW-GA",
+"id": "GW-GA",
+"name": "Gabú",
+"names": [
+"Gabú",
+"Gabu",
+"Gabú Region",
+"Região de Gabú"
+],
+"capitals": [
+"Gabú",
+"Gabu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-GA",
+"info": {
+"abbr": "GA",
+"kind": "Region",
+"pop": 268227,
+"popYear": "2026",
+"area": 9150,
+"flag": false,
+"facts": {
+"historic": "Kaabu, the Mandinka empire (13th–19th centuries), ruled from Kansala",
+"known": "Gabú, the east's main town",
+"ethnic": "Fula"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Senegal"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "gw/GW-GA",
+"capLL": [
+[
+-14.222,
+12.283
+]
+]
+},
+{
+"iso": "GW-OI",
+"id": "GW-OI",
+"name": "Oio",
+"names": [
+"Oio",
+"Oio Region",
+"Região de Oio"
+],
+"capitals": [
+"Farim"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-OI",
+"info": {
+"abbr": "OI",
+"kind": "Region",
+"pop": 280702,
+"popYear": "2026",
+"area": 5403,
+"flag": false,
+"facts": {
+"known": "Farim, Mansôa and Bissorã",
+"ethnic": "Balanta and Mandinka",
+"crop": "Cashews and rice"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "gw/GW-OI",
+"capLL": [
+[
+-15.18,
+12.484
+]
+]
+},
+{
+"iso": "GW-QU",
+"id": "GW-QU",
+"name": "Quinara",
+"names": [
+"Quinara",
+"Quinara Region",
+"Região de Quinara"
+],
+"capitals": [
+"Buba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-QU",
+"info": {
+"abbr": "QU",
+"kind": "Region",
+"pop": 79202,
+"popYear": "2026",
+"area": 3138,
+"flag": false,
+"facts": {
+"known": "Buba and the Cufada lagoons",
+"wonder": "Lagoas de Cufada Natural Park",
+"ethnic": "Biafada and Balanta"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "gw/GW-QU",
+"anchorLL": [
+-15.376,
+11.789
+],
+"capLL": [
+[
+-14.996,
+11.588
+]
+]
+},
+{
+"iso": "GW-TO",
+"id": "GW-TO",
+"name": "Tombali",
+"names": [
+"Tombali",
+"Tombali Region",
+"Região de Tombali"
+],
+"capitals": [
+"Catió",
+"Catio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GW-TO",
+"info": {
+"abbr": "TO",
+"kind": "Region",
+"pop": 118897,
+"popYear": "2026",
+"area": 3377,
+"flag": false,
+"facts": {
+"known": "Catió, the rice granary of the south",
+"wonder": "The chimpanzees of the Cantanhez forest",
+"ethnic": "Balanta and Nalu",
+"crop": "Rice in the coastal paddies"
+},
+"coastal": true,
+"borders": [
+"Guinea"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "gw/GW-TO",
+"capLL": [
+[
+-15.254,
+11.283
+]
+]
+}
+]

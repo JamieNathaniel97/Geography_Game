@@ -436,6 +436,31 @@
     bf: { a3: "BFA", name: "Burkina Faso", noun: "region", nouns: "regions", Nouns: "Regions", style: "burkina", count: 17, noFlags: true, lang: "Mooré", cont: "Africa",
       credit: "Regions: geoBoundaries provinces, CC BY 4.0.",
       specials: [["Main ethnic group", "ethnic"], ["Traditional kingdom or chief", "kingdom"], ["Craft, film or festival", "craft"]] },
+    // Togo: 5 regions (Natural Earth); no flag games
+    tg: { a3: "TGO", name: "Togo", noun: "region", nouns: "regions", Nouns: "Regions", style: "togo", count: 5, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Market, craft or tradition", "market"], ["Cocoa, coffee or phosphate", "crop"]] },
+    // Benin: 12 departments (Natural Earth); no flag games
+    bj: { a3: "BEN", name: "Benin", noun: "department", nouns: "departments", Nouns: "Departments", style: "benin", count: 12, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Old kingdom", "kingdom"], ["Vodun site or festival", "vodun"], ["Main ethnic group", "ethnic"]] },
+    // Liberia: 15 counties (Natural Earth); flag games
+    lr: { a3: "LBR", name: "Liberia", noun: "county", nouns: "counties", Nouns: "Counties", style: "liberia", count: 15, lang: "English", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Rubber, iron ore or timber", "resource"], ["Founding history", "founding"]] },
+    // The Gambia: the 8 local government areas (geoBoundaries, credited); no flag games
+    gm: { a3: "GMB", name: "The Gambia", noun: "area", nouns: "areas", Nouns: "Local government areas", style: "gambia", count: 8, noFlags: true, lang: "English", cont: "Africa",
+      credit: "Local government areas: geoBoundaries (World Bank), CC BY 4.0.",
+      specials: [["River island or stretch", "stretch"], ["Main ethnic group", "ethnic"], ["Birds, beaches or tourism", "tourism"]] },
+    // Guinea-Bissau: 8 regions and Bissau (Natural Earth); no flag games
+    gw: { a3: "GNB", name: "Guinea-Bissau", noun: "region", nouns: "regions", Nouns: "Regions", style: "guineabissau", count: 9, noFlags: true, lang: "Portuguese", cont: "Africa",
+      specials: [["Island or archipelago", "island"], ["Main ethnic group", "ethnic"], ["Cashews or other crop", "crop"]] },
+    // Guinea: 7 regions and Conakry (geoBoundaries, credited); no flag games
+    gn: { a3: "GIN", name: "Guinea", noun: "region", nouns: "regions", Nouns: "Regions", style: "guinea", count: 8, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Regions: geoBoundaries (WFP, OCHA), CC BY 3.0 IGO.",
+      specials: [["River source or highland", "highland"], ["Main ethnic group", "ethnic"], ["Bauxite or other mining", "mining"]] },
+    // Sierra Leone: 16 districts (OpenStreetMap, Falaba from geoBoundaries chiefdoms; credited), the 5 provinces as a region filter; no flag games
+    sl: { a3: "SLE", name: "Sierra Leone", noun: "district", nouns: "districts", Nouns: "Districts", style: "sierraleone", count: 16, noFlags: true, lang: "Krio", cont: "Africa",
+      credit: "Districts: © OpenStreetMap contributors (ODbL); Falaba from geoBoundaries chiefdoms, CC BY 4.0.", groupField: "province",
+      groups: [["e", "Eastern Province"], ["n", "Northern Province"], ["nw", "North West Province"], ["s", "Southern Province"], ["w", "Western Area"]],
+      specials: [["Beach, island or peninsula", "beach"], ["Main ethnic group", "ethnic"], ["Diamonds or other mining", "mining"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

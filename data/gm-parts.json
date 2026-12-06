@@ -1,0 +1,411 @@
+[
+{
+"iso": "GM-B",
+"id": "GM-B",
+"name": "Banjul",
+"names": [
+"Banjul",
+"Banjul LGA",
+"City of Banjul",
+"Banjul City"
+],
+"capitals": [
+"Banjul"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-B",
+"info": {
+"abbr": "B",
+"kind": "City (the capital)",
+"pop": 26461,
+"popYear": "2024",
+"area": 12,
+"flag": false,
+"facts": {
+"demonym": "Gambian",
+"dialect": "Mandinka, Wolof, Fula and others; English",
+"dish": "Domoda (peanut stew) and benachin (one-pot rice)",
+"drink": "Wonjo (hibiscus) and baobab juice",
+"club": "Real de Banjul",
+"landmark": "Arch 22, the gateway to the city, and the Albert Market",
+"historic": "Bathurst, founded by the British on St Mary's Island (1816)",
+"known": "The capital, on St Mary's Island at the river's mouth",
+"ethnic": "Wolof, with every group",
+"stretch": "The Gambia's mouth, crossed by the Banjul–Barra ferry"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "gm/GM-B",
+"anchorLL": [
+-16.599,
+13.458
+],
+"capLL": [
+[
+-16.578,
+13.454
+]
+]
+},
+{
+"iso": "GM-U",
+"id": "GM-U",
+"name": "Basse",
+"names": [
+"Basse",
+"Basse LGA",
+"Upper River",
+"Upper River Region"
+],
+"capitals": [
+"Basse Santa Su",
+"Basse"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-U",
+"info": {
+"abbr": "U",
+"kind": "Local government area",
+"pop": 261160,
+"popYear": "2024",
+"area": 2070,
+"flag": false,
+"facts": {
+"known": "Basse Santa Su, the up-river market town",
+"ethnic": "Serahule (Soninke) and Fula",
+"stretch": "The upper river, near the Senegal border"
+},
+"coastal": false,
+"borders": [
+"Senegal"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "gm/GM-U",
+"anchorLL": [
+-13.956,
+13.374
+],
+"capLL": [
+[
+-14.214,
+13.31
+]
+]
+},
+{
+"iso": "GM-W",
+"id": "GM-W",
+"name": "Brikama",
+"names": [
+"Brikama",
+"Brikama LGA",
+"West Coast",
+"West Coast Region",
+"Western Division",
+"Western"
+],
+"capitals": [
+"Brikama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-W",
+"info": {
+"abbr": "W",
+"kind": "Local government area",
+"pop": 1151128,
+"popYear": "2024",
+"area": 1764,
+"flag": false,
+"facts": {
+"known": "Brikama and the fast-growing Kombos, home to nearly half of all Gambians",
+"ethnic": "Mandinka, Jola and Fula",
+"tourism": "Tanji's fishing beach and bird reserve, and the Abuko nature reserve"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "gm/GM-W",
+"anchorLL": [
+-16.683,
+13.28
+],
+"capLL": [
+[
+-16.647,
+13.271
+]
+]
+},
+{
+"iso": "GM-M",
+"id": "GM-M",
+"name": "Janjanbureh",
+"names": [
+"Janjanbureh",
+"Janjanbureh LGA",
+"Georgetown"
+],
+"capitals": [
+"Janjanbureh",
+"Georgetown"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-M",
+"info": {
+"abbr": "M",
+"kind": "Local government area",
+"pop": 147412,
+"popYear": "2024",
+"area": 1430,
+"flag": false,
+"facts": {
+"known": "Janjanbureh, once Georgetown, the Gambia's second-oldest town",
+"ethnic": "Fula and Mandinka",
+"stretch": "Janjanbureh (MacCarthy) Island, an old colonial town in mid-river",
+"tourism": "Birdwatching along the river"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "gm/GM-M",
+"anchorLL": [
+-15.297,
+13.598
+],
+"capLL": [
+[
+-14.766,
+13.536
+]
+]
+},
+{
+"iso": "GM-K",
+"id": "GM-K",
+"name": "Kanifing",
+"names": [
+"Kanifing",
+"Kanifing LGA",
+"Kanifing Municipality",
+"Serrekunda"
+],
+"capitals": [
+"Kanifing"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-K",
+"info": {
+"abbr": "K",
+"kind": "Municipality",
+"pop": 379348,
+"popYear": "2024",
+"area": 76,
+"flag": false,
+"facts": {
+"known": "Serrekunda, the biggest town, and the coast's resorts",
+"city": "Serrekunda",
+"landmark": "The Kachikally crocodile pool at Bakau",
+"ethnic": "Mandinka, Wolof and Fula",
+"tourism": "Kololi and the Senegambia strip's hotels and beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "gm/GM-K",
+"anchorLL": [
+-16.684,
+13.456
+],
+"capLL": [
+[
+-16.674,
+13.447
+]
+]
+},
+{
+"iso": "GM-N",
+"id": "GM-N",
+"name": "Kerewan",
+"names": [
+"Kerewan",
+"Kerewan LGA",
+"North Bank",
+"North Bank Region"
+],
+"capitals": [
+"Kerewan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-N",
+"info": {
+"abbr": "N",
+"kind": "Local government area",
+"pop": 248475,
+"popYear": "2024",
+"area": 2256,
+"flag": false,
+"facts": {
+"unesco": "Kunta Kinteh Island and Related Sites",
+"landmark": "Juffureh, the home village of Kunta Kinteh in Alex Haley's Roots",
+"known": "Kerewan, Barra and Juffureh",
+"ethnic": "Wolof and Mandinka",
+"tourism": "Juffureh and the river's slave-trade history"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "gm/GM-N",
+"anchorLL": [
+-16.0,
+13.523
+],
+"capLL": [
+[
+-16.089,
+13.489
+]
+]
+},
+{
+"iso": "GM-KU",
+"id": "GM-KU",
+"name": "Kuntaur",
+"names": [
+"Kuntaur",
+"Kuntaur LGA"
+],
+"capitals": [
+"Kuntaur"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-KU",
+"info": {
+"abbr": "KU",
+"kind": "Local government area",
+"pop": 118104,
+"popYear": "2024",
+"area": 1460,
+"flag": false,
+"facts": {
+"unesco": "Stone Circles of Senegambia (Wassu)",
+"known": "Kuntaur, Wassu's stone circles and the chimpanzees",
+"ethnic": "Fula, Wolof and Mandinka",
+"stretch": "The Baboon Islands of River Gambia National Park, a refuge for rescued chimpanzees"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "gm/GM-KU",
+"anchorLL": [
+-14.848,
+13.625
+],
+"notTypo": [
+"Kanifing"
+],
+"capLL": [
+[
+-14.889,
+13.672
+]
+]
+},
+{
+"iso": "GM-L",
+"id": "GM-L",
+"name": "Mansakonko",
+"names": [
+"Mansakonko",
+"Mansakonko LGA",
+"Mansa Konko",
+"Lower River",
+"Lower River Region"
+],
+"capitals": [
+"Mansa Konko",
+"Mansakonko"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GM-L",
+"info": {
+"abbr": "L",
+"kind": "Local government area",
+"pop": 90624,
+"popYear": "2024",
+"area": 1618,
+"flag": false,
+"facts": {
+"wonder": "Kiang West National Park",
+"known": "Mansa Konko and Soma, on the road across the river",
+"ethnic": "Mandinka",
+"stretch": "The wide lower river, lined with mangroves",
+"tourism": "Tendaba's camp and boat trips into the mangroves"
+},
+"coastal": true,
+"borders": [
+"Senegal"
+],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "gm/GM-L",
+"anchorLL": [
+-15.89,
+13.354
+],
+"capLL": [
+[
+-15.537,
+13.443
+]
+]
+}
+]

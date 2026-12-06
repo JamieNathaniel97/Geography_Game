@@ -1,0 +1,692 @@
+[
+{
+"iso": "LR-BM",
+"id": "LR-BM",
+"name": "Bomi",
+"names": [
+"Bomi",
+"Bomi County"
+],
+"capitals": [
+"Tubmanburg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-BM",
+"info": {
+"abbr": "BM",
+"kind": "County",
+"pop": 133705,
+"popYear": "2022",
+"area": 1200,
+"flag": true,
+"facts": {
+"known": "Tubmanburg and the Bomi Hills",
+"ethnic": "Gola and Vai",
+"resource": "The Bomi Hills, Liberia's first iron mine (1951)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "lr/LR-BM",
+"capLL": [
+[
+-10.817,
+6.871
+]
+]
+},
+{
+"iso": "LR-BG",
+"id": "LR-BG",
+"name": "Bong",
+"names": [
+"Bong",
+"Bong County"
+],
+"capitals": [
+"Gbarnga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-BG",
+"info": {
+"abbr": "BG",
+"kind": "County",
+"pop": 467561,
+"popYear": "2022",
+"area": 8770,
+"flag": true,
+"facts": {
+"known": "Gbarnga, Cuttington University and the Bong Mines",
+"ethnic": "Kpelle",
+"resource": "Iron ore at Bong Mines"
+},
+"coastal": false,
+"borders": [
+"Guinea"
+],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "lr/LR-BG",
+"capLL": [
+[
+-9.472,
+6.995
+]
+]
+},
+{
+"iso": "LR-GP",
+"id": "LR-GP",
+"name": "Gbarpolu",
+"names": [
+"Gbarpolu",
+"Gbarpolu County"
+],
+"capitals": [
+"Bopolu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-GP",
+"info": {
+"abbr": "GP",
+"kind": "County",
+"pop": 95995,
+"popYear": "2022",
+"area": 9690,
+"flag": true,
+"facts": {
+"known": "Bopolu, once the capital of the Condo confederation, and gold mining",
+"ethnic": "Gola and Kpelle",
+"resource": "Gold and timber"
+},
+"coastal": false,
+"borders": [
+"Sierra Leone"
+],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "lr/LR-GP",
+"capLL": [
+[
+-10.589,
+7.067
+]
+]
+},
+{
+"iso": "LR-GB",
+"id": "LR-GB",
+"name": "Grand Bassa",
+"names": [
+"Grand Bassa",
+"Grand Bassa County",
+"Bassa"
+],
+"capitals": [
+"Buchanan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-GB",
+"info": {
+"abbr": "GB",
+"kind": "County",
+"pop": 293689,
+"popYear": "2022",
+"area": 7940,
+"flag": true,
+"facts": {
+"known": "Buchanan, the second port",
+"ethnic": "Bassa",
+"resource": "Buchanan's port, shipping iron ore from Nimba",
+"founding": "Bassa Cove, settled in the 1830s by the Pennsylvania colonization societies (Quakers among them)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "lr/LR-GB",
+"notTypo": [
+"Grand Cape Mount",
+"Grand Gedeh",
+"Grand Kru"
+],
+"capLL": [
+[
+-10.047,
+5.881
+]
+]
+},
+{
+"iso": "LR-CM",
+"id": "LR-CM",
+"name": "Grand Cape Mount",
+"names": [
+"Grand Cape Mount",
+"Grand Cape Mount County",
+"Cape Mount"
+],
+"capitals": [
+"Robertsport"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-CM",
+"info": {
+"abbr": "CM",
+"kind": "County",
+"pop": 178867,
+"popYear": "2022",
+"area": 5160,
+"flag": true,
+"facts": {
+"wonder": "Lake Piso, Liberia's largest lake",
+"known": "Robertsport's surf beaches and Lake Piso",
+"ethnic": "Vai",
+"historic": "The Vai script, one of Africa's few writing systems of its own (about 1830s)",
+"founding": "Robertsport, named after Joseph Jenkins Roberts, the first president"
+},
+"coastal": true,
+"borders": [
+"Sierra Leone"
+],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "lr/LR-CM",
+"notTypo": [
+"Grand Bassa",
+"Grand Gedeh",
+"Grand Kru"
+],
+"capLL": [
+[
+-11.367,
+6.753
+]
+]
+},
+{
+"iso": "LR-GG",
+"id": "LR-GG",
+"name": "Grand Gedeh",
+"names": [
+"Grand Gedeh",
+"Grand Gedeh County"
+],
+"capitals": [
+"Zwedru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-GG",
+"info": {
+"abbr": "GG",
+"kind": "County",
+"pop": 216692,
+"popYear": "2022",
+"area": 10480,
+"flag": true,
+"facts": {
+"known": "Zwedru and the eastern forests",
+"ethnic": "Krahn",
+"person": "Samuel Doe, president from 1980 to 1990, a Krahn"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "lr/LR-GG",
+"notTypo": [
+"Grand Bassa",
+"Grand Cape Mount",
+"Grand Kru"
+],
+"capLL": [
+[
+-8.128,
+6.067
+]
+]
+},
+{
+"iso": "LR-GK",
+"id": "LR-GK",
+"name": "Grand Kru",
+"names": [
+"Grand Kru",
+"Grand Kru County"
+],
+"capitals": [
+"Barclayville"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-GK",
+"info": {
+"abbr": "GK",
+"kind": "County",
+"pop": 109342,
+"popYear": "2022",
+"area": 3900,
+"flag": true,
+"facts": {
+"known": "Barclayville and the Kru coast",
+"ethnic": "Kru and Grebo"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "lr/LR-GK",
+"notTypo": [
+"Grand Bassa",
+"Grand Cape Mount",
+"Grand Gedeh"
+],
+"capLL": [
+[
+-8.233,
+4.674
+]
+]
+},
+{
+"iso": "LR-LO",
+"id": "LR-LO",
+"name": "Lofa",
+"names": [
+"Lofa",
+"Lofa County"
+],
+"capitals": [
+"Voinjama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-LO",
+"info": {
+"abbr": "LO",
+"kind": "County",
+"pop": 367376,
+"popYear": "2022",
+"area": 9980,
+"flag": true,
+"facts": {
+"high": "Mount Wuteve (1,440 m), Liberia's highest",
+"known": "Voinjama and the northern forests, by Guinea and Sierra Leone",
+"ethnic": "Kissi, Lorma and Mandingo"
+},
+"coastal": false,
+"borders": [
+"Guinea",
+"Sierra Leone"
+],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "lr/LR-LO",
+"capLL": [
+[
+-9.746,
+8.422
+]
+]
+},
+{
+"iso": "LR-MG",
+"id": "LR-MG",
+"name": "Margibi",
+"names": [
+"Margibi",
+"Margibi County"
+],
+"capitals": [
+"Kakata"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-MG",
+"info": {
+"abbr": "MG",
+"kind": "County",
+"pop": 304946,
+"popYear": "2022",
+"area": 2600,
+"flag": true,
+"facts": {
+"known": "Kakata, Harbel and Roberts International Airport",
+"company": "Firestone Liberia",
+"ethnic": "Kpelle and Bassa",
+"resource": "Firestone's rubber plantation at Harbel, once the world's largest (from 1926)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "lr/LR-MG",
+"anchorLL": [
+-10.282,
+6.636
+],
+"capLL": [
+[
+-10.352,
+6.531
+]
+]
+},
+{
+"iso": "LR-MY",
+"id": "LR-MY",
+"name": "Maryland",
+"names": [
+"Maryland",
+"Maryland County"
+],
+"capitals": [
+"Harper"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-MY",
+"info": {
+"abbr": "MY",
+"kind": "County",
+"pop": 172587,
+"popYear": "2022",
+"area": 2300,
+"flag": true,
+"facts": {
+"known": "Harper, Cape Palmas and William V. S. Tubman University",
+"ethnic": "Grebo",
+"resource": "The Cavalla rubber plantation",
+"person": "William Tubman, president from 1944 to 1971, born in Harper",
+"founding": "Maryland in Africa, a colony of the Maryland State Colonization Society, which joined Liberia in 1857"
+},
+"coastal": true,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "lr/LR-MY",
+"capLL": [
+[
+-7.717,
+4.375
+]
+]
+},
+{
+"iso": "LR-MO",
+"id": "LR-MO",
+"name": "Montserrado",
+"names": [
+"Montserrado",
+"Montserrado County"
+],
+"capitals": [
+"Bensonville",
+"Bentol"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-MO",
+"info": {
+"abbr": "MO",
+"kind": "County",
+"pop": 1920965,
+"popYear": "2022",
+"area": 1180,
+"flag": true,
+"facts": {
+"demonym": "Liberian",
+"dialect": "Liberian English, with Kpelle, Bassa and over a dozen other languages",
+"dish": "Jollof rice, palm butter soup and fufu",
+"drink": "Palm wine and cane juice (rum)",
+"club": "Mighty Barrolle and Invincible Eleven",
+"landmark": "Providence Island, where the first settlers landed, and the ruined Ducor Hotel",
+"known": "Monrovia, the capital, home to nearly four in ten Liberians",
+"city": "Monrovia",
+"company": "The Freeport of Monrovia",
+"person": "George Weah, footballer of the year (1995) and president (2018–2024), born in Monrovia",
+"ethnic": "Every group (Kpelle and Bassa the largest)",
+"founding": "Monrovia, founded in 1822 by freed African Americans of the American Colonization Society, named after US President James Monroe"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "lr/LR-MO",
+"anchorLL": [
+-10.643,
+6.419
+],
+"capLL": [
+[
+-10.645,
+6.446
+]
+]
+},
+{
+"iso": "LR-NI",
+"id": "LR-NI",
+"name": "Nimba",
+"names": [
+"Nimba",
+"Nimba County"
+],
+"capitals": [
+"Sanniquellie"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-NI",
+"info": {
+"abbr": "NI",
+"kind": "County",
+"pop": 621841,
+"popYear": "2022",
+"area": 11600,
+"flag": true,
+"facts": {
+"known": "Sanniquellie, Ganta and the iron mines at Yekepa; the 1959 Sanniquellie meeting of Tubman, Touré and Nkrumah, a step towards African unity",
+"ethnic": "Mano and Gio (Dan)",
+"resource": "Iron ore from the Nimba range (Yekepa)"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire",
+"Guinea"
+],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "lr/LR-NI",
+"capLL": [
+[
+-8.709,
+7.362
+]
+]
+},
+{
+"iso": "LR-RG",
+"id": "LR-RG",
+"name": "River Gee",
+"names": [
+"River Gee",
+"River Gee County",
+"Rivergee"
+],
+"capitals": [
+"Fish Town",
+"Fishtown"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-RG",
+"info": {
+"abbr": "RG",
+"kind": "County",
+"pop": 124653,
+"popYear": "2022",
+"area": 5110,
+"flag": true,
+"facts": {
+"known": "Fish Town, the county made in 2000",
+"ethnic": "Grebo"
+},
+"coastal": false,
+"borders": [
+"Côte d'Ivoire"
+],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "lr/LR-RG",
+"notTypo": [
+"Rivercess"
+],
+"capLL": [
+[
+-7.871,
+5.197
+]
+]
+},
+{
+"iso": "LR-RI",
+"id": "LR-RI",
+"name": "Rivercess",
+"names": [
+"Rivercess",
+"Rivercess County",
+"River Cess"
+],
+"capitals": [
+"River Cess",
+"Cestos City",
+"Rivercess"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-RI",
+"info": {
+"abbr": "RI",
+"kind": "County",
+"pop": 90819,
+"popYear": "2022",
+"area": 5600,
+"flag": true,
+"facts": {
+"known": "River Cess and the forests of the coast",
+"ethnic": "Bassa",
+"resource": "Timber"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "lr/LR-RI",
+"notTypo": [
+"River Gee"
+],
+"capLL": [
+[
+-9.611,
+5.452
+]
+]
+},
+{
+"iso": "LR-SI",
+"id": "LR-SI",
+"name": "Sinoe",
+"names": [
+"Sinoe",
+"Sinoe County"
+],
+"capitals": [
+"Greenville",
+"Sinoe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LR-SI",
+"info": {
+"abbr": "SI",
+"kind": "County",
+"pop": 151149,
+"popYear": "2022",
+"area": 10140,
+"flag": true,
+"facts": {
+"wonder": "Sapo National Park, Liberia's largest rainforest park",
+"known": "Greenville and Sapo National Park",
+"ethnic": "Kru and Sapo",
+"founding": "Mississippi in Africa, settled from 1838 by freed slaves from Mississippi"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "lr/LR-SI",
+"capLL": [
+[
+-9.039,
+5.011
+]
+]
+}
+]

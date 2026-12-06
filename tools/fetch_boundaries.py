@@ -40,7 +40,7 @@ SETS = {
     "ZWE": ("zw", ["ADM1", "ADM2"]), "SDN": ("sd", ["ADM1"]), "MLI": ("ml", ["ADM1"]), "RWA": ("rw", ["ADM1", "ADM2"]), "NAM": ("na", ["ADM1"]),
     # overnight_v21..v33 (2026-12-05): both levels for every country (a level geoBoundaries doesn't have is skipped)
     "LBY": ("ly", ["ADM1", "ADM2"]), "TCD": ("td", ["ADM1", "ADM2"]), "NER": ("ne", ["ADM1", "ADM2"]), "BFA": ("bf", ["ADM1", "ADM2"]), "MRT": ("mr", ["ADM1", "ADM2"]),
-    "GIN": ("gn", ["ADM1", "ADM2"]), "SLE": ("sl", ["ADM1", "ADM2"]), "LBR": ("lr", ["ADM1", "ADM2"]), "BEN": ("bj", ["ADM1", "ADM2"]), "TGO": ("tg", ["ADM1", "ADM2"]),
+    "GIN": ("gn", ["ADM1", "ADM2"]), "SLE": ("sl", ["ADM1", "ADM2", "ADM3"]), "LBR": ("lr", ["ADM1", "ADM2"]), "BEN": ("bj", ["ADM1", "ADM2"]), "TGO": ("tg", ["ADM1", "ADM2"]),
     "GMB": ("gm", ["ADM1", "ADM2"]), "GNB": ("gw", ["ADM1", "ADM2"]), "CAF": ("cf", ["ADM1", "ADM2"]), "COG": ("cg", ["ADM1", "ADM2"]), "GAB": ("ga", ["ADM1", "ADM2"]),
     "GNQ": ("gq", ["ADM1", "ADM2"]), "BDI": ("bi", ["ADM1", "ADM2"]), "SSD": ("ss", ["ADM1", "ADM2"]), "SOM": ("so", ["ADM1", "ADM2"]), "ERI": ("er", ["ADM1", "ADM2"]),
     "DJI": ("dj", ["ADM1", "ADM2"]), "MWI": ("mw", ["ADM1", "ADM2"]), "BWA": ("bw", ["ADM1", "ADM2"]), "LSO": ("ls", ["ADM1", "ADM2"]), "SWZ": ("sz", ["ADM1", "ADM2"]),

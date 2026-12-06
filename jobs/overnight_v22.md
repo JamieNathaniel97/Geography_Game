@@ -2,7 +2,7 @@
 
 Guinea, Sierra Leone, Liberia, Benin, Togo, The Gambia and Guinea-Bissau. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all seven built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -111,3 +111,43 @@ user's approval).
 - **Togo:** Natural Earth's 5 and geoBoundaries TGO ADM1 (ODbL) agree.
 - **The Gambia:** geoBoundaries **GMB ADM1** (CC BY): 8 units: check they're the 7 local government areas (5 regions, Banjul, Kanifing) plus one split; Natural Earth has 6.
 - **Guinea-Bissau:** geoBoundaries **GNB ADM1** (ODbL): the 8 regions and Bissau (9); Natural Earth 9.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Togo** ([Togo_plan.md](../Togo_plan.md)): 5 regions, Natural Earth (public domain); the 2022 census (8,095,498); no
+  flag games. `--maps tg`: 5 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%.
+  - Decisions to check: Maritime's capital is Tsévié (the official table), with Lomé as its largest city.
+- **Benin** ([Benin_plan.md](../Benin_plan.md)): 12 departments, Natural Earth (public domain); the 2013 census
+  (9,983,884); no flag games. `--maps bj`: 12 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Littoral (Cotonou) taps right.
+  - Decisions to check: the 2013 census, as no department-level projection was found (INStaD's are national only).
+- **Liberia** ([Liberia_plan.md](../Liberia_plan.md)): 15 counties, Natural Earth (public domain); the 2022 census
+  (5,250,187); **flag games** (all 15 county flags). `--maps lr`: 15 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 15 flags load, tap accuracy 100% / 100% / 100%; Montserrado taps right.
+  - Decisions to check: Montserrado's capital is Bensonville (the county seat), with Monrovia as its largest city.
+- **The Gambia** ([The_Gambia_plan.md](../The_Gambia_plan.md)): **8 local government areas built** (the plan said 7, but
+  Central River is two LGAs, Kuntaur and Janjanbureh), geoBoundaries (World Bank, credited); the 2024 census by LGA from
+  GBoS's preliminary report (2,422,712); no flag games. `--maps gm`: 8 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 100% / 100%; Banjul and Kanifing tap right.
+  - Decisions to check: 8 parts rather than 7; Kuntaur's and Janjanbureh's areas worked out from the census densities.
+- **Guinea-Bissau** ([Guinea-Bissau_plan.md](../Guinea-Bissau_plan.md)): 8 regions and Bissau, Natural Earth (public domain);
+  INE's projections for 2026 (1,890,252; table 14 of its 2022 projections report); no flag games. `--maps gw`: 9 parts,
+  all open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bissau and two
+  Bijagós islands (as Bolama) tap right with no circle or oval needed.
+  - Decisions to check: the 2026 projection (this year's) as the latest figure.
+- **Guinea** ([Guinea_plan.md](../Guinea_plan.md)): 7 regions and Conakry, geoBoundaries (credited); **the 2025 census**
+  (17,521,167); no flag games. `--maps gn`: 8 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Conakry taps right with no circle needed.
+  - Decisions to check: the 2025 census figures come via citypopulation.de (probably provisional).
+- **Sierra Leone** ([Sierra_Leone_plan.md](../Sierra_Leone_plan.md)): **16 districts** with the 5 provinces as a region filter;
+  OpenStreetMap's 15 with Falaba cut out of Koinadugu from geoBoundaries' chiefdoms (both credited); the 2021 mid-term
+  census (7,548,702); no flag games. `--maps sl`: 16 parts, all open their card, no names cross-accepted, every capital has
+  a dot, tap accuracy 100% / 100% / 100%; Western Area Urban and Rural and Falaba tap right; the filters show 3, 4, 3, 4, 2.
+  - Decisions to check: Falaba drawn from its five whole chiefdoms (about 1,900 km² short: two newer chiefdoms from Nieni
+    and Sengbe aren't drawn anywhere); the disputed 2021 mid-term census as the latest official figures; Bendugu's dot
+    placed in Mongo chiefdom.
+
+**All seven built** (2026-12-06), one commit each on `overnight4`, not pushed.

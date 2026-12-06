@@ -269,6 +269,20 @@
     chad: { name: "Chad", factory: () => d3.geoTransverseMercator().rotate([-19, 0]), wrap: false, fit: true },
     // Burkina Faso: transverse Mercator on 1.5°W
     burkina: { name: "Burkina Faso", factory: () => d3.geoTransverseMercator().rotate([1.5, 0]), wrap: false, fit: true },
+    // Togo: transverse Mercator on 1°E
+    togo: { name: "Togo", factory: () => d3.geoTransverseMercator().rotate([-1, 0]), wrap: false, fit: true },
+    // Benin: transverse Mercator on 2.3°E
+    benin: { name: "Benin", factory: () => d3.geoTransverseMercator().rotate([-2.3, 0]), wrap: false, fit: true },
+    // Liberia: transverse Mercator on 9.4°W
+    liberia: { name: "Liberia", factory: () => d3.geoTransverseMercator().rotate([9.4, 0]), wrap: false, fit: true },
+    // The Gambia: transverse Mercator on 15.3°W
+    gambia: { name: "The Gambia", factory: () => d3.geoTransverseMercator().rotate([15.3, 0]), wrap: false, fit: true },
+    // Guinea-Bissau: transverse Mercator on 15°W
+    guineabissau: { name: "Guinea-Bissau", factory: () => d3.geoTransverseMercator().rotate([15, 0]), wrap: false, fit: true },
+    // Guinea: transverse Mercator on 11°W
+    guinea: { name: "Guinea", factory: () => d3.geoTransverseMercator().rotate([11, 0]), wrap: false, fit: true },
+    // Sierra Leone: transverse Mercator on 11.8°W
+    sierraleone: { name: "Sierra Leone", factory: () => d3.geoTransverseMercator().rotate([11.8, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -49,6 +49,12 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    sl: [[[-13.238, 8.435], "Western Area Urban"], [[-13.066, 8.332], "Western Area Rural"], [[-11.0, 9.46], "Falaba"]],
+    gn: [[[-13.56, 9.62], "Conakry"]],
+    gw: [[[-15.61, 11.89], "Bissau"], [[-16.12, 11.12], "Bolama"], [[-15.73, 11.24], "Bolama"]],
+    gm: [[[-16.595, 13.46], "Banjul"], [[-16.68, 13.44], "Kanifing"]],
+    lr: [[[-10.58, 6.53], "Montserrado"]],
+    bj: [[[2.43, 6.37], "Littoral"]],
     bf: [[[-1.54, 12.37], "Kadiogo"]],
     td: [[[15.05, 12.12], "N'Djamena"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
@@ -124,6 +130,7 @@ T.run(async () => {
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
     ly: [["tri", 9], ["cyr", 7], ["fez", 6]],
+    sl: [["e", 3], ["n", 4], ["nw", 3], ["s", 4], ["w", 2]],
     mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];
   for (const [key, want] of GRP || []) {
     await T.start("explore", `${R}-${key}`, "flat", D); await W(700);

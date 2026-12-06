@@ -1,0 +1,259 @@
+[
+{
+"iso": "TG-C",
+"id": "TG-C",
+"name": "Centrale",
+"names": [
+"Centrale",
+"Centrale Region",
+"Région Centrale",
+"Centre",
+"Central"
+],
+"capitals": [
+"Sokodé",
+"Sokode"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TG-C",
+"info": {
+"abbr": "C",
+"kind": "Region",
+"pop": 795529,
+"popYear": "2022",
+"area": 13317,
+"flag": false,
+"facts": {
+"local": "Région Centrale",
+"known": "Sokodé, Togo's second city",
+"ethnic": "Tem (Kotokoli)",
+"wonder": "Fazao-Malfakassa National Park",
+"market": "The Adossa, Sokodé's festival of knives"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Ghana"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "tg/TG-C",
+"capLL": [
+[
+1.133,
+8.983
+]
+]
+},
+{
+"iso": "TG-K",
+"id": "TG-K",
+"name": "Kara",
+"names": [
+"Kara",
+"Kara Region",
+"Région de la Kara"
+],
+"capitals": [
+"Kara"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TG-K",
+"info": {
+"abbr": "K",
+"kind": "Region",
+"pop": 985512,
+"popYear": "2022",
+"area": 11738,
+"flag": false,
+"facts": {
+"local": "Région de la Kara",
+"unesco": "Koutammakou, the Land of the Batammariba",
+"known": "Kara, the north's main town, and the Kabye mountains",
+"festival": "Evala, the Kabye wrestling initiation (July)",
+"person": "Gnassingbé Eyadéma, president from 1967 to 2005, born at Pya",
+"ethnic": "Kabye",
+"market": "The Takienta, the Batammariba's tower-houses of earth"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Ghana"
+],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "tg/TG-K",
+"capLL": [
+[
+1.186,
+9.551
+]
+]
+},
+{
+"iso": "TG-M",
+"id": "TG-M",
+"name": "Maritime",
+"names": [
+"Maritime",
+"Maritime Region",
+"Région Maritime"
+],
+"capitals": [
+"Tsévié",
+"Tsevie"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TG-M",
+"info": {
+"abbr": "M",
+"kind": "Region",
+"pop": 3534991,
+"popYear": "2022",
+"area": 6100,
+"flag": false,
+"facts": {
+"local": "Région Maritime",
+"demonym": "Togolese",
+"dialect": "Ewe and Mina; French",
+"dish": "Fufu with peanut or palm-nut soup, and akoumé (maize dough)",
+"drink": "Tchoukoutou (sorghum beer) and sodabi (palm spirit)",
+"club": "AS Togo-Port and Dynamic Togolais",
+"landmark": "Lomé's Independence Monument and Grand Marché",
+"wonder": "Lake Togo and its lagoon",
+"historic": "Togoville, where the German protectorate treaty was signed (1884)",
+"known": "Lomé, the capital and port, and Lake Togo",
+"company": "The Port of Lomé and Ecobank (headquartered in Lomé)",
+"city": "Lomé",
+"ethnic": "Ewe and Mina",
+"market": "The Akodessawa fetish market in Lomé",
+"crop": "Phosphate, mined at Hahotoé and shipped from Kpémé"
+},
+"coastal": true,
+"borders": [
+"Benin",
+"Ghana"
+],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "tg/TG-M",
+"capLL": [
+[
+1.213,
+6.426
+]
+]
+},
+{
+"iso": "TG-P",
+"id": "TG-P",
+"name": "Plateaux",
+"names": [
+"Plateaux",
+"Plateaux Region",
+"Région des Plateaux"
+],
+"capitals": [
+"Atakpamé",
+"Atakpame"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TG-P",
+"info": {
+"abbr": "P",
+"kind": "Region",
+"pop": 1635946,
+"popYear": "2022",
+"area": 16975,
+"flag": false,
+"facts": {
+"local": "Région des Plateaux",
+"high": "Mont Agou (986 m), Togo's highest",
+"wonder": "The Kpimé and Akloa waterfalls",
+"known": "Atakpamé and Kpalimé, the green hills of the cocoa and coffee country",
+"ethnic": "Ewe and Akposso",
+"crop": "Cocoa and coffee round Kpalimé",
+"market": "Kpalimé's craft centre and market"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Ghana"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "tg/TG-P",
+"capLL": [
+[
+1.126,
+7.527
+]
+]
+},
+{
+"iso": "TG-S",
+"id": "TG-S",
+"name": "Savanes",
+"names": [
+"Savanes",
+"Savanes Region",
+"Région des Savanes",
+"Savannah",
+"Savannes"
+],
+"capitals": [
+"Dapaong",
+"Dapango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "TG-S",
+"info": {
+"abbr": "S",
+"kind": "Region",
+"pop": 1143520,
+"popYear": "2022",
+"area": 8470,
+"flag": false,
+"facts": {
+"local": "Région des Savanes",
+"known": "Dapaong and the dry north",
+"wonder": "The Nok caves, with their old granaries",
+"ethnic": "Moba and Gurma"
+},
+"coastal": false,
+"borders": [
+"Benin",
+"Burkina Faso",
+"Ghana"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "tg/TG-S",
+"capLL": [
+[
+0.208,
+10.862
+]
+]
+}
+]
