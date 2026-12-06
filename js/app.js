@@ -489,6 +489,10 @@
     mw: { a3: "MWI", name: "Malawi", noun: "district", nouns: "districts", Nouns: "Districts", style: "malawi", count: 28, noFlags: true, lang: "Chichewa", cont: "Africa",
       groups: [["n", "Northern Region"], ["c", "Central Region"], ["s", "Southern Region"]],
       specials: [["Lake, mountain or plateau", "lake"], ["Main ethnic group", "ethnic"], ["Tea, tobacco or other crop", "crop"]] },
+    // South Sudan: 10 states and the Pibor and Ruweng areas (geoBoundaries counties, credited); Abyei grey with its dispute card; no flag games (the 10 state flags on their cards)
+    ss: { a3: "SSD", name: "South Sudan", noun: "state", nouns: "states", Nouns: "States and areas", style: "southsudan", count: 12, noFlags: true, lang: "English", cont: "Africa",
+      credit: "States: geoBoundaries counties (OCHA), CC BY 3.0 IGO.",
+      specials: [["Wetland or wildlife", "wild"], ["Main ethnic group", "ethnic"], ["River or oil", "oil"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

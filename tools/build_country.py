@@ -211,7 +211,8 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
         if x.get("grey"):
             areas[x["grey"]] = grey_dsp[x["grey"]]
             names[x["grey"]] = x["name"]
-    keys = list(areas)
+    areas = {k: polygonal(g) for k, g in areas.items()}  # (only polygons: a cut can leave lines or points behind)
+    keys = [k for k in areas if not areas[k].is_empty]
     geo = shapely.coverage_clean([areas[k] for k in keys], gap_width=0.002, snapping_distance=0.0001)
     geo = shapely.coverage_simplify([polygonal(g) for g in geo], SIMPLIFY)
     geo = {k: polygonal(shapely.set_precision(polygonal(g), 0.001)) for k, g in zip(keys, geo)}

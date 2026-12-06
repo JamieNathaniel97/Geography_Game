@@ -121,3 +121,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (public domain; Karonga re-coded); the 2018 census (17,563,749); no flag games. `--maps mw`: 28 parts, all open their card,
   no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Likoma's oval taps right on both
   islands; the filters show 6, 9 and 13.
+- **South Sudan** ([South_Sudan_plan.md](../South_Sudan_plan.md)): 10 states and the Greater Pibor and Ruweng areas,
+  dissolved from geoBoundaries' counties (credited); Abyei grey with its dispute card; the 2010 projections (8,923,553; the
+  2008 census is the last); games 5 and 6 off (the 10 state flags on their cards). `--maps ss`: 12 parts, all open their
+  card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the Abyei tests pass.
+  - Decisions to check: the 2010 projections, old but the latest official figures by state; flag games off as the two
+    areas have no flags.
