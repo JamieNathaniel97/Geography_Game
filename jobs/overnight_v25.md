@@ -145,3 +145,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   names cross-accepted, every capital has a dot, 3 flags load, tap accuracy 100% / 100% / 100%; every island and the Mayotte
   tests pass.
   - Decisions to check: the populations of Anjouan and Mohéli worked from the 2017 densities (they add up to the census total).
+- **Cabo Verde** ([Cabo_Verde_plan.md](../Cabo_Verde_plan.md)): **the 10 islands** (the plan's default), grouped from
+  geoBoundaries' municipalities (from OpenStreetMap, credited), Santa Luzia split off; the 2021 census by island (491,233);
+  no flag games. `--maps cv`: 10 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; all 10 islands tap right with no ovals needed.
+  - Decisions to check: each island's main town stands in for a capital (Porto Novo for Santo Antão, Espargos for Sal...).

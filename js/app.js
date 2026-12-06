@@ -513,6 +513,10 @@
     // Comoros: the 3 islands (Natural Earth), Mayotte disputed grey with its dispute card; flag games
     km: { a3: "COM", name: "Comoros", noun: "island", nouns: "islands", Nouns: "Islands", style: "comoros", count: 3, lang: "Comorian", cont: "Africa",
       specials: [["Volcano", "volcano"], ["Spice or perfume crop", "spice"], ["Old town or sultanate", "town"]] },
+    // Cabo Verde: the 10 islands (grouped from geoBoundaries municipalities, from OpenStreetMap, credited); no flag games
+    cv: { a3: "CPV", name: "Cabo Verde", noun: "island", nouns: "islands", Nouns: "Islands", style: "caboverde", count: 10, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Islands: grouped from geoBoundaries municipalities, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Volcano, beach or island landscape", "landscape"], ["Music", "music"], ["Fishing, salt or tourism", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
