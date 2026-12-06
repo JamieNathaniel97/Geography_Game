@@ -506,6 +506,10 @@
     // Botswana: 10 districts (geoBoundaries sub-districts, public domain); no flag games
     bw: { a3: "BWA", name: "Botswana", noun: "district", nouns: "districts", Nouns: "Districts", style: "botswana", count: 10, noFlags: true, lang: "Setswana", cont: "Africa",
       specials: [["Delta, pan or desert", "nature"], ["Main group", "group"], ["Diamonds or cattle", "trade"]] },
+    // São Tomé and Príncipe: 6 districts and Príncipe (geoBoundaries, from OpenStreetMap, credited); no flag games
+    st: { a3: "STP", name: "São Tomé and Príncipe", noun: "district", nouns: "districts", Nouns: "Districts", style: "saotome", count: 7, noFlags: true, lang: "Portuguese", cont: "Africa",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Volcanic peak or forest", "peak"], ["Cocoa plantation (roça)", "roca"], ["Beach or island", "beach"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

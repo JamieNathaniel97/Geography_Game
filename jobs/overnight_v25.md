@@ -136,3 +136,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   domain); the 2022 census, the towns added to their districts (2,359,609); no flag games. `--maps bw`: 10 parts, all open
   their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%.
   - Decisions to check: Gaborone sits in South-East (whose seat is Ramotswa), as the plan's towns-in-districts rule gives.
+- **São Tomé and Príncipe** ([São_Tomé_and_Príncipe_plan.md](../São_Tomé_and_Príncipe_plan.md)): 6 districts and Príncipe,
+  geoBoundaries (from OpenStreetMap, credited); **the 2024 census** (209,607); no flag games. `--maps st`: 7 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Príncipe taps right with no
+  oval needed.

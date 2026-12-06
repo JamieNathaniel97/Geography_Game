@@ -1,0 +1,340 @@
+[
+{
+"iso": "ST-02",
+"id": "ST-02",
+"name": "Cantagalo",
+"names": [
+"Cantagalo",
+"Cantagalo District",
+"Distrito de Cantagalo"
+],
+"capitals": [
+"Santana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-02",
+"info": {
+"abbr": "02",
+"kind": "District",
+"pop": 20794,
+"popYear": "2024",
+"area": 119,
+"flag": false,
+"facts": {
+"known": "Santana and the east coast",
+"roca": "Roça Água Izé, once one of the great cocoa estates",
+"beach": "Santana's beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "st/ST-02",
+"anchorLL": [
+6.673,
+0.21
+],
+"capLL": [
+[
+6.746,
+0.253
+]
+]
+},
+{
+"iso": "ST-03",
+"id": "ST-03",
+"name": "Caué",
+"names": [
+"Caué",
+"Caue",
+"Caué District",
+"Distrito de Caué"
+],
+"capitals": [
+"São João dos Angolares"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-03",
+"info": {
+"abbr": "03",
+"kind": "District",
+"pop": 7424,
+"popYear": "2024",
+"area": 267,
+"flag": false,
+"facts": {
+"peak": "Pico Cão Grande, a needle of volcanic rock rising about 300 m from the forest",
+"beach": "Ilhéu das Rolas, on the Equator",
+"known": "São João dos Angolares and the wild south"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "st/ST-03",
+"anchorLL": [
+6.596,
+0.15
+],
+"capLL": [
+[
+6.643,
+0.133
+]
+]
+},
+{
+"iso": "ST-04",
+"id": "ST-04",
+"name": "Lembá",
+"names": [
+"Lembá",
+"Lemba",
+"Lembá District",
+"Distrito de Lembá"
+],
+"capitals": [
+"Neves"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-04",
+"info": {
+"abbr": "04",
+"kind": "District",
+"pop": 17129,
+"popYear": "2024",
+"area": 230,
+"flag": false,
+"facts": {
+"known": "Neves, the fishing port",
+"peak": "The rainforest of Obô Natural Park",
+"roca": "Roça Diogo Vaz"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "st/ST-04",
+"anchorLL": [
+6.511,
+0.25
+],
+"capLL": [
+[
+6.552,
+0.36
+]
+]
+},
+{
+"iso": "ST-05",
+"id": "ST-05",
+"name": "Lobata",
+"names": [
+"Lobata",
+"Lobata District",
+"Distrito de Lobata"
+],
+"capitals": [
+"Guadalupe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-05",
+"info": {
+"abbr": "05",
+"kind": "District",
+"pop": 23086,
+"popYear": "2024",
+"area": 105,
+"flag": false,
+"facts": {
+"known": "Guadalupe and the dry north",
+"beach": "The Lagoa Azul's clear water",
+"roca": "Roça Agostinho Neto, one of the largest plantations"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "st/ST-05",
+"anchorLL": [
+6.661,
+0.379
+],
+"capLL": [
+[
+6.637,
+0.382
+]
+]
+},
+{
+"iso": "ST-06",
+"id": "ST-06",
+"name": "Mé-Zóchi",
+"names": [
+"Mé-Zóchi",
+"Me-Zochi",
+"Mé-Zóchi District",
+"Distrito de Mé-Zóchi",
+"Mé-Zóxi"
+],
+"capitals": [
+"Trindade"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-06",
+"info": {
+"abbr": "06",
+"kind": "District",
+"pop": 50697,
+"popYear": "2024",
+"area": 122,
+"flag": false,
+"facts": {
+"known": "Trindade and the cool central highlands",
+"roca": "Roça Monte Café, a coffee and cocoa estate with a museum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "st/ST-06",
+"anchorLL": [
+6.627,
+0.284
+],
+"capLL": [
+[
+6.683,
+0.297
+]
+]
+},
+{
+"iso": "ST-P",
+"id": "ST-P",
+"name": "Príncipe",
+"names": [
+"Príncipe",
+"Príncipe District",
+"Distrito de Príncipe",
+"Principe",
+"Autonomous Region of Príncipe",
+"Pagué",
+"Região Autónoma do Príncipe"
+],
+"capitals": [
+"Santo António",
+"Santo Antonio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-P",
+"info": {
+"abbr": "P",
+"kind": "Autonomous region",
+"pop": 9830,
+"popYear": "2024",
+"area": 142,
+"flag": false,
+"facts": {
+"wonder": "The whole island is a UNESCO biosphere reserve",
+"roca": "Roça Sundy, where the 1919 eclipse confirmed Einstein's relativity",
+"beach": "Banana Beach and the Bom Bom islet",
+"known": "Santo António, the island's small capital"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "st/ST-P",
+"anchorLL": [
+7.391,
+1.6
+],
+"capLL": [
+[
+7.418,
+1.639
+]
+]
+},
+{
+"iso": "ST-01",
+"id": "ST-01",
+"name": "Água Grande",
+"names": [
+"Água Grande",
+"Agua Grande",
+"Água Grande District",
+"Distrito de Água Grande"
+],
+"capitals": [
+"São Tomé",
+"São Tome"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ST-01",
+"info": {
+"abbr": "01",
+"kind": "District",
+"pop": 80647,
+"popYear": "2024",
+"area": 16,
+"flag": false,
+"facts": {
+"demonym": "Santomean",
+"dialect": "Portuguese, and Forro, a creole",
+"dish": "Calulu (fish and greens stew)",
+"drink": "Palm wine and cocoa-pulp juice",
+"club": "Sporting Praia Cruz and Vitória do Riboque",
+"landmark": "The Cathedral of Our Lady of Grace and the Fort of São Sebastião, now the national museum",
+"historic": "São Tomé, settled by the Portuguese in 1493",
+"known": "São Tomé city, the capital"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "st/ST-01",
+"anchorLL": [
+6.722,
+0.345
+],
+"capLL": [
+[
+6.733,
+0.336
+]
+]
+}
+]

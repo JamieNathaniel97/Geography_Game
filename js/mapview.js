@@ -309,6 +309,8 @@
     lesotho: { name: "Lesotho", factory: () => d3.geoTransverseMercator().rotate([-28.2, 0]), wrap: false, fit: true },
     // Botswana: transverse Mercator on 24.5°E
     botswana: { name: "Botswana", factory: () => d3.geoTransverseMercator().rotate([-24.5, 0]), wrap: false, fit: true },
+    // São Tomé and Príncipe: transverse Mercator on 7°E
+    saotome: { name: "São Tomé and Príncipe", factory: () => d3.geoTransverseMercator().rotate([-7, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
