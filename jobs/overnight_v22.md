@@ -128,3 +128,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (5,250,187); **flag games** (all 15 county flags). `--maps lr`: 15 parts, all open their card, no names cross-accepted,
   every capital has a dot, 15 flags load, tap accuracy 100% / 100% / 100%; Montserrado taps right.
   - Decisions to check: Montserrado's capital is Bensonville (the county seat), with Monrovia as its largest city.
+- **The Gambia** ([The_Gambia_plan.md](../The_Gambia_plan.md)): **8 local government areas built** (the plan said 7, but
+  Central River is two LGAs, Kuntaur and Janjanbureh), geoBoundaries (World Bank, credited); the 2024 census by LGA from
+  GBoS's preliminary report (2,422,712); no flag games. `--maps gm`: 8 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 100% / 100%; Banjul and Kanifing tap right.
+  - Decisions to check: 8 parts rather than 7; Kuntaur's and Janjanbureh's areas worked out from the census densities.

@@ -445,6 +445,10 @@
     // Liberia: 15 counties (Natural Earth); flag games
     lr: { a3: "LBR", name: "Liberia", noun: "county", nouns: "counties", Nouns: "Counties", style: "liberia", count: 15, lang: "English", cont: "Africa",
       specials: [["Main ethnic group", "ethnic"], ["Rubber, iron ore or timber", "resource"], ["Founding history", "founding"]] },
+    // The Gambia: the 8 local government areas (geoBoundaries, credited); no flag games
+    gm: { a3: "GMB", name: "The Gambia", noun: "area", nouns: "areas", Nouns: "Local government areas", style: "gambia", count: 8, noFlags: true, lang: "English", cont: "Africa",
+      credit: "Local government areas: geoBoundaries (World Bank), CC BY 4.0.",
+      specials: [["River island or stretch", "stretch"], ["Main ethnic group", "ethnic"], ["Birds, beaches or tourism", "tourism"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
