@@ -133,3 +133,9 @@ Built on the `overnight3` branch (the user: "do v20"), one commit per country, n
   not repeated as UNESCO (Western's UNESCO line is Nyungwe). `--maps rw`: 5 parts, all open their card, no names
   cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Kigali taps right.
   - Decisions to check: Northern's capital is Byumba (Gicumbi).
+- **Sudan** ([Sudan_plan.md](../Sudan_plan.md)): 18 states, OpenStreetMap (credited); the CBS projections by state
+  (48,016,211); no flag games. The Hala'ib Triangle (Egypt's land) and Abyei (cut from West Kordofan) grey, each opening its
+  dispute card. `--maps sd`: 18 parts, all open their card, no names cross-accepted, every capital has a dot, tap
+  accuracy 100% / 100% / 100%; both dispute taps pass.
+  - Decisions to check: no flag games (the 18 emblems' official status unconfirmed); the population projections are of
+    mixed years (the 2008 census is the last).

@@ -408,6 +408,10 @@
     rw: { a3: "RWA", name: "Rwanda", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "rwanda", count: 5, noFlags: true, lang: "Kinyarwanda", cont: "Africa",
       credit: "Provinces: geoBoundaries, CC BY 4.0.",
       specials: [["Lake or volcano", "lake"], ["Genocide memorial", "memorial"], ["Coffee or tea", "coffee"]] },
+    // Sudan: 18 states (OpenStreetMap, credited); the Halaib Triangle and Abyei disputed grey with their dispute cards; no flag games
+    sd: { a3: "SDN", name: "Sudan", noun: "state", nouns: "states", Nouns: "States", style: "sudan", count: 18, noFlags: true, lang: "Arabic", cont: "Africa",
+      credit: "States: © OpenStreetMap contributors (ODbL).",
+      specials: [["Ancient Nubian site", "nubia"], ["The Nile", "nile"], ["Gum arabic, cotton or crop", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
