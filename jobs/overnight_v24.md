@@ -117,3 +117,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   tap accuracy 100% / 100% / 100%; the Tigrinya name shows in its font (Libya's Tifinagh now checked too).
   - Decisions to check: the populations, the only official ones by region, but undated and well above the UN's estimate
     of the total (about 3.6 million).
+- **Malawi** ([Malawi_plan.md](../Malawi_plan.md)): 28 districts with the 3 regions as a region filter, Natural Earth
+  (public domain; Karonga re-coded); the 2018 census (17,563,749); no flag games. `--maps mw`: 28 parts, all open their card,
+  no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Likoma's oval taps right on both
+  islands; the filters show 6, 9 and 13.

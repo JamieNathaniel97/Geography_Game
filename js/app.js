@@ -485,6 +485,10 @@
     // Eritrea: 6 regions (Natural Earth); no flag games
     er: { a3: "ERI", name: "Eritrea", noun: "region", nouns: "regions", Nouns: "Regions", style: "eritrea", count: 6, noFlags: true, lang: "Tigrinya", cont: "Africa",
       specials: [["Italian colonial or ancient heritage", "heritage"], ["Main ethnic group", "ethnic"], ["Coast, islands or highland", "coast"]] },
+    // Malawi: 28 districts (Natural Earth), the 3 regions as a region filter; no flag games
+    mw: { a3: "MWI", name: "Malawi", noun: "district", nouns: "districts", Nouns: "Districts", style: "malawi", count: 28, noFlags: true, lang: "Chichewa", cont: "Africa",
+      groups: [["n", "Northern Region"], ["c", "Central Region"], ["s", "Southern Region"]],
+      specials: [["Lake, mountain or plateau", "lake"], ["Main ethnic group", "ethnic"], ["Tea, tobacco or other crop", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
