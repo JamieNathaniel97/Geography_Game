@@ -2,7 +2,7 @@
 
 Central African Republic, Republic of the Congo, Gabon, Equatorial Guinea and Burundi. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all five built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -101,3 +101,38 @@ user's approval).
 - **Gabon:** Natural Earth's 9 (geoBoundaries' are CC BY-SA: not used). **All 9 province coats of arms on Commons**: games 5 and 6 possible with coats of arms (the plan said none).
 - **Equatorial Guinea:** **OSM admin level 4** (ODbL): the 8 provinces with Djibloho; geoBoundaries 7, Natural Earth 7. Annobón's inset: its own coast window was downloaded.
 - **Burundi:** **To check: the 2025 reform's 5 provinces aren't drawn anywhere yet** (Wikidata marks the 18 as ended, but only 2 of the new 5 have ISO codes; OSM and geoBoundaries have the 18): build the 18, the plan's fallback, and record it.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Gabon** ([Gabon_plan.md](../Gabon_plan.md)): 9 provinces, Natural Earth (public domain); the 2013 census
+  (1,811,079); **coat-of-arms games** (all 9 on Commons). Mbanié on Estuaire's card. `--maps ga`: 9 parts, all open their
+  card, no names cross-accepted, every capital has a dot, 9 coats of arms load, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2013 census, as the 2026 census (3,518,621, validated in August 2026) isn't published by province
+    yet; Estuaire's capital is Libreville (Wikidata has Akanda); coat-of-arms games on (the plan expected none).
+- **Equatorial Guinea** ([Equatorial_Guinea_plan.md](../Equatorial_Guinea_plan.md)): 8 provinces (Djibloho among them),
+  OpenStreetMap (credited); Annobón in a framed inset, Corisco and the Elobeys in an island oval; the 2015 census (Djibloho
+  about 2,000, from Le Monde); no flag games. `--maps gq`: 8 parts, all open their card, no names cross-accepted, every
+  capital has a dot, tap accuracy 100% / 100% / 100%; Bioko, Corisco, the Annobón inset and Djibloho tap right.
+  - Decisions to check: Djibloho's population is a newspaper's estimate (no official figure); Bioko Norte's capital is
+    Malabo (the provinces table says Rebola, accepted too).
+- **Republic of the Congo** ([Republic_of_the_Congo_plan.md](../Republic_of_the_Congo_plan.md)): **the 12 departments
+  before 2024 built** (the 3 added in 2024 aren't drawn anywhere), OpenStreetMap (credited); the 2023 census on the 12's
+  boundaries (6,142,180); no flag games. `--maps cg`: 12 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; Brazzaville and Pointe-Noire tap right.
+  - Decisions to check: the 12 rather than the 15 (no shapes yet for Congo-Oubangui, Nkéni-Alima and Djoué-Léfini).
+- **Central African Republic** ([Central_African_Republic_plan.md](../Central_African_Republic_plan.md)): **17 parts built**
+  (the 16 prefectures before 2020 and Bangui: the 2020 law's 3 new ones aren't drawn anywhere), Natural Earth (public
+  domain); ICASEES's 2024 estimates, the new prefectures added back (6,470,307); no flag games. `--maps cf`: 17 parts, all
+  open their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bangui taps right.
+  - Decisions to check: the 17 rather than the 20; Ombella-M'Poko's capital is Boali (the table; Bimbo, the old one,
+    accepted too).
+- **Burundi** ([Burundi_plan.md](../Burundi_plan.md)): **the 5 provinces of the 2025 reform built** (not the 18: the
+  2024 census is by the 5, and the 18 are abolished), dissolved from geoBoundaries' old communes (credited); the 2024 census
+  (12,332,788); no flag games. `--maps bi`: 5 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 5 rather than the plan's fallback of 18; three zones smaller than a commune (about 300 km²)
+    drawn in Gitega instead of Bujumbura, Butanyerera and Burunga.
+
+**All five built** (2026-12-06), one commit each on `overnight4`, not pushed.

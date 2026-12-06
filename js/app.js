@@ -461,6 +461,24 @@
       credit: "Districts: © OpenStreetMap contributors (ODbL); Falaba from geoBoundaries chiefdoms, CC BY 4.0.", groupField: "province",
       groups: [["e", "Eastern Province"], ["n", "Northern Province"], ["nw", "North West Province"], ["s", "Southern Province"], ["w", "Western Area"]],
       specials: [["Beach, island or peninsula", "beach"], ["Main ethnic group", "ethnic"], ["Diamonds or other mining", "mining"]] },
+    // Gabon: 9 provinces (Natural Earth); coat-of-arms games
+    ga: { a3: "GAB", name: "Gabon", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "gabon", count: 9, lang: "French", cont: "Africa", emblems: true,
+      specials: [["National park or wildlife", "park"], ["Main ethnic group", "ethnic"], ["Oil, manganese or timber", "resource"]] },
+    // Equatorial Guinea: 8 provinces (OpenStreetMap, credited), Annobón in an inset; no flag games
+    gq: { a3: "GNQ", name: "Equatorial Guinea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "eqguinea", count: 8, noFlags: true, lang: "Spanish", cont: "Africa",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Island or volcano", "island"], ["Main ethnic group", "ethnic"], ["Oil or other trade", "trade"]] },
+    // Republic of the Congo: the 12 departments before 2024 (OpenStreetMap, credited); no flag games
+    cg: { a3: "COG", name: "Republic of the Congo", noun: "department", nouns: "departments", Nouns: "Departments", style: "congo", count: 12, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Departments: © OpenStreetMap contributors (ODbL).",
+      specials: [["River or forest", "nature"], ["Main ethnic group", "ethnic"], ["Oil, timber or other trade", "trade"]] },
+    // Central African Republic: the 16 prefectures before 2020 and Bangui (Natural Earth); no flag games
+    cf: { a3: "CAF", name: "Central African Republic", noun: "prefecture", nouns: "prefectures", Nouns: "Prefectures", style: "car", count: 17, noFlags: true, lang: "Sango", cont: "Africa",
+      specials: [["Forest or wildlife park", "park"], ["Main ethnic group", "ethnic"], ["River or waterfall", "water"]] },
+    // Burundi: the 5 provinces of the 2025 reform (dissolved from geoBoundaries communes, credited); no flag games
+    bi: { a3: "BDI", name: "Burundi", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "burundi", count: 5, noFlags: true, lang: "Kirundi", cont: "Africa",
+      credit: "Provinces: dissolved from geoBoundaries communes, CC BY 4.0.",
+      specials: [["Lake or river", "lake"], ["Drum tradition", "drum"], ["Coffee or tea", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

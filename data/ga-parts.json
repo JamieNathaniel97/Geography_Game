@@ -1,0 +1,447 @@
+[
+{
+"iso": "GA-1",
+"id": "GA-1",
+"name": "Estuaire",
+"names": [
+"Estuaire",
+"Estuaire Province",
+"Estuary"
+],
+"capitals": [
+"Libreville"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-1",
+"info": {
+"abbr": "1",
+"kind": "Province",
+"pop": 895689,
+"popYear": "2013",
+"area": 20740,
+"flag": true,
+"facts": {
+"demonym": "Gabonese",
+"dialect": "Fang and Myene; French",
+"dish": "Poulet nyembwe (chicken in palm-nut sauce)",
+"drink": "Régab beer and palm wine",
+"club": "FC 105 Libreville",
+"landmark": "The church of St Michael at Nkembo, with its carved wooden columns",
+"historic": "Libreville, founded in 1849 by freed slaves",
+"known": "Libreville, the capital; offshore, Mbanié island, which the International Court of Justice gave to Equatorial Guinea in 2025",
+"park": "Akanda and Pongara National Parks, on the estuary's mangroves",
+"ethnic": "Fang and Mpongwe",
+"resource": "The port of Owendo, shipping manganese and timber"
+},
+"coastal": true,
+"borders": [
+"Eq. Guinea"
+],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "ga/GA-1",
+"capLL": [
+[
+9.454,
+0.39
+]
+]
+},
+{
+"iso": "GA-2",
+"id": "GA-2",
+"name": "Haut-Ogooué",
+"names": [
+"Haut-Ogooué",
+"Haut-Ogooue",
+"Haut-Ogooué Province",
+"Upper Ogooué"
+],
+"capitals": [
+"Franceville"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-2",
+"info": {
+"abbr": "2",
+"kind": "Province",
+"pop": 250799,
+"popYear": "2013",
+"area": 36547,
+"flag": true,
+"facts": {
+"known": "Franceville and Moanda, the manganese town",
+"wonder": "Oklo, where natural nuclear reactors ran 2 billion years ago",
+"park": "Batéké Plateau National Park",
+"person": "Omar Bongo, president from 1967 to 2009, born in the province",
+"ethnic": "Téké and Obamba",
+"resource": "Manganese at Moanda, one of the world's biggest mines"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "ga/GA-2",
+"notTypo": [
+"Ogooué-Ivindo",
+"Ogooué-Lolo",
+"Ogooué-Maritime",
+"Moyen-Ogooué"
+],
+"capLL": [
+[
+13.583,
+-1.633
+]
+]
+},
+{
+"iso": "GA-3",
+"id": "GA-3",
+"name": "Moyen-Ogooué",
+"names": [
+"Moyen-Ogooué",
+"Moyen-Ogooue",
+"Moyen-Ogooué Province",
+"Middle Ogooué"
+],
+"capitals": [
+"Lambaréné",
+"Lambarene"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-3",
+"info": {
+"abbr": "3",
+"kind": "Province",
+"pop": 69287,
+"popYear": "2013",
+"area": 18535,
+"flag": true,
+"facts": {
+"landmark": "Albert Schweitzer's hospital at Lambaréné (1913)",
+"known": "Lambaréné on the Ogooué and its lakes",
+"person": "Albert Schweitzer, Nobel Peace Prize winner, who ran the hospital",
+"river": "Ogooué",
+"ethnic": "Galwa (Myene) and Fang"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "ga/GA-3",
+"notTypo": [
+"Ogooué-Ivindo",
+"Ogooué-Lolo",
+"Ogooué-Maritime",
+"Haut-Ogooué"
+],
+"capLL": [
+[
+10.24,
+-0.7
+]
+]
+},
+{
+"iso": "GA-4",
+"id": "GA-4",
+"name": "Ngounié",
+"names": [
+"Ngounié",
+"Ngounie",
+"Ngounié Province"
+],
+"capitals": [
+"Mouila"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-4",
+"info": {
+"abbr": "4",
+"kind": "Province",
+"pop": 100838,
+"popYear": "2013",
+"area": 37750,
+"flag": true,
+"facts": {
+"known": "Mouila and its Lac Bleu",
+"river": "Ngounié",
+"park": "Waka National Park",
+"ethnic": "Punu, Eshira and Nzebi"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "ga/GA-4",
+"capLL": [
+[
+11.057,
+-1.868
+]
+]
+},
+{
+"iso": "GA-5",
+"id": "GA-5",
+"name": "Nyanga",
+"names": [
+"Nyanga",
+"Nyanga Province"
+],
+"capitals": [
+"Tchibanga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-5",
+"info": {
+"abbr": "5",
+"kind": "Province",
+"pop": 52854,
+"popYear": "2013",
+"area": 21285,
+"flag": true,
+"facts": {
+"known": "Tchibanga and Mayumba's beaches",
+"wonder": "Mayumba National Park, where leatherback turtles nest",
+"park": "Moukalaba-Doudou National Park's gorillas",
+"ethnic": "Punu and Lumbu"
+},
+"coastal": true,
+"borders": [
+"Congo"
+],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "ga/GA-5",
+"capLL": [
+[
+11.033,
+-2.85
+]
+]
+},
+{
+"iso": "GA-6",
+"id": "GA-6",
+"name": "Ogooué-Ivindo",
+"names": [
+"Ogooué-Ivindo",
+"Ogooue-Ivindo",
+"Ogooué-Ivindo Province"
+],
+"capitals": [
+"Makokou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-6",
+"info": {
+"abbr": "6",
+"kind": "Province",
+"pop": 63293,
+"popYear": "2013",
+"area": 46075,
+"flag": true,
+"facts": {
+"unesco": "Ecosystem and Relict Cultural Landscape of Lopé-Okanda; Ivindo National Park",
+"known": "Makokou and the deep forest",
+"park": "Lopé's mandrills and Ivindo's Kongou Falls",
+"ethnic": "Kota and Fang",
+"resource": "Iron ore at Belinga"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "ga/GA-6",
+"notTypo": [
+"Ogooué-Lolo",
+"Ogooué-Maritime",
+"Haut-Ogooué",
+"Moyen-Ogooué"
+],
+"capLL": [
+[
+12.864,
+0.571
+]
+]
+},
+{
+"iso": "GA-7",
+"id": "GA-7",
+"name": "Ogooué-Lolo",
+"names": [
+"Ogooué-Lolo",
+"Ogooue-Lolo",
+"Ogooué-Lolo Province"
+],
+"capitals": [
+"Koulamoutou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-7",
+"info": {
+"abbr": "7",
+"kind": "Province",
+"pop": 65771,
+"popYear": "2013",
+"area": 25380,
+"flag": true,
+"facts": {
+"known": "Koulamoutou and the forests of the centre",
+"ethnic": "Nzebi"
+},
+"coastal": false,
+"borders": [
+"Congo"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "ga/GA-7",
+"notTypo": [
+"Ogooué-Ivindo",
+"Ogooué-Maritime",
+"Haut-Ogooué",
+"Moyen-Ogooué"
+],
+"capLL": [
+[
+12.474,
+-1.135
+]
+]
+},
+{
+"iso": "GA-8",
+"id": "GA-8",
+"name": "Ogooué-Maritime",
+"names": [
+"Ogooué-Maritime",
+"Ogooue-Maritime",
+"Ogooué-Maritime Province"
+],
+"capitals": [
+"Port-Gentil",
+"Port Gentil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-8",
+"info": {
+"abbr": "8",
+"kind": "Province",
+"pop": 157562,
+"popYear": "2013",
+"area": 22890,
+"flag": true,
+"facts": {
+"known": "Port-Gentil, the oil capital, on an island of the Ogooué delta",
+"park": "Loango National Park, where hippos surf and elephants walk the beaches",
+"ethnic": "Myene (Orungu) and Nkomi",
+"resource": "Oil, pumped round Port-Gentil since the 1950s"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "ga/GA-8",
+"notTypo": [
+"Ogooué-Ivindo",
+"Ogooué-Lolo",
+"Haut-Ogooué",
+"Moyen-Ogooué"
+],
+"capLL": [
+[
+8.781,
+-0.717
+]
+]
+},
+{
+"iso": "GA-9",
+"id": "GA-9",
+"name": "Woleu-Ntem",
+"names": [
+"Woleu-Ntem",
+"Woleu-Ntem Province",
+"Wouleu-Ntem"
+],
+"capitals": [
+"Oyem"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "GA-9",
+"info": {
+"abbr": "9",
+"kind": "Province",
+"pop": 154986,
+"popYear": "2013",
+"area": 38465,
+"flag": true,
+"facts": {
+"known": "Oyem and the Fang heartland, by Cameroon and Equatorial Guinea",
+"park": "Minkébé National Park's forest elephants",
+"ethnic": "Fang",
+"resource": "Timber, cocoa and coffee"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Congo",
+"Eq. Guinea"
+],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "ga/GA-9",
+"capLL": [
+[
+11.579,
+1.599
+]
+]
+}
+]

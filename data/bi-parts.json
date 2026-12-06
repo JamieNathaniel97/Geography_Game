@@ -1,0 +1,227 @@
+[
+{
+"iso": "BI-BH",
+"id": "BI-BH",
+"name": "Buhumuza",
+"names": [
+"Buhumuza",
+"Buhumuza Province"
+],
+"capitals": [
+"Cankuzo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BI-BH",
+"info": {
+"abbr": "BH",
+"kind": "Province",
+"pop": 2052261,
+"popYear": "2024",
+"area": 5931,
+"flag": false,
+"facts": {
+"known": "Cankuzo, Ruyigi and Muyinga, the eastern plateau by Tanzania; formerly the provinces of those names",
+"wonder": "Ruvubu National Park",
+"lake": "The Ruvubu river"
+},
+"coastal": false,
+"borders": [
+"Rwanda",
+"Tanzania"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "bi/BI-BH",
+"capLL": [
+[
+30.552,
+-3.218
+]
+]
+},
+{
+"iso": "BI-BJ",
+"id": "BI-BJ",
+"name": "Bujumbura",
+"names": [
+"Bujumbura",
+"Bujumbura Province"
+],
+"capitals": [
+"Bujumbura"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BI-BJ",
+"info": {
+"abbr": "BJ",
+"kind": "Province",
+"pop": 3353555,
+"popYear": "2024",
+"area": 3937,
+"flag": false,
+"facts": {
+"known": "Bujumbura, the largest city and economic capital, on Lake Tanganyika; formerly Bubanza, Bujumbura Mairie, Bujumbura Rural and Cibitoke",
+"club": "Vital'O FC and Inter Star",
+"wonder": "Rusizi National Park's hippos and crocodiles",
+"company": "Brarudi (beer) and the port of Bujumbura",
+"lake": "Lake Tanganyika's beaches at Bujumbura"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Rwanda"
+],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "bi/BI-BJ",
+"capLL": [
+[
+29.361,
+-3.382
+]
+]
+},
+{
+"iso": "BI-BR",
+"id": "BI-BR",
+"name": "Burunga",
+"names": [
+"Burunga",
+"Burunga Province"
+],
+"capitals": [
+"Makamba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BI-BR",
+"info": {
+"abbr": "BR",
+"kind": "Province",
+"pop": 2118551,
+"popYear": "2024",
+"area": 6206,
+"flag": false,
+"facts": {
+"known": "Makamba, Bururi and Rutana in the south; formerly Bururi, Makamba and Rutana, and most of Rumonge",
+"wonder": "The Karera waterfalls and the Nyakazu gorge",
+"lake": "The southernmost source of the Nile, at Kasumo near Rutana, and Lake Tanganyika's southern shore"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Tanzania"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "bi/BI-BR",
+"capLL": [
+[
+29.804,
+-4.135
+]
+]
+},
+{
+"iso": "BI-BT",
+"id": "BI-BT",
+"name": "Butanyerera",
+"names": [
+"Butanyerera",
+"Butanyerera Province"
+],
+"capitals": [
+"Ngozi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BI-BT",
+"info": {
+"abbr": "BT",
+"kind": "Province",
+"pop": 2530206,
+"popYear": "2024",
+"area": 4480,
+"flag": false,
+"facts": {
+"known": "Ngozi, Kayanza and Kirundo, the densely farmed north; formerly the provinces of those names",
+"wonder": "Kibira National Park's mountain forest",
+"lake": "The northern lakes of Kirundo (Rweru, Cohoha)",
+"coffee": "Coffee from Kayanza and Ngozi, Burundi's finest"
+},
+"coastal": false,
+"borders": [
+"Rwanda"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "bi/BI-BT",
+"capLL": [
+[
+29.83,
+-2.908
+]
+]
+},
+{
+"iso": "BI-GI",
+"id": "BI-GI",
+"name": "Gitega",
+"names": [
+"Gitega",
+"Gitega Province"
+],
+"capitals": [
+"Gitega"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BI-GI",
+"info": {
+"abbr": "GI",
+"kind": "Province (the capital)",
+"pop": 2278215,
+"popYear": "2024",
+"area": 4546,
+"flag": false,
+"facts": {
+"demonym": "Burundian",
+"dialect": "Kirundi, spoken by all; French and English",
+"dish": "Beans (ibiharage) with plantain or cassava, and goat brochettes",
+"drink": "Banana beer (urwarwa) and sorghum beer (impeke)",
+"landmark": "The National Museum of Gitega",
+"historic": "The heart of the old kingdom of Burundi",
+"known": "Gitega, the political capital since 2019; formerly the provinces of Gitega, Karuzi, Mwaro and Muramvya",
+"drum": "Gishora's drum sanctuary, home of the royal drummers (the ritual dance of the royal drum, UNESCO intangible heritage)",
+"coffee": "Coffee from the central highlands"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "bi/BI-GI",
+"capLL": [
+[
+29.925,
+-3.427
+]
+]
+}
+]

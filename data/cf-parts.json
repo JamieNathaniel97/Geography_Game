@@ -1,0 +1,804 @@
+[
+{
+"iso": "CF-BB",
+"id": "CF-BB",
+"name": "Bamingui-Bangoran",
+"names": [
+"Bamingui-Bangoran",
+"Bamingui-Bangoran Prefecture",
+"Préfecture de Bamingui-Bangoran"
+],
+"capitals": [
+"N'Délé",
+"N'Dele",
+"Ndélé",
+"Ndele"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-BB",
+"info": {
+"abbr": "BB",
+"kind": "Prefecture",
+"pop": 85472,
+"popYear": "2024",
+"area": 58200,
+"flag": false,
+"facts": {
+"unesco": "Manovo-Gounda St Floris National Park",
+"park": "Bamingui-Bangoran National Park",
+"known": "Ndélé, once the capital of the sultanate of Dar al-Kuti",
+"ethnic": "Runga and Gula"
+},
+"coastal": false,
+"borders": [
+"Chad"
+],
+"areaRank": 4,
+"of": 17
+},
+"flagKey": "cf/CF-BB",
+"capLL": [
+[
+20.652,
+8.409
+]
+]
+},
+{
+"iso": "CF-BGF",
+"id": "CF-BGF",
+"name": "Bangui",
+"names": [
+"Bangui",
+"Bangui Commune"
+],
+"capitals": [
+"Bangui"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-BGF",
+"info": {
+"abbr": "BGF",
+"kind": "Autonomous commune (the capital)",
+"pop": 1464921,
+"popYear": "2024",
+"area": 67,
+"flag": false,
+"facts": {
+"demonym": "Central African",
+"dialect": "Sango, spoken by almost all, and French",
+"dish": "Gozo (cassava paste) with ngunza (cassava-leaf stew)",
+"drink": "Mocaf beer and palm wine",
+"club": "DFC 8ème Arrondissement and Olympic Real de Bangui",
+"landmark": "Notre-Dame Cathedral and the Boganda monument",
+"historic": "Founded by the French in 1889 on the Ubangi",
+"known": "The capital, on the Ubangi facing the DR Congo",
+"water": "The Ubangi and its rapids",
+"ethnic": "Every group (Gbaya, Banda, Mandja, Yakoma...)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 17,
+"of": 17
+},
+"flagKey": "cf/CF-BGF",
+"anchorLL": [
+18.54,
+4.393
+],
+"capLL": [
+[
+18.555,
+4.361
+]
+]
+},
+{
+"iso": "CF-BK",
+"id": "CF-BK",
+"name": "Basse-Kotto",
+"names": [
+"Basse-Kotto",
+"Basse-Kotto Prefecture",
+"Préfecture de Basse-Kotto",
+"Lower Kotto"
+],
+"capitals": [
+"Mobaye"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-BK",
+"info": {
+"abbr": "BK",
+"kind": "Prefecture",
+"pop": 393276,
+"popYear": "2024",
+"area": 17604,
+"flag": false,
+"facts": {
+"known": "Mobaye on the Ubangi",
+"ethnic": "Yakoma and Sango",
+"water": "Ubangi"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 15,
+"of": 17
+},
+"flagKey": "cf/CF-BK",
+"notTypo": [
+"Haute-Kotto"
+],
+"capLL": [
+[
+21.177,
+4.319
+]
+]
+},
+{
+"iso": "CF-HM",
+"id": "CF-HM",
+"name": "Haut-Mbomou",
+"names": [
+"Haut-Mbomou",
+"Haut-Mbomou Prefecture",
+"Préfecture de Haut-Mbomou",
+"Upper Mbomou"
+],
+"capitals": [
+"Obo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-HM",
+"info": {
+"abbr": "HM",
+"kind": "Prefecture",
+"pop": 59225,
+"popYear": "2024",
+"area": 55530,
+"flag": false,
+"facts": {
+"known": "Obo, in the far south-east, hit by the Lord's Resistance Army",
+"park": "The Chinko reserve's savanna and forest",
+"ethnic": "Zande"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"S. Sudan"
+],
+"areaRank": 5,
+"of": 17
+},
+"flagKey": "cf/CF-HM",
+"notTypo": [
+"Mbomou"
+],
+"capLL": [
+[
+26.489,
+5.4
+]
+]
+},
+{
+"iso": "CF-HK",
+"id": "CF-HK",
+"name": "Haute-Kotto",
+"names": [
+"Haute-Kotto",
+"Haute-Kotto Prefecture",
+"Préfecture de Haute-Kotto",
+"Upper Kotto"
+],
+"capitals": [
+"Bria"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-HK",
+"info": {
+"abbr": "HK",
+"kind": "Prefecture",
+"pop": 144289,
+"popYear": "2024",
+"area": 86650,
+"flag": false,
+"facts": {
+"known": "Bria, the diamond town of the east",
+"ethnic": "Banda"
+},
+"coastal": false,
+"borders": [
+"S. Sudan",
+"Sudan"
+],
+"areaRank": 1,
+"of": 17
+},
+"flagKey": "cf/CF-HK",
+"notTypo": [
+"Basse-Kotto"
+],
+"capLL": [
+[
+21.987,
+6.537
+]
+]
+},
+{
+"iso": "CF-KG",
+"id": "CF-KG",
+"name": "Kémo",
+"names": [
+"Kémo",
+"Kemo",
+"Kémo Prefecture",
+"Préfecture de Kémo"
+],
+"capitals": [
+"Sibut"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-KG",
+"info": {
+"abbr": "KG",
+"kind": "Prefecture",
+"pop": 197538,
+"popYear": "2024",
+"area": 17204,
+"flag": false,
+"facts": {
+"known": "Sibut, on the road north from Bangui",
+"ethnic": "Banda"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 16,
+"of": 17
+},
+"flagKey": "cf/CF-KG",
+"capLL": [
+[
+19.074,
+5.719
+]
+]
+},
+{
+"iso": "CF-LB",
+"id": "CF-LB",
+"name": "Lobaye",
+"names": [
+"Lobaye",
+"Lobaye Prefecture",
+"Préfecture de Lobaye"
+],
+"capitals": [
+"Mbaïki",
+"Mbaiki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-LB",
+"info": {
+"abbr": "LB",
+"kind": "Prefecture",
+"pop": 361289,
+"popYear": "2024",
+"area": 19235,
+"flag": false,
+"facts": {
+"person": "Barthélemy Boganda, the founding father, born at Bobangui (1910)",
+"known": "Mbaïki and the Lobaye forest",
+"ethnic": "Mbaka and the Aka (BaAka)",
+"water": "Lobaye"
+},
+"coastal": false,
+"borders": [
+"Congo",
+"Dem. Rep. Congo"
+],
+"areaRank": 14,
+"of": 17
+},
+"flagKey": "cf/CF-LB",
+"capLL": [
+[
+17.99,
+3.868
+]
+]
+},
+{
+"iso": "CF-HS",
+"id": "CF-HS",
+"name": "Mambéré-Kadéï",
+"names": [
+"Mambéré-Kadéï",
+"Mambere-Kadei",
+"Mambéré-Kadéï Prefecture",
+"Préfecture de Mambéré-Kadéï"
+],
+"capitals": [
+"Berbérati",
+"Berberati"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-HS",
+"info": {
+"abbr": "HS",
+"kind": "Prefecture",
+"pop": 605692,
+"popYear": "2024",
+"area": 45943,
+"flag": false,
+"facts": {
+"known": "Berbérati and Carnot (Mambéré since 2020), diamond and timber towns",
+"ethnic": "Gbaya",
+"water": "Mambéré and Kadéï"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 8,
+"of": 17
+},
+"flagKey": "cf/CF-HS",
+"notTypo": [
+"Nana-Mambéré"
+],
+"capLL": [
+[
+15.792,
+4.261
+]
+]
+},
+{
+"iso": "CF-MB",
+"id": "CF-MB",
+"name": "Mbomou",
+"names": [
+"Mbomou",
+"Mbomou Prefecture",
+"Préfecture de Mbomou"
+],
+"capitals": [
+"Bangassou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-MB",
+"info": {
+"abbr": "MB",
+"kind": "Prefecture",
+"pop": 267647,
+"popYear": "2024",
+"area": 61150,
+"flag": false,
+"facts": {
+"known": "Bangassou on the Mbomou, by the DR Congo",
+"historic": "The sultanate of Bangassou",
+"ethnic": "Nzakara and Yakoma",
+"water": "Mbomou"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 3,
+"of": 17
+},
+"flagKey": "cf/CF-MB",
+"notTypo": [
+"Haut-Mbomou"
+],
+"capLL": [
+[
+22.818,
+4.741
+]
+]
+},
+{
+"iso": "CF-KB",
+"id": "CF-KB",
+"name": "Nana-Grébizi",
+"names": [
+"Nana-Grébizi",
+"Nana-Grebizi",
+"Nana-Grébizi Prefecture",
+"Préfecture de Nana-Grébizi"
+],
+"capitals": [
+"Kaga-Bandoro"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-KB",
+"info": {
+"abbr": "KB",
+"kind": "Prefecture",
+"pop": 232205,
+"popYear": "2024",
+"area": 19996,
+"flag": false,
+"facts": {
+"known": "Kaga-Bandoro and the savanna of the centre",
+"ethnic": "Banda and Mandja"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 17
+},
+"flagKey": "cf/CF-KB",
+"capLL": [
+[
+19.18,
+6.98
+]
+]
+},
+{
+"iso": "CF-NM",
+"id": "CF-NM",
+"name": "Nana-Mambéré",
+"names": [
+"Nana-Mambéré",
+"Nana-Mambere",
+"Nana-Mambéré Prefecture",
+"Préfecture de Nana-Mambéré"
+],
+"capitals": [
+"Bouar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-NM",
+"info": {
+"abbr": "NM",
+"kind": "Prefecture",
+"pop": 371863,
+"popYear": "2024",
+"area": 26600,
+"flag": false,
+"facts": {
+"known": "Bouar, the north-west's main town",
+"landmark": "The Bouar megaliths (tazunu), standing stones thousands of years old",
+"ethnic": "Gbaya"
+},
+"coastal": false,
+"borders": [
+"Cameroon"
+],
+"areaRank": 11,
+"of": 17
+},
+"flagKey": "cf/CF-NM",
+"notTypo": [
+"Mambéré-Kadéï"
+],
+"capLL": [
+[
+15.596,
+5.95
+]
+]
+},
+{
+"iso": "CF-MP",
+"id": "CF-MP",
+"name": "Ombella-M'Poko",
+"names": [
+"Ombella-M'Poko",
+"Ombella-M'Poko Prefecture",
+"Préfecture de Ombella-M'Poko",
+"Ombella-Mpoko"
+],
+"capitals": [
+"Boali",
+"Bimbo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-MP",
+"info": {
+"abbr": "MP",
+"kind": "Prefecture",
+"pop": 292618,
+"popYear": "2024",
+"area": 31835,
+"flag": false,
+"facts": {
+"water": "The Boali falls",
+"known": "Boali, Bimbo and the farmland round Bangui",
+"ethnic": "Banda and Mbaka"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 10,
+"of": 17
+},
+"flagKey": "cf/CF-MP",
+"capLL": [
+[
+18.128,
+4.8
+]
+]
+},
+{
+"iso": "CF-UK",
+"id": "CF-UK",
+"name": "Ouaka",
+"names": [
+"Ouaka",
+"Ouaka Prefecture",
+"Préfecture de Ouaka"
+],
+"capitals": [
+"Bambari"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-UK",
+"info": {
+"abbr": "UK",
+"kind": "Prefecture",
+"pop": 459412,
+"popYear": "2024",
+"area": 49900,
+"flag": false,
+"facts": {
+"known": "Bambari, the centre's main town",
+"ethnic": "Banda",
+"water": "Ouaka"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 6,
+"of": 17
+},
+"flagKey": "cf/CF-UK",
+"capLL": [
+[
+20.676,
+5.762
+]
+]
+},
+{
+"iso": "CF-AC",
+"id": "CF-AC",
+"name": "Ouham",
+"names": [
+"Ouham",
+"Ouham Prefecture",
+"Préfecture de Ouham"
+],
+"capitals": [
+"Bossangoa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-AC",
+"info": {
+"abbr": "AC",
+"kind": "Prefecture",
+"pop": 568802,
+"popYear": "2024",
+"area": 82780,
+"flag": false,
+"facts": {
+"known": "Bossangoa and Batangafo (Ouham-Fafa since 2020)",
+"ethnic": "Gbaya",
+"water": "Ouham"
+},
+"coastal": false,
+"borders": [
+"Chad"
+],
+"areaRank": 2,
+"of": 17
+},
+"flagKey": "cf/CF-AC",
+"notTypo": [
+"Ouham-Pendé"
+],
+"capLL": [
+[
+17.45,
+6.493
+]
+]
+},
+{
+"iso": "CF-OP",
+"id": "CF-OP",
+"name": "Ouham-Pendé",
+"names": [
+"Ouham-Pendé",
+"Ouham-Pende",
+"Ouham-Pendé Prefecture",
+"Préfecture de Ouham-Pendé"
+],
+"capitals": [
+"Bozoum"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-OP",
+"info": {
+"abbr": "OP",
+"kind": "Prefecture",
+"pop": 724194,
+"popYear": "2024",
+"area": 45310,
+"flag": false,
+"facts": {
+"known": "Bozoum and Paoua (Lim-Pendé since 2020), the cotton country",
+"ethnic": "Gbaya"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Chad"
+],
+"areaRank": 9,
+"of": 17
+},
+"flagKey": "cf/CF-OP",
+"notTypo": [
+"Ouham"
+],
+"capLL": [
+[
+16.377,
+6.317
+]
+]
+},
+{
+"iso": "CF-SE",
+"id": "CF-SE",
+"name": "Sangha-Mbaéré",
+"names": [
+"Sangha-Mbaéré",
+"Sangha-Mbaere",
+"Sangha-Mbaéré Prefecture",
+"Préfecture de Sangha-Mbaéré"
+],
+"capitals": [
+"Nola"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-SE",
+"info": {
+"abbr": "SE",
+"kind": "Prefecture",
+"pop": 152675,
+"popYear": "2024",
+"area": 19412,
+"flag": false,
+"facts": {
+"unesco": "Sangha Trinational",
+"park": "Dzanga-Sangha, where forest elephants gather at Dzanga Bai",
+"known": "Nola and Bayanga",
+"ethnic": "Aka (BaAka)",
+"water": "Sangha"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Congo"
+],
+"areaRank": 13,
+"of": 17
+},
+"flagKey": "cf/CF-SE",
+"capLL": [
+[
+16.065,
+3.526
+]
+]
+},
+{
+"iso": "CF-VK",
+"id": "CF-VK",
+"name": "Vakaga",
+"names": [
+"Vakaga",
+"Vakaga Prefecture",
+"Préfecture de Vakaga"
+],
+"capitals": [
+"Birao"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CF-VK",
+"info": {
+"abbr": "VK",
+"kind": "Prefecture",
+"pop": 89189,
+"popYear": "2024",
+"area": 46500,
+"flag": false,
+"facts": {
+"known": "Birao, in the far north-east by Chad and Sudan",
+"ethnic": "Gula and Kara"
+},
+"coastal": false,
+"borders": [
+"Chad",
+"Sudan"
+],
+"areaRank": 7,
+"of": 17
+},
+"flagKey": "cf/CF-VK",
+"capLL": [
+[
+22.786,
+10.284
+]
+]
+}
+]
