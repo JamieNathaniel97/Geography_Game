@@ -1,0 +1,1118 @@
+[
+{
+"iso": "YE-AB",
+"id": "YE-AB",
+"name": "Abyan",
+"names": [
+"Abyan",
+"Abyan Governorate"
+],
+"capitals": [
+"Zinjibar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-AB",
+"info": {
+"abbr": "AB",
+"kind": "Governorate",
+"pop": 645999,
+"popYear": "2025",
+"area": 16317,
+"flag": false,
+"facts": {},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 22
+},
+"flagKey": "ye/YE-AB",
+"capLL": [
+[
+45.383,
+13.133
+]
+]
+},
+{
+"iso": "YE-DA",
+"id": "YE-DA",
+"name": "Ad Dali'",
+"names": [
+"Ad Dali'",
+"Ad Dali' Governorate",
+"Dhale",
+"Al Dhale",
+"Ad Dali"
+],
+"capitals": [
+"Ad Dali'",
+"Dhale",
+"Al Dhale"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-DA",
+"info": {
+"abbr": "DA",
+"kind": "Governorate",
+"pop": 904998,
+"popYear": "2025",
+"area": 4000,
+"flag": false,
+"facts": {},
+"coastal": false,
+"borders": [],
+"areaRank": 17,
+"of": 22
+},
+"flagKey": "ye/YE-DA",
+"capLL": [
+[
+44.733,
+13.7
+]
+]
+},
+{
+"iso": "YE-AD",
+"id": "YE-AD",
+"name": "Aden",
+"names": [
+"Aden",
+"Aden Governorate",
+"Adan"
+],
+"capitals": [
+"Aden",
+"Adan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-AD",
+"info": {
+"abbr": "AD",
+"kind": "Governorate",
+"pop": 1178999,
+"popYear": "2025",
+"area": 734,
+"flag": false,
+"facts": {
+"known": "Aden, the port and former capital of South Yemen",
+"historic": "A British colony (1839–1967), then capital of South Yemen until unification in 1990",
+"landmark": "The Cisterns of Tawila",
+"club": "Al-Tilal",
+"local": "محافظة عدن"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 21,
+"of": 22
+},
+"flagKey": "ye/YE-AD",
+"anchorLL": [
+44.766,
+12.82
+],
+"capLL": [
+[
+45.033,
+12.8
+]
+]
+},
+{
+"iso": "YE-BA",
+"id": "YE-BA",
+"name": "Al Bayda",
+"names": [
+"Al Bayda",
+"Al Bayda Governorate",
+"Al Bayda'",
+"Bayda"
+],
+"capitals": [
+"Al Bayda",
+"Al Bayda'"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-BA",
+"info": {
+"abbr": "BA",
+"kind": "Governorate",
+"pop": 867998,
+"popYear": "2025",
+"area": 9279,
+"flag": false,
+"facts": {},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 22
+},
+"flagKey": "ye/YE-BA",
+"capLL": [
+[
+45.573,
+13.985
+]
+]
+},
+{
+"iso": "YE-HU",
+"id": "YE-HU",
+"name": "Al Hudaydah",
+"names": [
+"Al Hudaydah",
+"Al Hudaydah Governorate",
+"Hodeidah",
+"Hudaydah",
+"Al Hodeidah"
+],
+"capitals": [
+"Al Hudaydah",
+"Hodeidah",
+"Hudaydah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-HU",
+"info": {
+"abbr": "HU",
+"kind": "Governorate",
+"pop": 3929000,
+"popYear": "2025",
+"area": 13203,
+"flag": false,
+"facts": {
+"known": "Al Hudaydah, the Red Sea port",
+"oldcity": "Zabid, the old university town (UNESCO, in danger)",
+"unesco": "The Historic Town of Zabid",
+"coffee": "Mocha (Al Makha), the port that gave its name to the coffee",
+"historic": "Mocha's coffee trade of the 17th century",
+"local": "محافظة الحديدة"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 22
+},
+"flagKey": "ye/YE-HU",
+"capLL": [
+[
+42.954,
+14.798
+]
+]
+},
+{
+"iso": "YE-JA",
+"id": "YE-JA",
+"name": "Al Jawf",
+"names": [
+"Al Jawf",
+"Al Jawf Governorate",
+"Jawf"
+],
+"capitals": [
+"Al Hazm",
+"Al-Hazm"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-JA",
+"info": {
+"abbr": "JA",
+"kind": "Governorate",
+"pop": 674999,
+"popYear": "2025",
+"area": 39532,
+"flag": false,
+"facts": {},
+"coastal": false,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 3,
+"of": 22
+},
+"flagKey": "ye/YE-JA",
+"capLL": [
+[
+44.7,
+16.167
+]
+]
+},
+{
+"iso": "YE-MR",
+"id": "YE-MR",
+"name": "Al Mahrah",
+"names": [
+"Al Mahrah",
+"Al Mahrah Governorate",
+"Mahrah",
+"Al Maharah"
+],
+"capitals": [
+"Al Ghaydah",
+"Al-Ghaydah",
+"Ghaydah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-MR",
+"info": {
+"abbr": "MR",
+"kind": "Governorate",
+"pop": 198000,
+"popYear": "2025",
+"area": 66449,
+"flag": false,
+"facts": {
+"known": "Al Ghaydah and the far east, bordering Oman",
+"dialect": "Mehri, a Modern South Arabian language, alongside Arabic",
+"local": "محافظة المهرة"
+},
+"coastal": true,
+"borders": [
+"Oman"
+],
+"areaRank": 2,
+"of": 22
+},
+"flagKey": "ye/YE-MR",
+"capLL": [
+[
+52.176,
+16.208
+]
+]
+},
+{
+"iso": "YE-MW",
+"id": "YE-MW",
+"name": "Al Mahwit",
+"names": [
+"Al Mahwit",
+"Al Mahwit Governorate",
+"Mahwit",
+"Al Mahweet"
+],
+"capitals": [
+"Al Mahwit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-MW",
+"info": {
+"abbr": "MW",
+"kind": "Governorate",
+"pop": 830001,
+"popYear": "2025",
+"area": 2327,
+"flag": false,
+"facts": {
+"known": "Kawkaban and the terraced mountains west of Sanaa",
+"coffee": "Coffee terraces of the western highlands",
+"local": "محافظة المحويت"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 22
+},
+"flagKey": "ye/YE-MW",
+"capLL": [
+[
+43.545,
+15.47
+]
+]
+},
+{
+"iso": "YE-AM",
+"id": "YE-AM",
+"name": "Amran",
+"names": [
+"Amran",
+"Amran Governorate",
+"'Amran"
+],
+"capitals": [
+"Amran"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-AM",
+"info": {
+"abbr": "AM",
+"kind": "Governorate",
+"pop": 1118998,
+"popYear": "2025",
+"area": 7903,
+"flag": false,
+"facts": {
+"known": "Amran and Thula's old stone town",
+"oldcity": "Thula's stone houses and fortress",
+"local": "محافظة عمران"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 22
+},
+"flagKey": "ye/YE-AM",
+"capLL": [
+[
+43.94,
+15.659
+]
+]
+},
+{
+"iso": "YE-DH",
+"id": "YE-DH",
+"name": "Dhamar",
+"names": [
+"Dhamar",
+"Dhamar Governorate"
+],
+"capitals": [
+"Dhamar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-DH",
+"info": {
+"abbr": "DH",
+"kind": "Governorate",
+"pop": 2320001,
+"popYear": "2025",
+"area": 7588,
+"flag": false,
+"facts": {
+"known": "Dhamar and the high plains",
+"historic": "Dhamar's old university town",
+"local": "محافظة ذمار"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 22
+},
+"flagKey": "ye/YE-DH",
+"capLL": [
+[
+44.405,
+14.543
+]
+]
+},
+{
+"iso": "YE-HD",
+"id": "YE-HD",
+"name": "Hadhramaut",
+"names": [
+"Hadhramaut",
+"Hadhramaut Governorate",
+"Hadramawt",
+"Hadramaut",
+"Hadhramawt"
+],
+"capitals": [
+"Al Mukalla",
+"Mukalla"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-HD",
+"info": {
+"abbr": "HD",
+"kind": "Governorate",
+"pop": 1731380,
+"popYear": "2025",
+"area": 162555,
+"flag": false,
+"facts": {
+"known": "Al Mukalla and the Wadi Hadhramaut",
+"oldcity": "Shibam, 'the Manhattan of the desert', with mud-brick towers of the 16th century (UNESCO)",
+"unesco": "The Old Walled City of Shibam",
+"wild": "The Wadi Hadhramaut",
+"coffee": "Hadhrami sidr honey",
+"historic": "Tarim and Seiyun, old towns of the wadi",
+"local": "محافظة حضرموت"
+},
+"coastal": true,
+"borders": [
+"Oman",
+"Saudi Arabia"
+],
+"areaRank": 1,
+"of": 22
+},
+"flagKey": "ye/YE-HD",
+"capLL": [
+[
+49.124,
+14.542
+]
+]
+},
+{
+"iso": "YE-HJ",
+"id": "YE-HJ",
+"name": "Hajjah",
+"names": [
+"Hajjah",
+"Hajjah Governorate",
+"Hajja"
+],
+"capitals": [
+"Hajjah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-HJ",
+"info": {
+"abbr": "HJ",
+"kind": "Governorate",
+"pop": 2581999,
+"popYear": "2025",
+"area": 8304,
+"flag": false,
+"facts": {
+"known": "Hajjah and its mountain fortresses",
+"coffee": "Coffee and qat terraces",
+"local": "محافظة حجة"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 13,
+"of": 22
+},
+"flagKey": "ye/YE-HJ",
+"capLL": [
+[
+43.605,
+15.694
+]
+]
+},
+{
+"iso": "YE-IB",
+"id": "YE-IB",
+"name": "Ibb",
+"names": [
+"Ibb",
+"Ibb Governorate"
+],
+"capitals": [
+"Ibb"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-IB",
+"info": {
+"abbr": "IB",
+"kind": "Governorate",
+"pop": 3268999,
+"popYear": "2025",
+"area": 5347,
+"flag": false,
+"facts": {
+"known": "Ibb, the green province",
+"oldcity": "Jibla, seat of Queen Arwa (11th–12th century)",
+"local": "محافظة إب"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 22
+},
+"flagKey": "ye/YE-IB",
+"capLL": [
+[
+44.183,
+13.967
+]
+]
+},
+{
+"iso": "YE-LA",
+"id": "YE-LA",
+"name": "Lahij",
+"names": [
+"Lahij",
+"Lahij Governorate",
+"Lahj",
+"Lahej"
+],
+"capitals": [
+"Al Hawtah",
+"Lahij",
+"Hawtah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-LA",
+"info": {
+"abbr": "LA",
+"kind": "Governorate",
+"pop": 1151000,
+"popYear": "2025",
+"area": 12639,
+"flag": false,
+"facts": {},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 22
+},
+"flagKey": "ye/YE-LA",
+"capLL": [
+[
+44.883,
+13.05
+]
+]
+},
+{
+"iso": "YE-MA",
+"id": "YE-MA",
+"name": "Marib",
+"names": [
+"Marib",
+"Marib Governorate",
+"Ma'rib"
+],
+"capitals": [
+"Marib",
+"Ma'rib"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-MA",
+"info": {
+"abbr": "MA",
+"kind": "Governorate",
+"pop": 397626,
+"popYear": "2025",
+"area": 17490,
+"flag": false,
+"facts": {
+"known": "Marib, the ancient capital of Saba (Sheba)",
+"oldcity": "The Great Dam of Marib and the temples of Saba (UNESCO)",
+"unesco": "The Landmarks of the Ancient Kingdom of Saba, Marib",
+"company": "Safer oil fields",
+"local": "محافظة مأرب"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 22
+},
+"flagKey": "ye/YE-MA",
+"capLL": [
+[
+45.325,
+15.463
+]
+]
+},
+{
+"iso": "YE-RA",
+"id": "YE-RA",
+"name": "Raymah",
+"names": [
+"Raymah",
+"Raymah Governorate",
+"Rayma"
+],
+"capitals": [
+"Al Jabin",
+"Al-Jabin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-RA",
+"info": {
+"abbr": "RA",
+"kind": "Governorate",
+"pop": 685999,
+"popYear": "2025",
+"area": 1893,
+"flag": false,
+"facts": {
+"known": "The steep terraced mountains of Raymah",
+"coffee": "Coffee from the Raymah highlands",
+"local": "محافظة ريمة"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 22
+},
+"flagKey": "ye/YE-RA",
+"capLL": [
+[
+43.6,
+14.704
+]
+]
+},
+{
+"iso": "YE-SD",
+"id": "YE-SD",
+"name": "Saada",
+"names": [
+"Saada",
+"Saada Governorate",
+"Sa'dah",
+"Saadah"
+],
+"capitals": [
+"Saada",
+"Sa'dah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-SD",
+"info": {
+"abbr": "SD",
+"kind": "Governorate",
+"pop": 1366001,
+"popYear": "2025",
+"area": 12394,
+"flag": false,
+"facts": {
+"known": "Saada, the Houthi movement's home",
+"oldcity": "Saada's mud-brick city walls",
+"local": "محافظة صعدة"
+},
+"coastal": false,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 9,
+"of": 22
+},
+"flagKey": "ye/YE-SD",
+"capLL": [
+[
+43.76,
+16.94
+]
+]
+},
+{
+"iso": "YE-SN",
+"id": "YE-SN",
+"name": "Sanaa",
+"names": [
+"Sanaa",
+"Sanaa Governorate",
+"Sana'a"
+],
+"capitals": [
+"Sanaa",
+"Sana'a"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-SN",
+"info": {
+"abbr": "SN",
+"kind": "Governorate",
+"pop": 1663868,
+"popYear": "2025",
+"area": 11770,
+"flag": false,
+"facts": {
+"known": "The mountains around Sanaa and the Wadi Dhahr's Rock Palace",
+"wild": "Jabal An-Nabi Shu'ayb (3,666 m), the highest point in Arabia",
+"high": "Jabal An-Nabi Shu'ayb, 3,666 m",
+"landmark": "Dar al-Hajar, the Rock Palace in Wadi Dhahr",
+"local": "محافظة صنعاء"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 22
+},
+"flagKey": "ye/YE-SN",
+"notTypo": [
+"Sanaa City"
+],
+"capLL": [
+[
+44.207,
+15.352
+]
+]
+},
+{
+"iso": "YE-SA",
+"id": "YE-SA",
+"name": "Sanaa City",
+"names": [
+"Sanaa City",
+"Sanaa City Governorate",
+"Amanat al-Asimah",
+"Amanat Al Asimah",
+"Sana'a City",
+"Sanaa city"
+],
+"capitals": [
+"Sanaa",
+"Sana'a"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-SA",
+"info": {
+"abbr": "SA",
+"kind": "Capital city",
+"pop": 4058132,
+"popYear": "2025",
+"area": 534,
+"flag": false,
+"facts": {
+"demonym": "Yemeni; Sanaani",
+"dialect": "Sanaani Arabic",
+"dish": "Saltah (meat stew with fenugreek froth), Yemen's national dish",
+"drink": "Qishr (spiced coffee-husk drink)",
+"club": "Al-Ahli Sanaa and Al-Wahda",
+"landmark": "Bab al-Yemen, the old city's gate",
+"oldcity": "The Old City of Sanaa's tower houses of mud brick, a UNESCO site",
+"unesco": "The Old City of Sanaa",
+"historic": "Held by the Houthis since 2014; the civil war that followed",
+"known": "Sanaa, the capital, one of the highest capitals at about 2,300 m",
+"local": "أمانة العاصمة"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 22
+},
+"flagKey": "ye/YE-SA",
+"anchorLL": [
+44.192,
+15.42
+],
+"notTypo": [
+"Sanaa"
+],
+"capLL": [
+[
+44.207,
+15.352
+]
+],
+"isles": [
+{
+"center": [
+44.21,
+15.36
+],
+"ring": [
+[
+44.35,
+15.36
+],
+[
+44.345,
+15.387
+],
+[
+44.331,
+15.412
+],
+[
+44.309,
+15.434
+],
+[
+44.28,
+15.451
+],
+[
+44.246,
+15.461
+],
+[
+44.21,
+15.465
+],
+[
+44.174,
+15.461
+],
+[
+44.14,
+15.451
+],
+[
+44.111,
+15.434
+],
+[
+44.089,
+15.412
+],
+[
+44.075,
+15.387
+],
+[
+44.07,
+15.36
+],
+[
+44.075,
+15.333
+],
+[
+44.089,
+15.307
+],
+[
+44.111,
+15.286
+],
+[
+44.14,
+15.269
+],
+[
+44.174,
+15.259
+],
+[
+44.21,
+15.255
+],
+[
+44.246,
+15.259
+],
+[
+44.28,
+15.269
+],
+[
+44.309,
+15.286
+],
+[
+44.331,
+15.307
+],
+[
+44.345,
+15.333
+]
+]
+}
+]
+},
+{
+"iso": "YE-SH",
+"id": "YE-SH",
+"name": "Shabwah",
+"names": [
+"Shabwah",
+"Shabwah Governorate",
+"Shabwa"
+],
+"capitals": [
+"Ataq",
+"Ateq"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-SH",
+"info": {
+"abbr": "SH",
+"kind": "Governorate",
+"pop": 734001,
+"popYear": "2025",
+"area": 38837,
+"flag": false,
+"facts": {},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 22
+},
+"flagKey": "ye/YE-SH",
+"capLL": [
+[
+46.833,
+14.55
+]
+]
+},
+{
+"iso": "YE-SU",
+"id": "YE-SU",
+"name": "Socotra",
+"names": [
+"Socotra",
+"Socotra Governorate",
+"Socotra Archipelago",
+"Soqotra",
+"Suqutra"
+],
+"capitals": [
+"Hadibu",
+"Hadiboh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-SU",
+"info": {
+"abbr": "SU",
+"kind": "Governorate",
+"pop": 78619,
+"popYear": "2025",
+"area": 3771,
+"flag": false,
+"facts": {
+"wild": "Dragon's blood trees and other plants found nowhere else",
+"unesco": "The Socotra Archipelago (natural site)",
+"known": "Hadibu and the island's isolation, 350 km out to sea",
+"wonder": "A third of its plants are found nowhere else",
+"local": "محافظة أرخبيل سقطرى"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 22
+},
+"flagKey": "ye/YE-SU",
+"capLL": [
+[
+52.12,
+13.85
+]
+],
+"isles": [
+{
+"center": [
+51.4,
+13.55
+],
+"square": true,
+"ring": [
+[
+49.9,
+12.9
+],
+[
+52.9,
+12.9
+],
+[
+52.9,
+14.2
+],
+[
+49.9,
+14.2
+]
+]
+}
+]
+},
+{
+"iso": "YE-TA",
+"id": "YE-TA",
+"name": "Taiz",
+"names": [
+"Taiz",
+"Taiz Governorate",
+"Ta'izz",
+"Taizz"
+],
+"capitals": [
+"Taiz",
+"Ta'izz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "YE-TA",
+"info": {
+"abbr": "TA",
+"kind": "Governorate",
+"pop": 3665999,
+"popYear": "2025",
+"area": 10001,
+"flag": false,
+"facts": {
+"known": "Taiz, the third city, under siege since 2015",
+"oldcity": "The Al-Qahera castle and the Al-Ashrafiya mosque",
+"wild": "Jabal Sabir above the city",
+"local": "محافظة تعز"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 22
+},
+"flagKey": "ye/YE-TA",
+"capLL": [
+[
+44.021,
+13.579
+]
+]
+}
+]

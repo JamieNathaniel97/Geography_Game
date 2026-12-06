@@ -534,6 +534,9 @@
     // Syria: 14 governorates (geoBoundaries), the Golan Heights grey; no flag games
     sy: { a3: "SYR", name: "Syria", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "syria", count: 14, noFlags: true, lang: "Arabic", cont: "Asia",
       specials: [["Ancient or Crusader site", "ancient"], ["River or mountain", "nature"], ["Souk, craft or food", "souk"]] },
+    // Yemen: 22 governorates (geoBoundaries), Socotra in an inset; no flag games
+    ye: { a3: "YEM", name: "Yemen", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "yemen", count: 22, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Old city or architecture", "oldcity"], ["Island, mountain or wadi", "wild"], ["Coffee, honey or qat", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

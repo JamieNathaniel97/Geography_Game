@@ -71,6 +71,7 @@ T.run(async () => {
     td: [[[15.05, 12.12], "N'Djamena"]],
     lb: [[[35.505, 33.885], "Beirut"], [[35.6, 33.75], "Mount Lebanon"], [[35.65, 34.0], "Keserwan-Jbeil"]],
     sy: [[[36.29, 33.51], "Damascus"], [[36.6, 33.4], "Rif Dimashq"], [[35.85, 33.1], "Quneitra"], [[37.2, 36.2], "Aleppo"]],
+    ye: [[[51.97, 13.71], "Socotra"], [[44.21, 15.36], "Sanaa City"], [[44.6, 15.6], "Sanaa"], [[45.0, 12.85], "Aden"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

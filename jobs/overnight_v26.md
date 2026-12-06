@@ -124,3 +124,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Syria** ([Syria_plan.md](../Syria_plan.md)): 14 governorates, geoBoundaries (CC BY); the CBS estimates for mid-2021 (no census
   since 2004; 22,922,000); a circle for Damascus; the Golan grey with its dispute card; no flag games. `--maps sy`: all pass,
   tap accuracy 100% / 100% / 100%.
+- **Yemen** ([Yemen_plan.md](../Yemen_plan.md)): 22 governorates, geoBoundaries (ODbL); the CSO's projections for 2025 (via
+  the Population Taskforce on HDX, CC BY; 34,052,616); Socotra in an inset, a circle for Sanaa city; no flag games.
+  `--maps ye`: all pass, tap accuracy 100% / 100% / 100%.
