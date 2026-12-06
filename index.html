@@ -65,6 +65,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="lphead"><span>Layers</span><button class="btn lpclose" id="layerClose" type="button" aria-label="Close">✕</button></div>
       <div class="lpgroups" id="layerGroups"></div>
       <div class="lplist" id="layerList"></div>
+      <button class="btn pgentry" id="pangeaBtn2" type="button"><b>Rewind to Pangea</b><span>The continents over 230 million years</span></button>
       <p class="lpcredit">Plates: Peter Bird (2003), PB2002; GeoJSON by Hugo Ahlenius, Nordpil (ODC-By 1.0). Volcanoes: Smithsonian Global Volcanism Program. Seas: Natural Earth. Currents and winds: drawn from the standard circulation maps (NOAA). Earthquakes: US Geological Survey. Mountain ranges: GMBA Mountain Inventory v2 (Snethlage et al. 2022, CC BY 4.0). Wonders, records, craters and fossil sites: positions from Wikidata. Fossils: after the classic map (Snider-Pellegrini, du Toit). Seafloor age: Seton et al. (2020), EarthByte (CC BY 4.0); the continental shelves' crust after Hasterok et al. (2022), global_tectonics (GPL-3.0). Climate zones: Beck et al. (2023), Köppen-Geiger (CC BY 4.0). Rivers: Natural Earth. Ocean floor and sea level: NOAA ETOPO 2022. Glaciers: Natural Earth; the ice age's ice sheets drawn from the standard maps.</p>
     </div>
     <!-- Earth mode's month (the currents and winds through the year: js/earth.js): back, the month, on, play or pause -->
@@ -225,6 +226,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="lpgroups" id="earthGroups"></div>
       <div class="lplist eplayers" id="earthLayers"></div>
       <p class="hint2">Tap anything for its card; <b>Layers</b> (top right) changes them.</p>
+      <!-- Rewind to Pangea: its own screen (js/pangea.js) -->
+      <button class="btn pgentry" id="pangeaBtn" type="button"><b>Rewind to Pangea</b><span>Watch the continents drift over 230 million years</span></button>
     </div>
     <div id="learnPanel" class="learnpanel" hidden>
       <video id="learnClip" muted loop playsinline preload="none"
@@ -349,6 +352,32 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
   </div>
 </div>
 
+<!-- Rewind to Pangea (js/pangea.js): the continents drifting over 230 million years, on a globe or a flat map -->
+<div class="pangea" id="pangea" role="dialog" aria-modal="true" aria-labelledby="pgH" hidden>
+  <div class="pghead"><h2 id="pgH">Rewind to Pangea</h2><button class="btn" id="pgView" type="button">Flat map</button><button class="btn" id="pgClose" type="button" aria-label="Close">✕</button></div>
+  <div class="pgstage">
+    <canvas id="pgCanvas" aria-label="The continents at the chosen time. Drag to turn the globe; double-tap to centre it on Africa again."></canvas>
+    <div class="pgage"><b id="pgAge">230</b><span id="pgAgeUnit">million years ago</span><span class="pgera" id="pgEra"></span></div>
+    <p class="pgloading" id="pgLoading">Loading the plate model…</p>
+  </div>
+  <div class="pgbar">
+    <div class="pgtrack">
+      <div class="pgband" id="pgBand"></div>
+      <input type="range" id="pgSlider" min="0" max="230" step="0.5" value="0" aria-label="Time, from 230 million years ago (left) to today (right)">
+      <div class="pgticks" id="pgTicks"></div>
+    </div>
+    <div class="pgrow">
+      <button class="btn pgbtn" id="pgPrev" type="button" aria-label="The moment before">⏮</button>
+      <button class="btn pgbtn pgplay" id="pgPlay" type="button" aria-label="Play" aria-pressed="false">▶</button>
+      <button class="btn pgbtn" id="pgNext" type="button" aria-label="The next moment">⏭</button>
+      <button class="btn pgbtn" id="pgSpeed" type="button" aria-label="Speed">1×</button>
+      <div class="pgopts" id="pgOpts"><label><input type="checkbox" data-k="fossils"> Fossils</label><label><input type="checkbox" data-k="names"> Names</label><label><input type="checkbox" data-k="today"> Today's coasts</label></div>
+    </div>
+    <div class="pgcard" aria-live="polite"><h3 id="pgTitle">Pangaea</h3><p id="pgText"></p></div>
+    <p class="pgcredit">Plate model: Müller et al. (2016), EarthByte (CC BY 4.0). Land: Natural Earth. Shelves: NOAA ETOPO 2022. Fossils: after Snider-Pellegrini and du Toit. Climate belts and ice: a sketch from their latitude.</p>
+  </div>
+</div>
+
 <div class="overlay" id="stats" hidden>
   <div class="sheet statssheet" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
     <div class="sheethead"><h2 id="statsTitle">Your stats</h2><button class="btn" id="statsClose" type="button">Close</button></div>
@@ -381,6 +410,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 <script src="js/mapview.js"></script>
 <script src="js/quakes-live.js"></script>
 <script src="js/earth.js"></script>
+<script src="js/pangea.js"></script>
 <script src="js/app.js"></script>
 <script src="js/history.js"></script>
 <script src="js/tutorial.js"></script>

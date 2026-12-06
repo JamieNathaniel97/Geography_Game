@@ -199,6 +199,41 @@ tools/build_earth4.py, tools/earth4_facts.py. The world images share one drawing
 - Seen, not fixed: Natural Earth's Antarctica outline has a seam along 180°, drawn as a thin line from the pole to the
   coast on the glaciers layer (from before).
 
+## Stage 5: Rewind to Pangea, built (2026-12-06), on branch `pangea`, not pushed
+
+The user's brief: "smooth transitions, era names, play button and scroll bar, more natural looking features, anything
+else you can think of". Decided with the user: **its own screen** (opened from the Earth tab and the Layers panel), **back
+to 230 million years ago** (the Müller et al. 2016 plate model), **natural colours** (no plate outlines).
+
+- **Data:** tools/build_pangea.py -> data/earth/pangea.json (920 KB, loaded when the screen opens, cached by the service
+  worker as used). Every plate's rotation every 2.5 million years (unit quaternions, each different sequence stored once);
+  today's land (Natural Earth) and continental shelves (ETOPO, down to 200 m) cut by the model's static plate polygons,
+  each piece riding its own plate and appearing only once its crust exists (FROMAGE: Iceland's is young), split into 20°
+  cells so the app can skip the far side; the Fossils layer's four fossil areas cut the same way; continent and ocean
+  names (Pangaea, Panthalassa, Tethys, Laurasia, Gondwana, then today's), each over its span of time.
+- **Motion:** quaternion slerp between the steps for every frame, so play, gliding and the slider are smooth at any time.
+  The globe follows Africa (Pangaea's heart) until it's dragged; a double tap follows again.
+- **Time bar:** play / pause (eases in, slows a little at each moment so its card can be read, stops at today; from
+  today it starts again at 230), a slider (230 Ma on the left, today on the right), the geological periods as a coloured
+  band in the ICS chart's colours (tap one to glide there), 12 key moments as ticks (tap: the globe glides there),
+  previous / next moment, the speed (1×, 2×, 4×: 12, 24, 48 million years a second).
+- **Names of the time:** the age, the epoch and era (Late Triassic · Mesozoic), and the card: the moment's (within 6
+  million years of one) or the period's.
+- **Natural look:** a deep-blue ocean with a faint graticule, pale shelves, the land coloured by the climate belt of its
+  own latitude at that time (wet tropics, dry subtropics, temperate, cold, tundra), Antarctica's ice from 34 Ma and the
+  Arctic's from 3 Ma (fading in, soft edged), and the globe lit from the top left. Options: globe or flat map (Equal
+  Earth), the fossils, the names, today's coastlines (dashed) for comparison.
+- **Speed:** about 6 to 16 ms a frame on the globe in the tests' headless Chrome (was about 180 ms in the first draft): the
+  belts are one image redrawn only when the globe's tilt changes; pieces wholly on the far side are skipped and those wholly
+  on the near side are drawn straight to the screen with one matrix (no d3 clipping); rings end with a line to their start
+  (Chrome's closePath was most of the time). The flat map is about 35 ms.
+- **Tests:** tests/suites/pangea.js (in the quick set, 43 checks): the data (every piece has a rotation, today is today,
+  Brazil touches Cameroon and Florida West Africa at 230 Ma, India moves north), the time bar, the cards, play to today,
+  the options, the draw time (under 40 ms), dragging, the X and the back button.
+- **Decisions to check:** the climate belts are a sketch from latitude (not a palaeoclimate model: Pangaea's dry interior
+  is only as dry as its latitude); today's inland seas (Hudson Bay, the Baltic) show as sea all the way back; the follow
+  view's tilt is fixed at 10° north.
+
 ## Improvement ideas (parked, to come back to)
 
 From the user's reviews; nothing here is built yet.
@@ -218,6 +253,7 @@ From the user's reviews; nothing here is built yet.
 ## Log
 
 - 2026-11-28: stage 1 built and tested (see "Stage 1: done" above).
+- 2026-12-06: **stage 5, Rewind to Pangea, built** on branch `pangea` (see "Stage 5" above).
 - 2026-11-29: **stage 2 built (currents and winds), in the preview, not pushed.** Two layers: **Ocean currents** (28, warm orange
   / cold blue) and **Winds** (the six wind belts as curved streamlines all round the world, and four jet streams), drawn by
   hand in tools/build_flows.py from the standard circulation maps (general shapes, not measured) -> data/earth/currents.json,

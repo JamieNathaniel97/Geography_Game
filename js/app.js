@@ -859,7 +859,7 @@
   });
   $("nameInput").addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); closeName(); } });
   // Name the code: keep the keyboard open (tapping elsewhere doesn't close it while the game is on)
-  const overlayOpen = () => !$("setup").hidden || !$("stats").hidden || !$("results").hidden;
+  const overlayOpen = () => !$("setup").hidden || !$("stats").hidden || !$("results").hidden || !$("pangea").hidden;
   $("nameInput").addEventListener("blur", () => {
     // (only while the page itself has focus: otherwise, e.g. switching apps, focus can't stick and this would loop)
     setTimeout(() => { if (!$("apBig").hidden && !overlayOpen() && document.hasFocus()) $("nameInput").focus(); }, 0);
@@ -2611,6 +2611,7 @@
   // (Chrome limits watchers and history entries made without a tap, so a tap also puts one in.)
   const shown = id => $(id) && !$(id).hidden;
   function backStep() {
+    if (shown("pangea")) { GG.Pangea.close(); return true; }
     if (shown("stats")) { closeStats(); return true; }
     if (shown("results")) { $("reviewBtn").click(); return true; }
     if (shown("setup")) {

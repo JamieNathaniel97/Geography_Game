@@ -5,7 +5,7 @@ const CACHE = "gaia-quest-v96";
 const RELIEF_SINCE = 91; // (see activate)
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
-  "js/splash.js", "js/names.js", "js/stats.js", "js/geo.js", "js/glraster.js", "js/mapview.js", "js/quakes-live.js", "js/earth.js", "js/app.js", "js/history.js", "js/tutorial.js",
+  "js/splash.js", "js/names.js", "js/stats.js", "js/geo.js", "js/glraster.js", "js/mapview.js", "js/quakes-live.js", "js/earth.js", "js/pangea.js", "js/app.js", "js/history.js", "js/tutorial.js",
   "media/Learning_mode_clip.webm", "media/Learning_mode_clip.mp4", "media/Learning_mode_clip.jpg",
   "media/Learning_mode_clip_light.webm", "media/Learning_mode_clip_light.mp4", "media/Learning_mode_clip_light.jpg",
   "vendor/d3.min.js", "vendor/topojson-client.min.js", "vendor/d3-geo-projection.min.js",

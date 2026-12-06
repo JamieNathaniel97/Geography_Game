@@ -1081,6 +1081,7 @@
  "maps:zw · tap accuracy, whole map (%)": 100,
  "maps:zw · tap accuracy, zoom x2.5 (%)": 100,
  "maps:zw · tap accuracy, zoomed in (%)": 100,
+ "pangea · land pieces": 513,
  "perf · draw at a new view: Earth mode, globe, every layer (ms)": 14.14,
  "perf · draw at a new view: world globe while spinning (ms)": 3.69,
  "perf · draw at a new view: world globe, Find (ms)": 13.99,
