@@ -31,7 +31,7 @@ T.run(async () => {
   T.metric("parts opening their card", ok);
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
-    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"],
+    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
@@ -49,6 +49,7 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    km: [[[43.315, -11.649], "Grande Comore"], [[44.419, -12.226], "Anjouan"], [[43.711, -12.303], "Mohéli"]],
     st: [[[6.722, 0.345], "Água Grande"], [[7.393, 1.618], "Príncipe"], [[6.599, 0.147], "Caué"]],
     so: [[[45.378, 2.077], "Banaadir"]],
     ss: [[[31.46, 4.89], "Central Equatoria"], [[33.58, 6.71], "Greater Pibor"], [[30.1, 9.8], "Ruweng"]],

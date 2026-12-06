@@ -1,0 +1,151 @@
+[
+{
+"iso": "KM-A",
+"id": "KM-A",
+"name": "Anjouan",
+"names": [
+"Anjouan",
+"Ndzuwani",
+"Nzwani",
+"Johanna"
+],
+"capitals": [
+"Mutsamudu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KM-A",
+"info": {
+"abbr": "A",
+"kind": "Autonomous island",
+"pop": 327382,
+"popYear": "2017",
+"area": 424,
+"flag": true,
+"facts": {
+"local": "Ndzuwani / أنجوان",
+"known": "Mutsamudu; Anjouan broke away in 1997 and was brought back in 2008",
+"volcano": "Mount Ntringui (1,595 m)",
+"spice": "Ylang-ylang: Anjouan is the 'perfume island'",
+"town": "Mutsamudu's medina and its citadel"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 3
+},
+"flagKey": "km/KM-A",
+"capLL": [
+[
+44.399,
+-12.167
+]
+]
+},
+{
+"iso": "KM-G",
+"id": "KM-G",
+"name": "Grande Comore",
+"names": [
+"Grande Comore",
+"Ngazidja",
+"Grand Comoro",
+"Njazidja",
+"Great Comoro"
+],
+"capitals": [
+"Moroni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KM-G",
+"info": {
+"abbr": "G",
+"kind": "Autonomous island",
+"pop": 379367,
+"popYear": "2017",
+"area": 1148,
+"flag": true,
+"facts": {
+"local": "Ngazidja / القمر الكبرى",
+"demonym": "Comorian",
+"dialect": "Shingazidja (Comorian), with French and Arabic",
+"dish": "Langouste à la vanille, and mataba (cassava leaves)",
+"drink": "Coconut water and spiced tea",
+"landmark": "The Old Friday Mosque on Moroni's harbour",
+"historic": "The sultanates of Ngazidja, among them Itsandra and Bambao",
+"known": "Moroni, the capital",
+"volcano": "Mount Karthala (2,361 m), one of the world's largest active volcanoes",
+"spice": "Ylang-ylang and vanilla",
+"town": "Moroni's old medina"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 3
+},
+"flagKey": "km/KM-G",
+"anchorLL": [
+43.325,
+-11.723
+],
+"capLL": [
+[
+43.256,
+-11.703
+]
+]
+},
+{
+"iso": "KM-M",
+"id": "KM-M",
+"name": "Mohéli",
+"names": [
+"Mohéli",
+"Moheli",
+"Mwali"
+],
+"capitals": [
+"Fomboni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KM-M",
+"info": {
+"abbr": "M",
+"kind": "Autonomous island",
+"pop": 51567,
+"popYear": "2017",
+"area": 290,
+"flag": true,
+"facts": {
+"local": "Mwali / موهيلي",
+"wonder": "Mohéli Marine Park, where green turtles nest",
+"known": "Fomboni, on the smallest of the three islands",
+"town": "Fomboni and the old sultanate of Mwali",
+"spice": "Vanilla and cloves"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 3
+},
+"flagKey": "km/KM-M",
+"anchorLL": [
+43.706,
+-12.309
+],
+"capLL": [
+[
+43.743,
+-12.28
+]
+]
+}
+]

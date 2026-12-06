@@ -140,3 +140,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   geoBoundaries (from OpenStreetMap, credited); **the 2024 census** (209,607); no flag games. `--maps st`: 7 parts, all open
   their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Príncipe taps right with no
   oval needed.
+- **Comoros** ([Comoros_plan.md](../Comoros_plan.md)): the 3 islands, Natural Earth (public domain); Mayotte grey with its
+  dispute card; the 2017 census (758,316); **flag games** (all 3 island flags). `--maps km`: 3 parts, all open their card, no
+  names cross-accepted, every capital has a dot, 3 flags load, tap accuracy 100% / 100% / 100%; every island and the Mayotte
+  tests pass.
+  - Decisions to check: the populations of Anjouan and Mohéli worked from the 2017 densities (they add up to the census total).
