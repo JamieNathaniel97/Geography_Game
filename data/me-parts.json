@@ -1,0 +1,1216 @@
+[
+{
+"iso": "ME-01",
+"id": "ME-01",
+"name": "Andrijevica",
+"names": [
+"Andrijevica",
+"Андријевица",
+"Andrijevica Municipality",
+"Opština Andrijevica"
+],
+"capitals": [
+"Andrijevica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-01",
+"info": {
+"abbr": "01",
+"kind": "Municipality",
+"pop": 3910,
+"popYear": "2023",
+"area": 331,
+"flag": true,
+"facts": {
+"known": "Andrijevica and the Komovi mountains",
+"local": "Андријевица",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Albania"
+],
+"areaRank": 16,
+"of": 25
+},
+"flagKey": "me/ME-01",
+"capLL": [
+[
+19.792,
+42.734
+]
+]
+},
+{
+"iso": "ME-02",
+"id": "ME-02",
+"name": "Bar",
+"names": [
+"Bar",
+"Бар",
+"Bar Municipality",
+"Opština Bar"
+],
+"capitals": [
+"Bar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-02",
+"info": {
+"abbr": "02",
+"kind": "Municipality",
+"pop": 45812,
+"popYear": "2023",
+"area": 506,
+"flag": true,
+"facts": {
+"known": "Bar, Montenegro's main port",
+"beach": "The Bar Riviera",
+"monastery": "Stari Bar, the ruined old town",
+"wonder": "The 2,000-year-old olive tree at Mirovica",
+"local": "Бар",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [
+"Albania"
+],
+"areaRank": 9,
+"of": 25
+},
+"flagKey": "me/ME-02",
+"capLL": [
+[
+19.1,
+42.093
+]
+]
+},
+{
+"iso": "ME-03",
+"id": "ME-03",
+"name": "Berane",
+"names": [
+"Berane",
+"Беране",
+"Berane Municipality",
+"Opština Berane"
+],
+"capitals": [
+"Berane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-03",
+"info": {
+"abbr": "03",
+"kind": "Municipality",
+"pop": 24645,
+"popYear": "2023",
+"area": 499,
+"flag": true,
+"facts": {
+"known": "Berane on the Lim",
+"monastery": "Đurđevi Stupovi Monastery (1213)",
+"local": "Беране",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Kosovo"
+],
+"areaRank": 10,
+"of": 25
+},
+"flagKey": "me/ME-03",
+"anchorLL": [
+19.946,
+42.787
+],
+"capLL": [
+[
+19.871,
+42.843
+]
+]
+},
+{
+"iso": "ME-04",
+"id": "ME-04",
+"name": "Bijelo Polje",
+"names": [
+"Bijelo Polje",
+"Бијело Поље",
+"Bijelo Polje Municipality",
+"Opština Bijelo Polje"
+],
+"capitals": [
+"Bijelo Polje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-04",
+"info": {
+"abbr": "04",
+"kind": "Municipality",
+"pop": 38662,
+"popYear": "2023",
+"area": 921,
+"flag": true,
+"facts": {
+"known": "Bijelo Polje on the Lim",
+"monastery": "The Church of St Peter, where the Miroslav Gospel was written (12th century)",
+"local": "Бијело Поље",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 4,
+"of": 25
+},
+"flagKey": "me/ME-04",
+"capLL": [
+[
+19.748,
+43.038
+]
+]
+},
+{
+"iso": "ME-05",
+"id": "ME-05",
+"name": "Budva",
+"names": [
+"Budva",
+"Будва",
+"Budva Municipality",
+"Opština Budva"
+],
+"capitals": [
+"Budva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-05",
+"info": {
+"abbr": "05",
+"kind": "Municipality",
+"pop": 27445,
+"popYear": "2023",
+"area": 122,
+"flag": true,
+"facts": {
+"known": "Budva, the resort capital of the coast",
+"beach": "Sveti Stefan, the island village, and the Budva Riviera",
+"monastery": "Budva's walled old town",
+"local": "Будва",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 24,
+"of": 25
+},
+"flagKey": "me/ME-05",
+"anchorLL": [
+18.848,
+42.314
+],
+"capLL": [
+[
+18.84,
+42.287
+]
+]
+},
+{
+"iso": "ME-06",
+"id": "ME-06",
+"name": "Cetinje",
+"names": [
+"Cetinje",
+"Цетиње",
+"Cetinje Municipality",
+"Opština Cetinje",
+"Prijestolnica Cetinje",
+"Old Royal Capital Cetinje"
+],
+"capitals": [
+"Cetinje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-06",
+"info": {
+"abbr": "06",
+"kind": "Old Royal Capital",
+"pop": 14494,
+"popYear": "2023",
+"area": 898,
+"flag": true,
+"facts": {
+"known": "Cetinje, the old royal capital",
+"monastery": "Cetinje Monastery, with relics of St Peter of Cetinje",
+"historic": "Lovćen and the Njegoš Mausoleum",
+"local": "Цетиње",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 25
+},
+"flagKey": "me/ME-06",
+"capLL": [
+[
+18.914,
+42.39
+]
+]
+},
+{
+"iso": "ME-07",
+"id": "ME-07",
+"name": "Danilovgrad",
+"names": [
+"Danilovgrad",
+"Даниловград",
+"Danilovgrad Municipality",
+"Opština Danilovgrad"
+],
+"capitals": [
+"Danilovgrad"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-07",
+"info": {
+"abbr": "07",
+"kind": "Municipality",
+"pop": 18617,
+"popYear": "2023",
+"area": 426,
+"flag": true,
+"facts": {
+"known": "Danilovgrad and the Bjelopavlići plain",
+"monastery": "Ostrog Monastery, built into a cliff, the most visited pilgrimage site",
+"local": "Даниловград",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 25
+},
+"flagKey": "me/ME-07",
+"anchorLL": [
+19.13,
+42.558
+],
+"capLL": [
+[
+19.103,
+42.554
+]
+]
+},
+{
+"iso": "ME-22",
+"id": "ME-22",
+"name": "Gusinje",
+"names": [
+"Gusinje",
+"Гусиње",
+"Gusinje Municipality",
+"Opština Gusinje",
+"Gucia"
+],
+"capitals": [
+"Gusinje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-22",
+"info": {
+"abbr": "22",
+"kind": "Municipality",
+"pop": 3933,
+"popYear": "2023",
+"area": 159,
+"flag": true,
+"facts": {
+"known": "Gusinje, in the Prokletije",
+"nature": "The Grlja springs and the Ali Pasha springs",
+"local": "Гусиње",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Albania"
+],
+"areaRank": 22,
+"of": 25
+},
+"flagKey": "me/ME-22",
+"anchorLL": [
+19.818,
+42.53
+],
+"capLL": [
+[
+19.834,
+42.562
+]
+]
+},
+{
+"iso": "ME-08",
+"id": "ME-08",
+"name": "Herceg Novi",
+"names": [
+"Herceg Novi",
+"Херцег Нови",
+"Herceg Novi Municipality",
+"Opština Herceg Novi"
+],
+"capitals": [
+"Herceg Novi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-08",
+"info": {
+"abbr": "08",
+"kind": "Municipality",
+"pop": 30824,
+"popYear": "2023",
+"area": 233,
+"flag": true,
+"facts": {
+"known": "Herceg Novi at the mouth of the Bay of Kotor",
+"monastery": "Savina Monastery",
+"festival": "The Mimosa Festival",
+"local": "Херцег Нови",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [
+"Bosnia and Herz.",
+"Croatia"
+],
+"areaRank": 20,
+"of": 25
+},
+"flagKey": "me/ME-08",
+"anchorLL": [
+18.509,
+42.51
+],
+"capLL": [
+[
+18.538,
+42.453
+]
+]
+},
+{
+"iso": "ME-09",
+"id": "ME-09",
+"name": "Kolašin",
+"names": [
+"Kolašin",
+"Kolasin",
+"Колашин",
+"Kolašin Municipality",
+"Opština Kolašin"
+],
+"capitals": [
+"Kolašin",
+"Kolasin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-09",
+"info": {
+"abbr": "09",
+"kind": "Municipality",
+"pop": 6700,
+"popYear": "2023",
+"area": 906,
+"flag": true,
+"facts": {
+"known": "Kolašin, the mountain resort",
+"nature": "Biogradska Gora National Park",
+"local": "Колашин",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 25
+},
+"flagKey": "me/ME-09",
+"capLL": [
+[
+19.517,
+42.823
+]
+]
+},
+{
+"iso": "ME-10",
+"id": "ME-10",
+"name": "Kotor",
+"names": [
+"Kotor",
+"Котор",
+"Kotor Municipality",
+"Opština Kotor"
+],
+"capitals": [
+"Kotor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-10",
+"info": {
+"abbr": "10",
+"kind": "Municipality",
+"pop": 22746,
+"popYear": "2023",
+"area": 336,
+"flag": true,
+"facts": {
+"known": "Kotor and its fortified old town",
+"nature": "The Bay of Kotor, 'Europe's southernmost fjord'",
+"unesco": "Natural and Culturo-Historical Region of Kotor",
+"monastery": "Kotor's old town walls climbing to the fortress of St John",
+"festival": "The Kotor Carnival",
+"local": "Котор",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 25
+},
+"flagKey": "me/ME-10",
+"anchorLL": [
+18.672,
+42.578
+],
+"capLL": [
+[
+18.771,
+42.424
+]
+]
+},
+{
+"iso": "ME-11",
+"id": "ME-11",
+"name": "Mojkovac",
+"names": [
+"Mojkovac",
+"Мојковац",
+"Mojkovac Municipality",
+"Opština Mojkovac"
+],
+"capitals": [
+"Mojkovac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-11",
+"info": {
+"abbr": "11",
+"kind": "Municipality",
+"pop": 6728,
+"popYear": "2023",
+"area": 359,
+"flag": true,
+"facts": {
+"known": "Mojkovac and the Tara valley",
+"nature": "The Tara and the Biogradska Gora primeval forest",
+"local": "Мојковац",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 25
+},
+"flagKey": "me/ME-11",
+"capLL": [
+[
+19.583,
+42.96
+]
+]
+},
+{
+"iso": "ME-12",
+"id": "ME-12",
+"name": "Nikšić",
+"names": [
+"Nikšić",
+"Niksic",
+"Никшић",
+"Nikšić Municipality",
+"Opština Nikšić"
+],
+"capitals": [
+"Nikšić",
+"Niksic",
+"Никшић"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-12",
+"info": {
+"abbr": "12",
+"kind": "Municipality",
+"pop": 65705,
+"popYear": "2023",
+"area": 2137,
+"flag": true,
+"facts": {
+"known": "Nikšić, the second city",
+"drink": "Nikšićko beer",
+"monastery": "The Roman bridge and Bedem fortress",
+"local": "Никшић",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 1,
+"of": 25
+},
+"flagKey": "me/ME-12",
+"capLL": [
+[
+18.944,
+42.773
+]
+]
+},
+{
+"iso": "ME-23",
+"id": "ME-23",
+"name": "Petnjica",
+"names": [
+"Petnjica",
+"Петњица",
+"Petnjica Municipality",
+"Opština Petnjica"
+],
+"capitals": [
+"Petnjica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-23",
+"info": {
+"abbr": "23",
+"kind": "Municipality",
+"pop": 4957,
+"popYear": "2023",
+"area": 176,
+"flag": true,
+"facts": {
+"known": "Petnjica, a municipality since 2013",
+"local": "Петњица",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 21,
+"of": 25
+},
+"flagKey": "me/ME-23",
+"capLL": [
+[
+19.965,
+42.909
+]
+]
+},
+{
+"iso": "ME-13",
+"id": "ME-13",
+"name": "Plav",
+"names": [
+"Plav",
+"Плав",
+"Plav Municipality",
+"Opština Plav",
+"Plavë"
+],
+"capitals": [
+"Plav"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-13",
+"info": {
+"abbr": "13",
+"kind": "Municipality",
+"pop": 9050,
+"popYear": "2023",
+"area": 328,
+"flag": true,
+"facts": {
+"known": "Plav and its lake below the Prokletije",
+"nature": "Lake Plav and the Prokletije mountains",
+"local": "Плав",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"Kosovo"
+],
+"areaRank": 17,
+"of": 25
+},
+"flagKey": "me/ME-13",
+"capLL": [
+[
+19.945,
+42.597
+]
+]
+},
+{
+"iso": "ME-14",
+"id": "ME-14",
+"name": "Pljevlja",
+"names": [
+"Pljevlja",
+"Пљевља",
+"Pljevlja Municipality",
+"Opština Pljevlja"
+],
+"capitals": [
+"Pljevlja"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-14",
+"info": {
+"abbr": "14",
+"kind": "Municipality",
+"pop": 24134,
+"popYear": "2023",
+"area": 1340,
+"flag": true,
+"facts": {
+"known": "Pljevlja, the mining town of the north",
+"monastery": "The Holy Trinity Monastery and the Hussein Pasha Mosque",
+"local": "Пљевља",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz.",
+"Serbia"
+],
+"areaRank": 2,
+"of": 25
+},
+"flagKey": "me/ME-14",
+"capLL": [
+[
+19.358,
+43.357
+]
+]
+},
+{
+"iso": "ME-15",
+"id": "ME-15",
+"name": "Plužine",
+"names": [
+"Plužine",
+"Pluzine",
+"Плужине",
+"Plužine Municipality",
+"Opština Plužine"
+],
+"capitals": [
+"Plužine",
+"Pluzine"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-15",
+"info": {
+"abbr": "15",
+"kind": "Municipality",
+"pop": 2177,
+"popYear": "2023",
+"area": 849,
+"flag": true,
+"facts": {
+"known": "Plužine and Lake Piva",
+"nature": "Lake Piva and the Piva canyon",
+"monastery": "Piva Monastery, moved stone by stone for the dam",
+"local": "Плужине",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Bosnia and Herz."
+],
+"areaRank": 7,
+"of": 25
+},
+"flagKey": "me/ME-15",
+"capLL": [
+[
+18.84,
+43.153
+]
+]
+},
+{
+"iso": "ME-16",
+"id": "ME-16",
+"name": "Podgorica",
+"names": [
+"Podgorica",
+"Подгорица",
+"Podgorica Municipality",
+"Opština Podgorica",
+"Glavni grad Podgorica",
+"Titograd"
+],
+"capitals": [
+"Podgorica",
+"Подгорица"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-16",
+"info": {
+"abbr": "16",
+"kind": "Capital city",
+"pop": 179505,
+"popYear": "2023",
+"area": 993,
+"flag": true,
+"facts": {
+"demonym": "Montenegrin",
+"dialect": "Montenegrin (Shtokavian), with Serbian, Bosnian and Albanian",
+"dish": "Kačamak (cornmeal with cheese) and Njeguški pršut (smoked ham)",
+"drink": "Vranac red wine and lozovača (grape brandy)",
+"club": "FK Budućnost Podgorica",
+"landmark": "The Millennium Bridge and the Cathedral of the Resurrection of Christ",
+"historic": "Independence by referendum in 2006, from the union with Serbia",
+"known": "Podgorica, the capital (Titograd 1946–1992)",
+"nature": "Lake Skadar, the largest lake in the Balkans, shared with Albania",
+"company": "Elektroprivreda Crne Gore",
+"local": "Подгорица",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Albania"
+],
+"areaRank": 3,
+"of": 25
+},
+"flagKey": "me/ME-16",
+"capLL": [
+[
+19.263,
+42.441
+]
+]
+},
+{
+"iso": "ME-17",
+"id": "ME-17",
+"name": "Rožaje",
+"names": [
+"Rožaje",
+"Rozaje",
+"Рожаје",
+"Rožaje Municipality",
+"Opština Rožaje"
+],
+"capitals": [
+"Rožaje",
+"Rozaje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-17",
+"info": {
+"abbr": "17",
+"kind": "Municipality",
+"pop": 23184,
+"popYear": "2023",
+"area": 430,
+"flag": true,
+"facts": {
+"known": "Rožaje, the Bosniak-majority town of the north-east",
+"nature": "The Hajla mountain",
+"local": "Рожаје",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Kosovo",
+"Serbia"
+],
+"areaRank": 12,
+"of": 25
+},
+"flagKey": "me/ME-17",
+"capLL": [
+[
+20.166,
+42.84
+]
+]
+},
+{
+"iso": "ME-19",
+"id": "ME-19",
+"name": "Tivat",
+"names": [
+"Tivat",
+"Тиват",
+"Tivat Municipality",
+"Opština Tivat"
+],
+"capitals": [
+"Tivat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-19",
+"info": {
+"abbr": "19",
+"kind": "Municipality",
+"pop": 16338,
+"popYear": "2023",
+"area": 46,
+"flag": true,
+"facts": {
+"known": "Tivat and Porto Montenegro marina",
+"company": "Tivat Airport and the Porto Montenegro marina",
+"local": "Тиват",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 25,
+"of": 25
+},
+"flagKey": "me/ME-19",
+"anchorLL": [
+18.719,
+42.434
+],
+"capLL": [
+[
+18.696,
+42.436
+]
+]
+},
+{
+"iso": "ME-24",
+"id": "ME-24",
+"name": "Tuzi",
+"names": [
+"Tuzi",
+"Тузи",
+"Tuzi Municipality",
+"Opština Tuzi",
+"Tuz"
+],
+"capitals": [
+"Tuzi",
+"Tuz"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-24",
+"info": {
+"abbr": "24",
+"kind": "Municipality",
+"pop": 12979,
+"popYear": "2023",
+"area": 244,
+"flag": true,
+"facts": {
+"known": "Tuzi, the Albanian-majority municipality east of Podgorica (2018)",
+"local": "Тузи",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [
+"Albania"
+],
+"areaRank": 19,
+"of": 25
+},
+"flagKey": "me/ME-24",
+"anchorLL": [
+19.339,
+42.373
+],
+"capLL": [
+[
+19.332,
+42.366
+]
+]
+},
+{
+"iso": "ME-20",
+"id": "ME-20",
+"name": "Ulcinj",
+"names": [
+"Ulcinj",
+"Улцињ",
+"Ulcinj Municipality",
+"Opština Ulcinj",
+"Ulqin"
+],
+"capitals": [
+"Ulcinj",
+"Ulqin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-20",
+"info": {
+"abbr": "20",
+"kind": "Municipality",
+"pop": 20507,
+"popYear": "2023",
+"area": 259,
+"flag": true,
+"facts": {
+"known": "Ulcinj, the Albanian-majority town at the south end of the coast",
+"beach": "Velika Plaža, 13 km of sand, and Ada Bojana",
+"monastery": "Ulcinj's old town, once a pirate port",
+"local": "Улцињ",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": true,
+"borders": [
+"Albania"
+],
+"areaRank": 18,
+"of": 25
+},
+"flagKey": "me/ME-20",
+"anchorLL": [
+19.305,
+42.004
+],
+"capLL": [
+[
+19.224,
+41.929
+]
+]
+},
+{
+"iso": "ME-25",
+"id": "ME-25",
+"name": "Zeta",
+"names": [
+"Zeta",
+"Зета",
+"Zeta Municipality",
+"Opština Zeta"
+],
+"capitals": [
+"Golubovci"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-25",
+"info": {
+"abbr": "25",
+"kind": "Municipality",
+"pop": 16071,
+"popYear": "2023",
+"area": 151,
+"flag": true,
+"facts": {
+"known": "Golubovci and the Zeta plain, the newest municipality (2022)",
+"local": "Зета",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 23,
+"of": 25
+},
+"flagKey": "me/ME-25",
+"anchorLL": [
+19.231,
+42.313
+],
+"capLL": [
+[
+19.229,
+42.335
+]
+]
+},
+{
+"iso": "ME-18",
+"id": "ME-18",
+"name": "Šavnik",
+"names": [
+"Šavnik",
+"Savnik",
+"Шавник",
+"Šavnik Municipality",
+"Opština Šavnik"
+],
+"capitals": [
+"Šavnik",
+"Savnik"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-18",
+"info": {
+"abbr": "18",
+"kind": "Municipality",
+"pop": 1569,
+"popYear": "2023",
+"area": 556,
+"flag": true,
+"facts": {
+"known": "Šavnik, the least populated municipality",
+"nature": "The Drobnjak highlands",
+"local": "Шавник",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 25
+},
+"flagKey": "me/ME-18",
+"capLL": [
+[
+19.097,
+42.956
+]
+]
+},
+{
+"iso": "ME-21",
+"id": "ME-21",
+"name": "Žabljak",
+"names": [
+"Žabljak",
+"Zabljak",
+"Жабљак",
+"Žabljak Municipality",
+"Opština Žabljak"
+],
+"capitals": [
+"Žabljak",
+"Zabljak"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "ME-21",
+"info": {
+"abbr": "21",
+"kind": "Municipality",
+"pop": 2941,
+"popYear": "2023",
+"area": 447,
+"flag": true,
+"facts": {
+"known": "Žabljak, the highest town in the Balkans",
+"nature": "Durmitor National Park and the Black Lake (UNESCO)",
+"unesco": "Durmitor National Park",
+"high": "Bobotov Kuk, 2,523 m, the highest peak inside Montenegro",
+"wonder": "The Tara River Canyon, Europe's deepest",
+"local": "Жабљак",
+"lang": "Montenegrin (Cyrillic)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 25
+},
+"flagKey": "me/ME-21",
+"capLL": [
+[
+19.123,
+43.155
+]
+]
+}
+]

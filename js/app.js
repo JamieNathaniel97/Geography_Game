@@ -572,6 +572,10 @@
     // Malta: the 5 regions of 2021 and Gozo (geoBoundaries councils, dissolved); Comino an oval; no flag games
     mt: { a3: "MLT", name: "Malta", noun: "region", nouns: "regions", Nouns: "Regions", style: "malta", count: 6, noFlags: true, lang: "Maltese",
       specials: [["Prehistoric temple or fortress", "temple"], ["Bay, lagoon or cliff", "bay"], ["Knights' or wartime heritage", "knights"]] },
+    // Montenegro: 25 municipalities (OpenStreetMap); games 5 and 6 use their coats of arms
+    me: { a3: "MNE", name: "Montenegro", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "montenegro", count: 25, lang: "Montenegrin", emblems: true,
+      credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
+      specials: [["Bay, mountain or lake", "nature"], ["Monastery or old town", "monastery"], ["Beach or coast", "beach"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -115,3 +115,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Malta** ([Malta_plan.md](../Malta_plan.md)): the 6 regions, geoBoundaries councils (public domain) dissolved; the 2021 census
   (519,562); Comino an oval; no flag games. `--maps mt`: all pass, tap accuracy 100% / 98.3% / 100% (one ×2.5 sample on a border).
   - Decisions to check: geoBoundaries swaps Xgħajra and Xagħra (corrected).
+- **Montenegro** ([Montenegro_plan.md](../Montenegro_plan.md)): 25 municipalities, OpenStreetMap (ODbL); the 2023 census
+  (623,633); games 5 and 6 with the 25 coats of arms. `--maps me`: all pass, tap accuracy 100% / 99.3% / 100%.
