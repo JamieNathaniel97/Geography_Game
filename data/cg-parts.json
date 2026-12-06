@@ -1,0 +1,561 @@
+[
+{
+"iso": "CG-11",
+"id": "CG-11",
+"name": "Bouenza",
+"names": [
+"Bouenza",
+"Bouenza Department"
+],
+"capitals": [
+"Madingou"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-11",
+"info": {
+"abbr": "11",
+"kind": "Department",
+"pop": 363850,
+"popYear": "2023",
+"area": 12265,
+"flag": false,
+"facts": {
+"known": "Madingou and Nkayi, the sugar town",
+"wonder": "The Bouenza falls",
+"ethnic": "Kongo (Bembe)",
+"trade": "Sugar at Nkayi"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "cg/CG-11",
+"capLL": [
+[
+13.55,
+-4.154
+]
+]
+},
+{
+"iso": "CG-BZV",
+"id": "CG-BZV",
+"name": "Brazzaville",
+"names": [
+"Brazzaville",
+"Brazzaville Department",
+"Département de Brazzaville"
+],
+"capitals": [
+"Brazzaville"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-BZV",
+"info": {
+"abbr": "BZV",
+"kind": "Department (the capital)",
+"pop": 2145783,
+"popYear": "2023",
+"area": 588,
+"flag": false,
+"facts": {
+"demonym": "Congolese",
+"dialect": "Lingala and Kituba; French",
+"dish": "Saka-saka (cassava leaves) and chicken in palm-nut sauce",
+"drink": "Ngok' beer and palm wine",
+"club": "CARA Brazzaville and Étoile du Congo",
+"landmark": "The Basilica of Sainte-Anne and the Nabemba Tower",
+"historic": "Founded by Pierre Savorgnan de Brazza (1880); capital of Free France in 1940",
+"known": "The capital, facing Kinshasa across the Congo: the two closest capital cities in the world",
+"nature": "Congo, and its rapids",
+"ethnic": "Lari (Kongo) and Teke, with every group"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "cg/CG-BZV",
+"anchorLL": [
+15.264,
+-4.223
+],
+"capLL": [
+[
+15.283,
+-4.266
+]
+]
+},
+{
+"iso": "CG-8",
+"id": "CG-8",
+"name": "Cuvette",
+"names": [
+"Cuvette",
+"Cuvette Department"
+],
+"capitals": [
+"Owando"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-8",
+"info": {
+"abbr": "8",
+"kind": "Department",
+"pop": 316599,
+"popYear": "2023",
+"area": 48250,
+"flag": false,
+"facts": {
+"known": "Owando and Oyo",
+"person": "Denis Sassou Nguesso, president, from Oyo",
+"nature": "Alima and the Congo",
+"ethnic": "Mbochi"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Gabon"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "cg/CG-8",
+"notTypo": [
+"Cuvette-Ouest"
+],
+"capLL": [
+[
+15.908,
+-0.481
+]
+]
+},
+{
+"iso": "CG-15",
+"id": "CG-15",
+"name": "Cuvette-Ouest",
+"names": [
+"Cuvette-Ouest",
+"Cuvette-Ouest Department",
+"West Cuvette",
+"Cuvette Ouest"
+],
+"capitals": [
+"Ewo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-15",
+"info": {
+"abbr": "15",
+"kind": "Department",
+"pop": 119328,
+"popYear": "2023",
+"area": 26600,
+"flag": false,
+"facts": {
+"wonder": "Odzala-Kokoua National Park's lowland gorillas",
+"known": "Ewo and Odzala-Kokoua",
+"ethnic": "Mbochi and Kota"
+},
+"coastal": false,
+"borders": [
+"Gabon"
+],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "cg/CG-15",
+"notTypo": [
+"Cuvette"
+],
+"capLL": [
+[
+14.82,
+-0.872
+]
+]
+},
+{
+"iso": "CG-5",
+"id": "CG-5",
+"name": "Kouilou",
+"names": [
+"Kouilou",
+"Kouilou Department"
+],
+"capitals": [
+"Loango"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-5",
+"info": {
+"abbr": "5",
+"kind": "Department",
+"pop": 119162,
+"popYear": "2023",
+"area": 13103,
+"flag": false,
+"facts": {
+"historic": "The Kingdom of Loango, ruled from Diosso",
+"landmark": "Loango's slave-trade memorial and the Diosso gorges",
+"wonder": "Conkouati-Douli National Park",
+"nature": "Kouilou",
+"ethnic": "Vili"
+},
+"coastal": true,
+"borders": [
+"Angola",
+"Gabon"
+],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "cg/CG-5",
+"capLL": [
+[
+11.818,
+-4.652
+]
+]
+},
+{
+"iso": "CG-7",
+"id": "CG-7",
+"name": "Likouala",
+"names": [
+"Likouala",
+"Likouala Department"
+],
+"capitals": [
+"Impfondo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-7",
+"info": {
+"abbr": "7",
+"kind": "Department",
+"pop": 355570,
+"popYear": "2023",
+"area": 66044,
+"flag": false,
+"facts": {
+"known": "Impfondo on the Ubangi and the swamp forests",
+"wonder": "The Lac Télé swamps, home of the legend of Mokele-mbembe",
+"nature": "Ubangi",
+"ethnic": "Aka (BaAka) and river peoples"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Dem. Rep. Congo"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "cg/CG-7",
+"capLL": [
+[
+18.065,
+1.618
+]
+]
+},
+{
+"iso": "CG-2",
+"id": "CG-2",
+"name": "Lékoumou",
+"names": [
+"Lékoumou",
+"Lekoumou",
+"Lékoumou Department"
+],
+"capitals": [
+"Sibiti"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-2",
+"info": {
+"abbr": "2",
+"kind": "Department",
+"pop": 100559,
+"popYear": "2023",
+"area": 20950,
+"flag": false,
+"facts": {
+"known": "Sibiti and the forests of the south",
+"ethnic": "Teke",
+"trade": "Timber"
+},
+"coastal": false,
+"borders": [
+"Gabon"
+],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "cg/CG-2",
+"capLL": [
+[
+13.35,
+-3.682
+]
+]
+},
+{
+"iso": "CG-9",
+"id": "CG-9",
+"name": "Niari",
+"names": [
+"Niari",
+"Niari Department"
+],
+"capitals": [
+"Dolisie",
+"Loubomo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-9",
+"info": {
+"abbr": "9",
+"kind": "Department",
+"pop": 334863,
+"popYear": "2023",
+"area": 25942,
+"flag": false,
+"facts": {
+"known": "Dolisie, the third city, on the Congo-Ocean railway",
+"club": "AC Léopards de Dolisie",
+"ethnic": "Kongo (Yombe, Bembe)",
+"trade": "Timber and the Niari valley's farms"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Dem. Rep. Congo",
+"Gabon"
+],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "cg/CG-9",
+"capLL": [
+[
+12.666,
+-4.199
+]
+]
+},
+{
+"iso": "CG-14",
+"id": "CG-14",
+"name": "Plateaux",
+"names": [
+"Plateaux",
+"Plateaux Department"
+],
+"capitals": [
+"Djambala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-14",
+"info": {
+"abbr": "14",
+"kind": "Department",
+"pop": 283421,
+"popYear": "2023",
+"area": 38400,
+"flag": false,
+"facts": {
+"known": "Djambala and the Batéké plateaux",
+"historic": "The Teke kingdom of the Makoko, who signed a treaty with de Brazza in 1880",
+"nature": "Léfini",
+"ethnic": "Teke"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Gabon"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "cg/CG-14",
+"capLL": [
+[
+14.754,
+-2.545
+]
+]
+},
+{
+"iso": "CG-16",
+"id": "CG-16",
+"name": "Pointe-Noire",
+"names": [
+"Pointe-Noire",
+"Pointe Noire",
+"Pointe-Noire Department",
+"Département de Pointe-Noire"
+],
+"capitals": [
+"Pointe-Noire",
+"Pointe Noire"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-16",
+"info": {
+"abbr": "16",
+"kind": "Department",
+"pop": 1398812,
+"popYear": "2023",
+"area": 288,
+"flag": false,
+"facts": {
+"known": "Pointe-Noire, the oil capital and the only deep-water port",
+"landmark": "Pointe-Noire's railway station (1934), the end of the Congo-Ocean line",
+"company": "TotalEnergies Congo",
+"ethnic": "Vili, with every group",
+"trade": "Offshore oil and the port of Pointe-Noire"
+},
+"coastal": true,
+"borders": [
+"Angola"
+],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "cg/CG-16",
+"capLL": [
+[
+11.863,
+-4.778
+]
+]
+},
+{
+"iso": "CG-12",
+"id": "CG-12",
+"name": "Pool",
+"names": [
+"Pool",
+"Pool Department"
+],
+"capitals": [
+"Kinkala"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-12",
+"info": {
+"abbr": "12",
+"kind": "Department",
+"pop": 394532,
+"popYear": "2023",
+"area": 33955,
+"flag": false,
+"facts": {
+"known": "Kinkala and the hills round Brazzaville; the Pool conflict (2016–2017)",
+"ethnic": "Lari (Kongo)"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo"
+],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "cg/CG-12",
+"capLL": [
+[
+14.761,
+-4.361
+]
+]
+},
+{
+"iso": "CG-13",
+"id": "CG-13",
+"name": "Sangha",
+"names": [
+"Sangha",
+"Sangha Department"
+],
+"capitals": [
+"Ouésso",
+"Ouesso"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CG-13",
+"info": {
+"abbr": "13",
+"kind": "Department",
+"pop": 209701,
+"popYear": "2023",
+"area": 55800,
+"flag": false,
+"facts": {
+"unesco": "Sangha Trinational",
+"nature": "Sangha",
+"known": "Ouésso and the Nouabalé-Ndoki forest",
+"ethnic": "Bantu peoples and the Aka (BaAka)",
+"trade": "Timber"
+},
+"coastal": false,
+"borders": [
+"Cameroon",
+"Gabon"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "cg/CG-13",
+"capLL": [
+[
+16.049,
+1.614
+]
+]
+}
+]

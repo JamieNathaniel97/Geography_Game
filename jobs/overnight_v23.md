@@ -117,3 +117,8 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   capital has a dot, tap accuracy 100% / 100% / 100%; Bioko, Corisco, the Annobón inset and Djibloho tap right.
   - Decisions to check: Djibloho's population is a newspaper's estimate (no official figure); Bioko Norte's capital is
     Malabo (the provinces table says Rebola, accepted too).
+- **Republic of the Congo** ([Republic_of_the_Congo_plan.md](../Republic_of_the_Congo_plan.md)): **the 12 departments
+  before 2024 built** (the 3 added in 2024 aren't drawn anywhere), OpenStreetMap (credited); the 2023 census on the 12's
+  boundaries (6,142,180); no flag games. `--maps cg`: 12 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%; Brazzaville and Pointe-Noire tap right.
+  - Decisions to check: the 12 rather than the 15 (no shapes yet for Congo-Oubangui, Nkéni-Alima and Djoué-Léfini).

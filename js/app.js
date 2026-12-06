@@ -468,6 +468,10 @@
     gq: { a3: "GNQ", name: "Equatorial Guinea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "eqguinea", count: 8, noFlags: true, lang: "Spanish", cont: "Africa",
       credit: "Provinces: © OpenStreetMap contributors (ODbL).",
       specials: [["Island or volcano", "island"], ["Main ethnic group", "ethnic"], ["Oil or other trade", "trade"]] },
+    // Republic of the Congo: the 12 departments before 2024 (OpenStreetMap, credited); no flag games
+    cg: { a3: "COG", name: "Republic of the Congo", noun: "department", nouns: "departments", Nouns: "Departments", style: "congo", count: 12, noFlags: true, lang: "French", cont: "Africa",
+      credit: "Departments: © OpenStreetMap contributors (ODbL).",
+      specials: [["River or forest", "nature"], ["Main ethnic group", "ethnic"], ["Oil, timber or other trade", "trade"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
