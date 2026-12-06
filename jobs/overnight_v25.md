@@ -128,3 +128,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (1,093,238); no flag games. `--maps sz`: 4 parts, all open their card, no names cross-accepted, every capital has a dot,
   tap accuracy 100% / 100% / 100%; South Africa's map still passes.
   - Decisions to check: the 2017 census rather than the list article's unexplained "2023" figures.
+- **Lesotho** ([Lesotho_plan.md](../Lesotho_plan.md)): 10 districts, Natural Earth (public domain); the 2016 census
+  (2,007,201); no flag games. `--maps ls`: 10 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; South Africa's map (Lesotho as an enclave) still passes.
+  - Decisions to check: Quthing's capital is Moyeni (Quthing town, accepted too).

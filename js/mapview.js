@@ -305,6 +305,8 @@
     somalia: { name: "Somalia", factory: () => d3.geoTransverseMercator().rotate([-46, 0]), wrap: false, fit: true },
     // Eswatini: transverse Mercator on 31.5°E
     eswatini: { name: "Eswatini", factory: () => d3.geoTransverseMercator().rotate([-31.5, 0]), wrap: false, fit: true },
+    // Lesotho: transverse Mercator on 28.2°E
+    lesotho: { name: "Lesotho", factory: () => d3.geoTransverseMercator().rotate([-28.2, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

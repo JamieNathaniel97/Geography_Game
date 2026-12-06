@@ -500,6 +500,9 @@
     // Eswatini: 4 regions (Natural Earth); no flag games
     sz: { a3: "SWZ", name: "Eswatini", noun: "region", nouns: "regions", Nouns: "Regions", style: "eswatini", count: 4, noFlags: true, lang: "siSwati", cont: "Africa",
       specials: [["Ceremony", "ceremony"], ["Nature reserve", "reserve"], ["Sugar or forestry", "crop"]] },
+    // Lesotho: 10 districts (Natural Earth); no flag games
+    ls: { a3: "LSO", name: "Lesotho", noun: "district", nouns: "districts", Nouns: "Districts", style: "lesotho", count: 10, noFlags: true, lang: "Sesotho", cont: "Africa",
+      specials: [["Mountain, pass or waterfall", "mountain"], ["Basotho heritage", "heritage"], ["Water or wool", "water"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
