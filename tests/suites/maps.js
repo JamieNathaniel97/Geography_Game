@@ -31,7 +31,7 @@ T.run(async () => {
   T.metric("parts opening their card", ok);
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
-    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
+    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
@@ -49,6 +49,10 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    so: [[[45.378, 2.077], "Banaadir"]],
+    ss: [[[31.46, 4.89], "Central Equatoria"], [[33.58, 6.71], "Greater Pibor"], [[30.1, 9.8], "Ruweng"]],
+    mw: [[[34.73, -12.07], "Likoma"], [[34.62, -12.02], "Likoma"]],
+    dj: [[[43.045, 11.56], "Djibouti"]],
     cf: [[[18.56, 4.37], "Bangui"]],
     cg: [[[15.285, -4.237], "Brazzaville"], [[12.016, -4.83], "Pointe-Noire"]],
     gq: [[[8.78, 3.70], "Bioko Norte"], [[8.6, 3.4], "Bioko Sur"], [[9.33, 0.93], "Litoral"], [[7.7, 0.4], "Annobón"], [[10.8, 1.6], "Djibloho"]],
@@ -119,7 +123,8 @@ T.run(async () => {
   r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
-  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"] }[D];
+  const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
+    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)
@@ -133,6 +138,8 @@ T.run(async () => {
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
     ly: [["tri", 9], ["cyr", 7], ["fez", 6]],
+    so: [["sl", 5], ["fed", 13]],
+    mw: [["n", 6], ["c", 9], ["s", 13]],
     sl: [["e", 3], ["n", 4], ["nw", 3], ["s", 4], ["w", 2]],
     mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];
   for (const [key, want] of GRP || []) {

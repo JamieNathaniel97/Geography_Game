@@ -2,7 +2,7 @@
 
 South Sudan, Somalia, Eritrea, Djibouti and Malawi. Chosen by the user on 2026-12-04 (the user: "the rest, in sensible groups, not necessarily 5 per group if the
 countries are tiny"). **Decided with the user (levels 2026-12-04, card facts approved 2026-12-05); the downloads
-are done (2026-12-05, see the log at the end); the builds aren't started.**
+are done (2026-12-05, see the log at the end); **all five built 2026-12-06** (see the results at the end).**
 
 **Don't start this job until the user says so**, and don't change the other job files to make room for it. Don't commit
 or push until the user says so.
@@ -103,3 +103,35 @@ user's approval).
 - **Eritrea:** Natural Earth's 6 and geoBoundaries ERI ADM1 (ODbL) agree.
 - **Djibouti:** Natural Earth's 6 and geoBoundaries DJI ADM1 (public domain) agree.
 - **Malawi:** **Natural Earth's 28 districts** (public domain); geoBoundaries ADM1 is the 3 regions (for the filter), ADM2 only 16 (old).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Djibouti** ([Djibouti_plan.md](../Djibouti_plan.md)): 5 regions and the city of Djibouti, Natural Earth (public
+  domain); **the 2024 census** (1,066,809); no flag games. `--maps dj`: 6 parts, all open their card, no names cross-accepted,
+  every capital has a dot, tap accuracy 100% / 100% / 100%; Djibouti city taps right with no circle needed.
+- **Eritrea** ([Eritrea_plan.md](../Eritrea_plan.md)): 6 regions, Natural Earth (public domain); the statistics office's
+  undated estimates (5,822,875; Eritrea has never held a census); no flag games; the Ethiopic font rebuilt for Tigrinya.
+  Badme on Gash-Barka's card. `--maps er`: 6 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; the Tigrinya name shows in its font (Libya's Tifinagh now checked too).
+  - Decisions to check: the populations, the only official ones by region, but undated and well above the UN's estimate
+    of the total (about 3.6 million).
+- **Malawi** ([Malawi_plan.md](../Malawi_plan.md)): 28 districts with the 3 regions as a region filter, Natural Earth
+  (public domain; Karonga re-coded); the 2018 census (17,563,749); no flag games. `--maps mw`: 28 parts, all open their card,
+  no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Likoma's oval taps right on both
+  islands; the filters show 6, 9 and 13.
+- **South Sudan** ([South_Sudan_plan.md](../South_Sudan_plan.md)): 10 states and the Greater Pibor and Ruweng areas,
+  dissolved from geoBoundaries' counties (credited); Abyei grey with its dispute card; the 2010 projections (8,923,553; the
+  2008 census is the last); games 5 and 6 off (the 10 state flags on their cards). `--maps ss`: 12 parts, all open their
+  card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the Abyei tests pass.
+  - Decisions to check: the 2010 projections, old but the latest official figures by state; flag games off as the two
+    areas have no flags.
+- **Somalia** ([Somalia_plan.md](../Somalia_plan.md)): 18 regions with Somaliland as a region filter, geoBoundaries (from
+  OpenStreetMap, credited); OCHA's 2025 estimates (19,280,850); no flag games. A builder option (`ALSO_A3`) for Natural
+  Earth's separate Somaliland. `--maps so`: 18 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Banaadir taps right; the filters show 5 and 13.
+  - Decisions to check: the clan-family lines are broad (the main family or clan per region); areas measured from the
+    shapes; Sool's card names the fighting since 2023 at Las Anod.
+
+**All five built** (2026-12-06), one commit each on `overnight4`, not pushed.

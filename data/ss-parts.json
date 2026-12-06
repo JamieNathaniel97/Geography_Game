@@ -1,0 +1,553 @@
+[
+{
+"iso": "SS-EC",
+"id": "SS-EC",
+"name": "Central Equatoria",
+"names": [
+"Central Equatoria",
+"Central Equatoria State"
+],
+"capitals": [
+"Juba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-EC",
+"info": {
+"abbr": "EC",
+"kind": "State",
+"pop": 1193130,
+"popYear": "2010",
+"area": 43033,
+"flag": true,
+"facts": {
+"demonym": "South Sudanese",
+"dialect": "English and Juba Arabic; Bari",
+"dish": "Kisra (sorghum pancake) with mulah (stew), and asida",
+"drink": "Ginger tea, and merissa (sorghum beer)",
+"club": "Al-Malakia and Atlabara",
+"landmark": "John Garang's Mausoleum",
+"historic": "Independence, declared in Juba on 9 July 2011",
+"known": "Juba, the capital, on the White Nile",
+"ethnic": "Bari",
+"oil": "The White Nile at Juba"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Uganda"
+],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "ss/SS-EC",
+"notTypo": [
+"Eastern Equatoria",
+"Western Equatoria"
+],
+"capLL": [
+[
+31.582,
+4.851
+]
+]
+},
+{
+"iso": "SS-EE",
+"id": "SS-EE",
+"name": "Eastern Equatoria",
+"names": [
+"Eastern Equatoria",
+"Eastern Equatoria State"
+],
+"capitals": [
+"Torit"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-EE",
+"info": {
+"abbr": "EE",
+"kind": "State",
+"pop": 962719,
+"popYear": "2010",
+"area": 73472,
+"flag": true,
+"facts": {
+"high": "Mount Kinyeti (3,187 m) in the Imatong Mountains, South Sudan's highest",
+"wild": "Kidepo Game Reserve",
+"known": "Torit, the Imatong Mountains and Kapoeta; the Ilemi Triangle, administered by Kenya, lies beyond its south-eastern edge",
+"ethnic": "Toposa, Lotuko and Acholi"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Kenya",
+"Uganda"
+],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "ss/SS-EE",
+"notTypo": [
+"Central Equatoria",
+"Western Equatoria"
+],
+"capLL": [
+[
+32.567,
+4.413
+]
+]
+},
+{
+"iso": "SS-PI",
+"id": "SS-PI",
+"name": "Greater Pibor",
+"names": [
+"Greater Pibor",
+"Greater Pibor State",
+"Greater Pibor Administrative Area",
+"Pibor"
+],
+"capitals": [
+"Pibor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-PI",
+"info": {
+"abbr": "PI",
+"kind": "Administrative area",
+"pop": 214676,
+"popYear": "2010",
+"area": 41962,
+"flag": false,
+"facts": {
+"wild": "The antelope migration of Boma and Badingilo, one of the largest on Earth",
+"known": "Pibor and Boma National Park",
+"ethnic": "Murle"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "ss/SS-PI",
+"capLL": [
+[
+33.13,
+6.8
+]
+]
+},
+{
+"iso": "SS-JG",
+"id": "SS-JG",
+"name": "Jonglei",
+"names": [
+"Jonglei",
+"Jonglei State"
+],
+"capitals": [
+"Bor"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-JG",
+"info": {
+"abbr": "JG",
+"kind": "State",
+"pop": 1228824,
+"popYear": "2010",
+"area": 80926,
+"flag": true,
+"facts": {
+"wild": "The Sudd, one of the world's largest wetlands",
+"known": "Bor, and the Jonglei Canal, dug in the 1980s and never finished",
+"ethnic": "Dinka and Nuer",
+"person": "John Garang, leader of the liberation movement, born in Twic East"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "ss/SS-JG",
+"capLL": [
+[
+31.559,
+6.207
+]
+]
+},
+{
+"iso": "SS-LK",
+"id": "SS-LK",
+"name": "Lakes",
+"names": [
+"Lakes",
+"Lakes State"
+],
+"capitals": [
+"Rumbek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-LK",
+"info": {
+"abbr": "LK",
+"kind": "State",
+"pop": 782504,
+"popYear": "2010",
+"area": 43595,
+"flag": true,
+"facts": {
+"known": "Rumbek and its cattle camps",
+"ethnic": "Dinka"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "ss/SS-LK",
+"capLL": [
+[
+29.686,
+6.808
+]
+]
+},
+{
+"iso": "SS-BN",
+"id": "SS-BN",
+"name": "Northern Bahr el Ghazal",
+"names": [
+"Northern Bahr el Ghazal",
+"Northern Bahr el Ghazal State"
+],
+"capitals": [
+"Aweil"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-BN",
+"info": {
+"abbr": "BN",
+"kind": "State",
+"pop": 820834,
+"popYear": "2010",
+"area": 30543,
+"flag": true,
+"facts": {
+"known": "Aweil and its rice scheme",
+"ethnic": "Dinka"
+},
+"coastal": false,
+"borders": [
+"Abyei",
+"Sudan"
+],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "ss/SS-BN",
+"notTypo": [
+"Western Bahr el Ghazal"
+],
+"capLL": [
+[
+27.4,
+8.767
+]
+]
+},
+{
+"iso": "SS-RW",
+"id": "SS-RW",
+"name": "Ruweng",
+"names": [
+"Ruweng",
+"Ruweng State",
+"Ruweng Administrative Area"
+],
+"capitals": [
+"Pariang",
+"Panrieng"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-RW",
+"info": {
+"abbr": "RW",
+"kind": "Administrative area",
+"pop": 246360,
+"popYear": "2010",
+"area": 11377,
+"flag": false,
+"facts": {
+"known": "Pariang, on the Sudan border",
+"ethnic": "Padang Dinka",
+"oil": "The northern oil fields near the Heglig border"
+},
+"coastal": false,
+"borders": [
+"Abyei",
+"Sudan"
+],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "ss/SS-RW",
+"capLL": [
+[
+29.98,
+9.92
+]
+]
+},
+{
+"iso": "SS-UY",
+"id": "SS-UY",
+"name": "Unity",
+"names": [
+"Unity",
+"Unity State"
+],
+"capitals": [
+"Bentiu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-UY",
+"info": {
+"abbr": "UY",
+"kind": "State",
+"pop": 399105,
+"popYear": "2010",
+"area": 26459,
+"flag": true,
+"facts": {
+"known": "Bentiu and the western edge of the Sudd; one of the largest UN camps for the displaced",
+"ethnic": "Nuer",
+"oil": "The oil fields round Bentiu"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "ss/SS-UY",
+"capLL": [
+[
+29.787,
+9.233
+]
+]
+},
+{
+"iso": "SS-NU",
+"id": "SS-NU",
+"name": "Upper Nile",
+"names": [
+"Upper Nile",
+"Upper Nile State"
+],
+"capitals": [
+"Malakal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-NU",
+"info": {
+"abbr": "NU",
+"kind": "State",
+"pop": 1013629,
+"popYear": "2010",
+"area": 77283,
+"flag": true,
+"facts": {
+"known": "Malakal, where the Sobat meets the White Nile",
+"historic": "The Shilluk Kingdom, whose reth reigns at Fashoda",
+"ethnic": "Shilluk, Dinka and Nuer",
+"oil": "The Paloch oil fields near Melut"
+},
+"coastal": false,
+"borders": [
+"Ethiopia",
+"Sudan"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "ss/SS-NU",
+"capLL": [
+[
+31.66,
+9.533
+]
+]
+},
+{
+"iso": "SS-WR",
+"id": "SS-WR",
+"name": "Warrap",
+"names": [
+"Warrap",
+"Warrap State"
+],
+"capitals": [
+"Kuajok",
+"Kwajok"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-WR",
+"info": {
+"abbr": "WR",
+"kind": "State",
+"pop": 1044217,
+"popYear": "2010",
+"area": 45567,
+"flag": true,
+"facts": {
+"known": "Kuajok and Gogrial",
+"person": "Salva Kiir Mayardit, president since 2011, from Gogrial",
+"ethnic": "Dinka"
+},
+"coastal": false,
+"borders": [
+"Abyei"
+],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "ss/SS-WR",
+"capLL": [
+[
+27.99,
+8.31
+]
+]
+},
+{
+"iso": "SS-BW",
+"id": "SS-BW",
+"name": "Western Bahr el Ghazal",
+"names": [
+"Western Bahr el Ghazal",
+"Western Bahr el Ghazal State"
+],
+"capitals": [
+"Wau"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-BW",
+"info": {
+"abbr": "BW",
+"kind": "State",
+"pop": 358692,
+"popYear": "2010",
+"area": 91076,
+"flag": true,
+"facts": {
+"known": "Wau, the second city",
+"landmark": "Wau's St Mary's Cathedral",
+"ethnic": "Fertit peoples, Luo and Dinka"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Sudan"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "ss/SS-BW",
+"notTypo": [
+"Northern Bahr el Ghazal"
+],
+"capLL": [
+[
+28.004,
+7.703
+]
+]
+},
+{
+"iso": "SS-EW",
+"id": "SS-EW",
+"name": "Western Equatoria",
+"names": [
+"Western Equatoria",
+"Western Equatoria State"
+],
+"capitals": [
+"Yambio"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SS-EW",
+"info": {
+"abbr": "EW",
+"kind": "State",
+"pop": 658863,
+"popYear": "2010",
+"area": 79343,
+"flag": true,
+"facts": {
+"known": "Yambio and the forests by the DR Congo and the Central African Republic",
+"historic": "The Zande kingdom of Gbudwe",
+"ethnic": "Zande"
+},
+"coastal": false,
+"borders": [
+"Central African Rep.",
+"Dem. Rep. Congo"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "ss/SS-EW",
+"notTypo": [
+"Central Equatoria",
+"Eastern Equatoria"
+],
+"capLL": [
+[
+28.395,
+4.57
+]
+]
+}
+]

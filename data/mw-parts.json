@@ -1,0 +1,1367 @@
+[
+{
+"iso": "MW-BA",
+"id": "MW-BA",
+"name": "Balaka",
+"names": [
+"Balaka",
+"Balaka District"
+],
+"capitals": [
+"Balaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-BA",
+"info": {
+"abbr": "BA",
+"kind": "District",
+"pop": 438379,
+"popYear": "2018",
+"area": 2142,
+"flag": false,
+"facts": {
+"known": "Balaka, a railway town",
+"ethnic": "Yao and Ngoni",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 28
+},
+"flagKey": "mw/MW-BA",
+"capLL": [
+[
+34.959,
+-14.979
+]
+]
+},
+{
+"iso": "MW-BL",
+"id": "MW-BL",
+"name": "Blantyre",
+"names": [
+"Blantyre",
+"Blantyre District"
+],
+"capitals": [
+"Blantyre"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-BL",
+"info": {
+"abbr": "BL",
+"kind": "District",
+"pop": 1251484,
+"popYear": "2018",
+"area": 2025,
+"flag": false,
+"facts": {
+"known": "Blantyre, the commercial capital, founded by Scottish missionaries (1876)",
+"landmark": "St Michael and All Angels Church (1891)",
+"club": "Nyasa Big Bullets and Mighty Wanderers",
+"company": "Press Corporation and Illovo Sugar Malawi",
+"ethnic": "Chewa, Lomwe and Yao",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 28
+},
+"flagKey": "mw/MW-BL",
+"capLL": [
+[
+34.99,
+-15.79
+]
+]
+},
+{
+"iso": "MW-CK",
+"id": "MW-CK",
+"name": "Chikwawa",
+"names": [
+"Chikwawa",
+"Chikwawa District"
+],
+"capitals": [
+"Chikwawa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-CK",
+"info": {
+"abbr": "CK",
+"kind": "District",
+"pop": 564684,
+"popYear": "2018",
+"area": 4878,
+"flag": false,
+"facts": {
+"wonder": "Lengwe National Park and Majete Wildlife Reserve",
+"river": "Shire",
+"ethnic": "Sena and Mang'anja",
+"crop": "Sugar at Nchalo",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 5,
+"of": 28
+},
+"flagKey": "mw/MW-CK",
+"capLL": [
+[
+34.801,
+-16.035
+]
+]
+},
+{
+"iso": "MW-CR",
+"id": "MW-CR",
+"name": "Chiradzulu",
+"names": [
+"Chiradzulu",
+"Chiradzulu District"
+],
+"capitals": [
+"Chiradzulu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-CR",
+"info": {
+"abbr": "CR",
+"kind": "District",
+"pop": 356875,
+"popYear": "2018",
+"area": 761,
+"flag": false,
+"facts": {
+"known": "Chiradzulu mountain and the Chilembwe rising (1915)",
+"person": "John Chilembwe, who led the 1915 rising against colonial rule",
+"ethnic": "Lomwe and Yao",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 26,
+"of": 28
+},
+"flagKey": "mw/MW-CR",
+"capLL": [
+[
+35.183,
+-15.7
+]
+]
+},
+{
+"iso": "MW-CT",
+"id": "MW-CT",
+"name": "Chitipa",
+"names": [
+"Chitipa",
+"Chitipa District"
+],
+"capitals": [
+"Chitipa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-CT",
+"info": {
+"abbr": "CT",
+"kind": "District",
+"pop": 234927,
+"popYear": "2018",
+"area": 4334,
+"flag": false,
+"facts": {
+"known": "Chitipa, by the borders with Zambia and Tanzania",
+"ethnic": "Lambya",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Tanzania",
+"Zambia"
+],
+"areaRank": 8,
+"of": 28
+},
+"flagKey": "mw/MW-CT",
+"anchorLL": [
+33.686,
+-10.322
+],
+"capLL": [
+[
+33.27,
+-9.702
+]
+]
+},
+{
+"iso": "MW-DE",
+"id": "MW-DE",
+"name": "Dedza",
+"names": [
+"Dedza",
+"Dedza District"
+],
+"capitals": [
+"Dedza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-DE",
+"info": {
+"abbr": "DE",
+"kind": "District",
+"pop": 830512,
+"popYear": "2018",
+"area": 3754,
+"flag": false,
+"facts": {
+"unesco": "Chongoni Rock-Art Area",
+"known": "Dedza and its pottery",
+"ethnic": "Chewa",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 10,
+"of": 28
+},
+"flagKey": "mw/MW-DE",
+"capLL": [
+[
+34.333,
+-14.367
+]
+]
+},
+{
+"iso": "MW-DO",
+"id": "MW-DO",
+"name": "Dowa",
+"names": [
+"Dowa",
+"Dowa District"
+],
+"capitals": [
+"Dowa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-DO",
+"info": {
+"abbr": "DO",
+"kind": "District",
+"pop": 772569,
+"popYear": "2018",
+"area": 3077,
+"flag": false,
+"facts": {
+"known": "Dowa and the Dzaleka refugee camp",
+"ethnic": "Chewa",
+"crop": "Tobacco",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 28
+},
+"flagKey": "mw/MW-DO",
+"capLL": [
+[
+33.917,
+-13.654
+]
+]
+},
+{
+"iso": "MW-KR",
+"id": "MW-KR",
+"name": "Karonga",
+"names": [
+"Karonga",
+"Karonga District"
+],
+"capitals": [
+"Karonga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-KR",
+"info": {
+"abbr": "KR",
+"kind": "District",
+"pop": 365028,
+"popYear": "2018",
+"area": 3416,
+"flag": false,
+"facts": {
+"known": "Karonga and its dinosaur fossils (Malawisaurus)",
+"lake": "Lake Malawi's northern shore",
+"ethnic": "Ngonde",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Tanzania"
+],
+"areaRank": 12,
+"of": 28
+},
+"flagKey": "mw/MW-KR",
+"capLL": [
+[
+33.933,
+-9.933
+]
+]
+},
+{
+"iso": "MW-KS",
+"id": "MW-KS",
+"name": "Kasungu",
+"names": [
+"Kasungu",
+"Kasungu District"
+],
+"capitals": [
+"Kasungu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-KS",
+"info": {
+"abbr": "KS",
+"kind": "District",
+"pop": 842953,
+"popYear": "2018",
+"area": 8017,
+"flag": false,
+"facts": {
+"wonder": "Kasungu National Park",
+"person": "Hastings Kamuzu Banda, the first president, born near Kasungu",
+"ethnic": "Chewa",
+"crop": "Tobacco",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Zambia"
+],
+"areaRank": 2,
+"of": 28
+},
+"flagKey": "mw/MW-KS",
+"capLL": [
+[
+33.483,
+-13.033
+]
+]
+},
+{
+"iso": "MW-LK",
+"id": "MW-LK",
+"name": "Likoma",
+"names": [
+"Likoma",
+"Likoma District"
+],
+"capitals": [
+"Likoma"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-LK",
+"info": {
+"abbr": "LK",
+"kind": "District",
+"pop": 14527,
+"popYear": "2018",
+"area": 20,
+"flag": false,
+"facts": {
+"lake": "Likoma and Chizumulu, islands in Mozambique's waters of Lake Malawi",
+"landmark": "St Peter's Cathedral (1911), one of the largest in Africa",
+"known": "The islands' fishing villages",
+"ethnic": "Nyanja",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 28,
+"of": 28
+},
+"flagKey": "mw/MW-LK",
+"anchorLL": [
+34.709,
+-12.062
+],
+"capLL": [
+[
+34.734,
+-12.066
+]
+],
+"isles": [
+{
+"center": [
+34.65,
+-12.15
+],
+"ring": [
+[
+34.81,
+-12.15
+],
+[
+34.805,
+-12.116
+],
+[
+34.789,
+-12.085
+],
+[
+34.763,
+-12.058
+],
+[
+34.73,
+-12.037
+],
+[
+34.691,
+-12.024
+],
+[
+34.65,
+-12.02
+],
+[
+34.609,
+-12.024
+],
+[
+34.57,
+-12.037
+],
+[
+34.537,
+-12.058
+],
+[
+34.511,
+-12.085
+],
+[
+34.495,
+-12.116
+],
+[
+34.49,
+-12.15
+],
+[
+34.495,
+-12.184
+],
+[
+34.511,
+-12.215
+],
+[
+34.537,
+-12.242
+],
+[
+34.57,
+-12.263
+],
+[
+34.609,
+-12.276
+],
+[
+34.65,
+-12.28
+],
+[
+34.691,
+-12.276
+],
+[
+34.73,
+-12.263
+],
+[
+34.763,
+-12.242
+],
+[
+34.789,
+-12.215
+],
+[
+34.805,
+-12.184
+]
+]
+}
+]
+},
+{
+"iso": "MW-LI",
+"id": "MW-LI",
+"name": "Lilongwe",
+"names": [
+"Lilongwe",
+"Lilongwe District"
+],
+"capitals": [
+"Lilongwe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-LI",
+"info": {
+"abbr": "LI",
+"kind": "District",
+"pop": 2626901,
+"popYear": "2018",
+"area": 6211,
+"flag": false,
+"facts": {
+"demonym": "Malawian",
+"dialect": "Chichewa and English",
+"dish": "Nsima (maize porridge) with chambo fish or relish",
+"drink": "Chibuku (sorghum beer) and Carlsberg 'greens'",
+"club": "Silver Strikers and Civo United",
+"landmark": "The Parliament building and the Kamuzu Mausoleum",
+"historic": "Lilongwe, made the capital in 1975",
+"known": "The capital",
+"ethnic": "Chewa",
+"crop": "Tobacco, sold on the Lilongwe auction floors",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 4,
+"of": 28
+},
+"flagKey": "mw/MW-LI",
+"capLL": [
+[
+33.783,
+-13.983
+]
+]
+},
+{
+"iso": "MW-MH",
+"id": "MW-MH",
+"name": "Machinga",
+"names": [
+"Machinga",
+"Machinga District"
+],
+"capitals": [
+"Machinga"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MH",
+"info": {
+"abbr": "MH",
+"kind": "District",
+"pop": 735438,
+"popYear": "2018",
+"area": 3582,
+"flag": false,
+"facts": {
+"wonder": "Liwonde National Park's elephants and rhinos on the Shire",
+"known": "Liwonde and Machinga",
+"river": "Shire",
+"ethnic": "Yao",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 11,
+"of": 28
+},
+"flagKey": "mw/MW-MH",
+"capLL": [
+[
+35.517,
+-14.967
+]
+]
+},
+{
+"iso": "MW-MG",
+"id": "MW-MG",
+"name": "Mangochi",
+"names": [
+"Mangochi",
+"Mangochi District"
+],
+"capitals": [
+"Mangochi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MG",
+"info": {
+"abbr": "MG",
+"kind": "District",
+"pop": 1148611,
+"popYear": "2018",
+"area": 6729,
+"flag": false,
+"facts": {
+"unesco": "Lake Malawi National Park (Cape Maclear)",
+"lake": "Lake Malawi's southern shore and Lake Malombe",
+"known": "Mangochi, Monkey Bay and Cape Maclear",
+"ethnic": "Yao",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 3,
+"of": 28
+},
+"flagKey": "mw/MW-MG",
+"capLL": [
+[
+35.27,
+-14.46
+]
+]
+},
+{
+"iso": "MW-MC",
+"id": "MW-MC",
+"name": "Mchinji",
+"names": [
+"Mchinji",
+"Mchinji District"
+],
+"capitals": [
+"Mchinji"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MC",
+"info": {
+"abbr": "MC",
+"kind": "District",
+"pop": 602305,
+"popYear": "2018",
+"area": 3131,
+"flag": false,
+"facts": {
+"known": "Mchinji, on the border with Zambia",
+"ethnic": "Chewa",
+"crop": "Tobacco and groundnuts",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"Zambia"
+],
+"areaRank": 14,
+"of": 28
+},
+"flagKey": "mw/MW-MC",
+"capLL": [
+[
+32.9,
+-13.8
+]
+]
+},
+{
+"iso": "MW-MU",
+"id": "MW-MU",
+"name": "Mulanje",
+"names": [
+"Mulanje",
+"Mulanje District"
+],
+"capitals": [
+"Mulanje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MU",
+"info": {
+"abbr": "MU",
+"kind": "District",
+"pop": 684107,
+"popYear": "2018",
+"area": 2005,
+"flag": false,
+"facts": {
+"high": "Sapitwa Peak on Mount Mulanje (3,002 m), Malawi's highest",
+"lake": "The Mulanje massif",
+"known": "Mulanje town and its tea estates",
+"ethnic": "Lomwe",
+"crop": "Tea, grown on the slopes of Mulanje",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 20,
+"of": 28
+},
+"flagKey": "mw/MW-MU",
+"capLL": [
+[
+35.5,
+-16.033
+]
+]
+},
+{
+"iso": "MW-MW",
+"id": "MW-MW",
+"name": "Mwanza",
+"names": [
+"Mwanza",
+"Mwanza District"
+],
+"capitals": [
+"Mwanza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MW",
+"info": {
+"abbr": "MW",
+"kind": "District",
+"pop": 130949,
+"popYear": "2018",
+"area": 756,
+"flag": false,
+"facts": {
+"known": "Mwanza, on the border with Mozambique",
+"ethnic": "Mang'anja",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 27,
+"of": 28
+},
+"flagKey": "mw/MW-MW",
+"capLL": [
+[
+34.517,
+-15.617
+]
+]
+},
+{
+"iso": "MW-MZ",
+"id": "MW-MZ",
+"name": "Mzimba",
+"names": [
+"Mzimba",
+"Mzimba District"
+],
+"capitals": [
+"Mzimba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-MZ",
+"info": {
+"abbr": "MZ",
+"kind": "District",
+"pop": 1161456,
+"popYear": "2018",
+"area": 10473,
+"flag": false,
+"facts": {
+"known": "Mzuzu, the north's main city, and the Ngoni heartland",
+"city": "Mzuzu",
+"lake": "The Viphya plateau",
+"ethnic": "Ngoni and Tumbuka",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Zambia"
+],
+"areaRank": 1,
+"of": 28
+},
+"flagKey": "mw/MW-MZ",
+"capLL": [
+[
+33.6,
+-11.9
+]
+]
+},
+{
+"iso": "MW-NE",
+"id": "MW-NE",
+"name": "Neno",
+"names": [
+"Neno",
+"Neno District"
+],
+"capitals": [
+"Neno"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NE",
+"info": {
+"abbr": "NE",
+"kind": "District",
+"pop": 138291,
+"popYear": "2018",
+"area": 1561,
+"flag": false,
+"facts": {
+"known": "Neno, the district made from Mwanza in 2003",
+"ethnic": "Ngoni",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 24,
+"of": 28
+},
+"flagKey": "mw/MW-NE",
+"capLL": [
+[
+34.654,
+-15.398
+]
+]
+},
+{
+"iso": "MW-NB",
+"id": "MW-NB",
+"name": "Nkhata Bay",
+"names": [
+"Nkhata Bay",
+"Nkhata Bay District"
+],
+"capitals": [
+"Nkhata Bay"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NB",
+"info": {
+"abbr": "NB",
+"kind": "District",
+"pop": 284681,
+"popYear": "2018",
+"area": 4182,
+"flag": false,
+"facts": {
+"lake": "Nkhata Bay's coves on Lake Malawi",
+"known": "Nkhata Bay, a lakeside port",
+"ethnic": "Tonga",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"Tanzania"
+],
+"areaRank": 9,
+"of": 28
+},
+"flagKey": "mw/MW-NB",
+"notTypo": [
+"Nkhotakota"
+],
+"capLL": [
+[
+34.3,
+-11.6
+]
+]
+},
+{
+"iso": "MW-NK",
+"id": "MW-NK",
+"name": "Nkhotakota",
+"names": [
+"Nkhotakota",
+"Nkhotakota District"
+],
+"capitals": [
+"Nkhotakota"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NK",
+"info": {
+"abbr": "NK",
+"kind": "District",
+"pop": 393077,
+"popYear": "2018",
+"area": 4338,
+"flag": false,
+"facts": {
+"wonder": "Nkhotakota Wildlife Reserve",
+"historic": "Nkhotakota, an old slave-trade port, where Livingstone met the Jumbe (1863)",
+"lake": "The lake shore",
+"ethnic": "Chewa",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 7,
+"of": 28
+},
+"flagKey": "mw/MW-NK",
+"notTypo": [
+"Nkhata Bay"
+],
+"capLL": [
+[
+34.3,
+-12.916
+]
+]
+},
+{
+"iso": "MW-NS",
+"id": "MW-NS",
+"name": "Nsanje",
+"names": [
+"Nsanje",
+"Nsanje District"
+],
+"capitals": [
+"Nsanje"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NS",
+"info": {
+"abbr": "NS",
+"kind": "District",
+"pop": 299168,
+"popYear": "2018",
+"area": 1945,
+"flag": false,
+"facts": {
+"known": "Nsanje in the far south and the Elephant Marsh",
+"river": "Shire",
+"ethnic": "Sena",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 21,
+"of": 28
+},
+"flagKey": "mw/MW-NS",
+"capLL": [
+[
+35.267,
+-16.917
+]
+]
+},
+{
+"iso": "MW-NU",
+"id": "MW-NU",
+"name": "Ntcheu",
+"names": [
+"Ntcheu",
+"Ntcheu District"
+],
+"capitals": [
+"Ntcheu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NU",
+"info": {
+"abbr": "NU",
+"kind": "District",
+"pop": 659608,
+"popYear": "2018",
+"area": 3251,
+"flag": false,
+"facts": {
+"known": "Ntcheu, on the Mozambique border",
+"ethnic": "Ngoni",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 13,
+"of": 28
+},
+"flagKey": "mw/MW-NU",
+"notTypo": [
+"Ntchisi"
+],
+"capLL": [
+[
+34.633,
+-14.817
+]
+]
+},
+{
+"iso": "MW-NI",
+"id": "MW-NI",
+"name": "Ntchisi",
+"names": [
+"Ntchisi",
+"Ntchisi District"
+],
+"capitals": [
+"Ntchisi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-NI",
+"info": {
+"abbr": "NI",
+"kind": "District",
+"pop": 317069,
+"popYear": "2018",
+"area": 1709,
+"flag": false,
+"facts": {
+"wonder": "Ntchisi Forest Reserve",
+"ethnic": "Chewa",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 22,
+"of": 28
+},
+"flagKey": "mw/MW-NI",
+"notTypo": [
+"Ntcheu"
+],
+"capLL": [
+[
+33.913,
+-13.376
+]
+]
+},
+{
+"iso": "MW-PH",
+"id": "MW-PH",
+"name": "Phalombe",
+"names": [
+"Phalombe",
+"Phalombe District"
+],
+"capitals": [
+"Phalombe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-PH",
+"info": {
+"abbr": "PH",
+"kind": "District",
+"pop": 429450,
+"popYear": "2018",
+"area": 1323,
+"flag": false,
+"facts": {
+"known": "Phalombe, below the northern side of Mount Mulanje",
+"ethnic": "Lomwe",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 25,
+"of": 28
+},
+"flagKey": "mw/MW-PH",
+"capLL": [
+[
+35.654,
+-15.806
+]
+]
+},
+{
+"iso": "MW-RU",
+"id": "MW-RU",
+"name": "Rumphi",
+"names": [
+"Rumphi",
+"Rumphi District"
+],
+"capitals": [
+"Rumphi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-RU",
+"info": {
+"abbr": "RU",
+"kind": "District",
+"pop": 229161,
+"popYear": "2018",
+"area": 4560,
+"flag": false,
+"facts": {
+"lake": "The Nyika Plateau",
+"wonder": "Nyika National Park's wild flowers and zebras",
+"known": "Rumphi and the Livingstonia mission",
+"ethnic": "Tumbuka",
+"region": "Northern Region"
+},
+"coastal": false,
+"borders": [
+"Tanzania",
+"Zambia"
+],
+"areaRank": 6,
+"of": 28
+},
+"flagKey": "mw/MW-RU",
+"capLL": [
+[
+33.857,
+-11.019
+]
+]
+},
+{
+"iso": "MW-SA",
+"id": "MW-SA",
+"name": "Salima",
+"names": [
+"Salima",
+"Salima District"
+],
+"capitals": [
+"Salima"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-SA",
+"info": {
+"abbr": "SA",
+"kind": "District",
+"pop": 478346,
+"popYear": "2018",
+"area": 2151,
+"flag": false,
+"facts": {
+"lake": "Senga Bay on Lake Malawi",
+"known": "Salima and Senga Bay's beaches",
+"ethnic": "Chewa",
+"region": "Central Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 17,
+"of": 28
+},
+"flagKey": "mw/MW-SA",
+"capLL": [
+[
+34.433,
+-13.783
+]
+]
+},
+{
+"iso": "MW-TH",
+"id": "MW-TH",
+"name": "Thyolo",
+"names": [
+"Thyolo",
+"Thyolo District"
+],
+"capitals": [
+"Thyolo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-TH",
+"info": {
+"abbr": "TH",
+"kind": "District",
+"pop": 721456,
+"popYear": "2018",
+"area": 1666,
+"flag": false,
+"facts": {
+"known": "Thyolo's tea country",
+"ethnic": "Lomwe",
+"crop": "Tea and macadamia nuts",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 23,
+"of": 28
+},
+"flagKey": "mw/MW-TH",
+"capLL": [
+[
+35.14,
+-16.068
+]
+]
+},
+{
+"iso": "MW-ZO",
+"id": "MW-ZO",
+"name": "Zomba",
+"names": [
+"Zomba",
+"Zomba District"
+],
+"capitals": [
+"Zomba"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MW-ZO",
+"info": {
+"abbr": "ZO",
+"kind": "District",
+"pop": 851737,
+"popYear": "2018",
+"area": 2405,
+"flag": false,
+"facts": {
+"lake": "The Zomba Plateau",
+"historic": "Zomba, the colonial capital until 1975",
+"known": "Zomba and the university's Chancellor College",
+"ethnic": "Yao and Lomwe",
+"region": "Southern Region"
+},
+"coastal": false,
+"borders": [
+"Mozambique"
+],
+"areaRank": 16,
+"of": 28
+},
+"flagKey": "mw/MW-ZO",
+"capLL": [
+[
+35.31,
+-15.39
+]
+]
+}
+]

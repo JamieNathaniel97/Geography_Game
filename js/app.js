@@ -479,6 +479,24 @@
     bi: { a3: "BDI", name: "Burundi", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "burundi", count: 5, noFlags: true, lang: "Kirundi", cont: "Africa",
       credit: "Provinces: dissolved from geoBoundaries communes, CC BY 4.0.",
       specials: [["Lake or river", "lake"], ["Drum tradition", "drum"], ["Coffee or tea", "coffee"]] },
+    // Djibouti: 5 regions and the city of Djibouti (Natural Earth); no flag games
+    dj: { a3: "DJI", name: "Djibouti", noun: "region", nouns: "regions", Nouns: "Regions", style: "djibouti", count: 6, noFlags: true, lang: "French", cont: "Africa",
+      specials: [["Salt lake or volcanic landscape", "salt"], ["Main group", "group"], ["Port or shipping", "port"]] },
+    // Eritrea: 6 regions (Natural Earth); no flag games
+    er: { a3: "ERI", name: "Eritrea", noun: "region", nouns: "regions", Nouns: "Regions", style: "eritrea", count: 6, noFlags: true, lang: "Tigrinya", cont: "Africa",
+      specials: [["Italian colonial or ancient heritage", "heritage"], ["Main ethnic group", "ethnic"], ["Coast, islands or highland", "coast"]] },
+    // Malawi: 28 districts (Natural Earth), the 3 regions as a region filter; no flag games
+    mw: { a3: "MWI", name: "Malawi", noun: "district", nouns: "districts", Nouns: "Districts", style: "malawi", count: 28, noFlags: true, lang: "Chichewa", cont: "Africa",
+      groups: [["n", "Northern Region"], ["c", "Central Region"], ["s", "Southern Region"]],
+      specials: [["Lake, mountain or plateau", "lake"], ["Main ethnic group", "ethnic"], ["Tea, tobacco or other crop", "crop"]] },
+    // South Sudan: 10 states and the Pibor and Ruweng areas (geoBoundaries counties, credited); Abyei grey with its dispute card; no flag games (the 10 state flags on their cards)
+    ss: { a3: "SSD", name: "South Sudan", noun: "state", nouns: "states", Nouns: "States and areas", style: "southsudan", count: 12, noFlags: true, lang: "English", cont: "Africa",
+      credit: "States: geoBoundaries counties (OCHA), CC BY 3.0 IGO.",
+      specials: [["Wetland or wildlife", "wild"], ["Main ethnic group", "ethnic"], ["River or oil", "oil"]] },
+    // Somalia: the 18 regions (geoBoundaries, from OpenStreetMap, credited), Somaliland as a region filter; no flag games
+    so: { a3: "SOM", name: "Somalia", noun: "region", nouns: "regions", Nouns: "Regions", style: "somalia", count: 18, noFlags: true, lang: "Somali", cont: "Africa",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "status", groups: [["sl", "Somaliland"], ["fed", "Federal Somalia"]],
+      specials: [["Coast, port or old city", "coast"], ["Clan family or ancient site", "clan"], ["Livestock, frankincense or fishing", "livestock"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

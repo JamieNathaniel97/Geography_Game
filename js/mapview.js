@@ -293,6 +293,16 @@
     car: { name: "Central African Republic", factory: () => d3.geoTransverseMercator().rotate([-21, 0]), wrap: false, fit: true },
     // Burundi: transverse Mercator on 29.9°E
     burundi: { name: "Burundi", factory: () => d3.geoTransverseMercator().rotate([-29.9, 0]), wrap: false, fit: true },
+    // Djibouti: transverse Mercator on 42.6°E
+    djibouti: { name: "Djibouti", factory: () => d3.geoTransverseMercator().rotate([-42.6, 0]), wrap: false, fit: true },
+    // Eritrea: transverse Mercator on 39.5°E
+    eritrea: { name: "Eritrea", factory: () => d3.geoTransverseMercator().rotate([-39.5, 0]), wrap: false, fit: true },
+    // Malawi: transverse Mercator on 34.3°E
+    malawi: { name: "Malawi", factory: () => d3.geoTransverseMercator().rotate([-34.3, 0]), wrap: false, fit: true },
+    // South Sudan: transverse Mercator on 30°E
+    southsudan: { name: "South Sudan", factory: () => d3.geoTransverseMercator().rotate([-30, 0]), wrap: false, fit: true },
+    // Somalia: transverse Mercator on 46°E
+    somalia: { name: "Somalia", factory: () => d3.geoTransverseMercator().rotate([-46, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
