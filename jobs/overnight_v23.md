@@ -101,3 +101,13 @@ user's approval).
 - **Gabon:** Natural Earth's 9 (geoBoundaries' are CC BY-SA: not used). **All 9 province coats of arms on Commons**: games 5 and 6 possible with coats of arms (the plan said none).
 - **Equatorial Guinea:** **OSM admin level 4** (ODbL): the 8 provinces with Djibloho; geoBoundaries 7, Natural Earth 7. Annobón's inset: its own coast window was downloaded.
 - **Burundi:** **To check: the 2025 reform's 5 provinces aren't drawn anywhere yet** (Wikidata marks the 18 as ended, but only 2 of the new 5 have ISO codes; OSM and geoBoundaries have the 18): build the 18, the plan's fallback, and record it.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Gabon** ([Gabon_plan.md](../Gabon_plan.md)): 9 provinces, Natural Earth (public domain); the 2013 census
+  (1,811,079); **coat-of-arms games** (all 9 on Commons). Mbanié on Estuaire's card. `--maps ga`: 9 parts, all open their
+  card, no names cross-accepted, every capital has a dot, 9 coats of arms load, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2013 census, as the 2026 census (3,518,621, validated in August 2026) isn't published by province
+    yet; Estuaire's capital is Libreville (Wikidata has Akanda); coat-of-arms games on (the plan expected none).
