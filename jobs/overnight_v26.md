@@ -109,3 +109,11 @@ user's approval).
 - **Palestine:** geoBoundaries **PSE ADM2** (CC BY 4.0): the 16 governorates (ADM1 is the West Bank and Gaza: the region filter). Natural Earth has none; OSM's query found nothing.
 - **Yemen:** geoBoundaries **YEM ADM1** (ODbL): the 22 governorates with Socotra; Natural Earth 21.
 - **Kuwait:** Natural Earth's 6 and geoBoundaries KWT ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Kuwait** ([Kuwait_plan.md](../Kuwait_plan.md)): 6 governorates, Natural Earth (public domain); **the 2021 census** by
+  governorate (4,381,139); no flag games. `--maps kw`: 6 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%.

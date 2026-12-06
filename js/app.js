@@ -525,6 +525,9 @@
     sc: { a3: "SYC", name: "Seychelles", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "seychelles", count: 4, noFlags: true, lang: "Seychellois Creole", cont: "Africa",
       credit: "Island groups: geoBoundaries, CC BY 4.0.",
       specials: [["Beach or reef", "beach"], ["Wildlife", "wildlife"], ["The island group's history", "history"]] },
+    // Kuwait: 6 governorates (Natural Earth); no flag games
+    kw: { a3: "KWT", name: "Kuwait", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "kuwait", count: 6, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Island, tower or landmark", "landmark"], ["Oil field", "oil"], ["Pearling or sea heritage", "pearl"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

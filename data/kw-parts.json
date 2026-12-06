@@ -1,0 +1,291 @@
+[
+{
+"iso": "KW-AH",
+"id": "KW-AH",
+"name": "Ahmadi",
+"names": [
+"Ahmadi",
+"Ahmadi Governorate",
+"Al Ahmadi"
+],
+"capitals": [
+"Al Ahmadi",
+"Ahmadi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-AH",
+"info": {
+"abbr": "AH",
+"kind": "Governorate",
+"pop": 923043,
+"popYear": "2021",
+"area": 4433,
+"flag": false,
+"facts": {
+"known": "Al Ahmadi, the oil town built by the Kuwait Oil Company (1946), and Fahaheel",
+"company": "Kuwait Oil Company",
+"oil": "The Greater Burgan field, the world's second-largest oil field",
+"pearl": "Fahaheel's fish market and the Khiran coast",
+"local": "محافظة الأحمدي"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "kw/KW-AH",
+"capLL": [
+[
+48.083,
+29.077
+]
+]
+},
+{
+"iso": "KW-KU",
+"id": "KW-KU",
+"name": "Capital",
+"names": [
+"Capital",
+"Capital Governorate",
+"Al Asimah",
+"Asimah"
+],
+"capitals": [
+"Kuwait City",
+"Kuwait"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-KU",
+"info": {
+"abbr": "KU",
+"kind": "Governorate",
+"pop": 574839,
+"popYear": "2021",
+"area": 182,
+"flag": false,
+"facts": {
+"demonym": "Kuwaiti",
+"dialect": "Kuwaiti (Gulf) Arabic; English widely spoken",
+"dish": "Machboos (spiced rice with meat or fish)",
+"drink": "Cardamom coffee (gahwa) and sweet tea",
+"club": "Kuwait SC",
+"landmark": "The Kuwait Towers (1979)",
+"historic": "Failaka Island, with remains of Bronze Age Dilmun and the Greek town of Ikaros",
+"known": "Kuwait City, the capital, and the Seif Palace",
+"company": "Kuwait Petroleum Corporation",
+"pearl": "The dhow harbour and the Kuwait Maritime Museum",
+"local": "محافظة العاصمة"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "kw/KW-KU",
+"anchorLL": [
+48.297,
+29.45
+],
+"capLL": [
+[
+47.978,
+29.369
+]
+]
+},
+{
+"iso": "KW-FA",
+"id": "KW-FA",
+"name": "Farwaniya",
+"names": [
+"Farwaniya",
+"Farwaniya Governorate",
+"Al Farwaniyah",
+"Farwaniyah"
+],
+"capitals": [
+"Farwaniya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-FA",
+"info": {
+"abbr": "FA",
+"kind": "Governorate",
+"pop": 1110560,
+"popYear": "2021",
+"area": 198,
+"flag": false,
+"facts": {
+"known": "Farwaniya and Jleeb Al-Shuyoukh, home to many of the expatriates, and Kuwait International Airport",
+"local": "محافظة الفروانية"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "kw/KW-FA",
+"capLL": [
+[
+47.958,
+29.278
+]
+]
+},
+{
+"iso": "KW-HA",
+"id": "KW-HA",
+"name": "Hawalli",
+"names": [
+"Hawalli",
+"Hawalli Governorate",
+"Hawally"
+],
+"capitals": [
+"Hawalli",
+"Hawally"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-HA",
+"info": {
+"abbr": "HA",
+"kind": "Governorate",
+"pop": 926170,
+"popYear": "2021",
+"area": 83,
+"flag": false,
+"facts": {
+"known": "Salmiya and Hawalli, the busiest districts",
+"landmark": "The Scientific Center and Marina Mall in Salmiya",
+"club": "Qadsia SC",
+"local": "محافظة حولي"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "kw/KW-HA",
+"anchorLL": [
+48.032,
+29.325
+],
+"capLL": [
+[
+48.029,
+29.333
+]
+]
+},
+{
+"iso": "KW-JA",
+"id": "KW-JA",
+"name": "Jahra",
+"names": [
+"Jahra",
+"Jahra Governorate",
+"Al Jahra",
+"Al Jahrah"
+],
+"capitals": [
+"Al Jahra",
+"Jahra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-JA",
+"info": {
+"abbr": "JA",
+"kind": "Governorate",
+"pop": 566861,
+"popYear": "2021",
+"area": 12296,
+"flag": false,
+"facts": {
+"known": "Al Jahra and the desert north, with Bubiyan and Warbah islands",
+"historic": "The Red Fort at Jahra, of the battle of 1920",
+"landmark": "Bubiyan, Kuwait's largest island",
+"oil": "The northern fields of Raudhatain and Sabriya",
+"local": "محافظة الجهراء"
+},
+"coastal": true,
+"borders": [
+"Iraq",
+"Saudi Arabia"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "kw/KW-JA",
+"capLL": [
+[
+47.658,
+29.337
+]
+]
+},
+{
+"iso": "KW-MU",
+"id": "KW-MU",
+"name": "Mubarak Al-Kabeer",
+"names": [
+"Mubarak Al-Kabeer",
+"Mubarak Al-Kabeer Governorate",
+"Mubarak Al Kabeer",
+"Mubarak al-Kabir"
+],
+"capitals": [
+"Mubarak Al-Kabeer"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "KW-MU",
+"info": {
+"abbr": "MU",
+"kind": "Governorate",
+"pop": 279666,
+"popYear": "2021",
+"area": 101,
+"flag": false,
+"facts": {
+"known": "The newest governorate (1999), named after Mubarak the Great",
+"historic": "Mubarak Al-Sabah, 'the Great', who signed the 1899 treaty with Britain",
+"local": "محافظة مبارك الكبير"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "kw/KW-MU",
+"anchorLL": [
+48.06,
+29.261
+],
+"capLL": [
+[
+48.066,
+29.193
+]
+]
+}
+]
