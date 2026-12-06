@@ -44,7 +44,7 @@ T.run(async () => {
     mz: [[[32.58, -25.92], "Maputo City"], [[32.3, -25.5], "Maputo Province"]],
     mn: [[[106.92, 47.92], "Ulaanbaatar"]], ao: [[[12.4, -5.0], "Cabinda"], [[13.7, -9.6], "Icolo e Bengo"]],
     la: [[[102.6, 17.97], "Vientiane Prefecture"]], af: [[[69.6, 35.35], "Panjshir"], [[66.0, 33.8], "Daykundi"], [[69.3, 33.6], "Paktia"]],
-    py: [[[-57.6, -25.29], "Asunción"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
+    py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
   for (const [ll, want] of SPOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);

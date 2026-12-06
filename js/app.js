@@ -389,6 +389,9 @@
     // Paraguay: 17 departments and Asunción; games 5 and 6 use the flags
     py: { a3: "PRY", name: "Paraguay", noun: "department", nouns: "departments", Nouns: "Departments", style: "paraguay", count: 18, lang: "Guaraní", cont: "South America",
       specials: [["Guaraní name", "guarani"], ["Jesuit mission or colonial heritage", "mission"], ["Chaco, river or wetland", "chaco"]] },
+    // Nicaragua: 15 departments and 2 autonomous regions, the Corn Islands in an oval; no flag games (15 flags of 17, on their cards)
+    ni: { a3: "NIC", name: "Nicaragua", noun: "department", nouns: "departments", Nouns: "Departments", style: "nicaragua", count: 17, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Volcano or lake", "volcano"], ["Colonial city", "colonial"], ["Caribbean coast peoples", "coast"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

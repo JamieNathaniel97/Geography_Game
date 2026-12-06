@@ -123,3 +123,9 @@ Built on the `overnight3` branch (the user: "do v19"), one commit per country, n
   cross-accepted, every capital has a dot, 18 flags, tap accuracy 100% / 100% / 100%; Asunción taps right.
   - Decisions to check: the census's final figures from the list article (Wikidata's are the preliminary ones). The
     Guaraní meanings are given only where well known.
+- **Nicaragua** ([Nicaragua_plan.md](../Nicaragua_plan.md)): 15 departments and 2 autonomous regions, Natural Earth cut
+  to the land (its departments cover the lakes); INIDE's 2023 estimates (6,803,888); no flag games; the Corn Islands in
+  an oval. `--maps ni`: 17 parts, all open their card, no names cross-accepted, every capital has a dot, tap accuracy
+  100% / 100% / 100%; the Corn Islands tap right.
+  - Decisions to check: the parts are cut to the land (FIT_LIGHT); without it, 11% of the mid-zoom taps landed on Lake
+    Nicaragua or Lake Managua. The same option could lift El Salvador's (97%) and Armenia's and Jordan's (99%) lake taps.
