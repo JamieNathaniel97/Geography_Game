@@ -112,3 +112,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 
 - **Luxembourg** ([Luxembourg_plan.md](../Luxembourg_plan.md)): 12 cantons, geoBoundaries (ODbL); STATEC, 1 January 2026
   (690,959); no flag games (one coat of arms on Commons). `--maps lu`: all pass, tap accuracy 100% / 100% / 100%.
+- **Malta** ([Malta_plan.md](../Malta_plan.md)): the 6 regions, geoBoundaries councils (public domain) dissolved; the 2021 census
+  (519,562); Comino an oval; no flag games. `--maps mt`: all pass, tap accuracy 100% / 98.3% / 100% (one ×2.5 sample on a border).
+  - Decisions to check: geoBoundaries swaps Xgħajra and Xagħra (corrected).

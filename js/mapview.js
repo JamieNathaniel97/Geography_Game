@@ -343,6 +343,8 @@
     northkorea: { name: "North Korea", factory: () => d3.geoTransverseMercator().rotate([-127.3, 0]), wrap: false, fit: true },
     // Luxembourg: transverse Mercator on 6.1°E
     luxembourg: { name: "Luxembourg", factory: () => d3.geoTransverseMercator().rotate([-6.1, 0]), wrap: false, fit: true },
+    // Malta: transverse Mercator on 14.4°E
+    malta: { name: "Malta", factory: () => d3.geoTransverseMercator().rotate([-14.4, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

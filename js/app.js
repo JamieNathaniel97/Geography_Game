@@ -569,6 +569,9 @@
     lu: { a3: "LUX", name: "Luxembourg", noun: "canton", nouns: "cantons", Nouns: "Cantons", style: "luxembourg", count: 12, noFlags: true, lang: "Luxembourgish",
       credit: "Cantons: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Castle", "castle"], ["Valley or forest", "valley"], ["Wine or banking", "wine"]] },
+    // Malta: the 5 regions of 2021 and Gozo (geoBoundaries councils, dissolved); Comino an oval; no flag games
+    mt: { a3: "MLT", name: "Malta", noun: "region", nouns: "regions", Nouns: "Regions", style: "malta", count: 6, noFlags: true, lang: "Maltese",
+      specials: [["Prehistoric temple or fortress", "temple"], ["Bay, lagoon or cliff", "bay"], ["Knights' or wartime heritage", "knights"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
