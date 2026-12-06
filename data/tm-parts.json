@@ -1,0 +1,421 @@
+[
+{
+"iso": "TM-A",
+"id": "TM-A",
+"name": "Ahal",
+"names": [
+"Ahal",
+"Ahal Region",
+"Ahal Province",
+"Ahal welaýaty",
+"Akhal"
+],
+"capitals": [
+"Arkadag",
+"Arkadag şäheri"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-A",
+"info": {
+"abbr": "A",
+"kind": "Region",
+"pop": 886845,
+"popYear": "2022",
+"area": 97496,
+"flag": false,
+"facts": {
+"known": "The Kopet Dag foothills and Arkadag, the new city that became Ahal's seat in 2023",
+"desert": "The Darvaza gas crater (\"Door to Hell\"), burning since 1971",
+"horse": "The Akhal-Teke horse, bred in the Ahal oasis",
+"wonder": "The Kow Ata underground lake",
+"local": "Ahal welaýaty",
+"lang": "Turkmen"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"Iran"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "tm/TM-A",
+"capLL": [
+[
+58.1,
+37.9
+]
+]
+},
+{
+"iso": "TM-S",
+"id": "TM-S",
+"name": "Ashgabat",
+"names": [
+"Ashgabat",
+"Ashgabat Region",
+"Ashgabat Province",
+"Ashgabat welaýaty",
+"Aşgabat",
+"Ashkhabad"
+],
+"capitals": [
+"Ashgabat",
+"Aşgabat",
+"Ashkhabad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-S",
+"info": {
+"abbr": "S",
+"kind": "Capital city",
+"pop": 1030063,
+"popYear": "2022",
+"area": 979,
+"flag": false,
+"facts": {
+"demonym": "Turkmen",
+"dialect": "Turkmen; Russian widely understood",
+"dish": "Plov (palaw) and dograma (bread, meat and onion soup)",
+"drink": "Green tea and chal (fermented camel's milk)",
+"club": "FC Ahal and Altyn Asyr",
+"landmark": "The white marble city: the Neutrality Monument and the Independence Monument",
+"historic": "Rebuilt after the 1948 earthquake, which destroyed the city",
+"known": "Ashgabat, the capital, with the most white marble buildings in the world (Guinness record)",
+"silk": "Nisa, the early Parthian capital, now inside the city (UNESCO)",
+"horse": "The Akhal-Teke horse, on the national emblem",
+"unesco": "Parthian Fortresses of Nisa",
+"local": "Aşgabat",
+"lang": "Turkmen"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "tm/TM-S",
+"capLL": [
+[
+58.383,
+37.95
+]
+],
+"isles": [
+{
+"center": [
+58.38,
+37.95
+],
+"ring": [
+[
+58.63,
+37.95
+],
+[
+58.621,
+38.002
+],
+[
+58.597,
+38.05
+],
+[
+58.557,
+38.091
+],
+[
+58.505,
+38.123
+],
+[
+58.445,
+38.143
+],
+[
+58.38,
+38.15
+],
+[
+58.315,
+38.143
+],
+[
+58.255,
+38.123
+],
+[
+58.203,
+38.091
+],
+[
+58.163,
+38.05
+],
+[
+58.139,
+38.002
+],
+[
+58.13,
+37.95
+],
+[
+58.139,
+37.898
+],
+[
+58.163,
+37.85
+],
+[
+58.203,
+37.809
+],
+[
+58.255,
+37.777
+],
+[
+58.315,
+37.757
+],
+[
+58.38,
+37.75
+],
+[
+58.445,
+37.757
+],
+[
+58.505,
+37.777
+],
+[
+58.557,
+37.809
+],
+[
+58.597,
+37.85
+],
+[
+58.621,
+37.898
+]
+]
+}
+]
+},
+{
+"iso": "TM-B",
+"id": "TM-B",
+"name": "Balkan",
+"names": [
+"Balkan",
+"Balkan Region",
+"Balkan Province",
+"Balkan welaýaty"
+],
+"capitals": [
+"Balkanabat",
+"Nebit Dag"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-B",
+"info": {
+"abbr": "B",
+"kind": "Region",
+"pop": 529895,
+"popYear": "2022",
+"area": 154681,
+"flag": false,
+"facts": {
+"known": "Balkanabat, Turkmenbashi port and the Caspian coast",
+"horse": "Oil and gas of the Caspian shore",
+"desert": "The Yangykala canyon",
+"historic": "Dehistan, a medieval town on the Silk Road",
+"local": "Balkan welaýaty",
+"lang": "Turkmen"
+},
+"coastal": true,
+"borders": [
+"Iran",
+"Kazakhstan",
+"Uzbekistan"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "tm/TM-B",
+"capLL": [
+[
+54.367,
+39.517
+]
+]
+},
+{
+"iso": "TM-D",
+"id": "TM-D",
+"name": "Daşoguz",
+"names": [
+"Daşoguz",
+"Dasoguz",
+"Daşoguz Region",
+"Daşoguz Province",
+"Daşoguz welaýaty",
+"Dashoguz",
+"Dashhowuz"
+],
+"capitals": [
+"Daşoguz",
+"Dasoguz",
+"Dashoguz",
+"Dashhowuz"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-D",
+"info": {
+"abbr": "D",
+"kind": "Region",
+"pop": 1550354,
+"popYear": "2022",
+"area": 73547,
+"flag": false,
+"facts": {
+"known": "Daşoguz and the north, by the Amu Darya delta",
+"silk": "Kunya-Urgench, the old capital of Khwarezm (UNESCO)",
+"unesco": "Kunya-Urgench",
+"local": "Daşoguz welaýaty",
+"lang": "Turkmen"
+},
+"coastal": false,
+"borders": [
+"Uzbekistan"
+],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "tm/TM-D",
+"capLL": [
+[
+59.967,
+41.833
+]
+]
+},
+{
+"iso": "TM-L",
+"id": "TM-L",
+"name": "Lebap",
+"names": [
+"Lebap",
+"Lebap Region",
+"Lebap Province",
+"Lebap welaýaty"
+],
+"capitals": [
+"Türkmenabat",
+"Turkmenabat",
+"Chardzhou"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-L",
+"info": {
+"abbr": "L",
+"kind": "Region",
+"pop": 1447298,
+"popYear": "2022",
+"area": 93774,
+"flag": false,
+"facts": {
+"known": "Türkmenabat and the Amu Darya valley",
+"river": "The Amu Darya",
+"wonder": "The Köýtendag mountains and their dinosaur footprints, near the highest point",
+"high": "Aýrybaba, 3,139 m",
+"local": "Lebap welaýaty",
+"lang": "Turkmen"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"Uzbekistan"
+],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "tm/TM-L",
+"capLL": [
+[
+63.583,
+39.083
+]
+]
+},
+{
+"iso": "TM-M",
+"id": "TM-M",
+"name": "Mary",
+"names": [
+"Mary",
+"Mary Region",
+"Mary Province",
+"Mary welaýaty"
+],
+"capitals": [
+"Mary",
+"Merv"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TM-M",
+"info": {
+"abbr": "M",
+"kind": "Region",
+"pop": 1613386,
+"popYear": "2022",
+"area": 87049,
+"flag": false,
+"facts": {
+"known": "Mary and the Murghab oasis",
+"silk": "Ancient Merv, one of the largest cities in the world in the 12th century (UNESCO)",
+"unesco": "State Historical and Cultural Park \"Ancient Merv\"",
+"horse": "The Galkynysh gas field, one of the largest in the world",
+"desert": "The Karakum desert",
+"local": "Mary welaýaty",
+"lang": "Turkmen"
+},
+"coastal": false,
+"borders": [
+"Afghanistan"
+],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "tm/TM-M",
+"capLL": [
+[
+61.833,
+37.6
+]
+]
+}
+]

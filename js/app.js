@@ -557,6 +557,10 @@
     // Tajikistan: 2 regions, Gorno-Badakhshan, Dushanbe and the Districts of Republican Subordination (Natural Earth); no flag games
     tj: { a3: "TJK", name: "Tajikistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "tajikistan", count: 5, noFlags: true, lang: "Tajik", cont: "Asia",
       specials: [["Mountain, lake or road", "peak"], ["Main group", "ethnic"], ["River or dam", "dam"]] },
+    // Turkmenistan: 5 regions and Ashgabat (OpenStreetMap); Arkadag not drawn yet; no flag games
+    tm: { a3: "TKM", name: "Turkmenistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "turkmenistan", count: 6, noFlags: true, lang: "Turkmen", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or crater", "desert"], ["Ancient Silk Road city", "silk"], ["Horse, carpet or gas", "horse"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

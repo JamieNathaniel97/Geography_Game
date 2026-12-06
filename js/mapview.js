@@ -337,6 +337,8 @@
     timorleste: { name: "Timor-Leste", factory: () => d3.geoTransverseMercator().rotate([-125.7, 0]), wrap: false, fit: true },
     // Tajikistan: transverse Mercator on 71°E
     tajikistan: { name: "Tajikistan", factory: () => d3.geoTransverseMercator().rotate([-71.0, 0]), wrap: false, fit: true },
+    // Turkmenistan: transverse Mercator on 59.4°E
+    turkmenistan: { name: "Turkmenistan", factory: () => d3.geoTransverseMercator().rotate([-59.4, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

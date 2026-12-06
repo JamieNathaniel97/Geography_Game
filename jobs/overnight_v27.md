@@ -117,3 +117,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Tajikistan** ([Tajikistan_plan.md](../Tajikistan_plan.md)): 5 units, Natural Earth (public domain); the 2024 estimates
   (10,288,300); a circle for Dushanbe; Vorukh drawn as Sughd's; Tajik Cyrillic names; no flag games. `--maps tj`: all pass,
   tap accuracy 100% / 100% / 100%.
+- **Turkmenistan** ([Turkmenistan_plan.md](../Turkmenistan_plan.md)): 5 regions and Ashgabat, OpenStreetMap (ODbL); the 2022 census
+  (7,057,841; doubted); a circle for Ashgabat; no flag games. `--maps tm`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **Arkadag isn't drawn** (no outline in OpenStreetMap yet; 567 people in the census): Ahal's seat and a line on its card.
