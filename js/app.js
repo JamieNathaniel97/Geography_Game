@@ -497,6 +497,9 @@
     so: { a3: "SOM", name: "Somalia", noun: "region", nouns: "regions", Nouns: "Regions", style: "somalia", count: 18, noFlags: true, lang: "Somali", cont: "Africa",
       credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "status", groups: [["sl", "Somaliland"], ["fed", "Federal Somalia"]],
       specials: [["Coast, port or old city", "coast"], ["Clan family or ancient site", "clan"], ["Livestock, frankincense or fishing", "livestock"]] },
+    // Eswatini: 4 regions (Natural Earth); no flag games
+    sz: { a3: "SWZ", name: "Eswatini", noun: "region", nouns: "regions", Nouns: "Regions", style: "eswatini", count: 4, noFlags: true, lang: "siSwati", cont: "Africa",
+      specials: [["Ceremony", "ceremony"], ["Nature reserve", "reserve"], ["Sugar or forestry", "crop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

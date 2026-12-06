@@ -119,3 +119,12 @@ user's approval).
 - **Comoros:** Natural Earth's 3 and geoBoundaries COM ADM1 (ODbL) agree. Mayotte grey from the disputes layer. **All 3 island flags on Commons.**
 - **Mauritius:** geoBoundaries **MUS ADM1** (ODbL): the 9 districts, Rodrigues, Agaléga and Cargados Carajos (12); Natural Earth 16 (old). The Chagos: check the treaty at build time.
 - **Seychelles:** geoBoundaries **SYC ADM2** (CC BY): 8 units (check they're the island groups); ADM1 the 27 districts (CC BY, for later).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight4` branch (the user: "merge then do next"), one commit per country, not pushed.
+
+- **Eswatini** ([Eswatini_plan.md](../Eswatini_plan.md)): 4 regions, Natural Earth (public domain); the 2017 census
+  (1,093,238); no flag games. `--maps sz`: 4 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; South Africa's map still passes.
+  - Decisions to check: the 2017 census rather than the list article's unexplained "2023" figures.

@@ -1,0 +1,183 @@
+[
+{
+"iso": "SZ-HH",
+"id": "SZ-HH",
+"name": "Hhohho",
+"names": [
+"Hhohho",
+"Hhohho Region"
+],
+"capitals": [
+"Mbabane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SZ-HH",
+"info": {
+"abbr": "HH",
+"kind": "Region",
+"pop": 320651,
+"popYear": "2017",
+"area": 3625,
+"flag": false,
+"facts": {
+"demonym": "Swazi (liSwati)",
+"dialect": "siSwati and English",
+"dish": "Sishwala (maize porridge) with meat stew",
+"drink": "Umcombotsi (sorghum beer) and marula beer",
+"club": "Mbabane Swallows and Mbabane Highlanders",
+"landmark": "Sibebe Rock, one of the world's largest granite domes",
+"high": "Emlembe (1,862 m), Eswatini's highest",
+"festival": "Incwala, the kingship ceremony (December–January)",
+"known": "Mbabane, the administrative capital, and Lobamba, the royal and legislative capital",
+"ceremony": "Umhlanga, the reed dance, at the royal village of Ludzidzini",
+"reserve": "Malolotja Nature Reserve",
+"crop": "Pine plantations round Piggs Peak"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 4,
+"of": 4
+},
+"flagKey": "sz/SZ-HH",
+"capLL": [
+[
+31.137,
+-26.317
+]
+]
+},
+{
+"iso": "SZ-LU",
+"id": "SZ-LU",
+"name": "Lubombo",
+"names": [
+"Lubombo",
+"Lubombo Region",
+"Lebombo"
+],
+"capitals": [
+"Siteki"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SZ-LU",
+"info": {
+"abbr": "LU",
+"kind": "Region",
+"pop": 212531,
+"popYear": "2017",
+"area": 5849,
+"flag": false,
+"facts": {
+"known": "Siteki and the lowveld",
+"reserve": "Hlane Royal National Park and Mlawula Nature Reserve",
+"crop": "Sugar cane round Big Bend and Mhlume"
+},
+"coastal": false,
+"borders": [
+"Mozambique",
+"South Africa"
+],
+"areaRank": 1,
+"of": 4
+},
+"flagKey": "sz/SZ-LU",
+"capLL": [
+[
+31.95,
+-26.45
+]
+]
+},
+{
+"iso": "SZ-MA",
+"id": "SZ-MA",
+"name": "Manzini",
+"names": [
+"Manzini",
+"Manzini Region"
+],
+"capitals": [
+"Manzini"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SZ-MA",
+"info": {
+"abbr": "MA",
+"kind": "Region",
+"pop": 355945,
+"popYear": "2017",
+"area": 4094,
+"flag": false,
+"facts": {
+"known": "Manzini, the biggest town, and the factories of Matsapha",
+"historic": "The Ezulwini Valley, between the two capitals"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 2,
+"of": 4
+},
+"flagKey": "sz/SZ-MA",
+"capLL": [
+[
+31.38,
+-26.495
+]
+]
+},
+{
+"iso": "SZ-SH",
+"id": "SZ-SH",
+"name": "Shiselweni",
+"names": [
+"Shiselweni",
+"Shiselweni Region"
+],
+"capitals": [
+"Nhlangano"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SZ-SH",
+"info": {
+"abbr": "SH",
+"kind": "Region",
+"pop": 204111,
+"popYear": "2017",
+"area": 3787,
+"flag": false,
+"facts": {
+"known": "Nhlangano and the south",
+"historic": "Shiselweni, the first home of the Swazi kingdom (18th century)"
+},
+"coastal": false,
+"borders": [
+"South Africa"
+],
+"areaRank": 3,
+"of": 4
+},
+"flagKey": "sz/SZ-SH",
+"capLL": [
+[
+31.2,
+-27.117
+]
+]
+}
+]
