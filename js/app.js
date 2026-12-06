@@ -701,10 +701,23 @@
   // `order` holds the countries still to answer. Find the country: the arrows move through it with no penalty.
   let order = [], idx = 0, target = null, nGood = 0, nBad = 0, finished = false, gaveUp = false, total = 0, reviewSel = null;
   let startTime = 0, endTime = 0;
+  // capitals games: parts that share their capital are one question (Greater London and the City of London; Aberdeen City
+  // and Aberdeenshire; Minsk City and Minsk Region, run from Minsk; the user, 2026-12-06): either part answers it, and
+  // both turn green or red together. `order` holds one of them.
+  let capTwins = new Map();
+  const twinsOf = c => capTwins.get(c.iso) || [c];
+  const mark = (c, st) => twinsOf(c).forEach(t => { if (!state[t.iso]) state[t.iso] = st; });
 
   function newGame() {
     Object.keys(state).forEach(k => delete state[k]);
     let list = regionCountries();
+    capTwins = new Map();
+    if (caps() && !isAirports()) {
+      const by = new Map();
+      list.forEach(c => { const k = capital(c).trim().toLowerCase(); if (k) { if (!by.has(k)) by.set(k, []); by.get(k).push(c); } });
+      by.forEach(g => { if (g.length > 1) g.forEach(c => capTwins.set(c.iso, g)); });
+      list = list.filter(c => twinsOf(c)[0] === c);
+    }
     if (S.weak && isFind()) list = weakest(list, WEAK_COUNT);
     total = list.length;
     order = d3.shuffle(list); idx = 0; nGood = nBad = 0; finished = gaveUp = false; selected = null; reviewSel = null; $("reviewBar").hidden = true;
@@ -751,7 +764,7 @@
     if (timeLimit && !finished && shown <= 0) timeUp();
   }
   function timeUp() {
-    order.forEach(c => { if (!state[c.iso]) { state[c.iso] = "bad"; nBad++; } });
+    order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
     order = []; gaveUp = "time"; selected = null; $("nameInput").blur();
     finish();
   }
@@ -849,13 +862,14 @@
     if (isName()) { tapName(c, view); return; }
     if (!target || state[c.iso] === "good" || state[c.iso] === "bad") return; // already-correct (green) and missed (red) countries do nothing
     // the next country appears instantly; the map keeps the green/red result
-    GG.Stats.answer(S.mode, target.iso, c === target);
-    if (c === target) { state[c.iso] = "good"; nGood++; }
+    const hit = twinsOf(target).includes(c); // (a capital two parts share: either part)
+    GG.Stats.answer(S.mode, target.iso, hit);
+    if (hit) { mark(target, "good"); nGood++; }
     else {
-      state[target.iso] = "bad"; nBad++;
+      mark(target, "bad"); nBad++;
       flashing[c.iso] = true; // the tapped country flashes yellow once
       setTimeout(() => { delete flashing[c.iso]; redraw(); }, 450);
-      toast(isAirports() ? `Missed: ${target.code} is ${target.info.full}` : S.mode === "findflag" ? `Missed: that was the ${emblem()} of ${target.name}` : caps() ? `Missed: ${capital(target)} is in ${target.name}` : "Missed: " + target.name,
+      toast(isAirports() ? `Missed: ${target.code} is ${target.info.full}` : S.mode === "findflag" ? `Missed: that was the ${emblem()} of ${target.name}` : caps() ? `Missed: ${capital(target)} is in ${twinsOf(target).map(t => t.name).join(" and ")}` : "Missed: " + target.name,
         caps() || S.mode === "findflag" ? 2400 : 1800);
     }
     if (inset && view === inset) closeInset();
@@ -957,8 +971,9 @@
     if (!match) return; // no reaction until it's right
     // accepted with a typo: show how it was typed and how it's spelled
     if (!match.exact) toast(`You typed “${typed.trim()}” — it's spelled “${match.name}”`, 4000);
-    state[selected.iso] = "good"; nGood++;
-    order = order.filter(c => c !== selected);
+    const tw = twinsOf(selected);
+    mark(selected, "good"); nGood++;
+    order = order.filter(c => !tw.includes(c));
     selected = null;
     $("nameInput").value = "";
     if (!prompted()) $("nameInput").blur();
@@ -989,7 +1004,7 @@
       giveUpTimer = setTimeout(resetGiveUp, 3000);
       return;
     }
-    order.forEach(c => { if (!state[c.iso]) { state[c.iso] = "bad"; nBad++; } });
+    order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
     order = []; gaveUp = true; selected = null; $("nameInput").blur();
     finish();
   };
@@ -2406,12 +2421,15 @@
     pick.learn = S.mode === "explore"; pick.earth = S.mode === "earth";
     pick.mode = S.mode === "explore" ? (prefs.game && prefs.game.mode !== "explore" ? prefs.game.mode : "find") : S.mode;
     pick.region = S.region; pick.view = S.region === "world" ? main.mode : "globe"; pick.data = S.data;
-    pick.tab = "world"; // the menu always opens on Game › World (2026-11-18)
     const mapData = S.data === "ukc" ? "uk" : S.data; // both county sets are one entry in the list
     pick.country = S.data === "world" ? null : /-ire$/.test(S.region) ? "IRL"
-      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData) || null;
+      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || COUNTRY_MAPS[k].data === S.data) || null;
     pick.cd = !!S.cd; pick.ut = S.ut !== false;
-    if (S.data !== "world") { pick.data = "world"; pick.region = "world"; pick.view = "globe"; pick.country = null; }
+    // a game on a country's map: the menu opens on that country's page, with the region played (the user, 2026-12-06);
+    // anything else opens on Game › World
+    const inCountry = !!pick.country && !pick.learn && !pick.earth;
+    pick.tab = inCountry ? "countries" : "world";
+    if (S.data !== "world" && !inCountry) { pick.data = "world"; pick.region = "world"; pick.view = "globe"; pick.country = null; }
     if (!MODE_NAMES[pick.mode]) pick.mode = "find"; // (after a History game)
     if (!$("countryList").childElementCount) buildCountryList();
     segSelect($("segGame"), pick.mode); segSelect($("regions"), pick.region); setViewSwitch();
@@ -2917,7 +2935,8 @@
     buildRegionButtons();
     GG.debug = { main, geo, startGame, preload: d => DATASETS[d].load(), inset: () => insetView,
       datasets: () => Object.keys(DATASETS).filter(isCountryMap).map(d => [d, DATASETS[d].region]), // (tests/: every country map)
-      get geoUS() { return geos.us || null; }, get geoCA() { return geos.ca || null; } };
+      get geoUS() { return geos.us || null; }, get geoCA() { return geos.ca || null; },
+      quiz: () => ({ order, total, target, state, twins: c => twinsOf(c) }) };
     setViewButton();
     // testing hooks: ?region=europe&view=flat starts that game; ?at=lon,lat,span and ?terrain=1 adjust the view
     if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {

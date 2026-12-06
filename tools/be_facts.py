@@ -93,7 +93,7 @@ SET2 = dict(
     code="ber", prefix="BER",
     groups={"VLG": ["VAN", "VOV", "VBR", "VLI", "VWV"], "WAL": ["WHT", "WLG", "WLX", "WNA", "WBR"], "BRU": ["BRU"]},
     parts={
-        "VLG": dict(lang="Dutch", name="Flanders", names=["Flemish Region", "Vlaanderen", "Flandre", "Flandern", "Vlaams Gewest"], capital="",
+        "VLG": dict(lang="Dutch", name="Flanders", names=["Flemish Region", "Vlaanderen", "Flandre", "Flandern", "Vlaams Gewest"], capital="Brussels",
                     capNote="Brussels (the Flemish government sits in Brussels, outside the region)", pop=6864766, area=13625, kind="Region"),
         "WAL": dict(lang="French", name="Wallonia", names=["Walloon Region", "Wallonie", "Wallonien", "Walloon"], capital="Namur", capAlt=["Namen"],
                     pop=3704990, area=16901, kind="Region"),

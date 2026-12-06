@@ -1,4 +1,5 @@
-// The fixes of 2026-11-27: a missed (red) country doesn't count as a guess; Ireland has its own page; the Countries list
+// The fixes of 2026-11-27 (and 2026-12-06: capitals two parts share are one question; the menu goes back to the country
+// you were playing): a missed (red) country doesn't count as a guess; Ireland has its own page; the Countries list
 // is alphabetical in each continent; the historic counties are in Learning mode only.
 T.run(async () => {
   const { $, W } = T;
@@ -50,4 +51,34 @@ T.run(async () => {
   T.check("Learning mode: Ireland opens on its counties", /^ukc?$/.test(GG.debug.geo.kind), GG.debug.geo.kind);
   T.eq("Learning mode: Ireland's back button", $("worldBtn").textContent, "‹ World map");
   T.eq("stats: the UK has one tab", [...$("statsData").querySelectorAll("button")].map(b => b.dataset.v).filter(v => /^uk/.test(v)).join(","), "ukc");
+  // 2026-12-06: in the capitals games, parts that share a capital are one question (Minsk City and Minsk Region, run from
+  // Minsk; Greater London and the City of London), either part answers it and both turn green
+  const byRegion = (GG.debug.datasets().find(d => d[0] === "by") || [])[1];
+  await T.start("findcap", byRegion, "flat", "by"); await W(500);
+  let q = GG.debug.quiz();
+  T.eq("Belarus by capital: 6 questions for 7 parts (Minsk once)", q.total, 6);
+  const minskCity = GG.debug.geo.countries.find(c => c.name === "Minsk City"), minskReg = GG.debug.geo.countries.find(c => c.name === "Minsk Region");
+  T.eq("…Minsk City and Minsk Region are one question", q.twins(minskCity).length, 2);
+  for (let i = 0; i < 8 && !q.twins(GG.debug.quiz().target).includes(minskReg); i++) { $("fwd").click(); await W(100); }
+  q = GG.debug.quiz();
+  if (T.check("…Minsk comes round", q.twins(q.target).includes(minskReg))) {
+    const other = q.target === minskReg ? minskCity : minskReg;
+    m.lookAt(other.anchor[0], other.anchor[1], 1.2, false); await W(500);
+    const pt = T.screenOf(other.anchor); T.tap(pt[0], pt[1]); await W(400);
+    T.check("…a tap on the other part answers it, and both turn green", q.state[minskCity.iso] === "good" && q.state[minskReg.iso] === "good",
+      `${q.state[minskCity.iso]} / ${q.state[minskReg.iso]}`);
+  }
+  // the menu opens on the country you were playing (its page, with the game chosen)
+  $("menuBtn").click(); await W(300);
+  T.check("the menu goes back to Belarus's page", !$("countryPage").hidden && $("cpName").textContent === "Belarus", $("cpName").textContent);
+  T.check("…with Find by capital chosen", !!$("cpGames").querySelector('[data-v="findcap"].on, [data-v="findcap"][aria-pressed="true"]'));
+  $("setupClose").click(); await W(300);
+  const ukcRegion = (GG.debug.datasets().find(d => d[0] === "ukc") || [])[1] || "ukc";
+  await T.start("findcap", ukcRegion, "flat", "ukc"); await W(500);
+  const twinNames = n => { const c = GG.debug.geo.countries.find(x => x.name === n); return c ? GG.debug.quiz().twins(c).map(t => t.name).sort().join(" + ") : "(none)"; };
+  T.check("Britain by county town: London is one question", /City of London/.test(twinNames("Greater London")) && /Greater London/.test(twinNames("Greater London")), twinNames("Greater London"));
+  T.check("…and Aberdeen", twinNames("Aberdeenshire").includes("City of Aberdeen"), twinNames("Aberdeenshire"));
+  $("menuBtn").click(); await W(300);
+  T.check("the menu goes back to the UK's page", !$("countryPage").hidden && $("cpName").textContent === "Britain & Ireland", $("cpName").textContent);
+  $("setupClose").click(); await W(300);
 });

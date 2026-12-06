@@ -11,7 +11,9 @@
 "Stredocesky kraj",
 "Středočeský"
 ],
-"capitals": [],
+"capitals": [
+"Prague"
+],
 "cont": [
 "Europe"
 ],
@@ -50,7 +52,16 @@
 "of": 14
 },
 "flagKey": "cz/CZ-ST",
-"capLL": []
+"anchorLL": [
+15.006,
+50.005
+],
+"capLL": [
+[
+14.464,
+50.085
+]
+]
 },
 {
 "iso": "CZ-KR",

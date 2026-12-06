@@ -15,7 +15,7 @@ PARTS = {
     "PR": dict(name="Prague", names=["Praha", "Hlavní město Praha"], capital="Prague", capAlt=["Praha"], pop=1407084, area=496,
                kind="Capital city", flagIso="CZ-10"),
     "ST": dict(name="Central Bohemian Region", names=["Central Bohemia", "Central Bohemian", "Středočeský kraj", "Stredocesky kraj", "Středočeský"],
-               capital="", capNote="Prague (its offices are in Prague, which isn't part of the region)", pop=1477134, area=10929,
+               capital="Prague", capNote="Prague (its offices are in Prague, which isn't part of the region)", pop=1477134, area=10929,
                kind="Region", flagIso="CZ-20"),
     "JC": dict(name="South Bohemian Region", names=["South Bohemia", "South Bohemian", "Jihočeský kraj", "Jihocesky kraj", "Jihočeský"],
                capital="České Budějovice", capAlt=["Ceske Budejovice", "Budweis"], pop=652896, area=10058, kind="Region", flagIso="CZ-31"),

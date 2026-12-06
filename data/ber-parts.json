@@ -73,7 +73,9 @@
 "Flandern",
 "Vlaams Gewest"
 ],
-"capitals": [],
+"capitals": [
+"Brussels"
+],
 "cont": [
 "Europe"
 ],
@@ -115,7 +117,12 @@
 "of": 3
 },
 "flagKey": "be/BER-VLG",
-"capLL": []
+"capLL": [
+[
+4.331,
+50.835
+]
+]
 },
 {
 "iso": "BER-WAL",

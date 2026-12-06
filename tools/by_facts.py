@@ -29,7 +29,7 @@ PARTS = {
     "HM": dict(name="Minsk City", names=["City of Minsk", "Minsk", "Мінск", "Минск", "Horad Minsk", "Gorod Minsk"], capital="Minsk",
                capAlt=["Мінск", "Минск"], pop=1995091, area=409, kind="Capital city", notTypo=["Minsk Region"]),
     "MI": dict(name="Minsk Region", names=["Мінская вобласць", "Минская область", "Minskaya voblasts", "Minsk Oblast", "Мінская", "Минская"],
-               capital="", capNote="Minsk (its offices are in Minsk, which isn't part of the region)", pop=1454737, area=39854, kind=K,
+               capital="Minsk", capNote="Minsk (its offices are in Minsk, which isn't part of the region)", pop=1454737, area=39854, kind=K,
                notTypo=["Minsk City"]),
     "BR": P("Brest Region", "Брэсцкая вобласць", "Брестская область", "Brest", 1290628, 32786, "Bresckaja voblasc", "Brest Oblast",
             capAlt=["Brest-Litovsk", "Брэст", "Брест"]),
