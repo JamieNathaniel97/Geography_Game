@@ -49,6 +49,7 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    so: [[[45.378, 2.077], "Banaadir"]],
     ss: [[[31.46, 4.89], "Central Equatoria"], [[33.58, 6.71], "Greater Pibor"], [[30.1, 9.8], "Ruweng"]],
     mw: [[[34.73, -12.07], "Likoma"], [[34.62, -12.02], "Likoma"]],
     dj: [[[43.045, 11.56], "Djibouti"]],
@@ -137,6 +138,7 @@ T.run(async () => {
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
     ly: [["tri", 9], ["cyr", 7], ["fez", 6]],
+    so: [["sl", 5], ["fed", 13]],
     mw: [["n", 6], ["c", 9], ["s", 13]],
     sl: [["e", 3], ["n", 4], ["nw", 3], ["s", 4], ["w", 2]],
     mg: [["tn", 4], ["ts", 2], ["mj", 4], ["tm", 4], ["fn", 6], ["tl", 4]] }[D];

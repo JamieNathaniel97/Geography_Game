@@ -493,6 +493,10 @@
     ss: { a3: "SSD", name: "South Sudan", noun: "state", nouns: "states", Nouns: "States and areas", style: "southsudan", count: 12, noFlags: true, lang: "English", cont: "Africa",
       credit: "States: geoBoundaries counties (OCHA), CC BY 3.0 IGO.",
       specials: [["Wetland or wildlife", "wild"], ["Main ethnic group", "ethnic"], ["River or oil", "oil"]] },
+    // Somalia: the 18 regions (geoBoundaries, from OpenStreetMap, credited), Somaliland as a region filter; no flag games
+    so: { a3: "SOM", name: "Somalia", noun: "region", nouns: "regions", Nouns: "Regions", style: "somalia", count: 18, noFlags: true, lang: "Somali", cont: "Africa",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "status", groups: [["sl", "Somaliland"], ["fed", "Federal Somalia"]],
+      specials: [["Coast, port or old city", "coast"], ["Clan family or ancient site", "clan"], ["Livestock, frankincense or fishing", "livestock"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

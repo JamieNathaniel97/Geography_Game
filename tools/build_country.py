@@ -25,6 +25,8 @@ The config module has:
   FIT_LIGHT         True: the light map's parts are cut to the high-resolution land too (the Netherlands: Natural
                     Earth's provinces cover the IJsselmeer and the Markermeer, so Flevoland wasn't an island)
   MERGE             {new code: [Natural Earth codes]}: parts dissolved into one (Gwangju and South Jeolla, 2026)
+  ALSO_A3           [Natural Earth adm0_a3]: other Natural Earth "countries" that are part of this one (Somalia's Somaliland,
+                    SOL): in its outline, not drawn as neighbours
   EXTRA_A3          {code: Natural Earth adm0_a3}: a part made of another Natural Earth "country" (Finland's Åland, which
                     Natural Earth keeps apart as ALD): its admin-1 rows dissolved into one part, and it isn't grey context
   SHAPES            dict(file, name, groups): the parts from another boundaries file instead of Natural Earth's admin-1
@@ -184,7 +186,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     for x in getattr(cfg, "DISPUTED", []):
         if x.get("grey"):
             grey_dsp[x["grey"]] = dsp[dkey(x)]
-    skip = {cfg.A3} | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
+    skip = {cfg.A3} | set(getattr(cfg, "ALSO_A3", [])) | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
     country = unary_union(list(areas.values()) + list(grey_dsp.values()))
     fr = unary_union(frames(cfg)) if frames(cfg) else None
     names, win = {}, box(*cfg.WINDOW)
@@ -395,13 +397,13 @@ def main(code):
     if getattr(cfg, "CLIP_A3", False):  # cut to Natural Earth's outline of the country: claimed areas another country governs
         # (Nepal's official map of 2020 includes Kalapani, which India governs) fall to the neighbour, and the disputes layer's card
         a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
-        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"].isin([cfg.A3, *getattr(cfg, "ALSO_A3", [])])].geometry)))
         parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
     if getattr(cfg, "FILL_A3", False):  # fitted to Natural Earth's outline of the country, so the grey neighbours meet the parts with
         # no white slivers (Iraq: geoBoundaries' borders and Natural Earth's differ by up to a few km): cut to the outline, and
         # each piece of the outline no part covers goes to the part it touches most
         a0c = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
-        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"] == cfg.A3].geometry)))
+        outline = polygonal(unary_union(list(a0c[a0c["ADM0_A3"].isin([cfg.A3, *getattr(cfg, "ALSO_A3", [])])].geometry)))
         parts = {k: polygonal(v.intersection(outline)) for k, v in parts.items()}
         left = outline.difference(unary_union(list(parts.values())))
         for piece in getattr(left, "geoms", [left]):
@@ -442,7 +444,7 @@ def main(code):
         # the shoreline's land near the country, less the neighbours' land (so none of it is grown into the parts)
         a0 = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
         here = unary_union(list(parts.values()))
-        others = unary_union([polygonal(g) for g, a3 in zip(a0.geometry, a0["ADM0_A3"]) if a3 != cfg.A3 and g.intersects(here.buffer(0.1))])
+        others = unary_union([polygonal(g) for g, a3 in zip(a0.geometry, a0["ADM0_A3"]) if a3 != cfg.A3 and a3 not in getattr(cfg, "ALSO_A3", []) and g.intersects(here.buffer(0.1))])
         lp = polygonal(land(code, cfg.DETAIL).intersection(here.buffer(0.05)).difference(others))
         parts = fit_to_land(parts, lp)
     total = sum(p["pop"] for p in cfg.PARTS.values())

@@ -301,6 +301,8 @@
     malawi: { name: "Malawi", factory: () => d3.geoTransverseMercator().rotate([-34.3, 0]), wrap: false, fit: true },
     // South Sudan: transverse Mercator on 30°E
     southsudan: { name: "South Sudan", factory: () => d3.geoTransverseMercator().rotate([-30, 0]), wrap: false, fit: true },
+    // Somalia: transverse Mercator on 46°E
+    somalia: { name: "Somalia", factory: () => d3.geoTransverseMercator().rotate([-46, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

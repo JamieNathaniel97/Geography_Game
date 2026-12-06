@@ -1,0 +1,860 @@
+[
+{
+"iso": "SO-AW",
+"id": "SO-AW",
+"name": "Awdal",
+"names": [
+"Awdal",
+"Awdal Region"
+],
+"capitals": [
+"Borama",
+"Boorama"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-AW",
+"info": {
+"abbr": "AW",
+"kind": "Region",
+"pop": 655894,
+"popYear": "2025",
+"area": 15900,
+"flag": false,
+"facts": {
+"local": "أودال",
+"known": "Borama and Zeila. Claimed by Somaliland, which declared independence in 1991 and is recognised by almost no one (Israel recognised it in 2025)",
+"coast": "Zeila, an ancient port on the Gulf of Aden",
+"clan": "The Gadabuursi and the Issa (Dir)",
+"status": "Somaliland"
+},
+"coastal": true,
+"borders": [
+"Djibouti",
+"Ethiopia"
+],
+"areaRank": 17,
+"of": 18
+},
+"flagKey": "so/SO-AW",
+"capLL": [
+[
+43.183,
+9.936
+]
+]
+},
+{
+"iso": "SO-BK",
+"id": "SO-BK",
+"name": "Bakool",
+"names": [
+"Bakool",
+"Bakool Region"
+],
+"capitals": [
+"Hudur",
+"Xuddur"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-BK",
+"info": {
+"abbr": "BK",
+"kind": "Region",
+"pop": 560267,
+"popYear": "2025",
+"area": 25700,
+"flag": false,
+"facts": {
+"local": "بكول",
+"known": "Hudur and Wajid, by the Ethiopian border",
+"clan": "Rahanweyn (Digil-Mirifle)",
+"status": "Federal Somalia"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 14,
+"of": 18
+},
+"flagKey": "so/SO-BK",
+"capLL": [
+[
+43.887,
+4.121
+]
+]
+},
+{
+"iso": "SO-BN",
+"id": "SO-BN",
+"name": "Banaadir",
+"names": [
+"Banaadir",
+"Banaadir Region",
+"Banadir",
+"Benadir"
+],
+"capitals": [
+"Mogadishu",
+"Muqdisho",
+"Xamar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-BN",
+"info": {
+"abbr": "BN",
+"kind": "Region (the capital)",
+"pop": 3262129,
+"popYear": "2025",
+"area": 200,
+"flag": false,
+"facts": {
+"local": "بنادير",
+"demonym": "Somali",
+"dialect": "Somali (Maxaa and Maay); Arabic",
+"dish": "Bariis iskukaris (spiced rice) with goat, and canjeero (pancakes)",
+"drink": "Spiced tea (shaah) and camel milk",
+"club": "Elman FC and Horseed FC",
+"landmark": "The Arba'a Rukun Mosque (1269) and Lido Beach",
+"historic": "Mogadishu, an Indian Ocean trading city from the 10th century",
+"known": "Mogadishu, the capital",
+"company": "Hormuud Telecom",
+"coast": "Mogadishu's port and Lido Beach",
+"clan": "Every clan family",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 18
+},
+"flagKey": "so/SO-BN",
+"anchorLL": [
+45.41,
+2.114
+],
+"capLL": [
+[
+45.343,
+2.041
+]
+]
+},
+{
+"iso": "SO-BR",
+"id": "SO-BR",
+"name": "Bari",
+"names": [
+"Bari",
+"Bari Region"
+],
+"capitals": [
+"Bosaso",
+"Boosaaso"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-BR",
+"info": {
+"abbr": "BR",
+"kind": "Region",
+"pop": 1270552,
+"popYear": "2025",
+"area": 68200,
+"flag": false,
+"facts": {
+"local": "باري",
+"known": "Bosaso, Puntland's port",
+"coast": "Cape Guardafui, the tip of the Horn of Africa",
+"clan": "Majeerteen (Darod)",
+"livestock": "Frankincense, harvested in the Bari mountains",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 18
+},
+"flagKey": "so/SO-BR",
+"capLL": [
+[
+49.182,
+11.284
+]
+]
+},
+{
+"iso": "SO-BY",
+"id": "SO-BY",
+"name": "Bay",
+"names": [
+"Bay",
+"Bay Region",
+"Baay"
+],
+"capitals": [
+"Baidoa",
+"Baydhabo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-BY",
+"info": {
+"abbr": "BY",
+"kind": "Region",
+"pop": 1286787,
+"popYear": "2025",
+"area": 43900,
+"flag": false,
+"facts": {
+"local": "باي",
+"known": "Baidoa, capital of South West State",
+"clan": "Rahanweyn (Digil-Mirifle)",
+"livestock": "Livestock and sorghum",
+"status": "Federal Somalia"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 18
+},
+"flagKey": "so/SO-BY",
+"capLL": [
+[
+43.65,
+3.115
+]
+]
+},
+{
+"iso": "SO-GA",
+"id": "SO-GA",
+"name": "Galguduud",
+"names": [
+"Galguduud",
+"Galguduud Region",
+"Galgaduud"
+],
+"capitals": [
+"Dusmareb",
+"Dhusamareb"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-GA",
+"info": {
+"abbr": "GA",
+"kind": "Region",
+"pop": 837916,
+"popYear": "2025",
+"area": 50700,
+"flag": false,
+"facts": {
+"local": "جلجدود",
+"known": "Dusmareb, capital of Galmudug",
+"clan": "Hawiye",
+"livestock": "Camels and goats",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 4,
+"of": 18
+},
+"flagKey": "so/SO-GA",
+"capLL": [
+[
+46.384,
+5.535
+]
+]
+},
+{
+"iso": "SO-GE",
+"id": "SO-GE",
+"name": "Gedo",
+"names": [
+"Gedo",
+"Gedo Region"
+],
+"capitals": [
+"Garbahaarey",
+"Garbahare"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-GE",
+"info": {
+"abbr": "GE",
+"kind": "Region",
+"pop": 1005924,
+"popYear": "2025",
+"area": 45300,
+"flag": false,
+"facts": {
+"local": "جدو",
+"known": "Garbahaarey, Luuq and Doolow, by Kenya and Ethiopia",
+"river": "Juba",
+"clan": "Marehan (Darod)",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [
+"Ethiopia",
+"Kenya"
+],
+"areaRank": 6,
+"of": 18
+},
+"flagKey": "so/SO-GE",
+"capLL": [
+[
+42.22,
+3.327
+]
+]
+},
+{
+"iso": "SO-HI",
+"id": "SO-HI",
+"name": "Hiran",
+"names": [
+"Hiran",
+"Hiran Region",
+"Hiiraan"
+],
+"capitals": [
+"Beledweyne",
+"Beledweyn",
+"Baladweyne"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-HI",
+"info": {
+"abbr": "HI",
+"kind": "Region",
+"pop": 520517,
+"popYear": "2025",
+"area": 34600,
+"flag": false,
+"facts": {
+"local": "هيران",
+"known": "Beledweyne on the Shabelle, often flooded",
+"river": "Shabelle",
+"clan": "Hawiye",
+"status": "Federal Somalia"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 9,
+"of": 18
+},
+"flagKey": "so/SO-HI",
+"capLL": [
+[
+45.203,
+4.736
+]
+]
+},
+{
+"iso": "SO-JH",
+"id": "SO-JH",
+"name": "Lower Juba",
+"names": [
+"Lower Juba",
+"Lower Juba Region",
+"Jubbada Hoose"
+],
+"capitals": [
+"Kismayo",
+"Kismaayo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-JH",
+"info": {
+"abbr": "JH",
+"kind": "Region",
+"pop": 1194276,
+"popYear": "2025",
+"area": 48000,
+"flag": false,
+"facts": {
+"local": "جوبا السفلى",
+"known": "Kismayo, capital of Jubaland",
+"coast": "Kismayo's port and the Bajuni islands",
+"river": "Juba",
+"clan": "Ogaden (Darod) and others",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 18
+},
+"flagKey": "so/SO-JH",
+"notTypo": [
+"Middle Juba"
+],
+"capLL": [
+[
+42.545,
+-0.358
+]
+]
+},
+{
+"iso": "SO-SH",
+"id": "SO-SH",
+"name": "Lower Shabelle",
+"names": [
+"Lower Shabelle",
+"Lower Shabelle Region",
+"Shabeellaha Hoose",
+"Lower Shebelle"
+],
+"capitals": [
+"Merca",
+"Marka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-SH",
+"info": {
+"abbr": "SH",
+"kind": "Region",
+"pop": 1642667,
+"popYear": "2025",
+"area": 25700,
+"flag": false,
+"facts": {
+"local": "شبيلي السفلى",
+"coast": "Merca and Barawa, old towns of the Swahili coast",
+"known": "Afgooye and the Shabelle's farmland",
+"river": "Shabelle",
+"clan": "Digil-Mirifle and Hawiye",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 18
+},
+"flagKey": "so/SO-SH",
+"notTypo": [
+"Middle Shabelle"
+],
+"capLL": [
+[
+44.767,
+1.713
+]
+]
+},
+{
+"iso": "SO-JD",
+"id": "SO-JD",
+"name": "Middle Juba",
+"names": [
+"Middle Juba",
+"Middle Juba Region",
+"Jubbada Dhexe"
+],
+"capitals": [
+"Bu'ale",
+"Bu'aale",
+"Buale"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-JD",
+"info": {
+"abbr": "JD",
+"kind": "Region",
+"pop": 443507,
+"popYear": "2025",
+"area": 18800,
+"flag": false,
+"facts": {
+"local": "جوبا الوسطى",
+"known": "Bu'ale and Jilib, long held by al-Shabaab",
+"river": "Juba",
+"clan": "Hawiye and Somali Bantu farmers",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 18
+},
+"flagKey": "so/SO-JD",
+"notTypo": [
+"Lower Juba"
+],
+"capLL": [
+[
+42.081,
+0.896
+]
+]
+},
+{
+"iso": "SO-SD",
+"id": "SO-SD",
+"name": "Middle Shabelle",
+"names": [
+"Middle Shabelle",
+"Middle Shabelle Region",
+"Shabeellaha Dhexe",
+"Middle Shebelle"
+],
+"capitals": [
+"Jowhar",
+"Jawhar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-SD",
+"info": {
+"abbr": "SD",
+"kind": "Region",
+"pop": 1044872,
+"popYear": "2025",
+"area": 18500,
+"flag": false,
+"facts": {
+"local": "شبيلي الوسطى",
+"known": "Jowhar, capital of Hirshabelle",
+"river": "Shabelle",
+"clan": "Hawiye (Abgaal)",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 18
+},
+"flagKey": "so/SO-SD",
+"notTypo": [
+"Lower Shabelle"
+],
+"capLL": [
+[
+45.5,
+2.78
+]
+]
+},
+{
+"iso": "SO-MU",
+"id": "SO-MU",
+"name": "Mudug",
+"names": [
+"Mudug",
+"Mudug Region"
+],
+"capitals": [
+"Galkayo",
+"Gaalkacyo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-MU",
+"info": {
+"abbr": "MU",
+"kind": "Region",
+"pop": 1516035,
+"popYear": "2025",
+"area": 58900,
+"flag": false,
+"facts": {
+"local": "مدج",
+"known": "Galkayo, divided between Puntland and Galmudug",
+"historic": "The Sultanate of Hobyo (19th century)",
+"coast": "Hobyo, the old sultanate's port",
+"clan": "Darod and Hawiye",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 2,
+"of": 18
+},
+"flagKey": "so/SO-MU",
+"capLL": [
+[
+47.43,
+6.769
+]
+]
+},
+{
+"iso": "SO-NU",
+"id": "SO-NU",
+"name": "Nugal",
+"names": [
+"Nugal",
+"Nugal Region",
+"Nugaal"
+],
+"capitals": [
+"Garowe",
+"Garoowe"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-NU",
+"info": {
+"abbr": "NU",
+"kind": "Region",
+"pop": 651464,
+"popYear": "2025",
+"area": 27500,
+"flag": false,
+"facts": {
+"local": "نوجال",
+"known": "Garowe, Puntland's capital",
+"coast": "Eyl, an old fishing town",
+"clan": "Majeerteen (Darod)",
+"livestock": "Camels",
+"status": "Federal Somalia"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 18
+},
+"flagKey": "so/SO-NU",
+"capLL": [
+[
+48.483,
+8.406
+]
+]
+},
+{
+"iso": "SO-SA",
+"id": "SO-SA",
+"name": "Sanaag",
+"names": [
+"Sanaag",
+"Sanaag Region"
+],
+"capitals": [
+"Erigavo",
+"Ceerigaabo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-SA",
+"info": {
+"abbr": "SA",
+"kind": "Region",
+"pop": 442034,
+"popYear": "2025",
+"area": 53900,
+"flag": false,
+"facts": {
+"local": "سناج",
+"high": "Shimbiris (2,416 m), Somalia's highest",
+"known": "Erigavo and the Cal Madow mountains; its east is contested with Puntland. Claimed by Somaliland, which declared independence in 1991 and is recognised by almost no one (Israel recognised it in 2025)",
+"livestock": "Frankincense from the Cal Madow",
+"status": "Somaliland"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 18
+},
+"flagKey": "so/SO-SA",
+"capLL": [
+[
+47.368,
+10.618
+]
+]
+},
+{
+"iso": "SO-SO",
+"id": "SO-SO",
+"name": "Sool",
+"names": [
+"Sool",
+"Sool Region"
+],
+"capitals": [
+"Las Anod",
+"Laascaanood"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-SO",
+"info": {
+"abbr": "SO",
+"kind": "Region",
+"pop": 566053,
+"popYear": "2025",
+"area": 37300,
+"flag": false,
+"facts": {
+"local": "صول",
+"known": "Las Anod, fought over by Somaliland and the SSC-Khatumo administration since 2023. Claimed by Somaliland, which declared independence in 1991 and is recognised by almost no one (Israel recognised it in 2025)",
+"clan": "Dhulbahante (Darod)",
+"livestock": "Camels and goats",
+"status": "Somaliland"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 18
+},
+"flagKey": "so/SO-SO",
+"capLL": [
+[
+47.356,
+8.477
+]
+]
+},
+{
+"iso": "SO-TO",
+"id": "SO-TO",
+"name": "Togdheer",
+"names": [
+"Togdheer",
+"Togdheer Region"
+],
+"capitals": [
+"Burao",
+"Burco"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-TO",
+"info": {
+"abbr": "TO",
+"kind": "Region",
+"pop": 887450,
+"popYear": "2025",
+"area": 34100,
+"flag": false,
+"facts": {
+"local": "توغدير",
+"known": "Burao, Somaliland's second city. Claimed by Somaliland, which declared independence in 1991 and is recognised by almost no one (Israel recognised it in 2025)",
+"clan": "Isaaq",
+"livestock": "Burao's livestock market, one of the largest in the Horn of Africa",
+"status": "Somaliland"
+},
+"coastal": false,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 10,
+"of": 18
+},
+"flagKey": "so/SO-TO",
+"capLL": [
+[
+45.533,
+9.522
+]
+]
+},
+{
+"iso": "SO-WO",
+"id": "SO-WO",
+"name": "Woqooyi Galbeed",
+"names": [
+"Woqooyi Galbeed",
+"Woqooyi Galbeed Region",
+"Waqooyi Galbeed",
+"Maroodi Jeex",
+"Northwest"
+],
+"capitals": [
+"Hargeisa",
+"Hargeysa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SO-WO",
+"info": {
+"abbr": "WO",
+"kind": "Region",
+"pop": 1492506,
+"popYear": "2025",
+"area": 28100,
+"flag": false,
+"facts": {
+"local": "وقويي جالبيد",
+"known": "Hargeisa, Somaliland's capital, and the port of Berbera. Claimed by Somaliland, which declared independence in 1991 and is recognised by almost no one (Israel recognised it in 2025)",
+"clan": "Laas Geel's cave paintings, at least 5,000 years old",
+"coast": "Berbera, on the Gulf of Aden",
+"livestock": "Livestock shipped from Berbera to Arabia",
+"company": "Dahabshiil, the money-transfer company",
+"status": "Somaliland"
+},
+"coastal": true,
+"borders": [
+"Ethiopia"
+],
+"areaRank": 11,
+"of": 18
+},
+"flagKey": "so/SO-WO",
+"capLL": [
+[
+44.065,
+9.56
+]
+]
+}
+]

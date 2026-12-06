@@ -127,3 +127,9 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the Abyei tests pass.
   - Decisions to check: the 2010 projections, old but the latest official figures by state; flag games off as the two
     areas have no flags.
+- **Somalia** ([Somalia_plan.md](../Somalia_plan.md)): 18 regions with Somaliland as a region filter, geoBoundaries (from
+  OpenStreetMap, credited); OCHA's 2025 estimates (19,280,850); no flag games. A builder option (`ALSO_A3`) for Natural
+  Earth's separate Somaliland. `--maps so`: 18 parts, all open their card, no names cross-accepted, every capital has a dot,
+  tap accuracy 100% / 100% / 100%; Banaadir taps right; the filters show 5 and 13.
+  - Decisions to check: the clan-family lines are broad (the main family or clan per region); areas measured from the
+    shapes; Sool's card names the fighting since 2023 at Las Anod.
