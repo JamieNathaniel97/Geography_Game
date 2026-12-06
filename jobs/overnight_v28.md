@@ -105,3 +105,10 @@ user's approval).
 - **Cyprus:** geoBoundaries **CYP ADM1** (ODbL): the 6 districts; the north and the buffer zone from the disputes layer.
 - **Luxembourg:** geoBoundaries **LUX ADM1** (ODbL): the 12 cantons (Natural Earth has 3 old districts); ADM2 the 102 communes (public domain, for later).
 - **Malta:** geoBoundaries **MLT ADM1** (public domain): the 68 local councils, to dissolve into the 6 regions by the regions' lists (OSM's query found nothing). The councils' 68 flags and 59 coats are there for a close-up set later.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Luxembourg** ([Luxembourg_plan.md](../Luxembourg_plan.md)): 12 cantons, geoBoundaries (ODbL); STATEC, 1 January 2026
+  (690,959); no flag games (one coat of arms on Commons). `--maps lu`: all pass, tap accuracy 100% / 100% / 100%.

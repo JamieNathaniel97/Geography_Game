@@ -1,0 +1,637 @@
+[
+{
+"iso": "LU-CA",
+"id": "LU-CA",
+"name": "Capellen",
+"names": [
+"Capellen",
+"Canton of Capellen",
+"Canton Capellen",
+"Kanton Capellen",
+"Kapellen"
+],
+"capitals": [
+"Capellen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-CA",
+"info": {
+"abbr": "CA",
+"kind": "Canton",
+"pop": 56562,
+"popYear": "2026",
+"area": 200,
+"flag": false,
+"facts": {
+"known": "Capellen and the western suburbs of the capital",
+"company": "The Mamer and Strassen business parks",
+"local": "Kanton Capellen",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 12
+},
+"flagKey": "lu/LU-CA",
+"capLL": [
+[
+5.988,
+49.645
+]
+]
+},
+{
+"iso": "LU-CL",
+"id": "LU-CL",
+"name": "Clervaux",
+"names": [
+"Clervaux",
+"Canton of Clervaux",
+"Canton Clervaux",
+"Kanton Clierf",
+"Clierf",
+"Clerf"
+],
+"capitals": [
+"Clervaux",
+"Clerf",
+"Clierf"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-CL",
+"info": {
+"abbr": "CL",
+"kind": "Canton",
+"pop": 22179,
+"popYear": "2026",
+"area": 343,
+"flag": false,
+"facts": {
+"known": "Clervaux and the Ardennes of the north (the Éislek)",
+"castle": "Clervaux Castle, home of Edward Steichen's 'The Family of Man' (UNESCO Memory of the World)",
+"valley": "The Luxembourg Ardennes",
+"local": "Kanton Clierf",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Belgium",
+"Germany"
+],
+"areaRank": 1,
+"of": 12
+},
+"flagKey": "lu/LU-CL",
+"anchorLL": [
+6.026,
+50.079
+],
+"capLL": [
+[
+6.031,
+50.055
+]
+]
+},
+{
+"iso": "LU-DI",
+"id": "LU-DI",
+"name": "Diekirch",
+"names": [
+"Diekirch",
+"Canton of Diekirch",
+"Canton Diekirch",
+"Kanton Dikrech",
+"Dikrech"
+],
+"capitals": [
+"Diekirch",
+"Dikrech"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-DI",
+"info": {
+"abbr": "DI",
+"kind": "Canton",
+"pop": 36530,
+"popYear": "2026",
+"area": 205,
+"flag": false,
+"facts": {
+"known": "Diekirch and Ettelbruck in the 'Nordstad'",
+"historic": "The National Museum of Military History (the Battle of the Bulge, 1944–45)",
+"drink": "Diekirch beer",
+"local": "Kanton Dikrech",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Germany"
+],
+"areaRank": 8,
+"of": 12
+},
+"flagKey": "lu/LU-DI",
+"anchorLL": [
+6.062,
+49.88
+],
+"capLL": [
+[
+6.16,
+49.868
+]
+]
+},
+{
+"iso": "LU-EC",
+"id": "LU-EC",
+"name": "Echternach",
+"names": [
+"Echternach",
+"Canton of Echternach",
+"Canton Echternach",
+"Kanton Iechternach",
+"Iechternach"
+],
+"capitals": [
+"Echternach",
+"Iechternach"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-EC",
+"info": {
+"abbr": "EC",
+"kind": "Canton",
+"pop": 20683,
+"popYear": "2026",
+"area": 185,
+"flag": false,
+"facts": {
+"known": "Echternach, the oldest town, and its abbey founded by St Willibrord (698)",
+"valley": "The Müllerthal, 'Little Switzerland', with its sandstone gorges",
+"festival": "The hopping procession of Echternach (UNESCO intangible heritage)",
+"local": "Kanton Iechternach",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Germany"
+],
+"areaRank": 10,
+"of": 12
+},
+"flagKey": "lu/LU-EC",
+"anchorLL": [
+6.332,
+49.786
+],
+"capLL": [
+[
+6.422,
+49.812
+]
+]
+},
+{
+"iso": "LU-ES",
+"id": "LU-ES",
+"name": "Esch-sur-Alzette",
+"names": [
+"Esch-sur-Alzette",
+"Canton of Esch-sur-Alzette",
+"Canton Esch-sur-Alzette",
+"Kanton Esch-Uelzecht",
+"Esch-Uelzecht",
+"Esch",
+"Esch an der Alzette"
+],
+"capitals": [
+"Esch-sur-Alzette",
+"Esch",
+"Esch-Uelzecht"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-ES",
+"info": {
+"abbr": "ES",
+"kind": "Canton",
+"pop": 197314,
+"popYear": "2026",
+"area": 244,
+"flag": false,
+"facts": {
+"known": "Esch-sur-Alzette, the second city, and the 'Minett' iron-ore basin",
+"company": "ArcelorMittal, the steel company, based in Luxembourg City",
+"historic": "The red rocks of the Minett, mined for iron since the 19th century (a UNESCO biosphere reserve since 2020)",
+"club": "Jeunesse Esch",
+"local": "Kanton Esch-Uelzecht",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Belgium",
+"France"
+],
+"areaRank": 4,
+"of": 12
+},
+"flagKey": "lu/LU-ES",
+"anchorLL": [
+6.023,
+49.508
+],
+"capLL": [
+[
+5.981,
+49.496
+]
+]
+},
+{
+"iso": "LU-GR",
+"id": "LU-GR",
+"name": "Grevenmacher",
+"names": [
+"Grevenmacher",
+"Canton of Grevenmacher",
+"Canton Grevenmacher",
+"Kanton Gréiwemaacher",
+"Gréiwemaacher"
+],
+"capitals": [
+"Grevenmacher",
+"Gréiwemaacher"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-GR",
+"info": {
+"abbr": "GR",
+"kind": "Canton",
+"pop": 34007,
+"popYear": "2026",
+"area": 211,
+"flag": false,
+"facts": {
+"known": "Grevenmacher on the Moselle",
+"wine": "The Moselle's wine cellars and the Bernard-Massard Crémant house",
+"valley": "The Moselle valley",
+"local": "Kanton Gréiwemaacher",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Germany"
+],
+"areaRank": 7,
+"of": 12
+},
+"flagKey": "lu/LU-GR",
+"anchorLL": [
+6.354,
+49.68
+],
+"capLL": [
+[
+6.441,
+49.68
+]
+]
+},
+{
+"iso": "LU-LU",
+"id": "LU-LU",
+"name": "Luxembourg",
+"names": [
+"Luxembourg",
+"Canton of Luxembourg",
+"Canton Luxembourg",
+"Kanton Lëtzebuerg",
+"Lëtzebuerg",
+"Luxemburg"
+],
+"capitals": [
+"Luxembourg",
+"Luxembourg City",
+"Lëtzebuerg",
+"Luxemburg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-LU",
+"info": {
+"abbr": "LU",
+"kind": "Canton",
+"pop": 213766,
+"popYear": "2026",
+"area": 239,
+"flag": false,
+"facts": {
+"demonym": "Luxembourger",
+"dialect": "Luxembourgish, with French and German (all three official)",
+"dish": "Judd mat Gaardebounen (smoked pork with broad beans)",
+"drink": "Moselle Crémant and Luxembourg beer (Bofferding, Diekirch)",
+"club": "F91 Dudelange (in Esch canton) and Racing FC Union",
+"landmark": "The Grand Ducal Palace and the Adolphe Bridge",
+"historic": "The old town and fortifications, the 'Gibraltar of the North' (UNESCO)",
+"unesco": "City of Luxembourg: its Old Quarters and Fortifications",
+"known": "Luxembourg City, a seat of EU institutions (the Court of Justice, the European Investment Bank)",
+"wine": "One of the world's leading fund and banking centres",
+"castle": "The Bock casemates, tunnels in the rock under the old town",
+"festival": "Schueberfouer, a funfair since 1340",
+"local": "Kanton Lëtzebuerg",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 12
+},
+"flagKey": "lu/LU-LU",
+"capLL": [
+[
+6.13,
+49.611
+]
+]
+},
+{
+"iso": "LU-ME",
+"id": "LU-ME",
+"name": "Mersch",
+"names": [
+"Mersch",
+"Canton of Mersch",
+"Canton Mersch",
+"Kanton Miersch",
+"Miersch"
+],
+"capitals": [
+"Mersch",
+"Miersch"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-ME",
+"info": {
+"abbr": "ME",
+"kind": "Canton",
+"pop": 37191,
+"popYear": "2026",
+"area": 224,
+"flag": false,
+"facts": {
+"known": "Mersch, the centre of the country",
+"castle": "The Valley of the Seven Castles (Mersch to Koerich)",
+"local": "Kanton Miersch",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 12
+},
+"flagKey": "lu/LU-ME",
+"capLL": [
+[
+6.107,
+49.749
+]
+]
+},
+{
+"iso": "LU-RD",
+"id": "LU-RD",
+"name": "Redange",
+"names": [
+"Redange",
+"Canton of Redange",
+"Canton Redange",
+"Kanton Réiden",
+"Réiden",
+"Redingen",
+"Redange-sur-Attert"
+],
+"capitals": [
+"Redange",
+"Redange-sur-Attert",
+"Réiden"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-RD",
+"info": {
+"abbr": "RD",
+"kind": "Canton",
+"pop": 21701,
+"popYear": "2026",
+"area": 270,
+"flag": false,
+"facts": {
+"known": "Redange and the Attert valley in the west",
+"valley": "The Attert valley",
+"local": "Kanton Réiden",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Belgium"
+],
+"areaRank": 2,
+"of": 12
+},
+"flagKey": "lu/LU-RD",
+"capLL": [
+[
+5.889,
+49.765
+]
+]
+},
+{
+"iso": "LU-RM",
+"id": "LU-RM",
+"name": "Remich",
+"names": [
+"Remich",
+"Canton of Remich",
+"Canton Remich",
+"Kanton Réimech",
+"Réimech"
+],
+"capitals": [
+"Remich",
+"Réimech"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-RM",
+"info": {
+"abbr": "RM",
+"kind": "Canton",
+"pop": 24827,
+"popYear": "2026",
+"area": 127,
+"flag": false,
+"facts": {
+"known": "Remich and the Moselle wine villages",
+"wine": "Moselle wines: Riesling, Pinot gris and Crémant",
+"historic": "Schengen, where the Schengen Agreement was signed (1985)",
+"local": "Kanton Réimech",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"France",
+"Germany"
+],
+"areaRank": 11,
+"of": 12
+},
+"flagKey": "lu/LU-RM",
+"anchorLL": [
+6.293,
+49.531
+],
+"capLL": [
+[
+6.367,
+49.545
+]
+]
+},
+{
+"iso": "LU-VD",
+"id": "LU-VD",
+"name": "Vianden",
+"names": [
+"Vianden",
+"Canton of Vianden",
+"Canton Vianden",
+"Kanton Veianen",
+"Veianen"
+],
+"capitals": [
+"Vianden",
+"Veianen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-VD",
+"info": {
+"abbr": "VD",
+"kind": "Canton",
+"pop": 5808,
+"popYear": "2026",
+"area": 78,
+"flag": false,
+"facts": {
+"known": "Vianden, the smallest canton, on the Our",
+"castle": "Vianden Castle, one of the largest fortified castles west of the Rhine",
+"person": "Victor Hugo, who lived in Vianden in 1871",
+"company": "The Vianden pumped-storage power station",
+"local": "Kanton Veianen",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Germany"
+],
+"areaRank": 12,
+"of": 12
+},
+"flagKey": "lu/LU-VD",
+"anchorLL": [
+6.17,
+49.913
+],
+"capLL": [
+[
+6.208,
+49.935
+]
+]
+},
+{
+"iso": "LU-WI",
+"id": "LU-WI",
+"name": "Wiltz",
+"names": [
+"Wiltz",
+"Canton of Wiltz",
+"Canton Wiltz",
+"Kanton Wolz",
+"Wolz"
+],
+"capitals": [
+"Wiltz",
+"Wolz"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LU-WI",
+"info": {
+"abbr": "WI",
+"kind": "Canton",
+"pop": 20391,
+"popYear": "2026",
+"area": 266,
+"flag": false,
+"facts": {
+"known": "Wiltz and the Upper Sûre",
+"valley": "The Upper Sûre lake and nature park",
+"historic": "The general strike of 1942 against the German occupation",
+"local": "Kanton Wolz",
+"lang": "Luxembourgish"
+},
+"coastal": false,
+"borders": [
+"Belgium"
+],
+"areaRank": 3,
+"of": 12
+},
+"flagKey": "lu/LU-WI",
+"anchorLL": [
+5.958,
+49.948
+],
+"capLL": [
+[
+5.932,
+49.966
+]
+]
+}
+]

@@ -565,6 +565,10 @@
     kp: { a3: "PRK", name: "North Korea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "northkorea", count: 13, noFlags: true, lang: "Korean", cont: "Asia",
       credit: "Provinces: © OpenStreetMap contributors (ODbL).",
       specials: [["Mountain or scenery", "scenery"], ["Historic site", "site"], ["Industry or port", "industry"]] },
+    // Luxembourg: 12 cantons (geoBoundaries); no flag games
+    lu: { a3: "LUX", name: "Luxembourg", noun: "canton", nouns: "cantons", Nouns: "Cantons", style: "luxembourg", count: 12, noFlags: true, lang: "Luxembourgish",
+      credit: "Cantons: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Castle", "castle"], ["Valley or forest", "valley"], ["Wine or banking", "wine"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

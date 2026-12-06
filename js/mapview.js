@@ -341,6 +341,8 @@
     turkmenistan: { name: "Turkmenistan", factory: () => d3.geoTransverseMercator().rotate([-59.4, 0]), wrap: false, fit: true },
     // North Korea: transverse Mercator on 127.3°E
     northkorea: { name: "North Korea", factory: () => d3.geoTransverseMercator().rotate([-127.3, 0]), wrap: false, fit: true },
+    // Luxembourg: transverse Mercator on 6.1°E
+    luxembourg: { name: "Luxembourg", factory: () => d3.geoTransverseMercator().rotate([-6.1, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

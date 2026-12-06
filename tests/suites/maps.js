@@ -88,6 +88,7 @@ T.run(async () => {
     tj: [[[68.78, 38.56], "Dushanbe"], [[70.592, 39.831], "Sughd"], [[72.5, 38.0], "Gorno-Badakhshan"], [[70.0, 39.0], "Districts of Republican Subordination"]],
     tm: [[[58.38, 37.95], "Ashgabat"], [[59.5, 38.8], "Ahal"], [[55.0, 40.0], "Balkan"], [[59.6, 41.5], "Daşoguz"]],
     kp: [[[125.75, 39.03], "Pyongyang"], [[125.3, 38.75], "Nampo"], [[126.5, 38.0], "Kaesong"], [[130.4, 42.3], "Rason"]],
+    lu: [[[6.13, 49.61], "Luxembourg"], [[6.15, 49.93], "Vianden"], [[5.98, 49.50], "Esch-sur-Alzette"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
