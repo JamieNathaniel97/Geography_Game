@@ -550,6 +550,10 @@
     // Bhutan: 20 districts (Natural Earth); Dzongkha on the cards; no flag games
     bt: { a3: "BTN", name: "Bhutan", noun: "district", nouns: "districts", Nouns: "Districts", style: "bhutan", count: 20, noFlags: true, lang: "Dzongkha", cont: "Asia",
       specials: [["Dzong or monastery", "dzong"], ["Festival (tshechu)", "tshechu"], ["Mountain, valley or wildlife", "wild"]] },
+    // Timor-Leste: 14 municipalities (OpenStreetMap), Oecusse an exclave, Atauro an island oval; no flag games
+    tl: { a3: "TLS", name: "Timor-Leste", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "timorleste", count: 14, noFlags: true, lang: "Tetum", cont: "Asia",
+      credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
+      specials: [["Island, reef or mountain", "isle"], ["Portuguese or resistance history", "history"], ["Coffee or oil", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

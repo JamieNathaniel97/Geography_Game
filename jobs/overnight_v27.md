@@ -111,3 +111,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   Dzongkha names (Noto Serif Tibetan added); no flag games. `--maps bt`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: **Doklam isn't grey**: the app's dispute card (and Natural Earth) has it governed by Bhutan, claimed
     by China, so a tap there shows Haa's card with the dispute (the batch file said "held by China").
+- **Timor-Leste** ([Timor-Leste_plan.md](../Timor-Leste_plan.md)): 14 municipalities, OpenStreetMap (ODbL); the 2022 census
+  (1,341,737); Oecusse drawn as an exclave, Atauro an island oval; no flag games. `--maps tl`: all pass (Oecusse and Atauro tap
+  right), tap accuracy 100% / 100% / 100%.

@@ -333,6 +333,8 @@
     palestine: { name: "Palestine", factory: () => d3.geoTransverseMercator().rotate([-35.0, 0]), wrap: false, fit: true },
     // Bhutan: transverse Mercator on 90.4°E
     bhutan: { name: "Bhutan", factory: () => d3.geoTransverseMercator().rotate([-90.4, 0]), wrap: false, fit: true },
+    // Timor-Leste: transverse Mercator on 125.7°E
+    timorleste: { name: "Timor-Leste", factory: () => d3.geoTransverseMercator().rotate([-125.7, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
