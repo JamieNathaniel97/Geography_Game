@@ -85,6 +85,14 @@ T.run(async () => {
   ms.sort((a, b) => a - b);
   const med = ms[6];
   T.check("the globe draws in under 40 ms (the median of 12 frames)", med < 40, Math.round(med) + " ms");
+  // 2026-12-06: the continental crust fills Pangaea's gaps; the wheel (or a pinch) zooms
+  T.check("the continental crust is loaded", (D.crust || []).length > 300, (D.crust || []).length);
+  const cvz = $("pgCanvas"), z0 = P.zoom;
+  cvz.dispatchEvent(new WheelEvent("wheel", { deltaY: -600, bubbles: true, cancelable: true })); await W(200);
+  T.check("the mouse wheel zooms in", P.zoom > z0 * 1.5, P.zoom);
+  T.check("…and the globe still draws in under 40 ms", P.ms < 40, Math.round(P.ms) + " ms");
+  cvz.dispatchEvent(new WheelEvent("wheel", { deltaY: 3000, bubbles: true, cancelable: true })); await W(200);
+  T.eq("…and back out to the whole globe", P.zoom, 1);
   // drag to turn, double-tap to follow Africa again
   const cv = $("pgCanvas"), r = cv.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
   const ev = (type, dx) => cv.dispatchEvent(new PointerEvent(type, { bubbles: true, clientX: x + dx, clientY: y, pointerId: 1 }));
