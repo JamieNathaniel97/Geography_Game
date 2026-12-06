@@ -442,6 +442,9 @@
     // Benin: 12 departments (Natural Earth); no flag games
     bj: { a3: "BEN", name: "Benin", noun: "department", nouns: "departments", Nouns: "Departments", style: "benin", count: 12, noFlags: true, lang: "French", cont: "Africa",
       specials: [["Old kingdom", "kingdom"], ["Vodun site or festival", "vodun"], ["Main ethnic group", "ethnic"]] },
+    // Liberia: 15 counties (Natural Earth); flag games
+    lr: { a3: "LBR", name: "Liberia", noun: "county", nouns: "counties", Nouns: "Counties", style: "liberia", count: 15, lang: "English", cont: "Africa",
+      specials: [["Main ethnic group", "ethnic"], ["Rubber, iron ore or timber", "resource"], ["Founding history", "founding"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

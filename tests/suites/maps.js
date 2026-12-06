@@ -49,6 +49,7 @@ T.run(async () => {
     py: [[[-57.6, -25.29], "Asunción"]], ni: [[[-82.98, 12.32], "South Caribbean Coast"]],
     zw: [[[31.05, -17.83], "Harare"], [[28.58, -20.15], "Bulawayo"]], rw: [[[30.06, -1.95], "Kigali"]], ml: [[[-8.0, 12.64], "Bamako"]],
     ne: [[[2.11, 13.52], "Niamey"]],
+    lr: [[[-10.58, 6.53], "Montserrado"]],
     bj: [[[2.43, 6.37], "Littoral"]],
     bf: [[[-1.54, 12.37], "Kadiogo"]],
     td: [[[15.05, 12.12], "N'Djamena"]],

@@ -273,6 +273,8 @@
     togo: { name: "Togo", factory: () => d3.geoTransverseMercator().rotate([-1, 0]), wrap: false, fit: true },
     // Benin: transverse Mercator on 2.3°E
     benin: { name: "Benin", factory: () => d3.geoTransverseMercator().rotate([-2.3, 0]), wrap: false, fit: true },
+    // Liberia: transverse Mercator on 9.4°W
+    liberia: { name: "Liberia", factory: () => d3.geoTransverseMercator().rotate([9.4, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

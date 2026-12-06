@@ -124,3 +124,7 @@ Built on the `overnight4` branch (the user: "merge then do next"), one commit pe
   (9,983,884); no flag games. `--maps bj`: 12 parts, all open their card, no names cross-accepted, every capital has a dot,
   tap accuracy 100% / 100% / 100%; Littoral (Cotonou) taps right.
   - Decisions to check: the 2013 census, as no department-level projection was found (INStaD's are national only).
+- **Liberia** ([Liberia_plan.md](../Liberia_plan.md)): 15 counties, Natural Earth (public domain); the 2022 census
+  (5,250,187); **flag games** (all 15 county flags). `--maps lr`: 15 parts, all open their card, no names cross-accepted,
+  every capital has a dot, 15 flags load, tap accuracy 100% / 100% / 100%; Montserrado taps right.
+  - Decisions to check: Montserrado's capital is Bensonville (the county seat), with Monrovia as its largest city.
