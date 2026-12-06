@@ -60,6 +60,8 @@ def v4_text():
     Arabic script, Greece's Greek, Ukraine's Cyrillic, Thailand's Thai...)."""
     out = ""
     for f in sorted((ROOT / "tools").glob("*_facts.py")):
+        if f.stem == "tw_facts":  # (Taiwan's Traditional Chinese has its own font: traditional())
+            continue
         try:
             m = __import__(f.stem)
         except Exception:
@@ -88,6 +90,30 @@ def japanese():
     sub.populate(unicodes=[ord(c) for c in chars] + [0x20])
     sub.subset(font)
     out = OUT / "gq-japanese.woff"
+    font.flavor = "woff"
+    font.save(out)
+    print(f"{out.name}: {len(chars)} characters, {out.stat().st_size // 1024 + 1} KB")
+
+
+def traditional():
+    """Taiwan's names in Traditional Chinese from NotoSansTC (its glyph shapes differ from the Simplified font's), as its own
+    family "GQ TC" (css/app.css: .native-tc, .sub-tc, set by NEW_MAPS row `nativeFont: "tc"`), since its characters overlap the
+    Chinese font's range."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    import tw_facts
+    text = "".join(f.get("local", "") for f in tw_facts.FACTS.values())
+    chars = sorted({ch for ch in text if ord(ch) > 0x2E80})
+    opts = subset.Options()
+    opts.flavor = "woff"
+    opts.name_IDs = ["*"]
+    font = TTFont(SRC / "NotoSansTC.ttf")
+    if "fvar" in font:
+        from fontTools.varLib import instancer
+        font = instancer.instantiateVariableFont(font, {a.axisTag: (400 if a.axisTag == "wght" else a.defaultValue) for a in font["fvar"].axes})
+    sub = subset.Subsetter(opts)
+    sub.populate(unicodes=[ord(c) for c in chars] + [0x20])
+    sub.subset(font)
+    out = OUT / "gq-chinese-tc.woff"
     font.flavor = "woff"
     font.save(out)
     print(f"{out.name}: {len(chars)} characters, {out.stat().st_size // 1024 + 1} KB")
@@ -124,6 +150,7 @@ def main():
                    f'unicode-range: U+{lo:04X}-{hi:04X}; font-display: swap; }}')
         print(f"{out.name}: {len(chars)} characters, {out.stat().st_size // 1024 + 1} KB")
     japanese()
+    traditional()
     (OUT / "fonts.css").write_text("\n".join(css) + "\n", encoding="utf8")
     print("wrote fonts/fonts.css (the @font-face rules, copied into css/app.css)")
 

@@ -75,6 +75,10 @@
 .native { font-family: "GQ Scripts", var(--body); font-size: 1.15em; }
 .dspnote { grid-column: 1 / -1; margin: 8px 0 0; font-size: 13px; line-height: 1.4; color: var(--fg); } /* a disputed territory's explanation (full width, under the facts) */
 .native-ja { font-family: "GQ Japanese", var(--body); font-size: 1.15em; }
+/* Taiwan's names in Traditional Chinese glyph shapes (Noto Sans TC; the shared Chinese subset is Simplified, mainland forms) */
+@font-face { font-family: "GQ TC"; src: url("../fonts/gq-chinese-tc.woff") format("woff"); font-display: swap; }
+.native-tc, .sub-tc { font-family: "GQ TC", var(--body); }
+.native-tc { font-size: 1.15em; }
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body { background: var(--bg); color: var(--fg); font: 15px/1.4 var(--body); overflow: hidden; overscroll-behavior: none;

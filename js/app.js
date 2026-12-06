@@ -376,6 +376,10 @@
     // Afghanistan: 34 provinces; no flag games
     af: { a3: "AFG", name: "Afghanistan", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "afghanistan", count: 34, noFlags: true, lang: "Pashto and Dari", cont: "Asia",
       specials: [["Main ethnic group", "ethnic"], ["Ancient or Silk Road site", "silk"], ["Mountains or pass", "mountain"]] },
+    // Taiwan: 6 special municipalities, 13 counties and 3 provincial cities (geoBoundaries, OpenStreetMap-derived, credited); Kinmen, Matsu and Penghu as ovals in place; Traditional Chinese on the cards in its own font; no flag games
+    tw: { a3: "TWN", name: "Taiwan", noun: "division", nouns: "divisions", Nouns: "Counties and cities", style: "taiwan", count: 22, noFlags: true, lang: "Mandarin (Traditional Chinese)", cont: "Asia", nativeFont: "tc",
+      credit: "Divisions: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Night market or snack", "market"], ["Indigenous people", "indigenous"], ["Mountain, gorge or island", "mountain"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -1347,13 +1351,14 @@
       return;
     }
     $("lcSub").textContent = [i.kind, f.local && f.local !== c.name ? f.local : ""].filter(Boolean).join(" · ");
+    $("lcSub").classList.toggle("sub-tc", m.nativeFont === "tc"); // (Taiwan's Traditional Chinese, in its own font: the shared one draws mainland forms)
     const capNote = i.capNote || c.capitals[0] || "";
     $("lcMain").innerHTML = facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote],
       ["Population", fmtPop(i.pop, i.popYear)]]);
     $("lcMore").innerHTML =
       factGroup("People and culture", [
         // (a name in another script, such as Hangul or Arabic, in the cards' script font, laid out right to left where needed)
-        [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native" dir="auto">${esc(f.local)}</span>` : f.local,
+        [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native${m.nativeFont ? " native-" + m.nativeFont : ""}" dir="auto">${esc(f.local)}</span>` : f.local,
           /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", f.demonym], ["Dialect or language", f.dialect],
         ["Largest city", f.city || ""], ["Famous dish", f.dish], ["Famous drink", f.drink], ["Biggest festival", f.festival],
         ["Football", f.club], ["Famous person", f.person],

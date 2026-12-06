@@ -139,3 +139,13 @@ Built on the `overnight3` branch (the user: "do v18"), one commit per country, n
   cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Panjshir, Daykundi and Paktia tap right.
   - Decisions to check: Natural Earth's codes fixed by place (Panjshir and Daykundi share their neighbours' codes;
     Paktia's and Paktika's are swapped).
+- **Taiwan** ([Taiwan_plan.md](../Taiwan_plan.md)): 6 special municipalities, 13 counties and 3 provincial cities,
+  geoBoundaries (credited); the April 2026 registers (23,261,591); no flag games (20 of 22 flags). Kinmen, Matsu and
+  Penghu as ovals in place, the Fujian coast in view. A new Traditional Chinese font family ("GQ TC", Noto Sans TC) for its
+  cards, set by a new NEW_MAPS option, `nativeFont`. `--maps tw`: 22 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; the island ovals and Hsinchu City tap right;
+  Taipei's card shows 臺北市 in the TC font.
+  - Decisions to check: no flag games (Hsinchu City's and Lienchiang's flags missing). The registers are 953 short of
+    the national total (Changhua's figure is May's).
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.
