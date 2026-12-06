@@ -1,0 +1,268 @@
+[
+{
+"iso": "RW-02",
+"id": "RW-02",
+"name": "Eastern Province",
+"names": [
+"Eastern Province",
+"Eastern",
+"East",
+"Intara y'Iburasirazuba",
+"Iburasirazuba",
+"Province de l'Est"
+],
+"capitals": [
+"Rwamagana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RW-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 3563145,
+"popYear": "2022",
+"area": 9813,
+"flag": false,
+"facts": {
+"local": "Intara y'Iburasirazuba",
+"wonder": "Akagera National Park, Rwanda's savanna with the Big Five",
+"known": "Akagera's wildlife, lakes and cattle country",
+"lake": "Lakes Ihema and Muhazi, and the Akagera river",
+"memorial": "Nyamata and Ntarama churches, where thousands were killed"
+},
+"coastal": false,
+"borders": [
+"Burundi",
+"Tanzania",
+"Uganda"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "rw/RW-02",
+"capLL": [
+[
+30.435,
+-1.949
+]
+]
+},
+{
+"iso": "RW-01",
+"id": "RW-01",
+"name": "Kigali",
+"names": [
+"Kigali",
+"Kigali City",
+"City of Kigali",
+"Umujyi wa Kigali",
+"Ville de Kigali"
+],
+"capitals": [
+"Kigali"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RW-01",
+"info": {
+"abbr": "01",
+"kind": "City (the capital)",
+"pop": 1745555,
+"popYear": "2022",
+"area": 730,
+"flag": false,
+"facts": {
+"local": "Umujyi wa Kigali",
+"demonym": "Rwandan (Umunyarwanda)",
+"dialect": "Kinyarwanda, spoken by all; English and French",
+"dish": "Brochettes (goat skewers) and isombe (cassava leaves)",
+"drink": "Rwandan coffee and urwagwa (banana beer)",
+"festival": "Umuganda, the monthly community clean-up day",
+"club": "APR FC and Rayon Sports",
+"landmark": "The Kigali Convention Centre and the Inema Arts Centre",
+"historic": "Kigali, the capital since independence (1962)",
+"known": "The clean, hilly capital",
+"company": "RwandAir and MTN Rwanda",
+"memorial": "Kigali Genocide Memorial at Gisozi, where over 250,000 victims are buried",
+"coffee": "Kigali's coffee shops (Question Coffee) and exports"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "rw/RW-01",
+"capLL": [
+[
+30.059,
+-1.944
+]
+]
+},
+{
+"iso": "RW-03",
+"id": "RW-03",
+"name": "Northern Province",
+"names": [
+"Northern Province",
+"Northern",
+"North",
+"Intara y'Amajyaruguru",
+"Amajyaruguru",
+"Province du Nord"
+],
+"capitals": [
+"Byumba",
+"Gicumbi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RW-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 2038511,
+"popYear": "2022",
+"area": 3276,
+"flag": false,
+"facts": {
+"local": "Intara y'Amajyaruguru",
+"high": "Mount Karisimbi (4,507 m), Rwanda's highest",
+"wonder": "Volcanoes National Park, home of mountain gorillas",
+"known": "Musanze, the Virunga volcanoes and the mountain gorillas",
+"festival": "Kwita Izina, the baby gorilla naming ceremony",
+"lake": "The Virunga volcanoes and Lakes Burera and Ruhondo",
+"coffee": "Tea plantations and Irish potatoes"
+},
+"coastal": false,
+"borders": [
+"Dem. Rep. Congo",
+"Uganda"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "rw/RW-03",
+"capLL": [
+[
+30.067,
+-1.578
+]
+]
+},
+{
+"iso": "RW-05",
+"id": "RW-05",
+"name": "Southern Province",
+"names": [
+"Southern Province",
+"Southern",
+"South",
+"Intara y'Amajyepfo",
+"Amajyepfo",
+"Province du Sud"
+],
+"capitals": [
+"Nyanza"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RW-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 3002699,
+"popYear": "2022",
+"area": 5963,
+"flag": false,
+"facts": {
+"local": "Intara y'Amajyepfo",
+"landmark": "The King's Palace at Nyanza and the Ethnographic Museum in Huye",
+"historic": "Nyanza, the royal capital of the Kingdom of Rwanda",
+"known": "Huye (Butare), the university town, Nyanza's royal palace and Nyungwe's east",
+"lake": "The Nyungwe highlands' sources of the Nile",
+"memorial": "Murambi, a former school where some 50,000 were killed",
+"coffee": "Huye's coffee washing stations, among the finest in Africa"
+},
+"coastal": false,
+"borders": [
+"Burundi"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "rw/RW-05",
+"capLL": [
+[
+29.75,
+-2.35
+]
+]
+},
+{
+"iso": "RW-04",
+"id": "RW-04",
+"name": "Western Province",
+"names": [
+"Western Province",
+"Western",
+"West",
+"Intara y'Iburengerazuba",
+"Iburengerazuba",
+"Province de l'Ouest"
+],
+"capitals": [
+"Karongi",
+"Kibuye"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "RW-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 2896484,
+"popYear": "2022",
+"area": 5883,
+"flag": false,
+"facts": {
+"local": "Intara y'Iburengerazuba",
+"wonder": "Lake Kivu and Nyungwe Forest's chimpanzees",
+"unesco": "Nyungwe National Park (2023)",
+"known": "Lake Kivu's shore (Rubavu, Karongi, Rusizi) and Nyungwe Forest",
+"lake": "Lake Kivu",
+"memorial": "Bisesero, where Tutsi resisted on the hills",
+"coffee": "Lake Kivu's coffee and Nyungwe's tea"
+},
+"coastal": false,
+"borders": [
+"Burundi",
+"Dem. Rep. Congo"
+],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "rw/RW-04",
+"anchorLL": [
+29.475,
+-1.829
+],
+"capLL": [
+[
+29.348,
+-2.06
+]
+]
+}
+]

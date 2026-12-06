@@ -253,6 +253,8 @@
     namibia: { name: "Namibia", factory: () => d3.geoTransverseMercator().rotate([-18, 0]), wrap: false, fit: true },
     // Zimbabwe: transverse Mercator on 29.8°E
     zimbabwe: { name: "Zimbabwe", factory: () => d3.geoTransverseMercator().rotate([-29.8, 0]), wrap: false, fit: true },
+    // Rwanda: transverse Mercator on 29.9°E
+    rwanda: { name: "Rwanda", factory: () => d3.geoTransverseMercator().rotate([-29.9, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

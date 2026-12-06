@@ -404,6 +404,10 @@
     zw: { a3: "ZWE", name: "Zimbabwe", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "zimbabwe", count: 10, noFlags: true, lang: "Shona and Ndebele", cont: "Africa",
       credit: "Provinces: geoBoundaries (ZimStat), CC BY 3.0 IGO.",
       specials: [["Ancient site", "site"], ["Main language", "lang"], ["Mining or farming", "mining"]] },
+    // Rwanda: 4 provinces and Kigali (geoBoundaries, credited); no flag games
+    rw: { a3: "RWA", name: "Rwanda", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "rwanda", count: 5, noFlags: true, lang: "Kinyarwanda", cont: "Africa",
+      credit: "Provinces: geoBoundaries, CC BY 4.0.",
+      specials: [["Lake or volcano", "lake"], ["Genocide memorial", "memorial"], ["Coffee or tea", "coffee"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
