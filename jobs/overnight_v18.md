@@ -125,3 +125,8 @@ Built on the `overnight3` branch (the user: "do v18"), one commit per country, n
   accuracy 100% / 100% / 100%; the three enclaves open no region.
   - Decisions to check: Chüy and Osh regions sit out the capitals games (their capitals are the separate city parts).
     The builder now skips empty line pieces (the enclaves left a zero-length coast line).
+- **Cambodia** ([Cambodia_plan.md](../Cambodia_plan.md)): 24 provinces and Phnom Penh, geoBoundaries (credited); the 2024
+  inter-censal survey (17,280,543); no flag games. New font subset: Noto Sans Khmer. `--maps kh`: 25 parts, all open
+  their card, no names cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Siem Reap's card shows
+  its Khmer name.
+  - Decisions to check: the 2024 inter-censal survey rather than the 2019 census (Wikidata's 2019 figures had an error).

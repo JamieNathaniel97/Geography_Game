@@ -40,6 +40,7 @@ SCRIPTS = {
     "armenian": ("NotoSansArmenian.ttf", 0x0530, 0x058F),  # Armenia's names (tools/am_facts.py)
     "georgian": ("NotoSansGeorgian.ttf", 0x10A0, 0x10FF),  # Georgia's names (tools/ge_facts.py)
     "myanmar": ("NotoSansMyanmar.ttf", 0x1000, 0x109F),  # Myanmar's Burmese names (tools/mm_facts.py)
+    "khmer": ("NotoSansKhmer.ttf", 0x1780, 0x17FF),  # Cambodia's names (tools/kh_facts.py)
 }
 
 

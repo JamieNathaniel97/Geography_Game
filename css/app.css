@@ -58,6 +58,7 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-armenian.woff") format("woff"); unicode-range: U+0530-058F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-georgian.woff") format("woff"); unicode-range: U+10A0-10FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-myanmar.woff") format("woff"); unicode-range: U+1000-109F; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-khmer.woff") format("woff"); unicode-range: U+1780-17FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-telugu.woff") format("woff"); unicode-range: U+0C00-0C7F; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-kannada.woff") format("woff"); unicode-range: U+0C80-0CFF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-malayalam.woff") format("woff"); unicode-range: U+0D00-0D7F; font-display: swap; }

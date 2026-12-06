@@ -365,6 +365,10 @@
     kg: { a3: "KGZ", name: "Kyrgyzstan", noun: "region", nouns: "regions", Nouns: "Regions", style: "kyrgyzstan", count: 9, lang: "Kyrgyz and Russian", cont: "Asia",
       credit: "Regions: © OpenStreetMap contributors (ODbL).",
       specials: [["Lake or mountain", "lake"], ["Nomadic tradition", "nomad"], ["Silk Road heritage", "silk"]] },
+    // Cambodia: 24 provinces and Phnom Penh (geoBoundaries, OpenStreetMap-derived, credited); Khmer script on the cards; no flag games
+    kh: { a3: "KHM", name: "Cambodia", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "cambodia", count: 25, noFlags: true, lang: "Khmer", cont: "Asia",
+      credit: "Provinces: geoBoundaries, © OpenStreetMap contributors (ODbL).",
+      specials: [["Temple", "temple"], ["River or lake", "river"], ["Khmer Empire or modern history", "history"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

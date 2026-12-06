@@ -231,6 +231,8 @@
     angola: { name: "Angola", factory: () => d3.geoTransverseMercator().rotate([-17.5, 0]), wrap: false, fit: true },
     // Kyrgyzstan: transverse Mercator on 74.5°E
     kyrgyzstan: { name: "Kyrgyzstan", factory: () => d3.geoTransverseMercator().rotate([-74.5, 0]), wrap: false, fit: true },
+    // Cambodia: transverse Mercator on 105°E
+    cambodia: { name: "Cambodia", factory: () => d3.geoTransverseMercator().rotate([-105, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
