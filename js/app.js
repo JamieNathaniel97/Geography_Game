@@ -527,7 +527,10 @@
       specials: [["Beach or reef", "beach"], ["Wildlife", "wildlife"], ["The island group's history", "history"]] },
     // Kuwait: 6 governorates (Natural Earth); no flag games
     kw: { a3: "KWT", name: "Kuwait", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "kuwait", count: 6, noFlags: true, lang: "Arabic", cont: "Asia",
-      specials: [["Island, tower or landmark", "landmark"], ["Oil field", "oil"], ["Pearling or sea heritage", "pearl"]] },
+      specials: [["Island, tower or landmark", "sight"], ["Oil field", "oil"], ["Pearling or sea heritage", "pearl"]] },
+    // Lebanon: 9 governorates (geoBoundaries), the Shebaa Farms grey; no flag games
+    lb: { a3: "LBN", name: "Lebanon", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "lebanon", count: 9, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Ancient site", "ancient"], ["Mountain, cedar or grotto", "cedar"], ["Religious communities", "faith"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -1561,24 +1564,26 @@
     const capNote = i.capNote || c.capitals[0] || "";
     $("lcMain").innerHTML = facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote],
       ["Population", fmtPop(i.pop, i.popYear)]]);
+    const sp = m.specials || [[m.special, "special"]], spk = new Set(sp.map(x => x[1]));
+    const own = k => spk.has(k) ? "" : f[k]; // (a shared fact the map's own heading shows instead: not twice)
     $("lcMore").innerHTML =
       factGroup("People and culture", [
         // (a name in another script, such as Hangul or Arabic, in the cards' script font, laid out right to left where needed)
         [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native${m.nativeFont ? " native-" + m.nativeFont : ""}" dir="auto">${esc(f.local)}</span>` : f.local,
-          /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", f.demonym], ["Dialect or language", f.dialect],
-        ["Largest city", f.city || ""], ["Famous dish", f.dish], ["Famous drink", f.drink], ["Biggest festival", f.festival],
-        ["Football", f.club], ["Famous person", f.person],
+          /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", own("demonym")], ["Dialect or language", own("dialect")],
+        ["Largest city", f.city || ""], ["Famous dish", own("dish")], ["Famous drink", own("drink")], ["Biggest festival", own("festival")],
+        ["Football", own("club")], ["Famous person", own("person")],
       ]) +
       factGroup("Land and nature", [
         [m.landArea ? "Land area" : "Area", `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi), #${i.areaRank} of ${i.of}`],
-        ["Highest point", f.high], ["Coast", i.coastal === undefined ? "" : i.coastal ? "Yes" : "Landlocked"],
-        ["Borders", (i.borders || []).join(", ")], ["Main river", f.river], ["Natural wonder", f.wonder],
+        ["Highest point", own("high")], ["Coast", i.coastal === undefined ? "" : i.coastal ? "Yes" : "Landlocked"],
+        ["Borders", (i.borders || []).join(", ")], ["Main river", own("river")], ["Natural wonder", own("wonder")],
       ]) +
       factGroup("History and landmarks", [
-        ["Historic region", f.historic], ...(m.specials || [[m.special, "special"]]).map(([label, k]) => [label, f[k]]),
-        ["Landmark", f.landmark], ["UNESCO World Heritage", f.unesco],
+        ["Historic region", own("historic")], ...sp.map(([label, k]) => [label, f[k]]),
+        ["Landmark", own("landmark")], ["UNESCO World Heritage", own("unesco")],
       ]) +
-      factGroup("Economy", [["Known for", f.known], ["Famous company", f.company]]);
+      factGroup("Economy", [["Known for", own("known")], ["Famous company", own("company")]]);
     setLearnMore(learnMore);
     $("learnCard").hidden = false;
   }

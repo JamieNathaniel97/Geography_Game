@@ -1,0 +1,563 @@
+[
+{
+"iso": "LB-AK",
+"id": "LB-AK",
+"name": "Akkar",
+"names": [
+"Akkar",
+"Akkar Governorate",
+"Aakkar",
+"Akkâr"
+],
+"capitals": [
+"Halba",
+"Halbā"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-AK",
+"info": {
+"abbr": "AK",
+"kind": "Governorate",
+"pop": 423596,
+"popYear": "2017",
+"area": 796,
+"flag": false,
+"facts": {
+"known": "The farming plain and hills of the far north",
+"cedar": "The Qammouaa forest and its cedars and firs",
+"local": "محافظة عكار"
+},
+"coastal": true,
+"borders": [
+"Syria"
+],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "lb/LB-AK",
+"capLL": [
+[
+36.08,
+34.543
+]
+]
+},
+{
+"iso": "LB-BH",
+"id": "LB-BH",
+"name": "Baalbek-Hermel",
+"names": [
+"Baalbek-Hermel",
+"Baalbek-Hermel Governorate",
+"Baalbek Hermel",
+"Baalbek-El Hermel"
+],
+"capitals": [
+"Baalbek",
+"Baalbeck",
+"Ba'albek"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-BH",
+"info": {
+"abbr": "BH",
+"kind": "Governorate",
+"pop": 457932,
+"popYear": "2017",
+"area": 2785,
+"flag": false,
+"facts": {
+"known": "Baalbek and Hermel in the northern Beqaa",
+"ancient": "Baalbek's Roman temples of Jupiter and Bacchus (UNESCO)",
+"unesco": "Baalbek",
+"river": "The Orontes (Asi) rises near Hermel",
+"local": "محافظة بعلبك الهرمل"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "lb/LB-BH",
+"capLL": [
+[
+36.211,
+34.006
+]
+]
+},
+{
+"iso": "LB-BA",
+"id": "LB-BA",
+"name": "Beirut",
+"names": [
+"Beirut",
+"Beirut Governorate",
+"Beyrouth",
+"Bayrut"
+],
+"capitals": [
+"Beirut",
+"Beyrouth"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-BA",
+"info": {
+"abbr": "BA",
+"kind": "Governorate",
+"pop": 433249,
+"popYear": "2017",
+"area": 22,
+"flag": false,
+"facts": {
+"demonym": "Lebanese; Beiruti",
+"dialect": "Lebanese Arabic; French and English widely spoken",
+"dish": "Kibbeh, tabbouleh and the mezze table",
+"drink": "Arak (aniseed spirit) and Lebanese wine",
+"club": "Nejmeh SC and Al Ansar",
+"landmark": "The Mohammad Al-Amin Mosque and Martyrs' Square",
+"historic": "The port explosion of 4 August 2020, which killed more than 200 people",
+"known": "Beirut, the capital, and its Corniche and Pigeon Rocks",
+"company": "Middle East Airlines",
+"faith": "Sunni and Shia Muslims, Maronite, Greek Orthodox, Armenian and other Christians, and Druze",
+"local": "محافظة بيروت"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "lb/LB-BA",
+"anchorLL": [
+35.505,
+33.888
+],
+"capLL": [
+[
+35.502,
+33.894
+]
+],
+"isles": [
+{
+"center": [
+35.505,
+33.885
+],
+"ring": [
+[
+35.555,
+33.885
+],
+[
+35.553,
+33.895
+],
+[
+35.548,
+33.904
+],
+[
+35.54,
+33.912
+],
+[
+35.53,
+33.917
+],
+[
+35.518,
+33.921
+],
+[
+35.505,
+33.922
+],
+[
+35.492,
+33.921
+],
+[
+35.48,
+33.917
+],
+[
+35.47,
+33.912
+],
+[
+35.462,
+33.904
+],
+[
+35.457,
+33.895
+],
+[
+35.455,
+33.885
+],
+[
+35.457,
+33.875
+],
+[
+35.462,
+33.866
+],
+[
+35.47,
+33.858
+],
+[
+35.48,
+33.853
+],
+[
+35.492,
+33.849
+],
+[
+35.505,
+33.847
+],
+[
+35.518,
+33.849
+],
+[
+35.53,
+33.853
+],
+[
+35.54,
+33.858
+],
+[
+35.548,
+33.866
+],
+[
+35.553,
+33.875
+]
+]
+}
+]
+},
+{
+"iso": "LB-BI",
+"id": "LB-BI",
+"name": "Beqaa",
+"names": [
+"Beqaa",
+"Beqaa Governorate",
+"Bekaa",
+"Béqaa",
+"Biqa"
+],
+"capitals": [
+"Zahlé",
+"Zahle",
+"Zahleh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-BI",
+"info": {
+"abbr": "BI",
+"kind": "Governorate",
+"pop": 534342,
+"popYear": "2017",
+"area": 1337,
+"flag": false,
+"facts": {
+"known": "Zahlé and the Beqaa valley's farms and vineyards",
+"drink": "The Beqaa's wines (Ksara, Kefraya)",
+"ancient": "Anjar, an Umayyad town of the 8th century (UNESCO)",
+"unesco": "Anjar",
+"local": "محافظة البقاع"
+},
+"coastal": false,
+"borders": [
+"Syria"
+],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "lb/LB-BI",
+"capLL": [
+[
+35.902,
+33.847
+]
+]
+},
+{
+"iso": "LB-KJ",
+"id": "LB-KJ",
+"name": "Keserwan-Jbeil",
+"names": [
+"Keserwan-Jbeil",
+"Keserwan-Jbeil Governorate",
+"Keserwan Jbeil",
+"Kesrouane-Jbeil",
+"Keserwan-Byblos"
+],
+"capitals": [
+"Jounieh",
+"Juniyah",
+"Junieh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-KJ",
+"info": {
+"abbr": "KJ",
+"kind": "Governorate",
+"pop": 282222,
+"popYear": "2017",
+"area": 759,
+"flag": false,
+"facts": {
+"known": "Jounieh's bay and the mountains of Keserwan",
+"ancient": "Byblos (Jbeil), one of the oldest continuously inhabited cities, a UNESCO site",
+"cedar": "Jeita Grotto, limestone caves with an underground river",
+"landmark": "Our Lady of Lebanon at Harissa, above Jounieh's bay",
+"unesco": "Byblos",
+"local": "محافظة كسروان جبيل"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "lb/LB-KJ",
+"capLL": [
+[
+35.617,
+33.981
+]
+]
+},
+{
+"iso": "LB-JL",
+"id": "LB-JL",
+"name": "Mount Lebanon",
+"names": [
+"Mount Lebanon",
+"Mount Lebanon Governorate",
+"Mont-Liban",
+"Jabal Lubnan"
+],
+"capitals": [
+"Baabda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-JL",
+"info": {
+"abbr": "JL",
+"kind": "Governorate",
+"pop": 1520016,
+"popYear": "2017",
+"area": 1203,
+"flag": false,
+"facts": {
+"known": "The mountains above Beirut, the Chouf and Baabda, seat of the presidential palace",
+"landmark": "Beiteddine Palace (19th century) in the Chouf",
+"cedar": "The Chouf Cedar Reserve, the largest of Lebanon's cedar forests",
+"faith": "The heartland of the Maronites and the Druze",
+"historic": "Deir el Qamar, seat of the emirs of Mount Lebanon",
+"local": "محافظة جبل لبنان"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "lb/LB-JL",
+"capLL": [
+[
+35.544,
+33.834
+]
+]
+},
+{
+"iso": "LB-NA",
+"id": "LB-NA",
+"name": "Nabatieh",
+"names": [
+"Nabatieh",
+"Nabatieh Governorate",
+"Nabatiyeh",
+"Nabatîyé",
+"An Nabatiyah"
+],
+"capitals": [
+"Nabatieh",
+"Nabatiyeh",
+"Nabatiye"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-NA",
+"info": {
+"abbr": "NA",
+"kind": "Governorate",
+"pop": 383839,
+"popYear": "2017",
+"area": 1107,
+"flag": false,
+"facts": {
+"known": "Nabatieh and the hills of Jabal Amel",
+"historic": "Beaufort Castle (Qalaat al-Shaqif), Crusader, above the Litani",
+"river": "The Litani",
+"local": "محافظة النبطية"
+},
+"coastal": false,
+"borders": [
+"Israel",
+"Shebaa Farms",
+"Syria"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "lb/LB-NA",
+"anchorLL": [
+35.442,
+33.172
+],
+"capLL": [
+[
+35.484,
+33.378
+]
+]
+},
+{
+"iso": "LB-AS",
+"id": "LB-AS",
+"name": "North",
+"names": [
+"North",
+"North Governorate",
+"North Lebanon",
+"Liban-Nord",
+"Ash Shamal"
+],
+"capitals": [
+"Tripoli",
+"Trablous",
+"Tarabulus"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-AS",
+"info": {
+"abbr": "AS",
+"kind": "Governorate",
+"pop": 790951,
+"popYear": "2017",
+"area": 1233,
+"flag": false,
+"facts": {
+"known": "Tripoli, Lebanon's second city, and its Mamluk old town",
+"historic": "The Citadel of Raymond de Saint-Gilles (Crusader, 12th century)",
+"cedar": "The Cedars of God at Bsharri, and the Qadisha Valley's monasteries (UNESCO)",
+"unesco": "The Qadisha Valley and the Cedars of God",
+"person": "Khalil Gibran, born in Bsharri",
+"dish": "Tripoli's sweets (halawet el jibn)",
+"local": "محافظة الشمال"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "lb/LB-AS",
+"capLL": [
+[
+35.849,
+34.437
+]
+]
+},
+{
+"iso": "LB-JA",
+"id": "LB-JA",
+"name": "South",
+"names": [
+"South",
+"South Governorate",
+"South Lebanon",
+"Liban-Sud",
+"Al Janub"
+],
+"capitals": [
+"Sidon",
+"Saida",
+"Sayda"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "LB-JA",
+"info": {
+"abbr": "JA",
+"kind": "Governorate",
+"pop": 590078,
+"popYear": "2017",
+"area": 935,
+"flag": false,
+"facts": {
+"known": "Sidon and Tyre, the ancient Phoenician ports",
+"ancient": "Tyre's Roman hippodrome and colonnaded streets (UNESCO)",
+"historic": "The Sea Castle of Sidon (Crusader, 13th century)",
+"unesco": "Tyre",
+"local": "محافظة الجنوب"
+},
+"coastal": true,
+"borders": [
+"Israel"
+],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "lb/LB-JA",
+"anchorLL": [
+35.286,
+33.261
+],
+"capLL": [
+[
+35.371,
+33.563
+]
+]
+}
+]

@@ -321,6 +321,8 @@
     seychelles: { name: "Seychelles", factory: () => d3.geoTransverseMercator().rotate([-55.5, 0]), wrap: false, fit: true },
     // Kuwait: transverse Mercator on 47.7°E
     kuwait: { name: "Kuwait", factory: () => d3.geoTransverseMercator().rotate([-47.7, 0]), wrap: false, fit: true },
+    // Lebanon: transverse Mercator on 35.9°E
+    lebanon: { name: "Lebanon", factory: () => d3.geoTransverseMercator().rotate([-35.9, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

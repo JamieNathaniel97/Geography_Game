@@ -117,3 +117,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Kuwait** ([Kuwait_plan.md](../Kuwait_plan.md)): 6 governorates, Natural Earth (public domain); **the 2021 census** by
   governorate (4,381,139); no flag games. `--maps kw`: 6 parts, all open their card, no names cross-accepted, every capital
   has a dot, tap accuracy 100% / 100% / 100%.
+- **Lebanon** ([Lebanon_plan.md](../Lebanon_plan.md)): 9 governorates, geoBoundaries (public domain); the Ministry of Public Health's
+  2017 estimates (no census since 1932; 5,416,225); a circle for Beirut; the Shebaa Farms grey with their dispute card; no flag games.
+  `--maps lb`: all pass, tap accuracy 100% / 100% / 100%. **Also fixed:** a map's own card heading that reuses a shared fact's key
+  (Iraq's rivers, Ukraine's dishes, Thailand's festivals and 7 more) showed the fact twice; now once. Kuwait's "landmark" heading renamed `sight`.

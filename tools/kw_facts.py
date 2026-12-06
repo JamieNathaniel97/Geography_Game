@@ -1,5 +1,5 @@
 """Kuwait's 6 governorates (Kuwait_plan.md): the config for tools/build_country.py and the Learning card facts.
-Card fact fields: see tools/at_facts.py; Kuwait's own three: landmark (island, tower or landmark), oil (oil field), pearl
+Card fact fields: see tools/at_facts.py; Kuwait's own three: sight (island, tower or landmark), oil (oil field), pearl
 (pearling or sea heritage). Written from general knowledge and the downloaded Wikipedia articles (tools/downloads/kw/wiki/);
 facts not found are left out.
 Shapes: Natural Earth's 6 (public domain; geoBoundaries' are ODbL, the same lines).
@@ -35,13 +35,13 @@ PARTS = {c: v[0] for c, v in _P.items()}
 
 FACTS = {
     "KU": dict(demonym="Kuwaiti", dialect="Kuwaiti (Gulf) Arabic; English widely spoken", dish="Machboos (spiced rice with meat or fish)", drink="Cardamom coffee (gahwa) and sweet tea",
-               club="Kuwait SC", landmark="The Kuwait Towers (1979)", historic="Failaka Island, with remains of Bronze Age Dilmun and the Greek town of Ikaros",
+               club="Kuwait SC", sight="The Kuwait Towers (1979)", historic="Failaka Island, with remains of Bronze Age Dilmun and the Greek town of Ikaros",
                known="Kuwait City, the capital, and the Seif Palace", company="Kuwait Petroleum Corporation", pearl="The dhow harbour and the Kuwait Maritime Museum"),
     "AH": dict(known="Al Ahmadi, the oil town built by the Kuwait Oil Company (1946), and Fahaheel", company="Kuwait Oil Company",
                oil="The Greater Burgan field, the world's second-largest oil field", pearl="Fahaheel's fish market and the Khiran coast"),
     "JA": dict(known="Al Jahra and the desert north, with Bubiyan and Warbah islands", historic="The Red Fort at Jahra, of the battle of 1920",
-               landmark="Bubiyan, Kuwait's largest island", oil="The northern fields of Raudhatain and Sabriya"),
-    "HA": dict(known="Salmiya and Hawalli, the busiest districts", landmark="The Scientific Center and Marina Mall in Salmiya", club="Qadsia SC"),
+               sight="Bubiyan, Kuwait's largest island", oil="The northern fields of Raudhatain and Sabriya"),
+    "HA": dict(known="Salmiya and Hawalli, the busiest districts", sight="The Scientific Center and Marina Mall in Salmiya", club="Qadsia SC"),
     "FA": dict(known="Farwaniya and Jleeb Al-Shuyoukh, home to many of the expatriates, and Kuwait International Airport"),
     "MU": dict(known="The newest governorate (1999), named after Mubarak the Great", historic="Mubarak Al-Sabah, 'the Great', who signed the 1899 treaty with Britain"),
 }

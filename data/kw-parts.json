@@ -78,7 +78,7 @@
 "dish": "Machboos (spiced rice with meat or fish)",
 "drink": "Cardamom coffee (gahwa) and sweet tea",
 "club": "Kuwait SC",
-"landmark": "The Kuwait Towers (1979)",
+"sight": "The Kuwait Towers (1979)",
 "historic": "Failaka Island, with remains of Bronze Age Dilmun and the Greek town of Ikaros",
 "known": "Kuwait City, the capital, and the Seif Palace",
 "company": "Kuwait Petroleum Corporation",
@@ -171,7 +171,7 @@
 "flag": false,
 "facts": {
 "known": "Salmiya and Hawalli, the busiest districts",
-"landmark": "The Scientific Center and Marina Mall in Salmiya",
+"sight": "The Scientific Center and Marina Mall in Salmiya",
 "club": "Qadsia SC",
 "local": "محافظة حولي"
 },
@@ -221,7 +221,7 @@
 "facts": {
 "known": "Al Jahra and the desert north, with Bubiyan and Warbah islands",
 "historic": "The Red Fort at Jahra, of the battle of 1920",
-"landmark": "Bubiyan, Kuwait's largest island",
+"sight": "Bubiyan, Kuwait's largest island",
 "oil": "The northern fields of Raudhatain and Sabriya",
 "local": "محافظة الجهراء"
 },
