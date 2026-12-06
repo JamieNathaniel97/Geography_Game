@@ -396,6 +396,10 @@
     pg: { a3: "PNG", name: "Papua New Guinea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "png", count: 22, lang: "Tok Pisin", cont: "Oceania",
       credit: "Provinces: geoBoundaries (NSO, OCHA), CC BY 3.0 IGO.",
       specials: [["Languages", "lang"], ["World War II site", "ww2"], ["Wildlife or reef", "wildlife"]] },
+    // Namibia: 14 regions (OpenStreetMap, credited: Kavango East and West); no flag games
+    na: { a3: "NAM", name: "Namibia", noun: "region", nouns: "regions", Nouns: "Regions", style: "namibia", count: 14, noFlags: true, lang: "English", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or canyon", "desert"], ["Main ethnic group", "ethnic"], ["Diamonds, uranium or mining", "mining"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

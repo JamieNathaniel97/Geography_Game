@@ -116,3 +116,12 @@ and coats of arms (the same command without `--no-images`).
 - **Rwanda:** geoBoundaries **RWA ADM1** (CC BY 4.0): the 5; ADM2 the 30 districts (CC BY 4.0, for later).
 - **Namibia:** geoBoundaries **NAM ADM1** (public domain, Natural Earth 2022): the 14 with Kavango East and West; the
   ne10 file here has 13 (older).
+
+## Results (builds, 2026-12-05)
+
+Built on the `overnight3` branch (the user: "do v20"), one commit per country, not pushed.
+
+- **Namibia** ([Namibia_plan.md](../Namibia_plan.md)): 14 regions, OpenStreetMap (fetched at build time, credited); the 2023
+  census (3,022,401); no flag games. `--maps na`: 14 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: OpenStreetMap instead of geoBoundaries (whose file has the old single Kavango).

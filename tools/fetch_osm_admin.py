@@ -34,7 +34,7 @@ SETS = {"tn": ("tn", "TN", 4, "TN-"), "dz": ("dz", "DZ", 4, "DZ-"), "kz": ("kz",
         # overnight_v17..v20 (2026-12-04): Angola's 21 provinces (2024), Papua New Guinea's Hela and Jiwaka (2012), Mali's newer
         # regions, Sudan's 18 states, Taiwan's 22 divisions, Kyrgyzstan's Bishkek and Osh
         "ao": ("ao", "AO", 4, "AO-"), "pg": ("pg", "PG", 4, "PG-"), "ml": ("ml", "ML", 4, None), "sd": ("sd", "SD", 4, "SD-"), "tw": ("tw", "TW", 4, None),
-        "kg": ("kg", "KG", 4, "KG-"), "ao6": ("ao", "AO", 6, None),  # (Angola's municipalities: Icolo e Bengo, 2025, cut from Luanda by them)
+        "kg": ("kg", "KG", 4, "KG-"), "ao6": ("ao", "AO", 6, None), "na": ("na", "NA", 4, "NA-"),  # (Namibia: Kavango East and West, 2013, which geoBoundaries lacks; (Angola's municipalities: Icolo e Bengo, 2025, cut from Luanda by them)
         # overnight_v21..v33 (2026-12-05): reorganised since geoBoundaries (Burkina Faso 2025, Burundi 2025, Congo 2024, CAR 2020,
         # Montenegro, Timor-Leste's Atauro, Turkmenistan's Arkadag), units it lacks (Niger, São Tomé, Equatorial Guinea, North
         # Korea, Malta's regions, Monaco's wards) or share-alike only (Mauritania); None keeps every unit, for the build to filter

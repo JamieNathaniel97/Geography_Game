@@ -1,0 +1,659 @@
+[
+{
+"iso": "NA-ER",
+"id": "NA-ER",
+"name": "Erongo",
+"names": [
+"Erongo",
+"Erongo Region"
+],
+"capitals": [
+"Swakopmund"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-ER",
+"info": {
+"abbr": "ER",
+"kind": "Region",
+"pop": 240206,
+"popYear": "2023",
+"area": 63539,
+"flag": false,
+"facts": {
+"local": "Erongo",
+"wonder": "The Namib's dunes at Swakopmund and Walvis Bay's flamingos",
+"landmark": "Swakopmund's German buildings, Spitzkoppe and the Brandberg",
+"known": "Swakopmund, Walvis Bay's port and the Namib",
+"company": "Port of Walvis Bay and the Rössing and Husab uranium mines",
+"desert": "The Namib and Spitzkoppe",
+"ethnic": "Damara and Herero",
+"mining": "Uranium (Rössing, Husab)",
+"high": "Königstein on the Brandberg (2,573 m), Namibia's highest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "na/NA-ER",
+"capLL": [
+[
+14.527,
+-22.678
+]
+]
+},
+{
+"iso": "NA-HA",
+"id": "NA-HA",
+"name": "Hardap",
+"names": [
+"Hardap",
+"Hardap Region"
+],
+"capitals": [
+"Mariental"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-HA",
+"info": {
+"abbr": "HA",
+"kind": "Region",
+"pop": 106680,
+"popYear": "2023",
+"area": 109781,
+"flag": false,
+"facts": {
+"local": "Hardap",
+"wonder": "Sossusvlei's red dunes and Deadvlei",
+"unesco": "Namib Sand Sea",
+"known": "Sossusvlei (its western part), Mariental and the Hardap dam",
+"desert": "The Namib Sand Sea at Sossusvlei and the Kalahari's edge",
+"ethnic": "Nama"
+},
+"coastal": true,
+"borders": [
+"Botswana",
+"South Africa"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "na/NA-HA",
+"capLL": [
+[
+17.956,
+-24.633
+]
+]
+},
+{
+"iso": "NA-KE",
+"id": "NA-KE",
+"name": "Kavango East",
+"names": [
+"Kavango East",
+"Kavango East Region",
+"Kavango-East",
+"Kawango-Oos"
+],
+"capitals": [
+"Rundu"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-KE",
+"info": {
+"abbr": "KE",
+"kind": "Region",
+"pop": 218421,
+"popYear": "2023",
+"area": 23988,
+"flag": false,
+"facts": {
+"local": "Kavango-Oos",
+"river": "Okavango",
+"known": "Rundu, on the Okavango river opposite Angola; split from Kavango in 2013",
+"desert": "The Kalahari woodlands",
+"ethnic": "Kavango peoples"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Botswana"
+],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "na/NA-KE",
+"notTypo": [
+"Kavango West"
+],
+"capLL": [
+[
+19.767,
+-17.917
+]
+]
+},
+{
+"iso": "NA-KW",
+"id": "NA-KW",
+"name": "Kavango West",
+"names": [
+"Kavango West",
+"Kavango West Region",
+"Kavango-West",
+"Kawango-Wes"
+],
+"capitals": [
+"Nkurenkuru"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-KW",
+"info": {
+"abbr": "KW",
+"kind": "Region",
+"pop": 123266,
+"popYear": "2023",
+"area": 24591,
+"flag": false,
+"facts": {
+"local": "Kavango-Wes",
+"river": "Okavango",
+"known": "Nkurenkuru, one of the oldest towns, on the Okavango; split from Kavango in 2013",
+"desert": "The Kalahari woodlands",
+"ethnic": "Kavango peoples"
+},
+"coastal": false,
+"borders": [
+"Angola"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "na/NA-KW",
+"notTypo": [
+"Kavango East"
+],
+"capLL": [
+[
+18.6,
+-17.617
+]
+]
+},
+{
+"iso": "NA-KH",
+"id": "NA-KH",
+"name": "Khomas",
+"names": [
+"Khomas",
+"Khomas Region"
+],
+"capitals": [
+"Windhoek"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-KH",
+"info": {
+"abbr": "KH",
+"kind": "Region",
+"pop": 494605,
+"popYear": "2023",
+"area": 36964,
+"flag": false,
+"facts": {
+"local": "Khomas",
+"demonym": "Namibian",
+"dish": "Kapana (street-grilled beef) and potjiekos",
+"drink": "Windhoek Lager and Tafel",
+"festival": "Windhoek Karneval and the Oktoberfest",
+"club": "African Stars and Black Africa",
+"landmark": "The Christuskirche and the Independence Memorial Museum",
+"historic": "Windhoek, the German colonial capital from 1890",
+"known": "Windhoek, the capital in the central highlands",
+"company": "Namibia Breweries and NamPower",
+"desert": "The Khomas Hochland",
+"ethnic": "Every group: Ovambo, Damara, Herero and others"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "na/NA-KH",
+"capLL": [
+[
+17.084,
+-22.56
+]
+]
+},
+{
+"iso": "NA-KU",
+"id": "NA-KU",
+"name": "Kunene",
+"names": [
+"Kunene",
+"Kunene Region"
+],
+"capitals": [
+"Opuwo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-KU",
+"info": {
+"abbr": "KU",
+"kind": "Region",
+"pop": 120762,
+"popYear": "2023",
+"area": 115260,
+"flag": false,
+"facts": {
+"local": "Kunene",
+"unesco": "Twyfelfontein, a site of rock engravings",
+"wonder": "The Skeleton Coast and Epupa Falls",
+"known": "The Himba, the Skeleton Coast and desert elephants",
+"desert": "The Skeleton Coast and Damaraland",
+"ethnic": "Himba, Herero and Damara"
+},
+"coastal": true,
+"borders": [
+"Angola"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "na/NA-KU",
+"capLL": [
+[
+13.84,
+-18.061
+]
+]
+},
+{
+"iso": "NA-OW",
+"id": "NA-OW",
+"name": "Ohangwena",
+"names": [
+"Ohangwena",
+"Ohangwena Region"
+],
+"capitals": [
+"Eenhana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-OW",
+"info": {
+"abbr": "OW",
+"kind": "Region",
+"pop": 337729,
+"popYear": "2023",
+"area": 10706,
+"flag": false,
+"facts": {
+"local": "Ohangwena",
+"known": "Eenhana and the Angolan border; the most densely settled rural region",
+"desert": "The Cuvelai floodplains",
+"ethnic": "Ovambo (Kwanyama)"
+},
+"coastal": false,
+"borders": [
+"Angola"
+],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "na/NA-OW",
+"capLL": [
+[
+16.333,
+-17.467
+]
+]
+},
+{
+"iso": "NA-OH",
+"id": "NA-OH",
+"name": "Omaheke",
+"names": [
+"Omaheke",
+"Omaheke Region"
+],
+"capitals": [
+"Gobabis"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-OH",
+"info": {
+"abbr": "OH",
+"kind": "Region",
+"pop": 102881,
+"popYear": "2023",
+"area": 84981,
+"flag": false,
+"facts": {
+"local": "Omaheke",
+"known": "Gobabis, cattle and the Kalahari to Botswana",
+"desert": "The Kalahari",
+"ethnic": "Herero, Tswana and San"
+},
+"coastal": false,
+"borders": [
+"Botswana"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "na/NA-OH",
+"capLL": [
+[
+18.967,
+-22.45
+]
+]
+},
+{
+"iso": "NA-OS",
+"id": "NA-OS",
+"name": "Omusati",
+"names": [
+"Omusati",
+"Omusati Region"
+],
+"capitals": [
+"Outapi",
+"Uutapi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-OS",
+"info": {
+"abbr": "OS",
+"kind": "Region",
+"pop": 316671,
+"popYear": "2023",
+"area": 26551,
+"flag": false,
+"facts": {
+"local": "Omusati",
+"known": "Outapi, the Ruacana falls and the Ombalantu baobab",
+"landmark": "The Ombalantu baobab, a 'church' in a tree",
+"desert": "The Cuvelai floodplains",
+"ethnic": "Ovambo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "na/NA-OS",
+"capLL": [
+[
+14.983,
+-17.5
+]
+]
+},
+{
+"iso": "NA-ON",
+"id": "NA-ON",
+"name": "Oshana",
+"names": [
+"Oshana",
+"Oshana Region"
+],
+"capitals": [
+"Oshakati"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-ON",
+"info": {
+"abbr": "ON",
+"kind": "Region",
+"pop": 230801,
+"popYear": "2023",
+"area": 8647,
+"flag": false,
+"facts": {
+"local": "Oshana",
+"known": "Oshakati and Ondangwa, the busy north, and the Etosha Pan's edge",
+"desert": "The Cuvelai floodplains (oshanas)",
+"ethnic": "Ovambo"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "na/NA-ON",
+"capLL": [
+[
+15.7,
+-17.783
+]
+]
+},
+{
+"iso": "NA-OT",
+"id": "NA-OT",
+"name": "Oshikoto",
+"names": [
+"Oshikoto",
+"Oshikoto Region"
+],
+"capitals": [
+"Omuthiya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-OT",
+"info": {
+"abbr": "OT",
+"kind": "Region",
+"pop": 257302,
+"popYear": "2023",
+"area": 38685,
+"flag": false,
+"facts": {
+"local": "Oshikoto",
+"wonder": "Etosha's eastern part and Lake Otjikoto",
+"known": "Tsumeb's copper, Etosha's Namutoni gate and Lake Otjikoto",
+"desert": "The Etosha Pan's eastern shore",
+"ethnic": "Ovambo (Ndonga)",
+"mining": "Copper and germanium (Tsumeb) and gold (Otjikoto)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "na/NA-OT",
+"capLL": [
+[
+16.583,
+-18.367
+]
+]
+},
+{
+"iso": "NA-OD",
+"id": "NA-OD",
+"name": "Otjozondjupa",
+"names": [
+"Otjozondjupa",
+"Otjozondjupa Region"
+],
+"capitals": [
+"Otjiwarongo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-OD",
+"info": {
+"abbr": "OD",
+"kind": "Region",
+"pop": 220811,
+"popYear": "2023",
+"area": 105460,
+"flag": false,
+"facts": {
+"local": "Otjozondjupa",
+"wonder": "The Waterberg Plateau",
+"historic": "The Battle of Waterberg (1904) and the Herero genocide",
+"known": "Otjiwarongo, the Waterberg and cattle ranches",
+"desert": "The Kalahari's western edge",
+"ethnic": "Herero and San"
+},
+"coastal": false,
+"borders": [
+"Botswana"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "na/NA-OD",
+"capLL": [
+[
+16.65,
+-20.467
+]
+]
+},
+{
+"iso": "NA-CA",
+"id": "NA-CA",
+"name": "Zambezi",
+"names": [
+"Zambezi",
+"Zambezi Region",
+"Caprivi",
+"Caprivi Strip",
+"Sambesi"
+],
+"capitals": [
+"Katima Mulilo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-CA",
+"info": {
+"abbr": "CA",
+"kind": "Region",
+"pop": 142373,
+"popYear": "2023",
+"area": 14785,
+"flag": false,
+"facts": {
+"local": "Sambesi",
+"river": "Zambezi and Chobe",
+"wonder": "Bwabwata and Nkasa Rupara national parks",
+"known": "The Caprivi Strip (renamed Zambezi in 2013), between four countries",
+"ethnic": "Lozi (Masubia, Mafwe)",
+"historic": "Its secessionist uprising of 1999"
+},
+"coastal": false,
+"borders": [
+"Angola",
+"Botswana",
+"Zambia"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "na/NA-CA",
+"capLL": [
+[
+24.267,
+-17.5
+]
+]
+},
+{
+"iso": "NA-KA",
+"id": "NA-KA",
+"name": "ǁKaras",
+"names": [
+"ǁKaras",
+"ǁKaras Region",
+"Karas",
+"Kharas",
+"ǁKharas",
+"IIKaras"
+],
+"capitals": [
+"Keetmanshoop"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "NA-KA",
+"info": {
+"abbr": "KA",
+"kind": "Region",
+"pop": 109893,
+"popYear": "2023",
+"area": 161514,
+"flag": false,
+"facts": {
+"local": "ǁKaras",
+"wonder": "Fish River Canyon, Africa's largest canyon",
+"landmark": "Kolmanskop, a diamond ghost town buried in sand",
+"known": "Fish River Canyon, Lüderitz and the diamond coast",
+"desert": "Fish River Canyon and the Sperrgebiet",
+"ethnic": "Nama",
+"mining": "Diamonds (Sperrgebiet, Oranjemund) and zinc (Skorpion)"
+},
+"coastal": true,
+"borders": [
+"South Africa"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "na/NA-KA",
+"capLL": [
+[
+18.133,
+-26.583
+]
+]
+}
+]
