@@ -257,6 +257,8 @@
     rwanda: { name: "Rwanda", factory: () => d3.geoTransverseMercator().rotate([-29.9, 0]), wrap: false, fit: true },
     // Sudan: transverse Mercator on 30°E
     sudan: { name: "Sudan", factory: () => d3.geoTransverseMercator().rotate([-30, 0]), wrap: false, fit: true },
+    // Mali: transverse Mercator on 3.5°W
+    mali: { name: "Mali", factory: () => d3.geoTransverseMercator().rotate([3.5, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

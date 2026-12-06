@@ -139,3 +139,10 @@ Built on the `overnight3` branch (the user: "do v20"), one commit per country, n
   accuracy 100% / 100% / 100%; both dispute taps pass.
   - Decisions to check: no flag games (the 18 emblems' official status unconfirmed); the population projections are of
     mixed years (the 2008 census is the last).
+- **Mali** ([Mali_plan.md](../Mali_plan.md)): **20 parts built** (the 19 regions of the 2012 law and Bamako), OpenStreetMap
+  (credited); the 2022 census by region (22,671,478); no flag games. `--maps ml`: 20 parts, all open their card, no names
+  cross-accepted, every capital has a dot, tap accuracy 100% / 100% / 100%; Bamako taps right.
+  - Decisions to check: the 20 parts (in force and drawn) rather than the old 8 and Bamako; the regional census figures
+    add up to about 276,000 more than the report's national total.
+
+**All five built** (2026-12-06), one commit each on `overnight3`, not pushed.

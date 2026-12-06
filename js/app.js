@@ -412,6 +412,10 @@
     sd: { a3: "SDN", name: "Sudan", noun: "state", nouns: "states", Nouns: "States", style: "sudan", count: 18, noFlags: true, lang: "Arabic", cont: "Africa",
       credit: "States: © OpenStreetMap contributors (ODbL).",
       specials: [["Ancient Nubian site", "nubia"], ["The Nile", "nile"], ["Gum arabic, cotton or crop", "crop"]] },
+    // Mali: the 19 regions of the 2012 law and Bamako (OpenStreetMap, credited); no flag games
+    ml: { a3: "MLI", name: "Mali", noun: "region", nouns: "regions", Nouns: "Regions", style: "mali", count: 20, noFlags: true, lang: "Bambara", cont: "Africa",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Old empire or trading city", "empire"], ["Main ethnic group", "ethnic"], ["Music tradition", "music"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
