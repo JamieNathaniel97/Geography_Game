@@ -1,0 +1,195 @@
+[
+{
+"iso": "BN-BE",
+"id": "BN-BE",
+"name": "Belait",
+"names": [
+"Belait",
+"Belait District",
+"Daerah Belait"
+],
+"capitals": [
+"Kuala Belait"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BN-BE",
+"info": {
+"abbr": "BE",
+"kind": "District",
+"pop": 65531,
+"popYear": "2021",
+"area": 2770,
+"flag": false,
+"facts": {
+"known": "Kuala Belait and Seria, the oil towns",
+"oil": "The Seria oil field (1929) and the Billionth Barrel Monument",
+"company": "Brunei Shell Petroleum",
+"local": "داءيره بلايت",
+"lang": "Malay (Jawi)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 1,
+"of": 4
+},
+"flagKey": "bn/BN-BE",
+"capLL": [
+[
+114.183,
+4.583
+]
+]
+},
+{
+"iso": "BN-BM",
+"id": "BN-BM",
+"name": "Brunei-Muara",
+"names": [
+"Brunei-Muara",
+"Brunei-Muara District",
+"Daerah Brunei-Muara",
+"Brunei Muara",
+"Brunei and Muara"
+],
+"capitals": [
+"Bandar Seri Begawan",
+"BSB",
+"Bandar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BN-BM",
+"info": {
+"abbr": "BM",
+"kind": "District",
+"pop": 318530,
+"popYear": "2021",
+"area": 566,
+"flag": false,
+"facts": {
+"demonym": "Bruneian",
+"dialect": "Malay (Brunei Malay); English widely used",
+"dish": "Ambuyat (sago starch eaten with bamboo forks)",
+"drink": "Teh tarik and air batu campur",
+"club": "DPMM FC",
+"landmark": "The Sultan Omar Ali Saifuddien Mosque, above its lagoon",
+"mosque": "Istana Nurul Iman, the Sultan's palace, the largest residential palace in the world",
+"oil": "Kampong Ayer, the water village of stilt houses on the Brunei River",
+"known": "Bandar Seri Begawan, the capital",
+"historic": "A British protectorate until independence in 1984",
+"local": "داءيره بروني موارا",
+"lang": "Malay (Jawi)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 4,
+"of": 4
+},
+"flagKey": "bn/BN-BM",
+"capLL": [
+[
+114.94,
+4.89
+]
+]
+},
+{
+"iso": "BN-TE",
+"id": "BN-TE",
+"name": "Temburong",
+"names": [
+"Temburong",
+"Temburong District",
+"Daerah Temburong"
+],
+"capitals": [
+"Bangar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BN-TE",
+"info": {
+"abbr": "TE",
+"kind": "District",
+"pop": 9444,
+"popYear": "2021",
+"area": 1299,
+"flag": false,
+"facts": {
+"known": "Bangar and the Temburong exclave, joined by the 30-km Temburong Bridge (2020)",
+"forest": "Ulu Temburong National Park, with its canopy walkway above the rainforest",
+"local": "داءيره تمبوروڠ",
+"lang": "Malay (Jawi)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 2,
+"of": 4
+},
+"flagKey": "bn/BN-TE",
+"capLL": [
+[
+115.073,
+4.708
+]
+]
+},
+{
+"iso": "BN-TU",
+"id": "BN-TU",
+"name": "Tutong",
+"names": [
+"Tutong",
+"Tutong District",
+"Daerah Tutong"
+],
+"capitals": [
+"Tutong"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BN-TU",
+"info": {
+"abbr": "TU",
+"kind": "District",
+"pop": 47210,
+"popYear": "2021",
+"area": 1082,
+"flag": false,
+"facts": {
+"known": "Tutong and its beaches",
+"forest": "Tasek Merimbun, Brunei's largest lake, in peat swamp forest",
+"local": "داءيره توتوڠ",
+"lang": "Malay (Jawi)"
+},
+"coastal": true,
+"borders": [
+"Malaysia"
+],
+"areaRank": 3,
+"of": 4
+},
+"flagKey": "bn/BN-TU",
+"capLL": [
+[
+114.651,
+4.803
+]
+]
+}
+]

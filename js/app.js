@@ -604,6 +604,9 @@
     qa: { a3: "QAT", name: "Qatar", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "qatar", count: 8, noFlags: true, lang: "Arabic", cont: "Asia",
       credit: "Municipalities: geoBoundaries (CC BY).",
       specials: [["Landmark or museum", "museum"], ["Desert, inland sea or coast", "desert"], ["Gas, pearling or World Cup stadium", "gas"]] },
+    // Brunei: 4 districts (Natural Earth), Temburong an exclave; no flag games
+    bn: { a3: "BRN", name: "Brunei", noun: "district", nouns: "districts", Nouns: "Districts", style: "brunei", count: 4, noFlags: true, lang: "Malay (Jawi)", cont: "Asia",
+      specials: [["Mosque or palace", "mosque"], ["Rainforest", "forest"], ["Oil or water village", "oil"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

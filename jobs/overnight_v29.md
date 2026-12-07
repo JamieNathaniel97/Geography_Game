@@ -156,3 +156,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   - Decisions to check: flag games on (the batch file expected none); Northern and Southern have no seat (out of the capitals games).
 - **Qatar** ([Qatar_plan.md](../Qatar_plan.md)): 8 municipalities, geoBoundaries (CC BY); the 2020 census (2,846,118); no flag
   games. `--maps qa`: all pass, tap accuracy 100% / 100% / 100%.
+- **Brunei** ([Brunei_plan.md](../Brunei_plan.md)): 4 districts, Natural Earth (public domain); the 2021 census (440,715);
+  Jawi names; no flag games. `--maps bn`: all pass, tap accuracy 100% / 100% / 100%.
