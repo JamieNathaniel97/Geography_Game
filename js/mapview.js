@@ -403,6 +403,8 @@
     tonga: { name: "Tonga", factory: () => d3.geoTransverseMercator().rotate([174.8, 0]), wrap: false, fit: true },
     // Vanuatu: transverse Mercator on 168.5°E
     vanuatu: { name: "Vanuatu", factory: () => d3.geoTransverseMercator().rotate([-168.5, 0]), wrap: false, fit: true },
+    // Solomon Islands: transverse Mercator on 159.8°E
+    solomons: { name: "Solomon Islands", factory: () => d3.geoTransverseMercator().rotate([-159.8, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

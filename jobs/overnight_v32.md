@@ -109,3 +109,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   no flag games. `--maps to`: all pass, tap accuracy 100% / 100% / 100%.
 - **Vanuatu** ([Vanuatu_plan.md](../Vanuatu_plan.md)): 6 provinces, Natural Earth (public domain); the 2020 census (300,021); flag
   games; Matthew and Hunter with their dispute card. `--maps vu`: all pass, tap accuracy 100% / 100% / 100%.
+- **Solomon Islands** ([Solomon_Islands_plan.md](../Solomon_Islands_plan.md)): 9 provinces and Honiara, Natural Earth; the 2019
+  census (720,956); Temotu in an inset; flag games. `--maps sb`: all pass, tap accuracy 100% / 100% / 100%.

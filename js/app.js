@@ -674,6 +674,9 @@
     // Vanuatu: 6 provinces (Natural Earth); Matthew and Hunter by the disputes layer; games 5 and 6 use their flags
     vu: { a3: "VUT", name: "Vanuatu", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "vanuatu", count: 6, lang: "French", cont: "Oceania",
       specials: [["Volcano", "volcano"], ["Custom or ceremony", "kastom"], ["Beach, reef or dive site", "dive"]] },
+    // Solomon Islands: 9 provinces and Honiara (Natural Earth), Temotu in an inset; games 5 and 6 use their flags
+    sb: { a3: "SLB", name: "Solomon Islands", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "solomons", count: 10, lang: "English", cont: "Oceania",
+      specials: [["World War II site", "war"], ["Lagoon, reef or island", "lagoon"], ["Custom or craft", "custom"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
