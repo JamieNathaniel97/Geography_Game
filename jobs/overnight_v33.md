@@ -118,3 +118,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Kiribati** ([Kiribati_plan.md](../Kiribati_plan.md)): 3 island groups, geoBoundaries (ODbL) joined across 180°; the 2020
   census (119,438); group ovals; no flag games. `--maps ki`: all pass (taps both sides of 180°), tap accuracy 100% / 100% / 100%.
   - Decisions to check: only Kanton and the northern Line Islands are drawn (geoBoundaries lacks the uninhabited others).
+
+**All six built** (2026-12-07), one commit each on `overnight5`, not pushed.
