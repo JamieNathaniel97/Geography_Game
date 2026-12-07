@@ -118,3 +118,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Saint Lucia** ([Saint_Lucia_plan.md](../Saint_Lucia_plan.md)): 10 districts, geoBoundaries (CC0); the 2010 census (159,585);
   no flag games. `--maps lc`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: 2010 census figures (the latest by district found); their sum is below the table's total.
+- **Saint Vincent and the Grenadines** ([Saint_Vincent_and_the_Grenadines_plan.md](../Saint_Vincent_and_the_Grenadines_plan.md)): 6
+  parishes, Natural Earth; the 2023 census by division, summed into parishes (108,764); the Grenadines an oval; no flag games.
+  `--maps vc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: which census divisions make up St George and Charlotte (Marriaqua put in Charlotte).

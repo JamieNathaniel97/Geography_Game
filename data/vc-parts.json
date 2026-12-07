@@ -1,0 +1,393 @@
+[
+{
+"iso": "VC-01",
+"id": "VC-01",
+"name": "Charlotte",
+"names": [
+"Charlotte",
+"Charlotte Parish"
+],
+"capitals": [
+"Georgetown"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-01",
+"info": {
+"abbr": "01",
+"kind": "Parish",
+"pop": 30219,
+"popYear": "2023",
+"area": 149,
+"flag": false,
+"facts": {
+"known": "Georgetown and the windward east coast, the largest parish",
+"heritage": "Sandy Bay and Fancy, home of the Garifuna and Kalinago descendants",
+"nature": "The Rabacca dry river"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "vc/VC-01",
+"anchorLL": [
+-61.159,
+13.235
+],
+"capLL": [
+[
+-61.127,
+13.282
+]
+]
+},
+{
+"iso": "VC-06",
+"id": "VC-06",
+"name": "Grenadines",
+"names": [
+"Grenadines",
+"Grenadines Parish",
+"The Grenadines"
+],
+"capitals": [
+"Port Elizabeth"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 8722,
+"popYear": "2023",
+"area": 43,
+"flag": false,
+"facts": {
+"known": "Port Elizabeth on Bequia, and the Grenadine islands",
+"isle": "Mustique and Canouan's resorts, Union Island and Mayreau",
+"nature": "The Tobago Cays marine park, with sea turtles",
+"heritage": "Bequia's whaling tradition and model-boat building"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "vc/VC-06",
+"anchorLL": [
+-61.23,
+13.014
+],
+"capLL": [
+[
+-61.244,
+13.013
+]
+],
+"isles": [
+{
+"center": [
+-61.3,
+12.78
+],
+"ring": [
+[
+-61.14,
+12.78
+],
+[
+-61.145,
+12.858
+],
+[
+-61.161,
+12.93
+],
+[
+-61.187,
+12.992
+],
+[
+-61.22,
+13.04
+],
+[
+-61.259,
+13.07
+],
+[
+-61.3,
+13.08
+],
+[
+-61.341,
+13.07
+],
+[
+-61.38,
+13.04
+],
+[
+-61.413,
+12.992
+],
+[
+-61.439,
+12.93
+],
+[
+-61.455,
+12.858
+],
+[
+-61.46,
+12.78
+],
+[
+-61.455,
+12.702
+],
+[
+-61.439,
+12.63
+],
+[
+-61.413,
+12.568
+],
+[
+-61.38,
+12.52
+],
+[
+-61.341,
+12.49
+],
+[
+-61.3,
+12.48
+],
+[
+-61.259,
+12.49
+],
+[
+-61.22,
+12.52
+],
+[
+-61.187,
+12.568
+],
+[
+-61.161,
+12.63
+],
+[
+-61.145,
+12.702
+]
+]
+}
+]
+},
+{
+"iso": "VC-02",
+"id": "VC-02",
+"name": "Saint Andrew",
+"names": [
+"Saint Andrew",
+"St. Andrew",
+"St Andrew",
+"Saint Andrew Parish"
+],
+"capitals": [
+"Layou"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 6344,
+"popYear": "2023",
+"area": 29,
+"flag": false,
+"facts": {
+"known": "Layou on the leeward coast",
+"heritage": "Petroglyphs of the Kalinago at Layou"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "vc/VC-02",
+"anchorLL": [
+-61.24,
+13.189
+],
+"capLL": [
+[
+-61.243,
+13.199
+]
+]
+},
+{
+"iso": "VC-03",
+"id": "VC-03",
+"name": "Saint David",
+"names": [
+"Saint David",
+"St. David",
+"St David",
+"Saint David Parish"
+],
+"capitals": [
+"Chateaubelair"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 4900,
+"popYear": "2023",
+"area": 80,
+"flag": false,
+"facts": {
+"known": "Chateaubelair and the north-west",
+"nature": "La Soufrière volcano (1,234 m, the highest point), which erupted in April 2021, and the Falls of Baleine",
+"high": "La Soufrière, 1,234 m"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "vc/VC-03",
+"anchorLL": [
+-61.203,
+13.307
+],
+"capLL": [
+[
+-61.243,
+13.29
+]
+]
+},
+{
+"iso": "VC-04",
+"id": "VC-04",
+"name": "Saint George",
+"names": [
+"Saint George",
+"St. George",
+"St George",
+"Saint George Parish"
+],
+"capitals": [
+"Kingstown"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 52955,
+"popYear": "2023",
+"area": 52,
+"flag": false,
+"facts": {
+"demonym": "Vincentian",
+"dialect": "English (official); Vincentian Creole",
+"dish": "Roasted breadfruit and fried jackfish, the national dish",
+"drink": "Sunset rum and Hairoun beer",
+"club": "System 3 FC",
+"landmark": "Fort Charlotte above Kingstown and the Botanic Gardens (1765), among the oldest in the Americas",
+"heritage": "The breadfruit tree brought by Captain Bligh (1793)",
+"historic": "Independence from Britain in 1979",
+"known": "Kingstown, the capital",
+"festival": "Vincy Mas, the carnival (June–July)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "vc/VC-04",
+"anchorLL": [
+-61.186,
+13.173
+],
+"capLL": [
+[
+-61.227,
+13.158
+]
+]
+},
+{
+"iso": "VC-05",
+"id": "VC-05",
+"name": "Saint Patrick",
+"names": [
+"Saint Patrick",
+"St. Patrick",
+"St Patrick",
+"Saint Patrick Parish"
+],
+"capitals": [
+"Barrouallie"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "VC-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 5624,
+"popYear": "2023",
+"area": 37,
+"flag": false,
+"facts": {
+"known": "Barrouallie, the fishing town",
+"heritage": "Wallilabou Bay, a Pirates of the Caribbean set"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "vc/VC-05",
+"anchorLL": [
+-61.253,
+13.235
+],
+"capLL": [
+[
+-61.274,
+13.236
+]
+]
+}
+]

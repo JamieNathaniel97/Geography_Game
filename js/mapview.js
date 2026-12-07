@@ -391,6 +391,8 @@
     dominica: { name: "Dominica", factory: () => d3.geoTransverseMercator().rotate([61.35, 0]), wrap: false, fit: true },
     // Saint Lucia: transverse Mercator on 60.97°W
     stlucia: { name: "Saint Lucia", factory: () => d3.geoTransverseMercator().rotate([60.97, 0]), wrap: false, fit: true },
+    // Saint Vincent and the Grenadines: transverse Mercator on 61.25°W
+    stvincent: { name: "Saint Vincent and the Grenadines", factory: () => d3.geoTransverseMercator().rotate([61.25, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
