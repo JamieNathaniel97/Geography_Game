@@ -589,6 +589,9 @@
     li: { a3: "LIE", name: "Liechtenstein", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "liechtenstein", count: 11, lang: "German", emblems: true,
       groups: [["ob", "Oberland"], ["ub", "Unterland"]],
       specials: [["Castle", "castle"], ["Oberland or Unterland", "region"], ["Industry or finance", "industry"]] },
+    // Andorra: 7 parishes (Natural Earth); no flag games (6 of 7 coats of arms)
+    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, noFlags: true, lang: "Catalan",
+      specials: [["Ski area or mountain", "ski"], ["Church or historic house", "church"], ["Shopping or tourism", "shop"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

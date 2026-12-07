@@ -1,0 +1,369 @@
+[
+{
+"iso": "AD-07",
+"id": "AD-07",
+"name": "Andorra la Vella",
+"names": [
+"Andorra la Vella",
+"Parish of Andorra la Vella",
+"Parròquia de Andorra la Vella",
+"Andorra la Vieja",
+"Andorre-la-Vieille"
+],
+"capitals": [
+"Andorra la Vella"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-07",
+"info": {
+"abbr": "07",
+"kind": "Capital (parish)",
+"pop": 24836,
+"popYear": "2025",
+"area": 27,
+"flag": false,
+"facts": {
+"demonym": "Andorran",
+"dialect": "Catalan (official); Spanish, French and Portuguese widely spoken",
+"dish": "Escudella (meat and vegetable stew) and trinxat",
+"drink": "Ratafia (herb liqueur)",
+"club": "FC Andorra and Inter Club d'Escaldes",
+"church": "Casa de la Vall, the old parliament house (1580)",
+"historic": "Ruled jointly by two co-princes, the Bishop of Urgell and the President of France, since 1278",
+"known": "Andorra la Vella, the highest capital in Europe (1,023 m)",
+"shop": "Avinguda Meritxell, the tax-free shopping street",
+"local": "Andorra la Vella",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "ad/AD-07",
+"anchorLL": [
+1.508,
+42.51
+],
+"capLL": [
+[
+1.522,
+42.507
+]
+]
+},
+{
+"iso": "AD-02",
+"id": "AD-02",
+"name": "Canillo",
+"names": [
+"Canillo",
+"Parish of Canillo",
+"Parròquia de Canillo"
+],
+"capitals": [
+"Canillo"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 6457,
+"popYear": "2025",
+"area": 121,
+"flag": true,
+"facts": {
+"known": "Canillo, the largest parish",
+"ski": "Grandvalira (shared with Encamp), the biggest ski area in the Pyrenees",
+"church": "The Sanctuary of Meritxell, the national shrine",
+"local": "Canillo",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"France"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "ad/AD-02",
+"anchorLL": [
+1.621,
+42.594
+],
+"capLL": [
+[
+1.598,
+42.567
+]
+]
+},
+{
+"iso": "AD-03",
+"id": "AD-03",
+"name": "Encamp",
+"names": [
+"Encamp",
+"Parish of Encamp",
+"Parròquia de Encamp"
+],
+"capitals": [
+"Encamp"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 13520,
+"popYear": "2025",
+"area": 74,
+"flag": true,
+"facts": {
+"known": "Encamp and Pas de la Casa on the French border",
+"ski": "Grandvalira's Pas de la Casa slopes",
+"shop": "Pas de la Casa's shops for French visitors",
+"unesco": "The Madriu-Perafita-Claror Valley (UNESCO), shared with Escaldes and Sant Julià",
+"local": "Encamp",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"France",
+"Spain"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "ad/AD-03",
+"anchorLL": [
+1.662,
+42.538
+],
+"capLL": [
+[
+1.583,
+42.535
+]
+]
+},
+{
+"iso": "AD-08",
+"id": "AD-08",
+"name": "Escaldes-Engordany",
+"names": [
+"Escaldes-Engordany",
+"Parish of Escaldes-Engordany",
+"Parròquia de Escaldes-Engordany",
+"Les Escaldes",
+"Escaldes"
+],
+"capitals": [
+"Escaldes-Engordany"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 16162,
+"popYear": "2025",
+"area": 32,
+"flag": true,
+"facts": {
+"known": "Escaldes-Engordany, joined to the capital",
+"shop": "Caldea, the thermal spa",
+"church": "Sant Miquel d'Engolasters (Romanesque)",
+"local": "Escaldes-Engordany",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"Spain"
+],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "ad/AD-08",
+"anchorLL": [
+1.613,
+42.491
+],
+"capLL": [
+[
+1.535,
+42.51
+]
+]
+},
+{
+"iso": "AD-04",
+"id": "AD-04",
+"name": "La Massana",
+"names": [
+"La Massana",
+"Parish of La Massana",
+"Parròquia de La Massana",
+"Massana"
+],
+"capitals": [
+"La Massana"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 12148,
+"popYear": "2025",
+"area": 61,
+"flag": true,
+"facts": {
+"known": "La Massana and Arinsal",
+"ski": "Vallnord-Pal Arinsal",
+"church": "Sant Cristòfol d'Anyós",
+"local": "La Massana",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"France",
+"Spain"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "ad/AD-04",
+"anchorLL": [
+1.467,
+42.548
+],
+"capLL": [
+[
+1.515,
+42.545
+]
+]
+},
+{
+"iso": "AD-05",
+"id": "AD-05",
+"name": "Ordino",
+"names": [
+"Ordino",
+"Parish of Ordino",
+"Parròquia de Ordino"
+],
+"capitals": [
+"Ordino"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 5679,
+"popYear": "2025",
+"area": 89,
+"flag": true,
+"facts": {
+"known": "Ordino, the quietest parish",
+"church": "Casa d'Areny-Plandolit, a noble family's house, now a museum",
+"ski": "Ordino-Arcalís",
+"high": "Coma Pedrosa, 2,942 m, on the La Massana border",
+"local": "Ordino",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"France"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "ad/AD-05",
+"anchorLL": [
+1.525,
+42.606
+],
+"capLL": [
+[
+1.533,
+42.556
+]
+]
+},
+{
+"iso": "AD-06",
+"id": "AD-06",
+"name": "Sant Julià de Lòria",
+"names": [
+"Sant Julià de Lòria",
+"Sant Julia de Loria",
+"Parish of Sant Julià de Lòria",
+"Parròquia de Sant Julià de Lòria",
+"San Julián de Loria",
+"Sant Julia"
+],
+"capitals": [
+"Sant Julià de Lòria",
+"Sant Julia de Loria"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "AD-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 10256,
+"popYear": "2025",
+"area": 60,
+"flag": true,
+"facts": {
+"known": "Sant Julià de Lòria, the southernmost parish, by the Spanish border",
+"shop": "The Tobacco Museum",
+"church": "Sant Serni de Nagol (Romanesque)",
+"local": "Sant Julià de Lòria",
+"lang": "Catalan"
+},
+"coastal": false,
+"borders": [
+"Spain"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "ad/AD-06",
+"anchorLL": [
+1.481,
+42.463
+],
+"capLL": [
+[
+1.492,
+42.464
+]
+]
+}
+]

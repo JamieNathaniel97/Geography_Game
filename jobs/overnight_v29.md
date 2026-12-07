@@ -143,3 +143,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 
 - **Liechtenstein** ([Liechtenstein_plan.md](../Liechtenstein_plan.md)): 11 municipalities, Natural Earth (public domain);
   31 December 2025 (41,237); Oberland and Unterland filters; coat-of-arms games. `--maps li`: all pass, tap accuracy 100% / 100% / 100%.
+- **Andorra** ([Andorra_plan.md](../Andorra_plan.md)): 7 parishes, Natural Earth (public domain); 31 December 2025 (89,058);
+  6 coats of arms on the cards. `--maps ad`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **games 5 and 6 are off**: Andorra la Vella's coat of arms on Commons is CC BY-SA 4.0. Say if it can be
+    used (with its credit) and the games go on.
