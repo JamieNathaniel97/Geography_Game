@@ -1,0 +1,372 @@
+[
+{
+"iso": "XK-FE",
+"id": "XK-FE",
+"name": "Ferizaj",
+"names": [
+"Ferizaj",
+"Ferizaj District",
+"Uroševac",
+"Урошевац"
+],
+"capitals": [
+"Ferizaj",
+"Uroševac"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-FE",
+"info": {
+"abbr": "FE",
+"kind": "District",
+"pop": 180583,
+"popYear": "2024",
+"area": 998,
+"flag": false,
+"facts": {
+"known": "Ferizaj, the rail town of the south",
+"canyon": "The Kaçanik gorge and the Šar mountains",
+"community": "Albanians, with Serbs in Štrpce",
+"company": "Camp Bondsteel, the US base of KFOR",
+"local": "Rajoni i Ferizajt · Урошевачки округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"North Macedonia"
+],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "xk/XK-FE",
+"capLL": [
+[
+21.155,
+42.37
+]
+]
+},
+{
+"iso": "XK-GJ",
+"id": "XK-GJ",
+"name": "Gjakova",
+"names": [
+"Gjakova",
+"Gjakova District",
+"Gjakovë",
+"Đakovica",
+"Djakovica",
+"Ђаковица"
+],
+"capitals": [
+"Gjakova",
+"Gjakovë",
+"Đakovica",
+"Djakovica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-GJ",
+"info": {
+"abbr": "GJ",
+"kind": "District",
+"pop": 152216,
+"popYear": "2024",
+"area": 1213,
+"flag": false,
+"facts": {
+"known": "Gjakova and its old bazaar (Çarshia e Madhe)",
+"faith": "Visoki Dečani Monastery (UNESCO), guarded by KFOR",
+"community": "Albanians",
+"canyon": "The White Drin and the Accursed Mountains near Junik",
+"high": "Gjeravica, 2,656 m, the highest peak",
+"local": "Rajoni i Gjakovës · Ђаковички округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"Montenegro"
+],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "xk/XK-GJ",
+"capLL": [
+[
+20.431,
+42.38
+]
+]
+},
+{
+"iso": "XK-GL",
+"id": "XK-GL",
+"name": "Gjilan",
+"names": [
+"Gjilan",
+"Gjilan District",
+"Gnjilane",
+"Гњилане"
+],
+"capitals": [
+"Gjilan",
+"Gnjilane"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-GL",
+"info": {
+"abbr": "GL",
+"kind": "District",
+"pop": 150176,
+"popYear": "2024",
+"area": 1372,
+"flag": false,
+"facts": {
+"known": "Gjilan in the east (Anamorava)",
+"community": "Albanians, with Serbs in Klokot, Parteš and Ranilug",
+"faith": "The Serbian monasteries around Novo Brdo",
+"local": "Rajoni i Gjilanit · Гњилански округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"North Macedonia",
+"Serbia"
+],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "xk/XK-GL",
+"capLL": [
+[
+21.469,
+42.464
+]
+]
+},
+{
+"iso": "XK-MI",
+"id": "XK-MI",
+"name": "Mitrovica",
+"names": [
+"Mitrovica",
+"Mitrovica District",
+"Mitrovicë",
+"Kosovska Mitrovica",
+"Митровица"
+],
+"capitals": [
+"Mitrovica",
+"Mitrovicë",
+"Kosovska Mitrovica"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-MI",
+"info": {
+"abbr": "MI",
+"kind": "District",
+"pop": 190591,
+"popYear": "2024",
+"area": 2107,
+"flag": false,
+"facts": {
+"known": "Mitrovica, divided by the Ibar river between an Albanian south and a Serb north",
+"community": "Albanians in the south; Serbs in the four northern municipalities",
+"historic": "The four Serb-majority northern municipalities (North Mitrovica, Zvečan, Zubin Potok, Leposavić), which largely boycotted the 2024 census",
+"company": "The Trepča mines",
+"canyon": "The Ibar",
+"local": "Rajoni i Mitrovicës · Косовскомитровачки округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "xk/XK-MI",
+"capLL": [
+[
+20.866,
+42.891
+]
+]
+},
+{
+"iso": "XK-PE",
+"id": "XK-PE",
+"name": "Peja",
+"names": [
+"Peja",
+"Peja District",
+"Pejë",
+"Peć",
+"Pec",
+"Пећ"
+],
+"capitals": [
+"Peja",
+"Pejë",
+"Peć",
+"Pec"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-PE",
+"info": {
+"abbr": "PE",
+"kind": "District",
+"pop": 146256,
+"popYear": "2024",
+"area": 1405,
+"flag": false,
+"facts": {
+"known": "Peja below the Rugova gorge",
+"faith": "The Patriarchate of Peć, seat of the Serbian Orthodox patriarchs (UNESCO)",
+"canyon": "The Rugova Canyon",
+"community": "Albanians, with Bosniaks and Serbs",
+"drink": "Birra Peja",
+"local": "Rajoni i Pejës · Пећки округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"Montenegro",
+"Serbia"
+],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "xk/XK-PE",
+"capLL": [
+[
+20.288,
+42.659
+]
+]
+},
+{
+"iso": "XK-PR",
+"id": "XK-PR",
+"name": "Pristina",
+"names": [
+"Pristina",
+"Pristina District",
+"Prishtina",
+"Prishtinë",
+"Priština",
+"Приштина"
+],
+"capitals": [
+"Pristina",
+"Prishtina",
+"Prishtinë",
+"Priština"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-PR",
+"info": {
+"abbr": "PR",
+"kind": "District",
+"pop": 511307,
+"popYear": "2024",
+"area": 2103,
+"flag": false,
+"facts": {
+"demonym": "Kosovar (Kosovan)",
+"dialect": "Albanian (Gheg) and Serbian, both official",
+"dish": "Flija (layered crêpes baked under a lid) and pite",
+"drink": "Macchiato coffee and rakia",
+"club": "FC Prishtina",
+"landmark": "The NEWBORN monument and the National Library",
+"community": "Albanians, with Serbs in Gračanica",
+"historic": "Independence declared in Pristina on 17 February 2008, recognised by about half the UN's members; Serbia doesn't recognise it",
+"known": "Pristina, the capital",
+"faith": "Gračanica Monastery (1321, UNESCO)",
+"unesco": "Medieval Monuments in Kosovo",
+"local": "Rajoni i Prishtinës · Приштински округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"Serbia"
+],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "xk/XK-PR",
+"capLL": [
+[
+21.166,
+42.663
+]
+]
+},
+{
+"iso": "XK-PZ",
+"id": "XK-PZ",
+"name": "Prizren",
+"names": [
+"Prizren",
+"Prizren District",
+"Призрен"
+],
+"capitals": [
+"Prizren"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "XK-PZ",
+"info": {
+"abbr": "PZ",
+"kind": "District",
+"pop": 271386,
+"popYear": "2024",
+"area": 1715,
+"flag": false,
+"facts": {
+"known": "Prizren, the old Ottoman town on the Bistrica",
+"faith": "The Sinan Pasha Mosque and the Our Lady of Ljeviš church (UNESCO)",
+"community": "Albanians, with Bosniaks, Gorani and Turks (Mamuša is Turkish-majority)",
+"historic": "The League of Prizren (1878), a founding moment of Albanian nationalism",
+"canyon": "The Šar mountains and Brezovica",
+"festival": "DokuFest, the documentary film festival",
+"local": "Rajoni i Prizrenit · Призренски округ",
+"lang": "Albanian and Serbian"
+},
+"coastal": false,
+"borders": [
+"Albania",
+"North Macedonia"
+],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "xk/XK-PZ",
+"capLL": [
+[
+20.739,
+42.213
+]
+]
+}
+]

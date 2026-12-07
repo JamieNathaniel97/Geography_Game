@@ -576,6 +576,9 @@
     me: { a3: "MNE", name: "Montenegro", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "montenegro", count: 25, lang: "Montenegrin", emblems: true,
       credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
       specials: [["Bay, mountain or lake", "nature"], ["Monastery or old town", "monastery"], ["Beach or coast", "beach"]] },
+    // Kosovo: 7 districts (Natural Earth municipalities, dissolved); no flag games
+    xk: { a3: "XKX", name: "Kosovo", noun: "district", nouns: "districts", Nouns: "Districts", style: "kosovo", count: 7, noFlags: true, lang: "Albanian and Serbian",
+      specials: [["Monastery or mosque", "faith"], ["Main community", "community"], ["Canyon, mountain or river", "canyon"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

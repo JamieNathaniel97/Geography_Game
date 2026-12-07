@@ -117,3 +117,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   - Decisions to check: geoBoundaries swaps Xgħajra and Xagħra (corrected).
 - **Montenegro** ([Montenegro_plan.md](../Montenegro_plan.md)): 25 municipalities, OpenStreetMap (ODbL); the 2023 census
   (623,633); games 5 and 6 with the 25 coats of arms. `--maps me`: all pass, tap accuracy 100% / 99.3% / 100%.
+- **Kosovo** ([Kosovo_plan.md](../Kosovo_plan.md)): 7 districts, Natural Earth's municipalities (public domain) dissolved; the 2024
+  census (1,602,515; the north estimated); no flag games. `--maps xk`: all pass, tap accuracy 100% / 100% / 100%.
