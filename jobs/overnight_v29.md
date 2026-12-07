@@ -158,3 +158,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   games. `--maps qa`: all pass, tap accuracy 100% / 100% / 100%.
 - **Brunei** ([Brunei_plan.md](../Brunei_plan.md)): 4 districts, Natural Earth (public domain); the 2021 census (440,715);
   Jawi names; no flag games. `--maps bn`: all pass, tap accuracy 100% / 100% / 100%.
+- **Singapore** ([Singapore_plan.md](../Singapore_plan.md)): the 5 planning regions, geoBoundaries (ODbL); residents at June 2025
+  (4,204,530); regional centres as capitals; no flag games. `--maps sg`: all pass, tap accuracy 100% / 100% / 100%.

@@ -607,6 +607,10 @@
     // Brunei: 4 districts (Natural Earth), Temburong an exclave; no flag games
     bn: { a3: "BRN", name: "Brunei", noun: "district", nouns: "districts", Nouns: "Districts", style: "brunei", count: 4, noFlags: true, lang: "Malay (Jawi)", cont: "Asia",
       specials: [["Mosque or palace", "mosque"], ["Rainforest", "forest"], ["Oil or water village", "oil"]] },
+    // Singapore: the 5 planning regions (geoBoundaries); no flag games
+    sg: { a3: "SGP", name: "Singapore", noun: "region", nouns: "regions", Nouns: "Regions", style: "singapore", count: 5, noFlags: true, lang: "Chinese, Malay and Tamil", cont: "Asia",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Landmark", "icon"], ["Hawker centre or food", "food"], ["Neighbourhood or heritage area", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

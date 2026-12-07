@@ -363,6 +363,8 @@
     qatar: { name: "Qatar", factory: () => d3.geoTransverseMercator().rotate([-51.2, 0]), wrap: false, fit: true },
     // Brunei: transverse Mercator on 114.7°E
     brunei: { name: "Brunei", factory: () => d3.geoTransverseMercator().rotate([-114.7, 0]), wrap: false, fit: true },
+    // Singapore: transverse Mercator on 103.82°E
+    singapore: { name: "Singapore", factory: () => d3.geoTransverseMercator().rotate([-103.82, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
