@@ -632,6 +632,10 @@
     // Belize: 6 districts (Natural Earth); Guatemala's claim a line on the country card; no flag games
     bz: { a3: "BLZ", name: "Belize", noun: "district", nouns: "districts", Nouns: "Districts", style: "belize", count: 6, noFlags: true, lang: "Spanish", cont: "North America",
       specials: [["Reef, caye or blue hole", "reef"], ["Maya site", "maya"], ["Main people", "ethnic"]] },
+    // Jamaica: 14 parishes (Natural Earth), the 3 counties as filters, Kingston a circle; no flag games
+    jm: { a3: "JAM", name: "Jamaica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "jamaica", count: 14, noFlags: true, lang: "English", cont: "North America",
+      groupField: "county", groups: [["cw", "Cornwall"], ["mx", "Middlesex"], ["sy", "Surrey"]],
+      specials: [["Beach, falls or mountain", "nature"], ["Music", "music"], ["Historic town or plantation", "town"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -121,3 +121,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   100% / 100% / 100%. **Also:** Suriname's Albina and Nieuw Amsterdam dots moved inside their districts.
 - **Belize** ([Belize_plan.md](../Belize_plan.md)): 6 districts, Natural Earth (public domain); the 2025 estimates (417,633);
   the Sapodilla Cayes' dispute card; no flag games. `--maps bz`: all pass, tap accuracy 100% / 98% / 100%.
+- **Jamaica** ([Jamaica_plan.md](../Jamaica_plan.md)): 14 parishes, Natural Earth (public domain); the 2022 census (2,774,538);
+  the 3 counties as filters; Kingston a circle; no flag games. `--maps jm`: all pass, tap accuracy 100% / 100% / 100%.

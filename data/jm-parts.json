@@ -1,0 +1,760 @@
+[
+{
+"iso": "JM-13",
+"id": "JM-13",
+"name": "Clarendon",
+"names": [
+"Clarendon",
+"Clarendon Parish",
+"Parish of Clarendon"
+],
+"capitals": [
+"May Pen"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-13",
+"info": {
+"abbr": "13",
+"kind": "Parish",
+"pop": 258643,
+"popYear": "2022",
+"area": 1198,
+"flag": false,
+"facts": {
+"known": "May Pen and the plains",
+"town": "Halse Hall Great House",
+"county": "Middlesex"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "jm/JM-13",
+"capLL": [
+[
+-77.245,
+17.965
+]
+]
+},
+{
+"iso": "JM-09",
+"id": "JM-09",
+"name": "Hanover",
+"names": [
+"Hanover",
+"Hanover Parish",
+"Parish of Hanover"
+],
+"capitals": [
+"Lucea"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-09",
+"info": {
+"abbr": "09",
+"kind": "Parish",
+"pop": 69780,
+"popYear": "2022",
+"area": 451,
+"flag": false,
+"facts": {
+"known": "Lucea",
+"town": "Lucea's fort and clock tower",
+"county": "Cornwall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "jm/JM-09",
+"anchorLL": [
+-78.064,
+18.389
+],
+"capLL": [
+[
+-78.181,
+18.441
+]
+]
+},
+{
+"iso": "JM-01",
+"id": "JM-01",
+"name": "Kingston",
+"names": [
+"Kingston",
+"Kingston Parish",
+"Parish of Kingston"
+],
+"capitals": [
+"Kingston"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-01",
+"info": {
+"abbr": "01",
+"kind": "Parish (the capital)",
+"pop": 89186,
+"popYear": "2022",
+"area": 22,
+"flag": false,
+"facts": {
+"demonym": "Jamaican",
+"dialect": "English (official); Jamaican Patois",
+"dish": "Ackee and saltfish, the national dish, and jerk chicken",
+"drink": "Blue Mountain coffee and rum (Appleton, Wray & Nephew)",
+"club": "Harbour View and Tivoli Gardens",
+"landmark": "The Bob Marley Museum (in St Andrew) and the Ward Theatre",
+"music": "Kingston's Trench Town, where reggae and ska grew up",
+"town": "Port Royal, the pirate city sunk by the 1692 earthquake",
+"historic": "Independence from Britain in 1962",
+"known": "Kingston, the capital and port",
+"county": "Surrey"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "jm/JM-01",
+"anchorLL": [
+-76.757,
+17.98
+],
+"capLL": [
+[
+-76.793,
+17.971
+]
+],
+"isles": [
+{
+"center": [
+-76.79,
+17.97
+],
+"ring": [
+[
+-76.745,
+17.97
+],
+[
+-76.747,
+17.979
+],
+[
+-76.751,
+17.987
+],
+[
+-76.758,
+17.994
+],
+[
+-76.768,
+17.999
+],
+[
+-76.778,
+18.003
+],
+[
+-76.79,
+18.004
+],
+[
+-76.802,
+18.003
+],
+[
+-76.812,
+17.999
+],
+[
+-76.822,
+17.994
+],
+[
+-76.829,
+17.987
+],
+[
+-76.833,
+17.979
+],
+[
+-76.835,
+17.97
+],
+[
+-76.833,
+17.961
+],
+[
+-76.829,
+17.953
+],
+[
+-76.822,
+17.946
+],
+[
+-76.812,
+17.941
+],
+[
+-76.802,
+17.937
+],
+[
+-76.79,
+17.936
+],
+[
+-76.778,
+17.937
+],
+[
+-76.768,
+17.941
+],
+[
+-76.758,
+17.946
+],
+[
+-76.751,
+17.953
+],
+[
+-76.747,
+17.961
+]
+]
+}
+]
+},
+{
+"iso": "JM-12",
+"id": "JM-12",
+"name": "Manchester",
+"names": [
+"Manchester",
+"Manchester Parish",
+"Parish of Manchester"
+],
+"capitals": [
+"Mandeville"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-12",
+"info": {
+"abbr": "12",
+"kind": "Parish",
+"pop": 193694,
+"popYear": "2022",
+"area": 837,
+"flag": false,
+"facts": {
+"known": "Mandeville, in the hills",
+"company": "Bauxite and alumina mines",
+"county": "Middlesex"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "jm/JM-12",
+"capLL": [
+[
+-77.505,
+18.042
+]
+]
+},
+{
+"iso": "JM-04",
+"id": "JM-04",
+"name": "Portland",
+"names": [
+"Portland",
+"Portland Parish",
+"Parish of Portland"
+],
+"capitals": [
+"Port Antonio"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 84972,
+"popYear": "2022",
+"area": 814,
+"flag": false,
+"facts": {
+"known": "Port Antonio and the wet north-east",
+"nature": "The Blue Lagoon and rafting on the Rio Grande",
+"historic": "The Windward Maroons of Moore Town (UNESCO intangible heritage)",
+"county": "Surrey"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "jm/JM-04",
+"capLL": [
+[
+-76.451,
+18.176
+]
+]
+},
+{
+"iso": "JM-02",
+"id": "JM-02",
+"name": "Saint Andrew",
+"names": [
+"Saint Andrew",
+"St. Andrew",
+"St Andrew",
+"Andrew",
+"Saint Andrew Parish",
+"Parish of Saint Andrew"
+],
+"capitals": [
+"Half Way Tree",
+"Halfway Tree"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 583718,
+"popYear": "2022",
+"area": 435,
+"flag": false,
+"facts": {
+"known": "The capital's suburbs and the hills above them",
+"music": "The Bob Marley Museum at 56 Hope Road",
+"nature": "The Blue Mountains, from St Andrew to Portland",
+"high": "Blue Mountain Peak, 2,256 m (on the Portland–St Thomas border)",
+"unesco": "The Blue and John Crow Mountains (UNESCO)",
+"person": "Usain Bolt trained at the University of the West Indies here",
+"county": "Surrey"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "jm/JM-02",
+"anchorLL": [
+-76.802,
+18.063
+],
+"capLL": [
+[
+-76.799,
+18.012
+]
+]
+},
+{
+"iso": "JM-06",
+"id": "JM-06",
+"name": "Saint Ann",
+"names": [
+"Saint Ann",
+"St. Ann",
+"St Ann",
+"Ann",
+"Saint Ann Parish",
+"Parish of Saint Ann"
+],
+"capitals": [
+"St. Ann's Bay",
+"Saint Ann's Bay",
+"St Ann's Bay"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 175310,
+"popYear": "2022",
+"area": 1205,
+"flag": false,
+"facts": {
+"known": "Ocho Rios and St Ann's Bay",
+"nature": "Dunn's River Falls, climbed by visitors from the sea",
+"music": "Nine Mile, Bob Marley's birthplace and resting place",
+"person": "Bob Marley, born at Nine Mile (1945)",
+"historic": "Marcus Garvey, born in St Ann's Bay (1887)",
+"county": "Middlesex"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "jm/JM-06",
+"capLL": [
+[
+-77.202,
+18.432
+]
+]
+},
+{
+"iso": "JM-14",
+"id": "JM-14",
+"name": "Saint Catherine",
+"names": [
+"Saint Catherine",
+"St. Catherine",
+"St Catherine",
+"Catherine",
+"Saint Catherine Parish",
+"Parish of Saint Catherine"
+],
+"capitals": [
+"Spanish Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-14",
+"info": {
+"abbr": "14",
+"kind": "Parish",
+"pop": 542763,
+"popYear": "2022",
+"area": 1194,
+"flag": false,
+"facts": {
+"known": "Spanish Town, the old capital, and Portmore",
+"town": "Spanish Town, capital from 1534 to 1872, with its Georgian square",
+"county": "Middlesex"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "jm/JM-14",
+"capLL": [
+[
+-76.957,
+17.991
+]
+]
+},
+{
+"iso": "JM-11",
+"id": "JM-11",
+"name": "Saint Elizabeth",
+"names": [
+"Saint Elizabeth",
+"St. Elizabeth",
+"St Elizabeth",
+"Elizabeth",
+"Saint Elizabeth Parish",
+"Parish of Saint Elizabeth"
+],
+"capitals": [
+"Black River"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-11",
+"info": {
+"abbr": "11",
+"kind": "Parish",
+"pop": 153201,
+"popYear": "2022",
+"area": 1204,
+"flag": false,
+"facts": {
+"known": "Black River and the south coast",
+"nature": "YS Falls and the Black River's crocodiles",
+"town": "Appleton Estate, the rum distillery",
+"county": "Cornwall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "jm/JM-11",
+"capLL": [
+[
+-77.849,
+18.026
+]
+]
+},
+{
+"iso": "JM-08",
+"id": "JM-08",
+"name": "Saint James",
+"names": [
+"Saint James",
+"St. James",
+"St James",
+"James",
+"Saint James Parish",
+"Parish of Saint James"
+],
+"capitals": [
+"Montego Bay",
+"MoBay"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 188656,
+"popYear": "2022",
+"area": 593,
+"flag": false,
+"facts": {
+"known": "Montego Bay, the tourist capital",
+"nature": "Doctor's Cave Beach",
+"music": "Reggae Sumfest, the biggest reggae festival",
+"festival": "Reggae Sumfest",
+"county": "Cornwall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "jm/JM-08",
+"capLL": [
+[
+-77.919,
+18.471
+]
+]
+},
+{
+"iso": "JM-05",
+"id": "JM-05",
+"name": "Saint Mary",
+"names": [
+"Saint Mary",
+"St. Mary",
+"St Mary",
+"Mary",
+"Saint Mary Parish",
+"Parish of Saint Mary"
+],
+"capitals": [
+"Port Maria"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 116498,
+"popYear": "2022",
+"area": 612,
+"flag": false,
+"facts": {
+"known": "Port Maria",
+"person": "Ian Fleming wrote the James Bond novels at Goldeneye, near Oracabessa",
+"county": "Middlesex"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "jm/JM-05",
+"capLL": [
+[
+-76.89,
+18.37
+]
+]
+},
+{
+"iso": "JM-03",
+"id": "JM-03",
+"name": "Saint Thomas",
+"names": [
+"Saint Thomas",
+"St. Thomas",
+"St Thomas",
+"Thomas",
+"Saint Thomas Parish",
+"Parish of Saint Thomas"
+],
+"capitals": [
+"Morant Bay"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 94485,
+"popYear": "2022",
+"area": 743,
+"flag": false,
+"facts": {
+"known": "Morant Bay",
+"historic": "The Morant Bay rebellion of 1865, led by Paul Bogle",
+"county": "Surrey"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "jm/JM-03",
+"capLL": [
+[
+-76.409,
+17.882
+]
+]
+},
+{
+"iso": "JM-07",
+"id": "JM-07",
+"name": "Trelawny",
+"names": [
+"Trelawny",
+"Trelawny Parish",
+"Parish of Trelawny"
+],
+"capitals": [
+"Falmouth"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-07",
+"info": {
+"abbr": "07",
+"kind": "Parish",
+"pop": 77427,
+"popYear": "2022",
+"area": 871,
+"flag": false,
+"facts": {
+"known": "Falmouth's Georgian port",
+"nature": "The Martha Brae river and the Luminous Lagoon",
+"town": "Falmouth, a Georgian town built on the sugar trade",
+"person": "Usain Bolt, born in Sherwood Content",
+"county": "Cornwall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "jm/JM-07",
+"capLL": [
+[
+-77.656,
+18.489
+]
+]
+},
+{
+"iso": "JM-10",
+"id": "JM-10",
+"name": "Westmoreland",
+"names": [
+"Westmoreland",
+"Westmoreland Parish",
+"Parish of Westmoreland"
+],
+"capitals": [
+"Savanna-la-Mar",
+"Savanna la Mar",
+"Sav-la-Mar"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "JM-10",
+"info": {
+"abbr": "10",
+"kind": "Parish",
+"pop": 146205,
+"popYear": "2022",
+"area": 788,
+"flag": false,
+"facts": {
+"known": "Savanna-la-Mar and Negril",
+"nature": "Negril's Seven Mile Beach and its cliffs",
+"county": "Cornwall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "jm/JM-10",
+"anchorLL": [
+-77.983,
+18.224
+],
+"capLL": [
+[
+-78.133,
+18.219
+]
+]
+}
+]

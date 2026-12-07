@@ -377,6 +377,8 @@
     guyana: { name: "Guyana", factory: () => d3.geoTransverseMercator().rotate([59.0, 0]), wrap: false, fit: true },
     // Belize: transverse Mercator on 88.5°W
     belize: { name: "Belize", factory: () => d3.geoTransverseMercator().rotate([88.5, 0]), wrap: false, fit: true },
+    // Jamaica: transverse Mercator on 77.3°W
+    jamaica: { name: "Jamaica", factory: () => d3.geoTransverseMercator().rotate([77.3, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
