@@ -611,6 +611,9 @@
     sg: { a3: "SGP", name: "Singapore", noun: "region", nouns: "regions", Nouns: "Regions", style: "singapore", count: 5, noFlags: true, lang: "Chinese, Malay and Tamil", cont: "Asia",
       credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Landmark", "icon"], ["Hawker centre or food", "food"], ["Neighbourhood or heritage area", "heritage"]] },
+    // the Maldives: 20 atolls and Malé (Natural Earth), each atoll an oval; Dhivehi on the cards; no flag games
+    mv: { a3: "MDV", name: "Maldives", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "maldives", count: 21, noFlags: true, lang: "Dhivehi", cont: "Asia",
+      specials: [["Reef, dive site or resort", "reef"], ["Island life", "life"], ["What's built there", "built"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

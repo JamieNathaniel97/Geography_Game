@@ -22,4 +22,5 @@
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-khmer.woff") format("woff"); unicode-range: U+1780-17FF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-lao.woff") format("woff"); unicode-range: U+0E80-0EFF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-hebrew.woff") format("woff"); unicode-range: U+0590-05FF; font-display: swap; }
+@font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-thaana.woff") format("woff"); unicode-range: U+0780-07BF; font-display: swap; }
 @font-face { font-family: "GQ Scripts"; src: url("../fonts/gq-tibetan.woff") format("woff"); unicode-range: U+0F00-0FFF; font-display: swap; }

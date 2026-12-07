@@ -160,3 +160,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   Jawi names; no flag games. `--maps bn`: all pass, tap accuracy 100% / 100% / 100%.
 - **Singapore** ([Singapore_plan.md](../Singapore_plan.md)): the 5 planning regions, geoBoundaries (ODbL); residents at June 2025
   (4,204,530); regional centres as capitals; no flag games. `--maps sg`: all pass, tap accuracy 100% / 100% / 100%.
+- **Maldives** ([Maldives_plan.md](../Maldives_plan.md)): 20 atolls and Malé, Natural Earth (public domain); the 2022 census
+  (448,819 on the inhabited islands); an oval per atoll; Dhivehi names (Noto Sans Thaana added); no flag games. `--maps mv`:
+  all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the cities other than Malé aren't separate parts (they're islands inside their atolls); areas are approximate.
