@@ -34,6 +34,7 @@ T.run(async () => {
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"], lb: [[35.688, 33.3], "Shebaa Farms"], sy: [[35.729, 33.034], "Golan Heights"],
     sr: [[-57.394, 2.430], "Tigri Area (New River Triangle)"],
     bz: [[-88.288, 16.129], "Sapodilla Cayes"],
+    vu: [[171.73, -22.374], "Matthew and Hunter Islands"],
     cy: [[[33.81, 35.344], "Northern Cyprus"], [[32.931, 35.085], "Cyprus UN buffer zone"]],
     il: [[[35.267, 32.159], "West Bank"], [[34.40, 31.45], "Gaza Strip"], [[35.744, 32.958], "Golan Heights"]],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
@@ -129,6 +130,7 @@ T.run(async () => {
     ag: [[[-61.7716, 17.0305], "Saint Paul"], [[-61.7074, 17.0660], "Saint Philip"], [[-61.7430, 17.1040], "Saint Peter"], [[-61.7821, 17.1195], "Saint George"], [[-61.8420, 17.1060], "Saint John"], [[-61.8575, 17.0540], "Saint Mary"], [[-61.7815, 17.6380], "Barbuda"], [[-62.3452, 16.9360], "Redonda"], [[-61.8, 17.63], "Barbuda"], [[-62.345, 16.94], "Redonda"]],
     ws: [[[-172.3177, -13.5260], "Gaga'emauga"], [[-172.5143, -13.5610], "Gaga'ifomauga"], [[-172.7023, -13.5535], "Vaisigano"], [[-172.6221, -13.6415], "Satupa'itea"], [[-172.4807, -13.7190], "Palauli"], [[-172.2364, -13.6740], "Fa'asaleleaga"], [[-171.6261, -13.9495], "Atua"], [[-171.5401, -13.9590], "Va'a-o-Fonoti"], [[-171.7541, -13.9185], "Tuamasaga"], [[-171.9242, -13.8900], "A'ana"], [[-172.0160, -13.8720], "Aiga-i-le-Tai"]],
     to: [[[-175.2, -21.15], "Tongatapu"], [[-174.0, -18.65], "Vava'u"], [[-174.4, -19.8], "Ha'apai"], [[-174.95, -21.38], "'Eua"], [[-175.63, -15.6], "Niuas"], [[-173.8, -15.95], "Niuas"]],
+    vu: [[[168.35, -17.65], "Shefa"], [[169.3, -19.5], "Tafea"], [[167.1, -15.4], "Sanma"], [[167.6, -13.9], "Torba"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

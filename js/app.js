@@ -671,6 +671,9 @@
     // Tonga: 5 island divisions (Natural Earth), the outer groups as ovals; no flag games
     to: { a3: "TON", name: "Tonga", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "tonga", count: 5, noFlags: true, lang: "Tongan", cont: "Oceania",
       specials: [["Ancient site or royal tombs", "ancient"], ["Whales, reef or island", "sea"], ["Volcano", "volcano"]] },
+    // Vanuatu: 6 provinces (Natural Earth); Matthew and Hunter by the disputes layer; games 5 and 6 use their flags
+    vu: { a3: "VUT", name: "Vanuatu", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "vanuatu", count: 6, lang: "French", cont: "Oceania",
+      specials: [["Volcano", "volcano"], ["Custom or ceremony", "kastom"], ["Beach, reef or dive site", "dive"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

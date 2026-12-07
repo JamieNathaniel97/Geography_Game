@@ -107,3 +107,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   - Decisions to check: 2016 district figures (2021 is by constituency only).
 - **Tonga** ([Tonga_plan.md](../Tonga_plan.md)): 5 divisions, Natural Earth (public domain); the 2021 census (100,179); island ovals;
   no flag games. `--maps to`: all pass, tap accuracy 100% / 100% / 100%.
+- **Vanuatu** ([Vanuatu_plan.md](../Vanuatu_plan.md)): 6 provinces, Natural Earth (public domain); the 2020 census (300,021); flag
+  games; Matthew and Hunter with their dispute card. `--maps vu`: all pass, tap accuracy 100% / 100% / 100%.
