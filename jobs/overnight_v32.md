@@ -97,3 +97,11 @@ user's approval).
 - **Vanuatu:** Natural Earth's 6 and geoBoundaries VUT ADM1 (ODbL) agree. **All 6 province flags on Commons.**
 - **Samoa:** Natural Earth's 11 (geoBoundaries' are CC BY-SA: not used).
 - **Tonga:** Natural Earth's 5 and geoBoundaries TON ADM1 (ODbL) agree (few English articles: 1).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Samoa** ([Samoa_plan.md](../Samoa_plan.md)): 11 districts, Natural Earth (public domain); the 2016 census (195,979); no flag
+  games. `--maps ws`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 2016 district figures (2021 is by constituency only).

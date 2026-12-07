@@ -665,6 +665,9 @@
     // Antigua and Barbuda: 6 parishes, Barbuda and Redonda (Natural Earth), the dependencies as ovals; no flag games
     ag: { a3: "ATG", name: "Antigua and Barbuda", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "antigua", count: 8, noFlags: true, lang: "English", cont: "North America",
       specials: [["Beach, bay or reef", "beach"], ["Historic site", "heritage"], ["Island life", "isle"]] },
+    // Samoa: 11 districts (Natural Earth); no flag games
+    ws: { a3: "WSM", name: "Samoa", noun: "district", nouns: "districts", Nouns: "Districts", style: "samoa", count: 11, noFlags: true, lang: "Samoan", cont: "Oceania",
+      specials: [["Beach, trench or waterfall", "nature"], ["Fa'a Samoa", "faa"], ["Historic house or village", "village"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

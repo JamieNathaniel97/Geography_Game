@@ -397,6 +397,8 @@
     stkitts: { name: "Saint Kitts and Nevis", factory: () => d3.geoTransverseMercator().rotate([62.7, 0]), wrap: false, fit: true },
     // Antigua and Barbuda: transverse Mercator on 61.9°W
     antigua: { name: "Antigua and Barbuda", factory: () => d3.geoTransverseMercator().rotate([61.9, 0]), wrap: false, fit: true },
+    // Samoa: transverse Mercator on 172.1°W
+    samoa: { name: "Samoa", factory: () => d3.geoTransverseMercator().rotate([172.1, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
