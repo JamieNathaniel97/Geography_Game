@@ -151,3 +151,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   31 December 2025 (34,172); coat-of-arms games. `--maps sm`: all pass, tap accuracy 100% / 100% / 100%. **Also:** a check that
   every seat's dot lies in its own part moved 6 dots that fell just over a border (Liechtenstein's Schaan and Schellenberg,
   Andorra's Ordino, Luxembourg's Remich, Echternach and Vianden).
+- **Bahrain** ([Bahrain_plan.md](../Bahrain_plan.md)): 4 governorates, geoBoundaries (ODbL); the 2024 estimates (1,594,654);
+  the Hawar islands an oval; flag games (all 4 flags on Commons). `--maps bh`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: flag games on (the batch file expected none); Northern and Southern have no seat (out of the capitals games).

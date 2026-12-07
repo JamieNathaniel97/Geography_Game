@@ -596,6 +596,10 @@
     sm: { a3: "SMR", name: "San Marino", noun: "castello", nouns: "castelli", Nouns: "Castelli", style: "sanmarino", count: 9, lang: "Italian", emblems: true,
       credit: "Castelli: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Tower or fortress", "tower"], ["Monte Titano or a view", "view"], ["Old town or tradition", "tradition"]] },
+    // Bahrain: 4 governorates (geoBoundaries), the Hawar islands an oval; games 5 and 6 use their flags
+    bh: { a3: "BHR", name: "Bahrain", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "bahrain", count: 4, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Fort or ancient site", "fort"], ["Pearling or oil", "pearl"], ["Landmark", "landmark2"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -1,0 +1,295 @@
+[
+{
+"iso": "BH-13",
+"id": "BH-13",
+"name": "Capital",
+"names": [
+"Capital",
+"Capital Governorate",
+"Manama Governorate",
+"Al Asimah"
+],
+"capitals": [
+"Manama",
+"Al Manamah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BH-13",
+"info": {
+"abbr": "13",
+"kind": "Governorate",
+"pop": 550463,
+"popYear": "2024",
+"area": 79,
+"flag": true,
+"facts": {
+"demonym": "Bahraini",
+"dialect": "Bahrani and Gulf Arabic; English widely used",
+"dish": "Machboos (spiced rice with meat or fish)",
+"drink": "Gahwa (cardamom coffee) and karak tea",
+"club": "Al-Muharraq is the most successful club (in Muharraq); Manama Club",
+"landmark2": "The Bahrain World Trade Center and Bab Al Bahrain",
+"fort": "Qal'at al-Bahrain, the old Dilmun capital and Portuguese fort (UNESCO)",
+"unesco": "Qal'at al-Bahrain",
+"known": "Manama, the capital and banking centre",
+"historic": "A British protectorate until independence in 1971",
+"company": "Gulf Air and the banks of the Bahrain Financial Harbour",
+"local": "محافظة العاصمة"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 4
+},
+"flagKey": "bh/BH-13",
+"anchorLL": [
+50.581,
+26.218
+],
+"capLL": [
+[
+50.586,
+26.223
+]
+]
+},
+{
+"iso": "BH-15",
+"id": "BH-15",
+"name": "Muharraq",
+"names": [
+"Muharraq",
+"Muharraq Governorate",
+"Al Muharraq"
+],
+"capitals": [
+"Muharraq",
+"Al Muharraq"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BH-15",
+"info": {
+"abbr": "15",
+"kind": "Governorate",
+"pop": 293737,
+"popYear": "2024",
+"area": 67,
+"flag": true,
+"facts": {
+"known": "Muharraq, the old capital, and Bahrain International Airport",
+"pearl": "The Pearling Path, merchants' houses and oyster beds (UNESCO)",
+"unesco": "Pearling, Testimony of an Island Economy",
+"fort": "Arad Fort",
+"local": "محافظة المحرق"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 4
+},
+"flagKey": "bh/BH-15",
+"anchorLL": [
+50.637,
+26.261
+],
+"capLL": [
+[
+50.611,
+26.257
+]
+]
+},
+{
+"iso": "BH-17",
+"id": "BH-17",
+"name": "Northern",
+"names": [
+"Northern",
+"Northern Governorate",
+"North",
+"Ash Shamaliyah"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BH-17",
+"info": {
+"abbr": "17",
+"kind": "Governorate",
+"pop": 427165,
+"popYear": "2024",
+"area": 146,
+"flag": true,
+"facts": {
+"known": "Hamad Town, Budaiya and the villages of the north-west",
+"fort": "The Dilmun burial mounds (UNESCO) and the Barbar Temple",
+"unesco": "Dilmun Burial Mounds",
+"local": "المحافظة الشمالية"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 4
+},
+"flagKey": "bh/BH-17",
+"anchorLL": [
+50.489,
+26.191
+],
+"capLL": []
+},
+{
+"iso": "BH-14",
+"id": "BH-14",
+"name": "Southern",
+"names": [
+"Southern",
+"Southern Governorate",
+"South",
+"Al Janubiyah"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "BH-14",
+"info": {
+"abbr": "14",
+"kind": "Governorate",
+"pop": 323289,
+"popYear": "2024",
+"area": 489,
+"flag": true,
+"facts": {
+"known": "Riffa, Awali and the desert south, with the Hawar islands",
+"landmark2": "The Bahrain International Circuit, home of the Grand Prix since 2004, and the Tree of Life",
+"pearl": "Bahrain's first oil well, Jebel Dukhan (1932), and the Bapco refinery",
+"high": "Jebel Dukhan, 134 m",
+"company": "Bapco (Bahrain Petroleum Company)",
+"wonder": "The Hawar islands, a nature reserve of flamingos and cormorants",
+"local": "المحافظة الجنوبية"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 4
+},
+"flagKey": "bh/BH-14",
+"capLL": [],
+"isles": [
+{
+"center": [
+50.77,
+25.66
+],
+"ring": [
+[
+50.84,
+25.66
+],
+[
+50.838,
+25.683
+],
+[
+50.831,
+25.705
+],
+[
+50.819,
+25.724
+],
+[
+50.805,
+25.738
+],
+[
+50.788,
+25.747
+],
+[
+50.77,
+25.75
+],
+[
+50.752,
+25.747
+],
+[
+50.735,
+25.738
+],
+[
+50.721,
+25.724
+],
+[
+50.709,
+25.705
+],
+[
+50.702,
+25.683
+],
+[
+50.7,
+25.66
+],
+[
+50.702,
+25.637
+],
+[
+50.709,
+25.615
+],
+[
+50.721,
+25.596
+],
+[
+50.735,
+25.582
+],
+[
+50.752,
+25.573
+],
+[
+50.77,
+25.57
+],
+[
+50.788,
+25.573
+],
+[
+50.805,
+25.582
+],
+[
+50.819,
+25.596
+],
+[
+50.831,
+25.615
+],
+[
+50.838,
+25.637
+]
+]
+}
+]
+}
+]
