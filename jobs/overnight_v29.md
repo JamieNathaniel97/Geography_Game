@@ -147,3 +147,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   6 coats of arms on the cards. `--maps ad`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: **games 5 and 6 are off**: Andorra la Vella's coat of arms on Commons is CC BY-SA 4.0. Say if it can be
     used (with its credit) and the games go on.
+- **San Marino** ([San_Marino_plan.md](../San_Marino_plan.md)): 9 castelli, geoBoundaries (ODbL; Natural Earth's are misplaced);
+  31 December 2025 (34,172); coat-of-arms games. `--maps sm`: all pass, tap accuracy 100% / 100% / 100%. **Also:** a check that
+  every seat's dot lies in its own part moved 6 dots that fell just over a border (Liechtenstein's Schaan and Schellenberg,
+  Andorra's Ordino, Luxembourg's Remich, Echternach and Vianden).

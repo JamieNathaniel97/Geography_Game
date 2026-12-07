@@ -19,9 +19,9 @@ SHAPES = dict(file="geoboundaries/LUX_ADM1.geojson", name="shapeName", groups={
     "CA": ["Canton Capellen"], "CL": ["Canton Clervaux"], "DI": ["Canton Diekirch"], "EC": ["Canton Echternach"], "ES": ["Canton Esch-sur-Alzette"],
     "GR": ["Canton Grevenmacher"], "LU": ["Canton Luxembourg"], "ME": ["Canton Mersch"], "RD": ["Canton Redange"], "RM": ["Canton Remich"],
     "VD": ["Canton Vianden"], "WI": ["Canton Wiltz"]})
-CAP_LL = {"Capellen": [5.988, 49.645], "Clervaux": [6.031, 50.055], "Diekirch": [6.160, 49.868], "Echternach": [6.422, 49.812], "Esch-sur-Alzette": [5.981, 49.496],
-          "Grevenmacher": [6.441, 49.680], "Luxembourg": [6.130, 49.611], "Mersch": [6.107, 49.749], "Redange": [5.889, 49.765], "Remich": [6.367, 49.545],
-          "Vianden": [6.208, 49.935], "Wiltz": [5.932, 49.966]}
+CAP_LL = {"Capellen": [5.988, 49.645], "Clervaux": [6.031, 50.055], "Diekirch": [6.160, 49.868], "Echternach": [6.422, 49.802], "Esch-sur-Alzette": [5.981, 49.496],
+          "Grevenmacher": [6.441, 49.680], "Luxembourg": [6.130, 49.611], "Mersch": [6.107, 49.749], "Redange": [5.889, 49.765], "Remich": [6.348, 49.545],
+          "Vianden": [6.194, 49.926], "Wiltz": [5.932, 49.966]}
 
 K = "Canton"
 

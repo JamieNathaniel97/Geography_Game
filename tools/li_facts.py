@@ -17,7 +17,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "Office of Statistics, 31 December 2025 (prelimina
 FLAGS, EMBLEMS = "coats", True
 LANDLOCKED = True
 CAP_LL = {"Balzers": [9.500, 47.066], "Eschen": [9.522, 47.211], "Gamprin": [9.508, 47.220], "Mauren": [9.544, 47.218], "Planken": [9.545, 47.185],
-          "Ruggell": [9.525, 47.238], "Schaan": [9.508, 47.165], "Schellenberg": [9.547, 47.231], "Triesen": [9.528, 47.107], "Triesenberg": [9.543, 47.118],
+          "Ruggell": [9.525, 47.238], "Schaan": [9.503, 47.164], "Schellenberg": [9.541, 47.238], "Triesen": [9.528, 47.107], "Triesenberg": [9.543, 47.118],
           "Vaduz": [9.521, 47.141]}
 
 K = "Municipality"

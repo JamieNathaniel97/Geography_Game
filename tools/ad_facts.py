@@ -17,7 +17,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "Department of Statistics, 31 December 2025", "202
 FLAGS = "coats"     # (the 6 coats of arms on Commons show on their cards; games 5 and 6 are off)
 LANDLOCKED = True
 CAP_LL = {"Andorra la Vella": [1.522, 42.507], "Canillo": [1.598, 42.567], "Encamp": [1.583, 42.535], "Escaldes-Engordany": [1.535, 42.510], "La Massana": [1.515, 42.545],
-          "Ordino": [1.533, 42.556], "Sant Julià de Lòria": [1.492, 42.464]}
+          "Ordino": [1.534, 42.568], "Sant Julià de Lòria": [1.492, 42.464]}
 
 K = "Parish"
 _ASCII = str.maketrans("àèéíòóúÀ", "aeeiooua")

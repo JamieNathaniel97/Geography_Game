@@ -355,6 +355,8 @@
     liechtenstein: { name: "Liechtenstein", factory: () => d3.geoTransverseMercator().rotate([-9.55, 0]), wrap: false, fit: true },
     // Andorra: transverse Mercator on 1.57°E
     andorra: { name: "Andorra", factory: () => d3.geoTransverseMercator().rotate([-1.57, 0]), wrap: false, fit: true },
+    // San Marino: transverse Mercator on 12.46°E
+    sanmarino: { name: "San Marino", factory: () => d3.geoTransverseMercator().rotate([-12.46, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

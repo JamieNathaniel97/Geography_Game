@@ -592,6 +592,10 @@
     // Andorra: 7 parishes (Natural Earth); no flag games (6 of 7 coats of arms)
     ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, noFlags: true, lang: "Catalan",
       specials: [["Ski area or mountain", "ski"], ["Church or historic house", "church"], ["Shopping or tourism", "shop"]] },
+    // San Marino: 9 castelli (geoBoundaries); games 5 and 6 use their coats of arms
+    sm: { a3: "SMR", name: "San Marino", noun: "castello", nouns: "castelli", Nouns: "Castelli", style: "sanmarino", count: 9, lang: "Italian", emblems: true,
+      credit: "Castelli: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Tower or fortress", "tower"], ["Monte Titano or a view", "view"], ["Old town or tradition", "tradition"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
