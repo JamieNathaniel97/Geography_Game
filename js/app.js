@@ -698,6 +698,10 @@
     mh: { a3: "MHL", name: "Marshall Islands", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "marshalls", count: 24, noFlags: true, noCaps: true, lang: "Marshallese", cont: "Oceania",
       credit: "Atolls: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "chain", groups: [["rt", "Ratak"], ["rl", "Ralik"]],
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Kiribati: the 3 island groups (geoBoundaries, joined across the 180th meridian), each an oval; no flag games
+    ki: { a3: "KIR", name: "Kiribati", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "kiribati", count: 3, noFlags: true, lang: "Gilbertese", cont: "Oceania",
+      credit: "Island groups: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

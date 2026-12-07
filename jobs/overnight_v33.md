@@ -115,3 +115,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Marshall Islands** ([Marshall_Islands_plan.md](../Marshall_Islands_plan.md)): 24 atolls and islands, geoBoundaries (ODbL); the
   2021 census (42,478); ovals; Ratak and Ralik filters; no capital or flag games. `--maps mh`: all pass, tap accuracy 100% /
   100% / 100%.
+- **Kiribati** ([Kiribati_plan.md](../Kiribati_plan.md)): 3 island groups, geoBoundaries (ODbL) joined across 180°; the 2020
+  census (119,438); group ovals; no flag games. `--maps ki`: all pass (taps both sides of 180°), tap accuracy 100% / 100% / 100%.
+  - Decisions to check: only Kanton and the northern Line Islands are drawn (geoBoundaries lacks the uninhabited others).

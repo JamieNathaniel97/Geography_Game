@@ -1,0 +1,575 @@
+[
+{
+"iso": "KI-G",
+"id": "KI-G",
+"name": "Gilbert Islands",
+"names": [
+"Gilbert Islands",
+"Gilberts",
+"Gilbert Group",
+"Tungaru"
+],
+"capitals": [
+"South Tarawa",
+"Tarawa",
+"Bairiki"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "KI-G",
+"info": {
+"abbr": "G",
+"kind": "Island group (the capital)",
+"pop": 108145,
+"popYear": "2020",
+"area": 286,
+"flag": false,
+"facts": {
+"demonym": "I-Kiribati",
+"dialect": "Gilbertese (Kiribati) and English",
+"dish": "Te bua toro (fish) and babai (giant swamp taro)",
+"drink": "Te karewe (coconut sap toddy)",
+"landmark": "The Maneaba ni Maungatabu (parliament) at Ambo",
+"historic": "The Gilbert Islands, independent from Britain in 1979",
+"known": "South Tarawa, the capital, and Betio, among the most crowded places in the Pacific",
+"history": "The Battle of Tarawa (November 1943)",
+"life": "Most land is under 2 m above the sea: Kiribati bought land in Fiji in 2014 as a safeguard",
+"reef": "Banaba, a raised coral island stripped by phosphate mining"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 3
+},
+"flagKey": "ki/KI-G",
+"anchorLL": [
+174.671,
+-1.126
+],
+"capLL": [
+[
+173.015,
+1.33
+]
+],
+"isles": [
+{
+"center": [
+174.75,
+0.4
+],
+"ring": [
+[
+177.15,
+0.4
+],
+[
+177.068,
+1.28
+],
+[
+176.828,
+2.1
+],
+[
+176.447,
+2.804
+],
+[
+175.95,
+3.344
+],
+[
+175.371,
+3.684
+],
+[
+174.75,
+3.8
+],
+[
+174.129,
+3.684
+],
+[
+173.55,
+3.344
+],
+[
+173.053,
+2.804
+],
+[
+172.672,
+2.1
+],
+[
+172.432,
+1.28
+],
+[
+172.35,
+0.4
+],
+[
+172.432,
+-0.48
+],
+[
+172.672,
+-1.3
+],
+[
+173.053,
+-2.004
+],
+[
+173.55,
+-2.544
+],
+[
+174.129,
+-2.884
+],
+[
+174.75,
+-3.0
+],
+[
+175.371,
+-2.884
+],
+[
+175.95,
+-2.544
+],
+[
+176.447,
+-2.004
+],
+[
+176.828,
+-1.3
+],
+[
+177.068,
+-0.48
+]
+]
+},
+{
+"center": [
+169.53,
+-0.86
+],
+"ring": [
+[
+169.88,
+-0.86
+],
+[
+169.868,
+-0.769
+],
+[
+169.833,
+-0.685
+],
+[
+169.777,
+-0.613
+],
+[
+169.705,
+-0.557
+],
+[
+169.621,
+-0.522
+],
+[
+169.53,
+-0.51
+],
+[
+169.439,
+-0.522
+],
+[
+169.355,
+-0.557
+],
+[
+169.283,
+-0.613
+],
+[
+169.227,
+-0.685
+],
+[
+169.192,
+-0.769
+],
+[
+169.18,
+-0.86
+],
+[
+169.192,
+-0.951
+],
+[
+169.227,
+-1.035
+],
+[
+169.283,
+-1.107
+],
+[
+169.355,
+-1.163
+],
+[
+169.439,
+-1.198
+],
+[
+169.53,
+-1.21
+],
+[
+169.621,
+-1.198
+],
+[
+169.705,
+-1.163
+],
+[
+169.777,
+-1.107
+],
+[
+169.833,
+-1.035
+],
+[
+169.868,
+-0.951
+]
+]
+}
+]
+},
+{
+"iso": "KI-L",
+"id": "KI-L",
+"name": "Line Islands",
+"names": [
+"Line Islands",
+"Line Group"
+],
+"capitals": [
+"London",
+"Kiritimati",
+"Christmas Island"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "KI-L",
+"info": {
+"abbr": "L",
+"kind": "Island group",
+"pop": 11252,
+"popYear": "2020",
+"area": 497,
+"flag": false,
+"facts": {
+"known": "Kiritimati (Christmas Island), the largest coral atoll in the world by land area",
+"history": "British and US nuclear tests near Kiritimati and Malden (1957–62)",
+"reef": "Kiritimati's lagoon and its seabird colonies",
+"life": "The first inhabited place to see each new day (UTC+14)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 3
+},
+"flagKey": "ki/KI-L",
+"anchorLL": [
+202.592,
+1.851
+],
+"capLL": [
+[
+202.53,
+1.985
+]
+],
+"isles": [
+{
+"center": [
+201.2,
+3.2
+],
+"ring": [
+[
+203.1,
+3.2
+],
+[
+203.035,
+3.692
+],
+[
+202.845,
+4.15
+],
+[
+202.544,
+4.544
+],
+[
+202.15,
+4.845
+],
+[
+201.692,
+5.035
+],
+[
+201.2,
+5.1
+],
+[
+200.708,
+5.035
+],
+[
+200.25,
+4.845
+],
+[
+199.856,
+4.544
+],
+[
+199.555,
+4.15
+],
+[
+199.365,
+3.692
+],
+[
+199.3,
+3.2
+],
+[
+199.365,
+2.708
+],
+[
+199.555,
+2.25
+],
+[
+199.856,
+1.856
+],
+[
+200.25,
+1.555
+],
+[
+200.708,
+1.365
+],
+[
+201.2,
+1.3
+],
+[
+201.692,
+1.365
+],
+[
+202.15,
+1.555
+],
+[
+202.544,
+1.856
+],
+[
+202.845,
+2.25
+],
+[
+203.035,
+2.708
+]
+]
+}
+]
+},
+{
+"iso": "KI-P",
+"id": "KI-P",
+"name": "Phoenix Islands",
+"names": [
+"Phoenix Islands",
+"Phoenix Group"
+],
+"capitals": [
+"Kanton",
+"Canton"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "KI-P",
+"info": {
+"abbr": "P",
+"kind": "Island group",
+"pop": 41,
+"popYear": "2020",
+"area": 28,
+"flag": false,
+"facts": {
+"known": "Kanton, the only inhabited Phoenix island",
+"reef": "The Phoenix Islands Protected Area (UNESCO), among the largest marine reserves",
+"unesco": "Phoenix Islands Protected Area",
+"history": "Nikumaroro, where Amelia Earhart may have died (1937)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 3
+},
+"flagKey": "ki/KI-P",
+"anchorLL": [
+188.283,
+-2.783
+],
+"capLL": [
+[
+188.29,
+-2.81
+]
+],
+"isles": [
+{
+"center": [
+187.6,
+-3.6
+],
+"ring": [
+[
+189.5,
+-3.6
+],
+[
+189.435,
+-3.238
+],
+[
+189.245,
+-2.9
+],
+[
+188.944,
+-2.61
+],
+[
+188.55,
+-2.388
+],
+[
+188.092,
+-2.248
+],
+[
+187.6,
+-2.2
+],
+[
+187.108,
+-2.248
+],
+[
+186.65,
+-2.388
+],
+[
+186.256,
+-2.61
+],
+[
+185.955,
+-2.9
+],
+[
+185.765,
+-3.238
+],
+[
+185.7,
+-3.6
+],
+[
+185.765,
+-3.962
+],
+[
+185.955,
+-4.3
+],
+[
+186.256,
+-4.59
+],
+[
+186.65,
+-4.812
+],
+[
+187.108,
+-4.952
+],
+[
+187.6,
+-5.0
+],
+[
+188.092,
+-4.952
+],
+[
+188.55,
+-4.812
+],
+[
+188.944,
+-4.59
+],
+[
+189.245,
+-4.3
+],
+[
+189.435,
+-3.962
+]
+]
+}
+]
+}
+]

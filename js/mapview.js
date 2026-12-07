@@ -417,6 +417,8 @@
     micronesia: { name: "Micronesia", factory: () => d3.geoTransverseMercator().rotate([-150.6, 0]), wrap: false, fit: true },
     // the Marshall Islands: transverse Mercator on 166.6°E
     marshalls: { name: "Marshall Islands", factory: () => d3.geoTransverseMercator().rotate([-166.6, 0]), wrap: false, fit: true },
+    // Kiribati: transverse Mercator on 186°E (174°W, across the 180th meridian)
+    kiribati: { name: "Kiribati", factory: () => d3.geoTransverseMercator().rotate([-186.0, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
