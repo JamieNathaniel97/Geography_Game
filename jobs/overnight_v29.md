@@ -173,3 +173,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   `--maps va`: all pass, tap accuracy 100% / 96.7% / 100%.
   - Decisions to check: which 9 places (the Paul VI Audience Hall, partly in Italy, isn't one); everything else is one
     "gardens and grounds" part.
+
+**All ten built** (2026-12-07), one commit each on `overnight5`, not pushed.
