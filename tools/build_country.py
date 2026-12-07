@@ -252,7 +252,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     merged = lambda ls: linemerge(ls) if ls else MultiLineString([])
     # (DETAIL_LAND "parts": the parts themselves are the land: Monaco, whose reclaimed Fontvieille the shoreline file lacks)
     lp_detail = polygonal(unary_union(list(parts.values()))) if getattr(cfg, "DETAIL_LAND", None) == "parts" else land_poly(cfg, dl_code)
-    detail = build_detail(areas, dl_code, cfg.DETAIL, name=out_code, land_poly=lp_detail, tol=getattr(cfg, "DETAIL_TOL", 0.002))
+    detail = build_detail(areas, dl_code, cfg.DETAIL, name=out_code, land_poly=lp_detail, tol=getattr(cfg, "DETAIL_TOL", 0.002), prec=min(0.0002, 10 ** -ND))
     out = {"type": "FeatureCollection",
            "features": [{"type": "Feature", "id": k, "geometry": rounded(g)} for k, g in geo.items() if not g.is_empty],
            "borders": rounded(merged(borders)), "coast": rounded(merged(coast)), "detail": detail}
@@ -285,8 +285,8 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
             # (and when far islands pull the whole part's centre off its mainland: Ho Chi Minh City's Côn Đảo, 2025)
             if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05 or not main.buffer(-0.02).contains(g.centroid):
-                p = shapely.maximum_inscribed_circle(main, 0.01).coords[0]
-                extra[k]["anchorLL"] = [round(p[0], 3), round(p[1], 3)]
+                p = shapely.maximum_inscribed_circle(main, min(0.01, math.sqrt(main.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
+                extra[k]["anchorLL"] = [round(p[0], ND), round(p[1], ND)]
     return out, extra
 
 

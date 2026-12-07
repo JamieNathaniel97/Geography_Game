@@ -168,3 +168,8 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   flag games; no grey neighbours. `--maps mc`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: 8 wards, not 9 (the census joins the Ravin de Sainte-Dévote to Les Moneghetti); the wards include
     Port Hercule's water; no grey France.
+- **Vatican City** ([Vatican_City_plan.md](../Vatican_City_plan.md)): a landmark map from OpenStreetMap (ODbL): 9 places and the
+  gardens and grounds; the cards show what each is and when it was built (new `landmarks`); no capital or flag games.
+  `--maps va`: all pass, tap accuracy 100% / 96.7% / 100%.
+  - Decisions to check: which 9 places (the Paul VI Audience Hall, partly in Italy, isn't one); everything else is one
+    "gardens and grounds" part.

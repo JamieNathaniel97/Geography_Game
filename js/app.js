@@ -618,6 +618,10 @@
     mc: { a3: "MCO", name: "Monaco", noun: "ward", nouns: "wards", Nouns: "Wards", style: "monaco", count: 8, noFlags: true, noCaps: true, lang: "French",
       credit: "Wards: © OpenStreetMap contributors (ODbL).",
       specials: [["Landmark", "icon"], ["The Grand Prix", "prix"], ["Port or beach", "port"]] },
+    // Vatican City: a landmark map (OpenStreetMap outlines): 9 places and the gardens and grounds; no capital or flag games, no population on the cards
+    va: { a3: "VAT", name: "Vatican City", noun: "landmark", nouns: "landmarks", Nouns: "Landmarks", style: "vatican", count: 10, noFlags: true, noCaps: true, landmarks: true, lang: "Italian",
+      credit: "Landmarks and the boundary: © OpenStreetMap contributors (ODbL).",
+      specials: [["What's inside", "inside"], ["Who built or designed it", "maker"], ["What happens there", "happens"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -1650,8 +1654,9 @@
     $("lcSub").textContent = [i.kind, f.local && f.local !== c.name ? f.local : ""].filter(Boolean).join(" · ");
     $("lcSub").classList.toggle("sub-tc", m.nativeFont === "tc"); // (Taiwan's Traditional Chinese, in its own font: the shared one draws mainland forms)
     const capNote = i.capNote || c.capitals[0] || "";
-    $("lcMain").innerHTML = facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote],
-      ["Population", fmtPop(i.pop, i.popYear)]]);
+    // (a landmark map, the Vatican's: what it is and when it was built, in place of capital and population)
+    $("lcMain").innerHTML = m.landmarks ? facts([["What it is", f.what], ["Built", f.built]])
+      : facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote], ["Population", fmtPop(i.pop, i.popYear)]]);
     const sp = m.specials || [[m.special, "special"]], spk = new Set(sp.map(x => x[1]));
     const own = k => spk.has(k) ? "" : f[k]; // (a shared fact the map's own heading shows instead: not twice)
     $("lcMore").innerHTML =
@@ -1663,9 +1668,9 @@
         ["Football", own("club")], ["Famous person", own("person")],
       ]) +
       factGroup("Land and nature", [
-        [m.landArea ? "Land area" : "Area", `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi), #${i.areaRank} of ${i.of}`],
-        ["Highest point", own("high")], ["Coast", i.coastal === undefined ? "" : i.coastal ? "Yes" : "Landlocked"],
-        ["Borders", (i.borders || []).join(", ")], ["Main river", own("river")], ["Natural wonder", own("wonder")],
+        [m.landArea ? "Land area" : "Area", m.landmarks ? "" : `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi), #${i.areaRank} of ${i.of}`],
+        ["Highest point", own("high")], ["Coast", i.coastal === undefined || m.landmarks ? "" : i.coastal ? "Yes" : "Landlocked"],
+        ["Borders", m.landmarks ? "" : (i.borders || []).join(", ")], ["Main river", own("river")], ["Natural wonder", own("wonder")],
       ]) +
       factGroup("History and landmarks", [
         ["Historic region", own("historic")], ...sp.map(([label, k]) => [label, f[k]]),

@@ -1,0 +1,425 @@
+[
+{
+"iso": "VA-APA",
+"id": "VA-APA",
+"name": "Apostolic Palace",
+"names": [
+"Apostolic Palace",
+"Papal Palace",
+"Palazzo Apostolico",
+"Palatium Apostolicum"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-APA",
+"info": {
+"abbr": "APA",
+"kind": "Palace",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The Pope's official residence, with his offices and state rooms",
+"built": "Mostly 15th–17th centuries",
+"inside": "The Raphael Rooms and the Borgia Apartments (in the museums' route)",
+"maker": "Built by many popes and architects, among them Domenico Fontana",
+"happens": "The Pope blesses the crowds from its window on Sundays (the Angelus)",
+"local": "Palatium Apostolicum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "va/VA-APA",
+"anchorLL": [
+12.45589,
+41.90334
+],
+"capLL": []
+},
+{
+"iso": "VA-CPI",
+"id": "VA-CPI",
+"name": "Casina Pio IV",
+"names": [
+"Casina Pio IV",
+"Casina of Pius IV",
+"Casina di Pio IV",
+"Villa Pia"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-CPI",
+"info": {
+"abbr": "CPI",
+"kind": "Villa",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "A Renaissance summer villa in the gardens, home of the Pontifical Academy of Sciences",
+"built": "1558–1562",
+"maker": "Pirro Ligorio, for Popes Paul IV and Pius IV",
+"happens": "Meetings of the Pontifical Academy of Sciences",
+"local": "Villa Pia"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "va/VA-CPI",
+"anchorLL": [
+12.45245,
+41.90415
+],
+"capLL": []
+},
+{
+"iso": "VA-GOV",
+"id": "VA-GOV",
+"name": "Governorate Palace",
+"names": [
+"Governorate Palace",
+"Palace of the Governorate",
+"Palazzo del Governatorato"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-GOV",
+"info": {
+"abbr": "GOV",
+"kind": "Palace",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The seat of the state's government, run for the Pope by a governor",
+"built": "1927–1931, after the Lateran Treaty of 1929",
+"maker": "Giuseppe Momo",
+"happens": "The administration of the state: its police, post, museums and services",
+"historic": "The Lateran Treaty (1929) made Vatican City an independent state",
+"local": "Palazzo del Governatorato"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "va/VA-GOV",
+"anchorLL": [
+12.45125,
+41.90244
+],
+"capLL": []
+},
+{
+"iso": "VA-ETH",
+"id": "VA-ETH",
+"name": "Pontifical Ethiopian College",
+"names": [
+"Pontifical Ethiopian College",
+"Ethiopian College",
+"Collegio Etiopico"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-ETH",
+"info": {
+"abbr": "ETH",
+"kind": "College",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "A seminary for priests from Ethiopia and Eritrea, the only college inside the walls",
+"built": "1928–1930 (the college dates from the 15th century)",
+"happens": "Teaching for priests of the Ethiopian and Eritrean Catholic Churches",
+"local": "Collegio Etiopico"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "va/VA-ETH",
+"anchorLL": [
+12.44966,
+41.90245
+],
+"capLL": []
+},
+{
+"iso": "VA-SIS",
+"id": "VA-SIS",
+"name": "Sistine Chapel",
+"names": [
+"Sistine Chapel",
+"Cappella Sistina"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-SIS",
+"info": {
+"abbr": "SIS",
+"kind": "Chapel",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The chapel of the Apostolic Palace",
+"built": "1473–1481, for Pope Sixtus IV",
+"inside": "Michelangelo's ceiling (1508–1512) and his Last Judgement (1536–1541)",
+"maker": "Michelangelo, Botticelli, Perugino and Ghirlandaio painted it",
+"happens": "The conclave that elects a new pope",
+"local": "Cappella Sistina"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "va/VA-SIS",
+"anchorLL": [
+12.45421,
+41.90293
+],
+"capLL": []
+},
+{
+"iso": "VA-SPB",
+"id": "VA-SPB",
+"name": "St Peter's Basilica",
+"names": [
+"St Peter's Basilica",
+"Saint Peter's Basilica",
+"St Peter's",
+"Basilica di San Pietro"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-SPB",
+"info": {
+"abbr": "SPB",
+"kind": "Basilica",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The largest church in the world, over the tomb of St Peter",
+"built": "1506–1626, to replace Constantine's 4th-century basilica",
+"inside": "Michelangelo's Pietà and Bernini's bronze canopy (baldacchino) over the altar",
+"maker": "Bramante, Michelangelo (the dome), Maderno (the front) and Bernini",
+"happens": "The Pope's great Masses at Christmas and Easter",
+"demonym": "(about 880 people live in the state)",
+"unesco": "Vatican City (the whole state, 1984)",
+"local": "Basilica di San Pietro"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "va/VA-SPB",
+"anchorLL": [
+12.45336,
+41.90214
+],
+"capLL": []
+},
+{
+"iso": "VA-SPS",
+"id": "VA-SPS",
+"name": "St Peter's Square",
+"names": [
+"St Peter's Square",
+"Saint Peter's Square",
+"Piazza San Pietro"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-SPS",
+"info": {
+"abbr": "SPS",
+"kind": "Square",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The great oval square in front of the basilica",
+"built": "1656–1667",
+"maker": "Gian Lorenzo Bernini, with his colonnades of 284 columns",
+"inside": "The Egyptian obelisk, brought to Rome by Caligula in AD 37",
+"happens": "Papal audiences, the Angelus and the crowds awaiting a new pope's white smoke",
+"local": "Piazza San Pietro"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "va/VA-SPS",
+"anchorLL": [
+12.45736,
+41.90223
+],
+"capLL": []
+},
+{
+"iso": "VA-GAR",
+"id": "VA-GAR",
+"name": "Vatican Gardens and grounds",
+"names": [
+"Vatican Gardens and grounds",
+"Vatican Gardens",
+"Giardini Vaticani"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-GAR",
+"info": {
+"abbr": "GAR",
+"kind": "Gardens",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "Gardens, courtyards and smaller buildings: about half of the state is gardens",
+"built": "Laid out from the 13th century; most of today's gardens are 16th–20th century",
+"inside": "The Grotto of Lourdes, the Mater Ecclesiae monastery, Vatican Radio's tower and the heliport",
+"happens": "Guided tours; the Pope's walks",
+"historic": "The Leonine Wall of the 9th century runs along its edge",
+"local": "Giardini Vaticani"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "va/VA-GAR",
+"anchorLL": [
+12.45061,
+41.90416
+],
+"capLL": []
+},
+{
+"iso": "VA-MUS",
+"id": "VA-MUS",
+"name": "Vatican Museums",
+"names": [
+"Vatican Museums",
+"Musei Vaticani",
+"Vatican Museum"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-MUS",
+"info": {
+"abbr": "MUS",
+"kind": "Museums",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The popes' art collections, among the largest museums in the world",
+"built": "Founded by Pope Julius II in the early 1500s",
+"inside": "The Laocoön, the Belvedere Apollo, the Raphael Rooms and the Pinacoteca's paintings",
+"maker": "Bramante's Belvedere Courtyard and Momo's double spiral staircase (1932)",
+"happens": "About 7 million visitors a year",
+"local": "Vatican Museum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "va/VA-MUS",
+"anchorLL": [
+12.45474,
+41.90391
+],
+"capLL": []
+},
+{
+"iso": "VA-STA",
+"id": "VA-STA",
+"name": "Vatican railway station",
+"names": [
+"Vatican railway station",
+"Vatican City railway station",
+"Stazione di Città del Vaticano",
+"Railway station"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "VA-STA",
+"info": {
+"abbr": "STA",
+"kind": "Railway station",
+"pop": 0,
+"popYear": "",
+"area": 0,
+"flag": false,
+"facts": {
+"what": "The world's shortest national railway: a station and about 300 m of track",
+"built": "1929–1933",
+"maker": "Giuseppe Momo",
+"happens": "Mostly goods; a weekly tourist train runs to Castel Gandolfo",
+"local": "Railway station"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "va/VA-STA",
+"anchorLL": [
+12.45127,
+41.90093
+],
+"capLL": []
+}
+]
