@@ -1,0 +1,441 @@
+[
+{
+"iso": "GD-10",
+"id": "GD-10",
+"name": "Carriacou and Petite Martinique",
+"names": [
+"Carriacou and Petite Martinique",
+"Carriacou and Petite Martinique Parish",
+"Carriacou",
+"Petite Martinique"
+],
+"capitals": [
+"Hillsborough"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-10",
+"info": {
+"abbr": "10",
+"kind": "Dependency",
+"pop": 4747,
+"popYear": "2022",
+"area": 34,
+"flag": false,
+"facts": {
+"known": "Hillsborough on Carriacou, and Petite Martinique",
+"beach": "Sandy Island and Paradise Beach",
+"heritage": "Carriacou's boat-building and the Big Drum dance",
+"festival": "The Carriacou Regatta"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 7
+},
+"flagKey": "gd/GD-10",
+"anchorLL": [
+-61.444,
+12.477
+],
+"capLL": [
+[
+-61.459,
+12.481
+]
+],
+"isles": [
+{
+"center": [
+-61.45,
+12.48
+],
+"ring": [
+[
+-61.38,
+12.48
+],
+[
+-61.382,
+12.498
+],
+[
+-61.389,
+12.515
+],
+[
+-61.401,
+12.529
+],
+[
+-61.415,
+12.541
+],
+[
+-61.432,
+12.548
+],
+[
+-61.45,
+12.55
+],
+[
+-61.468,
+12.548
+],
+[
+-61.485,
+12.541
+],
+[
+-61.499,
+12.529
+],
+[
+-61.511,
+12.515
+],
+[
+-61.518,
+12.498
+],
+[
+-61.52,
+12.48
+],
+[
+-61.518,
+12.462
+],
+[
+-61.511,
+12.445
+],
+[
+-61.499,
+12.431
+],
+[
+-61.485,
+12.419
+],
+[
+-61.468,
+12.412
+],
+[
+-61.45,
+12.41
+],
+[
+-61.432,
+12.412
+],
+[
+-61.415,
+12.419
+],
+[
+-61.401,
+12.431
+],
+[
+-61.389,
+12.445
+],
+[
+-61.382,
+12.462
+]
+]
+}
+]
+},
+{
+"iso": "GD-01",
+"id": "GD-01",
+"name": "Saint Andrew",
+"names": [
+"Saint Andrew",
+"St. Andrew",
+"St Andrew",
+"Saint Andrew Parish"
+],
+"capitals": [
+"Grenville"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-01",
+"info": {
+"abbr": "01",
+"kind": "Parish",
+"pop": 24755,
+"popYear": "2022",
+"area": 99,
+"flag": false,
+"facts": {
+"known": "Grenville, the second town, on the east coast",
+"spice": "The Grenville nutmeg processing station",
+"beach": "The Pearls airstrip of the old airport"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 7
+},
+"flagKey": "gd/GD-01",
+"anchorLL": [
+-61.648,
+12.121
+],
+"capLL": [
+[
+-61.623,
+12.122
+]
+]
+},
+{
+"iso": "GD-02",
+"id": "GD-02",
+"name": "Saint David",
+"names": [
+"Saint David",
+"St. David",
+"St David",
+"Saint David Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 14443,
+"popYear": "2022",
+"area": 44,
+"flag": false,
+"facts": {
+"known": "St David, the south-east parish",
+"beach": "La Sagesse beach and the bays of the south coast",
+"spice": "Westerhall rum estate"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 7
+},
+"flagKey": "gd/GD-02",
+"anchorLL": [
+-61.664,
+12.059
+],
+"capLL": []
+},
+{
+"iso": "GD-03",
+"id": "GD-03",
+"name": "Saint George",
+"names": [
+"Saint George",
+"St. George",
+"St George",
+"Saint George Parish"
+],
+"capitals": [
+"St. George's",
+"Saint George's",
+"St George's"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 44777,
+"popYear": "2022",
+"area": 65,
+"flag": false,
+"facts": {
+"demonym": "Grenadian",
+"dialect": "English (official); Grenadian Creole",
+"dish": "Oil down (breadfruit and salt meat in coconut milk), the national dish",
+"drink": "Rum and nutmeg punch",
+"club": "Paradise FC",
+"landmark": "Fort George above St George's harbour",
+"beach": "Grand Anse Beach and the Molinere underwater sculpture park",
+"historic": "Independence in 1974; the revolution of 1979 and the US invasion of 1983",
+"known": "St George's, the capital, round its horseshoe harbour",
+"spice": "The spice market of St George's"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 7
+},
+"flagKey": "gd/GD-03",
+"anchorLL": [
+-61.722,
+12.079
+],
+"capLL": [
+[
+-61.745,
+12.058
+]
+]
+},
+{
+"iso": "GD-04",
+"id": "GD-04",
+"name": "Saint John",
+"names": [
+"Saint John",
+"St. John",
+"St John",
+"Saint John Parish"
+],
+"capitals": [
+"Gouyave"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 7773,
+"popYear": "2022",
+"area": 35,
+"flag": false,
+"facts": {
+"known": "Gouyave, the fishing town",
+"spice": "The Gouyave nutmeg station",
+"festival": "Fish Friday at Gouyave"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 7
+},
+"flagKey": "gd/GD-04",
+"anchorLL": [
+-61.702,
+12.149
+],
+"capLL": [
+[
+-61.727,
+12.166
+]
+]
+},
+{
+"iso": "GD-05",
+"id": "GD-05",
+"name": "Saint Mark",
+"names": [
+"Saint Mark",
+"St. Mark",
+"St Mark",
+"Saint Mark Parish"
+],
+"capitals": [
+"Victoria"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 3938,
+"popYear": "2022",
+"area": 25,
+"flag": false,
+"facts": {
+"known": "Victoria, in the smallest parish",
+"high": "Mount St Catherine, 840 m, the highest point",
+"beach": "Tufton Hall waterfall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 7
+},
+"flagKey": "gd/GD-05",
+"anchorLL": [
+-61.679,
+12.194
+],
+"capLL": [
+[
+-61.708,
+12.19
+]
+]
+},
+{
+"iso": "GD-06",
+"id": "GD-06",
+"name": "Saint Patrick",
+"names": [
+"Saint Patrick",
+"St. Patrick",
+"St Patrick",
+"Saint Patrick Parish"
+],
+"capitals": [
+"Sauteurs"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "GD-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 7846,
+"popYear": "2022",
+"area": 42,
+"flag": false,
+"facts": {
+"known": "Sauteurs, the northern town",
+"heritage": "Leapers' Hill, where the Kalinago leapt rather than surrender to the French (1651)",
+"spice": "Belmont Estate, a cocoa plantation",
+"beach": "Levera Beach, where leatherbacks nest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 7
+},
+"flagKey": "gd/GD-06",
+"anchorLL": [
+-61.638,
+12.213
+],
+"capLL": [
+[
+-61.64,
+12.218
+]
+]
+}
+]
