@@ -108,3 +108,11 @@ user's approval).
 - **Belize:** Natural Earth's 6 and geoBoundaries BLZ ADM1 (CC BY) agree.
 - **Guyana:** Natural Earth's 10 and geoBoundaries GUY ADM1 (ODbL) agree.
 - **Suriname:** Natural Earth's 10 and geoBoundaries SUR ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Suriname** ([Suriname_plan.md](../Suriname_plan.md)): 10 districts, Natural Earth (public domain); the 2012 census (541,638);
+  Paramaribo a circle; Tigri grey with its card. `--maps sr`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2012 census is the latest by district found (a newer census, if published, would replace it).

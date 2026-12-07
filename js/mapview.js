@@ -371,6 +371,8 @@
     monaco: { name: "Monaco", factory: () => d3.geoTransverseMercator().rotate([-7.42, 0]), wrap: false, fit: true },
     // Vatican City: transverse Mercator on 12.452°E
     vatican: { name: "Vatican City", factory: () => d3.geoTransverseMercator().rotate([-12.452, 0]), wrap: false, fit: true },
+    // Suriname: transverse Mercator on 55.8°W
+    suriname: { name: "Suriname", factory: () => d3.geoTransverseMercator().rotate([55.8, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

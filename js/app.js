@@ -622,6 +622,9 @@
     va: { a3: "VAT", name: "Vatican City", noun: "landmark", nouns: "landmarks", Nouns: "Landmarks", style: "vatican", count: 10, noFlags: true, noCaps: true, landmarks: true, lang: "Italian",
       credit: "Landmarks and the boundary: © OpenStreetMap contributors (ODbL).",
       specials: [["What's inside", "inside"], ["Who built or designed it", "maker"], ["What happens there", "happens"]] },
+    // Suriname: 10 districts (Natural Earth), Paramaribo a circle; no flag games
+    sr: { a3: "SUR", name: "Suriname", noun: "district", nouns: "districts", Nouns: "Districts", style: "suriname", count: 10, noFlags: true, lang: "Dutch", cont: "South America",
+      specials: [["Rainforest or river", "forest"], ["Main people", "ethnic"], ["Gold, bauxite or rice", "gold"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

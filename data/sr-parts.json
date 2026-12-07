@@ -1,0 +1,566 @@
+[
+{
+"iso": "SR-BR",
+"id": "SR-BR",
+"name": "Brokopondo",
+"names": [
+"Brokopondo",
+"Brokopondo District",
+"District Brokopondo"
+],
+"capitals": [
+"Brokopondo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-BR",
+"info": {
+"abbr": "BR",
+"kind": "District",
+"pop": 15909,
+"popYear": "2012",
+"area": 7667,
+"flag": false,
+"facts": {
+"known": "The Brokopondo reservoir, one of the largest man-made lakes",
+"forest": "The Brownsberg Nature Park above the lake",
+"gold": "The Rosebel gold mine",
+"company": "The Afobaka dam (1964), built for the bauxite smelter",
+"local": "District Brokopondo",
+"lang": "Dutch"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "sr/SR-BR",
+"capLL": [
+[
+-54.983,
+5.067
+]
+]
+},
+{
+"iso": "SR-CM",
+"id": "SR-CM",
+"name": "Commewijne",
+"names": [
+"Commewijne",
+"Commewijne District",
+"District Commewijne"
+],
+"capitals": [
+"Nieuw Amsterdam",
+"New Amsterdam"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-CM",
+"info": {
+"abbr": "CM",
+"kind": "District",
+"pop": 31420,
+"popYear": "2012",
+"area": 2111,
+"flag": false,
+"facts": {
+"known": "Nieuw Amsterdam and the old plantations",
+"historic": "The Commewijne plantations and Fort Nieuw-Amsterdam",
+"local": "District Commewijne",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "sr/SR-CM",
+"capLL": [
+[
+-55.083,
+5.883
+]
+]
+},
+{
+"iso": "SR-CR",
+"id": "SR-CR",
+"name": "Coronie",
+"names": [
+"Coronie",
+"Coronie District",
+"District Coronie"
+],
+"capitals": [
+"Totness"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-CR",
+"info": {
+"abbr": "CR",
+"kind": "District",
+"pop": 3391,
+"popYear": "2012",
+"area": 3780,
+"flag": false,
+"facts": {
+"known": "Totness, the least populated district",
+"forest": "The coastal swamps and coconut groves",
+"local": "District Coronie",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "sr/SR-CR",
+"capLL": [
+[
+-56.317,
+5.883
+]
+]
+},
+{
+"iso": "SR-MA",
+"id": "SR-MA",
+"name": "Marowijne",
+"names": [
+"Marowijne",
+"Marowijne District",
+"District Marowijne",
+"Maroni"
+],
+"capitals": [
+"Albina"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-MA",
+"info": {
+"abbr": "MA",
+"kind": "District",
+"pop": 18294,
+"popYear": "2012",
+"area": 4598,
+"flag": false,
+"facts": {
+"known": "Albina on the Marowijne (Maroni) river, the border with French Guiana",
+"forest": "Galibi's beaches, where leatherback turtles nest",
+"ethnic": "Maroons and Indigenous peoples",
+"local": "District Marowijne",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [
+"France"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "sr/SR-MA",
+"capLL": [
+[
+-54.05,
+5.5
+]
+]
+},
+{
+"iso": "SR-NI",
+"id": "SR-NI",
+"name": "Nickerie",
+"names": [
+"Nickerie",
+"Nickerie District",
+"District Nickerie"
+],
+"capitals": [
+"Nieuw Nickerie",
+"New Nickerie"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-NI",
+"info": {
+"abbr": "NI",
+"kind": "District",
+"pop": 34233,
+"popYear": "2012",
+"area": 5167,
+"flag": false,
+"facts": {
+"known": "Nieuw Nickerie, the rice district",
+"gold": "Rice from the polders of Nickerie",
+"local": "District Nickerie",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [
+"Guyana"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "sr/SR-NI",
+"capLL": [
+[
+-56.983,
+5.95
+]
+]
+},
+{
+"iso": "SR-PR",
+"id": "SR-PR",
+"name": "Para",
+"names": [
+"Para",
+"Para District",
+"District Para"
+],
+"capitals": [
+"Onverwacht"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-PR",
+"info": {
+"abbr": "PR",
+"kind": "District",
+"pop": 24700,
+"popYear": "2012",
+"area": 5754,
+"flag": false,
+"facts": {
+"known": "Onverwacht and the savannahs south of the capital",
+"gold": "Bauxite, long Suriname's main export",
+"local": "District Para",
+"lang": "Dutch"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "sr/SR-PR",
+"anchorLL": [
+-55.62,
+5.231
+],
+"capLL": [
+[
+-55.183,
+5.583
+]
+]
+},
+{
+"iso": "SR-PM",
+"id": "SR-PM",
+"name": "Paramaribo",
+"names": [
+"Paramaribo",
+"Paramaribo District",
+"District Paramaribo"
+],
+"capitals": [
+"Paramaribo"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-PM",
+"info": {
+"abbr": "PM",
+"kind": "Capital (district)",
+"pop": 240924,
+"popYear": "2012",
+"area": 146,
+"flag": false,
+"facts": {
+"demonym": "Surinamese",
+"dialect": "Dutch (official); Sranan Tongo, Sarnami Hindustani, Javanese and Maroon languages",
+"dish": "Roti, pom (a chicken and root-vegetable bake) and moksi alesi",
+"drink": "Borgoe rum and Parbo beer",
+"club": "SV Robinhood and SV Transvaal",
+"landmark": "The wooden St Peter and Paul Cathedral and Fort Zeelandia",
+"unesco": "The historic inner city of Paramaribo",
+"ethnic": "Hindustani, Creole, Javanese and Maroon people side by side; a mosque and a synagogue next to each other",
+"historic": "A Dutch colony (traded for New Amsterdam, now New York, in 1667) until independence in 1975",
+"known": "Paramaribo, the capital and port",
+"local": "District Paramaribo",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "sr/SR-PM",
+"anchorLL": [
+-55.177,
+5.847
+],
+"capLL": [
+[
+-55.2,
+5.833
+]
+],
+"isles": [
+{
+"center": [
+-55.2,
+5.83
+],
+"ring": [
+[
+-55.12,
+5.83
+],
+[
+-55.123,
+5.846
+],
+[
+-55.131,
+5.86
+],
+[
+-55.143,
+5.872
+],
+[
+-55.16,
+5.882
+],
+[
+-55.179,
+5.888
+],
+[
+-55.2,
+5.89
+],
+[
+-55.221,
+5.888
+],
+[
+-55.24,
+5.882
+],
+[
+-55.257,
+5.872
+],
+[
+-55.269,
+5.86
+],
+[
+-55.277,
+5.846
+],
+[
+-55.28,
+5.83
+],
+[
+-55.277,
+5.814
+],
+[
+-55.269,
+5.8
+],
+[
+-55.257,
+5.788
+],
+[
+-55.24,
+5.778
+],
+[
+-55.221,
+5.772
+],
+[
+-55.2,
+5.77
+],
+[
+-55.179,
+5.772
+],
+[
+-55.16,
+5.778
+],
+[
+-55.143,
+5.788
+],
+[
+-55.131,
+5.8
+],
+[
+-55.123,
+5.814
+]
+]
+}
+]
+},
+{
+"iso": "SR-SA",
+"id": "SR-SA",
+"name": "Saramacca",
+"names": [
+"Saramacca",
+"Saramacca District",
+"District Saramacca"
+],
+"capitals": [
+"Groningen"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-SA",
+"info": {
+"abbr": "SA",
+"kind": "District",
+"pop": 17480,
+"popYear": "2012",
+"area": 3901,
+"flag": false,
+"facts": {
+"known": "Groningen on the Saramacca river",
+"forest": "The Saramacca river",
+"local": "District Saramacca",
+"lang": "Dutch"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "sr/SR-SA",
+"capLL": [
+[
+-55.467,
+5.8
+]
+]
+},
+{
+"iso": "SR-SI",
+"id": "SR-SI",
+"name": "Sipaliwini",
+"names": [
+"Sipaliwini",
+"Sipaliwini District",
+"District Sipaliwini"
+],
+"capitals": [],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-SI",
+"info": {
+"abbr": "SI",
+"kind": "District",
+"pop": 37065,
+"popYear": "2012",
+"area": 111564,
+"flag": false,
+"facts": {
+"known": "The rainforest interior, most of the country, home of the Maroons and Indigenous peoples",
+"forest": "The Central Suriname Nature Reserve (UNESCO)",
+"unesco": "Central Suriname Nature Reserve",
+"ethnic": "Maroons (Saramaka, Ndyuka...) and Indigenous peoples (Trio, Wayana...)",
+"gold": "Small-scale gold mining",
+"historic": "The Lawa headwaters, claimed from French Guiana, and the Tigri area (held by Guyana), both claimed by Suriname",
+"high": "Julianatop, 1,286 m",
+"local": "District Sipaliwini",
+"lang": "Dutch"
+},
+"coastal": false,
+"borders": [
+"Brazil",
+"France",
+"Guyana"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "sr/SR-SI",
+"capLL": []
+},
+{
+"iso": "SR-WA",
+"id": "SR-WA",
+"name": "Wanica",
+"names": [
+"Wanica",
+"Wanica District",
+"District Wanica"
+],
+"capitals": [
+"Lelydorp"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "SR-WA",
+"info": {
+"abbr": "WA",
+"kind": "District",
+"pop": 118222,
+"popYear": "2012",
+"area": 435,
+"flag": false,
+"facts": {
+"known": "Lelydorp and the suburbs south of Paramaribo",
+"ethnic": "Hindustani and Javanese",
+"local": "District Wanica",
+"lang": "Dutch"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "sr/SR-WA",
+"capLL": [
+[
+-55.233,
+5.7
+]
+]
+}
+]
