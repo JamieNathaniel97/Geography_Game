@@ -649,6 +649,9 @@
     // Grenada: 6 parishes and Carriacou and Petite Martinique (Natural Earth), the dependency an oval; no flag games
     gd: { a3: "GRD", name: "Grenada", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "grenada", count: 7, noFlags: true, lang: "English", cont: "North America",
       specials: [["Spice", "spice"], ["Beach, reef or falls", "beach"], ["Historic site", "heritage"]] },
+    // Dominica: 10 parishes (Natural Earth); no flag games
+    dm: { a3: "DMA", name: "Dominica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "dominica", count: 10, noFlags: true, lang: "French", cont: "North America",
+      specials: [["Lake, falls or rainforest", "nature"], ["Kalinago or Creole culture", "people"], ["Historic site", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

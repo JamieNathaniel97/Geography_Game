@@ -1,0 +1,484 @@
+[
+{
+"iso": "DM-02",
+"id": "DM-02",
+"name": "Saint Andrew",
+"names": [
+"Saint Andrew",
+"St. Andrew",
+"St Andrew",
+"Saint Andrew Parish",
+"Saint-André"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 9471,
+"popYear": "2011",
+"area": 180,
+"flag": false,
+"facts": {
+"known": "The north-east, with Douglas–Charles Airport",
+"people": "Marigot and Wesley, villages of the windward coast",
+"nature": "Calibishie's beaches",
+"local": "Saint-André",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "dm/DM-02",
+"capLL": []
+},
+{
+"iso": "DM-03",
+"id": "DM-03",
+"name": "Saint David",
+"names": [
+"Saint David",
+"St. David",
+"St David",
+"Saint David Parish",
+"Saint-David"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 6043,
+"popYear": "2011",
+"area": 127,
+"flag": false,
+"facts": {
+"known": "The east coast",
+"people": "The Kalinago Territory, home of the Caribbean's last Indigenous Kalinago (Carib) community",
+"nature": "Castle Bruce and the Rosalie river",
+"local": "Saint-David",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "dm/DM-03",
+"anchorLL": [
+-61.29,
+15.382
+],
+"capLL": []
+},
+{
+"iso": "DM-04",
+"id": "DM-04",
+"name": "Saint George",
+"names": [
+"Saint George",
+"St. George",
+"St George",
+"Saint George Parish",
+"Saint-Georges"
+],
+"capitals": [
+"Roseau"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 21241,
+"popYear": "2011",
+"area": 54,
+"flag": false,
+"facts": {
+"demonym": "Dominican",
+"dialect": "English (official); Dominican Creole French (Kwéyòl)",
+"dish": "Callaloo soup and mountain chicken (a giant frog, now protected)",
+"drink": "Sea moss and bush rum",
+"club": "Dublanc FC",
+"landmark": "The Roseau Cathedral and the Botanic Gardens",
+"nature": "The Boiling Lake, the world's second-largest hot lake, in the Morne Trois Pitons park",
+"unesco": "Morne Trois Pitons National Park",
+"historic": "Independence from Britain in 1978",
+"known": "Roseau, the capital",
+"heritage": "Fort Young (1770), now a hotel",
+"local": "Saint-Georges",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "dm/DM-04",
+"anchorLL": [
+-61.34,
+15.309
+],
+"capLL": [
+[
+-61.387,
+15.301
+]
+]
+},
+{
+"iso": "DM-05",
+"id": "DM-05",
+"name": "Saint John",
+"names": [
+"Saint John",
+"St. John",
+"St John",
+"Saint John Parish",
+"Saint-Jean"
+],
+"capitals": [
+"Portsmouth"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 6561,
+"popYear": "2011",
+"area": 58,
+"flag": false,
+"facts": {
+"known": "Portsmouth, the second town",
+"heritage": "Fort Shirley in the Cabrits National Park",
+"nature": "The Indian River, rowed through mangrove swamp",
+"local": "Saint-Jean",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "dm/DM-05",
+"anchorLL": [
+-61.443,
+15.553
+],
+"capLL": [
+[
+-61.457,
+15.578
+]
+]
+},
+{
+"iso": "DM-06",
+"id": "DM-06",
+"name": "Saint Joseph",
+"names": [
+"Saint Joseph",
+"St. Joseph",
+"St Joseph",
+"Saint Joseph Parish",
+"Saint-Joseph"
+],
+"capitals": [
+"Saint Joseph",
+"St. Joseph",
+"St Joseph"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 5637,
+"popYear": "2011",
+"area": 120,
+"flag": false,
+"facts": {
+"known": "St Joseph and the Layou valley",
+"nature": "The Layou river, the longest",
+"local": "Saint-Joseph",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "dm/DM-06",
+"anchorLL": [
+-61.376,
+15.434
+],
+"capLL": [
+[
+-61.415,
+15.403
+]
+]
+},
+{
+"iso": "DM-07",
+"id": "DM-07",
+"name": "Saint Luke",
+"names": [
+"Saint Luke",
+"St. Luke",
+"St Luke",
+"Saint Luke Parish",
+"Saint-Luc"
+],
+"capitals": [
+"Pointe Michel"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-07",
+"info": {
+"abbr": "07",
+"kind": "Parish",
+"pop": 1668,
+"popYear": "2011",
+"area": 11,
+"flag": false,
+"facts": {
+"known": "Pointe Michel, south of Roseau",
+"nature": "The coral reefs of the south-west",
+"local": "Saint-Luc",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "dm/DM-07",
+"anchorLL": [
+-61.365,
+15.249
+],
+"capLL": [
+[
+-61.37,
+15.256
+]
+]
+},
+{
+"iso": "DM-08",
+"id": "DM-08",
+"name": "Saint Mark",
+"names": [
+"Saint Mark",
+"St. Mark",
+"St Mark",
+"Saint Mark Parish",
+"Saint-Marc"
+],
+"capitals": [
+"Soufrière",
+"Soufriere"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 1834,
+"popYear": "2011",
+"area": 10,
+"flag": false,
+"facts": {
+"known": "Soufrière, the smallest parish",
+"nature": "Champagne Reef, with bubbles from volcanic vents, and the Scotts Head marine reserve",
+"local": "Saint-Marc",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "dm/DM-08",
+"anchorLL": [
+-61.362,
+15.217
+],
+"capLL": [
+[
+-61.358,
+15.234
+]
+]
+},
+{
+"iso": "DM-09",
+"id": "DM-09",
+"name": "Saint Patrick",
+"names": [
+"Saint Patrick",
+"St. Patrick",
+"St Patrick",
+"Saint Patrick Parish",
+"Saint-Patrick"
+],
+"capitals": [
+"Grand Bay",
+"Berekua"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-09",
+"info": {
+"abbr": "09",
+"kind": "Parish",
+"pop": 7622,
+"popYear": "2011",
+"area": 84,
+"flag": false,
+"facts": {
+"known": "Grand Bay (Berekua), in the south-east",
+"people": "Grand Bay's Creole culture and the bèlè dance",
+"local": "Saint-Patrick",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "dm/DM-09",
+"anchorLL": [
+-61.297,
+15.272
+],
+"capLL": [
+[
+-61.315,
+15.247
+]
+]
+},
+{
+"iso": "DM-10",
+"id": "DM-10",
+"name": "Saint Paul",
+"names": [
+"Saint Paul",
+"St. Paul",
+"St Paul",
+"Saint Paul Parish",
+"Saint-Paul"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-10",
+"info": {
+"abbr": "10",
+"kind": "Parish",
+"pop": 9786,
+"popYear": "2011",
+"area": 67,
+"flag": false,
+"facts": {
+"known": "The hills above Roseau",
+"nature": "Trafalgar Falls and the Emerald Pool",
+"local": "Saint-Paul",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "dm/DM-10",
+"anchorLL": [
+-61.368,
+15.36
+],
+"capLL": []
+},
+{
+"iso": "DM-11",
+"id": "DM-11",
+"name": "Saint Peter",
+"names": [
+"Saint Peter",
+"St. Peter",
+"St Peter",
+"Saint Peter Parish",
+"Saint-Pierre"
+],
+"capitals": [
+"Colihaut"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "DM-11",
+"info": {
+"abbr": "11",
+"kind": "Parish",
+"pop": 1430,
+"popYear": "2011",
+"area": 28,
+"flag": false,
+"facts": {
+"known": "Colihaut, on the west coast",
+"high": "Morne Diablotins, 1,447 m, the highest peak, on its border",
+"nature": "The habitat of the Sisserou parrot, the national bird",
+"local": "Saint-Pierre",
+"lang": "French"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "dm/DM-11",
+"anchorLL": [
+-61.452,
+15.501
+],
+"capLL": [
+[
+-61.463,
+15.487
+]
+]
+}
+]

@@ -112,3 +112,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   - Decisions to check: five parishes without a clear main town sit out the capitals games.
 - **Grenada** ([Grenada_plan.md](../Grenada_plan.md)): 6 parishes and Carriacou and Petite Martinique (an oval), Natural Earth;
   the 2022 census (108,279); no flag games. `--maps gd`: all pass, tap accuracy 100% / 100% / 100%.
+- **Dominica** ([Dominica_plan.md](../Dominica_plan.md)): 10 parishes, Natural Earth (public domain); the 2011 census (71,293);
+  no flag games. `--maps dm`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2011 census is the latest by parish found.
