@@ -694,6 +694,10 @@
     // Micronesia: 4 states (Natural Earth), island ovals; games 5 and 6 use their flags
     fm: { a3: "FSM", name: "Micronesia", noun: "state", nouns: "states", Nouns: "States", style: "micronesia", count: 4, lang: "English", cont: "Oceania",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // the Marshall Islands: 24 atolls and islands (geoBoundaries), each an oval, the two chains as filters; no capital or flag games
+    mh: { a3: "MHL", name: "Marshall Islands", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "marshalls", count: 24, noFlags: true, noCaps: true, lang: "Marshallese", cont: "Oceania",
+      credit: "Atolls: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "chain", groups: [["rt", "Ratak"], ["rl", "Ralik"]],
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

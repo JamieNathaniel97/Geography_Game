@@ -112,3 +112,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   - Decisions to check: no capital games; Ngiwal's missing flag keeps games 5 and 6 off.
 - **Micronesia** ([Micronesia_plan.md](../Micronesia_plan.md)): 4 states, Natural Earth (public domain); the 2023 census (75,818);
   island ovals; flag games. `--maps fm`: all pass, tap accuracy 100% / 100% / 100%.
+- **Marshall Islands** ([Marshall_Islands_plan.md](../Marshall_Islands_plan.md)): 24 atolls and islands, geoBoundaries (ODbL); the
+  2021 census (42,478); ovals; Ratak and Ralik filters; no capital or flag games. `--maps mh`: all pass, tap accuracy 100% /
+  100% / 100%.
