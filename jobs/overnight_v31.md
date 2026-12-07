@@ -129,3 +129,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Antigua and Barbuda** ([Antigua_and_Barbuda_plan.md](../Antigua_and_Barbuda_plan.md)): 6 parishes, Barbuda and Redonda (ovals),
   Natural Earth; the 2011 census (85,567); no flag games. `--maps ag`: all pass, tap accuracy 100% / 96.7% / 100%.
   - Decisions to check: 2011 figures (no 2021 parish figures found); four parishes without a clear seat.
+
+**All seven built** (2026-12-07), one commit each on `overnight5`, not pushed (Barbados' and Grenada's app wiring went in with the Bahamas' commit).
