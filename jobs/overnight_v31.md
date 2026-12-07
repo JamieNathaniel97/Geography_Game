@@ -102,3 +102,11 @@ user's approval).
 - **Saint Kitts and Nevis:** Natural Earth's 14 (geoBoundaries' are CC BY-SA: not used).
 - **Saint Lucia:** geoBoundaries **LCA ADM1** (CC0): the 10 quarters (Natural Earth 11 with Dennery North? **check**).
 - **Saint Vincent and the Grenadines:** Natural Earth's 6 and geoBoundaries VCT ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Barbados** ([Barbados_plan.md](../Barbados_plan.md)): 11 parishes, Natural Earth (public domain); the 2021 estimates (269,090;
+  the 2021 count was incomplete); no flag games. `--maps bb`: all pass, tap accuracy 100% / 98.3% / 100%.
+  - Decisions to check: five parishes without a clear main town sit out the capitals games.
