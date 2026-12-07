@@ -600,6 +600,10 @@
     bh: { a3: "BHR", name: "Bahrain", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "bahrain", count: 4, lang: "Arabic", cont: "Asia",
       credit: "Governorates: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Fort or ancient site", "fort"], ["Pearling or oil", "pearl"], ["Landmark", "landmark2"]] },
+    // Qatar: 8 municipalities (geoBoundaries); no flag games
+    qa: { a3: "QAT", name: "Qatar", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "qatar", count: 8, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Municipalities: geoBoundaries (CC BY).",
+      specials: [["Landmark or museum", "museum"], ["Desert, inland sea or coast", "desert"], ["Gas, pearling or World Cup stadium", "gas"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

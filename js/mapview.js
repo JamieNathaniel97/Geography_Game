@@ -359,6 +359,8 @@
     sanmarino: { name: "San Marino", factory: () => d3.geoTransverseMercator().rotate([-12.46, 0]), wrap: false, fit: true },
     // Bahrain: transverse Mercator on 50.55°E
     bahrain: { name: "Bahrain", factory: () => d3.geoTransverseMercator().rotate([-50.55, 0]), wrap: false, fit: true },
+    // Qatar: transverse Mercator on 51.2°E
+    qatar: { name: "Qatar", factory: () => d3.geoTransverseMercator().rotate([-51.2, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

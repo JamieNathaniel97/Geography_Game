@@ -106,6 +106,7 @@ T.run(async () => {
     ad: [[[1.522, 42.507], "Andorra la Vella"], [[1.55, 42.505], "Escaldes-Engordany"], [[1.65, 42.58], "Canillo"]],
     sm: [[[12.4396, 43.93], "City of San Marino"], [[12.4731, 43.971], "Serravalle"], [[12.477, 43.9185], "Montegiardino"]],
     bh: [[[50.77, 25.66], "Southern"], [[50.586, 26.223], "Capital"], [[50.611, 26.257], "Muharraq"], [[50.50, 26.15], "Northern"]],
+    qa: [[[51.53, 25.29], "Doha"], [[51.2, 26.0], "Al Shamal"], [[51.0, 25.3], "Al-Shahaniya"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

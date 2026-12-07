@@ -154,3 +154,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Bahrain** ([Bahrain_plan.md](../Bahrain_plan.md)): 4 governorates, geoBoundaries (ODbL); the 2024 estimates (1,594,654);
   the Hawar islands an oval; flag games (all 4 flags on Commons). `--maps bh`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: flag games on (the batch file expected none); Northern and Southern have no seat (out of the capitals games).
+- **Qatar** ([Qatar_plan.md](../Qatar_plan.md)): 8 municipalities, geoBoundaries (CC BY); the 2020 census (2,846,118); no flag
+  games. `--maps qa`: all pass, tap accuracy 100% / 100% / 100%.
