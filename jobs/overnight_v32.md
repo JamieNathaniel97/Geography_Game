@@ -105,3 +105,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Samoa** ([Samoa_plan.md](../Samoa_plan.md)): 11 districts, Natural Earth (public domain); the 2016 census (195,979); no flag
   games. `--maps ws`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: 2016 district figures (2021 is by constituency only).
+- **Tonga** ([Tonga_plan.md](../Tonga_plan.md)): 5 divisions, Natural Earth (public domain); the 2021 census (100,179); island ovals;
+  no flag games. `--maps to`: all pass, tap accuracy 100% / 100% / 100%.

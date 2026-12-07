@@ -668,6 +668,9 @@
     // Samoa: 11 districts (Natural Earth); no flag games
     ws: { a3: "WSM", name: "Samoa", noun: "district", nouns: "districts", Nouns: "Districts", style: "samoa", count: 11, noFlags: true, lang: "Samoan", cont: "Oceania",
       specials: [["Beach, trench or waterfall", "nature"], ["Fa'a Samoa", "faa"], ["Historic house or village", "village"]] },
+    // Tonga: 5 island divisions (Natural Earth), the outer groups as ovals; no flag games
+    to: { a3: "TON", name: "Tonga", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "tonga", count: 5, noFlags: true, lang: "Tongan", cont: "Oceania",
+      specials: [["Ancient site or royal tombs", "ancient"], ["Whales, reef or island", "sea"], ["Volcano", "volcano"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

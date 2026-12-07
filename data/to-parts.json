@@ -1,0 +1,670 @@
+[
+{
+"iso": "TO-01",
+"id": "TO-01",
+"name": "'Eua",
+"names": [
+"'Eua",
+"Eua",
+"ʻEua",
+"'Eua Division"
+],
+"capitals": [
+"'Ohonua",
+"Ohonua"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "TO-01",
+"info": {
+"abbr": "01",
+"kind": "Division",
+"pop": 4864,
+"popYear": "2021",
+"area": 79,
+"flag": false,
+"facts": {
+"known": "'Ohonua on 'Eua, the oldest island",
+"sea": "'Eua's cliffs, caves and rainforest",
+"ancient": "'Eua National Park"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "to/TO-01",
+"anchorLL": [
+-174.943,
+-21.368
+],
+"capLL": [
+[
+-174.946,
+-21.336
+]
+],
+"isles": [
+{
+"center": [
+-174.95,
+-21.38
+],
+"ring": [
+[
+-174.83,
+-21.38
+],
+[
+-174.834,
+-21.341
+],
+[
+-174.846,
+-21.305
+],
+[
+-174.865,
+-21.274
+],
+[
+-174.89,
+-21.25
+],
+[
+-174.919,
+-21.235
+],
+[
+-174.95,
+-21.23
+],
+[
+-174.981,
+-21.235
+],
+[
+-175.01,
+-21.25
+],
+[
+-175.035,
+-21.274
+],
+[
+-175.054,
+-21.305
+],
+[
+-175.066,
+-21.341
+],
+[
+-175.07,
+-21.38
+],
+[
+-175.066,
+-21.419
+],
+[
+-175.054,
+-21.455
+],
+[
+-175.035,
+-21.486
+],
+[
+-175.01,
+-21.51
+],
+[
+-174.981,
+-21.525
+],
+[
+-174.95,
+-21.53
+],
+[
+-174.919,
+-21.525
+],
+[
+-174.89,
+-21.51
+],
+[
+-174.865,
+-21.486
+],
+[
+-174.846,
+-21.455
+],
+[
+-174.834,
+-21.419
+]
+]
+}
+]
+},
+{
+"iso": "TO-02",
+"id": "TO-02",
+"name": "Ha'apai",
+"names": [
+"Ha'apai",
+"Haapai",
+"Haʻapai",
+"Ha'apai Division"
+],
+"capitals": [
+"Pangai"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "TO-02",
+"info": {
+"abbr": "02",
+"kind": "Division",
+"pop": 5665,
+"popYear": "2021",
+"area": 92,
+"flag": false,
+"facts": {
+"known": "Pangai on Lifuka and the low coral islands",
+"sea": "The beaches of Uoleva and Foa",
+"historic": "The mutiny on the Bounty (1789), off Tofua",
+"volcano": "Tofua and Kao, the volcanic islands"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "to/TO-02",
+"anchorLL": [
+-175.074,
+-19.743
+],
+"capLL": [
+[
+-174.35,
+-19.8
+]
+],
+"isles": [
+{
+"center": [
+-174.4,
+-19.8
+],
+"ring": [
+[
+-174.05,
+-19.8
+],
+[
+-174.062,
+-19.684
+],
+[
+-174.097,
+-19.575
+],
+[
+-174.153,
+-19.482
+],
+[
+-174.225,
+-19.41
+],
+[
+-174.309,
+-19.365
+],
+[
+-174.4,
+-19.35
+],
+[
+-174.491,
+-19.365
+],
+[
+-174.575,
+-19.41
+],
+[
+-174.647,
+-19.482
+],
+[
+-174.703,
+-19.575
+],
+[
+-174.738,
+-19.684
+],
+[
+-174.75,
+-19.8
+],
+[
+-174.738,
+-19.916
+],
+[
+-174.703,
+-20.025
+],
+[
+-174.647,
+-20.118
+],
+[
+-174.575,
+-20.19
+],
+[
+-174.491,
+-20.235
+],
+[
+-174.4,
+-20.25
+],
+[
+-174.309,
+-20.235
+],
+[
+-174.225,
+-20.19
+],
+[
+-174.153,
+-20.118
+],
+[
+-174.097,
+-20.025
+],
+[
+-174.062,
+-19.916
+]
+]
+}
+]
+},
+{
+"iso": "TO-03",
+"id": "TO-03",
+"name": "Niuas",
+"names": [
+"Niuas",
+"Niuas Division",
+"Ongo Niua",
+"The Niuas"
+],
+"capitals": [
+"Hihifo"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "TO-03",
+"info": {
+"abbr": "03",
+"kind": "Division",
+"pop": 1148,
+"popYear": "2021",
+"area": 56,
+"flag": false,
+"facts": {
+"known": "Niuatoputapu and Niuafo'ou, the remote north",
+"volcano": "Niuafo'ou, 'Tin Can Island', a volcanic ring round a crater lake",
+"sea": "Mail once swum to ships in tins"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "to/TO-03",
+"anchorLL": [
+-175.651,
+-15.594
+],
+"capLL": [
+[
+-173.762,
+-15.96
+]
+],
+"isles": [
+{
+"center": [
+-174.7,
+-15.8
+],
+"ring": [
+[
+-173.75,
+-15.8
+],
+[
+-173.782,
+-15.722
+],
+[
+-173.877,
+-15.65
+],
+[
+-174.028,
+-15.588
+],
+[
+-174.225,
+-15.54
+],
+[
+-174.454,
+-15.51
+],
+[
+-174.7,
+-15.5
+],
+[
+-174.946,
+-15.51
+],
+[
+-175.175,
+-15.54
+],
+[
+-175.372,
+-15.588
+],
+[
+-175.523,
+-15.65
+],
+[
+-175.618,
+-15.722
+],
+[
+-175.65,
+-15.8
+],
+[
+-175.618,
+-15.878
+],
+[
+-175.523,
+-15.95
+],
+[
+-175.372,
+-16.012
+],
+[
+-175.175,
+-16.06
+],
+[
+-174.946,
+-16.09
+],
+[
+-174.7,
+-16.1
+],
+[
+-174.454,
+-16.09
+],
+[
+-174.225,
+-16.06
+],
+[
+-174.028,
+-16.012
+],
+[
+-173.877,
+-15.95
+],
+[
+-173.782,
+-15.878
+]
+]
+}
+]
+},
+{
+"iso": "TO-04",
+"id": "TO-04",
+"name": "Tongatapu",
+"names": [
+"Tongatapu",
+"Tongatapu Division"
+],
+"capitals": [
+"Nuku'alofa",
+"Nukualofa"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "TO-04",
+"info": {
+"abbr": "04",
+"kind": "Division",
+"pop": 74320,
+"popYear": "2021",
+"area": 260,
+"flag": false,
+"facts": {
+"demonym": "Tongan",
+"dialect": "Tongan and English",
+"dish": "'Ota 'ika (raw fish) and lu pulu (corned beef in taro leaves), baked in the 'umu",
+"drink": "Kava",
+"club": "Lotoha'apai United",
+"landmark": "The Royal Palace in Nuku'alofa (1867)",
+"ancient": "The Ha'amonga 'a Maui trilithon (about 1200) and the langi, royal tombs, at Lapaha",
+"historic": "The only Pacific kingdom never colonised; a British protectorate until 1970",
+"known": "Nuku'alofa, the capital",
+"sea": "The Minerva Reefs to the south-west, claimed by Fiji too",
+"volcano": "Hunga Tonga–Hunga Ha'apai, whose eruption of January 2022 was the largest in the world for a century"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "to/TO-04",
+"anchorLL": [
+-175.16,
+-21.211
+],
+"capLL": [
+[
+-175.22,
+-21.138
+]
+]
+},
+{
+"iso": "TO-05",
+"id": "TO-05",
+"name": "Vava'u",
+"names": [
+"Vava'u",
+"Vavau",
+"Vavaʻu",
+"Vava'u Division"
+],
+"capitals": [
+"Neiafu"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "TO-05",
+"info": {
+"abbr": "05",
+"kind": "Division",
+"pop": 14182,
+"popYear": "2021",
+"area": 131,
+"flag": false,
+"facts": {
+"known": "Neiafu and its sheltered harbour",
+"sea": "Humpback whales, which calve here from July to October",
+"ancient": "'Ene'io and the old fortifications"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "to/TO-05",
+"anchorLL": [
+-173.984,
+-18.602
+],
+"capLL": [
+[
+-173.983,
+-18.65
+]
+],
+"isles": [
+{
+"center": [
+-174.0,
+-18.65
+],
+"ring": [
+[
+-173.75,
+-18.65
+],
+[
+-173.759,
+-18.598
+],
+[
+-173.783,
+-18.55
+],
+[
+-173.823,
+-18.509
+],
+[
+-173.875,
+-18.477
+],
+[
+-173.935,
+-18.457
+],
+[
+-174.0,
+-18.45
+],
+[
+-174.065,
+-18.457
+],
+[
+-174.125,
+-18.477
+],
+[
+-174.177,
+-18.509
+],
+[
+-174.217,
+-18.55
+],
+[
+-174.241,
+-18.598
+],
+[
+-174.25,
+-18.65
+],
+[
+-174.241,
+-18.702
+],
+[
+-174.217,
+-18.75
+],
+[
+-174.177,
+-18.791
+],
+[
+-174.125,
+-18.823
+],
+[
+-174.065,
+-18.843
+],
+[
+-174.0,
+-18.85
+],
+[
+-173.935,
+-18.843
+],
+[
+-173.875,
+-18.823
+],
+[
+-173.823,
+-18.791
+],
+[
+-173.783,
+-18.75
+],
+[
+-173.759,
+-18.702
+]
+]
+}
+]
+}
+]
