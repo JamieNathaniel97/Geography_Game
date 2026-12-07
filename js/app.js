@@ -585,6 +585,10 @@
       greyCards: { "T-WSB": ["Akrotiri", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"],
         "T-ESB": ["Dhekelia", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"] },
       specials: [["Ancient site or castle", "ancient"], ["Mountain or beach", "nature"], ["Village, wine or food", "food"]] },
+    // Liechtenstein: 11 municipalities (Natural Earth), Oberland and Unterland as filters; games 5 and 6 use their coats of arms
+    li: { a3: "LIE", name: "Liechtenstein", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "liechtenstein", count: 11, lang: "German", emblems: true,
+      groups: [["ob", "Oberland"], ["ub", "Unterland"]],
+      specials: [["Castle", "castle"], ["Oberland or Unterland", "region"], ["Industry or finance", "industry"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

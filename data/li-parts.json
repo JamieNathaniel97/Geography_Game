@@ -1,0 +1,564 @@
+[
+{
+"iso": "LI-01",
+"id": "LI-01",
+"name": "Balzers",
+"names": [
+"Balzers",
+"Balzers Municipality",
+"Gemeinde Balzers"
+],
+"capitals": [
+"Balzers"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-01",
+"info": {
+"abbr": "01",
+"kind": "Municipality",
+"pop": 4836,
+"popYear": "2025",
+"area": 19,
+"flag": true,
+"facts": {
+"known": "Balzers, the southernmost municipality",
+"castle": "Gutenberg Castle on its rock above Balzers",
+"local": "Balzers",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Switzerland"
+],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "li/LI-01",
+"anchorLL": [
+9.502,
+47.076
+],
+"capLL": [
+[
+9.5,
+47.066
+]
+]
+},
+{
+"iso": "LI-02",
+"id": "LI-02",
+"name": "Eschen",
+"names": [
+"Eschen",
+"Eschen Municipality",
+"Gemeinde Eschen"
+],
+"capitals": [
+"Eschen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-02",
+"info": {
+"abbr": "02",
+"kind": "Municipality",
+"pop": 4781,
+"popYear": "2025",
+"area": 8,
+"flag": true,
+"facts": {
+"known": "Eschen and Nendeln in the Unterland",
+"industry": "The Nendeln industrial area",
+"local": "Eschen",
+"region": "Unterland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "li/LI-02",
+"anchorLL": [
+9.515,
+47.215
+],
+"capLL": [
+[
+9.522,
+47.211
+]
+]
+},
+{
+"iso": "LI-03",
+"id": "LI-03",
+"name": "Gamprin",
+"names": [
+"Gamprin",
+"Gamprin Municipality",
+"Gemeinde Gamprin"
+],
+"capitals": [
+"Gamprin"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-03",
+"info": {
+"abbr": "03",
+"kind": "Municipality",
+"pop": 1772,
+"popYear": "2025",
+"area": 7,
+"flag": true,
+"facts": {
+"known": "Gamprin and Bendern, where the Unterland swore allegiance in 1699",
+"historic": "The Bendern church hill",
+"local": "Gamprin",
+"region": "Unterland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Switzerland"
+],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "li/LI-03",
+"anchorLL": [
+9.498,
+47.213
+],
+"capLL": [
+[
+9.508,
+47.22
+]
+]
+},
+{
+"iso": "LI-04",
+"id": "LI-04",
+"name": "Mauren",
+"names": [
+"Mauren",
+"Mauren Municipality",
+"Gemeinde Mauren"
+],
+"capitals": [
+"Mauren"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-04",
+"info": {
+"abbr": "04",
+"kind": "Municipality",
+"pop": 4668,
+"popYear": "2025",
+"area": 4,
+"flag": true,
+"facts": {
+"known": "Mauren, home of many of the country's ski stars",
+"industry": "Small firms and farming",
+"local": "Mauren",
+"region": "Unterland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "li/LI-04",
+"anchorLL": [
+9.533,
+47.223
+],
+"capLL": [
+[
+9.544,
+47.218
+]
+]
+},
+{
+"iso": "LI-05",
+"id": "LI-05",
+"name": "Planken",
+"names": [
+"Planken",
+"Planken Municipality",
+"Gemeinde Planken"
+],
+"capitals": [
+"Planken"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-05",
+"info": {
+"abbr": "05",
+"kind": "Municipality",
+"pop": 499,
+"popYear": "2025",
+"area": 6,
+"flag": true,
+"facts": {
+"known": "Planken, the least populated municipality, on the Three Sisters",
+"local": "Planken",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "li/LI-05",
+"anchorLL": [
+9.546,
+47.188
+],
+"capLL": [
+[
+9.545,
+47.185
+]
+]
+},
+{
+"iso": "LI-06",
+"id": "LI-06",
+"name": "Ruggell",
+"names": [
+"Ruggell",
+"Ruggell Municipality",
+"Gemeinde Ruggell"
+],
+"capitals": [
+"Ruggell"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-06",
+"info": {
+"abbr": "06",
+"kind": "Municipality",
+"pop": 2566,
+"popYear": "2025",
+"area": 6,
+"flag": true,
+"facts": {
+"known": "Ruggell, the northernmost and lowest municipality",
+"landmark": "The Ruggeller Riet nature reserve",
+"local": "Ruggell",
+"region": "Unterland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Switzerland"
+],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "li/LI-06",
+"anchorLL": [
+9.517,
+47.245
+],
+"capLL": [
+[
+9.525,
+47.238
+]
+]
+},
+{
+"iso": "LI-07",
+"id": "LI-07",
+"name": "Schaan",
+"names": [
+"Schaan",
+"Schaan Municipality",
+"Gemeinde Schaan"
+],
+"capitals": [
+"Schaan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-07",
+"info": {
+"abbr": "07",
+"kind": "Municipality",
+"pop": 6297,
+"popYear": "2025",
+"area": 25,
+"flag": true,
+"facts": {
+"known": "Schaan, the largest municipality",
+"industry": "Hilti, the construction-tools company",
+"company": "Hilti",
+"local": "Schaan",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria",
+"Switzerland"
+],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "li/LI-07",
+"anchorLL": [
+9.498,
+47.179
+],
+"capLL": [
+[
+9.508,
+47.165
+]
+]
+},
+{
+"iso": "LI-08",
+"id": "LI-08",
+"name": "Schellenberg",
+"names": [
+"Schellenberg",
+"Schellenberg Municipality",
+"Gemeinde Schellenberg"
+],
+"capitals": [
+"Schellenberg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-08",
+"info": {
+"abbr": "08",
+"kind": "Municipality",
+"pop": 1180,
+"popYear": "2025",
+"area": 3,
+"flag": true,
+"facts": {
+"known": "Schellenberg, the smallest municipality",
+"castle": "The ruins of the Upper and Lower Schellenberg castles",
+"local": "Schellenberg",
+"region": "Unterland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "li/LI-08",
+"anchorLL": [
+9.536,
+47.241
+],
+"capLL": [
+[
+9.547,
+47.231
+]
+]
+},
+{
+"iso": "LI-09",
+"id": "LI-09",
+"name": "Triesen",
+"names": [
+"Triesen",
+"Triesen Municipality",
+"Gemeinde Triesen"
+],
+"capitals": [
+"Triesen"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-09",
+"info": {
+"abbr": "09",
+"kind": "Municipality",
+"pop": 5786,
+"popYear": "2025",
+"area": 26,
+"flag": true,
+"facts": {
+"known": "Triesen on the Rhine plain",
+"industry": "Ivoclar, maker of dental products",
+"local": "Triesen",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Switzerland"
+],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "li/LI-09",
+"anchorLL": [
+9.54,
+47.086
+],
+"capLL": [
+[
+9.528,
+47.107
+]
+]
+},
+{
+"iso": "LI-10",
+"id": "LI-10",
+"name": "Triesenberg",
+"names": [
+"Triesenberg",
+"Triesenberg Municipality",
+"Gemeinde Triesenberg"
+],
+"capitals": [
+"Triesenberg"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-10",
+"info": {
+"abbr": "10",
+"kind": "Municipality",
+"pop": 2743,
+"popYear": "2025",
+"area": 21,
+"flag": true,
+"facts": {
+"known": "Triesenberg and the Walser villages above the Rhine",
+"historic": "Settled by the Walsers in the 13th century",
+"landmark": "Malbun, the ski resort",
+"local": "Triesenberg",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Austria"
+],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "li/LI-10",
+"anchorLL": [
+9.552,
+47.124
+],
+"capLL": [
+[
+9.543,
+47.118
+]
+]
+},
+{
+"iso": "LI-11",
+"id": "LI-11",
+"name": "Vaduz",
+"names": [
+"Vaduz",
+"Vaduz Municipality",
+"Gemeinde Vaduz"
+],
+"capitals": [
+"Vaduz"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "LI-11",
+"info": {
+"abbr": "11",
+"kind": "Capital (municipality)",
+"pop": 6109,
+"popYear": "2025",
+"area": 14,
+"flag": true,
+"facts": {
+"demonym": "Liechtensteiner",
+"dialect": "Alemannic German; Standard German is official",
+"dish": "Käsknöpfle (cheese dumplings)",
+"drink": "Wine from the Prince's Hofkellerei",
+"club": "FC Vaduz, which plays in the Swiss league",
+"landmark": "The Kunstmuseum and the Liechtenstein National Museum",
+"castle": "Vaduz Castle, the Prince's home above the town",
+"known": "Vaduz, the capital",
+"industry": "LGT, the Prince's bank, and the financial centre",
+"historic": "The Princes of Liechtenstein bought Vaduz in 1712; independent since 1806",
+"local": "Vaduz",
+"region": "Oberland",
+"lang": "German"
+},
+"coastal": false,
+"borders": [
+"Switzerland"
+],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "li/LI-11",
+"anchorLL": [
+9.515,
+47.143
+],
+"capLL": [
+[
+9.521,
+47.141
+]
+]
+}
+]

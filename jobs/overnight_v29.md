@@ -136,3 +136,10 @@ user's approval).
 - **Singapore:** geoBoundaries **SGP ADM1** (ODbL): the 5 regions; ADM2 the 55 planning areas (Singapore Open Data Licence: **check it** before the second set).
 - **Brunei:** Natural Earth's 4 and geoBoundaries BRN ADM1 (public domain) agree.
 - **Maldives:** geoBoundaries **MDV ADM1** (ODbL): 21 (the atolls and Malé); Wikidata has 28 current (the atolls and cities): **to check** which cities the build adds. Font: Noto Sans Thaana downloaded.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Liechtenstein** ([Liechtenstein_plan.md](../Liechtenstein_plan.md)): 11 municipalities, Natural Earth (public domain);
+  31 December 2025 (41,237); Oberland and Unterland filters; coat-of-arms games. `--maps li`: all pass, tap accuracy 100% / 100% / 100%.

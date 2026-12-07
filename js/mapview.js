@@ -351,6 +351,8 @@
     kosovo: { name: "Kosovo", factory: () => d3.geoTransverseMercator().rotate([-20.9, 0]), wrap: false, fit: true },
     // Cyprus: transverse Mercator on 33.3°E
     cyprus: { name: "Cyprus", factory: () => d3.geoTransverseMercator().rotate([-33.3, 0]), wrap: false, fit: true },
+    // Liechtenstein: transverse Mercator on 9.55°E
+    liechtenstein: { name: "Liechtenstein", factory: () => d3.geoTransverseMercator().rotate([-9.55, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
