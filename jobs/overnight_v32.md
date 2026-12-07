@@ -114,3 +114,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Fiji** ([Fiji_plan.md](../Fiji_plan.md)): 14 provinces and Rotuma, geoBoundaries (CC BY) joined across 180°; the 2017 census
   (884,887); divisions as filters; Rotuma inset, Lau and Lomaiviti ovals; no flag games. `--maps fj`: all pass (taps both sides
   of 180°), tap accuracy 100% / 100% / 100%. **App fix:** taps east of 180° on parts stored past 180°.
+
+**All five built** (2026-12-07), one commit each on `overnight5`, not pushed.
