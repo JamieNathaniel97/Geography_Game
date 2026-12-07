@@ -677,6 +677,10 @@
     // Solomon Islands: 9 provinces and Honiara (Natural Earth), Temotu in an inset; games 5 and 6 use their flags
     sb: { a3: "SLB", name: "Solomon Islands", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "solomons", count: 10, lang: "English", cont: "Oceania",
       specials: [["World War II site", "war"], ["Lagoon, reef or island", "lagoon"], ["Custom or craft", "custom"]] },
+    // Fiji: 14 provinces and Rotuma (geoBoundaries, joined across the 180th meridian), the 4 divisions as filters, Rotuma in an inset; no flag games
+    fj: { a3: "FJI", name: "Fiji", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "fiji", count: 15, noFlags: true, lang: "Fijian", cont: "Oceania",
+      credit: "Provinces: geoBoundaries (CC BY).", groupField: "division", groups: [["c", "Central"], ["e", "Eastern"], ["n", "Northern"], ["w", "Western"]],
+      specials: [["Island, beach or reef", "reef"], ["Fijian or Indo-Fijian heritage", "heritage"], ["Sugar, tourism or rugby", "industry"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -1,0 +1,1195 @@
+[
+{
+"iso": "FJ-W01",
+"id": "FJ-W01",
+"name": "Ba",
+"names": [
+"Ba",
+"Ba Province"
+],
+"capitals": [
+"Ba"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-W01",
+"info": {
+"abbr": "W01",
+"kind": "Province",
+"pop": 247685,
+"popYear": "2017",
+"area": 3216,
+"flag": false,
+"facts": {
+"known": "Lautoka, Nadi and the dry west of Viti Levu",
+"industry": "Sugar mills of Lautoka and Ba, and Nadi International Airport",
+"reef": "The Yasawa and Mamanuca islands' resorts",
+"division": "Western"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "fj/FJ-W01",
+"capLL": [
+[
+177.67,
+-17.533
+]
+]
+},
+{
+"iso": "FJ-N01",
+"id": "FJ-N01",
+"name": "Bua",
+"names": [
+"Bua",
+"Bua Province"
+],
+"capitals": [
+"Nabouwalu"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-N01",
+"info": {
+"abbr": "N01",
+"kind": "Province",
+"pop": 15489,
+"popYear": "2017",
+"area": 1605,
+"flag": false,
+"facts": {
+"known": "Nabouwalu on Vanua Levu",
+"reef": "Yadua Taba, home of the crested iguana",
+"division": "Northern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "fj/FJ-N01",
+"capLL": [
+[
+178.7,
+-16.99
+]
+]
+},
+{
+"iso": "FJ-N02",
+"id": "FJ-N02",
+"name": "Cakaudrove",
+"names": [
+"Cakaudrove",
+"Cakaudrove Province"
+],
+"capitals": [
+"Savusavu"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-N02",
+"info": {
+"abbr": "N02",
+"kind": "Province",
+"pop": 50447,
+"popYear": "2017",
+"area": 3247,
+"flag": false,
+"facts": {
+"known": "Savusavu and Taveuni, the 'Garden Island'",
+"reef": "The Rainbow Reef and the Great White Wall, famous dives",
+"heritage": "The 180th meridian crosses Taveuni",
+"division": "Northern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "fj/FJ-N02",
+"anchorLL": [
+179.403,
+-16.632
+],
+"capLL": [
+[
+179.34,
+-16.78
+]
+]
+},
+{
+"iso": "FJ-E01",
+"id": "FJ-E01",
+"name": "Kadavu",
+"names": [
+"Kadavu",
+"Kadavu Province"
+],
+"capitals": [
+"Vunisea"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-E01",
+"info": {
+"abbr": "E01",
+"kind": "Province",
+"pop": 10869,
+"popYear": "2017",
+"area": 860,
+"flag": false,
+"facts": {
+"known": "Vunisea on Kadavu",
+"reef": "The Great Astrolabe Reef",
+"division": "Eastern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "fj/FJ-E01",
+"anchorLL": [
+178.354,
+-18.999
+],
+"capLL": [
+[
+178.16,
+-19.05
+]
+]
+},
+{
+"iso": "FJ-E02",
+"id": "FJ-E02",
+"name": "Lau",
+"names": [
+"Lau",
+"Lau Province",
+"Lau Islands",
+"Lau Group"
+],
+"capitals": [
+"Tubou"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-E02",
+"info": {
+"abbr": "E02",
+"kind": "Province",
+"pop": 9539,
+"popYear": "2017",
+"area": 500,
+"flag": false,
+"facts": {
+"known": "The Lau islands, the far east",
+"heritage": "The Tongan influence of the Lau chiefs, and Lakeba",
+"reef": "Vanua Balavu's Bay of Islands",
+"division": "Eastern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "fj/FJ-E02",
+"anchorLL": [
+181.051,
+-17.224
+],
+"capLL": [
+[
+181.167,
+-18.224
+]
+],
+"isles": [
+{
+"center": [
+180.95,
+-17.35
+],
+"ring": [
+[
+181.4,
+-17.35
+],
+[
+181.385,
+-17.246
+],
+[
+181.34,
+-17.15
+],
+[
+181.268,
+-17.067
+],
+[
+181.175,
+-17.004
+],
+[
+181.066,
+-16.964
+],
+[
+180.95,
+-16.95
+],
+[
+180.834,
+-16.964
+],
+[
+180.725,
+-17.004
+],
+[
+180.632,
+-17.067
+],
+[
+180.56,
+-17.15
+],
+[
+180.515,
+-17.246
+],
+[
+180.5,
+-17.35
+],
+[
+180.515,
+-17.454
+],
+[
+180.56,
+-17.55
+],
+[
+180.632,
+-17.633
+],
+[
+180.725,
+-17.696
+],
+[
+180.834,
+-17.736
+],
+[
+180.95,
+-17.75
+],
+[
+181.066,
+-17.736
+],
+[
+181.175,
+-17.696
+],
+[
+181.268,
+-17.633
+],
+[
+181.34,
+-17.55
+],
+[
+181.385,
+-17.454
+]
+]
+},
+{
+"center": [
+181.2,
+-18.25
+],
+"ring": [
+[
+181.5,
+-18.25
+],
+[
+181.49,
+-18.172
+],
+[
+181.46,
+-18.1
+],
+[
+181.412,
+-18.038
+],
+[
+181.35,
+-17.99
+],
+[
+181.278,
+-17.96
+],
+[
+181.2,
+-17.95
+],
+[
+181.122,
+-17.96
+],
+[
+181.05,
+-17.99
+],
+[
+180.988,
+-18.038
+],
+[
+180.94,
+-18.1
+],
+[
+180.91,
+-18.172
+],
+[
+180.9,
+-18.25
+],
+[
+180.91,
+-18.328
+],
+[
+180.94,
+-18.4
+],
+[
+180.988,
+-18.462
+],
+[
+181.05,
+-18.51
+],
+[
+181.122,
+-18.54
+],
+[
+181.2,
+-18.55
+],
+[
+181.278,
+-18.54
+],
+[
+181.35,
+-18.51
+],
+[
+181.412,
+-18.462
+],
+[
+181.46,
+-18.4
+],
+[
+181.49,
+-18.328
+]
+]
+},
+{
+"center": [
+181.3,
+-19.2
+],
+"ring": [
+[
+181.72,
+-19.2
+],
+[
+181.706,
+-19.071
+],
+[
+181.664,
+-18.95
+],
+[
+181.597,
+-18.846
+],
+[
+181.51,
+-18.767
+],
+[
+181.409,
+-18.717
+],
+[
+181.3,
+-18.7
+],
+[
+181.191,
+-18.717
+],
+[
+181.09,
+-18.767
+],
+[
+181.003,
+-18.846
+],
+[
+180.936,
+-18.95
+],
+[
+180.894,
+-19.071
+],
+[
+180.88,
+-19.2
+],
+[
+180.894,
+-19.329
+],
+[
+180.936,
+-19.45
+],
+[
+181.003,
+-19.554
+],
+[
+181.09,
+-19.633
+],
+[
+181.191,
+-19.683
+],
+[
+181.3,
+-19.7
+],
+[
+181.409,
+-19.683
+],
+[
+181.51,
+-19.633
+],
+[
+181.597,
+-19.554
+],
+[
+181.664,
+-19.45
+],
+[
+181.706,
+-19.329
+]
+]
+},
+{
+"center": [
+181.35,
+-20.65
+],
+"ring": [
+[
+181.48,
+-20.65
+],
+[
+181.476,
+-20.616
+],
+[
+181.463,
+-20.585
+],
+[
+181.442,
+-20.558
+],
+[
+181.415,
+-20.537
+],
+[
+181.384,
+-20.524
+],
+[
+181.35,
+-20.52
+],
+[
+181.316,
+-20.524
+],
+[
+181.285,
+-20.537
+],
+[
+181.258,
+-20.558
+],
+[
+181.237,
+-20.585
+],
+[
+181.224,
+-20.616
+],
+[
+181.22,
+-20.65
+],
+[
+181.224,
+-20.684
+],
+[
+181.237,
+-20.715
+],
+[
+181.258,
+-20.742
+],
+[
+181.285,
+-20.763
+],
+[
+181.316,
+-20.776
+],
+[
+181.35,
+-20.78
+],
+[
+181.384,
+-20.776
+],
+[
+181.415,
+-20.763
+],
+[
+181.442,
+-20.742
+],
+[
+181.463,
+-20.715
+],
+[
+181.476,
+-20.684
+]
+]
+}
+]
+},
+{
+"iso": "FJ-E03",
+"id": "FJ-E03",
+"name": "Lomaiviti",
+"names": [
+"Lomaiviti",
+"Lomaiviti Province"
+],
+"capitals": [
+"Levuka"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-E03",
+"info": {
+"abbr": "E03",
+"kind": "Province",
+"pop": 15657,
+"popYear": "2017",
+"area": 486,
+"flag": false,
+"facts": {
+"known": "Levuka on Ovalau, the old capital",
+"unesco": "Levuka Historical Port Town",
+"heritage": "Levuka, where the Deed of Cession was signed (1874)",
+"division": "Eastern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "fj/FJ-E03",
+"anchorLL": [
+179.287,
+-18.002
+],
+"capLL": [
+[
+178.83,
+-17.68
+]
+],
+"isles": [
+{
+"center": [
+179.05,
+-17.75
+],
+"ring": [
+[
+179.35,
+-17.75
+],
+[
+179.34,
+-17.641
+],
+[
+179.31,
+-17.54
+],
+[
+179.262,
+-17.453
+],
+[
+179.2,
+-17.386
+],
+[
+179.128,
+-17.344
+],
+[
+179.05,
+-17.33
+],
+[
+178.972,
+-17.344
+],
+[
+178.9,
+-17.386
+],
+[
+178.838,
+-17.453
+],
+[
+178.79,
+-17.54
+],
+[
+178.76,
+-17.641
+],
+[
+178.75,
+-17.75
+],
+[
+178.76,
+-17.859
+],
+[
+178.79,
+-17.96
+],
+[
+178.838,
+-18.047
+],
+[
+178.9,
+-18.114
+],
+[
+178.972,
+-18.156
+],
+[
+179.05,
+-18.17
+],
+[
+179.128,
+-18.156
+],
+[
+179.2,
+-18.114
+],
+[
+179.262,
+-18.047
+],
+[
+179.31,
+-17.96
+],
+[
+179.34,
+-17.859
+]
+]
+}
+]
+},
+{
+"iso": "FJ-N03",
+"id": "FJ-N03",
+"name": "Macuata",
+"names": [
+"Macuata",
+"Macuata Province"
+],
+"capitals": [
+"Labasa"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-N03",
+"info": {
+"abbr": "N03",
+"kind": "Province",
+"pop": 65978,
+"popYear": "2017",
+"area": 2282,
+"flag": false,
+"facts": {
+"known": "Labasa on Vanua Levu",
+"heritage": "The Indo-Fijian sugar towns",
+"industry": "The Labasa sugar mill",
+"division": "Northern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "fj/FJ-N03",
+"anchorLL": [
+179.212,
+-16.512
+],
+"capLL": [
+[
+179.39,
+-16.43
+]
+]
+},
+{
+"iso": "FJ-W02",
+"id": "FJ-W02",
+"name": "Nadroga-Navosa",
+"names": [
+"Nadroga-Navosa",
+"Nadroga-Navosa Province",
+"Nadroga Navosa",
+"Nadroga"
+],
+"capitals": [
+"Sigatoka"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-W02",
+"info": {
+"abbr": "W02",
+"kind": "Province",
+"pop": 58940,
+"popYear": "2017",
+"area": 2672,
+"flag": false,
+"facts": {
+"known": "Sigatoka and the Coral Coast",
+"heritage": "The Sigatoka Sand Dunes, with ancient Lapita pottery",
+"reef": "The Coral Coast resorts",
+"division": "Western"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "fj/FJ-W02",
+"anchorLL": [
+177.646,
+-18.068
+],
+"capLL": [
+[
+177.514,
+-18.14
+]
+]
+},
+{
+"iso": "FJ-C01",
+"id": "FJ-C01",
+"name": "Naitasiri",
+"names": [
+"Naitasiri",
+"Naitasiri Province"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-C01",
+"info": {
+"abbr": "C01",
+"kind": "Province",
+"pop": 177771,
+"popYear": "2017",
+"area": 1668,
+"flag": false,
+"facts": {
+"known": "Nausori and the interior of Viti Levu",
+"reef": "The Wainimala and Wainibuka rivers",
+"division": "Central"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "fj/FJ-C01",
+"capLL": []
+},
+{
+"iso": "FJ-C02",
+"id": "FJ-C02",
+"name": "Namosi",
+"names": [
+"Namosi",
+"Namosi Province"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-C02",
+"info": {
+"abbr": "C02",
+"kind": "Province",
+"pop": 7885,
+"popYear": "2017",
+"area": 608,
+"flag": false,
+"facts": {
+"known": "The mountains of Namosi",
+"reef": "The Upper Navua gorge",
+"division": "Central"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "fj/FJ-C02",
+"anchorLL": [
+178.201,
+-18.139
+],
+"capLL": []
+},
+{
+"iso": "FJ-W03",
+"id": "FJ-W03",
+"name": "Ra",
+"names": [
+"Ra",
+"Ra Province"
+],
+"capitals": [
+"Rakiraki"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-W03",
+"info": {
+"abbr": "W03",
+"kind": "Province",
+"pop": 30416,
+"popYear": "2017",
+"area": 1396,
+"flag": false,
+"facts": {
+"known": "Rakiraki in the north of Viti Levu",
+"heritage": "The Nakauvadra range, the legendary home of Degei, the serpent god",
+"reef": "Nananu-i-Ra island",
+"division": "Western"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "fj/FJ-W03",
+"capLL": [
+[
+178.15,
+-17.38
+]
+]
+},
+{
+"iso": "FJ-C03",
+"id": "FJ-C03",
+"name": "Rewa",
+"names": [
+"Rewa",
+"Rewa Province"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-C03",
+"info": {
+"abbr": "C03",
+"kind": "Province",
+"pop": 108074,
+"popYear": "2017",
+"area": 342,
+"flag": false,
+"facts": {
+"demonym": "Fijian",
+"dialect": "English, Fijian and Fiji Hindi (all official)",
+"dish": "Kokoda (raw fish in coconut milk) and lovo, the earth-oven feast",
+"drink": "Kava (yaqona) and Fiji Bitter",
+"club": "Rewa FC",
+"landmark": "Suva's Fiji Museum and the Parliament",
+"historic": "Ceded to Britain in 1874; independent since 1970; coups in 1987, 2000 and 2006",
+"known": "Suva, the capital, the largest city in the South Pacific islands",
+"industry": "The Fiji national rugby sevens team, Olympic champions in 2016 and 2021",
+"division": "Central"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "fj/FJ-C03",
+"anchorLL": [
+178.352,
+-18.083
+],
+"capLL": []
+},
+{
+"iso": "FJ-R",
+"id": "FJ-R",
+"name": "Rotuma",
+"names": [
+"Rotuma",
+"Rotuma Province"
+],
+"capitals": [
+"Ahau"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-R",
+"info": {
+"abbr": "R",
+"kind": "Dependency",
+"pop": 1583,
+"popYear": "2017",
+"area": 44,
+"flag": false,
+"facts": {
+"known": "Ahau on Rotuma, a Polynesian island 465 km north",
+"heritage": "Rotuman language and culture, unlike Fiji's",
+"division": "Eastern"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "fj/FJ-R",
+"anchorLL": [
+177.299,
+-15.951
+],
+"capLL": [
+[
+177.07,
+-12.5
+]
+],
+"isles": [
+{
+"center": [
+177.3,
+-15.95
+],
+"square": true,
+"ring": [
+[
+176.868,
+-16.27
+],
+[
+177.733,
+-16.27
+],
+[
+177.733,
+-15.63
+],
+[
+176.868,
+-15.63
+]
+]
+}
+]
+},
+{
+"iso": "FJ-C04",
+"id": "FJ-C04",
+"name": "Serua",
+"names": [
+"Serua",
+"Serua Province"
+],
+"capitals": [
+"Navua"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-C04",
+"info": {
+"abbr": "C04",
+"kind": "Province",
+"pop": 20010,
+"popYear": "2017",
+"area": 847,
+"flag": false,
+"facts": {
+"known": "Navua and Pacific Harbour",
+"reef": "Beqa Lagoon's shark dive",
+"heritage": "The firewalkers of Beqa",
+"division": "Central"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "fj/FJ-C04",
+"capLL": [
+[
+178.17,
+-18.22
+]
+]
+},
+{
+"iso": "FJ-C05",
+"id": "FJ-C05",
+"name": "Tailevu",
+"names": [
+"Tailevu",
+"Tailevu Province"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "FJ-C05",
+"info": {
+"abbr": "C05",
+"kind": "Province",
+"pop": 64544,
+"popYear": "2017",
+"area": 1125,
+"flag": false,
+"facts": {
+"known": "The east of Viti Levu",
+"heritage": "Bau island, seat of the Vunivalu of Bau, the most powerful chiefs",
+"division": "Central"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "fj/FJ-C05",
+"capLL": []
+}
+]

@@ -111,3 +111,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   games; Matthew and Hunter with their dispute card. `--maps vu`: all pass, tap accuracy 100% / 100% / 100%.
 - **Solomon Islands** ([Solomon_Islands_plan.md](../Solomon_Islands_plan.md)): 9 provinces and Honiara, Natural Earth; the 2019
   census (720,956); Temotu in an inset; flag games. `--maps sb`: all pass, tap accuracy 100% / 100% / 100%.
+- **Fiji** ([Fiji_plan.md](../Fiji_plan.md)): 14 provinces and Rotuma, geoBoundaries (CC BY) joined across 180°; the 2017 census
+  (884,887); divisions as filters; Rotuma inset, Lau and Lomaiviti ovals; no flag games. `--maps fj`: all pass (taps both sides
+  of 180°), tap accuracy 100% / 100% / 100%. **App fix:** taps east of 180° on parts stored past 180°.

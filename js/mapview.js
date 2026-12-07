@@ -405,6 +405,8 @@
     vanuatu: { name: "Vanuatu", factory: () => d3.geoTransverseMercator().rotate([-168.5, 0]), wrap: false, fit: true },
     // Solomon Islands: transverse Mercator on 159.8°E
     solomons: { name: "Solomon Islands", factory: () => d3.geoTransverseMercator().rotate([-159.8, 0]), wrap: false, fit: true },
+    // Fiji: transverse Mercator on 179.2°E (across the 180th meridian)
+    fiji: { name: "Fiji", factory: () => d3.geoTransverseMercator().rotate([-179.2, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
@@ -1920,7 +1922,8 @@
   }
   function inBounds(b, [lon, lat]) {
     if (lat < b[0][1] - 0.01 || lat > b[1][1] + 0.01) return false;
-    if (b[0][0] <= b[1][0]) return lon >= b[0][0] - 0.01 && lon <= b[1][0] + 0.01;
+    // (also a shape stored past 180°, Fiji's Lau at 181°E or the Chathams, against a tap read as -179°)
+    if (b[0][0] <= b[1][0]) return [lon, lon + 360, lon - 360].some(l => l >= b[0][0] - 0.01 && l <= b[1][0] + 0.01);
     return lon >= b[0][0] - 0.01 || lon <= b[1][0] + 0.01; // crosses the date line
   }
 
