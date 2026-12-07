@@ -98,3 +98,10 @@ user's approval).
 - **Nauru:** Natural Earth's 14 and geoBoundaries NRU ADM1 (public domain) agree.
 - **Palau:** Natural Earth's 16 and geoBoundaries PLW ADM1 (ODbL) agree. 15 of 16 state flags.
 - **Tuvalu:** geoBoundaries **TUV ADM1** (ODbL): 8 units (**check**: the plan's 9 islands; Niulakita may be inside Niutao's); Natural Earth 1.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Nauru** ([Nauru_plan.md](../Nauru_plan.md)): 14 districts, geoBoundaries (public domain); the 2021 census (11,680); a close-up
+  map; no capital or flag games. `--maps nr`: all pass, tap accuracy 100% / 100% / 100%.

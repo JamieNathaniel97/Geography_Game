@@ -681,6 +681,9 @@
     fj: { a3: "FJI", name: "Fiji", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "fiji", count: 15, noFlags: true, lang: "Fijian", cont: "Oceania",
       credit: "Provinces: geoBoundaries (CC BY).", groupField: "division", groups: [["c", "Central"], ["e", "Eastern"], ["n", "Northern"], ["w", "Western"]],
       specials: [["Island, beach or reef", "reef"], ["Fijian or Indo-Fijian heritage", "heritage"], ["Sugar, tourism or rugby", "industry"]] },
+    // Nauru: 14 districts (geoBoundaries), a close-up map; no capital or flag games
+    nr: { a3: "NRU", name: "Nauru", noun: "district", nouns: "districts", Nouns: "Districts", style: "nauru", count: 14, noFlags: true, noCaps: true, lang: "Nauruan", cont: "Oceania",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
