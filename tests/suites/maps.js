@@ -110,6 +110,7 @@ T.run(async () => {
     bn: [[[115.15, 4.55], "Temburong"], [[114.94, 4.89], "Brunei-Muara"], [[114.4, 4.4], "Belait"]],
     sg: [[[103.852, 1.287], "Central"], [[103.945, 1.353], "East"], [[103.786, 1.437], "North"], [[103.70, 1.34], "West"]],
     mv: [[[73.52, 4.62], "Kaafu"], [[73.509, 4.175], "Malé"], [[73.17, -0.635], "Addu"], [[72.995, 5.115], "Baa"], [[73.44, -0.29], "Gnaviyani"]],
+    mc: [[[7.4240, 43.7344], "La Condamine"], [[7.4178, 43.7282], "Fontvieille"], [[7.4147, 43.7319], "Jardin Exotique"], [[7.4318, 43.7447], "Larvotto"], [[7.4275, 43.7416], "Monte-Carlo"], [[7.4178, 43.7366], "Les Moneghetti"], [[7.4227, 43.7313], "Monaco-Ville"], [[7.4332, 43.7488], "La Rousse"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

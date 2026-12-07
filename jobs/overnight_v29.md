@@ -164,3 +164,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   (448,819 on the inhabited islands); an oval per atoll; Dhivehi names (Noto Sans Thaana added); no flag games. `--maps mv`:
   all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: the cities other than Malé aren't separate parts (they're islands inside their atolls); areas are approximate.
+- **Monaco** ([Monaco_plan.md](../Monaco_plan.md)): 8 wards, OpenStreetMap (ODbL); the 2016 census (37,309); no capital or
+  flag games; no grey neighbours. `--maps mc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 8 wards, not 9 (the census joins the Ravin de Sainte-Dévote to Les Moneghetti); the wards include
+    Port Hercule's water; no grey France.

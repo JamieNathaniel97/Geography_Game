@@ -614,10 +614,14 @@
     // the Maldives: 20 atolls and Malé (Natural Earth), each atoll an oval; Dhivehi on the cards; no flag games
     mv: { a3: "MDV", name: "Maldives", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "maldives", count: 21, noFlags: true, lang: "Dhivehi", cont: "Asia",
       specials: [["Reef, dive site or resort", "reef"], ["Island life", "life"], ["What's built there", "built"]] },
+    // Monaco: 8 wards (OpenStreetMap; the census joins the Ravin de Sainte-Dévote to Les Moneghetti); no capital or flag games
+    mc: { a3: "MCO", name: "Monaco", noun: "ward", nouns: "wards", Nouns: "Wards", style: "monaco", count: 8, noFlags: true, noCaps: true, lang: "French",
+      credit: "Wards: © OpenStreetMap contributors (ODbL).",
+      specials: [["Landmark", "icon"], ["The Grand Prix", "prix"], ["Port or beach", "port"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
-      noFlags: !!m.noFlags, ...(m.groups ? { groups: m.groups } : {}), ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
+      noFlags: !!m.noFlags, noCaps: !!m.noCaps, ...(m.groups ? { groups: m.groups } : {}), ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
       load: once(d, () => GG.loadCountry(d, geoWorld.lakes, m.flagDir)) };
   });
   // countries with two sets of parts: the Set switch on the country page, and in Learning mode
@@ -2115,7 +2119,9 @@
     // no flags (India): no Flags tab
     $("statsSkill").querySelector('[data-v="flag"]').hidden = !!ds.noFlags;
     $("statsSkill").querySelector('[data-v="flag"]').textContent = ds.emblems ? ds.emblems[0].toUpperCase() + ds.emblems.slice(1) : "Flags";
+    $("statsSkill").querySelector('[data-v="capital"]').hidden = !!ds.noCaps;
     if (ds.noFlags && statsSkill === "flag") { statsSkill = "country"; renderStats(); return; }
+    if (ds.noCaps && statsSkill === "capital") { statsSkill = "country"; renderStats(); return; }
     if (sub && !geoFor(statsData)) { ds.load().then(renderStats).catch(() => {}); return; }
     const g = geoFor(statsData);
     // games of this map: a country map's own region, or any world region
@@ -2464,6 +2470,10 @@
       $("cpGames").querySelectorAll('[data-v="findflag"], [data-v="nameflag"]').forEach(b => {
         b.hidden = noFlags; b.textContent = ds.emblems ? ds.emblems[0].toUpperCase() + ds.emblems.slice(1) : "Flags"; });
       if (noFlags && /flag$/.test(pick.mode)) { pick.mode = pick.mode.replace("flag", ""); segSelect($("cpGames"), pick.mode); }
+      // no capitals (Monaco's wards, the Vatican's landmarks): no capital games
+      const noCaps = !!DATASETS[pick.data].noCaps;
+      $("cpGames").querySelectorAll('[data-v="findcap"], [data-v="namecap"]').forEach(b => { b.hidden = noCaps; });
+      if (noCaps && /cap$/.test(pick.mode)) { pick.mode = pick.mode.replace("cap", ""); segSelect($("cpGames"), pick.mode); }
       if (uk) {
         $("cpSetField").hidden = true; // games use the ceremonial counties (the historic ones: Learning mode only)
         segSelect($("cpSet"), pick.data);

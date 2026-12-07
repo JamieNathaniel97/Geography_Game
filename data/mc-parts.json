@@ -1,0 +1,340 @@
+[
+{
+"iso": "MC-FO",
+"id": "MC-FO",
+"name": "Fontvieille",
+"names": [
+"Fontvieille",
+"Fontvieille ward"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-FO",
+"info": {
+"abbr": "FO",
+"kind": "Ward",
+"pop": 4420,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Fontvieille, built on land reclaimed from the sea (1970s)",
+"icon": "The Stade Louis II (AS Monaco's ground) and the Princess Grace Rose Garden",
+"port": "Fontvieille's marina",
+"local": "Fontvieille",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "mc/MC-FO",
+"anchorLL": [
+7.418,
+43.728
+],
+"capLL": []
+},
+{
+"iso": "MC-JE",
+"id": "MC-JE",
+"name": "Jardin Exotique",
+"names": [
+"Jardin Exotique",
+"Jardin Exotique ward",
+"Exotic Garden"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-JE",
+"info": {
+"abbr": "JE",
+"kind": "Ward",
+"pop": 5117,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Jardin Exotique, on the cliffs above the city",
+"icon": "The Exotic Garden, with cacti and an observatory cave",
+"local": "Jardin Exotique",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "mc/MC-JE",
+"anchorLL": [
+7.415,
+43.732
+],
+"capLL": []
+},
+{
+"iso": "MC-CO",
+"id": "MC-CO",
+"name": "La Condamine",
+"names": [
+"La Condamine",
+"La Condamine ward",
+"Condamine"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-CO",
+"info": {
+"abbr": "CO",
+"kind": "Ward",
+"pop": 5141,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "La Condamine, the harbour quarter",
+"port": "Port Hercule, full of superyachts",
+"prix": "The start line, Sainte-Dévote corner and the harbour chicane",
+"local": "La Condamine",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "mc/MC-CO",
+"anchorLL": [
+7.424,
+43.734
+],
+"capLL": []
+},
+{
+"iso": "MC-LR",
+"id": "MC-LR",
+"name": "La Rousse",
+"names": [
+"La Rousse",
+"La Rousse ward",
+"Saint-Roman",
+"La Rousse-Saint-Roman"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-LR",
+"info": {
+"abbr": "LR",
+"kind": "Ward",
+"pop": 7087,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "La Rousse, with Monaco's tallest tower, the Tour Odéon (170 m)",
+"icon": "The Tour Odéon",
+"local": "La Rousse",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "mc/MC-LR",
+"anchorLL": [
+7.434,
+43.749
+],
+"capLL": []
+},
+{
+"iso": "MC-LA",
+"id": "MC-LA",
+"name": "Larvotto",
+"names": [
+"Larvotto",
+"Larvotto ward"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-LA",
+"info": {
+"abbr": "LA",
+"kind": "Ward",
+"pop": 2026,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Larvotto, the beach quarter",
+"port": "Larvotto Beach",
+"icon": "The Grimaldi Forum",
+"prix": "The tunnel and the Portier corner nearby",
+"local": "Larvotto",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "mc/MC-LA",
+"anchorLL": [
+7.432,
+43.745
+],
+"capLL": []
+},
+{
+"iso": "MC-MG",
+"id": "MC-MG",
+"name": "Les Moneghetti",
+"names": [
+"Les Moneghetti",
+"Les Moneghetti ward",
+"Moneghetti",
+"Les Monegetti",
+"Ravin de Sainte-Dévote"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-MG",
+"info": {
+"abbr": "MG",
+"kind": "Ward",
+"pop": 4195,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Les Moneghetti, the residential quarter on the hillside",
+"icon": "The Sainte-Dévote chapel in its ravine",
+"local": "Les Moneghetti",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "mc/MC-MG",
+"anchorLL": [
+7.418,
+43.737
+],
+"capLL": []
+},
+{
+"iso": "MC-MV",
+"id": "MC-MV",
+"name": "Monaco-Ville",
+"names": [
+"Monaco-Ville",
+"Monaco-Ville ward",
+"Monaco Ville",
+"The Rock",
+"Le Rocher"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-MV",
+"info": {
+"abbr": "MV",
+"kind": "Ward (the old town)",
+"pop": 1064,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"demonym": "Monégasque (Monacan)",
+"dialect": "French; Monégasque, the old local language",
+"dish": "Barbajuan (fried pastry with chard and cheese)",
+"drink": "Wine from nearby Provence",
+"club": "AS Monaco",
+"icon": "The Prince's Palace and its changing of the guard",
+"historic": "Taken by François Grimaldi, disguised as a monk, in 1297; the Grimaldis rule still",
+"known": "Monaco-Ville on the Rock, the old town",
+"prix": "Above the circuit: the cars pass below on the harbour front",
+"landmark": "The Oceanographic Museum (1910) and the cathedral, where Grace Kelly is buried",
+"local": "Monaco-Ville",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "mc/MC-MV",
+"anchorLL": [
+7.423,
+43.731
+],
+"capLL": []
+},
+{
+"iso": "MC-MC",
+"id": "MC-MC",
+"name": "Monte-Carlo",
+"names": [
+"Monte-Carlo",
+"Monte-Carlo ward",
+"Monte Carlo"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MC-MC",
+"info": {
+"abbr": "MC",
+"kind": "Ward",
+"pop": 8259,
+"popYear": "2016",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Monte-Carlo and its casino",
+"icon": "The Casino de Monte-Carlo (1863) and the Hôtel de Paris",
+"prix": "Casino Square and the Fairmont hairpin, the slowest corner in Formula 1",
+"festival": "The Monte-Carlo Rally and the Monte-Carlo Masters (tennis)",
+"company": "Société des Bains de Mer",
+"local": "Monte-Carlo",
+"lang": "French"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "mc/MC-MC",
+"anchorLL": [
+7.428,
+43.742
+],
+"capLL": []
+}
+]

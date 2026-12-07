@@ -367,6 +367,8 @@
     singapore: { name: "Singapore", factory: () => d3.geoTransverseMercator().rotate([-103.82, 0]), wrap: false, fit: true },
     // the Maldives: transverse Mercator on 73.2°E
     maldives: { name: "Maldives", factory: () => d3.geoTransverseMercator().rotate([-73.2, 0]), wrap: false, fit: true },
+    // Monaco: transverse Mercator on 7.42°E
+    monaco: { name: "Monaco", factory: () => d3.geoTransverseMercator().rotate([-7.42, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
