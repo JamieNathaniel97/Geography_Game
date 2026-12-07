@@ -639,6 +639,16 @@
     // Trinidad and Tobago: 14 municipalities and Tobago (Natural Earth), circles for Port of Spain, Arima and San Fernando; no flag games
     tt: { a3: "TTO", name: "Trinidad and Tobago", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "trinidad", count: 15, noFlags: true, lang: "English", cont: "North America",
       specials: [["Carnival, steelpan or calypso", "carnival"], ["Nature", "nature"], ["Oil, gas or industry", "oil"]] },
+    // the Bahamas: the 19 census islands (geoBoundaries districts, dissolved), small islands as ovals; no flag games
+    bs: { a3: "BHS", name: "The Bahamas", noun: "island", nouns: "islands", Nouns: "Islands", style: "bahamas", count: 19, noFlags: true, lang: "English", cont: "North America",
+      credit: "Islands: geoBoundaries (CC BY), dissolved into the census islands.",
+      specials: [["Beach, blue hole or reef", "reef"], ["Island history", "story"], ["Tourism or fishing", "trade"]] },
+    // Barbados: 11 parishes (Natural Earth); no flag games
+    bb: { a3: "BRB", name: "Barbados", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "barbados", count: 11, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Beach or coast", "beach"], ["Rum, sugar or cricket", "rum"], ["Historic site", "heritage"]] },
+    // Grenada: 6 parishes and Carriacou and Petite Martinique (Natural Earth), the dependency an oval; no flag games
+    gd: { a3: "GRD", name: "Grenada", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "grenada", count: 7, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Spice", "spice"], ["Beach, reef or falls", "beach"], ["Historic site", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

@@ -126,3 +126,8 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Trinidad and Tobago** ([Trinidad_and_Tobago_plan.md](../Trinidad_and_Tobago_plan.md)): 14 municipalities and Tobago, Natural
   Earth (public domain); the 2011 census (1,328,019); circles for Port of Spain, Arima and San Fernando; no flag games.
   `--maps tt`: all pass, tap accuracy 100% / 100% / 100%.
+- **The Bahamas** ([The_Bahamas_plan.md](../The_Bahamas_plan.md)): the 19 census islands, geoBoundaries (CC BY) dissolved (two
+  of its labels corrected); the 2022 census (398,165); island ovals; no flag games. `--maps bs`: all pass, tap accuracy 100% /
+  100% / 100%.
+  - Decisions to check: 19 islands, not the 31 districts (the census counts islands).
+  - (This commit also carries Barbados' and Grenada's app wiring, built next in v31.)

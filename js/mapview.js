@@ -381,6 +381,12 @@
     jamaica: { name: "Jamaica", factory: () => d3.geoTransverseMercator().rotate([77.3, 0]), wrap: false, fit: true },
     // Trinidad and Tobago: transverse Mercator on 61.25°W
     trinidad: { name: "Trinidad and Tobago", factory: () => d3.geoTransverseMercator().rotate([61.25, 0]), wrap: false, fit: true },
+    // the Bahamas: transverse Mercator on 76°W
+    bahamas: { name: "The Bahamas", factory: () => d3.geoTransverseMercator().rotate([76.0, 0]), wrap: false, fit: true },
+    // Barbados: transverse Mercator on 59.55°W
+    barbados: { name: "Barbados", factory: () => d3.geoTransverseMercator().rotate([59.55, 0]), wrap: false, fit: true },
+    // Grenada: transverse Mercator on 61.6°W
+    grenada: { name: "Grenada", factory: () => d3.geoTransverseMercator().rotate([61.6, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
