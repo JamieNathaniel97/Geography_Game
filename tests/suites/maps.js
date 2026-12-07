@@ -32,9 +32,18 @@ T.run(async () => {
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"], lb: [[35.688, 33.3], "Shebaa Farms"], sy: [[35.729, 33.034], "Golan Heights"],
+    cy: [[[33.81, 35.344], "Northern Cyprus"], [[32.931, 35.085], "Cyprus UN buffer zone"]],
     il: [[[35.267, 32.159], "West Bank"], [[34.40, 31.45], "Gaza Strip"], [[35.744, 32.958], "Golan Heights"]],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
+  // a grey area with its own card that isn't disputed (Cyprus's UK bases, v28): the card says whose it is
+  for (const G of { cy: [[[32.936, 34.637], "Akrotiri"], [[33.76, 35.026], "Dhekelia"]] }[D] || []) {
+    m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw();
+    await settle(); const p = m.projection()(G[0]); T.tap(p[0], p[1]); await W(300);
+    T.check(`a tap on ${G[1]} opens its card (whose it is)`, T.card() === G[1] && $("lcSub").textContent === "Territory", T.card() + " · " + $("lcSub").textContent);
+    T.check(`${G[1]} isn't one of the parts`, !GG.debug.geo.countries.some(c => c.name === G[1]));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
   // a dispute inside a part (governed by this country): the part's card, with the dispute added (Bhutan's Doklam, v27)
   const DSPIN = { bt: [[89.086, 27.57], "Haa", "Doklam (Chumbi salient)"] }[D];
   if (DSPIN) {
@@ -92,6 +101,7 @@ T.run(async () => {
     mt: [[[14.336, 36.012], "Gozo"], [[14.512, 35.897], "Port"], [[14.49, 35.912], "Eastern"], [[14.40, 35.855], "Western"]],
     me: [[[19.26, 42.44], "Podgorica"], [[18.70, 42.43], "Tivat"], [[18.77, 42.42], "Kotor"], [[19.23, 42.33], "Zeta"]],
     xk: [[[21.17, 42.66], "Pristina"], [[20.74, 42.21], "Prizren"], [[20.87, 42.95], "Mitrovica"]],
+    cy: [[[33.37, 35.10], "Nicosia"], [[33.0, 34.75], "Limassol"], [[33.98, 35.03], "Famagusta"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
@@ -152,7 +162,7 @@ T.run(async () => {
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
   const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
-    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"], tj: ["Gorno-Badakhshan", "Вилояти Мухтори Кӯҳистони Бадахшон"], kp: ["Ryanggang", "량강도"], xk: ["Peja", "Пећки округ"] }[D];
+    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"], tj: ["Gorno-Badakhshan", "Вилояти Мухтори Кӯҳистони Бадахшон"], kp: ["Ryanggang", "량강도"], xk: ["Peja", "Пећки округ"], cy: ["Paphos", "Πάφος"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)

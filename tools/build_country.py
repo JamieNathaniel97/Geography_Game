@@ -55,6 +55,7 @@ The config module has:
   ISLES             [(code, (lon, lat), radius°[, lat radius°])]: a tappable oval around far islands (as Brazil's), in map coordinates
   ENCLAVES          {code: dict(a3, name, capital, kind, fill, about)}: independent countries inside the map (South
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
+  LABELS            [{"ll": [lon, lat], "text": ...}]: labels on grey areas that aren't disputed (Cyprus's UK Sovereign Base Areas)
   DETAIL_TOL        the detail level's simplify tolerance, if not 0.002° (Sweden: its archipelagos made 8 MB of tiles)
   DISPUTED          [dict(ne | shape, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME; or shape = a unit's
                     name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria; or dispute = its id
@@ -250,6 +251,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
            "borders": rounded(merged(borders)), "coast": rounded(merged(coast)), "detail": detail}
     if disputed:
         out["disputed"] = rounded(merged(disputed))  # drawn dotted (js/mapview.js), even with Borders off
+    labels += getattr(cfg, "LABELS", [])  # other grey areas' labels (Cyprus's UK bases)
     if labels:
         out["labels"] = labels
     shaded = [x["grey"] for x in getattr(cfg, "DISPUTED", []) if x.get("grey") and x.get("shade")]

@@ -579,6 +579,12 @@
     // Kosovo: 7 districts (Natural Earth municipalities, dissolved); no flag games
     xk: { a3: "XKX", name: "Kosovo", noun: "district", nouns: "districts", Nouns: "Districts", style: "kosovo", count: 7, noFlags: true, lang: "Albanian and Serbian",
       specials: [["Monastery or mosque", "faith"], ["Main community", "community"], ["Canyon, mountain or river", "canyon"]] },
+    // Cyprus: the Republic's districts (geoBoundaries); the north, the buffer zone and the UK bases grey with their cards; no flag games
+    cy: { a3: "CYP", name: "Cyprus", noun: "district", nouns: "districts", Nouns: "Districts", style: "cyprus", count: 5, noFlags: true, lang: "Greek and Turkish",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      greyCards: { "T-WSB": ["Akrotiri", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"],
+        "T-ESB": ["Dhekelia", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"] },
+      specials: [["Ancient site or castle", "ancient"], ["Mountain or beach", "nature"], ["Village, wine or food", "food"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
@@ -3029,8 +3035,9 @@
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
     main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; main.selGrey = null; redraw(); } },
       onGrey: (f) => {
-        const t = TERRITORIES[f.id];
-        if (S.mode !== "explore" || S.data !== "world" || !t) return false;
+        // (a country map's own grey areas with a card: `greyCards` on its row, as Cyprus's UK bases)
+        const t = S.data === "world" ? TERRITORIES[f.id] : ((NEW_MAPS[S.data] || {}).greyCards || {})[f.id];
+        if (S.mode !== "explore" || !t) return false;
         Object.keys(state).forEach(k => delete state[k]);
         const d = t[3] && ((main.disputes || []).find(x => x.id === t[3]) || disputesList.find(x => x.id === t[3]));
         if (d) { showDisputeCard(d); main.selDispute = d; main.selGrey = null; } else { showTerritoryCard(t); main.selDispute = null; main.selGrey = f.id; }

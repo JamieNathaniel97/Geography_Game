@@ -119,3 +119,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   (623,633); games 5 and 6 with the 25 coats of arms. `--maps me`: all pass, tap accuracy 100% / 99.3% / 100%.
 - **Kosovo** ([Kosovo_plan.md](../Kosovo_plan.md)): 7 districts, Natural Earth's municipalities (public domain) dissolved; the 2024
   census (1,602,515; the north estimated); no flag games. `--maps xk`: all pass, tap accuracy 100% / 100% / 100%.
+- **Cyprus** ([Cyprus_plan.md](../Cyprus_plan.md)): the Republic's districts, geoBoundaries (ODbL), Kyrenia all grey (5 tappable);
+  the 2021 census (923,381, government-controlled area); the north and the buffer zone grey with their dispute cards, the UK
+  bases grey, labelled, with a card each (new `greyCards`); no flag games. `--maps cy`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Kyrenia has no part (it's wholly in the north), so 5 districts are tappable, not 6.
