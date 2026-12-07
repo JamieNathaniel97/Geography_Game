@@ -126,3 +126,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   census (47,195); island filters; no capital or flag games. `--maps kn`: all pass, tap accuracy 100% / 95% / 100%.
   - Decisions to check: no capital games (the names already hold the towns); 2011 figures (the 2022 parish figures weren't
     found from an official source).
+- **Antigua and Barbuda** ([Antigua_and_Barbuda_plan.md](../Antigua_and_Barbuda_plan.md)): 6 parishes, Barbuda and Redonda (ovals),
+  Natural Earth; the 2011 census (85,567); no flag games. `--maps ag`: all pass, tap accuracy 100% / 96.7% / 100%.
+  - Decisions to check: 2011 figures (no 2021 parish figures found); four parishes without a clear seat.

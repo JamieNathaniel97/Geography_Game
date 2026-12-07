@@ -1,0 +1,560 @@
+[
+{
+"iso": "AG-10",
+"id": "AG-10",
+"name": "Barbuda",
+"names": [
+"Barbuda",
+"Barbuda Parish"
+],
+"capitals": [
+"Codrington"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-10",
+"info": {
+"abbr": "10",
+"kind": "Dependency",
+"pop": 1634,
+"popYear": "2011",
+"area": 170,
+"flag": false,
+"facts": {
+"known": "Codrington on Barbuda",
+"isle": "Barbuda's pink-sand beaches and the Codrington Lagoon's frigatebird colony, among the largest",
+"historic": "Evacuated after Hurricane Irma (2017)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "ag/AG-10",
+"anchorLL": [
+-61.781,
+17.623
+],
+"capLL": [
+[
+-61.823,
+17.637
+]
+],
+"isles": [
+{
+"center": [
+-61.8,
+17.63
+],
+"ring": [
+[
+-61.67,
+17.63
+],
+[
+-61.674,
+17.666
+],
+[
+-61.687,
+17.7
+],
+[
+-61.708,
+17.729
+],
+[
+-61.735,
+17.751
+],
+[
+-61.766,
+17.765
+],
+[
+-61.8,
+17.77
+],
+[
+-61.834,
+17.765
+],
+[
+-61.865,
+17.751
+],
+[
+-61.892,
+17.729
+],
+[
+-61.913,
+17.7
+],
+[
+-61.926,
+17.666
+],
+[
+-61.93,
+17.63
+],
+[
+-61.926,
+17.594
+],
+[
+-61.913,
+17.56
+],
+[
+-61.892,
+17.531
+],
+[
+-61.865,
+17.509
+],
+[
+-61.834,
+17.495
+],
+[
+-61.8,
+17.49
+],
+[
+-61.766,
+17.495
+],
+[
+-61.735,
+17.509
+],
+[
+-61.708,
+17.531
+],
+[
+-61.687,
+17.56
+],
+[
+-61.674,
+17.594
+]
+]
+}
+]
+},
+{
+"iso": "AG-11",
+"id": "AG-11",
+"name": "Redonda",
+"names": [
+"Redonda",
+"Redonda Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-11",
+"info": {
+"abbr": "11",
+"kind": "Dependency (uninhabited)",
+"pop": 0,
+"popYear": "2011",
+"area": 2,
+"flag": false,
+"facts": {
+"known": "Redonda, an uninhabited rock 56 km south-west of Antigua",
+"isle": "Its guano was mined until 1914; a whimsical 'Kingdom of Redonda' was proclaimed by a novelist"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "ag/AG-11",
+"anchorLL": [
+-62.345,
+16.936
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+-62.345,
+16.94
+],
+"ring": [
+[
+-62.315,
+16.94
+],
+[
+-62.316,
+16.948
+],
+[
+-62.319,
+16.955
+],
+[
+-62.324,
+16.961
+],
+[
+-62.33,
+16.966
+],
+[
+-62.337,
+16.969
+],
+[
+-62.345,
+16.97
+],
+[
+-62.353,
+16.969
+],
+[
+-62.36,
+16.966
+],
+[
+-62.366,
+16.961
+],
+[
+-62.371,
+16.955
+],
+[
+-62.374,
+16.948
+],
+[
+-62.375,
+16.94
+],
+[
+-62.374,
+16.932
+],
+[
+-62.371,
+16.925
+],
+[
+-62.366,
+16.919
+],
+[
+-62.36,
+16.914
+],
+[
+-62.353,
+16.911
+],
+[
+-62.345,
+16.91
+],
+[
+-62.337,
+16.911
+],
+[
+-62.33,
+16.914
+],
+[
+-62.324,
+16.919
+],
+[
+-62.319,
+16.925
+],
+[
+-62.316,
+16.932
+]
+]
+}
+]
+},
+{
+"iso": "AG-03",
+"id": "AG-03",
+"name": "Saint George",
+"names": [
+"Saint George",
+"St. George",
+"St George",
+"Saint George Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 8055,
+"popYear": "2011",
+"area": 28,
+"flag": false,
+"facts": {
+"known": "V. C. Bird International Airport and the inland villages",
+"heritage": "Fort George ruins"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "ag/AG-03",
+"anchorLL": [
+-61.777,
+17.1
+],
+"capLL": []
+},
+{
+"iso": "AG-04",
+"id": "AG-04",
+"name": "Saint John",
+"names": [
+"Saint John",
+"St. John",
+"St John",
+"Saint John Parish"
+],
+"capitals": [
+"St. John's",
+"Saint John's",
+"St John's"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 51737,
+"popYear": "2011",
+"area": 76,
+"flag": false,
+"facts": {
+"demonym": "Antiguan or Barbudan",
+"dialect": "English (official); Antiguan Creole",
+"dish": "Fungie (cornmeal) and pepperpot, the national dish",
+"drink": "English Harbour rum and Wadadli beer",
+"club": "SAP FC and Parham FC",
+"landmark": "St John's Cathedral and Heritage Quay",
+"historic": "Independence from Britain in 1981",
+"known": "St John's, the capital and cruise port",
+"beach": "Dickenson Bay and the north-west beaches",
+"person": "Viv Richards, the cricketer, whose name the national stadium carries",
+"festival": "Antigua Carnival (late July–August)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "ag/AG-04",
+"anchorLL": [
+-61.823,
+17.107
+],
+"capLL": [
+[
+-61.846,
+17.121
+]
+]
+},
+{
+"iso": "AG-05",
+"id": "AG-05",
+"name": "Saint Mary",
+"names": [
+"Saint Mary",
+"St. Mary",
+"St Mary",
+"Saint Mary Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 7341,
+"popYear": "2011",
+"area": 58,
+"flag": false,
+"facts": {
+"known": "The south-west and its beaches",
+"beach": "Darkwood Beach",
+"high": "Boggy Peak (Mount Obama), 402 m, the highest point"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "ag/AG-05",
+"anchorLL": [
+-61.86,
+17.043
+],
+"capLL": []
+},
+{
+"iso": "AG-06",
+"id": "AG-06",
+"name": "Saint Paul",
+"names": [
+"Saint Paul",
+"St. Paul",
+"St Paul",
+"Saint Paul Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 8128,
+"popYear": "2011",
+"area": 51,
+"flag": false,
+"facts": {
+"known": "English Harbour and Falmouth on the south coast",
+"heritage": "Nelson's Dockyard, the Georgian naval base (UNESCO)",
+"unesco": "Antigua Naval Dockyard and Related Archaeological Sites",
+"beach": "Pigeon Point and Galleon Beach",
+"festival": "Antigua Sailing Week"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "ag/AG-06",
+"anchorLL": [
+-61.759,
+17.036
+],
+"capLL": []
+},
+{
+"iso": "AG-07",
+"id": "AG-07",
+"name": "Saint Peter",
+"names": [
+"Saint Peter",
+"St. Peter",
+"St Peter",
+"Saint Peter Parish"
+],
+"capitals": [
+"Parham"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-07",
+"info": {
+"abbr": "07",
+"kind": "Parish",
+"pop": 5325,
+"popYear": "2011",
+"area": 32,
+"flag": false,
+"facts": {
+"known": "Parham, the first English town",
+"heritage": "St Peter's Church, Parham"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "ag/AG-07",
+"anchorLL": [
+-61.74,
+17.095
+],
+"capLL": [
+[
+-61.765,
+17.084
+]
+]
+},
+{
+"iso": "AG-08",
+"id": "AG-08",
+"name": "Saint Philip",
+"names": [
+"Saint Philip",
+"St. Philip",
+"St Philip",
+"Saint Philip Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "AG-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 3347,
+"popYear": "2011",
+"area": 38,
+"flag": false,
+"facts": {
+"known": "The east of the island",
+"heritage": "Betty's Hope, a sugar plantation of 1650 with restored windmills",
+"beach": "Half Moon Bay and Devil's Bridge, a sea arch"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "ag/AG-08",
+"anchorLL": [
+-61.707,
+17.058
+],
+"capLL": []
+}
+]
