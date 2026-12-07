@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-SUR","geometry":{"type":"Polygon","q":[[-569702,60008,42,8,40,32,94,20,76,-26,168,-42,-442,0,22,8]],"s":4}}],"coast":{"type":"LineString","q":[-569724,60000,22,8,42,8,40,32,94,20,76,-26,168,-42],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

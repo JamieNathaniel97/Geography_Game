@@ -19,7 +19,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "General Bureau of Statistics, 2012 census", "2012
 FLAGS = "no-flags"
 CONT = "South America"
 ISLES = [("PM", (-55.2, 5.83), 0.08)]   # a circle for Paramaribo
-CAP_LL = {"Brokopondo": [-54.983, 5.067], "Nieuw Amsterdam": [-55.083, 5.883], "Totness": [-56.317, 5.883], "Albina": [-54.050, 5.500], "Nieuw Nickerie": [-56.983, 5.950],
+CAP_LL = {"Brokopondo": [-54.983, 5.067], "Nieuw Amsterdam": [-55.083, 5.880], "Totness": [-56.317, 5.883], "Albina": [-54.067, 5.509], "Nieuw Nickerie": [-56.983, 5.950],
           "Onverwacht": [-55.183, 5.583], "Paramaribo": [-55.200, 5.833], "Groningen": [-55.467, 5.800], "Lelydorp": [-55.233, 5.700]}
 
 K = "District"

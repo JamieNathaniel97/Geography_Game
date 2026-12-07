@@ -625,6 +625,10 @@
     // Suriname: 10 districts (Natural Earth), Paramaribo a circle; no flag games
     sr: { a3: "SUR", name: "Suriname", noun: "district", nouns: "districts", Nouns: "Districts", style: "suriname", count: 10, noFlags: true, lang: "Dutch", cont: "South America",
       specials: [["Rainforest or river", "forest"], ["Main people", "ethnic"], ["Gold, bauxite or rice", "gold"]] },
+    // Guyana: 10 regions (geoBoundaries); Venezuela's claim west of the Essequibo on their cards; no flag games
+    gy: { a3: "GUY", name: "Guyana", noun: "region", nouns: "regions", Nouns: "Regions", style: "guyana", count: 10, noFlags: true, lang: "English", cont: "South America",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Waterfall, river or savannah", "falls"], ["Main people", "ethnic"], ["Oil, gold, sugar or bauxite", "gold"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
