@@ -122,3 +122,7 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   parishes, Natural Earth; the 2023 census by division, summed into parishes (108,764); the Grenadines an oval; no flag games.
   `--maps vc`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: which census divisions make up St George and Charlotte (Marriaqua put in Charlotte).
+- **Saint Kitts and Nevis** ([Saint_Kitts_and_Nevis_plan.md](../Saint_Kitts_and_Nevis_plan.md)): 14 parishes, Natural Earth; the 2011
+  census (47,195); island filters; no capital or flag games. `--maps kn`: all pass, tap accuracy 100% / 95% / 100%.
+  - Decisions to check: no capital games (the names already hold the towns); 2011 figures (the 2022 parish figures weren't
+    found from an official source).

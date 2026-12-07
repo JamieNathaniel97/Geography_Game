@@ -1,0 +1,582 @@
+[
+{
+"iso": "KN-01",
+"id": "KN-01",
+"name": "Christ Church Nichola Town",
+"names": [
+"Christ Church Nichola Town",
+"Christ Church Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-01",
+"info": {
+"abbr": "01",
+"kind": "Parish",
+"pop": 1922,
+"popYear": "2011",
+"area": 21,
+"flag": false,
+"facts": {
+"known": "Nichola Town on the east coast",
+"sugar": "Old sugar estates of the windward coast",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "kn/KN-01",
+"anchorLL": [
+-62.763,
+17.352
+],
+"capLL": []
+},
+{
+"iso": "KN-02",
+"id": "KN-02",
+"name": "Saint Anne Sandy Point",
+"names": [
+"Saint Anne Sandy Point",
+"St. Anne Sandy Point",
+"St Anne Sandy Point",
+"Saint Anne, Sandy Point",
+"Saint Anne Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 2626,
+"popYear": "2011",
+"area": 17,
+"flag": false,
+"facts": {
+"known": "Sandy Point, on the north-west coast",
+"heritage": "Brimstone Hill Fortress, the 'Gibraltar of the West Indies' (UNESCO)",
+"unesco": "Brimstone Hill Fortress National Park",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "kn/KN-02",
+"anchorLL": [
+-62.835,
+17.356
+],
+"capLL": []
+},
+{
+"iso": "KN-03",
+"id": "KN-03",
+"name": "Saint George Basseterre",
+"names": [
+"Saint George Basseterre",
+"St. George Basseterre",
+"St George Basseterre",
+"Saint George, Basseterre",
+"Saint George Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-03",
+"info": {
+"abbr": "03",
+"kind": "Parish (the capital)",
+"pop": 12635,
+"popYear": "2011",
+"area": 35,
+"flag": false,
+"facts": {
+"demonym": "Kittitian or Nevisian",
+"dialect": "English (official); Saint Kitts Creole",
+"dish": "Stewed saltfish with spicy plantains, coconut dumplings and seasoned breadfruit",
+"drink": "Cane Spirit Rothschild (CSR) and Carib beer",
+"club": "Village Superstars and Garden Hotspurs",
+"landmark": "The Circus, Basseterre's Victorian clock tower",
+"historic": "Independence from Britain in 1983",
+"known": "Basseterre, the capital and cruise port",
+"heritage": "Independence Square, once the slave market",
+"festival": "Sugar Mas, the carnival (December–January)",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "kn/KN-03",
+"anchorLL": [
+-62.645,
+17.237
+],
+"capLL": []
+},
+{
+"iso": "KN-04",
+"id": "KN-04",
+"name": "Saint George Gingerland",
+"names": [
+"Saint George Gingerland",
+"St. George Gingerland",
+"St George Gingerland",
+"Saint George, Gingerland",
+"Saint George Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 2496,
+"popYear": "2011",
+"area": 17,
+"flag": false,
+"facts": {
+"known": "Gingerland in the south-east of Nevis",
+"nature": "Nevis Peak, 985 m, the island's volcano",
+"island": "Nevis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "kn/KN-04",
+"anchorLL": [
+-62.555,
+17.127
+],
+"capLL": []
+},
+{
+"iso": "KN-05",
+"id": "KN-05",
+"name": "Saint James Windward",
+"names": [
+"Saint James Windward",
+"St. James Windward",
+"St James Windward",
+"Saint James, Windward",
+"Saint James Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 2038,
+"popYear": "2011",
+"area": 32,
+"flag": false,
+"facts": {
+"known": "Windward, the north-east of Nevis",
+"nature": "Pinney's Beach is on the other side; Windward's coast faces the Atlantic",
+"island": "Nevis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "kn/KN-05",
+"anchorLL": [
+-62.567,
+17.172
+],
+"capLL": []
+},
+{
+"iso": "KN-06",
+"id": "KN-06",
+"name": "Saint John Capisterre",
+"names": [
+"Saint John Capisterre",
+"St. John Capisterre",
+"St John Capisterre",
+"Saint John, Capisterre",
+"Saint John Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 2962,
+"popYear": "2011",
+"area": 21,
+"flag": false,
+"facts": {
+"known": "Capisterre and the north coast",
+"nature": "Mount Liamuiga, 1,156 m, the highest point",
+"high": "Mount Liamuiga, 1,156 m",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "kn/KN-06",
+"anchorLL": [
+-62.792,
+17.38
+],
+"capLL": []
+},
+{
+"iso": "KN-07",
+"id": "KN-07",
+"name": "Saint John Figtree",
+"names": [
+"Saint John Figtree",
+"St. John Figtree",
+"St John Figtree",
+"Saint John, Figtree",
+"Saint John Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-07",
+"info": {
+"abbr": "07",
+"kind": "Parish",
+"pop": 3827,
+"popYear": "2011",
+"area": 17,
+"flag": false,
+"facts": {
+"known": "Fig Tree, where Horatio Nelson married Fanny Nisbet (1787)",
+"heritage": "St John's Fig Tree Church, with the marriage record",
+"island": "Nevis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "kn/KN-07",
+"anchorLL": [
+-62.587,
+17.118
+],
+"capLL": []
+},
+{
+"iso": "KN-08",
+"id": "KN-08",
+"name": "Saint Mary Cayon",
+"names": [
+"Saint Mary Cayon",
+"St. Mary Cayon",
+"St Mary Cayon",
+"Saint Mary, Cayon",
+"Saint Mary Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 3435,
+"popYear": "2011",
+"area": 10,
+"flag": false,
+"facts": {
+"known": "Cayon on the windward coast",
+"sugar": "The St Kitts Scenic Railway, built for the sugar cane",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "kn/KN-08",
+"anchorLL": [
+-62.73,
+17.351
+],
+"capLL": []
+},
+{
+"iso": "KN-09",
+"id": "KN-09",
+"name": "Saint Paul Capisterre",
+"names": [
+"Saint Paul Capisterre",
+"St. Paul Capisterre",
+"St Paul Capisterre",
+"Saint Paul, Capisterre",
+"Saint Paul Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-09",
+"info": {
+"abbr": "09",
+"kind": "Parish",
+"pop": 2432,
+"popYear": "2011",
+"area": 13,
+"flag": false,
+"facts": {
+"known": "St Paul's at the northern tip",
+"sugar": "Sugar estates of the north (sugar ended in 2005)",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "kn/KN-09",
+"anchorLL": [
+-62.831,
+17.392
+],
+"capLL": []
+},
+{
+"iso": "KN-10",
+"id": "KN-10",
+"name": "Saint Paul Charlestown",
+"names": [
+"Saint Paul Charlestown",
+"St. Paul Charlestown",
+"St Paul Charlestown",
+"Saint Paul, Charlestown",
+"Saint Paul Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-10",
+"info": {
+"abbr": "10",
+"kind": "Parish",
+"pop": 1847,
+"popYear": "2011",
+"area": 4,
+"flag": false,
+"facts": {
+"known": "Charlestown, Nevis' capital",
+"person": "Alexander Hamilton, born in Charlestown (1755 or 1757)",
+"heritage": "The Alexander Hamilton museum and the Bath Hotel",
+"island": "Nevis"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "kn/KN-10",
+"anchorLL": [
+-62.618,
+17.134
+],
+"capLL": []
+},
+{
+"iso": "KN-11",
+"id": "KN-11",
+"name": "Saint Peter Basseterre",
+"names": [
+"Saint Peter Basseterre",
+"St. Peter Basseterre",
+"St Peter Basseterre",
+"Saint Peter, Basseterre",
+"Saint Peter Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-11",
+"info": {
+"abbr": "11",
+"kind": "Parish",
+"pop": 4670,
+"popYear": "2011",
+"area": 15,
+"flag": false,
+"facts": {
+"known": "The east of Basseterre and the south-east peninsula",
+"nature": "Frigate Bay and the beaches of the peninsula",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "kn/KN-11",
+"anchorLL": [
+-62.707,
+17.325
+],
+"capLL": []
+},
+{
+"iso": "KN-12",
+"id": "KN-12",
+"name": "Saint Thomas Lowland",
+"names": [
+"Saint Thomas Lowland",
+"St. Thomas Lowland",
+"St Thomas Lowland",
+"Saint Thomas, Lowland",
+"Saint Thomas Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-12",
+"info": {
+"abbr": "12",
+"kind": "Parish",
+"pop": 2069,
+"popYear": "2011",
+"area": 18,
+"flag": false,
+"facts": {
+"known": "Cotton Ground and the north-west of Nevis",
+"nature": "Pinney's Beach",
+"island": "Nevis"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "kn/KN-12",
+"anchorLL": [
+-62.605,
+17.157
+],
+"capLL": []
+},
+{
+"iso": "KN-13",
+"id": "KN-13",
+"name": "Saint Thomas Middle Island",
+"names": [
+"Saint Thomas Middle Island",
+"St. Thomas Middle Island",
+"St Thomas Middle Island",
+"Saint Thomas, Middle Island",
+"Saint Thomas Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-13",
+"info": {
+"abbr": "13",
+"kind": "Parish",
+"pop": 2535,
+"popYear": "2011",
+"area": 30,
+"flag": false,
+"facts": {
+"known": "Middle Island and Old Road, where the English settled in 1623",
+"heritage": "The Carib petroglyphs at Old Road and Romney Manor's batik",
+"nature": "Mount Liamuiga's rainforest above",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "kn/KN-13",
+"anchorLL": [
+-62.803,
+17.337
+],
+"capLL": []
+},
+{
+"iso": "KN-14",
+"id": "KN-14",
+"name": "Trinity Palmetto Point",
+"names": [
+"Trinity Palmetto Point",
+"Trinity Parish"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "KN-14",
+"info": {
+"abbr": "14",
+"kind": "Parish",
+"pop": 1701,
+"popYear": "2011",
+"area": 15,
+"flag": false,
+"facts": {
+"known": "Palmetto Point on the south-west coast",
+"heritage": "Bloody Point, where English and French settlers massacred the Kalinago (1626)",
+"island": "St Kitts"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "kn/KN-14",
+"anchorLL": [
+-62.747,
+17.307
+],
+"capLL": []
+}
+]

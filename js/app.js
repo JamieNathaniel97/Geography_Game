@@ -658,6 +658,10 @@
     // Saint Vincent and the Grenadines: 6 parishes (Natural Earth), the Grenadines an oval; no flag games
     vc: { a3: "VCT", name: "Saint Vincent and the Grenadines", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "stvincent", count: 6, noFlags: true, lang: "English", cont: "North America",
       specials: [["Volcano, falls or reef", "nature"], ["Island", "isle"], ["Historic site or culture", "heritage"]] },
+    // Saint Kitts and Nevis: 14 parishes (Natural Earth), the two islands as filters; no capital or flag games
+    kn: { a3: "KNA", name: "Saint Kitts and Nevis", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "stkitts", count: 14, noFlags: true, noCaps: true, lang: "English", cont: "North America",
+      groupField: "island", groups: [["sk", "St Kitts"], ["nv", "Nevis"]],
+      specials: [["Volcano, beach or rainforest", "nature"], ["Sugar, the railway or plantations", "sugar"], ["Historic site", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
