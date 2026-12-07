@@ -105,3 +105,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 
 - **Nauru** ([Nauru_plan.md](../Nauru_plan.md)): 14 districts, geoBoundaries (public domain); the 2021 census (11,680); a close-up
   map; no capital or flag games. `--maps nr`: all pass, tap accuracy 100% / 100% / 100%.
+- **Tuvalu** ([Tuvalu_plan.md](../Tuvalu_plan.md)): 9 islands (Niulakita added from the shoreline), geoBoundaries (ODbL); the 2022
+  census (10,632); ovals; no capital or flag games. `--maps tv`: all pass, tap accuracy 100% / 100% / 100%.

@@ -409,6 +409,8 @@
     fiji: { name: "Fiji", factory: () => d3.geoTransverseMercator().rotate([-179.2, 0]), wrap: false, fit: true },
     // Nauru: transverse Mercator on 166.93°E
     nauru: { name: "Nauru", factory: () => d3.geoTransverseMercator().rotate([-166.93, 0]), wrap: false, fit: true },
+    // Tuvalu: transverse Mercator on 178°E
+    tuvalu: { name: "Tuvalu", factory: () => d3.geoTransverseMercator().rotate([-178.0, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country

@@ -684,6 +684,10 @@
     // Nauru: 14 districts (geoBoundaries), a close-up map; no capital or flag games
     nr: { a3: "NRU", name: "Nauru", noun: "district", nouns: "districts", Nouns: "Districts", style: "nauru", count: 14, noFlags: true, noCaps: true, lang: "Nauruan", cont: "Oceania",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Tuvalu: 9 islands (geoBoundaries, Niulakita added), each an oval; no capital or flag games
+    tv: { a3: "TUV", name: "Tuvalu", noun: "island", nouns: "islands", Nouns: "Islands", style: "tuvalu", count: 9, noFlags: true, noCaps: true, lang: "Tuvaluan", cont: "Oceania",
+      credit: "Islands: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
