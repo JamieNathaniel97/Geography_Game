@@ -123,3 +123,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   the 2021 census (923,381, government-controlled area); the north and the buffer zone grey with their dispute cards, the UK
   bases grey, labelled, with a card each (new `greyCards`); no flag games. `--maps cy`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: Kyrenia has no part (it's wholly in the north), so 5 districts are tappable, not 6.
+
+**All five built** (2026-12-06 to 07), one commit each on `overnight5`, not pushed.
