@@ -118,6 +118,7 @@ T.run(async () => {
     gy: [[[-60.0, 6.0], "Cuyuni-Mazaruni"], [[-59.3, 5.0], "Potaro-Siparuni"], [[-58.15, 6.80], "Demerara-Mahaica"], [[-59.5, 3.0], "Upper Takutu-Upper Essequibo"]],
     bz: [[[-88.2, 17.5], "Belize"], [[-88.95, 16.3], "Toledo"], [[-87.95, 17.92], "Belize"], [[-88.4, 18.3], "Corozal"]],
     jm: [[[-76.79, 17.97], "Kingston"], [[-76.75, 18.06], "Saint Andrew"], [[-77.92, 18.45], "Saint James"]],
+    tt: [[[-61.51, 10.66], "Port of Spain"], [[-61.28, 10.635], "Arima"], [[-61.46, 10.28], "San Fernando"], [[-60.7, 11.25], "Tobago"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

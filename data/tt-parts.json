@@ -1,0 +1,977 @@
+[
+{
+"iso": "TT-ARI",
+"id": "TT-ARI",
+"name": "Arima",
+"names": [
+"Arima"
+],
+"capitals": [
+"Arima"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-ARI",
+"info": {
+"abbr": "ARI",
+"kind": "Borough",
+"pop": 33606,
+"popYear": "2011",
+"area": 12,
+"flag": false,
+"facts": {
+"known": "Arima, the 'Royal Borough'",
+"historic": "The Santa Rosa First Peoples Community of the Indigenous Caribs"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 15,
+"of": 15
+},
+"flagKey": "tt/TT-ARI",
+"anchorLL": [
+-61.277,
+10.619
+],
+"capLL": [
+[
+-61.283,
+10.637
+]
+],
+"isles": [
+{
+"center": [
+-61.28,
+10.635
+],
+"ring": [
+[
+-61.25,
+10.635
+],
+[
+-61.251,
+10.641
+],
+[
+-61.254,
+10.646
+],
+[
+-61.259,
+10.651
+],
+[
+-61.265,
+10.654
+],
+[
+-61.272,
+10.657
+],
+[
+-61.28,
+10.658
+],
+[
+-61.288,
+10.657
+],
+[
+-61.295,
+10.654
+],
+[
+-61.301,
+10.651
+],
+[
+-61.306,
+10.646
+],
+[
+-61.309,
+10.641
+],
+[
+-61.31,
+10.635
+],
+[
+-61.309,
+10.629
+],
+[
+-61.306,
+10.624
+],
+[
+-61.301,
+10.619
+],
+[
+-61.295,
+10.616
+],
+[
+-61.288,
+10.613
+],
+[
+-61.28,
+10.612
+],
+[
+-61.272,
+10.613
+],
+[
+-61.265,
+10.616
+],
+[
+-61.259,
+10.619
+],
+[
+-61.254,
+10.624
+],
+[
+-61.251,
+10.629
+]
+]
+}
+]
+},
+{
+"iso": "TT-CHA",
+"id": "TT-CHA",
+"name": "Chaguanas",
+"names": [
+"Chaguanas"
+],
+"capitals": [
+"Chaguanas"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-CHA",
+"info": {
+"abbr": "CHA",
+"kind": "Borough",
+"pop": 83516,
+"popYear": "2011",
+"area": 59,
+"flag": false,
+"facts": {
+"known": "Chaguanas, the largest borough",
+"carnival": "Chutney soca and the Indo-Trinidadian heritage of central Trinidad"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 15
+},
+"flagKey": "tt/TT-CHA",
+"anchorLL": [
+-61.403,
+10.535
+],
+"capLL": [
+[
+-61.411,
+10.517
+]
+]
+},
+{
+"iso": "TT-CTT",
+"id": "TT-CTT",
+"name": "Couva-Tabaquite-Talparo",
+"names": [
+"Couva-Tabaquite-Talparo",
+"Couva–Tabaquite–Talparo",
+"Couva Tabaquite Talparo"
+],
+"capitals": [
+"Couva"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-CTT",
+"info": {
+"abbr": "CTT",
+"kind": "Regional corporation",
+"pop": 178410,
+"popYear": "2011",
+"area": 723,
+"flag": false,
+"facts": {
+"known": "Couva and Point Lisas",
+"oil": "The Point Lisas industrial estate: ammonia, methanol and steel"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 15
+},
+"flagKey": "tt/TT-CTT",
+"capLL": [
+[
+-61.462,
+10.423
+]
+]
+},
+{
+"iso": "TT-DMN",
+"id": "TT-DMN",
+"name": "Diego Martin",
+"names": [
+"Diego Martin"
+],
+"capitals": [
+"Petit Valley"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-DMN",
+"info": {
+"abbr": "DMN",
+"kind": "Borough",
+"pop": 102957,
+"popYear": "2011",
+"area": 126,
+"flag": false,
+"facts": {
+"known": "Diego Martin and the north-west peninsula",
+"nature": "Maracas Bay and its bake and shark",
+"carnival": "The Chaguaramas boardwalk and the islands of the Bocas"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 15
+},
+"flagKey": "tt/TT-DMN",
+"anchorLL": [
+-61.553,
+10.708
+],
+"capLL": [
+[
+-61.553,
+10.699
+]
+]
+},
+{
+"iso": "TT-PED",
+"id": "TT-PED",
+"name": "Penal-Debe",
+"names": [
+"Penal-Debe",
+"Penal–Debe",
+"Penal Debe"
+],
+"capitals": [
+"Penal"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-PED",
+"info": {
+"abbr": "PED",
+"kind": "Regional corporation",
+"pop": 89392,
+"popYear": "2011",
+"area": 246,
+"flag": false,
+"facts": {
+"known": "Penal and Debe",
+"dish": "Debe's doubles and Indian sweets"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 15
+},
+"flagKey": "tt/TT-PED",
+"anchorLL": [
+-61.428,
+10.127
+],
+"capLL": [
+[
+-61.464,
+10.169
+]
+]
+},
+{
+"iso": "TT-PTF",
+"id": "TT-PTF",
+"name": "Point Fortin",
+"names": [
+"Point Fortin"
+],
+"capitals": [
+"Point Fortin"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-PTF",
+"info": {
+"abbr": "PTF",
+"kind": "Borough",
+"pop": 20235,
+"popYear": "2011",
+"area": 25,
+"flag": false,
+"facts": {
+"known": "Point Fortin, the gas town of the south-west",
+"oil": "Atlantic LNG's liquefied natural gas plant"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 15
+},
+"flagKey": "tt/TT-PTF",
+"anchorLL": [
+-61.68,
+10.161
+],
+"capLL": [
+[
+-61.68,
+10.177
+]
+]
+},
+{
+"iso": "TT-POS",
+"id": "TT-POS",
+"name": "Port of Spain",
+"names": [
+"Port of Spain",
+"Port-of-Spain"
+],
+"capitals": [
+"Port of Spain",
+"Port-of-Spain"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-POS",
+"info": {
+"abbr": "POS",
+"kind": "City (the capital)",
+"pop": 37074,
+"popYear": "2011",
+"area": 12,
+"flag": false,
+"facts": {
+"demonym": "Trinidadian and Tobagonian (Trini)",
+"dialect": "English (official); Trinidadian Creole",
+"dish": "Doubles (curried chickpeas in fried bread) and roti",
+"drink": "Rum punch and sorrel",
+"club": "Defence Force and W Connection (in Point Lisas)",
+"landmark": "The Queen's Park Savannah and the Magnificent Seven mansions",
+"carnival": "Carnival Monday and Tuesday, with the Savannah's parade of the bands",
+"festival": "Carnival, before Lent",
+"historic": "Independence from Britain in 1962; a republic since 1976",
+"known": "Port of Spain, the capital and port",
+"oil": "The Port of Spain waterfront and its towers"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 15
+},
+"flagKey": "tt/TT-POS",
+"anchorLL": [
+-61.508,
+10.659
+],
+"capLL": [
+[
+-61.512,
+10.657
+]
+],
+"isles": [
+{
+"center": [
+-61.51,
+10.66
+],
+"ring": [
+[
+-61.475,
+10.66
+],
+[
+-61.476,
+10.667
+],
+[
+-61.48,
+10.673
+],
+[
+-61.485,
+10.679
+],
+[
+-61.492,
+10.683
+],
+[
+-61.501,
+10.685
+],
+[
+-61.51,
+10.686
+],
+[
+-61.519,
+10.685
+],
+[
+-61.527,
+10.683
+],
+[
+-61.535,
+10.679
+],
+[
+-61.54,
+10.673
+],
+[
+-61.544,
+10.667
+],
+[
+-61.545,
+10.66
+],
+[
+-61.544,
+10.653
+],
+[
+-61.54,
+10.647
+],
+[
+-61.535,
+10.641
+],
+[
+-61.527,
+10.637
+],
+[
+-61.519,
+10.635
+],
+[
+-61.51,
+10.634
+],
+[
+-61.501,
+10.635
+],
+[
+-61.492,
+10.637
+],
+[
+-61.485,
+10.641
+],
+[
+-61.48,
+10.647
+],
+[
+-61.476,
+10.653
+]
+]
+}
+]
+},
+{
+"iso": "TT-PRT",
+"id": "TT-PRT",
+"name": "Princes Town",
+"names": [
+"Princes Town"
+],
+"capitals": [
+"Princes Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-PRT",
+"info": {
+"abbr": "PRT",
+"kind": "Regional corporation",
+"pop": 102375,
+"popYear": "2011",
+"area": 620,
+"flag": false,
+"facts": {
+"known": "Princes Town in the south",
+"nature": "The Devil's Woodyard mud volcano"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 15
+},
+"flagKey": "tt/TT-PRT",
+"capLL": [
+[
+-61.38,
+10.27
+]
+]
+},
+{
+"iso": "TT-RCM",
+"id": "TT-RCM",
+"name": "Rio Claro-Mayaro",
+"names": [
+"Rio Claro-Mayaro",
+"Mayaro–Rio Claro",
+"Mayaro-Rio Claro",
+"Rio Claro Mayaro"
+],
+"capitals": [
+"Rio Claro"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-RCM",
+"info": {
+"abbr": "RCM",
+"kind": "Regional corporation",
+"pop": 35650,
+"popYear": "2011",
+"area": 814,
+"flag": false,
+"facts": {
+"known": "Rio Claro and Mayaro's long beach",
+"oil": "Offshore oil and gas fields off Mayaro"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 15
+},
+"flagKey": "tt/TT-RCM",
+"capLL": [
+[
+-61.18,
+10.306
+]
+]
+},
+{
+"iso": "TT-SFO",
+"id": "TT-SFO",
+"name": "San Fernando",
+"names": [
+"San Fernando"
+],
+"capitals": [
+"San Fernando"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-SFO",
+"info": {
+"abbr": "SFO",
+"kind": "City",
+"pop": 48838,
+"popYear": "2011",
+"area": 19,
+"flag": false,
+"facts": {
+"known": "San Fernando, the industrial capital of the south",
+"nature": "San Fernando Hill",
+"oil": "The oil refinery town of Pointe-à-Pierre nearby"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 15
+},
+"flagKey": "tt/TT-SFO",
+"anchorLL": [
+-61.453,
+10.271
+],
+"capLL": [
+[
+-61.462,
+10.279
+]
+],
+"isles": [
+{
+"center": [
+-61.46,
+10.28
+],
+"ring": [
+[
+-61.425,
+10.28
+],
+[
+-61.426,
+10.287
+],
+[
+-61.43,
+10.293
+],
+[
+-61.435,
+10.299
+],
+[
+-61.443,
+10.303
+],
+[
+-61.451,
+10.305
+],
+[
+-61.46,
+10.306
+],
+[
+-61.469,
+10.305
+],
+[
+-61.477,
+10.303
+],
+[
+-61.485,
+10.299
+],
+[
+-61.49,
+10.293
+],
+[
+-61.494,
+10.287
+],
+[
+-61.495,
+10.28
+],
+[
+-61.494,
+10.273
+],
+[
+-61.49,
+10.267
+],
+[
+-61.485,
+10.261
+],
+[
+-61.477,
+10.257
+],
+[
+-61.469,
+10.255
+],
+[
+-61.46,
+10.254
+],
+[
+-61.451,
+10.255
+],
+[
+-61.443,
+10.257
+],
+[
+-61.435,
+10.261
+],
+[
+-61.43,
+10.267
+],
+[
+-61.426,
+10.273
+]
+]
+}
+]
+},
+{
+"iso": "TT-SJL",
+"id": "TT-SJL",
+"name": "San Juan-Laventille",
+"names": [
+"San Juan-Laventille",
+"San Juan–Laventille",
+"San Juan Laventille"
+],
+"capitals": [
+"San Juan"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-SJL",
+"info": {
+"abbr": "SJL",
+"kind": "Regional corporation",
+"pop": 157258,
+"popYear": "2011",
+"area": 239,
+"flag": false,
+"facts": {
+"known": "San Juan and Laventille, east of the capital",
+"carnival": "Laventille, where the steelpan was born in the 1930s"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 15
+},
+"flagKey": "tt/TT-SJL",
+"anchorLL": [
+-61.462,
+10.681
+],
+"capLL": [
+[
+-61.453,
+10.65
+]
+]
+},
+{
+"iso": "TT-SGE",
+"id": "TT-SGE",
+"name": "Sangre Grande",
+"names": [
+"Sangre Grande"
+],
+"capitals": [
+"Sangre Grande"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-SGE",
+"info": {
+"abbr": "SGE",
+"kind": "Regional corporation",
+"pop": 75766,
+"popYear": "2011",
+"area": 927,
+"flag": false,
+"facts": {
+"known": "Sangre Grande and the wild north-east",
+"nature": "Matura Beach, where leatherback turtles nest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 15
+},
+"flagKey": "tt/TT-SGE",
+"capLL": [
+[
+-61.131,
+10.587
+]
+]
+},
+{
+"iso": "TT-SIP",
+"id": "TT-SIP",
+"name": "Siparia",
+"names": [
+"Siparia"
+],
+"capitals": [
+"Siparia"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-SIP",
+"info": {
+"abbr": "SIP",
+"kind": "Borough",
+"pop": 86949,
+"popYear": "2011",
+"area": 495,
+"flag": false,
+"facts": {
+"known": "Siparia and La Brea",
+"nature": "The Pitch Lake at La Brea, the largest natural asphalt lake",
+"oil": "Asphalt from the Pitch Lake, used on roads round the world"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 15
+},
+"flagKey": "tt/TT-SIP",
+"anchorLL": [
+-61.561,
+10.161
+],
+"capLL": [
+[
+-61.509,
+10.143
+]
+]
+},
+{
+"iso": "TT-TOB",
+"id": "TT-TOB",
+"name": "Tobago",
+"names": [
+"Tobago",
+"Tobago House of Assembly"
+],
+"capitals": [
+"Scarborough"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-TOB",
+"info": {
+"abbr": "TOB",
+"kind": "Island (the Tobago House of Assembly)",
+"pop": 60874,
+"popYear": "2011",
+"area": 300,
+"flag": false,
+"facts": {
+"known": "Scarborough and Tobago's beaches",
+"nature": "Buccoo Reef and the Main Ridge, the oldest protected rainforest in the western hemisphere (1776)",
+"carnival": "The Tobago Heritage Festival"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 15
+},
+"flagKey": "tt/TT-TOB",
+"anchorLL": [
+-60.656,
+11.256
+],
+"capLL": [
+[
+-60.737,
+11.183
+]
+]
+},
+{
+"iso": "TT-TUP",
+"id": "TT-TUP",
+"name": "Tunapuna-Piarco",
+"names": [
+"Tunapuna-Piarco",
+"Tunapuna–Piarco",
+"Tunapuna Piarco"
+],
+"capitals": [
+"Tunapuna"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "TT-TUP",
+"info": {
+"abbr": "TUP",
+"kind": "Regional corporation",
+"pop": 215119,
+"popYear": "2011",
+"area": 510,
+"flag": false,
+"facts": {
+"known": "Tunapuna, Piarco airport and the University of the West Indies at St Augustine",
+"nature": "The Asa Wright Nature Centre in the Northern Range",
+"oil": "Piarco International Airport"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 15
+},
+"flagKey": "tt/TT-TUP",
+"anchorLL": [
+-61.353,
+10.659
+],
+"capLL": [
+[
+-61.389,
+10.652
+]
+]
+}
+]

@@ -636,6 +636,9 @@
     jm: { a3: "JAM", name: "Jamaica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "jamaica", count: 14, noFlags: true, lang: "English", cont: "North America",
       groupField: "county", groups: [["cw", "Cornwall"], ["mx", "Middlesex"], ["sy", "Surrey"]],
       specials: [["Beach, falls or mountain", "nature"], ["Music", "music"], ["Historic town or plantation", "town"]] },
+    // Trinidad and Tobago: 14 municipalities and Tobago (Natural Earth), circles for Port of Spain, Arima and San Fernando; no flag games
+    tt: { a3: "TTO", name: "Trinidad and Tobago", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "trinidad", count: 15, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Carnival, steelpan or calypso", "carnival"], ["Nature", "nature"], ["Oil, gas or industry", "oil"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
