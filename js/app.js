@@ -691,6 +691,9 @@
     // Palau: 16 states (Natural Earth), the southwest islands in an inset; no capital or flag games
     pw: { a3: "PLW", name: "Palau", noun: "state", nouns: "states", Nouns: "States", style: "palau", count: 16, noFlags: true, noCaps: true, lang: "Palauan", cont: "Oceania",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Micronesia: 4 states (Natural Earth), island ovals; games 5 and 6 use their flags
+    fm: { a3: "FSM", name: "Micronesia", noun: "state", nouns: "states", Nouns: "States", style: "micronesia", count: 4, lang: "English", cont: "Oceania",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
