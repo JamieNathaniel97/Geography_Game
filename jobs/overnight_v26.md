@@ -109,3 +109,31 @@ user's approval).
 - **Palestine:** geoBoundaries **PSE ADM2** (CC BY 4.0): the 16 governorates (ADM1 is the West Bank and Gaza: the region filter). Natural Earth has none; OSM's query found nothing.
 - **Yemen:** geoBoundaries **YEM ADM1** (ODbL): the 22 governorates with Socotra; Natural Earth 21.
 - **Kuwait:** Natural Earth's 6 and geoBoundaries KWT ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Kuwait** ([Kuwait_plan.md](../Kuwait_plan.md)): 6 governorates, Natural Earth (public domain); **the 2021 census** by
+  governorate (4,381,139); no flag games. `--maps kw`: 6 parts, all open their card, no names cross-accepted, every capital
+  has a dot, tap accuracy 100% / 100% / 100%.
+- **Lebanon** ([Lebanon_plan.md](../Lebanon_plan.md)): 9 governorates, geoBoundaries (public domain); the Ministry of Public Health's
+  2017 estimates (no census since 1932; 5,416,225); a circle for Beirut; the Shebaa Farms grey with their dispute card; no flag games.
+  `--maps lb`: all pass, tap accuracy 100% / 100% / 100%. **Also fixed:** a map's own card heading that reuses a shared fact's key
+  (Iraq's rivers, Ukraine's dishes, Thailand's festivals and 7 more) showed the fact twice; now once. Kuwait's "landmark" heading renamed `sight`.
+- **Syria** ([Syria_plan.md](../Syria_plan.md)): 14 governorates, geoBoundaries (CC BY); the CBS estimates for mid-2021 (no census
+  since 2004; 22,922,000); a circle for Damascus; the Golan grey with its dispute card; no flag games. `--maps sy`: all pass,
+  tap accuracy 100% / 100% / 100%.
+- **Yemen** ([Yemen_plan.md](../Yemen_plan.md)): 22 governorates, geoBoundaries (ODbL); the CSO's projections for 2025 (via
+  the Population Taskforce on HDX, CC BY; 34,052,616); Socotra in an inset, a circle for Sanaa city; no flag games.
+  `--maps ye`: all pass, tap accuracy 100% / 100% / 100%.
+- **Israel** ([Israel_plan.md](../Israel_plan.md)): 6 districts, Natural Earth (public domain); the CBS, end of 2024 (9,408,097,
+  the Northern District less the Golan); the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards;
+  Hebrew and Arabic names (Noto Sans Hebrew added); no flag games. `--maps il`: all pass (the dispute taps, Hebrew in light and
+  dark), tap accuracy 100% / 100% / 100%.
+- **Palestine** ([Palestine_plan.md](../Palestine_plan.md)): 16 governorates, geoBoundaries (CC BY 4.0); the PCBS projections
+  for mid-2023 (5,483,450; Gaza's uncertain since the war); West Bank and Gaza filters; Arabic and Hebrew names; no flag games.
+  `--maps ps`: all pass, tap accuracy 100% / 100% / 100%. **Also:** credit lines added for Syria's (CC BY 3.0 IGO) and Yemen's
+  (ODbL; the populations CC BY) sources.
+
+**All six built** (2026-12-06), one commit each on `overnight5`, not pushed.

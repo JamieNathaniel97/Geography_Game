@@ -108,3 +108,28 @@ user's approval).
 - **Belize:** Natural Earth's 6 and geoBoundaries BLZ ADM1 (CC BY) agree.
 - **Guyana:** Natural Earth's 10 and geoBoundaries GUY ADM1 (ODbL) agree.
 - **Suriname:** Natural Earth's 10 and geoBoundaries SUR ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Suriname** ([Suriname_plan.md](../Suriname_plan.md)): 10 districts, Natural Earth (public domain); the 2012 census (541,638);
+  Paramaribo a circle; Tigri grey with its card. `--maps sr`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2012 census is the latest by district found (a newer census, if published, would replace it).
+- **Guyana** ([Guyana_plan.md](../Guyana_plan.md)): 10 regions, geoBoundaries (ODbL; Natural Earth's are mislabelled); the 2022
+  census (878,674); the Essequibo regions Guyana's, with Venezuela's claim on their cards. `--maps gy`: all pass, tap accuracy
+  100% / 100% / 100%. **Also:** Suriname's Albina and Nieuw Amsterdam dots moved inside their districts.
+- **Belize** ([Belize_plan.md](../Belize_plan.md)): 6 districts, Natural Earth (public domain); the 2025 estimates (417,633);
+  the Sapodilla Cayes' dispute card; no flag games. `--maps bz`: all pass, tap accuracy 100% / 98% / 100%.
+- **Jamaica** ([Jamaica_plan.md](../Jamaica_plan.md)): 14 parishes, Natural Earth (public domain); the 2022 census (2,774,538);
+  the 3 counties as filters; Kingston a circle; no flag games. `--maps jm`: all pass, tap accuracy 100% / 100% / 100%.
+- **Trinidad and Tobago** ([Trinidad_and_Tobago_plan.md](../Trinidad_and_Tobago_plan.md)): 14 municipalities and Tobago, Natural
+  Earth (public domain); the 2011 census (1,328,019); circles for Port of Spain, Arima and San Fernando; no flag games.
+  `--maps tt`: all pass, tap accuracy 100% / 100% / 100%.
+- **The Bahamas** ([The_Bahamas_plan.md](../The_Bahamas_plan.md)): the 19 census islands, geoBoundaries (CC BY) dissolved (two
+  of its labels corrected); the 2022 census (398,165); island ovals; no flag games. `--maps bs`: all pass, tap accuracy 100% /
+  100% / 100%.
+  - Decisions to check: 19 islands, not the 31 districts (the census counts islands).
+  - (This commit also carries Barbados' and Grenada's app wiring, built next in v31.)
+
+**All six built** (2026-12-07), one commit each on `overnight5`, not pushed.

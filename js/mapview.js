@@ -319,6 +319,106 @@
     mauritius: { name: "Mauritius", factory: () => d3.geoTransverseMercator().rotate([-57.6, 0]), wrap: false, fit: true },
     // Seychelles: transverse Mercator on 55.5°E
     seychelles: { name: "Seychelles", factory: () => d3.geoTransverseMercator().rotate([-55.5, 0]), wrap: false, fit: true },
+    // Kuwait: transverse Mercator on 47.7°E
+    kuwait: { name: "Kuwait", factory: () => d3.geoTransverseMercator().rotate([-47.7, 0]), wrap: false, fit: true },
+    // Lebanon: transverse Mercator on 35.9°E
+    lebanon: { name: "Lebanon", factory: () => d3.geoTransverseMercator().rotate([-35.9, 0]), wrap: false, fit: true },
+    // Syria: transverse Mercator on 38.5°E
+    syria: { name: "Syria", factory: () => d3.geoTransverseMercator().rotate([-38.5, 0]), wrap: false, fit: true },
+    // Yemen: transverse Mercator on 47.5°E
+    yemen: { name: "Yemen", factory: () => d3.geoTransverseMercator().rotate([-47.5, 0]), wrap: false, fit: true },
+    // Israel: transverse Mercator on 35°E
+    israel: { name: "Israel", factory: () => d3.geoTransverseMercator().rotate([-35.0, 0]), wrap: false, fit: true },
+    // Palestine: transverse Mercator on 35°E
+    palestine: { name: "Palestine", factory: () => d3.geoTransverseMercator().rotate([-35.0, 0]), wrap: false, fit: true },
+    // Bhutan: transverse Mercator on 90.4°E
+    bhutan: { name: "Bhutan", factory: () => d3.geoTransverseMercator().rotate([-90.4, 0]), wrap: false, fit: true },
+    // Timor-Leste: transverse Mercator on 125.7°E
+    timorleste: { name: "Timor-Leste", factory: () => d3.geoTransverseMercator().rotate([-125.7, 0]), wrap: false, fit: true },
+    // Tajikistan: transverse Mercator on 71°E
+    tajikistan: { name: "Tajikistan", factory: () => d3.geoTransverseMercator().rotate([-71.0, 0]), wrap: false, fit: true },
+    // Turkmenistan: transverse Mercator on 59.4°E
+    turkmenistan: { name: "Turkmenistan", factory: () => d3.geoTransverseMercator().rotate([-59.4, 0]), wrap: false, fit: true },
+    // North Korea: transverse Mercator on 127.3°E
+    northkorea: { name: "North Korea", factory: () => d3.geoTransverseMercator().rotate([-127.3, 0]), wrap: false, fit: true },
+    // Luxembourg: transverse Mercator on 6.1°E
+    luxembourg: { name: "Luxembourg", factory: () => d3.geoTransverseMercator().rotate([-6.1, 0]), wrap: false, fit: true },
+    // Malta: transverse Mercator on 14.4°E
+    malta: { name: "Malta", factory: () => d3.geoTransverseMercator().rotate([-14.4, 0]), wrap: false, fit: true },
+    // Montenegro: transverse Mercator on 19.3°E
+    montenegro: { name: "Montenegro", factory: () => d3.geoTransverseMercator().rotate([-19.3, 0]), wrap: false, fit: true },
+    // Kosovo: transverse Mercator on 20.9°E
+    kosovo: { name: "Kosovo", factory: () => d3.geoTransverseMercator().rotate([-20.9, 0]), wrap: false, fit: true },
+    // Cyprus: transverse Mercator on 33.3°E
+    cyprus: { name: "Cyprus", factory: () => d3.geoTransverseMercator().rotate([-33.3, 0]), wrap: false, fit: true },
+    // Liechtenstein: transverse Mercator on 9.55°E
+    liechtenstein: { name: "Liechtenstein", factory: () => d3.geoTransverseMercator().rotate([-9.55, 0]), wrap: false, fit: true },
+    // Andorra: transverse Mercator on 1.57°E
+    andorra: { name: "Andorra", factory: () => d3.geoTransverseMercator().rotate([-1.57, 0]), wrap: false, fit: true },
+    // San Marino: transverse Mercator on 12.46°E
+    sanmarino: { name: "San Marino", factory: () => d3.geoTransverseMercator().rotate([-12.46, 0]), wrap: false, fit: true },
+    // Bahrain: transverse Mercator on 50.55°E
+    bahrain: { name: "Bahrain", factory: () => d3.geoTransverseMercator().rotate([-50.55, 0]), wrap: false, fit: true },
+    // Qatar: transverse Mercator on 51.2°E
+    qatar: { name: "Qatar", factory: () => d3.geoTransverseMercator().rotate([-51.2, 0]), wrap: false, fit: true },
+    // Brunei: transverse Mercator on 114.7°E
+    brunei: { name: "Brunei", factory: () => d3.geoTransverseMercator().rotate([-114.7, 0]), wrap: false, fit: true },
+    // Singapore: transverse Mercator on 103.82°E
+    singapore: { name: "Singapore", factory: () => d3.geoTransverseMercator().rotate([-103.82, 0]), wrap: false, fit: true },
+    // the Maldives: transverse Mercator on 73.2°E
+    maldives: { name: "Maldives", factory: () => d3.geoTransverseMercator().rotate([-73.2, 0]), wrap: false, fit: true },
+    // Monaco: transverse Mercator on 7.42°E
+    monaco: { name: "Monaco", factory: () => d3.geoTransverseMercator().rotate([-7.42, 0]), wrap: false, fit: true },
+    // Vatican City: transverse Mercator on 12.452°E
+    vatican: { name: "Vatican City", factory: () => d3.geoTransverseMercator().rotate([-12.452, 0]), wrap: false, fit: true },
+    // Suriname: transverse Mercator on 55.8°W
+    suriname: { name: "Suriname", factory: () => d3.geoTransverseMercator().rotate([55.8, 0]), wrap: false, fit: true },
+    // Guyana: transverse Mercator on 59°W
+    guyana: { name: "Guyana", factory: () => d3.geoTransverseMercator().rotate([59.0, 0]), wrap: false, fit: true },
+    // Belize: transverse Mercator on 88.5°W
+    belize: { name: "Belize", factory: () => d3.geoTransverseMercator().rotate([88.5, 0]), wrap: false, fit: true },
+    // Jamaica: transverse Mercator on 77.3°W
+    jamaica: { name: "Jamaica", factory: () => d3.geoTransverseMercator().rotate([77.3, 0]), wrap: false, fit: true },
+    // Trinidad and Tobago: transverse Mercator on 61.25°W
+    trinidad: { name: "Trinidad and Tobago", factory: () => d3.geoTransverseMercator().rotate([61.25, 0]), wrap: false, fit: true },
+    // the Bahamas: transverse Mercator on 76°W
+    bahamas: { name: "The Bahamas", factory: () => d3.geoTransverseMercator().rotate([76.0, 0]), wrap: false, fit: true },
+    // Barbados: transverse Mercator on 59.55°W
+    barbados: { name: "Barbados", factory: () => d3.geoTransverseMercator().rotate([59.55, 0]), wrap: false, fit: true },
+    // Grenada: transverse Mercator on 61.6°W
+    grenada: { name: "Grenada", factory: () => d3.geoTransverseMercator().rotate([61.6, 0]), wrap: false, fit: true },
+    // Dominica: transverse Mercator on 61.35°W
+    dominica: { name: "Dominica", factory: () => d3.geoTransverseMercator().rotate([61.35, 0]), wrap: false, fit: true },
+    // Saint Lucia: transverse Mercator on 60.97°W
+    stlucia: { name: "Saint Lucia", factory: () => d3.geoTransverseMercator().rotate([60.97, 0]), wrap: false, fit: true },
+    // Saint Vincent and the Grenadines: transverse Mercator on 61.25°W
+    stvincent: { name: "Saint Vincent and the Grenadines", factory: () => d3.geoTransverseMercator().rotate([61.25, 0]), wrap: false, fit: true },
+    // Saint Kitts and Nevis: transverse Mercator on 62.7°W
+    stkitts: { name: "Saint Kitts and Nevis", factory: () => d3.geoTransverseMercator().rotate([62.7, 0]), wrap: false, fit: true },
+    // Antigua and Barbuda: transverse Mercator on 61.9°W
+    antigua: { name: "Antigua and Barbuda", factory: () => d3.geoTransverseMercator().rotate([61.9, 0]), wrap: false, fit: true },
+    // Samoa: transverse Mercator on 172.1°W
+    samoa: { name: "Samoa", factory: () => d3.geoTransverseMercator().rotate([172.1, 0]), wrap: false, fit: true },
+    // Tonga: transverse Mercator on 174.8°W
+    tonga: { name: "Tonga", factory: () => d3.geoTransverseMercator().rotate([174.8, 0]), wrap: false, fit: true },
+    // Vanuatu: transverse Mercator on 168.5°E
+    vanuatu: { name: "Vanuatu", factory: () => d3.geoTransverseMercator().rotate([-168.5, 0]), wrap: false, fit: true },
+    // Solomon Islands: transverse Mercator on 159.8°E
+    solomons: { name: "Solomon Islands", factory: () => d3.geoTransverseMercator().rotate([-159.8, 0]), wrap: false, fit: true },
+    // Fiji: transverse Mercator on 179.2°E (across the 180th meridian)
+    fiji: { name: "Fiji", factory: () => d3.geoTransverseMercator().rotate([-179.2, 0]), wrap: false, fit: true },
+    // Nauru: transverse Mercator on 166.93°E
+    nauru: { name: "Nauru", factory: () => d3.geoTransverseMercator().rotate([-166.93, 0]), wrap: false, fit: true },
+    // Tuvalu: transverse Mercator on 178°E
+    tuvalu: { name: "Tuvalu", factory: () => d3.geoTransverseMercator().rotate([-178.0, 0]), wrap: false, fit: true },
+    // Palau: transverse Mercator on 134.4°E
+    palau: { name: "Palau", factory: () => d3.geoTransverseMercator().rotate([-134.4, 0]), wrap: false, fit: true },
+    // Micronesia: transverse Mercator on 150.6°E
+    micronesia: { name: "Micronesia", factory: () => d3.geoTransverseMercator().rotate([-150.6, 0]), wrap: false, fit: true },
+    // the Marshall Islands: transverse Mercator on 166.6°E
+    marshalls: { name: "Marshall Islands", factory: () => d3.geoTransverseMercator().rotate([-166.6, 0]), wrap: false, fit: true },
+    // Kiribati: transverse Mercator on 186°E (174°W, across the 180th meridian)
+    kiribati: { name: "Kiribati", factory: () => d3.geoTransverseMercator().rotate([-186.0, 0]), wrap: false, fit: true },
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
@@ -1834,7 +1934,8 @@
   }
   function inBounds(b, [lon, lat]) {
     if (lat < b[0][1] - 0.01 || lat > b[1][1] + 0.01) return false;
-    if (b[0][0] <= b[1][0]) return lon >= b[0][0] - 0.01 && lon <= b[1][0] + 0.01;
+    // (also a shape stored past 180°, Fiji's Lau at 181°E or the Chathams, against a tap read as -179°)
+    if (b[0][0] <= b[1][0]) return [lon, lon + 360, lon - 360].some(l => l >= b[0][0] - 0.01 && l <= b[1][0] + 0.01);
     return lon >= b[0][0] - 0.01 || lon <= b[1][0] + 0.01; // crosses the date line
   }
 

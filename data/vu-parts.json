@@ -1,0 +1,283 @@
+[
+{
+"iso": "VU-MAP",
+"id": "VU-MAP",
+"name": "Malampa",
+"names": [
+"Malampa",
+"Malampa Province",
+"Province de Malampa"
+],
+"capitals": [
+"Lakatoro"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-MAP",
+"info": {
+"abbr": "MAP",
+"kind": "Province",
+"pop": 42499,
+"popYear": "2020",
+"area": 2852,
+"flag": true,
+"facts": {
+"known": "Malakula, Ambrym and Paama",
+"volcano": "Ambrym's lava lakes, Marum and Benbow",
+"kastom": "The Small Nambas and Big Nambas of Malakula, and Ambrym's rom dance"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "vu/VU-MAP",
+"anchorLL": [
+167.545,
+-16.368
+],
+"capLL": [
+[
+167.408,
+-16.108
+]
+]
+},
+{
+"iso": "VU-PAM",
+"id": "VU-PAM",
+"name": "Penama",
+"names": [
+"Penama",
+"Penama Province",
+"Province de Penama"
+],
+"capitals": [
+"Saratamata"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-PAM",
+"info": {
+"abbr": "PAM",
+"kind": "Province",
+"pop": 35607,
+"popYear": "2020",
+"area": 1214,
+"flag": true,
+"facts": {
+"known": "Pentecost, Ambae and Maewo",
+"kastom": "The Nagol land dive of Pentecost, the forerunner of bungee jumping",
+"volcano": "Ambae's Manaro Voui, which forced the island's evacuation in 2018"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "vu/VU-PAM",
+"anchorLL": [
+168.218,
+-15.874
+],
+"capLL": [
+[
+167.98,
+-15.29
+]
+]
+},
+{
+"iso": "VU-SAM",
+"id": "VU-SAM",
+"name": "Sanma",
+"names": [
+"Sanma",
+"Sanma Province",
+"Province de Sanma"
+],
+"capitals": [
+"Luganville"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-SAM",
+"info": {
+"abbr": "SAM",
+"kind": "Province",
+"pop": 60884,
+"popYear": "2020",
+"area": 4328,
+"flag": true,
+"facts": {
+"known": "Luganville on Espiritu Santo, the largest island",
+"dive": "The SS President Coolidge wreck and Million Dollar Point, where the US dumped equipment in 1946",
+"high": "Mount Tabwemasana, 1,879 m",
+"historic": "A major US base in the Second World War"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "vu/VU-SAM",
+"capLL": [
+[
+167.168,
+-15.512
+]
+]
+},
+{
+"iso": "VU-SEE",
+"id": "VU-SEE",
+"name": "Shefa",
+"names": [
+"Shefa",
+"Shefa Province",
+"Province de Shefa"
+],
+"capitals": [
+"Port Vila"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-SEE",
+"info": {
+"abbr": "SEE",
+"kind": "Province",
+"pop": 103987,
+"popYear": "2020",
+"area": 1464,
+"flag": true,
+"facts": {
+"demonym": "Ni-Vanuatu",
+"dialect": "Bislama, English and French (all official); over 100 local languages",
+"dish": "Lap lap (grated root vegetables baked in banana leaves)",
+"drink": "Kava, drunk at nakamals at dusk",
+"club": "Amicale FC and Galaxy FC",
+"landmark": "The Port Vila market and the National Museum",
+"historic": "The Anglo-French Condominium of the New Hebrides until independence in 1980",
+"known": "Port Vila, the capital, on Efate",
+"dive": "The Mele Cascades and Hideaway Island's underwater post office",
+"unesco": "Chief Roi Mata's Domain (UNESCO)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "vu/VU-SEE",
+"anchorLL": [
+168.399,
+-17.668
+],
+"capLL": [
+[
+168.321,
+-17.734
+]
+]
+},
+{
+"iso": "VU-TAE",
+"id": "VU-TAE",
+"name": "Tafea",
+"names": [
+"Tafea",
+"Tafea Province",
+"Province de Tafea"
+],
+"capitals": [
+"Isangel"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-TAE",
+"info": {
+"abbr": "TAE",
+"kind": "Province",
+"pop": 45714,
+"popYear": "2020",
+"area": 1627,
+"flag": true,
+"facts": {
+"known": "Tanna and the southern islands",
+"volcano": "Mount Yasur, one of the most accessible active volcanoes",
+"kastom": "The John Frum cargo cult and kastom villages of Tanna",
+"dive": "Aneityum's Mystery Island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "vu/VU-TAE",
+"anchorLL": [
+169.097,
+-18.788
+],
+"capLL": [
+[
+169.272,
+-19.54
+]
+]
+},
+{
+"iso": "VU-TOB",
+"id": "VU-TOB",
+"name": "Torba",
+"names": [
+"Torba",
+"Torba Province",
+"Province de Torba"
+],
+"capitals": [
+"Sola"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "VU-TOB",
+"info": {
+"abbr": "TOB",
+"kind": "Province",
+"pop": 11330,
+"popYear": "2020",
+"area": 812,
+"flag": true,
+"facts": {
+"known": "The Torres and Banks islands, the far north",
+"volcano": "Gaua's Mount Garet and its crater lake",
+"kastom": "The water music of the Banks islands' women"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "vu/VU-TOB",
+"anchorLL": [
+167.506,
+-14.237
+],
+"capLL": [
+[
+167.548,
+-13.87
+]
+]
+}
+]

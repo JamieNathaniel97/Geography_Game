@@ -1,0 +1,504 @@
+[
+{
+"iso": "BB-01",
+"id": "BB-01",
+"name": "Christ Church",
+"names": [
+"Christ Church",
+"Christ Church Parish",
+"Parish of Christ Church"
+],
+"capitals": [
+"Oistins"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-01",
+"info": {
+"abbr": "01",
+"kind": "Parish",
+"pop": 51184,
+"popYear": "2021",
+"area": 60,
+"flag": false,
+"facts": {
+"known": "Oistins and the south coast resorts",
+"beach": "Accra and Dover beaches",
+"heritage": "The Oistins Fish Fry on Friday nights",
+"company": "Grantley Adams International Airport"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "bb/BB-01",
+"anchorLL": [
+-59.523,
+13.091
+],
+"capLL": [
+[
+-59.539,
+13.064
+]
+]
+},
+{
+"iso": "BB-02",
+"id": "BB-02",
+"name": "Saint Andrew",
+"names": [
+"Saint Andrew",
+"St. Andrew",
+"St Andrew",
+"Saint Andrew Parish",
+"Parish of Saint Andrew"
+],
+"capitals": [
+"Belleplaine"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-02",
+"info": {
+"abbr": "02",
+"kind": "Parish",
+"pop": 5677,
+"popYear": "2021",
+"area": 33,
+"flag": false,
+"facts": {
+"known": "Belleplaine and the Scotland District",
+"high": "Mount Hillaby, 340 m, the highest point",
+"beach": "Barclays Park on the Atlantic"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "bb/BB-02",
+"anchorLL": [
+-59.582,
+13.258
+],
+"capLL": [
+[
+-59.586,
+13.246
+]
+]
+},
+{
+"iso": "BB-03",
+"id": "BB-03",
+"name": "Saint George",
+"names": [
+"Saint George",
+"St. George",
+"St George",
+"Saint George Parish",
+"Parish of Saint George"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-03",
+"info": {
+"abbr": "03",
+"kind": "Parish",
+"pop": 21940,
+"popYear": "2021",
+"area": 45,
+"flag": false,
+"facts": {
+"known": "The fertile central valley",
+"heritage": "Gun Hill Signal Station and its lion statue (1868)"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "bb/BB-03",
+"anchorLL": [
+-59.546,
+13.148
+],
+"capLL": []
+},
+{
+"iso": "BB-04",
+"id": "BB-04",
+"name": "Saint James",
+"names": [
+"Saint James",
+"St. James",
+"St James",
+"Saint James Parish",
+"Parish of Saint James"
+],
+"capitals": [
+"Holetown"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-04",
+"info": {
+"abbr": "04",
+"kind": "Parish",
+"pop": 24819,
+"popYear": "2021",
+"area": 34,
+"flag": false,
+"facts": {
+"known": "Holetown, where the English landed in 1627",
+"beach": "The 'Platinum Coast' of the west",
+"heritage": "St James Parish Church, among the oldest (1628)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "bb/BB-04",
+"anchorLL": [
+-59.627,
+13.222
+],
+"capLL": [
+[
+-59.638,
+13.187
+]
+]
+},
+{
+"iso": "BB-05",
+"id": "BB-05",
+"name": "Saint John",
+"names": [
+"Saint John",
+"St. John",
+"St John",
+"Saint John Parish",
+"Parish of Saint John"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-05",
+"info": {
+"abbr": "05",
+"kind": "Parish",
+"pop": 10417,
+"popYear": "2021",
+"area": 35,
+"flag": false,
+"facts": {
+"known": "The hills of the east",
+"heritage": "St John's Parish Church above the Atlantic",
+"beach": "Bath Beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "bb/BB-05",
+"anchorLL": [
+-59.508,
+13.183
+],
+"capLL": []
+},
+{
+"iso": "BB-06",
+"id": "BB-06",
+"name": "Saint Joseph",
+"names": [
+"Saint Joseph",
+"St. Joseph",
+"St Joseph",
+"Saint Joseph Parish",
+"Parish of Saint Joseph"
+],
+"capitals": [
+"Bathsheba"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-06",
+"info": {
+"abbr": "06",
+"kind": "Parish",
+"pop": 6698,
+"popYear": "2021",
+"area": 27,
+"flag": false,
+"facts": {
+"known": "Bathsheba on the Atlantic coast",
+"beach": "The Soup Bowl, Bathsheba's surf break",
+"heritage": "Andromeda Botanic Gardens and Hunte's Gardens"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "bb/BB-06",
+"anchorLL": [
+-59.553,
+13.218
+],
+"capLL": [
+[
+-59.527,
+13.215
+]
+]
+},
+{
+"iso": "BB-07",
+"id": "BB-07",
+"name": "Saint Lucy",
+"names": [
+"Saint Lucy",
+"St. Lucy",
+"St Lucy",
+"Saint Lucy Parish",
+"Parish of Saint Lucy"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-07",
+"info": {
+"abbr": "07",
+"kind": "Parish",
+"pop": 11136,
+"popYear": "2021",
+"area": 35,
+"flag": false,
+"facts": {
+"known": "The rugged north",
+"beach": "The Animal Flower Cave in the cliffs",
+"rum": "The St Nicholas Abbey plantation (1658), now a rum distillery",
+"heritage": "St Nicholas Abbey, a Jacobean mansion"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "bb/BB-07",
+"anchorLL": [
+-59.616,
+13.317
+],
+"capLL": []
+},
+{
+"iso": "BB-08",
+"id": "BB-08",
+"name": "Saint Michael",
+"names": [
+"Saint Michael",
+"St. Michael",
+"St Michael",
+"Saint Michael Parish",
+"Parish of Saint Michael"
+],
+"capitals": [
+"Bridgetown"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-08",
+"info": {
+"abbr": "08",
+"kind": "Parish",
+"pop": 77394,
+"popYear": "2021",
+"area": 38,
+"flag": false,
+"facts": {
+"demonym": "Barbadian (Bajan)",
+"dialect": "English (official); Bajan Creole",
+"dish": "Cou-cou and flying fish, the national dish",
+"drink": "Mount Gay rum and Banks beer",
+"club": "Barbados Defence Force SC",
+"landmark": "Parliament Buildings, among the oldest in the Commonwealth",
+"unesco": "Historic Bridgetown and its Garrison",
+"heritage": "The Garrison Savannah and George Washington House (1751)",
+"historic": "A republic since 30 November 2021; independent since 1966",
+"known": "Bridgetown, the capital and port",
+"rum": "Kensington Oval, home of West Indies cricket",
+"person": "Rihanna, born in Saint Michael"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "bb/BB-08",
+"anchorLL": [
+-59.603,
+13.119
+],
+"capLL": [
+[
+-59.617,
+13.097
+]
+]
+},
+{
+"iso": "BB-09",
+"id": "BB-09",
+"name": "Saint Peter",
+"names": [
+"Saint Peter",
+"St. Peter",
+"St Peter",
+"Saint Peter Parish",
+"Parish of Saint Peter"
+],
+"capitals": [
+"Speightstown"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-09",
+"info": {
+"abbr": "09",
+"kind": "Parish",
+"pop": 13565,
+"popYear": "2021",
+"area": 31,
+"flag": false,
+"facts": {
+"known": "Speightstown, once 'Little Bristol'",
+"rum": "The Mount Gay rum distillery's estate",
+"beach": "Mullins Bay"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "bb/BB-09",
+"anchorLL": [
+-59.627,
+13.265
+],
+"capLL": [
+[
+-59.643,
+13.25
+]
+]
+},
+{
+"iso": "BB-10",
+"id": "BB-10",
+"name": "Saint Philip",
+"names": [
+"Saint Philip",
+"St. Philip",
+"St Philip",
+"Saint Philip Parish",
+"Parish of Saint Philip"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-10",
+"info": {
+"abbr": "10",
+"kind": "Parish",
+"pop": 32130,
+"popYear": "2021",
+"area": 60,
+"flag": false,
+"facts": {
+"known": "The flat south-east",
+"beach": "Crane Beach",
+"heritage": "Sunbury Plantation House",
+"rum": "Foursquare rum distillery"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "bb/BB-10",
+"anchorLL": [
+-59.468,
+13.137
+],
+"capLL": []
+},
+{
+"iso": "BB-11",
+"id": "BB-11",
+"name": "Saint Thomas",
+"names": [
+"Saint Thomas",
+"St. Thomas",
+"St Thomas",
+"Saint Thomas Parish",
+"Parish of Saint Thomas"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BB-11",
+"info": {
+"abbr": "11",
+"kind": "Parish",
+"pop": 14130,
+"popYear": "2021",
+"area": 34,
+"flag": false,
+"facts": {
+"known": "The green interior",
+"heritage": "Harrison's Cave, a limestone cave reached by tram",
+"rum": "Sugar estates of the interior"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "bb/BB-11",
+"anchorLL": [
+-59.594,
+13.186
+],
+"capLL": []
+}
+]

@@ -31,9 +31,30 @@ T.run(async () => {
   T.metric("parts opening their card", ok);
   // a disputed area that isn't a part (Kosovo on Serbia's map, Guantánamo Bay on Cuba's, Transnistria on Moldova's): a tap on it opens its own dispute card
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
-    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"],
+    sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"], lb: [[35.688, 33.3], "Shebaa Farms"], sy: [[35.729, 33.034], "Golan Heights"],
+    sr: [[-57.394, 2.430], "Tigri Area (New River Triangle)"],
+    bz: [[-88.288, 16.129], "Sapodilla Cayes"],
+    vu: [[171.73, -22.374], "Matthew and Hunter Islands"],
+    cy: [[[33.81, 35.344], "Northern Cyprus"], [[32.931, 35.085], "Cyprus UN buffer zone"]],
+    il: [[[35.267, 32.159], "West Bank"], [[34.40, 31.45], "Gaza Strip"], [[35.744, 32.958], "Golan Heights"]],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
     ge: [[[41.2, 43.0], "Abkhazia"], [[44.0, 42.35], "South Ossetia"]] }[D];
+  // a grey area with its own card that isn't disputed (Cyprus's UK bases, v28): the card says whose it is
+  for (const G of { cy: [[[32.936, 34.637], "Akrotiri"], [[33.76, 35.026], "Dhekelia"]] }[D] || []) {
+    m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw();
+    await settle(); const p = m.projection()(G[0]); T.tap(p[0], p[1]); await W(300);
+    T.check(`a tap on ${G[1]} opens its card (whose it is)`, T.card() === G[1] && $("lcSub").textContent === "Territory", T.card() + " · " + $("lcSub").textContent);
+    T.check(`${G[1]} isn't one of the parts`, !GG.debug.geo.countries.some(c => c.name === G[1]));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
+  // a dispute inside a part (governed by this country): the part's card, with the dispute added (Bhutan's Doklam, v27)
+  const DSPIN = { bt: [[89.086, 27.57], "Haa", "Doklam (Chumbi salient)"], gy: [[-60.0, 6.0], "Cuyuni-Mazaruni", "Guayana Esequiba"] }[D];
+  if (DSPIN) {
+    m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw();
+    await settle(); const p = m.projection()(DSPIN[0]); T.tap(p[0], p[1]); await W(300);
+    T.check(`a tap on ${DSPIN[2]} opens ${DSPIN[1]}'s card with the dispute on it`, T.card() === DSPIN[1] && $("lcMain").textContent.includes(DSPIN[2]), T.card() + " · " + $("lcMain").textContent.slice(0, 120));
+    if (!$("learnCard").hidden) $("lcClose").click();
+  }
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(DSP[0]); T.tap(p[0], p[1]); await W(300);
@@ -69,6 +90,55 @@ T.run(async () => {
     bj: [[[2.43, 6.37], "Littoral"]],
     bf: [[[-1.54, 12.37], "Kadiogo"]],
     td: [[[15.05, 12.12], "N'Djamena"]],
+    lb: [[[35.505, 33.885], "Beirut"], [[35.6, 33.75], "Mount Lebanon"], [[35.65, 34.0], "Keserwan-Jbeil"]],
+    sy: [[[36.29, 33.51], "Damascus"], [[36.6, 33.4], "Rif Dimashq"], [[35.85, 33.1], "Quneitra"], [[37.2, 36.2], "Aleppo"]],
+    ye: [[[51.97, 13.71], "Socotra"], [[44.21, 15.36], "Sanaa City"], [[44.6, 15.6], "Sanaa"], [[45.0, 12.85], "Aden"]],
+    il: [[[34.78, 32.08], "Tel Aviv"], [[35.1, 31.75], "Jerusalem"], [[34.9, 30.5], "Southern"]],
+    ps: [[[34.46, 31.51], "Gaza"], [[34.30, 31.34], "Khan Yunis"], [[35.33, 31.803], "Jerusalem"], [[35.1, 31.5], "Hebron"]],
+    bt: [[[89.64, 27.47], "Thimphu"], [[89.35, 27.5], "Paro"], [[90.2, 28.21], "Gasa"]],
+    tl: [[[124.3, -9.3], "Oecusse"], [[125.6, -8.24], "Atauro"], [[125.57, -8.58], "Dili"], [[127.0, -8.5], "Lautém"]],
+    tj: [[[68.78, 38.56], "Dushanbe"], [[70.592, 39.831], "Sughd"], [[72.5, 38.0], "Gorno-Badakhshan"], [[70.0, 39.0], "Districts of Republican Subordination"]],
+    tm: [[[58.38, 37.95], "Ashgabat"], [[59.5, 38.8], "Ahal"], [[55.0, 40.0], "Balkan"], [[59.6, 41.5], "Daşoguz"]],
+    kp: [[[125.75, 39.03], "Pyongyang"], [[125.3, 38.75], "Nampo"], [[126.5, 38.0], "Kaesong"], [[130.4, 42.3], "Rason"]],
+    lu: [[[6.13, 49.61], "Luxembourg"], [[6.15, 49.93], "Vianden"], [[5.98, 49.50], "Esch-sur-Alzette"]],
+    mt: [[[14.336, 36.012], "Gozo"], [[14.512, 35.897], "Port"], [[14.49, 35.912], "Eastern"], [[14.40, 35.855], "Western"]],
+    me: [[[19.26, 42.44], "Podgorica"], [[18.70, 42.43], "Tivat"], [[18.77, 42.42], "Kotor"], [[19.23, 42.33], "Zeta"]],
+    xk: [[[21.17, 42.66], "Pristina"], [[20.74, 42.21], "Prizren"], [[20.87, 42.95], "Mitrovica"]],
+    cy: [[[33.37, 35.10], "Nicosia"], [[33.0, 34.75], "Limassol"], [[33.98, 35.03], "Famagusta"]],
+    li: [[[9.521, 47.141], "Vaduz"], [[9.536, 47.24], "Schellenberg"], [[9.545, 47.185], "Planken"]],
+    ad: [[[1.522, 42.507], "Andorra la Vella"], [[1.55, 42.505], "Escaldes-Engordany"], [[1.65, 42.58], "Canillo"]],
+    sm: [[[12.4396, 43.93], "City of San Marino"], [[12.4731, 43.971], "Serravalle"], [[12.477, 43.9185], "Montegiardino"]],
+    bh: [[[50.77, 25.66], "Southern"], [[50.586, 26.223], "Capital"], [[50.611, 26.257], "Muharraq"], [[50.50, 26.15], "Northern"]],
+    qa: [[[51.53, 25.29], "Doha"], [[51.2, 26.0], "Al Shamal"], [[51.0, 25.3], "Al-Shahaniya"]],
+    bn: [[[115.15, 4.55], "Temburong"], [[114.94, 4.89], "Brunei-Muara"], [[114.4, 4.4], "Belait"]],
+    sg: [[[103.852, 1.287], "Central"], [[103.945, 1.353], "East"], [[103.786, 1.437], "North"], [[103.70, 1.34], "West"]],
+    mv: [[[73.52, 4.62], "Kaafu"], [[73.509, 4.175], "Malé"], [[73.17, -0.635], "Addu"], [[72.995, 5.115], "Baa"], [[73.44, -0.29], "Gnaviyani"]],
+    mc: [[[7.4240, 43.7344], "La Condamine"], [[7.4178, 43.7282], "Fontvieille"], [[7.4147, 43.7319], "Jardin Exotique"], [[7.4318, 43.7447], "Larvotto"], [[7.4275, 43.7416], "Monte-Carlo"], [[7.4178, 43.7366], "Les Moneghetti"], [[7.4227, 43.7313], "Monaco-Ville"], [[7.4332, 43.7488], "La Rousse"]],
+    va: [[[12.45371, 41.90219], "St Peter's Basilica"], [[12.45736, 41.90223], "St Peter's Square"], [[12.45574, 41.90328], "Apostolic Palace"], [[12.45439, 41.90293], "Sistine Chapel"], [[12.45466, 41.90492], "Vatican Museums"], [[12.45124, 41.90234], "Governorate Palace"], [[12.45251, 41.90414], "Casina Pio IV"], [[12.45126, 41.90091], "Vatican railway station"], [[12.44967, 41.90238], "Pontifical Ethiopian College"], [[12.45145, 41.90376], "Vatican Gardens and grounds"]],
+    sr: [[[-55.2, 5.83], "Paramaribo"], [[-55.0, 3.0], "Sipaliwini"], [[-55.25, 5.70], "Wanica"]],
+    gy: [[[-60.0, 6.0], "Cuyuni-Mazaruni"], [[-59.3, 5.0], "Potaro-Siparuni"], [[-58.15, 6.80], "Demerara-Mahaica"], [[-59.5, 3.0], "Upper Takutu-Upper Essequibo"]],
+    bz: [[[-88.2, 17.5], "Belize"], [[-88.95, 16.3], "Toledo"], [[-87.95, 17.92], "Belize"], [[-88.4, 18.3], "Corozal"]],
+    jm: [[[-76.79, 17.97], "Kingston"], [[-76.75, 18.06], "Saint Andrew"], [[-77.92, 18.45], "Saint James"]],
+    tt: [[[-61.51, 10.66], "Port of Spain"], [[-61.28, 10.635], "Arima"], [[-61.46, 10.28], "San Fernando"], [[-60.7, 11.25], "Tobago"]],
+    bs: [[[-77.34, 25.06], "New Providence"], [[-76.635, 25.5], "Harbour Island"], [[-76.815, 25.52], "Spanish Wells"], [[-79.27, 25.7], "Bimini"], [[-74.84, 23.67], "Rum Cay"], [[-74.48, 24.05], "San Salvador"], [[-75.7, 22.4], "Ragged Island"], [[-73.0, 22.38], "Mayaguana"], [[-77.8, 25.6], "Berry Islands"], [[-73.95, 22.35], "Acklins"], [[-74.2, 22.75], "Crooked Island"]],
+    bb: [[[-59.5517, 13.2135], "Saint Joseph"], [[-59.5808, 13.2625], "Saint Andrew"], [[-59.6288, 13.2595], "Saint Peter"], [[-59.6150, 13.3075], "Saint Lucy"], [[-59.6348, 13.1865], "Saint James"], [[-59.6061, 13.1265], "Saint Michael"], [[-59.5339, 13.0895], "Christ Church"], [[-59.4700, 13.1375], "Saint Philip"], [[-59.5046, 13.1770], "Saint John"], [[-59.5452, 13.1375], "Saint George"], [[-59.5897, 13.1865], "Saint Thomas"]],
+    gd: [[[-61.7214, 12.0545], "Saint George"], [[-61.6609, 12.0555], "Saint David"], [[-61.6482, 12.1245], "Saint Andrew"], [[-61.6369, 12.2070], "Saint Patrick"], [[-61.6830, 12.1920], "Saint Mark"], [[-61.7033, 12.1425], "Saint John"], [[-61.4414, 12.4875], "Carriacou and Petite Martinique"], [[-61.45, 12.48], "Carriacou and Petite Martinique"]],
+    dm: [[[-61.3095, 15.2640], "Saint Patrick"], [[-61.2934, 15.4220], "Saint David"], [[-61.3566, 15.5480], "Saint Andrew"], [[-61.4408, 15.5705], "Saint John"], [[-61.4406, 15.4985], "Saint Peter"], [[-61.3824, 15.4410], "Saint Joseph"], [[-61.3673, 15.3660], "Saint Paul"], [[-61.3508, 15.3040], "Saint George"], [[-61.3648, 15.2490], "Saint Luke"], [[-61.3622, 15.2245], "Saint Mark"]],
+    lc: [[[-61.0070, 13.9130], "Anse la Raye"], [[-61.0285, 13.8950], "Canaries"], [[-60.9918, 13.9600], "Castries"], [[-61.0380, 13.8045], "Choiseul"], [[-60.9241, 13.9185], "Dennery"], [[-60.9284, 14.0340], "Gros Islet"], [[-61.0036, 13.7900], "Laborie"], [[-60.9390, 13.8280], "Micoud"], [[-61.0302, 13.8485], "Soufrière"], [[-60.9591, 13.7770], "Vieux Fort"]],
+    vc: [[[-61.2306, 13.0135], "Grenadines"], [[-61.2282, 13.2025], "Saint Andrew"], [[-61.1892, 13.1715], "Saint George"], [[-61.1478, 13.2825], "Charlotte"], [[-61.2020, 13.3200], "Saint David"], [[-61.2533, 13.2250], "Saint Patrick"], [[-61.3, 12.7], "Grenadines"]],
+    kn: [[[-62.6068, 17.1355], "Saint Paul Charlestown"], [[-62.5937, 17.1160], "Saint John Figtree"], [[-62.5554, 17.1255], "Saint George Gingerland"], [[-62.5660, 17.1695], "Saint James Windward"], [[-62.6048, 17.1610], "Saint Thomas Lowland"], [[-62.8366, 17.3885], "Saint Paul Capisterre"], [[-62.8348, 17.3575], "Saint Anne Sandy Point"], [[-62.7980, 17.3335], "Saint Thomas Middle Island"], [[-62.7486, 17.3115], "Trinity Palmetto Point"], [[-62.6701, 17.2700], "Saint George Basseterre"], [[-62.7085, 17.3200], "Saint Peter Basseterre"], [[-62.7270, 17.3490], "Saint Mary Cayon"], [[-62.7609, 17.3575], "Christ Church Nichola Town"], [[-62.7945, 17.3835], "Saint John Capisterre"]],
+    ag: [[[-61.7716, 17.0305], "Saint Paul"], [[-61.7074, 17.0660], "Saint Philip"], [[-61.7430, 17.1040], "Saint Peter"], [[-61.7821, 17.1195], "Saint George"], [[-61.8420, 17.1060], "Saint John"], [[-61.8575, 17.0540], "Saint Mary"], [[-61.7815, 17.6380], "Barbuda"], [[-62.3452, 16.9360], "Redonda"], [[-61.8, 17.63], "Barbuda"], [[-62.345, 16.94], "Redonda"]],
+    ws: [[[-172.3177, -13.5260], "Gaga'emauga"], [[-172.5143, -13.5610], "Gaga'ifomauga"], [[-172.7023, -13.5535], "Vaisigano"], [[-172.6221, -13.6415], "Satupa'itea"], [[-172.4807, -13.7190], "Palauli"], [[-172.2364, -13.6740], "Fa'asaleleaga"], [[-171.6261, -13.9495], "Atua"], [[-171.5401, -13.9590], "Va'a-o-Fonoti"], [[-171.7541, -13.9185], "Tuamasaga"], [[-171.9242, -13.8900], "A'ana"], [[-172.0160, -13.8720], "Aiga-i-le-Tai"]],
+    to: [[[-175.2, -21.15], "Tongatapu"], [[-174.0, -18.65], "Vava'u"], [[-174.4, -19.8], "Ha'apai"], [[-174.95, -21.38], "'Eua"], [[-175.63, -15.6], "Niuas"], [[-173.8, -15.95], "Niuas"]],
+    vu: [[[168.35, -17.65], "Shefa"], [[169.3, -19.5], "Tafea"], [[167.1, -15.4], "Sanma"], [[167.6, -13.9], "Torba"]],
+    sb: [[[159.95, -9.435], "Honiara"], [[160.1, -9.7], "Guadalcanal"], [[162.6, -11.6], "Temotu"], [[160.9, -8.8], "Malaita"], [[160.3, -11.65], "Rennell and Bellona"]],
+    fj: [[[178.44, -18.13], "Rewa"], [[179.3, -16.62], "Cakaudrove"], [[180.1, -16.85], "Cakaudrove"], [[179.39, -16.45], "Macuata"], [[181.2, -18.25], "Lau"], [[181.3, -19.2], "Lau"], [[179.05, -17.75], "Lomaiviti"], [[177.3, -15.95], "Rotuma"], [[177.6, -17.6], "Ba"]],
+    nr: [[[166.9400, -0.5458], "Meneng"], [[166.9269, -0.5354], "Buada"], [[166.9441, -0.5313], "Anibare"], [[166.9530, -0.5185], "Ijuw"], [[166.9513, -0.5135], "Anabar"], [[166.9438, -0.5111], "Anetan"], [[166.9375, -0.5120], "Ewa"], [[166.9321, -0.5161], "Baiti"], [[166.9309, -0.5209], "Uaboe"], [[166.9265, -0.5233], "Nibok"], [[166.9173, -0.5260], "Denigomodu"], [[166.9135, -0.5356], "Aiwo"], [[166.9223, -0.5476], "Yaren"], [[166.9173, -0.5429], "Boe"]],
+    tv: [[[179.19, -8.5], "Funafuti"], [[176.32, -6.29], "Nanumanga"], [[176.1, -5.67], "Nanumea"], [[179.51, -10.77], "Niulakita"], [[177.34, -6.1], "Niutao"], [[177.16, -7.24], "Nui"], [[178.38, -8.05], "Nukufetau"], [[179.84, -9.4], "Nukulaelae"], [[178.68, -7.48], "Vaitupu"]],
+    pw: [[[134.2607, 7.0270], "Peleliu"], [[134.4441, 7.2695], "Koror"], [[134.5595, 7.5315], "Ngeremlengui"], [[134.5352, 7.4765], "Ngatpang"], [[134.5306, 7.4350], "Aimeliik"], [[134.5558, 7.3945], "Airai"], [[134.5934, 7.4580], "Ngchesar"], [[134.6135, 7.5180], "Melekeok"], [[134.6325, 7.5650], "Ngiwal"], [[134.6496, 7.6340], "Ngaraard"], [[134.6402, 7.7080], "Ngarchelong"], [[134.5884, 7.5950], "Ngardmau"], [[133.5426, 7.1115], "Hatohobei"], [[133.7753, 7.6080], "Sonsorol"], [[134.1577, 6.9140], "Angaur"], [[134.7073, 8.0685], "Kayangel"]],
+    fm: [[[138.13, 9.52], "Yap"], [[151.8, 7.4], "Chuuk"], [[158.22, 6.88], "Pohnpei"], [[162.97, 5.32], "Kosrae"], [[154.78, 1.07], "Pohnpei"]],
+    mh: [[[167.28, 9.06], "Kwajalein"], [[165.55, 11.58], "Bikini and Kili"], [[166.87, 11.16], "Rongelap"], [[169.15, 9.93], "Likiep"], [[167.38, 8.31], "Lib"], [[168.22, 7.96], "Namu"], [[168.76, 7.44], "Ailinglaplap"], [[169.92, 10.34], "Ailuk"], [[171.74, 7.11], "Arno"], [[171.16, 8.31], "Aur"], [[168.71, 4.61], "Ebon"], [[161.65, 10.72], "Enewetak"], [[168.98, 7.76], "Jabat"], [[166.25, 8.94], "Lae"], [[171.21, 7.11], "Majuro"], [[170.87, 10.28], "Mejit"], [[168.11, 5.62], "Namdrik"], [[165.76, 8.93], "Ujae"], [[169.41, 12.92], "Utirik"], [[166.01, 10.1], "Wotho"], [[169.57, 6.02], "Jaluit"], [[171.94, 6.05], "Mili"], [[171.04, 8.8], "Maloelap"], [[170.24, 9.45], "Wotje"]],
+    ki: [[[173.0, 1.4], "Gilbert Islands"], [[169.53, -0.86], "Gilbert Islands"], [[187.6, -3.6], "Phoenix Islands"], [[202.5, 1.9], "Line Islands"], [[200.6, 3.9], "Line Islands"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];
@@ -129,7 +199,7 @@ T.run(async () => {
   saved.forEach((f, c) => { c.feature = f; });
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
   const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
-    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"] }[D];
+    er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"], tj: ["Gorno-Badakhshan", "Вилояти Мухтори Кӯҳистони Бадахшон"], kp: ["Ryanggang", "량강도"], xk: ["Peja", "Пећки округ"], cy: ["Paphos", "Πάφος"], bn: ["Tutong", "داءيره توتوڠ"], sg: ["Central", "மத்திய வட்டாரம்"], mv: ["Malé", "މާލެ"] }[D];
   if (SCRIPT) {
     const c = g.countries.find(x => x.name === SCRIPT[0]);
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw(); // (back to the whole map: the tap test above left it zoomed in)
@@ -138,11 +208,26 @@ T.run(async () => {
     const fam = `16px "${SCRIPT[2] || "GQ Scripts"}"`; // (Taiwan's Traditional Chinese has its own family, "GQ TC")
     await document.fonts.load(fam, SCRIPT[1]);
     T.check(`${SCRIPT[0]}'s card shows its name in its own script, and the font has it`, txt.includes(SCRIPT[1]) && document.fonts.check(fam, SCRIPT[1]), txt.slice(0, 80));
+    // (and readable in both themes: the name's colour stands out from the card's background, light and dark; Israel's Hebrew, v26)
+    const nat = $("learnCard").querySelector(".native"), lum = c => { const v = (c.match(/[\d.]+/g) || []).slice(0, 3).map(Number); return v.length < 3 ? NaN : 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+    const bgOf = el => { for (; el; el = el.parentElement) { const b = getComputedStyle(el).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; } return "rgb(255, 255, 255)"; };
+    for (const th of ["light", "dark"]) {
+      document.documentElement.dataset.theme = th; await W(150);
+      const d = nat ? Math.abs(lum(getComputedStyle(nat).color) - lum(bgOf(nat))) : 0;
+      T.check(`…readable in the ${th} theme`, d > 90, `${nat && getComputedStyle(nat).color} on ${nat && bgOf(nat)}`);
+    }
+    delete document.documentElement.dataset.theme; await W(100);
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // 5. a map's region filter (Bosnia's two entities): each filter shows just its own parts
   const GRP = { ba: [["fbih", 10], ["rs", 1]], iq: [["krd", 4], ["fed", 15]],
     ly: [["tri", 9], ["cyr", 7], ["fez", 6]],
+    ps: [["wb", 11], ["gz", 5]],
+    li: [["ob", 6], ["ub", 5]],
+    jm: [["cw", 5], ["mx", 5], ["sy", 4]],
+    kn: [["sk", 9], ["nv", 5]],
+    fj: [["c", 5], ["e", 4], ["n", 3], ["w", 3]],
+    mh: [["rt", 10], ["rl", 14]],
     so: [["sl", 5], ["fed", 13]],
     mw: [["n", 6], ["c", 9], ["s", 13]],
     sl: [["e", 3], ["n", 4], ["nw", 3], ["s", 4], ["w", 2]],

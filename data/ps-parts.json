@@ -1,0 +1,850 @@
+[
+{
+"iso": "PS-BTH",
+"id": "PS-BTH",
+"name": "Bethlehem",
+"names": [
+"Bethlehem",
+"Bethlehem Governorate",
+"Bayt Lahm",
+"Beit Lahm"
+],
+"capitals": [
+"Bethlehem",
+"Bayt Lahm",
+"Beit Lahm"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-BTH",
+"info": {
+"abbr": "BTH",
+"kind": "Governorate",
+"pop": 244704,
+"popYear": "2023",
+"area": 655,
+"flag": false,
+"facts": {
+"known": "Bethlehem, where Jesus was born",
+"holy": "The Church of the Nativity (UNESCO)",
+"unesco": "The Church of the Nativity and the Pilgrimage Route",
+"craft": "Olive-wood carving and mother-of-pearl",
+"camp": "Dheisheh and Aida refugee camps",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة بيت لحم · בית לחם",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel",
+"Jordan"
+],
+"areaRank": 3,
+"of": 16
+},
+"flagKey": "ps/PS-BTH",
+"capLL": [
+[
+35.202,
+31.705
+]
+]
+},
+{
+"iso": "PS-DEB",
+"id": "PS-DEB",
+"name": "Deir al-Balah",
+"names": [
+"Deir al-Balah",
+"Deir al-Balah Governorate",
+"Deir Al Balah",
+"Dayr al-Balah"
+],
+"capitals": [
+"Deir al-Balah",
+"Deir Al Balah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-DEB",
+"info": {
+"abbr": "DEB",
+"kind": "Governorate",
+"pop": 319208,
+"popYear": "2023",
+"area": 57,
+"flag": false,
+"facts": {
+"known": "Deir al-Balah and its date palms",
+"craft": "Dates of Deir al-Balah",
+"camp": "Nuseirat, Bureij and Maghazi refugee camps",
+"historic": "Under Israeli bombardment and ground operations in the war since October 2023; most of the population has been displaced",
+"local": "محافظة دير البلح · דיר אל-בלח",
+"lang": "Arabic and Hebrew",
+"region": "Gaza Strip"
+},
+"coastal": true,
+"borders": [
+"Israel"
+],
+"areaRank": 16,
+"of": 16
+},
+"flagKey": "ps/PS-DEB",
+"anchorLL": [
+34.375,
+31.432
+],
+"capLL": [
+[
+34.35,
+31.417
+]
+]
+},
+{
+"iso": "PS-GZA",
+"id": "PS-GZA",
+"name": "Gaza",
+"names": [
+"Gaza",
+"Gaza Governorate",
+"Gaza City Governorate",
+"Ghazzah"
+],
+"capitals": [
+"Gaza City",
+"Gaza"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-GZA",
+"info": {
+"abbr": "GZA",
+"kind": "Governorate",
+"pop": 749100,
+"popYear": "2023",
+"area": 75,
+"flag": false,
+"facts": {
+"known": "Gaza City, the largest city in the Gaza Strip",
+"historic": "Under Israeli bombardment and ground operations in the war since October 2023; most of the population has been displaced",
+"holy": "The Great Mosque of Gaza (badly damaged in 2023)",
+"craft": "Gaza's fishing port and sumagiyya",
+"camp": "Al-Shati (Beach) refugee camp",
+"local": "محافظة غزة · עזה",
+"lang": "Arabic and Hebrew",
+"region": "Gaza Strip"
+},
+"coastal": true,
+"borders": [
+"Israel"
+],
+"areaRank": 13,
+"of": 16
+},
+"flagKey": "ps/PS-GZA",
+"anchorLL": [
+34.451,
+31.5
+],
+"notTypo": [
+"North Gaza"
+],
+"capLL": [
+[
+34.467,
+31.517
+]
+]
+},
+{
+"iso": "PS-HBN",
+"id": "PS-HBN",
+"name": "Hebron",
+"names": [
+"Hebron",
+"Hebron Governorate",
+"Al-Khalil"
+],
+"capitals": [
+"Hebron",
+"Al-Khalil"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-HBN",
+"info": {
+"abbr": "HBN",
+"kind": "Governorate",
+"pop": 822435,
+"popYear": "2023",
+"area": 1000,
+"flag": false,
+"facts": {
+"known": "Hebron, the largest city in the West Bank, and its industries",
+"holy": "The Cave of the Patriarchs (Ibrahimi Mosque), holy to Jews and Muslims",
+"unesco": "Hebron/Al-Khalil Old Town",
+"craft": "Hebron glass and ceramics, and grapes",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة الخليل · חברון",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 1,
+"of": 16
+},
+"flagKey": "ps/PS-HBN",
+"capLL": [
+[
+35.095,
+31.532
+]
+]
+},
+{
+"iso": "PS-JEN",
+"id": "PS-JEN",
+"name": "Jenin",
+"names": [
+"Jenin",
+"Jenin Governorate",
+"Janin"
+],
+"capitals": [
+"Jenin",
+"Janin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-JEN",
+"info": {
+"abbr": "JEN",
+"kind": "Governorate",
+"pop": 352875,
+"popYear": "2023",
+"area": 583,
+"flag": false,
+"facts": {
+"known": "Jenin and the farms of the Marj Ibn Amer plain",
+"camp": "Jenin refugee camp, the scene of the 2002 battle and raids since",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة جنين · ג'נין",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 6,
+"of": 16
+},
+"flagKey": "ps/PS-JEN",
+"capLL": [
+[
+35.3,
+32.461
+]
+]
+},
+{
+"iso": "PS-JRH",
+"id": "PS-JRH",
+"name": "Jericho",
+"names": [
+"Jericho",
+"Jericho Governorate",
+"Jericho and al-Aghwar",
+"Jericho & Al Aghwar",
+"Ariha"
+],
+"capitals": [
+"Jericho",
+"Ariha"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-JRH",
+"info": {
+"abbr": "JRH",
+"kind": "Governorate",
+"pop": 55268,
+"popYear": "2023",
+"area": 593,
+"flag": false,
+"facts": {
+"known": "Jericho, one of the oldest cities, about 250 m below sea level",
+"holy": "Hisham's Palace and the Mount of Temptation",
+"unesco": "Ancient Jericho/Tell es-Sultan",
+"craft": "Dates and bananas of the Jordan Valley",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة أريحا والأغوار · יריחו",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Jordan"
+],
+"areaRank": 5,
+"of": 16
+},
+"flagKey": "ps/PS-JRH",
+"anchorLL": [
+35.472,
+31.858
+],
+"capLL": [
+[
+35.444,
+31.857
+]
+]
+},
+{
+"iso": "PS-JEM",
+"id": "PS-JEM",
+"name": "Jerusalem",
+"names": [
+"Jerusalem",
+"Jerusalem Governorate",
+"Al-Quds",
+"Quds"
+],
+"capitals": [
+"Jerusalem",
+"Al-Quds"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-JEM",
+"info": {
+"abbr": "JEM",
+"kind": "Governorate",
+"pop": 492340,
+"popYear": "2023",
+"area": 349,
+"flag": false,
+"facts": {
+"demonym": "Palestinian; Jerusalemite",
+"dialect": "Palestinian Arabic",
+"dish": "Maqluba and musakhan",
+"drink": "Arabic coffee with cardamom and mint tea",
+"club": "Hilal Al-Quds",
+"holy": "The Al-Aqsa Mosque and the Dome of the Rock, and the Church of the Holy Sepulchre",
+"unesco": "The Old City of Jerusalem and its walls",
+"historic": "East Jerusalem, held by Israel since 1967 and annexed in 1980; Palestine calls it its capital",
+"known": "East Jerusalem's Old City",
+"craft": "Jerusalem's ka'ak bread with sesame",
+"camp": "Shu'fat refugee camp",
+"local": "محافظة القدس · ירושלים",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"capNote": "Jerusalem (the governorate's offices are at al-Ram)",
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 8,
+"of": 16
+},
+"flagKey": "ps/PS-JEM",
+"anchorLL": [
+35.319,
+31.796
+],
+"capLL": [
+[
+35.235,
+31.778
+]
+]
+},
+{
+"iso": "PS-KYS",
+"id": "PS-KYS",
+"name": "Khan Yunis",
+"names": [
+"Khan Yunis",
+"Khan Yunis Governorate",
+"Khan Younis",
+"Khan Younes"
+],
+"capitals": [
+"Khan Yunis",
+"Khan Younis"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-KYS",
+"info": {
+"abbr": "KYS",
+"kind": "Governorate",
+"pop": 438557,
+"popYear": "2023",
+"area": 110,
+"flag": false,
+"facts": {
+"known": "Khan Yunis, the second city of the Gaza Strip",
+"camp": "Khan Yunis refugee camp",
+"historic": "Under Israeli bombardment and ground operations in the war since October 2023; most of the population has been displaced",
+"local": "محافظة خان يونس · ח'אן יונס",
+"lang": "Arabic and Hebrew",
+"region": "Gaza Strip"
+},
+"coastal": true,
+"borders": [
+"Israel"
+],
+"areaRank": 12,
+"of": 16
+},
+"flagKey": "ps/PS-KYS",
+"anchorLL": [
+34.308,
+31.352
+],
+"capLL": [
+[
+34.303,
+31.346
+]
+]
+},
+{
+"iso": "PS-NBS",
+"id": "PS-NBS",
+"name": "Nablus",
+"names": [
+"Nablus",
+"Nablus Governorate",
+"Nabulus"
+],
+"capitals": [
+"Nablus",
+"Nabulus"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-NBS",
+"info": {
+"abbr": "NBS",
+"kind": "Governorate",
+"pop": 431584,
+"popYear": "2023",
+"area": 598,
+"flag": false,
+"facts": {
+"known": "Nablus, the commercial centre of the north",
+"craft": "Knafeh (cheese pastry) and Nabulsi olive-oil soap",
+"holy": "Jacob's Well and Mount Gerizim of the Samaritans",
+"camp": "Balata, the largest refugee camp in the West Bank",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة نابلس · שכם",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 16
+},
+"flagKey": "ps/PS-NBS",
+"capLL": [
+[
+35.262,
+32.222
+]
+]
+},
+{
+"iso": "PS-NGZ",
+"id": "PS-NGZ",
+"name": "North Gaza",
+"names": [
+"North Gaza",
+"North Gaza Governorate",
+"Gaza North",
+"Northern Gaza"
+],
+"capitals": [
+"Jabalia",
+"Jabalia"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-NGZ",
+"info": {
+"abbr": "NGZ",
+"kind": "Governorate",
+"pop": 444412,
+"popYear": "2023",
+"area": 61,
+"flag": false,
+"facts": {
+"known": "Jabalia and Beit Lahia",
+"camp": "Jabalia, the largest refugee camp in Palestine",
+"historic": "Under Israeli bombardment and ground operations in the war since October 2023; most of the population has been displaced",
+"local": "محافظة شمال غزة · צפון רצועת עזה",
+"lang": "Arabic and Hebrew",
+"region": "Gaza Strip"
+},
+"coastal": true,
+"borders": [
+"Israel"
+],
+"areaRank": 15,
+"of": 16
+},
+"flagKey": "ps/PS-NGZ",
+"anchorLL": [
+34.499,
+31.539
+],
+"notTypo": [
+"Gaza"
+],
+"capLL": [
+[
+34.483,
+31.531
+]
+]
+},
+{
+"iso": "PS-QQA",
+"id": "PS-QQA",
+"name": "Qalqilya",
+"names": [
+"Qalqilya",
+"Qalqilya Governorate",
+"Qalqiliya",
+"Qalqilyah"
+],
+"capitals": [
+"Qalqilya",
+"Qalqiliya",
+"Qalqilyah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-QQA",
+"info": {
+"abbr": "QQA",
+"kind": "Governorate",
+"pop": 127025,
+"popYear": "2023",
+"area": 165,
+"flag": false,
+"facts": {
+"known": "Qalqilya, almost surrounded by the Israeli barrier",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة قلقيلية · קלקיליה",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 11,
+"of": 16
+},
+"flagKey": "ps/PS-QQA",
+"anchorLL": [
+35.021,
+32.169
+],
+"capLL": [
+[
+34.971,
+32.19
+]
+]
+},
+{
+"iso": "PS-RFH",
+"id": "PS-RFH",
+"name": "Rafah",
+"names": [
+"Rafah",
+"Rafah Governorate"
+],
+"capitals": [
+"Rafah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-RFH",
+"info": {
+"abbr": "RFH",
+"kind": "Governorate",
+"pop": 275267,
+"popYear": "2023",
+"area": 63,
+"flag": false,
+"facts": {
+"known": "Rafah and the crossing into Egypt",
+"camp": "Rafah refugee camp",
+"historic": "Under Israeli bombardment and ground operations in the war since October 2023; most of the population has been displaced",
+"local": "محافظة رفح · רפיח",
+"lang": "Arabic and Hebrew",
+"region": "Gaza Strip"
+},
+"coastal": false,
+"borders": [
+"Egypt",
+"Israel"
+],
+"areaRank": 14,
+"of": 16
+},
+"flagKey": "ps/PS-RFH",
+"anchorLL": [
+34.268,
+31.265
+],
+"capLL": [
+[
+34.25,
+31.287
+]
+]
+},
+{
+"iso": "PS-RBH",
+"id": "PS-RBH",
+"name": "Ramallah and al-Bireh",
+"names": [
+"Ramallah and al-Bireh",
+"Ramallah and al-Bireh Governorate",
+"Ramallah & Al Bireh",
+"Ramallah",
+"Ramallah and Al-Bireh"
+],
+"capitals": [
+"Ramallah",
+"Ram Allah",
+"Al-Bireh"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-RBH",
+"info": {
+"abbr": "RBH",
+"kind": "Governorate",
+"pop": 370030,
+"popYear": "2023",
+"area": 838,
+"flag": false,
+"facts": {
+"known": "Ramallah, the seat of the Palestinian Authority",
+"landmark": "The Mausoleum of Yasser Arafat at the Muqata'a",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"company": "Paltel (Palestine Telecommunications)",
+"craft": "Taybeh, the Palestinian brewery",
+"camp": "Al-Am'ari and Jalazone refugee camps",
+"local": "محافظة رام الله والبيرة · רמאללה ואל-בירה",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 2,
+"of": 16
+},
+"flagKey": "ps/PS-RBH",
+"capLL": [
+[
+35.204,
+31.902
+]
+]
+},
+{
+"iso": "PS-SLT",
+"id": "PS-SLT",
+"name": "Salfit",
+"names": [
+"Salfit",
+"Salfit Governorate"
+],
+"capitals": [
+"Salfit"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-SLT",
+"info": {
+"abbr": "SLT",
+"kind": "Governorate",
+"pop": 85920,
+"popYear": "2023",
+"area": 204,
+"flag": false,
+"facts": {
+"known": "Salfit and its olive groves",
+"craft": "Olive oil from Salfit's hills",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة سلفيت · סלפית",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 10,
+"of": 16
+},
+"flagKey": "ps/PS-SLT",
+"anchorLL": [
+35.123,
+32.112
+],
+"capLL": [
+[
+35.181,
+32.085
+]
+]
+},
+{
+"iso": "PS-TBS",
+"id": "PS-TBS",
+"name": "Tubas",
+"names": [
+"Tubas",
+"Tubas Governorate",
+"Tubas and Northern Valleys",
+"Tubas & Northern Jordan Valley"
+],
+"capitals": [
+"Tubas"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-TBS",
+"info": {
+"abbr": "TBS",
+"kind": "Governorate",
+"pop": 68779,
+"popYear": "2023",
+"area": 409,
+"flag": false,
+"facts": {
+"known": "Tubas and the northern Jordan Valley",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة طوباس والأغوار الشمالية · טובאס",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel",
+"Jordan"
+],
+"areaRank": 7,
+"of": 16
+},
+"flagKey": "ps/PS-TBS",
+"capLL": [
+[
+35.369,
+32.321
+]
+]
+},
+{
+"iso": "PS-TKM",
+"id": "PS-TKM",
+"name": "Tulkarm",
+"names": [
+"Tulkarm",
+"Tulkarm Governorate",
+"Tulkarem",
+"Tulkarim"
+],
+"capitals": [
+"Tulkarm",
+"Tulkarem"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "PS-TKM",
+"info": {
+"abbr": "TKM",
+"kind": "Governorate",
+"pop": 205946,
+"popYear": "2023",
+"area": 246,
+"flag": false,
+"facts": {
+"known": "Tulkarm and its farmland",
+"camp": "Tulkarm and Nur Shams refugee camps",
+"historic": "Under the Oslo Accords (1995), divided into Areas A, B and C; Area C, about 60% of the West Bank, is under full Israeli control, with Israeli settlements",
+"local": "محافظة طولكرم · טול כרם",
+"lang": "Arabic and Hebrew",
+"region": "West Bank"
+},
+"coastal": false,
+"borders": [
+"Israel"
+],
+"areaRank": 9,
+"of": 16
+},
+"flagKey": "ps/PS-TKM",
+"anchorLL": [
+35.074,
+32.293
+],
+"capLL": [
+[
+35.029,
+32.311
+]
+]
+}
+]

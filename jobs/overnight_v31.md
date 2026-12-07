@@ -102,3 +102,32 @@ user's approval).
 - **Saint Kitts and Nevis:** Natural Earth's 14 (geoBoundaries' are CC BY-SA: not used).
 - **Saint Lucia:** geoBoundaries **LCA ADM1** (CC0): the 10 quarters (Natural Earth 11 with Dennery North? **check**).
 - **Saint Vincent and the Grenadines:** Natural Earth's 6 and geoBoundaries VCT ADM1 (ODbL) agree.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Barbados** ([Barbados_plan.md](../Barbados_plan.md)): 11 parishes, Natural Earth (public domain); the 2021 estimates (269,090;
+  the 2021 count was incomplete); no flag games. `--maps bb`: all pass, tap accuracy 100% / 98.3% / 100%.
+  - Decisions to check: five parishes without a clear main town sit out the capitals games.
+- **Grenada** ([Grenada_plan.md](../Grenada_plan.md)): 6 parishes and Carriacou and Petite Martinique (an oval), Natural Earth;
+  the 2022 census (108,279); no flag games. `--maps gd`: all pass, tap accuracy 100% / 100% / 100%.
+- **Dominica** ([Dominica_plan.md](../Dominica_plan.md)): 10 parishes, Natural Earth (public domain); the 2011 census (71,293);
+  no flag games. `--maps dm`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the 2011 census is the latest by parish found.
+- **Saint Lucia** ([Saint_Lucia_plan.md](../Saint_Lucia_plan.md)): 10 districts, geoBoundaries (CC0); the 2010 census (159,585);
+  no flag games. `--maps lc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 2010 census figures (the latest by district found); their sum is below the table's total.
+- **Saint Vincent and the Grenadines** ([Saint_Vincent_and_the_Grenadines_plan.md](../Saint_Vincent_and_the_Grenadines_plan.md)): 6
+  parishes, Natural Earth; the 2023 census by division, summed into parishes (108,764); the Grenadines an oval; no flag games.
+  `--maps vc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: which census divisions make up St George and Charlotte (Marriaqua put in Charlotte).
+- **Saint Kitts and Nevis** ([Saint_Kitts_and_Nevis_plan.md](../Saint_Kitts_and_Nevis_plan.md)): 14 parishes, Natural Earth; the 2011
+  census (47,195); island filters; no capital or flag games. `--maps kn`: all pass, tap accuracy 100% / 95% / 100%.
+  - Decisions to check: no capital games (the names already hold the towns); 2011 figures (the 2022 parish figures weren't
+    found from an official source).
+- **Antigua and Barbuda** ([Antigua_and_Barbuda_plan.md](../Antigua_and_Barbuda_plan.md)): 6 parishes, Barbuda and Redonda (ovals),
+  Natural Earth; the 2011 census (85,567); no flag games. `--maps ag`: all pass, tap accuracy 100% / 96.7% / 100%.
+  - Decisions to check: 2011 figures (no 2021 parish figures found); four parishes without a clear seat.
+
+**All seven built** (2026-12-07), one commit each on `overnight5`, not pushed (Barbados' and Grenada's app wiring went in with the Bahamas' commit).

@@ -136,3 +136,42 @@ user's approval).
 - **Singapore:** geoBoundaries **SGP ADM1** (ODbL): the 5 regions; ADM2 the 55 planning areas (Singapore Open Data Licence: **check it** before the second set).
 - **Brunei:** Natural Earth's 4 and geoBoundaries BRN ADM1 (public domain) agree.
 - **Maldives:** geoBoundaries **MDV ADM1** (ODbL): 21 (the atolls and Malé); Wikidata has 28 current (the atolls and cities): **to check** which cities the build adds. Font: Noto Sans Thaana downloaded.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Liechtenstein** ([Liechtenstein_plan.md](../Liechtenstein_plan.md)): 11 municipalities, Natural Earth (public domain);
+  31 December 2025 (41,237); Oberland and Unterland filters; coat-of-arms games. `--maps li`: all pass, tap accuracy 100% / 100% / 100%.
+- **Andorra** ([Andorra_plan.md](../Andorra_plan.md)): 7 parishes, Natural Earth (public domain); 31 December 2025 (89,058);
+  6 coats of arms on the cards. `--maps ad`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **games 5 and 6 are off**: Andorra la Vella's coat of arms on Commons is CC BY-SA 4.0. Say if it can be
+    used (with its credit) and the games go on.
+- **San Marino** ([San_Marino_plan.md](../San_Marino_plan.md)): 9 castelli, geoBoundaries (ODbL; Natural Earth's are misplaced);
+  31 December 2025 (34,172); coat-of-arms games. `--maps sm`: all pass, tap accuracy 100% / 100% / 100%. **Also:** a check that
+  every seat's dot lies in its own part moved 6 dots that fell just over a border (Liechtenstein's Schaan and Schellenberg,
+  Andorra's Ordino, Luxembourg's Remich, Echternach and Vianden).
+- **Bahrain** ([Bahrain_plan.md](../Bahrain_plan.md)): 4 governorates, geoBoundaries (ODbL); the 2024 estimates (1,594,654);
+  the Hawar islands an oval; flag games (all 4 flags on Commons). `--maps bh`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: flag games on (the batch file expected none); Northern and Southern have no seat (out of the capitals games).
+- **Qatar** ([Qatar_plan.md](../Qatar_plan.md)): 8 municipalities, geoBoundaries (CC BY); the 2020 census (2,846,118); no flag
+  games. `--maps qa`: all pass, tap accuracy 100% / 100% / 100%.
+- **Brunei** ([Brunei_plan.md](../Brunei_plan.md)): 4 districts, Natural Earth (public domain); the 2021 census (440,715);
+  Jawi names; no flag games. `--maps bn`: all pass, tap accuracy 100% / 100% / 100%.
+- **Singapore** ([Singapore_plan.md](../Singapore_plan.md)): the 5 planning regions, geoBoundaries (ODbL); residents at June 2025
+  (4,204,530); regional centres as capitals; no flag games. `--maps sg`: all pass, tap accuracy 100% / 100% / 100%.
+- **Maldives** ([Maldives_plan.md](../Maldives_plan.md)): 20 atolls and Malé, Natural Earth (public domain); the 2022 census
+  (448,819 on the inhabited islands); an oval per atoll; Dhivehi names (Noto Sans Thaana added); no flag games. `--maps mv`:
+  all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: the cities other than Malé aren't separate parts (they're islands inside their atolls); areas are approximate.
+- **Monaco** ([Monaco_plan.md](../Monaco_plan.md)): 8 wards, OpenStreetMap (ODbL); the 2016 census (37,309); no capital or
+  flag games; no grey neighbours. `--maps mc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 8 wards, not 9 (the census joins the Ravin de Sainte-Dévote to Les Moneghetti); the wards include
+    Port Hercule's water; no grey France.
+- **Vatican City** ([Vatican_City_plan.md](../Vatican_City_plan.md)): a landmark map from OpenStreetMap (ODbL): 9 places and the
+  gardens and grounds; the cards show what each is and when it was built (new `landmarks`); no capital or flag games.
+  `--maps va`: all pass, tap accuracy 100% / 96.7% / 100%.
+  - Decisions to check: which 9 places (the Paul VI Audience Hall, partly in Italy, isn't one); everything else is one
+    "gardens and grounds" part.
+
+**All ten built** (2026-12-07), one commit each on `overnight5`, not pushed.

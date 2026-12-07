@@ -97,3 +97,22 @@ user's approval).
 - **Vanuatu:** Natural Earth's 6 and geoBoundaries VUT ADM1 (ODbL) agree. **All 6 province flags on Commons.**
 - **Samoa:** Natural Earth's 11 (geoBoundaries' are CC BY-SA: not used).
 - **Tonga:** Natural Earth's 5 and geoBoundaries TON ADM1 (ODbL) agree (few English articles: 1).
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Samoa** ([Samoa_plan.md](../Samoa_plan.md)): 11 districts, Natural Earth (public domain); the 2016 census (195,979); no flag
+  games. `--maps ws`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 2016 district figures (2021 is by constituency only).
+- **Tonga** ([Tonga_plan.md](../Tonga_plan.md)): 5 divisions, Natural Earth (public domain); the 2021 census (100,179); island ovals;
+  no flag games. `--maps to`: all pass, tap accuracy 100% / 100% / 100%.
+- **Vanuatu** ([Vanuatu_plan.md](../Vanuatu_plan.md)): 6 provinces, Natural Earth (public domain); the 2020 census (300,021); flag
+  games; Matthew and Hunter with their dispute card. `--maps vu`: all pass, tap accuracy 100% / 100% / 100%.
+- **Solomon Islands** ([Solomon_Islands_plan.md](../Solomon_Islands_plan.md)): 9 provinces and Honiara, Natural Earth; the 2019
+  census (720,956); Temotu in an inset; flag games. `--maps sb`: all pass, tap accuracy 100% / 100% / 100%.
+- **Fiji** ([Fiji_plan.md](../Fiji_plan.md)): 14 provinces and Rotuma, geoBoundaries (CC BY) joined across 180°; the 2017 census
+  (884,887); divisions as filters; Rotuma inset, Lau and Lomaiviti ovals; no flag games. `--maps fj`: all pass (taps both sides
+  of 180°), tap accuracy 100% / 100% / 100%. **App fix:** taps east of 180° on parts stored past 180°.
+
+**All five built** (2026-12-07), one commit each on `overnight5`, not pushed.

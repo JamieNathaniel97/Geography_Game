@@ -1,0 +1,484 @@
+[
+{
+"iso": "GY-BA",
+"id": "GY-BA",
+"name": "Barima-Waini",
+"names": [
+"Barima-Waini",
+"Region 1",
+"Barima-Waini Region",
+"Region 1 (Barima-Waini)",
+"Barima Waini"
+],
+"capitals": [
+"Mabaruma"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-BA",
+"info": {
+"abbr": "BA",
+"kind": "Region 1",
+"pop": 38956,
+"popYear": "2022",
+"area": 20339,
+"flag": false,
+"facts": {
+"known": "Mabaruma and the north-west coast",
+"falls": "Shell Beach, where four kinds of sea turtle nest",
+"ethnic": "Amerindian (Warao, Carib, Arawak)",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice)",
+"local": "Region 1"
+},
+"coastal": true,
+"borders": [
+"Venezuela"
+],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "gy/GY-BA",
+"capLL": [
+[
+-59.783,
+8.2
+]
+]
+},
+{
+"iso": "GY-CU",
+"id": "GY-CU",
+"name": "Cuyuni-Mazaruni",
+"names": [
+"Cuyuni-Mazaruni",
+"Region 7",
+"Cuyuni-Mazaruni Region",
+"Region 7 (Cuyuni-Mazaruni)",
+"Cuyuni Mazaruni"
+],
+"capitals": [
+"Bartica"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-CU",
+"info": {
+"abbr": "CU",
+"kind": "Region 7",
+"pop": 30324,
+"popYear": "2022",
+"area": 47213,
+"flag": false,
+"facts": {
+"known": "Bartica, gateway to the interior",
+"falls": "The Mazaruni and Cuyuni rivers and Mount Roraima on the borders",
+"gold": "Gold and diamonds",
+"high": "Mount Roraima, 2,810 m",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice)",
+"local": "Region 7"
+},
+"coastal": true,
+"borders": [
+"Brazil",
+"Venezuela"
+],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "gy/GY-CU",
+"capLL": [
+[
+-58.617,
+6.4
+]
+]
+},
+{
+"iso": "GY-DE",
+"id": "GY-DE",
+"name": "Demerara-Mahaica",
+"names": [
+"Demerara-Mahaica",
+"Region 4",
+"Demerara-Mahaica Region",
+"Region 4 (Demerara-Mahaica)",
+"Demerara Mahaica"
+],
+"capitals": [
+"Paradise"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-DE",
+"info": {
+"abbr": "DE",
+"kind": "Region 4",
+"pop": 347759,
+"popYear": "2022",
+"area": 2232,
+"flag": false,
+"facts": {
+"demonym": "Guyanese",
+"dialect": "English (official); Guyanese Creole",
+"dish": "Pepperpot (meat stewed in cassareep), the national dish, and cook-up rice",
+"drink": "El Dorado rum (Demerara rum)",
+"club": "Fruta Conquerors",
+"landmark": "St George's Cathedral, one of the tallest wooden churches, and Stabroek Market",
+"ethnic": "Afro-Guyanese and Indo-Guyanese",
+"historic": "Independence from Britain in 1966; a republic since 1970",
+"known": "Georgetown, the capital, below sea level behind its sea wall",
+"gold": "Demerara sugar",
+"local": "Region 4"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "gy/GY-DE",
+"capLL": [
+[
+-58.017,
+6.733
+]
+]
+},
+{
+"iso": "GY-EB",
+"id": "GY-EB",
+"name": "East Berbice-Corentyne",
+"names": [
+"East Berbice-Corentyne",
+"Region 6",
+"East Berbice-Corentyne Region",
+"Region 6 (East Berbice-Corentyne)",
+"East Berbice Corentyne",
+"Berbice"
+],
+"capitals": [
+"New Amsterdam"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-EB",
+"info": {
+"abbr": "EB",
+"kind": "Region 6",
+"pop": 114574,
+"popYear": "2022",
+"area": 36234,
+"flag": false,
+"facts": {
+"known": "New Amsterdam and the Corentyne coast",
+"ethnic": "Indo-Guyanese",
+"gold": "Sugar and rice",
+"historic": "The Tigri area (New River Triangle) in the south, held by Guyana, claimed by Suriname",
+"local": "Region 6"
+},
+"coastal": true,
+"borders": [
+"Brazil",
+"Suriname"
+],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "gy/GY-EB",
+"anchorLL": [
+-57.531,
+2.445
+],
+"capLL": [
+[
+-57.517,
+6.25
+]
+]
+},
+{
+"iso": "GY-ES",
+"id": "GY-ES",
+"name": "Essequibo Islands-West Demerara",
+"names": [
+"Essequibo Islands-West Demerara",
+"Region 3",
+"Essequibo Islands-West Demerara Region",
+"Region 3 (Essequibo Islands-West Demerara)",
+"Essequibo Islands West Demerara",
+"West Demerara"
+],
+"capitals": [
+"Vreed en Hoop"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-ES",
+"info": {
+"abbr": "ES",
+"kind": "Region 3",
+"pop": 143884,
+"popYear": "2022",
+"area": 3755,
+"flag": false,
+"facts": {
+"known": "Vreed en Hoop and the islands of the Essequibo mouth",
+"gold": "Sugar estates of West Demerara",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice) (the islands and the west bank)",
+"local": "Region 3"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "gy/GY-ES",
+"capLL": [
+[
+-58.183,
+6.8
+]
+]
+},
+{
+"iso": "GY-MA",
+"id": "GY-MA",
+"name": "Mahaica-Berbice",
+"names": [
+"Mahaica-Berbice",
+"Region 5",
+"Mahaica-Berbice Region",
+"Region 5 (Mahaica-Berbice)",
+"Mahaica Berbice"
+],
+"capitals": [
+"Fort Wellington"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-MA",
+"info": {
+"abbr": "MA",
+"kind": "Region 5",
+"pop": 57667,
+"popYear": "2022",
+"area": 4190,
+"flag": false,
+"facts": {
+"known": "Fort Wellington and the coastal villages",
+"gold": "Rice and cattle",
+"local": "Region 5"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "gy/GY-MA",
+"capLL": [
+[
+-57.6,
+6.4
+]
+]
+},
+{
+"iso": "GY-PM",
+"id": "GY-PM",
+"name": "Pomeroon-Supenaam",
+"names": [
+"Pomeroon-Supenaam",
+"Region 2",
+"Pomeroon-Supenaam Region",
+"Region 2 (Pomeroon-Supenaam)",
+"Pomeroon Supenaam"
+],
+"capitals": [
+"Anna Regina"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-PM",
+"info": {
+"abbr": "PM",
+"kind": "Region 2",
+"pop": 56469,
+"popYear": "2022",
+"area": 6195,
+"flag": false,
+"facts": {
+"known": "Anna Regina and the Essequibo coast",
+"gold": "Rice from the Essequibo coast",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice)",
+"local": "Region 2"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "gy/GY-PM",
+"capLL": [
+[
+-58.5,
+7.267
+]
+]
+},
+{
+"iso": "GY-PT",
+"id": "GY-PT",
+"name": "Potaro-Siparuni",
+"names": [
+"Potaro-Siparuni",
+"Region 8",
+"Potaro-Siparuni Region",
+"Region 8 (Potaro-Siparuni)",
+"Potaro Siparuni"
+],
+"capitals": [
+"Mahdia"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-PT",
+"info": {
+"abbr": "PT",
+"kind": "Region 8",
+"pop": 13598,
+"popYear": "2022",
+"area": 20051,
+"flag": false,
+"facts": {
+"known": "Mahdia and the Pakaraima mountains",
+"falls": "Kaieteur Falls, a single drop of 226 m, among the most powerful in the world",
+"gold": "Gold and diamond mining",
+"ethnic": "Amerindian (Patamona, Macushi)",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice)",
+"local": "Region 8"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "gy/GY-PT",
+"capLL": [
+[
+-59.15,
+5.267
+]
+]
+},
+{
+"iso": "GY-UD",
+"id": "GY-UD",
+"name": "Upper Demerara-Berbice",
+"names": [
+"Upper Demerara-Berbice",
+"Region 10",
+"Upper Demerara-Berbice Region",
+"Region 10 (Upper Demerara-Berbice)",
+"Upper Demerara Berbice"
+],
+"capitals": [
+"Linden"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-UD",
+"info": {
+"abbr": "UD",
+"kind": "Region 10",
+"pop": 45499,
+"popYear": "2022",
+"area": 17040,
+"flag": false,
+"facts": {
+"known": "Linden, the bauxite town",
+"gold": "Bauxite, mined since 1916",
+"falls": "The Demerara and Berbice rivers",
+"local": "Region 10"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "gy/GY-UD",
+"capLL": [
+[
+-58.3,
+6.0
+]
+]
+},
+{
+"iso": "GY-UT",
+"id": "GY-UT",
+"name": "Upper Takutu-Upper Essequibo",
+"names": [
+"Upper Takutu-Upper Essequibo",
+"Region 9",
+"Upper Takutu-Upper Essequibo Region",
+"Region 9 (Upper Takutu-Upper Essequibo)",
+"Upper Takutu Upper Essequibo",
+"Rupununi"
+],
+"capitals": [
+"Lethem"
+],
+"cont": [
+"South America"
+],
+"car": false,
+"a2": "GY-UT",
+"info": {
+"abbr": "UT",
+"kind": "Region 9",
+"pop": 29944,
+"popYear": "2022",
+"area": 57750,
+"flag": false,
+"facts": {
+"known": "Lethem and the Rupununi savannahs, on the Brazilian border",
+"falls": "The Rupununi savannahs and the Kanuku mountains",
+"ethnic": "Amerindian (Macushi, Wapishana, Wai-Wai)",
+"historic": "West of the Essequibo: part of Guayana Esequiba, claimed by Venezuela (the case is before the International Court of Justice)",
+"local": "Region 9"
+},
+"coastal": false,
+"borders": [
+"Brazil"
+],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "gy/GY-UT",
+"capLL": [
+[
+-59.8,
+3.383
+]
+]
+}
+]

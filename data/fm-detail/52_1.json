@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"FM-PNI","geometry":{"type":"Polygon","q":[[1571584,57792,56,-4,-22,-50,-34,54]],"s":4}}],"coast":{"type":"LineString","q":[1571618,57738,-34,54,56,-4,-22,-50],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

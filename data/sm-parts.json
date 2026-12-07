@@ -1,0 +1,456 @@
+[
+{
+"iso": "SM-01",
+"id": "SM-01",
+"name": "Acquaviva",
+"names": [
+"Acquaviva",
+"Castello di Acquaviva",
+"Acquaviva (castello)"
+],
+"capitals": [
+"Acquaviva"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-01",
+"info": {
+"abbr": "01",
+"kind": "Castello",
+"pop": 2147,
+"popYear": "2025",
+"area": 5,
+"flag": true,
+"facts": {
+"known": "Acquaviva at the foot of Monte Cerreto",
+"view": "The Baldasserona cave of St Marinus",
+"local": "Castello di Acquaviva",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 7,
+"of": 9
+},
+"flagKey": "sm/SM-01",
+"anchorLL": [
+12.398,
+43.925
+],
+"capLL": [
+[
+12.418,
+43.946
+]
+]
+},
+{
+"iso": "SM-06",
+"id": "SM-06",
+"name": "Borgo Maggiore",
+"names": [
+"Borgo Maggiore",
+"Castello di Borgo Maggiore",
+"Borgo Maggiore (castello)",
+"Borgo"
+],
+"capitals": [
+"Borgo Maggiore"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-06",
+"info": {
+"abbr": "06",
+"kind": "Castello",
+"pop": 7006,
+"popYear": "2025",
+"area": 9,
+"flag": true,
+"facts": {
+"known": "Borgo Maggiore, the market town below the city",
+"view": "The cable car up to the City of San Marino",
+"tradition": "The Thursday market, held since the 13th century",
+"local": "Castello di Borgo Maggiore",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 9
+},
+"flagKey": "sm/SM-06",
+"anchorLL": [
+12.449,
+43.95
+],
+"capLL": [
+[
+12.448,
+43.942
+]
+]
+},
+{
+"iso": "SM-02",
+"id": "SM-02",
+"name": "Chiesanuova",
+"names": [
+"Chiesanuova",
+"Castello di Chiesanuova",
+"Chiesanuova (castello)"
+],
+"capitals": [
+"Chiesanuova"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-02",
+"info": {
+"abbr": "02",
+"kind": "Castello",
+"pop": 1192,
+"popYear": "2025",
+"area": 5,
+"flag": true,
+"facts": {
+"known": "Chiesanuova, the westernmost castello",
+"tradition": "The Church of San Giovanni Battista",
+"local": "Castello di Chiesanuova",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 9
+},
+"flagKey": "sm/SM-02",
+"anchorLL": [
+12.42,
+43.916
+],
+"capLL": [
+[
+12.421,
+43.906
+]
+]
+},
+{
+"iso": "SM-07",
+"id": "SM-07",
+"name": "City of San Marino",
+"names": [
+"City of San Marino",
+"Castello di City of San Marino",
+"City of San Marino (castello)",
+"Città di San Marino",
+"San Marino",
+"Città"
+],
+"capitals": [
+"San Marino"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-07",
+"info": {
+"abbr": "07",
+"kind": "Capital (castello)",
+"pop": 4158,
+"popYear": "2025",
+"area": 7,
+"flag": true,
+"facts": {
+"demonym": "Sammarinese",
+"dialect": "Italian; the Romagnol dialect",
+"dish": "Torta Tre Monti (a layered wafer cake) and piadina",
+"drink": "Sangiovese and the Moscato of San Marino",
+"club": "SS Folgore Falciano and SP Tre Fiori",
+"landmark": "The Palazzo Pubblico, the government's seat",
+"historic": "Said to be the oldest republic, founded by St Marinus in 301",
+"unesco": "San Marino Historic Centre and Mount Titano",
+"tower": "Guaita and Cesta, the first and second of the Three Towers",
+"view": "Monte Titano's cliffs, 739 m",
+"tradition": "The Captains Regent, two heads of state chosen every six months (since 1243)",
+"known": "The City of San Marino on the top of Monte Titano",
+"high": "Monte Titano, 739 m",
+"local": "Castello di City of San Marino",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 9
+},
+"flagKey": "sm/SM-07",
+"anchorLL": [
+12.44,
+43.93
+],
+"capLL": [
+[
+12.447,
+43.936
+]
+]
+},
+{
+"iso": "SM-03",
+"id": "SM-03",
+"name": "Domagnano",
+"names": [
+"Domagnano",
+"Castello di Domagnano",
+"Domagnano (castello)"
+],
+"capitals": [
+"Domagnano"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-03",
+"info": {
+"abbr": "03",
+"kind": "Castello",
+"pop": 3613,
+"popYear": "2025",
+"area": 7,
+"flag": true,
+"facts": {
+"known": "Domagnano on the eastern slope",
+"historic": "The Domagnano treasure, Ostrogothic jewels of the 5th century",
+"local": "Castello di Domagnano",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 5,
+"of": 9
+},
+"flagKey": "sm/SM-03",
+"anchorLL": [
+12.475,
+43.95
+],
+"capLL": [
+[
+12.468,
+43.948
+]
+]
+},
+{
+"iso": "SM-04",
+"id": "SM-04",
+"name": "Faetano",
+"names": [
+"Faetano",
+"Castello di Faetano",
+"Faetano (castello)"
+],
+"capitals": [
+"Faetano"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-04",
+"info": {
+"abbr": "04",
+"kind": "Castello",
+"pop": 1216,
+"popYear": "2025",
+"area": 8,
+"flag": true,
+"facts": {
+"known": "Faetano, which joined San Marino in 1463",
+"view": "The Marano valley",
+"local": "Castello di Faetano",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 3,
+"of": 9
+},
+"flagKey": "sm/SM-04",
+"anchorLL": [
+12.484,
+43.935
+],
+"capLL": [
+[
+12.485,
+43.937
+]
+]
+},
+{
+"iso": "SM-05",
+"id": "SM-05",
+"name": "Fiorentino",
+"names": [
+"Fiorentino",
+"Castello di Fiorentino",
+"Fiorentino (castello)"
+],
+"capitals": [
+"Fiorentino"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-05",
+"info": {
+"abbr": "05",
+"kind": "Castello",
+"pop": 2588,
+"popYear": "2025",
+"area": 7,
+"flag": true,
+"facts": {
+"known": "Fiorentino in the south",
+"tower": "The ruins of the Montecerreto castle",
+"local": "Castello di Fiorentino",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 6,
+"of": 9
+},
+"flagKey": "sm/SM-05",
+"anchorLL": [
+12.454,
+43.909
+],
+"capLL": [
+[
+12.456,
+43.91
+]
+]
+},
+{
+"iso": "SM-08",
+"id": "SM-08",
+"name": "Montegiardino",
+"names": [
+"Montegiardino",
+"Castello di Montegiardino",
+"Montegiardino (castello)"
+],
+"capitals": [
+"Montegiardino"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-08",
+"info": {
+"abbr": "08",
+"kind": "Castello",
+"pop": 987,
+"popYear": "2025",
+"area": 3,
+"flag": true,
+"facts": {
+"known": "Montegiardino, the smallest castello",
+"tradition": "Its walled medieval centre",
+"local": "Castello di Montegiardino",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 9,
+"of": 9
+},
+"flagKey": "sm/SM-08",
+"anchorLL": [
+12.477,
+43.919
+],
+"capLL": [
+[
+12.476,
+43.915
+]
+]
+},
+{
+"iso": "SM-09",
+"id": "SM-09",
+"name": "Serravalle",
+"names": [
+"Serravalle",
+"Castello di Serravalle",
+"Serravalle (castello)",
+"Dogana"
+],
+"capitals": [
+"Serravalle"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "SM-09",
+"info": {
+"abbr": "09",
+"kind": "Castello",
+"pop": 11265,
+"popYear": "2025",
+"area": 11,
+"flag": true,
+"facts": {
+"known": "Serravalle and Dogana, the largest castello and business centre",
+"club": "The San Marino Stadium",
+"landmark": "The San Marino Stadium in Serravalle",
+"tradition": "Dogana, the main crossing from Italy",
+"local": "Castello di Serravalle",
+"lang": "Italian"
+},
+"coastal": false,
+"borders": [
+"Italy"
+],
+"areaRank": 1,
+"of": 9
+},
+"flagKey": "sm/SM-09",
+"anchorLL": [
+12.473,
+43.971
+],
+"capLL": [
+[
+12.468,
+43.968
+]
+]
+}
+]

@@ -1,0 +1,324 @@
+[
+{
+"iso": "IL-M",
+"id": "IL-M",
+"name": "Central",
+"names": [
+"Central",
+"Central District",
+"HaMerkaz",
+"Center"
+],
+"capitals": [
+"Ramla"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-M",
+"info": {
+"abbr": "M",
+"kind": "District",
+"pop": 2409464,
+"popYear": "2024",
+"area": 1294,
+"flag": false,
+"facts": {
+"known": "The coastal plain's towns, from Netanya to Rishon LeZion and Rehovot",
+"tech": "The Weizmann Institute in Rehovot and Ben Gurion Airport",
+"historic": "Ramla, founded by the Umayyads (8th century), the district's seat",
+"local": "מחוז המרכז · المنطقة الوسطى",
+"lang": "Hebrew and Arabic"
+},
+"coastal": true,
+"borders": [
+"West Bank"
+],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "il/IL-M",
+"anchorLL": [
+34.822,
+31.897
+],
+"capLL": [
+[
+34.867,
+31.929
+]
+]
+},
+{
+"iso": "IL-HA",
+"id": "IL-HA",
+"name": "Haifa",
+"names": [
+"Haifa",
+"Haifa District",
+"Hefa"
+],
+"capitals": [
+"Haifa",
+"Hefa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-HA",
+"info": {
+"abbr": "HA",
+"kind": "District",
+"pop": 1159594,
+"popYear": "2024",
+"area": 866,
+"flag": false,
+"facts": {
+"known": "Haifa, the port, and the slopes of Mount Carmel",
+"holy": "The Bahá'í World Centre and its terraced gardens (UNESCO)",
+"unesco": "The Bahá'í holy places in Haifa and Western Galilee",
+"tech": "The Technion and the Matam tech park",
+"historic": "Caesarea's Roman harbour",
+"local": "מחוז חיפה · منطقة حيفا",
+"lang": "Hebrew and Arabic"
+},
+"coastal": true,
+"borders": [
+"West Bank"
+],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "il/IL-HA",
+"anchorLL": [
+34.983,
+32.501
+],
+"capLL": [
+[
+34.99,
+32.794
+]
+]
+},
+{
+"iso": "IL-JM",
+"id": "IL-JM",
+"name": "Jerusalem",
+"names": [
+"Jerusalem",
+"Jerusalem District",
+"Yerushalayim"
+],
+"capitals": [
+"Jerusalem",
+"Yerushalayim",
+"Al-Quds"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-JM",
+"info": {
+"abbr": "JM",
+"kind": "District",
+"pop": 1331595,
+"popYear": "2024",
+"area": 653,
+"flag": false,
+"facts": {
+"demonym": "Israeli; Jerusalemite",
+"dialect": "Hebrew and Arabic",
+"dish": "Hummus, falafel and shakshuka",
+"drink": "Israeli wine and fresh-squeezed juice",
+"club": "Beitar Jerusalem and Hapoel Jerusalem",
+"landmark": "The Knesset and the Israel Museum",
+"holy": "The Old City: the Western Wall, the Church of the Holy Sepulchre and the Dome of the Rock (UNESCO)",
+"unesco": "The Old City of Jerusalem and its walls",
+"historic": "East Jerusalem, taken in 1967 and annexed in 1980; most countries don't recognise the annexation",
+"known": "Jerusalem, which Israel calls its capital (most embassies are in Tel Aviv)",
+"local": "מחוז ירושלים · منطقة القدس",
+"lang": "Hebrew and Arabic"
+},
+"coastal": false,
+"borders": [
+"West Bank"
+],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "il/IL-JM",
+"capLL": [
+[
+35.217,
+31.783
+]
+]
+},
+{
+"iso": "IL-Z",
+"id": "IL-Z",
+"name": "Northern",
+"names": [
+"Northern",
+"Northern District",
+"HaZafon",
+"North"
+],
+"capitals": [
+"Nof HaGalil",
+"Nazareth Illit",
+"Upper Nazareth"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-Z",
+"info": {
+"abbr": "Z",
+"kind": "District",
+"pop": 1524089,
+"popYear": "2024",
+"area": 3319,
+"flag": false,
+"facts": {
+"known": "Galilee, Nazareth and Tiberias",
+"holy": "Nazareth's Basilica of the Annunciation and the shrines around the Sea of Galilee",
+"sea": "The Sea of Galilee (Lake Kinneret)",
+"river": "The Jordan",
+"historic": "Acre's Crusader city (UNESCO) and Safed, a centre of Kabbalah",
+"unesco": "The Old City of Acre",
+"local": "מחוז הצפון · المنطقة الشمالية",
+"lang": "Hebrew and Arabic"
+},
+"coastal": true,
+"borders": [
+"Golan Heights",
+"Jordan",
+"Lebanon",
+"West Bank"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "il/IL-Z",
+"capLL": [
+[
+35.322,
+32.708
+]
+]
+},
+{
+"iso": "IL-D",
+"id": "IL-D",
+"name": "Southern",
+"names": [
+"Southern",
+"Southern District",
+"HaDarom",
+"South"
+],
+"capitals": [
+"Beersheba",
+"Be'er Sheva",
+"Beer Sheva"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-D",
+"info": {
+"abbr": "D",
+"kind": "District",
+"pop": 1444259,
+"popYear": "2024",
+"area": 14185,
+"flag": false,
+"facts": {
+"known": "The Negev desert, Beersheba and Eilat on the Red Sea",
+"sea": "The Dead Sea, the lowest point on land (about 430 m below sea level), and the Negev",
+"holy": "Masada, Herod's fortress above the Dead Sea (UNESCO)",
+"unesco": "Masada",
+"wonder": "The Ramon Crater (Makhtesh Ramon)",
+"tech": "The Dead Sea Works (potash) and Beersheba's cyber park",
+"local": "מחוז הדרום · المنطقة الجنوبية",
+"lang": "Hebrew and Arabic"
+},
+"coastal": true,
+"borders": [
+"Egypt",
+"Gaza Strip",
+"Jordan",
+"West Bank"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "il/IL-D",
+"capLL": [
+[
+34.791,
+31.252
+]
+]
+},
+{
+"iso": "IL-TA",
+"id": "IL-TA",
+"name": "Tel Aviv",
+"names": [
+"Tel Aviv",
+"Tel Aviv District",
+"Tel Aviv-Yafo"
+],
+"capitals": [
+"Tel Aviv",
+"Tel Aviv-Yafo",
+"Tel Aviv-Jaffa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "IL-TA",
+"info": {
+"abbr": "TA",
+"kind": "District",
+"pop": 1539096,
+"popYear": "2024",
+"area": 172,
+"flag": false,
+"facts": {
+"known": "Tel Aviv, the business and nightlife centre, and old Jaffa",
+"landmark": "The White City's Bauhaus buildings (UNESCO)",
+"unesco": "The White City of Tel Aviv",
+"tech": "'Silicon Wadi', Israel's start-up and tech hub",
+"club": "Maccabi Tel Aviv and Hapoel Tel Aviv",
+"historic": "Jaffa's ancient port",
+"local": "מחוז תל אביב · منطقة تل أبيب",
+"lang": "Hebrew and Arabic"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "il/IL-TA",
+"anchorLL": [
+34.803,
+32.065
+],
+"capLL": [
+[
+34.782,
+32.085
+]
+]
+}
+]

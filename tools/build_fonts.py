@@ -42,6 +42,9 @@ SCRIPTS = {
     "myanmar": ("NotoSansMyanmar.ttf", 0x1000, 0x109F),  # Myanmar's Burmese names (tools/mm_facts.py)
     "khmer": ("NotoSansKhmer.ttf", 0x1780, 0x17FF),  # Cambodia's names (tools/kh_facts.py)
     "lao": ("NotoSansLao.ttf", 0x0E80, 0x0EFF),  # Laos's names (tools/la_facts.py)
+    "hebrew": ("NotoSansHebrew.ttf", 0x0590, 0x05FF),  # Israel's and Palestine's Hebrew names (tools/il_facts.py, tools/ps_facts.py)
+    "thaana": ("NotoSansThaana.ttf", 0x0780, 0x07BF),  # the Maldives' Dhivehi names (tools/mv_facts.py)
+    "tibetan": ("NotoSerifTibetan.ttf", 0x0F00, 0x0FFF),  # Bhutan's Dzongkha names (tools/bt_facts.py; Noto has no Sans Tibetan)
 }
 
 

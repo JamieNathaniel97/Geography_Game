@@ -1,0 +1,634 @@
+[
+{
+"iso": "KP-04",
+"id": "KP-04",
+"name": "Chagang",
+"names": [
+"Chagang",
+"Jagang",
+"Chagang Province"
+],
+"capitals": [
+"Kanggye"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-04",
+"info": {
+"abbr": "04",
+"kind": "Province",
+"pop": 1299830,
+"popYear": "2008",
+"area": 17157,
+"flag": false,
+"facts": {
+"known": "Kanggye and the mountainous north, home of the arms industry",
+"scenery": "The Rangrim mountains",
+"local": "자강도",
+"lang": "Korean"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 3,
+"of": 13
+},
+"flagKey": "kp/KP-04",
+"capLL": [
+[
+126.6,
+40.967
+]
+]
+},
+{
+"iso": "KP-15",
+"id": "KP-15",
+"name": "Kaesong",
+"names": [
+"Kaesong",
+"Kaesŏng",
+"Kaesong Special City"
+],
+"capitals": [
+"Kaesong",
+"Kaesŏng"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-15",
+"info": {
+"abbr": "15",
+"kind": "Special city",
+"pop": 308440,
+"popYear": "2008",
+"area": 1329,
+"flag": false,
+"facts": {
+"known": "Kaesong, capital of the Koryo kingdom (918–1392), by the border with the South",
+"site": "Kaesong's Koryo monuments (UNESCO)",
+"unesco": "Historic Monuments and Sites in Kaesong",
+"industry": "The Kaesong Industrial Region, run with the South until 2016",
+"local": "개성시",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [
+"South Korea"
+],
+"areaRank": 13,
+"of": 13
+},
+"flagKey": "kp/KP-15",
+"capLL": [
+[
+126.554,
+37.971
+]
+]
+},
+{
+"iso": "KP-07",
+"id": "KP-07",
+"name": "Kangwon",
+"names": [
+"Kangwon",
+"Kangwŏn",
+"Kangwon Province"
+],
+"capitals": [
+"Wonsan",
+"Wŏnsan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-07",
+"info": {
+"abbr": "07",
+"kind": "Province",
+"pop": 1477582,
+"popYear": "2008",
+"area": 14243,
+"flag": false,
+"facts": {
+"known": "Wonsan and the east coast",
+"scenery": "Mount Kumgang (the Diamond Mountains)",
+"industry": "The Wonsan-Kalma beach resort, opened in 2025",
+"local": "강원도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [
+"South Korea"
+],
+"areaRank": 5,
+"of": 13
+},
+"flagKey": "kp/KP-07",
+"capLL": [
+[
+127.443,
+39.153
+]
+]
+},
+{
+"iso": "KP-14",
+"id": "KP-14",
+"name": "Nampo",
+"names": [
+"Nampo",
+"Namp'o",
+"Nampo Special City"
+],
+"capitals": [
+"Nampo",
+"Namp'o"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-14",
+"info": {
+"abbr": "14",
+"kind": "Special city",
+"pop": 366815,
+"popYear": "2008",
+"area": 3195,
+"flag": false,
+"facts": {
+"known": "Nampo, Pyongyang's port on the Yellow Sea",
+"industry": "The West Sea Barrage across the Taedong estuary (1986)",
+"local": "남포시",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 13
+},
+"flagKey": "kp/KP-14",
+"capLL": [
+[
+125.408,
+38.738
+]
+]
+},
+{
+"iso": "KP-09",
+"id": "KP-09",
+"name": "North Hamgyong",
+"names": [
+"North Hamgyong",
+"North Hamgyŏng",
+"North Hamgyong Province",
+"Hamgyongbuk-do"
+],
+"capitals": [
+"Chongjin",
+"Ch'ŏngjin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-09",
+"info": {
+"abbr": "09",
+"kind": "Province",
+"pop": 2130408,
+"popYear": "2008",
+"area": 21575,
+"flag": false,
+"facts": {
+"known": "Chongjin, the steel and port city of the north-east",
+"industry": "The Kim Chaek steelworks",
+"scenery": "Mount Chilbo",
+"local": "함경북도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [
+"China"
+],
+"areaRank": 2,
+"of": 13
+},
+"flagKey": "kp/KP-09",
+"notTypo": [
+"South Hamgyong"
+],
+"capLL": [
+[
+129.776,
+41.796
+]
+]
+},
+{
+"iso": "KP-06",
+"id": "KP-06",
+"name": "North Hwanghae",
+"names": [
+"North Hwanghae",
+"North Hwanghae Province",
+"Hwanghaebuk-do"
+],
+"capitals": [
+"Sariwon",
+"Sariwŏn"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-06",
+"info": {
+"abbr": "06",
+"kind": "Province",
+"pop": 1805232,
+"popYear": "2008",
+"area": 9012,
+"flag": false,
+"facts": {
+"known": "Sariwon and the farming plains south of Pyongyang",
+"site": "The Jongbang mountain fortress and Songbul Temple",
+"local": "황해북도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 13
+},
+"flagKey": "kp/KP-06",
+"notTypo": [
+"South Hwanghae"
+],
+"capLL": [
+[
+125.756,
+38.508
+]
+]
+},
+{
+"iso": "KP-03",
+"id": "KP-03",
+"name": "North Pyongan",
+"names": [
+"North Pyongan",
+"North P'yŏngan",
+"North Pyongan Province",
+"Pyonganbuk-do"
+],
+"capitals": [
+"Sinuiju",
+"Sinŭiju"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-03",
+"info": {
+"abbr": "03",
+"kind": "Province",
+"pop": 2728662,
+"popYear": "2008",
+"area": 16784,
+"flag": false,
+"facts": {
+"known": "Sinuiju, across the Yalu from Dandong in China",
+"industry": "The Yalu bridge, the main trade route with China",
+"scenery": "Mount Myohyang and its Pohyon Temple",
+"local": "평안북도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [
+"China"
+],
+"areaRank": 4,
+"of": 13
+},
+"flagKey": "kp/KP-03",
+"notTypo": [
+"South Pyongan"
+],
+"capLL": [
+[
+124.398,
+40.1
+]
+]
+},
+{
+"iso": "KP-01",
+"id": "KP-01",
+"name": "Pyongyang",
+"names": [
+"Pyongyang",
+"P'yŏngyang",
+"Pyongyang Directly Governed City"
+],
+"capitals": [
+"Pyongyang",
+"P'yŏngyang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-01",
+"info": {
+"abbr": "01",
+"kind": "Directly governed city",
+"pop": 3255288,
+"popYear": "2008",
+"area": 1845,
+"flag": false,
+"facts": {
+"demonym": "North Korean",
+"dialect": "Korean (the Pyongyang standard, Munhwaŏ)",
+"dish": "Pyongyang naengmyeon (cold buckwheat noodles)",
+"drink": "Taedonggang beer and soju",
+"club": "April 25 Sports Club",
+"landmark": "The Juche Tower and the Ryugyong Hotel's 105-storey pyramid",
+"industry": "The capital's showcase factories and the Taedong river port",
+"historic": "Capital since 1948; Kim Il Sung's and Kim Jong Il's bodies lie in the Kumsusan Palace",
+"known": "Pyongyang, the capital, open only to approved residents",
+"festival": "The Arirang Mass Games at the May Day Stadium (until 2013, revived 2018)",
+"site": "The Koguryo tombs near Pyongyang (UNESCO)",
+"unesco": "Complex of Koguryo Tombs",
+"local": "평양시",
+"lang": "Korean"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 13
+},
+"flagKey": "kp/KP-01",
+"anchorLL": [
+125.763,
+39.015
+],
+"capLL": [
+[
+125.754,
+39.034
+]
+]
+},
+{
+"iso": "KP-13",
+"id": "KP-13",
+"name": "Rason",
+"names": [
+"Rason",
+"Rasŏn",
+"Rason Special City",
+"Rajin-Sonbong"
+],
+"capitals": [
+"Rason",
+"Rajin"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-13",
+"info": {
+"abbr": "13",
+"kind": "Special city",
+"pop": 196954,
+"popYear": "2008",
+"area": 2077,
+"flag": false,
+"facts": {
+"known": "Rason, the special economic zone on the Russian and Chinese borders",
+"industry": "Rajin port, leased in part to China and Russia",
+"local": "라선시",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [
+"China",
+"Russia"
+],
+"areaRank": 11,
+"of": 13
+},
+"flagKey": "kp/KP-13",
+"anchorLL": [
+130.5,
+42.418
+],
+"capLL": [
+[
+130.3,
+42.25
+]
+]
+},
+{
+"iso": "KP-10",
+"id": "KP-10",
+"name": "Ryanggang",
+"names": [
+"Ryanggang",
+"Ryanggang Province",
+"Yanggang"
+],
+"capitals": [
+"Hyesan"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-10",
+"info": {
+"abbr": "10",
+"kind": "Province",
+"pop": 719269,
+"popYear": "2008",
+"area": 13918,
+"flag": false,
+"facts": {
+"known": "Hyesan and the high plateau on the Chinese border",
+"scenery": "Mount Paektu (2,744 m), the highest point, with its crater lake, Heaven Lake",
+"high": "Mount Paektu, 2,744 m",
+"historic": "Paektu, the Kim family's claimed sacred birthplace",
+"local": "량강도",
+"lang": "Korean"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 6,
+"of": 13
+},
+"flagKey": "kp/KP-10",
+"capLL": [
+[
+128.178,
+41.401
+]
+]
+},
+{
+"iso": "KP-08",
+"id": "KP-08",
+"name": "South Hamgyong",
+"names": [
+"South Hamgyong",
+"South Hamgyŏng",
+"South Hamgyong Province",
+"Hamgyongnam-do"
+],
+"capitals": [
+"Hamhung",
+"Hamhŭng"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-08",
+"info": {
+"abbr": "08",
+"kind": "Province",
+"pop": 3066013,
+"popYear": "2008",
+"area": 24196,
+"flag": false,
+"facts": {
+"known": "Hamhung, the second-largest city, and the chemical industry",
+"industry": "The Hungnam chemical works",
+"local": "함경남도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 13
+},
+"flagKey": "kp/KP-08",
+"notTypo": [
+"North Hamgyong"
+],
+"capLL": [
+[
+127.536,
+39.918
+]
+]
+},
+{
+"iso": "KP-05",
+"id": "KP-05",
+"name": "South Hwanghae",
+"names": [
+"South Hwanghae",
+"South Hwanghae Province",
+"Hwanghaenam-do"
+],
+"capitals": [
+"Haeju"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-05",
+"info": {
+"abbr": "05",
+"kind": "Province",
+"pop": 2310485,
+"popYear": "2008",
+"area": 13383,
+"flag": false,
+"facts": {
+"known": "Haeju and the rice plains of the west",
+"site": "Haeju's old town and the Suyang mountain fortress",
+"local": "황해남도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 13
+},
+"flagKey": "kp/KP-05",
+"notTypo": [
+"North Hwanghae"
+],
+"capLL": [
+[
+125.715,
+38.04
+]
+]
+},
+{
+"iso": "KP-02",
+"id": "KP-02",
+"name": "South Pyongan",
+"names": [
+"South Pyongan",
+"South P'yŏngan",
+"South Pyongan Province",
+"Pyongannam-do"
+],
+"capitals": [
+"Pyongsong",
+"P'yŏngsŏng"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "KP-02",
+"info": {
+"abbr": "02",
+"kind": "Province",
+"pop": 3684881,
+"popYear": "2008",
+"area": 12583,
+"flag": false,
+"facts": {
+"known": "Pyongsong and the plains north of Pyongyang",
+"industry": "The Sunchon chemical and cement works",
+"local": "평안남도",
+"lang": "Korean"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 13
+},
+"flagKey": "kp/KP-02",
+"notTypo": [
+"North Pyongan"
+],
+"capLL": [
+[
+125.864,
+39.247
+]
+]
+}
+]

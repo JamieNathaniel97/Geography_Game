@@ -55,6 +55,10 @@ The config module has:
   ISLES             [(code, (lon, lat), radius°[, lat radius°])]: a tappable oval around far islands (as Brazil's), in map coordinates
   ENCLAVES          {code: dict(a3, name, capital, kind, fill, about)}: independent countries inside the map (South
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
+  LABELS            [{"ll": [lon, lat], "text": ...}]: labels on grey areas that aren't disputed (Cyprus's UK Sovereign Base Areas)
+  DETAIL_LAND       "parts": the detail level's land is the parts themselves, not the shoreline file (Monaco's reclaimed land)
+  NO_GREY           True: no grey neighbours (Monaco: Natural Earth's France is a coarse triangle over the sea at 2 km²)
+  SIMPLIFY, DECIMALS the light map's simplify tolerance (default 0.002°) and decimals (default 3), for a city-state (Monaco)
   DETAIL_TOL        the detail level's simplify tolerance, if not 0.002° (Sweden: its archipelagos made 8 MB of tiles)
   DISPUTED          [dict(ne | shape, join | grey, name, ring)]: Natural Earth disputed areas (ne = its NAME; or shape = a unit's
                     name in the SHAPES file, for an area Natural Earth doesn't list: Moldova's Transnistria; or dispute = its id
@@ -91,9 +95,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 from detail import build_detail, polygonal, lines_only, land, fit_to_land  # noqa: E402
 
 SIMPLIFY = 0.002   # these countries are small: half Germany's tolerance
+ND = 3             # decimals kept in the light map (a config's DECIMALS: 4 for Monaco and the Vatican)
 
 
-def rounded(geom, nd=3):
+def rounded(geom, nd=None):
+    nd = ND if nd is None else nd
     def r(c):
         if not c:  # (an empty piece: Kyrgyzstan's coast lines, where the enclaves' edges leave a zero-length line)
             return c
@@ -194,7 +200,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     near = a0.intersects(win) if not ctx_boxes else (a0.intersects(win) | a0.intersects(unary_union(ctx_boxes)))
     for _, r in a0[near].iterrows():
         a3 = r["ADM0_A3"]
-        if a3 in skip:
+        if a3 in skip or getattr(cfg, "NO_GREY", False):  # (NO_GREY: Natural Earth's neighbours too coarse to draw at a city-state's scale)
             continue
         g = polygonal(polygonal(r.geometry).intersection(win).difference(country))
         if fr is not None:
@@ -205,7 +211,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
                 piece = polygonal(polygonal(r.geometry).intersection(box(*ins["box"])))
                 if not piece.is_empty:
                     g = polygonal(unary_union([g, polygonal(inset_tf(ins)(piece).intersection(fi).difference(country))]))
-        g = unary_union([p for p in getattr(g, "geoms", [g]) if p.area > 0.002])
+        g = unary_union([p for p in getattr(g, "geoms", [g]) if p.area > min(0.002, win.area / 200)])  # (scraps; smaller for a city-state's window)
         if not g.is_empty:
             areas["T-" + a3] = polygonal(g)
             names["T-" + a3] = r["NAME"]
@@ -217,7 +223,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     keys = [k for k in areas if not areas[k].is_empty]
     geo = shapely.coverage_clean([areas[k] for k in keys], gap_width=0.002, snapping_distance=0.0001)
     geo = shapely.coverage_simplify([polygonal(g) for g in geo], SIMPLIFY)
-    geo = {k: polygonal(shapely.set_precision(polygonal(g), 0.001)) for k, g in zip(keys, geo)}
+    geo = {k: polygonal(shapely.set_precision(polygonal(g), 10 ** -ND)) for k, g in zip(keys, geo)}
     borders = []
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
@@ -244,12 +250,15 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
         borders = lines_only(unary_union(borders).difference(unary_union(disputed).buffer(0.003)))
     # (the insets' frames aren't drawn as lines: each framed inset's part gets a square tap area the same shape, below)
     merged = lambda ls: linemerge(ls) if ls else MultiLineString([])
-    detail = build_detail(areas, dl_code, cfg.DETAIL, name=out_code, land_poly=land_poly(cfg, dl_code), tol=getattr(cfg, "DETAIL_TOL", 0.002))
+    # (DETAIL_LAND "parts": the parts themselves are the land: Monaco, whose reclaimed Fontvieille the shoreline file lacks)
+    lp_detail = polygonal(unary_union(list(parts.values()))) if getattr(cfg, "DETAIL_LAND", None) == "parts" else land_poly(cfg, dl_code)
+    detail = build_detail(areas, dl_code, cfg.DETAIL, name=out_code, land_poly=lp_detail, tol=getattr(cfg, "DETAIL_TOL", 0.002), prec=min(0.0002, 10 ** -ND))
     out = {"type": "FeatureCollection",
            "features": [{"type": "Feature", "id": k, "geometry": rounded(g)} for k, g in geo.items() if not g.is_empty],
            "borders": rounded(merged(borders)), "coast": rounded(merged(coast)), "detail": detail}
     if disputed:
         out["disputed"] = rounded(merged(disputed))  # drawn dotted (js/mapview.js), even with Borders off
+    labels += getattr(cfg, "LABELS", [])  # other grey areas' labels (Cyprus's UK bases)
     if labels:
         out["labels"] = labels
     shaded = [x["grey"] for x in getattr(cfg, "DISPUTED", []) if x.get("grey") and x.get("shade")]
@@ -276,8 +285,8 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
             # (and when far islands pull the whole part's centre off its mainland: Ho Chi Minh City's Côn Đảo, 2025)
             if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05 or not main.buffer(-0.02).contains(g.centroid):
-                p = shapely.maximum_inscribed_circle(main, 0.01).coords[0]
-                extra[k]["anchorLL"] = [round(p[0], 3), round(p[1], 3)]
+                p = shapely.maximum_inscribed_circle(main, min(0.01, math.sqrt(main.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
+                extra[k]["anchorLL"] = [round(p[0], ND), round(p[1], ND)]
     return out, extra
 
 
@@ -353,7 +362,9 @@ def write(code, fc, items):
 
 
 def main(code):
+    global SIMPLIFY, ND
     cfg = importlib.import_module(f"{code}_facts")
+    SIMPLIFY, ND = getattr(cfg, "SIMPLIFY", SIMPLIFY), getattr(cfg, "DECIMALS", ND)  # (a city-state needs finer lines)
     dl = ROOT / "tools" / "downloads" / code
     prefix = cfg.A2
     a1 = gpd.read_file(NE / "ne_10m_admin_1_states_provinces.geojson")

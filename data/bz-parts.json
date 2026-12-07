@@ -1,0 +1,287 @@
+[
+{
+"iso": "BZ-BZ",
+"id": "BZ-BZ",
+"name": "Belize",
+"names": [
+"Belize",
+"Belize District",
+"Distrito de Belize"
+],
+"capitals": [
+"Belize City"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-BZ",
+"info": {
+"abbr": "BZ",
+"kind": "District",
+"pop": 118555,
+"popYear": "2025",
+"area": 3553,
+"flag": false,
+"facts": {
+"demonym": "Belizean",
+"dialect": "English (official); Belizean Kriol and Spanish",
+"dish": "Rice and beans with stewed chicken",
+"drink": "Belikin beer and seaweed shake",
+"club": "Verdes FC (in Cayo) and Belize Defence Force FC",
+"landmark": "The Swing Bridge in Belize City",
+"reef": "The Great Blue Hole, a sinkhole 300 m across, off Lighthouse Reef",
+"unesco": "The Belize Barrier Reef Reserve System",
+"maya": "Altun Ha, whose jade head of the sun god is on the banknotes",
+"ethnic": "Kriol and Mestizo",
+"historic": "British Honduras until independence in 1981; Guatemala's claim is before the International Court of Justice",
+"known": "Belize City and Ambergris Caye (San Pedro)",
+"local": "Distrito de Belize"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "bz/BZ-BZ",
+"capLL": [
+[
+-88.197,
+17.499
+]
+]
+},
+{
+"iso": "BZ-CY",
+"id": "BZ-CY",
+"name": "Cayo",
+"names": [
+"Cayo",
+"Cayo District",
+"Distrito de Cayo"
+],
+"capitals": [
+"San Ignacio",
+"San Ignacio Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-CY",
+"info": {
+"abbr": "CY",
+"kind": "District",
+"pop": 105566,
+"popYear": "2025",
+"area": 5250,
+"flag": false,
+"facts": {
+"known": "San Ignacio and Belmopan, the capital since 1970",
+"maya": "Caracol, once larger than today's Belize City, and Xunantunich",
+"reef": "The Actun Tunichil Muknal cave, with Maya remains",
+"ethnic": "Mestizo, with Mennonites at Spanish Lookout",
+"local": "Distrito de Cayo"
+},
+"coastal": false,
+"borders": [
+"Guatemala"
+],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "bz/BZ-CY",
+"capLL": [
+[
+-89.069,
+17.156
+]
+]
+},
+{
+"iso": "BZ-CZL",
+"id": "BZ-CZL",
+"name": "Corozal",
+"names": [
+"Corozal",
+"Corozal District",
+"Distrito de Corozal"
+],
+"capitals": [
+"Corozal Town",
+"Corozal"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-CZL",
+"info": {
+"abbr": "CZL",
+"kind": "District",
+"pop": 46451,
+"popYear": "2025",
+"area": 1974,
+"flag": false,
+"facts": {
+"known": "Corozal Town on the bay, by the Mexican border",
+"maya": "Cerros and Santa Rita",
+"ethnic": "Mestizo",
+"local": "Distrito de Corozal"
+},
+"coastal": true,
+"borders": [
+"Mexico"
+],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "bz/BZ-CZL",
+"capLL": [
+[
+-88.39,
+18.394
+]
+]
+},
+{
+"iso": "BZ-OW",
+"id": "BZ-OW",
+"name": "Orange Walk",
+"names": [
+"Orange Walk",
+"Orange Walk District",
+"Distrito de Orange Walk"
+],
+"capitals": [
+"Orange Walk Town",
+"Orange Walk"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-OW",
+"info": {
+"abbr": "OW",
+"kind": "District",
+"pop": 56356,
+"popYear": "2025",
+"area": 4714,
+"flag": false,
+"facts": {
+"known": "Orange Walk Town and the sugar cane fields",
+"maya": "Lamanai, reached by boat up the New River",
+"ethnic": "Mestizo, with Mennonites at Shipyard and Blue Creek",
+"local": "Distrito de Orange Walk"
+},
+"coastal": false,
+"borders": [
+"Guatemala",
+"Mexico"
+],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "bz/BZ-OW",
+"capLL": [
+[
+-88.563,
+18.081
+]
+]
+},
+{
+"iso": "BZ-SC",
+"id": "BZ-SC",
+"name": "Stann Creek",
+"names": [
+"Stann Creek",
+"Stann Creek District",
+"Distrito de Stann Creek"
+],
+"capitals": [
+"Dangriga",
+"Dangriga Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-SC",
+"info": {
+"abbr": "SC",
+"kind": "District",
+"pop": 51879,
+"popYear": "2025",
+"area": 2459,
+"flag": false,
+"facts": {
+"known": "Dangriga and Placencia",
+"ethnic": "Garifuna, whose language, dance and music are UNESCO heritage",
+"reef": "Glover's Reef and the Placencia peninsula",
+"festival": "Garifuna Settlement Day (19 November)",
+"wonder": "The Cockscomb Basin, the world's first jaguar reserve",
+"local": "Distrito de Stann Creek"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "bz/BZ-SC",
+"capLL": [
+[
+-88.217,
+16.967
+]
+]
+},
+{
+"iso": "BZ-TOL",
+"id": "BZ-TOL",
+"name": "Toledo",
+"names": [
+"Toledo",
+"Toledo District",
+"Distrito de Toledo"
+],
+"capitals": [
+"Punta Gorda",
+"PG"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BZ-TOL",
+"info": {
+"abbr": "TOL",
+"kind": "District",
+"pop": 38826,
+"popYear": "2025",
+"area": 4350,
+"flag": false,
+"facts": {
+"known": "Punta Gorda and the deep south",
+"maya": "Lubaantun and Nim Li Punit",
+"ethnic": "Maya (Q'eqchi' and Mopan) and Garifuna",
+"reef": "The Sapodilla Cayes, also claimed by Honduras and Guatemala",
+"local": "Distrito de Toledo"
+},
+"coastal": true,
+"borders": [
+"Guatemala"
+],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "bz/BZ-TOL",
+"capLL": [
+[
+-88.807,
+16.098
+]
+]
+}
+]

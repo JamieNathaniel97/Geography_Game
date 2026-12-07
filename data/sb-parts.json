@@ -1,0 +1,582 @@
+[
+{
+"iso": "SB-CE",
+"id": "SB-CE",
+"name": "Central",
+"names": [
+"Central",
+"Central Province"
+],
+"capitals": [
+"Tulagi"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-CE",
+"info": {
+"abbr": "CE",
+"kind": "Province",
+"pop": 30318,
+"popYear": "2019",
+"area": 615,
+"flag": true,
+"facts": {
+"known": "Tulagi, the old capital, and the Florida (Nggela) and Russell islands",
+"war": "Tulagi, seized by the Japanese in May 1942",
+"lagoon": "The Russell islands' plantations"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "sb/SB-CE",
+"anchorLL": [
+160.254,
+-9.063
+],
+"capLL": [
+[
+160.15,
+-9.091
+]
+]
+},
+{
+"iso": "SB-CH",
+"id": "SB-CH",
+"name": "Choiseul",
+"names": [
+"Choiseul",
+"Choiseul Province"
+],
+"capitals": [
+"Taro Island",
+"Taro"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-CH",
+"info": {
+"abbr": "CH",
+"kind": "Province",
+"pop": 30775,
+"popYear": "2019",
+"area": 3837,
+"flag": true,
+"facts": {
+"known": "Taro and Choiseul's forests",
+"lagoon": "The Choiseul reefs"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "sb/SB-CH",
+"capLL": [
+[
+156.455,
+-6.703
+]
+]
+},
+{
+"iso": "SB-GU",
+"id": "SB-GU",
+"name": "Guadalcanal",
+"names": [
+"Guadalcanal",
+"Guadalcanal Province"
+],
+"capitals": [
+"Honiara"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-GU",
+"info": {
+"abbr": "GU",
+"kind": "Province",
+"pop": 154022,
+"popYear": "2019",
+"area": 5336,
+"flag": true,
+"facts": {
+"known": "Guadalcanal, the largest island, round Honiara",
+"war": "The Guadalcanal campaign (1942–43), and Iron Bottom Sound with its sunken warships",
+"high": "Mount Popomanaseu, 2,335 m"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "sb/SB-GU",
+"notTypo": [
+"Honiara"
+],
+"capLL": [
+[
+159.975,
+-9.44
+]
+]
+},
+{
+"iso": "SB-CT",
+"id": "SB-CT",
+"name": "Honiara",
+"names": [
+"Honiara",
+"Honiara Province",
+"Capital Territory",
+"Honiara City"
+],
+"capitals": [
+"Honiara"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-CT",
+"info": {
+"abbr": "CT",
+"kind": "Capital territory",
+"pop": 129569,
+"popYear": "2019",
+"area": 22,
+"flag": true,
+"facts": {
+"demonym": "Solomon Islander",
+"dialect": "English (official); Solomons Pijin and over 70 local languages",
+"dish": "Fish and root vegetables cooked in a motu (earth oven)",
+"drink": "Coconut water and Solbrew beer",
+"club": "Solomon Warriors and Kossa FC",
+"landmark": "The National Parliament and the Central Market",
+"war": "The Guadalcanal American Memorial on Skyline Ridge",
+"historic": "Independence from Britain in 1978; the 'ethnic tension' of 1998–2003 and the RAMSI mission",
+"known": "Honiara, the capital, on Guadalcanal"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "sb/SB-CT",
+"anchorLL": [
+160.022,
+-9.445
+],
+"capLL": [
+[
+159.975,
+-9.44
+]
+],
+"isles": [
+{
+"center": [
+159.96,
+-9.44
+],
+"ring": [
+[
+160.03,
+-9.44
+],
+[
+160.028,
+-9.426
+],
+[
+160.021,
+-9.414
+],
+[
+160.009,
+-9.403
+],
+[
+159.995,
+-9.395
+],
+[
+159.978,
+-9.389
+],
+[
+159.96,
+-9.387
+],
+[
+159.942,
+-9.389
+],
+[
+159.925,
+-9.395
+],
+[
+159.911,
+-9.403
+],
+[
+159.899,
+-9.414
+],
+[
+159.892,
+-9.426
+],
+[
+159.89,
+-9.44
+],
+[
+159.892,
+-9.454
+],
+[
+159.899,
+-9.466
+],
+[
+159.911,
+-9.477
+],
+[
+159.925,
+-9.485
+],
+[
+159.942,
+-9.491
+],
+[
+159.96,
+-9.492
+],
+[
+159.978,
+-9.491
+],
+[
+159.995,
+-9.485
+],
+[
+160.009,
+-9.477
+],
+[
+160.021,
+-9.466
+],
+[
+160.028,
+-9.454
+]
+]
+}
+]
+},
+{
+"iso": "SB-IS",
+"id": "SB-IS",
+"name": "Isabel",
+"names": [
+"Isabel",
+"Isabel Province",
+"Santa Isabel"
+],
+"capitals": [
+"Buala"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-IS",
+"info": {
+"abbr": "IS",
+"kind": "Province",
+"pop": 31420,
+"popYear": "2019",
+"area": 4136,
+"flag": true,
+"facts": {
+"known": "Buala and Santa Isabel",
+"lagoon": "The Arnavon islands' hawksbill turtle rookeries"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "sb/SB-IS",
+"capLL": [
+[
+159.589,
+-8.149
+]
+]
+},
+{
+"iso": "SB-MK",
+"id": "SB-MK",
+"name": "Makira-Ulawa",
+"names": [
+"Makira-Ulawa",
+"Makira-Ulawa Province",
+"Makira",
+"Makira and Ulawa",
+"Makira Ulawa"
+],
+"capitals": [
+"Kirakira"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-MK",
+"info": {
+"abbr": "MK",
+"kind": "Province",
+"pop": 51587,
+"popYear": "2019",
+"area": 3188,
+"flag": true,
+"facts": {
+"known": "Kirakira and Makira",
+"custom": "The Ulawa and Makira carvings and shark rituals"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "sb/SB-MK",
+"capLL": [
+[
+161.92,
+-10.454
+]
+]
+},
+{
+"iso": "SB-ML",
+"id": "SB-ML",
+"name": "Malaita",
+"names": [
+"Malaita",
+"Malaita Province"
+],
+"capitals": [
+"Auki"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-ML",
+"info": {
+"abbr": "ML",
+"kind": "Province",
+"pop": 172740,
+"popYear": "2019",
+"area": 4225,
+"flag": true,
+"facts": {
+"known": "Auki and Malaita, the most populous island",
+"custom": "Shell money of Langa Langa Lagoon, still used for bride price",
+"lagoon": "The artificial islands of Lau Lagoon"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "sb/SB-ML",
+"capLL": [
+[
+160.704,
+-8.768
+]
+]
+},
+{
+"iso": "SB-RB",
+"id": "SB-RB",
+"name": "Rennell and Bellona",
+"names": [
+"Rennell and Bellona",
+"Rennell and Bellona Province",
+"Rennell-Bellona",
+"Rennell & Bellona"
+],
+"capitals": [
+"Tigoa"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-RB",
+"info": {
+"abbr": "RB",
+"kind": "Province",
+"pop": 4100,
+"popYear": "2019",
+"area": 671,
+"flag": true,
+"facts": {
+"known": "Rennell and Bellona, two Polynesian outlier islands",
+"lagoon": "Lake Tegano on East Rennell, the largest lake in the insular Pacific (UNESCO)",
+"unesco": "East Rennell"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "sb/SB-RB",
+"anchorLL": [
+160.435,
+-11.753
+],
+"capLL": [
+[
+160.05,
+-11.55
+]
+]
+},
+{
+"iso": "SB-TE",
+"id": "SB-TE",
+"name": "Temotu",
+"names": [
+"Temotu",
+"Temotu Province",
+"Santa Cruz Islands"
+],
+"capitals": [
+"Lata"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-TE",
+"info": {
+"abbr": "TE",
+"kind": "Province",
+"pop": 22319,
+"popYear": "2019",
+"area": 868,
+"flag": true,
+"facts": {
+"known": "Lata on Ndendo and the remote eastern islands",
+"custom": "Feather money (tevau) of Santa Cruz",
+"lagoon": "Tikopia and Anuta, Polynesian outliers"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "sb/SB-TE",
+"anchorLL": [
+161.552,
+-11.422
+],
+"capLL": [
+[
+165.8,
+-10.738
+]
+],
+"isles": [
+{
+"center": [
+162.6,
+-11.6
+],
+"square": true,
+"ring": [
+[
+161.185,
+-12.52
+],
+[
+164.015,
+-12.52
+],
+[
+164.015,
+-10.68
+],
+[
+161.185,
+-10.68
+]
+]
+}
+]
+},
+{
+"iso": "SB-WE",
+"id": "SB-WE",
+"name": "Western",
+"names": [
+"Western",
+"Western Province"
+],
+"capitals": [
+"Gizo"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "SB-WE",
+"info": {
+"abbr": "WE",
+"kind": "Province",
+"pop": 94106,
+"popYear": "2019",
+"area": 7509,
+"flag": true,
+"facts": {
+"known": "Gizo and the New Georgia islands",
+"lagoon": "Marovo Lagoon, among the largest saltwater lagoons",
+"war": "The PT-109 rescue of John F. Kennedy near Kennedy Island (1943)",
+"custom": "The carved war canoes (tomoko)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "sb/SB-WE",
+"anchorLL": [
+157.484,
+-8.123
+],
+"capLL": [
+[
+156.835,
+-8.106
+]
+]
+}
+]

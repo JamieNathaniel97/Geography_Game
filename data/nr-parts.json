@@ -1,0 +1,526 @@
+[
+{
+"iso": "NR-AIW",
+"id": "NR-AIW",
+"name": "Aiwo",
+"names": [
+"Aiwo",
+"Aiwo District",
+"Aiwa"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-AIW",
+"info": {
+"abbr": "AIW",
+"kind": "District",
+"pop": 1258,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Aiwo and the phosphate works",
+"history": "The phosphate mining that stripped the island's interior (Topside) from 1906",
+"life": "The cantilever jetty that loaded phosphate ships"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "nr/NR-AIW",
+"anchorLL": [
+166.9133,
+-0.5343
+],
+"capLL": []
+},
+{
+"iso": "NR-ANA",
+"id": "NR-ANA",
+"name": "Anabar",
+"names": [
+"Anabar",
+"Anabar District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-ANA",
+"info": {
+"abbr": "ANA",
+"kind": "District",
+"pop": 565,
+"popYear": "2021",
+"area": 2,
+"flag": false,
+"facts": {
+"known": "Anabar on the north-east coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "nr/NR-ANA",
+"anchorLL": [
+166.951,
+-0.5113
+],
+"capLL": []
+},
+{
+"iso": "NR-ANE",
+"id": "NR-ANE",
+"name": "Anetan",
+"names": [
+"Anetan",
+"Anetan District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-ANE",
+"info": {
+"abbr": "ANE",
+"kind": "District",
+"pop": 795,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Anetan in the north",
+"reef": "The fringing reef of the north coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "nr/NR-ANE",
+"anchorLL": [
+166.9432,
+-0.5064
+],
+"capLL": []
+},
+{
+"iso": "NR-ANB",
+"id": "NR-ANB",
+"name": "Anibare",
+"names": [
+"Anibare",
+"Anibare District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-ANB",
+"info": {
+"abbr": "ANB",
+"kind": "District",
+"pop": 373,
+"popYear": "2021",
+"area": 3,
+"flag": false,
+"facts": {
+"known": "Anibare Bay, the best beach",
+"reef": "Anibare Bay's reef"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "nr/NR-ANB",
+"anchorLL": [
+166.9451,
+-0.53
+],
+"capLL": []
+},
+{
+"iso": "NR-BAI",
+"id": "NR-BAI",
+"name": "Baiti",
+"names": [
+"Baiti",
+"Baiti District",
+"Baitsi"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-BAI",
+"info": {
+"abbr": "BAI",
+"kind": "District",
+"pop": 523,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Baiti on the west coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "nr/NR-BAI",
+"anchorLL": [
+166.9307,
+-0.5129
+],
+"capLL": []
+},
+{
+"iso": "NR-BOE",
+"id": "NR-BOE",
+"name": "Boe",
+"names": [
+"Boe",
+"Boe District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-BOE",
+"info": {
+"abbr": "BOE",
+"kind": "District",
+"pop": 845,
+"popYear": "2021",
+"area": 0,
+"flag": false,
+"facts": {
+"known": "Boe, the smallest district",
+"history": "Japanese wartime guns on Command Ridge (1942–45) are nearby"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "nr/NR-BOE",
+"anchorLL": [
+166.9163,
+-0.5428
+],
+"capLL": []
+},
+{
+"iso": "NR-BUA",
+"id": "NR-BUA",
+"name": "Buada",
+"names": [
+"Buada",
+"Buada District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-BUA",
+"info": {
+"abbr": "BUA",
+"kind": "District",
+"pop": 969,
+"popYear": "2021",
+"area": 3,
+"flag": false,
+"facts": {
+"known": "Buada, the only district without a coast",
+"reef": "Buada Lagoon, a freshwater lake inland"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "nr/NR-BUA",
+"anchorLL": [
+166.9251,
+-0.5356
+],
+"capLL": []
+},
+{
+"iso": "NR-DEN",
+"id": "NR-DEN",
+"name": "Denigomodu",
+"names": [
+"Denigomodu",
+"Denigomodu District",
+"Denig"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-DEN",
+"info": {
+"abbr": "DEN",
+"kind": "District",
+"pop": 1874,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Denigomodu and the Location, the workers' settlement",
+"life": "The most crowded district"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "nr/NR-DEN",
+"anchorLL": [
+166.9176,
+-0.5262
+],
+"capLL": []
+},
+{
+"iso": "NR-EWA",
+"id": "NR-EWA",
+"name": "Ewa",
+"names": [
+"Ewa",
+"Ewa District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-EWA",
+"info": {
+"abbr": "EWA",
+"kind": "District",
+"pop": 537,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Ewa in the north"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "nr/NR-EWA",
+"anchorLL": [
+166.9355,
+-0.5073
+],
+"capLL": []
+},
+{
+"iso": "NR-IJU",
+"id": "NR-IJU",
+"name": "Ijuw",
+"names": [
+"Ijuw",
+"Ijuw District",
+"Ijuh"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-IJU",
+"info": {
+"abbr": "IJU",
+"kind": "District",
+"pop": 276,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Ijuw, the least populated district"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "nr/NR-IJU",
+"anchorLL": [
+166.9549,
+-0.5188
+],
+"capLL": []
+},
+{
+"iso": "NR-MEN",
+"id": "NR-MEN",
+"name": "Meneng",
+"names": [
+"Meneng",
+"Meneng District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-MEN",
+"info": {
+"abbr": "MEN",
+"kind": "District",
+"pop": 1797,
+"popYear": "2021",
+"area": 3,
+"flag": false,
+"facts": {
+"known": "Meneng, the largest district",
+"life": "The Menen Hotel"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "nr/NR-MEN",
+"anchorLL": [
+166.9374,
+-0.5453
+],
+"capLL": []
+},
+{
+"iso": "NR-NIB",
+"id": "NR-NIB",
+"name": "Nibok",
+"names": [
+"Nibok",
+"Nibok District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-NIB",
+"info": {
+"abbr": "NIB",
+"kind": "District",
+"pop": 724,
+"popYear": "2021",
+"area": 2,
+"flag": false,
+"facts": {
+"known": "Nibok on the west coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "nr/NR-NIB",
+"anchorLL": [
+166.9235,
+-0.5213
+],
+"capLL": []
+},
+{
+"iso": "NR-UAB",
+"id": "NR-UAB",
+"name": "Uaboe",
+"names": [
+"Uaboe",
+"Uaboe District"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-UAB",
+"info": {
+"abbr": "UAB",
+"kind": "District",
+"pop": 341,
+"popYear": "2021",
+"area": 1,
+"flag": false,
+"facts": {
+"known": "Uaboe on the north-west coast"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "nr/NR-UAB",
+"anchorLL": [
+166.9288,
+-0.5187
+],
+"capLL": []
+},
+{
+"iso": "NR-YAR",
+"id": "NR-YAR",
+"name": "Yaren",
+"names": [
+"Yaren",
+"Yaren District",
+"Moqua"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "NR-YAR",
+"info": {
+"abbr": "YAR",
+"kind": "District (the seat of government)",
+"pop": 803,
+"popYear": "2021",
+"area": 2,
+"flag": false,
+"facts": {
+"demonym": "Nauruan",
+"dialect": "Nauruan and English",
+"dish": "Coconut fish and fried rice",
+"drink": "Toddy (coconut sap)",
+"landmark": "The Parliament House and government offices",
+"historic": "Independent since 1968, the world's smallest republic",
+"known": "Yaren, where the government sits (Nauru has no official capital)",
+"life": "Nauru International Airport's runway"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "nr/NR-YAR",
+"anchorLL": [
+166.9245,
+-0.548
+],
+"capLL": []
+}
+]

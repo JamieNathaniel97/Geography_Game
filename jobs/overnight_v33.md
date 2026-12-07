@@ -98,3 +98,25 @@ user's approval).
 - **Nauru:** Natural Earth's 14 and geoBoundaries NRU ADM1 (public domain) agree.
 - **Palau:** Natural Earth's 16 and geoBoundaries PLW ADM1 (ODbL) agree. 15 of 16 state flags.
 - **Tuvalu:** geoBoundaries **TUV ADM1** (ODbL): 8 units (**check**: the plan's 9 islands; Niulakita may be inside Niutao's); Natural Earth 1.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Nauru** ([Nauru_plan.md](../Nauru_plan.md)): 14 districts, geoBoundaries (public domain); the 2021 census (11,680); a close-up
+  map; no capital or flag games. `--maps nr`: all pass, tap accuracy 100% / 100% / 100%.
+- **Tuvalu** ([Tuvalu_plan.md](../Tuvalu_plan.md)): 9 islands (Niulakita added from the shoreline), geoBoundaries (ODbL); the 2022
+  census (10,632); ovals; no capital or flag games. `--maps tv`: all pass, tap accuracy 100% / 100% / 100%.
+- **Palau** ([Palau_plan.md](../Palau_plan.md)): 16 states, Natural Earth (public domain); the 2020 census (17,413); the southwest
+  islands in an inset; no capital or flag games (15 of 16 flags). `--maps pw`: all pass, tap accuracy 100% / 95.3% / 100%.
+  - Decisions to check: no capital games; Ngiwal's missing flag keeps games 5 and 6 off.
+- **Micronesia** ([Micronesia_plan.md](../Micronesia_plan.md)): 4 states, Natural Earth (public domain); the 2023 census (75,818);
+  island ovals; flag games. `--maps fm`: all pass, tap accuracy 100% / 100% / 100%.
+- **Marshall Islands** ([Marshall_Islands_plan.md](../Marshall_Islands_plan.md)): 24 atolls and islands, geoBoundaries (ODbL); the
+  2021 census (42,478); ovals; Ratak and Ralik filters; no capital or flag games. `--maps mh`: all pass, tap accuracy 100% /
+  100% / 100%.
+- **Kiribati** ([Kiribati_plan.md](../Kiribati_plan.md)): 3 island groups, geoBoundaries (ODbL) joined across 180°; the 2020
+  census (119,438); group ovals; no flag games. `--maps ki`: all pass (taps both sides of 180°), tap accuracy 100% / 100% / 100%.
+  - Decisions to check: only Kanton and the northern Line Islands are drawn (geoBoundaries lacks the uninhabited others).
+
+**All six built** (2026-12-07), one commit each on `overnight5`, not pushed.

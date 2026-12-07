@@ -105,3 +105,23 @@ user's approval).
 - **Cyprus:** geoBoundaries **CYP ADM1** (ODbL): the 6 districts; the north and the buffer zone from the disputes layer.
 - **Luxembourg:** geoBoundaries **LUX ADM1** (ODbL): the 12 cantons (Natural Earth has 3 old districts); ADM2 the 102 communes (public domain, for later).
 - **Malta:** geoBoundaries **MLT ADM1** (public domain): the 68 local councils, to dissolve into the 6 regions by the regions' lists (OSM's query found nothing). The councils' 68 flags and 59 coats are there for a close-up set later.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Luxembourg** ([Luxembourg_plan.md](../Luxembourg_plan.md)): 12 cantons, geoBoundaries (ODbL); STATEC, 1 January 2026
+  (690,959); no flag games (one coat of arms on Commons). `--maps lu`: all pass, tap accuracy 100% / 100% / 100%.
+- **Malta** ([Malta_plan.md](../Malta_plan.md)): the 6 regions, geoBoundaries councils (public domain) dissolved; the 2021 census
+  (519,562); Comino an oval; no flag games. `--maps mt`: all pass, tap accuracy 100% / 98.3% / 100% (one ×2.5 sample on a border).
+  - Decisions to check: geoBoundaries swaps Xgħajra and Xagħra (corrected).
+- **Montenegro** ([Montenegro_plan.md](../Montenegro_plan.md)): 25 municipalities, OpenStreetMap (ODbL); the 2023 census
+  (623,633); games 5 and 6 with the 25 coats of arms. `--maps me`: all pass, tap accuracy 100% / 99.3% / 100%.
+- **Kosovo** ([Kosovo_plan.md](../Kosovo_plan.md)): 7 districts, Natural Earth's municipalities (public domain) dissolved; the 2024
+  census (1,602,515; the north estimated); no flag games. `--maps xk`: all pass, tap accuracy 100% / 100% / 100%.
+- **Cyprus** ([Cyprus_plan.md](../Cyprus_plan.md)): the Republic's districts, geoBoundaries (ODbL), Kyrenia all grey (5 tappable);
+  the 2021 census (923,381, government-controlled area); the north and the buffer zone grey with their dispute cards, the UK
+  bases grey, labelled, with a card each (new `greyCards`); no flag games. `--maps cy`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: Kyrenia has no part (it's wholly in the north), so 5 districts are tappable, not 6.
+
+**All five built** (2026-12-06 to 07), one commit each on `overnight5`, not pushed.

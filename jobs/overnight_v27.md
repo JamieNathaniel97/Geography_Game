@@ -102,3 +102,26 @@ user's approval).
 - **North Korea:** **OSM admin level 4** (ODbL): 13 (the 9 provinces, Pyongyang, Rason, Nampo and Kaesong): check Kaesong (made a special city in 2003, merged back into North Hwanghae since; record it); geoBoundaries 11.
 - **Bhutan:** Natural Earth's 20 and geoBoundaries BTN ADM1 (CC BY) agree. Font: Noto Serif Tibetan downloaded.
 - **Timor-Leste:** **OSM admin level 4** (ODbL): the 13 municipalities and Atauro (14); geoBoundaries and Natural Earth 13.
+
+## Results (builds, 2026-12-06)
+
+Built on the `overnight5` branch (the user: "go then do the overnight runs"), one commit per country, not pushed.
+
+- **Bhutan** ([Bhutan_plan.md](../Bhutan_plan.md)): 20 districts, Natural Earth (public domain); the 2017 census (727,145);
+  Dzongkha names (Noto Serif Tibetan added); no flag games. `--maps bt`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **Doklam isn't grey**: the app's dispute card (and Natural Earth) has it governed by Bhutan, claimed
+    by China, so a tap there shows Haa's card with the dispute (the batch file said "held by China").
+- **Timor-Leste** ([Timor-Leste_plan.md](../Timor-Leste_plan.md)): 14 municipalities, OpenStreetMap (ODbL); the 2022 census
+  (1,341,737); Oecusse drawn as an exclave, Atauro an island oval; no flag games. `--maps tl`: all pass (Oecusse and Atauro tap
+  right), tap accuracy 100% / 100% / 100%.
+- **Tajikistan** ([Tajikistan_plan.md](../Tajikistan_plan.md)): 5 units, Natural Earth (public domain); the 2024 estimates
+  (10,288,300); a circle for Dushanbe; Vorukh drawn as Sughd's; Tajik Cyrillic names; no flag games. `--maps tj`: all pass,
+  tap accuracy 100% / 100% / 100%.
+- **Turkmenistan** ([Turkmenistan_plan.md](../Turkmenistan_plan.md)): 5 regions and Ashgabat, OpenStreetMap (ODbL); the 2022 census
+  (7,057,841; doubted); a circle for Ashgabat; no flag games. `--maps tm`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: **Arkadag isn't drawn** (no outline in OpenStreetMap yet; 567 people in the census): Ahal's seat and a line on its card.
+- **North Korea** ([North_Korea_plan.md](../North_Korea_plan.md)): 9 provinces and 4 special cities, OpenStreetMap (ODbL); the 2008
+  census (23,349,859, the three cities taken out of their provinces); no flag games. `--maps kp`: all pass, tap accuracy 100% /
+  100% / 100%. **Also:** Turkmenistan's source line now says its census figures are doubted.
+
+**All five built** (2026-12-06), one commit each on `overnight5`, not pushed.

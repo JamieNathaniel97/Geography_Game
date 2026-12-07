@@ -1,0 +1,801 @@
+[
+{
+"iso": "SY-HA",
+"id": "SY-HA",
+"name": "Al-Hasakah",
+"names": [
+"Al-Hasakah",
+"Al-Hasakah Governorate",
+"Hasakah",
+"Al Hasakah",
+"Hasakeh",
+"Al-Hasakeh"
+],
+"capitals": [
+"Al-Hasakah",
+"Hasakah",
+"Al Hasakah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-HA",
+"info": {
+"abbr": "HA",
+"kind": "Governorate",
+"pop": 1865000,
+"popYear": "2021",
+"area": 23334,
+"flag": false,
+"facts": {
+"known": "The north-east, its wheat and oil, and the Kurdish towns of Qamishli and Hasakah",
+"nature": "The Khabur river",
+"local": "محافظة الحسكة"
+},
+"coastal": false,
+"borders": [
+"Iraq",
+"Turkey"
+],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "sy/SY-HA",
+"capLL": [
+[
+40.75,
+36.483
+]
+]
+},
+{
+"iso": "SY-HL",
+"id": "SY-HL",
+"name": "Aleppo",
+"names": [
+"Aleppo",
+"Aleppo Governorate",
+"Halab"
+],
+"capitals": [
+"Aleppo",
+"Halab"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-HL",
+"info": {
+"abbr": "HL",
+"kind": "Governorate",
+"pop": 4118000,
+"popYear": "2021",
+"area": 18500,
+"flag": false,
+"facts": {
+"known": "Aleppo, long Syria's largest city and trading centre",
+"ancient": "The Citadel of Aleppo",
+"unesco": "The Ancient City of Aleppo",
+"souk": "Aleppo soap (olive and laurel oil) and the covered souks",
+"historic": "The battle of Aleppo (2012–2016)",
+"club": "Al-Ittihad",
+"local": "محافظة حلب"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "sy/SY-HL",
+"capLL": [
+[
+37.161,
+36.202
+]
+]
+},
+{
+"iso": "SY-SU",
+"id": "SY-SU",
+"name": "As-Suwayda",
+"names": [
+"As-Suwayda",
+"As-Suwayda Governorate",
+"Suwayda",
+"Sweida",
+"As-Sweida"
+],
+"capitals": [
+"As-Suwayda",
+"Suwayda",
+"Sweida"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-SU",
+"info": {
+"abbr": "SU",
+"kind": "Governorate",
+"pop": 540000,
+"popYear": "2021",
+"area": 5550,
+"flag": false,
+"facts": {
+"known": "As-Suwayda and the black basalt of Jabal al-Arab, home of the Druze",
+"ancient": "Shahba (Philippopolis), the Roman emperor Philip's town",
+"souk": "Grapes and apples of Jabal al-Arab",
+"local": "محافظة السويداء"
+},
+"coastal": false,
+"borders": [
+"Jordan"
+],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "sy/SY-SU",
+"capLL": [
+[
+36.567,
+32.7
+]
+]
+},
+{
+"iso": "SY-DI",
+"id": "SY-DI",
+"name": "Damascus",
+"names": [
+"Damascus",
+"Damascus Governorate",
+"Dimashq"
+],
+"capitals": [
+"Damascus",
+"Dimashq"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-DI",
+"info": {
+"abbr": "DI",
+"kind": "Capital city (governorate)",
+"pop": 2103000,
+"popYear": "2021",
+"area": 105,
+"flag": false,
+"facts": {
+"demonym": "Syrian; Damascene",
+"dialect": "Levantine (Damascene) Arabic",
+"dish": "Kibbeh, fattoush and shawarma",
+"drink": "Jallab and Arabic coffee",
+"club": "Al-Wahda SC and Al-Jaish",
+"landmark": "The Umayyad Mosque (715)",
+"historic": "The fall of the Assad government in December 2024, after 13 years of civil war",
+"unesco": "The Ancient City of Damascus",
+"known": "Damascus, the capital, one of the oldest continuously inhabited cities",
+"souk": "The Souq al-Hamidiyya and Damascus brocade",
+"local": "محافظة دمشق"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "sy/SY-DI",
+"anchorLL": [
+36.274,
+33.516
+],
+"capLL": [
+[
+36.292,
+33.513
+]
+],
+"isles": [
+{
+"center": [
+36.29,
+33.51
+],
+"ring": [
+[
+36.41,
+33.51
+],
+[
+36.406,
+33.533
+],
+[
+36.394,
+33.555
+],
+[
+36.375,
+33.574
+],
+[
+36.35,
+33.588
+],
+[
+36.321,
+33.597
+],
+[
+36.29,
+33.6
+],
+[
+36.259,
+33.597
+],
+[
+36.23,
+33.588
+],
+[
+36.205,
+33.574
+],
+[
+36.186,
+33.555
+],
+[
+36.174,
+33.533
+],
+[
+36.17,
+33.51
+],
+[
+36.174,
+33.487
+],
+[
+36.186,
+33.465
+],
+[
+36.205,
+33.446
+],
+[
+36.23,
+33.432
+],
+[
+36.259,
+33.423
+],
+[
+36.29,
+33.42
+],
+[
+36.321,
+33.423
+],
+[
+36.35,
+33.432
+],
+[
+36.375,
+33.446
+],
+[
+36.394,
+33.465
+],
+[
+36.406,
+33.487
+]
+]
+}
+]
+},
+{
+"iso": "SY-DR",
+"id": "SY-DR",
+"name": "Daraa",
+"names": [
+"Daraa",
+"Daraa Governorate",
+"Dar'a",
+"Deraa"
+],
+"capitals": [
+"Daraa",
+"Dar'a",
+"Deraa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-DR",
+"info": {
+"abbr": "DR",
+"kind": "Governorate",
+"pop": 966000,
+"popYear": "2021",
+"area": 3730,
+"flag": false,
+"facts": {
+"known": "Daraa and the Hauran plain's wheat",
+"ancient": "Bosra's Roman theatre (UNESCO)",
+"unesco": "The Ancient City of Bosra",
+"historic": "The protests of March 2011 that began the uprising",
+"local": "محافظة درعا"
+},
+"coastal": false,
+"borders": [
+"Golan Heights",
+"Jordan"
+],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "sy/SY-DR",
+"capLL": [
+[
+36.106,
+32.618
+]
+]
+},
+{
+"iso": "SY-DY",
+"id": "SY-DY",
+"name": "Deir ez-Zor",
+"names": [
+"Deir ez-Zor",
+"Deir ez-Zor Governorate",
+"Deir ez Zor",
+"Deir-ez-Zor",
+"Dayr az-Zawr",
+"Deir Ezzor"
+],
+"capitals": [
+"Deir ez-Zor",
+"Deir ez Zor",
+"Dayr az-Zawr"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-DY",
+"info": {
+"abbr": "DY",
+"kind": "Governorate",
+"pop": 1267000,
+"popYear": "2021",
+"area": 33060,
+"flag": false,
+"facts": {
+"known": "Deir ez-Zor and the Euphrates valley in the east",
+"nature": "The Euphrates",
+"ancient": "Dura-Europos and Mari",
+"local": "محافظة دير الزور"
+},
+"coastal": false,
+"borders": [
+"Iraq"
+],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "sy/SY-DY",
+"capLL": [
+[
+40.141,
+35.336
+]
+]
+},
+{
+"iso": "SY-HM",
+"id": "SY-HM",
+"name": "Hama",
+"names": [
+"Hama",
+"Hama Governorate",
+"Hamah"
+],
+"capitals": [
+"Hama",
+"Hamah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-HM",
+"info": {
+"abbr": "HM",
+"kind": "Governorate",
+"pop": 2147000,
+"popYear": "2021",
+"area": 8883,
+"flag": false,
+"facts": {
+"known": "Hama and its wooden water wheels (norias) on the Orontes",
+"nature": "The Orontes (Asi)",
+"ancient": "Apamea's colonnaded street",
+"local": "محافظة حماة"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "sy/SY-HM",
+"capLL": [
+[
+36.75,
+35.133
+]
+]
+},
+{
+"iso": "SY-HI",
+"id": "SY-HI",
+"name": "Homs",
+"names": [
+"Homs",
+"Homs Governorate",
+"Hims"
+],
+"capitals": [
+"Homs",
+"Hims"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-HI",
+"info": {
+"abbr": "HI",
+"kind": "Governorate",
+"pop": 1790000,
+"popYear": "2021",
+"area": 42223,
+"flag": false,
+"facts": {
+"known": "Homs, Syria's third city, and the desert east to Palmyra",
+"ancient": "Palmyra, the caravan city of Queen Zenobia (UNESCO)",
+"unesco": "Palmyra and the Krak des Chevaliers",
+"landmark": "The Krak des Chevaliers, the great Crusader castle",
+"club": "Al-Karamah",
+"local": "محافظة حمص"
+},
+"coastal": false,
+"borders": [
+"Iraq",
+"Lebanon"
+],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "sy/SY-HI",
+"capLL": [
+[
+36.724,
+34.731
+]
+]
+},
+{
+"iso": "SY-ID",
+"id": "SY-ID",
+"name": "Idlib",
+"names": [
+"Idlib",
+"Idlib Governorate",
+"Idleb"
+],
+"capitals": [
+"Idlib",
+"Idleb"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-ID",
+"info": {
+"abbr": "ID",
+"kind": "Governorate",
+"pop": 1172000,
+"popYear": "2021",
+"area": 6097,
+"flag": false,
+"facts": {
+"known": "Idlib and its olive groves",
+"ancient": "The Dead Cities, abandoned Byzantine villages (UNESCO)",
+"souk": "Olives and olive oil",
+"local": "محافظة إدلب"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "sy/SY-ID",
+"capLL": [
+[
+36.633,
+35.933
+]
+]
+},
+{
+"iso": "SY-LA",
+"id": "SY-LA",
+"name": "Latakia",
+"names": [
+"Latakia",
+"Latakia Governorate",
+"Lattakia",
+"Al-Ladhiqiyah"
+],
+"capitals": [
+"Latakia",
+"Lattakia",
+"Al-Ladhiqiyah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-LA",
+"info": {
+"abbr": "LA",
+"kind": "Governorate",
+"pop": 1346000,
+"popYear": "2021",
+"area": 2297,
+"flag": false,
+"facts": {
+"known": "Latakia, Syria's main port",
+"ancient": "Ugarit, where one of the first alphabets was found",
+"nature": "The coastal mountains and Kassab",
+"landmark": "The Citadel of Salah ad-Din (UNESCO, with the Krak)",
+"club": "Tishreen and Hutteen",
+"local": "محافظة اللاذقية"
+},
+"coastal": true,
+"borders": [
+"Turkey"
+],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "sy/SY-LA",
+"capLL": [
+[
+35.783,
+35.517
+]
+]
+},
+{
+"iso": "SY-QU",
+"id": "SY-QU",
+"name": "Quneitra",
+"names": [
+"Quneitra",
+"Quneitra Governorate",
+"Al-Qunaytirah",
+"Kuneitra"
+],
+"capitals": [
+"Quneitra",
+"Al-Qunaytirah"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-QU",
+"info": {
+"abbr": "QU",
+"kind": "Governorate",
+"pop": 124000,
+"popYear": "2021",
+"area": 685,
+"flag": false,
+"facts": {
+"known": "Quneitra, destroyed in 1974 and left as it was",
+"historic": "Most of the governorate's land is in the Golan, held by Israel since 1967",
+"local": "محافظة القنيطرة"
+},
+"capNote": "Quneitra (in ruins since 1974; the offices are at Madinat al-Baath)",
+"coastal": false,
+"borders": [
+"Golan Heights"
+],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "sy/SY-QU",
+"anchorLL": [
+35.909,
+33.148
+],
+"capLL": [
+[
+35.824,
+33.126
+]
+]
+},
+{
+"iso": "SY-RA",
+"id": "SY-RA",
+"name": "Raqqa",
+"names": [
+"Raqqa",
+"Raqqa Governorate",
+"Ar-Raqqah",
+"Ar-Raqqa",
+"Al-Raqqa"
+],
+"capitals": [
+"Raqqa",
+"Ar-Raqqah",
+"Al-Raqqa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-RA",
+"info": {
+"abbr": "RA",
+"kind": "Governorate",
+"pop": 940000,
+"popYear": "2021",
+"area": 19616,
+"flag": false,
+"facts": {
+"known": "Raqqa, on the Euphrates",
+"nature": "The Euphrates and Lake Assad, behind the Tabqa Dam",
+"historic": "Raqqa, capital of Harun al-Rashid (796–809)",
+"local": "محافظة الرقة"
+},
+"coastal": false,
+"borders": [
+"Turkey"
+],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "sy/SY-RA",
+"capLL": [
+[
+39.017,
+35.95
+]
+]
+},
+{
+"iso": "SY-RD",
+"id": "SY-RD",
+"name": "Rif Dimashq",
+"names": [
+"Rif Dimashq",
+"Rif Dimashq Governorate",
+"Rural Damascus",
+"Damascus Countryside"
+],
+"capitals": [
+"Damascus",
+"Dimashq"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-RD",
+"info": {
+"abbr": "RD",
+"kind": "Governorate",
+"pop": 3372000,
+"popYear": "2021",
+"area": 18032,
+"flag": false,
+"facts": {
+"known": "The countryside around Damascus, from the Ghouta to the Qalamoun mountains",
+"nature": "Mount Hermon (2,814 m), on the Lebanese border",
+"ancient": "Maaloula, a village where Western Aramaic is still spoken",
+"high": "Mount Hermon, 2,814 m",
+"local": "محافظة ريف دمشق"
+},
+"coastal": false,
+"borders": [
+"Golan Heights",
+"Iraq",
+"Jordan",
+"Lebanon"
+],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "sy/SY-RD",
+"notTypo": [
+"Damascus"
+],
+"capLL": [
+[
+36.292,
+33.513
+]
+]
+},
+{
+"iso": "SY-TA",
+"id": "SY-TA",
+"name": "Tartus",
+"names": [
+"Tartus",
+"Tartus Governorate",
+"Tartous",
+"Tartous Governorate"
+],
+"capitals": [
+"Tartus",
+"Tartous",
+"Tortosa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SY-TA",
+"info": {
+"abbr": "TA",
+"kind": "Governorate",
+"pop": 1172000,
+"popYear": "2021",
+"area": 1892,
+"flag": false,
+"facts": {
+"known": "Tartus, the port, and Arwad, Syria's only inhabited island",
+"ancient": "The Crusader cathedral of Tortosa and Arwad's walls",
+"local": "محافظة طرطوس"
+},
+"coastal": true,
+"borders": [
+"Lebanon"
+],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "sy/SY-TA",
+"capLL": [
+[
+35.886,
+34.889
+]
+]
+}
+]

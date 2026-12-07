@@ -77,15 +77,16 @@ def fit_to_land(areas, land_poly):
     return {k: polygonal(unary_union([out[k]] + grown[k])) for k in keys}
 
 
-def build_detail(areas, code, window, tol=0.002, deg=3, land_poly=None, name=None):
+def build_detail(areas, code, window, tol=0.002, deg=3, land_poly=None, name=None, prec=0.0002):
     """land_poly: the land to fit to, if not the downloaded shoreline in the window (Spain moves the Canaries into an
     inset); name: the output folder's code, if not `code` (Spain's two sets share one download)."""
+    nd = max(4, round(-math.log10(prec)))  # (decimals kept: 4, or 5 for a city-state)
     lp = land_poly if land_poly is not None else land(code, window)
     fitted = fit_to_land(areas, lp)
     keys = [k for k in fitted if not fitted[k].is_empty]
     geo = shapely.coverage_clean([fitted[k] for k in keys], gap_width=0.0005, snapping_distance=0.00005)
     geo = shapely.coverage_simplify([polygonal(g) for g in geo], tol)
-    geo = {k: polygonal(shapely.set_precision(polygonal(g), 0.0002)) for k, g in zip(keys, geo)}
+    geo = {k: polygonal(shapely.set_precision(polygonal(g), prec)) for k, g in zip(keys, geo)}  # (prec: finer for a city-state)
     borders = []
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
@@ -111,12 +112,12 @@ def build_detail(areas, code, window, tol=0.002, deg=3, land_poly=None, name=Non
                     continue
                 piece = polygonal(g.intersection(cell))
                 if not piece.is_empty:
-                    feats.append({"type": "Feature", "id": k, "geometry": rounded(piece)})
+                    feats.append({"type": "Feature", "id": k, "geometry": rounded(piece, nd)})
             if not feats:
                 continue
             def clip(lines):
                 ls = lines_only(lines.intersection(cell)) if not lines.is_empty else []
-                return rounded(linemerge(ls)) if ls else {"type": "MultiLineString", "coordinates": []}
+                return rounded(linemerge(ls), nd) if ls else {"type": "MultiLineString", "coordinates": []}
             name = f"{ix}_{iy}"
             tile = {"type": "FeatureCollection", "features": feats, "coast": clip(coast), "borders": clip(bu)}
             (out_dir / f"{name}.json").write_text(geopack.dumps(tile, separators=(",", ":")), encoding="utf8")

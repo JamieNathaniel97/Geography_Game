@@ -92,4 +92,14 @@ T.run(async () => {
   T.eq("a tap on one of the Paracel Islands opens their card", await tapAt(111.6, 16.2, 1.5, 111.201, 15.783), "Paracel Islands");
   const fk = (m.disputes || []).find(d => d.id === "D-31");
   T.check("the world map's disputed areas follow its own borders (the Falklands: the grey territory's outline)", !!fk && fk.shape === fk.wshape, fk && Object.keys(fk).join(","));
+  // 2026-12-06: a map's own heading that uses a shared fact's key (Iraq's "Tigris or Euphrates" is `river`) shows it once, not twice
+  const iqRegion = (GG.debug.datasets().find(d => d[0] === "iq") || [])[1] || "iq";
+  await T.start("explore", iqRegion, "flat", "iq"); await W(1200);
+  const riv = GG.debug.geo.countries.find(c => (c.info.facts || {}).river);
+  if (riv) {
+    m.lookAt(riv.anchor[0], riv.anchor[1], 1.5, false); await W(600);
+    const rp = T.screenOf(riv.anchor); T.tap(rp[0], rp[1]); await W(600);
+    const n = [...$("lcMore").querySelectorAll("dd")].filter(x => x.textContent.trim() === riv.info.facts.river).length;
+    T.eq(`${riv.name}'s river fact shows once on its card`, n, 1);
+  } else T.check("Iraq has a part with a river fact", false);
 });

@@ -1,0 +1,432 @@
+[
+{
+"iso": "MT-E",
+"id": "MT-E",
+"name": "Eastern",
+"names": [
+"Eastern",
+"Eastern Region",
+"Reġjun Lvant",
+"East",
+"Lvant"
+],
+"capitals": [
+"San Ġwann",
+"San Gwann"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-E",
+"info": {
+"abbr": "E",
+"kind": "Region",
+"pop": 115908,
+"popYear": "2021",
+"area": 20,
+"flag": false,
+"facts": {
+"known": "Sliema and St Julian's, the busiest seaside towns",
+"company": "The gaming and financial firms of the St Julian's area",
+"bay": "Balluta Bay and Spinola Bay",
+"local": "Reġjun Lvant",
+"lang": "Maltese"
+},
+"capNote": "San Ġwann (just outside the region)",
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 6
+},
+"flagKey": "mt/MT-E",
+"anchorLL": [
+14.468,
+35.928
+],
+"capLL": [
+[
+14.476,
+35.909
+]
+]
+},
+{
+"iso": "MT-G",
+"id": "MT-G",
+"name": "Gozo",
+"names": [
+"Gozo",
+"Gozo Region",
+"Reġjun Għawdex",
+"Għawdex",
+"Ghawdex"
+],
+"capitals": [
+"Victoria",
+"Rabat",
+"Ir-Rabat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-G",
+"info": {
+"abbr": "G",
+"kind": "Region",
+"pop": 39287,
+"popYear": "2021",
+"area": 69,
+"flag": false,
+"facts": {
+"known": "Victoria (Rabat) and the quieter sister island",
+"temple": "Ġgantija, temples older than the pyramids (about 3600 BC, UNESCO)",
+"knights": "The Citadel of Victoria",
+"bay": "Comino's Blue Lagoon and Gozo's Wied il-Għasri",
+"wonder": "The Inland Sea at Dwejra (the Azure Window fell in 2017)",
+"local": "Reġjun Għawdex",
+"lang": "Maltese"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 6
+},
+"flagKey": "mt/MT-G",
+"anchorLL": [
+14.237,
+36.052
+],
+"notTypo": [
+"Western"
+],
+"capLL": [
+[
+14.239,
+36.044
+]
+],
+"isles": [
+{
+"center": [
+14.336,
+36.012
+],
+"ring": [
+[
+14.358,
+36.012
+],
+[
+14.357,
+36.016
+],
+[
+14.355,
+36.02
+],
+[
+14.352,
+36.023
+],
+[
+14.347,
+36.026
+],
+[
+14.342,
+36.027
+],
+[
+14.336,
+36.028
+],
+[
+14.33,
+36.027
+],
+[
+14.325,
+36.026
+],
+[
+14.32,
+36.023
+],
+[
+14.317,
+36.02
+],
+[
+14.315,
+36.016
+],
+[
+14.314,
+36.012
+],
+[
+14.315,
+36.008
+],
+[
+14.317,
+36.004
+],
+[
+14.32,
+36.001
+],
+[
+14.325,
+35.998
+],
+[
+14.33,
+35.997
+],
+[
+14.336,
+35.996
+],
+[
+14.342,
+35.997
+],
+[
+14.347,
+35.998
+],
+[
+14.352,
+36.001
+],
+[
+14.355,
+36.004
+],
+[
+14.357,
+36.008
+]
+]
+}
+]
+},
+{
+"iso": "MT-N",
+"id": "MT-N",
+"name": "Northern",
+"names": [
+"Northern",
+"Northern Region",
+"Reġjun Tramuntana",
+"North",
+"Tramuntana"
+],
+"capitals": [
+"St. Paul's Bay",
+"St Paul's Bay",
+"San Pawl il-Baħar"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-N",
+"info": {
+"abbr": "N",
+"kind": "Region",
+"pop": 123866,
+"popYear": "2021",
+"area": 82,
+"flag": false,
+"facts": {
+"known": "St Paul's Bay, Mellieħa and the Mosta Rotunda",
+"bay": "Golden Bay and Għajn Tuffieħa",
+"knights": "The Mosta Dome, hit by a bomb that didn't explode (1942)",
+"local": "Reġjun Tramuntana",
+"lang": "Maltese"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 6
+},
+"flagKey": "mt/MT-N",
+"anchorLL": [
+14.417,
+35.93
+],
+"capLL": [
+[
+14.401,
+35.948
+]
+]
+},
+{
+"iso": "MT-P",
+"id": "MT-P",
+"name": "Port",
+"names": [
+"Port",
+"Port Region",
+"Reġjun Port",
+"Harbour"
+],
+"capitals": [
+"Tarxien"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-P",
+"info": {
+"abbr": "P",
+"kind": "Region",
+"pop": 70675,
+"popYear": "2021",
+"area": 16,
+"flag": false,
+"facts": {
+"demonym": "Maltese",
+"dialect": "Maltese and English (both official)",
+"dish": "Rabbit stew (stuffat tal-fenek) and pastizzi",
+"drink": "Kinnie (bitter orange soft drink) and Cisk lager",
+"club": "Valletta FC and Floriana FC",
+"landmark": "St John's Co-Cathedral, with Caravaggio's 'Beheading of St John'",
+"unesco": "The City of Valletta",
+"known": "Valletta, the capital, built by the Knights after 1565, and the Three Cities across the Grand Harbour",
+"knights": "The Great Siege of 1565, when the Knights held off the Ottomans",
+"temple": "Fort St Angelo in Birgu and Valletta's bastions",
+"historic": "The George Cross, awarded to the whole island for its siege in the Second World War (1942)",
+"festival": "The Malta Carnival",
+"local": "Reġjun Port",
+"lang": "Maltese"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 6
+},
+"flagKey": "mt/MT-P",
+"anchorLL": [
+14.531,
+35.878
+],
+"capLL": [
+[
+14.513,
+35.866
+]
+]
+},
+{
+"iso": "MT-S",
+"id": "MT-S",
+"name": "Southern",
+"names": [
+"Southern",
+"Southern Region",
+"Reġjun Nofsinhar",
+"South",
+"Nofsinhar"
+],
+"capitals": [
+"Qormi"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-S",
+"info": {
+"abbr": "S",
+"kind": "Region",
+"pop": 106593,
+"popYear": "2021",
+"area": 50,
+"flag": false,
+"facts": {
+"known": "Marsaxlokk's fishing harbour and the Freeport at Birżebbuġa",
+"temple": "Għar Dalam cave, with the earliest signs of people on Malta (about 5900 BC)",
+"bay": "Marsaxlokk Bay and St Peter's Pool",
+"company": "Malta Freeport",
+"local": "Reġjun Nofsinhar",
+"lang": "Maltese"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 6
+},
+"flagKey": "mt/MT-S",
+"anchorLL": [
+14.526,
+35.847
+],
+"capLL": [
+[
+14.472,
+35.876
+]
+]
+},
+{
+"iso": "MT-W",
+"id": "MT-W",
+"name": "Western",
+"names": [
+"Western",
+"Western Region",
+"Reġjun Punent",
+"West",
+"Punent"
+],
+"capitals": [
+"Rabat",
+"Ir-Rabat"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "MT-W",
+"info": {
+"abbr": "W",
+"kind": "Region",
+"pop": 63233,
+"popYear": "2021",
+"area": 83,
+"flag": false,
+"facts": {
+"known": "Mdina, the old walled capital, and Rabat",
+"temple": "Ħaġar Qim and Mnajdra temples (about 3600 BC, UNESCO)",
+"unesco": "The Megalithic Temples of Malta",
+"bay": "The Dingli Cliffs and the Blue Grotto",
+"knights": "St Paul's Catacombs in Rabat",
+"high": "Ta' Dmejrek on the Dingli Cliffs, 253 m",
+"local": "Reġjun Punent",
+"lang": "Maltese"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 6
+},
+"flagKey": "mt/MT-W",
+"anchorLL": [
+14.427,
+35.855
+],
+"capLL": [
+[
+14.399,
+35.882
+]
+]
+}
+]

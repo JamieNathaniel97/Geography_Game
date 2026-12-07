@@ -1,0 +1,261 @@
+[
+{
+"iso": "CY-04",
+"id": "CY-04",
+"name": "Famagusta",
+"names": [
+"Famagusta",
+"Famagusta District",
+"Gazimağusa",
+"Ammochostos"
+],
+"capitals": [
+"Paralimni",
+"Paralimni"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CY-04",
+"info": {
+"abbr": "04",
+"kind": "District",
+"pop": 54318,
+"popYear": "2021",
+"area": 244,
+"flag": false,
+"facts": {
+"known": "Ayia Napa and Paralimni, the free part of the district",
+"nature": "Cape Greco and the beaches of Ayia Napa",
+"historic": "Its northern part has been run by the Turkish Cypriot administration since 1974 (recognised only by Türkiye): Famagusta town and Varosha are in the north",
+"food": "Potatoes of the red-soil villages (Kokkinochoria)",
+"local": "Αμμόχωστος · Gazimağusa",
+"lang": "Greek and Turkish"
+},
+"capNote": "Paralimni (the district's offices; Famagusta itself is in the north)",
+"coastal": true,
+"borders": [
+"Dhekelia"
+],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "cy/CY-04",
+"anchorLL": [
+33.897,
+35.011
+],
+"capLL": [
+[
+33.982,
+35.038
+]
+]
+},
+{
+"iso": "CY-03",
+"id": "CY-03",
+"name": "Larnaca",
+"names": [
+"Larnaca",
+"Larnaca District",
+"Larnaka"
+],
+"capitals": [
+"Larnaca",
+"Larnaka"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CY-03",
+"info": {
+"abbr": "03",
+"kind": "District",
+"pop": 155765,
+"popYear": "2021",
+"area": 1041,
+"flag": false,
+"facts": {
+"known": "Larnaca, the main airport and old port",
+"ancient": "Hala Sultan Tekke on the salt lake, and the Church of St Lazarus",
+"nature": "The Larnaca salt lake and its flamingos",
+"food": "Lefkara lace and silverwork (UNESCO intangible heritage)",
+"local": "Λάρνακα · Larnaka",
+"lang": "Greek and Turkish"
+},
+"coastal": true,
+"borders": [
+"Cyprus U.N. Buffer Zone",
+"Dhekelia"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "cy/CY-03",
+"capLL": [
+[
+33.633,
+34.917
+]
+]
+},
+{
+"iso": "CY-02",
+"id": "CY-02",
+"name": "Limassol",
+"names": [
+"Limassol",
+"Limassol District",
+"Leymosun",
+"Lemesos"
+],
+"capitals": [
+"Limassol",
+"Lemesos"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CY-02",
+"info": {
+"abbr": "02",
+"kind": "District",
+"pop": 262157,
+"popYear": "2021",
+"area": 1393,
+"flag": false,
+"facts": {
+"known": "Limassol, the second city, port and shipping centre",
+"ancient": "Kourion's Greco-Roman theatre above the sea, and Kolossi Castle",
+"nature": "Mount Olympus (1,952 m) in the Troodos",
+"high": "Mount Olympus (Chionistra), 1,952 m",
+"food": "Commandaria from the wine villages",
+"festival": "The Limassol Carnival and Wine Festival",
+"club": "AEL and Apollon",
+"local": "Λεμεσός · Leymosun",
+"lang": "Greek and Turkish"
+},
+"coastal": true,
+"borders": [
+"Akrotiri"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "cy/CY-02",
+"capLL": [
+[
+33.044,
+34.684
+]
+]
+},
+{
+"iso": "CY-01",
+"id": "CY-01",
+"name": "Nicosia",
+"names": [
+"Nicosia",
+"Nicosia District",
+"Lefkoşa",
+"Lefkosia"
+],
+"capitals": [
+"Nicosia",
+"Lefkosia",
+"Lefkoşa"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CY-01",
+"info": {
+"abbr": "01",
+"kind": "District",
+"pop": 350035,
+"popYear": "2021",
+"area": 1924,
+"flag": false,
+"facts": {
+"demonym": "Cypriot",
+"dialect": "Cypriot Greek; Turkish in the north; English widely spoken",
+"dish": "Halloumi, souvla and the meze",
+"drink": "Commandaria (sweet wine) and zivania",
+"club": "APOEL and Omonia",
+"landmark": "The Venetian walls of Nicosia and the Ledra Street crossing",
+"historic": "Its northern part has been run by the Turkish Cypriot administration since 1974 (recognised only by Türkiye); Nicosia is the last divided capital in Europe",
+"known": "Nicosia, the capital, divided by the Green Line since 1974",
+"nature": "The Troodos foothills and the Mesaoria plain",
+"food": "Halloumi cheese (a protected EU name)",
+"local": "Λευκωσία · Lefkoşa",
+"lang": "Greek and Turkish"
+},
+"coastal": true,
+"borders": [
+"Cyprus U.N. Buffer Zone"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "cy/CY-01",
+"capLL": [
+[
+33.365,
+35.175
+]
+]
+},
+{
+"iso": "CY-05",
+"id": "CY-05",
+"name": "Paphos",
+"names": [
+"Paphos",
+"Paphos District",
+"Baf",
+"Pafos"
+],
+"capitals": [
+"Paphos",
+"Pafos"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "CY-05",
+"info": {
+"abbr": "05",
+"kind": "District",
+"pop": 101106,
+"popYear": "2021",
+"area": 1390,
+"flag": false,
+"facts": {
+"known": "Paphos, the old capital of the island in Roman times",
+"ancient": "The mosaics of Kato Paphos and the Tombs of the Kings (UNESCO)",
+"unesco": "Paphos",
+"nature": "Petra tou Romiou (Aphrodite's Rock), where the goddess was born from the sea",
+"wonder": "The Akamas peninsula and Avakas gorge",
+"local": "Πάφος · Baf",
+"lang": "Greek and Turkish"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "cy/CY-05",
+"capLL": [
+[
+32.422,
+34.776
+]
+]
+}
+]

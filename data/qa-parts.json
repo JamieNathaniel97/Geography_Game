@@ -1,0 +1,381 @@
+[
+{
+"iso": "QA-ZA",
+"id": "QA-ZA",
+"name": "Al Daayen",
+"names": [
+"Al Daayen",
+"Al Daayen Municipality",
+"Ad Daayen",
+"Daayen"
+],
+"capitals": [],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-ZA",
+"info": {
+"abbr": "ZA",
+"kind": "Municipality",
+"pop": 100083,
+"popYear": "2020",
+"area": 278,
+"flag": false,
+"facts": {
+"known": "Lusail, the new city on the coast",
+"gas": "Lusail Stadium, where the 2022 World Cup final was played",
+"museum": "The Katara Towers",
+"local": "بلدية الظعاين"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 8
+},
+"flagKey": "qa/QA-ZA",
+"anchorLL": [
+51.468,
+25.431
+],
+"capLL": []
+},
+{
+"iso": "QA-KH",
+"id": "QA-KH",
+"name": "Al Khor",
+"names": [
+"Al Khor",
+"Al Khor Municipality",
+"Al Khor and Al Thakhira",
+"Al Khawr"
+],
+"capitals": [
+"Al Khor",
+"Al Khawr"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-KH",
+"info": {
+"abbr": "KH",
+"kind": "Municipality",
+"pop": 140453,
+"popYear": "2020",
+"area": 1608,
+"flag": false,
+"facts": {
+"known": "Al Khor and Ras Laffan",
+"gas": "Ras Laffan, the world's largest liquefied natural gas export hub, and Al Bayt Stadium (the 2022 World Cup opening match)",
+"desert": "The Al Thakhira mangroves",
+"local": "بلدية الخور والذخيرة"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 8
+},
+"flagKey": "qa/QA-KH",
+"capLL": [
+[
+51.497,
+25.684
+]
+]
+},
+{
+"iso": "QA-RA",
+"id": "QA-RA",
+"name": "Al Rayyan",
+"names": [
+"Al Rayyan",
+"Al Rayyan Municipality",
+"Ar Rayyan",
+"Rayyan"
+],
+"capitals": [
+"Al Rayyan",
+"Ar Rayyan"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-RA",
+"info": {
+"abbr": "RA",
+"kind": "Municipality",
+"pop": 826786,
+"popYear": "2020",
+"area": 2449,
+"flag": false,
+"facts": {
+"known": "Al Rayyan and Education City",
+"museum": "Education City and the Qatar National Library",
+"gas": "Khalifa International and Education City stadiums (2022 World Cup)",
+"club": "Al-Rayyan SC",
+"local": "بلدية الريان"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 3,
+"of": 8
+},
+"flagKey": "qa/QA-RA",
+"anchorLL": [
+50.982,
+24.735
+],
+"capLL": [
+[
+51.424,
+25.292
+]
+]
+},
+{
+"iso": "QA-MS",
+"id": "QA-MS",
+"name": "Al Shamal",
+"names": [
+"Al Shamal",
+"Al Shamal Municipality",
+"Ash Shamal",
+"Shamal"
+],
+"capitals": [
+"Madinat ash Shamal",
+"Al Shamal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-MS",
+"info": {
+"abbr": "MS",
+"kind": "Municipality",
+"pop": 16730,
+"popYear": "2020",
+"area": 855,
+"flag": false,
+"facts": {
+"known": "Madinat ash Shamal and the far north",
+"museum": "Al Zubarah, an 18th-century pearling town (UNESCO)",
+"unesco": "Al Zubarah Archaeological Site",
+"local": "بلدية الشمال"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 8
+},
+"flagKey": "qa/QA-MS",
+"anchorLL": [
+51.248,
+26.047
+],
+"capLL": [
+[
+51.205,
+26.129
+]
+]
+},
+{
+"iso": "QA-WA",
+"id": "QA-WA",
+"name": "Al Wakrah",
+"names": [
+"Al Wakrah",
+"Al Wakrah Municipality",
+"Al Wakra",
+"Wakrah"
+],
+"capitals": [
+"Al Wakrah",
+"Al Wakra"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-WA",
+"info": {
+"abbr": "WA",
+"kind": "Municipality",
+"pop": 265102,
+"popYear": "2020",
+"area": 2549,
+"flag": false,
+"facts": {
+"known": "Al Wakrah, the old fishing and pearling town, and Mesaieed",
+"desert": "Khor Al Adaid, the 'inland sea' where the dunes meet the water (UNESCO tentative list)",
+"gas": "Al Janoub Stadium (2022 World Cup) and Mesaieed's industrial city",
+"local": "بلدية الوكرة"
+},
+"coastal": true,
+"borders": [
+"Saudi Arabia"
+],
+"areaRank": 2,
+"of": 8
+},
+"flagKey": "qa/QA-WA",
+"capLL": [
+[
+51.603,
+25.171
+]
+]
+},
+{
+"iso": "QA-SH",
+"id": "QA-SH",
+"name": "Al-Shahaniya",
+"names": [
+"Al-Shahaniya",
+"Al-Shahaniya Municipality",
+"Al Sheehaniya",
+"Ash Shahaniyah",
+"Shahaniya"
+],
+"capitals": [
+"Al-Shahaniya",
+"Al Sheehaniya"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-SH",
+"info": {
+"abbr": "SH",
+"kind": "Municipality",
+"pop": 161240,
+"popYear": "2020",
+"area": 3322,
+"flag": false,
+"facts": {
+"known": "Al-Shahaniya, the camel-racing town",
+"desert": "The inland desert and the Al Reem biosphere reserve",
+"museum": "Sheikh Faisal Bin Qassim Al Thani Museum",
+"local": "بلدية الشيحانية"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 8
+},
+"flagKey": "qa/QA-SH",
+"capLL": [
+[
+51.212,
+25.371
+]
+]
+},
+{
+"iso": "QA-DA",
+"id": "QA-DA",
+"name": "Doha",
+"names": [
+"Doha",
+"Doha Municipality",
+"Ad Dawhah"
+],
+"capitals": [
+"Doha",
+"Ad Dawhah"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-DA",
+"info": {
+"abbr": "DA",
+"kind": "Municipality",
+"pop": 1186023,
+"popYear": "2020",
+"area": 169,
+"flag": false,
+"facts": {
+"demonym": "Qatari",
+"dialect": "Gulf Arabic; English widely used",
+"dish": "Machboos and harees",
+"drink": "Karak tea and Arabic coffee",
+"club": "Al Sadd",
+"museum": "The Museum of Islamic Art and the National Museum (the 'desert rose')",
+"landmark": "The Corniche and the West Bay towers",
+"known": "Doha, the capital, home to most of the people",
+"historic": "Independence from Britain in 1971",
+"company": "Qatar Airways and QatarEnergy",
+"gas": "Stadium 974, built of shipping containers for the 2022 World Cup",
+"local": "بلدية الدوحة"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 8
+},
+"flagKey": "qa/QA-DA",
+"anchorLL": [
+51.563,
+25.25
+],
+"capLL": [
+[
+51.531,
+25.286
+]
+]
+},
+{
+"iso": "QA-US",
+"id": "QA-US",
+"name": "Umm Salal",
+"names": [
+"Umm Salal",
+"Umm Salal Municipality",
+"Umm Slal"
+],
+"capitals": [
+"Umm Salal Mohammed",
+"Umm Salal"
+],
+"cont": [
+"Europe"
+],
+"car": false,
+"a2": "QA-US",
+"info": {
+"abbr": "US",
+"kind": "Municipality",
+"pop": 149701,
+"popYear": "2020",
+"area": 324,
+"flag": false,
+"facts": {
+"known": "Umm Salal Mohammed and its fort",
+"museum": "Barzan Towers, 19th-century watchtowers",
+"local": "بلدية أم صلال"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 6,
+"of": 8
+},
+"flagKey": "qa/QA-US",
+"capLL": [
+[
+51.404,
+25.415
+]
+]
+}
+]

@@ -1,0 +1,1993 @@
+[
+{
+"iso": "BS-AB",
+"id": "BS-AB",
+"name": "Abaco",
+"names": [
+"Abaco",
+"The Abacos",
+"Abaco Islands"
+],
+"capitals": [
+"Marsh Harbour"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-AB",
+"info": {
+"abbr": "AB",
+"kind": "Island group",
+"pop": 16695,
+"popYear": "2022",
+"area": 1432,
+"flag": false,
+"facts": {
+"known": "Marsh Harbour and the sailing cays",
+"story": "Settled by Loyalists from the United States after 1783",
+"reef": "The Elbow Reef lighthouse and the Abaco cays",
+"historic": "Hurricane Dorian (2019), the strongest to hit the islands"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 19
+},
+"flagKey": "bs/BS-AB",
+"anchorLL": [
+-77.112,
+26.396
+],
+"capLL": [
+[
+-77.067,
+26.533
+]
+]
+},
+{
+"iso": "BS-AK",
+"id": "BS-AK",
+"name": "Acklins",
+"names": [
+"Acklins",
+"Acklins Island"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-AK",
+"info": {
+"abbr": "AK",
+"kind": "Island",
+"pop": 676,
+"popYear": "2022",
+"area": 494,
+"flag": false,
+"facts": {
+"known": "Acklins and its villages",
+"trade": "Bonefishing on the Bight of Acklins"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 19
+},
+"flagKey": "bs/BS-AK",
+"anchorLL": [
+-73.946,
+22.645
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+-73.95,
+22.35
+],
+"ring": [
+[
+-73.73,
+22.35
+],
+[
+-73.737,
+22.422
+],
+[
+-73.759,
+22.49
+],
+[
+-73.794,
+22.548
+],
+[
+-73.84,
+22.592
+],
+[
+-73.893,
+22.62
+],
+[
+-73.95,
+22.63
+],
+[
+-74.007,
+22.62
+],
+[
+-74.06,
+22.592
+],
+[
+-74.106,
+22.548
+],
+[
+-74.141,
+22.49
+],
+[
+-74.163,
+22.422
+],
+[
+-74.17,
+22.35
+],
+[
+-74.163,
+22.278
+],
+[
+-74.141,
+22.21
+],
+[
+-74.106,
+22.152
+],
+[
+-74.06,
+22.108
+],
+[
+-74.007,
+22.08
+],
+[
+-73.95,
+22.07
+],
+[
+-73.893,
+22.08
+],
+[
+-73.84,
+22.108
+],
+[
+-73.794,
+22.152
+],
+[
+-73.759,
+22.21
+],
+[
+-73.737,
+22.278
+]
+]
+}
+]
+},
+{
+"iso": "BS-AN",
+"id": "BS-AN",
+"name": "Andros",
+"names": [
+"Andros"
+],
+"capitals": [
+"Andros Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-AN",
+"info": {
+"abbr": "AN",
+"kind": "Island group",
+"pop": 7695,
+"popYear": "2022",
+"area": 5655,
+"flag": false,
+"facts": {
+"known": "Andros, the largest island, with more water than land",
+"reef": "The Andros Barrier Reef and its blue holes",
+"trade": "Fresh water shipped to Nassau and bonefishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 19
+},
+"flagKey": "bs/BS-AN",
+"capLL": [
+[
+-77.789,
+24.721
+]
+]
+},
+{
+"iso": "BS-BY",
+"id": "BS-BY",
+"name": "Berry Islands",
+"names": [
+"Berry Islands",
+"The Berry Islands"
+],
+"capitals": [],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-BY",
+"info": {
+"abbr": "BY",
+"kind": "Island group",
+"pop": 1002,
+"popYear": "2022",
+"area": 62,
+"flag": false,
+"facts": {
+"known": "The Berry Islands' cays",
+"trade": "Private islands and fishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 19
+},
+"flagKey": "bs/BS-BY",
+"anchorLL": [
+-77.842,
+25.73
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+-77.8,
+25.6
+],
+"ring": [
+[
+-77.6,
+25.6
+],
+[
+-77.607,
+25.657
+],
+[
+-77.627,
+25.71
+],
+[
+-77.659,
+25.756
+],
+[
+-77.7,
+25.791
+],
+[
+-77.748,
+25.813
+],
+[
+-77.8,
+25.82
+],
+[
+-77.852,
+25.813
+],
+[
+-77.9,
+25.791
+],
+[
+-77.941,
+25.756
+],
+[
+-77.973,
+25.71
+],
+[
+-77.993,
+25.657
+],
+[
+-78.0,
+25.6
+],
+[
+-77.993,
+25.543
+],
+[
+-77.973,
+25.49
+],
+[
+-77.941,
+25.444
+],
+[
+-77.9,
+25.409
+],
+[
+-77.852,
+25.387
+],
+[
+-77.8,
+25.38
+],
+[
+-77.748,
+25.387
+],
+[
+-77.7,
+25.409
+],
+[
+-77.659,
+25.444
+],
+[
+-77.627,
+25.49
+],
+[
+-77.607,
+25.543
+]
+]
+}
+]
+},
+{
+"iso": "BS-BI",
+"id": "BS-BI",
+"name": "Bimini",
+"names": [
+"Bimini",
+"Biminis",
+"The Biminis"
+],
+"capitals": [
+"Alice Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-BI",
+"info": {
+"abbr": "BI",
+"kind": "Island group",
+"pop": 2361,
+"popYear": "2022",
+"area": 34,
+"flag": false,
+"facts": {
+"known": "Alice Town, 80 km from Florida",
+"story": "Ernest Hemingway's fishing base and Prohibition rum-running",
+"trade": "Big-game fishing"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 17,
+"of": 19
+},
+"flagKey": "bs/BS-BI",
+"anchorLL": [
+-79.293,
+25.708
+],
+"capLL": [
+[
+-79.298,
+25.717
+]
+],
+"isles": [
+{
+"center": [
+-79.27,
+25.7
+],
+"ring": [
+[
+-79.15,
+25.7
+],
+[
+-79.154,
+25.734
+],
+[
+-79.166,
+25.765
+],
+[
+-79.185,
+25.792
+],
+[
+-79.21,
+25.813
+],
+[
+-79.239,
+25.826
+],
+[
+-79.27,
+25.83
+],
+[
+-79.301,
+25.826
+],
+[
+-79.33,
+25.813
+],
+[
+-79.355,
+25.792
+],
+[
+-79.374,
+25.765
+],
+[
+-79.386,
+25.734
+],
+[
+-79.39,
+25.7
+],
+[
+-79.386,
+25.666
+],
+[
+-79.374,
+25.635
+],
+[
+-79.355,
+25.608
+],
+[
+-79.33,
+25.587
+],
+[
+-79.301,
+25.574
+],
+[
+-79.27,
+25.57
+],
+[
+-79.239,
+25.574
+],
+[
+-79.21,
+25.587
+],
+[
+-79.185,
+25.608
+],
+[
+-79.166,
+25.635
+],
+[
+-79.154,
+25.666
+]
+]
+}
+]
+},
+{
+"iso": "BS-CI",
+"id": "BS-CI",
+"name": "Cat Island",
+"names": [
+"Cat Island"
+],
+"capitals": [
+"Arthur's Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-CI",
+"info": {
+"abbr": "CI",
+"kind": "Island",
+"pop": 1570,
+"popYear": "2022",
+"area": 369,
+"flag": false,
+"facts": {
+"known": "Arthur's Town",
+"high": "Mount Alvernia, 63 m, the highest point, with the Hermitage on top",
+"story": "Father Jerome's Hermitage (1940)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 19
+},
+"flagKey": "bs/BS-CI",
+"anchorLL": [
+-75.36,
+24.193
+],
+"capLL": [
+[
+-75.728,
+24.654
+]
+]
+},
+{
+"iso": "BS-CK",
+"id": "BS-CK",
+"name": "Crooked Island",
+"names": [
+"Crooked Island"
+],
+"capitals": [
+"Colonel Hill"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-CK",
+"info": {
+"abbr": "CK",
+"kind": "Island",
+"pop": 293,
+"popYear": "2022",
+"area": 332,
+"flag": false,
+"facts": {
+"known": "Colonel Hill",
+"story": "The Crooked Island lighthouse at Bird Rock (1876)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 19
+},
+"flagKey": "bs/BS-CK",
+"anchorLL": [
+-74.25,
+22.763
+],
+"capLL": [
+[
+-74.217,
+22.767
+]
+],
+"isles": [
+{
+"center": [
+-74.2,
+22.75
+],
+"ring": [
+[
+-73.95,
+22.75
+],
+[
+-73.959,
+22.797
+],
+[
+-73.983,
+22.84
+],
+[
+-74.023,
+22.877
+],
+[
+-74.075,
+22.906
+],
+[
+-74.135,
+22.924
+],
+[
+-74.2,
+22.93
+],
+[
+-74.265,
+22.924
+],
+[
+-74.325,
+22.906
+],
+[
+-74.377,
+22.877
+],
+[
+-74.417,
+22.84
+],
+[
+-74.441,
+22.797
+],
+[
+-74.45,
+22.75
+],
+[
+-74.441,
+22.703
+],
+[
+-74.417,
+22.66
+],
+[
+-74.377,
+22.623
+],
+[
+-74.325,
+22.594
+],
+[
+-74.265,
+22.576
+],
+[
+-74.2,
+22.57
+],
+[
+-74.135,
+22.576
+],
+[
+-74.075,
+22.594
+],
+[
+-74.023,
+22.623
+],
+[
+-73.983,
+22.66
+],
+[
+-73.959,
+22.703
+]
+]
+}
+]
+},
+{
+"iso": "BS-EL",
+"id": "BS-EL",
+"name": "Eleuthera",
+"names": [
+"Eleuthera"
+],
+"capitals": [
+"Governor's Harbour"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-EL",
+"info": {
+"abbr": "EL",
+"kind": "Island",
+"pop": 9104,
+"popYear": "2022",
+"area": 463,
+"flag": false,
+"facts": {
+"known": "Governor's Harbour and the pink-sand beaches",
+"story": "The Eleutheran Adventurers, Puritan settlers from Bermuda (1648)",
+"reef": "The Glass Window Bridge between ocean and sound"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 19
+},
+"flagKey": "bs/BS-EL",
+"anchorLL": [
+-76.724,
+25.472
+],
+"capLL": [
+[
+-76.243,
+25.195
+]
+]
+},
+{
+"iso": "BS-EX",
+"id": "BS-EX",
+"name": "Exuma",
+"names": [
+"Exuma",
+"Exuma and Cays",
+"The Exumas"
+],
+"capitals": [
+"George Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-EX",
+"info": {
+"abbr": "EX",
+"kind": "Island group",
+"pop": 7287,
+"popYear": "2022",
+"area": 394,
+"flag": false,
+"facts": {
+"known": "George Town and the 365 Exuma Cays",
+"reef": "The swimming pigs of Big Major Cay and Thunderball Grotto",
+"trade": "The Exuma Cays Land and Sea Park (1958)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 19
+},
+"flagKey": "bs/BS-EX",
+"anchorLL": [
+-75.992,
+23.634
+],
+"capLL": [
+[
+-75.77,
+23.505
+]
+]
+},
+{
+"iso": "BS-GB",
+"id": "BS-GB",
+"name": "Grand Bahama",
+"names": [
+"Grand Bahama"
+],
+"capitals": [
+"Freeport",
+"Freeport City"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-GB",
+"info": {
+"abbr": "GB",
+"kind": "Island",
+"pop": 46740,
+"popYear": "2022",
+"area": 1178,
+"flag": false,
+"facts": {
+"known": "Freeport, the second city, and its free trade zone (1955)",
+"reef": "Lucayan National Park's underwater caves",
+"trade": "The Freeport container port and ship repair"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 19
+},
+"flagKey": "bs/BS-GB",
+"anchorLL": [
+-78.516,
+26.642
+],
+"capLL": [
+[
+-78.66,
+26.52
+]
+]
+},
+{
+"iso": "BS-HI",
+"id": "BS-HI",
+"name": "Harbour Island",
+"names": [
+"Harbour Island"
+],
+"capitals": [
+"Dunmore Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-HI",
+"info": {
+"abbr": "HI",
+"kind": "Island",
+"pop": 1843,
+"popYear": "2022",
+"area": 5,
+"flag": false,
+"facts": {
+"known": "Dunmore Town, once the colony's second town",
+"reef": "Pink Sands Beach"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 18,
+"of": 19
+},
+"flagKey": "bs/BS-HI",
+"anchorLL": [
+-76.636,
+25.504
+],
+"capLL": [
+[
+-76.636,
+25.502
+]
+],
+"isles": [
+{
+"center": [
+-76.635,
+25.5
+],
+"ring": [
+[
+-76.595,
+25.5
+],
+[
+-76.596,
+25.508
+],
+[
+-76.6,
+25.515
+],
+[
+-76.607,
+25.521
+],
+[
+-76.615,
+25.526
+],
+[
+-76.625,
+25.529
+],
+[
+-76.635,
+25.53
+],
+[
+-76.645,
+25.529
+],
+[
+-76.655,
+25.526
+],
+[
+-76.663,
+25.521
+],
+[
+-76.67,
+25.515
+],
+[
+-76.674,
+25.508
+],
+[
+-76.675,
+25.5
+],
+[
+-76.674,
+25.492
+],
+[
+-76.67,
+25.485
+],
+[
+-76.663,
+25.479
+],
+[
+-76.655,
+25.474
+],
+[
+-76.645,
+25.471
+],
+[
+-76.635,
+25.47
+],
+[
+-76.625,
+25.471
+],
+[
+-76.615,
+25.474
+],
+[
+-76.607,
+25.479
+],
+[
+-76.6,
+25.485
+],
+[
+-76.596,
+25.492
+]
+]
+}
+]
+},
+{
+"iso": "BS-IN",
+"id": "BS-IN",
+"name": "Inagua",
+"names": [
+"Inagua",
+"Great Inagua"
+],
+"capitals": [
+"Matthew Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-IN",
+"info": {
+"abbr": "IN",
+"kind": "Island",
+"pop": 831,
+"popYear": "2022",
+"area": 1679,
+"flag": false,
+"facts": {
+"known": "Matthew Town and the far south",
+"reef": "Inagua National Park, home of tens of thousands of West Indian flamingos",
+"trade": "Morton Salt's salt pans"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 19
+},
+"flagKey": "bs/BS-IN",
+"capLL": [
+[
+-73.667,
+20.95
+]
+]
+},
+{
+"iso": "BS-LI",
+"id": "BS-LI",
+"name": "Long Island",
+"names": [
+"Long Island"
+],
+"capitals": [
+"Clarence Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-LI",
+"info": {
+"abbr": "LI",
+"kind": "Island",
+"pop": 2718,
+"popYear": "2022",
+"area": 479,
+"flag": false,
+"facts": {
+"known": "Clarence Town and the long, narrow island",
+"reef": "Dean's Blue Hole, among the deepest in the world (202 m)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 19
+},
+"flagKey": "bs/BS-LI",
+"anchorLL": [
+-74.888,
+22.99
+],
+"capLL": [
+[
+-74.983,
+23.1
+]
+]
+},
+{
+"iso": "BS-MG",
+"id": "BS-MG",
+"name": "Mayaguana",
+"names": [
+"Mayaguana"
+],
+"capitals": [
+"Abraham's Bay"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-MG",
+"info": {
+"abbr": "MG",
+"kind": "Island",
+"pop": 203,
+"popYear": "2022",
+"area": 289,
+"flag": false,
+"facts": {
+"known": "Abraham's Bay, on one of the least-visited islands",
+"reef": "Reefs and walls round the island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 19
+},
+"flagKey": "bs/BS-MG",
+"anchorLL": [
+-73.055,
+22.392
+],
+"capLL": [
+[
+-72.962,
+22.375
+]
+],
+"isles": [
+{
+"center": [
+-73.0,
+22.38
+],
+"ring": [
+[
+-72.8,
+22.38
+],
+[
+-72.807,
+22.411
+],
+[
+-72.827,
+22.44
+],
+[
+-72.859,
+22.465
+],
+[
+-72.9,
+22.484
+],
+[
+-72.948,
+22.496
+],
+[
+-73.0,
+22.5
+],
+[
+-73.052,
+22.496
+],
+[
+-73.1,
+22.484
+],
+[
+-73.141,
+22.465
+],
+[
+-73.173,
+22.44
+],
+[
+-73.193,
+22.411
+],
+[
+-73.2,
+22.38
+],
+[
+-73.193,
+22.349
+],
+[
+-73.173,
+22.32
+],
+[
+-73.141,
+22.295
+],
+[
+-73.1,
+22.276
+],
+[
+-73.052,
+22.264
+],
+[
+-73.0,
+22.26
+],
+[
+-72.948,
+22.264
+],
+[
+-72.9,
+22.276
+],
+[
+-72.859,
+22.295
+],
+[
+-72.827,
+22.32
+],
+[
+-72.807,
+22.349
+]
+]
+}
+]
+},
+{
+"iso": "BS-NP",
+"id": "BS-NP",
+"name": "New Providence",
+"names": [
+"New Providence"
+],
+"capitals": [
+"Nassau"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-NP",
+"info": {
+"abbr": "NP",
+"kind": "Island (the capital)",
+"pop": 296732,
+"popYear": "2022",
+"area": 230,
+"flag": false,
+"facts": {
+"demonym": "Bahamian",
+"dialect": "English (official); Bahamian Creole",
+"dish": "Conch salad and cracked conch",
+"drink": "The Bahama Mama and Sky Juice",
+"club": "Bears FC",
+"landmark": "Fort Charlotte, the Queen's Staircase and Paradise Island's Atlantis resort",
+"story": "Nassau, the pirate republic of Blackbeard and others (1706–1718)",
+"trade": "Cruise ships and the resorts of Cable Beach and Paradise Island",
+"festival": "Junkanoo, the Boxing Day and New Year street parade",
+"historic": "Independence from Britain in 1973",
+"known": "Nassau, the capital, home to three Bahamians in four"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 19
+},
+"flagKey": "bs/BS-NP",
+"anchorLL": [
+-77.432,
+25.029
+],
+"capLL": [
+[
+-77.339,
+25.078
+]
+],
+"isles": [
+{
+"center": [
+-77.38,
+25.04
+],
+"ring": [
+[
+-77.2,
+25.04
+],
+[
+-77.206,
+25.066
+],
+[
+-77.224,
+25.09
+],
+[
+-77.253,
+25.111
+],
+[
+-77.29,
+25.127
+],
+[
+-77.333,
+25.137
+],
+[
+-77.38,
+25.14
+],
+[
+-77.427,
+25.137
+],
+[
+-77.47,
+25.127
+],
+[
+-77.507,
+25.111
+],
+[
+-77.536,
+25.09
+],
+[
+-77.554,
+25.066
+],
+[
+-77.56,
+25.04
+],
+[
+-77.554,
+25.014
+],
+[
+-77.536,
+24.99
+],
+[
+-77.507,
+24.969
+],
+[
+-77.47,
+24.953
+],
+[
+-77.427,
+24.943
+],
+[
+-77.38,
+24.94
+],
+[
+-77.333,
+24.943
+],
+[
+-77.29,
+24.953
+],
+[
+-77.253,
+24.969
+],
+[
+-77.224,
+24.99
+],
+[
+-77.206,
+25.014
+]
+]
+}
+]
+},
+{
+"iso": "BS-RI",
+"id": "BS-RI",
+"name": "Ragged Island",
+"names": [
+"Ragged Island",
+"Ragged Islands"
+],
+"capitals": [
+"Duncan Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-RI",
+"info": {
+"abbr": "RI",
+"kind": "Island group",
+"pop": 56,
+"popYear": "2022",
+"area": 42,
+"flag": false,
+"facts": {
+"known": "Duncan Town, on the least populated island group",
+"story": "Rebuilt after Hurricane Irma (2017)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 19
+},
+"flagKey": "bs/BS-RI",
+"anchorLL": [
+-75.73,
+22.189
+],
+"capLL": [
+[
+-75.73,
+22.19
+]
+],
+"isles": [
+{
+"center": [
+-75.7,
+22.4
+],
+"ring": [
+[
+-75.52,
+22.4
+],
+[
+-75.526,
+22.478
+],
+[
+-75.544,
+22.55
+],
+[
+-75.573,
+22.612
+],
+[
+-75.61,
+22.66
+],
+[
+-75.653,
+22.69
+],
+[
+-75.7,
+22.7
+],
+[
+-75.747,
+22.69
+],
+[
+-75.79,
+22.66
+],
+[
+-75.827,
+22.612
+],
+[
+-75.856,
+22.55
+],
+[
+-75.874,
+22.478
+],
+[
+-75.88,
+22.4
+],
+[
+-75.874,
+22.322
+],
+[
+-75.856,
+22.25
+],
+[
+-75.827,
+22.188
+],
+[
+-75.79,
+22.14
+],
+[
+-75.747,
+22.11
+],
+[
+-75.7,
+22.1
+],
+[
+-75.653,
+22.11
+],
+[
+-75.61,
+22.14
+],
+[
+-75.573,
+22.188
+],
+[
+-75.544,
+22.25
+],
+[
+-75.526,
+22.322
+]
+]
+}
+]
+},
+{
+"iso": "BS-RC",
+"id": "BS-RC",
+"name": "Rum Cay",
+"names": [
+"Rum Cay"
+],
+"capitals": [
+"Port Nelson"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-RC",
+"info": {
+"abbr": "RC",
+"kind": "Island",
+"pop": 87,
+"popYear": "2022",
+"area": 91,
+"flag": false,
+"facts": {
+"known": "Port Nelson",
+"story": "The wreck of HMS Conqueror (1861)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 19
+},
+"flagKey": "bs/BS-RC",
+"anchorLL": [
+-74.827,
+23.676
+],
+"capLL": [
+[
+-74.841,
+23.65
+]
+],
+"isles": [
+{
+"center": [
+-74.84,
+23.67
+],
+"ring": [
+[
+-74.72,
+23.67
+],
+[
+-74.724,
+23.691
+],
+[
+-74.736,
+23.71
+],
+[
+-74.755,
+23.727
+],
+[
+-74.78,
+23.739
+],
+[
+-74.809,
+23.747
+],
+[
+-74.84,
+23.75
+],
+[
+-74.871,
+23.747
+],
+[
+-74.9,
+23.739
+],
+[
+-74.925,
+23.727
+],
+[
+-74.944,
+23.71
+],
+[
+-74.956,
+23.691
+],
+[
+-74.96,
+23.67
+],
+[
+-74.956,
+23.649
+],
+[
+-74.944,
+23.63
+],
+[
+-74.925,
+23.613
+],
+[
+-74.9,
+23.601
+],
+[
+-74.871,
+23.593
+],
+[
+-74.84,
+23.59
+],
+[
+-74.809,
+23.593
+],
+[
+-74.78,
+23.601
+],
+[
+-74.755,
+23.613
+],
+[
+-74.736,
+23.63
+],
+[
+-74.724,
+23.649
+]
+]
+}
+]
+},
+{
+"iso": "BS-SS",
+"id": "BS-SS",
+"name": "San Salvador",
+"names": [
+"San Salvador"
+],
+"capitals": [
+"Cockburn Town"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-SS",
+"info": {
+"abbr": "SS",
+"kind": "Island",
+"pop": 819,
+"popYear": "2022",
+"area": 155,
+"flag": false,
+"facts": {
+"known": "Cockburn Town",
+"story": "Possibly Columbus's first landfall in the Americas (12 October 1492)",
+"reef": "Wall diving off the island"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 19
+},
+"flagKey": "bs/BS-SS",
+"anchorLL": [
+-74.486,
+24.059
+],
+"capLL": [
+[
+-74.53,
+24.051
+]
+],
+"isles": [
+{
+"center": [
+-74.48,
+24.05
+],
+"ring": [
+[
+-74.36,
+24.05
+],
+[
+-74.364,
+24.081
+],
+[
+-74.376,
+24.11
+],
+[
+-74.395,
+24.135
+],
+[
+-74.42,
+24.154
+],
+[
+-74.449,
+24.166
+],
+[
+-74.48,
+24.17
+],
+[
+-74.511,
+24.166
+],
+[
+-74.54,
+24.154
+],
+[
+-74.565,
+24.135
+],
+[
+-74.584,
+24.11
+],
+[
+-74.596,
+24.081
+],
+[
+-74.6,
+24.05
+],
+[
+-74.596,
+24.019
+],
+[
+-74.584,
+23.99
+],
+[
+-74.565,
+23.965
+],
+[
+-74.54,
+23.946
+],
+[
+-74.511,
+23.934
+],
+[
+-74.48,
+23.93
+],
+[
+-74.449,
+23.934
+],
+[
+-74.42,
+23.946
+],
+[
+-74.395,
+23.965
+],
+[
+-74.376,
+23.99
+],
+[
+-74.364,
+24.019
+]
+]
+}
+]
+},
+{
+"iso": "BS-SW",
+"id": "BS-SW",
+"name": "Spanish Wells",
+"names": [
+"Spanish Wells"
+],
+"capitals": [
+"Spanish Wells"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "BS-SW",
+"info": {
+"abbr": "SW",
+"kind": "Island group",
+"pop": 1453,
+"popYear": "2022",
+"area": 3,
+"flag": false,
+"facts": {
+"known": "Spanish Wells, the fishing island off Eleuthera",
+"trade": "The crawfish (spiny lobster) fleet"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 19,
+"of": 19
+},
+"flagKey": "bs/BS-SW",
+"anchorLL": [
+-76.767,
+25.546
+],
+"capLL": [
+[
+-76.761,
+25.546
+]
+],
+"isles": [
+{
+"center": [
+-76.815,
+25.52
+],
+"ring": [
+[
+-76.745,
+25.52
+],
+[
+-76.747,
+25.533
+],
+[
+-76.754,
+25.545
+],
+[
+-76.766,
+25.555
+],
+[
+-76.78,
+25.563
+],
+[
+-76.797,
+25.568
+],
+[
+-76.815,
+25.57
+],
+[
+-76.833,
+25.568
+],
+[
+-76.85,
+25.563
+],
+[
+-76.864,
+25.555
+],
+[
+-76.876,
+25.545
+],
+[
+-76.883,
+25.533
+],
+[
+-76.885,
+25.52
+],
+[
+-76.883,
+25.507
+],
+[
+-76.876,
+25.495
+],
+[
+-76.864,
+25.485
+],
+[
+-76.85,
+25.477
+],
+[
+-76.833,
+25.472
+],
+[
+-76.815,
+25.47
+],
+[
+-76.797,
+25.472
+],
+[
+-76.78,
+25.477
+],
+[
+-76.766,
+25.485
+],
+[
+-76.754,
+25.495
+],
+[
+-76.747,
+25.507
+]
+]
+}
+]
+}
+]

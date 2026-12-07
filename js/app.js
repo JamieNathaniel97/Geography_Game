@@ -525,10 +525,187 @@
     sc: { a3: "SYC", name: "Seychelles", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "seychelles", count: 4, noFlags: true, lang: "Seychellois Creole", cont: "Africa",
       credit: "Island groups: geoBoundaries, CC BY 4.0.",
       specials: [["Beach or reef", "beach"], ["Wildlife", "wildlife"], ["The island group's history", "history"]] },
+    // Kuwait: 6 governorates (Natural Earth); no flag games
+    kw: { a3: "KWT", name: "Kuwait", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "kuwait", count: 6, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Island, tower or landmark", "sight"], ["Oil field", "oil"], ["Pearling or sea heritage", "pearl"]] },
+    // Lebanon: 9 governorates (geoBoundaries), the Shebaa Farms grey; no flag games
+    lb: { a3: "LBN", name: "Lebanon", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "lebanon", count: 9, noFlags: true, lang: "Arabic", cont: "Asia",
+      specials: [["Ancient site", "ancient"], ["Mountain, cedar or grotto", "cedar"], ["Religious communities", "faith"]] },
+    // Syria: 14 governorates (geoBoundaries), the Golan Heights grey; no flag games
+    sy: { a3: "SYR", name: "Syria", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "syria", count: 14, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from UN OCHA (CC BY 3.0 IGO).",
+      specials: [["Ancient or Crusader site", "ancient"], ["River or mountain", "nature"], ["Souk, craft or food", "souk"]] },
+    // Yemen: 22 governorates (geoBoundaries), Socotra in an inset; no flag games
+    ye: { a3: "YEM", name: "Yemen", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "yemen", count: 22, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from © OpenStreetMap contributors (ODbL). Populations: the Yemen Population Taskforce (CSO, UNFPA, IOM, OCHA), CC BY.",
+      specials: [["Old city or architecture", "oldcity"], ["Island, mountain or wadi", "wild"], ["Coffee, honey or qat", "coffee"]] },
+    // Israel: 6 districts (Natural Earth) within the Green Line; the West Bank, Gaza, the Golan and the Shebaa Farms grey with their dispute cards; no flag games
+    il: { a3: "ISR", name: "Israel", noun: "district", nouns: "districts", Nouns: "Districts", style: "israel", count: 6, noFlags: true, lang: "Hebrew and Arabic", cont: "Asia",
+      disputes: { "D-89": "T-WBK", "D-32": "T-GAZ" },
+      specials: [["Holy or historic site", "holy"], ["Sea, lake or desert", "sea"], ["Tech or industry hub", "tech"]] },
+    // Palestine: 16 governorates (geoBoundaries), the West Bank and Gaza as region filters; no flag games
+    ps: { a3: "PSE", name: "Palestine", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "palestine", count: 16, noFlags: true, lang: "Arabic and Hebrew", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from Open Data Watch (CC BY 4.0).", groups: [["wb", "West Bank"], ["gz", "Gaza Strip"]],
+      specials: [["Holy or historic site", "holy"], ["Olive, craft or food", "craft"], ["Refugee camp or modern history", "camp"]] },
+    // Bhutan: 20 districts (Natural Earth); Dzongkha on the cards; no flag games
+    bt: { a3: "BTN", name: "Bhutan", noun: "district", nouns: "districts", Nouns: "Districts", style: "bhutan", count: 20, noFlags: true, lang: "Dzongkha", cont: "Asia",
+      specials: [["Dzong or monastery", "dzong"], ["Festival (tshechu)", "tshechu"], ["Mountain, valley or wildlife", "wild"]] },
+    // Timor-Leste: 14 municipalities (OpenStreetMap), Oecusse an exclave, Atauro an island oval; no flag games
+    tl: { a3: "TLS", name: "Timor-Leste", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "timorleste", count: 14, noFlags: true, lang: "Tetum", cont: "Asia",
+      credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
+      specials: [["Island, reef or mountain", "isle"], ["Portuguese or resistance history", "history"], ["Coffee or oil", "coffee"]] },
+    // Tajikistan: 2 regions, Gorno-Badakhshan, Dushanbe and the Districts of Republican Subordination (Natural Earth); no flag games
+    tj: { a3: "TJK", name: "Tajikistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "tajikistan", count: 5, noFlags: true, lang: "Tajik", cont: "Asia",
+      specials: [["Mountain, lake or road", "peak"], ["Main group", "ethnic"], ["River or dam", "dam"]] },
+    // Turkmenistan: 5 regions and Ashgabat (OpenStreetMap); Arkadag not drawn yet; no flag games
+    tm: { a3: "TKM", name: "Turkmenistan", noun: "region", nouns: "regions", Nouns: "Regions", style: "turkmenistan", count: 6, noFlags: true, lang: "Turkmen", cont: "Asia",
+      credit: "Regions: © OpenStreetMap contributors (ODbL).",
+      specials: [["Desert or crater", "desert"], ["Ancient Silk Road city", "silk"], ["Horse, carpet or gas", "horse"]] },
+    // North Korea: 9 provinces and 4 special cities (OpenStreetMap); no flag games
+    kp: { a3: "PRK", name: "North Korea", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "northkorea", count: 13, noFlags: true, lang: "Korean", cont: "Asia",
+      credit: "Provinces: © OpenStreetMap contributors (ODbL).",
+      specials: [["Mountain or scenery", "scenery"], ["Historic site", "site"], ["Industry or port", "industry"]] },
+    // Luxembourg: 12 cantons (geoBoundaries); no flag games
+    lu: { a3: "LUX", name: "Luxembourg", noun: "canton", nouns: "cantons", Nouns: "Cantons", style: "luxembourg", count: 12, noFlags: true, lang: "Luxembourgish",
+      credit: "Cantons: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Castle", "castle"], ["Valley or forest", "valley"], ["Wine or banking", "wine"]] },
+    // Malta: the 5 regions of 2021 and Gozo (geoBoundaries councils, dissolved); Comino an oval; no flag games
+    mt: { a3: "MLT", name: "Malta", noun: "region", nouns: "regions", Nouns: "Regions", style: "malta", count: 6, noFlags: true, lang: "Maltese",
+      specials: [["Prehistoric temple or fortress", "temple"], ["Bay, lagoon or cliff", "bay"], ["Knights' or wartime heritage", "knights"]] },
+    // Montenegro: 25 municipalities (OpenStreetMap); games 5 and 6 use their coats of arms
+    me: { a3: "MNE", name: "Montenegro", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "montenegro", count: 25, lang: "Montenegrin", emblems: true,
+      credit: "Municipalities: © OpenStreetMap contributors (ODbL).",
+      specials: [["Bay, mountain or lake", "nature"], ["Monastery or old town", "monastery"], ["Beach or coast", "beach"]] },
+    // Kosovo: 7 districts (Natural Earth municipalities, dissolved); no flag games
+    xk: { a3: "XKX", name: "Kosovo", noun: "district", nouns: "districts", Nouns: "Districts", style: "kosovo", count: 7, noFlags: true, lang: "Albanian and Serbian",
+      specials: [["Monastery or mosque", "faith"], ["Main community", "community"], ["Canyon, mountain or river", "canyon"]] },
+    // Cyprus: the Republic's districts (geoBoundaries); the north, the buffer zone and the UK bases grey with their cards; no flag games
+    cy: { a3: "CYP", name: "Cyprus", noun: "district", nouns: "districts", Nouns: "Districts", style: "cyprus", count: 5, noFlags: true, lang: "Greek and Turkish",
+      credit: "Districts: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      greyCards: { "T-WSB": ["Akrotiri", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"],
+        "T-ESB": ["Dhekelia", "United Kingdom", "A Sovereign Base Area, kept by the UK at independence in 1960"] },
+      specials: [["Ancient site or castle", "ancient"], ["Mountain or beach", "nature"], ["Village, wine or food", "food"]] },
+    // Liechtenstein: 11 municipalities (Natural Earth), Oberland and Unterland as filters; games 5 and 6 use their coats of arms
+    li: { a3: "LIE", name: "Liechtenstein", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "liechtenstein", count: 11, lang: "German", emblems: true,
+      groups: [["ob", "Oberland"], ["ub", "Unterland"]],
+      specials: [["Castle", "castle"], ["Oberland or Unterland", "region"], ["Industry or finance", "industry"]] },
+    // Andorra: 7 parishes (Natural Earth); no flag games (6 of 7 coats of arms)
+    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, noFlags: true, lang: "Catalan",
+      specials: [["Ski area or mountain", "ski"], ["Church or historic house", "church"], ["Shopping or tourism", "shop"]] },
+    // San Marino: 9 castelli (geoBoundaries); games 5 and 6 use their coats of arms
+    sm: { a3: "SMR", name: "San Marino", noun: "castello", nouns: "castelli", Nouns: "Castelli", style: "sanmarino", count: 9, lang: "Italian", emblems: true,
+      credit: "Castelli: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Tower or fortress", "tower"], ["Monte Titano or a view", "view"], ["Old town or tradition", "tradition"]] },
+    // Bahrain: 4 governorates (geoBoundaries), the Hawar islands an oval; games 5 and 6 use their flags
+    bh: { a3: "BHR", name: "Bahrain", noun: "governorate", nouns: "governorates", Nouns: "Governorates", style: "bahrain", count: 4, lang: "Arabic", cont: "Asia",
+      credit: "Governorates: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Fort or ancient site", "fort"], ["Pearling or oil", "pearl"], ["Landmark", "landmark2"]] },
+    // Qatar: 8 municipalities (geoBoundaries); no flag games
+    qa: { a3: "QAT", name: "Qatar", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "qatar", count: 8, noFlags: true, lang: "Arabic", cont: "Asia",
+      credit: "Municipalities: geoBoundaries (CC BY).",
+      specials: [["Landmark or museum", "museum"], ["Desert, inland sea or coast", "desert"], ["Gas, pearling or World Cup stadium", "gas"]] },
+    // Brunei: 4 districts (Natural Earth), Temburong an exclave; no flag games
+    bn: { a3: "BRN", name: "Brunei", noun: "district", nouns: "districts", Nouns: "Districts", style: "brunei", count: 4, noFlags: true, lang: "Malay (Jawi)", cont: "Asia",
+      specials: [["Mosque or palace", "mosque"], ["Rainforest", "forest"], ["Oil or water village", "oil"]] },
+    // Singapore: the 5 planning regions (geoBoundaries); no flag games
+    sg: { a3: "SGP", name: "Singapore", noun: "region", nouns: "regions", Nouns: "Regions", style: "singapore", count: 5, noFlags: true, lang: "Chinese, Malay and Tamil", cont: "Asia",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Landmark", "icon"], ["Hawker centre or food", "food"], ["Neighbourhood or heritage area", "heritage"]] },
+    // the Maldives: 20 atolls and Malé (Natural Earth), each atoll an oval; Dhivehi on the cards; no flag games
+    mv: { a3: "MDV", name: "Maldives", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "maldives", count: 21, noFlags: true, lang: "Dhivehi", cont: "Asia",
+      specials: [["Reef, dive site or resort", "reef"], ["Island life", "life"], ["What's built there", "built"]] },
+    // Monaco: 8 wards (OpenStreetMap; the census joins the Ravin de Sainte-Dévote to Les Moneghetti); no capital or flag games
+    mc: { a3: "MCO", name: "Monaco", noun: "ward", nouns: "wards", Nouns: "Wards", style: "monaco", count: 8, noFlags: true, noCaps: true, lang: "French",
+      credit: "Wards: © OpenStreetMap contributors (ODbL).",
+      specials: [["Landmark", "icon"], ["The Grand Prix", "prix"], ["Port or beach", "port"]] },
+    // Vatican City: a landmark map (OpenStreetMap outlines): 9 places and the gardens and grounds; no capital or flag games, no population on the cards
+    va: { a3: "VAT", name: "Vatican City", noun: "landmark", nouns: "landmarks", Nouns: "Landmarks", style: "vatican", count: 10, noFlags: true, noCaps: true, landmarks: true, lang: "Italian",
+      credit: "Landmarks and the boundary: © OpenStreetMap contributors (ODbL).",
+      specials: [["What's inside", "inside"], ["Who built or designed it", "maker"], ["What happens there", "happens"]] },
+    // Suriname: 10 districts (Natural Earth), Paramaribo a circle; no flag games
+    sr: { a3: "SUR", name: "Suriname", noun: "district", nouns: "districts", Nouns: "Districts", style: "suriname", count: 10, noFlags: true, lang: "Dutch", cont: "South America",
+      specials: [["Rainforest or river", "forest"], ["Main people", "ethnic"], ["Gold, bauxite or rice", "gold"]] },
+    // Guyana: 10 regions (geoBoundaries); Venezuela's claim west of the Essequibo on their cards; no flag games
+    gy: { a3: "GUY", name: "Guyana", noun: "region", nouns: "regions", Nouns: "Regions", style: "guyana", count: 10, noFlags: true, lang: "English", cont: "South America",
+      credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Waterfall, river or savannah", "falls"], ["Main people", "ethnic"], ["Oil, gold, sugar or bauxite", "gold"]] },
+    // Belize: 6 districts (Natural Earth); Guatemala's claim a line on the country card; no flag games
+    bz: { a3: "BLZ", name: "Belize", noun: "district", nouns: "districts", Nouns: "Districts", style: "belize", count: 6, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Reef, caye or blue hole", "reef"], ["Maya site", "maya"], ["Main people", "ethnic"]] },
+    // Jamaica: 14 parishes (Natural Earth), the 3 counties as filters, Kingston a circle; no flag games
+    jm: { a3: "JAM", name: "Jamaica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "jamaica", count: 14, noFlags: true, lang: "English", cont: "North America",
+      groupField: "county", groups: [["cw", "Cornwall"], ["mx", "Middlesex"], ["sy", "Surrey"]],
+      specials: [["Beach, falls or mountain", "nature"], ["Music", "music"], ["Historic town or plantation", "town"]] },
+    // Trinidad and Tobago: 14 municipalities and Tobago (Natural Earth), circles for Port of Spain, Arima and San Fernando; no flag games
+    tt: { a3: "TTO", name: "Trinidad and Tobago", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "trinidad", count: 15, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Carnival, steelpan or calypso", "carnival"], ["Nature", "nature"], ["Oil, gas or industry", "oil"]] },
+    // the Bahamas: the 19 census islands (geoBoundaries districts, dissolved), small islands as ovals; no flag games
+    bs: { a3: "BHS", name: "The Bahamas", noun: "island", nouns: "islands", Nouns: "Islands", style: "bahamas", count: 19, noFlags: true, lang: "English", cont: "North America",
+      credit: "Islands: geoBoundaries (CC BY), dissolved into the census islands.",
+      specials: [["Beach, blue hole or reef", "reef"], ["Island history", "story"], ["Tourism or fishing", "trade"]] },
+    // Barbados: 11 parishes (Natural Earth); no flag games
+    bb: { a3: "BRB", name: "Barbados", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "barbados", count: 11, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Beach or coast", "beach"], ["Rum, sugar or cricket", "rum"], ["Historic site", "heritage"]] },
+    // Grenada: 6 parishes and Carriacou and Petite Martinique (Natural Earth), the dependency an oval; no flag games
+    gd: { a3: "GRD", name: "Grenada", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "grenada", count: 7, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Spice", "spice"], ["Beach, reef or falls", "beach"], ["Historic site", "heritage"]] },
+    // Dominica: 10 parishes (Natural Earth); no flag games
+    dm: { a3: "DMA", name: "Dominica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "dominica", count: 10, noFlags: true, lang: "French", cont: "North America",
+      specials: [["Lake, falls or rainforest", "nature"], ["Kalinago or Creole culture", "people"], ["Historic site", "heritage"]] },
+    // Saint Lucia: 10 districts (geoBoundaries); no flag games
+    lc: { a3: "LCA", name: "Saint Lucia", noun: "district", nouns: "districts", Nouns: "Districts", style: "stlucia", count: 10, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Peak, volcano or rainforest", "nature"], ["Beach or bay", "beach"], ["Historic site or culture", "heritage"]] },
+    // Saint Vincent and the Grenadines: 6 parishes (Natural Earth), the Grenadines an oval; no flag games
+    vc: { a3: "VCT", name: "Saint Vincent and the Grenadines", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "stvincent", count: 6, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Volcano, falls or reef", "nature"], ["Island", "isle"], ["Historic site or culture", "heritage"]] },
+    // Saint Kitts and Nevis: 14 parishes (Natural Earth), the two islands as filters; no capital or flag games
+    kn: { a3: "KNA", name: "Saint Kitts and Nevis", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "stkitts", count: 14, noFlags: true, noCaps: true, lang: "English", cont: "North America",
+      groupField: "island", groups: [["sk", "St Kitts"], ["nv", "Nevis"]],
+      specials: [["Volcano, beach or rainforest", "nature"], ["Sugar, the railway or plantations", "sugar"], ["Historic site", "heritage"]] },
+    // Antigua and Barbuda: 6 parishes, Barbuda and Redonda (Natural Earth), the dependencies as ovals; no flag games
+    ag: { a3: "ATG", name: "Antigua and Barbuda", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "antigua", count: 8, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Beach, bay or reef", "beach"], ["Historic site", "heritage"], ["Island life", "isle"]] },
+    // Samoa: 11 districts (Natural Earth); no flag games
+    ws: { a3: "WSM", name: "Samoa", noun: "district", nouns: "districts", Nouns: "Districts", style: "samoa", count: 11, noFlags: true, lang: "Samoan", cont: "Oceania",
+      specials: [["Beach, trench or waterfall", "nature"], ["Fa'a Samoa", "faa"], ["Historic house or village", "village"]] },
+    // Tonga: 5 island divisions (Natural Earth), the outer groups as ovals; no flag games
+    to: { a3: "TON", name: "Tonga", noun: "division", nouns: "divisions", Nouns: "Divisions", style: "tonga", count: 5, noFlags: true, lang: "Tongan", cont: "Oceania",
+      specials: [["Ancient site or royal tombs", "ancient"], ["Whales, reef or island", "sea"], ["Volcano", "volcano"]] },
+    // Vanuatu: 6 provinces (Natural Earth); Matthew and Hunter by the disputes layer; games 5 and 6 use their flags
+    vu: { a3: "VUT", name: "Vanuatu", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "vanuatu", count: 6, lang: "French", cont: "Oceania",
+      specials: [["Volcano", "volcano"], ["Custom or ceremony", "kastom"], ["Beach, reef or dive site", "dive"]] },
+    // Solomon Islands: 9 provinces and Honiara (Natural Earth), Temotu in an inset; games 5 and 6 use their flags
+    sb: { a3: "SLB", name: "Solomon Islands", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "solomons", count: 10, lang: "English", cont: "Oceania",
+      specials: [["World War II site", "war"], ["Lagoon, reef or island", "lagoon"], ["Custom or craft", "custom"]] },
+    // Fiji: 14 provinces and Rotuma (geoBoundaries, joined across the 180th meridian), the 4 divisions as filters, Rotuma in an inset; no flag games
+    fj: { a3: "FJI", name: "Fiji", noun: "province", nouns: "provinces", Nouns: "Provinces", style: "fiji", count: 15, noFlags: true, lang: "Fijian", cont: "Oceania",
+      credit: "Provinces: geoBoundaries (CC BY).", groupField: "division", groups: [["c", "Central"], ["e", "Eastern"], ["n", "Northern"], ["w", "Western"]],
+      specials: [["Island, beach or reef", "reef"], ["Fijian or Indo-Fijian heritage", "heritage"], ["Sugar, tourism or rugby", "industry"]] },
+    // Nauru: 14 districts (geoBoundaries), a close-up map; no capital or flag games
+    nr: { a3: "NRU", name: "Nauru", noun: "district", nouns: "districts", Nouns: "Districts", style: "nauru", count: 14, noFlags: true, noCaps: true, lang: "Nauruan", cont: "Oceania",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Tuvalu: 9 islands (geoBoundaries, Niulakita added), each an oval; no capital or flag games
+    tv: { a3: "TUV", name: "Tuvalu", noun: "island", nouns: "islands", Nouns: "Islands", style: "tuvalu", count: 9, noFlags: true, noCaps: true, lang: "Tuvaluan", cont: "Oceania",
+      credit: "Islands: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Palau: 16 states (Natural Earth), the southwest islands in an inset; no capital or flag games
+    pw: { a3: "PLW", name: "Palau", noun: "state", nouns: "states", Nouns: "States", style: "palau", count: 16, noFlags: true, noCaps: true, lang: "Palauan", cont: "Oceania",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Micronesia: 4 states (Natural Earth), island ovals; games 5 and 6 use their flags
+    fm: { a3: "FSM", name: "Micronesia", noun: "state", nouns: "states", Nouns: "States", style: "micronesia", count: 4, lang: "English", cont: "Oceania",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // the Marshall Islands: 24 atolls and islands (geoBoundaries), each an oval, the two chains as filters; no capital or flag games
+    mh: { a3: "MHL", name: "Marshall Islands", noun: "atoll", nouns: "atolls", Nouns: "Atolls", style: "marshalls", count: 24, noFlags: true, noCaps: true, lang: "Marshallese", cont: "Oceania",
+      credit: "Atolls: geoBoundaries, from © OpenStreetMap contributors (ODbL).", groupField: "chain", groups: [["rt", "Ratak"], ["rl", "Ralik"]],
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
+    // Kiribati: the 3 island groups (geoBoundaries, joined across the 180th meridian), each an oval; no flag games
+    ki: { a3: "KIR", name: "Kiribati", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "kiribati", count: 3, noFlags: true, lang: "Gilbertese", cont: "Oceania",
+      credit: "Island groups: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,
-      noFlags: !!m.noFlags, ...(m.groups ? { groups: m.groups } : {}), ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
+      noFlags: !!m.noFlags, noCaps: !!m.noCaps, ...(m.groups ? { groups: m.groups } : {}), ...(m.emblems ? { emblem: m.emblem || "coat of arms", emblems: typeof m.emblems === "string" ? m.emblems : "coats of arms" } : {}),
       load: once(d, () => GG.loadCountry(d, geoWorld.lakes, m.flagDir)) };
   });
   // countries with two sets of parts: the Set switch on the country page, and in Learning mode
@@ -1083,7 +1260,8 @@
     const own = (NEW_MAPS[data] || {}).disputes || {};
     return disputesList.flatMap(d => {
       if (!d.country) return [data === "world" && d.wshape ? { ...d, shape: d.wshape } : d]; // (the world map: fitted to its own borders)
-      const f = own[d.country] && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === own[d.country]);
+      const fid = own[d.id] || own[d.country]; // (by the dispute's id where one country holds two: Israel's West Bank and Gaza, both Palestine's)
+      const f = fid && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === fid);
       return f ? [{ ...d, shape: f.geometry }] : [];
     });
   };
@@ -1556,26 +1734,29 @@
     $("lcSub").textContent = [i.kind, f.local && f.local !== c.name ? f.local : ""].filter(Boolean).join(" · ");
     $("lcSub").classList.toggle("sub-tc", m.nativeFont === "tc"); // (Taiwan's Traditional Chinese, in its own font: the shared one draws mainland forms)
     const capNote = i.capNote || c.capitals[0] || "";
-    $("lcMain").innerHTML = facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote],
-      ["Population", fmtPop(i.pop, i.popYear)]]);
+    // (a landmark map, the Vatican's: what it is and when it was built, in place of capital and population)
+    $("lcMain").innerHTML = m.landmarks ? facts([["What it is", f.what], ["Built", f.built]])
+      : facts([[/ and /.test(i.capNote || "") ? "Capitals" : "Capital", capNote], ["Population", fmtPop(i.pop, i.popYear)]]);
+    const sp = m.specials || [[m.special, "special"]], spk = new Set(sp.map(x => x[1]));
+    const own = k => spk.has(k) ? "" : f[k]; // (a shared fact the map's own heading shows instead: not twice)
     $("lcMore").innerHTML =
       factGroup("People and culture", [
         // (a name in another script, such as Hangul or Arabic, in the cards' script font, laid out right to left where needed)
         [`Name in ${f.lang || m.lang || "the local language"}`, /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "") ? `<span class="native${m.nativeFont ? " native-" + m.nativeFont : ""}" dir="auto">${esc(f.local)}</span>` : f.local,
-          /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", f.demonym], ["Dialect or language", f.dialect],
-        ["Largest city", f.city || ""], ["Famous dish", f.dish], ["Famous drink", f.drink], ["Biggest festival", f.festival],
-        ["Football", f.club], ["Famous person", f.person],
+          /[^\u0000-\u024F\u1E00-\u1EFF]/.test(f.local || "")], ["People are called", own("demonym")], ["Dialect or language", own("dialect")],
+        ["Largest city", f.city || ""], ["Famous dish", own("dish")], ["Famous drink", own("drink")], ["Biggest festival", own("festival")],
+        ["Football", own("club")], ["Famous person", own("person")],
       ]) +
       factGroup("Land and nature", [
-        [m.landArea ? "Land area" : "Area", `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi), #${i.areaRank} of ${i.of}`],
-        ["Highest point", f.high], ["Coast", i.coastal === undefined ? "" : i.coastal ? "Yes" : "Landlocked"],
-        ["Borders", (i.borders || []).join(", ")], ["Main river", f.river], ["Natural wonder", f.wonder],
+        [m.landArea ? "Land area" : "Area", m.landmarks ? "" : `${num(i.area)} km² (${num(Math.round(i.area / 2.589988))} sq mi), #${i.areaRank} of ${i.of}`],
+        ["Highest point", own("high")], ["Coast", i.coastal === undefined || m.landmarks ? "" : i.coastal ? "Yes" : "Landlocked"],
+        ["Borders", m.landmarks ? "" : (i.borders || []).join(", ")], ["Main river", own("river")], ["Natural wonder", own("wonder")],
       ]) +
       factGroup("History and landmarks", [
-        ["Historic region", f.historic], ...(m.specials || [[m.special, "special"]]).map(([label, k]) => [label, f[k]]),
-        ["Landmark", f.landmark], ["UNESCO World Heritage", f.unesco],
+        ["Historic region", own("historic")], ...sp.map(([label, k]) => [label, f[k]]),
+        ["Landmark", own("landmark")], ["UNESCO World Heritage", own("unesco")],
       ]) +
-      factGroup("Economy", [["Known for", f.known], ["Famous company", f.company]]);
+      factGroup("Economy", [["Known for", own("known")], ["Famous company", own("company")]]);
     setLearnMore(learnMore);
     $("learnCard").hidden = false;
   }
@@ -2023,7 +2204,9 @@
     // no flags (India): no Flags tab
     $("statsSkill").querySelector('[data-v="flag"]').hidden = !!ds.noFlags;
     $("statsSkill").querySelector('[data-v="flag"]').textContent = ds.emblems ? ds.emblems[0].toUpperCase() + ds.emblems.slice(1) : "Flags";
+    $("statsSkill").querySelector('[data-v="capital"]').hidden = !!ds.noCaps;
     if (ds.noFlags && statsSkill === "flag") { statsSkill = "country"; renderStats(); return; }
+    if (ds.noCaps && statsSkill === "capital") { statsSkill = "country"; renderStats(); return; }
     if (sub && !geoFor(statsData)) { ds.load().then(renderStats).catch(() => {}); return; }
     const g = geoFor(statsData);
     // games of this map: a country map's own region, or any world region
@@ -2372,6 +2555,10 @@
       $("cpGames").querySelectorAll('[data-v="findflag"], [data-v="nameflag"]').forEach(b => {
         b.hidden = noFlags; b.textContent = ds.emblems ? ds.emblems[0].toUpperCase() + ds.emblems.slice(1) : "Flags"; });
       if (noFlags && /flag$/.test(pick.mode)) { pick.mode = pick.mode.replace("flag", ""); segSelect($("cpGames"), pick.mode); }
+      // no capitals (Monaco's wards, the Vatican's landmarks): no capital games
+      const noCaps = !!DATASETS[pick.data].noCaps;
+      $("cpGames").querySelectorAll('[data-v="findcap"], [data-v="namecap"]').forEach(b => { b.hidden = noCaps; });
+      if (noCaps && /cap$/.test(pick.mode)) { pick.mode = pick.mode.replace("cap", ""); segSelect($("cpGames"), pick.mode); }
       if (uk) {
         $("cpSetField").hidden = true; // games use the ceremonial counties (the historic ones: Learning mode only)
         segSelect($("cpSet"), pick.data);
@@ -2972,8 +3159,9 @@
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
     main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; main.selGrey = null; redraw(); } },
       onGrey: (f) => {
-        const t = TERRITORIES[f.id];
-        if (S.mode !== "explore" || S.data !== "world" || !t) return false;
+        // (a country map's own grey areas with a card: `greyCards` on its row, as Cyprus's UK bases)
+        const t = S.data === "world" ? TERRITORIES[f.id] : ((NEW_MAPS[S.data] || {}).greyCards || {})[f.id];
+        if (S.mode !== "explore" || !t) return false;
         Object.keys(state).forEach(k => delete state[k]);
         const d = t[3] && ((main.disputes || []).find(x => x.id === t[3]) || disputesList.find(x => x.id === t[3]));
         if (d) { showDisputeCard(d); main.selDispute = d; main.selGrey = null; } else { showTerritoryCard(t); main.selDispute = null; main.selGrey = f.id; }

@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-BRA","geometry":{"type":"Polygon","q":[[-61400,1100,0,1900,1400,0,0,-306,0,-1594,-1400,0]]}}],"coast":{"type":"LineString","q":[-61400,1105,0,1895]},"borders":{"type":"MultiLineString","q":[],"s":0}}

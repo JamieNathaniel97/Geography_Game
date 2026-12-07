@@ -1,0 +1,921 @@
+[
+{
+"iso": "BT-33",
+"id": "BT-33",
+"name": "Bumthang",
+"names": [
+"Bumthang",
+"Bumthang District",
+"Bumthang Dzongkhag"
+],
+"capitals": [
+"Jakar",
+"Chamkhar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-33",
+"info": {
+"abbr": "33",
+"kind": "District",
+"pop": 17820,
+"popYear": "2017",
+"area": 2780,
+"flag": false,
+"facts": {
+"known": "Bumthang's four valleys, the religious heartland",
+"dzong": "Jakar Dzong and Jambay Lhakhang, one of the oldest temples (7th century)",
+"tshechu": "Jambay Lhakhang Drup, with its midnight fire dance",
+"wild": "The Tang and Chokhor valleys",
+"local": "བུམ་ཐང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 4,
+"of": 20
+},
+"flagKey": "bt/BT-33",
+"capLL": [
+[
+90.752,
+27.549
+]
+]
+},
+{
+"iso": "BT-12",
+"id": "BT-12",
+"name": "Chukha",
+"names": [
+"Chukha",
+"Chukha District",
+"Chukha Dzongkhag",
+"Chhukha"
+],
+"capitals": [
+"Tsimasham",
+"Chukha"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-12",
+"info": {
+"abbr": "12",
+"kind": "District",
+"pop": 68966,
+"popYear": "2017",
+"area": 1853,
+"flag": false,
+"facts": {
+"known": "Phuentsholing, the border town, and the hydropower plants",
+"company": "Chukha and Tala hydropower stations",
+"river": "The Wang Chhu",
+"local": "ཆུ་ཁ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 11,
+"of": 20
+},
+"flagKey": "bt/BT-12",
+"capLL": [
+[
+89.536,
+27.098
+]
+]
+},
+{
+"iso": "BT-22",
+"id": "BT-22",
+"name": "Dagana",
+"names": [
+"Dagana",
+"Dagana District",
+"Dagana Dzongkhag",
+"Daga"
+],
+"capitals": [
+"Daga",
+"Dagana",
+"Dagapela"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-22",
+"info": {
+"abbr": "22",
+"kind": "District",
+"pop": 24965,
+"popYear": "2017",
+"area": 1397,
+"flag": false,
+"facts": {
+"known": "Dagana and its orange orchards",
+"local": "དར་དཀར་ན་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 16,
+"of": 20
+},
+"flagKey": "bt/BT-22",
+"capLL": [
+[
+89.877,
+27.075
+]
+]
+},
+{
+"iso": "BT-GA",
+"id": "BT-GA",
+"name": "Gasa",
+"names": [
+"Gasa",
+"Gasa District",
+"Gasa Dzongkhag"
+],
+"capitals": [
+"Gasa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-GA",
+"info": {
+"abbr": "GA",
+"kind": "District",
+"pop": 3952,
+"popYear": "2017",
+"area": 4414,
+"flag": false,
+"facts": {
+"known": "The far north, the least populated district",
+"wild": "The Jigme Dorji National Park, home of snow leopards and takins",
+"high": "Gangkhar Puensum (7,570 m), the highest unclimbed mountain in the world",
+"wonder": "The Gasa hot springs",
+"local": "མགར་ས་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 1,
+"of": 20
+},
+"flagKey": "bt/BT-GA",
+"capLL": [
+[
+89.727,
+27.906
+]
+]
+},
+{
+"iso": "BT-13",
+"id": "BT-13",
+"name": "Haa",
+"names": [
+"Haa",
+"Haa District",
+"Haa Dzongkhag",
+"Ha"
+],
+"capitals": [
+"Haa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-13",
+"info": {
+"abbr": "13",
+"kind": "District",
+"pop": 13655,
+"popYear": "2017",
+"area": 1685,
+"flag": false,
+"facts": {
+"known": "Haa, the valley closest to Doklam",
+"tshechu": "The Haa Summer Festival",
+"local": "ཧཱ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 15,
+"of": 20
+},
+"flagKey": "bt/BT-13",
+"capLL": [
+[
+89.281,
+27.368
+]
+]
+},
+{
+"iso": "BT-44",
+"id": "BT-44",
+"name": "Lhuntse",
+"names": [
+"Lhuntse",
+"Lhuntse District",
+"Lhuntse Dzongkhag",
+"Lhuentse",
+"Lhuntshi"
+],
+"capitals": [
+"Lhuntse",
+"Lhuentse"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-44",
+"info": {
+"abbr": "44",
+"kind": "District",
+"pop": 14437,
+"popYear": "2017",
+"area": 2938,
+"flag": false,
+"facts": {
+"known": "Lhuntse, home of the royal family's ancestors",
+"historic": "Kishuthara silk weaving",
+"local": "ལྷུན་རྩེ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 3,
+"of": 20
+},
+"flagKey": "bt/BT-44",
+"capLL": [
+[
+91.183,
+27.667
+]
+]
+},
+{
+"iso": "BT-42",
+"id": "BT-42",
+"name": "Mongar",
+"names": [
+"Mongar",
+"Mongar District",
+"Mongar Dzongkhag",
+"Monggar"
+],
+"capitals": [
+"Mongar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-42",
+"info": {
+"abbr": "42",
+"kind": "District",
+"pop": 37150,
+"popYear": "2017",
+"area": 1978,
+"flag": false,
+"facts": {
+"known": "Mongar, gateway to the east",
+"dzong": "Mongar Dzong",
+"local": "མོང་སྒར་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 9,
+"of": 20
+},
+"flagKey": "bt/BT-42",
+"capLL": [
+[
+91.24,
+27.275
+]
+]
+},
+{
+"iso": "BT-11",
+"id": "BT-11",
+"name": "Paro",
+"names": [
+"Paro",
+"Paro District",
+"Paro Dzongkhag"
+],
+"capitals": [
+"Paro"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-11",
+"info": {
+"abbr": "11",
+"kind": "District",
+"pop": 46316,
+"popYear": "2017",
+"area": 1258,
+"flag": false,
+"facts": {
+"known": "Paro, Bhutan's only international airport",
+"dzong": "Paro Taktsang (Tiger's Nest), clinging to a cliff 900 m above the valley",
+"tshechu": "The Paro Tshechu (spring), with the great thangka unveiled at dawn",
+"historic": "Rinpung Dzong and the National Museum in Ta Dzong",
+"local": "སྤ་རོ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 17,
+"of": 20
+},
+"flagKey": "bt/BT-11",
+"capLL": [
+[
+89.413,
+27.431
+]
+]
+},
+{
+"iso": "BT-43",
+"id": "BT-43",
+"name": "Pemagatshel",
+"names": [
+"Pemagatshel",
+"Pemagatshel District",
+"Pemagatshel Dzongkhag",
+"Pemagatsel"
+],
+"capitals": [
+"Pemagatshel",
+"Pemagatsel"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-43",
+"info": {
+"abbr": "43",
+"kind": "District",
+"pop": 23632,
+"popYear": "2017",
+"area": 475,
+"flag": false,
+"facts": {
+"known": "Pemagatshel and the Yongla Gonpa monastery",
+"local": "པདྨ་དགའ་ཚལ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 20,
+"of": 20
+},
+"flagKey": "bt/BT-43",
+"capLL": [
+[
+91.42,
+27.038
+]
+]
+},
+{
+"iso": "BT-23",
+"id": "BT-23",
+"name": "Punakha",
+"names": [
+"Punakha",
+"Punakha District",
+"Punakha Dzongkhag"
+],
+"capitals": [
+"Punakha"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-23",
+"info": {
+"abbr": "23",
+"kind": "District",
+"pop": 28740,
+"popYear": "2017",
+"area": 965,
+"flag": false,
+"facts": {
+"known": "Punakha, the old capital (until 1955)",
+"dzong": "Punakha Dzong, at the meeting of the Pho Chhu and Mo Chhu rivers",
+"river": "The Pho Chhu and Mo Chhu",
+"tshechu": "The Punakha Drubchen, re-enacting a battle against Tibet",
+"local": "སྤུ་ན་ཁ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 18,
+"of": 20
+},
+"flagKey": "bt/BT-23",
+"capLL": [
+[
+89.862,
+27.582
+]
+]
+},
+{
+"iso": "BT-45",
+"id": "BT-45",
+"name": "Samdrup Jongkhar",
+"names": [
+"Samdrup Jongkhar",
+"Samdrup Jongkhar District",
+"Samdrup Jongkhar Dzongkhag"
+],
+"capitals": [
+"Samdrup Jongkhar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-45",
+"info": {
+"abbr": "45",
+"kind": "District",
+"pop": 35079,
+"popYear": "2017",
+"area": 2178,
+"flag": false,
+"facts": {
+"known": "Samdrup Jongkhar, the south-eastern border town",
+"local": "བསམ་གྲུབ་ལྗོངས་མཁར་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 7,
+"of": 20
+},
+"flagKey": "bt/BT-45",
+"capLL": [
+[
+91.502,
+26.8
+]
+]
+},
+{
+"iso": "BT-14",
+"id": "BT-14",
+"name": "Samtse",
+"names": [
+"Samtse",
+"Samtse District",
+"Samtse Dzongkhag",
+"Samchi"
+],
+"capitals": [
+"Samtse",
+"Samchi"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-14",
+"info": {
+"abbr": "14",
+"kind": "District",
+"pop": 62590,
+"popYear": "2017",
+"area": 1689,
+"flag": false,
+"facts": {
+"known": "Samtse and the southern foothills",
+"wild": "The Phibsoo Wildlife Sanctuary",
+"local": "བསམ་རྩེ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 14,
+"of": 20
+},
+"flagKey": "bt/BT-14",
+"capLL": [
+[
+89.099,
+26.899
+]
+]
+},
+{
+"iso": "BT-31",
+"id": "BT-31",
+"name": "Sarpang",
+"names": [
+"Sarpang",
+"Sarpang District",
+"Sarpang Dzongkhag",
+"Geylegphug",
+"Gelephu"
+],
+"capitals": [
+"Sarpang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-31",
+"info": {
+"abbr": "31",
+"kind": "District",
+"pop": 46004,
+"popYear": "2017",
+"area": 2191,
+"flag": false,
+"facts": {
+"known": "Gelephu, chosen for the Gelephu Mindfulness City project",
+"wild": "Royal Manas National Park, with tigers and elephants",
+"local": "གསར་སྤང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 6,
+"of": 20
+},
+"flagKey": "bt/BT-31",
+"anchorLL": [
+90.547,
+26.943
+],
+"capLL": [
+[
+90.268,
+26.862
+]
+]
+},
+{
+"iso": "BT-15",
+"id": "BT-15",
+"name": "Thimphu",
+"names": [
+"Thimphu",
+"Thimphu District",
+"Thimphu Dzongkhag"
+],
+"capitals": [
+"Thimphu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-15",
+"info": {
+"abbr": "15",
+"kind": "District",
+"pop": 138736,
+"popYear": "2017",
+"area": 1895,
+"flag": false,
+"facts": {
+"demonym": "Bhutanese",
+"dialect": "Dzongkha; English widely used",
+"dish": "Ema datshi (chillies and cheese), the national dish",
+"drink": "Suja (butter tea) and ara (rice spirit)",
+"club": "Thimphu City FC",
+"landmark": "The Buddha Dordenma, a giant bronze Buddha above Thimphu",
+"dzong": "Tashichho Dzong, seat of the government and the monk body",
+"tshechu": "The Thimphu Tshechu (autumn)",
+"known": "Thimphu, the capital, with no traffic lights",
+"historic": "Gross National Happiness, the country's guiding idea since the 1970s",
+"local": "ཐིམ་ཕུ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China"
+],
+"areaRank": 10,
+"of": 20
+},
+"flagKey": "bt/BT-15",
+"capLL": [
+[
+89.639,
+27.472
+]
+]
+},
+{
+"iso": "BT-41",
+"id": "BT-41",
+"name": "Trashigang",
+"names": [
+"Trashigang",
+"Trashigang District",
+"Trashigang Dzongkhag",
+"Tashigang"
+],
+"capitals": [
+"Trashigang",
+"Tashigang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-41",
+"info": {
+"abbr": "41",
+"kind": "District",
+"pop": 45518,
+"popYear": "2017",
+"area": 2314,
+"flag": false,
+"facts": {
+"known": "Trashigang, the largest town in the east",
+"dzong": "Trashigang Dzong above the Drangme Chhu",
+"tshechu": "The Merak and Sakteng herders' festivals",
+"local": "བཀྲིས་སྒང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 5,
+"of": 20
+},
+"flagKey": "bt/BT-41",
+"capLL": [
+[
+91.554,
+27.333
+]
+]
+},
+{
+"iso": "BT-TY",
+"id": "BT-TY",
+"name": "Trashiyangtse",
+"names": [
+"Trashiyangtse",
+"Trashiyangtse District",
+"Trashiyangtse Dzongkhag",
+"Tashi Yangtse",
+"Trashi Yangtse"
+],
+"capitals": [
+"Trashiyangtse",
+"Tashi Yangtse"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-TY",
+"info": {
+"abbr": "TY",
+"kind": "District",
+"pop": 17300,
+"popYear": "2017",
+"area": 1809,
+"flag": false,
+"facts": {
+"known": "Trashiyangtse, known for wooden bowls and paper",
+"dzong": "Chorten Kora, modelled on Boudhanath in Kathmandu",
+"wild": "Bumdeling, winter home of black-necked cranes",
+"local": "བཀྲིས་གཡང་རྩེ་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"China",
+"India"
+],
+"areaRank": 12,
+"of": 20
+},
+"flagKey": "bt/BT-TY",
+"capLL": [
+[
+91.498,
+27.612
+]
+]
+},
+{
+"iso": "BT-32",
+"id": "BT-32",
+"name": "Trongsa",
+"names": [
+"Trongsa",
+"Trongsa District",
+"Trongsa Dzongkhag",
+"Tongsa"
+],
+"capitals": [
+"Trongsa",
+"Tongsa"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-32",
+"info": {
+"abbr": "32",
+"kind": "District",
+"pop": 19960,
+"popYear": "2017",
+"area": 1805,
+"flag": false,
+"facts": {
+"known": "Trongsa, the ancestral seat of the royal family",
+"dzong": "Trongsa Dzong, the largest in Bhutan",
+"local": "ཀྲོང་གསར་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 13,
+"of": 20
+},
+"flagKey": "bt/BT-32",
+"capLL": [
+[
+90.505,
+27.502
+]
+]
+},
+{
+"iso": "BT-21",
+"id": "BT-21",
+"name": "Tsirang",
+"names": [
+"Tsirang",
+"Tsirang District",
+"Tsirang Dzongkhag",
+"Chirang"
+],
+"capitals": [
+"Damphu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-21",
+"info": {
+"abbr": "21",
+"kind": "District",
+"pop": 22376,
+"popYear": "2017",
+"area": 638,
+"flag": false,
+"facts": {
+"known": "Tsirang and its cardamom and oranges",
+"local": "རྩི་རང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 19,
+"of": 20
+},
+"flagKey": "bt/BT-21",
+"capLL": [
+[
+90.124,
+27.008
+]
+]
+},
+{
+"iso": "BT-24",
+"id": "BT-24",
+"name": "Wangdue Phodrang",
+"names": [
+"Wangdue Phodrang",
+"Wangdue Phodrang District",
+"Wangdue Phodrang Dzongkhag",
+"Wangdi Phodrang",
+"Wangdue"
+],
+"capitals": [
+"Bajo",
+"Wangdue Phodrang",
+"Bajothang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-24",
+"info": {
+"abbr": "24",
+"kind": "District",
+"pop": 42186,
+"popYear": "2017",
+"area": 4051,
+"flag": false,
+"facts": {
+"known": "Wangdue Phodrang and the Phobjikha valley",
+"wild": "Phobjikha, winter home of the black-necked cranes",
+"tshechu": "The crane festival at Gangtey",
+"local": "དབང་འདུས་ཕོ་བྲང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 2,
+"of": 20
+},
+"flagKey": "bt/BT-24",
+"capLL": [
+[
+89.896,
+27.484
+]
+]
+},
+{
+"iso": "BT-34",
+"id": "BT-34",
+"name": "Zhemgang",
+"names": [
+"Zhemgang",
+"Zhemgang District",
+"Zhemgang Dzongkhag",
+"Shemgang"
+],
+"capitals": [
+"Zhemgang",
+"Shemgang"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "BT-34",
+"info": {
+"abbr": "34",
+"kind": "District",
+"pop": 17763,
+"popYear": "2017",
+"area": 2108,
+"flag": false,
+"facts": {
+"known": "Zhemgang and the forests of central Bhutan",
+"wild": "Golden langurs, found only in Bhutan and Assam",
+"local": "གཞམ་སྒང་རྫོང་ཁག"
+},
+"coastal": false,
+"borders": [
+"India"
+],
+"areaRank": 8,
+"of": 20
+},
+"flagKey": "bt/BT-34",
+"capLL": [
+[
+90.659,
+27.217
+]
+]
+}
+]

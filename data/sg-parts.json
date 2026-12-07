@@ -1,0 +1,272 @@
+[
+{
+"iso": "SG-C",
+"id": "SG-C",
+"name": "Central",
+"names": [
+"Central",
+"Central Region",
+"Wilayah Tengah"
+],
+"capitals": [
+"Downtown Core",
+"Downtown",
+"the Downtown Core"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SG-C",
+"info": {
+"abbr": "C",
+"kind": "Planning region",
+"pop": 975310,
+"popYear": "2025",
+"area": 136,
+"flag": false,
+"facts": {
+"demonym": "Singaporean",
+"dialect": "English, Malay, Mandarin and Tamil (all official); Singlish",
+"dish": "Hainanese chicken rice and chilli crab",
+"drink": "Kopi and the Singapore Sling",
+"club": "Lion City Sailors",
+"icon": "Marina Bay Sands and the Merlion",
+"food": "Lau Pa Sat and Maxwell Food Centre",
+"heritage": "Chinatown, Little India and Kampong Glam",
+"unesco": "The Singapore Botanic Gardens",
+"historic": "Founded as a British trading post by Stamford Raffles in 1819; independent since 1965",
+"known": "The Downtown Core and the Central Business District",
+"company": "DBS Bank and Singapore Airlines (at Changi)",
+"wonder": "Gardens by the Bay's Supertrees",
+"festival": "Chinese New Year in Chinatown",
+"local": "中区 · Wilayah Tengah · மத்திய வட்டாரம்",
+"lang": "Chinese, Malay and Tamil"
+},
+"capNote": "Downtown Core (the regional centre)",
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "sg/SG-C",
+"anchorLL": [
+103.813,
+1.302
+],
+"capLL": [
+[
+103.852,
+1.287
+]
+]
+},
+{
+"iso": "SG-E",
+"id": "SG-E",
+"name": "East",
+"names": [
+"East",
+"East Region",
+"Wilayah Timur",
+"Eastern"
+],
+"capitals": [
+"Tampines"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SG-E",
+"info": {
+"abbr": "E",
+"kind": "Planning region",
+"pop": 710690,
+"popYear": "2025",
+"area": 113,
+"flag": false,
+"facts": {
+"known": "Tampines, Bedok and Changi Airport",
+"icon": "Changi Airport's Jewel and its indoor waterfall",
+"food": "Old Airport Road and Bedok food centres",
+"heritage": "Katong and Joo Chiat, the Peranakan quarter with its shophouses",
+"local": "东区 · Wilayah Timur · கிழக்கு வட்டாரம்",
+"lang": "Chinese, Malay and Tamil"
+},
+"capNote": "Tampines (the regional centre)",
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "sg/SG-E",
+"anchorLL": [
+103.946,
+1.356
+],
+"capLL": [
+[
+103.945,
+1.353
+]
+]
+},
+{
+"iso": "SG-N",
+"id": "SG-N",
+"name": "North",
+"names": [
+"North",
+"North Region",
+"Wilayah Utara",
+"Northern"
+],
+"capitals": [
+"Woodlands"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SG-N",
+"info": {
+"abbr": "N",
+"kind": "Planning region",
+"pop": 599400,
+"popYear": "2025",
+"area": 139,
+"flag": false,
+"facts": {
+"known": "Woodlands and the causeway to Malaysia",
+"icon": "Singapore Zoo, the Night Safari and Bird Paradise at Mandai",
+"heritage": "Sembawang's old naval base houses",
+"wonder": "The Sungei Buloh wetlands and the Central Catchment's rainforest",
+"local": "北区 · Wilayah Utara · வடக்கு வட்டாரம்",
+"lang": "Chinese, Malay and Tamil"
+},
+"capNote": "Woodlands (the regional centre)",
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "sg/SG-N",
+"anchorLL": [
+103.802,
+1.42
+],
+"capLL": [
+[
+103.786,
+1.437
+]
+]
+},
+{
+"iso": "SG-NE",
+"id": "SG-NE",
+"name": "North-East",
+"names": [
+"North-East",
+"North-East Region",
+"Wilayah Timur Laut",
+"North East",
+"Northeast"
+],
+"capitals": [
+"Seletar"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SG-NE",
+"info": {
+"abbr": "NE",
+"kind": "Planning region",
+"pop": 974650,
+"popYear": "2025",
+"area": 136,
+"flag": false,
+"facts": {
+"known": "Sengkang, Punggol and Ang Mo Kio's housing estates",
+"icon": "Punggol Waterway",
+"heritage": "Pulau Ubin, the last kampong (village) island",
+"food": "Chomp Chomp Food Centre in Serangoon Gardens",
+"local": "东北区 · Wilayah Timur Laut · வடகிழக்கு வட்டாரம்",
+"lang": "Chinese, Malay and Tamil"
+},
+"capNote": "Seletar (the regional centre)",
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "sg/SG-NE",
+"anchorLL": [
+103.885,
+1.393
+],
+"capLL": [
+[
+103.87,
+1.403
+]
+]
+},
+{
+"iso": "SG-W",
+"id": "SG-W",
+"name": "West",
+"names": [
+"West",
+"West Region",
+"Wilayah Barat",
+"Western"
+],
+"capitals": [
+"Jurong East",
+"Jurong",
+"Jurong Lake District"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "SG-W",
+"info": {
+"abbr": "W",
+"kind": "Planning region",
+"pop": 944480,
+"popYear": "2025",
+"area": 257,
+"flag": false,
+"facts": {
+"known": "Jurong, the industrial heartland, and the universities",
+"icon": "The Chinese and Japanese Gardens at Jurong Lake",
+"company": "Jurong Island's refineries and chemical plants",
+"heritage": "Jurong Lake District",
+"food": "Clementi and Jurong West hawker centres",
+"local": "西区 · Wilayah Barat · மேற்கு வட்டாரம்",
+"lang": "Chinese, Malay and Tamil"
+},
+"capNote": "Jurong East (the regional centre)",
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "sg/SG-W",
+"anchorLL": [
+103.716,
+1.358
+],
+"capLL": [
+[
+103.742,
+1.333
+]
+]
+}
+]

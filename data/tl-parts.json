@@ -1,0 +1,782 @@
+[
+{
+"iso": "TL-AL",
+"id": "TL-AL",
+"name": "Aileu",
+"names": [
+"Aileu",
+"Aileu Municipality",
+"Município de Aileu"
+],
+"capitals": [
+"Aileu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-AL",
+"info": {
+"abbr": "AL",
+"kind": "Municipality",
+"pop": 54324,
+"popYear": "2022",
+"area": 735,
+"flag": false,
+"facts": {
+"known": "Aileu, in the hills south of Dili",
+"history": "A FALINTIL base in the resistance",
+"local": "Aileu",
+"lang": "Tetum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 11,
+"of": 14
+},
+"flagKey": "tl/TL-AL",
+"capLL": [
+[
+125.567,
+-8.728
+]
+]
+},
+{
+"iso": "TL-AN",
+"id": "TL-AN",
+"name": "Ainaro",
+"names": [
+"Ainaro",
+"Ainaru",
+"Ainaro Municipality",
+"Município de Ainaro"
+],
+"capitals": [
+"Ainaro",
+"Ainaru"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-AN",
+"info": {
+"abbr": "AN",
+"kind": "Municipality",
+"pop": 73115,
+"popYear": "2022",
+"area": 802,
+"flag": false,
+"facts": {
+"known": "Ainaro and Maubisse in the mountains",
+"isle": "Mount Ramelau (Tatamailau, 2,986 m), the highest point, with a statue of the Virgin",
+"high": "Mount Ramelau (Tatamailau), 2,986 m",
+"coffee": "Maubisse's coffee estates",
+"local": "Ainaru",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 14
+},
+"flagKey": "tl/TL-AN",
+"anchorLL": [
+125.52,
+-8.992
+],
+"capLL": [
+[
+125.507,
+-8.992
+]
+]
+},
+{
+"iso": "TL-AT",
+"id": "TL-AT",
+"name": "Atauro",
+"names": [
+"Atauro",
+"Ataúru",
+"Atauro Municipality",
+"Município de Atauro",
+"Ataúro",
+"Atauro Island"
+],
+"capitals": [
+"Vila Maumeta",
+"Maumeta",
+"Vila"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-AT",
+"info": {
+"abbr": "AT",
+"kind": "Municipality",
+"pop": 10295,
+"popYear": "2022",
+"area": 141,
+"flag": false,
+"facts": {
+"known": "Atauro island, north of Dili",
+"isle": "Atauro's reefs, among the most biodiverse in the world (a 2016 survey)",
+"history": "A Portuguese place of exile, then a prison island under Indonesian rule",
+"local": "Ataúru",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 14,
+"of": 14
+},
+"flagKey": "tl/TL-AT",
+"anchorLL": [
+125.56,
+-8.266
+],
+"capLL": [
+[
+125.607,
+-8.217
+]
+],
+"isles": [
+{
+"center": [
+125.6,
+-8.24
+],
+"ring": [
+[
+125.77,
+-8.24
+],
+[
+125.764,
+-8.209
+],
+[
+125.747,
+-8.18
+],
+[
+125.72,
+-8.155
+],
+[
+125.685,
+-8.136
+],
+[
+125.644,
+-8.124
+],
+[
+125.6,
+-8.12
+],
+[
+125.556,
+-8.124
+],
+[
+125.515,
+-8.136
+],
+[
+125.48,
+-8.155
+],
+[
+125.453,
+-8.18
+],
+[
+125.436,
+-8.209
+],
+[
+125.43,
+-8.24
+],
+[
+125.436,
+-8.271
+],
+[
+125.453,
+-8.3
+],
+[
+125.48,
+-8.325
+],
+[
+125.515,
+-8.344
+],
+[
+125.556,
+-8.356
+],
+[
+125.6,
+-8.36
+],
+[
+125.644,
+-8.356
+],
+[
+125.685,
+-8.344
+],
+[
+125.72,
+-8.325
+],
+[
+125.747,
+-8.3
+],
+[
+125.764,
+-8.271
+]
+]
+}
+]
+},
+{
+"iso": "TL-BA",
+"id": "TL-BA",
+"name": "Baucau",
+"names": [
+"Baucau",
+"Baukau",
+"Baucau Municipality",
+"Município de Baucau"
+],
+"capitals": [
+"Baucau",
+"Baukau"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-BA",
+"info": {
+"abbr": "BA",
+"kind": "Municipality",
+"pop": 134878,
+"popYear": "2022",
+"area": 1494,
+"flag": false,
+"facts": {
+"known": "Baucau, the second city",
+"history": "Baucau's Portuguese colonial market and the old airport",
+"isle": "The Baucau springs and beaches",
+"local": "Baukau",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 14
+},
+"flagKey": "tl/TL-BA",
+"capLL": [
+[
+126.457,
+-8.466
+]
+]
+},
+{
+"iso": "TL-BO",
+"id": "TL-BO",
+"name": "Bobonaro",
+"names": [
+"Bobonaro",
+"Bobonaru",
+"Bobonaro Municipality",
+"Município de Bobonaro"
+],
+"capitals": [
+"Maliana"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-BO",
+"info": {
+"abbr": "BO",
+"kind": "Municipality",
+"pop": 106639,
+"popYear": "2022",
+"area": 1374,
+"flag": false,
+"facts": {
+"known": "Maliana and the border with Indonesia",
+"history": "Balibo, where five foreign journalists were killed in 1975",
+"local": "Bobonaru",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [
+"Indonesia"
+],
+"areaRank": 5,
+"of": 14
+},
+"flagKey": "tl/TL-BO",
+"capLL": [
+[
+125.219,
+-8.992
+]
+]
+},
+{
+"iso": "TL-CO",
+"id": "TL-CO",
+"name": "Cova Lima",
+"names": [
+"Cova Lima",
+"Kova Lima",
+"Cova Lima Municipality",
+"Município de Cova Lima",
+"Covalima"
+],
+"capitals": [
+"Suai"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-CO",
+"info": {
+"abbr": "CO",
+"kind": "Municipality",
+"pop": 73933,
+"popYear": "2022",
+"area": 1207,
+"flag": false,
+"facts": {
+"known": "Suai and the south-west",
+"coffee": "The Suai supply base for the Tasi Mane project",
+"local": "Kova Lima",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [
+"Indonesia"
+],
+"areaRank": 7,
+"of": 14
+},
+"flagKey": "tl/TL-CO",
+"anchorLL": [
+125.144,
+-9.309
+],
+"capLL": [
+[
+125.256,
+-9.313
+]
+]
+},
+{
+"iso": "TL-DI",
+"id": "TL-DI",
+"name": "Dili",
+"names": [
+"Dili",
+"Dili Municipality",
+"Município de Dili",
+"Díli"
+],
+"capitals": [
+"Dili",
+"Díli"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-DI",
+"info": {
+"abbr": "DI",
+"kind": "Municipality",
+"pop": 324738,
+"popYear": "2022",
+"area": 228,
+"flag": false,
+"facts": {
+"demonym": "Timorese",
+"dialect": "Tetum and Portuguese (both official); Indonesian and English widely used",
+"dish": "Ikan sabuko (grilled fish) and batar da'an (corn and beans)",
+"drink": "Timorese coffee and tua mutin (palm wine)",
+"landmark": "The Cristo Rei of Dili, a 27-m statue on a cape east of the city",
+"history": "The Santa Cruz massacre (1991), filmed and seen around the world",
+"known": "Dili, the capital and port",
+"historic": "Independence restored on 20 May 2002, after the UN-run vote of 1999",
+"coffee": "The oil and gas fund's offices, which pay most of the state budget",
+"local": "Dili",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 14
+},
+"flagKey": "tl/TL-DI",
+"anchorLL": [
+125.56,
+-8.573
+],
+"capLL": [
+[
+125.579,
+-8.556
+]
+]
+},
+{
+"iso": "TL-ER",
+"id": "TL-ER",
+"name": "Ermera",
+"names": [
+"Ermera",
+"Ermera Municipality",
+"Município de Ermera"
+],
+"capitals": [
+"Gleno"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-ER",
+"info": {
+"abbr": "ER",
+"kind": "Municipality",
+"pop": 137750,
+"popYear": "2022",
+"area": 759,
+"flag": false,
+"facts": {
+"known": "Ermera and Gleno in the western highlands",
+"coffee": "Ermera's arabica coffee, Timor-Leste's main export crop",
+"local": "Ermera",
+"lang": "Tetum"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 10,
+"of": 14
+},
+"flagKey": "tl/TL-ER",
+"capLL": [
+[
+125.437,
+-8.724
+]
+]
+},
+{
+"iso": "TL-LA",
+"id": "TL-LA",
+"name": "Lautém",
+"names": [
+"Lautém",
+"Lautem",
+"Lautein",
+"Lautém Municipality",
+"Município de Lautém"
+],
+"capitals": [
+"Lospalos",
+"Los Palos"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-LA",
+"info": {
+"abbr": "LA",
+"kind": "Municipality",
+"pop": 70022,
+"popYear": "2022",
+"area": 1817,
+"flag": false,
+"facts": {
+"known": "Lospalos and the far east",
+"isle": "Jaco Island, sacred and uninhabited, in the Nino Konis Santana National Park",
+"wonder": "The Nino Konis Santana National Park, with coral reefs and Lake Ira Lalaro",
+"local": "Lautein",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 14
+},
+"flagKey": "tl/TL-LA",
+"capLL": [
+[
+127.002,
+-8.519
+]
+]
+},
+{
+"iso": "TL-LI",
+"id": "TL-LI",
+"name": "Liquiçá",
+"names": [
+"Liquiçá",
+"Liquica",
+"Likisá",
+"Liquiçá Municipality",
+"Município de Liquiçá"
+],
+"capitals": [
+"Liquiçá",
+"Liquica",
+"Likisá"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-LI",
+"info": {
+"abbr": "LI",
+"kind": "Municipality",
+"pop": 83658,
+"popYear": "2022",
+"area": 562,
+"flag": false,
+"facts": {
+"known": "Liquiçá on the north coast",
+"history": "The Liquiçá church massacre (April 1999)",
+"local": "Likisá",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 14
+},
+"flagKey": "tl/TL-LI",
+"anchorLL": [
+125.244,
+-8.666
+],
+"capLL": [
+[
+125.342,
+-8.588
+]
+]
+},
+{
+"iso": "TL-MT",
+"id": "TL-MT",
+"name": "Manatuto",
+"names": [
+"Manatuto",
+"Manatutu",
+"Manatuto Municipality",
+"Município de Manatuto"
+],
+"capitals": [
+"Manatuto",
+"Manatutu"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-MT",
+"info": {
+"abbr": "MT",
+"kind": "Municipality",
+"pop": 50859,
+"popYear": "2022",
+"area": 1787,
+"flag": false,
+"facts": {
+"known": "Manatuto and the salt pans of the north coast",
+"history": "The birthplace of Xanana Gusmão (Laleia)",
+"local": "Manatutu",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 14
+},
+"flagKey": "tl/TL-MT",
+"capLL": [
+[
+126.01,
+-8.511
+]
+]
+},
+{
+"iso": "TL-MF",
+"id": "TL-MF",
+"name": "Manufahi",
+"names": [
+"Manufahi",
+"Manufahi Municipality",
+"Município de Manufahi"
+],
+"capitals": [
+"Same"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-MF",
+"info": {
+"abbr": "MF",
+"kind": "Municipality",
+"pop": 60665,
+"popYear": "2022",
+"area": 1338,
+"flag": false,
+"facts": {
+"known": "Same and the south coast",
+"history": "Dom Boaventura's revolt against the Portuguese (1912)",
+"local": "Manufahi",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 14
+},
+"flagKey": "tl/TL-MF",
+"capLL": [
+[
+125.649,
+-9.0
+]
+]
+},
+{
+"iso": "TL-OE",
+"id": "TL-OE",
+"name": "Oecusse",
+"names": [
+"Oecusse",
+"Oekusi",
+"Oecusse Municipality",
+"Município de Oecusse",
+"Oecussi",
+"Oe-Cusse Ambeno",
+"Oecusse-Ambeno",
+"RAEOA",
+"Oekusi-Ambenu"
+],
+"capitals": [
+"Pante Macassar",
+"Pante Makassar",
+"Oecusse"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-OE",
+"info": {
+"abbr": "OE",
+"kind": "Special administrative region",
+"pop": 80685,
+"popYear": "2022",
+"area": 817,
+"flag": false,
+"facts": {
+"known": "Pante Macassar and the Oecusse exclave, surrounded by Indonesian West Timor",
+"history": "Lifau, where the Portuguese first landed in 1515",
+"coffee": "The ZEESM special economic zone",
+"local": "Oekusi",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [
+"Indonesia"
+],
+"areaRank": 8,
+"of": 14
+},
+"flagKey": "tl/TL-OE",
+"capLL": [
+[
+124.367,
+-9.2
+]
+]
+},
+{
+"iso": "TL-VI",
+"id": "TL-VI",
+"name": "Viqueque",
+"names": [
+"Viqueque",
+"Vikeke",
+"Viqueque Municipality",
+"Município de Viqueque"
+],
+"capitals": [
+"Viqueque",
+"Vikeke"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TL-VI",
+"info": {
+"abbr": "VI",
+"kind": "Municipality",
+"pop": 80176,
+"popYear": "2022",
+"area": 1888,
+"flag": false,
+"facts": {
+"known": "Viqueque and the south coast",
+"coffee": "The south coast's oil and gas plans (the Tasi Mane project)",
+"local": "Vikeke",
+"lang": "Tetum"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 14
+},
+"flagKey": "tl/TL-VI",
+"capLL": [
+[
+126.367,
+-8.867
+]
+]
+}
+]

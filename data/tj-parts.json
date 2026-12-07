@@ -1,0 +1,379 @@
+[
+{
+"iso": "TJ-RA",
+"id": "TJ-RA",
+"name": "Districts of Republican Subordination",
+"names": [
+"Districts of Republican Subordination",
+"Districts under Central Government Jurisdiction",
+"Republican Subordination",
+"DRS",
+"Karotegin"
+],
+"capitals": [
+"Dushanbe"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TJ-RA",
+"info": {
+"abbr": "RA",
+"kind": "Districts governed from the capital",
+"pop": 2197000,
+"popYear": "2024",
+"area": 28561,
+"flag": false,
+"facts": {
+"known": "The valleys around Dushanbe, from Hisor to Rasht",
+"dam": "The Rogun Dam on the Vakhsh, being built to be the world's tallest",
+"historic": "Hisor Fortress",
+"peak": "The Fann Mountains and the Varzob gorge",
+"ethnic": "Tajiks",
+"local": "Ноҳияҳои тобеи ҷумҳурӣ",
+"lang": "Tajik"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan",
+"Uzbekistan"
+],
+"areaRank": 2,
+"of": 5
+},
+"flagKey": "tj/TJ-RA",
+"notTypo": [
+"Dushanbe"
+],
+"capLL": [
+[
+68.78,
+38.56
+]
+]
+},
+{
+"iso": "TJ-DU",
+"id": "TJ-DU",
+"name": "Dushanbe",
+"names": [
+"Dushanbe",
+"Dushanbe city"
+],
+"capitals": [
+"Dushanbe"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TJ-DU",
+"info": {
+"abbr": "DU",
+"kind": "Capital city",
+"pop": 1242600,
+"popYear": "2024",
+"area": 136,
+"flag": false,
+"facts": {
+"demonym": "Tajik",
+"dialect": "Tajik (a form of Persian); Russian widely used",
+"dish": "Qurutob (bread with yoghurt sauce), the national dish, and osh (plov)",
+"drink": "Green tea, served at a choyxona",
+"club": "Istiklol",
+"landmark": "The Ismoili Somoni monument and one of the world's tallest flagpoles",
+"historic": "The civil war of 1992–1997, after independence from the Soviet Union (1991)",
+"known": "Dushanbe, the capital, which grew from a Monday market village",
+"ethnic": "Tajiks",
+"local": "Душанбе",
+"lang": "Tajik"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 5,
+"of": 5
+},
+"flagKey": "tj/TJ-DU",
+"anchorLL": [
+68.769,
+38.558
+],
+"capLL": [
+[
+68.78,
+38.56
+]
+],
+"isles": [
+{
+"center": [
+68.78,
+38.56
+],
+"ring": [
+[
+68.9,
+38.56
+],
+[
+68.896,
+38.583
+],
+[
+68.884,
+38.605
+],
+[
+68.865,
+38.624
+],
+[
+68.84,
+38.638
+],
+[
+68.811,
+38.647
+],
+[
+68.78,
+38.65
+],
+[
+68.749,
+38.647
+],
+[
+68.72,
+38.638
+],
+[
+68.695,
+38.624
+],
+[
+68.676,
+38.605
+],
+[
+68.664,
+38.583
+],
+[
+68.66,
+38.56
+],
+[
+68.664,
+38.537
+],
+[
+68.676,
+38.515
+],
+[
+68.695,
+38.496
+],
+[
+68.72,
+38.482
+],
+[
+68.749,
+38.473
+],
+[
+68.78,
+38.47
+],
+[
+68.811,
+38.473
+],
+[
+68.84,
+38.482
+],
+[
+68.865,
+38.496
+],
+[
+68.884,
+38.515
+],
+[
+68.896,
+38.537
+]
+]
+}
+]
+},
+{
+"iso": "TJ-GB",
+"id": "TJ-GB",
+"name": "Gorno-Badakhshan",
+"names": [
+"Gorno-Badakhshan",
+"Gorno-Badakhshan Autonomous Region",
+"GBAO",
+"Badakhshan",
+"Kuhistoni Badakhshon"
+],
+"capitals": [
+"Khorugh",
+"Khorog"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TJ-GB",
+"info": {
+"abbr": "GB",
+"kind": "Autonomous region",
+"pop": 233600,
+"popYear": "2024",
+"area": 63549,
+"flag": false,
+"facts": {
+"known": "Khorugh and the Pamir mountains, nearly half the country's land",
+"peak": "The Pamir Highway and Ismoil Somoni Peak (7,495 m), the highest point",
+"high": "Ismoil Somoni Peak, 7,495 m",
+"ethnic": "Pamiris, Ismaili Muslims speaking Eastern Iranian languages",
+"wonder": "Lake Sarez, formed by a landslide in 1911",
+"dam": "The Panj, on the Afghan border",
+"unesco": "Tajik National Park (Mountains of the Pamirs)",
+"local": "Вилояти Мухтори Кӯҳистони Бадахшон",
+"lang": "Tajik"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"China",
+"Kyrgyzstan"
+],
+"areaRank": 1,
+"of": 5
+},
+"flagKey": "tj/TJ-GB",
+"capLL": [
+[
+71.553,
+37.49
+]
+]
+},
+{
+"iso": "TJ-KT",
+"id": "TJ-KT",
+"name": "Khatlon",
+"names": [
+"Khatlon",
+"Khatlon Region",
+"Khatlon Province"
+],
+"capitals": [
+"Bokhtar",
+"Qurghonteppa",
+"Kurgan-Tyube"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TJ-KT",
+"info": {
+"abbr": "KT",
+"kind": "Region",
+"pop": 3697800,
+"popYear": "2024",
+"area": 24148,
+"flag": false,
+"facts": {
+"known": "Bokhtar and the cotton-growing south-west",
+"dam": "The Vakhsh and the Nurek Dam, one of the tallest in the world",
+"ethnic": "Tajiks, with Uzbeks",
+"historic": "Ajina Tepa, a Buddhist monastery with a 12-m reclining Buddha",
+"local": "Вилояти Хатлон",
+"lang": "Tajik"
+},
+"coastal": false,
+"borders": [
+"Afghanistan",
+"Uzbekistan"
+],
+"areaRank": 4,
+"of": 5
+},
+"flagKey": "tj/TJ-KT",
+"capLL": [
+[
+68.78,
+37.836
+]
+]
+},
+{
+"iso": "TJ-SU",
+"id": "TJ-SU",
+"name": "Sughd",
+"names": [
+"Sughd",
+"Sughd Region",
+"Sughd Province",
+"Soghd",
+"Leninabad"
+],
+"capitals": [
+"Khujand",
+"Khujand",
+"Khodjent",
+"Leninabad"
+],
+"cont": [
+"Asia"
+],
+"car": false,
+"a2": "TJ-SU",
+"info": {
+"abbr": "SU",
+"kind": "Region",
+"pop": 2917300,
+"popYear": "2024",
+"area": 25846,
+"flag": false,
+"facts": {
+"known": "Khujand, the second city, and the Fergana valley",
+"peak": "Iskanderkul, a mountain lake named after Alexander the Great",
+"historic": "Panjakent's Sogdian town and Sarazm (UNESCO, about 3500 BC)",
+"unesco": "Proto-urban site of Sarazm",
+"ethnic": "Tajiks, with many Uzbeks",
+"dam": "The Syr Darya and the Kayrakkum reservoir",
+"local": "Вилояти Суғд",
+"lang": "Tajik"
+},
+"coastal": false,
+"borders": [
+"Kyrgyzstan",
+"Uzbekistan"
+],
+"areaRank": 3,
+"of": 5
+},
+"flagKey": "tj/TJ-SU",
+"anchorLL": [
+68.92,
+39.444
+],
+"capLL": [
+[
+69.622,
+40.283
+]
+]
+}
+]

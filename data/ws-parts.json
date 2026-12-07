@@ -1,0 +1,494 @@
+[
+{
+"iso": "WS-AA",
+"id": "WS-AA",
+"name": "A'ana",
+"names": [
+"A'ana",
+"Aana",
+"Aʻana",
+"A'ana District"
+],
+"capitals": [
+"Leulumoega"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-AA",
+"info": {
+"abbr": "AA",
+"kind": "District",
+"pop": 23265,
+"popYear": "2016",
+"area": 193,
+"flag": false,
+"facts": {
+"known": "Leulumoega and the west of Upolu",
+"faa": "The traditional fale, open-sided houses"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 11
+},
+"flagKey": "ws/WS-AA",
+"capLL": [
+[
+-171.95,
+-13.817
+]
+]
+},
+{
+"iso": "WS-AL",
+"id": "WS-AL",
+"name": "Aiga-i-le-Tai",
+"names": [
+"Aiga-i-le-Tai",
+"Aiga-i-le-Tai District",
+"Aiga i le Tai"
+],
+"capitals": [
+"Mulifanua"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-AL",
+"info": {
+"abbr": "AL",
+"kind": "District",
+"pop": 5029,
+"popYear": "2016",
+"area": 27,
+"flag": false,
+"facts": {
+"known": "Mulifanua, the ferry to Savai'i, and the islands of Manono and Apolima",
+"village": "Manono, an island with no cars or dogs"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 11
+},
+"flagKey": "ws/WS-AL",
+"anchorLL": [
+-172.042,
+-13.891
+],
+"capLL": [
+[
+-172.015,
+-13.839
+]
+]
+},
+{
+"iso": "WS-AT",
+"id": "WS-AT",
+"name": "Atua",
+"names": [
+"Atua",
+"Atua District"
+],
+"capitals": [
+"Lufilufi"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-AT",
+"info": {
+"abbr": "AT",
+"kind": "District",
+"pop": 22769,
+"popYear": "2016",
+"area": 413,
+"flag": false,
+"facts": {
+"known": "The east of Upolu",
+"nature": "To Sua Ocean Trench, a swimming hole joined to the sea, and the Lalomanu beach",
+"village": "Lufilufi, the seat of the Atua district's high chiefs"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 11
+},
+"flagKey": "ws/WS-AT",
+"anchorLL": [
+-171.618,
+-13.999
+],
+"capLL": [
+[
+-171.605,
+-13.88
+]
+]
+},
+{
+"iso": "WS-FA",
+"id": "WS-FA",
+"name": "Fa'asaleleaga",
+"names": [
+"Fa'asaleleaga",
+"Faasaleleaga",
+"Faʻasaleleaga",
+"Fa'asaleleaga District"
+],
+"capitals": [
+"Safotulafai"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-FA",
+"info": {
+"abbr": "FA",
+"kind": "District",
+"pop": 13566,
+"popYear": "2016",
+"area": 266,
+"flag": false,
+"facts": {
+"known": "Salelologa, Savai'i's ferry port",
+"nature": "The Afu Aau waterfall"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 11
+},
+"flagKey": "ws/WS-FA",
+"capLL": [
+[
+-172.2,
+-13.667
+]
+]
+},
+{
+"iso": "WS-GE",
+"id": "WS-GE",
+"name": "Gaga'emauga",
+"names": [
+"Gaga'emauga",
+"Gagaemauga",
+"Gagaʻemauga",
+"Gaga'emauga District"
+],
+"capitals": [
+"Saleaula"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-GE",
+"info": {
+"abbr": "GE",
+"kind": "District",
+"pop": 7840,
+"popYear": "2016",
+"area": 223,
+"flag": false,
+"facts": {
+"known": "Saleaula and the lava fields of 1905–1911",
+"nature": "The lava-buried church at Mauga",
+"village": "The Saleaula lava field"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 11
+},
+"flagKey": "ws/WS-GE",
+"anchorLL": [
+-172.329,
+-13.52
+],
+"capLL": [
+[
+-172.336,
+-13.467
+]
+]
+},
+{
+"iso": "WS-GI",
+"id": "WS-GI",
+"name": "Gaga'ifomauga",
+"names": [
+"Gaga'ifomauga",
+"Gagaifomauga",
+"Gagaʻifomauga",
+"Gaga'ifomauga District"
+],
+"capitals": [
+"Aopo"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-GI",
+"info": {
+"abbr": "GI",
+"kind": "District",
+"pop": 4878,
+"popYear": "2016",
+"area": 365,
+"flag": false,
+"facts": {
+"known": "The north of Savai'i",
+"nature": "Mount Silisili, 1,858 m, the highest point",
+"high": "Mount Silisili, 1,858 m"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 11
+},
+"flagKey": "ws/WS-GI",
+"capLL": [
+[
+-172.5,
+-13.487
+]
+]
+},
+{
+"iso": "WS-PA",
+"id": "WS-PA",
+"name": "Palauli",
+"names": [
+"Palauli",
+"Palauli District"
+],
+"capitals": [
+"Vailoa"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-PA",
+"info": {
+"abbr": "PA",
+"kind": "District",
+"pop": 9300,
+"popYear": "2016",
+"area": 523,
+"flag": false,
+"facts": {
+"known": "Vailoa and the south-west",
+"village": "Pulemelei Mound, the largest ancient stone structure in Polynesia",
+"faa": "The tatau, traditional tattoo"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 11
+},
+"flagKey": "ws/WS-PA",
+"capLL": [
+[
+-172.367,
+-13.75
+]
+]
+},
+{
+"iso": "WS-SA",
+"id": "WS-SA",
+"name": "Satupa'itea",
+"names": [
+"Satupa'itea",
+"Satupaitea",
+"Satupaʻitea",
+"Satupa'itea District"
+],
+"capitals": [
+"Satupa'itea",
+"Satupaitea"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-SA",
+"info": {
+"abbr": "SA",
+"kind": "District",
+"pop": 5261,
+"popYear": "2016",
+"area": 127,
+"flag": false,
+"facts": {
+"known": "The south of Savai'i",
+"nature": "The Alofaaga blowholes at Taga"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 11
+},
+"flagKey": "ws/WS-SA",
+"anchorLL": [
+-172.621,
+-13.644
+],
+"capLL": [
+[
+-172.333,
+-13.767
+]
+]
+},
+{
+"iso": "WS-TU",
+"id": "WS-TU",
+"name": "Tuamasaga",
+"names": [
+"Tuamasaga",
+"Tuamasaga District"
+],
+"capitals": [
+"Afega"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-TU",
+"info": {
+"abbr": "TU",
+"kind": "District",
+"pop": 95907,
+"popYear": "2016",
+"area": 479,
+"flag": false,
+"facts": {
+"demonym": "Samoan",
+"dialect": "Samoan and English",
+"dish": "Palusami (taro leaves in coconut cream) and oka (raw fish)",
+"drink": "Koko Samoa (local cocoa) and Vailima beer",
+"club": "Lupe ole Soaga",
+"landmark": "The Immaculate Conception Cathedral and the government buildings in Apia",
+"village": "The Robert Louis Stevenson Museum at Vailima, his last home (1890–1894)",
+"historic": "The first Pacific island nation to regain independence (1962), from New Zealand",
+"known": "Apia, the capital, in Tuamasaga",
+"faa": "The fono (council) of matai, the chiefs, in every village",
+"festival": "The Teuila Festival (September)"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 11
+},
+"flagKey": "ws/WS-TU",
+"capLL": [
+[
+-171.82,
+-13.814
+]
+]
+},
+{
+"iso": "WS-VF",
+"id": "WS-VF",
+"name": "Va'a-o-Fonoti",
+"names": [
+"Va'a-o-Fonoti",
+"Vaa-o-Fonoti",
+"Vaʻa-o-Fonoti",
+"Va'a-o-Fonoti District",
+"Vaa o Fonoti"
+],
+"capitals": [
+"Samamea"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-VF",
+"info": {
+"abbr": "VF",
+"kind": "District",
+"pop": 1621,
+"popYear": "2016",
+"area": 38,
+"flag": false,
+"facts": {
+"known": "The smallest district, on Upolu's north coast",
+"nature": "Fagaloa Bay, a drowned volcanic crater"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 11
+},
+"flagKey": "ws/WS-VF",
+"anchorLL": [
+-171.555,
+-13.965
+],
+"capLL": [
+[
+-171.568,
+-13.929
+]
+]
+},
+{
+"iso": "WS-VS",
+"id": "WS-VS",
+"name": "Vaisigano",
+"names": [
+"Vaisigano",
+"Vaisigano District"
+],
+"capitals": [
+"Asau"
+],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "WS-VS",
+"info": {
+"abbr": "VS",
+"kind": "District",
+"pop": 6543,
+"popYear": "2016",
+"area": 178,
+"flag": false,
+"facts": {
+"known": "Asau and the north-west of Savai'i",
+"nature": "Falealupo, the westernmost point, and its rainforest canopy walk"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 11
+},
+"flagKey": "ws/WS-VS",
+"anchorLL": [
+-172.692,
+-13.563
+],
+"capLL": [
+[
+-172.642,
+-13.525
+]
+]
+}
+]
