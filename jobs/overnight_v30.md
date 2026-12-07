@@ -131,3 +131,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   100% / 100%.
   - Decisions to check: 19 islands, not the 31 districts (the census counts islands).
   - (This commit also carries Barbados' and Grenada's app wiring, built next in v31.)
+
+**All six built** (2026-12-07), one commit each on `overnight5`, not pushed.
