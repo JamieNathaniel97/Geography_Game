@@ -33,6 +33,7 @@ T.run(async () => {
   const DSP0 = { rs: [[21.0, 42.55], "Kosovo"], cu: [[-75.13, 19.93], "Guantánamo Bay"], ve: [[-59.5, 5.5], "Guayana Esequiba"], np: [[80.95, 30.215], "Kalapani (near Om Parvat)"], tz: [[34.62, -10.7], "Lake Malawi (northern part)"], md: [[29.62, 46.86], "Transnistria"], ht: [[-75.02, 18.40], "Navassa Island"],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]], ss: [[28.43, 9.66], "Abyei"], km: [[45.147, -12.825], "Mayotte"], lb: [[35.688, 33.3], "Shebaa Farms"], sy: [[35.729, 33.034], "Golan Heights"],
     sr: [[-57.394, 2.430], "Tigri Area (New River Triangle)"],
+    bz: [[-88.288, 16.129], "Sapodilla Cayes"],
     cy: [[[33.81, 35.344], "Northern Cyprus"], [[32.931, 35.085], "Cyprus UN buffer zone"]],
     il: [[[35.267, 32.159], "West Bank"], [[34.40, 31.45], "Gaza Strip"], [[35.744, 32.958], "Golan Heights"]],
     sd: [[[35.6, 22.5], "Hala'ib Triangle"], [[28.4, 9.6], "Abyei"]],
@@ -115,6 +116,7 @@ T.run(async () => {
     va: [[[12.45371, 41.90219], "St Peter's Basilica"], [[12.45736, 41.90223], "St Peter's Square"], [[12.45574, 41.90328], "Apostolic Palace"], [[12.45439, 41.90293], "Sistine Chapel"], [[12.45466, 41.90492], "Vatican Museums"], [[12.45124, 41.90234], "Governorate Palace"], [[12.45251, 41.90414], "Casina Pio IV"], [[12.45126, 41.90091], "Vatican railway station"], [[12.44967, 41.90238], "Pontifical Ethiopian College"], [[12.45145, 41.90376], "Vatican Gardens and grounds"]],
     sr: [[[-55.2, 5.83], "Paramaribo"], [[-55.0, 3.0], "Sipaliwini"], [[-55.25, 5.70], "Wanica"]],
     gy: [[[-60.0, 6.0], "Cuyuni-Mazaruni"], [[-59.3, 5.0], "Potaro-Siparuni"], [[-58.15, 6.80], "Demerara-Mahaica"], [[-59.5, 3.0], "Upper Takutu-Upper Essequibo"]],
+    bz: [[[-88.2, 17.5], "Belize"], [[-88.95, 16.3], "Toledo"], [[-87.95, 17.92], "Belize"], [[-88.4, 18.3], "Corozal"]],
     ly: [[[13.49, 32.63], "Tripoli"], [[13.03, 32.51], "Jafara"], [[12.63, 32.55], "Zawiya"]],
     mr: [[[-15.99, 18.12], "Nouakchott-Ouest"], [[-15.92, 18.10], "Nouakchott-Nord"], [[-15.97, 18.01], "Nouakchott-Sud"]],
     pg: [[[147.18, -9.44], "National Capital District"], [[147.0, -2.08], "Manus"], [[151.4, -3.4], "New Ireland"], [[152.0, -4.6], "East New Britain"], [[150.1, -5.7], "West New Britain"], [[155.3, -6.3], "Bougainville"], [[151.0, -8.6], "Milne Bay"]], tw: [[[118.35, 24.45], "Kinmen County"], [[119.95, 26.16], "Lienchiang County"], [[120.49, 26.37], "Lienchiang County"], [[119.58, 23.57], "Penghu County"], [[120.97, 24.8], "Hsinchu City"]] }[D] || [];

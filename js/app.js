@@ -629,6 +629,9 @@
     gy: { a3: "GUY", name: "Guyana", noun: "region", nouns: "regions", Nouns: "Regions", style: "guyana", count: 10, noFlags: true, lang: "English", cont: "South America",
       credit: "Regions: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Waterfall, river or savannah", "falls"], ["Main people", "ethnic"], ["Oil, gold, sugar or bauxite", "gold"]] },
+    // Belize: 6 districts (Natural Earth); Guatemala's claim a line on the country card; no flag games
+    bz: { a3: "BLZ", name: "Belize", noun: "district", nouns: "districts", Nouns: "Districts", style: "belize", count: 6, noFlags: true, lang: "Spanish", cont: "North America",
+      specials: [["Reef, caye or blue hole", "reef"], ["Maya site", "maya"], ["Main people", "ethnic"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

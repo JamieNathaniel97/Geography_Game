@@ -119,3 +119,5 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Guyana** ([Guyana_plan.md](../Guyana_plan.md)): 10 regions, geoBoundaries (ODbL; Natural Earth's are mislabelled); the 2022
   census (878,674); the Essequibo regions Guyana's, with Venezuela's claim on their cards. `--maps gy`: all pass, tap accuracy
   100% / 100% / 100%. **Also:** Suriname's Albina and Nieuw Amsterdam dots moved inside their districts.
+- **Belize** ([Belize_plan.md](../Belize_plan.md)): 6 districts, Natural Earth (public domain); the 2025 estimates (417,633);
+  the Sapodilla Cayes' dispute card; no flag games. `--maps bz`: all pass, tap accuracy 100% / 98% / 100%.
