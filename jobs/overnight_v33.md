@@ -107,3 +107,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
   map; no capital or flag games. `--maps nr`: all pass, tap accuracy 100% / 100% / 100%.
 - **Tuvalu** ([Tuvalu_plan.md](../Tuvalu_plan.md)): 9 islands (Niulakita added from the shoreline), geoBoundaries (ODbL); the 2022
   census (10,632); ovals; no capital or flag games. `--maps tv`: all pass, tap accuracy 100% / 100% / 100%.
+- **Palau** ([Palau_plan.md](../Palau_plan.md)): 16 states, Natural Earth (public domain); the 2020 census (17,413); the southwest
+  islands in an inset; no capital or flag games (15 of 16 flags). `--maps pw`: all pass, tap accuracy 100% / 95.3% / 100%.
+  - Decisions to check: no capital games; Ngiwal's missing flag keeps games 5 and 6 off.

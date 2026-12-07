@@ -1,0 +1,872 @@
+[
+{
+"iso": "PW-002",
+"id": "PW-002",
+"name": "Aimeliik",
+"names": [
+"Aimeliik",
+"Aimeliik State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-002",
+"info": {
+"abbr": "002",
+"kind": "State",
+"pop": 363,
+"popYear": "2020",
+"area": 52,
+"flag": true,
+"facts": {
+"known": "Aimeliik on Babeldaob's west coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 16
+},
+"flagKey": "pw/PW-002",
+"anchorLL": [
+134.5301,
+7.4267
+],
+"capLL": []
+},
+{
+"iso": "PW-004",
+"id": "PW-004",
+"name": "Airai",
+"names": [
+"Airai",
+"Airai State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-004",
+"info": {
+"abbr": "004",
+"kind": "State",
+"pop": 2529,
+"popYear": "2020",
+"area": 44,
+"flag": true,
+"facts": {
+"known": "Airai, with the airport and the Koror–Babeldaob Bridge",
+"history": "The Airai bai, a traditional men's meeting house over a century old"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 16
+},
+"flagKey": "pw/PW-004",
+"anchorLL": [
+134.5735,
+7.3988
+],
+"capLL": []
+},
+{
+"iso": "PW-010",
+"id": "PW-010",
+"name": "Angaur",
+"names": [
+"Angaur",
+"Angaur State",
+"Ngeaur"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-010",
+"info": {
+"abbr": "010",
+"kind": "State",
+"pop": 114,
+"popYear": "2020",
+"area": 8,
+"flag": true,
+"facts": {
+"known": "Angaur",
+"history": "The Battle of Angaur (1944) and the old phosphate mines",
+"life": "The only place in Micronesia with wild macaques"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 13,
+"of": 16
+},
+"flagKey": "pw/PW-010",
+"anchorLL": [
+134.1584,
+6.9133
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+134.15,
+6.905
+],
+"ring": [
+[
+134.19,
+6.905
+],
+[
+134.189,
+6.913
+],
+[
+134.185,
+6.92
+],
+[
+134.178,
+6.926
+],
+[
+134.17,
+6.931
+],
+[
+134.16,
+6.934
+],
+[
+134.15,
+6.935
+],
+[
+134.14,
+6.934
+],
+[
+134.13,
+6.931
+],
+[
+134.122,
+6.926
+],
+[
+134.115,
+6.92
+],
+[
+134.111,
+6.913
+],
+[
+134.11,
+6.905
+],
+[
+134.111,
+6.897
+],
+[
+134.115,
+6.89
+],
+[
+134.122,
+6.884
+],
+[
+134.13,
+6.879
+],
+[
+134.14,
+6.876
+],
+[
+134.15,
+6.875
+],
+[
+134.16,
+6.876
+],
+[
+134.17,
+6.879
+],
+[
+134.178,
+6.884
+],
+[
+134.185,
+6.89
+],
+[
+134.189,
+6.897
+]
+]
+}
+]
+},
+{
+"iso": "PW-050",
+"id": "PW-050",
+"name": "Hatohobei",
+"names": [
+"Hatohobei",
+"Hatohobei State",
+"Hatobohei",
+"Tobi"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-050",
+"info": {
+"abbr": "050",
+"kind": "State",
+"pop": 39,
+"popYear": "2020",
+"area": 3,
+"flag": true,
+"facts": {
+"known": "Hatohobei (Tobi), the southernmost state, and Helen Reef",
+"reef": "Helen Reef, a remote marine reserve",
+"life": "Fewer than 40 people"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 16,
+"of": 16
+},
+"flagKey": "pw/PW-050",
+"anchorLL": [
+133.5431,
+7.1118
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+133.65,
+7.35
+],
+"square": true,
+"ring": [
+[
+133.425,
+6.987
+],
+[
+133.875,
+6.987
+],
+[
+133.875,
+7.712
+],
+[
+133.425,
+7.712
+]
+]
+}
+]
+},
+{
+"iso": "PW-100",
+"id": "PW-100",
+"name": "Kayangel",
+"names": [
+"Kayangel",
+"Kayangel State",
+"Ngcheangel"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-100",
+"info": {
+"abbr": "100",
+"kind": "State",
+"pop": 41,
+"popYear": "2020",
+"area": 3,
+"flag": true,
+"facts": {
+"known": "Kayangel, the northernmost atoll",
+"reef": "Kayangel's lagoon and beaches"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 15,
+"of": 16
+},
+"flagKey": "pw/PW-100",
+"anchorLL": [
+134.7074,
+8.0709
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+134.72,
+8.07
+],
+"ring": [
+[
+134.77,
+8.07
+],
+[
+134.768,
+8.08
+],
+[
+134.763,
+8.089
+],
+[
+134.755,
+8.097
+],
+[
+134.745,
+8.102
+],
+[
+134.733,
+8.106
+],
+[
+134.72,
+8.107
+],
+[
+134.707,
+8.106
+],
+[
+134.695,
+8.102
+],
+[
+134.685,
+8.097
+],
+[
+134.677,
+8.089
+],
+[
+134.672,
+8.08
+],
+[
+134.67,
+8.07
+],
+[
+134.672,
+8.06
+],
+[
+134.677,
+8.051
+],
+[
+134.685,
+8.043
+],
+[
+134.695,
+8.038
+],
+[
+134.707,
+8.034
+],
+[
+134.72,
+8.033
+],
+[
+134.733,
+8.034
+],
+[
+134.745,
+8.038
+],
+[
+134.755,
+8.043
+],
+[
+134.763,
+8.051
+],
+[
+134.768,
+8.06
+]
+]
+}
+]
+},
+{
+"iso": "PW-150",
+"id": "PW-150",
+"name": "Koror",
+"names": [
+"Koror",
+"Koror State",
+"Oreor"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-150",
+"info": {
+"abbr": "150",
+"kind": "State (the old capital)",
+"pop": 11199,
+"popYear": "2020",
+"area": 65,
+"flag": true,
+"facts": {
+"demonym": "Palauan",
+"dialect": "Palauan and English (Sonsorolese and Tobian in the southwest)",
+"dish": "Taro and fish; fruit bat soup is a delicacy",
+"drink": "Red Rooster beer, brewed in Koror",
+"landmark": "The Belau National Museum",
+"reef": "The Rock Islands Southern Lagoon (UNESCO), with Jellyfish Lake",
+"unesco": "Rock Islands Southern Lagoon",
+"historic": "Independent since 1994, in free association with the United States",
+"known": "Koror, the largest town and the capital until 2006"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 16
+},
+"flagKey": "pw/PW-150",
+"anchorLL": [
+134.4452,
+7.2674
+],
+"capLL": []
+},
+{
+"iso": "PW-212",
+"id": "PW-212",
+"name": "Melekeok",
+"names": [
+"Melekeok",
+"Melekeok State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-212",
+"info": {
+"abbr": "212",
+"kind": "State (the capital)",
+"pop": 318,
+"popYear": "2020",
+"area": 28,
+"flag": true,
+"facts": {
+"known": "Melekeok, home of the capital, Ngerulmud, since 2006",
+"landmark": "The Capitol at Ngerulmud, modelled on Washington's"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 16
+},
+"flagKey": "pw/PW-212",
+"anchorLL": [
+134.6175,
+7.5079
+],
+"capLL": []
+},
+{
+"iso": "PW-214",
+"id": "PW-214",
+"name": "Ngaraard",
+"names": [
+"Ngaraard",
+"Ngaraard State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-214",
+"info": {
+"abbr": "214",
+"kind": "State",
+"pop": 396,
+"popYear": "2020",
+"area": 36,
+"flag": true,
+"facts": {
+"known": "Ngaraard on Babeldaob's east coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 16
+},
+"flagKey": "pw/PW-214",
+"anchorLL": [
+134.6416,
+7.6133
+],
+"capLL": []
+},
+{
+"iso": "PW-218",
+"id": "PW-218",
+"name": "Ngarchelong",
+"names": [
+"Ngarchelong",
+"Ngarchelong State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-218",
+"info": {
+"abbr": "218",
+"kind": "State",
+"pop": 384,
+"popYear": "2020",
+"area": 41,
+"flag": true,
+"facts": {
+"known": "Ngarchelong at the north tip of Babeldaob",
+"history": "The Badrulchau stone monoliths, an ancient site"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 7,
+"of": 16
+},
+"flagKey": "pw/PW-218",
+"anchorLL": [
+134.6385,
+7.713
+],
+"capLL": []
+},
+{
+"iso": "PW-222",
+"id": "PW-222",
+"name": "Ngardmau",
+"names": [
+"Ngardmau",
+"Ngardmau State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-222",
+"info": {
+"abbr": "222",
+"kind": "State",
+"pop": 238,
+"popYear": "2020",
+"area": 10,
+"flag": true,
+"facts": {
+"known": "Ngardmau and its waterfall, the highest in Palau",
+"high": "Mount Ngerchelchuus, 242 m, the highest point"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 12,
+"of": 16
+},
+"flagKey": "pw/PW-222",
+"anchorLL": [
+134.5796,
+7.5976
+],
+"capLL": []
+},
+{
+"iso": "PW-224",
+"id": "PW-224",
+"name": "Ngatpang",
+"names": [
+"Ngatpang",
+"Ngatpang State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-224",
+"info": {
+"abbr": "224",
+"kind": "State",
+"pop": 289,
+"popYear": "2020",
+"area": 65,
+"flag": true,
+"facts": {
+"known": "Ngatpang and its mangrove bay"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 16
+},
+"flagKey": "pw/PW-224",
+"anchorLL": [
+134.5523,
+7.4785
+],
+"capLL": []
+},
+{
+"iso": "PW-226",
+"id": "PW-226",
+"name": "Ngchesar",
+"names": [
+"Ngchesar",
+"Ngchesar State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-226",
+"info": {
+"abbr": "226",
+"kind": "State",
+"pop": 319,
+"popYear": "2020",
+"area": 47,
+"flag": true,
+"facts": {
+"known": "Ngchesar on Babeldaob's east coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 16
+},
+"flagKey": "pw/PW-226",
+"anchorLL": [
+134.5991,
+7.4717
+],
+"capLL": []
+},
+{
+"iso": "PW-227",
+"id": "PW-227",
+"name": "Ngeremlengui",
+"names": [
+"Ngeremlengui",
+"Ngeremlengui State",
+"Ngaremlengui"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-227",
+"info": {
+"abbr": "227",
+"kind": "State",
+"pop": 349,
+"popYear": "2020",
+"area": 47,
+"flag": true,
+"facts": {
+"known": "Ngeremlengui, the largest state on Babeldaob",
+"reef": "The Ngermeskang river, the longest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 16
+},
+"flagKey": "pw/PW-227",
+"anchorLL": [
+134.5721,
+7.5419
+],
+"capLL": []
+},
+{
+"iso": "PW-228",
+"id": "PW-228",
+"name": "Ngiwal",
+"names": [
+"Ngiwal",
+"Ngiwal State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-228",
+"info": {
+"abbr": "228",
+"kind": "State",
+"pop": 312,
+"popYear": "2020",
+"area": 26,
+"flag": false,
+"facts": {
+"known": "Ngiwal on Babeldaob's east coast"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 16
+},
+"flagKey": "pw/PW-228",
+"anchorLL": [
+134.6368,
+7.58
+],
+"capLL": []
+},
+{
+"iso": "PW-350",
+"id": "PW-350",
+"name": "Peleliu",
+"names": [
+"Peleliu",
+"Peleliu State",
+"Beliliou"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-350",
+"info": {
+"abbr": "350",
+"kind": "State",
+"pop": 470,
+"popYear": "2020",
+"area": 13,
+"flag": true,
+"facts": {
+"known": "Peleliu",
+"history": "The Battle of Peleliu (1944), among the costliest of the Pacific war",
+"reef": "Peleliu's reef walls"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 11,
+"of": 16
+},
+"flagKey": "pw/PW-350",
+"anchorLL": [
+134.2602,
+7.0276
+],
+"capLL": []
+},
+{
+"iso": "PW-370",
+"id": "PW-370",
+"name": "Sonsorol",
+"names": [
+"Sonsorol",
+"Sonsorol State"
+],
+"capitals": [],
+"cont": [
+"Oceania"
+],
+"car": false,
+"a2": "PW-370",
+"info": {
+"abbr": "370",
+"kind": "State",
+"pop": 53,
+"popYear": "2020",
+"area": 3,
+"flag": true,
+"facts": {
+"known": "Sonsorol, Fana, Pulo Anna and Merir, far to the south-west",
+"life": "Sonsorolese, a language of the Carolines"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 14,
+"of": 16
+},
+"flagKey": "pw/PW-370",
+"anchorLL": [
+133.7756,
+7.6093
+],
+"capLL": [],
+"isles": [
+{
+"center": [
+133.65,
+7.35
+],
+"square": true,
+"ring": [
+[
+133.425,
+6.987
+],
+[
+133.875,
+6.987
+],
+[
+133.875,
+7.712
+],
+[
+133.425,
+7.712
+]
+]
+}
+]
+}
+]
