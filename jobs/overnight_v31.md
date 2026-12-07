@@ -115,3 +115,6 @@ Built on the `overnight5` branch (the user: "go then do the overnight runs"), on
 - **Dominica** ([Dominica_plan.md](../Dominica_plan.md)): 10 parishes, Natural Earth (public domain); the 2011 census (71,293);
   no flag games. `--maps dm`: all pass, tap accuracy 100% / 100% / 100%.
   - Decisions to check: the 2011 census is the latest by parish found.
+- **Saint Lucia** ([Saint_Lucia_plan.md](../Saint_Lucia_plan.md)): 10 districts, geoBoundaries (CC0); the 2010 census (159,585);
+  no flag games. `--maps lc`: all pass, tap accuracy 100% / 100% / 100%.
+  - Decisions to check: 2010 census figures (the latest by district found); their sum is below the table's total.

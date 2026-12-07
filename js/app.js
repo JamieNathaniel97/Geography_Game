@@ -652,6 +652,9 @@
     // Dominica: 10 parishes (Natural Earth); no flag games
     dm: { a3: "DMA", name: "Dominica", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "dominica", count: 10, noFlags: true, lang: "French", cont: "North America",
       specials: [["Lake, falls or rainforest", "nature"], ["Kalinago or Creole culture", "people"], ["Historic site", "heritage"]] },
+    // Saint Lucia: 10 districts (geoBoundaries); no flag games
+    lc: { a3: "LCA", name: "Saint Lucia", noun: "district", nouns: "districts", Nouns: "Districts", style: "stlucia", count: 10, noFlags: true, lang: "English", cont: "North America",
+      specials: [["Peak, volcano or rainforest", "nature"], ["Beach or bay", "beach"], ["Historic site or culture", "heritage"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {
     DATASETS[d] = { noun: m.noun, nouns: m.nouns, Nouns: m.Nouns, region: m.region || m.style, style: m.style, count: m.count,

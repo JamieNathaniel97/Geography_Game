@@ -1,0 +1,469 @@
+[
+{
+"iso": "LC-01",
+"id": "LC-01",
+"name": "Anse la Raye",
+"names": [
+"Anse la Raye",
+"Anse la Raye District",
+"Anse la Raye Quarter",
+"Anse-la-Raye",
+"Anse La Raye"
+],
+"capitals": [
+"Anse la Raye"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-01",
+"info": {
+"abbr": "01",
+"kind": "District",
+"pop": 6060,
+"popYear": "2010",
+"area": 38,
+"flag": false,
+"facts": {
+"known": "Anse la Raye, the fishing village of the west coast",
+"heritage": "The Friday night fish fry"
+},
+"coastal": false,
+"borders": [],
+"areaRank": 7,
+"of": 10
+},
+"flagKey": "lc/LC-01",
+"anchorLL": [
+-61.015,
+13.931
+],
+"capLL": [
+[
+-61.04,
+13.94
+]
+]
+},
+{
+"iso": "LC-12",
+"id": "LC-12",
+"name": "Canaries",
+"names": [
+"Canaries",
+"Canaries District",
+"Canaries Quarter"
+],
+"capitals": [
+"Canaries"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-12",
+"info": {
+"abbr": "12",
+"kind": "District",
+"pop": 2044,
+"popYear": "2010",
+"area": 24,
+"flag": false,
+"facts": {
+"known": "Canaries, the smallest district",
+"nature": "The Canaries river and falls"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 10,
+"of": 10
+},
+"flagKey": "lc/LC-12",
+"anchorLL": [
+-61.051,
+13.912
+],
+"capLL": [
+[
+-61.065,
+13.906
+]
+]
+},
+{
+"iso": "LC-02",
+"id": "LC-02",
+"name": "Castries",
+"names": [
+"Castries",
+"Castries District",
+"Castries Quarter"
+],
+"capitals": [
+"Castries"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-02",
+"info": {
+"abbr": "02",
+"kind": "District (the capital)",
+"pop": 65656,
+"popYear": "2010",
+"area": 103,
+"flag": false,
+"facts": {
+"demonym": "Saint Lucian",
+"dialect": "English (official); Saint Lucian Creole French (Kwéyòl)",
+"dish": "Green figs (bananas) and saltfish, the national dish",
+"drink": "Piton beer and Chairman's Reserve rum",
+"club": "Northern United",
+"landmark": "Derek Walcott Square and the Cathedral Basilica",
+"historic": "Changed hands between France and Britain 14 times; independent since 1979",
+"known": "Castries, the capital and cruise port",
+"person": "Derek Walcott, Nobel Prize in Literature (1992), born in Castries",
+"heritage": "Morne Fortune, the old fortress hill"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 2,
+"of": 10
+},
+"flagKey": "lc/LC-02",
+"anchorLL": [
+-60.98,
+13.983
+],
+"capLL": [
+[
+-60.99,
+14.01
+]
+]
+},
+{
+"iso": "LC-03",
+"id": "LC-03",
+"name": "Choiseul",
+"names": [
+"Choiseul",
+"Choiseul District",
+"Choiseul Quarter"
+],
+"capitals": [
+"Choiseul"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-03",
+"info": {
+"abbr": "03",
+"kind": "District",
+"pop": 6128,
+"popYear": "2010",
+"area": 26,
+"flag": false,
+"facts": {
+"known": "Choiseul and its craftspeople",
+"heritage": "Choiseul's pottery and basket-weaving"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 9,
+"of": 10
+},
+"flagKey": "lc/LC-03",
+"anchorLL": [
+-61.043,
+13.792
+],
+"capLL": [
+[
+-61.049,
+13.773
+]
+]
+},
+{
+"iso": "LC-05",
+"id": "LC-05",
+"name": "Dennery",
+"names": [
+"Dennery",
+"Dennery District",
+"Dennery Quarter"
+],
+"capitals": [
+"Dennery"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-05",
+"info": {
+"abbr": "05",
+"kind": "District",
+"pop": 12767,
+"popYear": "2010",
+"area": 72,
+"flag": false,
+"facts": {
+"known": "Dennery, the fishing town",
+"nature": "The Fond d'Or nature park",
+"festival": "Dennery Segment, the Saturday street party"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 4,
+"of": 10
+},
+"flagKey": "lc/LC-05",
+"anchorLL": [
+-60.921,
+13.924
+],
+"capLL": [
+[
+-60.893,
+13.912
+]
+]
+},
+{
+"iso": "LC-06",
+"id": "LC-06",
+"name": "Gros Islet",
+"names": [
+"Gros Islet",
+"Gros Islet District",
+"Gros Islet Quarter"
+],
+"capitals": [
+"Gros Islet"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-06",
+"info": {
+"abbr": "06",
+"kind": "District",
+"pop": 20872,
+"popYear": "2010",
+"area": 100,
+"flag": false,
+"facts": {
+"known": "Gros Islet, Rodney Bay and the resorts of the north",
+"beach": "Reduit Beach and Pigeon Island",
+"heritage": "Pigeon Island's British fort and the Friday night 'jump-up'",
+"festival": "The Saint Lucia Jazz Festival"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 3,
+"of": 10
+},
+"flagKey": "lc/LC-06",
+"anchorLL": [
+-60.933,
+14.051
+],
+"capLL": [
+[
+-60.95,
+14.081
+]
+]
+},
+{
+"iso": "LC-07",
+"id": "LC-07",
+"name": "Laborie",
+"names": [
+"Laborie",
+"Laborie District",
+"Laborie Quarter"
+],
+"capitals": [
+"Laborie"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-07",
+"info": {
+"abbr": "07",
+"kind": "District",
+"pop": 7363,
+"popYear": "2010",
+"area": 34,
+"flag": false,
+"facts": {
+"known": "Laborie, a fishing village",
+"beach": "Laborie Bay"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 8,
+"of": 10
+},
+"flagKey": "lc/LC-07",
+"anchorLL": [
+-61.004,
+13.773
+],
+"capLL": [
+[
+-60.994,
+13.75
+]
+]
+},
+{
+"iso": "LC-08",
+"id": "LC-08",
+"name": "Micoud",
+"names": [
+"Micoud",
+"Micoud District",
+"Micoud Quarter"
+],
+"capitals": [
+"Micoud"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-08",
+"info": {
+"abbr": "08",
+"kind": "District",
+"pop": 16284,
+"popYear": "2010",
+"area": 112,
+"flag": false,
+"facts": {
+"known": "Micoud on the east coast",
+"nature": "The Mamiku Gardens and the Edmund Forest"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 1,
+"of": 10
+},
+"flagKey": "lc/LC-08",
+"anchorLL": [
+-60.935,
+13.837
+],
+"capLL": [
+[
+-60.9,
+13.82
+]
+]
+},
+{
+"iso": "LC-10",
+"id": "LC-10",
+"name": "Soufrière",
+"names": [
+"Soufrière",
+"Soufrière District",
+"Soufrière Quarter",
+"Soufriere"
+],
+"capitals": [
+"Soufrière"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-10",
+"info": {
+"abbr": "10",
+"kind": "District",
+"pop": 7657,
+"popYear": "2010",
+"area": 58,
+"flag": false,
+"facts": {
+"known": "Soufrière, the old French capital",
+"nature": "The Pitons, two volcanic spires (UNESCO), and the drive-in volcano of Sulphur Springs",
+"unesco": "Pitons Management Area",
+"beach": "Sugar Beach between the Pitons"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 5,
+"of": 10
+},
+"flagKey": "lc/LC-10",
+"anchorLL": [
+-61.042,
+13.846
+],
+"capLL": [
+[
+-61.056,
+13.856
+]
+]
+},
+{
+"iso": "LC-11",
+"id": "LC-11",
+"name": "Vieux Fort",
+"names": [
+"Vieux Fort",
+"Vieux Fort District",
+"Vieux Fort Quarter",
+"Vieux-Fort"
+],
+"capitals": [
+"Vieux Fort"
+],
+"cont": [
+"North America"
+],
+"car": false,
+"a2": "LC-11",
+"info": {
+"abbr": "11",
+"kind": "District",
+"pop": 14754,
+"popYear": "2010",
+"area": 50,
+"flag": false,
+"facts": {
+"known": "Vieux Fort and Hewanorra International Airport",
+"beach": "Anse de Sables and the Maria Islands nature reserve"
+},
+"coastal": true,
+"borders": [],
+"areaRank": 6,
+"of": 10
+},
+"flagKey": "lc/LC-11",
+"anchorLL": [
+-60.958,
+13.76
+],
+"capLL": [
+[
+-60.954,
+13.728
+]
+]
+}
+]
