@@ -67,7 +67,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       and new) with its licence, tag, credit line and link. Add a `--commercial` option to the new builders, which
       leaves out `nc` sources. Add a test that a commercial build holds no `nc` data and that every source has a
       credit. Don't change the existing builders, except to list their sources.
-- [ ] **E4 Compare the map sources:** draw Europe 1648, Africa 1914, the Americas 1500, Asia 1250 and the world in 117
+- [x] **E4 Compare the map sources:** draw Europe 1648, Africa 1914, the Americas 1500, Asia 1250 and the world in 117
       from Cliopatria, historical-basemaps and CShapes (1914 only), side by side. Measure the sizes once simplified and
       packed into era files. Publish the comparison as a private artifact page for the user to look at, and recommend
       a main source in the review.

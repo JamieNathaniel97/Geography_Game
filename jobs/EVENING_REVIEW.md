@@ -4,6 +4,15 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E4 Map sources compared:** https://claude.ai/artifact/1FLuSxoJdznZCWZNVkCCzb (five test views; script
+  `tools/compare_history_sources.py <downloads> <outdir>`). **Recommendation: Cliopatria is the main map** (CC BY;
+  the most accurate states; each shape has its own years; "relation" rows group colonies and vassals under their
+  empire). **historical-basemaps is a faint second layer** (GPL) for the peoples and cultures Cliopatria leaves blank
+  (the Americas in 1500, much of Africa) and for named colonies (the Scramble for Africa). **CShapes is for the
+  normal build only**, 1886–2019, with its anachronistic colony names replaced. **Size:** Cliopatria in 500-year era
+  files, simplified to 0.02° and rounded to 0.01°, is 51 MB raw and 13.9 MB gzipped; most of that is repeated
+  outlines (a whole shape is stored again at every change). Shared arcs plus geopack are needed to reach the
+  10 MB target.
 - **E3 Sources and the commercial switch:** `tools/sources.py` lists 30 sources (old and new) with licence, tag
   (`free`, `nc`, or `ref` = reference only, never shipped), credit and link. New builders call `commercial_flag()`,
   `usable(key, commercial)` and `record(path, keys)` (which writes `data/sources.json`). The tests' file checks now
