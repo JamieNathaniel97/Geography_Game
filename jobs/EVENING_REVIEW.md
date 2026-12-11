@@ -4,6 +4,14 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E9 Empire facts:** `tools/empires_facts.py`, **43 featured empires** from Akkad to the Empire of Japan (the
+  planned 40 plus the Comanche, Benin and Kongo): their own name in their own script, years, capitals by period,
+  largest extent and when, government, languages, religion, how each rose and fell, what came after. Rome, the
+  Mongols and the British Empire are marked for the first stories. `tools/build_empires.py` -> `data/empires.json`
+  (20 KB) links each to its shapes on the time machine's map (every name found; the Comanche and Benin aren't in
+  Cliopatria, so they're card-only). **Already in the app:** a tap on a featured empire in the time machine shows
+  them (capital that year, government, languages, religion, how it rose and fell, what came after).
+
 - **E8 Wars list (partial: 123 of the ~300 planned):** `tools/wars_extra.py`, 123 wars from the Egyptian–Hittite war
   (1285 BC) to today, each with its sides (every member's years: Italy joined the First World War in 1915, Russia
   left in 1917), winner, treaty, deaths as a range, region, why it started and what changed, plain facts only.
@@ -54,6 +62,10 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   `python tools/sources.py --check-commercial` checks a commercial build.
 
 ## Decisions to check
+
+- **Empire own names:** some are in scripts the app's fonts don't have yet (cuneiform for Akkad and Assyria, Old
+  Persian, Parthian, Mongolian, Ge'ez, Khmer): they'll show as boxes until `tools/build_fonts.py` gets those Noto
+  subsets. Nothing was added to the fonts tonight.
 
 - **Wars:** 57 of the 123 are marked `check` (mostly death tolls, where histories disagree widely). The **Gaza
   war** is marked ongoing with no death toll: the October 2025 ceasefire and what followed need checking against the

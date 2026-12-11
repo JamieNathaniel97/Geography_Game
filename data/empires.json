@@ -1,0 +1,1494 @@
+[
+{
+"id": "akkad",
+"n": "Akkadian Empire",
+"own": "𒀀𒂵𒉈",
+"years": [
+-2334,
+-2154
+],
+"caps": [
+[
+-2334,
+"Akkad"
+]
+],
+"gov": "Monarchy",
+"lang": "Akkadian, Sumerian",
+"rel": "Mesopotamian religion",
+"rose": "Sargon of Akkad conquered the Sumerian city-states.",
+"fell": "Revolts, drought and the Gutian invasion.",
+"after": [
+"Gutian dynasty",
+"Third Dynasty of Ur"
+],
+"peak": [
+800000,
+-2250
+],
+"pol": [
+55
+],
+"check": true
+},
+{
+"id": "egypt-nk",
+"n": "New Kingdom of Egypt",
+"own": "Kmt",
+"years": [
+-1550,
+-1070
+],
+"caps": [
+[
+-1550,
+"Thebes"
+],
+[
+-1279,
+"Pi-Ramesses"
+]
+],
+"gov": "Monarchy (pharaoh)",
+"lang": "Egyptian",
+"rel": "Ancient Egyptian religion",
+"rose": "Ahmose I drove out the Hyksos and reunited Egypt.",
+"fell": "Loss of Levantine lands, the Sea Peoples, weakened kings.",
+"after": [
+"Third Intermediate Period"
+],
+"peak": [
+1000000,
+-1450
+],
+"pol": [
+988
+]
+},
+{
+"id": "assyria",
+"n": "Neo-Assyrian Empire",
+"own": "𒀸𒋗𒁺",
+"years": [
+-911,
+-609
+],
+"caps": [
+[
+-911,
+"Assur"
+],
+[
+-879,
+"Nimrud"
+],
+[
+-706,
+"Dur-Sharrukin"
+],
+[
+-705,
+"Nineveh"
+]
+],
+"gov": "Monarchy",
+"lang": "Akkadian, Aramaic",
+"rel": "Mesopotamian religion",
+"rose": "A strong army with iron weapons and siege engines.",
+"fell": "Civil war, then Babylonian and Median attacks; Nineveh fell in 612 BC.",
+"after": [
+"Neo-Babylonian Empire",
+"Median Empire"
+],
+"peak": [
+1400000,
+-670
+],
+"pol": [
+978,
+84
+]
+},
+{
+"id": "achaemenid",
+"n": "Achaemenid Persian Empire",
+"own": "𐎧𐏁𐏂",
+"years": [
+-550,
+-330
+],
+"caps": [
+[
+-550,
+"Pasargadae"
+],
+[
+-522,
+"Persepolis, Susa, Babylon, Ecbatana"
+]
+],
+"gov": "Monarchy (King of Kings)",
+"lang": "Old Persian, Aramaic, Elamite",
+"rel": "Zoroastrianism",
+"rose": "Cyrus the Great conquered the Medes, Lydia and Babylon.",
+"fell": "Conquered by Alexander the Great.",
+"after": [
+"Alexander's empire"
+],
+"peak": [
+5500000,
+-500
+],
+"pol": [
+46
+]
+},
+{
+"id": "macedon",
+"n": "Alexander's empire",
+"own": "Μακεδονία",
+"years": [
+-336,
+-323
+],
+"caps": [
+[
+-336,
+"Pella"
+],
+[
+-323,
+"Babylon"
+]
+],
+"gov": "Monarchy",
+"lang": "Greek",
+"rel": "Greek religion",
+"rose": "Alexander the Great's conquest of the Persian Empire.",
+"fell": "Alexander died at 32 with no adult heir; his generals split the empire.",
+"after": [
+"Seleucid Empire",
+"Ptolemaic Kingdom",
+"Antigonid Macedonia"
+],
+"peak": [
+5200000,
+-323
+],
+"pol": [
+888,
+29
+]
+},
+{
+"id": "maurya",
+"n": "Maurya Empire",
+"own": "मौर्य साम्राज्य",
+"years": [
+-322,
+-185
+],
+"caps": [
+[
+-322,
+"Pataliputra"
+]
+],
+"gov": "Monarchy",
+"lang": "Prakrit, Sanskrit",
+"rel": "Hinduism, Buddhism, Jainism",
+"rose": "Chandragupta Maurya overthrew the Nanda dynasty.",
+"fell": "Weak rulers after Ashoka; the last was killed by his general (185 BC).",
+"after": [
+"Shunga Empire"
+],
+"peak": [
+3400000,
+-250
+],
+"pol": [
+924
+]
+},
+{
+"id": "han",
+"n": "Han dynasty",
+"own": "漢朝",
+"years": [
+-202,
+220
+],
+"caps": [
+[
+-202,
+"Chang'an"
+],
+[
+25,
+"Luoyang"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Old Chinese",
+"rel": "Confucianism, Taoism",
+"rose": "Liu Bang won the war after the Qin dynasty fell.",
+"fell": "Court factions, the Yellow Turban Rebellion and warlords.",
+"after": [
+"Three Kingdoms"
+],
+"peak": [
+6000000,
+-50
+],
+"pol": [
+531
+]
+},
+{
+"id": "rome",
+"n": "Roman Empire",
+"own": "Imperium Romanum",
+"years": [
+-27,
+476
+],
+"caps": [
+[
+-27,
+"Rome"
+],
+[
+286,
+"Milan, Nicomedia and others"
+],
+[
+330,
+"Constantinople (east)"
+],
+[
+402,
+"Ravenna (west)"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Latin, Greek",
+"rel": "Roman religion, then Christianity (from 380)",
+"rose": "The Roman Republic's conquests around the Mediterranean; Augustus became the first emperor in 27 BC.",
+"fell": "In the west: civil wars, economic trouble and Germanic invasions; the last western emperor was deposed in 476. The east lasted until 1453.",
+"after": [
+"Byzantine Empire",
+"Germanic kingdoms"
+],
+"peak": [
+5000000,
+117
+],
+"pol": [
+1256,
+1254,
+1540,
+362
+],
+"story": true
+},
+{
+"id": "parthia",
+"n": "Parthian Empire",
+"own": "𐭐𐭓𐭕𐭅",
+"years": [
+-247,
+224
+],
+"caps": [
+[
+-247,
+"Nisa"
+],
+[
+-129,
+"Ctesiphon"
+]
+],
+"gov": "Monarchy",
+"lang": "Parthian, Greek, Aramaic",
+"rel": "Zoroastrianism",
+"rose": "The Parni broke away from the Seleucids.",
+"fell": "Overthrown by the Persian Sasanians.",
+"after": [
+"Sasanian Empire"
+],
+"peak": [
+2800000,
+1
+],
+"pol": [
+1048
+],
+"check": true
+},
+{
+"id": "kushan",
+"n": "Kushan Empire",
+"own": "Κοϸανο",
+"years": [
+30,
+375
+],
+"caps": [
+[
+30,
+"Bagram, Purushapura (Peshawar), Mathura"
+]
+],
+"gov": "Monarchy",
+"lang": "Bactrian, Gandhari",
+"rel": "Buddhism, Hinduism, Zoroastrianism",
+"rose": "Yuezhi nomads united under Kujula Kadphises.",
+"fell": "Lost the west to the Sasanians, then the Guptas and Kidarites.",
+"after": [
+"Kushano-Sasanians",
+"Gupta Empire"
+],
+"peak": [
+2500000,
+200
+],
+"pol": [
+840,
+360
+],
+"check": true
+},
+{
+"id": "sasanian",
+"n": "Sasanian Empire",
+"own": "Ērānšahr",
+"years": [
+224,
+651
+],
+"caps": [
+[
+224,
+"Ctesiphon"
+]
+],
+"gov": "Monarchy (King of Kings)",
+"lang": "Middle Persian",
+"rel": "Zoroastrianism",
+"rose": "Ardashir I overthrew the Parthians.",
+"fell": "Exhausted by war with Rome, then conquered by the Arab caliphate.",
+"after": [
+"Rashidun Caliphate"
+],
+"peak": [
+3500000,
+620
+],
+"pol": [
+1286
+]
+},
+{
+"id": "gupta",
+"n": "Gupta Empire",
+"own": "गुप्त साम्राज्य",
+"years": [
+320,
+550
+],
+"caps": [
+[
+320,
+"Pataliputra"
+]
+],
+"gov": "Monarchy",
+"lang": "Sanskrit",
+"rel": "Hinduism, Buddhism",
+"rose": "Chandragupta I and Samudragupta's conquests in northern India.",
+"fell": "Hun (Alchon) invasions and breakaway rulers.",
+"after": [
+"Later Guptas",
+"regional kingdoms"
+],
+"peak": [
+3500000,
+400
+],
+"pol": [
+519
+],
+"check": true
+},
+{
+"id": "byzantium",
+"n": "Byzantine Empire",
+"own": "Βασιλεία τῶν Ῥωμαίων",
+"years": [
+395,
+1453
+],
+"caps": [
+[
+395,
+"Constantinople"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Greek, Latin",
+"rel": "Christianity (Eastern Orthodox)",
+"rose": "The eastern half of the Roman Empire, which outlived the west.",
+"fell": "Lost Anatolia to the Turks; Constantinople fell to the Ottomans in 1453.",
+"after": [
+"Ottoman Empire"
+],
+"peak": [
+2800000,
+555
+],
+"pol": [
+362,
+154
+]
+},
+{
+"id": "umayyad",
+"n": "Umayyad Caliphate",
+"own": "الخلافة الأموية",
+"years": [
+661,
+750
+],
+"caps": [
+[
+661,
+"Damascus"
+]
+],
+"gov": "Caliphate",
+"lang": "Arabic",
+"rel": "Islam",
+"rose": "Mu'awiya won the First Fitna.",
+"fell": "Overthrown by the Abbasid revolution; one prince escaped to rule al-Andalus.",
+"after": [
+"Abbasid Caliphate",
+"Emirate of Córdoba"
+],
+"peak": [
+11100000,
+720
+],
+"pol": [
+1491
+]
+},
+{
+"id": "abbasid",
+"n": "Abbasid Caliphate",
+"own": "الخلافة العباسية",
+"years": [
+750,
+1258
+],
+"caps": [
+[
+750,
+"Kufa"
+],
+[
+762,
+"Baghdad"
+],
+[
+836,
+"Samarra"
+],
+[
+892,
+"Baghdad"
+]
+],
+"gov": "Caliphate",
+"lang": "Arabic, Persian",
+"rel": "Islam",
+"rose": "The Abbasid revolution against the Umayyads.",
+"fell": "Broke into local dynasties; the Mongols sacked Baghdad in 1258.",
+"after": [
+"Mamluk Sultanate (Cairo caliphs)",
+"Ilkhanate"
+],
+"peak": [
+11100000,
+750
+],
+"pol": [
+43
+],
+"check": true
+},
+{
+"id": "tang",
+"n": "Tang dynasty",
+"own": "唐朝",
+"years": [
+618,
+907
+],
+"caps": [
+[
+618,
+"Chang'an"
+],
+[
+904,
+"Luoyang"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Middle Chinese",
+"rel": "Buddhism, Taoism, Confucianism",
+"rose": "Li Yuan took power as the Sui dynasty collapsed.",
+"fell": "The An Lushan Rebellion (755–763) weakened it; warlords ended it in 907.",
+"after": [
+"Five Dynasties and Ten Kingdoms"
+],
+"peak": [
+5400000,
+669
+],
+"pol": [
+1444
+]
+},
+{
+"id": "carolingian",
+"n": "Carolingian Empire",
+"own": "Imperium Francorum",
+"years": [
+800,
+888
+],
+"caps": [
+[
+800,
+"Aachen"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Latin, Old Frankish",
+"rel": "Christianity (Catholic)",
+"rose": "Charlemagne's conquests; he was crowned emperor in Rome in 800.",
+"fell": "Divided among Charlemagne's grandsons (Treaty of Verdun, 843).",
+"after": [
+"West Francia (France)",
+"East Francia (Germany)"
+],
+"peak": [
+1200000,
+814
+],
+"pol": [
+6,
+827,
+28
+]
+},
+{
+"id": "khmer",
+"n": "Khmer Empire",
+"own": "ចក្រភពខ្មែរ",
+"years": [
+802,
+1431
+],
+"caps": [
+[
+802,
+"Hariharalaya"
+],
+[
+889,
+"Yasodharapura (Angkor)"
+]
+],
+"gov": "Monarchy (god-king)",
+"lang": "Old Khmer, Sanskrit",
+"rel": "Hinduism, then Buddhism",
+"rose": "Jayavarman II declared independence from Java (802).",
+"fell": "Wars with Ayutthaya and the decline of Angkor's water system.",
+"after": [
+"Cambodia (post-Angkor)"
+],
+"peak": [
+1000000,
+1200
+],
+"pol": [
+674
+]
+},
+{
+"id": "hre",
+"n": "Holy Roman Empire",
+"own": "Sacrum Imperium Romanum",
+"years": [
+962,
+1806
+],
+"caps": [
+[
+962,
+"none fixed (the emperor travelled)"
+],
+[
+1583,
+"Prague"
+],
+[
+1612,
+"Vienna"
+]
+],
+"gov": "Elective monarchy, a union of hundreds of states",
+"lang": "German, Latin, Italian, Czech and others",
+"rel": "Christianity (Catholic, then also Protestant)",
+"rose": "Otto I was crowned emperor in Rome (962).",
+"fell": "Ever weaker against its own states; dissolved after Napoleon's victories (1806).",
+"after": [
+"Confederation of the Rhine",
+"Austrian Empire"
+],
+"peak": [
+1000000,
+1050
+],
+"pol": [
+542,
+22,
+543
+]
+},
+{
+"id": "srivijaya",
+"n": "Srivijaya",
+"own": "Sriwijaya",
+"years": [
+650,
+1288
+],
+"caps": [
+[
+650,
+"Palembang"
+]
+],
+"gov": "Monarchy (a sea-trading empire)",
+"lang": "Old Malay",
+"rel": "Buddhism",
+"rose": "Controlled the Strait of Malacca and its trade.",
+"fell": "Chola raids (1025) and the rise of Majapahit.",
+"after": [
+"Majapahit"
+],
+"peak": [
+500000,
+1000
+],
+"pol": [
+1360
+],
+"check": true
+},
+{
+"id": "ghana",
+"n": "Ghana Empire",
+"own": "Wagadu",
+"years": [
+300,
+1200
+],
+"caps": [
+[
+300,
+"Koumbi Saleh"
+]
+],
+"gov": "Monarchy",
+"lang": "Soninke",
+"rel": "African religions, Islam",
+"rose": "Taxed the trans-Saharan gold and salt trade.",
+"fell": "Drought, the Almoravids and the rise of Mali.",
+"after": [
+"Mali Empire"
+],
+"peak": [
+250000,
+1000
+],
+"pol": [
+475
+],
+"check": true
+},
+{
+"id": "mali",
+"n": "Mali Empire",
+"own": "Manden Kurufaba",
+"years": [
+1235,
+1670
+],
+"caps": [
+[
+1235,
+"Niani (probably)"
+]
+],
+"gov": "Monarchy (mansa)",
+"lang": "Mandinka",
+"rel": "Islam, African religions",
+"rose": "Sundiata Keita defeated the Sosso (Battle of Kirina, 1235).",
+"fell": "Lost its east to Songhai and its west to smaller states.",
+"after": [
+"Songhai Empire"
+],
+"peak": [
+1100000,
+1350
+],
+"pol": [
+907
+]
+},
+{
+"id": "seljuk",
+"n": "Seljuk Empire",
+"own": "سلجوقیان",
+"years": [
+1037,
+1194
+],
+"caps": [
+[
+1037,
+"Nishapur"
+],
+[
+1043,
+"Rey"
+],
+[
+1051,
+"Isfahan"
+],
+[
+1118,
+"Merv"
+]
+],
+"gov": "Sultanate",
+"lang": "Persian, Oghuz Turkic",
+"rel": "Islam (Sunni)",
+"rose": "Oghuz Turks under Tughril took Persia and Baghdad.",
+"fell": "Split among the family; ended by the Khwarazmians.",
+"after": [
+"Sultanate of Rum",
+"Khwarazmian Empire"
+],
+"peak": [
+3900000,
+1080
+],
+"pol": [
+507
+]
+},
+{
+"id": "mongol",
+"n": "Mongol Empire",
+"own": "ᠶᠡᠬᠡ ᠮᠣᠩᠭᠣᠯ ᠤᠯᠤᠰ",
+"years": [
+1206,
+1368
+],
+"caps": [
+[
+1206,
+"Avarga"
+],
+[
+1235,
+"Karakorum"
+],
+[
+1271,
+"Khanbaliq (Beijing)"
+]
+],
+"gov": "Monarchy (khagan)",
+"lang": "Mongolian, Persian, Chinese, Turkic",
+"rel": "Tengrism, Buddhism, Islam, Christianity",
+"rose": "Temujin united the Mongol tribes and was proclaimed Genghis Khan in 1206; his armies of horse archers conquered from China to Eastern Europe.",
+"fell": "Split into four khanates after 1260; the Yuan dynasty in China fell to the Ming in 1368.",
+"after": [
+"Golden Horde",
+"Chagatai Khanate",
+"Ilkhanate",
+"Yuan dynasty"
+],
+"peak": [
+24000000,
+1270
+],
+"pol": [
+943,
+486,
+1567
+],
+"story": true
+},
+{
+"id": "timurid",
+"n": "Timurid Empire",
+"own": "تیموریان",
+"years": [
+1370,
+1507
+],
+"caps": [
+[
+1370,
+"Samarkand"
+],
+[
+1405,
+"Herat"
+]
+],
+"gov": "Monarchy",
+"lang": "Persian, Chagatai",
+"rel": "Islam (Sunni)",
+"rose": "Timur's conquests across Central Asia, Persia and beyond.",
+"fell": "Divided among his heirs; conquered by the Uzbeks and Safavids.",
+"after": [
+"Shaybanids",
+"Safavid Persia",
+"Mughal Empire"
+],
+"peak": [
+4400000,
+1405
+],
+"pol": [
+1466
+]
+},
+{
+"id": "ottoman",
+"n": "Ottoman Empire",
+"own": "دولت عليه عثمانیه",
+"years": [
+1299,
+1922
+],
+"caps": [
+[
+1299,
+"Söğüt"
+],
+[
+1335,
+"Bursa"
+],
+[
+1363,
+"Edirne"
+],
+[
+1453,
+"Constantinople"
+]
+],
+"gov": "Monarchy (sultan)",
+"lang": "Ottoman Turkish, Arabic, Persian",
+"rel": "Islam (Sunni)",
+"rose": "Osman I's small state in Anatolia grew into the empire that took Constantinople (1453).",
+"fell": "Lost its lands in the 19th century, then sided with Germany in the First World War; abolished in 1922.",
+"after": [
+"Republic of Turkey",
+"states of the Middle East and Balkans"
+],
+"peak": [
+5200000,
+1683
+],
+"pol": [
+1030
+]
+},
+{
+"id": "songhai",
+"n": "Songhai Empire",
+"own": "Songhay",
+"years": [
+1464,
+1591
+],
+"caps": [
+[
+1464,
+"Gao"
+]
+],
+"gov": "Monarchy (askia)",
+"lang": "Songhay",
+"rel": "Islam",
+"rose": "Sonni Ali took Timbuktu and Djenné.",
+"fell": "Morocco's invasion with firearms (Battle of Tondibi, 1591).",
+"after": [
+"Pashalik of Timbuktu"
+],
+"peak": [
+1400000,
+1500
+],
+"pol": [
+1341
+],
+"check": true
+},
+{
+"id": "aztec",
+"n": "Aztec Empire",
+"own": "Ēxcān Tlahtōlōyān",
+"years": [
+1428,
+1521
+],
+"caps": [
+[
+1428,
+"Tenochtitlan"
+]
+],
+"gov": "Alliance of three city-states, with tribute provinces",
+"lang": "Nahuatl",
+"rel": "Aztec religion",
+"rose": "Tenochtitlan, Texcoco and Tlacopan allied against Azcapotzalco.",
+"fell": "Conquered by Spain and its native allies (1521), during a smallpox epidemic.",
+"after": [
+"New Spain"
+],
+"peak": [
+220000,
+1519
+],
+"pol": [
+96
+]
+},
+{
+"id": "inca",
+"n": "Inca Empire",
+"own": "Tawantinsuyu",
+"years": [
+1438,
+1533
+],
+"caps": [
+[
+1438,
+"Cusco"
+]
+],
+"gov": "Monarchy (Sapa Inca)",
+"lang": "Quechua",
+"rel": "Inca religion (Inti, the Sun)",
+"rose": "Pachacuti's conquests from Cusco.",
+"fell": "Smallpox, a civil war, then Pizarro's Spanish conquest (1532–1533).",
+"after": [
+"Viceroyalty of Peru",
+"Neo-Inca State"
+],
+"peak": [
+2000000,
+1527
+],
+"pol": [
+580
+]
+},
+{
+"id": "ming",
+"n": "Ming dynasty",
+"own": "明朝",
+"years": [
+1368,
+1644
+],
+"caps": [
+[
+1368,
+"Nanjing"
+],
+[
+1421,
+"Beijing"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Chinese",
+"rel": "Confucianism, Buddhism, Taoism",
+"rose": "Zhu Yuanzhang drove out the Mongol Yuan dynasty.",
+"fell": "Famine, rebellion (Li Zicheng took Beijing in 1644), then the Manchu conquest.",
+"after": [
+"Qing dynasty"
+],
+"peak": [
+6500000,
+1450
+],
+"pol": [
+937
+]
+},
+{
+"id": "qing",
+"n": "Qing dynasty",
+"own": "大清",
+"years": [
+1644,
+1912
+],
+"caps": [
+[
+1644,
+"Beijing"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Chinese, Manchu, Mongolian",
+"rel": "Confucianism, Buddhism, Taoism",
+"rose": "The Manchus took Beijing in 1644 and conquered the rest of China.",
+"fell": "Western and Japanese pressure, rebellions, then the 1911 revolution.",
+"after": [
+"Republic of China"
+],
+"peak": [
+13100000,
+1790
+],
+"pol": [
+1155
+]
+},
+{
+"id": "mughal",
+"n": "Mughal Empire",
+"own": "سلطنت مغلیه",
+"years": [
+1526,
+1857
+],
+"caps": [
+[
+1526,
+"Agra"
+],
+[
+1571,
+"Fatehpur Sikri"
+],
+[
+1648,
+"Delhi (Shahjahanabad)"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Persian, Hindustani",
+"rel": "Islam; most subjects Hindu",
+"rose": "Babur won the First Battle of Panipat (1526).",
+"fell": "Maratha and Afghan wars, then the British East India Company; the last emperor was exiled after 1857.",
+"after": [
+"British Raj"
+],
+"peak": [
+4000000,
+1690
+],
+"pol": [
+951
+]
+},
+{
+"id": "safavid",
+"n": "Safavid Persia",
+"own": "دولت صفویه",
+"years": [
+1501,
+1736
+],
+"caps": [
+[
+1501,
+"Tabriz"
+],
+[
+1555,
+"Qazvin"
+],
+[
+1598,
+"Isfahan"
+]
+],
+"gov": "Monarchy (shah)",
+"lang": "Persian, Azerbaijani Turkic",
+"rel": "Islam (Shia: made the state religion)",
+"rose": "Ismail I, leader of a Sufi order, conquered Persia.",
+"fell": "The Afghan capture of Isfahan (1722), then Nader Shah.",
+"after": [
+"Afsharid dynasty"
+],
+"peak": [
+2900000,
+1620
+],
+"pol": [
+1271
+]
+},
+{
+"id": "spain",
+"n": "Spanish Empire",
+"own": "Imperio español",
+"years": [
+1492,
+1976
+],
+"caps": [
+[
+1492,
+"Toledo, Valladolid"
+],
+[
+1561,
+"Madrid"
+]
+],
+"gov": "Monarchy",
+"lang": "Spanish",
+"rel": "Christianity (Catholic)",
+"rose": "Columbus's voyage (1492) and the conquest of the Aztec and Inca empires.",
+"fell": "Most of the Americas became independent by 1825; the rest was lost in 1898 and after.",
+"after": [
+"the Spanish American republics"
+],
+"peak": [
+13700000,
+1790
+],
+"pol": [
+1357,
+38
+]
+},
+{
+"id": "portugal",
+"n": "Portuguese Empire",
+"own": "Império Português",
+"years": [
+1415,
+1999
+],
+"caps": [
+[
+1415,
+"Lisbon"
+],
+[
+1808,
+"Rio de Janeiro"
+],
+[
+1821,
+"Lisbon"
+]
+],
+"gov": "Monarchy, then republic (1910)",
+"lang": "Portuguese",
+"rel": "Christianity (Catholic)",
+"rose": "Sea voyages round Africa to India and to Brazil.",
+"fell": "Brazil's independence (1822); the African colonies after the 1974 revolution; Macau in 1999.",
+"after": [
+"Brazil, Angola, Mozambique and others"
+],
+"peak": [
+10400000,
+1820
+],
+"pol": [
+1077,
+35
+]
+},
+{
+"id": "russia",
+"n": "Russian Empire",
+"own": "Россійская Имперія",
+"years": [
+1721,
+1917
+],
+"caps": [
+[
+1721,
+"Saint Petersburg"
+]
+],
+"gov": "Monarchy (tsar)",
+"lang": "Russian",
+"rel": "Christianity (Russian Orthodox)",
+"rose": "Peter the Great's victory over Sweden; expansion across Siberia to the Pacific.",
+"fell": "The First World War and the revolutions of 1917.",
+"after": [
+"Soviet Union",
+"Finland, Poland, the Baltic states"
+],
+"peak": [
+22800000,
+1866
+],
+"pol": [
+1260
+]
+},
+{
+"id": "ethiopia",
+"n": "Ethiopian Empire",
+"own": "መንግሥተ ኢትዮጵያ",
+"years": [
+1270,
+1974
+],
+"caps": [
+[
+1270,
+"moving camps"
+],
+[
+1636,
+"Gondar"
+],
+[
+1886,
+"Addis Ababa"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Ge'ez, Amharic",
+"rel": "Christianity (Ethiopian Orthodox)",
+"rose": "The Solomonic dynasty (1270), claiming descent from Solomon and Sheba.",
+"fell": "Famine and revolution; the Derg deposed Haile Selassie in 1974.",
+"after": [
+"Derg (People's Democratic Republic of Ethiopia)"
+],
+"peak": [
+1200000,
+1950
+],
+"pol": [
+402
+]
+},
+{
+"id": "kongo",
+"n": "Kingdom of Kongo",
+"own": "Kongo dya Ntotila",
+"years": [
+1390,
+1914
+],
+"caps": [
+[
+1390,
+"Mbanza Kongo (São Salvador)"
+]
+],
+"gov": "Elective monarchy (manikongo)",
+"lang": "Kikongo",
+"rel": "Christianity (from 1491), Kongo religion",
+"rose": "A union of chiefdoms south of the Congo River.",
+"fell": "Civil wars after the Battle of Mbwila (1665), then Portuguese rule.",
+"after": [
+"Portuguese Angola"
+],
+"peak": [
+130000,
+1600
+],
+"pol": [
+757
+],
+"check": true
+},
+{
+"id": "benin",
+"n": "Kingdom of Benin",
+"own": "Ẹdó",
+"years": [
+1180,
+1897
+],
+"caps": [
+[
+1180,
+"Benin City (Edo)"
+]
+],
+"gov": "Monarchy (oba)",
+"lang": "Edo",
+"rel": "Edo religion",
+"rose": "The obas built a kingdom in the forests of today's southern Nigeria.",
+"fell": "A British punitive expedition took Benin City (1897) and looted the Benin Bronzes.",
+"after": [
+"British Southern Nigeria"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"check": true,
+"noMap": true
+},
+{
+"id": "britain",
+"n": "British Empire",
+"own": "British Empire",
+"years": [
+1583,
+1997
+],
+"caps": [
+[
+1583,
+"London"
+]
+],
+"gov": "Constitutional monarchy, with colonies, dominions and protectorates",
+"lang": "English",
+"rel": "Christianity (Anglican) at home; every religion among its subjects",
+"rose": "Colonies in North America and the Caribbean, then India, Australia, Africa; sea power and trade.",
+"fell": "Two world wars, independence movements and decolonisation (India 1947, most of Africa by the 1960s; Hong Kong 1997).",
+"after": [
+"the Commonwealth's 56 members",
+"the 14 British Overseas Territories"
+],
+"peak": [
+35500000,
+1920
+],
+"pol": [
+4,
+144,
+142,
+147,
+139,
+143
+],
+"story": true
+},
+{
+"id": "france",
+"n": "French colonial empire",
+"own": "Empire colonial français",
+"years": [
+1534,
+1980
+],
+"caps": [
+[
+1534,
+"Paris"
+]
+],
+"gov": "Monarchy, empire and republic at different times",
+"lang": "French",
+"rel": "Christianity (Catholic) at home",
+"rose": "New France in America, then Africa and Indochina in the 19th century.",
+"fell": "Defeats in Indochina (1954) and Algeria (1962); most of Africa independent in 1960.",
+"after": [
+"the overseas departments and territories",
+"the Francophone states"
+],
+"peak": [
+13500000,
+1920
+],
+"pol": [
+20,
+442,
+451,
+416,
+1298
+],
+"check": true
+},
+{
+"id": "japan",
+"n": "Empire of Japan",
+"own": "大日本帝國",
+"years": [
+1868,
+1947
+],
+"caps": [
+[
+1868,
+"Tokyo"
+]
+],
+"gov": "Constitutional monarchy (emperor), with military rule in the 1930s",
+"lang": "Japanese",
+"rel": "Shinto, Buddhism",
+"rose": "The Meiji Restoration modernised Japan; it took Taiwan, Korea and Manchuria.",
+"fell": "Defeat in the Second World War (1945), after the atomic bombs on Hiroshima and Nagasaki.",
+"after": [
+"State of Japan (1947 constitution)"
+],
+"peak": [
+7400000,
+1942
+],
+"pol": [
+391
+]
+},
+{
+"id": "comanche",
+"n": "Comanchería",
+"own": "Nʉmʉnʉʉ Sookobitʉ",
+"years": [
+1706,
+1875
+],
+"caps": [],
+"gov": "Bands with shared leadership",
+"lang": "Comanche",
+"rel": "Comanche religion",
+"rose": "Horses and trade made the Comanche the strongest power on the southern Plains.",
+"fell": "Disease, the destruction of the bison herds and the US Army (Red River War, 1874–1875).",
+"after": [
+"United States"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"check": true,
+"noMap": true
+}
+]

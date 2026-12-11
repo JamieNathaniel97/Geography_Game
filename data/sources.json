@@ -1,4 +1,11 @@
 {
+ "data/empires.json": {
+  "sources": [
+   "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/history/-1000_-1.json": {
   "sources": [
    "cliopatria"

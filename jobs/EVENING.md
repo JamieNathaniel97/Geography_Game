@@ -94,7 +94,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       H2 battles and H1 people, and `ongoing` where it's still being fought. Start from COW, UCDP and Wikidata, and
       check by hand. Then write `tools/build_wars.py`, which writes `data/wars.json`. Featured wars first (rule 4a).
       Commit.
-- [ ] **E9 Empire facts (T2 data):** write `tools/empires_facts.py` for the 40 featured empires (names in their own
+- [x] **E9 Empire facts (T2 data):** write `tools/empires_facts.py` for the 40 featured empires (names in their own
       script, capitals by period, peak area and year, how they rose, how they fell, successors, government,
       languages, religion). Link each one to its polities in `polities.json`. Commit.
 - [ ] **E10 If time is left:** Countries of 1914, 1938 and 1960 (T5f): the Find and Name countries games on those

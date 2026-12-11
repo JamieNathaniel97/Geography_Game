@@ -26,6 +26,7 @@ T.run(async () => {
   m.lookAt(12.5, 41.9, 30, false); await W(600);
   const p = m.projection()([12.5, 41.9]); T.tap(p[0], p[1]); await W(400);
   T.eq("a tap on Rome in AD 117 opens the Roman Empire's card", T.card(), "Roman Empire");
+  T.check("the card has the featured empire's facts (capital Rome, how it rose)", /Rome/.test($("lcMain").textContent) && /How it rose/.test($("lcMore").textContent));
   // ‹ › move to the next and previous change
   await TM().setYear(1914);
   $("tmNext").click(); await W(600);

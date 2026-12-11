@@ -8,7 +8,7 @@
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
   let api = null, idx = null, year = 1914, rows = [], eraCache = new Map(), playing = null, speed = 1, ghost = false, sel = null;
-  let landFC = null;
+  let landFC = null, empires = null, empireOf = new Map(); // the featured empires' facts (data/empires.json), by polity number
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
   const ANCHORS = [[0, -3000], [180, -500], [330, 500], [480, 1000], [620, 1500], [770, 1800], [880, 1900], [1000, 2024]];
@@ -114,8 +114,17 @@
       ["At its largest", `${num(Math.round(P.peak / 1000) * 1000)} km² (${fmtYear(P.peakYear)})`],
       ["Part of", P.rel ? P.rel.replace(/^\((.*)\)$/, "$1") : ""],
     ].filter(x => x[1]);
-    $("lcMain").innerHTML = rows2.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-    $("lcMore").innerHTML = P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "";
+    const E = empireOf.get(r.p);
+    if (E) { // a featured empire: its own facts
+      const cap = (E.caps || []).filter(([y]) => y <= year).pop();
+      rows2.splice(0, 0, ["Capital", cap ? cap[1] : ""]);
+      rows2.push(["Government", E.gov], ["Languages", E.lang], ["Religion", E.rel]);
+      $("lcSub").textContent = [E.own !== E.n ? E.own : "", `${fmtYear(E.years[0])} – ${fmtYear(E.years[1])}`].filter(Boolean).join(" · ");
+    }
+    $("lcMain").innerHTML = rows2.filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    $("lcMore").innerHTML = (E ? `<dl class="lcfacts"><dt>How it rose</dt><dd>${esc(E.rose)}</dd><dt>How it fell</dt><dd>${esc(E.fell)}</dd>` +
+      (E.after && E.after.length ? `<dt>After it</dt><dd>${esc(E.after.join(", "))}</dd>` : "") + "</dl>" : "") +
+      (P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "");
     api.cardShown();
   }
 
@@ -126,6 +135,7 @@
       try { idx = idx || await getJSON("data/history/index.json"); }
       catch (e) { api.toast("The time machine's map isn't ready yet", 3000); api = null; return false; }
       landFC = { type: "FeatureCollection", features: api.geo().f110 };
+      if (!empires) getJSON("data/empires.json").then(list => { empires = list; list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); }).catch(() => {});
       api.main.overlay = draw;
       api.main.noMarkers = true; api.main.disputes = null; // (no small-country circles or disputed outlines: the states are the map)
       $("tmBar").hidden = false;
