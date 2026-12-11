@@ -101,6 +101,6 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       "French Africa" and "British Raj", so a fair list of 1914's countries needs a hand-checked list of the
       sovereign states and their accepted names first): Countries of 1914, 1938 and 1960 (T5f): the Find and Name countries games on those
       years' maps from E7's data. Otherwise leave it queued.
-- [ ] **E11 Last:** bump `CACHE` to v104, run `make_manifest.py` and `python tests/run.py --full`, and write the
+- [x] **E11 Last:** bump `CACHE` to v104, run `make_manifest.py` and `python tests/run.py --full`, and write the
       review's summary at the top of [EVENING_REVIEW.md](EVENING_REVIEW.md): what's built, decisions to check,
       waiting for data, problems, sizes and disk used. Remove the worktree's temporary files and stop the loop.

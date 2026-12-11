@@ -1,6 +1,31 @@
 # Evening run review (2026-12-11)
 
-The summary goes here at the end of the run (jobs/EVENING.md, item E11).
+## Summary
+
+Everything is on the **`evening1` branch** in the worktree `C:/Documents/Claude/Geography_Game-evening`, one commit
+per item, **not pushed and not merged**. Main's own working tree wasn't touched (it still has another session's 53
+uncommitted files). CACHE is **v104**. **Full tests: 3,753 passed, 1 failed:** the perf startup timing, which fails
+the same way without tonight's changes (this machine). Disk: about 380 MB of new downloads in `tools/downloads/`
+(hist2 330 MB, wars 4 MB, features 45 MB); the app gained about 42 MB (time machine 31 MB raw / ~7.5 MB gzipped,
+landmark photos 4.9 MB, lakes 0.26 MB, the rest small).
+
+**New in the app:** More games › World features › **Lakes** (Find the lake, Name the lakes; 72 lakes, 7 sets, lake
+cards) and More games › History › **Time machine** (states and empires from 3000 BC to 2024, slider, Play, ‹ › to
+the next change, typed years, today's borders, cards with the 43 featured empires' facts).
+
+**New data, not in a game yet:** 123 wars (`data/wars.json`, 5 ongoing), 43 featured empires (`data/empires.json`),
+198 landmarks with 190 free photos (`data/landmarks.json`, `data/landmarks/`).
+
+**Licences:** Cliopatria is CC BY 4.0 (the main map, any build). Correlates of War can't be shipped in any build
+(no redistribution without written permission), so it's reference only, like Brecke's catalog. `tools/sources.py`
+tags all 31 sources, and `--commercial` builds leave out the non-commercial ones (CShapes). Comparison page:
+https://claude.ai/artifact/1FLuSxoJdznZCWZNVkCCzb
+
+**Left queued:** E10 (Countries of 1914/1938/1960, which needs a hand-checked list of the sovereign states first),
+the other ~180 wars, the Wikidata fetch (rate-limited all evening), and the landmark games themselves.
+
+**To try on GitHub Pages after "go":** both new screens on the phone, especially the time machine on the spinning
+globe (its shapes are drawn with d3, not the faster globe pipeline).
 
 ## Done
 
@@ -11,6 +36,7 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   photo with a free licence** (`data/landmarks/<id>.webp`, 480 px, 4.9 MB, each with its credit and licence; loaded
   only when shown, not at install). The 8 without one have no free photo on Commons.
 
+- **E11:** CACHE v104, manifest, full tests (3,753 passed; perf startup failing as on main).
 - **E9 Empire facts:** `tools/empires_facts.py`, **43 featured empires** from Akkad to the Empire of Japan (the
   planned 40 plus the Comanche, Benin and Kongo): their own name in their own script, years, capitals by period,
   largest extent and when, government, languages, religion, how each rose and fell, what came after. Rome, the
@@ -108,6 +134,14 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   The alternative was asking COW for permission (possible later, for the non-commercial build).
 
 ## Waiting for data
+
+- **Wikidata's wars and historical states** (`python tools/fetch_history_wikidata.py all`): the Wikidata Query
+  Service answered every try with "429 Too Many Requests" and asked us to wait 1,000 s each time, and the script
+  gave up after four tries (over an hour). Nothing depends on it yet: it's for adding more wars and checking
+  the states' start and end years. Run it again another day. (The landmarks used Wikipedia's and Wikidata's
+  ordinary APIs instead, which worked.)
+- **Wars:** 123 of the ~300 planned. The 72 battle "part of" names that `build_wars.py` prints are the next ones to add.
+- **E10 Countries of 1914 / 1938 / 1960:** not started (see its note in EVENING.md).
 
 ## Problems
 
