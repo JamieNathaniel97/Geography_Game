@@ -71,7 +71,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       from Cliopatria, historical-basemaps and CShapes (1914 only), side by side. Measure the sizes once simplified and
       packed into era files. Publish the comparison as a private artifact page for the user to look at, and recommend
       a main source in the review.
-- [ ] **E5 Lakes (F1), the first new game:** write `tools/lakes_facts.py` (area, max depth, countries, rivers in and
+- [x] **E5 Lakes (F1), the first new game:** write `tools/lakes_facts.py` (area, max depth, countries, rivers in and
       out, one fact, for every lake in the sets) and `tools/build_lakes_game.py`, which writes `data/lakes-game.json`
       (shapes from Natural Earth 1:10m, packed). Sets: the Great Lakes, the African Great Lakes, the 50 largest, the
       deepest, salt lakes and lakes by continent. Add a "World features" group in More games, with Find the lake and

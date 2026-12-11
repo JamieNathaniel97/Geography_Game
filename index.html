@@ -260,7 +260,9 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <button type="button" data-topic="people"><span>Historical figures<span class="beta">Beta</span></span> <small>›</small></button>
           <button type="button" data-topic="battles"><span>Famous battles<span class="beta">Beta</span></span> <small>›</small></button>
           <button type="button" data-topic="wrecks"><span>Famous shipwrecks<span class="beta">Beta</span></span> <small>›</small></button></div>
-        <div class="cpcol"><span class="label">Misc</span>
+        <div class="cpcol"><span class="label">World features</span>
+          <button type="button" id="lkOpen"><span>Lakes<span class="beta">New</span></span> <small>›</small></button>
+          <span class="label">Misc</span>
           <button type="button" id="apOpen">Airport codes <small>›</small></button></div>
       </div>
       <!-- History games: choose the game and what's in it, then Start (History_games.md) -->
@@ -282,6 +284,19 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <div class="seg wrap" id="hRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
         <button class="btn primary" id="hStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2">History data: Wikidata (CC0) and Wikipedia (CC BY-SA). Portraits: Wikimedia Commons, each with its own credit.</p></div>
+      </div>
+      <!-- Lakes (World_features_games.md, F1): the game, which lakes, the region, then Start -->
+      <div id="lkPanel" hidden>
+        <div class="field"><span class="label">Game</span>
+          <div class="seg" id="lkGame"><button data-v="find" class="on" type="button">Find the lake</button><button data-v="name" type="button">Name the lakes</button></div>
+          <p class="hint2" id="lkGameHint"></p></div>
+        <div class="field"><span class="label">Lakes</span>
+          <div class="seg wrap" id="lkSet" style="grid-template-columns: repeat(2, 1fr)"><button data-v="great" class="on" type="button">The Great Lakes</button><button data-v="african" type="button">African Great Lakes</button><button data-v="largest" type="button">50 largest</button><button data-v="deepest" type="button">20 deepest</button><button data-v="salt" type="button">Salt lakes</button><button data-v="reservoirs" type="button">Reservoirs</button><button data-v="all" type="button">All lakes</button></div>
+          <p class="hint2" id="lkSetHint"></p></div>
+        <div class="field" id="lkRegionField"><span class="label">Region</span>
+          <div class="seg wrap" id="lkRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
+        <button class="btn primary" id="lkStart" type="button">Start</button>
+        <div class="panelfoot"><p class="hint2">Lake shapes: Natural Earth (public domain). Facts: Wikipedia's lake articles.</p></div>
       </div>
       <!-- Airport codes: choose the game, the set and the region, then Start (Misc_games.md) -->
       <div id="apPanel" hidden>

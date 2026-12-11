@@ -4,6 +4,16 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E5 Lakes (F1), the first World features game:** More games now has a **World features** column with **Lakes**
+  (marked New). Find the lake or Name the lakes (Sporcle-style: tap any lake and type), sets The Great Lakes (5,
+  played on North America's map), African Great Lakes (7, Africa's map), 50 largest, 20 deepest, Salt lakes,
+  Reservoirs, All lakes (62 natural), with a region choice for the bigger sets. 72 lakes with hand-written facts
+  (`tools/lakes_facts.py`; area, deepest point, countries, rivers in and out, one fact), shapes from Natural Earth
+  1:10m (`tools/build_lakes_game.py` -> `data/lakes-game.json`, 263 KB, in the offline cache). Lakes are drawn in a
+  water blue over grey countries; small ones get the adaptive circles. After a game, a tap on a lake opens its card.
+  Names without "Lake" count ("Malawi", "Great Bear"), and other names (Lake Nyasa, Lake Rudolf, Lac Léman). New test
+  suite `lakes` (in the quick set): every set, a whole 62-lake Find game tapped lake by lake (62/62), the card, names.
+
 - **E4 Map sources compared:** https://claude.ai/artifact/1FLuSxoJdznZCWZNVkCCzb (five test views; script
   `tools/compare_history_sources.py <downloads> <outdir>`). **Recommendation: Cliopatria is the main map** (CC BY;
   the most accurate states; each shape has its own years; "relation" rows group colonies and vassals under their
@@ -21,6 +31,15 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Decisions to check
 
+- **Lakes:** the Caspian Sea is in (largest lake, salt). Reservoirs are their own set only (not in "All lakes" or the
+  50 largest). The Aral Sea is one answer (its north and south parts together). Lake Eyre's figures are for when it's
+  full. The Great Lakes and African Great Lakes have no region choice (they're played on their continent's map).
+  Name the lakes is the tap-any-and-type game; the 4-choices option is left for later. Lake figures marked
+  `check: True` in `tools/lakes_facts.py` (14, mostly lakes that change size: Urmia, Chad, Aral, Tonlé Sap, Poyang...)
+  need a second look.
+- **Dataset key `lakes`:** the first try used `lk`, which is Sri Lanka's map; the lakes game loaded Sri Lanka's
+  provinces. Renamed. (The airport and lakes games now share `isWorldSet()`; `isAirports()` means only the airports.)
+
 - **A third tag, `ref` (reference only):** Correlates of War's terms forbid commercial use *and* passing the data to
   anyone without the COW director's written permission, so it can't ship even in the non-commercial build. Brecke's
   catalog states no licence. Both are used only to check hand-written war facts; nothing from them goes in the app.
@@ -29,6 +48,10 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 ## Waiting for data
 
 ## Problems
+
+- **Tests: port 8790 is taken** by another session's test server for the main folder (it was left running), so this
+  run's tests used `--port 8795`. With the default port, every page reported to the other server and timed out.
+- **Perf startup** fails (1,057–1,246 ms against 781) with and without tonight's changes: the machine, not the code.
 
 ## Licences and sources
 

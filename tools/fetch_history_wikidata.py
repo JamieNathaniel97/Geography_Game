@@ -51,7 +51,8 @@ def year(t):
 # at least 8 Wikipedia language articles; participants, dates, location, part of
 WARS_Q = """
 SELECT ?w ?wLabel ?start ?end ?pt ?ptLabel ?coord ?partOf ?partOfLabel ?links ?desc WHERE {
-  ?w wdt:P31/wdt:P279* wd:Q198 ; wikibase:sitelinks ?links .
+  { ?w wdt:P31 wd:Q198 } UNION { ?w wdt:P31 ?c . ?c wdt:P279 wd:Q198 }
+  ?w wikibase:sitelinks ?links .
   FILTER(?links >= %d)
   OPTIONAL { ?w wdt:P580 ?start } OPTIONAL { ?w wdt:P582 ?end }
   OPTIONAL { ?w wdt:P585 ?start }

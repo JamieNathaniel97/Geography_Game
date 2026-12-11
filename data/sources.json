@@ -1,0 +1,8 @@
+{
+ "data/lakes-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ }
+}

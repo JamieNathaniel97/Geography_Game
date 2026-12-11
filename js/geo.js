@@ -337,6 +337,28 @@
       borders110: world.borders110, coast50: world.coast50, coast110: world.coast110, lakes: world.lakes, lakes110: world.lakes110,
       clusters: Object.entries(groups).filter(([, m]) => m.length > 1).map(([name, members]) => ({ name, members })), ringPx: DEFAULT_MIN_PX };
   };
+  // Lakes (World_features_games.md, F1; tools/build_lakes_game.py): the lakes chosen for a game on the world map. Each
+  // lake is a part with its own shape, drawn in a water colour (info.fill "lake") over the countries, which are a grey
+  // background; small lakes (under about 0.7° across) get the adaptive circle the small countries have.
+  let lakeData = null;
+  GG.lakeData = async () => (lakeData = lakeData || await getJSON("data/lakes-game.json").then(GG.unpack));
+  GG.loadLakes = async (world, ids) => {
+    const L = await GG.lakeData(), byIso = {}, want = new Set(ids);
+    const shapes = new Map(L.features.map(f => [f.id, f.geometry]));
+    const items = L.lakes.filter(l => want.has(l.id)).map(l => {
+      const c = { ...l, capitals: [], car: false, capLL: [], flagKey: "",
+        info: { kind: "Lake", fill: "lake", area: l.area, depth: l.depth, countries: l.countries, inn: l.inn, out: l.out, fact: l.fact, lk: l.kind, flag: false } };
+      byIso[c.iso] = c;
+      return c;
+    });
+    const feats = items.map(c => ({ type: "Feature", id: c.id, geometry: shapes.get(c.id), c }));
+    prepareParts(feats, new Set(), "", 0.7);
+    const ctx = fs => fs.map(f => ({ ...f, c: null })); // the countries, as background (no part of the game)
+    return { kind: "lakes", countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
+      borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
+      lakes: null, lakes110: null, // (the world map's own lakes would cover the game's)
+      clusters: [], ringPx: DEFAULT_MIN_PX };
+  };
   // Argentina's 23 provinces and the City of Buenos Aires (tools/build_ar.py), with a detail level; the city gets a circle
   GG.loadAR = lakes => loadShapes("data/ar-states.json", "data/ar-parts.json", "ar", "ar/", new Set(["AR-C"]), lakes);
   // Nigeria's 36 states and the FCT (tools/build_ng.py), with a detail level; Lagos (the smallest) gets a circle
