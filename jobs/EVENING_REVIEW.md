@@ -4,6 +4,16 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E8 Wars list (partial: 123 of the ~300 planned):** `tools/wars_extra.py`, 123 wars from the Egyptian–Hittite war
+  (1285 BC) to today, each with its sides (every member's years: Italy joined the First World War in 1915, Russia
+  left in 1917), winner, treaty, deaths as a range, region, why it started and what changed, plain facts only.
+  `tools/build_wars.py` -> `data/wars.json` (71 KB) checks the list and links **131 of the 214 H2 battles** to their
+  war (by the battle's "part of" name within the war's years); it prints the 72 battle "part of" names still without
+  a war in the list, which is a ready-made list of wars to add next. **Five wars are marked ongoing, as of December
+  2026:** the Russo-Ukrainian War, the Yemeni, Myanmar and Sudanese civil wars, and the Gaza war. The four
+  featured ones are complete: the Mongol conquests, the Napoleonic Wars and both world wars (the Roman and British
+  empire stories are empire stories, E9). Not in the app yet (data only).
+
 - **E7 The time machine (prototype):** More games › History › **Time machine** (marked New). The world map (globe
   or flat) with the states and empires of any year from 3000 BC to 2024 drawn over it from Cliopatria, clipped to the
   map's own coastline, names on the ones big enough on screen. The bar: the year (tap it to type "1066" or "44 BC"),
@@ -44,6 +54,12 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   `python tools/sources.py --check-commercial` checks a commercial build.
 
 ## Decisions to check
+
+- **Wars:** 57 of the 123 are marked `check` (mostly death tolls, where histories disagree widely). The **Gaza
+  war** is marked ongoing with no death toll: the October 2025 ceasefire and what followed need checking against the
+  news before the card ships. The **Syrian civil war** ends in December 2024 (the fall of Assad), won by "side a"
+  (the opposition), which is a simplification of a war with many sides. Genocides and atrocities appear only as a
+  line in "what changed" (the Holocaust, Srebrenica), per the default in rule 4b.
 
 - **Time machine:** Cliopatria only for now (no historical-basemaps peoples layer, no CShapes yet: the Americas before
   1500 are mostly empty). It starts at 1914. It uses Learning mode's world map with country borders off. The coarse

@@ -89,7 +89,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       screen in the app (History → Time machine): the uneven slider from 3000 BC to today with era labels, ‹ › to the
       next change, Play with speeds, typing a year, the ghost of today's borders, and a basic polity card (name, years,
       area at that year). Tests: the slider loads every era, and taps hit the right polity. Commit.
-- [ ] **E8 Wars list (T3 data):** write `tools/wars_extra.py`, about 300 wars from 3000 BC to today. Each war has its
+- [x] **E8 Wars list (T3 data):** write `tools/wars_extra.py`, about 300 wars from 3000 BC to today. Each war has its
       sides (with each member's join and leave years), winner, treaty, deaths as a range with its source, links to the
       H2 battles and H1 people, and `ongoing` where it's still being fought. Start from COW, UCDP and Wikidata, and
       check by hand. Then write `tools/build_wars.py`, which writes `data/wars.json`. Featured wars first (rule 4a).

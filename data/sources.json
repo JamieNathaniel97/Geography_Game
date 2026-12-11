@@ -89,5 +89,11 @@
    "wikidata"
   ],
   "commercial": false
+ },
+ "data/wars.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
  }
 }

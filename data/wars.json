@@ -1,0 +1,5388 @@
+[
+{
+"id": "kadesh",
+"name": "Egyptian–Hittite war",
+"start": -1285,
+"end": -1259,
+"sides": [
+[
+{
+"n": "New Kingdom of Egypt",
+"from": -1285,
+"to": -1259
+}
+],
+[
+{
+"n": "Hittite Empire",
+"from": -1285,
+"to": -1259
+}
+]
+],
+"win": "draw",
+"treaty": "Egyptian–Hittite peace treaty (the oldest surviving peace treaty)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Control of Syria and the Levant.",
+"changed": "The border settled near Kadesh; the treaty was sealed with a royal marriage.",
+"battles": [],
+"check": true
+},
+{
+"id": "assyria-israel",
+"name": "Assyrian conquest of Israel",
+"start": -732,
+"end": -720,
+"sides": [
+[
+{
+"n": "Neo-Assyrian Empire",
+"from": -732,
+"to": -720
+}
+],
+[
+{
+"n": "Kingdom of Israel (Samaria)",
+"from": -732,
+"to": -720
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Assyrian expansion into the Levant.",
+"changed": "The northern Kingdom of Israel ended; much of its population was deported.",
+"battles": []
+},
+{
+"id": "greco-persian",
+"name": "Greco-Persian Wars",
+"start": -499,
+"end": -449,
+"sides": [
+[
+{
+"n": "Athens",
+"from": -499,
+"to": -449
+},
+{
+"n": "Sparta",
+"from": -499,
+"to": -449
+},
+{
+"n": "Hellenic League",
+"from": -499,
+"to": -449
+}
+],
+[
+{
+"n": "Achaemenid Empire",
+"from": -499,
+"to": -449
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Callias (disputed)",
+"deaths": [
+100000,
+300000
+],
+"src": "Wikipedia",
+"region": "Europe, Middle East",
+"why": "The Ionian Greek cities' revolt against Persia, which Athens supported.",
+"changed": "Persia's advance into Europe stopped; Athens led the Delian League.",
+"battles": [
+"Q131969",
+"Q31900",
+"Q178850",
+"Q204636"
+],
+"check": true
+},
+{
+"id": "peloponnesian",
+"name": "Peloponnesian War",
+"start": -431,
+"end": -404,
+"sides": [
+[
+{
+"n": "Sparta",
+"from": -431,
+"to": -404
+},
+{
+"n": "Peloponnesian League",
+"from": -431,
+"to": -404
+},
+{
+"n": "Achaemenid Empire",
+"from": -412,
+"to": -404
+}
+],
+[
+{
+"n": "Athens",
+"from": -431,
+"to": -404
+},
+{
+"n": "Delian League",
+"from": -431,
+"to": -404
+}
+]
+],
+"win": "a",
+"treaty": "Athens surrendered",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Rivalry between Athens' empire and Sparta's alliance.",
+"changed": "Athens lost its empire and walls; Sparta led Greece for a time.",
+"battles": []
+},
+{
+"id": "alexander",
+"name": "Wars of Alexander the Great",
+"start": -336,
+"end": -323,
+"sides": [
+[
+{
+"n": "Macedonia",
+"from": -336,
+"to": -323
+},
+{
+"n": "League of Corinth",
+"from": -336,
+"to": -323
+}
+],
+[
+{
+"n": "Achaemenid Empire",
+"from": -336,
+"to": -323
+},
+{
+"n": "Indian kingdoms (Porus)",
+"from": -336,
+"to": -323
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Middle East, Asia",
+"why": "Alexander's campaign to conquer the Persian Empire.",
+"changed": "The Achaemenid Empire fell; Alexander's empire reached the Indus.",
+"battles": [
+"Q179670",
+"Q201526",
+"Q192938"
+]
+},
+{
+"id": "diadochi",
+"name": "Wars of the Diadochi",
+"start": -322,
+"end": -275,
+"sides": [
+[
+{
+"n": "Antigonids",
+"from": -322,
+"to": -275
+}
+],
+[
+{
+"n": "Ptolemies",
+"from": -322,
+"to": -275
+},
+{
+"n": "Seleucids",
+"from": -322,
+"to": -275
+},
+{
+"n": "Cassander",
+"from": -322,
+"to": -275
+},
+{
+"n": "Lysimachus",
+"from": -322,
+"to": -275
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Middle East",
+"why": "Alexander's generals fought over his empire.",
+"changed": "The empire split into the Ptolemaic, Seleucid and Antigonid kingdoms.",
+"battles": []
+},
+{
+"id": "first-punic",
+"name": "First Punic War",
+"start": -264,
+"end": -241,
+"sides": [
+[
+{
+"n": "Roman Republic",
+"from": -264,
+"to": -241
+}
+],
+[
+{
+"n": "Carthage",
+"from": -264,
+"to": -241
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Lutatius",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Africa",
+"why": "Control of Sicily.",
+"changed": "Sicily became Rome's first province; Carthage paid an indemnity.",
+"battles": []
+},
+{
+"id": "kalinga",
+"name": "Kalinga War",
+"start": -262,
+"end": -261,
+"sides": [
+[
+{
+"n": "Maurya Empire",
+"from": -262,
+"to": -261
+}
+],
+[
+{
+"n": "Kalinga",
+"from": -262,
+"to": -261
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+100000,
+250000
+],
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Ashoka's conquest of Kalinga, the last large independent kingdom in eastern India.",
+"changed": "Ashoka took up Buddhism and renounced war, by his own edicts.",
+"battles": [],
+"check": true
+},
+{
+"id": "qin-unification",
+"name": "Qin's wars of unification",
+"start": -230,
+"end": -221,
+"sides": [
+[
+{
+"n": "Qin",
+"from": -230,
+"to": -221
+}
+],
+[
+{
+"n": "Han (state)",
+"from": -230,
+"to": -221
+},
+{
+"n": "Zhao",
+"from": -230,
+"to": -221
+},
+{
+"n": "Wei",
+"from": -230,
+"to": -221
+},
+{
+"n": "Chu",
+"from": -230,
+"to": -221
+},
+{
+"n": "Yan",
+"from": -230,
+"to": -221
+},
+{
+"n": "Qi",
+"from": -230,
+"to": -221
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "The last stage of the Warring States period.",
+"changed": "Qin Shi Huang unified China and became its first emperor.",
+"battles": []
+},
+{
+"id": "second-punic",
+"name": "Second Punic War",
+"start": -218,
+"end": -201,
+"sides": [
+[
+{
+"n": "Roman Republic",
+"from": -218,
+"to": -201
+},
+{
+"n": "Numidia",
+"from": -206,
+"to": -201
+}
+],
+[
+{
+"n": "Carthage",
+"from": -218,
+"to": -201
+},
+{
+"n": "Macedonia",
+"from": -215,
+"to": -205
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Zama",
+"deaths": [
+770000,
+1000000
+],
+"src": "Wikipedia",
+"region": "Europe, Africa",
+"why": "Hannibal's invasion of Italy across the Alps.",
+"changed": "Carthage lost Spain and its navy; Rome ruled the western Mediterranean.",
+"battles": [
+"Q179591",
+"Q200056",
+"Q207250",
+"Q271873"
+],
+"check": true
+},
+{
+"id": "chu-han",
+"name": "Chu–Han Contention",
+"start": -206,
+"end": -202,
+"sides": [
+[
+{
+"n": "Han (Liu Bang)",
+"from": -206,
+"to": -202
+}
+],
+[
+{
+"n": "Western Chu (Xiang Yu)",
+"from": -206,
+"to": -202
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "The struggle for power after the Qin dynasty collapsed.",
+"changed": "The Han dynasty was founded.",
+"battles": [
+"Q1349891"
+]
+},
+{
+"id": "third-punic",
+"name": "Third Punic War",
+"start": -149,
+"end": -146,
+"sides": [
+[
+{
+"n": "Roman Republic",
+"from": -149,
+"to": -146
+}
+],
+[
+{
+"n": "Carthage",
+"from": -149,
+"to": -146
+}
+]
+],
+"win": "a",
+"treaty": "Carthage destroyed",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Rome's decision to destroy Carthage.",
+"changed": "Carthage was razed; its land became the Roman province of Africa.",
+"battles": []
+},
+{
+"id": "gallic",
+"name": "Gallic Wars",
+"start": -58,
+"end": -50,
+"sides": [
+[
+{
+"n": "Roman Republic",
+"from": -58,
+"to": -50
+}
+],
+[
+{
+"n": "Gallic tribes",
+"from": -58,
+"to": -50
+},
+{
+"n": "Germanic tribes",
+"from": -58,
+"to": -50
+},
+{
+"n": "Britons",
+"from": -58,
+"to": -50
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+1000000,
+1000000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Julius Caesar's conquest of Gaul.",
+"changed": "Gaul became Roman; Caesar's power and wealth grew, leading to civil war.",
+"battles": [],
+"check": true
+},
+{
+"id": "caesar-civil",
+"name": "Caesar's Civil War",
+"start": -49,
+"end": -45,
+"sides": [
+[
+{
+"n": "Julius Caesar (Populares)",
+"from": -49,
+"to": -45
+}
+],
+[
+{
+"n": "Pompey and the Optimates",
+"from": -49,
+"to": -45
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Africa",
+"why": "Caesar refused to give up his army and crossed the Rubicon.",
+"changed": "Caesar became dictator for life.",
+"battles": [
+"Q203681"
+]
+},
+{
+"id": "final-republic",
+"name": "Final War of the Roman Republic",
+"start": -32,
+"end": -30,
+"sides": [
+[
+{
+"n": "Octavian (Rome)",
+"from": -32,
+"to": -30
+}
+],
+[
+{
+"n": "Mark Antony",
+"from": -32,
+"to": -30
+},
+{
+"n": "Ptolemaic Egypt",
+"from": -32,
+"to": -30
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Africa",
+"why": "The rivalry between Octavian and Mark Antony with Cleopatra.",
+"changed": "Egypt became Roman; Octavian became Augustus, the first emperor.",
+"battles": [
+"Q160387"
+]
+},
+{
+"id": "jewish-roman",
+"name": "First Jewish–Roman War",
+"start": 66,
+"end": 73,
+"sides": [
+[
+{
+"n": "Roman Empire",
+"from": 66,
+"to": 73
+}
+],
+[
+{
+"n": "Judean rebels",
+"from": 66,
+"to": 73
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+250000,
+1100000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A revolt against Roman rule in Judea.",
+"changed": "Jerusalem and its Second Temple were destroyed in AD 70.",
+"battles": [],
+"check": true
+},
+{
+"id": "dacian",
+"name": "Trajan's Dacian Wars",
+"start": 101,
+"end": 106,
+"sides": [
+[
+{
+"n": "Roman Empire",
+"from": 101,
+"to": 106
+}
+],
+[
+{
+"n": "Dacia",
+"from": 101,
+"to": 106
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Trajan's campaigns against King Decebalus.",
+"changed": "Dacia became a Roman province; Rome reached its largest size soon after (117).",
+"battles": []
+},
+{
+"id": "three-kingdoms",
+"name": "Wars of the Three Kingdoms (China)",
+"start": 220,
+"end": 280,
+"sides": [
+[
+{
+"n": "Cao Wei",
+"from": 220,
+"to": 280
+},
+{
+"n": "Jin",
+"from": 266,
+"to": 280
+}
+],
+[
+{
+"n": "Shu Han",
+"from": 220,
+"to": 263
+},
+{
+"n": "Eastern Wu",
+"from": 220,
+"to": 280
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "The Han dynasty's fall split China into three states.",
+"changed": "The Jin dynasty reunited China in 280.",
+"battles": []
+},
+{
+"id": "roman-sasanian",
+"name": "Roman–Sasanian wars",
+"start": 230,
+"end": 628,
+"sides": [
+[
+{
+"n": "Roman Empire",
+"from": 230,
+"to": 628
+},
+{
+"n": "Eastern Roman Empire",
+"from": 395,
+"to": 628
+}
+],
+[
+{
+"n": "Sasanian Empire",
+"from": 230,
+"to": 628
+}
+]
+],
+"win": "draw",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Rivalry over Mesopotamia, Armenia and the Caucasus.",
+"changed": "Both empires were exhausted just before the Arab conquests.",
+"battles": []
+},
+{
+"id": "gothic-376",
+"name": "Gothic War (376–382)",
+"start": 376,
+"end": 382,
+"sides": [
+[
+{
+"n": "Goths",
+"from": 376,
+"to": 382
+}
+],
+[
+{
+"n": "Roman Empire",
+"from": 376,
+"to": 382
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Goths let into the empire rebelled over their treatment.",
+"changed": "Emperor Valens was killed at Adrianople (378); Goths settled inside the empire.",
+"battles": []
+},
+{
+"id": "hunnic",
+"name": "Hunnic invasions of Europe",
+"start": 434,
+"end": 453,
+"sides": [
+[
+{
+"n": "Huns (Attila)",
+"from": 434,
+"to": 453
+}
+],
+[
+{
+"n": "Western Roman Empire",
+"from": 434,
+"to": 453
+},
+{
+"n": "Eastern Roman Empire",
+"from": 434,
+"to": 453
+},
+{
+"n": "Visigoths",
+"from": 434,
+"to": 453
+}
+]
+],
+"win": "b",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Attila's raids across the Danube, into Gaul and Italy.",
+"changed": "The Hunnic empire collapsed after Attila's death in 453.",
+"battles": []
+},
+{
+"id": "gothic-535",
+"name": "Gothic War (535–554)",
+"start": 535,
+"end": 554,
+"sides": [
+[
+{
+"n": "Eastern Roman Empire",
+"from": 535,
+"to": 554
+}
+],
+[
+{
+"n": "Ostrogothic Kingdom",
+"from": 535,
+"to": 554
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Justinian's campaign to retake Italy.",
+"changed": "Italy returned to the empire, ruined; the Lombards invaded in 568.",
+"battles": []
+},
+{
+"id": "muslim-conquests",
+"name": "Early Muslim conquests",
+"start": 622,
+"end": 750,
+"sides": [
+[
+{
+"n": "Rashidun Caliphate",
+"from": 622,
+"to": 750
+},
+{
+"n": "Umayyad Caliphate",
+"from": 661,
+"to": 750
+}
+],
+[
+{
+"n": "Eastern Roman Empire",
+"from": 622,
+"to": 750
+},
+{
+"n": "Sasanian Empire",
+"from": 622,
+"to": 651
+},
+{
+"n": "Visigothic Kingdom",
+"from": 711,
+"to": 718
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East, Africa, Europe, Asia",
+"why": "The expansion of the caliphate after Muhammad.",
+"changed": "The Sasanian Empire fell; the caliphate ran from Spain to the Indus.",
+"battles": [
+"Q486124",
+"Q173077",
+"Q488278",
+"Q194226",
+"Q826083",
+"Q27900",
+"Q1639459",
+"Q836844",
+"H-BattleofYarmouk"
+]
+},
+{
+"id": "first-fitna",
+"name": "First Fitna",
+"start": 656,
+"end": 661,
+"sides": [
+[
+{
+"n": "Mu'awiya (Umayyads)",
+"from": 656,
+"to": 661
+}
+],
+[
+{
+"n": "Ali (Rashidun Caliphate)",
+"from": 656,
+"to": 661
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A civil war over the succession to the caliphate.",
+"changed": "The Umayyad Caliphate was founded; the Sunni–Shia split began.",
+"battles": [
+"Q1133574",
+"Q735876"
+]
+},
+{
+"id": "reconquista",
+"name": "Reconquista",
+"start": 718,
+"end": 1492,
+"sides": [
+[
+{
+"n": "Christian kingdoms of Iberia",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Castile",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Aragon",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Portugal",
+"from": 718,
+"to": 1492
+}
+],
+[
+{
+"n": "Umayyad Caliphate",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Taifas",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Almoravids",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Almohads",
+"from": 718,
+"to": 1492
+},
+{
+"n": "Emirate of Granada",
+"from": 718,
+"to": 1492
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Christian kingdoms' wars to take Iberia from Muslim states.",
+"changed": "Granada fell in 1492; Spain was united under Ferdinand and Isabella.",
+"battles": [
+"Q957186"
+]
+},
+{
+"id": "talas",
+"name": "Abbasid–Tang conflict (Battle of Talas)",
+"start": 751,
+"end": 751,
+"sides": [
+[
+{
+"n": "Abbasid Caliphate",
+"from": 751,
+"to": 751
+},
+{
+"n": "Karluks",
+"from": 751,
+"to": 751
+}
+],
+[
+{
+"n": "Tang dynasty",
+"from": 751,
+"to": 751
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Rivalry over Central Asia.",
+"changed": "Tang China's westward expansion stopped.",
+"battles": []
+},
+{
+"id": "charlemagne",
+"name": "Saxon Wars",
+"start": 772,
+"end": 804,
+"sides": [
+[
+{
+"n": "Frankish Kingdom (Charlemagne)",
+"from": 772,
+"to": 804
+}
+],
+[
+{
+"n": "Saxons",
+"from": 772,
+"to": 804
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Charlemagne's conquest and forced conversion of the Saxons.",
+"changed": "Saxony became part of the Frankish empire.",
+"battles": []
+},
+{
+"id": "viking-britain",
+"name": "Viking invasions of England",
+"start": 793,
+"end": 1066,
+"sides": [
+[
+{
+"n": "Vikings",
+"from": 793,
+"to": 1066
+},
+{
+"n": "Great Heathen Army",
+"from": 865,
+"to": 878
+},
+{
+"n": "Denmark",
+"from": 793,
+"to": 1066
+}
+],
+[
+{
+"n": "Anglo-Saxon kingdoms",
+"from": 793,
+"to": 1066
+},
+{
+"n": "Wessex",
+"from": 793,
+"to": 1066
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Raids, then conquest and settlement.",
+"changed": "The Danelaw; a Danish king, Cnut, ruled England from 1016 to 1035.",
+"battles": [
+"Q203225"
+]
+},
+{
+"id": "byzantine-seljuk",
+"name": "Byzantine–Seljuk wars",
+"start": 1048,
+"end": 1308,
+"sides": [
+[
+{
+"n": "Seljuk Empire",
+"from": 1048,
+"to": 1308
+},
+{
+"n": "Sultanate of Rum",
+"from": 1048,
+"to": 1308
+}
+],
+[
+{
+"n": "Byzantine Empire",
+"from": 1048,
+"to": 1308
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Turkish expansion into Anatolia.",
+"changed": "After Manzikert (1071) most of Anatolia became Turkish.",
+"battles": [
+"Q200032"
+]
+},
+{
+"id": "norman-conquest",
+"name": "Norman conquest of England",
+"start": 1066,
+"end": 1071,
+"sides": [
+[
+{
+"n": "Duchy of Normandy",
+"from": 1066,
+"to": 1071
+}
+],
+[
+{
+"n": "Kingdom of England",
+"from": 1066,
+"to": 1071
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "William of Normandy's claim to the English throne.",
+"changed": "A Norman king and nobility ruled England.",
+"battles": [
+"Q83224"
+]
+},
+{
+"id": "first-crusade",
+"name": "First Crusade",
+"start": 1096,
+"end": 1099,
+"sides": [
+[
+{
+"n": "Crusaders",
+"from": 1096,
+"to": 1099
+},
+{
+"n": "Byzantine Empire",
+"from": 1096,
+"to": 1099
+}
+],
+[
+{
+"n": "Seljuk Turks",
+"from": 1096,
+"to": 1099
+},
+{
+"n": "Fatimid Caliphate",
+"from": 1096,
+"to": 1099
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A papal call to retake Jerusalem.",
+"changed": "The crusader states, including the Kingdom of Jerusalem, were founded.",
+"battles": [
+"Q456993"
+]
+},
+{
+"id": "third-crusade",
+"name": "Third Crusade",
+"start": 1189,
+"end": 1192,
+"sides": [
+[
+{
+"n": "England",
+"from": 1189,
+"to": 1192
+},
+{
+"n": "France",
+"from": 1189,
+"to": 1192
+},
+{
+"n": "Holy Roman Empire",
+"from": 1189,
+"to": 1192
+}
+],
+[
+{
+"n": "Ayyubid Sultanate (Saladin)",
+"from": 1189,
+"to": 1192
+}
+]
+],
+"win": "draw",
+"treaty": "Treaty of Jaffa",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Saladin had taken Jerusalem (1187).",
+"changed": "Jerusalem stayed Ayyubid, open to Christian pilgrims; the crusaders kept the coast.",
+"battles": []
+},
+{
+"id": "mongol-conquests",
+"name": "Mongol invasions and conquests",
+"start": 1206,
+"end": 1368,
+"sides": [
+[
+{
+"n": "Mongol Empire",
+"from": 1206,
+"to": 1368
+},
+{
+"n": "Golden Horde",
+"from": 1240,
+"to": 1368
+},
+{
+"n": "Ilkhanate",
+"from": 1256,
+"to": 1368
+},
+{
+"n": "Yuan dynasty",
+"from": 1271,
+"to": 1368
+}
+],
+[
+{
+"n": "Jin dynasty",
+"from": 1206,
+"to": 1234
+},
+{
+"n": "Khwarazmian Empire",
+"from": 1206,
+"to": 1231
+},
+{
+"n": "Kievan Rus'",
+"from": 1206,
+"to": 1240
+},
+{
+"n": "Abbasid Caliphate",
+"from": 1206,
+"to": 1258
+},
+{
+"n": "Song dynasty",
+"from": 1206,
+"to": 1279
+},
+{
+"n": "Kingdom of Hungary",
+"from": 1241,
+"to": 1242
+},
+{
+"n": "Mamluk Sultanate",
+"from": 1260,
+"to": 1368
+}
+]
+],
+"win": "a",
+"treaty": [
+30000000,
+60000000
+],
+"deaths": null,
+"src": "Wikipedia",
+"region": "Asia, Europe, Middle East",
+"why": "Genghis Khan united the Mongol tribes (1206) and led them out of the steppe.",
+"changed": "The largest contiguous land empire in history, from Korea to Hungary; it split into four khanates after 1260.",
+"battles": [
+"Q369560",
+"Q570204",
+"Q705874"
+],
+"featured": true,
+"check": true
+},
+{
+"id": "scottish-independence",
+"name": "Wars of Scottish Independence",
+"start": 1296,
+"end": 1357,
+"sides": [
+[
+{
+"n": "Kingdom of Scotland",
+"from": 1296,
+"to": 1357
+}
+],
+[
+{
+"n": "Kingdom of England",
+"from": 1296,
+"to": 1357
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Berwick (1357)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Edward I's attempt to rule Scotland.",
+"changed": "Scotland stayed independent.",
+"battles": [
+"Q222520",
+"Q589318",
+"Q499626"
+]
+},
+{
+"id": "hundred-years",
+"name": "Hundred Years' War",
+"start": 1337,
+"end": 1453,
+"sides": [
+[
+{
+"n": "Kingdom of France",
+"from": 1337,
+"to": 1453
+},
+{
+"n": "Scotland",
+"from": 1337,
+"to": 1453
+}
+],
+[
+{
+"n": "Kingdom of England",
+"from": 1337,
+"to": 1453
+},
+{
+"n": "Burgundy",
+"from": 1419,
+"to": 1435
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+2300000,
+3500000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "English kings' claims to the French throne and lands in France.",
+"changed": "England lost all of France but Calais.",
+"battles": [
+"Q188495",
+"Q201692",
+"Q27759"
+],
+"check": true
+},
+{
+"id": "timur",
+"name": "Conquests of Timur",
+"start": 1370,
+"end": 1405,
+"sides": [
+[
+{
+"n": "Timurid Empire",
+"from": 1370,
+"to": 1405
+}
+],
+[
+{
+"n": "Golden Horde",
+"from": 1370,
+"to": 1405
+},
+{
+"n": "Delhi Sultanate",
+"from": 1370,
+"to": 1405
+},
+{
+"n": "Ottoman Empire",
+"from": 1370,
+"to": 1405
+},
+{
+"n": "Mamluk Sultanate",
+"from": 1370,
+"to": 1405
+}
+]
+],
+"win": "a",
+"treaty": [
+8000000,
+20000000
+],
+"deaths": null,
+"src": "Wikipedia",
+"region": "Asia, Middle East",
+"why": "Timur's campaigns to rebuild the Mongol empire.",
+"changed": "Delhi sacked (1398); the Ottoman sultan Bayezid captured at Ankara (1402).",
+"battles": [
+"Q209387"
+],
+"check": true
+},
+{
+"id": "polish-teutonic",
+"name": "Polish–Lithuanian–Teutonic War",
+"start": 1409,
+"end": 1411,
+"sides": [
+[
+{
+"n": "Kingdom of Poland",
+"from": 1409,
+"to": 1411
+},
+{
+"n": "Grand Duchy of Lithuania",
+"from": 1409,
+"to": 1411
+}
+],
+[
+{
+"n": "Teutonic Order",
+"from": 1409,
+"to": 1411
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Thorn (1411)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Control of Samogitia and the Baltic coast.",
+"changed": "The Teutonic Order's power declined after Grunwald (1410).",
+"battles": [
+"Q33570"
+]
+},
+{
+"id": "aztec-expansion",
+"name": "Aztec Triple Alliance wars",
+"start": 1428,
+"end": 1519,
+"sides": [
+[
+{
+"n": "Aztec Triple Alliance",
+"from": 1428,
+"to": 1519
+}
+],
+[
+{
+"n": "Tlaxcala",
+"from": 1428,
+"to": 1519
+},
+{
+"n": "Purépecha",
+"from": 1428,
+"to": 1519
+},
+{
+"n": "other Mesoamerican states",
+"from": 1428,
+"to": 1519
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Triple Alliance's expansion across central Mexico.",
+"changed": "An empire of tribute states; Tlaxcala stayed free and later sided with Spain.",
+"battles": []
+},
+{
+"id": "inca-expansion",
+"name": "Inca expansion",
+"start": 1438,
+"end": 1527,
+"sides": [
+[
+{
+"n": "Inca Empire",
+"from": 1438,
+"to": 1527
+}
+],
+[
+{
+"n": "Chanka",
+"from": 1438,
+"to": 1527
+},
+{
+"n": "Chimú",
+"from": 1438,
+"to": 1527
+},
+{
+"n": "other Andean states",
+"from": 1438,
+"to": 1527
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Pachacuti and his heirs' conquests.",
+"changed": "The largest empire in the Americas, along the Andes.",
+"battles": []
+},
+{
+"id": "ottoman-byzantine",
+"name": "Ottoman conquest of Constantinople",
+"start": 1453,
+"end": 1453,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1453,
+"to": 1453
+}
+],
+[
+{
+"n": "Byzantine Empire",
+"from": 1453,
+"to": 1453
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Mehmed II's siege of the last Byzantine city.",
+"changed": "The Byzantine Empire ended; Constantinople became the Ottoman capital.",
+"battles": []
+},
+{
+"id": "roses",
+"name": "Wars of the Roses",
+"start": 1455,
+"end": 1487,
+"sides": [
+[
+{
+"n": "House of Lancaster",
+"from": 1455,
+"to": 1487
+},
+{
+"n": "House of Tudor",
+"from": 1485,
+"to": 1487
+}
+],
+[
+{
+"n": "House of York",
+"from": 1455,
+"to": 1487
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Rival branches of the royal family fought for the English throne.",
+"changed": "Henry VII founded the Tudor dynasty.",
+"battles": [
+"Q222013"
+]
+},
+{
+"id": "italian-wars",
+"name": "Italian Wars",
+"start": 1494,
+"end": 1559,
+"sides": [
+[
+{
+"n": "Habsburg Spain",
+"from": 1494,
+"to": 1559
+},
+{
+"n": "Holy Roman Empire",
+"from": 1494,
+"to": 1559
+}
+],
+[
+{
+"n": "Kingdom of France",
+"from": 1494,
+"to": 1559
+},
+{
+"n": "Ottoman Empire",
+"from": 1536,
+"to": 1559
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Cateau-Cambrésis",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "France and the Habsburgs fought over Italy.",
+"changed": "Spain dominated Italy.",
+"battles": []
+},
+{
+"id": "spanish-aztec",
+"name": "Spanish conquest of the Aztec Empire",
+"start": 1519,
+"end": 1521,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1519,
+"to": 1521
+},
+{
+"n": "Tlaxcala",
+"from": 1519,
+"to": 1521
+},
+{
+"n": "other native allies",
+"from": 1519,
+"to": 1521
+}
+],
+[
+{
+"n": "Aztec Triple Alliance",
+"from": 1519,
+"to": 1521
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Hernán Cortés's expedition into Mexico.",
+"changed": "Tenochtitlan fell (1521) and became Mexico City, capital of New Spain.",
+"battles": []
+},
+{
+"id": "ottoman-habsburg",
+"name": "Ottoman–Habsburg wars",
+"start": 1526,
+"end": 1791,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1526,
+"to": 1791
+}
+],
+[
+{
+"n": "Habsburg Monarchy",
+"from": 1526,
+"to": 1791
+},
+{
+"n": "Holy Roman Empire",
+"from": 1526,
+"to": 1791
+}
+]
+],
+"win": "b",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Rivalry over Hungary and central Europe.",
+"changed": "The Ottomans reached Vienna twice (1529, 1683), then lost Hungary (1699).",
+"battles": [
+"Q178510",
+"Q58732"
+]
+},
+{
+"id": "spanish-inca",
+"name": "Spanish conquest of the Inca Empire",
+"start": 1532,
+"end": 1572,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1532,
+"to": 1572
+},
+{
+"n": "native allies",
+"from": 1532,
+"to": 1572
+}
+],
+[
+{
+"n": "Inca Empire",
+"from": 1532,
+"to": 1572
+},
+{
+"n": "Neo-Inca State",
+"from": 1537,
+"to": 1572
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Francisco Pizarro's expedition, during an Inca civil war.",
+"changed": "Peru became Spanish; the last Inca stronghold fell in 1572.",
+"battles": [
+"Q1425362"
+]
+},
+{
+"id": "sekigahara",
+"name": "Sengoku unification wars",
+"start": 1560,
+"end": 1615,
+"sides": [
+[
+{
+"n": "Oda, Toyotomi, Tokugawa",
+"from": 1560,
+"to": 1615
+}
+],
+[
+{
+"n": "rival daimyo",
+"from": 1560,
+"to": 1615
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Japan's warlords fought for control.",
+"changed": "After Sekigahara (1600) the Tokugawa shogunate ruled Japan until 1868.",
+"battles": []
+},
+{
+"id": "eighty-years",
+"name": "Eighty Years' War",
+"start": 1568,
+"end": 1648,
+"sides": [
+[
+{
+"n": "Dutch Republic",
+"from": 1568,
+"to": 1648
+}
+],
+[
+{
+"n": "Habsburg Spain",
+"from": 1568,
+"to": 1648
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Münster",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Dutch revolt against Spanish rule.",
+"changed": "The Dutch Republic was recognised as independent.",
+"battles": []
+},
+{
+"id": "anglo-spanish",
+"name": "Anglo-Spanish War (1585–1604)",
+"start": 1585,
+"end": 1604,
+"sides": [
+[
+{
+"n": "England",
+"from": 1585,
+"to": 1604
+},
+{
+"n": "Dutch Republic",
+"from": 1585,
+"to": 1604
+}
+],
+[
+{
+"n": "Spain",
+"from": 1585,
+"to": 1604
+}
+]
+],
+"win": "draw",
+"treaty": "Treaty of London (1604)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Atlantic",
+"why": "Religious and colonial rivalry.",
+"changed": "The Spanish Armada failed (1588); the war ended without change.",
+"battles": []
+},
+{
+"id": "imjin",
+"name": "Imjin War",
+"start": 1592,
+"end": 1598,
+"sides": [
+[
+{
+"n": "Joseon",
+"from": 1592,
+"to": 1598
+},
+{
+"n": "Ming dynasty",
+"from": 1592,
+"to": 1598
+}
+],
+[
+{
+"n": "Japan (Toyotomi Hideyoshi)",
+"from": 1592,
+"to": 1598
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+1000000,
+2000000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Hideyoshi's invasion of Korea, aiming at China.",
+"changed": "Japan withdrew after Hideyoshi's death; Korea was devastated.",
+"battles": [],
+"check": true
+},
+{
+"id": "thirty-years",
+"name": "Thirty Years' War",
+"start": 1618,
+"end": 1648,
+"sides": [
+[
+{
+"n": "Sweden",
+"from": 1630,
+"to": 1648
+},
+{
+"n": "France",
+"from": 1635,
+"to": 1648
+},
+{
+"n": "Dutch Republic",
+"from": 1618,
+"to": 1648
+},
+{
+"n": "Protestant German states",
+"from": 1618,
+"to": 1648
+},
+{
+"n": "Denmark–Norway",
+"from": 1625,
+"to": 1629
+},
+{
+"n": "Bohemia",
+"from": 1618,
+"to": 1620
+}
+],
+[
+{
+"n": "Holy Roman Empire (Habsburg)",
+"from": 1618,
+"to": 1648
+},
+{
+"n": "Spain",
+"from": 1618,
+"to": 1648
+},
+{
+"n": "Catholic League",
+"from": 1618,
+"to": 1648
+},
+{
+"n": "Bavaria",
+"from": 1618,
+"to": 1648
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Westphalia",
+"deaths": [
+4500000,
+8000000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A religious and political conflict inside the Holy Roman Empire that drew in most of Europe.",
+"changed": "The Peace of Westphalia: Swiss and Dutch independence recognised; the German states' sovereignty grew.",
+"battles": [
+"H-BattleofLützen1632"
+],
+"check": true
+},
+{
+"id": "ming-qing",
+"name": "Transition from Ming to Qing",
+"start": 1618,
+"end": 1683,
+"sides": [
+[
+{
+"n": "Later Jin / Qing dynasty",
+"from": 1618,
+"to": 1683
+}
+],
+[
+{
+"n": "Ming dynasty",
+"from": 1618,
+"to": 1683
+},
+{
+"n": "Southern Ming",
+"from": 1618,
+"to": 1683
+},
+{
+"n": "Shun dynasty",
+"from": 1618,
+"to": 1683
+},
+{
+"n": "Kingdom of Tungning",
+"from": 1661,
+"to": 1683
+}
+]
+],
+"win": "a",
+"treaty": [
+25000000,
+25000000
+],
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "The Manchu conquest of China.",
+"changed": "The Qing dynasty ruled China until 1912.",
+"battles": [],
+"check": true
+},
+{
+"id": "english-civil",
+"name": "Wars of the Three Kingdoms (English Civil War)",
+"start": 1639,
+"end": 1651,
+"sides": [
+[
+{
+"n": "Parliamentarians",
+"from": 1639,
+"to": 1651
+},
+{
+"n": "Scottish Covenanters",
+"from": 1639,
+"to": 1651
+}
+],
+[
+{
+"n": "Royalists",
+"from": 1639,
+"to": 1651
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+200000,
+300000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Charles I's conflict with Parliament.",
+"changed": "Charles I was executed (1649); England was a republic until 1660.",
+"battles": [],
+"check": true
+},
+{
+"id": "great-turkish",
+"name": "Great Turkish War",
+"start": 1683,
+"end": 1699,
+"sides": [
+[
+{
+"n": "Holy League (Habsburg Monarchy, Poland–Lithuania, Venice; Russia from 1686)",
+"from": 1683,
+"to": 1699
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1683,
+"to": 1699
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Karlowitz",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Ottoman siege of Vienna (1683).",
+"changed": "The Ottomans lost Hungary and Transylvania.",
+"battles": []
+},
+{
+"id": "great-northern",
+"name": "Great Northern War",
+"start": 1700,
+"end": 1721,
+"sides": [
+[
+{
+"n": "Russia",
+"from": 1700,
+"to": 1721
+},
+{
+"n": "Denmark–Norway",
+"from": 1700,
+"to": 1721
+},
+{
+"n": "Saxony",
+"from": 1700,
+"to": 1721
+},
+{
+"n": "Poland–Lithuania",
+"from": 1700,
+"to": 1721
+}
+],
+[
+{
+"n": "Sweden",
+"from": 1700,
+"to": 1721
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Nystad",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A coalition against Sweden's control of the Baltic.",
+"changed": "Russia became the great power of the Baltic; Sweden's empire ended.",
+"battles": [
+"Q152486",
+"Q155726"
+]
+},
+{
+"id": "spanish-succession",
+"name": "War of the Spanish Succession",
+"start": 1701,
+"end": 1714,
+"sides": [
+[
+{
+"n": "Grand Alliance (Britain, Dutch Republic, Habsburg Monarchy)",
+"from": 1701,
+"to": 1714
+}
+],
+[
+{
+"n": "France",
+"from": 1701,
+"to": 1714
+},
+{
+"n": "Bourbon Spain",
+"from": 1701,
+"to": 1714
+}
+]
+],
+"win": "draw",
+"treaty": "Treaties of Utrecht and Rastatt",
+"deaths": [
+400000,
+1250000
+],
+"src": "Wikipedia",
+"region": "Europe, North America",
+"why": "Who would inherit the Spanish throne.",
+"changed": "A Bourbon king for Spain, never to unite with France; Britain gained Gibraltar and Minorca.",
+"battles": [
+"Q154635"
+],
+"check": true
+},
+{
+"id": "austrian-succession",
+"name": "War of the Austrian Succession",
+"start": 1740,
+"end": 1748,
+"sides": [
+[
+{
+"n": "Habsburg Monarchy",
+"from": 1740,
+"to": 1748
+},
+{
+"n": "Great Britain",
+"from": 1740,
+"to": 1748
+},
+{
+"n": "Dutch Republic",
+"from": 1740,
+"to": 1748
+}
+],
+[
+{
+"n": "Prussia",
+"from": 1740,
+"to": 1748
+},
+{
+"n": "France",
+"from": 1740,
+"to": 1748
+},
+{
+"n": "Spain",
+"from": 1740,
+"to": 1748
+},
+{
+"n": "Bavaria",
+"from": 1740,
+"to": 1748
+}
+]
+],
+"win": "draw",
+"treaty": "Treaty of Aix-la-Chapelle",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, India, North America",
+"why": "Maria Theresa's right to inherit the Habsburg lands.",
+"changed": "Prussia kept Silesia.",
+"battles": []
+},
+{
+"id": "plassey",
+"name": "Carnatic Wars",
+"start": 1746,
+"end": 1763,
+"sides": [
+[
+{
+"n": "British East India Company",
+"from": 1746,
+"to": 1763
+}
+],
+[
+{
+"n": "French East India Company",
+"from": 1746,
+"to": 1763
+},
+{
+"n": "Nawabs of Bengal and the Carnatic",
+"from": 1746,
+"to": 1763
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Anglo-French rivalry in India.",
+"changed": "The Company became the leading power in India after Plassey (1757).",
+"battles": []
+},
+{
+"id": "seven-years",
+"name": "Seven Years' War",
+"start": 1756,
+"end": 1763,
+"sides": [
+[
+{
+"n": "Great Britain",
+"from": 1756,
+"to": 1763
+},
+{
+"n": "Prussia",
+"from": 1756,
+"to": 1763
+},
+{
+"n": "Portugal",
+"from": 1762,
+"to": 1763
+},
+{
+"n": "Hanover",
+"from": 1756,
+"to": 1763
+}
+],
+[
+{
+"n": "France",
+"from": 1756,
+"to": 1763
+},
+{
+"n": "Habsburg Monarchy",
+"from": 1756,
+"to": 1763
+},
+{
+"n": "Russia",
+"from": 1756,
+"to": 1762
+},
+{
+"n": "Spain",
+"from": 1762,
+"to": 1763
+},
+{
+"n": "Sweden",
+"from": 1756,
+"to": 1763
+}
+]
+],
+"win": "a",
+"treaty": "Treaties of Paris and Hubertusburg",
+"deaths": [
+868000,
+1400000
+],
+"src": "Wikipedia",
+"region": "Europe, North America, India, Africa",
+"why": "Colonial rivalry between Britain and France and the Austro-Prussian quarrel over Silesia.",
+"changed": "Britain took Canada and much of India from France; Prussia kept Silesia.",
+"battles": [
+"Q311726"
+],
+"check": true
+},
+{
+"id": "american-revolution",
+"name": "American Revolutionary War",
+"start": 1775,
+"end": 1783,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1775,
+"to": 1783
+},
+{
+"n": "France",
+"from": 1778,
+"to": 1783
+},
+{
+"n": "Spain",
+"from": 1779,
+"to": 1783
+},
+{
+"n": "Dutch Republic",
+"from": 1780,
+"to": 1783
+}
+],
+[
+{
+"n": "Great Britain",
+"from": 1775,
+"to": 1783
+},
+{
+"n": "German auxiliaries",
+"from": 1775,
+"to": 1783
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Paris (1783)",
+"deaths": [
+70000,
+110000
+],
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Thirteen Colonies' revolt against British taxes and rule.",
+"changed": "The United States became independent.",
+"battles": [
+"Q459447",
+"Q778010",
+"Q334029",
+"Q846674"
+],
+"check": true
+},
+{
+"id": "haitian-revolution",
+"name": "Haitian Revolution",
+"start": 1791,
+"end": 1804,
+"sides": [
+[
+{
+"n": "Haitian revolutionaries",
+"from": 1791,
+"to": 1804
+}
+],
+[
+{
+"n": "France",
+"from": 1791,
+"to": 1804
+},
+{
+"n": "Britain",
+"from": 1793,
+"to": 1798
+},
+{
+"n": "Spain",
+"from": 1793,
+"to": 1795
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+200000,
+350000
+],
+"src": "Wikipedia",
+"region": "Caribbean",
+"why": "A revolt of enslaved people in Saint-Domingue.",
+"changed": "Haiti became the first independent state founded by formerly enslaved people (1804).",
+"battles": [],
+"check": true
+},
+{
+"id": "french-revolutionary",
+"name": "French Revolutionary Wars",
+"start": 1792,
+"end": 1802,
+"sides": [
+[
+{
+"n": "France",
+"from": 1792,
+"to": 1802
+}
+],
+[
+{
+"n": "First and Second Coalitions (Austria, Prussia, Britain, Russia, Spain...)",
+"from": 1792,
+"to": 1802
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Amiens",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Middle East",
+"why": "Europe's monarchies against the French Revolution.",
+"changed": "France gained Belgium and the Rhineland and sister republics.",
+"battles": [
+"Q243979",
+"Q332543"
+]
+},
+{
+"id": "napoleonic",
+"name": "Napoleonic Wars",
+"start": 1803,
+"end": 1815,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Austria",
+"from": 1805,
+"to": 1809
+},
+{
+"n": "Austria",
+"from": 1813,
+"to": 1815
+},
+{
+"n": "Russia",
+"from": 1805,
+"to": 1807
+},
+{
+"n": "Russia",
+"from": 1812,
+"to": 1815
+},
+{
+"n": "Prussia",
+"from": 1806,
+"to": 1807
+},
+{
+"n": "Prussia",
+"from": 1813,
+"to": 1815
+},
+{
+"n": "Spain",
+"from": 1808,
+"to": 1815
+},
+{
+"n": "Portugal",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Sweden",
+"from": 1803,
+"to": 1815
+}
+],
+[
+{
+"n": "French Empire",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Confederation of the Rhine",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Kingdom of Italy",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Duchy of Warsaw",
+"from": 1803,
+"to": 1815
+},
+{
+"n": "Denmark–Norway",
+"from": 1803,
+"to": 1815
+}
+]
+],
+"win": "a",
+"treaty": "Congress of Vienna",
+"deaths": [
+3500000,
+7000000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Coalitions of European powers against Napoleon's France.",
+"changed": "Napoleon was exiled; the Congress of Vienna redrew Europe; the Holy Roman Empire had ended (1806).",
+"battles": [
+"Q48314",
+"Q171416",
+"Q134114",
+"Q151005",
+"Q184320",
+"Q154426",
+"Q331347"
+],
+"featured": true,
+"check": true
+},
+{
+"id": "latin-american-independence",
+"name": "Spanish American wars of independence",
+"start": 1808,
+"end": 1833,
+"sides": [
+[
+{
+"n": "Patriots (Bolívar, San Martín, Hidalgo...)",
+"from": 1808,
+"to": 1833
+}
+],
+[
+{
+"n": "Spain",
+"from": 1808,
+"to": 1833
+},
+{
+"n": "Royalists",
+"from": 1808,
+"to": 1833
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+600000,
+600000
+],
+"src": "Wikipedia",
+"region": "South America, North America",
+"why": "Revolts in Spain's American colonies after Napoleon took Spain.",
+"changed": "Most of Spanish America became independent republics.",
+"battles": [
+"Q934157",
+"Q1425658"
+],
+"check": true
+},
+{
+"id": "1812",
+"name": "War of 1812",
+"start": 1812,
+"end": 1815,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1812,
+"to": 1815
+}
+],
+[
+{
+"n": "United Kingdom",
+"from": 1812,
+"to": 1815
+},
+{
+"n": "Canadian colonies",
+"from": 1812,
+"to": 1815
+},
+{
+"n": "Tecumseh's Confederacy",
+"from": 1812,
+"to": 1815
+}
+]
+],
+"win": "draw",
+"treaty": "Treaty of Ghent",
+"deaths": [
+15000,
+20000
+],
+"src": "Wikipedia",
+"region": "North America",
+"why": "British trade restrictions and impressment of US sailors.",
+"changed": "Borders unchanged; Canada stayed British.",
+"battles": [
+"Q41894"
+],
+"check": true
+},
+{
+"id": "greek-independence",
+"name": "Greek War of Independence",
+"start": 1821,
+"end": 1829,
+"sides": [
+[
+{
+"n": "Greek revolutionaries",
+"from": 1821,
+"to": 1829
+},
+{
+"n": "United Kingdom",
+"from": 1827,
+"to": 1829
+},
+{
+"n": "France",
+"from": 1827,
+"to": 1829
+},
+{
+"n": "Russia",
+"from": 1827,
+"to": 1829
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1821,
+"to": 1829
+},
+{
+"n": "Egypt",
+"from": 1821,
+"to": 1829
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Adrianople, London Protocol",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A revolt against Ottoman rule.",
+"changed": "Greece became independent (1830).",
+"battles": [
+"Q238440"
+]
+},
+{
+"id": "texas",
+"name": "Texas Revolution",
+"start": 1835,
+"end": 1836,
+"sides": [
+[
+{
+"n": "Republic of Texas",
+"from": 1835,
+"to": 1836
+}
+],
+[
+{
+"n": "Mexico",
+"from": 1835,
+"to": 1836
+}
+]
+],
+"win": "a",
+"treaty": "Treaties of Velasco",
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Texan settlers' revolt against Mexico's central government.",
+"changed": "The Republic of Texas, joined to the US in 1845.",
+"battles": [
+"Q235344",
+"Q841278"
+]
+},
+{
+"id": "first-opium",
+"name": "First Opium War",
+"start": 1839,
+"end": 1842,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1839,
+"to": 1842
+}
+],
+[
+{
+"n": "Qing dynasty",
+"from": 1839,
+"to": 1842
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Nanking",
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "China's ban on the British opium trade.",
+"changed": "Hong Kong was ceded to Britain; five ports opened to trade.",
+"battles": []
+},
+{
+"id": "mexican-american",
+"name": "Mexican–American War",
+"start": 1846,
+"end": 1848,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1846,
+"to": 1848
+}
+],
+[
+{
+"n": "Mexico",
+"from": 1846,
+"to": 1848
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Guadalupe Hidalgo",
+"deaths": [
+40000,
+50000
+],
+"src": "Wikipedia",
+"region": "North America",
+"why": "The US annexation of Texas and the disputed border.",
+"changed": "Mexico gave up about half its land, including California.",
+"battles": [],
+"check": true
+},
+{
+"id": "italian-unification",
+"name": "Wars of Italian unification",
+"start": 1848,
+"end": 1871,
+"sides": [
+[
+{
+"n": "Sardinia / Kingdom of Italy",
+"from": 1848,
+"to": 1871
+},
+{
+"n": "France",
+"from": 1859,
+"to": 1871
+},
+{
+"n": "Prussia",
+"from": 1866,
+"to": 1871
+}
+],
+[
+{
+"n": "Austrian Empire",
+"from": 1848,
+"to": 1871
+},
+{
+"n": "Kingdom of the Two Sicilies",
+"from": 1848,
+"to": 1861
+},
+{
+"n": "Papal States",
+"from": 1848,
+"to": 1870
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Risorgimento: making one Italian state.",
+"changed": "The Kingdom of Italy (1861), with Rome as capital from 1871.",
+"battles": []
+},
+{
+"id": "taiping",
+"name": "Taiping Rebellion",
+"start": 1850,
+"end": 1864,
+"sides": [
+[
+{
+"n": "Qing dynasty",
+"from": 1850,
+"to": 1864
+}
+],
+[
+{
+"n": "Taiping Heavenly Kingdom",
+"from": 1850,
+"to": 1864
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+20000000,
+30000000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "A religious and political revolt led by Hong Xiuquan.",
+"changed": "Qing rule survived, weakened, with regional armies.",
+"battles": [],
+"check": true
+},
+{
+"id": "crimean",
+"name": "Crimean War",
+"start": 1853,
+"end": 1856,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1853,
+"to": 1856
+},
+{
+"n": "France",
+"from": 1853,
+"to": 1856
+},
+{
+"n": "United Kingdom",
+"from": 1853,
+"to": 1856
+},
+{
+"n": "Sardinia",
+"from": 1855,
+"to": 1856
+}
+],
+[
+{
+"n": "Russia",
+"from": 1853,
+"to": 1856
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Paris (1856)",
+"deaths": [
+350000,
+750000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russian pressure on the Ottoman Empire.",
+"changed": "The Black Sea was neutralised; Russia's advance checked.",
+"battles": [],
+"check": true
+},
+{
+"id": "indian-rebellion",
+"name": "Indian Rebellion of 1857",
+"start": 1857,
+"end": 1858,
+"sides": [
+[
+{
+"n": "British East India Company",
+"from": 1857,
+"to": 1858
+},
+{
+"n": "loyal princely states",
+"from": 1857,
+"to": 1858
+}
+],
+[
+{
+"n": "Indian rebels (sepoys, Mughal court, princes)",
+"from": 1857,
+"to": 1858
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+800000,
+800000
+],
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "A sepoy mutiny that spread into a wider revolt.",
+"changed": "The Company was abolished; the British Crown ruled India (the Raj); the Mughal dynasty ended.",
+"battles": [],
+"check": true
+},
+{
+"id": "american-civil",
+"name": "American Civil War",
+"start": 1861,
+"end": 1865,
+"sides": [
+[
+{
+"n": "United States (Union)",
+"from": 1861,
+"to": 1865
+}
+],
+[
+{
+"n": "Confederate States",
+"from": 1861,
+"to": 1865
+}
+]
+],
+"win": "a",
+"treaty": "Confederate surrender",
+"deaths": [
+620000,
+750000
+],
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Southern states' secession over slavery.",
+"changed": "The Union was kept; slavery was abolished (13th Amendment).",
+"battles": [
+"Q33132",
+"Q543165",
+"Q868481"
+],
+"check": true
+},
+{
+"id": "paraguayan",
+"name": "Paraguayan War",
+"start": 1864,
+"end": 1870,
+"sides": [
+[
+{
+"n": "Brazil",
+"from": 1864,
+"to": 1870
+},
+{
+"n": "Argentina",
+"from": 1864,
+"to": 1870
+},
+{
+"n": "Uruguay",
+"from": 1864,
+"to": 1870
+}
+],
+[
+{
+"n": "Paraguay",
+"from": 1864,
+"to": 1870
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+150000,
+500000
+],
+"src": "Wikipedia",
+"region": "South America",
+"why": "Paraguay's intervention in Uruguay and attacks on Brazil and Argentina.",
+"changed": "Paraguay lost a large share of its people and some land.",
+"battles": [
+"Q2236812"
+],
+"check": true
+},
+{
+"id": "austro-prussian",
+"name": "Austro-Prussian War",
+"start": 1866,
+"end": 1866,
+"sides": [
+[
+{
+"n": "Prussia",
+"from": 1866,
+"to": 1866
+},
+{
+"n": "Italy",
+"from": 1866,
+"to": 1866
+}
+],
+[
+{
+"n": "Austrian Empire",
+"from": 1866,
+"to": 1866
+},
+{
+"n": "most German states",
+"from": 1866,
+"to": 1866
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Prague",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Leadership of the German states.",
+"changed": "Austria was excluded from Germany; Prussia led the North German Confederation.",
+"battles": [
+"Q154942"
+]
+},
+{
+"id": "franco-prussian",
+"name": "Franco-Prussian War",
+"start": 1870,
+"end": 1871,
+"sides": [
+[
+{
+"n": "Prussia",
+"from": 1870,
+"to": 1871
+},
+{
+"n": "North German Confederation",
+"from": 1870,
+"to": 1871
+},
+{
+"n": "South German states",
+"from": 1870,
+"to": 1871
+}
+],
+[
+{
+"n": "France",
+"from": 1870,
+"to": 1871
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Frankfurt",
+"deaths": [
+250000,
+430000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Rivalry over the Spanish throne and German unification.",
+"changed": "The German Empire was proclaimed at Versailles; France lost Alsace-Lorraine.",
+"battles": [
+"Q156681",
+"H-BattleofSedan1870"
+],
+"check": true
+},
+{
+"id": "zulu",
+"name": "Anglo-Zulu War",
+"start": 1879,
+"end": 1879,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1879,
+"to": 1879
+}
+],
+[
+{
+"n": "Zulu Kingdom",
+"from": 1879,
+"to": 1879
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "British confederation plans for southern Africa.",
+"changed": "The Zulu kingdom was broken up after Ulundi.",
+"battles": [
+"Q747589"
+]
+},
+{
+"id": "pacific-war-1879",
+"name": "War of the Pacific",
+"start": 1879,
+"end": 1884,
+"sides": [
+[
+{
+"n": "Chile",
+"from": 1879,
+"to": 1884
+}
+],
+[
+{
+"n": "Peru",
+"from": 1879,
+"to": 1884
+},
+{
+"n": "Bolivia",
+"from": 1879,
+"to": 1884
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Ancón",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "A dispute over nitrate taxes in the Atacama.",
+"changed": "Bolivia lost its coast; Chile gained the nitrate lands.",
+"battles": []
+},
+{
+"id": "first-sino-japanese",
+"name": "First Sino-Japanese War",
+"start": 1894,
+"end": 1895,
+"sides": [
+[
+{
+"n": "Japan",
+"from": 1894,
+"to": 1895
+}
+],
+[
+{
+"n": "Qing dynasty",
+"from": 1894,
+"to": 1895
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Shimonoseki",
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Influence over Korea.",
+"changed": "Taiwan was ceded to Japan; Korea left China's orbit.",
+"battles": []
+},
+{
+"id": "adwa",
+"name": "First Italo-Ethiopian War",
+"start": 1895,
+"end": 1896,
+"sides": [
+[
+{
+"n": "Ethiopian Empire",
+"from": 1895,
+"to": 1896
+}
+],
+[
+{
+"n": "Kingdom of Italy",
+"from": 1895,
+"to": 1896
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Addis Ababa",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Italy's claim to a protectorate over Ethiopia.",
+"changed": "Ethiopia stayed independent after Adwa (1896).",
+"battles": [
+"Q302519"
+]
+},
+{
+"id": "spanish-american",
+"name": "Spanish–American War",
+"start": 1898,
+"end": 1898,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1898,
+"to": 1898
+},
+{
+"n": "Cuban revolutionaries",
+"from": 1898,
+"to": 1898
+}
+],
+[
+{
+"n": "Spain",
+"from": 1898,
+"to": 1898
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Paris (1898)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Caribbean, Asia",
+"why": "US intervention in the Cuban War of Independence.",
+"changed": "Spain lost Cuba, Puerto Rico, Guam and the Philippines.",
+"battles": []
+},
+{
+"id": "boer-second",
+"name": "Second Boer War",
+"start": 1899,
+"end": 1902,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1899,
+"to": 1902
+}
+],
+[
+{
+"n": "South African Republic",
+"from": 1899,
+"to": 1902
+},
+{
+"n": "Orange Free State",
+"from": 1899,
+"to": 1902
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Vereeniging",
+"deaths": [
+75000,
+75000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Control of the gold-rich Boer republics.",
+"changed": "The republics became British colonies, then part of South Africa (1910).",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-japanese",
+"name": "Russo-Japanese War",
+"start": 1904,
+"end": 1905,
+"sides": [
+[
+{
+"n": "Japan",
+"from": 1904,
+"to": 1905
+}
+],
+[
+{
+"n": "Russian Empire",
+"from": 1904,
+"to": 1905
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Portsmouth",
+"deaths": [
+100000,
+150000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Rivalry over Manchuria and Korea.",
+"changed": "The first modern Asian victory over a European power; Korea under Japan.",
+"battles": [
+"Q208127",
+"Q384091"
+],
+"check": true
+},
+{
+"id": "balkan",
+"name": "Balkan Wars",
+"start": 1912,
+"end": 1913,
+"sides": [
+[
+{
+"n": "Balkan League (Serbia, Greece, Bulgaria, Montenegro)",
+"from": 1912,
+"to": 1913
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1912,
+"to": 1913
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of London (1913), Treaty of Bucharest",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Driving the Ottomans out of the Balkans (then a second war over the spoils).",
+"changed": "The Ottomans lost almost all their European land; Albania became independent.",
+"battles": []
+},
+{
+"id": "ww1",
+"name": "First World War",
+"start": 1914,
+"end": 1918,
+"sides": [
+[
+{
+"n": "France",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "United Kingdom",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Russian Empire",
+"from": 1914,
+"to": 1917
+},
+{
+"n": "Serbia",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Belgium",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Japan",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Italy",
+"from": 1915,
+"to": 1918
+},
+{
+"n": "Romania",
+"from": 1916,
+"to": 1918
+},
+{
+"n": "United States",
+"from": 1917,
+"to": 1918
+},
+{
+"n": "Greece",
+"from": 1917,
+"to": 1918
+},
+{
+"n": "Portugal",
+"from": 1916,
+"to": 1918
+}
+],
+[
+{
+"n": "German Empire",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Austria-Hungary",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Ottoman Empire",
+"from": 1914,
+"to": 1918
+},
+{
+"n": "Bulgaria",
+"from": 1915,
+"to": 1918
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Versailles (and others)",
+"deaths": [
+15000000,
+22000000
+],
+"src": "Wikipedia",
+"region": "Europe, Middle East, Africa, Asia",
+"why": "The assassination of Archduke Franz Ferdinand in Sarajevo set off a war between Europe's two alliances.",
+"changed": "Four empires fell (German, Austro-Hungarian, Russian, Ottoman); new states appeared across Europe; the League of Nations.",
+"battles": [
+"Q164983",
+"Q130847",
+"Q132568",
+"Q190712",
+"Q156554",
+"Q153858",
+"Q426227",
+"Q654374",
+"Q671594",
+"Q393299"
+],
+"featured": true,
+"check": true
+},
+{
+"id": "russian-civil",
+"name": "Russian Civil War",
+"start": 1917,
+"end": 1922,
+"sides": [
+[
+{
+"n": "Bolsheviks (Red Army)",
+"from": 1917,
+"to": 1922
+}
+],
+[
+{
+"n": "White movement",
+"from": 1917,
+"to": 1922
+},
+{
+"n": "Allied interventions",
+"from": 1918,
+"to": 1920
+},
+{
+"n": "independence movements",
+"from": 1917,
+"to": 1922
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+7000000,
+12000000
+],
+"src": "Wikipedia",
+"region": "Europe, Asia",
+"why": "The struggle for power after the revolutions of 1917.",
+"changed": "The Soviet Union was founded (1922).",
+"battles": [],
+"check": true
+},
+{
+"id": "polish-soviet",
+"name": "Polish–Soviet War",
+"start": 1919,
+"end": 1921,
+"sides": [
+[
+{
+"n": "Poland",
+"from": 1919,
+"to": 1921
+},
+{
+"n": "Ukrainian People's Republic",
+"from": 1919,
+"to": 1921
+}
+],
+[
+{
+"n": "Soviet Russia",
+"from": 1919,
+"to": 1921
+},
+{
+"n": "Soviet Ukraine",
+"from": 1919,
+"to": 1921
+}
+]
+],
+"win": "a",
+"treaty": "Peace of Riga",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The new states' borders after the First World War.",
+"changed": "Poland's eastern border was set until 1939.",
+"battles": [
+"Q821283"
+]
+},
+{
+"id": "turkish-independence",
+"name": "Turkish War of Independence",
+"start": 1919,
+"end": 1923,
+"sides": [
+[
+{
+"n": "Turkish National Movement",
+"from": 1919,
+"to": 1923
+}
+],
+[
+{
+"n": "Greece",
+"from": 1919,
+"to": 1923
+},
+{
+"n": "Armenia",
+"from": 1919,
+"to": 1923
+},
+{
+"n": "France",
+"from": 1919,
+"to": 1923
+},
+{
+"n": "United Kingdom",
+"from": 1919,
+"to": 1923
+},
+{
+"n": "Italy",
+"from": 1919,
+"to": 1923
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Lausanne",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Middle East",
+"why": "Resistance to the partition of Anatolia after the First World War.",
+"changed": "The Republic of Turkey was founded (1923).",
+"battles": []
+},
+{
+"id": "chinese-civil",
+"name": "Chinese Civil War",
+"start": 1927,
+"end": 1949,
+"sides": [
+[
+{
+"n": "Chinese Communist Party",
+"from": 1927,
+"to": 1949
+}
+],
+[
+{
+"n": "Republic of China (Kuomintang)",
+"from": 1927,
+"to": 1949
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+7000000,
+8000000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Struggle between the Nationalists and the Communists, paused during the war with Japan.",
+"changed": "The People's Republic of China (1949); the Republic of China retreated to Taiwan.",
+"battles": [],
+"check": true
+},
+{
+"id": "chaco",
+"name": "Chaco War",
+"start": 1932,
+"end": 1935,
+"sides": [
+[
+{
+"n": "Paraguay",
+"from": 1932,
+"to": 1935
+}
+],
+[
+{
+"n": "Bolivia",
+"from": 1932,
+"to": 1935
+}
+]
+],
+"win": "a",
+"treaty": "Chaco Peace Conference (1938)",
+"deaths": [
+85000,
+130000
+],
+"src": "Wikipedia",
+"region": "South America",
+"why": "The Gran Chaco region, thought to hold oil.",
+"changed": "Paraguay gained most of the Chaco.",
+"battles": [],
+"check": true
+},
+{
+"id": "second-italo-ethiopian",
+"name": "Second Italo-Ethiopian War",
+"start": 1935,
+"end": 1937,
+"sides": [
+[
+{
+"n": "Italy",
+"from": 1935,
+"to": 1937
+}
+],
+[
+{
+"n": "Ethiopian Empire",
+"from": 1935,
+"to": 1937
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Mussolini's conquest of Ethiopia.",
+"changed": "Ethiopia was occupied until 1941.",
+"battles": []
+},
+{
+"id": "spanish-civil",
+"name": "Spanish Civil War",
+"start": 1936,
+"end": 1939,
+"sides": [
+[
+{
+"n": "Nationalists (Franco)",
+"from": 1936,
+"to": 1939
+},
+{
+"n": "Italy",
+"from": 1936,
+"to": 1939
+},
+{
+"n": "Germany",
+"from": 1936,
+"to": 1939
+}
+],
+[
+{
+"n": "Republicans",
+"from": 1936,
+"to": 1939
+},
+{
+"n": "International Brigades",
+"from": 1936,
+"to": 1939
+},
+{
+"n": "Soviet aid",
+"from": 1936,
+"to": 1939
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+500000,
+500000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A military coup against the Second Spanish Republic.",
+"changed": "Franco ruled Spain until 1975.",
+"battles": [],
+"check": true
+},
+{
+"id": "second-sino-japanese",
+"name": "Second Sino-Japanese War",
+"start": 1937,
+"end": 1945,
+"sides": [
+[
+{
+"n": "Republic of China",
+"from": 1937,
+"to": 1945
+},
+{
+"n": "Chinese Communist Party",
+"from": 1937,
+"to": 1945
+},
+{
+"n": "United States",
+"from": 1941,
+"to": 1945
+}
+],
+[
+{
+"n": "Empire of Japan",
+"from": 1937,
+"to": 1945
+}
+]
+],
+"win": "a",
+"treaty": "Japanese surrender",
+"deaths": [
+15000000,
+22000000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Japan's invasion of China after the Marco Polo Bridge incident.",
+"changed": "Japan was defeated (merged into the Second World War in 1941).",
+"battles": [
+"Q219230",
+"Q254599"
+],
+"check": true
+},
+{
+"id": "ww2",
+"name": "Second World War",
+"start": 1939,
+"end": 1945,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "France",
+"from": 1939,
+"to": 1940
+},
+{
+"n": "France",
+"from": 1944,
+"to": 1945
+},
+{
+"n": "Poland",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Soviet Union",
+"from": 1941,
+"to": 1945
+},
+{
+"n": "United States",
+"from": 1941,
+"to": 1945
+},
+{
+"n": "Republic of China",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Canada",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Australia",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "India",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Netherlands",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Norway",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Yugoslavia",
+"from": 1941,
+"to": 1945
+},
+{
+"n": "Greece",
+"from": 1940,
+"to": 1945
+},
+{
+"n": "Brazil",
+"from": 1942,
+"to": 1945
+}
+],
+[
+{
+"n": "Germany",
+"from": 1939,
+"to": 1945
+},
+{
+"n": "Italy",
+"from": 1940,
+"to": 1943
+},
+{
+"n": "Empire of Japan",
+"from": 1941,
+"to": 1945
+},
+{
+"n": "Hungary",
+"from": 1941,
+"to": 1945
+},
+{
+"n": "Romania",
+"from": 1941,
+"to": 1944
+},
+{
+"n": "Bulgaria",
+"from": 1941,
+"to": 1944
+},
+{
+"n": "Finland",
+"from": 1941,
+"to": 1944
+}
+]
+],
+"win": "a",
+"treaty": "German and Japanese surrenders",
+"deaths": [
+70000000,
+85000000
+],
+"src": "Wikipedia",
+"region": "Europe, Asia, Africa, Pacific, Atlantic",
+"why": "Germany's invasion of Poland (1939), after years of German, Italian and Japanese expansion.",
+"changed": "Germany and Japan occupied; Europe divided; the United Nations; the start of the Cold War and of decolonisation. It included the Holocaust and the atomic bombs on Hiroshima and Nagasaki.",
+"battles": [
+"Q38789",
+"Q52418",
+"Q154720",
+"Q130861",
+"Q16470",
+"Q154182",
+"Q151860",
+"Q173034",
+"Q151290",
+"Q180182",
+"Q151018",
+"Q192660",
+"Q911972",
+"Q208529",
+"Q207165",
+"Q153376",
+"Q308999",
+"Q217145",
+"Q162250",
+"Q296754",
+"Q162284",
+"Q155620",
+"Q157873",
+"Q504347",
+"Q162357",
+"Q383614",
+"Q707238",
+"Q2299343",
+"H-BattleofSingapore"
+],
+"featured": true,
+"check": true
+},
+{
+"id": "winter",
+"name": "Winter War",
+"start": 1939,
+"end": 1940,
+"sides": [
+[
+{
+"n": "Soviet Union",
+"from": 1939,
+"to": 1940
+}
+],
+[
+{
+"n": "Finland",
+"from": 1939,
+"to": 1940
+}
+]
+],
+"win": "a",
+"treaty": "Moscow Peace Treaty",
+"deaths": [
+150000,
+190000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Soviet demands for Finnish land near Leningrad.",
+"changed": "Finland stayed independent but lost Karelia.",
+"battles": [],
+"check": true
+},
+{
+"id": "first-indochina",
+"name": "First Indochina War",
+"start": 1946,
+"end": 1954,
+"sides": [
+[
+{
+"n": "Viet Minh",
+"from": 1946,
+"to": 1954
+}
+],
+[
+{
+"n": "France",
+"from": 1946,
+"to": 1954
+},
+{
+"n": "State of Vietnam",
+"from": 1946,
+"to": 1954
+}
+]
+],
+"win": "a",
+"treaty": "Geneva Accords",
+"deaths": [
+400000,
+840000
+],
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Vietnamese independence from France.",
+"changed": "Vietnam split at the 17th parallel; Laos and Cambodia independent.",
+"battles": [
+"Q604897"
+],
+"check": true
+},
+{
+"id": "indo-pak-1947",
+"name": "Indo-Pakistani War of 1947–1948",
+"start": 1947,
+"end": 1949,
+"sides": [
+[
+{
+"n": "India",
+"from": 1947,
+"to": 1949
+}
+],
+[
+{
+"n": "Pakistan",
+"from": 1947,
+"to": 1949
+}
+]
+],
+"win": "inconclusive",
+"treaty": "UN ceasefire",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The accession of Jammu and Kashmir after partition.",
+"changed": "Kashmir divided along the ceasefire line (later the Line of Control).",
+"battles": []
+},
+{
+"id": "arab-israeli-1948",
+"name": "1948 Arab–Israeli War",
+"start": 1948,
+"end": 1949,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 1948,
+"to": 1949
+}
+],
+[
+{
+"n": "Egypt",
+"from": 1948,
+"to": 1949
+},
+{
+"n": "Jordan",
+"from": 1948,
+"to": 1949
+},
+{
+"n": "Syria",
+"from": 1948,
+"to": 1949
+},
+{
+"n": "Iraq",
+"from": 1948,
+"to": 1949
+},
+{
+"n": "Lebanon",
+"from": 1948,
+"to": 1949
+},
+{
+"n": "Arab Liberation Army",
+"from": 1948,
+"to": 1949
+}
+]
+],
+"win": "a",
+"treaty": "1949 Armistice Agreements",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The end of the British Mandate and the founding of Israel.",
+"changed": "Israel held more land than the UN plan; about 700,000 Palestinians fled or were expelled.",
+"battles": []
+},
+{
+"id": "korean",
+"name": "Korean War",
+"start": 1950,
+"end": 1953,
+"sides": [
+[
+{
+"n": "South Korea",
+"from": 1950,
+"to": 1953
+},
+{
+"n": "United Nations (United States, UK and 14 others)",
+"from": 1950,
+"to": 1953
+}
+],
+[
+{
+"n": "North Korea",
+"from": 1950,
+"to": 1953
+},
+{
+"n": "China",
+"from": 1950,
+"to": 1953
+},
+{
+"n": "Soviet Union (air support)",
+"from": 1950,
+"to": 1953
+}
+]
+],
+"win": "draw",
+"treaty": "Korean Armistice Agreement",
+"deaths": [
+2000000,
+3000000
+],
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "North Korea's invasion of the South.",
+"changed": "Korea stayed divided near the 38th parallel; no peace treaty was signed.",
+"battles": [
+"Q483039"
+],
+"check": true
+},
+{
+"id": "algerian",
+"name": "Algerian War",
+"start": 1954,
+"end": 1962,
+"sides": [
+[
+{
+"n": "National Liberation Front (FLN)",
+"from": 1954,
+"to": 1962
+}
+],
+[
+{
+"n": "France",
+"from": 1954,
+"to": 1962
+}
+]
+],
+"win": "a",
+"treaty": "Évian Accords",
+"deaths": [
+400000,
+1500000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Algerian independence from France.",
+"changed": "Algeria became independent (1962).",
+"battles": [
+"H-BattleofAlgiers"
+],
+"check": true
+},
+{
+"id": "vietnam",
+"name": "Vietnam War",
+"start": 1955,
+"end": 1975,
+"sides": [
+[
+{
+"n": "North Vietnam",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "Viet Cong",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "China (aid)",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "Soviet Union (aid)",
+"from": 1955,
+"to": 1975
+}
+],
+[
+{
+"n": "South Vietnam",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "United States",
+"from": 1965,
+"to": 1973
+},
+{
+"n": "South Korea",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "Australia",
+"from": 1955,
+"to": 1975
+},
+{
+"n": "Thailand",
+"from": 1955,
+"to": 1975
+}
+]
+],
+"win": "a",
+"treaty": "Fall of Saigon",
+"deaths": [
+1300000,
+3500000
+],
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "The struggle to unite Vietnam under the North's communist government.",
+"changed": "Vietnam was united (1976); communist governments in Laos and Cambodia too.",
+"battles": [
+"Q482456",
+"Q714749",
+"Q697053",
+"Q259526"
+],
+"check": true
+},
+{
+"id": "suez",
+"name": "Suez Crisis",
+"start": 1956,
+"end": 1957,
+"sides": [
+[
+{
+"n": "Egypt",
+"from": 1956,
+"to": 1957
+}
+],
+[
+{
+"n": "Israel",
+"from": 1956,
+"to": 1957
+},
+{
+"n": "United Kingdom",
+"from": 1956,
+"to": 1957
+},
+{
+"n": "France",
+"from": 1956,
+"to": 1957
+}
+]
+],
+"win": "a",
+"treaty": "UN-ordered withdrawal",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Egypt's nationalisation of the Suez Canal.",
+"changed": "Britain and France withdrew under US and Soviet pressure.",
+"battles": []
+},
+{
+"id": "angolan-independence",
+"name": "Angolan War of Independence",
+"start": 1961,
+"end": 1974,
+"sides": [
+[
+{
+"n": "MPLA",
+"from": 1961,
+"to": 1974
+},
+{
+"n": "FNLA",
+"from": 1961,
+"to": 1974
+},
+{
+"n": "UNITA",
+"from": 1961,
+"to": 1974
+}
+],
+[
+{
+"n": "Portugal",
+"from": 1961,
+"to": 1974
+}
+]
+],
+"win": "a",
+"treaty": "Alvor Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Independence from Portugal.",
+"changed": "Angola became independent in 1975; civil war followed.",
+"battles": []
+},
+{
+"id": "sino-indian",
+"name": "Sino-Indian War",
+"start": 1962,
+"end": 1962,
+"sides": [
+[
+{
+"n": "China",
+"from": 1962,
+"to": 1962
+}
+],
+[
+{
+"n": "India",
+"from": 1962,
+"to": 1962
+}
+]
+],
+"win": "a",
+"treaty": "Chinese ceasefire",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The disputed Himalayan border.",
+"changed": "China kept Aksai Chin.",
+"battles": []
+},
+{
+"id": "biafra",
+"name": "Nigerian Civil War",
+"start": 1967,
+"end": 1970,
+"sides": [
+[
+{
+"n": "Nigeria",
+"from": 1967,
+"to": 1970
+}
+],
+[
+{
+"n": "Biafra",
+"from": 1967,
+"to": 1970
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": [
+1000000,
+3000000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The secession of the south-east as Biafra.",
+"changed": "Nigeria stayed united; most deaths were from famine.",
+"battles": [],
+"check": true
+},
+{
+"id": "six-day",
+"name": "Six-Day War",
+"start": 1967,
+"end": 1967,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 1967,
+"to": 1967
+}
+],
+[
+{
+"n": "Egypt",
+"from": 1967,
+"to": 1967
+},
+{
+"n": "Syria",
+"from": 1967,
+"to": 1967
+},
+{
+"n": "Jordan",
+"from": 1967,
+"to": 1967
+}
+]
+],
+"win": "a",
+"treaty": "Ceasefire",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Rising tension and Egypt's blockade of the Straits of Tiran.",
+"changed": "Israel took Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights.",
+"battles": []
+},
+{
+"id": "bangladesh",
+"name": "Bangladesh Liberation War",
+"start": 1971,
+"end": 1971,
+"sides": [
+[
+{
+"n": "Mukti Bahini",
+"from": 1971,
+"to": 1971
+},
+{
+"n": "India",
+"from": 1971,
+"to": 1971
+}
+],
+[
+{
+"n": "Pakistan",
+"from": 1971,
+"to": 1971
+}
+]
+],
+"win": "a",
+"treaty": "Pakistani surrender",
+"deaths": [
+300000,
+3000000
+],
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "East Pakistan's struggle for independence.",
+"changed": "Bangladesh became independent.",
+"battles": [],
+"check": true
+},
+{
+"id": "yom-kippur",
+"name": "Yom Kippur War",
+"start": 1973,
+"end": 1973,
+"sides": [
+[
+{
+"n": "Egypt",
+"from": 1973,
+"to": 1973
+},
+{
+"n": "Syria",
+"from": 1973,
+"to": 1973
+}
+],
+[
+{
+"n": "Israel",
+"from": 1973,
+"to": 1973
+}
+]
+],
+"win": "b",
+"treaty": "Ceasefire",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Egypt and Syria's attempt to retake land lost in 1967.",
+"changed": "Led to the Camp David Accords; Egypt regained Sinai (1982).",
+"battles": []
+},
+{
+"id": "soviet-afghan",
+"name": "Soviet–Afghan War",
+"start": 1979,
+"end": 1989,
+"sides": [
+[
+{
+"n": "Soviet Union",
+"from": 1979,
+"to": 1989
+},
+{
+"n": "Democratic Republic of Afghanistan",
+"from": 1979,
+"to": 1989
+}
+],
+[
+{
+"n": "Afghan mujahideen",
+"from": 1979,
+"to": 1989
+}
+]
+],
+"win": "b",
+"treaty": "Geneva Accords (1988)",
+"deaths": [
+1000000,
+2000000
+],
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "The Soviet intervention to support Afghanistan's communist government.",
+"changed": "Soviet withdrawal (1989); civil war continued.",
+"battles": [],
+"check": true
+},
+{
+"id": "iran-iraq",
+"name": "Iran–Iraq War",
+"start": 1980,
+"end": 1988,
+"sides": [
+[
+{
+"n": "Iran",
+"from": 1980,
+"to": 1988
+}
+],
+[
+{
+"n": "Iraq",
+"from": 1980,
+"to": 1988
+}
+]
+],
+"win": "draw",
+"treaty": "UN Security Council Resolution 598",
+"deaths": [
+500000,
+1000000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Iraq's invasion of Iran.",
+"changed": "Borders unchanged.",
+"battles": [],
+"check": true
+},
+{
+"id": "falklands",
+"name": "Falklands War",
+"start": 1982,
+"end": 1982,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1982,
+"to": 1982
+}
+],
+[
+{
+"n": "Argentina",
+"from": 1982,
+"to": 1982
+}
+]
+],
+"win": "a",
+"treaty": "Argentine surrender",
+"deaths": [
+907,
+907
+],
+"src": "Wikipedia",
+"region": "South America",
+"why": "Argentina's invasion of the Falkland Islands.",
+"changed": "The islands stayed British.",
+"battles": [
+"Q2641750"
+]
+},
+{
+"id": "gulf",
+"name": "Gulf War",
+"start": 1990,
+"end": 1991,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "United Kingdom",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "Saudi Arabia",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "Kuwait",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "France",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "Egypt",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "Syria",
+"from": 1990,
+"to": 1991
+},
+{
+"n": "and others",
+"from": 1990,
+"to": 1991
+}
+],
+[
+{
+"n": "Iraq",
+"from": 1990,
+"to": 1991
+}
+]
+],
+"win": "a",
+"treaty": "Ceasefire",
+"deaths": [
+25000,
+50000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Iraq's invasion of Kuwait.",
+"changed": "Kuwait was freed.",
+"battles": [
+"Q1402530"
+],
+"check": true
+},
+{
+"id": "yugoslav",
+"name": "Yugoslav Wars",
+"start": 1991,
+"end": 2001,
+"sides": [
+[
+{
+"n": "Slovenia",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "Croatia",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "Bosnia and Herzegovina",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "Kosovo Liberation Army",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "NATO",
+"from": 1995,
+"to": 2001
+},
+{
+"n": "NATO",
+"from": 1999,
+"to": 2001
+}
+],
+[
+{
+"n": "Yugoslavia (Serbia and Montenegro)",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "Republika Srpska",
+"from": 1991,
+"to": 2001
+},
+{
+"n": "Serbian Krajina",
+"from": 1991,
+"to": 2001
+}
+]
+],
+"win": "a",
+"treaty": "Dayton Agreement and others",
+"deaths": [
+130000,
+140000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Yugoslavia's break-up.",
+"changed": "Slovenia, Croatia, Bosnia and Herzegovina and North Macedonia became independent; Kosovo under UN rule. It included the genocide at Srebrenica.",
+"battles": [],
+"check": true
+},
+{
+"id": "first-congo",
+"name": "First and Second Congo Wars",
+"start": 1996,
+"end": 2003,
+"sides": [
+[
+{
+"n": "Rwanda",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "Uganda",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "Burundi",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "rebel groups",
+"from": 1996,
+"to": 2003
+}
+],
+[
+{
+"n": "Zaire / DR Congo",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "Angola",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "Zimbabwe",
+"from": 1996,
+"to": 2003
+},
+{
+"n": "Namibia",
+"from": 1996,
+"to": 2003
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Sun City Agreement",
+"deaths": [
+2500000,
+5400000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The aftermath of the Rwandan genocide and the fall of Mobutu.",
+"changed": "Mobutu fell (1997); fighting in the east continued.",
+"battles": [],
+"check": true
+},
+{
+"id": "afghanistan-2001",
+"name": "War in Afghanistan",
+"start": 2001,
+"end": 2021,
+"sides": [
+[
+{
+"n": "United States",
+"from": 2001,
+"to": 2021
+},
+{
+"n": "NATO (ISAF)",
+"from": 2001,
+"to": 2021
+},
+{
+"n": "Islamic Republic of Afghanistan",
+"from": 2001,
+"to": 2021
+}
+],
+[
+{
+"n": "Taliban",
+"from": 2001,
+"to": 2021
+},
+{
+"n": "al-Qaeda",
+"from": 2001,
+"to": 2021
+}
+]
+],
+"win": "b",
+"treaty": "Doha Agreement, US withdrawal",
+"deaths": [
+176000,
+212000
+],
+"src": "Wikipedia (Watson Institute)",
+"region": "Central Asia",
+"why": "The 11 September 2001 attacks.",
+"changed": "The Taliban returned to power (2021).",
+"battles": [],
+"check": true
+},
+{
+"id": "iraq-2003",
+"name": "Iraq War",
+"start": 2003,
+"end": 2011,
+"sides": [
+[
+{
+"n": "United States",
+"from": 2003,
+"to": 2011
+},
+{
+"n": "United Kingdom",
+"from": 2003,
+"to": 2011
+},
+{
+"n": "Iraq (new government)",
+"from": 2003,
+"to": 2011
+}
+],
+[
+{
+"n": "Ba'athist Iraq",
+"from": 2003,
+"to": 2011
+},
+{
+"n": "insurgents",
+"from": 2003,
+"to": 2011
+}
+]
+],
+"win": "a",
+"treaty": "US withdrawal",
+"deaths": [
+150000,
+600000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The US-led invasion over alleged weapons of mass destruction.",
+"changed": "Saddam Hussein was overthrown.",
+"battles": [],
+"check": true
+},
+{
+"id": "syrian-civil",
+"name": "Syrian civil war",
+"start": 2011,
+"end": 2024,
+"sides": [
+[
+{
+"n": "Syrian opposition",
+"from": 2011,
+"to": 2024
+},
+{
+"n": "Hay'at Tahrir al-Sham",
+"from": 2011,
+"to": 2024
+},
+{
+"n": "Turkey (some)",
+"from": 2011,
+"to": 2024
+},
+{
+"n": "Kurdish-led SDF (against IS)",
+"from": 2011,
+"to": 2024
+}
+],
+[
+{
+"n": "Assad government",
+"from": 2011,
+"to": 2024
+},
+{
+"n": "Russia",
+"from": 2015,
+"to": 2024
+},
+{
+"n": "Iran",
+"from": 2011,
+"to": 2024
+},
+{
+"n": "Hezbollah",
+"from": 2011,
+"to": 2024
+}
+]
+],
+"win": "a",
+"treaty": "Fall of the Assad government (December 2024)",
+"deaths": [
+500000,
+620000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The government's response to the 2011 protests.",
+"changed": "Bashar al-Assad fled in December 2024 after 13 years of war.",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-ukrainian",
+"name": "Russo-Ukrainian War",
+"start": 2014,
+"end": null,
+"sides": [
+[
+{
+"n": "Russia",
+"from": 2014,
+"to": 2026
+},
+{
+"n": "Russian-backed separatists",
+"from": 2014,
+"to": 2026
+}
+],
+[
+{
+"n": "Ukraine",
+"from": 2014,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": [
+150000,
+500000
+],
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia's annexation of Crimea (2014) and full-scale invasion (February 2022).",
+"changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "yemen",
+"name": "Yemeni civil war",
+"start": 2014,
+"end": null,
+"sides": [
+[
+{
+"n": "Houthis (Ansar Allah)",
+"from": 2014,
+"to": 2026
+}
+],
+[
+{
+"n": "Yemeni government",
+"from": 2014,
+"to": 2026
+},
+{
+"n": "Saudi-led coalition",
+"from": 2015,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": [
+150000,
+380000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The Houthis took the capital, Sanaa.",
+"changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "tigray",
+"name": "Tigray War",
+"start": 2020,
+"end": 2022,
+"sides": [
+[
+{
+"n": "Ethiopia",
+"from": 2020,
+"to": 2022
+},
+{
+"n": "Eritrea",
+"from": 2020,
+"to": 2022
+},
+{
+"n": "Amhara forces",
+"from": 2020,
+"to": 2022
+}
+],
+[
+{
+"n": "Tigray People's Liberation Front",
+"from": 2020,
+"to": 2022
+}
+]
+],
+"win": "draw",
+"treaty": "Pretoria Agreement",
+"deaths": [
+162000,
+600000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A conflict between the federal government and Tigray's ruling party.",
+"changed": "A ceasefire; Tigray's interim administration.",
+"battles": [],
+"check": true
+},
+{
+"id": "myanmar-civil",
+"name": "Myanmar civil war",
+"start": 2021,
+"end": null,
+"sides": [
+[
+{
+"n": "National Unity Government",
+"from": 2021,
+"to": 2026
+},
+{
+"n": "People's Defence Forces",
+"from": 2021,
+"to": 2026
+},
+{
+"n": "ethnic armed groups",
+"from": 2021,
+"to": 2026
+}
+],
+[
+{
+"n": "Myanmar military (Tatmadaw)",
+"from": 2021,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "The military coup of February 2021.",
+"changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "gaza-2023",
+"name": "Gaza war",
+"start": 2023,
+"end": null,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 2023,
+"to": 2026
+}
+],
+[
+{
+"n": "Hamas",
+"from": 2023,
+"to": 2026
+},
+{
+"n": "Palestinian Islamic Jihad",
+"from": 2023,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The Hamas-led attack on Israel of 7 October 2023.",
+"changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "sudan-2023",
+"name": "Sudanese civil war",
+"start": 2023,
+"end": null,
+"sides": [
+[
+{
+"n": "Sudanese Armed Forces",
+"from": 2023,
+"to": 2026
+}
+],
+[
+{
+"n": "Rapid Support Forces",
+"from": 2023,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": [
+20000,
+150000
+],
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A power struggle between the army and the Rapid Support Forces.",
+"changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+}
+]
