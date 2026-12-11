@@ -92,6 +92,7 @@
  },
  "data/landmarks.json": {
   "sources": [
+   "commons",
    "naturalearth",
    "wikidata"
   ],

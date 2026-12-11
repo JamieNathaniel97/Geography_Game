@@ -1,0 +1,4342 @@
+[
+{
+"id": "great-pyramid-of-giza",
+"name": "Great Pyramid of Giza",
+"title": "Great Pyramid of Giza",
+"wd": "Q37200",
+"kind": "monument",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+31.1342,
+29.9792
+],
+"iso": "EGY",
+"desc": "Largest pyramid in the Giza Necropolis, Egypt",
+"built": -2560,
+"img": {
+"credit": "Douwe C. van der Zee",
+"licence": "CC BY-SA 4.0",
+"file": "Great Pyramid of Giza - Pyramid of Khufu.jpg"
+}
+},
+{
+"id": "hanging-gardens-of-babylon",
+"name": "Hanging Gardens of Babylon",
+"title": "Hanging Gardens of Babylon",
+"wd": "Q41931",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+44.4275,
+32.5355
+],
+"iso": "IRQ",
+"desc": "One of the Seven Wonders of the Ancient World",
+"built": -600,
+"img": {
+"credit": "Unknown authorUnknown author",
+"licence": "Public domain",
+"file": "Hanging Gardens of Babylon.jpg"
+}
+},
+{
+"id": "statue-of-zeus-at-olympia",
+"name": "Statue of Zeus at Olympia",
+"title": "Statue of Zeus at Olympia",
+"wd": "Q46239",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+21.63,
+37.6379
+],
+"iso": "GRC",
+"desc": "Ancient Greek sculpture by Phidias",
+"built": -430,
+"img": {
+"credit": "Quatremère de Quincy",
+"licence": "Public domain",
+"file": "Le Jupiter Olympien ou l'art de la sculpture antique.jpg"
+}
+},
+{
+"id": "temple-of-artemis",
+"name": "Temple of Artemis",
+"title": "Temple of Artemis",
+"wd": "Q43018",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+27.3639,
+37.9497
+],
+"iso": "TUR",
+"desc": "Ancient Greek temple in Ephesus (near present-day Selçuk, Turkey)",
+"built": -323,
+"img": {
+"credit": "autor fotografie Zee Prime\n\nOriginal uploader was Zee Prime at cs.wikipedia",
+"licence": "CC BY-SA 3.0",
+"file": "Miniaturk 009.jpg"
+}
+},
+{
+"id": "mausoleum-at-halicarnassus",
+"name": "Mausoleum at Halicarnassus",
+"title": "Mausoleum at Halicarnassus",
+"wd": "Q45368",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+27.4241,
+37.0379
+],
+"iso": "TUR",
+"desc": "One of the Seven Wonders of the Ancient World",
+"built": -351,
+"img": {
+"credit": "Jona Lendering",
+"licence": "CC0",
+"file": "Mausoleum at Halicarnassus at the Bodrum Museum of Underwater Archaeology.jpg"
+}
+},
+{
+"id": "colossus-of-rhodes",
+"name": "Colossus of Rhodes",
+"title": "Colossus of Rhodes",
+"wd": "Q41553",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+28.2278,
+36.4511
+],
+"iso": "GRC",
+"desc": "Statue of the Greek god Helios",
+"built": -284,
+"img": {
+"credit": "gravure sur bois de Sidney Barclay numérisée Google",
+"licence": "Public domain",
+"file": "Colosse de Rhodes (Barclay).jpg"
+}
+},
+{
+"id": "lighthouse-of-alexandria",
+"name": "Lighthouse of Alexandria",
+"title": "Lighthouse of Alexandria",
+"wd": "Q43244",
+"kind": "ruins",
+"sets": [
+"ancient7",
+"famous"
+],
+"ll": [
+29.886,
+31.2148
+],
+"iso": "EGY",
+"desc": "Ancient lighthouse in Egypt",
+"built": -279,
+"img": {
+"credit": "Prof. Hermann Thiersch (1874–1939)",
+"licence": "Public domain",
+"file": "Lighthouse - Thiersch.png"
+}
+},
+{
+"id": "great-wall-of-china",
+"name": "Great Wall of China",
+"title": "Great Wall of China",
+"wd": "Q12501",
+"kind": "monument",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+116.5644,
+40.4314
+],
+"iso": "CHN",
+"desc": "Series of fortifications in northern China",
+"built": -700,
+"img": {
+"credit": "Severin.stalder",
+"licence": "CC BY-SA 3.0",
+"file": "The Great Wall of China at Jinshanling-edit.jpg"
+}
+},
+{
+"id": "petra",
+"name": "Petra",
+"title": "Petra",
+"wd": "Q5788",
+"kind": "wonder-site",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+35.4403,
+30.3289
+],
+"iso": "JOR",
+"desc": "Ancient rock-cut historical city in Jordan",
+"built": -800,
+"img": {
+"credit": "Azurfrog",
+"licence": "CC BY-SA 3.0",
+"file": "Al Deir Petra.JPG"
+}
+},
+{
+"id": "christ-the-redeemer",
+"name": "Christ the Redeemer",
+"title": "Christ the Redeemer (statue)",
+"wd": "Q79961",
+"kind": "statue",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+-43.2106,
+-22.9519
+],
+"iso": "BRA",
+"desc": "Colossal statue in Rio de Janeiro, Brazil",
+"built": 1920,
+"img": {
+"credit": "Arne Müseler",
+"licence": "CC BY-SA 3.0 de",
+"file": "Christ the Redeemer - Cristo Redentor.jpg"
+}
+},
+{
+"id": "machu-picchu",
+"name": "Machu Picchu",
+"title": "Machu Picchu",
+"wd": "Q676203",
+"kind": "wonder-site",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+-72.5456,
+-13.1633
+],
+"iso": "PER",
+"desc": "15th-century Inca citadel in Peru",
+"built": 1450,
+"img": {
+"credit": "Draceane",
+"licence": "CC BY-SA 4.0",
+"file": "Machu Picchu, 2023 (012).jpg"
+}
+},
+{
+"id": "chichen-itza",
+"name": "Chichen Itza",
+"title": "Chichen Itza",
+"wd": "Q5859",
+"kind": "wonder-site",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+-88.5686,
+20.6831
+],
+"iso": "MEX",
+"desc": "Pre-Columbian Maya city in Mexico",
+"built": 455,
+"img": {
+"credit": "Daniel Schwen",
+"licence": "CC BY-SA 4.0",
+"file": "Chichen Itza 3.jpg"
+}
+},
+{
+"id": "colosseum",
+"name": "Colosseum",
+"title": "Colosseum",
+"wd": "Q10285",
+"kind": "ruins",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+12.4922,
+41.8903
+],
+"iso": "ITA",
+"desc": "Ancient Roman amphitheater in Rome",
+"built": 82,
+"img": {
+"credit": "FeaturedPics",
+"licence": "CC BY-SA 4.0",
+"file": "Colosseo 2020.jpg"
+}
+},
+{
+"id": "taj-mahal",
+"name": "Taj Mahal",
+"title": "Taj Mahal",
+"wd": "Q9141",
+"kind": "building",
+"sets": [
+"new7",
+"famous"
+],
+"ll": [
+78.0419,
+27.175
+],
+"iso": "IND",
+"desc": "Marble mausoleum in Agra, India",
+"built": 1631,
+"img": {
+"credit": "Yann; edited by Jim Carter",
+"licence": "CC BY-SA 4.0",
+"file": "Taj Mahal (Edited).jpeg"
+}
+},
+{
+"id": "eiffel-tower",
+"name": "Eiffel Tower",
+"title": "Eiffel Tower",
+"wd": "Q243",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+2.2945,
+48.8582
+],
+"iso": "FRA",
+"desc": "Tower in Paris, France",
+"built": 1887,
+"img": {
+"credit": "Benh LIEU SONG",
+"licence": "Public domain",
+"file": "Tour Eiffel Wikimedia Commons (cropped).jpg"
+}
+},
+{
+"id": "louvre",
+"name": "Louvre",
+"title": "Louvre",
+"wd": "Q19675",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+2.3358,
+48.8611
+],
+"iso": "FRA",
+"desc": "Art museum in Paris, France",
+"built": 1793,
+"img": {
+"credit": "Benh LIEU SONG (Flickr)",
+"licence": "CC BY-SA 3.0",
+"file": "Louvre Museum Wikimedia Commons.jpg"
+}
+},
+{
+"id": "notre-dame-de-paris",
+"name": "Notre-Dame de Paris",
+"title": "Notre-Dame de Paris",
+"wd": "Q2981",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+2.35,
+48.8531
+],
+"iso": "FRA",
+"desc": "Cathedral in Paris, France, built 1163–1345",
+"built": 1163,
+"img": {
+"credit": "Ali Sabbagh",
+"licence": "CC0",
+"file": "Notre-Dame de Paris, 4 October 2017.jpg"
+}
+},
+{
+"id": "arc-de-triomphe",
+"name": "Arc de Triomphe",
+"title": "Arc de Triomphe",
+"wd": "Q64436",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+2.295,
+48.8738
+],
+"iso": "FRA",
+"desc": "Triumphal arch in Paris, France",
+"built": 1836,
+"img": {
+"credit": "ZeusUpsistos",
+"licence": "CC BY-SA 4.0",
+"file": "Arc de Triomphe - Août 2026.jpg"
+}
+},
+{
+"id": "palace-of-versailles",
+"name": "Palace of Versailles",
+"title": "Palace of Versailles",
+"wd": "Q2946",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+2.1203,
+48.8047
+],
+"iso": "FRA",
+"desc": "Former royal residence in Versailles, France",
+"built": 1661,
+"img": {
+"credit": "ToucanWings",
+"licence": "CC BY-SA 3.0",
+"file": "Versailles Palace (FRA) – Equestrian Olympic Venue.jpg"
+}
+},
+{
+"id": "mont-saint-michel",
+"name": "Mont-Saint-Michel",
+"title": "Mont-Saint-Michel",
+"wd": "Q20892",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-1.511,
+48.636
+],
+"iso": "FRA",
+"desc": "Tidal island in Normandy, France",
+"built": null,
+"img": {
+"credit": "Amaustan",
+"licence": "CC BY-SA 4.0",
+"file": "Mont-Saint-Michel vu du ciel.jpg"
+}
+},
+{
+"id": "big-ben",
+"name": "Big Ben",
+"title": "Big Ben",
+"wd": "Q41225",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+-0.1245,
+51.5007
+],
+"iso": "GBR",
+"desc": "Clock tower in London, England",
+"built": 1843,
+"img": {
+"credit": "Christian David",
+"licence": "CC BY-SA 4.0",
+"file": "Elizabeth Tower and the north front of the Palace of Westminster, London.jpg"
+}
+},
+{
+"id": "tower-bridge",
+"name": "Tower Bridge",
+"title": "Tower Bridge",
+"wd": "Q83125",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+-0.0753,
+51.5056
+],
+"iso": "GBR",
+"desc": "Bridge over the Thames in London, England",
+"built": 1886,
+"img": {
+"credit": "Fuzzypiggy",
+"licence": "CC BY-SA 3.0",
+"file": "Tower Bridge at Dawn.jpg"
+}
+},
+{
+"id": "tower-of-london",
+"name": "Tower of London",
+"title": "Tower of London",
+"wd": "Q62378",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-0.0761,
+51.5081
+],
+"iso": "GBR",
+"desc": "Castle in London, England",
+"built": 1066,
+"img": {
+"credit": "[Duncan] from Nottingham, UK",
+"licence": "CC BY 2.0",
+"file": "Tower of London from the Shard (8515883950).jpg"
+}
+},
+{
+"id": "stonehenge",
+"name": "Stonehenge",
+"title": "Stonehenge",
+"wd": "Q39671",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-1.8261,
+51.1789
+],
+"iso": "GBR",
+"desc": "Prehistoric monument in England",
+"built": -3000,
+"img": {
+"credit": "garethwiscombe",
+"licence": "CC BY 2.0",
+"file": "Stonehenge2007 07 30.jpg"
+}
+},
+{
+"id": "edinburgh-castle",
+"name": "Edinburgh Castle",
+"title": "Edinburgh Castle",
+"wd": "Q212065",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-3.2008,
+55.9486
+],
+"iso": "GBR",
+"desc": "Historic castle in Edinburgh, Scotland",
+"built": 1200,
+"img": {
+"credit": "Daniel Kraft",
+"licence": "CC BY-SA 3.0",
+"file": "Edinburgh Castle from Esplanade 20211019.jpg"
+}
+},
+{
+"id": "buckingham-palace",
+"name": "Buckingham Palace",
+"title": "Buckingham Palace",
+"wd": "Q42182",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-0.1419,
+51.5008
+],
+"iso": "GBR",
+"desc": "Administrative headquarters of the British monarch",
+"built": 1703,
+"img": {
+"credit": "Julian Herzog (Website)",
+"licence": "CC BY 4.0",
+"file": "Buckingham Palace London Morning 2020 01 (cropped).jpg"
+}
+},
+{
+"id": "giant-s-causeway",
+"name": "Giant's Causeway",
+"title": "Giant's Causeway",
+"wd": "Q106187",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-6.5117,
+55.2408
+],
+"iso": "GBR",
+"desc": "Interlocking basalt columns in Northern Ireland",
+"built": null,
+"img": {
+"credit": "code poet on flickr.",
+"licence": "CC BY-SA 2.0",
+"file": "Causeway-code poet-4.jpg"
+}
+},
+{
+"id": "leaning-tower-of-pisa",
+"name": "Leaning Tower of Pisa",
+"title": "Leaning Tower of Pisa",
+"wd": "Q39054",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+10.3964,
+43.7231
+],
+"iso": "ITA",
+"desc": "Bell tower in Pisa, Italy",
+"built": 1173,
+"img": {
+"credit": "Arne Müseler",
+"licence": "CC BY-SA 3.0 de",
+"file": "Italy - Pisa - Leaning Tower.jpg"
+}
+},
+{
+"id": "st-peter-s-basilica",
+"name": "St. Peter's Basilica",
+"title": "St. Peter's Basilica",
+"wd": "Q12512",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+12.4533,
+41.9022
+],
+"iso": "ITA",
+"desc": "Roman Catholic basilica and landmark in Vatican City",
+"built": 1506,
+"img": {
+"credit": "Alvesgaspar",
+"licence": "CC BY-SA 4.0",
+"file": "Basilica di San Pietro in Vaticano September 2015-1a.jpg"
+}
+},
+{
+"id": "pantheon-rome",
+"name": "Pantheon, Rome",
+"title": "Pantheon, Rome",
+"wd": "Q99309",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+12.4768,
+41.8986
+],
+"iso": "ITA",
+"desc": "Roman temple, later church, in Rome",
+"built": 128,
+"img": {
+"credit": "NikonZ7II",
+"licence": "CC BY-SA 4.0",
+"file": "Pantheon (Rome) - Right side and front.jpg"
+}
+},
+{
+"id": "trevi-fountain",
+"name": "Trevi Fountain",
+"title": "Trevi Fountain",
+"wd": "Q185382",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+12.4831,
+41.9008
+],
+"iso": "ITA",
+"desc": "Fountain in Rome, Italy",
+"built": 1732,
+"img": {
+"credit": "NikonZ7II",
+"licence": "CC BY-SA 4.0",
+"file": "Trevi Fountain - Roma.jpg"
+}
+},
+{
+"id": "pompeii",
+"name": "Pompeii",
+"title": "Pompeii",
+"wd": "Q43332",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+14.4861,
+40.75
+],
+"iso": "ITA",
+"desc": "Ancient city near modern Naples, Italy",
+"built": -600,
+"img": {
+"credit": "Carsten Steger",
+"licence": "CC BY-SA 4.0",
+"file": "Aerial image of Pompeii and Mount Vesuvius (view from the southeast).jpg"
+}
+},
+{
+"id": "st-mark-s-basilica",
+"name": "St Mark's Basilica",
+"title": "St Mark's Basilica",
+"wd": "Q172988",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+12.3397,
+45.4344
+],
+"iso": "ITA",
+"desc": "Cathedral church in Venice, Italy",
+"built": 828,
+"img": {
+"credit": "Zairon",
+"licence": "Public domain",
+"file": "Venezia Basilica di San Marco Fassade 2.jpg"
+}
+},
+{
+"id": "florence-cathedral",
+"name": "Florence Cathedral",
+"title": "Florence Cathedral",
+"wd": "Q191739",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+11.2569,
+43.7731
+],
+"iso": "ITA",
+"desc": "Church in Tuscany, Italy",
+"built": 1296,
+"img": {
+"credit": "Gary Campbell-Hall",
+"licence": "CC BY 2.0",
+"file": "Cattedrale di Santa Maria del Fiore – Il Duomo di Firenze.jpg"
+}
+},
+{
+"id": "sagrada-famlia",
+"name": "Sagrada Família",
+"title": "Sagrada Família",
+"wd": "Q48435",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+2.1743,
+41.4037
+],
+"iso": "ESP",
+"desc": "Basilica under construction since 1882 in Barcelona, Spain",
+"built": 1882,
+"img": {
+"credit": "Canaan",
+"licence": "CC BY-SA 4.0",
+"file": "SF maig 2 cropped.jpg"
+}
+},
+{
+"id": "alhambra",
+"name": "Alhambra",
+"title": "Alhambra",
+"wd": "Q47476",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-3.59,
+37.1775
+],
+"iso": "ESP",
+"desc": "Palace and fortress complex in Granada, Spain",
+"built": 1239,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Granada - View from Mirador de San Nicolás - 02.jpg"
+}
+},
+{
+"id": "park-gell",
+"name": "Park Güell",
+"title": "Park Güell",
+"wd": "Q212867",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+2.1528,
+41.4136
+],
+"iso": "ESP",
+"desc": "Public park system in Barcelona, Spain",
+"built": null,
+"img": {
+"credit": "essetefano",
+"licence": "CC BY 3.0",
+"file": "Parc guell - panoramio.jpg"
+}
+},
+{
+"id": "mosquecathedral-of-crdoba",
+"name": "Mosque–Cathedral of Córdoba",
+"title": "Mosque–Cathedral of Córdoba",
+"wd": "Q33200",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-4.7797,
+37.8792
+],
+"iso": "ESP",
+"desc": "Cathedral and former mosque in Córdoba, Spain",
+"built": 786,
+"img": {
+"credit": "Toni Castillo Quero",
+"licence": "CC BY-SA 2.0",
+"file": "Mezquita de Córdoba desde el aire (Córdoba, España).jpg"
+}
+},
+{
+"id": "belm-tower",
+"name": "Belém Tower",
+"title": "Belém Tower",
+"wd": "Q215003",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+-9.2161,
+38.6917
+],
+"iso": "PRT",
+"desc": "Fortified tower in Lisbon, Portugal",
+"built": 1515,
+"img": {
+"credit": "Alvesgaspar",
+"licence": "CC BY-SA 3.0",
+"file": "Torre Belém April 2009-4a.jpg"
+}
+},
+{
+"id": "acropolis-of-athens",
+"name": "Acropolis of Athens",
+"title": "Acropolis of Athens",
+"wd": "Q131013",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+23.7261,
+37.9717
+],
+"iso": "GRC",
+"desc": "Ancient citadel above the city of Athens",
+"built": -500,
+"img": {
+"credit": "Giles Laurent",
+"licence": "CC BY-SA 4.0",
+"file": "1029 Acropolis of Athens in Greece at night Photo by Giles Laurent.jpg"
+}
+},
+{
+"id": "parthenon",
+"name": "Parthenon",
+"title": "Parthenon",
+"wd": "Q10288",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+23.7266,
+37.9715
+],
+"iso": "GRC",
+"desc": "Temple on the Athenian Acropolis, Greece",
+"built": -500,
+"img": {
+"credit": "Steve Swayne",
+"licence": "CC BY 2.0",
+"file": "The Parthenon in Athens.jpg"
+}
+},
+{
+"id": "meteora",
+"name": "Meteora",
+"title": "Meteora",
+"wd": "Q3125051",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+21.6311,
+39.7142
+],
+"iso": "GRC",
+"desc": "Rock formations and monasteries in Thessaly, Greece",
+"built": null,
+"img": {
+"credit": "Stathis floros",
+"licence": "CC BY-SA 4.0",
+"file": "Meteora's monastery 2.jpg"
+}
+},
+{
+"id": "brandenburg-gate",
+"name": "Brandenburg Gate",
+"title": "Brandenburg Gate",
+"wd": "Q82425",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+13.3777,
+52.5163
+],
+"iso": "DEU",
+"desc": "Triumphal arch and gate in Berlin, Germany",
+"built": 1791,
+"img": {
+"credit": "Thomas Wolf, www.foto-tw.de",
+"licence": "CC BY-SA 3.0",
+"file": "Brandenburger Tor abends.jpg"
+}
+},
+{
+"id": "cologne-cathedral",
+"name": "Cologne Cathedral",
+"title": "Cologne Cathedral",
+"wd": "Q4176",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+6.9583,
+50.9414
+],
+"iso": "DEU",
+"desc": "Historic church in Cologne, Germany",
+"built": 1248,
+"img": {
+"credit": "Raimond Spekking",
+"licence": "CC BY-SA 4.0",
+"file": "Kölner Dom - Westfassade 2022 ohne Gerüst-0968 b.jpg"
+}
+},
+{
+"id": "neuschwanstein-castle",
+"name": "Neuschwanstein Castle",
+"title": "Neuschwanstein Castle",
+"wd": "Q4152",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+10.7494,
+47.5575
+],
+"iso": "DEU",
+"desc": "Palace in Bavaria, Germany",
+"built": 1869,
+"img": {
+"credit": "AuHaidhausen",
+"licence": "CC BY 4.0",
+"file": "Schloss Neuschwanstein (45 mm).jpg"
+}
+},
+{
+"id": "reichstag-building",
+"name": "Reichstag building",
+"title": "Reichstag building",
+"wd": "Q151897",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+13.3761,
+52.5186
+],
+"iso": "DEU",
+"desc": "Seat of the federal parliament of Germany",
+"built": 1894,
+"img": null
+},
+{
+"id": "charles-bridge",
+"name": "Charles Bridge",
+"title": "Charles Bridge",
+"wd": "Q204871",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+14.4119,
+50.0864
+],
+"iso": "CZE",
+"desc": "Medieval stone arch bridge across the Vltava river in Prague, Czechia",
+"built": 1357,
+"img": null
+},
+{
+"id": "prague-castle",
+"name": "Prague Castle",
+"title": "Prague Castle",
+"wd": "Q193369",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+14.4,
+50.09
+],
+"iso": "CZE",
+"desc": "Historic building in the Czech Republic",
+"built": 900,
+"img": {
+"credit": "Tilman2007",
+"licence": "CC BY-SA 4.0",
+"file": "Karlův most Praha, Staré Město 20170810 007.jpg"
+}
+},
+{
+"id": "schnbrunn-palace",
+"name": "Schönbrunn Palace",
+"title": "Schönbrunn Palace",
+"wd": "Q131330",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+16.3119,
+48.1845
+],
+"iso": "AUT",
+"desc": "Palace in Vienna, Austria",
+"built": 1638,
+"img": {
+"credit": "C.Stadler/Bwag",
+"licence": "CC BY-SA 4.0",
+"file": "Wien - Schloss Schönbrunn.JPG"
+}
+},
+{
+"id": "hungarian-parliament-building",
+"name": "Hungarian Parliament Building",
+"title": "Hungarian Parliament Building",
+"wd": "Q11819",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+19.0456,
+47.5069
+],
+"iso": "HUN",
+"desc": "Seat of the National Assembly of Hungary",
+"built": 2000,
+"img": {
+"credit": "Kilyann Le Hen",
+"licence": "CC BY 4.0",
+"file": "Hungarian Parliament Building from across the Danube, 2025-01-11.jpg"
+}
+},
+{
+"id": "saint-basil-s-cathedral",
+"name": "Saint Basil's Cathedral",
+"title": "Saint Basil's Cathedral",
+"wd": "Q129846",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+37.6231,
+55.7525
+],
+"iso": "RUS",
+"desc": "1561 Orthodox church in Moscow, Russia",
+"built": 1555,
+"img": {
+"credit": "Tsy1980",
+"licence": "CC BY-SA 4.0",
+"file": "Saint Basil's Cathedral in Moscow.jpg"
+}
+},
+{
+"id": "moscow-kremlin",
+"name": "Kremlin",
+"title": "Kremlin",
+"wd": "Q133274",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+37.6178,
+55.7517
+],
+"iso": "RUS",
+"desc": "Fortified complex in Moscow, Russia",
+"built": 1420,
+"img": {
+"credit": "Pavel Kazachkov from Moscow, Russia",
+"licence": "CC BY 2.0",
+"file": "Moscow Kremlin (8281675670).jpg"
+}
+},
+{
+"id": "winter-palace",
+"name": "Winter Palace",
+"title": "Winter Palace",
+"wd": "Q182147",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+30.3139,
+59.9404
+],
+"iso": "RUS",
+"desc": "Former imperial palace in Saint Petersburg, Russia",
+"built": 1754,
+"img": {
+"credit": "Godot13",
+"licence": "CC BY-SA 4.0",
+"file": "RUS-2016-Aerial-SPB-Winter Palace (crop).jpg"
+}
+},
+{
+"id": "atomium",
+"name": "Atomium",
+"title": "Atomium",
+"wd": "Q180901",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+4.3411,
+50.8947
+],
+"iso": "BEL",
+"desc": "Landmark building in Brussels, Belgium",
+"built": 1958,
+"img": {
+"credit": "Trougnouf (Benoit Brummer)",
+"licence": "CC BY 4.0",
+"file": "The Atomium during civil twilight (DSCF1135).jpg"
+}
+},
+{
+"id": "manneken-pis",
+"name": "Manneken Pis",
+"title": "Manneken Pis",
+"wd": "Q152072",
+"kind": "statue",
+"sets": [
+"famous"
+],
+"ll": [
+4.35,
+50.845
+],
+"iso": "BEL",
+"desc": "Brass sculpture and fountain in Brussels, Belgium",
+"built": 1619,
+"img": {
+"credit": "Bruxelles_Manneken_Pis.jpg: Myrabella\nderivative work: Myrabella (talk)",
+"licence": "CC BY-SA 3.0",
+"file": "Bruxelles Manneken Pis cropped.jpg"
+}
+},
+{
+"id": "kinderdijk",
+"name": "Kinderdijk",
+"title": "Kinderdijk",
+"wd": "Q740066",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+4.6333,
+51.8833
+],
+"iso": "NLD",
+"desc": "Village in South Holland, Netherlands",
+"built": null,
+"img": {
+"credit": "Lucas Hirschegger",
+"licence": "CC BY-SA 3.0",
+"file": "KinderdijkMolens02.jpg"
+}
+},
+{
+"id": "the-little-mermaid",
+"name": "The Little Mermaid",
+"title": "The Little Mermaid (statue)",
+"wd": "Q214619",
+"kind": "statue",
+"sets": [
+"famous"
+],
+"ll": [
+12.5993,
+55.6929
+],
+"iso": "DNK",
+"desc": "Sculpture by Edvard Eriksen",
+"built": 1913,
+"img": null
+},
+{
+"id": "stari-most",
+"name": "Stari Most",
+"title": "Stari Most",
+"wd": "Q188528",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+17.815,
+43.3373
+],
+"iso": "BIH",
+"desc": "Bridge in Mostar, Bosnia and Herzegovina",
+"built": 1566,
+"img": {
+"credit": "Ramirez",
+"licence": "CC BY-SA 4.0",
+"file": "Mostar Old Town Panorama 2007.jpg"
+}
+},
+{
+"id": "dubrovnik",
+"name": "Dubrovnik",
+"title": "Dubrovnik",
+"wd": "Q1722",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+18.1083,
+42.6403
+],
+"iso": "HRV",
+"desc": "Coastal city in southern Croatia",
+"built": 700,
+"img": {
+"credit": "Zysko serhii",
+"licence": "CC BY-SA 4.0",
+"file": "The walls of the fortress and View of the old city. panorama.jpg"
+}
+},
+{
+"id": "hagia-sophia",
+"name": "Hagia Sophia",
+"title": "Hagia Sophia",
+"wd": "Q12506",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+28.98,
+41.0083
+],
+"iso": "TUR",
+"desc": "Mosque and former church in Istanbul, Turkey",
+"built": 537,
+"img": {
+"credit": "Adli Wahid",
+"licence": "CC BY-SA 3.0",
+"file": "Hagia Sophia (228968325).jpeg"
+}
+},
+{
+"id": "sultan-ahmed-mosque",
+"name": "Blue Mosque, Istanbul",
+"title": "Blue Mosque, Istanbul",
+"wd": "Q80541",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+28.9769,
+41.0053
+],
+"iso": "TUR",
+"desc": "17th-century mosque in Turkey",
+"built": 1609,
+"img": {
+"credit": "Pedro Szekely from Los Angeles, USA",
+"licence": "CC BY-SA 2.0",
+"file": "Istanbul (34223582516) (cropped).jpg"
+}
+},
+{
+"id": "ephesus",
+"name": "Ephesus",
+"title": "Ephesus",
+"wd": "Q47611",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+27.3419,
+37.9411
+],
+"iso": "TUR",
+"desc": "Ancient Greek city in Anatolia",
+"built": -1000,
+"img": {
+"credit": "Benh LIEU SONG",
+"licence": "CC BY-SA 3.0",
+"file": "Ephesus Celsus Library Façade.jpg"
+}
+},
+{
+"id": "wieliczka-salt-mine",
+"name": "Wieliczka Salt Mine",
+"title": "Wieliczka Salt Mine",
+"wd": "Q454019",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+20.0639,
+49.9792
+],
+"iso": "POL",
+"desc": "Polish salt mine operated for 700 years",
+"built": 1300,
+"img": {
+"credit": "C messier",
+"licence": "CC BY-SA 4.0",
+"file": "Αλατωρυχεία Βιελίτσκα 5021.jpg"
+}
+},
+{
+"id": "auschwitz-concentration-camp",
+"name": "Auschwitz concentration camp",
+"title": "Auschwitz concentration camp",
+"wd": "Q7341",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+19.1783,
+50.0358
+],
+"iso": "POL",
+"desc": "Nazi concentration camp in Poland (1940–1945)",
+"built": 1940,
+"img": {
+"credit": "File:Auschwitz I (22 May 2010).jpg: xiquinhosilva\nderivative work: Georgfotoart",
+"licence": "CC BY 2.0",
+"file": "Auschwitz I (22 May 2010) b.jpg"
+}
+},
+{
+"id": "hallgrmskirkja",
+"name": "Hallgrímskirkja",
+"title": "Hallgrímskirkja",
+"wd": "Q271466",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-21.9266,
+64.1417
+],
+"iso": "ISL",
+"desc": "Church in Iceland",
+"built": 1986,
+"img": {
+"credit": "Steinninn",
+"licence": "CC BY 4.0",
+"file": "Hallgrimskirkja mai 2026.jpg"
+}
+},
+{
+"id": "rock-of-cashel",
+"name": "Rock of Cashel",
+"title": "Rock of Cashel",
+"wd": "Q1255597",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-7.89,
+52.52
+],
+"iso": "IRL",
+"desc": "Historic ecclesiastical site in Ireland",
+"built": null,
+"img": {
+"credit": "David Stanley from Nanaimo, Canada",
+"licence": "CC BY 2.0",
+"file": "Rock of Cashel (49163525453).jpg"
+}
+},
+{
+"id": "tallinn-old-town",
+"name": "Tallinn Old Town",
+"title": "Tallinn Old Town",
+"wd": "Q726803",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+24.7453,
+59.4372
+],
+"iso": "EST",
+"desc": "Urban area and UNESCO heritage site in Tallinn",
+"built": null,
+"img": {
+"credit": "Ben Bender",
+"licence": "CC BY-SA 3.0",
+"file": "Old Town of Tallinn, Tallinn, Estonia - panoramio (58).jpg"
+}
+},
+{
+"id": "bran-castle",
+"name": "Bran Castle",
+"title": "Bran Castle",
+"wd": "Q390275",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+25.3672,
+45.515
+],
+"iso": "ROU",
+"desc": "Castle in Transylvania, Romania",
+"built": 1289,
+"img": {
+"credit": "Dobre Cezar",
+"licence": "CC BY-SA 3.0 ro",
+"file": "Castelul Bran2.jpg"
+}
+},
+{
+"id": "matterhorn",
+"name": "Matterhorn",
+"title": "Matterhorn",
+"wd": "Q1374",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+7.6586,
+45.9764
+],
+"iso": "CHE",
+"desc": "Mountain in the Swiss and Italian Alps",
+"built": null,
+"img": {
+"credit": "Photo: chil, on Camptocamp.org\nDerivative work:Zacharie Grossen",
+"licence": "CC BY-SA 3.0",
+"file": "Matterhorn from Domhütte - 2.jpg"
+}
+},
+{
+"id": "forbidden-city",
+"name": "Forbidden City",
+"title": "Forbidden City",
+"wd": "Q80290",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+116.3908,
+39.9158
+],
+"iso": "CHN",
+"desc": "Imperial palace complex in Beijing, China",
+"built": 1420,
+"img": {
+"credit": "Pixelflake",
+"licence": "CC BY-SA 3.0",
+"file": "The Forbidden City - View from Coal Hill.jpg"
+}
+},
+{
+"id": "terracotta-army",
+"name": "Terracotta Army",
+"title": "Terracotta Army",
+"wd": "Q47672",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+109.2731,
+34.385
+],
+"iso": "CHN",
+"desc": "Collection of ancient Chinese military statues",
+"built": -248,
+"img": {
+"credit": "xiquinhosilva",
+"licence": "CC BY 2.0",
+"file": "51714-Terracota-Army.jpg"
+}
+},
+{
+"id": "potala-palace",
+"name": "Potala Palace",
+"title": "Potala Palace",
+"wd": "Q71229",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+91.1169,
+29.6578
+],
+"iso": "CHN",
+"desc": "Fortress in Lhasa, Tibet",
+"built": 637,
+"img": {
+"credit": "Ondřej Žváček",
+"licence": "CC BY 2.5",
+"file": "Potala.jpg"
+}
+},
+{
+"id": "temple-of-heaven",
+"name": "Temple of Heaven",
+"title": "Temple of Heaven",
+"wd": "Q125445",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+116.4066,
+39.8822
+],
+"iso": "CHN",
+"desc": "Imperial complex of religious buildings in Beijing, China",
+"built": null,
+"img": {
+"credit": "Shujianyang",
+"licence": "CC BY-SA 4.0",
+"file": "Temple of Heaven 20160323 01.jpg"
+}
+},
+{
+"id": "oriental-pearl-tower",
+"name": "Oriental Pearl Tower",
+"title": "Oriental Pearl Tower",
+"wd": "Q223207",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+121.4947,
+31.2417
+],
+"iso": "CHN",
+"desc": "TV tower in Shanghai, China",
+"built": 1998,
+"img": {
+"credit": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author an",
+"licence": "CC BY 4.0",
+"file": "Oriental Pearl Tower 20251126.jpg"
+}
+},
+{
+"id": "mount-fuji",
+"name": "Mount Fuji",
+"title": "Mount Fuji",
+"wd": "Q39231",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+138.7275,
+35.3608
+],
+"iso": "JPN",
+"desc": "Volcano in Japan",
+"built": null,
+"img": {
+"credit": "Suicasmo",
+"licence": "CC BY-SA 4.0",
+"file": "View of Mount Fuji from Ōwakudani 20211202.jpg"
+}
+},
+{
+"id": "fushimi-inari-taisha",
+"name": "Fushimi Inari-taisha",
+"title": "Fushimi Inari-taisha",
+"wd": "Q714828",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+135.7728,
+34.9672
+],
+"iso": "JPN",
+"desc": "Shinto shrine near Kyoto, Japan",
+"built": 711,
+"img": {
+"credit": "Basile Morin",
+"licence": "CC BY-SA 4.0",
+"file": "Torii path with lantern at Fushimi Inari Taisha Shrine, Kyoto, Japan.jpg"
+}
+},
+{
+"id": "himeji-castle",
+"name": "Himeji Castle",
+"title": "Himeji Castle",
+"wd": "Q188754",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+134.6939,
+34.8394
+],
+"iso": "JPN",
+"desc": "Japanese castle in Hyōgo Prefecture",
+"built": 1609,
+"img": {
+"credit": "Nikos Kitsakis",
+"licence": "CC BY-SA 4.0",
+"file": "Himeji castle in may 2015.jpg"
+}
+},
+{
+"id": "itsukushima-shrine",
+"name": "Itsukushima Shrine",
+"title": "Itsukushima Shrine",
+"wd": "Q191763",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+132.3201,
+34.2958
+],
+"iso": "JPN",
+"desc": "Shinto shrine in Hiroshima Prefecture, Japan",
+"built": 593,
+"img": {
+"credit": "redlegsfan21",
+"licence": "CC BY-SA 2.0",
+"file": "Itsukushima Shrine Torii Gate (13890465459).jpg"
+}
+},
+{
+"id": "hiroshima-peace-memorial",
+"name": "Hiroshima Peace Memorial",
+"title": "Hiroshima Peace Memorial",
+"wd": "Q231140",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+132.4536,
+34.3956
+],
+"iso": "JPN",
+"desc": "Preserved ruins of the atomic bombing of Hiroshima, Japan",
+"built": 1915,
+"img": {
+"credit": "Oilstreet",
+"licence": "CC BY 2.5",
+"file": "Genbaku Dome04-r.JPG"
+}
+},
+{
+"id": "tokyo-skytree",
+"name": "Tokyo Skytree",
+"title": "Tokyo Skytree",
+"wd": "Q57965",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+139.8107,
+35.7101
+],
+"iso": "JPN",
+"desc": "Broadcasting and observation tower in Japan",
+"built": 2012,
+"img": {
+"credit": "Kakidai",
+"licence": "CC BY-SA 3.0",
+"file": "Tokyo Skytree 2014 Ⅲ.jpg"
+}
+},
+{
+"id": "gyeongbokgung",
+"name": "Gyeongbokgung",
+"title": "Gyeongbokgung",
+"wd": "Q482485",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+126.9768,
+37.5799
+],
+"iso": "KOR",
+"desc": "Palace in Seoul, South Korea",
+"built": 1395,
+"img": null
+},
+{
+"id": "angkor-wat",
+"name": "Angkor Wat",
+"title": "Angkor Wat",
+"wd": "Q43473",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+103.8667,
+13.4125
+],
+"iso": "KHM",
+"desc": "Buddhist temple complex in Cambodia",
+"built": 1200,
+"img": {
+"credit": "Bjørn Christian Tørrissen",
+"licence": "CC BY-SA 4.0",
+"file": "Angkor Wat.jpg"
+}
+},
+{
+"id": "borobudur",
+"name": "Borobudur",
+"title": "Borobudur",
+"wd": "Q42798",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+110.204,
+-7.608
+],
+"iso": "IDN",
+"desc": "9th-century Buddhist temple in Java, Indonesia",
+"built": 800,
+"img": {
+"credit": "Heri nugroho",
+"licence": "CC BY-SA 4.0",
+"file": "Pradaksina.jpg"
+}
+},
+{
+"id": "prambanan",
+"name": "Prambanan",
+"title": "Prambanan",
+"wd": "Q47721",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+110.4917,
+-7.7522
+],
+"iso": "IDN",
+"desc": "9th-century Hindu temple compound near Yogyakarta, Indonesia",
+"built": 850,
+"img": {
+"credit": "CEphoto, Uwe Aranas",
+"licence": "CC BY-SA 3.0",
+"file": "Yogyakarta Indonesia Prambanan-temple-complex-02.jpg"
+}
+},
+{
+"id": "shwedagon-pagoda",
+"name": "Shwedagon Pagoda",
+"title": "Shwedagon Pagoda",
+"wd": "Q464535",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+96.1497,
+16.7984
+],
+"iso": "MMR",
+"desc": "Buddhist pagoda in Yangon, Myanmar",
+"built": null,
+"img": {
+"credit": "Bjørn Christian Tørrissen",
+"licence": "CC BY-SA 4.0",
+"file": "Shwedagon Pagoda 2017.jpg"
+}
+},
+{
+"id": "bagan",
+"name": "Bagan",
+"title": "Bagan",
+"wd": "Q29317",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+94.86,
+21.1725
+],
+"iso": "MMR",
+"desc": "UNESCO historical city in Mandalay Region, Myanmar",
+"built": 200,
+"img": {
+"credit": "Corto Maltese 1999",
+"licence": "CC BY 2.0",
+"file": "Bagan, Burma.jpg"
+}
+},
+{
+"id": "wat-arun",
+"name": "Wat Arun",
+"title": "Wat Arun",
+"wd": "Q724970",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+100.4889,
+13.7436
+],
+"iso": "THA",
+"desc": "Buddhist temple in central Bangkok, Thailand",
+"built": 1656,
+"img": {
+"credit": "Mastertongapollo",
+"licence": "CC BY-SA 4.0",
+"file": "เจดีย์ประธานทรงปรางค์วัดอรุณ2.jpg"
+}
+},
+{
+"id": "grand-palace",
+"name": "Grand Palace",
+"title": "Grand Palace",
+"wd": "Q873769",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+100.492,
+13.7501
+],
+"iso": "THA",
+"desc": "Royal residence in Bangkok, Thailand",
+"built": 1782,
+"img": {
+"credit": "Preecha.MJ",
+"licence": "CC BY-SA 4.0",
+"file": "0005574 - Wat Phra Kaew 006.jpg"
+}
+},
+{
+"id": "petronas-towers",
+"name": "Petronas Towers",
+"title": "Petronas Towers",
+"wd": "Q83063",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+101.7117,
+3.1578
+],
+"iso": "MYS",
+"desc": "Interlinked supertall skyscraper in Kuala Lumpur, Malaysia",
+"built": 1993,
+"img": {
+"credit": "Unknown authorUnknown author",
+"licence": "Public domain",
+"file": "Petronas Towers Logo.svg"
+}
+},
+{
+"id": "marina-bay-sands",
+"name": "Marina Bay Sands",
+"title": "Marina Bay Sands",
+"wd": "Q548679",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+103.86,
+1.2825
+],
+"iso": "SGP",
+"desc": "Integrated resort in Singapore",
+"built": 2010,
+"img": {
+"credit": "This Photo was taken by Supanut Arunoprayote.\n\nFeel free to use any of my images, but please mention me as the author an",
+"licence": "CC BY 4.0",
+"file": "Marina Bay Sands (I).jpg"
+}
+},
+{
+"id": "banaue-rice-terraces",
+"name": "Banaue Rice Terraces",
+"title": "Banaue Rice Terraces",
+"wd": "Q826551",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+121.05,
+16.9
+],
+"iso": "PHL",
+"desc": "Rice terraces in Ifugao, the Philippines",
+"built": null,
+"img": {
+"credit": "User: (WT-shared) Roundtheworld at  wts wikivoyage",
+"licence": "Public domain",
+"file": "Banaue-terrace.JPG"
+}
+},
+{
+"id": "h-long-bay",
+"name": "Hạ Long Bay",
+"title": "Hạ Long Bay",
+"wd": "Q190128",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+107.2,
+20.9
+],
+"iso": "VNM",
+"desc": "Bay in northern Vietnam",
+"built": null,
+"img": {
+"credit": "Taewangkorea",
+"licence": "CC BY-SA 4.0",
+"file": "Ha Long Bay in 2019.jpg"
+}
+},
+{
+"id": "golden-temple",
+"name": "Golden Temple",
+"title": "Golden Temple",
+"wd": "Q180422",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+74.8764,
+31.62
+],
+"iso": "IND",
+"desc": "Sikh religious site in Punjab, India",
+"built": 1589,
+"img": {
+"credit": "Shagil Kannur",
+"licence": "CC BY-SA 4.0",
+"file": "The Golden Temple of Amrithsar 7.jpg"
+}
+},
+{
+"id": "red-fort",
+"name": "Red Fort",
+"title": "Red Fort",
+"wd": "Q45957",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+77.2408,
+28.6558
+],
+"iso": "IND",
+"desc": "Historical Mughal fort in Delhi, India",
+"built": 1648,
+"img": {
+"credit": "PerSona77",
+"licence": "CC BY-SA 3.0",
+"file": "Delhi fort.jpg"
+}
+},
+{
+"id": "qutb-minar",
+"name": "Qutb Minar",
+"title": "Qutb Minar",
+"wd": "Q187635",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+77.1852,
+28.5244
+],
+"iso": "IND",
+"desc": "Minaret in the Mehrauli area of Delhi, India",
+"built": null,
+"img": {
+"credit": "Wasir kasab",
+"licence": "CC BY 4.0",
+"file": "Qutb Minar 2022.jpg"
+}
+},
+{
+"id": "gateway-of-india",
+"name": "Gateway of India",
+"title": "Gateway of India",
+"wd": "Q864862",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+72.8347,
+18.922
+],
+"iso": "IND",
+"desc": "Landmark monument in Mumbai, India",
+"built": 1924,
+"img": null
+},
+{
+"id": "hampi",
+"name": "Hampi",
+"title": "Hampi",
+"wd": "Q26732",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+76.4622,
+15.3344
+],
+"iso": "IND",
+"desc": "Ancient and medieval monuments, a UNESCO World Heritage Site in Karnataka, India",
+"built": null,
+"img": {
+"credit": "iMahesh",
+"licence": "CC BY-SA 4.0",
+"file": "Wide angle of Galigopuram of Virupaksha Temple, Hampi (04) (cropped).jpg"
+}
+},
+{
+"id": "ajanta-caves",
+"name": "Ajanta Caves",
+"title": "Ajanta Caves",
+"wd": "Q184427",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+75.7003,
+20.5533
+],
+"iso": "IND",
+"desc": "Buddhist cave monuments in Maharashtra, India",
+"built": -200,
+"img": {
+"credit": "No machine-readable author provided. Soman assumed (based on copyright claims).",
+"licence": "CC BY 2.5",
+"file": "Ajanta (63).jpg"
+}
+},
+{
+"id": "sigiriya",
+"name": "Sigiriya",
+"title": "Sigiriya",
+"wd": "Q272153",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+80.7597,
+7.9569
+],
+"iso": "LKA",
+"desc": "Ancient rock fortress near Dambulla, Sri Lanka",
+"built": null,
+"img": {
+"credit": "Wrobell",
+"licence": "CC BY-SA 3.0",
+"file": "Sigiriya (141688197).jpeg"
+}
+},
+{
+"id": "boudhanath",
+"name": "Boudha Stupa",
+"title": "Boudha Stupa",
+"wd": "Q889902",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+85.3619,
+27.7214
+],
+"iso": "NPL",
+"desc": "Buddhist stupa in Boudha, Kathmandu, Nepal",
+"built": null,
+"img": {
+"credit": "Sunuwargr",
+"licence": "CC BY-SA 4.0",
+"file": "Boudhanath Stupa – A Sacred Buddhist Monument of Kathmandu, Nepal.jpg"
+}
+},
+{
+"id": "tiger-s-nest",
+"name": "Paro Taktsang",
+"title": "Paro Taktsang",
+"wd": "Q2209873",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+89.3635,
+27.4919
+],
+"iso": "BTN",
+"desc": "Buddhist temple complex in Paro, Bhutan",
+"built": 1692,
+"img": {
+"credit": "Original:  Nina R from Africa\n\nDerivative work:  UnpetitproleX",
+"licence": "CC BY 2.0",
+"file": "Paro Taktsang, Bhutan (edited).jpg"
+}
+},
+{
+"id": "registan",
+"name": "Registan",
+"title": "Registan",
+"wd": "Q1373583",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+66.9756,
+39.6547
+],
+"iso": "UZB",
+"desc": "Historical center of Samarkand, Uzbekistan",
+"built": 1417,
+"img": {
+"credit": "Registan_-_Gusjer.jpg: Gustavo Jeronimo from Aranjuez, Spain\nderivative work: MrPanyGoff",
+"licence": "CC BY 2.0",
+"file": "RegistanSquare Samarkand.jpg"
+}
+},
+{
+"id": "persepolis",
+"name": "Persepolis",
+"title": "Persepolis",
+"wd": "Q129072",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+52.89,
+29.935
+],
+"iso": "IRN",
+"desc": "Ceremonial capital of the Achaemenid Empire",
+"built": -510,
+"img": {
+"credit": "Laurens R. Krol",
+"licence": "CC BY 4.0",
+"file": "2018-09-21 Iran, Persepolis, Tachara (from the southeast).jpg"
+}
+},
+{
+"id": "naqsh-e-jahan-square",
+"name": "Naqsh-e Jahan Square",
+"title": "Naqsh-e Jahan Square",
+"wd": "Q4519",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+51.6778,
+32.6575
+],
+"iso": "IRN",
+"desc": "Historical town square in Isfahan, Iran",
+"built": 1591,
+"img": {
+"credit": "احمد جمالی مقدم",
+"licence": "CC BY-SA 4.0",
+"file": "Naqsh-i Jahan Square, Jan. 2018.jpg"
+}
+},
+{
+"id": "burj-khalifa",
+"name": "Burj Khalifa",
+"title": "Burj Khalifa",
+"wd": "Q12495",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+55.2742,
+25.1972
+],
+"iso": "ARE",
+"desc": "Skyscraper in Dubai, United Arab Emirates",
+"built": 2004,
+"img": {
+"credit": "imran shahabuddin",
+"licence": "CC BY 2.0",
+"file": "Burj Khalifa (worlds tallest building) and the Dubai skyline (25781049892).jpg"
+}
+},
+{
+"id": "sheikh-zayed-grand-mosque",
+"name": "Sheikh Zayed Grand Mosque",
+"title": "Sheikh Zayed Grand Mosque",
+"wd": "Q695604",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+54.474,
+24.412
+],
+"iso": "ARE",
+"desc": "Mosque in Abu Dhabi, UAE",
+"built": 2007,
+"img": null
+},
+{
+"id": "kaaba",
+"name": "Kaaba",
+"title": "Kaaba",
+"wd": "Q29466",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+39.8262,
+21.4225
+],
+"iso": "SAU",
+"desc": "Building at the center of Masjid al-Haram",
+"built": 680,
+"img": {
+"credit": "Richard Mortel",
+"licence": "CC BY 2.0",
+"file": "The Ka'ba, Great Mosque of Mecca, Saudi Arabia (4).jpg"
+}
+},
+{
+"id": "western-wall",
+"name": "Western Wall",
+"title": "Western Wall",
+"wd": "Q134821",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+35.2345,
+31.7767
+],
+"iso": null,
+"desc": "Holy site of Judaism in Jerusalem",
+"built": -19,
+"place": "Jerusalem's Old City",
+"img": {
+"credit": "Golasso",
+"licence": "CC BY-SA 4.0",
+"file": "Westernwall2.jpg"
+}
+},
+{
+"id": "dome-of-the-rock",
+"name": "Dome of the Rock",
+"title": "Dome of the Rock",
+"wd": "Q172077",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+35.2354,
+31.778
+],
+"iso": null,
+"desc": "Islamic building in Al-Aqsa, Jerusalem",
+"built": 691,
+"place": "Jerusalem's Old City",
+"img": {
+"credit": "Ludvig14",
+"licence": "CC BY-SA 4.0",
+"file": "Jerusalem DomeoftheRock J65 (cropped).JPG"
+}
+},
+{
+"id": "baalbek",
+"name": "Baalbek",
+"title": "Baalbek",
+"wd": "Q178835",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+36.2073,
+34.0063
+],
+"iso": "LBN",
+"desc": "City in Baalbek-Hermel, Lebanon",
+"built": null,
+"img": {
+"credit": "Lodo from Moscow, Russia",
+"licence": "CC BY-SA 2.0",
+"file": "Temple of Bacchus, Baalbek, Lebanon (49890013476).jpg"
+}
+},
+{
+"id": "palmyra",
+"name": "Palmyra",
+"title": "Palmyra",
+"wd": "Q5747",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+38.2681,
+34.5514
+],
+"iso": "SYR",
+"desc": "Ancient city in central Syria",
+"built": null,
+"img": {
+"credit": "Bernard Gagnon",
+"licence": "CC BY-SA 3.0",
+"file": "Palmyra 03.jpg"
+}
+},
+{
+"id": "gbekli-tepe",
+"name": "Göbekli Tepe",
+"title": "Göbekli Tepe",
+"wd": "Q214944",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+38.9217,
+37.2236
+],
+"iso": "TUR",
+"desc": "Neolithic archaeological site in Turkey",
+"built": -9999,
+"img": {
+"credit": "Teomancimit",
+"licence": "CC BY-SA 3.0",
+"file": "Göbekli Tepe, Urfa.jpg"
+}
+},
+{
+"id": "cappadocia",
+"name": "Cappadocia",
+"title": "Cappadocia",
+"wd": "Q217265",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+34.8672,
+38.6183
+],
+"iso": "TUR",
+"desc": "Historical region in Central Anatolia, Turkey",
+"built": null,
+"img": {
+"credit": "Arian Zwegers from Brussels, Belgium",
+"licence": "CC BY 2.0",
+"file": "Cappadocia balloon trip, Ortahisar Castle (11893715185).jpg"
+}
+},
+{
+"id": "mohenjo-daro",
+"name": "Mohenjo-daro",
+"title": "Mohenjo-daro",
+"wd": "Q5725",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+68.1389,
+27.3292
+],
+"iso": "PAK",
+"desc": "Archaeological site in Sindh, Pakistan",
+"built": -2500,
+"img": {
+"credit": "Saqib Qayyum",
+"licence": "CC BY-SA 3.0",
+"file": "Mohenjodaro - view of the stupa mound.JPG"
+}
+},
+{
+"id": "badshahi-mosque",
+"name": "Badshahi Mosque",
+"title": "Badshahi Mosque",
+"wd": "Q330872",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+74.3094,
+31.5881
+],
+"iso": "PAK",
+"desc": "Mughal-era mosque in Lahore, Pakistan",
+"built": 1671,
+"img": {
+"credit": "Romero Maia",
+"licence": "CC BY-SA 4.0",
+"file": "Badshahi Mosque front picture.jpg"
+}
+},
+{
+"id": "bamiyan-valley",
+"name": "Bamyan",
+"title": "Bamyan",
+"wd": "Q214495",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+67.8333,
+34.825
+],
+"iso": "AFG",
+"desc": "City in Bamyan Province, Afghanistan",
+"built": -2800,
+"img": {
+"credit": "Sgt. Ken Scar (U.S. Armed Forces)",
+"licence": "Public domain",
+"file": "Black Hawk flying over a valley in Bamyan.jpg"
+}
+},
+{
+"id": "taipei-101",
+"name": "Taipei 101",
+"title": "Taipei 101",
+"wd": "Q83101",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+121.5647,
+25.0336
+],
+"iso": "TWN",
+"desc": "Skyscraper in Taiwan",
+"built": 2005,
+"img": {
+"credit": "Taipei Financial Center Corporation",
+"licence": "Public domain",
+"file": "Taipei 101 logo.svg"
+}
+},
+{
+"id": "victoria-harbour",
+"name": "Victoria Harbour",
+"title": "Victoria Harbour",
+"wd": "Q155643",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+114.17,
+22.29
+],
+"iso": "HKG",
+"desc": "Harbour in Hong Kong",
+"built": null,
+"img": {
+"credit": "War Office",
+"licence": "Public domain",
+"file": "1957 map of Victoria Harbour by the British War Office.jpg"
+}
+},
+{
+"id": "great-sphinx-of-giza",
+"name": "Great Sphinx of Giza",
+"title": "Great Sphinx of Giza",
+"wd": "Q130958",
+"kind": "statue",
+"sets": [
+"famous"
+],
+"ll": [
+31.1376,
+29.9753
+],
+"iso": "EGY",
+"desc": "Limestone statue of a resting sphinx",
+"built": -2559,
+"img": {
+"credit": "Hesham Ebaid",
+"licence": "CC0",
+"file": "Sphinx with the third pyramid.jpg"
+}
+},
+{
+"id": "abu-simbel",
+"name": "Abu Simbel",
+"title": "Abu Simbel",
+"wd": "Q134140",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+31.6256,
+22.3369
+],
+"iso": "EGY",
+"desc": "UNESCO World Heritage Site in southern Egypt",
+"built": -1274,
+"img": {
+"credit": "youssef_alam",
+"licence": "CC BY 3.0",
+"file": "Ramsis, Aswan Governorate, Egypt - panoramio.jpg"
+}
+},
+{
+"id": "karnak",
+"name": "Karnak",
+"title": "Karnak",
+"wd": "Q522862",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+32.6583,
+25.7183
+],
+"iso": "EGY",
+"desc": "Ancient Egyptian temple complex",
+"built": -1900,
+"img": {
+"credit": "René Hourdry",
+"licence": "CC BY-SA 4.0",
+"file": "Temple de Louxor 68.jpg"
+}
+},
+{
+"id": "valley-of-the-kings",
+"name": "Valley of the Kings",
+"title": "Valley of the Kings",
+"wd": "Q133423",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+32.6022,
+25.7408
+],
+"iso": "EGY",
+"desc": "Necropolis in ancient Egypt",
+"built": -1500,
+"img": {
+"credit": "Fotograf/Photographer: Peter J. Bubenik (1995)",
+"licence": "CC BY-SA 2.0",
+"file": "Luxor, Tal der Könige (1995, 860x605).jpg"
+}
+},
+{
+"id": "leptis-magna",
+"name": "Leptis Magna",
+"title": "Leptis Magna",
+"wd": "Q191504",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+14.2906,
+32.6392
+],
+"iso": "LBY",
+"desc": "Ancient city in modern Libya",
+"built": -700,
+"img": {
+"credit": "joepyrek from Richmond, Va, USA",
+"licence": "CC BY-SA 2.0",
+"file": "Leptis Magna (29) (8288918733).jpg"
+}
+},
+{
+"id": "carthage",
+"name": "Carthage",
+"title": "Carthage",
+"wd": "Q6343",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+10.3233,
+36.8528
+],
+"iso": "TUN",
+"desc": "Ancient city in Tunisia",
+"built": -801,
+"img": {
+"credit": "ELEL09, montage",
+"licence": "CC BY-SA 3.0",
+"file": "Montage ville de Carthage.png"
+}
+},
+{
+"id": "hassan-ii-mosque",
+"name": "Hassan II Mosque",
+"title": "Hassan II Mosque",
+"wd": "Q41346",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-7.6327,
+33.6085
+],
+"iso": "MAR",
+"desc": "Mosque in Casablanca, Morocco",
+"built": 1993,
+"img": null
+},
+{
+"id": "ait-benhaddou",
+"name": "Aït Benhaddou",
+"title": "Aït Benhaddou",
+"wd": "Q309436",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+-7.1289,
+31.0472
+],
+"iso": "MAR",
+"desc": "Historical village in southeastern Morocco",
+"built": null,
+"img": {
+"credit": "Petar Milošević",
+"licence": "CC BY-SA 4.0",
+"file": "Ksar Aït Benhaddou, Marocco (أيت بن حدو، المغرب, ⴰⵢⵜ ⵃⴰⴷⴷⵓ).jpg"
+}
+},
+{
+"id": "great-mosque-of-djenn",
+"name": "Great Mosque of Djenné",
+"title": "Great Mosque of Djenné",
+"wd": "Q683632",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-4.5556,
+13.9053
+],
+"iso": "MLI",
+"desc": "Mosque in Djenné, Mali",
+"built": 1906,
+"img": {
+"credit": "Ruud Zwart",
+"licence": "CC BY-SA 3.0",
+"file": "Djenne great mud mosque.jpg"
+}
+},
+{
+"id": "timbuktu",
+"name": "Timbuktu",
+"title": "Timbuktu",
+"wd": "Q9427",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+-3.0094,
+16.7758
+],
+"iso": "MLI",
+"desc": "City in Tombouctou Region, Mali",
+"built": null,
+"img": {
+"credit": "Flickr user: Emilio Labrador Santiago de Chile https://www.flickr.com/people/3059349393/",
+"licence": "CC BY 2.0",
+"file": "Donkeys, Timbuktu.jpg"
+}
+},
+{
+"id": "rock-hewn-churches-lalibela",
+"name": "Rock-Hewn Churches, Lalibela",
+"title": "Rock-Hewn Churches, Lalibela",
+"wd": "Q642979",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+39.0433,
+12.0325
+],
+"iso": "ETH",
+"desc": "Eleven monolithic churches found in Lalibela, Amhara Region, Ethiopia",
+"built": 1300,
+"img": {
+"credit": "Sailko",
+"licence": "CC BY 3.0",
+"file": "Lalibela, san giorgio, esterno 24.jpg"
+}
+},
+{
+"id": "aksum",
+"name": "Axum",
+"title": "Axum",
+"wd": "Q5832",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+38.7278,
+14.1208
+],
+"iso": "ETH",
+"desc": "Town in Tigray Region, Ethiopia",
+"built": null,
+"img": {
+"credit": "Jim Williams",
+"licence": "CC BY-SA 3.0 igo",
+"file": "Aksum-107529.jpg"
+}
+},
+{
+"id": "great-zimbabwe",
+"name": "Great Zimbabwe",
+"title": "Great Zimbabwe",
+"wd": "Q209217",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+30.9333,
+-20.2667
+],
+"iso": "ZWE",
+"desc": "Ruins of an ancient/medieval city in southeast Zimbabwe",
+"built": null,
+"img": {
+"credit": "Andrew Moore from Johannesburg, South Africa",
+"licence": "CC BY-SA 2.0",
+"file": "Conical Tower - Great Enclosure III (33736918448).jpg"
+}
+},
+{
+"id": "victoria-falls",
+"name": "Victoria Falls",
+"title": "Victoria Falls",
+"wd": "Q43278",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+25.8567,
+-17.9244
+],
+"iso": "ZWE",
+"desc": "Waterfall on the Zambezi River in Zambia and Zimbabwe",
+"built": null,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Cataratas Victoria, Zambia-Zimbabue, 2018-07-27, DD 04.jpg"
+}
+},
+{
+"id": "table-mountain",
+"name": "Table Mountain",
+"title": "Table Mountain",
+"wd": "Q213360",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+18.4099,
+-33.9622
+],
+"iso": "ZAF",
+"desc": "Mountain overlooking Cape Town, South Africa",
+"built": null,
+"img": {
+"credit": "Danie van der Merwe from Cape Town, South Africa",
+"licence": "CC BY 2.0",
+"file": "Table Mountain DanieVDM.jpg"
+}
+},
+{
+"id": "robben-island",
+"name": "Robben Island",
+"title": "Robben Island",
+"wd": "Q192493",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+18.37,
+-33.805
+],
+"iso": "ZAF",
+"desc": "Island in Table Bay, South Africa",
+"built": null,
+"img": {
+"credit": "South African Tourism from South Africa",
+"licence": "CC BY 2.0",
+"file": "Robben Island - Cape Town, South Africa (3883849594).jpg"
+}
+},
+{
+"id": "mount-kilimanjaro",
+"name": "Mount Kilimanjaro",
+"title": "Mount Kilimanjaro",
+"wd": "Q7296",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+37.3592,
+-3.0667
+],
+"iso": "TZA",
+"desc": "Mountain in Tanzania, highest in Africa",
+"built": null,
+"img": {
+"credit": "Sergey Pesterev",
+"licence": "CC BY-SA 4.0",
+"file": "Kilimanjaro from Amboseli.jpg"
+}
+},
+{
+"id": "stone-town",
+"name": "Stone Town",
+"title": "Stone Town",
+"wd": "Q844417",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+39.1913,
+-6.1624
+],
+"iso": "TZA",
+"desc": "Old town of Zanzibar City, Tanzania",
+"built": null,
+"img": {
+"credit": "No machine-readable author provided. Mbz1 assumed (based on copyright claims).",
+"licence": "CC BY-SA 3.0",
+"file": "Zanzibar sultan palace.jpg"
+}
+},
+{
+"id": "mero",
+"name": "Meroë",
+"title": "Meroë",
+"wd": "Q5780",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+33.7264,
+16.9333
+],
+"iso": "SDN",
+"desc": "Ancient city along the eastern bank of the Nile River in Northern Sudan",
+"built": -2500,
+"img": {
+"credit": "Wufei07",
+"licence": "Public domain",
+"file": "NubianMeroePyramids30sep2005(2).jpg"
+}
+},
+{
+"id": "avenue-of-the-baobabs",
+"name": "Avenue of the Baobabs",
+"title": "Avenue of the Baobabs",
+"wd": "Q788084",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+44.4194,
+-20.25
+],
+"iso": "MDG",
+"desc": "Protected area in Madagascar",
+"built": 2007,
+"img": {
+"credit": "Pat Hooper from Chicago, IL, USA",
+"licence": "CC BY-SA 2.0",
+"file": "Adansonia grandidieri Pat Hooper.jpg"
+}
+},
+{
+"id": "goree",
+"name": "Gorée",
+"title": "Gorée",
+"wd": "Q244347",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-17.3983,
+14.6669
+],
+"iso": "SEN",
+"desc": "Island and district of Dakar, Senegal",
+"built": null,
+"img": {
+"credit": "Gregor Rom",
+"licence": "CC BY-SA 4.0",
+"file": "Ile-de-goree.jpg"
+}
+},
+{
+"id": "fasil-ghebbi",
+"name": "Fasil Ghebbi",
+"title": "Fasil Ghebbi",
+"wd": "Q464695",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+37.47,
+12.6075
+],
+"iso": "ETH",
+"desc": "Fortified royal place of Gondarine period emperors in Ethiopia",
+"built": null,
+"img": {
+"credit": "Bernard Gagnon",
+"licence": "CC BY-SA 3.0",
+"file": "Fasilides Palace 01.jpg"
+}
+},
+{
+"id": "lamu-old-town",
+"name": "Lamu",
+"title": "Lamu",
+"wd": "Q272799",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+40.9022,
+-2.2694
+],
+"iso": "KEN",
+"desc": "Town in Lamu County, Kenya",
+"built": null,
+"img": {
+"credit": "Almaddy2022",
+"licence": "CC BY-SA 4.0",
+"file": "Lamu Old Town.jpg"
+}
+},
+{
+"id": "statue-of-liberty",
+"name": "Statue of Liberty",
+"title": "Statue of Liberty",
+"wd": "Q9202",
+"kind": "statue",
+"sets": [
+"famous"
+],
+"ll": [
+-74.0444,
+40.6892
+],
+"iso": "USA",
+"desc": "Colossal sculpture in New York Harbor",
+"built": 1886,
+"img": {
+"credit": "AskALotl",
+"licence": "CC0",
+"file": "Front view of Statue of Liberty (cropped).jpg"
+}
+},
+{
+"id": "empire-state-building",
+"name": "Empire State Building",
+"title": "Empire State Building",
+"wd": "Q9188",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+-73.9856,
+40.7483
+],
+"iso": "USA",
+"desc": "Office skyscraper in Manhattan, New York",
+"built": 1931,
+"img": {
+"credit": "Sam Valadi",
+"licence": "Public domain",
+"file": "Empire State Building (aerial view).jpg"
+}
+},
+{
+"id": "golden-gate-bridge",
+"name": "Golden Gate Bridge",
+"title": "Golden Gate Bridge",
+"wd": "Q44440",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+-122.4786,
+37.8197
+],
+"iso": "USA",
+"desc": "Bridge in the San Francisco Bay Area",
+"built": 1937,
+"img": {
+"credit": "Frank Schulenburg",
+"licence": "CC BY-SA 4.0",
+"file": "Golden Gate Bridge as seen from Battery East.jpg"
+}
+},
+{
+"id": "mount-rushmore",
+"name": "Mount Rushmore",
+"title": "Mount Rushmore",
+"wd": "Q83497",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-103.4592,
+43.8789
+],
+"iso": "USA",
+"desc": "Mountain with U.S. presidential sculptures",
+"built": null,
+"img": {
+"credit": "Thomas Wolf, www.foto-tw.de",
+"licence": "CC BY-SA 3.0",
+"file": "Mount Rushmore detail view (100MP).jpg"
+}
+},
+{
+"id": "white-house",
+"name": "White House",
+"title": "White House",
+"wd": "Q35525",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+-77.0364,
+38.8978
+],
+"iso": "USA",
+"desc": "Residence and workplace of the US president",
+"built": 1800,
+"img": {
+"credit": "(top)Cezary p(bottom)MattWade",
+"licence": "CC BY-SA 4.0",
+"file": "White House north and south sides.jpg"
+}
+},
+{
+"id": "united-states-capitol",
+"name": "United States Capitol",
+"title": "United States Capitol",
+"wd": "Q54109",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+-77.0089,
+38.8897
+],
+"iso": "USA",
+"desc": "Meeting place of the United States Congress",
+"built": 1793,
+"img": {
+"credit": "Martin Falbisoner",
+"licence": "CC BY-SA 3.0",
+"file": "US Capitol east side.JPG"
+}
+},
+{
+"id": "lincoln-memorial",
+"name": "Lincoln Memorial",
+"title": "Lincoln Memorial",
+"wd": "Q213559",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-77.0501,
+38.8893
+],
+"iso": "USA",
+"desc": "National memorial in Washington, DC",
+"built": 1922,
+"img": {
+"credit": "Martin Falbisoner",
+"licence": "CC BY-SA 3.0",
+"file": "Lincoln Memorial east side.JPG"
+}
+},
+{
+"id": "brooklyn-bridge",
+"name": "Brooklyn Bridge",
+"title": "Brooklyn Bridge",
+"wd": "Q125006",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+-73.9964,
+40.7057
+],
+"iso": "USA",
+"desc": "Bridge in New York City",
+"built": null,
+"img": {
+"credit": "Christian David",
+"licence": "CC BY-SA 4.0",
+"file": "Brooklyn Bridge and the Lower Manhattan skyline from Pebble Beach, New York.jpg"
+}
+},
+{
+"id": "space-needle",
+"name": "Space Needle",
+"title": "Space Needle",
+"wd": "Q5317",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+-122.3491,
+47.6204
+],
+"iso": "USA",
+"desc": "Observation tower in Seattle, Washington, U.S.",
+"built": 1961,
+"img": {
+"credit": "Jordon Kalilich",
+"licence": "Public domain",
+"file": "Space Needle 2011-07-04.jpg"
+}
+},
+{
+"id": "gateway-arch",
+"name": "Gateway Arch",
+"title": "Gateway Arch",
+"wd": "Q2027162",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-90.185,
+38.6246
+],
+"iso": "USA",
+"desc": "US National Historic Landmark in St. Louis, Missouri",
+"built": 1965,
+"img": {
+"credit": "St_Louis_night_expblend.jpg: Daniel Schwen\nderivative work: ←fetchcomms",
+"licence": "CC BY-SA 3.0",
+"file": "St Louis night expblend cropped.jpg"
+}
+},
+{
+"id": "hoover-dam",
+"name": "Hoover Dam",
+"title": "Hoover Dam",
+"wd": "Q172822",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-114.7378,
+36.0156
+],
+"iso": "USA",
+"desc": "Dam in Nevada and Arizona, US",
+"built": 1931,
+"img": {
+"credit": "Mariordo (Mario Roberto Durán Ortiz)",
+"licence": "CC BY-SA 4.0",
+"file": "2017 Aerial view Hoover Dam 4774.jpg"
+}
+},
+{
+"id": "alcatraz-island",
+"name": "Alcatraz Island",
+"title": "Alcatraz Island",
+"wd": "Q131354",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-122.4228,
+37.8267
+],
+"iso": "USA",
+"desc": "Island in San Francisco Bay, California, US",
+"built": null,
+"img": {
+"credit": "Chris6d",
+"licence": "CC BY-SA 4.0",
+"file": "Alcatraz 2021.jpg"
+}
+},
+{
+"id": "hollywood-sign",
+"name": "Hollywood Sign",
+"title": "Hollywood Sign",
+"wd": "Q180376",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-118.3216,
+34.1341
+],
+"iso": "USA",
+"desc": "Landmark in Los Angeles, California",
+"built": 1923,
+"img": {
+"credit": "Gnaphron",
+"licence": "CC BY-SA 2.0",
+"file": "Hollywood sign (8485145044).jpg"
+}
+},
+{
+"id": "times-square",
+"name": "Times Square",
+"title": "Times Square",
+"wd": "Q11259",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+-73.9858,
+40.7575
+],
+"iso": "USA",
+"desc": "Intersection and area in Manhattan, New York",
+"built": 1905,
+"img": {
+"credit": "Terabass",
+"licence": "CC BY-SA 3.0",
+"file": "New york times square-terabass.jpg"
+}
+},
+{
+"id": "grand-canyon",
+"name": "Grand Canyon",
+"title": "Grand Canyon",
+"wd": "Q118841",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-112.75,
+36.3
+],
+"iso": "USA",
+"desc": "Steep-sided canyon in Arizona, US",
+"built": null,
+"img": {
+"credit": "Lennart Sikkema",
+"licence": "CC BY 3.0",
+"file": "Canyon River Tree (165872763).jpeg"
+}
+},
+{
+"id": "niagara-falls",
+"name": "Niagara Falls",
+"title": "Niagara Falls",
+"wd": "Q34221",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-79.0747,
+43.0799
+],
+"iso": "CAN",
+"desc": "Waterfalls between the United States and Canada",
+"built": null,
+"img": {
+"credit": "Saffron Blaze",
+"licence": "CC BY-SA 3.0",
+"file": "3Falls Niagara.jpg"
+}
+},
+{
+"id": "cn-tower",
+"name": "CN Tower",
+"title": "CN Tower",
+"wd": "Q134883",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+-79.3871,
+43.6426
+],
+"iso": "CAN",
+"desc": "Communications and observation tower in Toronto, Canada",
+"built": 1976,
+"img": {
+"credit": "Canada Lands Company",
+"licence": "Public domain",
+"file": "CN Tower logo.svg"
+}
+},
+{
+"id": "chteau-frontenac",
+"name": "Château Frontenac",
+"title": "Château Frontenac",
+"wd": "Q745964",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+-71.205,
+46.8119
+],
+"iso": "CAN",
+"desc": "Hotel in Quebec City, Canada",
+"built": 1893,
+"img": {
+"credit": "Bernard Gagnon",
+"licence": "CC BY-SA 4.0",
+"file": "Château Frontenac 02.jpg"
+}
+},
+{
+"id": "teotihuacan",
+"name": "Teotihuacan",
+"title": "Teotihuacan",
+"wd": "Q172613",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-98.8439,
+19.6925
+],
+"iso": "MEX",
+"desc": "Ancient Mesoamerican city",
+"built": -180,
+"img": {
+"credit": "Hdlrosa",
+"licence": "CC BY-SA 4.0",
+"file": "ZA77 Teotihuacán edo de mex Herberto de la rosa.jpg"
+}
+},
+{
+"id": "palenque",
+"name": "Palenque",
+"title": "Palenque",
+"wd": "Q181427",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-92.0464,
+17.4842
+],
+"iso": "MEX",
+"desc": "Ancient Maya city-state in Chiapas, Mexico",
+"built": -226,
+"img": {
+"credit": "Ricraider",
+"licence": "CC BY-SA 3.0",
+"file": "Palenque Collage.jpg"
+}
+},
+{
+"id": "tulum",
+"name": "Tulum",
+"title": "Tulum",
+"wd": "Q725883",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-87.4289,
+20.2147
+],
+"iso": "MEX",
+"desc": "Maya site in Quintana Roo, Mexico",
+"built": null,
+"img": {
+"credit": "Popo le Chien",
+"licence": "CC BY-SA 3.0",
+"file": "Tulum 2.jpg"
+}
+},
+{
+"id": "metropolitan-cathedral-mexico-city",
+"name": "Mexico City Metropolitan Cathedral",
+"title": "Mexico City Metropolitan Cathedral",
+"wd": "Q610961",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-99.1331,
+19.4344
+],
+"iso": "MEX",
+"desc": "Catholic church building in Mexico City",
+"built": 1570,
+"img": {
+"credit": "Ulisesmorales",
+"licence": "CC BY-SA 3.0",
+"file": "Catedral y Sagrario Metropolitano 33.jpg"
+}
+},
+{
+"id": "tikal",
+"name": "Tikal",
+"title": "Tikal",
+"wd": "Q181172",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-89.6236,
+17.2219
+],
+"iso": "GTM",
+"desc": "Ruin of ancient Maya city in Guatemala",
+"built": -400,
+"img": {
+"credit": "Mundo Maya",
+"licence": "CC BY-SA 4.0",
+"file": "Tikal 3.jpg"
+}
+},
+{
+"id": "panama-canal",
+"name": "Panama Canal",
+"title": "Panama Canal",
+"wd": "Q7350",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-79.75,
+9.12
+],
+"iso": "PAN",
+"desc": "Shipping route across Central America",
+"built": null,
+"img": {
+"credit": "Thoroe",
+"licence": "CC BY-SA 2.0",
+"file": "Panama Canal Map EN.svg"
+}
+},
+{
+"id": "old-havana",
+"name": "Old Havana",
+"title": "Old Havana",
+"wd": "Q1165566",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+-82.3583,
+23.1359
+],
+"iso": "CUB",
+"desc": "First Subdivision of Havana in Cuba",
+"built": null,
+"img": {
+"credit": "Dэя-Бøяg",
+"licence": "CC BY-SA 3.0",
+"file": "Havana Map - Habana Vieja.png"
+}
+},
+{
+"id": "citadelle-laferrire",
+"name": "Citadelle Laferrière",
+"title": "Citadelle Laferrière",
+"wd": "Q206194",
+"kind": "castle",
+"sets": [
+"famous"
+],
+"ll": [
+-72.2439,
+19.5736
+],
+"iso": "HTI",
+"desc": "Historic fortress and symbol of Haitian independence",
+"built": 1820,
+"img": {
+"credit": "Rémi Kaupp",
+"licence": "CC BY-SA 3.0",
+"file": "Citadelle Laferrière.jpg"
+}
+},
+{
+"id": "mesa-verde-national-park",
+"name": "Mesa Verde National Park",
+"title": "Mesa Verde National Park",
+"wd": "Q237128",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-108.4887,
+37.1838
+],
+"iso": "USA",
+"desc": "U.S. national park in Colorado",
+"built": 1906,
+"img": {
+"credit": "Tobi 87",
+"licence": "CC BY-SA 4.0",
+"file": "Cliff Palace-Colorado-Mesa Verde NP.jpg"
+}
+},
+{
+"id": "chaco-culture-national-historical-park",
+"name": "Chaco Culture National Historical Park",
+"title": "Chaco Culture National Historical Park",
+"wd": "Q732463",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-107.96,
+36.06
+],
+"iso": "USA",
+"desc": "U.S. national park in New Mexico",
+"built": 1980,
+"img": {
+"credit": "Greg Willis from Denver, CO, usa",
+"licence": "CC BY-SA 2.0",
+"file": "Chaco Culture NHP (8023723138).jpg"
+}
+},
+{
+"id": "sugarloaf-mountain",
+"name": "Sugarloaf Mountain",
+"title": "Sugarloaf Mountain",
+"wd": "Q210722",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-43.1567,
+-22.9494
+],
+"iso": "BRA",
+"desc": "Peak in Rio de Janeiro, Brazil",
+"built": null,
+"img": {
+"credit": "Arne Müseler",
+"licence": "CC BY-SA 3.0 de",
+"file": "Pão de Açucar - Sugarloaf Mountain - Zuckerhut - 2022.jpg"
+}
+},
+{
+"id": "iguazu-falls",
+"name": "Iguazu Falls",
+"title": "Iguazu Falls",
+"wd": "Q36332",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-54.4447,
+-25.6867
+],
+"iso": "BRA",
+"desc": "Waterfalls on the Iguazú River on the border of Argentina and Brazil",
+"built": null,
+"img": {
+"credit": "Mariordo (Mario Roberto Durán Ortiz)",
+"licence": "CC BY-SA 4.0",
+"file": "Aerial Foz de Iguaçu 26 Nov 2005.jpg"
+}
+},
+{
+"id": "angel-falls",
+"name": "Angel Falls",
+"title": "Angel Falls",
+"wd": "Q80299",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-62.5356,
+5.9675
+],
+"iso": "VEN",
+"desc": "Tallest single drop waterfall in the world, Venezuela",
+"built": null,
+"img": {
+"credit": "Rich Childs",
+"licence": "CC BY 2.0",
+"file": "SaltoAngel1.jpg"
+}
+},
+{
+"id": "cathedral-of-braslia",
+"name": "Cathedral of Brasília",
+"title": "Cathedral of Brasília",
+"wd": "Q201720",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-47.8756,
+-15.7983
+],
+"iso": "BRA",
+"desc": "Roman Catholic cathedral in Brazil",
+"built": 1970,
+"img": {
+"credit": "Tissiana de A. de Souza",
+"licence": "CC BY-SA 4.0",
+"file": "Catedral Metropolitana de Brasilia.jpg"
+}
+},
+{
+"id": "ahu-tongariki",
+"name": "Ahu Tongariki",
+"title": "Ahu Tongariki",
+"wd": "Q3448354",
+"kind": "statue",
+"sets": [
+"famous"
+],
+"ll": [
+-109.2769,
+-27.1258
+],
+"iso": "CHL",
+"desc": "Stone platform on Easter Island",
+"built": null,
+"img": {
+"credit": "Bjørn Christian Tørrissen",
+"licence": "CC BY-SA 3.0",
+"file": "Ahu-Tongariki-from-south-west-2013.jpg"
+}
+},
+{
+"id": "nazca-lines",
+"name": "Nazca lines",
+"title": "Nazca lines",
+"wd": "Q2620036",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-75.135,
+-14.6975
+],
+"iso": "PER",
+"desc": "Geoglyphs in the Nazca Desert, Peru",
+"built": -200,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Líneas de Nazca, Nazca, Perú, 2015-07-29, DD 49.JPG"
+}
+},
+{
+"id": "sacsayhuamn",
+"name": "Sacsayhuamán",
+"title": "Sacsayhuamán",
+"wd": "Q828336",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-71.9822,
+-13.5078
+],
+"iso": "PER",
+"desc": "Archaeological site near Cusco, Peru",
+"built": null,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Sacsayhuamán, Cusco, Perú, 2015-07-31, DD 27.JPG"
+}
+},
+{
+"id": "cusco",
+"name": "Cusco",
+"title": "Cusco",
+"wd": "Q5582862",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+-71.9786,
+-13.5169
+],
+"iso": "PER",
+"desc": "City in Peru",
+"built": 1534,
+"img": {
+"credit": "tomscoffin",
+"licence": "CC BY 2.0",
+"file": "Vista Calle Suecia.jpg"
+}
+},
+{
+"id": "tiwanaku",
+"name": "Tiwanaku",
+"title": "Tiwanaku",
+"wd": "Q61750",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-68.6733,
+-16.5547
+],
+"iso": "BOL",
+"desc": "Archaeological site in Bolivia",
+"built": 400,
+"img": {
+"credit": "CLAUDIOLD",
+"licence": "CC BY-SA 4.0",
+"file": "PUERTA DEL SOL TIWANAKU.jpg"
+}
+},
+{
+"id": "salar-de-uyuni",
+"name": "Salar de Uyuni",
+"title": "Salar de Uyuni",
+"wd": "Q76122",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-67.4891,
+-20.1338
+],
+"iso": "BOL",
+"desc": "Salt flat in Bolivia",
+"built": null,
+"img": null
+},
+{
+"id": "obelisco-de-buenos-aires",
+"name": "Obelisco de Buenos Aires",
+"title": "Obelisco de Buenos Aires",
+"wd": "Q831389",
+"kind": "monument",
+"sets": [
+"famous"
+],
+"ll": [
+-58.3817,
+-34.6036
+],
+"iso": "ARG",
+"desc": "Architectural structure",
+"built": 1936,
+"img": {
+"credit": "Luis Santos",
+"licence": "CC BY-SA 2.0",
+"file": "Panorama Obelisco de Buenos Aires 2019.jpg"
+}
+},
+{
+"id": "perito-moreno-glacier",
+"name": "Perito Moreno Glacier",
+"title": "Perito Moreno Glacier",
+"wd": "Q367943",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-73.1333,
+-50.5
+],
+"iso": "ARG",
+"desc": "Glacier located in the Patagonian Andes",
+"built": null,
+"img": {
+"credit": "Fernando",
+"licence": "CC BY-SA 4.0",
+"file": "Perito Moreno Glacier 2023.jpg"
+}
+},
+{
+"id": "las-lajas-sanctuary",
+"name": "Sanctuary of Las Lajas",
+"title": "Sanctuary of Las Lajas",
+"wd": "Q2227269",
+"kind": "religious",
+"sets": [
+"famous"
+],
+"ll": [
+-77.586,
+0.8055
+],
+"iso": "COL",
+"desc": "Basilica church in Nariño, Colombia",
+"built": 1949,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Santuario de Las Lajas, Ipiales, Colombia, 2015-07-21, DD 26-27 HDR.JPG"
+}
+},
+{
+"id": "ciudad-perdida",
+"name": "Ciudad Perdida",
+"title": "Ciudad Perdida",
+"wd": "Q1094367",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-73.9252,
+11.038
+],
+"iso": "COL",
+"desc": "Rediscovered \"lost city\" in Colombia",
+"built": 800,
+"img": {
+"credit": "Giancarlos1234",
+"licence": "CC BY-SA 4.0",
+"file": "CIUDAD PERDIDA 2.jpg"
+}
+},
+{
+"id": "galpagos-islands",
+"name": "Galápagos Islands",
+"title": "Galápagos Islands",
+"wd": "Q38095",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-90.5,
+-0.5
+],
+"iso": "ECU",
+"desc": "Ecuadorian volcanic archipelago",
+"built": null,
+"img": {
+"credit": "Diego Delso",
+"licence": "CC BY-SA 4.0",
+"file": "Lobo marino (Zalophus californianus wollebaeki), Punta Pitt, isla de San Cristóbal, islas Galápagos, Ecuador, 2015-07-24, DD 11.JPG"
+}
+},
+{
+"id": "torres-del-paine-national-park",
+"name": "Torres del Paine National Park",
+"title": "Torres del Paine National Park",
+"wd": "Q901646",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+-73,
+-51
+],
+"iso": "CHL",
+"desc": "National park in southern Chilean Patagonia",
+"built": 1959,
+"img": {
+"credit": "Karen Chan 16 y Miguel.v ( local | logs | global ) (originales), y Jorge Morales Piderit (montaje).",
+"licence": "CC BY 4.0",
+"file": "Torres del Paine y cuernos del Paine, montaje.jpg"
+}
+},
+{
+"id": "caral",
+"name": "Caral",
+"title": "Caral",
+"wd": "Q219279",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+-77.5203,
+-10.8936
+],
+"iso": "PER",
+"desc": "Archaeological site in Peru",
+"built": -2600,
+"img": {
+"credit": "Jon Gudorf Photography",
+"licence": "CC BY-SA 2.0",
+"file": "Mayor Pyramid and circular enclosure. Caral, Peru.jpg"
+}
+},
+{
+"id": "teatro-amazonas",
+"name": "Amazon Theatre",
+"title": "Amazon Theatre",
+"wd": "Q1434444",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+-60.0233,
+-3.1303
+],
+"iso": "BRA",
+"desc": "Opera house in Manaus, Brazil",
+"built": 1896,
+"img": {
+"credit": "Susan Valentim",
+"licence": "CC BY-SA 4.0",
+"file": "Noite no Teatro Amazonas (cropped).jpg"
+}
+},
+{
+"id": "sydney-opera-house",
+"name": "Sydney Opera House",
+"title": "Sydney Opera House",
+"wd": "Q45178",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+151.2151,
+-33.8568
+],
+"iso": "AUS",
+"desc": "Performing arts centre in Australia",
+"built": 1973,
+"img": {
+"credit": "Mfield, Matthew Field, http://www.photography.mattfield.com",
+"licence": "CC BY-SA 3.0",
+"file": "Sydney opera house side view.jpg"
+}
+},
+{
+"id": "sydney-harbour-bridge",
+"name": "Sydney Harbour Bridge",
+"title": "Sydney Harbour Bridge",
+"wd": "Q54495",
+"kind": "bridge",
+"sets": [
+"famous"
+],
+"ll": [
+151.2106,
+-33.8522
+],
+"iso": "AUS",
+"desc": "Bridge across Sydney Harbour in Australia",
+"built": 1932,
+"img": {
+"credit": "Servite et contribuere",
+"licence": "CC0",
+"file": "Sydney Harbour Bridge-16 October 2025.jpg"
+}
+},
+{
+"id": "uluru",
+"name": "Uluru",
+"title": "Uluru",
+"wd": "Q33910",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+131.0361,
+-25.345
+],
+"iso": "AUS",
+"desc": "Sandstone monolith in the Northern Territory, Australia",
+"built": null,
+"img": {
+"credit": "Ek2030372672",
+"licence": "CC BY-SA 4.0",
+"file": "ULURU.jpg"
+}
+},
+{
+"id": "great-barrier-reef",
+"name": "Great Barrier Reef",
+"title": "Great Barrier Reef",
+"wd": "Q7343",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+145.8,
+-16.4
+],
+"iso": "AUS",
+"desc": "Coral reef system in Queensland, Australia",
+"built": null,
+"img": {
+"credit": "NASA/Kjell Lindgren",
+"licence": "Public domain",
+"file": "ISS-45 StoryOfWater, Great Barrier Reef, Australia.jpg"
+}
+},
+{
+"id": "twelve-apostles",
+"name": "The Twelve Apostles",
+"title": "The Twelve Apostles (Victoria)",
+"wd": "Q475623",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+143.0494,
+-38.6406
+],
+"iso": "AUS",
+"desc": "Limestone stacks in Australia",
+"built": null,
+"img": {
+"credit": "Michael J Fromholtz",
+"licence": "CC BY-SA 4.0",
+"file": "The Twelve Apostles 2011.jpg"
+}
+},
+{
+"id": "milford-sound",
+"name": "Milford Sound",
+"title": "Milford Sound",
+"wd": "Q187197",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+167.9056,
+-44.6481
+],
+"iso": "NZL",
+"desc": "Fiord in the southwest of New Zealand's South Island",
+"built": null,
+"img": {
+"credit": "Maros M r a z (Maros)",
+"licence": "CC BY-SA 3.0",
+"file": "Milford Sound (New Zealand).JPG"
+}
+},
+{
+"id": "sky-tower",
+"name": "Sky Tower",
+"title": "Sky Tower (Auckland)",
+"wd": "Q722125",
+"kind": "tower",
+"sets": [
+"famous"
+],
+"ll": [
+174.7623,
+-36.8485
+],
+"iso": "NZL",
+"desc": "Observation and communication tower in Auckland, New Zealand",
+"built": 1997,
+"img": {
+"credit": "Jorge Royan",
+"licence": "CC BY-SA 3.0",
+"file": "Sky Tower, Auckland - 0206 (cropped).jpg"
+}
+},
+{
+"id": "nan-madol",
+"name": "Nan Madol",
+"title": "Nan Madol",
+"wd": "Q846967",
+"kind": "ruins",
+"sets": [
+"famous"
+],
+"ll": [
+158.3322,
+6.8419
+],
+"iso": "FSM",
+"desc": "Ruined ancient city in the Federated States of Micronesia",
+"built": null,
+"img": {
+"credit": "NOAA",
+"licence": "Public domain",
+"file": "Nan madol.jpg"
+}
+},
+{
+"id": "hobbiton-movie-set",
+"name": "Hobbiton Movie Set",
+"title": "Hobbiton Movie Set",
+"wd": "Q18924400",
+"kind": "wonder-site",
+"sets": [
+"famous"
+],
+"ll": [
+175.6797,
+-37.8575
+],
+"iso": "NZL",
+"desc": "Movie Set / Tourist Attraction in Waikato, New Zealand",
+"built": null,
+"img": {
+"credit": "Harsh.gavhane",
+"licence": "CC BY-SA 4.0",
+"file": "Waterhouse Lake Front.jpg"
+}
+},
+{
+"id": "aoraki-mount-cook",
+"name": "Aoraki / Mount Cook",
+"title": "Aoraki / Mount Cook",
+"wd": "Q5059",
+"kind": "natural",
+"sets": [
+"famous"
+],
+"ll": [
+170.1419,
+-43.595
+],
+"iso": "NZL",
+"desc": "Highest mountain in New Zealand",
+"built": null,
+"img": {
+"credit": "C.M. Lynch (talk · contribs)",
+"licence": "CC BY-SA 3.0",
+"file": "Aoraki Mount Cook.JPG"
+}
+},
+{
+"id": "amundsenscott-south-pole-station",
+"name": "Amundsen–Scott South Pole Station",
+"title": "Amundsen–Scott South Pole Station",
+"wd": "Q243307",
+"kind": "building",
+"sets": [
+"famous"
+],
+"ll": [
+0,
+-90
+],
+"iso": "ATA",
+"desc": "US scientific research station at the South Pole, Antarctica",
+"built": 1956,
+"img": {
+"credit": "Christopher Michel",
+"licence": "CC BY 4.0",
+"file": "Amundsen–Scott South Pole Station 01.jpg"
+}
+}
+]

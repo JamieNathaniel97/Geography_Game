@@ -4,6 +4,13 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E6 Landmarks data (no game yet):** `tools/landmarks_extra.py` holds 198 landmarks: the Seven Wonders of the
+  Ancient World, the New 7 Wonders and about 185 famous places on every continent, including Antarctica. Each has a
+  kind (24 are natural: Uluru, Victoria Falls...). `tools/build_landmarks.py` writes `data/landmarks.json` (70 KB)
+  with each place's position, country, short description and built year from Wikipedia and Wikidata. **190 have a
+  photo with a free licence** (`data/landmarks/<id>.webp`, 480 px, 4.9 MB, each with its credit and licence; loaded
+  only when shown, not at install). The 8 without one have no free photo on Commons.
+
 - **E9 Empire facts:** `tools/empires_facts.py`, **43 featured empires** from Akkad to the Empire of Japan (the
   planned 40 plus the Comanche, Benin and Kongo): their own name in their own script, years, capitals by period,
   largest extent and when, government, languages, religion, how each rose and fell, what came after. Rome, the
@@ -62,6 +69,11 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   `python tools/sources.py --check-commercial` checks a commercial build.
 
 ## Decisions to check
+
+- **Landmarks:** the Western Wall and the Dome of the Rock have no country, and their card says "Jerusalem's Old
+  City" (going by position, Natural Earth would put them in Israel). Built years come from Wikidata and are patchy
+  (it gives the Kaaba 680), so check them before a game shows them. Some places in the list are big areas (the
+  Great Barrier Reef, the Galápagos), which the find game will need to treat like the big-area battles.
 
 - **Empire own names:** some are in scripts the app's fonts don't have yet (cuneiform for Akkad and Assyria, Old
   Persian, Parthian, Mongolian, Ge'ez, Khmer): they'll show as boxes until `tools/build_fonts.py` gets those Noto

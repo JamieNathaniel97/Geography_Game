@@ -78,7 +78,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       Name the lake (4 choices or typing, as in the History games), adaptive rings on small lakes, and a lake card in
       review. The Caspian is in (as Natural Earth has it). Reservoirs are in their own set, "Reservoirs", left out of
       the others (decision to check). Tap test 100% on every set. Commit.
-- [ ] **E6 Landmarks data (F7):** write `tools/landmarks_extra.py` (about 150 hand-picked landmarks spread across
+- [x] **E6 Landmarks data (F7):** write `tools/landmarks_extra.py` (about 150 hand-picked landmarks spread across
       every continent, plus the Ancient and New Seven Wonders) and `tools/build_landmarks.py`, which writes
       `data/landmarks.json` (position, country, kind, year built, one fact, from Wikidata). Add photos with
       `--images` (a free licence checked file by file, 480 px WebP, credit kept, the same as the people portraits)
@@ -97,7 +97,9 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
 - [x] **E9 Empire facts (T2 data):** write `tools/empires_facts.py` for the 40 featured empires (names in their own
       script, capitals by period, peak area and year, how they rose, how they fell, successors, government,
       languages, religion). Link each one to its polities in `polities.json`. Commit.
-- [ ] **E10 If time is left:** Countries of 1914, 1938 and 1960 (T5f): the Find and Name countries games on those
+- [ ] **E10 If time is left** (left queued 2026-12-11: Cliopatria draws colonies as states of their own, such as
+      "French Africa" and "British Raj", so a fair list of 1914's countries needs a hand-checked list of the
+      sovereign states and their accepted names first): Countries of 1914, 1938 and 1960 (T5f): the Find and Name countries games on those
       years' maps from E7's data. Otherwise leave it queued.
 - [ ] **E11 Last:** bump `CACHE` to v104, run `make_manifest.py` and `python tests/run.py --full`, and write the
       review's summary at the top of [EVENING_REVIEW.md](EVENING_REVIEW.md): what's built, decisions to check,
