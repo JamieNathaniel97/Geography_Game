@@ -172,6 +172,18 @@ def file_checks():
     stale = sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
     out.append(("pass" if not stale else "fail", f"sw-manifest.json: the fingerprints of all {len(want)} cached files are up to date" +
                 (f" ({len(stale)} not, e.g. {', '.join(stale[:4])}: run python tools/make_manifest.py)" if stale else "")))
+    # data sources (tools/sources.py): every source tagged and credited; no data file made from a reference-only source
+    import sources
+    probs = sources.check()
+    if not (sources.usable("cshapes", False) and not sources.usable("cshapes", True) and not sources.usable("cow", False)
+            and sources.usable("cliopatria", True)):
+        probs.append("usable(): the --commercial switch doesn't filter as it should")
+    out.append(("pass" if not probs else "fail", f"tools/sources.py: {len(sources.SOURCES)} sources tagged and credited, data/sources.json consistent" +
+                (f" ({'; '.join(probs[:4])})" if probs else "")))
+    # a commercial build (--commercial) holds nothing non-commercial: checked on what's recorded as built that way
+    rec = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf8")) if (ROOT / "data" / "sources.json").exists() else {}
+    leaks = [f for f, r in rec.items() if r.get("commercial") and any(sources.SOURCES.get(k, ("", "", "nc"))[2] != "free" for k in r["sources"])]
+    out.append(("pass" if not leaks else "fail", "data/sources.json: files built with --commercial use only free sources" + (f" ({', '.join(leaks)})" if leaks else "")))
     return out
 
 

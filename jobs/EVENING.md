@@ -63,7 +63,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
 - [ ] **E2 Downloads, world features**, saved in `features/`: Natural Earth 1:10m lakes, rivers and lake centrelines,
       geography regions (polygons and elevation points), and minor islands (all public domain). From Wikidata: peaks
       (Seven Summits, 8,000 m peaks, the highest point of each country), and landmarks (below, E6).
-- [ ] **E3 Sources and the commercial switch:** write `tools/sources.py`, a list of every data source in the app (old
+- [x] **E3 Sources and the commercial switch:** write `tools/sources.py`, a list of every data source in the app (old
       and new) with its licence, tag, credit line and link. Add a `--commercial` option to the new builders, which
       leaves out `nc` sources. Add a test that a commercial build holds no `nc` data and that every source has a
       credit. Don't change the existing builders, except to list their sources.
