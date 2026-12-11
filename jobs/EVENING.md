@@ -83,7 +83,7 @@ The plans are in [World_features_games.md](../World_features_games.md) and [Empi
       `data/landmarks.json` (position, country, kind, year built, one fact, from Wikidata). Add photos with
       `--images` (a free licence checked file by file, 480 px WebP, credit kept, the same as the people portraits)
       into `data/landmarks/`. Data only, no game yet. Commit.
-- [ ] **E7 The time machine prototype (T1):** write `tools/build_history_map.py`, which takes the chosen main source
+- [x] **E7 The time machine prototype (T1):** write `tools/build_history_map.py`, which takes the chosen main source
       and writes era files (`data/history/<from>_<to>.json`, packed), plus `data/history/polities.json` (each
       polity's name, years and a colour that lasts its whole life; colonies and vassals get a lighter shade). Add the
       screen in the app (History → Time machine): the uneven slider from 3000 BC to today with era labels, ‹ › to the

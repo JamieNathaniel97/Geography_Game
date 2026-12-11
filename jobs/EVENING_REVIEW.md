@@ -4,6 +4,20 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
 
 ## Done
 
+- **E7 The time machine (prototype):** More games › History › **Time machine** (marked New). The world map (globe
+  or flat) with the states and empires of any year from 3000 BC to 2024 drawn over it from Cliopatria, clipped to the
+  map's own coastline, names on the ones big enough on screen. The bar: the year (tap it to type "1066" or "44 BC"),
+  the era and how many states, an uneven slider (antiquity short, recent centuries long), ‹ › to the previous or next
+  of the 506 years the map changes, Play (by era: 100 years a second in antiquity down to 2 a second after 1900) with
+  1×/3×/10×, **Today's borders** (dotted, on top) and Leave. A tap on a state opens its card: name, years, area that
+  year, area at its largest (and when), the empire it belonged to, its Wikipedia article name. **Colours:** each
+  state keeps one colour all its life; colonies and vassals take their empire's hue, lighter (the British Empire
+  pink, France and its colonies blue, Rome purple, the Ottomans green, the Mongols gold). Builder
+  `tools/build_history_map.py` -> `data/history/index.json` (229 KB: 1,594 polities, the change years) and 12 era
+  files (31 MB raw, about 7.5 MB gzipped as GitHub Pages serves them; each loaded only when the slider reaches it and
+  cached once seen, not at install). New test suite `timemachine` (12 checks: every era has states, a tap on Rome
+  in AD 117 gives the Roman Empire, ‹ ›, typed years, the slider's scale, Leave). Screenshots of 117 and 1914 checked.
+
 - **E5 Lakes (F1), the first World features game:** More games now has a **World features** column with **Lakes**
   (marked New). Find the lake or Name the lakes (Sporcle-style: tap any lake and type), sets The Great Lakes (5,
   played on North America's map), African Great Lakes (7, Africa's map), 50 largest, 20 deepest, Salt lakes,
@@ -30,6 +44,14 @@ The summary goes here at the end of the run (jobs/EVENING.md, item E11).
   `python tools/sources.py --check-commercial` checks a commercial build.
 
 ## Decisions to check
+
+- **Time machine:** Cliopatria only for now (no historical-basemaps peoples layer, no CShapes yet: the Americas before
+  1500 are mostly empty). It starts at 1914. It uses Learning mode's world map with country borders off. The coarse
+  shapes (10 km) are clipped to the app's land when drawn, so coasts stay sharp. Shapes are drawn with d3's path each
+  frame, not the faster globe pipeline (MapView.globePath): fine on this machine, to check on the phone while the
+  globe spins.
+- **Time machine size:** 31 MB of era files in the repo. Storing shared borders once (TopoJSON-style arcs) should cut
+  it by more than half; not done tonight.
 
 - **Lakes:** the Caspian Sea is in (largest lake, salt). Reservoirs are their own set only (not in "All lakes" or the
   50 largest). The Aral Sea is one answer (its north and south parts together). Lake Eyre's figures are for when it's

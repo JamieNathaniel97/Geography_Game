@@ -997,6 +997,10 @@
       $("eyebrow").textContent = "Earth";
       t.textContent = "Tap anything";
       $("score").textContent = "Plates, volcanoes, seas… tap one to learn about it. Layers: top right.";
+    } else if (mode === "explore" && GG.tmOn) { // the time machine (js/timemachine.js)
+      $("eyebrow").textContent = "History";
+      t.textContent = "Time machine";
+      $("score").textContent = "Tap a state or empire to learn about it.";
     } else if (mode === "explore") {
       $("eyebrow").textContent = "Learning mode" + where;
       t.textContent = title("tapAny", `Tap any ${noun()}`);
@@ -2448,6 +2452,7 @@
       next(); return true;
     }
     if (S.mode === "hist" && view === main && GG.History) return GG.History.onPoint(view, x, y);
+    if (view === main && GG.TimeMachine && GG.TimeMachine.active()) return GG.TimeMachine.onPoint(view, x, y); // (the time machine: a state's card)
     // Russia's timeline: a tap shows when that land was Russia's
     if (view === main && main.history) {
       const f = main.historyAt(x, y);
@@ -2924,6 +2929,21 @@
     setLearnMore(true);
     $("learnCard").hidden = false;
   }
+  // ---------- the time machine (Empires_and_wars.md, T1; js/timemachine.js): the world map in Learning mode with the
+  // states of any year from 3000 BC over it ----------
+  let tmStarting = false;
+  async function openTimeMachine() {
+    closeSetup(); closeInset(); showMorePanel(false);
+    if (GG.TimeMachine.active()) GG.TimeMachine.leave();
+    tmStarting = true; GG.tmOn = true;
+    try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
+    setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
+    await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
+      cardShown: () => { setLearnMore(true); $("learnCard").hidden = false; } });
+  }
+  $("tmOpen").onclick = openTimeMachine;
+  $("tmExit").onclick = () => { GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
+  GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
   const hp = { topic: "people", game: "where", kind: "all", era: "all", region: "world", length: "10", mc: "off", level: "easy", ...(prefs.history || {}) };
   if (hp.mc !== "on") hp.mc = "off";
@@ -3151,6 +3171,7 @@
     GG.debug.geo = geo;
   }
   function startGame(mode, region, view, data = S.data) {
+    if (GG.TimeMachine && GG.TimeMachine.active() && !tmStarting) GG.TimeMachine.leave(); // (any other game ends the time machine)
     if (main && main.overlay && S.mode !== "hist") main.overlay = null;
     if (GG.History && S.mode === "hist") { GG.History.stop(); clearTimeout(histLock); main.setCrop(null); }
     // Learning mode's whole UK & Ireland is the countries view (no county lines); counties come after "Focus on ..."
@@ -3245,7 +3266,10 @@
       quiz: () => ({ order, total, target, state, twins: c => twinsOf(c) }) };
     setViewButton();
     // testing hooks: ?region=europe&view=flat starts that game; ?at=lon,lat,span and ?terrain=1 adjust the view
-    if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {
+    if (q.get("tm")) { // testing hook: ?tm=<year> opens the time machine there (screenshots)
+      const y = +q.get("tm");
+      setTimeout(async () => { await openTimeMachine(); if (y) GG.TimeMachine.setYear(y); }, 300);
+    } else if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {
       const region = REGIONS[q.get("region")] ? q.get("region") : "world";
       startGame("find", region, region === "world" ? q.get("view") || "globe" : "flat", isCountryMap(q.get("data")) ? q.get("data") : "world");
     } else {
