@@ -185,7 +185,7 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
      Herero and Nama War, the Rif War, the Mau Mau uprising, the Ogaden War, the Angolan and Rwandan civil wars, the
      Tikal–Calakmul wars, the Inca Civil War, the Arauco War, King Philip's War, the Mexican Revolution, the Cuban
      Revolution, the Colombian conflict...).
-  3. Asia, the Pacific, Europe and the Middle East: 66 (the An Lushan Rebellion, the Genpei War, the Mongol invasions
+  3. Asia, the Pacific, Europe and the Middle East: 77 (the An Lushan Rebellion, the Genpei War, the Mongol invasions
      of Japan, the Fourth Crusade, the Hussite Wars, the Livonian War, the Dzungar–Qing wars, the Anglo-Mysore,
      Anglo-Burmese, Anglo-Sikh and Anglo-Afghan wars, the Boshin War, the Boxer Rebellion, the Unification of Hawaii,
      the Musket Wars, the Sri Lankan Civil War, both Chechen and Nagorno-Karabakh wars, the war against the Islamic
