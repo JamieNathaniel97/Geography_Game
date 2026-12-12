@@ -133,6 +133,6 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
         cache**, plus `review_clips/index.html`, a page that shows them all with their storyboards. Name its path in
         the review.
       - Commit the demo code and `Tutorial_clips.md` (not the videos).
-- [ ] **N11 Last:** bump `CACHE` to v105, run `make_manifest.py` and `python tests/run.py --full --port 8795`, and write
+- [x] **N11 Last:** bump `CACHE` to v105, run `make_manifest.py` and `python tests/run.py --full --port 8795`, and write
       the review's summary at the top of [EVENING2_REVIEW.md](EVENING2_REVIEW.md): what's built, decisions to check,
       waiting for data, problems, sizes. Remove temporary files and stop the loop.

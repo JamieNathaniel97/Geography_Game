@@ -4,7 +4,38 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
 
 ## Summary
 
-(written at the end)
+Run on 12 December 2026 (with a pause while the user was offline). Branch `evening2`, merged into main and pushed at
+the end (the user: "work through jobs/EVENING2.md, then push"). CACHE `gaia-quest-v105`.
+
+**Built**
+- **N1** Ongoing wars checked against December 2026 news: the Gaza war is still ongoing (ceasefire with near-daily
+  strikes; deaths 76,000–77,000 with sources); 7 recent wars added (the 2026 Iran war, the 2026 Lebanon war, the
+  Afghanistan–Pakistan war, the Twelve-Day War...).
+- **N2** History fixes: 159 places changed from buildings and districts to towns (Napoleon: Saint Helena; Washington:
+  Popes Creek; Turing: London), the building kept on the card; the map stays still when the keyboard opens; answers
+  never zoom in closer than 12°.
+- **N3** Airport codes: city and country in the review; an end-of-game answers list that shows each airport on the map.
+- **N4** One clear "‹" back button at the top left of every screen with a way back.
+- **N5** Famous people: 4 choices, the wrong ones from the answer's group (82 hand-written groups).
+- **N6** Earth mode offline: volcano notes in the install; "Download for offline" for the sea ice and drain tiles.
+- **N7** Countries of 1914, 1938 and 1960: Find and Name games (56, 72 and 113 states; colonies count as their ruler).
+- **N8** Landmark games: Where is it?, Which landmark?, and the photo game (198 landmarks).
+- **N9** Wars: 292 (was 123), 203 of 214 battles linked; years cross-checked with the Wikidata API.
+- **N10** Tutorial demos for 16 games, tested, **not recorded**: run `python tools/record_tutorials.py` (it needs a local
+  server, which I wasn't allowed to start).
+
+**Tests:** full run 3,801 passed, 7 failed, all speed timings (about 1.7× slower across the board while the machine
+was busy). On their own the drawing timings pass; startup is slow on main too right now (main 1,634 ms, this branch
+1,583 ms, baseline 781 ms). Two real failures found by the full run (taps on the China and Kyrgyzstan maps, caused by
+N2's keyboard fix) were fixed: the fix now applies only while an answer box has focus.
+
+**Decisions to check** (details under each item below): the Gaza and other ongoing-war statuses; the place rule
+(districts become their city, separate towns stay); Thomas Paine as a Founding Father; the three years' dates and who
+counts as a state (no Tibet, Mongolia from 1938, Spain one country in 1938, dominions British in 1914); 226 of the 292
+wars marked `check: true`; no built years on the landmark cards yet; "Download for offline" as a button, not in the
+install.
+
+**Not checked by eye:** the back buttons' layout and the tutorial demos' taps (no screenshots or recordings allowed).
 
 ## Decisions to check
 
@@ -231,3 +262,5 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     `review_clips/index.html`, a page that plays them all with their storyboards.
   - `python tests/run.py demos`: **all 17 demos play to their end** with no errors, each 8–60 seconds. That proves they
     run, not that every tap lands where it should: worth watching once recorded.
+- **N11 Last:** CACHE v105, manifest, full tests (above). The keyboard fix narrowed after the full run found the two
+  map failures; history, China and Kyrgyzstan re-run and passing.
