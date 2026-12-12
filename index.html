@@ -92,6 +92,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="apbig" id="apBig" hidden><div class="apbigname" id="apBigName"></div><div class="apbigsub" id="apBigSub"></div><div class="apbighint" id="apBigHint"></div><div class="apbiginput" id="apBigInput"></div></div>
     <!-- History games (js/history.js): Hint and Next, the 4 choices or the typing box, the card; the end summary -->
     <div class="histbar" id="histBar" hidden>
+      <img class="histphoto" id="histPhoto" alt="The landmark to find" hidden>
       <div class="histcard" id="histCard" hidden></div>
       <div class="histchoices" id="histChoices" hidden></div>
       <input id="histInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" hidden>
@@ -282,13 +283,14 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <button type="button" data-topic="wrecks"><span>Famous shipwrecks<span class="beta">Beta</span></span> <small>›</small></button></div>
         <div class="cpcol"><span class="label">World features</span>
           <button type="button" id="lkOpen"><span>Lakes<span class="beta">New</span></span> <small>›</small></button>
+          <button type="button" data-topic="landmarks"><span>Landmarks<span class="beta">New</span></span> <small>›</small></button>
           <span class="label">Misc</span>
           <button type="button" id="apOpen">Airport codes <small>›</small></button></div>
       </div>
       <!-- History games: choose the game and what's in it, then Start (History_games.md) -->
       <div id="histPanel" hidden>
         <div class="field"><span class="label">Game</span>
-          <div class="seg" id="hGame"><button data-v="where" class="on" type="button">Where?</button><button data-v="which" type="button" id="hWhichBtn">Which one?</button></div>
+          <div class="seg" id="hGame"><button data-v="where" class="on" type="button">Where?</button><button data-v="which" type="button" id="hWhichBtn">Which one?</button><button data-v="photo" type="button" id="hPhotoBtn" hidden>Where is this? (photo)</button></div>
           <p class="hint2" id="hGameHint"></p></div>
         <div class="field" id="hAnswerField"><span class="label">Multiple choice</span>
           <div class="seg" id="hMC"><button data-v="off" class="on" type="button">Off</button><button data-v="on" type="button">On</button></div>

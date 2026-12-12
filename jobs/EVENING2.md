@@ -97,7 +97,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
     machine's map of that year, with the same scoring, Hint, and review cards as the other History games. Wrong taps
     show which country it was.
   - Tests: every country of each year can be found by a tap; a colony tap counts for its ruler. Commit.
-- [ ] **N8 Landmark games (F7):** with `data/landmarks.json` and its photos (built in the first run):
+- [x] **N8 Landmark games (F7):** with `data/landmarks.json` and its photos (built in the first run):
   - In More games › World features: **Find the landmark** (tap, scored by distance, Hint), **Where is this?** (the
     photo without its name; tap the place; scored by distance; then the name, place and fact), and **Name the
     landmark** (the photo or the pin; 4 choices or typing).

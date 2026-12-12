@@ -152,3 +152,21 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
   - New test suite `tests/suites/hc.js` (15 checks, in the quick set): every 1914 state found by a tap on it (56/56);
     a tap on India in 1914 is the United Kingdom; the names then accepted; 1960 has both Germanys and Nigeria; 1938 has
     Czechoslovakia and no Austria. Quick set: 444 passed, 0 failed.
+- **N8 Landmark games:** More games › World features › **Landmarks**, built as a fourth topic of the History games
+  engine (js/history.js), so it shares their scoring (100 points within 20 km), Hint, rounds, bests and review:
+  - **Where is it?** (the name; tap the place), **Which landmark?** (the place on the map; type it or 4 choices), and
+    **Where is this? (photo)**: the photo without its name; tap the place; then the name, country and facts.
+  - Sets: All, the Ancient Seven Wonders, the New Seven Wonders, natural wonders, religious sites, ancient ruins, castles
+    and palaces, towers and skyscrapers, monuments and statues, famous buildings, bridges, old towns and sites; and the
+    usual continent filter (Region).
+  - The card: the photo with its credit and licence, the country (the Old City: "Israel*" with the note), what it is,
+    and its set ("One of the New Seven Wonders"). **No built years**: Wikidata's are patchy (the Kaaba 680) and none
+    are checked by hand yet, so the card leaves them out; 172 of the 198 have one in the data, to check before showing.
+  - **Big areas:** 16 landmarks have a radius (`r`, km, `tools/landmarks_extra.py` BIG) and a tap within it scores as
+    spot on: the Great Barrier Reef (1,000 km), the Great Wall (1,200), the Galápagos (200), the Grand Canyon (150)...
+  - Photos load when shown and are kept offline once seen (not in the install); `data/landmarks.json` is in the install.
+    The 8 landmarks with no free photo are left out of the photo game.
+  - The History panel's multiple-choice hint now says "Choose from four answers".
+  - New test suite `tests/suites/landmarks.js` (8 checks, in the quick set): all 198 landmarks found by a tap where
+    they are; the Old City's card shows Israel* and the note; the photo game shows a photo and not the name; 4 choices.
+    Quick set: 451 passed, 1 failed (the perf startup time, 1,027 ms; it passes when run alone, as before).

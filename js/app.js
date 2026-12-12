@@ -3060,9 +3060,12 @@
     $("hLevelField").hidden = !T.levels;
     $("hLevelHint").textContent = hp.level === "easy" ? "Famous" : "Obscure";
     H_FIELDS.forEach(([id, k]) => segSelect($(id), hp[k]));
-    $("hGameHint").textContent = hp.game === "where" ? T.where : T.which;
+    $("hPhotoBtn").hidden = !T.photo;
+    if (hp.game === "photo" && !T.photo) { hp.game = "where"; segSelect($("hGame"), "where"); }
+    $("hGame").style.gridTemplateColumns = T.photo ? "repeat(3, 1fr)" : "";
+    $("hGameHint").textContent = hp.game === "where" ? T.where : hp.game === "photo" ? T.photoText : T.which;
     $("hAnswerField").hidden = hp.game !== "which";
-    $("hMCHint").textContent = hp.mc === "on" ? "Choose from two answers." : "Type the answer.";
+    $("hMCHint").textContent = hp.mc === "on" ? "Choose from four answers." : "Type the answer.";
     // grey out the choices that would give too few (they stay readable, just can't be tapped)
     const cfgOf = over => ({ ...hp, ...over, box: (over.region || hp.region) === "world" ? null : REGIONS[over.region || hp.region].crop,
       level: T.levels ? (over.level || hp.level) : null });
@@ -3095,6 +3098,7 @@
     $("magBtn").hidden = true; $("clock").hidden = true;
     const ok = await GG.History.start(cfg, {
       main, toast,
+      countryName: iso => { const c = geoWorld && geoWorld.byIso[iso]; return c ? c.name : ""; },
       home: () => goTo(cfg.region),
       // (the zoom used to be held still in these games; the user wanted to zoom in on the globe, 2026-11-18)
       lockZoom: () => {},
