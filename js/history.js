@@ -104,6 +104,8 @@
     // how many a choice would give (the menu greys out choices with too few: fewer than 4)
     async count(c) { try { return pick(await load(c.topic), c).length; } catch (e) { return 0; } },
     MIN: 4,
+    // (tests: the wrong choices the game would offer for a person, by name, in the game being played)
+    choicesFor(name) { const x = (data[cfg.topic] || []).find(o => o.name === name); return x ? wrongChoices(x, 3).map(o => o.name) : null; },
     async start(c, a) {
       api = a; cfg = c; T = TOPICS[cfg.topic];
       let all;
@@ -219,13 +221,35 @@
   }
 
   // "which": type the name, or choose from 4 (others of the same kind and era)
+  // the wrong choices (the user, 2026-12-12: "more choices (4) and more related: all Greek philosophers or all US Founding
+  // Fathers"): first from a group the answer is in (tools/people_groups.py: one of its groups, at random; from everyone in
+  // the topic, not only this game's pick), then the same kind from the same era born nearby (within about 2,500 km), the
+  // same kind and era, the same kind, then anyone; never two with one name
+  function wrongChoices(x, n) {
+    const people = cfg.topic === "people", when = o => (people ? o.born : o.year), where = o => (people ? o.bll : o.ll);
+    const near = o => where(o) && where(x) && d3.geoDistance(where(o), where(x)) < 0.4;
+    const g = people && x.grp && x.grp.length ? x.grp[Math.floor(Math.random() * x.grp.length)] : null;
+    const everyone = data[cfg.topic] || items;
+    const tiers = [
+      [everyone, o => g && o.grp && o.grp.includes(g)],
+      [items, o => (!people || o.kind === x.kind) && eraOf(when(o)) === eraOf(when(x)) && near(o)],
+      [items, o => (!people || o.kind === x.kind) && eraOf(when(o)) === eraOf(when(x))],
+      [items, o => !people || o.kind === x.kind],
+      [items, () => true]];
+    const out = [], names = new Set([x.name]);
+    for (const [pool, t] of tiers) {
+      for (const o of d3.shuffle(pool.filter(o => o !== x && !names.has(o.name) && t(o)))) {
+        if (out.length >= n) break;
+        out.push(o); names.add(o.name);
+      }
+      if (out.length >= n) break;
+    }
+    return out;
+  }
   function setupAnswer() {
     const x = it();
     if (cfg.mc === "on") {
-      const same = items.filter(o => o !== x && (cfg.topic !== "people" || o.kind === x.kind) &&
-        eraOf(cfg.topic === "people" ? o.born : o.year) === eraOf(cfg.topic === "people" ? x.born : x.year));
-      const pool = d3.shuffle((same.length >= 1 ? same : items.filter(o => o !== x)).slice()).slice(0, 1); // two answers: the right one and one other
-      const opts = d3.shuffle(pool.concat([x]));
+      const opts = d3.shuffle(wrongChoices(x, 3).concat([x])); // 4 choices: the answer and 3 related wrong ones
       $("histChoices").innerHTML = opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o.name)}</button>`).join("");
       $("histChoices").hidden = false;
       $("histChoices").onclick = e => {

@@ -1,7 +1,8 @@
 // The History games (js/history.js): a "Which person?" game from the menu: no keyboard until the box is tapped, no
 // disputed areas' dotted lines; and the names accepted (single names, common misspellings; not a bare number or epithet).
 // Fixes of 2026-12-12: places are towns, not buildings or districts (the building stays on the card); the keyboard
-// opening (a height-only resize with the box focused) doesn't move the map; a battle's view isn't zoomed in too far.
+// opening (a height-only resize with the box focused) doesn't move the map; a battle's view isn't zoomed in too far;
+// multiple choice has 4 choices, the wrong ones from a group the answer is in (Greek philosophers, Roman emperors...).
 T.run(async () => {
   const { $, W } = T;
   await T.ready();
@@ -26,6 +27,20 @@ T.run(async () => {
     T.check(`"${typed}" is accepted for ${name}`, ok(name, typed));
   for (const [name, typed] of [["Henry VIII of England", "VIII"], ["Alexander the Great", "Great"], ["Malcolm X", "X"], ["Joan of Arc", "Arc"]])
     T.check(`"${typed}" isn't accepted for ${name}`, !ok(name, typed));
+  // multiple choice: 4 choices, the wrong ones from the answer's group (the user, 2026-12-12)
+  $("menuBtn").click(); await W(300);
+  document.querySelector('#tabMore [data-topic="people"]').click(); await W(600);
+  $("hGame").querySelector('[data-v="which"]').click(); await W(300);
+  { const on = $("hMC").querySelector('[data-v="on"]'); if (on) { on.click(); await W(200); } }
+  $("hStart").click(); await T.until(() => !$("histChoices").hidden, 15000); await W(300);
+  const btns = [...$("histChoices").querySelectorAll("button")].map(b => b.textContent);
+  T.check("4 choices, all different", btns.length === 4 && new Set(btns).size === 4, btns.join(" / "));
+  const inGroup = (name, g) => (people.find(p => p.name === name).grp || []).includes(g);
+  for (const [name, g] of [["Socrates", "Ancient Greek philosophers"], ["Thomas Jefferson", null], ["Claude Monet", "Impressionists and Post-Impressionists"], ["Nero", "Roman emperors"]]) {
+    const ch = H.choicesFor(name), groups = people.find(p => p.name === name).grp;
+    const ok = ch && ch.length === 3 && !ch.includes(name) && ch.every(n => groups.some(gg => inGroup(n, gg)) && (!g || groups.length > 1 || inGroup(n, g)));
+    T.check(`${name}'s wrong choices are from a group of theirs`, ok, (ch || []).join(", "));
+  }
   // places: towns, not buildings or districts (the user, 2026-12-12)
   const P = n => people.find(p => p.name === n);
   T.eq("Napoleon died on Saint Helena (not Longwood House)", P("Napoleon").dp, "Saint Helena");

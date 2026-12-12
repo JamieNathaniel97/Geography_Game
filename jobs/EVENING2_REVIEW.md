@@ -102,3 +102,15 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     so the layout is checked by the tests' measurements only: the button is at the top left, clear of the chips, and
     the month bar sits below it. Worth a look on the phone.
   - Tests: +4 (menu, earth, time machine). Quick set: 420 passed, 0 failed.
+- **N5 Famous people multiple choice:** it had **2** choices (the answer and one other of the same kind and era); now
+  **4**. The 3 wrong ones come, in order, from: a group the answer is in (one of its groups at random, from every person
+  in the topic, not only this game's pick), then the same kind and era born within about 2,500 km, the same kind and
+  era, the same kind, then anyone; never two with one name. The same 4 choices for battles and shipwrecks (no groups:
+  by era and nearness).
+  - `tools/people_groups.py`: **82 hand-written groups**, 723 of the 1,074 people in at least one (Ancient Greek
+    philosophers, Founding Fathers of the United States, US presidents, Roman emperors, popes, Tudors, Russian tsars,
+    Soviet leaders, Renaissance artists, Impressionists, Romantic composers, rock and pop stars, Hollywood stars, Victorian
+    writers, Russian writers, explorers of the Age of Discovery, atomic and quantum physicists, African independence
+    leaders...), written from Wikipedia's lists; stored as `grp` on each person. **Decisions to check:** Thomas Paine is
+    counted a Founding Father (often listed, not a signer of the Constitution); group names are mine.
+  - Tests (+5): 4 different choices; Socrates, Jefferson, Monet and Nero's wrong choices come from their groups.

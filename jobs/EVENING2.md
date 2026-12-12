@@ -74,7 +74,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
       Learning mode**: a clear "‹ Back" button at the top **left**, the same look on every screen that has a way back
       (Learning mode's country maps, More games screens, Earth mode, Pangea, the time machine, history games). Keep
       the phone's own back gesture working as now. Update the tests that click the old buttons. Commit.
-- [ ] **N5 Famous people multiple choice (the user, 2026-12-12):** give **4 choices** (check how many there are now),
+- [x] **N5 Famous people multiple choice (the user, 2026-12-12):** give **4 choices** (check how many there are now),
       and make the wrong ones **related to the answer**: all Greek philosophers, all US Founding Fathers, all
       Renaissance painters, all British monarchs, all Roman emperors. Add a hand-checked group list (in the people
       extra list, checked against Wikipedia/Wikidata: "Founding Fathers of the United States", "ancient Greek
