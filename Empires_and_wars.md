@@ -43,29 +43,22 @@ Candidates, each checked for licence before use:
 
 - **Plan:** Cliopatria for the main map if its licence is confirmed; historical-basemaps as a fallback and cross-check; CShapes for 1886–2019 in the normal build only (non-commercial; the `--commercial` build leaves it out, see Decided 1); hand-drawn keyframes for the featured stories.
 - **Size:** 5,000 years of shapes is big. Store each shape once with its years, simplified to about 2 km at world zoom, packed with `tools/geopack.py`, and split into era files (one per 250–500 years), loaded only when the slider reaches them and cached once seen. Target: under 10 MB in total, a few hundred KB per era.
-- **Cutting the size (planned 2026-12-12):** the evening prototype came out at 31 MB raw (about 7.5 MB as phones
-  download it), over the target. Measured: its 13,790 shapes contain 2.07 million border segments, but only about
-  95,000 different ones (66,000 different points). Cliopatria repeats a whole shape every time anything in it
-  changes, and each border between two states is stored twice, once for each side. The steps, biggest saving first:
-  1. **Store each border line once (shared arcs, as TopoJSON does).** Break every ring at the points where three or
-     more states meet. Keep each piece of border once, in a list of arcs. A shape becomes a list of arc numbers
-     ("arcs 812, 813, -40": minus means walked backwards). Expected size: roughly 3–5 MB raw, about 1 MB as phones
-     download it, which is a sixth or less of today's size.
-  2. **Whole numbers instead of decimals.** Points already sit on a 0.02° grid, so store them as whole grid steps,
-     each one as the change from the point before (delta coding). "-85.68,10.7" becomes something like "3,-2".
-  3. **One shared arcs file plus small era files.** `arcs.json` (all the border lines, loaded once with the first
-     era) and the 12 era files holding only `[polity, from, to, area, arc numbers]`. This keeps loading one era at
-     a time. A shape that spans two eras costs only a few numbers, not a second copy of its coordinates.
-  4. **Same shape, longer years.** Merge rows where a polity's shape is the same from one snapshot to the next into
-     one row with longer years (exact arc lists match). This removes the 10,420-vs-13,790 duplicate rows.
-  5. **Drawing:** `js/timemachine.js` rebuilds each shape's rings from the arcs when an era loads, and caches them.
-     The draw code is unchanged, and the land clip stays. The time machine tests (13 checks) and a new check that
-     every rebuilt shape matches the old one within 0.02° prove it.
-  6. **Keep the 31 MB out of git history.** The prototype's files are in the `evening1` commit 74db3fa. Before
-     merging, rebuild that branch so main only ever receives the small files. Otherwise everyone who clones the repo
-     downloads the 31 MB forever, even after it is replaced.
-  - **Later, if needed:** a coarser set of arcs for the zoomed-out world view (about 0.3°) and the current one for
-    zoomed in; the zoomed-out set would be loaded first.
+- **Cutting the size (done 2026-12-12):** the evening prototype came out at 31 MB raw (about 7.5 MB compressed, which
+  is what phones download and what git stores). Its 13,790 shapes held 2.07 million border segments but only about
+  95,000 different ones: Cliopatria repeats a whole shape whenever anything in it changes, and each border was stored
+  once for each side. Now (`tools/build_history_map.py`, read by `js/timemachine.js`):
+  1. **Each stretch of border is stored once** (shared arcs, as TopoJSON) in `data/history/arcs.json`: 54,879 arcs,
+     150,000 points, as whole 0.02° steps, each point the step from the one before.
+  2. **The era files list arc numbers only**: a shape is polygons of rings of arc numbers (~i walks arc i backwards),
+     each number the change from the one before, so runs of arcs become 1, 1, 1. A shape spanning two eras costs only
+     its numbers twice.
+  3. **The same shape in rows straight after each other is one row with longer years.**
+  4. **Checked:** the build checks that every ring rebuilt from its arcs is exactly the ring it started as. The time
+     machine tests check that the rebuilt shapes are closed, and that Rome in AD 117 is still the Roman Empire under a tap.
+  - **Result:** 6.5 MB raw (was 31 MB), **1.16 MB compressed** (was about 7.5 MB). `arcs.json` (1.2 MB raw) loads
+    with the first era; each era file is 12–1,100 KB raw.
+  - **Later, if needed:** a coarser set of arcs for the zoomed-out world view, loaded first.
+  - The prototype's 31 MB was taken out of the branch's history before merging, so it never reached main.
 - **Accuracy:** the card says how precise each border is ("approximate before 1500", historical-basemaps' BORDERPRECISION field). Nomadic and contested lands are drawn as fuzzy-edged areas, not hard lines.
 
 ---

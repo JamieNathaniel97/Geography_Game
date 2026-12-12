@@ -1,6 +1,6 @@
 // The time machine (Empires_and_wars.md, T1; js/timemachine.js): opens from More games › History; every era's file
 // loads and has states; Rome in AD 117 is the Roman Empire under a tap; ‹ › move to the next change; a typed year
-// ("44 BC") is read; Leave ends it (no bar, no overlay).
+// ("44 BC") is read; the shapes are rebuilt from the shared arcs; Leave ends it (no bar, no overlay).
 T.run(async () => {
   const { $, W } = T;
   await T.ready();
@@ -18,6 +18,11 @@ T.run(async () => {
   for (const e of idx.eras) { await TM().setYear(e.from); if (TM().rows.length) eras++; else empty.push(e.from); }
   T.check(`every era has states (${eras}/${idx.eras.length})`, eras === idx.eras.length, empty.join(", "));
   T.metric("time machine polities", idx.polities.length);
+  // the shapes are rebuilt from the shared border arcs (data/history/arcs.json): every ring closed, every point a number
+  await TM().setYear(1914);
+  const bad = TM().rows.filter(r => !r.g.coordinates.every(poly => poly.every(ring => ring.length >= 4 &&
+    ring[0][0] === ring[ring.length - 1][0] && ring[0][1] === ring[ring.length - 1][1] && ring.every(pt => isFinite(pt[0]) && isFinite(pt[1])))));
+  T.check("1914's shapes are rebuilt from the shared arcs (closed rings)", TM().rows.length > 50 && !bad.length, bad.length + " bad");
   // Rome in AD 117
   await TM().setYear(117);
   const r = TM().rowAt([12.5, 41.9]);

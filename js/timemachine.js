@@ -24,11 +24,25 @@
 
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }
   const eraFor = y => idx.eras.find(e => y >= e.from && y <= e.to) || idx.eras[idx.eras.length - 1];
+  // every stretch of border, once (data/history/arcs.json): whole grid steps, each point as the step from the one before
+  let arcsP = null;
+  const loadArcs = () => arcsP || (arcsP = getJSON("data/history/arcs.json").then(d => d.arcs.map(q => {
+    const pts = []; let x = 0, y = 0;
+    for (let i = 0; i < q.length; i += 2) { x += q[i]; y += q[i + 1]; pts.push([x * d.grid, y * d.grid]); }
+    return pts;
+  })));
+  // a shape: polygons of rings of arc numbers (each but the first as the change from the one before; ~i is arc i backwards)
+  function shape(polys, arcs) {
+    return { type: "MultiPolygon", coordinates: polys.map(poly => poly.map(ring => {
+      const pts = []; let i = 0;
+      for (const d of ring) { i += d; const a = i >= 0 ? arcs[i] : arcs[~i].slice().reverse(); for (let k = 0; k < a.length - 1; k++) pts.push(a[k]); }
+      pts.push(pts[0]);
+      return pts;
+    })) };
+  }
   async function loadEra(e) {
-    if (!eraCache.has(e.file)) eraCache.set(e.file, getJSON("data/history/" + e.file).then(d => {
-      GG.unpack(d);
-      return d.rows.map(([p, f, t, a, g]) => ({ p, f, t, a, g, b: d3.geoBounds(g) }));
-    }));
+    if (!eraCache.has(e.file)) eraCache.set(e.file, Promise.all([getJSON("data/history/" + e.file), loadArcs()]).then(([d, arcs]) =>
+      d.rows.map(([p, f, t, a, polys]) => { const g = shape(polys, arcs); return { p, f, t, a, g, b: d3.geoBounds(g) }; })));
     return eraCache.get(e.file);
   }
   async function setYear(y, fromSlider) {

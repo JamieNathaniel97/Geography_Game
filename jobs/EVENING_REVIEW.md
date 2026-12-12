@@ -116,8 +116,8 @@ globe (its shapes are drawn with d3, not the faster globe pipeline).
   shapes (10 km) are clipped to the app's land when drawn, so coasts stay sharp. Shapes are drawn with d3's path each
   frame, not the faster globe pipeline (MapView.globePath): fine on this machine, to check on the phone while the
   globe spins.
-- **Time machine size:** 31 MB of era files in the repo. Storing shared borders once (TopoJSON-style arcs) should cut
-  it by more than half; not done tonight.
+- **Time machine size:** done the next day (2026-12-12): shared border arcs cut the files from 31 MB to 6.5 MB raw
+  (1.16 MB compressed, was about 7.5 MB); see Empires_and_wars.md, T1.
 
 - **Lakes:** the Caspian Sea is in (largest lake, salt). Reservoirs are their own set only (not in "All lakes" or the
   50 largest). The Aral Sea is one answer (its north and south parts together). Lake Eyre's figures are for when it's

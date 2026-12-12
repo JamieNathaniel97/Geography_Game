@@ -78,6 +78,12 @@
   ],
   "commercial": false
  },
+ "data/history/arcs.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
  "data/history/index.json": {
   "sources": [
    "cliopatria"
