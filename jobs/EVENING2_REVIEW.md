@@ -161,7 +161,7 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     usual continent filter (Region).
   - The card: the photo with its credit and licence, the country (the Old City: "Israel*" with the note), what it is,
     and its set ("One of the New Seven Wonders"). **No built years**: Wikidata's are patchy (the Kaaba 680) and none
-    are checked by hand yet, so the card leaves them out; 172 of the 198 have one in the data, to check before showing.
+    are checked by hand yet, so the card leaves them out; 142 of the 198 have one in the data, to check before showing.
   - **Big areas:** 16 landmarks have a radius (`r`, km, `tools/landmarks_extra.py` BIG) and a tap within it scores as
     spot on: the Great Barrier Reef (1,000 km), the Great Wall (1,200), the Galápagos (200), the Grand Canyon (150)...
   - Photos load when shown and are kept offline once seen (not in the install); `data/landmarks.json` is in the install.
