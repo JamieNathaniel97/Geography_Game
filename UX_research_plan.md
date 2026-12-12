@@ -120,10 +120,10 @@ best. Ideas from the losing versions can still be borrowed.
 
 ---
 
-## Questions for you before the research starts
+## Your answers (2026-12-12)
 
-- **Who are the players?** Ages (children, teenagers, adults), and how they use it (a few minutes at a time, or long
-  sessions). This changes the advice a lot: children need bigger targets and fewer words.
-- **Are there things to keep as they are?** For example the globe on the start screen, the colours, the splash.
-- **How many testers** can you ask, and would they try two or three versions each (about 10 minutes per version)?
-- **Should the research job run overnight** like the evening runs, or now in this session?
+- **Players:** both the general adult public and children, with a view to a possible **kids mode**.
+- **Keep:** the colours and the globe are liked; change them only if it's clearly better.
+- **Testers:** about 3 so far.
+- **When:** the research ran straight away, in the session: see [UX_findings.md](UX_findings.md) (31 findings, the 15
+  rules, and what they suggest for the prototypes, including a kids-mode version E).
