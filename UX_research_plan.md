@@ -127,3 +127,15 @@ best. Ideas from the losing versions can still be borrowed.
 - **Testers:** about 3 so far.
 - **When:** the research ran straight away, in the session: see [UX_findings.md](UX_findings.md) (31 findings, the 15
   rules, and what they suggest for the prototypes, including a kids-mode version E).
+
+## Progress
+
+- **Stage 1, research:** done 2026-12-12: [UX_findings.md](UX_findings.md).
+- **Stage 2, audit:** done 2026-12-12: [UX_audit.md](UX_audit.md) (the app map, taps per task, 13 problems worst first;
+  screenshots in `prototype/ux/audit/`).
+- **Stage 3, prototypes:** built 2026-12-12 in `prototype/ux/`: [index](prototype/ux/index.html), versions
+  [A](prototype/ux/a.html), [B](prototype/ux/b.html), [C](prototype/ux/c.html), [D](prototype/ux/d.html) and
+  [E, kids](prototype/ux/e.html), sharing `ux.js` (screens, the phone's back, the pretend game, the tasks panel and tap
+  log) and `ux.css` (the app's colours and fonts). On the phone once pushed:
+  `https://jamienathaniel97.github.io/Geography_Game/prototype/ux/`. Checked in headless Chrome: a whole game in each,
+  back, the tab bar hiding in games, the grown-up gate, the task timer.

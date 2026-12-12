@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaia Quest menu prototypes</title><link rel="stylesheet" href="ux.css">
+<style> .ver { margin: 8px 16px; } table { width: calc(100% - 32px); margin: 8px 16px; border-collapse: collapse; font-size: 14px; } td, th { border-bottom: 1px solid var(--line); padding: 6px 4px; text-align: left; } textarea { width: calc(100% - 32px); margin: 8px 16px; height: 120px; font: 12px monospace; } </style></head>
+<body><div class="app" style="padding-bottom:40px">
+<div class="top"><h1>Gaia Quest menu prototypes</h1></div>
+<p class="lead">Skeleton versions of the menus to try on a phone (UX_research_plan.md, stage 3). No real maps: the
+"map" is a few shapes, so only the menus and the flow are being tested. Each version has a <b>Tasks</b> tab on the right
+edge: start a task, do it without help, then mark it done. Give it to people who haven't used Gaia Quest, and to those
+who got confused before. About 10 minutes per version.</p>
+<div class="opts ver">
+  <a class="opt" href="a.html" style="text-decoration:none;color:inherit"><b>A. Today's layout, tidied</b><small>The same "New game" menu, with words on every button, the game chosen first, Start always ready, no game running behind it</small></a>
+  <a class="opt" href="b.html" style="text-decoration:none;color:inherit"><b>B. Home screen of game cards</b><small>Big cards for each kind of play; "Play now" starts straight away</small></a>
+  <a class="opt" href="c.html" style="text-decoration:none;color:inherit"><b>C. Bottom tab bar</b><small>Play, Learn, Explore, Me always at the bottom; nothing hidden behind a menu</small></a>
+  <a class="opt" href="d.html" style="text-decoration:none;color:inherit"><b>D. "What would you like to do?"</b><small>One question per screen, for first-timers</small></a>
+  <a class="opt" href="e.html" style="text-decoration:none;color:inherit"><b>E. Kids mode</b><small>Big picture cards, read-aloud, cheerful feedback, grown-up settings behind a gate</small></a>
+</div>
+<div class="sectionlabel">The tasks</div>
+<p class="lead">1. Find the countries of Africa · 2. Change it to capitals · 3. Play the flags of Europe · 4. Start Historical
+figures · 5. Look up Japan · 6. Get back to the menu from a game · 7. Turn the timer off · 8. Time machine to 1500 ·
+9. Find your best scores · 10. See your wrong answers after a game. <b>Kids (E):</b> start a game · find 3 countries ·
+go back to the start · hear about Japan · (grown-up) turn the sound off.</p>
+<div class="sectionlabel">Afterwards, ask</div>
+<p class="lead">What was easy? What was confusing? Which version would you keep, and why? Anything you looked for and
+couldn't find?</p>
+<div class="sectionlabel" id="results">Results on this phone</div>
+<div id="res"></div>
+<p class="lead">To send the results: copy the text below (it has every tap) and paste it into a message.</p>
+<textarea id="dump" readonly></textarea>
+<button type="button" class="go ghost" id="copy">Copy the results</button>
+</div>
+<script>
+  const T = ["Africa", "Capitals", "Flags of Europe", "Historical figures", "Japan", "Back to menu", "Timer off", "Time machine 1500", "Best scores", "Wrong answers"];
+  const TK = ["Start a game", "Find 3", "Back to start", "Hear Japan", "Sound off"];
+  const all = {}; let html = "";
+  for (const v of ["A", "B", "C", "D", "E"]) {
+    let d; try { d = JSON.parse(localStorage.getItem("gqux." + v)); } catch (e) { d = null; }
+    if (!d) continue;
+    all[v] = d;
+    const names = v === "E" ? TK : T;
+    const rows = names.map((n, i) => { const r = d.tasks[i]; return r && r.end ? `<tr><td>${i + 1}. ${n}</td><td>${r.gaveUp ? "gave up" : "done"}</td><td>${Math.round((r.end - r.start) / 1000)} s</td><td>${r.taps} taps</td></tr>` : ""; }).join("");
+    html += `<div class="sectionlabel">Version ${v}</div>` + (rows ? `<table><tr><th>Task</th><th></th><th>Time</th><th>Taps</th></tr>${rows}</table>` : `<p class="lead">No tasks finished yet.</p>`);
+  }
+  document.getElementById("res").innerHTML = html || `<p class="lead">Nothing yet: try a version.</p>`;
+  document.getElementById("dump").value = JSON.stringify(all);
+  document.getElementById("copy").onclick = async () => { const t = document.getElementById("dump"); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand("copy"); } document.getElementById("copy").textContent = "Copied"; };
+</script>
+</body></html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaia Quest prototype E: kids mode</title><link rel="stylesheet" href="ux.css">
+<style>
+  /* kids: about 2 cm targets, bigger words, fewer of them (UX_findings.md, G) */
+  .kids .card { min-height: 150px; align-items: center; justify-content: center; text-align: center; border-radius: 24px; }
+  .kids .card .ic { font-size: 56px; } .kids .card b { font-size: 24px; }
+  .kids .back { font-size: 20px; padding: 12px 20px 12px 16px; }
+  .kids .blob { min-width: 76px; min-height: 76px; }
+  .kids .banner .ask { font-size: 30px; }
+  .say { border: 0; background: var(--panel); border-radius: 999px; min-width: 56px; min-height: 56px; font-size: 26px; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  .gate { text-align: center; padding: 24px 16px; }
+  .gate .hold { width: 180px; height: 180px; border-radius: 50%; border: 0; background: var(--line); font: 700 18px var(--body); position: relative; overflow: hidden; }
+  .gate .hold i { position: absolute; left: 0; bottom: 0; width: 100%; height: 0; background: var(--accent); opacity: .35; }
+</style></head>
+<body class="kids"><div class="app">
+<!-- E: a separate, simpler world for children (rule 15): big picture cards, few words, read-aloud (🔊), cheerful
+     feedback that shows the right answer, no links out of the app, and the grown-up settings behind a hold-to-open gate -->
+<section data-screen="khome">
+  <div class="top"><h1 style="font-size:28px">Hi! Let's play</h1><button type="button" class="say" aria-label="Read aloud" onclick="UX.say('Hi! What shall we play? Countries, flags, continents, or explore the world.')">🔊</button>
+    <button type="button" class="tbtn" onclick="UX.go('gate')">🔒 Grown-ups</button></div>
+  <div class="globe" aria-hidden="true"></div>
+  <div class="cards">
+    <button type="button" class="card" onclick="UX.play({ mode: 'find', region: 'world', label: 'Countries' })"><span class="ic">🌍</span><b>Countries</b></button>
+    <button type="button" class="card" onclick="UX.play({ mode: 'flag', region: 'world', label: 'Flags' })"><span class="ic">🚩</span><b>Flags</b></button>
+    <button type="button" class="card" onclick="UX.play({ mode: 'find', region: 'europe', label: 'Europe' })"><span class="ic">🏰</span><b>Europe</b></button>
+    <button type="button" class="card" onclick="UX.go('learn')"><span class="ic">🔎</span><b>Explore</b></button>
+    <button type="button" class="card wide" onclick="UX.go('stats')" style="min-height:80px;justify-content:center"><span class="ic" style="font-size:32px">⭐</span><b>My stars</b></button>
+  </div>
+</section>
+<section data-screen="gate">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1>For grown-ups</h1></div>
+  <div class="gate"><p>Hold the circle for 3 seconds to open the grown-up settings.</p>
+    <button type="button" class="hold" id="hold"><i></i>Hold here</button></div>
+</section>
+<section data-screen="grownup">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1>Grown-up settings</h1></div>
+  <div class="row2"><span><b>Sound and read-aloud</b></span><button type="button" class="switch on" id="snd" aria-label="Sound" data-log="setting: Sound"></button></div>
+  <div class="row2"><span><b>Age</b><br><small style="color:var(--muted)">Changes how much text and how many countries</small></span><span>6–8</span></div>
+  <button type="button" class="go ghost" onclick="location.href='c.html'">Leave kids mode</button>
+  <p class="lead">Kids mode has no links out of the app, no ads, no accounts, and keeps nothing but scores on this device.</p>
+</section>
+</div>
+<script src="ux.js"></script>
+<script>
+  UX.addShared({ kids: true, chooseAnother: () => UX.home("khome") });
+  // the hold-to-open gate (easy for a grown-up, hard for a young child by accident)
+  const hold = document.getElementById("hold"), bar = hold.querySelector("i"); let t0 = 0, raf = 0;
+  const tick = () => { const k = Math.min(1, (performance.now() - t0) / 3000); bar.style.height = k * 100 + "%"; if (k >= 1) { stop(); UX.go("grownup", true); } else raf = requestAnimationFrame(tick); };
+  const stop = () => { cancelAnimationFrame(raf); t0 = 0; bar.style.height = "0"; };
+  hold.addEventListener("pointerdown", () => { t0 = performance.now(); raf = requestAnimationFrame(tick); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => hold.addEventListener(ev, stop));
+  document.getElementById("snd").onclick = e => { UX.prefs.sound = !UX.prefs.sound; e.target.classList.toggle("on", UX.prefs.sound); };
+  UX.prefs.timer = false;
+  UX.init("E", UX.KIDS_TASKS, "khome");
+</script>
+</body></html>

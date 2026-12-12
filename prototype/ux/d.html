@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaia Quest prototype D: "What do you want to do?"</title><link rel="stylesheet" href="ux.css"></head>
+<body><div class="app">
+<!-- D: one question per screen (do what? play what? where?), each with a big back button; the last game is offered
+     at the top for the next visit. Good for first-timers; could also be the first-run path in front of B or C. -->
+<section data-screen="q1">
+  <div class="top"><h1>Gaia Quest</h1><button type="button" class="tbtn" onclick="UX.go('stats')">📊 Scores</button><button type="button" class="tbtn" onclick="UX.go('settings')">⚙ Settings</button></div>
+  <div class="globe" aria-hidden="true"></div>
+  <h2 class="pad" style="font-size:28px;margin:8px 0 12px">What would you like to do?</h2>
+  <div class="opts">
+    <button type="button" class="opt" id="again" hidden><b>▶ Play again</b><small id="againlabel"></small></button>
+    <button type="button" class="opt" onclick="UX.go('q2')"><b>🎯 Play a quiz</b><small>Countries, capitals, flags, history</small></button>
+    <button type="button" class="opt" onclick="UX.go('learn')"><b>📖 Learn about places</b><small>Tap any country for its facts. No score.</small></button>
+    <button type="button" class="opt" onclick="UX.go('q2x')"><b>🧭 Explore history and the Earth</b><small>The time machine, volcanoes, Pangea</small></button>
+  </div>
+</section>
+<section data-screen="q2">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1>Play a quiz</h1></div>
+  <h2 class="pad" style="font-size:24px;margin:4px 0 12px">What would you like to play?</h2>
+  <div class="opts">
+    <button type="button" class="opt" data-kind="find"><b>🌍 Countries</b><small>Find countries on the map</small></button>
+    <button type="button" class="opt" data-kind="capital"><b>🏛️ Capitals</b><small>Find the country of a capital city</small></button>
+    <button type="button" class="opt" data-kind="flag"><b>🚩 Flags</b><small>Find the country of a flag</small></button>
+    <button type="button" class="opt" onclick="UX.go('history')"><b>👑 Historical figures</b><small>Where were famous people born?</small></button>
+    <button type="button" class="opt" onclick="soon('More quizzes')"><b>More quizzes</b><small>Battles, shipwrecks, lakes, landmarks, airports</small></button>
+  </div>
+</section>
+<section data-screen="q3">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1 id="q3title">Countries</h1></div>
+  <h2 class="pad" style="font-size:24px;margin:4px 0 12px">Where in the world?</h2>
+  <div class="opts two" id="where">
+    <button type="button" class="opt" data-v="world"><b>The whole world</b><small>197 countries</small></button><button type="button" class="opt" data-v="europe"><b>Europe</b><small>47</small></button>
+    <button type="button" class="opt" data-v="africa"><b>Africa</b><small>54</small></button><button type="button" class="opt" data-v="asia"><b>Asia</b><small>49</small></button>
+    <button type="button" class="opt" data-v="namerica"><b>North America</b><small>23</small></button><button type="button" class="opt" data-v="samerica"><b>South America</b><small>12</small></button>
+  </div>
+  <p class="lead">Tapping a place starts the game. Want to type the names instead? <button type="button" class="more" id="nametoggle" style="display:inline;margin:0;padding:0">Switch to typing</button></p>
+</section>
+<section data-screen="q2x">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1>Explore</h1></div>
+  <div class="opts">
+    <button type="button" class="opt" onclick="UX.go('tm')"><b>⏳ Time machine</b><small>The world's states and empires in any year</small></button>
+    <button type="button" class="opt" onclick="soon('Earth mode')"><b>🌋 Earth</b><small>Plates, volcanoes, oceans, the ice age</small></button>
+    <button type="button" class="opt" onclick="soon('Rewind to Pangea')"><b>🦕 Rewind to Pangea</b><small>The continents over 230 million years</small></button>
+  </div>
+</section>
+</div>
+<script src="ux.js"></script>
+<script>
+  const soon = n => UX.sheet(`<button class="x" data-x>✕</button><h2>${n}</h2><p>Not part of this prototype.</p>`);
+  UX.addShared({ chooseAnother: () => UX.home("q1") });
+  const KIND = { find: "Countries", capital: "Capitals", flag: "Flags" };
+  let kind = "find", typing = false;
+  document.querySelectorAll("[data-kind]").forEach(b => b.onclick = () => { kind = b.dataset.kind; document.getElementById("q3title").textContent = KIND[kind]; UX.go("q3"); });
+  document.getElementById("where").onclick = e => { const b = e.target.closest("[data-v]"); if (b) UX.play({ mode: typing ? "name" : kind, region: b.dataset.v, label: KIND[kind] }); };
+  document.getElementById("nametoggle").onclick = e => { typing = !typing; e.target.textContent = typing ? "Switch back to tapping" : "Switch to typing"; };
+  document.getElementById("again").onclick = () => UX.play(UX.last);
+  const prevShow = UX.onShow;
+  UX.onShow = id => { prevShow && prevShow(id); if (id === "q1" && UX.last) { document.getElementById("again").hidden = false; document.getElementById("againlabel").textContent = (UX.last.label || "") + " · " + UX.NAMES[UX.last.region || "world"]; } };
+  UX.init("D", UX.TASKS, "q1");
+</script>
+</body></html>
