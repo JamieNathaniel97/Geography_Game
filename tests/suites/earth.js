@@ -1,6 +1,6 @@
 // Earth mode (jobs/geoscience.md, stage 1): the menu tab (the layers chosen before Start), the layers, taps on every kind
 // of feature on the globe and the flat map, the card folding to its name, the Layers panel, the Borders chip, leaving
-// and coming back.
+// and coming back; offline (2026-12-12): every layer's files are in the offline cache or saved by Download for offline.
 T.run(async () => {
   const { $, W } = T;
   await T.ready();
@@ -305,4 +305,24 @@ T.run(async () => {
   await T.start("earth", "world", "flat", "world");
   $("menuBtn").click(); await W(300);
   T.eq("the menu reopens on the Earth tab", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");
+  // offline (the user, 2026-12-12): every file a layer needs is in the install's list (sw.js) or saved by "Download for
+  // offline", which puts them all in the app's cache
+  const swText = await (await fetch("sw.js", { cache: "no-store" })).text();
+  const shell = new Set([...swText.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/"([^"]+)"/g)].map(x => x[1]));
+  const offline = new Set(await E.offlineFiles());
+  const FILES = ["plates", "boundaries", "features", "volcanoes", "seas", "straits", "hotspots", "ring", "currents", "winds", "quakes",
+    "ranges", "places", "craters", "rivers", "ice"].map(f => `data/earth/${f}.json`).concat(["seafloor.png", "climate.png", "level.png", "depth.png",
+    "drain/world.jpg", "drain/1/index.json", "seaice/index.json"].map(f => "data/earth/" + f));
+  for (let i = 21; i <= 39; i++) FILES.push(`data/earth/vnotes/${i}.json`);
+  const missing = FILES.concat([...offline]).filter(f => !shell.has(f) && !offline.has(f));
+  T.check(`every Earth layer's files are cached at install or by Download for offline (${FILES.length} + ${offline.size})`, !missing.length, missing.slice(0, 5).join(", "));
+  T.check("Download for offline covers every sea-ice year and drain tile", offline.size > 550 && offline.has("data/earth/seaice/1990.json"), offline.size + " files");
+  if (window.caches) {
+    const NAME = "gaia-quest-test-earth-offline";
+    await caches.delete(NAME);
+    const r = await E.saveOffline(null, NAME), st = await E.offlineStatus(NAME);
+    T.check("Download for offline saves them all", !r.failed && st.have === st.total && st.total === offline.size, `${st.have} of ${st.total}, ${r.failed} failed`);
+    await caches.delete(NAME);
+  }
+  T.check("the Layers panel has the Download for offline button", !!$("earthOffline"));
 });

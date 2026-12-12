@@ -80,7 +80,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
       extra list, checked against Wikipedia/Wikidata: "Founding Fathers of the United States", "ancient Greek
       philosopher", and so on). Where a person has no group, fall back to the same kind, a nearby era and the same
       region. Tests: 4 choices, never the same person twice, related where a group exists. Commit.
-- [ ] **N6 Earth mode offline (the user, 2026-12-12):** some Earth mode layers don't work offline. Find each layer
+- [x] **N6 Earth mode offline (the user, 2026-12-12):** some Earth mode layers don't work offline. Find each layer
       that fetches something not in the offline cache (drain tiles, sea ice years, live quakes...), and make every
       layer work offline: precache it if small, or cache it on first use and offer a "Download for offline" button
       for the big ones. Live data (today's earthquakes) shows its last saved copy offline, with its date. Add a test

@@ -114,3 +114,18 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     leaders...), written from Wikipedia's lists; stored as `grp` on each person. **Decisions to check:** Thomas Paine is
     counted a Founding Father (often listed, not a signer of the Constitution); group names are mine.
   - Tests (+5): 4 different choices; Socrates, Jefferson, Monet and Nero's wrong choices come from their groups.
+- **N6 Earth mode offline:** what didn't work offline: files that were cached only once viewed online, i.e. the sea ice
+  of every year but 2026 (50 files, 5.3 MB), the drained ocean's sharper tiles (556, 6.4 MB) and the volcano notes
+  (19, 0.9 MB). Every other layer's files were already in the install's list.
+  - The volcano notes are now in the install's list (small).
+  - A **"Download for offline"** button in Earth mode's Layers panel saves the sea-ice years and drain tiles (about
+    12 MB) into the app's offline cache, with progress, and says "Saved: every layer works offline ✓" once they're all
+    there. Updates keep them (sw.js already carries viewed files across when unchanged). Offline, a sea-ice year that
+    isn't saved says so and points to the button. (Decision to check: a button, not in the install, so the first
+    install doesn't grow by 12 MB.)
+  - The drained ocean already works offline at lower detail (its world image is in the install); the tiles only sharpen it
+    zoomed in.
+  - The live earthquakes already keep their last good copy and show it offline with its age ("Offline: showing the live
+    earthquakes from 3 hours ago"): no change needed.
+  - Tests (+4, earth): every layer's files are in the install or the download; the download covers every year and tile;
+    it saves them all into a cache. The sw suite's example of a "viewed" file changed from a volcano note to a sea-ice year.

@@ -2976,6 +2976,20 @@
   }
   $("tmOpen").onclick = openTimeMachine;
   $("earthBack").onclick = () => openSetup();
+  // Earth mode: save the big layers' files for offline (js/earth.js saveOffline); the button says how far it's got
+  async function earthOfflineLabel() {
+    const st = await GG.Earth.offlineStatus().catch(() => null);
+    if (st && st.cache && st.total && st.have === st.total) { $("earthOfflineSub").textContent = "Saved: every layer works offline ✓"; $("earthOffline").disabled = true; }
+  }
+  $("earthOffline").onclick = async () => {
+    if (!navigator.onLine) { toast("Connect to the internet to download Earth mode's layers.", 2600); return; }
+    const b = $("earthOffline"), sub = $("earthOfflineSub"); b.disabled = true;
+    try {
+      const r = await GG.Earth.saveOffline((d, n) => { sub.textContent = `Downloading… ${Math.round(100 * d / n)}%`; });
+      if (r.failed) { sub.textContent = `${r.failed} files didn't download: tap to try again`; b.disabled = false; } else earthOfflineLabel();
+    } catch (e) { sub.textContent = "Offline saving isn't available in this browser"; b.disabled = false; }
+  };
+  $("layersBtn").addEventListener("click", () => earthOfflineLabel());
   $("tmExit").onclick = () => { GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
   GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
