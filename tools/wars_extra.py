@@ -1,0 +1,339 @@
+"""The hand-checked wars for the war layer, war cards and war quizzes (Empires_and_wars.md, T3/T5), read by
+tools/build_wars.py. Started in the evening run of 2026-12-11.
+
+w(id, name, start, end, a, b, ...):
+  a, b      the two sides' members, each "Name" or "Name@join..leave" (years, BC negative; either may be left out:
+            "Italy@1915" joined in 1915, "Russia@..1917" left in 1917, "Macedonia@-215..-205"); the first member of a side
+            is its leader for labels
+  win       "a", "b", "draw" (status quo / stalemate), "inconclusive", or None for an ongoing war
+  treaty    the peace treaty or the end ("Treaty of Versailles", "Armistice")
+  deaths    (low, high): all deaths, soldiers and civilians, as the range most histories give; source in `src`
+  src       where the range is from ("Wikipedia" = the war's English article and its sources, checked 2026-12-11;
+            "UCDP" = UCDP battle-related deaths, best and high estimates)
+  region    where it was fought (continents/regions, for filters)
+  aka       other names, and the "part of" names the H2 battles use, so battles link to their war
+  ongoing   still being fought; the card says "ongoing, as of December 2026" (end = None, win = None)
+  featured  one of the first featured war stories (rule 4a of jobs/EVENING.md)
+  check     True where a figure needs a second look (sources disagree a lot, or recent)
+Plain facts only, no adjectives (Empires_and_wars.md, Sensitivity). Facts were checked against Wikipedia's articles;
+post-1946 years against UCDP's conflict list; Correlates of War only as a reference (its terms allow no
+redistribution: nothing from it is shipped).
+"""
+
+WARS = []
+
+
+def w(id, name, start, end, a, b, win=None, treaty=None, deaths=None, src="Wikipedia", region="", aka=(), ongoing=False,
+      featured=False, check=False, why="", changed=""):
+    WARS.append(dict(id=id, name=name, start=start, end=end, a=list(a), b=list(b), win=win, treaty=treaty, deaths=deaths,
+                     src=src, region=region, aka=list(aka), ongoing=ongoing, featured=featured, check=check, why=why,
+                     changed=changed))
+
+
+# ---------------- Ancient (to AD 500) ----------------
+w("kadesh", "Egyptian–Hittite war", -1285, -1259, ["New Kingdom of Egypt"], ["Hittite Empire"], "draw",
+  "Egyptian–Hittite peace treaty (the oldest surviving peace treaty)", region="Middle East", check=True,
+  why="Control of Syria and the Levant.", changed="The border settled near Kadesh; the treaty was sealed with a royal marriage.")
+w("assyria-israel", "Assyrian conquest of Israel", -732, -720, ["Neo-Assyrian Empire"], ["Kingdom of Israel (Samaria)"], "a",
+  region="Middle East", why="Assyrian expansion into the Levant.", changed="The northern Kingdom of Israel ended; much of its population was deported.")
+w("greco-persian", "Greco-Persian Wars", -499, -449, ["Athens", "Sparta", "Hellenic League"], ["Achaemenid Empire"], "a",
+  "Peace of Callias (disputed)", (100000, 300000), region="Europe, Middle East", check=True,
+  aka=["First Persian invasion of Greece", "Second Persian invasion of Greece", "Ionian Revolt"],
+  why="The Ionian Greek cities' revolt against Persia, which Athens supported.", changed="Persia's advance into Europe stopped; Athens led the Delian League.")
+w("peloponnesian", "Peloponnesian War", -431, -404, ["Sparta", "Peloponnesian League", "Achaemenid Empire@-412"], ["Athens", "Delian League"], "a",
+  "Athens surrendered", region="Europe", why="Rivalry between Athens' empire and Sparta's alliance.",
+  changed="Athens lost its empire and walls; Sparta led Greece for a time.")
+w("alexander", "Wars of Alexander the Great", -336, -323, ["Macedonia", "League of Corinth"], ["Achaemenid Empire", "Indian kingdoms (Porus)"], "a",
+  region="Europe, Middle East, Asia", aka=["Wars of Alexander the Great"], featured=False,
+  why="Alexander's campaign to conquer the Persian Empire.", changed="The Achaemenid Empire fell; Alexander's empire reached the Indus.")
+w("diadochi", "Wars of the Diadochi", -322, -275, ["Antigonids"], ["Ptolemies", "Seleucids", "Cassander", "Lysimachus"], "inconclusive",
+  region="Europe, Middle East", why="Alexander's generals fought over his empire.", changed="The empire split into the Ptolemaic, Seleucid and Antigonid kingdoms.")
+w("kalinga", "Kalinga War", -262, -261, ["Maurya Empire"], ["Kalinga"], "a", deaths=(100000, 250000), region="South Asia", check=True,
+  why="Ashoka's conquest of Kalinga, the last large independent kingdom in eastern India.", changed="Ashoka took up Buddhism and renounced war, by his own edicts.")
+w("first-punic", "First Punic War", -264, -241, ["Roman Republic"], ["Carthage"], "a", "Treaty of Lutatius", region="Europe, Africa",
+  why="Control of Sicily.", changed="Sicily became Rome's first province; Carthage paid an indemnity.")
+w("second-punic", "Second Punic War", -218, -201, ["Roman Republic", "Numidia@-206"], ["Carthage", "Macedonia@-215..-205"], "a",
+  "Treaty of Zama", (770000, 1000000), region="Europe, Africa", check=True, aka=["Second Punic War"],
+  why="Hannibal's invasion of Italy across the Alps.", changed="Carthage lost Spain and its navy; Rome ruled the western Mediterranean.")
+w("third-punic", "Third Punic War", -149, -146, ["Roman Republic"], ["Carthage"], "a", "Carthage destroyed", region="Africa",
+  why="Rome's decision to destroy Carthage.", changed="Carthage was razed; its land became the Roman province of Africa.")
+w("qin-unification", "Qin's wars of unification", -230, -221, ["Qin"], ["Han (state)", "Zhao", "Wei", "Chu", "Yan", "Qi"], "a",
+  region="East Asia", why="The last stage of the Warring States period.", changed="Qin Shi Huang unified China and became its first emperor.")
+w("chu-han", "Chu–Han Contention", -206, -202, ["Han (Liu Bang)"], ["Western Chu (Xiang Yu)"], "a", region="East Asia",
+  why="The struggle for power after the Qin dynasty collapsed.", changed="The Han dynasty was founded.")
+w("gallic", "Gallic Wars", -58, -50, ["Roman Republic"], ["Gallic tribes", "Germanic tribes", "Britons"], "a",
+  deaths=(1000000, 1000000), region="Europe", check=True, why="Julius Caesar's conquest of Gaul.",
+  changed="Gaul became Roman; Caesar's power and wealth grew, leading to civil war.")
+w("caesar-civil", "Caesar's Civil War", -49, -45, ["Julius Caesar (Populares)"], ["Pompey and the Optimates"], "a", region="Europe, Africa",
+  aka=["Final War of the Roman Republic"], why="Caesar refused to give up his army and crossed the Rubicon.", changed="Caesar became dictator for life.")
+w("final-republic", "Final War of the Roman Republic", -32, -30, ["Octavian (Rome)"], ["Mark Antony", "Ptolemaic Egypt"], "a", region="Europe, Africa",
+  why="The rivalry between Octavian and Mark Antony with Cleopatra.", changed="Egypt became Roman; Octavian became Augustus, the first emperor.")
+w("jewish-roman", "First Jewish–Roman War", 66, 73, ["Roman Empire"], ["Judean rebels"], "a", deaths=(250000, 1100000), region="Middle East", check=True,
+  why="A revolt against Roman rule in Judea.", changed="Jerusalem and its Second Temple were destroyed in AD 70.")
+w("dacian", "Trajan's Dacian Wars", 101, 106, ["Roman Empire"], ["Dacia"], "a", region="Europe",
+  why="Trajan's campaigns against King Decebalus.", changed="Dacia became a Roman province; Rome reached its largest size soon after (117).")
+w("three-kingdoms", "Wars of the Three Kingdoms (China)", 220, 280, ["Cao Wei", "Jin@266"], ["Shu Han@..263", "Eastern Wu@..280"], "a",
+  region="East Asia", aka=["End of the Han dynasty"], why="The Han dynasty's fall split China into three states.", changed="The Jin dynasty reunited China in 280.")
+w("roman-sasanian", "Roman–Sasanian wars", 230, 628, ["Roman Empire", "Eastern Roman Empire@395"], ["Sasanian Empire"], "draw",
+  region="Middle East", why="Rivalry over Mesopotamia, Armenia and the Caucasus.", changed="Both empires were exhausted just before the Arab conquests.")
+w("gothic-376", "Gothic War (376–382)", 376, 382, ["Goths"], ["Roman Empire"], "a", region="Europe",
+  why="Goths let into the empire rebelled over their treatment.", changed="Emperor Valens was killed at Adrianople (378); Goths settled inside the empire.")
+w("hunnic", "Hunnic invasions of Europe", 434, 453, ["Huns (Attila)"], ["Western Roman Empire", "Eastern Roman Empire", "Visigoths"], "b",
+  region="Europe", why="Attila's raids across the Danube, into Gaul and Italy.", changed="The Hunnic empire collapsed after Attila's death in 453.")
+
+# ---------------- Medieval (500–1500) ----------------
+w("gothic-535", "Gothic War (535–554)", 535, 554, ["Eastern Roman Empire"], ["Ostrogothic Kingdom"], "a", region="Europe",
+  why="Justinian's campaign to retake Italy.", changed="Italy returned to the empire, ruined; the Lombards invaded in 568.")
+w("muslim-conquests", "Early Muslim conquests", 622, 750, ["Rashidun Caliphate", "Umayyad Caliphate@661"], ["Eastern Roman Empire", "Sasanian Empire@..651", "Visigothic Kingdom@711..718"], "a",
+  region="Middle East, Africa, Europe, Asia", aka=["Muslim conquest of the Levant", "Muslim–Quraysh War", "Arab–Byzantine wars", "Umayyad invasion of Gaul", "Muslim conquest of Persia"],
+  why="The expansion of the caliphate after Muhammad.", changed="The Sasanian Empire fell; the caliphate ran from Spain to the Indus.")
+w("first-fitna", "First Fitna", 656, 661, ["Mu'awiya (Umayyads)"], ["Ali (Rashidun Caliphate)"], "a", region="Middle East", aka=["First Fitna"],
+  why="A civil war over the succession to the caliphate.", changed="The Umayyad Caliphate was founded; the Sunni–Shia split began.")
+w("talas", "Abbasid–Tang conflict (Battle of Talas)", 751, 751, ["Abbasid Caliphate", "Karluks"], ["Tang dynasty"], "a", region="Central Asia",
+  why="Rivalry over Central Asia.", changed="Tang China's westward expansion stopped.")
+w("charlemagne", "Saxon Wars", 772, 804, ["Frankish Kingdom (Charlemagne)"], ["Saxons"], "a", region="Europe",
+  why="Charlemagne's conquest and forced conversion of the Saxons.", changed="Saxony became part of the Frankish empire.")
+w("viking-britain", "Viking invasions of England", 793, 1066, ["Vikings", "Great Heathen Army@865..878", "Denmark"], ["Anglo-Saxon kingdoms", "Wessex"], "inconclusive",
+  region="Europe", aka=["Viking activity in the British Isles"], why="Raids, then conquest and settlement.", changed="The Danelaw; a Danish king, Cnut, ruled England from 1016 to 1035.")
+w("norman-conquest", "Norman conquest of England", 1066, 1071, ["Duchy of Normandy"], ["Kingdom of England"], "a", region="Europe", aka=["Norman conquest of England"],
+  why="William of Normandy's claim to the English throne.", changed="A Norman king and nobility ruled England.")
+w("byzantine-seljuk", "Byzantine–Seljuk wars", 1048, 1308, ["Seljuk Empire", "Sultanate of Rum"], ["Byzantine Empire"], "a", region="Middle East",
+  aka=["Byzantine–Seljuq Wars"], why="Turkish expansion into Anatolia.", changed="After Manzikert (1071) most of Anatolia became Turkish.")
+w("first-crusade", "First Crusade", 1096, 1099, ["Crusaders", "Byzantine Empire"], ["Seljuk Turks", "Fatimid Caliphate"], "a", region="Middle East",
+  why="A papal call to retake Jerusalem.", changed="The crusader states, including the Kingdom of Jerusalem, were founded.")
+w("third-crusade", "Third Crusade", 1189, 1192, ["England", "France", "Holy Roman Empire"], ["Ayyubid Sultanate (Saladin)"], "draw", "Treaty of Jaffa",
+  region="Middle East", aka=["Crusader battles between 1149 and 1189"], why="Saladin had taken Jerusalem (1187).",
+  changed="Jerusalem stayed Ayyubid, open to Christian pilgrims; the crusaders kept the coast.")
+w("reconquista", "Reconquista", 718, 1492, ["Christian kingdoms of Iberia", "Castile", "Aragon", "Portugal"], ["Umayyad Caliphate", "Taifas", "Almoravids", "Almohads", "Emirate of Granada"], "a",
+  region="Europe", why="The Christian kingdoms' wars to take Iberia from Muslim states.", changed="Granada fell in 1492; Spain was united under Ferdinand and Isabella.")
+w("mongol-conquests", "Mongol invasions and conquests", 1206, 1368, ["Mongol Empire", "Golden Horde@1240", "Ilkhanate@1256", "Yuan dynasty@1271"],
+  ["Jin dynasty@..1234", "Khwarazmian Empire@..1231", "Kievan Rus'@..1240", "Abbasid Caliphate@..1258", "Song dynasty@..1279", "Kingdom of Hungary@1241..1242", "Mamluk Sultanate@1260"], "a",
+  (30000000, 60000000), region="Asia, Europe, Middle East", aka=["Mongol invasions and conquests", "Mongol invasion of Persia and Mesopotamia"], featured=True, check=True,
+  why="Genghis Khan united the Mongol tribes (1206) and led them out of the steppe.",
+  changed="The largest contiguous land empire in history, from Korea to Hungary; it split into four khanates after 1260.")
+w("scottish-independence", "Wars of Scottish Independence", 1296, 1357, ["Kingdom of Scotland"], ["Kingdom of England"], "a", "Treaty of Berwick (1357)",
+  region="Europe", aka=["Wars of Scottish Independence"], why="Edward I's attempt to rule Scotland.", changed="Scotland stayed independent.")
+w("hundred-years", "Hundred Years' War", 1337, 1453, ["Kingdom of France", "Scotland"], ["Kingdom of England", "Burgundy@1419..1435"], "a",
+  deaths=(2300000, 3500000), region="Europe", aka=["Hundred Years' War"], check=True,
+  why="English kings' claims to the French throne and lands in France.", changed="England lost all of France but Calais.")
+w("timur", "Conquests of Timur", 1370, 1405, ["Timurid Empire"], ["Golden Horde", "Delhi Sultanate", "Ottoman Empire", "Mamluk Sultanate"], "a",
+  (8000000, 20000000), region="Asia, Middle East", aka=["Timurid invasion of the Ottoman Empire"], check=True,
+  why="Timur's campaigns to rebuild the Mongol empire.", changed="Delhi sacked (1398); the Ottoman sultan Bayezid captured at Ankara (1402).")
+w("polish-teutonic", "Polish–Lithuanian–Teutonic War", 1409, 1411, ["Kingdom of Poland", "Grand Duchy of Lithuania"], ["Teutonic Order"], "a",
+  "Peace of Thorn (1411)", region="Europe", aka=["Polish-Lithuanian-Teutonic War"], why="Control of Samogitia and the Baltic coast.",
+  changed="The Teutonic Order's power declined after Grunwald (1410).")
+w("ottoman-byzantine", "Ottoman conquest of Constantinople", 1453, 1453, ["Ottoman Empire"], ["Byzantine Empire"], "a", region="Europe",
+  why="Mehmed II's siege of the last Byzantine city.", changed="The Byzantine Empire ended; Constantinople became the Ottoman capital.")
+w("roses", "Wars of the Roses", 1455, 1487, ["House of Lancaster", "House of Tudor@1485"], ["House of York"], "a", region="Europe",
+  why="Rival branches of the royal family fought for the English throne.", changed="Henry VII founded the Tudor dynasty.")
+w("aztec-expansion", "Aztec Triple Alliance wars", 1428, 1519, ["Aztec Triple Alliance"], ["Tlaxcala", "Purépecha", "other Mesoamerican states"], "inconclusive",
+  region="North America", why="The Triple Alliance's expansion across central Mexico.", changed="An empire of tribute states; Tlaxcala stayed free and later sided with Spain.")
+w("inca-expansion", "Inca expansion", 1438, 1527, ["Inca Empire"], ["Chanka", "Chimú", "other Andean states"], "a", region="South America",
+  why="Pachacuti and his heirs' conquests.", changed="The largest empire in the Americas, along the Andes.")
+
+# ---------------- Early modern (1500–1775) ----------------
+w("spanish-aztec", "Spanish conquest of the Aztec Empire", 1519, 1521, ["Spain", "Tlaxcala", "other native allies"], ["Aztec Triple Alliance"], "a",
+  region="North America", why="Hernán Cortés's expedition into Mexico.", changed="Tenochtitlan fell (1521) and became Mexico City, capital of New Spain.")
+w("spanish-inca", "Spanish conquest of the Inca Empire", 1532, 1572, ["Spain", "native allies"], ["Inca Empire", "Neo-Inca State@1537"], "a",
+  region="South America", why="Francisco Pizarro's expedition, during an Inca civil war.", changed="Peru became Spanish; the last Inca stronghold fell in 1572.")
+w("italian-wars", "Italian Wars", 1494, 1559, ["Habsburg Spain", "Holy Roman Empire"], ["Kingdom of France", "Ottoman Empire@1536"], "a",
+  "Peace of Cateau-Cambrésis", region="Europe", why="France and the Habsburgs fought over Italy.", changed="Spain dominated Italy.")
+w("ottoman-habsburg", "Ottoman–Habsburg wars", 1526, 1791, ["Ottoman Empire"], ["Habsburg Monarchy", "Holy Roman Empire"], "b",
+  region="Europe", aka=["Ottoman Wars in Europe", "Ottoman–Habsburg Wars", "Hungarian–Ottoman War"],
+  why="Rivalry over Hungary and central Europe.", changed="The Ottomans reached Vienna twice (1529, 1683), then lost Hungary (1699).")
+w("imjin", "Imjin War", 1592, 1598, ["Joseon", "Ming dynasty"], ["Japan (Toyotomi Hideyoshi)"], "a", deaths=(1000000, 2000000), region="East Asia", check=True,
+  why="Hideyoshi's invasion of Korea, aiming at China.", changed="Japan withdrew after Hideyoshi's death; Korea was devastated.")
+w("eighty-years", "Eighty Years' War", 1568, 1648, ["Dutch Republic"], ["Habsburg Spain"], "a", "Peace of Münster", region="Europe",
+  why="The Dutch revolt against Spanish rule.", changed="The Dutch Republic was recognised as independent.")
+w("anglo-spanish", "Anglo-Spanish War (1585–1604)", 1585, 1604, ["England", "Dutch Republic"], ["Spain"], "draw", "Treaty of London (1604)",
+  region="Europe, Atlantic", why="Religious and colonial rivalry.", changed="The Spanish Armada failed (1588); the war ended without change.")
+w("sekigahara", "Sengoku unification wars", 1560, 1615, ["Oda, Toyotomi, Tokugawa"], ["rival daimyo"], "a", region="East Asia",
+  why="Japan's warlords fought for control.", changed="After Sekigahara (1600) the Tokugawa shogunate ruled Japan until 1868.")
+w("thirty-years", "Thirty Years' War", 1618, 1648, ["Sweden@1630", "France@1635", "Dutch Republic", "Protestant German states", "Denmark–Norway@1625..1629", "Bohemia@1618..1620"],
+  ["Holy Roman Empire (Habsburg)", "Spain", "Catholic League", "Bavaria"], "a", "Peace of Westphalia", (4500000, 8000000), region="Europe", check=True,
+  why="A religious and political conflict inside the Holy Roman Empire that drew in most of Europe.",
+  changed="The Peace of Westphalia: Swiss and Dutch independence recognised; the German states' sovereignty grew.")
+w("english-civil", "Wars of the Three Kingdoms (English Civil War)", 1639, 1651, ["Parliamentarians", "Scottish Covenanters"], ["Royalists"], "a",
+  deaths=(200000, 300000), region="Europe", check=True, why="Charles I's conflict with Parliament.", changed="Charles I was executed (1649); England was a republic until 1660.")
+w("ming-qing", "Transition from Ming to Qing", 1618, 1683, ["Later Jin / Qing dynasty"], ["Ming dynasty", "Southern Ming", "Shun dynasty", "Kingdom of Tungning@1661..1683"], "a",
+  (25000000, 25000000), region="East Asia", check=True, why="The Manchu conquest of China.", changed="The Qing dynasty ruled China until 1912.")
+w("great-turkish", "Great Turkish War", 1683, 1699, ["Holy League (Habsburg Monarchy, Poland–Lithuania, Venice; Russia from 1686)"], ["Ottoman Empire"], "a", "Treaty of Karlowitz",
+  region="Europe", why="The Ottoman siege of Vienna (1683).", changed="The Ottomans lost Hungary and Transylvania.")
+w("great-northern", "Great Northern War", 1700, 1721, ["Russia", "Denmark–Norway", "Saxony", "Poland–Lithuania"], ["Sweden"], "a", "Treaty of Nystad",
+  region="Europe", aka=["Great Northern War"], why="A coalition against Sweden's control of the Baltic.", changed="Russia became the great power of the Baltic; Sweden's empire ended.")
+w("spanish-succession", "War of the Spanish Succession", 1701, 1714, ["Grand Alliance (Britain, Dutch Republic, Habsburg Monarchy)"], ["France", "Bourbon Spain"], "draw",
+  "Treaties of Utrecht and Rastatt", (400000, 1250000), region="Europe, North America", check=True, why="Who would inherit the Spanish throne.",
+  changed="A Bourbon king for Spain, never to unite with France; Britain gained Gibraltar and Minorca.")
+w("austrian-succession", "War of the Austrian Succession", 1740, 1748, ["Habsburg Monarchy", "Great Britain", "Dutch Republic"], ["Prussia", "France", "Spain", "Bavaria"], "draw",
+  "Treaty of Aix-la-Chapelle", region="Europe, India, North America", why="Maria Theresa's right to inherit the Habsburg lands.", changed="Prussia kept Silesia.")
+w("seven-years", "Seven Years' War", 1756, 1763, ["Great Britain", "Prussia", "Portugal@1762", "Hanover"], ["France", "Habsburg Monarchy", "Russia@..1762", "Spain@1762", "Sweden"], "a",
+  "Treaties of Paris and Hubertusburg", (868000, 1400000), region="Europe, North America, India, Africa", check=True,
+  why="Colonial rivalry between Britain and France and the Austro-Prussian quarrel over Silesia.",
+  changed="Britain took Canada and much of India from France; Prussia kept Silesia.")
+w("plassey", "Carnatic Wars", 1746, 1763, ["British East India Company"], ["French East India Company", "Nawabs of Bengal and the Carnatic"], "a",
+  region="South Asia", why="Anglo-French rivalry in India.", changed="The Company became the leading power in India after Plassey (1757).")
+
+# ---------------- 1775–1914 ----------------
+w("american-revolution", "American Revolutionary War", 1775, 1783, ["United States", "France@1778", "Spain@1779", "Dutch Republic@1780"], ["Great Britain", "German auxiliaries"], "a",
+  "Treaty of Paris (1783)", (70000, 110000), region="North America", aka=["American Revolutionary War"], check=True,
+  why="The Thirteen Colonies' revolt against British taxes and rule.", changed="The United States became independent.")
+w("french-revolutionary", "French Revolutionary Wars", 1792, 1802, ["France"], ["First and Second Coalitions (Austria, Prussia, Britain, Russia, Spain...)"], "a",
+  "Treaty of Amiens", region="Europe, Middle East", aka=["French invasion of Egypt and Syria"],
+  why="Europe's monarchies against the French Revolution.", changed="France gained Belgium and the Rhineland and sister republics.")
+w("haitian-revolution", "Haitian Revolution", 1791, 1804, ["Haitian revolutionaries"], ["France", "Britain@1793..1798", "Spain@1793..1795"], "a",
+  deaths=(200000, 350000), region="Caribbean", check=True, why="A revolt of enslaved people in Saint-Domingue.",
+  changed="Haiti became the first independent state founded by formerly enslaved people (1804).")
+w("napoleonic", "Napoleonic Wars", 1803, 1815, ["United Kingdom", "Austria@1805..1809", "Austria@1813", "Russia@1805..1807", "Russia@1812", "Prussia@1806..1807", "Prussia@1813", "Spain@1808", "Portugal", "Sweden"],
+  ["French Empire", "Confederation of the Rhine", "Kingdom of Italy", "Duchy of Warsaw", "Denmark–Norway"], "a",
+  "Congress of Vienna", (3500000, 7000000), region="Europe", featured=True, check=True,
+  aka=["Napoleonic Wars", "War of the Third Coalition", "French invasion of Russia", "German campaign of 1813", "Waterloo Campaign", "Trafalgar Campaign", "Peninsular War"],
+  why="Coalitions of European powers against Napoleon's France.",
+  changed="Napoleon was exiled; the Congress of Vienna redrew Europe; the Holy Roman Empire had ended (1806).")
+w("latin-american-independence", "Spanish American wars of independence", 1808, 1833, ["Patriots (Bolívar, San Martín, Hidalgo...)"], ["Spain", "Royalists"], "a",
+  deaths=(600000, 600000), region="South America, North America", aka=["Spanish American wars of independence"], check=True,
+  why="Revolts in Spain's American colonies after Napoleon took Spain.", changed="Most of Spanish America became independent republics.")
+w("1812", "War of 1812", 1812, 1815, ["United States"], ["United Kingdom", "Canadian colonies", "Tecumseh's Confederacy"], "draw", "Treaty of Ghent",
+  (15000, 20000), region="North America", check=True, why="British trade restrictions and impressment of US sailors.", changed="Borders unchanged; Canada stayed British.")
+w("greek-independence", "Greek War of Independence", 1821, 1829, ["Greek revolutionaries", "United Kingdom@1827", "France@1827", "Russia@1827"], ["Ottoman Empire", "Egypt"], "a",
+  "Treaty of Adrianople, London Protocol", region="Europe", why="A revolt against Ottoman rule.", changed="Greece became independent (1830).")
+w("texas", "Texas Revolution", 1835, 1836, ["Republic of Texas"], ["Mexico"], "a", "Treaties of Velasco", region="North America", aka=["Texas Revolution"],
+  why="Texan settlers' revolt against Mexico's central government.", changed="The Republic of Texas, joined to the US in 1845.")
+w("first-opium", "First Opium War", 1839, 1842, ["United Kingdom"], ["Qing dynasty"], "a", "Treaty of Nanking", region="East Asia",
+  why="China's ban on the British opium trade.", changed="Hong Kong was ceded to Britain; five ports opened to trade.")
+w("mexican-american", "Mexican–American War", 1846, 1848, ["United States"], ["Mexico"], "a", "Treaty of Guadalupe Hidalgo", (40000, 50000), region="North America", check=True,
+  why="The US annexation of Texas and the disputed border.", changed="Mexico gave up about half its land, including California.")
+w("crimean", "Crimean War", 1853, 1856, ["Ottoman Empire", "France", "United Kingdom", "Sardinia@1855"], ["Russia"], "a", "Treaty of Paris (1856)",
+  (350000, 750000), region="Europe", check=True, why="Russian pressure on the Ottoman Empire.", changed="The Black Sea was neutralised; Russia's advance checked.")
+w("taiping", "Taiping Rebellion", 1850, 1864, ["Qing dynasty"], ["Taiping Heavenly Kingdom"], "a", deaths=(20000000, 30000000), region="East Asia", check=True,
+  why="A religious and political revolt led by Hong Xiuquan.", changed="Qing rule survived, weakened, with regional armies.")
+w("indian-rebellion", "Indian Rebellion of 1857", 1857, 1858, ["British East India Company", "loyal princely states"], ["Indian rebels (sepoys, Mughal court, princes)"], "a",
+  deaths=(800000, 800000), region="South Asia", check=True, why="A sepoy mutiny that spread into a wider revolt.",
+  changed="The Company was abolished; the British Crown ruled India (the Raj); the Mughal dynasty ended.")
+w("italian-unification", "Wars of Italian unification", 1848, 1871, ["Sardinia / Kingdom of Italy", "France@1859", "Prussia@1866"], ["Austrian Empire", "Kingdom of the Two Sicilies@..1861", "Papal States@..1870"], "a",
+  region="Europe", why="The Risorgimento: making one Italian state.", changed="The Kingdom of Italy (1861), with Rome as capital from 1871.")
+w("american-civil", "American Civil War", 1861, 1865, ["United States (Union)"], ["Confederate States"], "a", "Confederate surrender", (620000, 750000),
+  region="North America", aka=["American Civil War"], check=True, why="The Southern states' secession over slavery.",
+  changed="The Union was kept; slavery was abolished (13th Amendment).")
+w("paraguayan", "Paraguayan War", 1864, 1870, ["Brazil", "Argentina", "Uruguay"], ["Paraguay"], "a", deaths=(150000, 500000), region="South America", check=True,
+  why="Paraguay's intervention in Uruguay and attacks on Brazil and Argentina.", changed="Paraguay lost a large share of its people and some land.")
+w("austro-prussian", "Austro-Prussian War", 1866, 1866, ["Prussia", "Italy"], ["Austrian Empire", "most German states"], "a", "Peace of Prague", region="Europe",
+  why="Leadership of the German states.", changed="Austria was excluded from Germany; Prussia led the North German Confederation.")
+w("franco-prussian", "Franco-Prussian War", 1870, 1871, ["Prussia", "North German Confederation", "South German states"], ["France"], "a", "Treaty of Frankfurt",
+  (250000, 430000), region="Europe", aka=["Franco-Prussian War"], check=True, why="Rivalry over the Spanish throne and German unification.",
+  changed="The German Empire was proclaimed at Versailles; France lost Alsace-Lorraine.")
+w("zulu", "Anglo-Zulu War", 1879, 1879, ["United Kingdom"], ["Zulu Kingdom"], "a", region="Africa",
+  why="British confederation plans for southern Africa.", changed="The Zulu kingdom was broken up after Ulundi.")
+w("pacific-war-1879", "War of the Pacific", 1879, 1884, ["Chile"], ["Peru", "Bolivia"], "a", "Treaty of Ancón", region="South America",
+  why="A dispute over nitrate taxes in the Atacama.", changed="Bolivia lost its coast; Chile gained the nitrate lands.")
+w("first-sino-japanese", "First Sino-Japanese War", 1894, 1895, ["Japan"], ["Qing dynasty"], "a", "Treaty of Shimonoseki", region="East Asia",
+  why="Influence over Korea.", changed="Taiwan was ceded to Japan; Korea left China's orbit.")
+w("adwa", "First Italo-Ethiopian War", 1895, 1896, ["Ethiopian Empire"], ["Kingdom of Italy"], "a", "Treaty of Addis Ababa", region="Africa",
+  why="Italy's claim to a protectorate over Ethiopia.", changed="Ethiopia stayed independent after Adwa (1896).")
+w("spanish-american", "Spanish–American War", 1898, 1898, ["United States", "Cuban revolutionaries"], ["Spain"], "a", "Treaty of Paris (1898)", region="Caribbean, Asia",
+  why="US intervention in the Cuban War of Independence.", changed="Spain lost Cuba, Puerto Rico, Guam and the Philippines.")
+w("boer-second", "Second Boer War", 1899, 1902, ["United Kingdom"], ["South African Republic", "Orange Free State"], "a", "Treaty of Vereeniging",
+  (75000, 75000), region="Africa", check=True, why="Control of the gold-rich Boer republics.", changed="The republics became British colonies, then part of South Africa (1910).")
+w("russo-japanese", "Russo-Japanese War", 1904, 1905, ["Japan"], ["Russian Empire"], "a", "Treaty of Portsmouth", (100000, 150000), region="East Asia",
+  aka=["Russo-Japanese War"], check=True, why="Rivalry over Manchuria and Korea.", changed="The first modern Asian victory over a European power; Korea under Japan.")
+w("balkan", "Balkan Wars", 1912, 1913, ["Balkan League (Serbia, Greece, Bulgaria, Montenegro)"], ["Ottoman Empire"], "a", "Treaty of London (1913), Treaty of Bucharest",
+  region="Europe", why="Driving the Ottomans out of the Balkans (then a second war over the spoils).", changed="The Ottomans lost almost all their European land; Albania became independent.")
+
+# ---------------- 1914–1945 ----------------
+w("ww1", "First World War", 1914, 1918,
+  ["France", "United Kingdom", "Russian Empire@..1917", "Serbia", "Belgium", "Japan", "Italy@1915", "Romania@1916", "United States@1917", "Greece@1917", "Portugal@1916"],
+  ["German Empire", "Austria-Hungary", "Ottoman Empire@1914", "Bulgaria@1915"], "a", "Treaty of Versailles (and others)", (15000000, 22000000),
+  region="Europe, Middle East, Africa, Asia", featured=True, check=True,
+  aka=["World War I", "Western Front", "Eastern Front", "Middle Eastern theater of World War I", "Gallipoli campaign"],
+  why="The assassination of Archduke Franz Ferdinand in Sarajevo set off a war between Europe's two alliances.",
+  changed="Four empires fell (German, Austro-Hungarian, Russian, Ottoman); new states appeared across Europe; the League of Nations.")
+w("russian-civil", "Russian Civil War", 1917, 1922, ["Bolsheviks (Red Army)"], ["White movement", "Allied interventions@1918..1920", "independence movements"], "a",
+  deaths=(7000000, 12000000), region="Europe, Asia", check=True, why="The struggle for power after the revolutions of 1917.", changed="The Soviet Union was founded (1922).")
+w("polish-soviet", "Polish–Soviet War", 1919, 1921, ["Poland", "Ukrainian People's Republic"], ["Soviet Russia", "Soviet Ukraine"], "a", "Peace of Riga", region="Europe",
+  why="The new states' borders after the First World War.", changed="Poland's eastern border was set until 1939.")
+w("turkish-independence", "Turkish War of Independence", 1919, 1923, ["Turkish National Movement"], ["Greece", "Armenia", "France", "United Kingdom", "Italy"], "a", "Treaty of Lausanne",
+  region="Europe, Middle East", why="Resistance to the partition of Anatolia after the First World War.", changed="The Republic of Turkey was founded (1923).")
+w("chinese-civil", "Chinese Civil War", 1927, 1949, ["Chinese Communist Party"], ["Republic of China (Kuomintang)"], "a", region="East Asia", deaths=(7000000, 8000000), check=True,
+  why="Struggle between the Nationalists and the Communists, paused during the war with Japan.",
+  changed="The People's Republic of China (1949); the Republic of China retreated to Taiwan.")
+w("chaco", "Chaco War", 1932, 1935, ["Paraguay"], ["Bolivia"], "a", "Chaco Peace Conference (1938)", (85000, 130000), region="South America", check=True,
+  why="The Gran Chaco region, thought to hold oil.", changed="Paraguay gained most of the Chaco.")
+w("second-italo-ethiopian", "Second Italo-Ethiopian War", 1935, 1937, ["Italy"], ["Ethiopian Empire"], "a", region="Africa",
+  why="Mussolini's conquest of Ethiopia.", changed="Ethiopia was occupied until 1941.")
+w("spanish-civil", "Spanish Civil War", 1936, 1939, ["Nationalists (Franco)", "Italy", "Germany"], ["Republicans", "International Brigades", "Soviet aid"], "a",
+  deaths=(500000, 500000), region="Europe", check=True, why="A military coup against the Second Spanish Republic.", changed="Franco ruled Spain until 1975.")
+w("second-sino-japanese", "Second Sino-Japanese War", 1937, 1945, ["Republic of China", "Chinese Communist Party", "United States@1941"], ["Empire of Japan"], "a",
+  "Japanese surrender", (15000000, 22000000), region="East Asia", aka=["Second Sino-Japanese War"], check=True,
+  why="Japan's invasion of China after the Marco Polo Bridge incident.", changed="Japan was defeated (merged into the Second World War in 1941).")
+w("ww2", "Second World War", 1939, 1945,
+  ["United Kingdom", "France@..1940", "France@1944", "Poland", "Soviet Union@1941", "United States@1941", "Republic of China", "Canada", "Australia", "India", "Netherlands", "Norway", "Yugoslavia@1941", "Greece@1940", "Brazil@1942"],
+  ["Germany", "Italy@1940..1943", "Empire of Japan@1941", "Hungary@1941", "Romania@1941..1944", "Bulgaria@1941..1944", "Finland@1941..1944"], "a",
+  "German and Japanese surrenders", (70000000, 85000000), region="Europe, Asia, Africa, Pacific, Atlantic", featured=True, check=True,
+  aka=["World War II", "Pacific War", "Western Front", "Eastern Front", "Battle of France", "Operation Barbarossa", "Invasion of Normandy", "Battles of El Alamein",
+       "New Guinea campaign", "Volcano and Ryukyu Islands campaign", "Operation U-Go", "South-East Asian theater of World War II", "Eastern European theatre of World War II"],
+  why="Germany's invasion of Poland (1939), after years of German, Italian and Japanese expansion.",
+  changed="Germany and Japan occupied; Europe divided; the United Nations; the start of the Cold War and of decolonisation. It included the Holocaust and the atomic bombs on Hiroshima and Nagasaki.")
+w("winter", "Winter War", 1939, 1940, ["Soviet Union"], ["Finland"], "a", "Moscow Peace Treaty", (150000, 190000), region="Europe", check=True,
+  why="Soviet demands for Finnish land near Leningrad.", changed="Finland stayed independent but lost Karelia.")
+
+# ---------------- After 1945 ----------------
+w("first-indochina", "First Indochina War", 1946, 1954, ["Viet Minh"], ["France", "State of Vietnam"], "a", "Geneva Accords", (400000, 840000), region="Southeast Asia",
+  aka=["First Indochina War"], check=True, why="Vietnamese independence from France.", changed="Vietnam split at the 17th parallel; Laos and Cambodia independent.")
+w("indo-pak-1947", "Indo-Pakistani War of 1947–1948", 1947, 1949, ["India"], ["Pakistan"], "inconclusive", "UN ceasefire", region="South Asia",
+  why="The accession of Jammu and Kashmir after partition.", changed="Kashmir divided along the ceasefire line (later the Line of Control).")
+w("arab-israeli-1948", "1948 Arab–Israeli War", 1948, 1949, ["Israel"], ["Egypt", "Jordan", "Syria", "Iraq", "Lebanon", "Arab Liberation Army"], "a", "1949 Armistice Agreements",
+  region="Middle East", why="The end of the British Mandate and the founding of Israel.", changed="Israel held more land than the UN plan; about 700,000 Palestinians fled or were expelled.")
+w("korean", "Korean War", 1950, 1953, ["South Korea", "United Nations (United States, UK and 14 others)"], ["North Korea", "China@1950", "Soviet Union (air support)"], "draw",
+  "Korean Armistice Agreement", (2000000, 3000000), region="East Asia", featured=False, check=True,
+  why="North Korea's invasion of the South.", changed="Korea stayed divided near the 38th parallel; no peace treaty was signed.")
+w("algerian", "Algerian War", 1954, 1962, ["National Liberation Front (FLN)"], ["France"], "a", "Évian Accords", (400000, 1500000), region="Africa", check=True,
+  why="Algerian independence from France.", changed="Algeria became independent (1962).")
+w("suez", "Suez Crisis", 1956, 1957, ["Egypt"], ["Israel", "United Kingdom", "France"], "a", "UN-ordered withdrawal", region="Middle East",
+  why="Egypt's nationalisation of the Suez Canal.", changed="Britain and France withdrew under US and Soviet pressure.")
+w("vietnam", "Vietnam War", 1955, 1975, ["North Vietnam", "Viet Cong", "China (aid)", "Soviet Union (aid)"], ["South Vietnam", "United States@1965..1973", "South Korea", "Australia", "Thailand"], "a",
+  "Fall of Saigon", (1300000, 3500000), region="Southeast Asia", aka=["Vietnam War"], check=True,
+  why="The struggle to unite Vietnam under the North's communist government.", changed="Vietnam was united (1976); communist governments in Laos and Cambodia too.")
+w("sino-indian", "Sino-Indian War", 1962, 1962, ["China"], ["India"], "a", "Chinese ceasefire", region="South Asia",
+  why="The disputed Himalayan border.", changed="China kept Aksai Chin.")
+w("angolan-independence", "Angolan War of Independence", 1961, 1974, ["MPLA", "FNLA", "UNITA"], ["Portugal"], "a", "Alvor Agreement", region="Africa",
+  why="Independence from Portugal.", changed="Angola became independent in 1975; civil war followed.")
+w("six-day", "Six-Day War", 1967, 1967, ["Israel"], ["Egypt", "Syria", "Jordan"], "a", "Ceasefire", region="Middle East",
+  why="Rising tension and Egypt's blockade of the Straits of Tiran.", changed="Israel took Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights.")
+w("biafra", "Nigerian Civil War", 1967, 1970, ["Nigeria"], ["Biafra"], "a", region="Africa", deaths=(1000000, 3000000), check=True,
+  why="The secession of the south-east as Biafra.", changed="Nigeria stayed united; most deaths were from famine.")
+w("bangladesh", "Bangladesh Liberation War", 1971, 1971, ["Mukti Bahini", "India"], ["Pakistan"], "a", "Pakistani surrender", (300000, 3000000), region="South Asia", check=True,
+  why="East Pakistan's struggle for independence.", changed="Bangladesh became independent.")
+w("yom-kippur", "Yom Kippur War", 1973, 1973, ["Egypt", "Syria"], ["Israel"], "b", "Ceasefire", region="Middle East",
+  why="Egypt and Syria's attempt to retake land lost in 1967.", changed="Led to the Camp David Accords; Egypt regained Sinai (1982).")
+w("soviet-afghan", "Soviet–Afghan War", 1979, 1989, ["Soviet Union", "Democratic Republic of Afghanistan"], ["Afghan mujahideen"], "b", "Geneva Accords (1988)",
+  (1000000, 2000000), region="Central Asia", check=True, why="The Soviet intervention to support Afghanistan's communist government.", changed="Soviet withdrawal (1989); civil war continued.")
+w("iran-iraq", "Iran–Iraq War", 1980, 1988, ["Iran"], ["Iraq"], "draw", "UN Security Council Resolution 598", (500000, 1000000), region="Middle East", check=True,
+  why="Iraq's invasion of Iran.", changed="Borders unchanged.")
+w("falklands", "Falklands War", 1982, 1982, ["United Kingdom"], ["Argentina"], "a", "Argentine surrender", (907, 907), region="South America",
+  why="Argentina's invasion of the Falkland Islands.", changed="The islands stayed British.")
+w("gulf", "Gulf War", 1990, 1991, ["United States", "United Kingdom", "Saudi Arabia", "Kuwait", "France", "Egypt", "Syria", "and others"], ["Iraq"], "a", "Ceasefire",
+  (25000, 50000), region="Middle East", check=True, why="Iraq's invasion of Kuwait.", changed="Kuwait was freed.")
+w("yugoslav", "Yugoslav Wars", 1991, 2001, ["Slovenia", "Croatia", "Bosnia and Herzegovina", "Kosovo Liberation Army", "NATO@1995", "NATO@1999"], ["Yugoslavia (Serbia and Montenegro)", "Republika Srpska", "Serbian Krajina"], "a",
+  "Dayton Agreement and others", (130000, 140000), region="Europe", check=True, why="Yugoslavia's break-up.",
+  changed="Slovenia, Croatia, Bosnia and Herzegovina and North Macedonia became independent; Kosovo under UN rule. It included the genocide at Srebrenica.")
+w("first-congo", "First and Second Congo Wars", 1996, 2003, ["Rwanda", "Uganda", "Burundi", "rebel groups"], ["Zaire / DR Congo", "Angola", "Zimbabwe", "Namibia"], "inconclusive",
+  "Sun City Agreement", (2500000, 5400000), region="Africa", check=True, why="The aftermath of the Rwandan genocide and the fall of Mobutu.",
+  changed="Mobutu fell (1997); fighting in the east continued.")
+w("afghanistan-2001", "War in Afghanistan", 2001, 2021, ["United States", "NATO (ISAF)", "Islamic Republic of Afghanistan"], ["Taliban", "al-Qaeda"], "b", "Doha Agreement, US withdrawal",
+  (176000, 212000), src="Wikipedia (Watson Institute)", region="Central Asia", check=True, why="The 11 September 2001 attacks.", changed="The Taliban returned to power (2021).")
+w("iraq-2003", "Iraq War", 2003, 2011, ["United States", "United Kingdom", "Iraq (new government)"], ["Ba'athist Iraq", "insurgents"], "a", "US withdrawal",
+  (150000, 600000), region="Middle East", check=True, why="The US-led invasion over alleged weapons of mass destruction.", changed="Saddam Hussein was overthrown.")
+w("syrian-civil", "Syrian civil war", 2011, 2024, ["Syrian opposition", "Hay'at Tahrir al-Sham", "Turkey (some)", "Kurdish-led SDF (against IS)"], ["Assad government", "Russia@2015", "Iran", "Hezbollah"], "a",
+  "Fall of the Assad government (December 2024)", (500000, 620000), region="Middle East", check=True, why="The government's response to the 2011 protests.",
+  changed="Bashar al-Assad fled in December 2024 after 13 years of war.")
+w("yemen", "Yemeni civil war", 2014, None, ["Houthis (Ansar Allah)"], ["Yemeni government", "Saudi-led coalition@2015"], None, deaths=(150000, 380000), region="Middle East",
+  ongoing=True, check=True, why="The Houthis took the capital, Sanaa.", changed="")
+w("russo-ukrainian", "Russo-Ukrainian War", 2014, None, ["Russia", "Russian-backed separatists"], ["Ukraine"], None, deaths=(150000, 500000), region="Europe",
+  ongoing=True, check=True, why="Russia's annexation of Crimea (2014) and full-scale invasion (February 2022).", changed="")
+w("tigray", "Tigray War", 2020, 2022, ["Ethiopia", "Eritrea", "Amhara forces"], ["Tigray People's Liberation Front"], "draw", "Pretoria Agreement",
+  (162000, 600000), region="Africa", check=True, why="A conflict between the federal government and Tigray's ruling party.", changed="A ceasefire; Tigray's interim administration.")
+w("myanmar-civil", "Myanmar civil war", 2021, None, ["National Unity Government", "People's Defence Forces", "ethnic armed groups"], ["Myanmar military (Tatmadaw)"], None,
+  region="Southeast Asia", ongoing=True, check=True, why="The military coup of February 2021.", changed="")
+w("sudan-2023", "Sudanese civil war", 2023, None, ["Sudanese Armed Forces"], ["Rapid Support Forces"], None, deaths=(20000, 150000), region="Africa", ongoing=True, check=True,
+  why="A power struggle between the army and the Rapid Support Forces.", changed="")
+w("gaza-2023", "Gaza war", 2023, None, ["Israel"], ["Hamas", "Palestinian Islamic Jihad"], None, region="Middle East", ongoing=True, check=True,
+  why="The Hamas-led attack on Israel of 7 October 2023.", changed="")

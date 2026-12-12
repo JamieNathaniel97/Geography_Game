@@ -6,6 +6,7 @@ Games about history, in a new **History** tab of the New game menu. Each idea ha
 
 - The New game menu's tabs become **Game | History | Learning mode**.
 - The History tab lists the history games, with the same setup fields as the Game tab (region, Options for the timer).
+- **Empires and wars** (the time machine, empire and war stories, and their quizzes) are planned in [Empires_and_wars.md](Empires_and_wars.md) (2026-12-11).
 - Later, the timelines already in the app (US statehood, Canada, Australia's colonies, Russia's expansion and decline) could also be reached from here, as "Timelines", as well as from their Learning maps.
 
 ---

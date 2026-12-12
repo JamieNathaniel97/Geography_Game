@@ -11,6 +11,7 @@
   const geos = {}; // each country map's data once it's loaded, by dataset ("us", "uk", "at"...): see `once`
   const geoAP = {}; // airport sets, by dataset key
   let apCodes = [], apRegion = "world"; // the airports in this airport game (a random pick: startAirports), and its region
+  let lkIds = []; // the lakes in this lakes game (World_features_games.md, F1)
   const apShown = new Set(); // airports whose dot the hint has shown (Location dots off)
   const apTries = new Map(); // Name the code: wrong tries per airport (two allowed)
   // each country map: what its parts are called, its region key and map style, and how its data loads
@@ -41,6 +42,11 @@
         const A = await GG.airportData();
         return (geoAP.ap = await GG.loadAirports(geoWorld, apCodes, code => apPlace(A, code, apRegion)));
       } },
+    // Lakes (World_features_games.md, F1): the world map with the chosen set of lakes as the parts; `world` like the
+    // airports (globe and flat, continents as regions), but shapes, not dots
+    // (key "lakes", not "lk": that is Sri Lanka's map)
+    lakes: { noun: "lake", nouns: "lakes", Nouns: "Lakes", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.lakes = await GG.loadLakes(geoWorld, lkIds)) },
     // Argentina: 23 provinces and the City of Buenos Aires, all with flags (no Falklands)
     ar: { noun: "province", nouns: "provinces", Nouns: "Provinces", region: "argentina", style: "argentina", count: 24,
       load: once("ar", () => GG.loadAR(geoWorld.lakes)) },
@@ -712,7 +718,9 @@
   const SETS = { es: ["es", "esp"], esp: ["es", "esp"] };
   Object.entries(NEW_MAPS).forEach(([d, m]) => { if (m.set) SETS[d] = m.sub ? [m.set, d] : [d, m.set]; });
   const isCountryMap = d => !!DATASETS[d] && d !== "world" && !DATASETS[d].world;
-  const isAirports = (d = S.data) => !!(DATASETS[d] && DATASETS[d].world);
+  const isAirports = (d = S.data) => d === "ap"; // (the airport games' own ways: hints, Name the code...)
+  const isWorldSet = (d = S.data) => !!(DATASETS[d] && DATASETS[d].world); // airports or lakes: a set of things on the world map
+  const isLakes = (d = S.data) => d === "lakes";
   // Name games that ask one at a time (airports): the next one is chosen for you, and the arrows skip
   const prompted = () => !!(DATASETS[S.data] && DATASETS[S.data].prompted) && isName();
   const geoFor = d => (DATASETS[d] && DATASETS[d].world ? geoAP[d] : geos[d] || (DATASETS[d] && d !== "world" ? null : geoWorld)); // null until loaded
@@ -989,6 +997,10 @@
       $("eyebrow").textContent = "Earth";
       t.textContent = "Tap anything";
       $("score").textContent = "Plates, volcanoes, seas… tap one to learn about it. Layers: top right.";
+    } else if (mode === "explore" && GG.tmOn) { // the time machine (js/timemachine.js)
+      $("eyebrow").textContent = "History";
+      t.textContent = "Time machine";
+      $("score").textContent = "Tap a state or empire to learn about it.";
     } else if (mode === "explore") {
       $("eyebrow").textContent = "Learning mode" + where;
       t.textContent = title("tapAny", `Tap any ${noun()}`);
@@ -1035,7 +1047,7 @@
       showFocus(c);
       redraw(); return;
     }
-    if (finished) { reviewSel = c; flashName(c); redraw(); return; } // reviewing: tap any country to see its name (or capital)
+    if (finished) { reviewSel = c; flashName(c); if (isLakes()) showLearnCard(c); redraw(); return; } // reviewing: tap any country to see its name (or capital); a lake: its card
     if (isName()) { tapName(c, view); return; }
     if (!target || state[c.iso] === "good" || state[c.iso] === "bad") return; // already-correct (green) and missed (red) countries do nothing
     // the next country appears instantly; the map keeps the green/red result
@@ -1198,6 +1210,7 @@
   let learnMore = false;
   function showLearnCard(c) {
     const i = c.info || {};
+    if (i.kind === "Lake") { showLakeCard(c, i); return; }
     if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
@@ -2439,6 +2452,7 @@
       next(); return true;
     }
     if (S.mode === "hist" && view === main && GG.History) return GG.History.onPoint(view, x, y);
+    if (view === main && GG.TimeMachine && GG.TimeMachine.active()) return GG.TimeMachine.onPoint(view, x, y); // (the time machine: a state's card)
     // Russia's timeline: a tap shows when that land was Russia's
     if (view === main && main.history) {
       const f = main.historyAt(x, y);
@@ -2676,10 +2690,10 @@
     showOptions();
     $("setup").hidden = false;
     // playing an airport or History game: that game's options first (More games › …)
-    if (isAirports() || S.mode === "hist") {
+    if (isWorldSet() || S.mode === "hist") {
       $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
       showMorePanel(true);
-      if (isAirports()) showAirportPanel(true); else showHistPanel(true);
+      if (isAirports()) showAirportPanel(true); else if (isLakes()) showLakePanel(true); else showHistPanel(true);
     }
   }
   function closeSetup() {
@@ -2786,12 +2800,13 @@
   }
   $("moreBtn").onclick = () => {
     $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
-    $("apPanel").hidden = $("histPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
+    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
   $("moreBack").onclick = () => {
     if (!$("apPanel").hidden) { showAirportPanel(false); return; }
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
+    if (!$("lkPanel").hidden) { showLakePanel(false); return; }
     showMorePanel(false);
   };
   // ---------- Airport codes (Misc_games.md, idea_01): the game, Easy / Hard / Capitals, the rounds, location dots ----------
@@ -2857,6 +2872,78 @@
     main.overlay = ap.region === "europe" ? await apInsetDrawer() : null;
     main.requestDraw();
   };
+  // ---------- Lakes (World_features_games.md, F1): Find the lake or Name the lakes, the set, the region ----------
+  const lk = { mode: "find", set: "great", region: "world", ...(prefs.lakes || {}) };
+  const LK_HINTS = { find: "A lake's name comes up: tap it on the map.", name: "Tap any lake and type its name, until they're all named." };
+  const LK_SETS = { great: "Superior, Michigan, Huron, Erie and Ontario.", african: "The seven lakes of Africa's Great Rift Valley.",
+    largest: "The world's 50 largest lakes by area (not counting reservoirs).", deepest: "The 20 deepest lakes in the game.",
+    salt: "Salt and soda lakes, from the Caspian Sea to the Dead Sea.", reservoirs: "The largest lakes made by dams.",
+    all: "Every natural lake in the game." };
+  // the sets that are one region's own (the Great Lakes are all in North America): no region choice
+  const LK_FIXED = { great: "namerica", african: "africa" };
+  async function lakePot(set, region) {
+    const L = await GG.lakeData(), r = REGIONS[region];
+    return L.lakes.filter(l => l.sets.includes(set) && (region === "world" || r.test(l))).map(l => l.id);
+  }
+  async function showLakePanel(on) {
+    $("lkPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("setupTitle").textContent = on ? "Lakes" : "More games";
+    if (!on) return;
+    segSelect($("lkGame"), lk.mode); segSelect($("lkSet"), lk.set); segSelect($("lkRegion"), lk.region);
+    $("lkGameHint").textContent = LK_HINTS[lk.mode];
+    $("lkRegionField").hidden = !!LK_FIXED[lk.set];
+    const region = LK_FIXED[lk.set] || lk.region, n = (await lakePot(lk.set, region)).length;
+    $("lkSetHint").textContent = `${LK_SETS[lk.set]} ${n} ${n === 1 ? "lake" : "lakes"}${region !== "world" && !LK_FIXED[lk.set] ? " in " + REGIONS[region].name : ""}.`;
+    $("lkStart").disabled = !n;
+  }
+  $("lkOpen").onclick = () => showLakePanel(true);
+  [["lkGame", "mode"], ["lkSet", "set"], ["lkRegion", "region"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    lk[key] = b.dataset.v; showLakePanel(true);
+  }));
+  $("lkStart").onclick = async () => {
+    savePrefs({ lakes: { ...lk } });
+    closeSetup(); closeInset(); showLakePanel(false); showMorePanel(false);
+    S.weak = false; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName;
+    const region = LK_FIXED[lk.set] || lk.region;
+    lkIds = await lakePot(lk.set, region);
+    S.data = null; // (a new set each game: the map is made again)
+    await startGame(lk.mode, region, region === "world" ? pick.view : "flat", "lakes");
+  };
+  // a lake's card (the lakes games: after the game, tap a lake to see it)
+  const LK_KIND = { fresh: "Freshwater lake", salt: "Salt lake", reservoir: "Reservoir (made by a dam)" };
+  function showLakeCard(c, i) {
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = c.name;
+    const cn = iso => { const k = geoWorld && geoWorld.byIso[iso]; return k ? k.name : iso; };
+    $("lcSub").textContent = [LK_KIND[i.lk], c.cont.join(" and ")].filter(Boolean).join(" · ");
+    $("lcMain").innerHTML = facts([
+      ["Area", i.area ? `about ${num(i.area)} km²` : ""],
+      ["Deepest", i.depth ? `${num(i.depth)} m` : ""],
+      [i.countries.length > 1 ? "Countries" : "Country", i.countries.map(cn).join(", ")],
+    ]);
+    $("lcMore").innerHTML = `<dl class="lcfacts">${facts([
+      ["Rivers in", (i.inn || []).join(", ")],
+      ["River out", i.out === null ? "None (it has no outflow)" : i.out],
+    ])}</dl><p class="dspnote">${esc(i.fact)}</p>`;
+    setLearnMore(true);
+    $("learnCard").hidden = false;
+  }
+  // ---------- the time machine (Empires_and_wars.md, T1; js/timemachine.js): the world map in Learning mode with the
+  // states of any year from 3000 BC over it ----------
+  let tmStarting = false;
+  async function openTimeMachine() {
+    closeSetup(); closeInset(); showMorePanel(false);
+    if (GG.TimeMachine.active()) GG.TimeMachine.leave();
+    tmStarting = true; GG.tmOn = true;
+    try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
+    setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
+    await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
+      cardShown: () => { setLearnMore(true); $("learnCard").hidden = false; } });
+  }
+  $("tmOpen").onclick = openTimeMachine;
+  $("tmExit").onclick = () => { GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
+  GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
   const hp = { topic: "people", game: "where", kind: "all", era: "all", region: "world", length: "10", mc: "off", level: "easy", ...(prefs.history || {}) };
   if (hp.mc !== "on") hp.mc = "off";
@@ -3075,7 +3162,7 @@
 
   // switch between the world and US states maps (US data loads the first time it's needed)
   async function useData(data) {
-    if (isCountryMap(data) || isAirports(data)) await DATASETS[data].load();
+    if (isCountryMap(data) || isWorldSet(data)) await DATASETS[data].load();
     S.data = data;
     geo = geoFor(data);
     const style = isCountryMap(data) ? DATASETS[data].style : "patterson";
@@ -3084,6 +3171,7 @@
     GG.debug.geo = geo;
   }
   function startGame(mode, region, view, data = S.data) {
+    if (GG.TimeMachine && GG.TimeMachine.active() && !tmStarting) GG.TimeMachine.leave(); // (any other game ends the time machine)
     if (main && main.overlay && S.mode !== "hist") main.overlay = null;
     if (GG.History && S.mode === "hist") { GG.History.stop(); clearTimeout(histLock); main.setCrop(null); }
     // Learning mode's whole UK & Ireland is the countries view (no county lines); counties come after "Focus on ..."
@@ -3099,7 +3187,7 @@
     // region games are cropped to the region (no jump bar there)
     main.setCrop(region === "world" ? null : REGIONS[region].crop);
     // (no map in Name the flags; no continent bar in the airport games, 2026-11-18)
-    $("jumpbar").hidden = region !== "world" || mode === "nameflag" || isAirports(data);
+    $("jumpbar").hidden = region !== "world" || mode === "nameflag" || isWorldSet(data);
     $("magBtn").hidden = mode === "explore" || mode === "earth"; // no magnifier in Learning mode or Earth mode
     // Earth mode (js/earth.js): its layers on the world map; the Borders chip is Earth mode's own country-borders switch
     // (off at first: see the chip's click); #mapwrap.earthmode lets the card fold (css)
@@ -3178,7 +3266,10 @@
       quiz: () => ({ order, total, target, state, twins: c => twinsOf(c) }) };
     setViewButton();
     // testing hooks: ?region=europe&view=flat starts that game; ?at=lon,lat,span and ?terrain=1 adjust the view
-    if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {
+    if (q.get("tm")) { // testing hook: ?tm=<year> opens the time machine there (screenshots)
+      const y = +q.get("tm");
+      setTimeout(async () => { await openTimeMachine(); if (y) GG.TimeMachine.setYear(y); }, 300);
+    } else if (REGIONS[q.get("region")] || q.get("view") || q.get("data")) {
       const region = REGIONS[q.get("region")] ? q.get("region") : "world";
       startGame("find", region, region === "world" ? q.get("view") || "globe" : "flat", isCountryMap(q.get("data")) ? q.get("data") : "world");
     } else {

@@ -1,0 +1,113 @@
+{
+ "data/empires.json": {
+  "sources": [
+   "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/history/-1000_-1.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/-3000_-1001.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/0_499.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1000_1299.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1300_1499.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1500_1649.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1650_1799.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1800_1869.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1870_1913.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1914_1945.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/1946_2024.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/500_999.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/arcs.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/history/index.json": {
+  "sources": [
+   "cliopatria"
+  ],
+  "commercial": false
+ },
+ "data/lakes-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/landmarks.json": {
+  "sources": [
+   "commons",
+   "naturalearth",
+   "wikidata"
+  ],
+  "commercial": false
+ },
+ "data/wars.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ }
+}

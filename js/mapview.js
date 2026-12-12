@@ -480,7 +480,8 @@
       const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
       this.col = { bg: v("--bg"), sea: v("--sea"), land: v("--land"), border: v("--border"), coast: v("--coast"),
         terr: v("--terr"), terr2: d3.color(v("--terr")).darker(0.45).formatHex(), good: v("--good"), bad: v("--bad"), goodSel: v("--good-sel"), badSel: v("--bad-sel"), flash: v("--flash"), marker: v("--marker"),
-        panel: v("--panel"), fg: v("--fg"), halo: v("--halo"), off: v("--off"), sel: v("--sel"), capital: v("--capital"), unformed: v("--unformed"), reserve: v("--reserve"), hist: v("--hist") };
+        panel: v("--panel"), fg: v("--fg"), halo: v("--halo"), off: v("--off"), sel: v("--sel"), capital: v("--capital"), unformed: v("--unformed"), reserve: v("--reserve"), hist: v("--hist"),
+        lakepart: v("--lakepart") };
     }
 
     // ----- size and projections -----
@@ -1014,7 +1015,8 @@
       if (this.opts.isUnformed && this.opts.isUnformed(f.c)) return this.col.unformed; // statehood timeline: not a state yet
       if (!this.active(f.c)) return this.col.off; // outside the quiz region
       const s = this.opts.getState(f.c);
-      return s ? this.col[s] : (f.c.info && f.c.info.fill) || this.col.land; // (an enclave's own colour: Lesotho, Eswatini)
+      const fill = f.c.info && f.c.info.fill; // (an enclave's own colour: Lesotho, Eswatini; "lake": a lake in the lakes games)
+      return s ? this.col[s] : fill === "lake" ? this.col.lakepart : fill || this.col.land;
     }
     draw() {
       // (nothing while the splash covers the map: drawing it there held up the splash's frames; the app redraws once it goes)

@@ -1,6 +1,6 @@
 """Gaia Quest's tests: the real app in headless Chrome, driven by the suites in tests/suites/, plus a few file checks.
 
-  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, pangea, history, globe, sw, perf
+  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, pangea, history, lakes, timemachine, globe, sw, perf
   python tests/run.py --full          also every country map (tests/suites/maps.js, one page per map: about 30 minutes)
   python tests/run.py earth menu      just those suites
   python tests/run.py --maps at,es    just those country maps
@@ -33,9 +33,9 @@ sys.path.insert(0, str(ROOT / "tools"))
 import make_manifest  # noqa: E402 (the offline cache's fingerprints, and how text files are served)
 TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "globe", "sw", "perf"]
+QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "timemachine", "globe", "sw", "perf"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
-TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "sw": 200, "history": 150, "perf": 300, "maps": 600, "quakes": 60}
+TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "sw": 200, "history": 150, "lakes": 300, "timemachine": 200, "perf": 300, "maps": 600, "quakes": 60}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]
@@ -172,6 +172,18 @@ def file_checks():
     stale = sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
     out.append(("pass" if not stale else "fail", f"sw-manifest.json: the fingerprints of all {len(want)} cached files are up to date" +
                 (f" ({len(stale)} not, e.g. {', '.join(stale[:4])}: run python tools/make_manifest.py)" if stale else "")))
+    # data sources (tools/sources.py): every source tagged and credited; no data file made from a reference-only source
+    import sources
+    probs = sources.check()
+    if not (sources.usable("cshapes", False) and not sources.usable("cshapes", True) and not sources.usable("cow", False)
+            and sources.usable("cliopatria", True)):
+        probs.append("usable(): the --commercial switch doesn't filter as it should")
+    out.append(("pass" if not probs else "fail", f"tools/sources.py: {len(sources.SOURCES)} sources tagged and credited, data/sources.json consistent" +
+                (f" ({'; '.join(probs[:4])})" if probs else "")))
+    # a commercial build (--commercial) holds nothing non-commercial: checked on what's recorded as built that way
+    rec = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf8")) if (ROOT / "data" / "sources.json").exists() else {}
+    leaks = [f for f, r in rec.items() if r.get("commercial") and any(sources.SOURCES.get(k, ("", "", "nc"))[2] != "free" for k in r["sources"])]
+    out.append(("pass" if not leaks else "fail", "data/sources.json: files built with --commercial use only free sources" + (f" ({', '.join(leaks)})" if leaks else "")))
     return out
 
 
