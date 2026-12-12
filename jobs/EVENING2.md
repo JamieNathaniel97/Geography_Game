@@ -66,7 +66,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
     stays in view to see where it is (a country or region around it). Check every battle's view with a test, and
     record the rule.
   - Commit.
-- [ ] **N3 Airport codes review (the user, 2026-12-12):** the review doesn't give the **city name**. Add it to every
+- [x] **N3 Airport codes review (the user, 2026-12-12):** the review doesn't give the **city name**. Add it to every
       review card (airport, city, country). At the end of a game, show a **list of the answers**, right and wrong
       (code, airport, city, your answer), with a button to **review them on the map**: tapping a row shows that
       airport on the map. Tests. Commit.

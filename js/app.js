@@ -863,7 +863,12 @@
     return (window.GG_FLAGS && window.GG_FLAGS[key]) || `data/flags/${key}.webp`;
   };
   const capital = c => c.capitals[0] || "";
-  const label = c => (c.dot ? `${c.code}: ${c.info.full}` : caps() ? `${c.name}: ${capital(c)}` : c.name);
+  // an airport: its code, name, city and country (the user, 2026-12-12: the review didn't give the city)
+  const apCountry = c => { const w = c.info.ciso && geoWorld && geoWorld.byIso[c.info.ciso]; return w ? w.name : ""; };
+  const apWhere = c => [c.info.city, apCountry(c)].filter(Boolean).join(", ");
+  const label = c => (c.dot ? `${c.code}: ${c.info.full} · ${apWhere(c)}` : caps() ? `${c.name}: ${capital(c)}` : c.name);
+  // the airport games' answers, for the list at the end: code -> { ok, given } (given: what was tapped or typed instead)
+  const apAnswers = new Map();
   let selected = null;   // naming games: the country whose name or capital is being typed
   // statehood timeline (US Learning mode): the year shown; states that join that year are highlighted
   let tlYear = 1959, tlTimer = null, tlKind = "us";
@@ -895,6 +900,7 @@
 
   function newGame() {
     Object.keys(state).forEach(k => delete state[k]);
+    apAnswers.clear();
     let list = regionCountries();
     capTwins = new Map();
     if (caps() && !isAirports()) {
@@ -1053,6 +1059,7 @@
     // the next country appears instantly; the map keeps the green/red result
     const hit = twinsOf(target).includes(c); // (a capital two parts share: either part)
     GG.Stats.answer(S.mode, target.iso, hit);
+    if (isAirports()) apAnswers.set(target.code, { ok: hit, given: hit ? "" : c.code });
     if (hit) { mark(target, "good"); nGood++; }
     else {
       mark(target, "bad"); nBad++;
@@ -1152,6 +1159,7 @@
       }
       GG.Stats.answer(S.mode, c.iso, false);
       state[c.iso] = "bad"; nBad++;
+      apAnswers.set(c.code, { ok: false, given: typed.trim().toUpperCase() });
       toast(`Missed: ${c.info.full} is ${c.code}`, 2600);
       order = order.filter(o => o !== c); selected = null;
       setTimeout(() => { inp.classList.remove("wrongflash"); inp.value = ""; if (!order.length) { inp.blur(); finish(); } else show(); }, 450);
@@ -1161,6 +1169,7 @@
     // accepted with a typo: show how it was typed and how it's spelled
     if (!match.exact) toast(`You typed “${typed.trim()}” — it's spelled “${match.name}”`, 4000);
     const tw = twinsOf(selected);
+    if (isAirports()) apAnswers.set(selected.code, { ok: true, given: "" });
     mark(selected, "good"); nGood++;
     order = order.filter(c => !tw.includes(c));
     selected = null;
@@ -2353,7 +2362,30 @@
     const missed = total - nGood;
     $("resultsDetail").textContent = `${pct}% · ${missed} ${named ? "not named" : "missed"} · ${time}`;
     $("resultsBest").hidden = !newBest;
+    apResultsList();
     $("results").hidden = false;
+  }
+  // the airport games: every airport in the game, right or wrong, with its city; a row shows it on the map
+  function apResultsList() {
+    const box = $("resultsList");
+    box.hidden = !isAirports();
+    if (!isAirports()) { box.innerHTML = ""; return; }
+    const items = regionCountries().filter(c => c.dot);
+    const rank = c => (apAnswers.has(c.code) ? (apAnswers.get(c.code).ok ? 2 : 0) : 1); // wrong first, then not answered, then right
+    items.sort((a, b) => rank(a) - rank(b) || a.code.localeCompare(b.code));
+    box.innerHTML = `<p class="rlhead">Your answers <small>(tap one to see it on the map)</small></p>` + items.map(c => {
+      const a = apAnswers.get(c.code), cls = a ? (a.ok ? "ok" : "no") : "skip";
+      const mark = a ? (a.ok ? "✓" : "✗") : "–";
+      const given = a && !a.ok && a.given ? `<span class="rlgiven">you: ${esc(a.given)}</span>` : !a ? `<span class="rlgiven">not answered</span>` : "";
+      return `<button type="button" class="rlrow ${cls}" data-code="${esc(c.code)}"><b>${mark} ${esc(c.code)}</b><span>${esc(c.info.full)}<small>${esc(apWhere(c))}</small></span>${given}</button>`;
+    }).join("");
+    box.querySelectorAll(".rlrow").forEach(b => b.onclick = () => {
+      const c = items.find(x => x.code === b.dataset.code);
+      closeResults(); $("reviewBar").hidden = false;
+      reviewSel = c; flashName(c);
+      main.lookAt(c.anchor[0], c.anchor[1], 12);
+      redraw();
+    });
   }
   function closeResults() { $("results").hidden = true; }
   $("reviewBtn").onclick = () => { closeResults(); $("reviewBar").hidden = false; toast(`Tap any ${noun()} to see its answer.`, 2500); };
@@ -2448,6 +2480,7 @@
       if (d <= AP_NEAR) { tap(target, view); return true; }
       GG.Stats.answer(S.mode, target.iso, false);
       state[target.iso] = "bad"; nBad++;
+      apAnswers.set(target.code, { ok: false, given: `${Math.round(d).toLocaleString("en-GB")} km away` });
       toast(`Missed: ${target.code} is ${target.info.full}, ${Math.round(d).toLocaleString("en-GB")} km away`, 2600);
       next(); return true;
     }
