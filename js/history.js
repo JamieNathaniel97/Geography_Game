@@ -474,4 +474,5 @@
   GG.History.giveUp = () => { if (!giveUpRound()) end(true); };
   GG.History.score = score; // (for tests)
   GG.History.namesOf = namesOf; // (for tests: the names accepted for an item)
+  GG.History.current = () => (phase === "idle" ? null : it()); // (the tutorial demos: where to tap)
 })();

@@ -1,9 +1,11 @@
-// Gaia Quest – the Learning mode demo (Learning_mode_clip.md). Runs only with ?demo=learning in the address:
+// Gaia Quest – the tutorial demos (Learning_mode_clip.md; Tutorial_clips.md). Run only with ?demo=<name> in the address:
 // the real app plays a short storyboard, with a pretend fingertip showing each tap and captions at the top.
-// tools/record_clip.py records it, frame by frame, into the clip on the Learning mode tab.
+// tools/record_clip.py records it, frame by frame. "learning" is the clip on the Learning mode tab; the others
+// (js/tutorials.js, the user's request of 2026-12-12) are for review and aren't in the app.
 (function () {
   "use strict";
-  if (!/[?&]demo=learning\b/.test(location.search)) return;
+  const DEMO = (location.search.match(/[?&]demo=([\w-]+)/) || [])[1];
+  if (!DEMO) return;
   const $ = id => document.getElementById(id);
   const W = ms => new Promise(r => setTimeout(r, ms));
   const frame = () => new Promise(r => requestAnimationFrame(r));
@@ -97,6 +99,15 @@
     await tween(320, e => { fade.style.opacity = 1 - e; });
   };
   const until = async test => { while (!test()) await W(50); };
+  // typing into a box, a letter at a time (the Name games)
+  async function typeText(el, text, ms = 110) {
+    el.focus();
+    for (let i = 1; i <= text.length; i++) { el.value = text.slice(0, i); el.dispatchEvent(new Event("input", { bubbles: true })); await W(ms); }
+  }
+  // the kit the other demos use (js/tutorials.js)
+  window.GG = window.GG || {};
+  GG.demoKit = { W, frame, tween, moveTo, press, tapEl, tapMap, tapThroughFade, caption, fly, crossFade, until, fingerFade, typeText,
+    get finger() { return [fx, fy]; } };
 
   // ----- the storyboard -----
   async function play() {
@@ -166,5 +177,20 @@
     window.__demoLength = performance.now() - loopStart;
     window.__demoDone = true;
   }
-  play().catch(e => { window.__demoError = String(e && e.stack || e); });
+  // the other demos: the same start (the splash skipped, the menu closed), then their own storyboard
+  async function playOther() {
+    await until(() => window.GG && GG.debug && GG.debug.main && GG.debug.main.geo && GG.debug.startGame && GG.DEMOS);
+    const run = GG.DEMOS[DEMO];
+    if (!run) throw new Error("no demo called " + DEMO);
+    const splash = $("splash");
+    while (splash && document.body.contains(splash) && !splash.classList.contains("out")) { splash.click(); await W(100); }
+    if (!$("setup").hidden) $("setupClose").click();
+    await W(400);
+    const t0 = performance.now();
+    await run(GG.demoKit, () => { window.__demoStart = performance.now(); });
+    await fingerFade(0, 500); caption(0, ""); await W(300);
+    window.__demoLength = performance.now() - t0;
+    window.__demoDone = true;
+  }
+  (DEMO === "learning" ? play() : playOther()).catch(e => { window.__demoError = String(e && e.stack || e); });
 })();

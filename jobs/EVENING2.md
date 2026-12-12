@@ -121,7 +121,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
     `wbgetentities` API instead, as `tools/people_towns.py` does. Use what comes back as a cross-check of sides and
     years. If it still fails, write it under "Waiting for data" and carry on.
   - Commit after every 50 wars or so, so a stopped run keeps its work.
-- [ ] **N10 Tutorial clips for review (the user, 2026-12-12):** make a short clip for each game, the way the
+- [~] **N10 Tutorial clips for review (the user, 2026-12-12):** make a short clip for each game, the way the
       Learning mode clip was made (`Learning_mode_clip.md`: `js/tutorial.js` plays the real app with a pretend finger,
       `tools/record_clip.py` records it frame by frame). **Don't add them to the app**: they're for the user to review
       first. One clip (15–25 s, calm, the finger and numbered captions as in the Learning mode clip) for each of:

@@ -218,3 +218,16 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     - The Troubles: start 1968 vs Wikidata 1960
     - Cambodian–Vietnamese War: end 1989 vs Wikidata 1991
     - Nicaraguan Revolution: end 1979 vs Wikidata 1990
+- **N10 Tutorial clips (not recorded):** the demos are written and tested, but **not recorded**: recording needs a
+  local web server, and starting one myself was refused (the permission system), the same reason the back buttons
+  weren't checked by screenshot. Everything is ready for one command:
+  - `Tutorial_clips.md`: a storyboard for each of **16 new demos** (Find the country, Name the countries, capitals,
+    flags, US states, UK counties, people, battles, shipwrecks, landmarks (photo), airport codes, lakes, Countries of
+    1914, the time machine, Earth mode, Rewind to Pangea), plus the existing Learning mode clip.
+  - `js/tutorials.js`: the demos, each running only with `?demo=<name>` (nothing in the app links to them).
+    `js/tutorial.js` now runs any demo, sharing its fingertip, captions and moves (the Learning demo is unchanged).
+  - `tools/record_tutorials.py`: **`python tools/record_tutorials.py`** starts its own server, records every demo
+    (dark theme, the Learning clip's size) into `review_clips/` (git-ignored, not in the offline cache) and writes
+    `review_clips/index.html`, a page that plays them all with their storyboards.
+  - `python tests/run.py demos`: **all 17 demos play to their end** with no errors, each 8–60 seconds. That proves they
+    run, not that every tap lands where it should: worth watching once recorded.
