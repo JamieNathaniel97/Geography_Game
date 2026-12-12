@@ -139,3 +139,10 @@ best. Ideas from the losing versions can still be borrowed.
   log) and `ux.css` (the app's colours and fonts). On the phone once pushed:
   `https://jamienathaniel97.github.io/Geography_Game/prototype/ux/`. Checked in headless Chrome: a whole game in each,
   back, the tab bar hiding in games, the grown-up gate, the task timer.
+- **Round 2 (deeper), 2026-12-12:** [UX_findings_round2.md](UX_findings_round2.md) (37 findings read from the primary
+  sources; automatic measurements of the real app; a simulated test of tapping small countries; the rules revised to
+  v2) and four new examples in `prototype/ux2/` with the app's **real map**: [index and results](prototype/ux2/index.html),
+  [R, tab bar](prototype/ux2/r.html), [H, home hub](prototype/ux2/h.html), [M, small changes](prototype/ux2/m.html),
+  [K, kids](prototype/ux2/k.html). On the phone once pushed:
+  `https://jamienathaniel97.github.io/Geography_Game/prototype/ux2/`. Next: try them with testers (the Tasks tab
+  records times, taps and first taps; SUS or smileys at the end), then choose what to build (stage 4).

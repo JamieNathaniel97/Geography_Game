@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaia Quest example H: home hub</title><link rel="stylesheet" href="ux2.css"></head>
+<body><div class="app">
+<!-- H (UX_findings_round2.md, Part 4): a "navigation hub" (NN/g): one home screen with everything on it, and every
+     screen leads back to it. No tab bar. Tests the hub against R's tab bar. -->
+<section data-screen="home">
+  <div class="top"><h1>Gaia Quest</h1><button type="button" class="tbtn" onclick="UX.go('stats')">📊 Scores</button><button type="button" class="tbtn" onclick="UX.go('settings')">⚙ Settings</button></div>
+  <div class="globe" aria-hidden="true"></div>
+  <div class="cards">
+    <button type="button" class="card hero" id="quick"><b>▶ Play now</b><small id="quicklabel">Find the country · the world</small></button>
+    <button type="button" class="card" data-kind="find"><span class="ic">🌍</span><b>Countries</b><small>Find them on the map</small></button>
+    <button type="button" class="card" data-kind="capital"><span class="ic">🏛️</span><b>Capitals</b><small>Find the country of a capital city</small></button>
+    <button type="button" class="card" data-kind="flag"><span class="ic">🚩</span><b>Flags</b><small>Find the country of a flag</small></button>
+    <button type="button" class="card" onclick="UX.go('learn')"><span class="ic">📖</span><b>Learn</b><small>Tap any country for its facts</small></button>
+    <button type="button" class="card" onclick="UX.go('history')"><span class="ic">👑</span><b>Famous people</b><small>Where were they born?</small></button>
+    <button type="button" class="card" onclick="UX.go('tm')"><span class="ic">⏳</span><b>Time machine</b><small>The world in any year</small></button>
+    <button type="button" class="card" onclick="UX.soon('Earth mode')"><span class="ic">🌋</span><b>Earth</b><small>Plates, volcanoes, oceans</small></button>
+    <button type="button" class="card" onclick="UX.go('moregames')"><span class="ic">➕</span><b>More games</b><small>Lakes, landmarks, airports, battles</small></button>
+    <button type="button" class="card wide" onclick="UX.go('help')"><span class="ic">❓</span><span><b>How to play</b></span></button>
+  </div>
+</section>
+<section data-screen="moregames">
+  <div class="top"><button type="button" class="back">‹ Home</button><h1>More games</h1></div>
+  <div class="opts">
+    <button type="button" class="opt" onclick="UX.soon('Lakes')"><b>🏔️ Lakes</b><small>Find the lakes of the world</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Landmarks')"><b>🗽 Landmarks</b><small>Famous places, from photos</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Famous battles')"><b>⚔️ Famous battles</b><small>Where were they fought?</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Countries of 1914')"><b>🗺️ Countries of 1914, 1938, 1960</b><small>The world's countries back then</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Airport codes')"><b>✈️ Airport codes</b><small>LHR, JFK, NRT...</small></button>
+  </div>
+</section>
+<section data-screen="setup">
+  <div class="top"><button type="button" class="back">‹ Home</button><h1 id="setuptitle">Countries</h1></div>
+  <div class="sectionlabel">How do you want to play?</div>
+  <div class="opts" id="how"><button type="button" class="opt on" data-v="find"><span class="rec">Start here</span><b>Find</b><small id="findsmall">A name comes up: tap it on the map</small></button>
+    <button type="button" class="opt" data-v="name" id="nameopt"><b>Name</b><small>A country is shown: type its name</small></button></div>
+  <div class="sectionlabel">Where?</div>
+  <div class="chips" id="where"><button type="button" class="chip on" data-v="world">World</button><button type="button" class="chip" data-v="europe">Europe</button><button type="button" class="chip" data-v="africa">Africa</button><button type="button" class="chip" data-v="asia">Asia</button><button type="button" class="chip" data-v="namerica">N. America</button><button type="button" class="chip" data-v="samerica">S. America</button><button type="button" class="chip" data-v="oceania">Oceania</button></div>
+  <details class="adv"><summary>More options</summary><div class="chips" id="howmany" style="padding:0"><button type="button" class="chip on" data-v="5">5 questions</button><button type="button" class="chip" data-v="10">10 questions</button><button type="button" class="chip" data-v="20">20 questions</button></div></details>
+  <button type="button" class="go" id="play">Play</button>
+</section>
+</div>
+<script src="../../vendor/d3.min.js"></script><script src="../../vendor/topojson-client.min.js"></script><script src="../../vendor/d3-geo-projection.min.js"></script>
+<script src="ux2.js"></script>
+<script>
+  UX.addShared({ chooseAnother: () => UX.home("home") });
+  // every page's back button says where it goes (the hub)
+  ["learn", "history", "tm", "settings", "stats", "help"].forEach(id => { const b = document.querySelector(`section[data-screen="${id}"] .back`); if (b) b.textContent = "‹ Home"; });
+  UX.onShow(id => { if (id === "home" && UX.last) document.getElementById("quicklabel").textContent = "Play again: " + (UX.last.label || "") + " · " + (UX.NAMES[UX.last.region] || "the world"); });
+  const KIND = { find: ["Countries", "A country's name comes up: tap it on the map"], capital: ["Capitals", "A capital city comes up: tap its country"], flag: ["Flags", "A flag comes up: tap its country"] };
+  const pick = { kind: "find", how: "find", region: "world", n: 5 };
+  document.querySelectorAll("[data-kind]").forEach(c => c.onclick = () => { pick.kind = c.dataset.kind; document.getElementById("setuptitle").textContent = KIND[pick.kind][0];
+    document.getElementById("findsmall").textContent = KIND[pick.kind][1]; document.getElementById("nameopt").hidden = pick.kind !== "find"; UX.go("setup"); });
+  const seg = (id, key) => document.getElementById(id).onclick = e => { const b = e.target.closest("[data-v]"); if (!b) return; document.querySelectorAll(`#${id} [data-v]`).forEach(x => x.classList.toggle("on", x === b)); pick[key] = b.dataset.v; };
+  seg("how", "how"); seg("where", "region"); seg("howmany", "n");
+  document.getElementById("play").onclick = () => UX.play({ mode: pick.how === "name" && pick.kind === "find" ? "name" : pick.kind, region: pick.region, n: +pick.n,
+    label: KIND[pick.kind][0], what: (pick.how === "name" ? "Name the country" : { find: "Find the country", capital: "Find by capital", flag: "Find by flag" }[pick.kind]) + " · " + UX.NAMES[pick.region] });
+  document.getElementById("quick").onclick = () => UX.play(UX.last || { mode: "find", region: "world", label: "Countries", what: "Find the country · the world" });
+  UX.init("H", UX.TASKS, "home", { small: "magnify" });
+</script>
+</body></html>

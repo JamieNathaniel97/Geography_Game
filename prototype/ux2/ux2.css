@@ -1,0 +1,66 @@
+@import url("../ux/ux.css");
+/* Round 2 (UX_findings_round2.md): the real map, the game screen, small-country magnifier, questionnaires, kids */
+:root { --cb-good: #2f9e55; --cb-bad: #d64541; }
+body.cb { --good: #1f77d0; --bad: #e07b00; } /* colour-blind palette: blue and orange (Game Accessibility Guidelines) */
+section[data-screen] { padding-bottom: 96px; }
+.tbtn, .chip, .opt, .back { min-height: 44px; } /* rule 12: 44 px targets */
+.top { min-height: 60px; }
+/* the real map */
+.mapwrap { position: relative; margin: 8px 12px 0; flex: 1; min-height: 360px; border-radius: 18px; overflow: hidden; background: var(--sea); touch-action: none; }
+.mapwrap svg { display: block; width: 100%; height: 100%; }
+.mapwrap .land { fill: var(--land); stroke: var(--border); stroke-width: .6; vector-effect: non-scaling-stroke; cursor: pointer; }
+.mapwrap .land.off { fill: color-mix(in srgb, var(--land) 55%, var(--sea)); cursor: default; }
+.mapwrap .land.good { fill: var(--good); } .mapwrap .land.bad { fill: var(--bad); } .mapwrap .land.sel { fill: var(--flash); }
+.mapwrap .land.pulse { animation: pulse 0.6s ease-in-out 3; }
+@keyframes pulse { 50% { fill: var(--flash); } }
+.mapwrap .ring { fill: rgba(255,255,255,.01); stroke: var(--accent); stroke-width: 1.6; vector-effect: non-scaling-stroke; cursor: pointer; }
+.mapwrap .ring.good { stroke: var(--good); fill: color-mix(in srgb, var(--good) 35%, transparent); } .mapwrap .ring.bad { stroke: var(--bad); fill: color-mix(in srgb, var(--bad) 35%, transparent); }
+.mapwrap .cluster circle { fill: var(--accent); stroke: var(--panel); stroke-width: 2; vector-effect: non-scaling-stroke; cursor: pointer; }
+.mapwrap .cluster text { fill: var(--accent-fg, #fff); font-family: var(--body); font-weight: 800; text-anchor: middle; dominant-baseline: central; pointer-events: none; } /* (size set inline) */
+.mapwrap .mark { font-family: var(--body); font-weight: 700; paint-order: stroke; stroke: var(--panel); stroke-linejoin: round; fill: var(--fg); pointer-events: none; text-anchor: middle; dominant-baseline: middle; } /* (size and outline set inline, scaled with the zoom) */
+.mapwrap .mark.good { fill: var(--good); } .mapwrap .mark.bad { fill: var(--bad); }
+.zoomctl { position: absolute; right: 10px; bottom: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
+.zoomctl button { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); font: 700 22px var(--body); box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+.zoomctl small { display: block; font-size: 10px; font-weight: 600; margin-top: -4px; }
+.maploading { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); }
+/* the magnifier for crowded places (Shift / TapTap) */
+.loupe { position: absolute; z-index: 6; width: 240px; height: 240px; border-radius: 50%; overflow: hidden; border: 3px solid var(--accent); background: var(--sea); box-shadow: 0 8px 30px rgba(0,0,0,.35); }
+.loupe svg { width: 100%; height: 100%; }
+.loupe .lx { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 600 12px var(--body); background: var(--panel); border-radius: 999px; padding: 2px 8px; pointer-events: none; }
+/* the game screen */
+.qbar { margin: 0 12px; padding: 10px 12px; border-radius: 14px; background: var(--panel); border: 1px solid var(--line); }
+.qbar .what { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; display: flex; justify-content: space-between; }
+.qbar .ask { font: 700 23px/1.15 var(--display); margin: 4px 0 2px; }
+.qbar .ask.ok { color: var(--good); } .qbar .ask.no { color: var(--bad); }
+.dots { display: flex; gap: 5px; align-items: center; font-size: 14px; }
+.dots i { font-style: normal; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; background: var(--line); font-size: 12px; font-weight: 700; }
+.dots i.ok { background: var(--good); color: #fff; } .dots i.no { background: var(--bad); color: #fff; } .dots i.now { outline: 2px solid var(--accent); }
+.gamebtns { display: flex; gap: 8px; margin: 8px 12px 0; }
+.gamebtns .tbtn { flex: 1; justify-content: center; }
+.flagq { height: 54px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line); margin: 4px 0; display: block; }
+.coach { margin: 8px 12px 0; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--flash) 25%, var(--panel)); font-size: 15px; display: flex; gap: 8px; align-items: flex-start; }
+/* in a game the tip floats over the top of the map: the map never moves under a finger that's about to tap */
+.mapzone { position: relative; flex: 1; display: flex; flex-direction: column; min-height: 380px; }
+.mapzone .gm { flex: 1; display: flex; }
+.mapzone .coach { position: absolute; top: 16px; left: 22px; right: 22px; margin: 0; z-index: 5; box-shadow: 0 4px 14px rgba(0,0,0,.18); background: color-mix(in srgb, var(--flash) 22%, var(--panel)); }
+.coach[hidden] { display: none; }
+.mapzone .coach::after { content: "✕"; margin-left: auto; padding-left: 6px; color: var(--muted); font-weight: 700; }
+.coach b { font-weight: 700; }
+/* questionnaires (SUS, Fun Toolkit) */
+.qn { padding: 0 16px; }
+.qn .item { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; margin: 8px 0; }
+.qn .scale { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+.qn .scale button { min-height: 44px; border: 1px solid var(--line); background: var(--bg); border-radius: 10px; font-weight: 700; }
+.qn .scale button.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.qn .ends { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px; }
+.smileys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 12px; }
+.smileys button { border: 2px solid var(--line); background: var(--panel); border-radius: 16px; padding: 10px 2px; font-size: 13px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 96px; }
+.smileys button span { font-size: 38px; line-height: 1; }
+.smileys button.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 15%, var(--panel)); }
+/* first-run "who's playing?" */
+.who { display: grid; gap: 12px; padding: 0 16px; }
+.who button { min-height: 84px; border-radius: 18px; border: 1px solid var(--line); background: var(--panel); display: flex; align-items: center; gap: 14px; padding: 12px 16px; text-align: left; }
+.who button .ic { font-size: 40px; } .who button b { font: 700 22px var(--display); display: block; } .who button small { color: var(--muted); }
+/* review list */
+.answers li { cursor: pointer; }
+.uxpanel textarea { width: 100%; min-height: 60px; font: 14px var(--body); border-radius: 8px; border: 1px solid #b06ab3; padding: 6px; }
