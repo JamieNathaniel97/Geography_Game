@@ -2538,14 +2538,15 @@
   $("stepBack").onclick = () => showStep("region");
   const GAME_NAMES = { find: "Find · Countries", findcap: "Find · By capital", findflag: "Find · By flag",
     name: "Name · Countries", namecap: "Name · Capitals", nameflag: "Name · Flags" };
-  // Countries tab: continent headings (the Caribbean is part of North America) with a button per country map
+  // Countries tab: continent headings (the Caribbean is part of North America) with a button per country map (the flags
+  // load as they're shown: the app's start once fetched all ~200 for this list, unseen)
   function buildCountryList() {
     const conts = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"];
     $("countryList").innerHTML = conts.map(ct => {
       const inCont = m => (Array.isArray(m.cont) ? m.cont.includes(ct) : m.cont === ct);
       const btns = Object.entries(COUNTRY_MAPS).filter(([, m]) => inCont(m)).sort(([, a], [, b]) => a.name.localeCompare(b.name, "en")).map(([iso, m]) => {
         const c = geoWorld.byIso[iso];
-        return `<button type="button" data-v="${iso}"${m.soon ? " disabled" : ""}>${c ? `<img src="${flagSrc(c)}" alt="">` : ""}` +
+        return `<button type="button" data-v="${iso}"${m.soon ? " disabled" : ""}>${c ? `<img src="${flagSrc(c)}" alt="" loading="lazy">` : ""}` +
           `<span>${esc(m.name)}</span>${m.soon ? "<small>soon</small>" : ""}</button>`;
       }).join("");
       const n = Object.values(COUNTRY_MAPS).filter(inCont).length;

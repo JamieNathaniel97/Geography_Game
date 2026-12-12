@@ -22,6 +22,9 @@
   // numbers in steps of 10^-s degrees (s = 3 unless given), each point but the first as the step from the one before.
   // GG.unpack turns them back into {type, coordinates}, in place: q / 10^s is the very same number the plain file held.
   // (Nothing under "properties" is packed; a plain file passes through unchanged.)
+  // Shared borders: a file may keep the stretches its rings and lines share once, in its top-level "arcs" ({q, s}: each arc
+  // packed as a line is), and a geometry {type, a} lists its rings' and lines' arcs: arc i, or ~i for arc i backwards,
+  // joined end to end (each arc starts on the point the one before ended on). The rings come back exactly as they were.
   const GEOMS = { Point: 1, MultiPoint: 1, LineString: 1, MultiLineString: 1, Polygon: 1, MultiPolygon: 1 };
   const POW10 = [1, 10, 100, 1000, 10000, 100000, 1000000];
   function unpackLine(a, d) {
@@ -29,7 +32,8 @@
     for (let i = 0, j = 0, x = 0, y = 0; i < a.length; i += 2, j++) { x += a[i]; y += a[i + 1]; out[j] = [x / d, y / d]; }
     return out;
   }
-  function unpackGeom(g) {
+  function unpackGeom(g, arcs) {
+    if (g.a) return arcGeom(g, arcs);
     const d = POW10[g.s === undefined ? 3 : g.s], q = g.q, t = g.type;
     const c = t === "Point" ? [q[0] / d, q[1] / d] : t === "MultiPoint" || t === "LineString" ? unpackLine(q, d)
       : t === "MultiPolygon" ? q.map(p => p.map(r => unpackLine(r, d))) : q.map(r => unpackLine(r, d));
@@ -37,17 +41,51 @@
     for (const k in g) if (k === "q") out.coordinates = c; else if (k !== "s") out[k] = g[k];
     return out;
   }
-  GG.unpack = function unpack(o) {
+  // the file's arcs as whole numbers (each [x0, y0, x1, y1, ...]), and their scale
+  function readArcs(A) {
+    const list = A.q.map(a => {
+      const out = new Array(a.length);
+      for (let i = 0, x = 0, y = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; out[i] = x; out[i + 1] = y; }
+      return out;
+    });
+    return { list, d: POW10[A.s === undefined ? 3 : A.s] };
+  }
+  function joinArcs(refs, arcs) {
+    const L = arcs.list, d = arcs.d;
+    let n = refs.length ? 1 : 0;
+    for (let i = 0; i < refs.length; i++) n += (L[refs[i] < 0 ? ~refs[i] : refs[i]].length >> 1) - 1;
+    const out = new Array(n);
+    for (let i = 0, j = 0; i < refs.length; i++) {
+      const r = refs[i], a = L[r < 0 ? ~r : r], m = a.length >> 1, skip = i ? 1 : 0; // (the point the last arc ended on)
+      if (r >= 0) for (let k = skip; k < m; k++) out[j++] = [a[2 * k] / d, a[2 * k + 1] / d];
+      else for (let k = m - 1 - skip; k >= 0; k--) out[j++] = [a[2 * k] / d, a[2 * k + 1] / d];
+    }
+    return out;
+  }
+  function arcGeom(g, arcs) {
+    const a = g.a, t = g.type, join = r => joinArcs(r, arcs);
+    const c = t === "LineString" ? join(a) : t === "MultiPolygon" ? a.map(p => p.map(join)) : a.map(join);
+    const out = {};
+    for (const k in g) if (k === "a") out.coordinates = c; else out[k] = g[k];
+    return out;
+  }
+  function unpackIn(o, arcs) {
     if (Array.isArray(o)) {
-      for (let i = 0; i < o.length; i++) { const v = o[i]; if (v && typeof v === "object") { if (v.q && GEOMS[v.type]) o[i] = unpackGeom(v); else unpack(v); } }
+      for (let i = 0; i < o.length; i++) { const v = o[i]; if (v && typeof v === "object") { if ((v.q || v.a) && GEOMS[v.type]) o[i] = unpackGeom(v, arcs); else unpackIn(v, arcs); } }
     } else if (o && typeof o === "object") {
       for (const k in o) {
         if (k === "properties" || k === "coordinates") continue;
         const v = o[k];
-        if (v && typeof v === "object") { if (v.q && GEOMS[v.type]) o[k] = unpackGeom(v); else unpack(v); }
+        if (v && typeof v === "object") { if ((v.q || v.a) && GEOMS[v.type]) o[k] = unpackGeom(v, arcs); else unpackIn(v, arcs); }
       }
     }
     return o;
+  }
+  // (a whole file: its shared arcs, if it has them, are at its top)
+  GG.unpack = function (o) {
+    const A = o && o.arcs && Array.isArray(o.arcs.q) ? o.arcs : null;
+    if (A) delete o.arcs;
+    return unpackIn(o, A && readArcs(A));
   };
 
   async function getJSON(url) {

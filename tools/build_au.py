@@ -128,7 +128,7 @@ AU_DL = ROOT / "tools" / "downloads" / "au"
 def land_layer():
     import tempfile
     import zipfile
-    states = json.loads((ROOT / "data" / "au-states.json").read_text(encoding="utf8"))
+    states = geopack.load(ROOT / "data" / "au-states.json")  # (packed: read it plain)
     from shapely.geometry import shape
     coast = unary_union([shape(f["geometry"]) for f in states["features"] if f["id"].startswith("AU-")]).buffer(0.01)
     with tempfile.TemporaryDirectory() as tmp:

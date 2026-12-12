@@ -1,7 +1,7 @@
 // Keeps the app working offline. Bump CACHE when releasing a new version, or installed phones keep the old files,
 // and run tools/make_manifest.py (the files' fingerprints, so an update downloads only what changed; tests/run.py
 // checks they're up to date).
-const CACHE = "gaia-quest-v105";
+const CACHE = "gaia-quest-v106";
 const RELIEF_SINCE = 91; // (see activate)
 const SHELL = [
   "./", "index.html", "manifest.webmanifest", "css/app.css",
@@ -25,8 +25,10 @@ const SHELL = [
 const CLIP = new URLSearchParams(location.search).get("clip");
 const PRECACHE = SHELL.filter(f => !(CLIP && /^media\/Learning_mode_clip.*\.(webm|mp4)$/.test(f) && !f.endsWith("." + CLIP)));
 
-// straight from the network: the browser's own copy of a file can be up to 10 minutes old after a release
-const fresh = url => new Request(url, { cache: "reload" });
+// checked with the server: the browser's own copy of a file can be up to 10 minutes old after a release, so it's used only
+// if the server says it's still the latest (a file the page itself has just loaded, as on the first visit, isn't
+// downloaded a second time; "reload" did that, about 1.5 MB)
+const fresh = url => new Request(url, { cache: "no-cache" });
 
 // a file's fingerprint: the start of its SHA-256, as tools/make_manifest.py writes them into sw-manifest.json
 async function fingerprint(res) {
@@ -133,7 +135,10 @@ self.addEventListener("fetch", event => {
   event.respondWith(caches.open(CACHE).then(async cache => {
     const cached = await cache.match(req, { ignoreSearch: true });
     const network = fetch(req).then(res => {
-      if (res && res.ok) cache.put(req, res.clone());
+      // (written into the cache only if it changed: the copy there isn't written over at every visit when the server
+      // still has the same version, with the same ETag)
+      const tag = res && res.headers.get("etag");
+      if (res && res.ok && !(cached && tag && tag === cached.headers.get("etag"))) cache.put(req, res.clone());
       return res;
     }).catch(() => null);
     if (cached) { event.waitUntil(network); return cached; }

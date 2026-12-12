@@ -20,7 +20,7 @@ Open the GitHub Pages link in Chrome, then use the menu and choose **Add to Home
 | Path | What it is |
 | --- | --- |
 | `index.html`, `css/`, `js/` | the app (`geo.js` data and tiny-country shapes, `mapview.js` globe and flat map, `app.js` game and screens) |
-| `data/` | bundled map and country data, built by the scripts in `tools/`. The map files' coordinates are packed small (`tools/geopack.py`); the app unpacks them to the same numbers (`GG.unpack` in `geo.js`) |
+| `data/` | bundled map and country data, built by the scripts in `tools/`. The map files' coordinates are packed small, with each border shared by two areas kept once (`tools/geopack.py`); the app unpacks them to the same numbers (`GG.unpack` in `geo.js`) |
 | `vendor/` | d3 and topojson-client, stored locally so the app works offline |
 | `fonts/` | the fonts, stored locally too (so the app also starts without waiting on Google): Barlow and Barlow Semi Condensed (licence `OFL-Barlow.txt`), and small Noto subsets for the scripts on the Learning cards (`tools/build_fonts.py`; licence `OFL-Noto.txt`) |
 | `sw.js`, `sw-manifest.json`, `manifest.webmanifest`, `icons/` | offline support and install details. **On every release, bump `CACHE` in `sw.js`** (or installed phones keep the old version) **and run `python tools/make_manifest.py`** (the files' fingerprints, so an update downloads only what changed; the tests check they're up to date). |
