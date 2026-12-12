@@ -21,6 +21,12 @@ T.run(async () => {
   T.eq("Earth mode starts with the layers chosen", [...E.state.on].sort().join(","), "currents,features,seas,straits,volcanoes");
   T.eq("…and the map's Layers panel shows them", ticked($("layerList")), "currents,features,seas,straits,volcanoes");
   T.check("the Layers button and the Borders chip are shown", !$("layersBtn").hidden && !$("bordersBtn").hidden);
+  { // a clear way back at the top left (the user, 2026-12-12); the month bar, when it shows, sits below it
+    const b = $("earthBack").getBoundingClientRect(), mw = $("mapwrap").getBoundingClientRect();
+    T.check("Earth mode's back button is at the top left", !$("earthBack").hidden && b.left - mw.left < 30 && b.top - mw.top < 30);
+    const mb = $("monthBar"), was = mb.hidden; mb.hidden = false;
+    const r = mb.getBoundingClientRect(); mb.hidden = was;
+    T.check("the month bar sits below the back button", r.top >= b.bottom - 1, `${Math.round(r.top)} vs ${Math.round(b.bottom)}`); }
   T.check("the map is in Earth mode (layers drawn, no country markers, no borders)", m.earth === E && m.noMarkers && !m.borders);
   const all = ["plates", "boundaries", "features", "volcanoes", "hotspots", "ring", "seas"];
   E.state.on = new Set(all);

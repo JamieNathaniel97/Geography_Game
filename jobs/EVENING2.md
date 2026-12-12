@@ -70,7 +70,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
       review card (airport, city, country). At the end of a game, show a **list of the answers**, right and wrong
       (code, airport, city, your answer), with a button to **review them on the map**: tapping a row shows that
       airport on the map. Tests. Commit.
-- [ ] **N4 Back buttons (the user, 2026-12-12):** make them more obvious, especially the **return to the world map in
+- [x] **N4 Back buttons (the user, 2026-12-12):** make them more obvious, especially the **return to the world map in
       Learning mode**: a clear "‹ Back" button at the top **left**, the same look on every screen that has a way back
       (Learning mode's country maps, More games screens, Earth mode, Pangea, the time machine, history games). Keep
       the phone's own back gesture working as now. Update the tests that click the old buttons. Commit.

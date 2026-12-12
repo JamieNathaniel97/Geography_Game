@@ -88,3 +88,17 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
   tapped or typed instead, or how far away a dot-less tap was), then not answered, then right; each row shows the code,
   airport, city and country, and tapping a row closes the sheet and shows that airport on the map in review mode. The
   Review button works as before. New test suite `tests/suites/airports.js` (10 checks; added to the quick set).
+- **N4 Back buttons:** one look everywhere: a filled accent-coloured "‹" pill at the **top left** of the map
+  (`.backbtn`), only one showing at a time:
+  - Learning mode's country maps: "‹ World map" (or "‹ UK & Ireland"), moved out of the right-hand column of chips.
+  - Reviewing a finished game: "‹ Back to menu", moved from the bottom middle to the top left.
+  - The time machine: "‹ Back" (was "✕ Leave" among the bar's chips at the bottom).
+  - Earth mode: a new "‹ Back" that opens the menu on the Earth tab (there was no way back but the menu button).
+  - Rewind to Pangea: "‹ Back" at the left of its header (was ✕ at the right).
+  - The menu's own back links ("‹ Back", "‹ Countries", "‹ Region") are now outlined buttons instead of plain text.
+  - What sat at the top left moves down while a back button shows there (the History score, Earth mode's month bar).
+  - The phone's back gesture works as before (same order, same buttons).
+  - **Not checked by eye:** I wasn't allowed to start a local web server for screenshots (the tests start their own),
+    so the layout is checked by the tests' measurements only: the button is at the top left, clear of the chips, and
+    the month bar sits below it. Worth a look on the phone.
+  - Tests: +4 (menu, earth, time machine). Quick set: 420 passed, 0 failed.

@@ -49,6 +49,9 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
   </div>
   <main id="mapwrap">
     <canvas id="map" aria-label="World map. Tap a country."></canvas>
+    <!-- the way back, one clear button at the top left (the user, 2026-12-12): only one shows at a time -->
+    <button class="backbtn" id="worldBtn" type="button" hidden>‹ World map</button>
+    <button class="backbtn" id="earthBack" type="button" hidden>‹ Back</button>
     <div class="mapctl">
         <button class="chip hintbtn" id="hintBtn" type="button" aria-label="Hint" title="Hint" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button class="chip" id="viewBtn" type="button">Flat map</button>
@@ -56,7 +59,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <button class="chip" id="terrainBtn" type="button" aria-pressed="false">Terrain</button>
       <button class="chip" id="magBtn" type="button" aria-pressed="false">Magnifier</button>
       <button class="chip" id="resBtn" type="button" aria-pressed="false" hidden>Reservations</button>
-      <button class="chip" id="worldBtn" type="button" hidden>‹ World map</button>
       <button class="chip" id="setBtn" type="button" hidden>Ceremonial counties</button>
       <button class="chip" id="layersBtn" type="button" aria-expanded="false" aria-controls="layerPanel" hidden>Layers</button>
     </div>
@@ -96,7 +98,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     </div>
     <div class="histend" id="histEnd" hidden></div>
     <div class="histscore" id="histScore" hidden></div>
-    <button class="reviewbar" id="reviewBar" type="button" hidden>‹ Back to menu</button>
+    <button class="backbtn" id="reviewBar" type="button" hidden>‹ Back to menu</button>
     <div class="timeline" id="timeline" hidden>
       <button class="btn tlplay" id="tlPlay" type="button" aria-label="Play the timeline">▶</button>
       <div class="tlbody">
@@ -109,6 +111,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         </div>
       </div>
     </div>
+    <button class="backbtn" id="tmExit" type="button" hidden>‹ Back</button>
     <!-- the time machine (Empires_and_wars.md, T1; js/timemachine.js): the year, the slider, Play, ‹ › to the next change -->
     <div class="timeline tmbar" id="tmBar" hidden>
       <button class="btn tlplay" id="tmPlay" type="button" aria-label="Play">▶</button>
@@ -119,7 +122,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <input type="range" id="tmRange" min="0" max="1000" step="1" value="880" aria-label="Year">
           <button class="btn tlstep" id="tmNext" type="button" aria-label="Next change">›</button>
         </div>
-        <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button><button class="chip" id="tmExit" type="button">✕ Leave</button></div>
+        <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button></div>
       </div>
     </div>
     <!-- the Learning card, with a button above it: "Focus on <country> ›" opens that country's own map -->
@@ -194,7 +197,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <!-- Countries: one country's own map (US states now; Canada and the UK to come) -->
     <div id="countryList" class="clist" hidden></div>
     <div id="countryPage" class="cpage" hidden>
-      <div class="cphead"><button class="linkbtn" id="cpBack" type="button">‹ Countries</button><h3 id="cpName"></h3></div>
+      <div class="cphead"><button class="linkbtn backlink" id="cpBack" type="button">‹ Countries</button><h3 id="cpName"></h3></div>
       <div class="cpopts" id="cpOpts" hidden>
         <div class="field" id="cpSetField"><span class="label">Counties</span>
           <div class="seg" id="cpSet"><button data-v="uk" type="button">Historic</button><button data-v="ukc" type="button">Ceremonial</button></div></div>
@@ -217,7 +220,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div id="worldPanel">
     <!-- choose the region, then the game, in one box that keeps its size (2026-11-18): Start only once both are chosen -->
     <div class="stepbox" id="stepBox">
-      <div class="stephead"><button class="linkbtn stepback" id="stepBack" type="button" hidden>‹ Region</button>
+      <div class="stephead"><button class="linkbtn stepback backlink" id="stepBack" type="button" hidden>‹ Region</button>
         <span class="stepinstr" id="stepInstr">Choose region</span><span class="stepchosen" id="stepChosen"></span></div>
       <div class="stepbody">
         <div class="regions" id="regions"></div>
@@ -250,7 +253,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     </div>
     <!-- Help: a short guide to the app -->
     <div class="tabpanel helppane" id="tabHelp" hidden>
-      <button class="linkbtn" id="helpBack" type="button">‹ Back</button>
+      <button class="linkbtn backlink" id="helpBack" type="button">‹ Back</button>
       <section><h3>Games</h3>
         <p><b>Find</b>: a name, capital or flag appears at the top. Tap that country on the map.</p>
         <p><b>Name</b>: tap a country, then type its name, capital or flag's country. Small spelling slips are forgiven.</p>
@@ -268,7 +271,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     </div>
     <!-- More games: History (History_games.md) and Misc (Misc_games.md); each opens once built -->
     <div class="tabpanel" id="tabMore" hidden>
-      <button class="linkbtn" id="moreBack" type="button">‹ Back</button>
+      <button class="linkbtn backlink" id="moreBack" type="button">‹ Back</button>
       <div class="cpcols moregames">
         <div class="cpcol"><span class="label">History</span>
           <button type="button" id="tmOpen"><span>Time machine<span class="beta">New</span></span> <small>›</small></button>
@@ -334,7 +337,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       </div>
     </div>
     <div class="tabpanel" id="tabOptions" hidden>
-      <button class="linkbtn" id="optBack" type="button">‹ Back</button>
+      <button class="linkbtn backlink" id="optBack" type="button">‹ Back</button>
       <div class="field" id="questionsField"><span class="label">Game mode</span>
         <div class="seg" id="segQuestions"><button data-v="all" class="on" type="button">Whole region</button><button data-v="weak" type="button">Knowledge gaps (20)</button></div>
         <p class="hint2">Knowledge gaps asks the 20 countries you most need to practise. Find games only.</p>
@@ -385,7 +388,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 
 <!-- Rewind to Pangea (js/pangea.js): the continents drifting over 230 million years, on a globe or a flat map -->
 <div class="pangea" id="pangea" role="dialog" aria-modal="true" aria-labelledby="pgH" hidden>
-  <div class="pghead"><h2 id="pgH">Rewind to Pangea</h2><button class="btn" id="pgView" type="button">Flat map</button><button class="btn" id="pgClose" type="button" aria-label="Close">✕</button></div>
+  <div class="pghead"><button class="backbtn inline" id="pgClose" type="button">‹ Back</button><h2 id="pgH">Rewind to Pangea</h2><button class="btn" id="pgView" type="button">Flat map</button></div>
   <div class="pgstage">
     <canvas id="pgCanvas" aria-label="The continents at the chosen time. Drag to turn the globe; double-tap to centre it on Africa again."></canvas>
     <div class="pgage"><b id="pgAge">230</b><span id="pgAgeUnit">million years ago</span><span class="pgera" id="pgEra"></span></div>

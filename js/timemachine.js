@@ -153,7 +153,7 @@
       api.main.overlay = draw;
       api.main.noMarkers = true; api.main.disputes = null; // (no small-country circles or disputed outlines: the states are the map)
       $("tmBar").hidden = false;
-      $("tmCredit").hidden = false;
+      $("tmCredit").hidden = false; $("tmExit").hidden = false;
       await setYear(startYear);
       return true;
     },
@@ -162,7 +162,7 @@
       play(false);
       api.main.overlay = null; api.main.noMarkers = false; api.main.requestDraw();
       GG.tmOn = false;
-      $("tmBar").hidden = true; $("tmCredit").hidden = true;
+      $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
       api = null; sel = null;
     },
     onPoint(view, x, y) {

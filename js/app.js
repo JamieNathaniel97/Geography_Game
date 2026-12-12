@@ -2975,6 +2975,7 @@
       cardShown: () => { setLearnMore(true); $("learnCard").hidden = false; } });
   }
   $("tmOpen").onclick = openTimeMachine;
+  $("earthBack").onclick = () => openSetup();
   $("tmExit").onclick = () => { GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
   GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
@@ -3230,6 +3231,7 @@
     if (mode === "explore" && S.magnify) setMag(false);
     $("viewBtn").hidden = region !== "world"; // no globe for region games
     $("worldBtn").hidden = !(mode === "explore" && isCountryMap(data)); // back from Focus on a country
+    $("earthBack").hidden = mode !== "earth"; // Earth mode: back to the menu (its Earth tab)
     // counties -> the countries view (Ireland opened on its own goes back to the world map)
     $("worldBtn").textContent = (data === "uk" || data === "ukc") && !(/-ire$/.test(region) && !viewBefore.ukn) ? "‹ UK & Ireland" : "‹ World map";
     // Britain and Ireland's Learning map: switch between the two county sets
