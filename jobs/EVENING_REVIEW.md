@@ -96,8 +96,8 @@ globe (its shapes are drawn with d3, not the faster globe pipeline).
 
 ## Decisions to check
 
-- **Landmarks:** the Western Wall and the Dome of the Rock have no country, and their card says "Jerusalem's Old
-  City" (going by position, Natural Earth would put them in Israel). Built years come from Wikidata and are patchy
+- **Landmarks:** the Western Wall and the Dome of the Rock are listed as Israel\* with a note that the Old City's
+  status is disputed (decided 2026-12-12). Built years come from Wikidata and are patchy
   (it gives the Kaaba 680), so check them before a game shows them. Some places in the list are big areas (the
   Great Barrier Reef, the Galápagos), which the find game will need to treat like the big-area battles.
 

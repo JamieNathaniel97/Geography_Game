@@ -92,6 +92,8 @@ NATURAL = {"Matterhorn", "Giant's Causeway", "Mount Fuji", "Hạ Long Bay", "Vic
            "Torres del Paine National Park", "Uluru", "Great Barrier Reef", "Twelve Apostles (Victoria)", "Milford Sound",
            "Aoraki / Mount Cook"}
 
-# places where a country by position would take a side in a dispute: the card names the place instead (decision to
-# check, 2026-12-11); the country field is left empty
-PLACE = {"Western Wall": "Jerusalem's Old City", "Dome of the Rock": "Jerusalem's Old City"}
+# places whose sovereignty is disputed: listed under the country that controls them, with an asterisk and a note on
+# the card (decided 2026-12-12: Jerusalem's Old City under Israel*)
+JERUSALEM_NOTE = ("Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not "
+                  "recognise it as Israeli territory.")
+DISPUTED = {"Western Wall": ("ISR", JERUSALEM_NOTE), "Dome of the Rock": ("ISR", JERUSALEM_NOTE)}

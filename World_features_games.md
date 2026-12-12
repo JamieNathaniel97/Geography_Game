@@ -81,6 +81,7 @@ The biggest one. Famous places built by people, plus the natural wonders already
   - **UNESCO World Heritage Sites** (about 1,200) as an expert set, filterable by country.
 - **Country maps:** each country's landmarks appear on its own map (a "landmarks" set per country page), like Vatican City's landmark map.
 - **Data:** positions and descriptions from **Wikidata** (CC0, as for the History games). **Photos** from Wikimedia Commons with a free licence, checked file by file, credited under the picture, 480 px WebP, loaded on demand and cached once seen: the same pipeline as the people portraits (`tools/build_people.py --images`). UNESCO's own list is used only for which sites exist (positions from Wikidata).
+- **Disputed places:** listed under the country that controls them, with an asterisk and a note on the card (decided 2026-12-12): the Western Wall and the Dome of the Rock show as **Israel\*** ("Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not recognise it as Israeli territory."). Data: `"disputed"` in `data/landmarks.json`.
 - **Hand-picked list:** like the people and battles, a `landmarks_extra.py` balances the set across every continent (fame on Wikipedia leans towards Europe).
 
 ## F8: Cities

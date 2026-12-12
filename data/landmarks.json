@@ -2356,15 +2356,15 @@
 35.2345,
 31.7767
 ],
-"iso": null,
+"iso": "ISR",
 "desc": "Holy site of Judaism in Jerusalem",
 "built": -19,
-"place": "Jerusalem's Old City",
 "img": {
 "credit": "Golasso",
 "licence": "CC BY-SA 4.0",
 "file": "Westernwall2.jpg"
-}
+},
+"disputed": "Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not recognise it as Israeli territory."
 },
 {
 "id": "dome-of-the-rock",
@@ -2379,15 +2379,15 @@
 35.2354,
 31.778
 ],
-"iso": null,
+"iso": "ISR",
 "desc": "Islamic building in Al-Aqsa, Jerusalem",
 "built": 691,
-"place": "Jerusalem's Old City",
 "img": {
 "credit": "Ludvig14",
 "licence": "CC BY-SA 4.0",
 "file": "Jerusalem DomeoftheRock J65 (cropped).JPG"
-}
+},
+"disputed": "Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not recognise it as Israeli territory."
 },
 {
 "id": "baalbek",
