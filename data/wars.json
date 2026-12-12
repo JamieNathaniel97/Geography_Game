@@ -405,6 +405,37 @@
 "battles": []
 },
 {
+"id": "maurya-seleucid",
+"name": "Seleucid–Mauryan war",
+"start": -305,
+"end": -303,
+"sides": [
+[
+{
+"n": "Maurya Empire",
+"from": -305,
+"to": -303
+}
+],
+[
+{
+"n": "Seleucid Empire",
+"from": -305,
+"to": -303
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Seleucus I tried to win back Alexander's Indian lands.",
+"changed": "The Mauryas gained the lands west of the Indus; Seleucus got 500 war elephants.",
+"battles": [],
+"check": true
+},
+{
 "id": "first-punic",
 "name": "First Punic War",
 "start": -264,
@@ -1325,6 +1356,37 @@
 ]
 },
 {
+"id": "byzantine-bulgarian",
+"name": "Byzantine–Bulgarian wars",
+"start": 680,
+"end": 1018,
+"sides": [
+[
+{
+"n": "Byzantine Empire",
+"from": 680,
+"to": 1018
+}
+],
+[
+{
+"n": "Bulgarian Empire",
+"from": 680,
+"to": 1018
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Centuries of war between Byzantium and Bulgaria.",
+"changed": "Basil II conquered Bulgaria in 1018.",
+"battles": [],
+"check": true
+},
+{
 "id": "second-fitna",
 "name": "Second Fitna",
 "start": 680,
@@ -1502,6 +1564,42 @@
 ]
 },
 {
+"id": "an-lushan",
+"name": "An Lushan Rebellion",
+"start": 755,
+"end": 763,
+"sides": [
+[
+{
+"n": "Tang dynasty",
+"from": 755,
+"to": 763
+},
+{
+"n": "Uyghur Khaganate",
+"from": 755,
+"to": 763
+}
+],
+[
+{
+"n": "Yan (An Lushan and Shi Siming)",
+"from": 755,
+"to": 763
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "A Tang general rose against the emperor.",
+"changed": "The Tang survived, much weakened.",
+"battles": [],
+"check": true
+},
+{
 "id": "charlemagne",
 "name": "Saxon Wars",
 "start": 772,
@@ -1619,6 +1717,37 @@
 "battles": [
 "Q273069"
 ],
+"check": true
+},
+{
+"id": "chola-srivijaya",
+"name": "Chola invasion of Srivijaya",
+"start": 1025,
+"end": 1025,
+"sides": [
+[
+{
+"n": "Chola dynasty",
+"from": 1025,
+"to": 1025
+}
+],
+[
+{
+"n": "Srivijaya",
+"from": 1025,
+"to": 1025
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Rajendra I's naval raid across the Bay of Bengal.",
+"changed": "Srivijaya's power over the Strait of Malacca weakened.",
+"battles": [],
 "check": true
 },
 {
@@ -1819,6 +1948,104 @@
 "check": true
 },
 {
+"id": "second-crusade",
+"name": "Second Crusade",
+"start": 1147,
+"end": 1149,
+"sides": [
+[
+{
+"n": "Zengids",
+"from": 1147,
+"to": 1149
+},
+{
+"n": "Seljuks of Rum",
+"from": 1147,
+"to": 1149
+}
+],
+[
+{
+"n": "Crusaders (France, Germany)",
+"from": 1147,
+"to": 1149
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A crusade after the fall of Edessa (1144).",
+"changed": "It failed at Damascus (1148).",
+"battles": [],
+"check": true
+},
+{
+"id": "khmer-cham",
+"name": "Khmer–Cham wars",
+"start": 1177,
+"end": 1203,
+"sides": [
+[
+{
+"n": "Khmer Empire",
+"from": 1177,
+"to": 1203
+}
+],
+[
+{
+"n": "Champa",
+"from": 1177,
+"to": 1203
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Champa sacked Angkor (1177); Jayavarman VII struck back.",
+"changed": "Jayavarman VII conquered Champa (1203) and built Angkor Thom.",
+"battles": [],
+"check": true
+},
+{
+"id": "genpei",
+"name": "Genpei War",
+"start": 1180,
+"end": 1185,
+"sides": [
+[
+{
+"n": "Minamoto clan",
+"from": 1180,
+"to": 1185
+}
+],
+[
+{
+"n": "Taira clan",
+"from": 1180,
+"to": 1185
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Two warrior clans fought for control of Japan.",
+"changed": "Minamoto no Yoritomo founded the Kamakura shogunate.",
+"battles": [],
+"check": true
+},
+{
 "id": "hattin-1187",
 "name": "Saladin's conquest of the Kingdom of Jerusalem",
 "start": 1187,
@@ -1891,6 +2118,42 @@
 "why": "Saladin had taken Jerusalem (1187).",
 "changed": "Jerusalem stayed Ayyubid, open to Christian pilgrims; the crusaders kept the coast.",
 "battles": []
+},
+{
+"id": "fourth-crusade",
+"name": "Fourth Crusade",
+"start": 1202,
+"end": 1204,
+"sides": [
+[
+{
+"n": "Crusaders",
+"from": 1202,
+"to": 1204
+},
+{
+"n": "Venice",
+"from": 1202,
+"to": 1204
+}
+],
+[
+{
+"n": "Byzantine Empire",
+"from": 1202,
+"to": 1204
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A crusade meant for Egypt turned on Constantinople.",
+"changed": "The crusaders sacked Constantinople and set up the Latin Empire.",
+"battles": [],
+"check": true
 },
 {
 "id": "mongol-conquests",
@@ -1976,6 +2239,83 @@
 "Q705874"
 ],
 "featured": true,
+"check": true
+},
+{
+"id": "albigensian",
+"name": "Albigensian Crusade",
+"start": 1209,
+"end": 1229,
+"sides": [
+[
+{
+"n": "Kingdom of France",
+"from": 1209,
+"to": 1229
+},
+{
+"n": "Crusaders",
+"from": 1209,
+"to": 1229
+}
+],
+[
+{
+"n": "County of Toulouse",
+"from": 1209,
+"to": 1229
+},
+{
+"n": "Cathars",
+"from": 1209,
+"to": 1229
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Paris (1229)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A crusade against the Cathars of southern France.",
+"changed": "Languedoc came under the French crown.",
+"battles": [],
+"check": true
+},
+{
+"id": "mongol-japan",
+"name": "Mongol invasions of Japan",
+"start": 1274,
+"end": 1281,
+"sides": [
+[
+{
+"n": "Kamakura shogunate",
+"from": 1274,
+"to": 1281
+}
+],
+[
+{
+"n": "Yuan dynasty",
+"from": 1274,
+"to": 1281
+},
+{
+"n": "Goryeo",
+"from": 1274,
+"to": 1281
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Kublai Khan sent two fleets against Japan.",
+"changed": "Both failed, the second wrecked by a typhoon (the 'kamikaze').",
+"battles": [],
 "check": true
 },
 {
@@ -2245,6 +2585,37 @@
 ]
 },
 {
+"id": "hussite",
+"name": "Hussite Wars",
+"start": 1419,
+"end": 1434,
+"sides": [
+[
+{
+"n": "Utraquists and the Catholic allies",
+"from": 1419,
+"to": 1434
+}
+],
+[
+{
+"n": "Radical Hussites (Taborites)",
+"from": 1419,
+"to": 1434
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The followers of Jan Hus against the Emperor and the Pope.",
+"changed": "The moderate Hussites won religious freedom in Bohemia (1436).",
+"battles": [],
+"check": true
+},
+{
 "id": "aztec-expansion",
 "name": "Aztec Triple Alliance wars",
 "start": 1428,
@@ -2392,6 +2763,37 @@
 ]
 },
 {
+"id": "onin",
+"name": "Ōnin War",
+"start": 1467,
+"end": 1477,
+"sides": [
+[
+{
+"n": "Hosokawa clan",
+"from": 1467,
+"to": 1477
+}
+],
+[
+{
+"n": "Yamana clan",
+"from": 1467,
+"to": 1477
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "A fight over the shogun's succession.",
+"changed": "It began Japan's Sengoku (warring states) period.",
+"battles": [],
+"check": true
+},
+{
 "id": "aztec-tarascan",
 "name": "Aztec–Tarascan War",
 "start": 1476,
@@ -2534,6 +2936,37 @@
 "why": "Hernán Cortés's expedition into Mexico.",
 "changed": "Tenochtitlan fell (1521) and became Mexico City, capital of New Spain.",
 "battles": []
+},
+{
+"id": "german-peasants",
+"name": "German Peasants' War",
+"start": 1524,
+"end": 1525,
+"sides": [
+[
+{
+"n": "Princes and the Swabian League",
+"from": 1524,
+"to": 1525
+}
+],
+[
+{
+"n": "Peasants",
+"from": 1524,
+"to": 1525
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Peasants rose against lords and their dues.",
+"changed": "The rising was crushed; about 100,000 peasants died.",
+"battles": [],
+"check": true
 },
 {
 "id": "spanish-maya",
@@ -2780,6 +3213,47 @@
 "region": "South America",
 "why": "Spain against the Mapuche in southern Chile.",
 "changed": "The Mapuche kept their land south of the Biobío.",
+"battles": [],
+"check": true
+},
+{
+"id": "livonian",
+"name": "Livonian War",
+"start": 1558,
+"end": 1583,
+"sides": [
+[
+{
+"n": "Poland–Lithuania",
+"from": 1558,
+"to": 1583
+},
+{
+"n": "Sweden",
+"from": 1558,
+"to": 1583
+},
+{
+"n": "Denmark",
+"from": 1558,
+"to": 1583
+}
+],
+[
+{
+"n": "Tsardom of Russia",
+"from": 1558,
+"to": 1583
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Ivan the Terrible invaded Livonia for a way to the Baltic.",
+"changed": "Russia lost; Livonia was divided between Poland–Lithuania and Sweden.",
 "battles": [],
 "check": true
 },
@@ -3155,6 +3629,78 @@
 "check": true
 },
 {
+"id": "khmelnytsky",
+"name": "Khmelnytsky Uprising",
+"start": 1648,
+"end": 1657,
+"sides": [
+[
+{
+"n": "Zaporozhian Cossacks",
+"from": 1648,
+"to": 1657
+},
+{
+"n": "Crimean Khanate",
+"from": 1648,
+"to": 1654
+},
+{
+"n": "Tsardom of Russia",
+"from": 1654,
+"to": 1657
+}
+],
+[
+{
+"n": "Polish–Lithuanian Commonwealth",
+"from": 1648,
+"to": 1657
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A Cossack rising led by Bohdan Khmelnytsky.",
+"changed": "The Cossack Hetmanate; it turned to Russia (Pereiaslav, 1654).",
+"battles": [],
+"check": true
+},
+{
+"id": "anglo-dutch",
+"name": "Anglo-Dutch Wars",
+"start": 1652,
+"end": 1674,
+"sides": [
+[
+{
+"n": "England",
+"from": 1652,
+"to": 1674
+}
+],
+[
+{
+"n": "Dutch Republic",
+"from": 1652,
+"to": 1674
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Three wars over sea trade.",
+"changed": "England took New Amsterdam (New York) in 1664.",
+"battles": [],
+"check": true
+},
+{
 "id": "king-philip",
 "name": "King Philip's War",
 "start": 1675,
@@ -3260,6 +3806,68 @@
 "why": "The Ottoman siege of Vienna (1683).",
 "changed": "The Ottomans lost Hungary and Transylvania.",
 "battles": []
+},
+{
+"id": "dzungar-qing",
+"name": "Dzungar–Qing wars",
+"start": 1687,
+"end": 1757,
+"sides": [
+[
+{
+"n": "Qing dynasty",
+"from": 1687,
+"to": 1757
+}
+],
+[
+{
+"n": "Dzungar Khanate",
+"from": 1687,
+"to": 1757
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "The Qing against the last great steppe empire.",
+"changed": "The Dzungars were destroyed; Xinjiang came under Qing rule.",
+"battles": [],
+"check": true
+},
+{
+"id": "nine-years",
+"name": "Nine Years' War",
+"start": 1688,
+"end": 1697,
+"sides": [
+[
+{
+"n": "Grand Alliance (England, the Dutch Republic, the Empire, Spain)",
+"from": 1688,
+"to": 1697
+}
+],
+[
+{
+"n": "France",
+"from": 1688,
+"to": 1697
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Peace of Ryswick",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Europe against Louis XIV's expansion.",
+"changed": "France kept Strasbourg but gave back most of its gains.",
+"battles": [],
+"check": true
 },
 {
 "id": "jacobite",
@@ -3576,6 +4184,130 @@
 "check": true
 },
 {
+"id": "russo-circassian",
+"name": "Russo-Circassian War",
+"start": 1763,
+"end": 1864,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1763,
+"to": 1864
+}
+],
+[
+{
+"n": "Circassia",
+"from": 1763,
+"to": 1864
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia's conquest of the north-west Caucasus.",
+"changed": "Most Circassians were expelled to the Ottoman Empire (1864).",
+"battles": [],
+"check": true
+},
+{
+"id": "burmese-siamese-1765",
+"name": "Burmese–Siamese War (1765–1767)",
+"start": 1765,
+"end": 1767,
+"sides": [
+[
+{
+"n": "Konbaung Burma",
+"from": 1765,
+"to": 1767
+}
+],
+[
+{
+"n": "Ayutthaya Kingdom",
+"from": 1765,
+"to": 1767
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Burma invaded Siam.",
+"changed": "Ayutthaya was destroyed (1767); Siam rebuilt from Thonburi and then Bangkok.",
+"battles": [],
+"check": true
+},
+{
+"id": "anglo-mysore",
+"name": "Anglo-Mysore Wars",
+"start": 1767,
+"end": 1799,
+"sides": [
+[
+{
+"n": "East India Company",
+"from": 1767,
+"to": 1799
+}
+],
+[
+{
+"n": "Kingdom of Mysore",
+"from": 1767,
+"to": 1799
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The East India Company against Hyder Ali and Tipu Sultan.",
+"changed": "Tipu Sultan was killed at Seringapatam (1799).",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-turkish-1768",
+"name": "Russo-Turkish War (1768–1774)",
+"start": 1768,
+"end": 1774,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1768,
+"to": 1774
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1768,
+"to": 1774
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Küçük Kaynarca",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia and the Ottomans over Poland and the Black Sea.",
+"changed": "Russia reached the Black Sea; Crimea left Ottoman rule.",
+"battles": [],
+"check": true
+},
+{
 "id": "american-revolution",
 "name": "American Revolutionary War",
 "start": 1775,
@@ -3632,6 +4364,37 @@
 "Q334029",
 "Q846674"
 ],
+"check": true
+},
+{
+"id": "hawaii-unification",
+"name": "Unification of Hawaii",
+"start": 1782,
+"end": 1810,
+"sides": [
+[
+{
+"n": "Kamehameha I",
+"from": 1782,
+"to": 1810
+}
+],
+[
+{
+"n": "Rival Hawaiian chiefs",
+"from": 1782,
+"to": 1810
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Oceania",
+"why": "Kamehameha's wars to unite the islands.",
+"changed": "The Kingdom of Hawaii (1810).",
+"battles": [],
 "check": true
 },
 {
@@ -3855,6 +4618,99 @@
 "battles": [
 "Q2095678"
 ],
+"check": true
+},
+{
+"id": "russo-persian-1804",
+"name": "Russo-Persian War (1804–1813)",
+"start": 1804,
+"end": 1813,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1804,
+"to": 1813
+}
+],
+[
+{
+"n": "Qajar Iran",
+"from": 1804,
+"to": 1813
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Gulistan",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Russia and Persia over Georgia and the Caucasus.",
+"changed": "Persia lost Dagestan, eastern Georgia and much of Azerbaijan.",
+"battles": [],
+"check": true
+},
+{
+"id": "musket-wars",
+"name": "Musket Wars",
+"start": 1807,
+"end": 1845,
+"sides": [
+[
+{
+"n": "Ngāpuhi and other iwi with muskets",
+"from": 1807,
+"to": 1845
+}
+],
+[
+{
+"n": "Other Māori iwi",
+"from": 1807,
+"to": 1845
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Oceania",
+"why": "Wars between Māori iwi after muskets arrived.",
+"changed": "Tens of thousands died; many iwi were displaced.",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-swedish-1808",
+"name": "Finnish War",
+"start": 1808,
+"end": 1809,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1808,
+"to": 1809
+}
+],
+[
+{
+"n": "Sweden",
+"from": 1808,
+"to": 1809
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Fredrikshamn",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia attacked Sweden, an ally of Britain.",
+"changed": "Finland became a grand duchy under Russia.",
+"battles": [],
 "check": true
 },
 {
@@ -4095,6 +4951,99 @@
 "check": true
 },
 {
+"id": "anglo-burmese",
+"name": "Anglo-Burmese Wars",
+"start": 1824,
+"end": 1885,
+"sides": [
+[
+{
+"n": "United Kingdom (East India Company, then the Raj)",
+"from": 1824,
+"to": 1885
+}
+],
+[
+{
+"n": "Konbaung Burma",
+"from": 1824,
+"to": 1885
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Three wars over Burma's border with British India.",
+"changed": "Burma was annexed to British India (1886).",
+"battles": [],
+"check": true
+},
+{
+"id": "java-war",
+"name": "Java War",
+"start": 1825,
+"end": 1830,
+"sides": [
+[
+{
+"n": "Netherlands",
+"from": 1825,
+"to": 1830
+}
+],
+[
+{
+"n": "Prince Diponegoro's forces",
+"from": 1825,
+"to": 1830
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Prince Diponegoro rose against Dutch rule in Java.",
+"changed": "Diponegoro was captured; Dutch control of Java tightened.",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-persian-1826",
+"name": "Russo-Persian War (1826–1828)",
+"start": 1826,
+"end": 1828,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1826,
+"to": 1828
+}
+],
+[
+{
+"n": "Qajar Iran",
+"from": 1826,
+"to": 1828
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Turkmenchay",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Persia tried to win back the Caucasus.",
+"changed": "Persia lost Yerevan and Nakhchivan.",
+"battles": [],
+"check": true
+},
+{
 "id": "texas",
 "name": "Texas Revolution",
 "start": 1835,
@@ -4161,6 +5110,37 @@
 "check": true
 },
 {
+"id": "first-anglo-afghan",
+"name": "First Anglo-Afghan War",
+"start": 1839,
+"end": 1842,
+"sides": [
+[
+{
+"n": "Emirate of Afghanistan",
+"from": 1839,
+"to": 1842
+}
+],
+[
+{
+"n": "United Kingdom (East India Company)",
+"from": 1839,
+"to": 1842
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Britain invaded to put its own candidate on the throne.",
+"changed": "The retreat from Kabul (1842): almost the whole British army was lost.",
+"battles": [],
+"check": true
+},
+{
 "id": "first-opium",
 "name": "First Opium War",
 "start": 1839,
@@ -4189,6 +5169,47 @@
 "why": "China's ban on the British opium trade.",
 "changed": "Hong Kong was ceded to Britain; five ports opened to trade.",
 "battles": []
+},
+{
+"id": "russian-central-asia",
+"name": "Russian conquest of Central Asia",
+"start": 1839,
+"end": 1895,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1839,
+"to": 1895
+}
+],
+[
+{
+"n": "Khanates of Khiva and Kokand",
+"from": 1839,
+"to": 1895
+},
+{
+"n": "Emirate of Bukhara",
+"from": 1839,
+"to": 1895
+},
+{
+"n": "Turkmen",
+"from": 1839,
+"to": 1895
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Russia's advance into Central Asia (the 'Great Game' with Britain).",
+"changed": "Central Asia came under Russian rule.",
+"battles": [],
+"check": true
 },
 {
 "id": "guerra-grande",
@@ -4233,6 +5254,37 @@
 "region": "South America",
 "why": "Uruguay's two parties, with Argentina and Brazil taking sides.",
 "changed": "Uruguay stayed independent; Rosas fell in Argentina soon after.",
+"battles": [],
+"check": true
+},
+{
+"id": "anglo-sikh",
+"name": "Anglo-Sikh wars",
+"start": 1845,
+"end": 1849,
+"sides": [
+[
+{
+"n": "East India Company",
+"from": 1845,
+"to": 1849
+}
+],
+[
+{
+"n": "Sikh Empire",
+"from": 1845,
+"to": 1849
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The East India Company against the Sikh Empire of the Punjab.",
+"changed": "The Punjab was annexed (1849).",
 "battles": [],
 "check": true
 },
@@ -4441,6 +5493,42 @@
 "check": true
 },
 {
+"id": "second-opium",
+"name": "Second Opium War",
+"start": 1856,
+"end": 1860,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1856,
+"to": 1860
+},
+{
+"n": "France",
+"from": 1856,
+"to": 1860
+}
+],
+[
+{
+"n": "Qing dynasty",
+"from": 1856,
+"to": 1860
+}
+]
+],
+"win": "a",
+"treaty": "Convention of Peking",
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Britain and France forced more trade on China.",
+"changed": "The Old Summer Palace burned; more treaty ports opened.",
+"battles": [],
+"check": true
+},
+{
 "id": "indian-rebellion",
 "name": "Indian Rebellion of 1857",
 "start": 1857,
@@ -4603,6 +5691,42 @@
 "check": true
 },
 {
+"id": "second-schleswig",
+"name": "Second Schleswig War",
+"start": 1864,
+"end": 1864,
+"sides": [
+[
+{
+"n": "Prussia",
+"from": 1864,
+"to": 1864
+},
+{
+"n": "Austria",
+"from": 1864,
+"to": 1864
+}
+],
+[
+{
+"n": "Denmark",
+"from": 1864,
+"to": 1864
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Vienna (1864)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A dispute over the duchies of Schleswig and Holstein.",
+"changed": "Denmark lost the duchies.",
+"battles": [],
+"check": true
+},
+{
 "id": "austro-prussian",
 "name": "Austro-Prussian War",
 "start": 1866,
@@ -4643,6 +5767,37 @@
 "battles": [
 "Q154942"
 ]
+},
+{
+"id": "boshin",
+"name": "Boshin War",
+"start": 1868,
+"end": 1869,
+"sides": [
+[
+{
+"n": "Imperial forces (Satsuma, Chōshū)",
+"from": 1868,
+"to": 1869
+}
+],
+[
+{
+"n": "Tokugawa shogunate",
+"from": 1868,
+"to": 1869
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Supporters of the emperor against the shogunate.",
+"changed": "The Meiji Restoration: the emperor's rule was restored.",
+"battles": [],
+"check": true
 },
 {
 "id": "franco-prussian",
@@ -4692,6 +5847,37 @@
 "check": true
 },
 {
+"id": "aceh",
+"name": "Aceh War",
+"start": 1873,
+"end": 1904,
+"sides": [
+[
+{
+"n": "Netherlands",
+"from": 1873,
+"to": 1904
+}
+],
+[
+{
+"n": "Aceh Sultanate",
+"from": 1873,
+"to": 1904
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "The Dutch against the sultanate of northern Sumatra.",
+"changed": "Aceh was conquered after 30 years.",
+"battles": [],
+"check": true
+},
+{
 "id": "sioux-1876",
 "name": "Great Sioux War of 1876",
 "start": 1876,
@@ -4730,6 +5916,52 @@
 "check": true
 },
 {
+"id": "russo-turkish-1877",
+"name": "Russo-Turkish War (1877–1878)",
+"start": 1877,
+"end": 1878,
+"sides": [
+[
+{
+"n": "Russian Empire",
+"from": 1877,
+"to": 1878
+},
+{
+"n": "Romania",
+"from": 1877,
+"to": 1878
+},
+{
+"n": "Serbia",
+"from": 1877,
+"to": 1878
+},
+{
+"n": "Montenegro",
+"from": 1877,
+"to": 1878
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1877,
+"to": 1878
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Berlin",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia backed Balkan risings against Ottoman rule.",
+"changed": "Romania, Serbia and Montenegro became independent; Bulgaria autonomous.",
+"battles": [],
+"check": true
+},
+{
 "id": "satsuma",
 "name": "Satsuma Rebellion",
 "start": 1877,
@@ -4760,6 +5992,37 @@
 "battles": [
 "Q1788393"
 ],
+"check": true
+},
+{
+"id": "second-anglo-afghan",
+"name": "Second Anglo-Afghan War",
+"start": 1878,
+"end": 1880,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1878,
+"to": 1880
+}
+],
+[
+{
+"n": "Emirate of Afghanistan",
+"from": 1878,
+"to": 1880
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Gandamak",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Britain invaded over Russian influence in Kabul.",
+"changed": "Britain controlled Afghanistan's foreign policy.",
+"battles": [],
 "check": true
 },
 {
@@ -4899,6 +6162,68 @@
 "check": true
 },
 {
+"id": "anglo-egyptian-1882",
+"name": "Anglo-Egyptian War",
+"start": 1882,
+"end": 1882,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1882,
+"to": 1882
+}
+],
+[
+{
+"n": "Egypt (Urabi's government)",
+"from": 1882,
+"to": 1882
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Britain intervened against Ahmed Urabi's nationalist government.",
+"changed": "Britain occupied Egypt until 1956.",
+"battles": [],
+"check": true
+},
+{
+"id": "sino-french",
+"name": "Sino-French War",
+"start": 1884,
+"end": 1885,
+"sides": [
+[
+{
+"n": "France",
+"from": 1884,
+"to": 1885
+}
+],
+[
+{
+"n": "Qing dynasty",
+"from": 1884,
+"to": 1885
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Tientsin (1885)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "France and China over Tonkin (northern Vietnam).",
+"changed": "China gave up its claim to Vietnam.",
+"battles": [],
+"check": true
+},
+{
 "id": "first-sino-japanese",
 "name": "First Sino-Japanese War",
 "start": 1894,
@@ -4997,6 +6322,68 @@
 ]
 },
 {
+"id": "philippine-revolution",
+"name": "Philippine Revolution",
+"start": 1896,
+"end": 1898,
+"sides": [
+[
+{
+"n": "Katipunan and the Philippine Republic",
+"from": 1896,
+"to": 1898
+}
+],
+[
+{
+"n": "Spain",
+"from": 1896,
+"to": 1898
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Filipinos rose against Spanish rule.",
+"changed": "Spain was out by 1898, but the islands went to the United States.",
+"battles": [],
+"check": true
+},
+{
+"id": "greco-turkish-1897",
+"name": "Greco-Turkish War (1897)",
+"start": 1897,
+"end": 1897,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1897,
+"to": 1897
+}
+],
+[
+{
+"n": "Greece",
+"from": 1897,
+"to": 1897
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A war over Crete.",
+"changed": "Greece lost; Crete became autonomous (1898).",
+"battles": [],
+"check": true
+},
+{
 "id": "spanish-american",
 "name": "Spanish–American War",
 "start": 1898,
@@ -5059,6 +6446,73 @@
 "region": "South America",
 "why": "Brazilian rubber tappers in Bolivian Acre.",
 "changed": "Bolivia sold Acre to Brazil (Treaty of Petrópolis, 1903).",
+"battles": [],
+"check": true
+},
+{
+"id": "boxer",
+"name": "Boxer Rebellion",
+"start": 1899,
+"end": 1901,
+"sides": [
+[
+{
+"n": "Eight-Nation Alliance",
+"from": 1899,
+"to": 1901
+}
+],
+[
+{
+"n": "Boxers",
+"from": 1899,
+"to": 1901
+},
+{
+"n": "Qing dynasty",
+"from": 1900,
+"to": 1901
+}
+]
+],
+"win": "a",
+"treaty": "Boxer Protocol",
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "An anti-foreign rising in northern China.",
+"changed": "Foreign troops took Beijing; China paid huge indemnities.",
+"battles": [],
+"check": true
+},
+{
+"id": "philippine-american",
+"name": "Philippine–American War",
+"start": 1899,
+"end": 1902,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1899,
+"to": 1902
+}
+],
+[
+{
+"n": "First Philippine Republic",
+"from": 1899,
+"to": 1902
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Filipinos resisted American rule.",
+"changed": "The Philippines became a US territory (independent in 1946).",
 "battles": [],
 "check": true
 },
@@ -5268,6 +6722,37 @@
 "check": true
 },
 {
+"id": "italo-turkish",
+"name": "Italo-Turkish War",
+"start": 1911,
+"end": 1912,
+"sides": [
+[
+{
+"n": "Italy",
+"from": 1911,
+"to": 1912
+}
+],
+[
+{
+"n": "Ottoman Empire",
+"from": 1911,
+"to": 1912
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Ouchy",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa, Europe",
+"why": "Italy invaded Ottoman Libya.",
+"changed": "Italy took Libya and the Dodecanese islands.",
+"battles": [],
+"check": true
+},
+{
 "id": "balkan",
 "name": "Balkan Wars",
 "start": 1912,
@@ -5410,6 +6895,37 @@
 "check": true
 },
 {
+"id": "basmachi",
+"name": "Basmachi movement",
+"start": 1916,
+"end": 1934,
+"sides": [
+[
+{
+"n": "Soviet Russia",
+"from": 1916,
+"to": 1934
+}
+],
+[
+{
+"n": "Basmachi rebels",
+"from": 1916,
+"to": 1934
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Muslim rebels in Central Asia against Russian and then Soviet rule.",
+"changed": "Soviet rule was established across Central Asia.",
+"battles": [],
+"check": true
+},
+{
 "id": "russian-civil",
 "name": "Russian Civil War",
 "start": 1917,
@@ -5454,6 +6970,73 @@
 "check": true
 },
 {
+"id": "finnish-civil",
+"name": "Finnish Civil War",
+"start": 1918,
+"end": 1918,
+"sides": [
+[
+{
+"n": "Whites",
+"from": 1918,
+"to": 1918
+},
+{
+"n": "German Empire",
+"from": 1918,
+"to": 1918
+}
+],
+[
+{
+"n": "Reds",
+"from": 1918,
+"to": 1918
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A civil war after Finland's independence from Russia.",
+"changed": "The Whites won; Finland became a republic (1919).",
+"battles": [],
+"check": true
+},
+{
+"id": "irish-independence",
+"name": "Irish War of Independence",
+"start": 1919,
+"end": 1921,
+"sides": [
+[
+{
+"n": "Irish Republican Army",
+"from": 1919,
+"to": 1921
+}
+],
+[
+{
+"n": "United Kingdom",
+"from": 1919,
+"to": 1921
+}
+]
+],
+"win": "a",
+"treaty": "Anglo-Irish Treaty",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Irish republicans fought British rule.",
+"changed": "The Irish Free State (1922); Northern Ireland stayed in the UK.",
+"battles": [],
+"check": true
+},
+{
 "id": "polish-soviet",
 "name": "Polish–Soviet War",
 "start": 1919,
@@ -5494,6 +7077,37 @@
 "battles": [
 "Q821283"
 ]
+},
+{
+"id": "third-anglo-afghan",
+"name": "Third Anglo-Afghan War",
+"start": 1919,
+"end": 1919,
+"sides": [
+[
+{
+"n": "Afghanistan",
+"from": 1919,
+"to": 1919
+}
+],
+[
+{
+"n": "United Kingdom",
+"from": 1919,
+"to": 1919
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Rawalpindi",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Afghanistan's new emir attacked British India.",
+"changed": "Afghanistan won control of its foreign policy: full independence.",
+"battles": [],
+"check": true
 },
 {
 "id": "turkish-independence",
@@ -5578,6 +7192,37 @@
 "region": "Africa",
 "why": "The Berbers of the Rif rose against Spanish rule in northern Morocco.",
 "changed": "Abd el-Krim surrendered in 1926; the Rif stayed Spanish.",
+"battles": [],
+"check": true
+},
+{
+"id": "irish-civil",
+"name": "Irish Civil War",
+"start": 1922,
+"end": 1923,
+"sides": [
+[
+{
+"n": "Irish Free State",
+"from": 1922,
+"to": 1923
+}
+],
+[
+{
+"n": "Anti-Treaty IRA",
+"from": 1922,
+"to": 1923
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A split over the Anglo-Irish Treaty.",
+"changed": "The Free State government won.",
 "battles": [],
 "check": true
 },
@@ -6123,6 +7768,37 @@
 "check": true
 },
 {
+"id": "indonesian-revolution",
+"name": "Indonesian National Revolution",
+"start": 1945,
+"end": 1949,
+"sides": [
+[
+{
+"n": "Indonesia",
+"from": 1945,
+"to": 1949
+}
+],
+[
+{
+"n": "Netherlands",
+"from": 1945,
+"to": 1949
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Indonesia fought for independence after Japan's surrender.",
+"changed": "The Netherlands recognised Indonesia's independence (1949).",
+"battles": [],
+"check": true
+},
+{
 "id": "first-indochina",
 "name": "First Indochina War",
 "start": 1946,
@@ -6161,6 +7837,47 @@
 "battles": [
 "Q604897"
 ],
+"check": true
+},
+{
+"id": "greek-civil",
+"name": "Greek Civil War",
+"start": 1946,
+"end": 1949,
+"sides": [
+[
+{
+"n": "Greek government",
+"from": 1946,
+"to": 1949
+},
+{
+"n": "United Kingdom",
+"from": 1946,
+"to": 1949
+},
+{
+"n": "United States",
+"from": 1946,
+"to": 1949
+}
+],
+[
+{
+"n": "Democratic Army of Greece (communists)",
+"from": 1946,
+"to": 1949
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Communists against the government after the German occupation.",
+"changed": "The government won; Greece stayed in the Western camp.",
+"battles": [],
 "check": true
 },
 {
@@ -6247,6 +7964,42 @@
 "why": "The end of the British Mandate and the founding of Israel.",
 "changed": "Israel held more land than the UN plan; about 700,000 Palestinians fled or were expelled.",
 "battles": []
+},
+{
+"id": "malayan-emergency",
+"name": "Malayan Emergency",
+"start": 1948,
+"end": 1960,
+"sides": [
+[
+{
+"n": "Commonwealth forces",
+"from": 1948,
+"to": 1960
+},
+{
+"n": "Federation of Malaya",
+"from": 1948,
+"to": 1960
+}
+],
+[
+{
+"n": "Malayan National Liberation Army",
+"from": 1948,
+"to": 1960
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Communist guerrillas against British rule and then independent Malaya.",
+"changed": "The guerrillas were defeated.",
+"battles": [],
+"check": true
 },
 {
 "id": "korean",
@@ -6478,6 +8231,37 @@
 "check": true
 },
 {
+"id": "hungary-1956",
+"name": "Hungarian Revolution of 1956",
+"start": 1956,
+"end": 1956,
+"sides": [
+[
+{
+"n": "Soviet Union",
+"from": 1956,
+"to": 1956
+}
+],
+[
+{
+"n": "Hungarian revolutionaries",
+"from": 1956,
+"to": 1956
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A rising against the Soviet-backed government.",
+"changed": "Soviet troops crushed it in November 1956.",
+"battles": [],
+"check": true
+},
+{
 "id": "suez",
 "name": "Suez Crisis",
 "start": 1956,
@@ -6653,6 +8437,47 @@
 "check": true
 },
 {
+"id": "north-yemen-civil",
+"name": "North Yemen Civil War",
+"start": 1962,
+"end": 1970,
+"sides": [
+[
+{
+"n": "Yemen Arab Republic",
+"from": 1962,
+"to": 1970
+},
+{
+"n": "Egypt",
+"from": 1962,
+"to": 1970
+}
+],
+[
+{
+"n": "Kingdom of Yemen (royalists)",
+"from": 1962,
+"to": 1970
+},
+{
+"n": "Saudi Arabia",
+"from": 1962,
+"to": 1970
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Republicans overthrew the imam.",
+"changed": "The republic survived.",
+"battles": [],
+"check": true
+},
+{
 "id": "sino-indian",
 "name": "Sino-Indian War",
 "start": 1962,
@@ -6681,6 +8506,47 @@
 "why": "The disputed Himalayan border.",
 "changed": "China kept Aksai Chin.",
 "battles": []
+},
+{
+"id": "dhofar",
+"name": "Dhofar Rebellion",
+"start": 1963,
+"end": 1976,
+"sides": [
+[
+{
+"n": "Oman",
+"from": 1963,
+"to": 1976
+},
+{
+"n": "United Kingdom",
+"from": 1963,
+"to": 1976
+},
+{
+"n": "Iran",
+"from": 1963,
+"to": 1976
+}
+],
+[
+{
+"n": "Dhofar rebels (PFLO)",
+"from": 1963,
+"to": 1976
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A left-wing rising in southern Oman.",
+"changed": "The rebels were defeated.",
+"battles": [],
+"check": true
 },
 {
 "id": "colombian-conflict",
@@ -6786,6 +8652,78 @@
 "check": true
 },
 {
+"id": "indo-pak-1965",
+"name": "Indo-Pakistani War of 1965",
+"start": 1965,
+"end": 1965,
+"sides": [
+[
+{
+"n": "India",
+"from": 1965,
+"to": 1965
+}
+],
+[
+{
+"n": "Pakistan",
+"from": 1965,
+"to": 1965
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Tashkent Declaration",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "A war over Kashmir.",
+"changed": "A ceasefire and the Tashkent Declaration (1966).",
+"battles": [],
+"check": true
+},
+{
+"id": "cambodian-civil",
+"name": "Cambodian Civil War",
+"start": 1967,
+"end": 1975,
+"sides": [
+[
+{
+"n": "Khmer Rouge",
+"from": 1967,
+"to": 1975
+},
+{
+"n": "North Vietnam",
+"from": 1967,
+"to": 1975
+}
+],
+[
+{
+"n": "Khmer Republic",
+"from": 1967,
+"to": 1975
+},
+{
+"n": "United States",
+"from": 1967,
+"to": 1975
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Communist Khmer Rouge against the government.",
+"changed": "The Khmer Rouge took Phnom Penh in April 1975.",
+"battles": [],
+"check": true
+},
+{
 "id": "biafra",
 "name": "Nigerian Civil War",
 "start": 1967,
@@ -6858,6 +8796,73 @@
 "why": "Rising tension and Egypt's blockade of the Straits of Tiran.",
 "changed": "Israel took Sinai, Gaza, the West Bank, East Jerusalem and the Golan Heights.",
 "battles": []
+},
+{
+"id": "troubles",
+"name": "The Troubles",
+"start": 1968,
+"end": 1998,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1968,
+"to": 1998
+},
+{
+"n": "Loyalist paramilitaries",
+"from": 1968,
+"to": 1998
+}
+],
+[
+{
+"n": "Irish republican paramilitaries (IRA)",
+"from": 1968,
+"to": 1998
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Good Friday Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "A conflict over Northern Ireland's place in the UK.",
+"changed": "The Good Friday Agreement (1998) shared power.",
+"battles": [],
+"check": true
+},
+{
+"id": "czechoslovakia-1968",
+"name": "Warsaw Pact invasion of Czechoslovakia",
+"start": 1968,
+"end": 1968,
+"sides": [
+[
+{
+"n": "Soviet Union and Warsaw Pact allies",
+"from": 1968,
+"to": 1968
+}
+],
+[
+{
+"n": "Czechoslovakia",
+"from": 1968,
+"to": 1968
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Prague Spring's reforms alarmed Moscow.",
+"changed": "The reforms ended; Soviet troops stayed until 1991.",
+"battles": [],
+"check": true
 },
 {
 "id": "football-war",
@@ -7001,6 +9006,42 @@
 "check": true
 },
 {
+"id": "cyprus-1974",
+"name": "Turkish invasion of Cyprus",
+"start": 1974,
+"end": 1974,
+"sides": [
+[
+{
+"n": "Turkey",
+"from": 1974,
+"to": 1974
+}
+],
+[
+{
+"n": "Cyprus",
+"from": 1974,
+"to": 1974
+},
+{
+"n": "Greek junta-backed forces",
+"from": 1974,
+"to": 1974
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Turkey invaded after a Greek-backed coup.",
+"changed": "The island was divided; the north is held by Turkey.",
+"battles": [],
+"check": true
+},
+{
 "id": "angolan-civil",
 "name": "Angolan Civil War",
 "start": 1975,
@@ -7028,6 +9069,37 @@
 "region": "Africa",
 "why": "Rival independence movements fought for Angola, backed by the Cold War powers.",
 "changed": "The MPLA government won after Jonas Savimbi was killed (2002).",
+"battles": [],
+"check": true
+},
+{
+"id": "lebanese-civil",
+"name": "Lebanese Civil War",
+"start": 1975,
+"end": 1990,
+"sides": [
+[
+{
+"n": "Many factions",
+"from": 1975,
+"to": 1990
+}
+],
+[
+{
+"n": "Many factions",
+"from": 1975,
+"to": 1990
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Taif Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Lebanon's religious communities and their militias, with Syria, Israel and the PLO involved.",
+"changed": "The Taif Agreement (1989) shared power.",
 "battles": [],
 "check": true
 },
@@ -7100,6 +9172,42 @@
 "region": "Africa",
 "why": "Somalia invaded Ethiopia's Ogaden, home to many Somalis.",
 "changed": "Somalia withdrew; its defeat weakened Siad Barre's government.",
+"battles": [],
+"check": true
+},
+{
+"id": "cambodian-vietnamese",
+"name": "Cambodian–Vietnamese War",
+"start": 1978,
+"end": 1989,
+"sides": [
+[
+{
+"n": "Vietnam",
+"from": 1978,
+"to": 1989
+},
+{
+"n": "Khmer anti-Khmer Rouge forces",
+"from": 1978,
+"to": 1989
+}
+],
+[
+{
+"n": "Democratic Kampuchea (Khmer Rouge)",
+"from": 1978,
+"to": 1989
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "Vietnam invaded after Khmer Rouge border attacks.",
+"changed": "The Khmer Rouge fell in January 1979; Vietnam left in 1989.",
 "battles": [],
 "check": true
 },
@@ -7239,6 +9347,37 @@
 "region": "North America",
 "why": "Left-wing guerrillas against the military-led government.",
 "changed": "The Chapultepec Peace Accords (1992).",
+"battles": [],
+"check": true
+},
+{
+"id": "sino-vietnamese",
+"name": "Sino-Vietnamese War",
+"start": 1979,
+"end": 1979,
+"sides": [
+[
+{
+"n": "China",
+"from": 1979,
+"to": 1979
+}
+],
+[
+{
+"n": "Vietnam",
+"from": 1979,
+"to": 1979
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "China attacked after Vietnam invaded Cambodia.",
+"changed": "China withdrew after a month; both claimed victory.",
 "battles": [],
 "check": true
 },
@@ -7445,6 +9584,104 @@
 "region": "Africa",
 "why": "Southern Sudan against the government in Khartoum.",
 "changed": "A 2005 peace deal; South Sudan became independent in 2011.",
+"battles": [],
+"check": true
+},
+{
+"id": "sri-lankan-civil",
+"name": "Sri Lankan Civil War",
+"start": 1983,
+"end": 2009,
+"sides": [
+[
+{
+"n": "Sri Lanka",
+"from": 1983,
+"to": 2009
+}
+],
+[
+{
+"n": "Liberation Tigers of Tamil Eelam",
+"from": 1983,
+"to": 2009
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The Tamil Tigers fought for an independent Tamil state.",
+"changed": "The Tigers were defeated in May 2009.",
+"battles": [],
+"check": true
+},
+{
+"id": "bougainville",
+"name": "Bougainville conflict",
+"start": 1988,
+"end": 1998,
+"sides": [
+[
+{
+"n": "Papua New Guinea",
+"from": 1988,
+"to": 1998
+}
+],
+[
+{
+"n": "Bougainville Revolutionary Army",
+"from": 1988,
+"to": 1998
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Oceania",
+"why": "A rising over a copper mine and independence.",
+"changed": "A peace deal and autonomy; a 2019 vote chose independence.",
+"battles": [],
+"check": true
+},
+{
+"id": "karabakh-1",
+"name": "First Nagorno-Karabakh War",
+"start": 1988,
+"end": 1994,
+"sides": [
+[
+{
+"n": "Armenia",
+"from": 1988,
+"to": 1994
+},
+{
+"n": "Republic of Artsakh",
+"from": 1988,
+"to": 1994
+}
+],
+[
+{
+"n": "Azerbaijan",
+"from": 1988,
+"to": 1994
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Asia",
+"why": "Armenians of Nagorno-Karabakh broke away from Azerbaijan.",
+"changed": "Armenian forces held Karabakh and the land around it until 2020.",
 "battles": [],
 "check": true
 },
@@ -7757,6 +9994,99 @@
 "check": true
 },
 {
+"id": "afghan-civil-1992",
+"name": "Afghan Civil War (1992–1996)",
+"start": 1992,
+"end": 1996,
+"sides": [
+[
+{
+"n": "Taliban",
+"from": 1994,
+"to": 1996
+}
+],
+[
+{
+"n": "Islamic State of Afghanistan and other factions",
+"from": 1992,
+"to": 1996
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "Mujahideen factions fought for Kabul after the communist government fell.",
+"changed": "The Taliban took Kabul in 1996.",
+"battles": [],
+"check": true
+},
+{
+"id": "tajik-civil",
+"name": "Tajikistan Civil War",
+"start": 1992,
+"end": 1997,
+"sides": [
+[
+{
+"n": "Tajik government",
+"from": 1992,
+"to": 1997
+}
+],
+[
+{
+"n": "United Tajik Opposition",
+"from": 1992,
+"to": 1997
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Central Asia",
+"why": "A war after the Soviet Union's collapse.",
+"changed": "A peace deal shared power (1997).",
+"battles": [],
+"check": true
+},
+{
+"id": "first-chechen",
+"name": "First Chechen War",
+"start": 1994,
+"end": 1996,
+"sides": [
+[
+{
+"n": "Chechen Republic of Ichkeria",
+"from": 1994,
+"to": 1996
+}
+],
+[
+{
+"n": "Russia",
+"from": 1994,
+"to": 1996
+}
+]
+],
+"win": "a",
+"treaty": "Khasavyurt Accord",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia tried to stop Chechnya breaking away.",
+"changed": "Russia withdrew (Khasavyurt Accord).",
+"battles": [],
+"check": true
+},
+{
 "id": "cenepa",
 "name": "Cenepa War",
 "start": 1995,
@@ -7852,6 +10182,37 @@
 "check": true
 },
 {
+"id": "nepal-civil",
+"name": "Nepalese Civil War",
+"start": 1996,
+"end": 2006,
+"sides": [
+[
+{
+"n": "Nepal government",
+"from": 1996,
+"to": 2006
+}
+],
+[
+{
+"n": "Communist Party of Nepal (Maoist)",
+"from": 1996,
+"to": 2006
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Comprehensive Peace Accord",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "A Maoist insurgency.",
+"changed": "A peace deal; Nepal's monarchy ended in 2008.",
+"battles": [],
+"check": true
+},
+{
 "id": "ethiopia-eritrea",
 "name": "Eritrean–Ethiopian War",
 "start": 1998,
@@ -7879,6 +10240,109 @@
 "region": "Africa",
 "why": "A border dispute around Badme.",
 "changed": "Ethiopia gained ground; a 2000 peace deal, then a long stand-off until 2018.",
+"battles": [],
+"check": true
+},
+{
+"id": "kosovo",
+"name": "Kosovo War",
+"start": 1998,
+"end": 1999,
+"sides": [
+[
+{
+"n": "Kosovo Liberation Army",
+"from": 1998,
+"to": 1999
+},
+{
+"n": "NATO",
+"from": 1999,
+"to": 1999
+}
+],
+[
+{
+"n": "FR Yugoslavia",
+"from": 1998,
+"to": 1999
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Kosovo Albanians against Serbian rule; NATO bombed Yugoslavia.",
+"changed": "Yugoslav forces left Kosovo; it declared independence in 2008.",
+"battles": [],
+"check": true
+},
+{
+"id": "kargil",
+"name": "Kargil War",
+"start": 1999,
+"end": 1999,
+"sides": [
+[
+{
+"n": "India",
+"from": 1999,
+"to": 1999
+}
+],
+[
+{
+"n": "Pakistan",
+"from": 1999,
+"to": 1999
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Pakistani forces crossed the Line of Control in Kashmir.",
+"changed": "India took back the heights.",
+"battles": [],
+"check": true
+},
+{
+"id": "second-chechen",
+"name": "Second Chechen War",
+"start": 1999,
+"end": 2009,
+"sides": [
+[
+{
+"n": "Russia",
+"from": 1999,
+"to": 2009
+}
+],
+[
+{
+"n": "Chechen Republic of Ichkeria",
+"from": 1999,
+"to": 2009
+},
+{
+"n": "Islamist fighters",
+"from": 1999,
+"to": 2009
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Russia invaded after raids into Dagestan and apartment bombings.",
+"changed": "Chechnya came back under Moscow's rule.",
 "battles": [],
 "check": true
 },
@@ -8013,6 +10477,47 @@
 "region": "Africa",
 "why": "Rebels in Darfur against the government, which armed the Janjaweed militias.",
 "changed": "A peace deal (Juba, 2020); fighting returned with the 2023 civil war.",
+"battles": [],
+"check": true
+},
+{
+"id": "russo-georgian",
+"name": "Russo-Georgian War",
+"start": 2008,
+"end": 2008,
+"sides": [
+[
+{
+"n": "Russia",
+"from": 2008,
+"to": 2008
+},
+{
+"n": "South Ossetia",
+"from": 2008,
+"to": 2008
+},
+{
+"n": "Abkhazia",
+"from": 2008,
+"to": 2008
+}
+],
+[
+{
+"n": "Georgia",
+"from": 2008,
+"to": 2008
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Asia",
+"why": "A war over South Ossetia.",
+"changed": "Russia recognised South Ossetia and Abkhazia; its troops stayed.",
 "battles": [],
 "check": true
 },
@@ -8189,6 +10694,57 @@
 "check": true
 },
 {
+"id": "isis-war",
+"name": "War against the Islamic State",
+"start": 2014,
+"end": 2019,
+"sides": [
+[
+{
+"n": "Iraq",
+"from": 2014,
+"to": 2019
+},
+{
+"n": "Syrian Democratic Forces",
+"from": 2014,
+"to": 2019
+},
+{
+"n": "US-led coalition",
+"from": 2014,
+"to": 2019
+},
+{
+"n": "Iran",
+"from": 2014,
+"to": 2019
+},
+{
+"n": "Russia",
+"from": 2014,
+"to": 2019
+}
+],
+[
+{
+"n": "Islamic State",
+"from": 2014,
+"to": 2019
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The Islamic State took much of Iraq and Syria (2014).",
+"changed": "Its last territory, Baghouz, fell in March 2019.",
+"battles": [],
+"check": true
+},
+{
 "id": "yemen",
 "name": "Yemeni civil war",
 "start": 2014,
@@ -8227,6 +10783,42 @@
 "battles": [],
 "ongoing": true,
 "asOf": "December 2026",
+"check": true
+},
+{
+"id": "karabakh-2",
+"name": "Second Nagorno-Karabakh War",
+"start": 2020,
+"end": 2020,
+"sides": [
+[
+{
+"n": "Azerbaijan",
+"from": 2020,
+"to": 2020
+}
+],
+[
+{
+"n": "Armenia",
+"from": 2020,
+"to": 2020
+},
+{
+"n": "Republic of Artsakh",
+"from": 2020,
+"to": 2020
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe, Asia",
+"why": "Azerbaijan attacked to take back Karabakh.",
+"changed": "Azerbaijan took much of the area; it took the rest in 2023.",
+"battles": [],
 "check": true
 },
 {

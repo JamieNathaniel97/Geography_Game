@@ -10,6 +10,10 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
 
 ## Waiting for data
 
+- Wikidata's query service (WDQS) still rate-limits to 1 request a minute (an outage rule), so the wars' and
+  historical states' Wikidata fetch (`tools/fetch_history_wikidata.py`) hasn't run. Its years were cross-checked through
+  the Wikidata API instead (N9).
+
 ## Problems
 
 ## Log
@@ -170,3 +174,47 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
   - New test suite `tests/suites/landmarks.js` (8 checks, in the quick set): all 198 landmarks found by a tap where
     they are; the Old City's card shows Israel* and the note; the photo game shows a photo and not the name; 4 choices.
     Quick set: 451 passed, 1 failed (the perf startup time, 1,027 ms; it passes when run alone, as before).
+- **N9 More wars:** **292 wars** (was 123; 130 after N1). Added in three batches, each committed:
+  1. The wars of the battles that weren't linked: 28 new wars (the Boeotian War, the Roman campaigns in Germania, the
+     Second Fitna, the Hungarian invasions, the Northern Crusades, the Ottoman wars in Europe, the Ottoman–Safavid wars,
+     the Jacobite risings, the New Zealand Wars, the Mahdist War, the Bay of Pigs...) and other names for 26 wars already
+     in the list (the battles call the Gallic Wars "Gallic War", and so on). **Battles linked to a war: 203 of 214**
+     (was 131). Of the 11 left, 9 have no war in the battle data and 2 have a wrong one (Kulikovo, 1380, is filed under
+     the Mongol invasion of Rus'; Marengo, 1800, under the Napoleonic Wars).
+  2. Africa and the Americas: 57 (the Ethiopian–Adal War, the Moroccan invasion of Songhai, the Anglo-Ashanti wars, the
+     Herero and Nama War, the Rif War, the Mau Mau uprising, the Ogaden War, the Angolan and Rwandan civil wars, the
+     Tikal–Calakmul wars, the Inca Civil War, the Arauco War, King Philip's War, the Mexican Revolution, the Cuban
+     Revolution, the Colombian conflict...).
+  3. Asia, the Pacific, Europe and the Middle East: 66 (the An Lushan Rebellion, the Genpei War, the Mongol invasions
+     of Japan, the Fourth Crusade, the Hussite Wars, the Livonian War, the Dzungar–Qing wars, the Anglo-Mysore,
+     Anglo-Burmese, Anglo-Sikh and Anglo-Afghan wars, the Boshin War, the Boxer Rebellion, the Unification of Hawaii,
+     the Musket Wars, the Sri Lankan Civil War, both Chechen and Nagorno-Karabakh wars, the war against the Islamic
+     State, the Troubles...).
+  - By region: Europe 91, Africa 44, Middle East 35, North America 26, East Asia 24, South Asia 17, Southeast Asia 17,
+    South America 17, Central Asia 11, Oceania 4, Caribbean 4. By start: ancient 29, medieval 45, 1500–1800 42,
+    1800s 57, 1900–1945 28, after 1945 91.
+  - **Every war added tonight is marked `check: true`** (226 of 292 now): written from the standard reference facts,
+    with sides, winner and treaty, and death tolls left out where I wasn't sure of a range.
+  - **Wikidata:** the query service still answers 429 ("Aggressively rate-limiting to 1 req / min ... during active
+    wdqs outage"), so `tools/fetch_history_wikidata.py` still can't run (Waiting for data). Instead the Wikidata API
+    (`wbgetentities`, by Wikipedia title) cross-checked the years: 232 of the 292 wars found; 214 agree within a year;
+    **18 differ** (mostly where a long conflict is said to start or end; one is a Wikidata error, the Satsuma Rebellion
+    "starting" in 2005). Nothing was changed automatically; the 18:
+    - Civil wars of the Tetrarchy: start 306 vs Wikidata 308
+    - Tikal–Calakmul wars: end 695 vs Wikidata 838
+    - Byzantine–Bulgarian wars: end 1018 vs Wikidata 1355
+    - Reconquista: start 718 vs Wikidata 722
+    - Hungarian invasions of Europe: start 899 vs Wikidata 820
+    - Swedish–Novgorodian Wars: start 1142 vs Wikidata 1101, end 1448 vs Wikidata 1300
+    - Ottoman wars in Europe: start 1352 vs Wikidata 1354, end 1718 vs Wikidata 1683
+    - Arauco War: start 1536 vs Wikidata 1546, end 1818 vs Wikidata 1662
+    - Transition from Ming to Qing: start 1618 vs Wikidata 1616
+    - King Philip's War: end 1676 vs Wikidata 1678
+    - Pueblo Revolt: end 1692 vs Wikidata 1680
+    - Musket Wars: end 1845 vs Wikidata 1842
+    - Satsuma Rebellion: start 1877 vs Wikidata 2005
+    - Rif War: start 1921 vs Wikidata 1911
+    - Guatemalan Civil War: start 1960 vs Wikidata 1965
+    - The Troubles: start 1968 vs Wikidata 1960
+    - Cambodian–Vietnamese War: end 1989 vs Wikidata 1991
+    - Nicaraguan Revolution: end 1979 vs Wikidata 1990

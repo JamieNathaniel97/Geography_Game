@@ -564,3 +564,159 @@ q("acre", "Acre War", 1899, 1903, ["Brazil (Acre settlers)"], ["Bolivia"], "a", 
   "Brazilian rubber tappers in Bolivian Acre.", "Bolivia sold Acre to Brazil (Treaty of Petrópolis, 1903).", "Treaty of Petrópolis")
 q("guerra-grande", "Uruguayan Civil War (Guerra Grande)", 1839, 1851, ["Colorados", "Brazil", "France and Britain"], ["Blancos", "Argentina (Rosas)"], "a", "South America",
   "Uruguay's two parties, with Argentina and Brazil taking sides.", "Uruguay stayed independent; Rosas fell in Argentina soon after.")
+
+# ---------------- added 2026-12-12 (N9, batch 3): gaps by region, Asia, the Pacific, Europe, the Middle East ----------------
+q("maurya-seleucid", "Seleucid–Mauryan war", -305, -303, ["Maurya Empire"], ["Seleucid Empire"], "a", "South Asia",
+  "Seleucus I tried to win back Alexander's Indian lands.", "The Mauryas gained the lands west of the Indus; Seleucus got 500 war elephants.")
+q("an-lushan", "An Lushan Rebellion", 755, 763, ["Tang dynasty", "Uyghur Khaganate"], ["Yan (An Lushan and Shi Siming)"], "a", "East Asia",
+  "A Tang general rose against the emperor.", "The Tang survived, much weakened.")
+q("chola-srivijaya", "Chola invasion of Srivijaya", 1025, 1025, ["Chola dynasty"], ["Srivijaya"], "a", "Southeast Asia",
+  "Rajendra I's naval raid across the Bay of Bengal.", "Srivijaya's power over the Strait of Malacca weakened.")
+q("byzantine-bulgarian", "Byzantine–Bulgarian wars", 680, 1018, ["Byzantine Empire"], ["Bulgarian Empire"], "a", "Europe",
+  "Centuries of war between Byzantium and Bulgaria.", "Basil II conquered Bulgaria in 1018.")
+q("genpei", "Genpei War", 1180, 1185, ["Minamoto clan"], ["Taira clan"], "a", "East Asia",
+  "Two warrior clans fought for control of Japan.", "Minamoto no Yoritomo founded the Kamakura shogunate.")
+q("mongol-japan", "Mongol invasions of Japan", 1274, 1281, ["Kamakura shogunate"], ["Yuan dynasty", "Goryeo"], "a", "East Asia",
+  "Kublai Khan sent two fleets against Japan.", "Both failed, the second wrecked by a typhoon (the 'kamikaze').")
+q("khmer-cham", "Khmer–Cham wars", 1177, 1203, ["Khmer Empire"], ["Champa"], "a", "Southeast Asia",
+  "Champa sacked Angkor (1177); Jayavarman VII struck back.", "Jayavarman VII conquered Champa (1203) and built Angkor Thom.")
+q("second-crusade", "Second Crusade", 1147, 1149, ["Zengids", "Seljuks of Rum"], ["Crusaders (France, Germany)"], "a", "Middle East",
+  "A crusade after the fall of Edessa (1144).", "It failed at Damascus (1148).")
+q("fourth-crusade", "Fourth Crusade", 1202, 1204, ["Crusaders", "Venice"], ["Byzantine Empire"], "a", "Europe",
+  "A crusade meant for Egypt turned on Constantinople.", "The crusaders sacked Constantinople and set up the Latin Empire.")
+q("albigensian", "Albigensian Crusade", 1209, 1229, ["Kingdom of France", "Crusaders"], ["County of Toulouse", "Cathars"], "a", "Europe",
+  "A crusade against the Cathars of southern France.", "Languedoc came under the French crown.", "Treaty of Paris (1229)")
+q("hussite", "Hussite Wars", 1419, 1434, ["Utraquists and the Catholic allies"], ["Radical Hussites (Taborites)"], "a", "Europe",
+  "The followers of Jan Hus against the Emperor and the Pope.", "The moderate Hussites won religious freedom in Bohemia (1436).")
+q("onin", "Ōnin War", 1467, 1477, ["Hosokawa clan"], ["Yamana clan"], "inconclusive", "East Asia",
+  "A fight over the shogun's succession.", "It began Japan's Sengoku (warring states) period.")
+q("german-peasants", "German Peasants' War", 1524, 1525, ["Princes and the Swabian League"], ["Peasants"], "a", "Europe",
+  "Peasants rose against lords and their dues.", "The rising was crushed; about 100,000 peasants died.")
+q("livonian", "Livonian War", 1558, 1583, ["Poland–Lithuania", "Sweden", "Denmark"], ["Tsardom of Russia"], "a", "Europe",
+  "Ivan the Terrible invaded Livonia for a way to the Baltic.", "Russia lost; Livonia was divided between Poland–Lithuania and Sweden.")
+q("anglo-dutch", "Anglo-Dutch Wars", 1652, 1674, ["England"], ["Dutch Republic"], "inconclusive", "Europe",
+  "Three wars over sea trade.", "England took New Amsterdam (New York) in 1664.")
+q("nine-years", "Nine Years' War", 1688, 1697, ["Grand Alliance (England, the Dutch Republic, the Empire, Spain)"], ["France"], "inconclusive", "Europe",
+  "Europe against Louis XIV's expansion.", "France kept Strasbourg but gave back most of its gains.", "Peace of Ryswick")
+q("dzungar-qing", "Dzungar–Qing wars", 1687, 1757, ["Qing dynasty"], ["Dzungar Khanate"], "a", "Central Asia",
+  "The Qing against the last great steppe empire.", "The Dzungars were destroyed; Xinjiang came under Qing rule.")
+q("russo-circassian", "Russo-Circassian War", 1763, 1864, ["Russian Empire"], ["Circassia"], "a", "Europe",
+  "Russia's conquest of the north-west Caucasus.", "Most Circassians were expelled to the Ottoman Empire (1864).")
+q("anglo-mysore", "Anglo-Mysore Wars", 1767, 1799, ["East India Company"], ["Kingdom of Mysore"], "a", "South Asia",
+  "The East India Company against Hyder Ali and Tipu Sultan.", "Tipu Sultan was killed at Seringapatam (1799).")
+q("russo-turkish-1768", "Russo-Turkish War (1768–1774)", 1768, 1774, ["Russian Empire"], ["Ottoman Empire"], "a", "Europe",
+  "Russia and the Ottomans over Poland and the Black Sea.", "Russia reached the Black Sea; Crimea left Ottoman rule.", "Treaty of Küçük Kaynarca")
+q("burmese-siamese-1765", "Burmese–Siamese War (1765–1767)", 1765, 1767, ["Konbaung Burma"], ["Ayutthaya Kingdom"], "a", "Southeast Asia",
+  "Burma invaded Siam.", "Ayutthaya was destroyed (1767); Siam rebuilt from Thonburi and then Bangkok.")
+q("hawaii-unification", "Unification of Hawaii", 1782, 1810, ["Kamehameha I"], ["Rival Hawaiian chiefs"], "a", "Oceania",
+  "Kamehameha's wars to unite the islands.", "The Kingdom of Hawaii (1810).")
+q("musket-wars", "Musket Wars", 1807, 1845, ["Ngāpuhi and other iwi with muskets"], ["Other Māori iwi"], "inconclusive", "Oceania",
+  "Wars between Māori iwi after muskets arrived.", "Tens of thousands died; many iwi were displaced.")
+q("russo-swedish-1808", "Finnish War", 1808, 1809, ["Russian Empire"], ["Sweden"], "a", "Europe",
+  "Russia attacked Sweden, an ally of Britain.", "Finland became a grand duchy under Russia.", "Treaty of Fredrikshamn")
+q("anglo-burmese", "Anglo-Burmese Wars", 1824, 1885, ["United Kingdom (East India Company, then the Raj)"], ["Konbaung Burma"], "a", "Southeast Asia",
+  "Three wars over Burma's border with British India.", "Burma was annexed to British India (1886).")
+q("java-war", "Java War", 1825, 1830, ["Netherlands"], ["Prince Diponegoro's forces"], "a", "Southeast Asia",
+  "Prince Diponegoro rose against Dutch rule in Java.", "Diponegoro was captured; Dutch control of Java tightened.")
+q("russo-persian-1826", "Russo-Persian War (1826–1828)", 1826, 1828, ["Russian Empire"], ["Qajar Iran"], "a", "Middle East",
+  "Persia tried to win back the Caucasus.", "Persia lost Yerevan and Nakhchivan.", "Treaty of Turkmenchay")
+q("first-anglo-afghan", "First Anglo-Afghan War", 1839, 1842, ["Emirate of Afghanistan"], ["United Kingdom (East India Company)"], "a", "Central Asia",
+  "Britain invaded to put its own candidate on the throne.", "The retreat from Kabul (1842): almost the whole British army was lost.")
+q("russian-central-asia", "Russian conquest of Central Asia", 1839, 1895, ["Russian Empire"], ["Khanates of Khiva and Kokand", "Emirate of Bukhara", "Turkmen"], "a", "Central Asia",
+  "Russia's advance into Central Asia (the 'Great Game' with Britain).", "Central Asia came under Russian rule.")
+q("anglo-sikh", "Anglo-Sikh wars", 1845, 1849, ["East India Company"], ["Sikh Empire"], "a", "South Asia",
+  "The East India Company against the Sikh Empire of the Punjab.", "The Punjab was annexed (1849).")
+q("second-opium", "Second Opium War", 1856, 1860, ["United Kingdom", "France"], ["Qing dynasty"], "a", "East Asia",
+  "Britain and France forced more trade on China.", "The Old Summer Palace burned; more treaty ports opened.", "Convention of Peking")
+q("second-schleswig", "Second Schleswig War", 1864, 1864, ["Prussia", "Austria"], ["Denmark"], "a", "Europe",
+  "A dispute over the duchies of Schleswig and Holstein.", "Denmark lost the duchies.", "Treaty of Vienna (1864)")
+q("boshin", "Boshin War", 1868, 1869, ["Imperial forces (Satsuma, Chōshū)"], ["Tokugawa shogunate"], "a", "East Asia",
+  "Supporters of the emperor against the shogunate.", "The Meiji Restoration: the emperor's rule was restored.")
+q("aceh", "Aceh War", 1873, 1904, ["Netherlands"], ["Aceh Sultanate"], "a", "Southeast Asia",
+  "The Dutch against the sultanate of northern Sumatra.", "Aceh was conquered after 30 years.")
+q("russo-turkish-1877", "Russo-Turkish War (1877–1878)", 1877, 1878, ["Russian Empire", "Romania", "Serbia", "Montenegro"], ["Ottoman Empire"], "a", "Europe",
+  "Russia backed Balkan risings against Ottoman rule.", "Romania, Serbia and Montenegro became independent; Bulgaria autonomous.", "Treaty of Berlin")
+q("second-anglo-afghan", "Second Anglo-Afghan War", 1878, 1880, ["United Kingdom"], ["Emirate of Afghanistan"], "a", "Central Asia",
+  "Britain invaded over Russian influence in Kabul.", "Britain controlled Afghanistan's foreign policy.", "Treaty of Gandamak")
+q("sino-french", "Sino-French War", 1884, 1885, ["France"], ["Qing dynasty"], "a", "East Asia",
+  "France and China over Tonkin (northern Vietnam).", "China gave up its claim to Vietnam.", "Treaty of Tientsin (1885)")
+q("philippine-revolution", "Philippine Revolution", 1896, 1898, ["Katipunan and the Philippine Republic"], ["Spain"], "a", "Southeast Asia",
+  "Filipinos rose against Spanish rule.", "Spain was out by 1898, but the islands went to the United States.")
+q("philippine-american", "Philippine–American War", 1899, 1902, ["United States"], ["First Philippine Republic"], "a", "Southeast Asia",
+  "Filipinos resisted American rule.", "The Philippines became a US territory (independent in 1946).")
+q("boxer", "Boxer Rebellion", 1899, 1901, ["Eight-Nation Alliance"], ["Boxers", "Qing dynasty@1900"], "a", "East Asia",
+  "An anti-foreign rising in northern China.", "Foreign troops took Beijing; China paid huge indemnities.", "Boxer Protocol")
+q("irish-independence", "Irish War of Independence", 1919, 1921, ["Irish Republican Army"], ["United Kingdom"], "a", "Europe",
+  "Irish republicans fought British rule.", "The Irish Free State (1922); Northern Ireland stayed in the UK.", "Anglo-Irish Treaty")
+q("third-anglo-afghan", "Third Anglo-Afghan War", 1919, 1919, ["Afghanistan"], ["United Kingdom"], "a", "Central Asia",
+  "Afghanistan's new emir attacked British India.", "Afghanistan won control of its foreign policy: full independence.", "Treaty of Rawalpindi")
+q("basmachi", "Basmachi movement", 1916, 1934, ["Soviet Russia"], ["Basmachi rebels"], "a", "Central Asia",
+  "Muslim rebels in Central Asia against Russian and then Soviet rule.", "Soviet rule was established across Central Asia.")
+q("indonesian-revolution", "Indonesian National Revolution", 1945, 1949, ["Indonesia"], ["Netherlands"], "a", "Southeast Asia",
+  "Indonesia fought for independence after Japan's surrender.", "The Netherlands recognised Indonesia's independence (1949).")
+q("malayan-emergency", "Malayan Emergency", 1948, 1960, ["Commonwealth forces", "Federation of Malaya"], ["Malayan National Liberation Army"], "a", "Southeast Asia",
+  "Communist guerrillas against British rule and then independent Malaya.", "The guerrillas were defeated.")
+q("north-yemen-civil", "North Yemen Civil War", 1962, 1970, ["Yemen Arab Republic", "Egypt"], ["Kingdom of Yemen (royalists)", "Saudi Arabia"], "a", "Middle East",
+  "Republicans overthrew the imam.", "The republic survived.")
+q("dhofar", "Dhofar Rebellion", 1963, 1976, ["Oman", "United Kingdom", "Iran"], ["Dhofar rebels (PFLO)"], "a", "Middle East",
+  "A left-wing rising in southern Oman.", "The rebels were defeated.")
+q("indo-pak-1965", "Indo-Pakistani War of 1965", 1965, 1965, ["India"], ["Pakistan"], "inconclusive", "South Asia",
+  "A war over Kashmir.", "A ceasefire and the Tashkent Declaration (1966).", "Tashkent Declaration")
+q("cambodian-civil", "Cambodian Civil War", 1967, 1975, ["Khmer Rouge", "North Vietnam"], ["Khmer Republic", "United States"], "a", "Southeast Asia",
+  "Communist Khmer Rouge against the government.", "The Khmer Rouge took Phnom Penh in April 1975.")
+q("lebanese-civil", "Lebanese Civil War", 1975, 1990, ["Many factions"], ["Many factions"], "inconclusive", "Middle East",
+  "Lebanon's religious communities and their militias, with Syria, Israel and the PLO involved.", "The Taif Agreement (1989) shared power.", "Taif Agreement")
+q("cambodian-vietnamese", "Cambodian–Vietnamese War", 1978, 1989, ["Vietnam", "Khmer anti-Khmer Rouge forces"], ["Democratic Kampuchea (Khmer Rouge)"], "a", "Southeast Asia",
+  "Vietnam invaded after Khmer Rouge border attacks.", "The Khmer Rouge fell in January 1979; Vietnam left in 1989.")
+q("sino-vietnamese", "Sino-Vietnamese War", 1979, 1979, ["China"], ["Vietnam"], "inconclusive", "Southeast Asia",
+  "China attacked after Vietnam invaded Cambodia.", "China withdrew after a month; both claimed victory.")
+q("sri-lankan-civil", "Sri Lankan Civil War", 1983, 2009, ["Sri Lanka"], ["Liberation Tigers of Tamil Eelam"], "a", "South Asia",
+  "The Tamil Tigers fought for an independent Tamil state.", "The Tigers were defeated in May 2009.")
+q("bougainville", "Bougainville conflict", 1988, 1998, ["Papua New Guinea"], ["Bougainville Revolutionary Army"], "inconclusive", "Oceania",
+  "A rising over a copper mine and independence.", "A peace deal and autonomy; a 2019 vote chose independence.")
+q("karabakh-1", "First Nagorno-Karabakh War", 1988, 1994, ["Armenia", "Republic of Artsakh"], ["Azerbaijan"], "a", "Europe, Asia",
+  "Armenians of Nagorno-Karabakh broke away from Azerbaijan.", "Armenian forces held Karabakh and the land around it until 2020.")
+q("tajik-civil", "Tajikistan Civil War", 1992, 1997, ["Tajik government"], ["United Tajik Opposition"], "inconclusive", "Central Asia",
+  "A war after the Soviet Union's collapse.", "A peace deal shared power (1997).")
+q("afghan-civil-1992", "Afghan Civil War (1992–1996)", 1992, 1996, ["Taliban@1994"], ["Islamic State of Afghanistan and other factions"], "a", "Central Asia",
+  "Mujahideen factions fought for Kabul after the communist government fell.", "The Taliban took Kabul in 1996.")
+q("first-chechen", "First Chechen War", 1994, 1996, ["Chechen Republic of Ichkeria"], ["Russia"], "a", "Europe",
+  "Russia tried to stop Chechnya breaking away.", "Russia withdrew (Khasavyurt Accord).", "Khasavyurt Accord")
+q("nepal-civil", "Nepalese Civil War", 1996, 2006, ["Nepal government"], ["Communist Party of Nepal (Maoist)"], "inconclusive", "South Asia",
+  "A Maoist insurgency.", "A peace deal; Nepal's monarchy ended in 2008.", "Comprehensive Peace Accord")
+q("kosovo", "Kosovo War", 1998, 1999, ["Kosovo Liberation Army", "NATO@1999"], ["FR Yugoslavia"], "a", "Europe",
+  "Kosovo Albanians against Serbian rule; NATO bombed Yugoslavia.", "Yugoslav forces left Kosovo; it declared independence in 2008.")
+q("kargil", "Kargil War", 1999, 1999, ["India"], ["Pakistan"], "a", "South Asia",
+  "Pakistani forces crossed the Line of Control in Kashmir.", "India took back the heights.")
+q("second-chechen", "Second Chechen War", 1999, 2009, ["Russia"], ["Chechen Republic of Ichkeria", "Islamist fighters"], "a", "Europe",
+  "Russia invaded after raids into Dagestan and apartment bombings.", "Chechnya came back under Moscow's rule.")
+q("russo-georgian", "Russo-Georgian War", 2008, 2008, ["Russia", "South Ossetia", "Abkhazia"], ["Georgia"], "a", "Europe, Asia",
+  "A war over South Ossetia.", "Russia recognised South Ossetia and Abkhazia; its troops stayed.")
+q("isis-war", "War against the Islamic State", 2014, 2019, ["Iraq", "Syrian Democratic Forces", "US-led coalition", "Iran", "Russia"], ["Islamic State"], "a", "Middle East",
+  "The Islamic State took much of Iraq and Syria (2014).", "Its last territory, Baghouz, fell in March 2019.")
+q("karabakh-2", "Second Nagorno-Karabakh War", 2020, 2020, ["Azerbaijan"], ["Armenia", "Republic of Artsakh"], "a", "Europe, Asia",
+  "Azerbaijan attacked to take back Karabakh.", "Azerbaijan took much of the area; it took the rest in 2023.")
+q("khmelnytsky", "Khmelnytsky Uprising", 1648, 1657, ["Zaporozhian Cossacks", "Crimean Khanate@1648..1654", "Tsardom of Russia@1654"], ["Polish–Lithuanian Commonwealth"], "a", "Europe",
+  "A Cossack rising led by Bohdan Khmelnytsky.", "The Cossack Hetmanate; it turned to Russia (Pereiaslav, 1654).")
+q("russo-persian-1804", "Russo-Persian War (1804–1813)", 1804, 1813, ["Russian Empire"], ["Qajar Iran"], "a", "Middle East",
+  "Russia and Persia over Georgia and the Caucasus.", "Persia lost Dagestan, eastern Georgia and much of Azerbaijan.", "Treaty of Gulistan")
+q("anglo-egyptian-1882", "Anglo-Egyptian War", 1882, 1882, ["United Kingdom"], ["Egypt (Urabi's government)"], "a", "Africa",
+  "Britain intervened against Ahmed Urabi's nationalist government.", "Britain occupied Egypt until 1956.")
+q("greco-turkish-1897", "Greco-Turkish War (1897)", 1897, 1897, ["Ottoman Empire"], ["Greece"], "a", "Europe",
+  "A war over Crete.", "Greece lost; Crete became autonomous (1898).")
+q("italo-turkish", "Italo-Turkish War", 1911, 1912, ["Italy"], ["Ottoman Empire"], "a", "Africa, Europe",
+  "Italy invaded Ottoman Libya.", "Italy took Libya and the Dodecanese islands.", "Treaty of Ouchy")
+q("finnish-civil", "Finnish Civil War", 1918, 1918, ["Whites", "German Empire"], ["Reds"], "a", "Europe",
+  "A civil war after Finland's independence from Russia.", "The Whites won; Finland became a republic (1919).")
+q("irish-civil", "Irish Civil War", 1922, 1923, ["Irish Free State"], ["Anti-Treaty IRA"], "a", "Europe",
+  "A split over the Anglo-Irish Treaty.", "The Free State government won.")
+q("greek-civil", "Greek Civil War", 1946, 1949, ["Greek government", "United Kingdom", "United States"], ["Democratic Army of Greece (communists)"], "a", "Europe",
+  "Communists against the government after the German occupation.", "The government won; Greece stayed in the Western camp.")
+q("hungary-1956", "Hungarian Revolution of 1956", 1956, 1956, ["Soviet Union"], ["Hungarian revolutionaries"], "a", "Europe",
+  "A rising against the Soviet-backed government.", "Soviet troops crushed it in November 1956.")
+q("czechoslovakia-1968", "Warsaw Pact invasion of Czechoslovakia", 1968, 1968, ["Soviet Union and Warsaw Pact allies"], ["Czechoslovakia"], "a", "Europe",
+  "The Prague Spring's reforms alarmed Moscow.", "The reforms ended; Soviet troops stayed until 1991.")
+q("troubles", "The Troubles", 1968, 1998, ["United Kingdom", "Loyalist paramilitaries"], ["Irish republican paramilitaries (IRA)"], "inconclusive", "Europe",
+  "A conflict over Northern Ireland's place in the UK.", "The Good Friday Agreement (1998) shared power.", "Good Friday Agreement")
+q("cyprus-1974", "Turkish invasion of Cyprus", 1974, 1974, ["Turkey"], ["Cyprus", "Greek junta-backed forces"], "a", "Europe",
+  "Turkey invaded after a Greek-backed coup.", "The island was divided; the north is held by Turkey.")

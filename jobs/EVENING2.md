@@ -111,7 +111,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
   - Photos load on demand and are cached once seen. Don't add them to the precache list.
   - Tests: every landmark found by a tap at its position; the photo game shows a photo and no name; the Old City card
     shows Israel\*. Commit.
-- [ ] **N9 More wars, to about 300:**
+- [x] **N9 More wars, to about 300:**
   - First the wars of the battles not yet linked (`python tools/build_wars.py` prints them), then gaps by region and
     era: Africa, the Americas before 1500, South and Southeast Asia, Central Asia, the Pacific, and recent wars from
     UCDP (CC BY 4.0).
