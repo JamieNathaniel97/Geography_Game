@@ -11,6 +11,8 @@ T.run(async () => {
   T.check("the time machine opens", await T.until(() => TM().active() && !$("tmBar").hidden && TM().rows.length > 0, 15000));
   T.check("its overlay is on the map", !!m.overlay);
   T.check("the credit shows", !$("tmCredit").hidden);
+  { const b = $("tmExit").getBoundingClientRect(), mw = $("mapwrap").getBoundingClientRect();
+    T.check("its back button shows at the top left", !$("tmExit").hidden && b.left - mw.left < 30 && b.top - mw.top < 30); }
   T.eq("it starts in 1914", TM().year, 1914);
   // every era loads, with states in it
   const idx = await (await fetch("data/history/index.json")).json();
@@ -48,5 +50,5 @@ T.run(async () => {
   T.check("the slider's scale goes both ways", [-3000, -44, 117, 1066, 1648, 1914, 2024].every(y => Math.abs(TM().yearOf(TM().valueOf(y)) - y) <= 3));
   // leaving
   $("tmExit").click(); await W(500);
-  T.check("Leave ends it (no bar, no overlay)", !TM().active() && $("tmBar").hidden && !m.overlay);
+  T.check("Back ends it (no bar, no back button, no overlay)", !TM().active() && $("tmBar").hidden && $("tmExit").hidden && !m.overlay);
 });

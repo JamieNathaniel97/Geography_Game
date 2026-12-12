@@ -45,6 +45,12 @@ T.run(async () => {
   $("focusBtn").click(); await T.until(() => GG.debug.geo.kind === "at", 8000); await W(500);
   T.eq("Focus opens Austria's map", GG.debug.geo.kind, "at");
   T.eq("the back button", $("worldBtn").hidden ? "hidden" : $("worldBtn").textContent, "‹ World map");
+  { // (the user, 2026-12-12: a clear back button on the left) at the top left of the map, clear of the map's chips
+    const b = $("worldBtn").getBoundingClientRect(), mw = $("mapwrap").getBoundingClientRect();
+    const chips = [...document.querySelectorAll(".mapctl > :not([hidden])")].map(e => e.getBoundingClientRect());
+    const overlaps = chips.filter(c => c.width && !(c.right < b.left || c.left > b.right || c.bottom < b.top || c.top > b.bottom));
+    T.check("the back button is at the top left of the map, clear of the chips", b.left - mw.left < 30 && b.top - mw.top < 30 && b.width > 60 && !overlaps.length,
+      `${Math.round(b.left - mw.left)},${Math.round(b.top - mw.top)} ${Math.round(b.width)}px, ${overlaps.length} overlaps`); }
   // South Africa: Lesotho and Eswatini are in Learning mode only
   await T.start("find", "southafrica", "flat", "za"); await W(400);
   { const g = GG.debug.geo, mm = GG.debug.main;

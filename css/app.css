@@ -257,6 +257,17 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .bigscore small { color: var(--muted); font-size: 13px; }
 .results .detail { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
 .resultbtns { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 6px; }
+/* the airport games' answers (the user, 2026-12-12): wrong first, each row shows the airport on the map */
+.rlist { max-height: 38vh; overflow-y: auto; text-align: left; display: grid; gap: 4px; margin: 4px 0; }
+.rlist .rlhead { margin: 0 0 2px; font-weight: 600; }
+.rlist .rlhead small { color: var(--muted); font-weight: 400; }
+.rlrow { display: grid; grid-template-columns: 4.2em 1fr auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 8px;
+  border: 1px solid var(--line, rgba(128,128,128,.25)); background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.rlrow span small { display: block; color: var(--muted); font-size: 12px; }
+.rlrow.ok b { color: var(--good); }
+.rlrow.no b { color: var(--bad); }
+.rlrow.skip b { color: var(--muted); }
+.rlrow .rlgiven { color: var(--muted); font-size: 12px; white-space: nowrap; }
 /* the card and the button above it (Focus on US states) sit together at the bottom of the map */
 .lcwrap { position: absolute; left: 10px; right: 10px; bottom: 10px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px;
   max-height: calc(100% - 20px); pointer-events: none; }
@@ -375,9 +386,18 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fcard.good { border-color: var(--good); } .fcard.good .fname { color: var(--good); }
 .fcard.bad { border-color: var(--bad); } .fcard.bad .fname { color: var(--bad); }
 .toast { z-index: 6; }
-/* reviewing a finished game: a clear way back to the menu */
-.reviewbar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 14px; z-index: 5; border: 0; border-radius: 999px;
-  padding: 10px 20px; background: var(--accent); color: var(--accent-fg); font-weight: 600; box-shadow: 0 4px 16px rgba(0,0,0,.3); white-space: nowrap; }
+/* the way back (the user, 2026-12-12: "make back buttons more obvious ... put it on the left as a clear back button"):
+   one button at the top left of the map, the same look everywhere (Learning mode's country maps, reviewing a game,
+   the time machine, Earth mode, Rewind to Pangea) */
+.backbtn { position: absolute; top: 10px; left: max(10px, env(safe-area-inset-left, 0px)); z-index: 6; border: 2px solid var(--accent);
+  border-radius: 999px; padding: 8px 16px 8px 12px; background: var(--accent); color: var(--accent-fg); font: 700 15px/1 var(--font, inherit);
+  box-shadow: 0 3px 12px rgba(0,0,0,.28); white-space: nowrap; cursor: pointer; }
+.backbtn:active { transform: scale(.97); }
+.backbtn.inline { position: static; box-shadow: none; flex: none; }
+/* what sits at the top left moves down while a back button shows there */
+#mapwrap:has(> .backbtn:not([hidden])) .histscore, #mapwrap:has(> .backbtn:not([hidden])) .monthbar { top: 58px; }
+/* the menu's own back links: a clear outlined button */
+.linkbtn.backlink { border: 2px solid var(--accent); border-radius: 999px; padding: 5px 14px 5px 10px; font-size: 15px; }
 .inbox { background: var(--panel); border-radius: 12px; overflow: hidden; width: min(560px, 100%); height: min(70vh, 560px);
   display: flex; flex-direction: column; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
 .inhead { display: flex; align-items: center; gap: 10px; padding: 8px 10px 8px 14px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--muted); }
@@ -411,6 +431,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .histcard .hcimg:empty { display: none; }
 .histcard .hcrow { display: flex; gap: 8px; } .histcard .hcrow span:first-child { color: var(--muted); min-width: 90px; }
 .histchoices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+/* the landmarks' photo game: the picture, without its name */
+.histphoto { display: block; max-width: 100%; max-height: 28vh; margin: 0 auto; border-radius: 10px; object-fit: contain; flex: none; }
 .histchoices button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; font: inherit; font-weight: 500; }
 .histchoices button.good { background: var(--good); color: #fff; } .histchoices button.bad { background: var(--bad); color: #fff; }
 #histInput { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }

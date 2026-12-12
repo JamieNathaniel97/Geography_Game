@@ -206,6 +206,9 @@ def main():
     people_aliases.apply(out)  # other names accepted (Jesus, Galileo, Elvis...)
     import people_towns
     people_towns.apply(out)  # a building, estate, street or neighbourhood as its town (the Führerbunker -> Berlin)
+    import people_groups
+    for u in people_groups.apply(out):  # groups for the multiple choice: the wrong answers from the same group
+        print("  ! people_groups: not found:", u)
     OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     many = [people[p]["name"] for p, s in seen_places.items() if p in people and len(s) > 1]

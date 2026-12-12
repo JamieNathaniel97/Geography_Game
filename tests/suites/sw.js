@@ -37,7 +37,7 @@ T.run(async () => {
   await A.put(WRONG, new Response("[]", { status: 200, headers: { "x-gq-mark": "wrong", "content-type": "application/json" } }));
   // files viewed while A ran (A's cache keeps them as they're fetched): marked as above; one out of date, and one the
   // manifest doesn't know
-  const VIEWED = ["data/be-detail/0_16.json", "data/people/Q1001.webp", "data/flags/mx/MX-AGU.webp", "data/earth/vnotes/21.json"];
+  const VIEWED = ["data/be-detail/0_16.json", "data/people/Q1001.webp", "data/flags/mx/MX-AGU.webp", "data/earth/seaice/1990.json"];
   const STALE = "data/people/Q1035.webp", UNKNOWN = "prototype/template.html";
   T.check("the viewed files are in the manifest, not the install", VIEWED.concat(STALE).every(f => manifest[f] && !shell.includes(f)) && !manifest[UNKNOWN]);
   for (const f of VIEWED.concat(STALE)) await (await fetch(f)).arrayBuffer(); // (read: an unread body keeps A busy)

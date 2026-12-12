@@ -181,7 +181,8 @@
 "credit": "Severin.stalder",
 "licence": "CC BY-SA 3.0",
 "file": "The Great Wall of China at Jinshanling-edit.jpg"
-}
+},
+"r": 1200
 },
 {
 "id": "petra",
@@ -1887,7 +1888,8 @@
 "credit": "Corto Maltese 1999",
 "licence": "CC BY 2.0",
 "file": "Bagan, Burma.jpg"
-}
+},
+"r": 15
 },
 {
 "id": "wat-arun",
@@ -1997,7 +1999,8 @@
 "credit": "User: (WT-shared) Roundtheworld at  wts wikivoyage",
 "licence": "Public domain",
 "file": "Banaue-terrace.JPG"
-}
+},
+"r": 20
 },
 {
 "id": "h-long-bay",
@@ -2019,7 +2022,8 @@
 "credit": "Taewangkorea",
 "licence": "CC BY-SA 4.0",
 "file": "Ha Long Bay in 2019.jpg"
-}
+},
+"r": 30
 },
 {
 "id": "golden-temple",
@@ -2475,7 +2479,8 @@
 "credit": "Arian Zwegers from Brussels, Belgium",
 "licence": "CC BY 2.0",
 "file": "Cappadocia balloon trip, Ortahisar Castle (11893715185).jpg"
-}
+},
+"r": 40
 },
 {
 "id": "mohenjo-daro",
@@ -2585,7 +2590,8 @@
 "credit": "War Office",
 "licence": "Public domain",
 "file": "1957 map of Victoria Harbour by the British War Office.jpg"
-}
+},
+"r": 8
 },
 {
 "id": "great-sphinx-of-giza",
@@ -2955,7 +2961,8 @@
 "credit": "Sergey Pesterev",
 "licence": "CC BY-SA 4.0",
 "file": "Kilimanjaro from Amboseli.jpg"
-}
+},
+"r": 25
 },
 {
 "id": "stone-town",
@@ -3417,7 +3424,8 @@
 "credit": "Lennart Sikkema",
 "licence": "CC BY 3.0",
 "file": "Canyon River Tree (165872763).jpeg"
-}
+},
+"r": 150
 },
 {
 "id": "niagara-falls",
@@ -3615,7 +3623,8 @@
 "credit": "Thoroe",
 "licence": "CC BY-SA 2.0",
 "file": "Panama Canal Map EN.svg"
-}
+},
+"r": 40
 },
 {
 "id": "old-havana",
@@ -3919,7 +3928,8 @@
 "iso": "BOL",
 "desc": "Salt flat in Bolivia",
 "built": null,
-"img": null
+"img": null,
+"r": 60
 },
 {
 "id": "obelisco-de-buenos-aires",
@@ -3963,7 +3973,8 @@
 "credit": "Fernando",
 "licence": "CC BY-SA 4.0",
 "file": "Perito Moreno Glacier 2023.jpg"
-}
+},
+"r": 15
 },
 {
 "id": "las-lajas-sanctuary",
@@ -4029,7 +4040,8 @@
 "credit": "Diego Delso",
 "licence": "CC BY-SA 4.0",
 "file": "Lobo marino (Zalophus californianus wollebaeki), Punta Pitt, isla de San Cristóbal, islas Galápagos, Ecuador, 2015-07-24, DD 11.JPG"
-}
+},
+"r": 200
 },
 {
 "id": "torres-del-paine-national-park",
@@ -4051,7 +4063,8 @@
 "credit": "Karen Chan 16 y Miguel.v ( local | logs | global ) (originales), y Jorge Morales Piderit (montaje).",
 "licence": "CC BY 4.0",
 "file": "Torres del Paine y cuernos del Paine, montaje.jpg"
-}
+},
+"r": 40
 },
 {
 "id": "caral",
@@ -4183,7 +4196,8 @@
 "credit": "NASA/Kjell Lindgren",
 "licence": "Public domain",
 "file": "ISS-45 StoryOfWater, Great Barrier Reef, Australia.jpg"
-}
+},
+"r": 1000
 },
 {
 "id": "twelve-apostles",
@@ -4205,7 +4219,8 @@
 "credit": "Michael J Fromholtz",
 "licence": "CC BY-SA 4.0",
 "file": "The Twelve Apostles 2011.jpg"
-}
+},
+"r": 10
 },
 {
 "id": "milford-sound",
@@ -4227,7 +4242,8 @@
 "credit": "Maros M r a z (Maros)",
 "licence": "CC BY-SA 3.0",
 "file": "Milford Sound (New Zealand).JPG"
-}
+},
+"r": 10
 },
 {
 "id": "sky-tower",

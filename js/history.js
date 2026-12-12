@@ -27,7 +27,20 @@
       kinds: [["all", "All"], ["war", "Sunk in war"], ["peace", "Sunk in peace"]],
       kindLabel: "Type", whichBtn: "Which ship?", eras: ["all", "early", "1800s", "1900s"], // (too few ancient or medieval wrecks)
       where: "Where did it sink?", which: "Which ship was it?" },
+    // F7 landmarks (World_features_games.md; data/landmarks.json, tools/build_landmarks.py): no eras (the built years from
+    // Wikidata are patchy, so the game doesn't use them); a third game, the photo: tap where the place in the picture is
+    landmarks: { file: "data/landmarks.json", noun: "landmark", nouns: "landmarks", title: "Landmarks",
+      kinds: [["all", "All"], ["ancient7", "Ancient Seven Wonders"], ["new7", "New Seven Wonders"], ["natural", "Natural wonders"],
+        ["religious", "Religious sites"], ["ruins", "Ancient ruins"], ["castle", "Castles and palaces"], ["tower", "Towers and skyscrapers"],
+        ["monument", "Monuments and statues"], ["building", "Famous buildings"], ["bridge", "Bridges"], ["wonder-site", "Old towns and sites"]],
+      kindLabel: "Set", whichBtn: "Which landmark?", eras: ["all"], photo: true,
+      where: "Where is it?", which: "Which landmark is it?", photoText: "A photo comes up, without its name: tap where it is." },
   };
+  // the landmarks' kinds as words (the card), and the sets
+  const LM_KIND = { natural: "Natural wonder", religious: "Religious site", ruins: "Ancient ruins", castle: "Castle or palace", tower: "Tower",
+    monument: "Monument", statue: "Statue", building: "Building", bridge: "Bridge", "wonder-site": "Historic place" };
+  const LM_SET = { ancient7: "One of the Seven Wonders of the Ancient World", new7: "One of the New Seven Wonders of the World (2007)" };
+  const isWhere = () => cfg.game === "where" || cfg.game === "photo"; // (the photo game is a "where" game with a picture)
   const ERAS = [["all", "All"], ["ancient", "Ancient (before 500)"], ["medieval", "Medieval (500–1500)"], ["early", "1500–1800"],
     ["1800s", "1800s"], ["1900s", "1900 and later"]];
   const eraOf = y => (y < 500 ? "ancient" : y < 1500 ? "medieval" : y < 1800 ? "early" : y < 1900 ? "1800s" : "1900s");
@@ -64,6 +77,7 @@
     }
     if (topic === "battles") out.push(n.replace(/^(battle|siege|sack|bombing|raid|attack|fall|capture)\s+(of|on|at)\s+(the\s+)?/i, ""));
     if (topic === "wrecks") out.push(n.replace(SHIP_PREFIX, ""));
+    if (topic === "landmarks") { out.push(n.replace(/^the\s+/i, "")); if (it.title && it.title !== it.name) out.push(it.title.replace(/\s*\(.*\)\s*$/, "")); }
     return [...new Set(out.concat(it.also || []))].filter(Boolean);
   }
 
@@ -92,7 +106,9 @@
         if (cfg.topic === "people" && it.kind !== cfg.kind) return false;
         if (cfg.topic === "battles" && (cfg.kind === "naval" ? !it.naval : cfg.kind === "siege" ? !it.siege : it.naval || it.siege)) return false;
         if (cfg.topic === "wrecks" && (cfg.kind === "war") !== !!it.war) return false;
+        if (cfg.topic === "landmarks" && !(it.sets.includes(cfg.kind) || it.kind === cfg.kind || (cfg.kind === "monument" && it.kind === "statue"))) return false;
       }
+      if (cfg.topic === "landmarks" && cfg.game === "photo" && !it.img) return false; // (the photo game: only those with a photo)
       const lls = cfg.topic === "people" ? [it.bll, it.dll] : [it.ll];
       return lls.every(ll => ll) && lls.some(ll => inBox(ll, cfg.box));
     });
@@ -104,6 +120,8 @@
     // how many a choice would give (the menu greys out choices with too few: fewer than 4)
     async count(c) { try { return pick(await load(c.topic), c).length; } catch (e) { return 0; } },
     MIN: 4,
+    // (tests: the wrong choices the game would offer for a person, by name, in the game being played)
+    choicesFor(name) { const x = (data[cfg.topic] || []).find(o => o.name === name); return x ? wrongChoices(x, 3).map(o => o.name) : null; },
     async start(c, a) {
       api = a; cfg = c; T = TOPICS[cfg.topic];
       let all;
@@ -139,22 +157,26 @@
   const it = () => rounds[round];
   function newRound() {
     guesses = []; hinted = false; typed = null;
-    phase = cfg.game === "where" ? "where" : "which";
-    $("histHint").hidden = cfg.game !== "where"; $("histHint").disabled = false;
+    phase = isWhere() ? "where" : "which";
+    $("histHint").hidden = !isWhere(); $("histHint").disabled = false;
+    $("histPhoto").hidden = true;
     $("histNext").hidden = true;
     $("histChoices").innerHTML = ""; $("histChoices").hidden = true;
     $("histInput").hidden = true; $("histInput").value = "";
     $("histCard").hidden = true;
     api.unlockZoom();
-    if (cfg.game === "where") api.home();
-    else fitTo(answerPoints(), 0.5);
+    if (isWhere()) api.home();
+    else fitTo(answerPoints(), 0.5, MIN_VIEW);
     if (cfg.game === "which") setupAnswer();
-    api.lockZoom(cfg.game === "where");
+    api.lockZoom(isWhere());
     prompt();
     api.main.requestDraw();
   }
   function answerPoints() { const x = it(); return cfg.topic === "people" ? [x.bll, x.dll] : [x.ll]; }
-  function fitTo(pts, padFrac, minDeg = 6) {
+  // never closer than this many degrees across, so the land around a place shows where it is (the user, 2026-12-12:
+  // "battles sometimes zoom too much"; it was 4° for the answer, enough to lose the country around a close guess)
+  const MIN_VIEW = 12;
+  function fitTo(pts, padFrac, minDeg = MIN_VIEW) {
     const lons = pts.map(p => p[0]), lats = pts.map(p => p[1]);
     let w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
     const span = Math.max(e - w, n - s, minDeg), pad = span * padFrac;
@@ -165,13 +187,17 @@
   // Wikidata's descriptions often end with the years, "(1882–1971)", which the prompt already shows
   const plainDesc = d => (d || "").replace(/\s*\([^()]*\d{3,4}[^()]*\)\s*$/, "");
   function prompt() {
-    const x = it(), where = cfg.game === "where";
+    const x = it(), where = isWhere();
     let step = where ? T.where : T.which;
     if (where && phase === "where" && cfg.topic === "people") step = guesses.length ? "Now tap where they died" : "Tap where they were born";
     $("eyebrow").innerHTML = `${esc(T.title)}<span class="beta">Beta</span> · ${esc(step)}`;
     let t;
     if (cfg.topic === "people") t = where ? `${x.name} · ${yearText(x.born)}–${yearText(x.died)}` : "Who was born and died here?";
     else if (cfg.topic === "battles") t = where ? `${x.name} · ${yearText(x.year)}${x.end && x.end !== x.year ? "–" + yearText(x.end) : ""}` : `⚔ ${yearText(x.year)}: which battle?`;
+    else if (cfg.topic === "landmarks") {
+      t = cfg.game === "photo" ? "Where is this?" : where ? x.name : "Which landmark is this?";
+      if (cfg.game === "photo" && phase === "where") { $("histPhoto").src = photoOf(x); $("histPhoto").hidden = false; }
+    }
     else t = where ? `${x.name} · ${yearText(x.year)}` : `Sunk in ${yearText(x.year)}: which ship?`;
     $("target").textContent = t;
     $("target").hidden = false;
@@ -198,14 +224,16 @@
     let pts, dists;
     if (cfg.topic === "people") { dists = [km(guesses[0], x.bll), km(guesses[1], x.dll)]; pts = dists.map(score); }
     else if (cfg.topic === "battles" && x.area) { dists = [kmToArea(guesses[0], x.area)]; pts = dists.map(score); }
+    else if (cfg.topic === "landmarks" && x.r) { dists = [Math.max(0, km(guesses[0], x.ll) - x.r)]; pts = dists.map(score); } // (a big area: anywhere in it counts)
     else { dists = [km(guesses[0], x.ll)]; pts = dists.map(score); }
     let s = Math.round(pts.reduce((a, b) => a + b, 0) / pts.length);
     if (hinted) s = Math.round(s / 2);
     total += s;
     results.push({ item: x, score: s, dist: dists.reduce((a, b) => a + b, 0) / dists.length, hinted });
     phase = "shown";
+    $("histPhoto").hidden = true; // (the card shows the photo, with the name)
     api.unlockZoom();
-    fitTo(guesses.concat(answerPoints()), 0.25, 4);
+    fitTo(guesses.concat(answerPoints()), 0.25, MIN_VIEW);
     $("histHint").hidden = true;
     $("target").textContent = `${x.name}: ${dists.map(fmtKm).join(" · ")} → ${s} points${hinted ? " (hint)" : ""}`;
     setScore();
@@ -216,13 +244,35 @@
   }
 
   // "which": type the name, or choose from 4 (others of the same kind and era)
+  // the wrong choices (the user, 2026-12-12: "more choices (4) and more related: all Greek philosophers or all US Founding
+  // Fathers"): first from a group the answer is in (tools/people_groups.py: one of its groups, at random; from everyone in
+  // the topic, not only this game's pick), then the same kind from the same era born nearby (within about 2,500 km), the
+  // same kind and era, the same kind, then anyone; never two with one name
+  function wrongChoices(x, n) {
+    const people = cfg.topic === "people", when = o => (people ? o.born : o.year), where = o => (people ? o.bll : o.ll);
+    const near = o => where(o) && where(x) && d3.geoDistance(where(o), where(x)) < 0.4;
+    const g = people && x.grp && x.grp.length ? x.grp[Math.floor(Math.random() * x.grp.length)] : null;
+    const everyone = data[cfg.topic] || items;
+    const tiers = [
+      [everyone, o => g && o.grp && o.grp.includes(g)],
+      [items, o => (!people || o.kind === x.kind) && eraOf(when(o)) === eraOf(when(x)) && near(o)],
+      [items, o => (!people || o.kind === x.kind) && eraOf(when(o)) === eraOf(when(x))],
+      [items, o => !people || o.kind === x.kind],
+      [items, () => true]];
+    const out = [], names = new Set([x.name]);
+    for (const [pool, t] of tiers) {
+      for (const o of d3.shuffle(pool.filter(o => o !== x && !names.has(o.name) && t(o)))) {
+        if (out.length >= n) break;
+        out.push(o); names.add(o.name);
+      }
+      if (out.length >= n) break;
+    }
+    return out;
+  }
   function setupAnswer() {
     const x = it();
     if (cfg.mc === "on") {
-      const same = items.filter(o => o !== x && (cfg.topic !== "people" || o.kind === x.kind) &&
-        eraOf(cfg.topic === "people" ? o.born : o.year) === eraOf(cfg.topic === "people" ? x.born : x.year));
-      const pool = d3.shuffle((same.length >= 1 ? same : items.filter(o => o !== x)).slice()).slice(0, 1); // two answers: the right one and one other
-      const opts = d3.shuffle(pool.concat([x]));
+      const opts = d3.shuffle(wrongChoices(x, 3).concat([x])); // 4 choices: the answer and 3 related wrong ones
       $("histChoices").innerHTML = opts.map((o, i) => `<button type="button" data-i="${i}">${esc(o.name)}</button>`).join("");
       $("histChoices").hidden = false;
       $("histChoices").onclick = e => {
@@ -264,7 +314,8 @@
   function showCard(x) {
     const rows = [];
     if (cfg.topic === "people") {
-      rows.push(["Born", `${x.bp || "?"}, ${yearText(x.born)}`], ["Died", `${x.dp || "?"}, ${yearText(x.died)}`]);
+      const det = (pl, d) => (pl || "?") + (d ? ` (${d})` : ""); // the town, then the building or district ("London (Maida Vale)")
+      rows.push(["Born", `${det(x.bp, x.bdet)}, ${yearText(x.born)}`], ["Died", `${det(x.dp, x.ddet)}, ${yearText(x.died)}`]);
     } else if (cfg.topic === "battles") {
       // who fought, who won, the losses on each side, and the war (from the Wikipedia infobox: tools/history_wiki.py)
       const side = t => (t || "").split(", ")[0].replace(/…$/, "").slice(0, 34);
@@ -277,6 +328,14 @@
         rows.push(["Strength", x.strength.map((v, i) => v ? `${side(x.sides[i])}: ${v}` : "").filter(Boolean).join(" · ")]);
       if (x.losses && x.losses.some(Boolean) && x.sides && x.sides.length === 2)
         rows.push(["Losses", x.losses.map((v, i) => v ? `${side(x.sides[i])}: ${v}` : "").filter(Boolean).join(" · ")]);
+    } else if (cfg.topic === "landmarks") {
+      // the country (a disputed place under the country that controls it, with an asterisk and a note: decided
+      // 2026-12-12), what it is, and its set; no built year (Wikidata's are patchy and not checked by hand yet)
+      const cn = x.iso && api.countryName ? api.countryName(x.iso) : "";
+      if (cn) rows.push(["Country", cn + (x.disputed ? "*" : "")]);
+      if (LM_KIND[x.kind]) rows.push(["What it is", LM_KIND[x.kind]]);
+      const set = x.sets.map(s => LM_SET[s]).find(Boolean); if (set) rows.push(["", set]);
+      if (x.disputed) rows.push(["*", x.disputed]);
     } else {
       rows.push(["Sank", yearText(x.year)]);
       if (x.cause) rows.push(["How it sank", x.cause]);
@@ -287,13 +346,14 @@
       if (x.grave) rows.push(["War grave", "Yes: protected as a war grave"]);
     }
     // portraits (people): data/people/<id>.webp, with the picture's credit and licence (tools/build_people.py --images)
-    const src = (window.GG_PORTRAITS && window.GG_PORTRAITS[x.id]) || `data/people/${x.id}.webp`; // (the preview build carries them in the page)
+    const src = cfg.topic === "landmarks" ? photoOf(x) : (window.GG_PORTRAITS && window.GG_PORTRAITS[x.id]) || `data/people/${x.id}.webp`; // (the preview build carries them in the page)
     const img = x.img ? `<img src="${esc(src)}" alt="" loading="lazy"><small>${esc([x.img.credit, x.img.licence].filter(Boolean).join(" · "))}</small>` : "";
     $("histCard").innerHTML = `<div class="hcimg">${img}</div><div><b>${esc(x.name)}</b>${x.desc ? `<p>${esc(plainDesc(x.desc))}</p>` : ""}` +
       rows.map(([k, v]) => `<div class="hcrow"><span>${esc(k)}</span><span>${esc(v)}</span></div>`).join("") + `</div>`;
     $("histCard").hidden = false;
   }
 
+  const photoOf = x => `data/landmarks/${x.id}.webp`; // (loaded when shown; the offline cache keeps the ones seen)
   function next() {
     if (phase !== "shown") return;
     round++;
@@ -304,7 +364,7 @@
     phase = "done";
     api.unlockZoom();
     const n = results.length || 1, maxPts = rounds.length * 100;
-    const where = cfg.game === "where", dists = results.filter(r => r.dist !== undefined);
+    const where = isWhere(), dists = results.filter(r => r.dist !== undefined);
     const best = where && dists.length ? dists.reduce((a, b) => (b.dist < a.dist ? b : a)) : null;
     const worst = where && dists.length ? dists.reduce((a, b) => (b.dist > a.dist ? b : a)) : null;
     const key = `${cfg.topic}.${cfg.game}.${cfg.length}`;
@@ -338,7 +398,7 @@
     }
     const answers = answerPoints();
     // lines from each guess to its answer
-    if (phase === "shown" && cfg.game === "where") {
+    if (phase === "shown" && isWhere()) {
       ctx.setLineDash([5, 4]); ctx.lineWidth = 1.5; ctx.strokeStyle = col.fg;
       guesses.forEach((g, i) => { ctx.beginPath(); path({ type: "LineString", coordinates: [g, answers[Math.min(i, answers.length - 1)]] }); ctx.stroke(); });
       ctx.setLineDash([]);
@@ -353,6 +413,7 @@
     // the answer symbols, with their labels
     const syms = cfg.topic === "people" ? [["baby", x.bll, `${x.bp || ""}, ${yearText(x.born)}`], ["skull", x.dll, `${x.dp || ""}, ${yearText(x.died)}`]]
       : cfg.topic === "battles" ? [[x.naval ? "anchor" : x.siege ? "castle" : "swords", x.ll, yearText(x.year)]]
+      : cfg.topic === "landmarks" ? [[x.kind === "natural" ? "mountain" : "castle", x.ll, x.name]]
       : [["wreck", x.ll, yearText(x.year)]];
     // labels: the birth place's under its symbol, the death place's above (so two close places don't overlap)
     syms.forEach(([kind, ll, text]) => {
@@ -393,6 +454,8 @@
       ctx.beginPath(); ctx.moveTo(-7, 7); ctx.lineTo(-7, -5); ctx.lineTo(-4.5, -5); ctx.lineTo(-4.5, -2); ctx.lineTo(-1.5, -2); ctx.lineTo(-1.5, -5);
       ctx.lineTo(1.5, -5); ctx.lineTo(1.5, -2); ctx.lineTo(4.5, -2); ctx.lineTo(4.5, -5); ctx.lineTo(7, -5); ctx.lineTo(7, 7); ctx.closePath(); ctx.fill();
       ctx.fillStyle = col.panel || "#fff"; ctx.beginPath(); ctx.arc(0, 4, 2.2, Math.PI, 0); ctx.lineTo(2.2, 7); ctx.lineTo(-2.2, 7); ctx.fill();
+    } else if (kind === "mountain") { // a natural wonder: two peaks
+      ctx.beginPath(); ctx.moveTo(-8, 6); ctx.lineTo(-2.5, -5); ctx.lineTo(1, 1); ctx.lineTo(3.5, -2); ctx.lineTo(8, 6); ctx.closePath(); ctx.fill();
     } else { // a sunken ship: a hull tilted under a wave line
       ctx.beginPath(); ctx.moveTo(-8, -6); ctx.quadraticCurveTo(-4, -8, 0, -6); ctx.quadraticCurveTo(4, -4, 8, -6); ctx.stroke();
       ctx.save(); ctx.rotate(-0.35);
@@ -411,4 +474,5 @@
   GG.History.giveUp = () => { if (!giveUpRound()) end(true); };
   GG.History.score = score; // (for tests)
   GG.History.namesOf = namesOf; // (for tests: the names accepted for an item)
+  GG.History.current = () => (phase === "idle" ? null : it()); // (the tutorial demos: where to tap)
 })();

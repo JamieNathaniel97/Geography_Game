@@ -342,7 +342,7 @@
         return { type: "Feature", properties: {}, geometry: g };
       });
       rec.data = d; if (E.view) E.view.requestDraw();
-    }).catch(() => Y.delete(y));
+    }).catch(() => { Y.delete(y); if (!navigator.onLine && E.hooks.toast) E.hooks.toast(`${y}'s sea ice isn't saved for offline: Layers › Download for offline, when you're online.`, 3600); });
     return null;
   }
   const iceArea = (H, y, m) => { const ix = E.seaice.index; if (!ix) return null; const r = ix[H][y - ix.years[0]]; return r ? r[m - 1] : null; };
@@ -1779,7 +1779,46 @@
   }
   function clearSel() { if (E.sel) { E.sel = null; if (E.view) E.view.requestDraw(); } }
 
+  // ----- offline (the user, 2026-12-12: "earth mode layers aren't accessible offline"): every layer's own files are in the
+  // offline cache (sw.js) except the big ones, which are kept as they're viewed: the sea ice of every year but this one
+  // (5 MB) and the drained ocean's sharper tiles (6 MB). "Download for offline" (the Layers panel) saves them all into
+  // the app's cache, where updates keep them (sw.js keepViewed). The live earthquakes keep their last copy themselves.
+  async function offlineFiles() {
+    const [ice, drain] = await Promise.all([fetch("data/earth/seaice/index.json").then(r => r.json()), fetch("data/earth/drain/1/index.json").then(r => r.json())]);
+    const out = [];
+    for (let y = ice.years[0]; y <= ice.years[1]; y++) out.push(`data/earth/seaice/${y}.json`);
+    drain.tiles.forEach(k => out.push(`data/earth/drain/1/${k}.jpg`));
+    return out;
+  }
+  async function appCache(name) { // (the newest version's cache, gaia-quest-v<n>; or a named one: the tests')
+    if (!window.caches) return null;
+    if (name) return caches.open(name);
+    const ks = (await caches.keys()).filter(k => k.startsWith("gaia-quest-"));
+    if (!ks.length) return null;
+    const v = k => +(/-v(\d+)$/.exec(k) || [0, -1])[1];
+    return caches.open(ks.sort((a, b) => v(b) - v(a))[0]);
+  }
+  async function offlineStatus(name) {
+    const cache = await appCache(name); if (!cache) return { have: 0, total: 0, cache: false };
+    const files = await offlineFiles(); let have = 0;
+    for (const f of files) if (await cache.match(f)) have++;
+    return { have, total: files.length, cache: true };
+  }
+  async function saveOffline(progress, name) {
+    const cache = await appCache(name); if (!cache) throw new Error("no offline cache");
+    const files = await offlineFiles(); let done = 0, i = 0, failed = 0;
+    const worker = async () => {
+      while (i < files.length) {
+        const f = files[i++];
+        if (!(await cache.match(f))) { try { const r = await fetch(f, { cache: "reload" }); if (r.ok) await cache.put(f, r); else failed++; } catch (e) { failed++; } }
+        done++; if (progress) progress(done, files.length);
+      }
+    };
+    await Promise.all([1, 2, 3, 4].map(worker));
+    return { total: files.length, failed };
+  }
   const api = { init, enter, leave, draw, tap, hitTest, readColours, clearSel, closePanel: () => setPanel(false), need, setCountries, sync, setMonth, flowsFor, flowsAt,
+    offlineFiles, offlineStatus, saveOffline,
     state: E, LAYERS, GROUPS };
   GG.Earth = api;
 })();

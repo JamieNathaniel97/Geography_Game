@@ -138,6 +138,8 @@ def main():
                "kind": "natural" if title in X.NATURAL else kind, "sets": sets + ["famous"], "ll": ll, "iso": country_of(ll),
                "desc": p.get("description") or "", "built": claim_year(ent, "P571") or claim_year(ent, "P580"),
                "image": p.get("pageimage") or claim_str(ent, "P18")}
+        if title in X.BIG:  # a big area: a tap within r km counts as spot on
+            rec["r"] = X.BIG[title]
         if title in X.DISPUTED:  # shown as "Israel*" with the note
             rec["iso"], rec["disputed"] = X.DISPUTED[title]
         out.append(rec)

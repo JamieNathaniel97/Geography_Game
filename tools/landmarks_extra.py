@@ -97,3 +97,10 @@ NATURAL = {"Matterhorn", "Giant's Causeway", "Mount Fuji", "Hạ Long Bay", "Vic
 JERUSALEM_NOTE = ("Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not "
                   "recognise it as Israeli territory.")
 DISPUTED = {"Western Wall": ("ISR", JERUSALEM_NOTE), "Dome of the Rock": ("ISR", JERUSALEM_NOTE)}
+
+# big areas: a tap within this many km of the point counts as spot on (World_features_games.md F7: "scored like the
+# big-area battles"), by title; rough radii of the area, 2026-12-12
+BIG = {"Great Barrier Reef": 1000, "Great Wall of China": 1200, "Galápagos Islands": 200, "Grand Canyon": 150, "Salar de Uyuni": 60,
+       "Hạ Long Bay": 30, "Cappadocia": 40, "Torres del Paine National Park": 40, "Mount Kilimanjaro": 25, "Panama Canal": 40,
+       "Banaue Rice Terraces": 20, "Bagan": 15, "Perito Moreno Glacier": 15, "Milford Sound": 10, "The Twelve Apostles (Victoria)": 10,
+       "Victoria Harbour": 8}
