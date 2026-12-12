@@ -52,10 +52,10 @@ T.run(async () => {
   // the keyboard: a height-only resize with the answer box focused keeps the map where it is
   m.lookAt(10, 50, 20, false); await W(300);
   const c0 = m.centre(), k0 = m.pxPerDeg(), h0 = m.canvas.clientHeight;
-  $("histInput").focus();
+  const wasHidden = $("histInput").hidden; $("histInput").hidden = false; $("histInput").focus(); // (an answer box with focus, as when typing)
   m.canvas.style.height = Math.round(h0 * 0.55) + "px"; m.resize(); await W(300);
   const c1 = m.centre(), k1 = m.pxPerDeg();
-  m.canvas.style.height = ""; m.resize(); $("histInput").blur(); await W(300);
+  m.canvas.style.height = ""; m.resize(); $("histInput").blur(); $("histInput").hidden = wasHidden; await W(300);
   T.check("the keyboard opening doesn't move the map (same centre, same scale)",
     Math.abs(c1[0] - c0[0]) < 0.5 && Math.abs(c1[1] - c0[1]) < 0.5 && Math.abs(k1 / k0 - 1) < 0.02, `${c0.map(v => v.toFixed(1))} -> ${c1.map(v => v.toFixed(1))}, x${(k1 / k0).toFixed(2)}`);
   // battles: the view is never closer than about 12 degrees across

@@ -488,9 +488,11 @@
     resize() {
       // the layout size: a CSS transform (the magnifying glass scales the map) mustn't change it, or taps miss
       const r = { width: this.canvas.clientWidth, height: this.canvas.clientHeight };
-      // a height-only change (a phone's keyboard opening for a typed answer, the address bar sliding): keep the same
-      // place in the middle at the same scale, so the map doesn't jump away (the user, 2026-12-12)
-      const keep = this.t && this.R0 && Math.abs(Math.max(50, r.width) - this.w) < 0.5 && Math.abs(Math.max(50, r.height) - this.h) >= 0.5
+      // a height-only change while an answer box has focus (a phone's keyboard opening for a typed answer): keep the
+      // same place in the middle at the same scale, so the map doesn't jump away (the user, 2026-12-12). Only then: other
+      // height changes (the Learning card, the bars) keep the old behaviour, which the map tests rely on
+      const typing = document.activeElement && /^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName) && document.activeElement.type !== "range";
+      const keep = typing && this.t && this.R0 && Math.abs(Math.max(50, r.width) - this.w) < 0.5 && Math.abs(Math.max(50, r.height) - this.h) >= 0.5
         ? { mode: this.mode, p: this.t.invert([this.w / 2, this.h / 2]), c: this.centre(), ppd: this.pxPerDeg(), k: this.t.k } : null;
       this.w = Math.max(50, r.width); this.h = Math.max(50, r.height);
       this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
