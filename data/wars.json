@@ -31,6 +31,37 @@
 "check": true
 },
 {
+"id": "kush-egypt",
+"name": "Kushite conquest of Egypt",
+"start": -747,
+"end": -716,
+"sides": [
+[
+{
+"n": "Kingdom of Kush",
+"from": -747,
+"to": -716
+}
+],
+[
+{
+"n": "Egyptian kingdoms",
+"from": -747,
+"to": -716
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Kush, in Nubia, expanded north into a divided Egypt.",
+"changed": "Kushite kings ruled Egypt as its 25th Dynasty.",
+"battles": [],
+"check": true
+},
+{
 "id": "assyria-israel",
 "name": "Assyrian conquest of Israel",
 "start": -732,
@@ -1040,6 +1071,37 @@
 ]
 },
 {
+"id": "aksum-himyar",
+"name": "Aksumite invasion of Himyar",
+"start": 518,
+"end": 525,
+"sides": [
+[
+{
+"n": "Kingdom of Aksum",
+"from": 518,
+"to": 525
+}
+],
+[
+{
+"n": "Himyarite Kingdom",
+"from": 518,
+"to": 525
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa, Middle East",
+"why": "Aksum crossed the Red Sea after the persecution of Christians in Himyar.",
+"changed": "Southern Arabia (Yemen) came under Aksumite rule.",
+"battles": [],
+"check": true
+},
+{
 "id": "gothic-535",
 "name": "Gothic War (535–554)",
 "start": 535,
@@ -1068,6 +1130,37 @@
 "why": "Justinian's campaign to retake Italy.",
 "changed": "Italy returned to the empire, ruined; the Lombards invaded in 568.",
 "battles": []
+},
+{
+"id": "tikal-calakmul",
+"name": "Tikal–Calakmul wars",
+"start": 537,
+"end": 695,
+"sides": [
+[
+{
+"n": "Tikal",
+"from": 537,
+"to": 695
+}
+],
+[
+{
+"n": "Calakmul (Kaan dynasty)",
+"from": 537,
+"to": 695
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The two greatest Maya city-states fought for supremacy.",
+"changed": "Tikal defeated Calakmul in 695.",
+"battles": [],
+"check": true
 },
 {
 "id": "muslim-conquests",
@@ -1160,6 +1253,42 @@
 "battles": [
 "Q565661"
 ],
+"check": true
+},
+{
+"id": "maghreb-conquest",
+"name": "Muslim conquest of the Maghreb",
+"start": 647,
+"end": 709,
+"sides": [
+[
+{
+"n": "Umayyad Caliphate",
+"from": 647,
+"to": 709
+}
+],
+[
+{
+"n": "Byzantine Empire",
+"from": 647,
+"to": 709
+},
+{
+"n": "Berber kingdoms",
+"from": 647,
+"to": 709
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The early caliphate's expansion west from Egypt.",
+"changed": "North Africa became Muslim and Arabic-speaking over the following centuries.",
+"battles": [],
 "check": true
 },
 {
@@ -2263,6 +2392,37 @@
 ]
 },
 {
+"id": "aztec-tarascan",
+"name": "Aztec–Tarascan War",
+"start": 1476,
+"end": 1477,
+"sides": [
+[
+{
+"n": "Tarascan State",
+"from": 1476,
+"to": 1477
+}
+],
+[
+{
+"n": "Aztec Empire",
+"from": 1476,
+"to": 1477
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Aztecs invaded the Tarascan kingdom to their west.",
+"changed": "The Tarascans won; the border held until the Spanish came.",
+"battles": [],
+"check": true
+},
+{
 "id": "italian-wars",
 "name": "Italian Wars",
 "start": 1494,
@@ -2376,6 +2536,37 @@
 "battles": []
 },
 {
+"id": "spanish-maya",
+"name": "Spanish conquest of the Maya",
+"start": 1524,
+"end": 1697,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1524,
+"to": 1697
+}
+],
+[
+{
+"n": "Maya states",
+"from": 1524,
+"to": 1697
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Spain's conquest of the Maya kingdoms of Yucatán and Guatemala.",
+"changed": "The last Maya kingdom, Nojpetén, fell in 1697.",
+"battles": [],
+"check": true
+},
+{
 "id": "mughal-delhi",
 "name": "Mughal conquest of the Delhi Sultanate",
 "start": 1526,
@@ -2448,6 +2639,78 @@
 ]
 },
 {
+"id": "ethiopian-adal",
+"name": "Ethiopian–Adal War",
+"start": 1529,
+"end": 1543,
+"sides": [
+[
+{
+"n": "Ethiopian Empire",
+"from": 1529,
+"to": 1543
+},
+{
+"n": "Portugal",
+"from": 1541,
+"to": 1543
+}
+],
+[
+{
+"n": "Adal Sultanate",
+"from": 1529,
+"to": 1543
+},
+{
+"n": "Ottoman Empire",
+"from": 1541,
+"to": 1543
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Imam Ahmad ibn Ibrahim of Adal invaded the Ethiopian highlands.",
+"changed": "Ethiopia survived after Ahmad was killed at Wayna Daga (1543).",
+"battles": [],
+"check": true
+},
+{
+"id": "inca-civil",
+"name": "Inca Civil War",
+"start": 1529,
+"end": 1532,
+"sides": [
+[
+{
+"n": "Atahualpa",
+"from": 1529,
+"to": 1532
+}
+],
+[
+{
+"n": "Huáscar",
+"from": 1529,
+"to": 1532
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Two sons of the Inca Huayna Capac fought for the throne.",
+"changed": "Atahualpa won, just as the Spanish arrived.",
+"battles": [],
+"check": true
+},
+{
 "id": "spanish-inca",
 "name": "Spanish conquest of the Inca Empire",
 "start": 1532,
@@ -2488,6 +2751,37 @@
 "battles": [
 "Q1425362"
 ]
+},
+{
+"id": "arauco",
+"name": "Arauco War",
+"start": 1536,
+"end": 1818,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1536,
+"to": 1818
+}
+],
+[
+{
+"n": "Mapuche",
+"from": 1536,
+"to": 1818
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Spain against the Mapuche in southern Chile.",
+"changed": "The Mapuche kept their land south of the Biobío.",
+"battles": [],
+"check": true
 },
 {
 "id": "sekigahara",
@@ -2620,6 +2914,37 @@
 "battles": [
 "H-BattleofGravelines"
 ]
+},
+{
+"id": "songhai-morocco",
+"name": "Moroccan invasion of the Songhai Empire",
+"start": 1590,
+"end": 1591,
+"sides": [
+[
+{
+"n": "Saadi Morocco",
+"from": 1590,
+"to": 1591
+}
+],
+[
+{
+"n": "Songhai Empire",
+"from": 1590,
+"to": 1591
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Morocco wanted the gold trade of the Niger.",
+"changed": "Songhai fell after Tondibi (1591); its cities came under Moroccan pashas.",
+"battles": [],
+"check": true
 },
 {
 "id": "imjin",
@@ -2827,6 +3152,83 @@
 "battles": [
 "Q949724"
 ],
+"check": true
+},
+{
+"id": "king-philip",
+"name": "King Philip's War",
+"start": 1675,
+"end": 1676,
+"sides": [
+[
+{
+"n": "New England colonies",
+"from": 1675,
+"to": 1676
+},
+{
+"n": "Mohegan and Pequot allies",
+"from": 1675,
+"to": 1676
+}
+],
+[
+{
+"n": "Wampanoag",
+"from": 1675,
+"to": 1676
+},
+{
+"n": "Narragansett",
+"from": 1675,
+"to": 1676
+},
+{
+"n": "Nipmuck",
+"from": 1675,
+"to": 1676
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Native peoples led by Metacom (King Philip) against English settlement.",
+"changed": "Native power in southern New England was broken.",
+"battles": [],
+"check": true
+},
+{
+"id": "pueblo-revolt",
+"name": "Pueblo Revolt",
+"start": 1680,
+"end": 1692,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1680,
+"to": 1692
+}
+],
+[
+{
+"n": "Pueblo peoples",
+"from": 1680,
+"to": 1692
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Pueblo peoples drove the Spanish out of New Mexico (1680).",
+"changed": "The Spanish returned in 1692.",
+"battles": [],
 "check": true
 },
 {
@@ -3140,6 +3542,37 @@
 "battles": [
 "Q311726"
 ],
+"check": true
+},
+{
+"id": "pontiac",
+"name": "Pontiac's War",
+"start": 1763,
+"end": 1766,
+"sides": [
+[
+{
+"n": "Great Britain",
+"from": 1763,
+"to": 1766
+}
+],
+[
+{
+"n": "Native nations of the Great Lakes",
+"from": 1763,
+"to": 1766
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Native nations against British rule after the Seven Years' War.",
+"changed": "Britain limited settlement west of the Appalachians (1763 Proclamation).",
+"battles": [],
 "check": true
 },
 {
@@ -3471,6 +3904,37 @@
 "check": true
 },
 {
+"id": "tecumseh",
+"name": "Tecumseh's War",
+"start": 1810,
+"end": 1813,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1810,
+"to": 1813
+}
+],
+[
+{
+"n": "Tecumseh's confederacy",
+"from": 1810,
+"to": 1813
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "A Native confederacy against American settlement in the Northwest.",
+"changed": "Tecumseh was killed at the Thames (1813).",
+"battles": [],
+"check": true
+},
+{
 "id": "1812",
 "name": "War of 1812",
 "start": 1812,
@@ -3514,6 +3978,37 @@
 "battles": [
 "Q41894"
 ],
+"check": true
+},
+{
+"id": "seminole",
+"name": "Seminole Wars",
+"start": 1816,
+"end": 1858,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1816,
+"to": 1858
+}
+],
+[
+{
+"n": "Seminole",
+"from": 1816,
+"to": 1858
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Wars over Florida and the removal of the Seminole.",
+"changed": "Most Seminole were moved west; some stayed in the Everglades.",
+"battles": [],
 "check": true
 },
 {
@@ -3567,6 +4062,37 @@
 "battles": [
 "Q238440"
 ]
+},
+{
+"id": "anglo-ashanti",
+"name": "Anglo-Ashanti wars",
+"start": 1824,
+"end": 1900,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1824,
+"to": 1900
+}
+],
+[
+{
+"n": "Ashanti Empire",
+"from": 1824,
+"to": 1900
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Control of the Gold Coast's trade.",
+"changed": "Ashanti was annexed to the Gold Coast colony (1902).",
+"battles": [],
+"check": true
 },
 {
 "id": "texas",
@@ -3663,6 +4189,52 @@
 "why": "China's ban on the British opium trade.",
 "changed": "Hong Kong was ceded to Britain; five ports opened to trade.",
 "battles": []
+},
+{
+"id": "guerra-grande",
+"name": "Uruguayan Civil War (Guerra Grande)",
+"start": 1839,
+"end": 1851,
+"sides": [
+[
+{
+"n": "Colorados",
+"from": 1839,
+"to": 1851
+},
+{
+"n": "Brazil",
+"from": 1839,
+"to": 1851
+},
+{
+"n": "France and Britain",
+"from": 1839,
+"to": 1851
+}
+],
+[
+{
+"n": "Blancos",
+"from": 1839,
+"to": 1851
+},
+{
+"n": "Argentina (Rosas)",
+"from": 1839,
+"to": 1851
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Uruguay's two parties, with Argentina and Brazil taking sides.",
+"changed": "Uruguay stayed independent; Rosas fell in Argentina soon after.",
+"battles": [],
+"check": true
 },
 {
 "id": "nz-wars",
@@ -4258,6 +4830,37 @@
 "battles": []
 },
 {
+"id": "first-boer",
+"name": "First Boer War",
+"start": 1880,
+"end": 1881,
+"sides": [
+[
+{
+"n": "South African Republic (Transvaal)",
+"from": 1880,
+"to": 1881
+}
+],
+[
+{
+"n": "United Kingdom",
+"from": 1880,
+"to": 1881
+}
+]
+],
+"win": "a",
+"treaty": "Pretoria Convention",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The Transvaal Boers rose against British annexation.",
+"changed": "The Transvaal regained self-government (Pretoria Convention, 1881).",
+"battles": [],
+"check": true
+},
+{
 "id": "mahdist",
 "name": "Mahdist War",
 "start": 1881,
@@ -4324,6 +4927,42 @@
 "why": "Influence over Korea.",
 "changed": "Taiwan was ceded to Japan; Korea left China's orbit.",
 "battles": []
+},
+{
+"id": "cuban-independence",
+"name": "Cuban War of Independence",
+"start": 1895,
+"end": 1898,
+"sides": [
+[
+{
+"n": "Cuban rebels",
+"from": 1895,
+"to": 1898
+},
+{
+"n": "United States",
+"from": 1898,
+"to": 1898
+}
+],
+[
+{
+"n": "Spain",
+"from": 1895,
+"to": 1898
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Caribbean",
+"why": "Cuba's last war for independence from Spain.",
+"changed": "Spain left Cuba after the Spanish–American War (1898).",
+"battles": [],
+"check": true
 },
 {
 "id": "adwa",
@@ -4393,6 +5032,37 @@
 "battles": []
 },
 {
+"id": "acre",
+"name": "Acre War",
+"start": 1899,
+"end": 1903,
+"sides": [
+[
+{
+"n": "Brazil (Acre settlers)",
+"from": 1899,
+"to": 1903
+}
+],
+[
+{
+"n": "Bolivia",
+"from": 1899,
+"to": 1903
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Petrópolis",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Brazilian rubber tappers in Bolivian Acre.",
+"changed": "Bolivia sold Acre to Brazil (Treaty of Petrópolis, 1903).",
+"battles": [],
+"check": true
+},
+{
 "id": "boer-second",
 "name": "Second Boer War",
 "start": 1899,
@@ -4432,6 +5102,73 @@
 "check": true
 },
 {
+"id": "thousand-days",
+"name": "Thousand Days' War",
+"start": 1899,
+"end": 1902,
+"sides": [
+[
+{
+"n": "Colombian Conservative government",
+"from": 1899,
+"to": 1902
+}
+],
+[
+{
+"n": "Liberals",
+"from": 1899,
+"to": 1902
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Liberals rose against the Conservative government.",
+"changed": "Colombia was weakened; Panama broke away in 1903.",
+"battles": [],
+"check": true
+},
+{
+"id": "herero-nama",
+"name": "Herero and Nama War",
+"start": 1904,
+"end": 1908,
+"sides": [
+[
+{
+"n": "German Empire",
+"from": 1904,
+"to": 1908
+}
+],
+[
+{
+"n": "Herero",
+"from": 1904,
+"to": 1908
+},
+{
+"n": "Nama",
+"from": 1904,
+"to": 1908
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The Herero and Nama rose against German colonial rule in South West Africa.",
+"changed": "Most of the Herero and about half of the Nama died; Germany later called it a genocide (2021).",
+"battles": [],
+"check": true
+},
+{
 "id": "russo-japanese",
 "name": "Russo-Japanese War",
 "start": 1904,
@@ -4466,6 +5203,68 @@
 "Q208127",
 "Q384091"
 ],
+"check": true
+},
+{
+"id": "maji-maji",
+"name": "Maji Maji Rebellion",
+"start": 1905,
+"end": 1907,
+"sides": [
+[
+{
+"n": "German Empire",
+"from": 1905,
+"to": 1907
+}
+],
+[
+{
+"n": "Maji Maji rebels",
+"from": 1905,
+"to": 1907
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A rising against forced cotton growing in German East Africa.",
+"changed": "The rising was crushed; famine followed in the south of today's Tanzania.",
+"battles": [],
+"check": true
+},
+{
+"id": "mexican-revolution",
+"name": "Mexican Revolution",
+"start": 1910,
+"end": 1920,
+"sides": [
+[
+{
+"n": "Revolutionaries (Madero, Carranza, Villa, Zapata)",
+"from": 1910,
+"to": 1920
+}
+],
+[
+{
+"n": "Federal governments (Díaz, Huerta)",
+"from": 1910,
+"to": 1920
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "A revolt against Porfirio Díaz grew into a long civil war.",
+"changed": "The 1917 Constitution; the party that ruled Mexico until 2000 grew out of it.",
+"battles": [],
 "check": true
 },
 {
@@ -4747,6 +5546,73 @@
 "battles": []
 },
 {
+"id": "rif",
+"name": "Rif War",
+"start": 1921,
+"end": 1926,
+"sides": [
+[
+{
+"n": "Spain",
+"from": 1921,
+"to": 1926
+},
+{
+"n": "France",
+"from": 1925,
+"to": 1926
+}
+],
+[
+{
+"n": "Republic of the Rif",
+"from": 1921,
+"to": 1926
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The Berbers of the Rif rose against Spanish rule in northern Morocco.",
+"changed": "Abd el-Krim surrendered in 1926; the Rif stayed Spanish.",
+"battles": [],
+"check": true
+},
+{
+"id": "cristero",
+"name": "Cristero War",
+"start": 1926,
+"end": 1929,
+"sides": [
+[
+{
+"n": "Mexican government",
+"from": 1926,
+"to": 1929
+}
+],
+[
+{
+"n": "Cristeros",
+"from": 1926,
+"to": 1929
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Catholics rose against laws limiting the Church.",
+"changed": "A truce in 1929; the laws stayed but weren't enforced.",
+"battles": [],
+"check": true
+},
+{
 "id": "chinese-civil",
 "name": "Chinese Civil War",
 "start": 1927,
@@ -4811,6 +5677,37 @@
 "region": "South America",
 "why": "The Gran Chaco region, thought to hold oil.",
 "changed": "Paraguay gained most of the Chaco.",
+"battles": [],
+"check": true
+},
+{
+"id": "leticia",
+"name": "Colombia–Peru War",
+"start": 1932,
+"end": 1933,
+"sides": [
+[
+{
+"n": "Colombia",
+"from": 1932,
+"to": 1933
+}
+],
+[
+{
+"n": "Peru",
+"from": 1932,
+"to": 1933
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "A dispute over Leticia on the Amazon.",
+"changed": "Leticia went back to Colombia.",
 "battles": [],
 "check": true
 },
@@ -5195,6 +6092,37 @@
 "check": true
 },
 {
+"id": "ecuador-peru-1941",
+"name": "Ecuadorian–Peruvian War",
+"start": 1941,
+"end": 1941,
+"sides": [
+[
+{
+"n": "Peru",
+"from": 1941,
+"to": 1941
+}
+],
+[
+{
+"n": "Ecuador",
+"from": 1941,
+"to": 1941
+}
+]
+],
+"win": "a",
+"treaty": "Rio Protocol",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "A long border dispute in the Amazon.",
+"changed": "The Rio Protocol (1942) gave Peru most of the disputed land.",
+"battles": [],
+"check": true
+},
+{
 "id": "first-indochina",
 "name": "First Indochina War",
 "start": 1946,
@@ -5373,6 +6301,73 @@
 "check": true
 },
 {
+"id": "mau-mau",
+"name": "Mau Mau uprising",
+"start": 1952,
+"end": 1960,
+"sides": [
+[
+{
+"n": "United Kingdom",
+"from": 1952,
+"to": 1960
+},
+{
+"n": "Kenya Colony",
+"from": 1952,
+"to": 1960
+}
+],
+[
+{
+"n": "Mau Mau (Kenya Land and Freedom Army)",
+"from": 1952,
+"to": 1960
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A rising over land and colonial rule in Kenya.",
+"changed": "The rising was defeated, but Kenya became independent in 1963.",
+"battles": [],
+"check": true
+},
+{
+"id": "cuban-revolution",
+"name": "Cuban Revolution",
+"start": 1953,
+"end": 1959,
+"sides": [
+[
+{
+"n": "26th of July Movement",
+"from": 1953,
+"to": 1959
+}
+],
+[
+{
+"n": "Batista government",
+"from": 1953,
+"to": 1959
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Caribbean",
+"why": "Fidel Castro's rebels against the dictator Fulgencio Batista.",
+"changed": "Castro took power in January 1959.",
+"battles": [],
+"check": true
+},
+{
 "id": "algerian",
 "name": "Algerian War",
 "start": 1954,
@@ -5523,6 +6518,37 @@
 "battles": []
 },
 {
+"id": "guatemalan-civil",
+"name": "Guatemalan Civil War",
+"start": 1960,
+"end": 1996,
+"sides": [
+[
+{
+"n": "Guatemalan government",
+"from": 1960,
+"to": 1996
+}
+],
+[
+{
+"n": "Left-wing guerrillas (URNG)",
+"from": 1960,
+"to": 1996
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Peace Accords",
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Left-wing rebels against military governments.",
+"changed": "Peace accords in 1996.",
+"battles": [],
+"check": true
+},
+{
 "id": "angolan-independence",
 "name": "Angolan War of Independence",
 "start": 1961,
@@ -5596,6 +6622,37 @@
 "check": true
 },
 {
+"id": "eritrean-independence",
+"name": "Eritrean War of Independence",
+"start": 1961,
+"end": 1991,
+"sides": [
+[
+{
+"n": "Eritrean People's Liberation Front",
+"from": 1961,
+"to": 1991
+}
+],
+[
+{
+"n": "Ethiopia",
+"from": 1961,
+"to": 1991
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Eritreans fought Ethiopia's annexation.",
+"changed": "Eritrea became independent in 1993.",
+"battles": [],
+"check": true
+},
+{
 "id": "sino-indian",
 "name": "Sino-Indian War",
 "start": 1962,
@@ -5624,6 +6681,109 @@
 "why": "The disputed Himalayan border.",
 "changed": "China kept Aksai Chin.",
 "battles": []
+},
+{
+"id": "colombian-conflict",
+"name": "Colombian conflict (FARC)",
+"start": 1964,
+"end": 2016,
+"sides": [
+[
+{
+"n": "Colombian government",
+"from": 1964,
+"to": 2016
+}
+],
+[
+{
+"n": "FARC",
+"from": 1964,
+"to": 2016
+},
+{
+"n": "ELN and others",
+"from": 1964,
+"to": 2016
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Peace agreement with FARC",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "Left-wing guerrillas, paramilitaries and the state, fuelled by the drug trade.",
+"changed": "A peace deal with FARC (2016); other groups fight on.",
+"battles": [],
+"check": true
+},
+{
+"id": "mozambique-independence",
+"name": "Mozambican War of Independence",
+"start": 1964,
+"end": 1974,
+"sides": [
+[
+{
+"n": "FRELIMO",
+"from": 1964,
+"to": 1974
+}
+],
+[
+{
+"n": "Portugal",
+"from": 1964,
+"to": 1974
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "FRELIMO fought for independence from Portugal.",
+"changed": "Mozambique became independent in 1975 after Portugal's Carnation Revolution.",
+"battles": [],
+"check": true
+},
+{
+"id": "rhodesian-bush",
+"name": "Rhodesian Bush War",
+"start": 1964,
+"end": 1979,
+"sides": [
+[
+{
+"n": "ZANU",
+"from": 1964,
+"to": 1979
+},
+{
+"n": "ZAPU",
+"from": 1964,
+"to": 1979
+}
+],
+[
+{
+"n": "Rhodesia",
+"from": 1964,
+"to": 1979
+}
+]
+],
+"win": "a",
+"treaty": "Lancaster House Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Black nationalist movements against white minority rule.",
+"changed": "Zimbabwe became independent in 1980.",
+"battles": [],
+"check": true
 },
 {
 "id": "biafra",
@@ -5700,6 +6860,37 @@
 "battles": []
 },
 {
+"id": "football-war",
+"name": "Football War",
+"start": 1969,
+"end": 1969,
+"sides": [
+[
+{
+"n": "El Salvador",
+"from": 1969,
+"to": 1969
+}
+],
+[
+{
+"n": "Honduras",
+"from": 1969,
+"to": 1969
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Tension over migration, sparked by World Cup qualifying matches.",
+"changed": "A ceasefire after four days.",
+"battles": [],
+"check": true
+},
+{
 "id": "bangladesh",
 "name": "Bangladesh Liberation War",
 "start": 1971,
@@ -5774,6 +6965,284 @@
 "battles": []
 },
 {
+"id": "ethiopian-civil",
+"name": "Ethiopian Civil War",
+"start": 1974,
+"end": 1991,
+"sides": [
+[
+{
+"n": "EPRDF",
+"from": 1974,
+"to": 1991
+},
+{
+"n": "EPLF",
+"from": 1974,
+"to": 1991
+}
+],
+[
+{
+"n": "Derg",
+"from": 1974,
+"to": 1991
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Rebel movements against the Derg military government.",
+"changed": "The Derg fell in 1991.",
+"battles": [],
+"check": true
+},
+{
+"id": "angolan-civil",
+"name": "Angolan Civil War",
+"start": 1975,
+"end": 2002,
+"sides": [
+[
+{
+"n": "MPLA",
+"from": 1975,
+"to": 2002
+}
+],
+[
+{
+"n": "UNITA",
+"from": 1975,
+"to": 2002
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Rival independence movements fought for Angola, backed by the Cold War powers.",
+"changed": "The MPLA government won after Jonas Savimbi was killed (2002).",
+"battles": [],
+"check": true
+},
+{
+"id": "mozambican-civil",
+"name": "Mozambican Civil War",
+"start": 1977,
+"end": 1992,
+"sides": [
+[
+{
+"n": "FRELIMO government",
+"from": 1977,
+"to": 1992
+}
+],
+[
+{
+"n": "RENAMO",
+"from": 1977,
+"to": 1992
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Rome General Peace Accords",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "RENAMO, backed by Rhodesia and South Africa, against the FRELIMO government.",
+"changed": "A peace deal (Rome, 1992) and multi-party elections.",
+"battles": [],
+"check": true
+},
+{
+"id": "ogaden",
+"name": "Ogaden War",
+"start": 1977,
+"end": 1978,
+"sides": [
+[
+{
+"n": "Ethiopia",
+"from": 1977,
+"to": 1978
+},
+{
+"n": "Cuba",
+"from": 1977,
+"to": 1978
+},
+{
+"n": "Soviet Union",
+"from": 1977,
+"to": 1978
+}
+],
+[
+{
+"n": "Somalia",
+"from": 1977,
+"to": 1978
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Somalia invaded Ethiopia's Ogaden, home to many Somalis.",
+"changed": "Somalia withdrew; its defeat weakened Siad Barre's government.",
+"battles": [],
+"check": true
+},
+{
+"id": "chad-libya",
+"name": "Chadian–Libyan War",
+"start": 1978,
+"end": 1987,
+"sides": [
+[
+{
+"n": "Chad",
+"from": 1978,
+"to": 1987
+},
+{
+"n": "France",
+"from": 1978,
+"to": 1987
+}
+],
+[
+{
+"n": "Libya",
+"from": 1978,
+"to": 1987
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Libya intervened in Chad's civil war and held the Aouzou Strip.",
+"changed": "Chad drove Libya out in the 'Toyota War' (1987).",
+"battles": [],
+"check": true
+},
+{
+"id": "nicaraguan-revolution",
+"name": "Nicaraguan Revolution",
+"start": 1978,
+"end": 1979,
+"sides": [
+[
+{
+"n": "Sandinistas (FSLN)",
+"from": 1978,
+"to": 1979
+}
+],
+[
+{
+"n": "Somoza government",
+"from": 1978,
+"to": 1979
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The Sandinistas against the Somoza dictatorship.",
+"changed": "The Somozas fell in July 1979.",
+"battles": [],
+"check": true
+},
+{
+"id": "uganda-tanzania",
+"name": "Uganda–Tanzania War",
+"start": 1978,
+"end": 1979,
+"sides": [
+[
+{
+"n": "Tanzania",
+"from": 1978,
+"to": 1979
+},
+{
+"n": "Ugandan exiles",
+"from": 1978,
+"to": 1979
+}
+],
+[
+{
+"n": "Uganda",
+"from": 1978,
+"to": 1979
+},
+{
+"n": "Libya",
+"from": 1978,
+"to": 1979
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Idi Amin's Uganda invaded Tanzania's Kagera region.",
+"changed": "Tanzania took Kampala; Idi Amin fled.",
+"battles": [],
+"check": true
+},
+{
+"id": "salvadoran-civil",
+"name": "Salvadoran Civil War",
+"start": 1979,
+"end": 1992,
+"sides": [
+[
+{
+"n": "Salvadoran government",
+"from": 1979,
+"to": 1992
+}
+],
+[
+{
+"n": "FMLN",
+"from": 1979,
+"to": 1992
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Chapultepec Peace Accords",
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "Left-wing guerrillas against the military-led government.",
+"changed": "The Chapultepec Peace Accords (1992).",
+"battles": [],
+"check": true
+},
+{
 "id": "soviet-afghan",
 "name": "Soviet–Afghan War",
 "start": 1979,
@@ -5813,6 +7282,42 @@
 "check": true
 },
 {
+"id": "peru-internal",
+"name": "Internal conflict in Peru",
+"start": 1980,
+"end": 2000,
+"sides": [
+[
+{
+"n": "Peruvian government",
+"from": 1980,
+"to": 2000
+}
+],
+[
+{
+"n": "Shining Path",
+"from": 1980,
+"to": 2000
+},
+{
+"n": "MRTA",
+"from": 1980,
+"to": 2000
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "The Maoist Shining Path's war on the state.",
+"changed": "Its leader Abimael Guzmán was captured in 1992.",
+"battles": [],
+"check": true
+},
+{
 "id": "iran-iraq",
 "name": "Iran–Iraq War",
 "start": 1980,
@@ -5843,6 +7348,37 @@
 "region": "Middle East",
 "why": "Iraq's invasion of Iran.",
 "changed": "Borders unchanged.",
+"battles": [],
+"check": true
+},
+{
+"id": "contra",
+"name": "Contra War",
+"start": 1981,
+"end": 1990,
+"sides": [
+[
+{
+"n": "Sandinista government",
+"from": 1981,
+"to": 1990
+}
+],
+[
+{
+"n": "Contras (backed by the United States)",
+"from": 1981,
+"to": 1990
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "US-backed rebels against Nicaragua's Sandinista government.",
+"changed": "Elections in 1990 that the Sandinistas lost.",
 "battles": [],
 "check": true
 },
@@ -5880,6 +7416,99 @@
 "battles": [
 "Q2641750"
 ]
+},
+{
+"id": "second-sudanese",
+"name": "Second Sudanese Civil War",
+"start": 1983,
+"end": 2005,
+"sides": [
+[
+{
+"n": "Sudan People's Liberation Army",
+"from": 1983,
+"to": 2005
+}
+],
+[
+{
+"n": "Sudan",
+"from": 1983,
+"to": 2005
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Comprehensive Peace Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Southern Sudan against the government in Khartoum.",
+"changed": "A 2005 peace deal; South Sudan became independent in 2011.",
+"battles": [],
+"check": true
+},
+{
+"id": "liberian-civil",
+"name": "Liberian civil wars",
+"start": 1989,
+"end": 2003,
+"sides": [
+[
+{
+"n": "Rival armed factions",
+"from": 1989,
+"to": 2003
+}
+],
+[
+{
+"n": "Liberian governments",
+"from": 1989,
+"to": 2003
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Accra Comprehensive Peace Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Charles Taylor's rising and the wars that followed.",
+"changed": "Taylor went into exile (2003) and was later convicted of war crimes.",
+"battles": [],
+"check": true
+},
+{
+"id": "panama-1989",
+"name": "United States invasion of Panama",
+"start": 1989,
+"end": 1990,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1989,
+"to": 1990
+}
+],
+[
+{
+"n": "Panama (Noriega)",
+"from": 1989,
+"to": 1990
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The United States removed Manuel Noriega.",
+"changed": "Noriega was taken to the United States for trial.",
+"battles": [],
+"check": true
 },
 {
 "id": "gulf",
@@ -5950,6 +7579,109 @@
 "battles": [
 "Q1402530"
 ],
+"check": true
+},
+{
+"id": "rwandan-civil",
+"name": "Rwandan Civil War",
+"start": 1990,
+"end": 1994,
+"sides": [
+[
+{
+"n": "Rwandan Patriotic Front",
+"from": 1990,
+"to": 1994
+}
+],
+[
+{
+"n": "Rwandan government",
+"from": 1990,
+"to": 1994
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The RPF, mostly Tutsi exiles, invaded from Uganda.",
+"changed": "The RPF took power in July 1994, ending the genocide against the Tutsi.",
+"battles": [],
+"check": true
+},
+{
+"id": "algerian-civil",
+"name": "Algerian Civil War",
+"start": 1991,
+"end": 2002,
+"sides": [
+[
+{
+"n": "Algerian government",
+"from": 1991,
+"to": 2002
+}
+],
+[
+{
+"n": "Islamist armed groups (GIA, AIS)",
+"from": 1991,
+"to": 2002
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The army cancelled elections the Islamic Salvation Front was winning.",
+"changed": "The armed groups were defeated or disarmed.",
+"battles": [],
+"check": true
+},
+{
+"id": "sierra-leone",
+"name": "Sierra Leone Civil War",
+"start": 1991,
+"end": 2002,
+"sides": [
+[
+{
+"n": "Sierra Leone government",
+"from": 1991,
+"to": 2002
+},
+{
+"n": "ECOMOG",
+"from": 1991,
+"to": 2002
+},
+{
+"n": "United Kingdom",
+"from": 2000,
+"to": 2002
+}
+],
+[
+{
+"n": "Revolutionary United Front",
+"from": 1991,
+"to": 2002
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The RUF rebellion, fuelled by diamonds.",
+"changed": "The RUF was disarmed; a UN-backed court tried its leaders.",
+"battles": [],
 "check": true
 },
 {
@@ -6025,6 +7757,37 @@
 "check": true
 },
 {
+"id": "cenepa",
+"name": "Cenepa War",
+"start": 1995,
+"end": 1995,
+"sides": [
+[
+{
+"n": "Ecuador",
+"from": 1995,
+"to": 1995
+}
+],
+[
+{
+"n": "Peru",
+"from": 1995,
+"to": 1995
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Brasília Presidential Act",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South America",
+"why": "A border war in the Cordillera del Cóndor.",
+"changed": "A final border treaty in 1998.",
+"battles": [],
+"check": true
+},
+{
 "id": "first-congo",
 "name": "First and Second Congo Wars",
 "start": 1996,
@@ -6085,6 +7848,37 @@
 "region": "Africa",
 "why": "The aftermath of the Rwandan genocide and the fall of Mobutu.",
 "changed": "Mobutu fell (1997); fighting in the east continued.",
+"battles": [],
+"check": true
+},
+{
+"id": "ethiopia-eritrea",
+"name": "Eritrean–Ethiopian War",
+"start": 1998,
+"end": 2000,
+"sides": [
+[
+{
+"n": "Ethiopia",
+"from": 1998,
+"to": 2000
+}
+],
+[
+{
+"n": "Eritrea",
+"from": 1998,
+"to": 2000
+}
+]
+],
+"win": "a",
+"treaty": "Algiers Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A border dispute around Badme.",
+"changed": "Ethiopia gained ground; a 2000 peace deal, then a long stand-off until 2018.",
 "battles": [],
 "check": true
 },
@@ -6187,6 +7981,78 @@
 "check": true
 },
 {
+"id": "darfur",
+"name": "War in Darfur",
+"start": 2003,
+"end": 2020,
+"sides": [
+[
+{
+"n": "Darfur rebel groups",
+"from": 2003,
+"to": 2020
+}
+],
+[
+{
+"n": "Sudan",
+"from": 2003,
+"to": 2020
+},
+{
+"n": "Janjaweed",
+"from": 2003,
+"to": 2020
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Juba Peace Agreement",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Rebels in Darfur against the government, which armed the Janjaweed militias.",
+"changed": "A peace deal (Juba, 2020); fighting returned with the 2023 civil war.",
+"battles": [],
+"check": true
+},
+{
+"id": "libyan-civil-2011",
+"name": "Libyan civil war (2011)",
+"start": 2011,
+"end": 2011,
+"sides": [
+[
+{
+"n": "National Transitional Council",
+"from": 2011,
+"to": 2011
+},
+{
+"n": "NATO",
+"from": 2011,
+"to": 2011
+}
+],
+[
+{
+"n": "Gaddafi government",
+"from": 2011,
+"to": 2011
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "The Arab Spring rising against Muammar Gaddafi.",
+"changed": "Gaddafi was killed in October 2011.",
+"battles": [],
+"check": true
+},
+{
 "id": "syrian-civil",
 "name": "Syrian civil war",
 "start": 2011,
@@ -6247,6 +8113,37 @@
 "region": "Middle East",
 "why": "The government's response to the 2011 protests.",
 "changed": "Bashar al-Assad fled in December 2024 after 13 years of war.",
+"battles": [],
+"check": true
+},
+{
+"id": "south-sudan-civil",
+"name": "South Sudanese Civil War",
+"start": 2013,
+"end": 2020,
+"sides": [
+[
+{
+"n": "SPLM-IO and others",
+"from": 2013,
+"to": 2020
+}
+],
+[
+{
+"n": "South Sudan government",
+"from": 2013,
+"to": 2020
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "A split between President Kiir and Vice-President Machar.",
+"changed": "A unity government was formed in 2020.",
 "battles": [],
 "check": true
 },

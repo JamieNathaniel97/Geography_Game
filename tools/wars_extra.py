@@ -443,3 +443,124 @@ START = {"three-kingdoms": 184}  # (the wars of the end of the Han dynasty: Red 
 for _w in WARS:
     _w["aka"] += ALSO.get(_w["id"], [])
     _w["start"] = START.get(_w["id"], _w["start"])
+
+# ---------------- added 2026-12-12 (N9, batch 2): gaps by region, Africa and the Americas ----------------
+def q(id, name, start, end, a, b, win, region, why, changed, treaty=None, aka=()):
+    """A war added in evening run 2: from the standard reference facts, marked to check."""
+    w(id, name, start, end, a, b, win, treaty, region=region, aka=aka, check=True, why=why, changed=changed)
+
+
+q("kush-egypt", "Kushite conquest of Egypt", -747, -716, ["Kingdom of Kush"], ["Egyptian kingdoms"], "a", "Africa",
+  "Kush, in Nubia, expanded north into a divided Egypt.", "Kushite kings ruled Egypt as its 25th Dynasty.")
+q("aksum-himyar", "Aksumite invasion of Himyar", 518, 525, ["Kingdom of Aksum"], ["Himyarite Kingdom"], "a", "Africa, Middle East",
+  "Aksum crossed the Red Sea after the persecution of Christians in Himyar.", "Southern Arabia (Yemen) came under Aksumite rule.")
+q("maghreb-conquest", "Muslim conquest of the Maghreb", 647, 709, ["Umayyad Caliphate"], ["Byzantine Empire", "Berber kingdoms"], "a", "Africa",
+  "The early caliphate's expansion west from Egypt.", "North Africa became Muslim and Arabic-speaking over the following centuries.")
+q("ethiopian-adal", "Ethiopian–Adal War", 1529, 1543, ["Ethiopian Empire", "Portugal@1541..1543"], ["Adal Sultanate", "Ottoman Empire@1541..1543"], "a", "Africa",
+  "Imam Ahmad ibn Ibrahim of Adal invaded the Ethiopian highlands.", "Ethiopia survived after Ahmad was killed at Wayna Daga (1543).")
+q("songhai-morocco", "Moroccan invasion of the Songhai Empire", 1590, 1591, ["Saadi Morocco"], ["Songhai Empire"], "a", "Africa",
+  "Morocco wanted the gold trade of the Niger.", "Songhai fell after Tondibi (1591); its cities came under Moroccan pashas.")
+q("anglo-ashanti", "Anglo-Ashanti wars", 1824, 1900, ["United Kingdom"], ["Ashanti Empire"], "a", "Africa",
+  "Control of the Gold Coast's trade.", "Ashanti was annexed to the Gold Coast colony (1902).")
+q("first-boer", "First Boer War", 1880, 1881, ["South African Republic (Transvaal)"], ["United Kingdom"], "a", "Africa",
+  "The Transvaal Boers rose against British annexation.", "The Transvaal regained self-government (Pretoria Convention, 1881).", "Pretoria Convention")
+q("herero-nama", "Herero and Nama War", 1904, 1908, ["German Empire"], ["Herero", "Nama"], "a", "Africa",
+  "The Herero and Nama rose against German colonial rule in South West Africa.", "Most of the Herero and about half of the Nama died; Germany later called it a genocide (2021).")
+q("maji-maji", "Maji Maji Rebellion", 1905, 1907, ["German Empire"], ["Maji Maji rebels"], "a", "Africa",
+  "A rising against forced cotton growing in German East Africa.", "The rising was crushed; famine followed in the south of today's Tanzania.")
+q("rif", "Rif War", 1921, 1926, ["Spain", "France@1925"], ["Republic of the Rif"], "a", "Africa",
+  "The Berbers of the Rif rose against Spanish rule in northern Morocco.", "Abd el-Krim surrendered in 1926; the Rif stayed Spanish.")
+q("mau-mau", "Mau Mau uprising", 1952, 1960, ["United Kingdom", "Kenya Colony"], ["Mau Mau (Kenya Land and Freedom Army)"], "a", "Africa",
+  "A rising over land and colonial rule in Kenya.", "The rising was defeated, but Kenya became independent in 1963.")
+q("mozambique-independence", "Mozambican War of Independence", 1964, 1974, ["FRELIMO"], ["Portugal"], "a", "Africa",
+  "FRELIMO fought for independence from Portugal.", "Mozambique became independent in 1975 after Portugal's Carnation Revolution.")
+q("rhodesian-bush", "Rhodesian Bush War", 1964, 1979, ["ZANU", "ZAPU"], ["Rhodesia"], "a", "Africa",
+  "Black nationalist movements against white minority rule.", "Zimbabwe became independent in 1980.", "Lancaster House Agreement")
+q("eritrean-independence", "Eritrean War of Independence", 1961, 1991, ["Eritrean People's Liberation Front"], ["Ethiopia"], "a", "Africa",
+  "Eritreans fought Ethiopia's annexation.", "Eritrea became independent in 1993.")
+q("ethiopian-civil", "Ethiopian Civil War", 1974, 1991, ["EPRDF", "EPLF"], ["Derg"], "a", "Africa",
+  "Rebel movements against the Derg military government.", "The Derg fell in 1991.")
+q("ogaden", "Ogaden War", 1977, 1978, ["Ethiopia", "Cuba", "Soviet Union"], ["Somalia"], "a", "Africa",
+  "Somalia invaded Ethiopia's Ogaden, home to many Somalis.", "Somalia withdrew; its defeat weakened Siad Barre's government.")
+q("angolan-civil", "Angolan Civil War", 1975, 2002, ["MPLA"], ["UNITA"], "a", "Africa",
+  "Rival independence movements fought for Angola, backed by the Cold War powers.", "The MPLA government won after Jonas Savimbi was killed (2002).")
+q("mozambican-civil", "Mozambican Civil War", 1977, 1992, ["FRELIMO government"], ["RENAMO"], "inconclusive", "Africa",
+  "RENAMO, backed by Rhodesia and South Africa, against the FRELIMO government.", "A peace deal (Rome, 1992) and multi-party elections.", "Rome General Peace Accords")
+q("uganda-tanzania", "Uganda–Tanzania War", 1978, 1979, ["Tanzania", "Ugandan exiles"], ["Uganda", "Libya"], "a", "Africa",
+  "Idi Amin's Uganda invaded Tanzania's Kagera region.", "Tanzania took Kampala; Idi Amin fled.")
+q("chad-libya", "Chadian–Libyan War", 1978, 1987, ["Chad", "France"], ["Libya"], "a", "Africa",
+  "Libya intervened in Chad's civil war and held the Aouzou Strip.", "Chad drove Libya out in the 'Toyota War' (1987).")
+q("rwandan-civil", "Rwandan Civil War", 1990, 1994, ["Rwandan Patriotic Front"], ["Rwandan government"], "a", "Africa",
+  "The RPF, mostly Tutsi exiles, invaded from Uganda.", "The RPF took power in July 1994, ending the genocide against the Tutsi.")
+q("sierra-leone", "Sierra Leone Civil War", 1991, 2002, ["Sierra Leone government", "ECOMOG", "United Kingdom@2000"], ["Revolutionary United Front"], "a", "Africa",
+  "The RUF rebellion, fuelled by diamonds.", "The RUF was disarmed; a UN-backed court tried its leaders.")
+q("liberian-civil", "Liberian civil wars", 1989, 2003, ["Rival armed factions"], ["Liberian governments"], "inconclusive", "Africa",
+  "Charles Taylor's rising and the wars that followed.", "Taylor went into exile (2003) and was later convicted of war crimes.", "Accra Comprehensive Peace Agreement")
+q("ethiopia-eritrea", "Eritrean–Ethiopian War", 1998, 2000, ["Ethiopia"], ["Eritrea"], "a", "Africa",
+  "A border dispute around Badme.", "Ethiopia gained ground; a 2000 peace deal, then a long stand-off until 2018.", "Algiers Agreement")
+q("second-sudanese", "Second Sudanese Civil War", 1983, 2005, ["Sudan People's Liberation Army"], ["Sudan"], "inconclusive", "Africa",
+  "Southern Sudan against the government in Khartoum.", "A 2005 peace deal; South Sudan became independent in 2011.", "Comprehensive Peace Agreement")
+q("darfur", "War in Darfur", 2003, 2020, ["Darfur rebel groups"], ["Sudan", "Janjaweed"], "inconclusive", "Africa",
+  "Rebels in Darfur against the government, which armed the Janjaweed militias.", "A peace deal (Juba, 2020); fighting returned with the 2023 civil war.", "Juba Peace Agreement")
+q("libyan-civil-2011", "Libyan civil war (2011)", 2011, 2011, ["National Transitional Council", "NATO"], ["Gaddafi government"], "a", "Africa",
+  "The Arab Spring rising against Muammar Gaddafi.", "Gaddafi was killed in October 2011.")
+q("south-sudan-civil", "South Sudanese Civil War", 2013, 2020, ["SPLM-IO and others"], ["South Sudan government"], "inconclusive", "Africa",
+  "A split between President Kiir and Vice-President Machar.", "A unity government was formed in 2020.")
+q("algerian-civil", "Algerian Civil War", 1991, 2002, ["Algerian government"], ["Islamist armed groups (GIA, AIS)"], "a", "Africa",
+  "The army cancelled elections the Islamic Salvation Front was winning.", "The armed groups were defeated or disarmed.")
+q("tikal-calakmul", "Tikal–Calakmul wars", 537, 695, ["Tikal"], ["Calakmul (Kaan dynasty)"], "a", "North America",
+  "The two greatest Maya city-states fought for supremacy.", "Tikal defeated Calakmul in 695.")
+q("aztec-tarascan", "Aztec–Tarascan War", 1476, 1477, ["Tarascan State"], ["Aztec Empire"], "a", "North America",
+  "The Aztecs invaded the Tarascan kingdom to their west.", "The Tarascans won; the border held until the Spanish came.")
+q("inca-civil", "Inca Civil War", 1529, 1532, ["Atahualpa"], ["Huáscar"], "a", "South America",
+  "Two sons of the Inca Huayna Capac fought for the throne.", "Atahualpa won, just as the Spanish arrived.")
+q("spanish-maya", "Spanish conquest of the Maya", 1524, 1697, ["Spain"], ["Maya states"], "a", "North America",
+  "Spain's conquest of the Maya kingdoms of Yucatán and Guatemala.", "The last Maya kingdom, Nojpetén, fell in 1697.")
+q("arauco", "Arauco War", 1536, 1818, ["Spain"], ["Mapuche"], "inconclusive", "South America",
+  "Spain against the Mapuche in southern Chile.", "The Mapuche kept their land south of the Biobío.")
+q("king-philip", "King Philip's War", 1675, 1676, ["New England colonies", "Mohegan and Pequot allies"], ["Wampanoag", "Narragansett", "Nipmuck"], "a", "North America",
+  "Native peoples led by Metacom (King Philip) against English settlement.", "Native power in southern New England was broken.")
+q("pueblo-revolt", "Pueblo Revolt", 1680, 1692, ["Spain"], ["Pueblo peoples"], "a", "North America",
+  "The Pueblo peoples drove the Spanish out of New Mexico (1680).", "The Spanish returned in 1692.")
+q("pontiac", "Pontiac's War", 1763, 1766, ["Great Britain"], ["Native nations of the Great Lakes"], "inconclusive", "North America",
+  "Native nations against British rule after the Seven Years' War.", "Britain limited settlement west of the Appalachians (1763 Proclamation).")
+q("tecumseh", "Tecumseh's War", 1810, 1813, ["United States"], ["Tecumseh's confederacy"], "a", "North America",
+  "A Native confederacy against American settlement in the Northwest.", "Tecumseh was killed at the Thames (1813).")
+q("seminole", "Seminole Wars", 1816, 1858, ["United States"], ["Seminole"], "a", "North America",
+  "Wars over Florida and the removal of the Seminole.", "Most Seminole were moved west; some stayed in the Everglades.")
+q("cuban-independence", "Cuban War of Independence", 1895, 1898, ["Cuban rebels", "United States@1898"], ["Spain"], "a", "Caribbean",
+  "Cuba's last war for independence from Spain.", "Spain left Cuba after the Spanish–American War (1898).")
+q("mexican-revolution", "Mexican Revolution", 1910, 1920, ["Revolutionaries (Madero, Carranza, Villa, Zapata)"], ["Federal governments (Díaz, Huerta)"], "a", "North America",
+  "A revolt against Porfirio Díaz grew into a long civil war.", "The 1917 Constitution; the party that ruled Mexico until 2000 grew out of it.")
+q("cristero", "Cristero War", 1926, 1929, ["Mexican government"], ["Cristeros"], "inconclusive", "North America",
+  "Catholics rose against laws limiting the Church.", "A truce in 1929; the laws stayed but weren't enforced.")
+q("leticia", "Colombia–Peru War", 1932, 1933, ["Colombia"], ["Peru"], "a", "South America",
+  "A dispute over Leticia on the Amazon.", "Leticia went back to Colombia.")
+q("ecuador-peru-1941", "Ecuadorian–Peruvian War", 1941, 1941, ["Peru"], ["Ecuador"], "a", "South America",
+  "A long border dispute in the Amazon.", "The Rio Protocol (1942) gave Peru most of the disputed land.", "Rio Protocol")
+q("cuban-revolution", "Cuban Revolution", 1953, 1959, ["26th of July Movement"], ["Batista government"], "a", "Caribbean",
+  "Fidel Castro's rebels against the dictator Fulgencio Batista.", "Castro took power in January 1959.")
+q("guatemalan-civil", "Guatemalan Civil War", 1960, 1996, ["Guatemalan government"], ["Left-wing guerrillas (URNG)"], "inconclusive", "North America",
+  "Left-wing rebels against military governments.", "Peace accords in 1996.", "Peace Accords")
+q("colombian-conflict", "Colombian conflict (FARC)", 1964, 2016, ["Colombian government"], ["FARC", "ELN and others"], "inconclusive", "South America",
+  "Left-wing guerrillas, paramilitaries and the state, fuelled by the drug trade.", "A peace deal with FARC (2016); other groups fight on.", "Peace agreement with FARC")
+q("football-war", "Football War", 1969, 1969, ["El Salvador"], ["Honduras"], "inconclusive", "North America",
+  "Tension over migration, sparked by World Cup qualifying matches.", "A ceasefire after four days.")
+q("nicaraguan-revolution", "Nicaraguan Revolution", 1978, 1979, ["Sandinistas (FSLN)"], ["Somoza government"], "a", "North America",
+  "The Sandinistas against the Somoza dictatorship.", "The Somozas fell in July 1979.")
+q("salvadoran-civil", "Salvadoran Civil War", 1979, 1992, ["Salvadoran government"], ["FMLN"], "inconclusive", "North America",
+  "Left-wing guerrillas against the military-led government.", "The Chapultepec Peace Accords (1992).", "Chapultepec Peace Accords")
+q("contra", "Contra War", 1981, 1990, ["Sandinista government"], ["Contras (backed by the United States)"], "inconclusive", "North America",
+  "US-backed rebels against Nicaragua's Sandinista government.", "Elections in 1990 that the Sandinistas lost.")
+q("peru-internal", "Internal conflict in Peru", 1980, 2000, ["Peruvian government"], ["Shining Path", "MRTA"], "a", "South America",
+  "The Maoist Shining Path's war on the state.", "Its leader Abimael Guzmán was captured in 1992.")
+q("panama-1989", "United States invasion of Panama", 1989, 1990, ["United States"], ["Panama (Noriega)"], "a", "North America",
+  "The United States removed Manuel Noriega.", "Noriega was taken to the United States for trial.")
+q("cenepa", "Cenepa War", 1995, 1995, ["Ecuador"], ["Peru"], "inconclusive", "South America",
+  "A border war in the Cordillera del Cóndor.", "A final border treaty in 1998.", "Brasília Presidential Act")
+q("thousand-days", "Thousand Days' War", 1899, 1902, ["Colombian Conservative government"], ["Liberals"], "a", "South America",
+  "Liberals rose against the Conservative government.", "Colombia was weakened; Panama broke away in 1903.")
+q("acre", "Acre War", 1899, 1903, ["Brazil (Acre settlers)"], ["Bolivia"], "a", "South America",
+  "Brazilian rubber tappers in Bolivian Acre.", "Bolivia sold Acre to Brazil (Treaty of Petrópolis, 1903).", "Treaty of Petrópolis")
+q("guerra-grande", "Uruguayan Civil War (Guerra Grande)", 1839, 1851, ["Colorados", "Brazil", "France and Britain"], ["Blancos", "Argentina (Rosas)"], "a", "South America",
+  "Uruguay's two parties, with Argentina and Brazil taking sides.", "Uruguay stayed independent; Rosas fell in Argentina soon after.")
