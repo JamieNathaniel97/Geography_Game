@@ -48,7 +48,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
       range with its source (the Gaza Health Ministry's count and the UN's figures, named as such). Do the same for the
       other ongoing wars (Russia–Ukraine and the rest), and add any war that started since the list was written.
       Update `asOf` to the run's month. Write each finding, with its links and dates, in the review. Commit.
-- [ ] **N2 History mode fixes (the user, 2026-12-12):**
+- [x] **N2 History mode fixes (the user, 2026-12-12):**
   - **Places too specific.** A birth or death place should be the town, city or island, not a building. Napoleon died
     on **Saint Helena** (now "Longwood House"); George Washington was born at **Popes Creek, Westmoreland County,
     Virginia** (now his own "Birthplace National Monument"); Alan Turing was born in **London** (now "Maida Vale", a

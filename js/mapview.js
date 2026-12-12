@@ -488,6 +488,10 @@
     resize() {
       // the layout size: a CSS transform (the magnifying glass scales the map) mustn't change it, or taps miss
       const r = { width: this.canvas.clientWidth, height: this.canvas.clientHeight };
+      // a height-only change (a phone's keyboard opening for a typed answer, the address bar sliding): keep the same
+      // place in the middle at the same scale, so the map doesn't jump away (the user, 2026-12-12)
+      const keep = this.t && this.R0 && Math.abs(Math.max(50, r.width) - this.w) < 0.5 && Math.abs(Math.max(50, r.height) - this.h) >= 0.5
+        ? { mode: this.mode, p: this.t.invert([this.w / 2, this.h / 2]), c: this.centre(), ppd: this.pxPerDeg(), k: this.t.k } : null;
       this.w = Math.max(50, r.width); this.h = Math.max(50, r.height);
       this.dpr = Math.min(window.devicePixelRatio || 1, 2.5);
       this.canvas.width = Math.round(this.w * this.dpr); this.canvas.height = Math.round(this.h * this.dpr);
@@ -498,6 +502,10 @@
       this.globe = d3.geoOrthographic().clipAngle(90).precision(0.3);
       this.zoom.extent([[0, 0], [this.w, this.h]]);
       this.applyMode();
+      if (keep && keep.mode === this.mode) {
+        if (this.mode === "flat") this.setTransform(d3.zoomIdentity.translate(this.w / 2 - keep.k * keep.p[0], this.h / 2 - keep.k * keep.p[1]).scale(keep.k), false);
+        else this.setTransform(this.globeTransform(keep.c[0], keep.c[1], keep.ppd / (this.R0 * RAD)), false);
+      }
     }
 
     // flat base projection at zoom 1: the whole world is exactly the screen width

@@ -167,6 +167,78 @@ def apply(people):
             if t and t[0] != lab:
                 changed.append(f"{p['name']}: {lab} -> {t[0]}"); p[kn] = t[0]; p[kl] = t[1]
     print(f"towns: {len(changed)} places changed to their town")
+    return changed + by_hand(people)
+
+
+# ---- by hand (the user, 2026-12-12: "places too specific: Napoleon died on St Helena, you put the building only;
+# George Washington's birthplace listed as his own memorial; Maida Vale"). The walk above misses places whose parent
+# is an island or a county (Longwood House, the Birthplace National Monument) and districts Wikidata calls
+# settlements (Maida Vale). Every person's places were listed and checked by hand (jobs/EVENING2_REVIEW.md, N2).
+# A district inside a big city becomes the city; a building, estate, street, parish or hospital becomes its town. The
+# old name stays as a detail on the card ("London (Maida Vale)"). Separate towns (Beverly Hills, Bromley, Downe,
+# Neuilly-sur-Seine) and islands, seas and rivers (people who died there) are left as they are.
+CITY = {"London": [-0.1276, 51.5072], "New York City": [-74.006, 40.7128], "Paris": [2.3522, 48.8566], "Tokyo": [139.6917, 35.6895],
+        "Moscow": [37.6173, 55.7558], "Berlin": [13.405, 52.52], "Los Angeles": [-118.2437, 34.0522], "Vienna": [16.3738, 48.2082],
+        "Rome": [12.4964, 41.9028], "Stockholm": [18.0686, 59.3293], "Oslo": [10.7522, 59.9139], "Manchester": [-2.2426, 53.4808],
+        "Montreal": [-73.5673, 45.5017], "Washington, D.C.": [-77.0369, 38.9072], "Copenhagen": [12.5683, 55.6761],
+        "Edinburgh": [-3.1883, 55.9533], "Cardiff": [-3.1791, 51.4816], "Portsmouth": [-1.0872, 50.8198], "Caracas": [-66.9036, 10.4806],
+        "Brussels": [4.3517, 50.8503], "New Delhi": [77.209, 28.6139], "Adelaide": [138.6007, -34.9285], "Omaha": [-95.9345, 41.2565],
+        "Jerusalem": [35.2137, 31.7683], "Nashville": [-86.7816, 36.1627], "Uppsala": [17.6389, 59.8586], "Oxford": [-1.2577, 51.752]}
+DISTRICT = {  # Wikidata's place -> its city
+    "London": ["Kensington", "West Kensington", "Chelsea", "Hampstead", "Hampstead Garden Suburb", "Maida Vale", "Walworth",
+               "Newington Butts", "Tower Hill", "City of Westminster", "Westminster", "City of London", "St Luke's", "Leytonstone",
+               "Pentonville", "Somers Town", "Brixton", "Marylebone", "Spitalfields", "Notting Hill", "Belgravia", "Ealing", "Putney",
+               "Mayfair", "Paddington", "East Finchley", "Deptford", "17 Bruton Street", "27 And 28, Hyde Park Gate Sw7",
+               "London Borough of Camden"],
+    "New York City": ["Manhattan", "Brooklyn", "The Bronx", "Queens", "Q189074"],
+    "Paris": ["Passy"], "Tokyo": ["Honjo", "Ōi", "Seijō", "Shinjuku"], "Moscow": ["Kuntsevo Dacha", "Kolomenskoye", "Zarechye"],
+    "Berlin": ["East Berlin"], "Los Angeles": ["Woodland Hills", "Laurel Canyon", "Westwood", "San Pedro"], "Vienna": ["Vindobona"],
+    "Rome": ["ancient Roma", "Palatine Hill"], "Oslo": ["Vestre Aker", "Ekely", "Rikshospitalet"], "Manchester": ["Cheetham Hill", "Moss Side"],
+    "Montreal": ["Lachine"], "Washington, D.C.": ["Washington metropolitan area"],
+    "Stockholm": ["Hedvig Eleonora parish", "Jakob and Johannes parish", "Katarina church parish", "Högalid Parish", "Gustav Vasa parish"],
+    "Copenhagen": ["Rolighed"], "Edinburgh": ["Simpson Memorial Maternity Hospital"], "Cardiff": ["Llandaff"], "Portsmouth": ["Landport"],
+    "Caracas": ["Hospital Militar de Caracas"], "Brussels": ["Rue Keyenveld – Keienveldstraat"], "New Delhi": ["Gandhi Smriti"],
+    "Adelaide": ["Kensington Park"], "Omaha": ["Gerald R. Ford Birthsite and Gardens"], "Jerusalem": ["Calvary"],
+    "Nashville": ["The Hermitage"], "Uppsala": ["Wik Castle"], "Oxford": ["Beaumont Palace"]}
+PLACE_FIX = {  # Wikidata's place -> [town, lon, lat]
+    "Longwood House": ["Saint Helena", -5.7089, -15.965],
+    "George Washington Birthplace National Monument": ["Popes Creek, Virginia", -76.9208, 38.1857],
+    "Abbotsford House": ["Melrose", -2.718, 55.598], "Ashfield": ["Torquay", -3.5254, 50.4619],
+    "Balmoral Castle": ["Ballater", -3.0378, 57.0496], "Beinn Bhreagh": ["Baddeck", -60.7555, 46.1005],
+    "Childwickbury Manor": ["St Albans", -0.336, 51.752], "Dunfermline Palace": ["Dunfermline", -3.4583, 56.0719],
+    "Dysart Castle": ["Thomastown", -7.137, 52.527], "Greenwich Palace": ["Greenwich", -0.0098, 51.4826],
+    "Richmond Palace": ["Richmond", -0.3037, 51.4613], "White Lodge": ["Richmond", -0.3037, 51.4613],
+    "Kamakahonu": ["Kailua-Kona", -155.9969, 19.64], "Knutstorp Castle": ["Svalöv", 13.1095, 55.9136],
+    "Kohala Historical Sites State Monument": ["Kohala, Hawaii", -155.83, 20.23], "LBJ Ranch House": ["Stonewall, Texas", -98.6567, 30.238],
+    "Linlithgow Palace": ["Linlithgow", -3.6013, 55.9771], "Lismore Castle": ["Lismore", -7.931, 52.137],
+    "Monticello": ["Charlottesville", -78.4767, 38.0293], "Montpelier": ["Orange, Virginia", -78.1111, 38.2454],
+    "Mount Auburn Hospital": ["Cambridge, Massachusetts", -71.1097, 42.3736], "Mount Vernon": ["Mount Vernon, Virginia", -77.0861, 38.7293],
+    "Polhøgda": ["Lysaker", 10.639, 59.91], "Rydal Mount": ["Rydal", -2.981, 54.447],
+    "Sinking Spring Farm": ["Hodgenville, Kentucky", -85.7397, 37.5739], "Stony Batter": ["Mercersburg, Pennsylvania", -77.9036, 39.8279],
+    "Stratford Hall": ["Montross, Virginia", -76.8275, 38.0943], "The Brontë Birthplace": ["Thornton", -1.855, 53.788],
+    "The Chestnuts": ["Guildford", -0.5704, 51.2362], "York Cottage": ["Sandringham", 0.51, 52.829],
+    "Vimmerby Parish": ["Vimmerby", 15.8566, 57.6655], "Fårö parish": ["Fårö", 19.18, 57.92],
+    "Östra Ämtervik church parish": ["Östra Ämtervik", 13.15, 59.73]}
+
+
+def by_hand(people):
+    """The hand table above, on every person; the old name kept as bdet/ddet for the card."""
+    city_of = {d: c for c, ds in DISTRICT.items() for d in ds}
+    changed = []
+    for p in people:
+        for kn, kl, kd in (("bp", "bll", "bdet"), ("dp", "dll", "ddet")):
+            lab = p.get(kn)
+            if lab in city_of:
+                new = [city_of[lab], CITY[city_of[lab]]]
+            elif lab in PLACE_FIX:
+                new = [PLACE_FIX[lab][0], PLACE_FIX[lab][1:]]
+            else:
+                continue
+            if not lab.startswith("Q"):
+                p[kd] = lab
+            p[kn], p[kl] = new
+            changed.append(f"{p['name']}: {lab} -> {new[0]}")
+    print(f"towns by hand: {len(changed)} places")
     return changed
 
 

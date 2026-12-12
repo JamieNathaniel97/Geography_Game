@@ -147,14 +147,17 @@
     $("histCard").hidden = true;
     api.unlockZoom();
     if (cfg.game === "where") api.home();
-    else fitTo(answerPoints(), 0.5);
+    else fitTo(answerPoints(), 0.5, MIN_VIEW);
     if (cfg.game === "which") setupAnswer();
     api.lockZoom(cfg.game === "where");
     prompt();
     api.main.requestDraw();
   }
   function answerPoints() { const x = it(); return cfg.topic === "people" ? [x.bll, x.dll] : [x.ll]; }
-  function fitTo(pts, padFrac, minDeg = 6) {
+  // never closer than this many degrees across, so the land around a place shows where it is (the user, 2026-12-12:
+  // "battles sometimes zoom too much"; it was 4° for the answer, enough to lose the country around a close guess)
+  const MIN_VIEW = 12;
+  function fitTo(pts, padFrac, minDeg = MIN_VIEW) {
     const lons = pts.map(p => p[0]), lats = pts.map(p => p[1]);
     let w = Math.min(...lons), e = Math.max(...lons), s = Math.min(...lats), n = Math.max(...lats);
     const span = Math.max(e - w, n - s, minDeg), pad = span * padFrac;
@@ -205,7 +208,7 @@
     results.push({ item: x, score: s, dist: dists.reduce((a, b) => a + b, 0) / dists.length, hinted });
     phase = "shown";
     api.unlockZoom();
-    fitTo(guesses.concat(answerPoints()), 0.25, 4);
+    fitTo(guesses.concat(answerPoints()), 0.25, MIN_VIEW);
     $("histHint").hidden = true;
     $("target").textContent = `${x.name}: ${dists.map(fmtKm).join(" · ")} → ${s} points${hinted ? " (hint)" : ""}`;
     setScore();
@@ -264,7 +267,8 @@
   function showCard(x) {
     const rows = [];
     if (cfg.topic === "people") {
-      rows.push(["Born", `${x.bp || "?"}, ${yearText(x.born)}`], ["Died", `${x.dp || "?"}, ${yearText(x.died)}`]);
+      const det = (pl, d) => (pl || "?") + (d ? ` (${d})` : ""); // the town, then the building or district ("London (Maida Vale)")
+      rows.push(["Born", `${det(x.bp, x.bdet)}, ${yearText(x.born)}`], ["Died", `${det(x.dp, x.ddet)}, ${yearText(x.died)}`]);
     } else if (cfg.topic === "battles") {
       // who fought, who won, the losses on each side, and the war (from the Wikipedia infobox: tools/history_wiki.py)
       const side = t => (t || "").split(", ")[0].replace(/…$/, "").slice(0, 34);
