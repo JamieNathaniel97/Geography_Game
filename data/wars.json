@@ -5339,14 +5339,51 @@
 ],
 "win": null,
 "treaty": null,
-"deaths": null,
-"src": "Wikipedia",
+"deaths": [
+76000,
+77000
+],
+"src": "Gaza Health Ministry (about 74,800 Palestinians killed by late 2026, a count UN agencies cite as generally reliable) and Israeli figures (about 2,000 Israelis, including 7 October 2023)",
 "region": "Middle East",
 "why": "The Hamas-led attack on Israel of 7 October 2023.",
-"changed": "",
+"changed": "A ceasefire from October 2025 under a 20-point plan, with near-daily Israeli strikes since; Israel holds about two thirds of the Strip (as of late 2026).",
 "battles": [],
 "ongoing": true,
 "asOf": "December 2026",
+"check": true
+},
+{
+"id": "israel-hezbollah-2023",
+"name": "Israel–Hezbollah conflict",
+"start": 2023,
+"end": 2024,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 2023,
+"to": 2024
+}
+],
+[
+{
+"n": "Hezbollah",
+"from": 2023,
+"to": 2024
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Ceasefire of 27 November 2024",
+"deaths": [
+4000,
+5000
+],
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Hezbollah began firing on Israel on 8 October 2023 in support of Hamas.",
+"changed": "Hezbollah's leadership was killed; Israeli troops entered southern Lebanon (2024).",
+"battles": [],
 "check": true
 },
 {
@@ -5380,6 +5417,211 @@
 "region": "Africa",
 "why": "A power struggle between the army and the Rapid Support Forces.",
 "changed": "",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "thailand-cambodia-2025",
+"name": "Cambodia–Thailand border conflict",
+"start": 2025,
+"end": 2025,
+"sides": [
+[
+{
+"n": "Thailand",
+"from": 2025,
+"to": 2025
+}
+],
+[
+{
+"n": "Cambodia",
+"from": 2025,
+"to": 2025
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Ceasefire of 28 July 2025",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Southeast Asia",
+"why": "A dispute over the border and its temples.",
+"changed": "Five days of fighting along the border, then a ceasefire.",
+"battles": [],
+"check": true
+},
+{
+"id": "india-pakistan-2025",
+"name": "India–Pakistan conflict",
+"start": 2025,
+"end": 2025,
+"sides": [
+[
+{
+"n": "India",
+"from": 2025,
+"to": 2025
+}
+],
+[
+{
+"n": "Pakistan",
+"from": 2025,
+"to": 2025
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Ceasefire of 10 May 2025",
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The Pahalgam attack in Kashmir (April 2025).",
+"changed": "Four days of missile, drone and air strikes, then a ceasefire.",
+"battles": [],
+"check": true
+},
+{
+"id": "twelve-day-war",
+"name": "Twelve-Day War",
+"start": 2025,
+"end": 2025,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 2025,
+"to": 2025
+},
+{
+"n": "United States",
+"from": 2025,
+"to": 2025
+}
+],
+[
+{
+"n": "Iran",
+"from": 2025,
+"to": 2025
+}
+]
+],
+"win": "inconclusive",
+"treaty": "Ceasefire of 24 June 2025",
+"deaths": [
+960,
+1100
+],
+"src": "Iran's government (935–1,060 killed in Iran) and Israel (28 killed)",
+"region": "Middle East",
+"why": "Israel's strikes on Iran's nuclear programme (Operation Rising Lion).",
+"changed": "Iran's nuclear sites were bombed, including by the United States.",
+"battles": [],
+"check": true
+},
+{
+"id": "iran-2026",
+"name": "2026 Iran war",
+"start": 2026,
+"end": null,
+"sides": [
+[
+{
+"n": "United States",
+"from": 2026,
+"to": 2026
+},
+{
+"n": "Israel",
+"from": 2026,
+"to": 2026
+}
+],
+[
+{
+"n": "Iran",
+"from": 2026,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "The United States and Israel attacked Iran on 28 February 2026, killing its Supreme Leader, Ali Khamenei.",
+"changed": "A ceasefire from April 2026 broke down in July; strikes have been traded since (as of December 2026).",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "lebanon-2026",
+"name": "2026 Lebanon war",
+"start": 2026,
+"end": null,
+"sides": [
+[
+{
+"n": "Israel",
+"from": 2026,
+"to": 2026
+}
+],
+[
+{
+"n": "Hezbollah",
+"from": 2026,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Hezbollah fired on Israel on 2 March 2026, during the Iran war.",
+"changed": "A temporary ceasefire from 16 April 2026, with Israeli strikes since; Israel holds parts of southern Lebanon.",
+"battles": [],
+"ongoing": true,
+"asOf": "December 2026",
+"check": true
+},
+{
+"id": "afghanistan-pakistan-2026",
+"name": "Afghanistan–Pakistan war",
+"start": 2026,
+"end": null,
+"sides": [
+[
+{
+"n": "Pakistan",
+"from": 2026,
+"to": 2026
+}
+],
+[
+{
+"n": "Afghanistan (Taliban government)",
+"from": 2026,
+"to": 2026
+}
+]
+],
+"win": null,
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Pakistan says the Taliban shelter the Pakistani Taliban (TTP); Pakistan declared \"open war\" on 27 February 2026.",
+"changed": "Border clashes and Pakistani air strikes, including on Kabul and Kandahar.",
 "battles": [],
 "ongoing": true,
 "asOf": "December 2026",

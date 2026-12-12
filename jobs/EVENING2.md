@@ -42,7 +42,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
 ## Queue
 
 - [x] **N0 Setup:** check the disk, swap the worktrees (rule 1), and write the first commit.
-- [ ] **N1 Ongoing wars check (Gaza first):** search current news (several sources, dated) for each war marked
+- [x] **N1 Ongoing wars check (Gaza first):** search current news (several sources, dated) for each war marked
       `ongoing` in `tools/wars_extra.py`, starting with the **Gaza war**: is it still being fought after the October
       2025 ceasefire, or did it end (and if so, when, how, and is there a winner or "inconclusive")? Add a death-toll
       range with its source (the Gaza Health Ministry's count and the UN's figures, named as such). Do the same for the

@@ -335,5 +335,27 @@ w("myanmar-civil", "Myanmar civil war", 2021, None, ["National Unity Government"
   region="Southeast Asia", ongoing=True, check=True, why="The military coup of February 2021.", changed="")
 w("sudan-2023", "Sudanese civil war", 2023, None, ["Sudanese Armed Forces"], ["Rapid Support Forces"], None, deaths=(20000, 150000), region="Africa", ongoing=True, check=True,
   why="A power struggle between the army and the Rapid Support Forces.", changed="")
-w("gaza-2023", "Gaza war", 2023, None, ["Israel"], ["Hamas", "Palestinian Islamic Jihad"], None, region="Middle East", ongoing=True, check=True,
-  why="The Hamas-led attack on Israel of 7 October 2023.", changed="")
+w("gaza-2023", "Gaza war", 2023, None, ["Israel"], ["Hamas", "Palestinian Islamic Jihad"], None, deaths=(76000, 77000),
+  src="Gaza Health Ministry (about 74,800 Palestinians killed by late 2026, a count UN agencies cite as generally reliable) and Israeli figures (about 2,000 Israelis, including 7 October 2023)",
+  region="Middle East", ongoing=True, check=True,
+  why="The Hamas-led attack on Israel of 7 October 2023.",
+  changed="A ceasefire from October 2025 under a 20-point plan, with near-daily Israeli strikes since; Israel holds about two thirds of the Strip (as of late 2026).")
+w("israel-hezbollah-2023", "Israel–Hezbollah conflict", 2023, 2024, ["Israel"], ["Hezbollah"], "inconclusive", "Ceasefire of 27 November 2024",
+  (4000, 5000), region="Middle East", check=True, why="Hezbollah began firing on Israel on 8 October 2023 in support of Hamas.",
+  changed="Hezbollah's leadership was killed; Israeli troops entered southern Lebanon (2024).")
+w("india-pakistan-2025", "India–Pakistan conflict", 2025, 2025, ["India"], ["Pakistan"], "inconclusive", "Ceasefire of 10 May 2025",
+  region="South Asia", check=True, why="The Pahalgam attack in Kashmir (April 2025).", changed="Four days of missile, drone and air strikes, then a ceasefire.")
+w("thailand-cambodia-2025", "Cambodia–Thailand border conflict", 2025, 2025, ["Thailand"], ["Cambodia"], "inconclusive", "Ceasefire of 28 July 2025",
+  region="Southeast Asia", check=True, why="A dispute over the border and its temples.", changed="Five days of fighting along the border, then a ceasefire.")
+w("twelve-day-war", "Twelve-Day War", 2025, 2025, ["Israel", "United States@2025"], ["Iran"], "inconclusive", "Ceasefire of 24 June 2025",
+  (960, 1100), src="Iran's government (935–1,060 killed in Iran) and Israel (28 killed)", region="Middle East", check=True,
+  why="Israel's strikes on Iran's nuclear programme (Operation Rising Lion).", changed="Iran's nuclear sites were bombed, including by the United States.")
+w("iran-2026", "2026 Iran war", 2026, None, ["United States", "Israel"], ["Iran"], None, region="Middle East", ongoing=True, check=True,
+  why="The United States and Israel attacked Iran on 28 February 2026, killing its Supreme Leader, Ali Khamenei.",
+  changed="A ceasefire from April 2026 broke down in July; strikes have been traded since (as of December 2026).")
+w("lebanon-2026", "2026 Lebanon war", 2026, None, ["Israel"], ["Hezbollah"], None, region="Middle East", ongoing=True, check=True,
+  why="Hezbollah fired on Israel on 2 March 2026, during the Iran war.",
+  changed="A temporary ceasefire from 16 April 2026, with Israeli strikes since; Israel holds parts of southern Lebanon.")
+w("afghanistan-pakistan-2026", "Afghanistan–Pakistan war", 2026, None, ["Pakistan"], ["Afghanistan (Taliban government)"], None, region="South Asia",
+  ongoing=True, check=True, why="Pakistan says the Taliban shelter the Pakistani Taliban (TTP); Pakistan declared \"open war\" on 27 February 2026.",
+  changed="Border clashes and Pakistani air strikes, including on Kabul and Kandahar.")
