@@ -1,0 +1,205 @@
+"""The sovereign states of 1914, 1938 and 1960 for the "Countries of YEAR" games (Empires_and_wars.md, T5f; jobs/EVENING2.md
+N7): a hand-checked list, with the names they used then, each made from the time machine's Cliopatria polities (the
+homeland and every colony, protectorate and dominion it ruled: decided 2026-12-12, a colony counts as its ruler) and,
+where Cliopatria has no shape for a state, today's borders from Natural Earth (`iso`: ISO 3166 alpha-3 codes).
+Checked against Wikipedia's "List of sovereign states in 1914 / 1938 / 1960" (2026-12-12). Correlates of War's state
+list was used only to check (its data isn't copied).
+
+Dates: 1914 is the summer of 1914, before the First World War; 1938 is after Austria joined Germany (March 1938) and
+before Czechoslovakia was split (October 1938); 1960 is the end of 1960 (after the year of African independence).
+
+Each state: (id, name then, [other names accepted], [Cliopatria polities], [ISO codes for today's borders], note)
+Used by tools/build_hist_countries.py.
+"""
+
+UK14 = ["United Kingdom", "British Empire", "(British Empire)", "British Colonial Empire", "British Africa", "British Raj",
+        "Commonwealth of Australia", "British Gold Coast", "Trucial States", "Qatar", "Emirate of Kuwait", "Bahrain", "(Bahrain)"]
+
+Y1914 = [
+    ("gbr", "United Kingdom (British Empire)", ["United Kingdom", "British Empire", "Britain", "Great Britain", "UK"], UK14, ["CAN", "NZL", "ZAF", "EGY"],
+     "The British Empire: Britain and Ireland, the dominions (Canada, Australia, New Zealand, South Africa), India and the colonies."),
+    ("fra", "France (French colonial empire)", ["France", "French Empire"], ["French Third Republic", "(French Third Republic)", "French Africa", "French Indochina"], [],
+     "The Third Republic, with French Africa and French Indochina."),
+    ("deu", "German Empire", ["Germany", "German Reich"], ["German Empire", "German Africa"], [], "With its colonies in Africa and the Pacific."),
+    ("rus", "Russian Empire", ["Russia"], ["Russian Empire"], [], ""),
+    ("aut", "Austria-Hungary", ["Austro-Hungarian Empire", "Austria Hungary"], ["Austria-Hungary"], [], ""),
+    ("ita", "Kingdom of Italy", ["Italy"], ["Kingdom of Italy", "Italian Africa"], [], "With Libya, Eritrea and Italian Somaliland."),
+    ("esp", "Kingdom of Spain", ["Spain"], ["Kingdom of Spain", "(Spanish Empire)"], [], "With its African colonies."),
+    ("prt", "Portugal", ["Portuguese Republic"], ["Portuguese Republic"], [], "With Angola, Mozambique and its other colonies."),
+    ("nld", "Netherlands", ["Holland"], ["Netherlands", "(Netherlands)", "Dutch East Indies", "Netherlands Antilles"], [], "With the Dutch East Indies (Indonesia)."),
+    ("bel", "Belgium", [], ["Kingdom of Belgium", "Belgian Congo"], [], "With the Belgian Congo."),
+    ("lux", "Luxembourg", [], ["Luxembourg"], [], ""),
+    ("che", "Switzerland", [], ["Swiss Confederation"], [], ""),
+    ("dnk", "Denmark", [], ["Denmark", "Greenland"], ["ISL"], "With Iceland and Greenland."),
+    ("nor", "Norway", [], ["Kingdom of Norway"], [], ""),
+    ("swe", "Sweden", [], ["Kingdom of Sweden"], [], ""),
+    ("grc", "Greece", [], ["Kingdom of Greece"], [], ""),
+    ("srb", "Serbia", [], ["Kingdom of Serbia"], [], ""),
+    ("mne", "Montenegro", [], ["Kingdom of Montenegro"], [], ""),
+    ("bgr", "Bulgaria", [], ["Kingdom of Bulgaria"], [], ""),
+    ("rou", "Romania", [], ["Kingdom of Romania"], [], ""),
+    ("alb", "Albania", [], ["Albania"], [], "Independent from 1912."),
+    ("tur", "Ottoman Empire", ["Turkey", "Ottomans"], ["Ottoman Empire"], [], ""),
+    ("and", "Andorra", [], ["Principality of Andorra"], [], ""),
+    ("mco", "Monaco", [], ["Kingdom of Monaco"], [], ""),
+    ("lie", "Liechtenstein", [], [], ["LIE"], ""),
+    ("smr", "San Marino", [], [], ["SMR"], ""),
+    ("usa", "United States", ["USA", "America", "United States of America"], ["United States of America"], [], "With the Philippines and its other territories."),
+    ("mex", "Mexico", [], [], ["MEX"], "In revolution (1910–1920)."),
+    ("gtm", "Guatemala", [], ["Guatemala"], [], ""), ("hnd", "Honduras", [], ["Honduras"], [], ""),
+    ("slv", "El Salvador", ["Salvador"], ["Republic of El Salvador"], [], ""), ("nic", "Nicaragua", [], ["Republic of Nicaragua"], [], ""),
+    ("cri", "Costa Rica", [], ["Republic of Costa Rica"], [], ""), ("pan", "Panama", [], ["Republic of Panama"], [], ""),
+    ("cub", "Cuba", [], ["Republic of Cuba"], [], ""), ("hti", "Haiti", [], ["Republic of Haiti"], [], ""),
+    ("dom", "Dominican Republic", [], ["Dominican Republic"], [], ""),
+    ("col", "Colombia", [], ["Republic of Colombia"], [], ""), ("ven", "Venezuela", [], ["Venezuela"], [], ""),
+    ("ecu", "Ecuador", [], ["Republic of Ecuador"], [], ""), ("per", "Peru", [], ["Republic of Peru"], [], ""),
+    ("bol", "Bolivia", [], ["Bolivia"], [], ""), ("chl", "Chile", [], ["Republic of Chile"], [], ""),
+    ("arg", "Argentina", [], ["Argentine Republic"], [], ""), ("ury", "Uruguay", [], ["Oriental Republic of Uruguay"], [], ""),
+    ("pry", "Paraguay", [], ["Paraguay"], [], ""), ("bra", "Brazil", [], ["Brazilian Republic"], [], ""),
+    ("chn", "Republic of China", ["China"], ["Republic of China"], [], "From 1912, after the Qing dynasty fell."),
+    ("jpn", "Empire of Japan", ["Japan"], ["Empire of Japan"], [], "With Korea and Taiwan."),
+    ("tha", "Siam", ["Thailand", "Kingdom of Siam"], ["Rattanakosin Kingdom"], [], ""),
+    ("irn", "Persia", ["Iran", "Qajar Persia"], ["Qajar Dynasty"], [], "Ruled by the Qajar dynasty."),
+    ("afg", "Afghanistan", ["Emirate of Afghanistan"], ["Emirate of Afghanistan"], [], ""),
+    ("npl", "Nepal", [], ["Kingdom of Nepal"], [], ""),
+    ("omn", "Muscat and Oman", ["Oman"], ["Sultanate of Muscat and Oman"], [], ""),
+    ("eth", "Ethiopia", ["Abyssinia", "Ethiopian Empire"], ["Ethiopian Empire"], [], ""),
+    ("lbr", "Liberia", [], ["Republic of Liberia"], [], ""),
+]
+
+UK38 = ["United Kingdom", "British Empire", "(British Empire)", "British Colonial Empire", "British Africa", "British Raj",
+        "British Gold Coast", "Trucial States", "Qatar", "Emirate of Kuwait", "Bahrain", "(Bahrain)"]
+Y1938 = [
+    ("gbr", "United Kingdom (British Empire)", ["United Kingdom", "British Empire", "Britain", "Great Britain", "UK"], UK38, [],
+     "With India and the colonies (the dominions are counted on their own)."),
+    ("irl", "Ireland (Éire)", ["Ireland", "Eire", "Éire"], ["Éire"], [], ""),
+    ("fra", "France (French colonial empire)", ["France", "French Empire"], ["French Third Republic", "(French Third Republic)", "French Africa", "French Indochina",
+     "French Mandate for Syria and Lebanon"], [], "With French Africa, Indochina, and the Syria and Lebanon mandate."),
+    ("deu", "Germany", ["Nazi Germany", "German Reich", "Third Reich"], ["Nazi Germany"], [], "With Austria, joined to it in March 1938."),
+    ("ita", "Kingdom of Italy", ["Italy"], ["Kingdom of Italy", "Italian Africa"], [], "With Libya and Italian East Africa (including Ethiopia, conquered in 1936)."),
+    ("esp", "Spain", [], ["Second Spanish Republic", "Spanish Nationalists"], [], "In civil war (1936–1939): the Republic and the Nationalists."),
+    ("prt", "Portugal", [], ["Estado Novo"], [], "With Angola, Mozambique and its other colonies."),
+    ("nld", "Netherlands", ["Holland"], ["Netherlands", "(Netherlands)", "Dutch East Indies", "Netherlands Antilles"], [], ""),
+    ("bel", "Belgium", [], ["Kingdom of Belgium", "Belgian Congo"], [], ""),
+    ("lux", "Luxembourg", [], ["Luxembourg"], [], ""), ("che", "Switzerland", [], ["Swiss Confederation"], [], ""),
+    ("dnk", "Denmark", [], ["Denmark", "Greenland"], [], ""), ("isl", "Iceland", [], ["Kingdom of Iceland"], [], "In union with Denmark's king."),
+    ("nor", "Norway", [], ["Kingdom of Norway"], [], ""), ("swe", "Sweden", [], ["Kingdom of Sweden"], [], ""),
+    ("fin", "Finland", [], ["Republic of Finland"], [], ""), ("est", "Estonia", [], ["Estonia"], [], ""),
+    ("lva", "Latvia", [], ["Republic of Latvia"], [], ""), ("ltu", "Lithuania", [], ["Republic of Lithuania"], [], ""),
+    ("pol", "Poland", [], ["Second Polish Republic"], [], ""), ("cze", "Czechoslovakia", [], ["Czechoslovakia"], [], ""),
+    ("hun", "Hungary", [], ["Kingdom of Hungary"], [], ""), ("rou", "Romania", [], ["Kingdom of Romania"], [], ""),
+    ("yug", "Yugoslavia", [], ["Kingdom of Yugoslavia"], [], ""), ("bgr", "Bulgaria", [], ["Kingdom of Bulgaria"], [], ""),
+    ("grc", "Greece", [], ["Kingdom of Greece"], [], ""), ("alb", "Albania", [], ["Albania"], [], ""),
+    ("tur", "Turkey", [], ["Republic of Turkey"], [], ""),
+    ("sun", "Soviet Union", ["USSR", "Soviet Union", "Russia"], ["Union of Soviet Socialist Republics"], [], ""),
+    ("and", "Andorra", [], ["Principality of Andorra"], [], ""), ("mco", "Monaco", [], ["Kingdom of Monaco"], [], ""),
+    ("lie", "Liechtenstein", [], [], ["LIE"], ""), ("smr", "San Marino", [], [], ["SMR"], ""),
+    ("vat", "Vatican City", ["Vatican", "Holy See"], [], ["VAT"], "Independent from 1929."),
+    ("can", "Canada", [], ["Canada"], [], ""),
+    ("usa", "United States", ["USA", "America", "United States of America"], ["United States of America"], [], ""),
+    ("mex", "Mexico", [], ["Mexico"], [], ""),
+    ("gtm", "Guatemala", [], ["Guatemala"], [], ""), ("hnd", "Honduras", [], ["Honduras"], [], ""),
+    ("slv", "El Salvador", ["Salvador"], ["Republic of El Salvador"], [], ""), ("nic", "Nicaragua", [], ["Republic of Nicaragua"], [], ""),
+    ("cri", "Costa Rica", [], ["Republic of Costa Rica"], [], ""), ("pan", "Panama", [], ["Republic of Panama"], [], ""),
+    ("cub", "Cuba", [], ["Republic of Cuba"], [], ""), ("hti", "Haiti", [], ["Republic of Haiti"], [], ""),
+    ("dom", "Dominican Republic", [], ["Dominican Republic"], [], ""),
+    ("col", "Colombia", [], ["Republic of Colombia"], [], ""), ("ven", "Venezuela", [], ["Venezuela"], [], ""),
+    ("ecu", "Ecuador", [], ["Republic of Ecuador"], [], ""), ("per", "Peru", [], ["Republic of Peru"], [], ""),
+    ("bol", "Bolivia", [], ["Bolivia"], [], ""), ("chl", "Chile", [], ["Republic of Chile"], [], ""),
+    ("arg", "Argentina", [], ["Argentine Republic"], [], ""), ("ury", "Uruguay", [], ["Oriental Republic of Uruguay"], [], ""),
+    ("pry", "Paraguay", [], ["Paraguay"], [], ""), ("bra", "Brazil", [], ["Unitary State of Brazil"], [], ""),
+    ("chn", "Republic of China", ["China"], ["Republic of China", "Communist Party of China"], [], "At war with Japan from 1937; the Communists' areas are counted in China."),
+    ("jpn", "Empire of Japan", ["Japan"], ["Empire of Japan"], [], "With Korea, Taiwan, Manchukuo and the parts of China it held."),
+    ("mng", "Mongolia", ["Mongolian People's Republic"], ["Mongolian People's Republic"], [], "Recognised then only by the Soviet Union."),
+    ("tha", "Thailand", ["Siam"], ["Kingdom of Thailand"], [], "Renamed from Siam in 1939; still Siam in 1938."),
+    ("irn", "Iran", ["Persia"], ["Pahlavi Dynasty"], [], "Renamed from Persia in 1935."),
+    ("afg", "Afghanistan", [], ["Kingdom of Afghanistan"], [], ""), ("irq", "Iraq", [], ["Kingdom of Iraq"], [], "Independent from 1932."),
+    ("sau", "Saudi Arabia", [], ["Kingdom of Saudi Arabia"], [], "Founded in 1932."), ("yem", "Yemen", [], ["Kingdom of Yemen"], [], ""),
+    ("npl", "Nepal", [], ["Kingdom of Nepal"], [], ""), ("omn", "Muscat and Oman", ["Oman"], ["Sultanate of Muscat and Oman"], [], ""),
+    ("egy", "Egypt", [], ["Kingdom of Egypt"], [], ""), ("lbr", "Liberia", [], ["Republic of Liberia"], [], ""),
+    ("zaf", "South Africa", ["Union of South Africa"], ["South Africa"], [], ""),
+    ("aus", "Australia", [], ["Commonwealth of Australia"], [], "With the Territory of New Guinea."),
+    ("nzl", "New Zealand", [], [], ["NZL"], ""),
+]
+
+UK60 = ["United Kingdom", "British Empire", "(British Empire)", "British Colonial Empire", "British Africa", "British Gold Coast",
+        "Trucial States", "Qatar", "Emirate of Kuwait", "Bahrain", "(Bahrain)"]
+# states that became independent in 1960 that Cliopatria still draws inside a colony or a federation: today's borders
+NEW60 = [("nga", "Nigeria", ["NGA"]), ("civ", "Ivory Coast", ["CIV"]), ("ner", "Niger", ["NER"]), ("bfa", "Upper Volta", ["BFA"]),
+         ("ben", "Dahomey", ["BEN"]), ("tcd", "Chad", ["TCD"]), ("caf", "Central African Republic", ["CAF"]), ("gab", "Gabon", ["GAB"]),
+         ("cog", "Republic of the Congo", ["COG"]), ("mrt", "Mauritania", ["MRT"]), ("sen", "Senegal", ["SEN"]), ("mli", "Mali", ["MLI"]),
+         ("cyp", "Cyprus", ["CYP"]), ("syr_", None, [])]
+Y1960 = [
+    ("gbr", "United Kingdom", ["UK", "Britain", "Great Britain", "British Empire"], UK60, [], "With its remaining colonies."),
+    ("irl", "Ireland", ["Eire", "Éire"], ["Éire"], [], ""),
+    ("fra", "France", [], ["French Fifth Republic"], [], "With Algeria (independent in 1962) and its overseas territories."),
+    ("frg", "West Germany", ["Federal Republic of Germany", "FRG", "BRD"], ["Federal Republic of Germany"], [], ""),
+    ("gdr", "East Germany", ["German Democratic Republic", "GDR", "DDR"], ["German Democratic Republic"], [], ""),
+    ("ita", "Italy", [], ["Republic of Italy"], [], ""), ("esp", "Spain", [], ["Francoist Spain"], [], "With its African territories."),
+    ("prt", "Portugal", [], ["Estado Novo"], [], "With Angola, Mozambique and its other colonies."),
+    ("nld", "Netherlands", ["Holland"], ["Netherlands", "(Netherlands)", "Netherlands Antilles"], [], "With Netherlands New Guinea and Suriname."),
+    ("bel", "Belgium", [], ["Kingdom of Belgium", "Belgian Congo"], [], "With Ruanda-Urundi."),
+    ("lux", "Luxembourg", [], ["Luxembourg"], [], ""), ("che", "Switzerland", [], ["Swiss Confederation"], [], ""),
+    ("aut", "Austria", [], ["Second Republic of Austria"], [], ""), ("dnk", "Denmark", [], ["Denmark"], [], "With Greenland."),
+    ("isl", "Iceland", [], ["Republic of Iceland"], [], ""), ("nor", "Norway", [], ["Kingdom of Norway"], [], ""),
+    ("swe", "Sweden", [], ["Kingdom of Sweden"], [], ""), ("fin", "Finland", [], ["Republic of Finland"], [], ""),
+    ("pol", "Poland", [], ["Republic of Poland"], [], ""), ("cze", "Czechoslovakia", [], ["Czechoslovakia"], [], ""),
+    ("hun", "Hungary", [], ["Hungarian People's Republic"], [], ""), ("rou", "Romania", [], ["Socialist Republic of Romania"], [], ""),
+    ("yug", "Yugoslavia", [], ["Socialist Federal Republic of Yugoslavia"], [], ""), ("bgr", "Bulgaria", [], ["People's Republic of Bulgaria"], [], ""),
+    ("grc", "Greece", [], ["Kingdom of Greece"], [], ""), ("alb", "Albania", [], ["People's Socialist Republic of Albania"], [], ""),
+    ("tur", "Turkey", [], ["Republic of Turkey"], [], ""), ("sun", "Soviet Union", ["USSR", "Russia"], ["Union of Soviet Socialist Republics"], [], ""),
+    ("and", "Andorra", [], ["Principality of Andorra"], [], ""), ("mco", "Monaco", [], ["Principality of Monaco"], [], ""),
+    ("lie", "Liechtenstein", [], [], ["LIE"], ""), ("smr", "San Marino", [], [], ["SMR"], ""), ("vat", "Vatican City", ["Vatican", "Holy See"], [], ["VAT"], ""),
+    ("can", "Canada", [], ["Canada"], [], ""), ("usa", "United States", ["USA", "America", "United States of America"], ["United States of America"], [], ""),
+    ("mex", "Mexico", [], ["Mexico"], [], ""),
+    ("gtm", "Guatemala", [], ["Guatemala"], [], ""), ("hnd", "Honduras", [], ["Honduras"], [], ""),
+    ("slv", "El Salvador", ["Salvador"], ["Republic of El Salvador"], [], ""), ("nic", "Nicaragua", [], ["Republic of Nicaragua"], [], ""),
+    ("cri", "Costa Rica", [], ["Republic of Costa Rica"], [], ""), ("pan", "Panama", [], ["Republic of Panama"], [], ""),
+    ("cub", "Cuba", [], ["Communist Cuba"], [], ""), ("hti", "Haiti", [], ["Republic of Haiti"], [], ""),
+    ("dom", "Dominican Republic", [], ["Dominican Republic"], [], ""),
+    ("col", "Colombia", [], ["Republic of Colombia"], [], ""), ("ven", "Venezuela", [], ["Venezuela"], [], ""),
+    ("ecu", "Ecuador", [], ["Republic of Ecuador"], [], ""), ("per", "Peru", [], ["Republic of Peru"], [], ""),
+    ("bol", "Bolivia", [], ["Bolivia"], [], ""), ("chl", "Chile", [], ["Republic of Chile"], [], ""),
+    ("arg", "Argentina", [], ["Argentine Republic"], [], ""), ("ury", "Uruguay", [], ["Oriental Republic of Uruguay"], [], ""),
+    ("pry", "Paraguay", [], ["Paraguay"], [], ""), ("bra", "Brazil", [], ["Brazilian Republic"], [], ""),
+    ("prc", "People's Republic of China", ["China", "PRC"], ["People's Republic of China"], [], ""),
+    ("roc", "Republic of China (Taiwan)", ["Taiwan", "Republic of China"], ["Republic of China"], [], "China's seat at the United Nations until 1971."),
+    ("mng", "Mongolia", [], ["Mongolian People's Republic"], [], ""), ("prk", "North Korea", [], ["Democratic People's Republic of Korea"], [], ""),
+    ("kor", "South Korea", [], ["Republic of Korea"], [], ""), ("jpn", "Japan", [], ["Japan"], [], ""),
+    ("vnm", "North Vietnam", [], ["Democratic Republic of Vietnam"], [], ""), ("rvn", "South Vietnam", [], ["Republic of Vietnam"], [], ""),
+    ("lao", "Laos", [], ["Kingdom of Laos"], [], ""), ("khm", "Cambodia", [], ["Kingdom of Cambodia"], [], ""),
+    ("tha", "Thailand", [], ["Kingdom of Thailand"], [], ""), ("mmr", "Burma", ["Myanmar"], ["Burma"], [], ""),
+    ("mys", "Malaya", ["Federation of Malaya", "Malaysia"], ["Federation of Malaya"], [], ""), ("idn", "Indonesia", [], ["Republic of Indonesia"], [], ""),
+    ("phl", "Philippines", [], ["Republic of the Philippines"], [], ""), ("ind", "India", [], ["Republic of India"], [], ""),
+    ("pak", "Pakistan", [], ["Islamic Republic of Pakistan"], [], "With East Pakistan (Bangladesh from 1971)."),
+    ("lka", "Ceylon", ["Sri Lanka"], ["Sri Lanka"], [], ""), ("npl", "Nepal", [], ["Kingdom of Nepal"], [], ""),
+    ("afg", "Afghanistan", [], ["Kingdom of Afghanistan"], [], ""), ("irn", "Iran", ["Persia"], ["Pahlavi Dynasty"], [], ""),
+    ("irq", "Iraq", [], ["Iraqi Republic"], [], ""), ("sau", "Saudi Arabia", [], ["Kingdom of Saudi Arabia"], [], ""),
+    ("yem", "Yemen", [], ["Kingdom of Yemen"], [], ""), ("jor", "Jordan", [], ["Kingdom of Jordan"], [], ""),
+    ("lbn", "Lebanon", [], ["Lebanon"], [], ""), ("isr", "Israel", [], ["State of Israel"], [], ""),
+    ("omn", "Muscat and Oman", ["Oman"], ["Sultanate of Muscat and Oman"], [], ""),
+    ("uar", "United Arab Republic", ["UAR", "Egypt", "Egypt and Syria"], ["United Arab Republic"], [], "Egypt and Syria, joined from 1958 to 1961."),
+    ("lby", "Libya", [], ["Kingdom of Libya"], [], ""), ("tun", "Tunisia", [], ["Republic of Tunisia"], [], ""), ("mar", "Morocco", [], ["Morocco"], [], ""),
+    ("sdn", "Sudan", [], ["Republic of Sudan"], [], ""), ("eth", "Ethiopia", ["Abyssinia"], ["Ethiopia"], [], "With Eritrea."),
+    ("lbr", "Liberia", [], ["Republic of Liberia"], [], ""), ("zaf", "South Africa", [], ["South Africa"], [], "With South West Africa (Namibia)."),
+    ("gha", "Ghana", [], ["Ghana"], [], ""), ("gin", "Guinea", [], ["Guinea"], [], ""), ("cmr", "Cameroon", [], ["Republic of Cameroon"], [], ""),
+    ("tgo", "Togo", [], ["Togo"], [], ""), ("mdg", "Madagascar", ["Malagasy Republic"], ["Madagascar"], [], ""),
+    ("som", "Somalia", [], ["Federal Republic of Somalia"], [], ""),
+    ("cod", "Congo (Léopoldville)", ["Congo", "Republic of the Congo (Léopoldville)", "Congo-Léopoldville", "Zaire", "Democratic Republic of the Congo"],
+     ["Democratic Republic of the Congo"], [], "Independent from Belgium on 30 June 1960."),
+    ("aus", "Australia", [], ["Commonwealth of Australia", "Territory of Papua and New Guinea"], [], "With Papua and New Guinea."),
+    ("nzl", "New Zealand", [], ["New Zealand"], [], ""),
+] + [(i, n, [], [], iso, "Independent in 1960.") for i, n, iso in NEW60 if n]
+for i, s in enumerate(Y1960):  # (the 1960 extras' other names)
+    if s[0] == "civ":
+        Y1960[i] = (s[0], s[1], ["Côte d'Ivoire", "Cote d'Ivoire"], s[3], s[4], s[5])
+    elif s[0] == "bfa":
+        Y1960[i] = (s[0], s[1], ["Burkina Faso"], s[3], s[4], s[5])
+    elif s[0] == "ben":
+        Y1960[i] = (s[0], s[1], ["Benin"], s[3], s[4], s[5])
+    elif s[0] == "cog":
+        Y1960[i] = (s[0], s[1], ["Congo (Brazzaville)", "Congo-Brazzaville"], s[3], s[4], s[5])
+    elif s[0] == "cyp":
+        Y1960[i] = (s[0], s[1], [], s[3], s[4], "Independent from Britain in August 1960.")
+
+YEARS = {1914: Y1914, 1938: Y1938, 1960: Y1960}

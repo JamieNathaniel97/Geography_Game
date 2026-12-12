@@ -12,6 +12,7 @@
   const geoAP = {}; // airport sets, by dataset key
   let apCodes = [], apRegion = "world"; // the airports in this airport game (a random pick: startAirports), and its region
   let lkIds = []; // the lakes in this lakes game (World_features_games.md, F1)
+  let hcYear = 1914; // the Countries of YEAR games' year (Empires_and_wars.md, T5f)
   const apShown = new Set(); // airports whose dot the hint has shown (Location dots off)
   const apTries = new Map(); // Name the code: wrong tries per airport (two allowed)
   // each country map: what its parts are called, its region key and map style, and how its data loads
@@ -47,6 +48,10 @@
     // (key "lakes", not "lk": that is Sri Lanka's map)
     lakes: { noun: "lake", nouns: "lakes", Nouns: "Lakes", world: true, noFlags: true, count: 0,
       load: async () => (geoAP.lakes = await GG.loadLakes(geoWorld, lkIds)) },
+    // the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f): that year's sovereign states on the world map, each
+    // with its colonies as one part (a colony counts as its ruler: decided 2026-12-12)
+    hc: { noun: "country", nouns: "countries", Nouns: "Countries", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.hc = await GG.loadHistCountries(geoWorld, hcYear)) },
     // Argentina: 23 provinces and the City of Buenos Aires, all with flags (no Falklands)
     ar: { noun: "province", nouns: "provinces", Nouns: "Provinces", region: "argentina", style: "argentina", count: 24,
       load: once("ar", () => GG.loadAR(geoWorld.lakes)) },
@@ -721,6 +726,7 @@
   const isAirports = (d = S.data) => d === "ap"; // (the airport games' own ways: hints, Name the code...)
   const isWorldSet = (d = S.data) => !!(DATASETS[d] && DATASETS[d].world); // airports or lakes: a set of things on the world map
   const isLakes = (d = S.data) => d === "lakes";
+  const isHC = (d = S.data) => d === "hc"; // the Countries of 1914 / 1938 / 1960
   // Name games that ask one at a time (airports): the next one is chosen for you, and the arrows skip
   const prompted = () => !!(DATASETS[S.data] && DATASETS[S.data].prompted) && isName();
   const geoFor = d => (DATASETS[d] && DATASETS[d].world ? geoAP[d] : geos[d] || (DATASETS[d] && d !== "world" ? null : geoWorld)); // null until loaded
@@ -1053,7 +1059,7 @@
       showFocus(c);
       redraw(); return;
     }
-    if (finished) { reviewSel = c; flashName(c); if (isLakes()) showLearnCard(c); redraw(); return; } // reviewing: tap any country to see its name (or capital); a lake: its card
+    if (finished) { reviewSel = c; flashName(c); if (isLakes() || isHC()) showLearnCard(c); redraw(); return; } // reviewing: tap any country to see its name (or capital); a lake: its card
     if (isName()) { tapName(c, view); return; }
     if (!target || state[c.iso] === "good" || state[c.iso] === "bad") return; // already-correct (green) and missed (red) countries do nothing
     // the next country appears instantly; the map keeps the green/red result
@@ -1220,6 +1226,7 @@
   function showLearnCard(c) {
     const i = c.info || {};
     if (i.kind === "Lake") { showLakeCard(c, i); return; }
+    if (isHC() && i.year) { showHCCard(c, i); return; }
     if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
@@ -2726,7 +2733,7 @@
     if (isWorldSet() || S.mode === "hist") {
       $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
       showMorePanel(true);
-      if (isAirports()) showAirportPanel(true); else if (isLakes()) showLakePanel(true); else showHistPanel(true);
+      if (isAirports()) showAirportPanel(true); else if (isLakes()) showLakePanel(true); else if (isHC()) showHCPanel(true); else showHistPanel(true);
     }
   }
   function closeSetup() {
@@ -2833,13 +2840,14 @@
   }
   $("moreBtn").onclick = () => {
     $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
-    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
+    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = $("hcPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
   $("moreBack").onclick = () => {
     if (!$("apPanel").hidden) { showAirportPanel(false); return; }
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
     if (!$("lkPanel").hidden) { showLakePanel(false); return; }
+    if (!$("hcPanel").hidden) { showHCPanel(false); return; }
     showMorePanel(false);
   };
   // ---------- Airport codes (Misc_games.md, idea_01): the game, Easy / Hard / Capitals, the rounds, location dots ----------
@@ -2943,6 +2951,43 @@
     S.data = null; // (a new set each game: the map is made again)
     await startGame(lk.mode, region, region === "world" ? pick.view : "flat", "lakes");
   };
+  // ---------- the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f; tools/build_hist_countries.py) ----------
+  const hc = { mode: "find", year: "1914", ...(prefs.hc || {}) };
+  const HC_HINTS = { find: "A country of that year comes up: tap it on the map. Colonies count as their ruler.",
+    name: "Tap any country and type its name then (Persia, Siam, Austria-Hungary...), until they're all named." };
+  const HC_YEARS = { 1914: "The summer of 1914, before the First World War.", 1938: "1938, after Austria joined Germany and before Munich.",
+    1960: "The end of 1960, the year of African independence." };
+  async function showHCPanel(on) {
+    $("hcPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("setupTitle").textContent = on ? `Countries of ${hc.year}` : "More games";
+    if (!on) return;
+    segSelect($("hcGame"), hc.mode); segSelect($("hcYear"), hc.year);
+    $("hcGameHint").textContent = HC_HINTS[hc.mode];
+    let n = 0; try { n = (await GG.histCountryData()).years[hc.year].states.length; } catch (e) { /* not loaded */ }
+    $("hcYearHint").textContent = `${HC_YEARS[hc.year]} ${n ? n + " countries." : ""}`;
+  }
+  $("hcOpen").onclick = () => showHCPanel(true);
+  [["hcGame", "mode"], ["hcYear", "year"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    hc[key] = b.dataset.v; showHCPanel(true);
+  }));
+  $("hcStart").onclick = async () => {
+    savePrefs({ hc: { ...hc } });
+    closeSetup(); closeInset(); showHCPanel(false); showMorePanel(false);
+    S.weak = false; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName;
+    hcYear = +hc.year;
+    S.data = null; // (another year each game: the map is made again)
+    await startGame(hc.mode, "world", pick.view, "hc");
+  };
+  function showHCCard(c, i) {
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = c.name;
+    $("lcSub").textContent = `A sovereign state in ${i.year}`;
+    $("lcMain").innerHTML = facts([["Also called", c.names.slice(1).join(", ")]]) + (i.note ? `<p class="dspnote">${esc(i.note)}</p>` : "");
+    $("lcMore").innerHTML = `<p class="dspnote">${i.today ? "Drawn with today's borders (the history map has none for it)." : "Borders: Cliopatria (Seshat), with its colonies in the same part."}</p>`;
+    setLearnMore(true);
+    $("learnCard").hidden = false;
+  }
   // a lake's card (the lakes games: after the game, tap a lake to see it)
   const LK_KIND = { fresh: "Freshwater lake", salt: "Salt lake", reservoir: "Reservoir (made by a dam)" };
   function showLakeCard(c, i) {

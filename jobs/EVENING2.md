@@ -85,7 +85,7 @@ The plans are in [World_features_games.md](../World_features_games.md) (F7 landm
       layer work offline: precache it if small, or cache it on first use and offer a "Download for offline" button
       for the big ones. Live data (today's earthquakes) shows its last saved copy offline, with its date. Add a test
       that every layer draws with the network off. Commit.
-- [ ] **N7 Countries of 1914, 1938 and 1960 (T5f):**
+- [x] **N7 Countries of 1914, 1938 and 1960 (T5f):**
   - Write `tools/sovereign_years.py`: a hand-checked list of the sovereign states in each of the three years, with
     the names they used then (the German Empire, Austria-Hungary, Siam, Persia...), each linked to its Cliopatria
     polity in `data/history/index.json`. Check against Wikipedia's "List of sovereign states in 1914/1938/1960" and

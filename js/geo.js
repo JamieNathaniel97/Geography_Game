@@ -359,6 +359,27 @@
       lakes: null, lakes110: null, // (the world map's own lakes would cover the game's)
       clusters: [], ringPx: DEFAULT_MIN_PX };
   };
+  // the Countries of 1914 / 1938 / 1960 (tools/build_hist_countries.py; Empires_and_wars.md T5f): each sovereign state of
+  // that year as one part (its colonies included), over the world map's countries as a grey background
+  let histCountries = null;
+  GG.histCountryData = async () => (histCountries = histCountries || await getJSON("data/hist-countries.json").then(GG.unpack));
+  GG.loadHistCountries = async (world, year) => {
+    const D = (await GG.histCountryData()).years[year], byIso = {};
+    const shapes = new Map(D.features.map(f => [f.id, f.geometry]));
+    const items = D.states.map(s => {
+      const c = { iso: s.id, id: s.id, name: s.name, names: [s.name].concat(s.also || []), cont: s.cont, anchorLL: s.anchorLL,
+        capitals: [], car: false, capLL: [], flagKey: "",
+        info: { kind: "State of " + year, year, note: s.note, today: s.today, flag: false } };
+      byIso[c.iso] = c;
+      return c;
+    });
+    const feats = items.map(c => ({ type: "Feature", id: c.id, geometry: shapes.get(c.id), c }));
+    prepareParts(feats, new Set(), "", 1.2);
+    const ctx = fs => fs.map(f => ({ ...f, c: null })); // today's countries, as background (no part of the game)
+    return { kind: "hc", year, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
+      borders50: [], borders110: [], coast50: world.coast50, coast110: world.coast110,
+      lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: (await GG.histCountryData()).credit };
+  };
   // Argentina's 23 provinces and the City of Buenos Aires (tools/build_ar.py), with a detail level; the city gets a circle
   GG.loadAR = lakes => loadShapes("data/ar-states.json", "data/ar-parts.json", "ar", "ar/", new Set(["AR-C"]), lakes);
   // Nigeria's 36 states and the FCT (tools/build_ng.py), with a detail level; Lagos (the smallest) gets a circle

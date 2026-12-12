@@ -276,6 +276,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="cpcols moregames">
         <div class="cpcol"><span class="label">History</span>
           <button type="button" id="tmOpen"><span>Time machine<span class="beta">New</span></span> <small>›</small></button>
+          <button type="button" id="hcOpen"><span>Countries of 1914, 1938, 1960<span class="beta">New</span></span> <small>›</small></button>
           <button type="button" data-topic="people"><span>Historical figures<span class="beta">Beta</span></span> <small>›</small></button>
           <button type="button" data-topic="battles"><span>Famous battles<span class="beta">Beta</span></span> <small>›</small></button>
           <button type="button" data-topic="wrecks"><span>Famous shipwrecks<span class="beta">Beta</span></span> <small>›</small></button></div>
@@ -316,6 +317,17 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <div class="seg wrap" id="lkRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
         <button class="btn primary" id="lkStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2">Lake shapes: Natural Earth (public domain). Facts: Wikipedia's lake articles.</p></div>
+      </div>
+      <!-- the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f) -->
+      <div id="hcPanel" hidden>
+        <div class="field"><span class="label">Game</span>
+          <div class="seg" id="hcGame"><button data-v="find" class="on" type="button">Find the country</button><button data-v="name" type="button">Name the countries</button></div>
+          <p class="hint2" id="hcGameHint"></p></div>
+        <div class="field"><span class="label">Year</span>
+          <div class="seg" id="hcYear"><button data-v="1914" class="on" type="button">1914</button><button data-v="1938" type="button">1938</button><button data-v="1960" type="button">1960</button></div>
+          <p class="hint2" id="hcYearHint"></p></div>
+        <button class="btn primary" id="hcStart" type="button">Start</button>
+        <div class="panelfoot"><p class="hint2">Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0); where it has none, today's borders (Natural Earth).</p></div>
       </div>
       <!-- Airport codes: choose the game, the set and the region, then Start (Misc_games.md) -->
       <div id="apPanel" hidden>

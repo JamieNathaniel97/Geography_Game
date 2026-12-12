@@ -129,3 +129,26 @@ The queue is [EVENING2.md](EVENING2.md). The summary goes here at the end (N11).
     earthquakes from 3 hours ago"): no change needed.
   - Tests (+4, earth): every layer's files are in the install or the download; the download covers every year and tile;
     it saves them all into a cache. The sw suite's example of a "viewed" file changed from a volcano note to a sea-ice year.
+- **N7 Countries of 1914, 1938 and 1960:** More games › History › "Countries of 1914, 1938, 1960": Find the country
+  and Name the countries, on the world map, with that year's sovereign states as the parts and a card for each after the
+  game (its other names and a note).
+  - `tools/sovereign_years.py`: hand-checked lists (checked against Wikipedia's lists of sovereign states by year; COW
+    only to check): **56 states in 1914, 72 in 1938, 113 in 1960**, with the names then (Persia, Siam, Austria-Hungary,
+    Ottoman Empire, Muscat and Oman, Upper Volta, Dahomey, Ceylon, Malaya...) and today's names accepted too.
+  - `tools/build_hist_countries.py` -> `data/hist-countries.json` (1.8 MB raw, 557 KB compressed; in the install).
+    Each state is the union of its Cliopatria polities that year (the same borders as the time machine), **with its
+    colonies, protectorates and dominions in one part** (decided: a colony counts as its ruler; tapping India in 1914
+    answers "United Kingdom (British Empire)"). Where Cliopatria has no shape (Mexico in 1914, New Zealand in 1938, the
+    states that became independent in 1960 but are still inside "British Africa" or the "Mali Federation" there, Cyprus,
+    Liechtenstein, San Marino, Vatican City), today's borders from Natural Earth, cut out of any colonial shape they
+    overlap. Everything clipped to the land, simplified to about 5 km.
+  - **Decisions to check:** the dates (1914 = summer, before the war; 1938 = after Austria joined Germany, before
+    Munich, so no Austria; 1960 = the end of the year); de facto states left out (Tibet, Mongolia in 1914, Nejd, Jabal
+    Shammar, Bhutan, the Imamate of Oman), Mongolia in for 1938 and 1960; Spain in 1938 is one country (both sides of
+    the civil war); the Chinese Communists' areas count as China in 1938; Japan in 1938 includes Manchukuo and the parts
+    of China it held (as Cliopatria draws it); Ethiopia isn't a state in 1938 (Italy had conquered it); the dominions
+    are part of the British Empire in 1914 but states of their own in 1938; Egypt is British in 1914 (it was occupied;
+    a protectorate from December 1914); Taiwan in 1960 is "Republic of China (Taiwan)".
+  - New test suite `tests/suites/hc.js` (15 checks, in the quick set): every 1914 state found by a tap on it (56/56);
+    a tap on India in 1914 is the United Kingdom; the names then accepted; 1960 has both Germanys and Nigeria; 1938 has
+    Czechoslovakia and no Austria. Quick set: 444 passed, 0 failed.

@@ -6,6 +6,13 @@
   ],
   "commercial": false
  },
+ "data/hist-countries.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/history/-1000_-1.json": {
   "sources": [
    "cliopatria"
