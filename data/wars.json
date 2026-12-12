@@ -110,6 +110,64 @@
 "check": true
 },
 {
+"id": "warring-states",
+"name": "Warring States period",
+"start": -475,
+"end": -221,
+"sides": [
+[
+{
+"n": "Qin",
+"from": -475,
+"to": -221
+}
+],
+[
+{
+"n": "Zhao",
+"from": -475,
+"to": -221
+},
+{
+"n": "Chu",
+"from": -475,
+"to": -221
+},
+{
+"n": "Qi",
+"from": -475,
+"to": -221
+},
+{
+"n": "Wei",
+"from": -475,
+"to": -221
+},
+{
+"n": "Han",
+"from": -475,
+"to": -221
+},
+{
+"n": "Yan",
+"from": -475,
+"to": -221
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Seven states fought for supremacy as the Zhou kingdom weakened.",
+"changed": "Qin conquered the others and unified China in 221 BC.",
+"battles": [
+"Q1195760"
+],
+"check": true
+},
+{
 "id": "peloponnesian",
 "name": "Peloponnesian War",
 "start": -431,
@@ -155,6 +213,77 @@
 "battles": []
 },
 {
+"id": "boeotian",
+"name": "Boeotian War",
+"start": -378,
+"end": -371,
+"sides": [
+[
+{
+"n": "Thebes",
+"from": -378,
+"to": -371
+}
+],
+[
+{
+"n": "Sparta",
+"from": -378,
+"to": -371
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Thebes and its allies against Spartan power in Greece.",
+"changed": "Thebes broke Sparta's army at Leuctra (371 BC) and led Greece for a decade.",
+"battles": [
+"Q461599"
+],
+"check": true
+},
+{
+"id": "fourth-sacred",
+"name": "Fourth Sacred War",
+"start": -339,
+"end": -338,
+"sides": [
+[
+{
+"n": "Macedonia",
+"from": -339,
+"to": -338
+}
+],
+[
+{
+"n": "Athens",
+"from": -339,
+"to": -338
+},
+{
+"n": "Thebes",
+"from": -339,
+"to": -338
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Philip II of Macedon's war with Athens and Thebes.",
+"changed": "Macedonia controlled Greece through the League of Corinth.",
+"battles": [
+"Q200716"
+],
+"check": true
+},
+{
 "id": "alexander",
 "name": "Wars of Alexander the Great",
 "start": -336,
@@ -195,6 +324,7 @@
 "battles": [
 "Q179670",
 "Q201526",
+"Q213074",
 "Q192938"
 ]
 },
@@ -474,6 +604,39 @@
 "battles": []
 },
 {
+"id": "roman-parthian",
+"name": "Roman–Parthian Wars",
+"start": -66,
+"end": 217,
+"sides": [
+[
+{
+"n": "Roman Republic and Empire",
+"from": -66,
+"to": 217
+}
+],
+[
+{
+"n": "Parthian Empire",
+"from": -66,
+"to": 217
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Rome and Parthia competed for Armenia and Mesopotamia.",
+"changed": "The Euphrates stayed the border between Rome and Persia.",
+"battles": [
+"Q205887"
+],
+"check": true
+},
+{
 "id": "gallic",
 "name": "Gallic Wars",
 "start": -58,
@@ -514,7 +677,9 @@
 "region": "Europe",
 "why": "Julius Caesar's conquest of Gaul.",
 "changed": "Gaul became Roman; Caesar's power and wealth grew, leading to civil war.",
-"battles": [],
+"battles": [
+"Q131386"
+],
 "check": true
 },
 {
@@ -587,6 +752,39 @@
 ]
 },
 {
+"id": "germania",
+"name": "Roman campaigns in Germania",
+"start": -12,
+"end": 16,
+"sides": [
+[
+{
+"n": "Roman Empire",
+"from": -12,
+"to": 16
+}
+],
+[
+{
+"n": "Germanic tribes",
+"from": -12,
+"to": 16
+}
+]
+],
+"win": "b",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Augustus tried to push the empire's border from the Rhine to the Elbe.",
+"changed": "After the Teutoburg Forest (AD 9), Rome gave up conquering Germany east of the Rhine.",
+"battles": [
+"Q87779"
+],
+"check": true
+},
+{
 "id": "jewish-roman",
 "name": "First Jewish–Roman War",
 "start": 66,
@@ -617,7 +815,9 @@
 "region": "Middle East",
 "why": "A revolt against Roman rule in Judea.",
 "changed": "Jerusalem and its Second Temple were destroyed in AD 70.",
-"battles": [],
+"battles": [
+"Q844886"
+],
 "check": true
 },
 {
@@ -653,13 +853,13 @@
 {
 "id": "three-kingdoms",
 "name": "Wars of the Three Kingdoms (China)",
-"start": 220,
+"start": 184,
 "end": 280,
 "sides": [
 [
 {
 "n": "Cao Wei",
-"from": 220,
+"from": 184,
 "to": 280
 },
 {
@@ -671,12 +871,12 @@
 [
 {
 "n": "Shu Han",
-"from": 220,
+"from": 184,
 "to": 263
 },
 {
 "n": "Eastern Wu",
-"from": 220,
+"from": 184,
 "to": 280
 }
 ]
@@ -688,7 +888,9 @@
 "region": "East Asia",
 "why": "The Han dynasty's fall split China into three states.",
 "changed": "The Jin dynasty reunited China in 280.",
-"battles": []
+"battles": [
+"Q830059"
+]
 },
 {
 "id": "roman-sasanian",
@@ -726,6 +928,44 @@
 "battles": []
 },
 {
+"id": "tetrarchy-civil",
+"name": "Civil wars of the Tetrarchy",
+"start": 306,
+"end": 324,
+"sides": [
+[
+{
+"n": "Constantine",
+"from": 306,
+"to": 324
+}
+],
+[
+{
+"n": "Maxentius",
+"from": 306,
+"to": 312
+},
+{
+"n": "Licinius",
+"from": 313,
+"to": 324
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Rival emperors fought for the Roman Empire after the Tetrarchy broke down.",
+"changed": "Constantine ruled the whole empire from 324 and favoured Christianity.",
+"battles": [
+"Q339321"
+],
+"check": true
+},
+{
 "id": "gothic-376",
 "name": "Gothic War (376–382)",
 "start": 376,
@@ -753,7 +993,9 @@
 "region": "Europe",
 "why": "Goths let into the empire rebelled over their treatment.",
 "changed": "Emperor Valens was killed at Adrianople (378); Goths settled inside the empire.",
-"battles": []
+"battles": [
+"Q192473"
+]
 },
 {
 "id": "hunnic",
@@ -793,7 +1035,9 @@
 "region": "Europe",
 "why": "Attila's raids across the Danube, into Gaul and Italy.",
 "changed": "The Hunnic empire collapsed after Attila's death in 453.",
-"battles": []
+"battles": [
+"Q139808"
+]
 },
 {
 "id": "gothic-535",
@@ -881,6 +1125,44 @@
 ]
 },
 {
+"id": "muslim-quraysh",
+"name": "Muslim–Quraysh wars",
+"start": 624,
+"end": 630,
+"sides": [
+[
+{
+"n": "Muslims of Medina",
+"from": 624,
+"to": 630
+}
+],
+[
+{
+"n": "Quraysh of Mecca",
+"from": 624,
+"to": 630
+},
+{
+"n": "Jewish tribes of Khaybar",
+"from": 628,
+"to": 628
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Muhammad's community in Medina against the Quraysh of Mecca.",
+"changed": "Mecca surrendered to Muhammad in 630.",
+"battles": [
+"Q565661"
+],
+"check": true
+},
+{
 "id": "first-fitna",
 "name": "First Fitna",
 "start": 656,
@@ -912,6 +1194,77 @@
 "Q1133574",
 "Q735876"
 ]
+},
+{
+"id": "second-fitna",
+"name": "Second Fitna",
+"start": 680,
+"end": 692,
+"sides": [
+[
+{
+"n": "Umayyad Caliphate",
+"from": 680,
+"to": 692
+}
+],
+[
+{
+"n": "Husayn ibn Ali",
+"from": 680,
+"to": 680
+},
+{
+"n": "Zubayrids",
+"from": 680,
+"to": 692
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "A civil war over the caliphate after Mu'awiya's death.",
+"changed": "Umayyad rule was restored; Husayn's death at Karbala (680) became central to Shia Islam.",
+"battles": [
+"Q626058"
+],
+"check": true
+},
+{
+"id": "umayyad-hispania",
+"name": "Umayyad conquest of Hispania",
+"start": 711,
+"end": 718,
+"sides": [
+[
+{
+"n": "Umayyad Caliphate",
+"from": 711,
+"to": 718
+}
+],
+[
+{
+"n": "Visigothic Kingdom",
+"from": 711,
+"to": 718
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Umayyad forces crossed from North Africa into Iberia.",
+"changed": "Most of Iberia came under Muslim rule as al-Andalus.",
+"battles": [
+"Q504172"
+],
+"check": true
 },
 {
 "id": "reconquista",
@@ -977,6 +1330,8 @@
 "why": "The Christian kingdoms' wars to take Iberia from Muslim states.",
 "changed": "Granada fell in 1492; Spain was united under Ferdinand and Isabella.",
 "battles": [
+"Q219697",
+"Q392538",
 "Q957186"
 ]
 },
@@ -1013,7 +1368,9 @@
 "region": "Central Asia",
 "why": "Rivalry over Central Asia.",
 "changed": "Tang China's westward expansion stopped.",
-"battles": []
+"battles": [
+"Q492415"
+]
 },
 {
 "id": "charlemagne",
@@ -1091,6 +1448,49 @@
 "battles": [
 "Q203225"
 ]
+},
+{
+"id": "hungarian-invasions",
+"name": "Hungarian invasions of Europe",
+"start": 899,
+"end": 970,
+"sides": [
+[
+{
+"n": "Hungarians",
+"from": 899,
+"to": 970
+}
+],
+[
+{
+"n": "East Francia and Germany",
+"from": 899,
+"to": 970
+},
+{
+"n": "Kingdom of Italy",
+"from": 899,
+"to": 970
+},
+{
+"n": "Byzantine Empire",
+"from": 899,
+"to": 970
+}
+]
+],
+"win": "b",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Raids from the Carpathian Basin across Europe.",
+"changed": "Defeated at Lechfeld (955), the Hungarians settled and became a Christian kingdom.",
+"battles": [
+"Q273069"
+],
+"check": true
 },
 {
 "id": "byzantine-seljuk",
@@ -1202,6 +1602,126 @@
 "battles": [
 "Q456993"
 ]
+},
+{
+"id": "swedish-novgorod",
+"name": "Swedish–Novgorodian Wars",
+"start": 1142,
+"end": 1448,
+"sides": [
+[
+{
+"n": "Novgorod Republic",
+"from": 1142,
+"to": 1448
+}
+],
+[
+{
+"n": "Sweden",
+"from": 1142,
+"to": 1448
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Control of Finland, Karelia and the trade routes to the Baltic.",
+"changed": "The Treaty of Nöteborg (1323) drew the first border between them.",
+"battles": [
+"Q521799"
+],
+"check": true
+},
+{
+"id": "northern-crusades",
+"name": "Northern Crusades",
+"start": 1147,
+"end": 1410,
+"sides": [
+[
+{
+"n": "Teutonic Order",
+"from": 1147,
+"to": 1410
+},
+{
+"n": "Livonian Order",
+"from": 1147,
+"to": 1410
+},
+{
+"n": "Denmark",
+"from": 1147,
+"to": 1410
+},
+{
+"n": "Sweden",
+"from": 1147,
+"to": 1410
+}
+],
+[
+{
+"n": "Baltic and Finnic peoples",
+"from": 1147,
+"to": 1410
+},
+{
+"n": "Novgorod Republic",
+"from": 1147,
+"to": 1410
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Crusades against the pagan peoples around the Baltic.",
+"changed": "The orders ruled Prussia and Livonia; Novgorod stopped them at Lake Peipus (1242).",
+"battles": [
+"Q14689"
+],
+"check": true
+},
+{
+"id": "hattin-1187",
+"name": "Saladin's conquest of the Kingdom of Jerusalem",
+"start": 1187,
+"end": 1187,
+"sides": [
+[
+{
+"n": "Ayyubid Sultanate",
+"from": 1187,
+"to": 1187
+}
+],
+[
+{
+"n": "Kingdom of Jerusalem",
+"from": 1187,
+"to": 1187
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Saladin's war on the crusader states.",
+"changed": "Saladin took Jerusalem; the Third Crusade followed.",
+"battles": [
+"Q233568",
+"Q815161"
+],
+"check": true
 },
 {
 "id": "third-crusade",
@@ -1321,7 +1841,9 @@
 "changed": "The largest contiguous land empire in history, from Korea to Hungary; it split into four khanates after 1260.",
 "battles": [
 "Q369560",
+"Q244356",
 "Q570204",
+"Q159512",
 "Q705874"
 ],
 "featured": true,
@@ -1360,6 +1882,39 @@
 "Q589318",
 "Q499626"
 ]
+},
+{
+"id": "franco-flemish",
+"name": "Franco-Flemish War",
+"start": 1297,
+"end": 1305,
+"sides": [
+[
+{
+"n": "Kingdom of France",
+"from": 1297,
+"to": 1305
+}
+],
+[
+{
+"n": "County of Flanders",
+"from": 1297,
+"to": 1305
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Athis-sur-Orge",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "France tried to take over Flanders.",
+"changed": "Flanders stayed a county under its own count but paid France heavily.",
+"battles": [
+"Q44732"
+],
+"check": true
 },
 {
 "id": "hundred-years",
@@ -1406,6 +1961,69 @@
 "Q188495",
 "Q201692",
 "Q27759"
+],
+"check": true
+},
+{
+"id": "ottoman-europe",
+"name": "Ottoman wars in Europe",
+"start": 1352,
+"end": 1718,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1352,
+"to": 1718
+}
+],
+[
+{
+"n": "Byzantine Empire",
+"from": 1352,
+"to": 1718
+},
+{
+"n": "Serbia",
+"from": 1352,
+"to": 1718
+},
+{
+"n": "Hungary",
+"from": 1352,
+"to": 1718
+},
+{
+"n": "Venice",
+"from": 1352,
+"to": 1718
+},
+{
+"n": "Habsburg Monarchy",
+"from": 1352,
+"to": 1718
+},
+{
+"n": "Poland–Lithuania",
+"from": 1352,
+"to": 1718
+}
+]
+],
+"win": "inconclusive",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Ottoman Empire's expansion into the Balkans and Central Europe.",
+"changed": "The Ottomans ruled the Balkans for some 500 years; they were stopped at Vienna (1529, 1683).",
+"battles": [
+"Q160077",
+"Q178510",
+"Q179288",
+"Q32832",
+"Q212220",
+"Q244980"
 ],
 "check": true
 },
@@ -1685,6 +2303,39 @@
 "battles": []
 },
 {
+"id": "ottoman-safavid",
+"name": "Ottoman–Safavid wars",
+"start": 1514,
+"end": 1639,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1514,
+"to": 1639
+}
+],
+[
+{
+"n": "Safavid Iran",
+"from": 1514,
+"to": 1639
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Zuhab",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Middle East",
+"why": "Rival empires (Sunni and Shia) fought over Anatolia, the Caucasus and Mesopotamia.",
+"changed": "The Treaty of Zuhab (1639) drew a border close to today's Turkey–Iran and Iraq–Iran borders.",
+"battles": [
+"Q745110"
+],
+"check": true
+},
+{
 "id": "spanish-aztec",
 "name": "Spanish conquest of the Aztec Empire",
 "start": 1519,
@@ -1725,6 +2376,39 @@
 "battles": []
 },
 {
+"id": "mughal-delhi",
+"name": "Mughal conquest of the Delhi Sultanate",
+"start": 1526,
+"end": 1526,
+"sides": [
+[
+{
+"n": "Mughals (Babur)",
+"from": 1526,
+"to": 1526
+}
+],
+[
+{
+"n": "Delhi Sultanate (Lodi dynasty)",
+"from": 1526,
+"to": 1526
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "Babur invaded northern India from Kabul.",
+"changed": "Babur founded the Mughal Empire after Panipat (1526).",
+"battles": [
+"Q605321"
+],
+"check": true
+},
+{
 "id": "ottoman-habsburg",
 "name": "Ottoman–Habsburg wars",
 "start": 1526,
@@ -1759,7 +2443,8 @@
 "changed": "The Ottomans reached Vienna twice (1529, 1683), then lost Hungary (1699).",
 "battles": [
 "Q178510",
-"Q58732"
+"Q58732",
+"Q207576"
 ]
 },
 {
@@ -1832,7 +2517,9 @@
 "region": "East Asia",
 "why": "Japan's warlords fought for control.",
 "changed": "After Sekigahara (1600) the Tokugawa shogunate ruled Japan until 1868.",
-"battles": []
+"battles": [
+"Q234188"
+]
 },
 {
 "id": "eighty-years",
@@ -1863,6 +2550,39 @@
 "why": "The Dutch revolt against Spanish rule.",
 "changed": "The Dutch Republic was recognised as independent.",
 "battles": []
+},
+{
+"id": "ottoman-venetian-1570",
+"name": "Fourth Ottoman–Venetian War",
+"start": 1570,
+"end": 1573,
+"sides": [
+[
+{
+"n": "Ottoman Empire",
+"from": 1570,
+"to": 1573
+}
+],
+[
+{
+"n": "Holy League (Spain, Venice, the Papal States)",
+"from": 1570,
+"to": 1573
+}
+]
+],
+"win": "a",
+"treaty": "Treaty of Constantinople (1573)",
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "The Ottoman invasion of Venetian Cyprus.",
+"changed": "The Holy League won at Lepanto (1571), but the Ottomans kept Cyprus.",
+"battles": [
+"Q165425"
+],
+"check": true
 },
 {
 "id": "anglo-spanish",
@@ -1897,7 +2617,9 @@
 "region": "Europe, Atlantic",
 "why": "Religious and colonial rivalry.",
 "changed": "The Spanish Armada failed (1588); the war ended without change.",
-"battles": []
+"battles": [
+"H-BattleofGravelines"
+]
 },
 {
 "id": "imjin",
@@ -1935,7 +2657,9 @@
 "region": "East Asia",
 "why": "Hideyoshi's invasion of Korea, aiming at China.",
 "changed": "Japan withdrew after Hideyoshi's death; Korea was devastated.",
-"battles": [],
+"battles": [
+"Q385677"
+],
 "check": true
 },
 {
@@ -2010,6 +2734,7 @@
 "why": "A religious and political conflict inside the Holy Roman Empire that drew in most of Europe.",
 "changed": "The Peace of Westphalia: Swiss and Dutch independence recognised; the German states' sovereignty grew.",
 "battles": [
+"Q4373",
 "H-BattleofLützen1632"
 ],
 "check": true
@@ -2099,7 +2824,9 @@
 "region": "Europe",
 "why": "Charles I's conflict with Parliament.",
 "changed": "Charles I was executed (1649); England was a republic until 1660.",
-"battles": [],
+"battles": [
+"Q949724"
+],
 "check": true
 },
 {
@@ -2131,6 +2858,39 @@
 "why": "The Ottoman siege of Vienna (1683).",
 "changed": "The Ottomans lost Hungary and Transylvania.",
 "battles": []
+},
+{
+"id": "jacobite",
+"name": "Jacobite risings",
+"start": 1689,
+"end": 1746,
+"sides": [
+[
+{
+"n": "Great Britain",
+"from": 1689,
+"to": 1746
+}
+],
+[
+{
+"n": "Jacobites",
+"from": 1689,
+"to": 1746
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Europe",
+"why": "Supporters of the exiled Stuart kings tried to win back the throne.",
+"changed": "The Stuarts never returned; the Highland clans were broken up after Culloden (1746).",
+"battles": [
+"Q651919"
+],
+"check": true
 },
 {
 "id": "great-northern",
@@ -2482,7 +3242,9 @@
 "region": "Caribbean",
 "why": "A revolt of enslaved people in Saint-Domingue.",
 "changed": "Haiti became the first independent state founded by formerly enslaved people (1804).",
-"battles": [],
+"battles": [
+"Q2484240"
+],
 "check": true
 },
 {
@@ -2515,7 +3277,8 @@
 "changed": "France gained Belgium and the Rhineland and sister republics.",
 "battles": [
 "Q243979",
-"Q332543"
+"Q332543",
+"Q4411"
 ]
 },
 {
@@ -2621,9 +3384,44 @@
 "Q151005",
 "Q184320",
 "Q154426",
+"Q241108",
+"Q467777",
 "Q331347"
 ],
 "featured": true,
+"check": true
+},
+{
+"id": "anglo-maratha-2",
+"name": "Second Anglo-Maratha War",
+"start": 1803,
+"end": 1805,
+"sides": [
+[
+{
+"n": "East India Company",
+"from": 1803,
+"to": 1805
+}
+],
+[
+{
+"n": "Maratha Confederacy",
+"from": 1803,
+"to": 1805
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "South Asia",
+"why": "The East India Company against the Maratha chiefs.",
+"changed": "The Company took Delhi and much of central India.",
+"battles": [
+"Q2095678"
+],
 "check": true
 },
 {
@@ -2664,7 +3462,11 @@
 "changed": "Most of Spanish America became independent republics.",
 "battles": [
 "Q934157",
-"Q1425658"
+"Q1150410",
+"Q1073849",
+"Q1425658",
+"Q388210",
+"Q1402751"
 ],
 "check": true
 },
@@ -2800,6 +3602,39 @@
 ]
 },
 {
+"id": "voortrekker-zulu",
+"name": "Voortrekker–Zulu War",
+"start": 1837,
+"end": 1840,
+"sides": [
+[
+{
+"n": "Voortrekkers",
+"from": 1837,
+"to": 1840
+}
+],
+[
+{
+"n": "Zulu Kingdom",
+"from": 1837,
+"to": 1840
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Boer settlers on the Great Trek moved into Zulu lands.",
+"changed": "The Boers founded the Natalia Republic after Blood River (1838).",
+"battles": [
+"Q1392699"
+],
+"check": true
+},
+{
 "id": "first-opium",
 "name": "First Opium War",
 "start": 1839,
@@ -2828,6 +3663,39 @@
 "why": "China's ban on the British opium trade.",
 "changed": "Hong Kong was ceded to Britain; five ports opened to trade.",
 "battles": []
+},
+{
+"id": "nz-wars",
+"name": "New Zealand Wars",
+"start": 1845,
+"end": 1872,
+"sides": [
+[
+{
+"n": "British and colonial forces",
+"from": 1845,
+"to": 1872
+}
+],
+[
+{
+"n": "Māori iwi",
+"from": 1845,
+"to": 1872
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Oceania",
+"why": "Conflicts over land and sovereignty after the Treaty of Waitangi.",
+"changed": "Large areas of Māori land were confiscated.",
+"battles": [
+"H-BattleofGatePā"
+],
+"check": true
 },
 {
 "id": "mexican-american",
@@ -2911,7 +3779,9 @@
 "region": "Europe",
 "why": "The Risorgimento: making one Italian state.",
 "changed": "The Kingdom of Italy (1861), with Rome as capital from 1871.",
-"battles": []
+"battles": [
+"Q324916"
+]
 },
 {
 "id": "taiping",
@@ -2993,7 +3863,9 @@
 "region": "Europe",
 "why": "Russian pressure on the Ottoman Empire.",
 "changed": "The Black Sea was neutralised; Russia's advance checked.",
-"battles": [],
+"battles": [
+"Q464512"
+],
 "check": true
 },
 {
@@ -3069,7 +3941,46 @@
 "battles": [
 "Q33132",
 "Q543165",
+"Q719252",
 "Q868481"
+],
+"check": true
+},
+{
+"id": "french-mexico",
+"name": "Second French intervention in Mexico",
+"start": 1861,
+"end": 1867,
+"sides": [
+[
+{
+"n": "France",
+"from": 1861,
+"to": 1867
+},
+{
+"n": "Second Mexican Empire",
+"from": 1864,
+"to": 1867
+}
+],
+[
+{
+"n": "Mexican Republic",
+"from": 1861,
+"to": 1867
+}
+]
+],
+"win": "b",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "France invaded over Mexico's unpaid debts and set up Maximilian as emperor.",
+"changed": "The French left; Maximilian was executed in 1867.",
+"battles": [
+"Q1061228"
 ],
 "check": true
 },
@@ -3209,6 +4120,77 @@
 "check": true
 },
 {
+"id": "sioux-1876",
+"name": "Great Sioux War of 1876",
+"start": 1876,
+"end": 1877,
+"sides": [
+[
+{
+"n": "United States",
+"from": 1876,
+"to": 1877
+}
+],
+[
+{
+"n": "Lakota",
+"from": 1876,
+"to": 1877
+},
+{
+"n": "Northern Cheyenne",
+"from": 1876,
+"to": 1877
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "The United States wanted the Black Hills after gold was found there.",
+"changed": "The Black Hills were taken and the Lakota moved onto reservations.",
+"battles": [
+"Q205422"
+],
+"check": true
+},
+{
+"id": "satsuma",
+"name": "Satsuma Rebellion",
+"start": 1877,
+"end": 1877,
+"sides": [
+[
+{
+"n": "Empire of Japan",
+"from": 1877,
+"to": 1877
+}
+],
+[
+{
+"n": "Satsuma rebels (Saigō Takamori)",
+"from": 1877,
+"to": 1877
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Former samurai rose against the Meiji government's reforms.",
+"changed": "The last samurai revolt; the new conscript army won.",
+"battles": [
+"Q1788393"
+],
+"check": true
+},
+{
 "id": "zulu",
 "name": "Anglo-Zulu War",
 "start": 1879,
@@ -3274,6 +4256,44 @@
 "why": "A dispute over nitrate taxes in the Atacama.",
 "changed": "Bolivia lost its coast; Chile gained the nitrate lands.",
 "battles": []
+},
+{
+"id": "mahdist",
+"name": "Mahdist War",
+"start": 1881,
+"end": 1899,
+"sides": [
+[
+{
+"n": "Egypt",
+"from": 1881,
+"to": 1899
+},
+{
+"n": "United Kingdom",
+"from": 1884,
+"to": 1899
+}
+],
+[
+{
+"n": "Mahdist State",
+"from": 1881,
+"to": 1899
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "Africa",
+"why": "Muhammad Ahmad, the Mahdi, rose against Egyptian rule in Sudan.",
+"changed": "Sudan became Anglo-Egyptian Sudan after Omdurman (1898).",
+"battles": [
+"Q1137302"
+],
+"check": true
 },
 {
 "id": "first-sino-japanese",
@@ -3582,6 +4602,7 @@
 "Q156554",
 "Q153858",
 "Q426227",
+"Q242644",
 "Q654374",
 "Q671594",
 "Q393299"
@@ -3791,6 +4812,49 @@
 "why": "The Gran Chaco region, thought to hold oil.",
 "changed": "Paraguay gained most of the Chaco.",
 "battles": [],
+"check": true
+},
+{
+"id": "soviet-japanese-border",
+"name": "Soviet–Japanese border conflicts",
+"start": 1932,
+"end": 1939,
+"sides": [
+[
+{
+"n": "Soviet Union",
+"from": 1932,
+"to": 1939
+},
+{
+"n": "Mongolia",
+"from": 1932,
+"to": 1939
+}
+],
+[
+{
+"n": "Empire of Japan",
+"from": 1932,
+"to": 1939
+},
+{
+"n": "Manchukuo",
+"from": 1932,
+"to": 1939
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "East Asia",
+"why": "Border clashes between the Soviet Union and Japan's Manchukuo.",
+"changed": "After Khalkhin Gol (1939) Japan turned south instead of north.",
+"battles": [
+"Q188925"
+],
 "check": true
 },
 {
@@ -4070,16 +5134,23 @@
 "Q192660",
 "Q911972",
 "Q208529",
+"Q335288",
 "Q207165",
+"Q696835",
 "Q153376",
 "Q308999",
 "Q217145",
+"Q153316",
 "Q162250",
 "Q296754",
+"Q270517",
 "Q162284",
 "Q155620",
 "Q157873",
+"Q713529",
 "Q504347",
+"Q154860",
+"Q327052",
 "Q162357",
 "Q383614",
 "Q707238",
@@ -4296,7 +5367,8 @@
 "why": "North Korea's invasion of the South.",
 "changed": "Korea stayed divided near the 38th parallel; no peace treaty was signed.",
 "battles": [
-"Q483039"
+"Q483039",
+"Q277337"
 ],
 "check": true
 },
@@ -4489,6 +5561,39 @@
 "why": "Independence from Portugal.",
 "changed": "Angola became independent in 1975; civil war followed.",
 "battles": []
+},
+{
+"id": "bay-of-pigs",
+"name": "Bay of Pigs invasion",
+"start": 1961,
+"end": 1961,
+"sides": [
+[
+{
+"n": "Cuba",
+"from": 1961,
+"to": 1961
+}
+],
+[
+{
+"n": "Cuban exiles (Brigade 2506, backed by the United States)",
+"from": 1961,
+"to": 1961
+}
+]
+],
+"win": "a",
+"treaty": null,
+"deaths": null,
+"src": "Wikipedia",
+"region": "North America",
+"why": "A CIA-backed attempt to overthrow Fidel Castro.",
+"changed": "Castro's hold strengthened; Cuba moved closer to the Soviet Union.",
+"battles": [
+"Q191721"
+],
+"check": true
 },
 {
 "id": "sino-indian",
@@ -4913,7 +6018,10 @@
 "region": "Europe",
 "why": "Yugoslavia's break-up.",
 "changed": "Slovenia, Croatia, Bosnia and Herzegovina and North Macedonia became independent; Kosovo under UN rule. It included the genocide at Srebrenica.",
-"battles": [],
+"battles": [
+"Q175653",
+"Q505939"
+],
 "check": true
 },
 {

@@ -359,3 +359,87 @@ w("lebanon-2026", "2026 Lebanon war", 2026, None, ["Israel"], ["Hezbollah"], Non
 w("afghanistan-pakistan-2026", "Afghanistan–Pakistan war", 2026, None, ["Pakistan"], ["Afghanistan (Taliban government)"], None, region="South Asia",
   ongoing=True, check=True, why="Pakistan says the Taliban shelter the Pakistani Taliban (TTP); Pakistan declared \"open war\" on 27 February 2026.",
   changed="Border clashes and Pakistani air strikes, including on Kabul and Kandahar.")
+
+# ---------------- added 2026-12-12 (evening run 2, N9): the wars of the H2 battles that weren't linked ----------------
+# (written from the standard reference facts, every one marked check=True until checked against a source by hand)
+w("boeotian", "Boeotian War", -378, -371, ["Thebes"], ["Sparta"], "a", region="Europe", check=True,
+  why="Thebes and its allies against Spartan power in Greece.", changed="Thebes broke Sparta's army at Leuctra (371 BC) and led Greece for a decade.")
+w("fourth-sacred", "Fourth Sacred War", -339, -338, ["Macedonia"], ["Athens", "Thebes"], "a", region="Europe", check=True,
+  why="Philip II of Macedon's war with Athens and Thebes.", changed="Macedonia controlled Greece through the League of Corinth.")
+w("warring-states", "Warring States period", -475, -221, ["Qin"], ["Zhao", "Chu", "Qi", "Wei", "Han", "Yan"], "a", region="East Asia", check=True,
+  why="Seven states fought for supremacy as the Zhou kingdom weakened.", changed="Qin conquered the others and unified China in 221 BC.")
+w("roman-parthian", "Roman–Parthian Wars", -66, 217, ["Roman Republic and Empire"], ["Parthian Empire"], "inconclusive", region="Middle East",
+  aka=["Crassus' Parthian campaign"], check=True, why="Rome and Parthia competed for Armenia and Mesopotamia.",
+  changed="The Euphrates stayed the border between Rome and Persia.")
+w("germania", "Roman campaigns in Germania", -12, 16, ["Roman Empire"], ["Germanic tribes"], "b", region="Europe",
+  aka=["Early Imperial campaigns in Germania"], check=True, why="Augustus tried to push the empire's border from the Rhine to the Elbe.",
+  changed="After the Teutoburg Forest (AD 9), Rome gave up conquering Germany east of the Rhine.")
+w("tetrarchy-civil", "Civil wars of the Tetrarchy", 306, 324, ["Constantine"], ["Maxentius@..312", "Licinius@313..324"], "a", region="Europe",
+  aka=["Civil Wars of the Tetrarchy"], check=True, why="Rival emperors fought for the Roman Empire after the Tetrarchy broke down.",
+  changed="Constantine ruled the whole empire from 324 and favoured Christianity.")
+w("muslim-quraysh", "Muslim–Quraysh wars", 624, 630, ["Muslims of Medina"], ["Quraysh of Mecca", "Jewish tribes of Khaybar@628..628"], "a", region="Middle East",
+  aka=["battles of Muhammad"], check=True, why="Muhammad's community in Medina against the Quraysh of Mecca.", changed="Mecca surrendered to Muhammad in 630.")
+w("second-fitna", "Second Fitna", 680, 692, ["Umayyad Caliphate"], ["Husayn ibn Ali@680..680", "Zubayrids"], "a", region="Middle East", check=True,
+  why="A civil war over the caliphate after Mu'awiya's death.", changed="Umayyad rule was restored; Husayn's death at Karbala (680) became central to Shia Islam.")
+w("umayyad-hispania", "Umayyad conquest of Hispania", 711, 718, ["Umayyad Caliphate"], ["Visigothic Kingdom"], "a", region="Europe", check=True,
+  why="Umayyad forces crossed from North Africa into Iberia.", changed="Most of Iberia came under Muslim rule as al-Andalus.")
+w("hungarian-invasions", "Hungarian invasions of Europe", 899, 970, ["Hungarians"], ["East Francia and Germany", "Kingdom of Italy", "Byzantine Empire"], "b",
+  region="Europe", check=True, why="Raids from the Carpathian Basin across Europe.", changed="Defeated at Lechfeld (955), the Hungarians settled and became a Christian kingdom.")
+w("hattin-1187", "Saladin's conquest of the Kingdom of Jerusalem", 1187, 1187, ["Ayyubid Sultanate"], ["Kingdom of Jerusalem"], "a", region="Middle East",
+  aka=["Crusader battles between 1149 and 1189"], check=True, why="Saladin's war on the crusader states.", changed="Saladin took Jerusalem; the Third Crusade followed.")
+w("swedish-novgorod", "Swedish–Novgorodian Wars", 1142, 1448, ["Novgorod Republic"], ["Sweden"], "inconclusive", region="Europe", check=True,
+  why="Control of Finland, Karelia and the trade routes to the Baltic.", changed="The Treaty of Nöteborg (1323) drew the first border between them.")
+w("northern-crusades", "Northern Crusades", 1147, 1410, ["Teutonic Order", "Livonian Order", "Denmark", "Sweden"], ["Baltic and Finnic peoples", "Novgorod Republic"], "a",
+  region="Europe", check=True, why="Crusades against the pagan peoples around the Baltic.", changed="The orders ruled Prussia and Livonia; Novgorod stopped them at Lake Peipus (1242).")
+w("franco-flemish", "Franco-Flemish War", 1297, 1305, ["Kingdom of France"], ["County of Flanders"], "a", "Treaty of Athis-sur-Orge", region="Europe", check=True,
+  why="France tried to take over Flanders.", changed="Flanders stayed a county under its own count but paid France heavily.")
+w("ottoman-europe", "Ottoman wars in Europe", 1352, 1718, ["Ottoman Empire"], ["Byzantine Empire", "Serbia", "Hungary", "Venice", "Habsburg Monarchy", "Poland–Lithuania"],
+  "inconclusive", region="Europe", aka=["Ottoman Wars in Europe", "Hungarian–Ottoman War", "Crusade of Varna", "Serbian–Ottoman Wars"], check=True,
+  why="The Ottoman Empire's expansion into the Balkans and Central Europe.", changed="The Ottomans ruled the Balkans for some 500 years; they were stopped at Vienna (1529, 1683).")
+w("ottoman-venetian-1570", "Fourth Ottoman–Venetian War", 1570, 1573, ["Ottoman Empire"], ["Holy League (Spain, Venice, the Papal States)"], "a", "Treaty of Constantinople (1573)",
+  region="Europe", aka=["Ottoman–Spanish War"], check=True, why="The Ottoman invasion of Venetian Cyprus.",
+  changed="The Holy League won at Lepanto (1571), but the Ottomans kept Cyprus.")
+w("ottoman-safavid", "Ottoman–Safavid wars", 1514, 1639, ["Ottoman Empire"], ["Safavid Iran"], "a", "Treaty of Zuhab", region="Middle East",
+  aka=["Ottoman–Persian wars"], check=True, why="Rival empires (Sunni and Shia) fought over Anatolia, the Caucasus and Mesopotamia.",
+  changed="The Treaty of Zuhab (1639) drew a border close to today's Turkey–Iran and Iraq–Iran borders.")
+w("mughal-delhi", "Mughal conquest of the Delhi Sultanate", 1526, 1526, ["Mughals (Babur)"], ["Delhi Sultanate (Lodi dynasty)"], "a", region="South Asia",
+  aka=["Mughal Empire"], check=True, why="Babur invaded northern India from Kabul.", changed="Babur founded the Mughal Empire after Panipat (1526).")
+w("jacobite", "Jacobite risings", 1689, 1746, ["Great Britain"], ["Jacobites"], "a", region="Europe", check=True,
+  why="Supporters of the exiled Stuart kings tried to win back the throne.", changed="The Stuarts never returned; the Highland clans were broken up after Culloden (1746).")
+w("anglo-maratha-2", "Second Anglo-Maratha War", 1803, 1805, ["East India Company"], ["Maratha Confederacy"], "a", region="South Asia", check=True,
+  why="The East India Company against the Maratha chiefs.", changed="The Company took Delhi and much of central India.")
+w("voortrekker-zulu", "Voortrekker–Zulu War", 1837, 1840, ["Voortrekkers"], ["Zulu Kingdom"], "a", region="Africa", aka=["Great Trek"], check=True,
+  why="Boer settlers on the Great Trek moved into Zulu lands.", changed="The Boers founded the Natalia Republic after Blood River (1838).")
+w("french-mexico", "Second French intervention in Mexico", 1861, 1867, ["France", "Second Mexican Empire@1864..1867"], ["Mexican Republic"], "b", region="North America",
+  check=True, why="France invaded over Mexico's unpaid debts and set up Maximilian as emperor.", changed="The French left; Maximilian was executed in 1867.")
+w("nz-wars", "New Zealand Wars", 1845, 1872, ["British and colonial forces"], ["Māori iwi"], "a", region="Oceania", check=True,
+  why="Conflicts over land and sovereignty after the Treaty of Waitangi.", changed="Large areas of Māori land were confiscated.")
+w("sioux-1876", "Great Sioux War of 1876", 1876, 1877, ["United States"], ["Lakota", "Northern Cheyenne"], "a", region="North America", check=True,
+  why="The United States wanted the Black Hills after gold was found there.", changed="The Black Hills were taken and the Lakota moved onto reservations.")
+w("satsuma", "Satsuma Rebellion", 1877, 1877, ["Empire of Japan"], ["Satsuma rebels (Saigō Takamori)"], "a", region="East Asia", check=True,
+  why="Former samurai rose against the Meiji government's reforms.", changed="The last samurai revolt; the new conscript army won.")
+w("mahdist", "Mahdist War", 1881, 1899, ["Egypt", "United Kingdom@1884"], ["Mahdist State"], "a", region="Africa", check=True,
+  why="Muhammad Ahmad, the Mahdi, rose against Egyptian rule in Sudan.", changed="Sudan became Anglo-Egyptian Sudan after Omdurman (1898).")
+w("soviet-japanese-border", "Soviet–Japanese border conflicts", 1932, 1939, ["Soviet Union", "Mongolia"], ["Empire of Japan", "Manchukuo"], "a", region="East Asia",
+  check=True, why="Border clashes between the Soviet Union and Japan's Manchukuo.", changed="After Khalkhin Gol (1939) Japan turned south instead of north.")
+w("bay-of-pigs", "Bay of Pigs invasion", 1961, 1961, ["Cuba"], ["Cuban exiles (Brigade 2506, backed by the United States)"], "a", region="North America",
+  aka=["history of Cuba"], check=True, why="A CIA-backed attempt to overthrow Fidel Castro.", changed="Castro's hold strengthened; Cuba moved closer to the Soviet Union.")
+
+# other names the battles use for wars already in the list (so they link), and a start year corrected to take in a battle
+ALSO = {"alexander": ["Indian campaign of Alexander the Great"], "gallic": ["Gallic War"], "jewish-roman": ["First Jewish-Roman War"],
+        "three-kingdoms": ["Three Kingdoms"], "gothic-376": ["Gothic War of 376–382"], "hunnic": ["fall of the western Roman Empire"],
+        "talas": ["Muslim conquest of Transoxiana"], "reconquista": ["Almoravid conquest of al-Andalus", "Almohad wars in the Iberian Peninsula"],
+        "mongol-conquests": ["Mongol invasion of Poland", "Mongol invasions of the Levant"], "ottoman-habsburg": ["Ottoman-Habsburg War"],
+        "anglo-spanish": ["Anglo-Spanish War"], "imjin": ["Second Japanese Invasion of Korea"], "sekigahara": ["Sekigahara Campaign"],
+        "thirty-years": ["Bohemian Revolt"], "english-civil": ["English Civil War"], "french-revolutionary": ["War of the First Coalition"],
+        "napoleonic": ["War of the Fourth Coalition", "War of the Fifth Coalition"], "haitian-revolution": ["Saint-Domingue expedition"],
+        "latin-american-independence": ["Chilean War of Independence", "Colombian War of Independence", "Venezuelan War of Independence",
+                                        "Ecuadorian War of Independence"],
+        "crimean": ["Siege of Sevastopol"], "italian-unification": ["Second Italian War of Independence"], "american-civil": ["Maryland Campaign"],
+        "ww1": ["Battles of the Isonzo"], "ww2": ["American Theater", "World War II in the Balkans", "history of Sevastopol", "North West Europe Campaign",
+                                                 "Italian Campaign", "Operation Overlord", "European Theater of World War II"],
+        "korean": ["Second Phase Offensive"], "yugoslav": ["War in Bosnia and Herzegovina", "Croatian War of Independence"]}
+START = {"three-kingdoms": 184}  # (the wars of the end of the Han dynasty: Red Cliffs, 208)
+for _w in WARS:
+    _w["aka"] += ALSO.get(_w["id"], [])
+    _w["start"] = START.get(_w["id"], _w["start"])
