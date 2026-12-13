@@ -18,6 +18,7 @@
     { id: "straits", label: "Straits & passages", desc: "37 narrow seas between lands, and why they matter" },
     { id: "currents", label: "Ocean currents", desc: "28 warm and cold currents, flowing" },
     { id: "winds", label: "Winds", desc: "the wind belts and jet streams, flowing" },
+    { id: "storms", label: "Hurricanes", desc: "the strongest tropical storms since 1980, month by month; famous storms named" },
     { id: "quakes", label: "Earthquakes", desc: "every one of magnitude 7 or more since 1900" },
     { id: "live", label: "Live earthquakes", desc: "the last 30 days, magnitude 4.5 and up (needs the internet)" },
     { id: "ranges", label: "Mountain ranges", desc: "45 great ranges, by how they formed" },
@@ -26,7 +27,8 @@
     { id: "fossils", label: "Fossils", desc: "31 famous fossil sites, and the fossils that show the continents were joined" },
     { id: "seafloor", label: "Seafloor age", desc: "young at the ridges, oldest by the trenches" },
     { id: "climate", label: "Climate zones", desc: "the Köppen climate zones, 1991-2020" },
-    { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named" },
+    { id: "rivers", label: "Rivers", desc: "the world's rivers, the great ones named; zoom in for many more" },
+    { id: "basins", label: "Drainage basins", desc: "where the rain goes: the land coloured by the ocean its rivers reach" },
     { id: "sealevel", label: "Sea level", desc: "raise or lower the sea: down to the drained ocean floor, up to all the ice melted" },
     { id: "glaciers", label: "Glaciers & ice", desc: "the ice on land and the ice shelves; the sea ice, month by month since 1979" },
     { id: "iceage", label: "Ice age", desc: "the ice sheets and coasts of 20,000 years ago" },
@@ -45,11 +47,13 @@
     { label: "Drain the ocean", on: ["sealevel", "features"], level: -10500 }, // (the sea level at its lowest: the drained sea floor)
     { label: "Water & ice", on: ["rivers", "glaciers"] },
     { label: "Ice age", on: ["iceage"] },
+    { label: "Storms", on: ["storms", "winds"] },
+    { label: "Rivers & basins", on: ["rivers", "basins"] },
   ];
   const DEFAULT = ["plates", "boundaries", "features"];
   const FILES = { plates: "plates.json", boundaries: "boundaries.json", features: "features.json", volcanoes: "volcanoes.json",
-    seas: "seas.json", straits: "straits.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json",
-    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", seaice: "seaice/<year>.json", sealevel: "level.png (and drain/world.jpg below today's level)", glaciers: "ice.json", iceage: "ice.json", live: "(USGS live feed: js/quakes-live.js)" };
+    seas: "seas.json", straits: "straits.json", hotspots: "hotspots.json", ring: "ring.json", currents: "currents.json", winds: "winds.json", storms: "storms.json",
+    quakes: "quakes.json", ranges: "ranges.json", places: "places.json", craters: "craters.json", fossils: "craters.json", seafloor: "seafloor.png", climate: "climate.png", rivers: "rivers.json", basins: "basins.json", seaice: "seaice/<year>.json", sealevel: "level.png (and drain/world.jpg below today's level)", glaciers: "ice.json", iceage: "ice.json", live: "(USGS live feed: js/quakes-live.js)" };
   const KEY = "gq.earth";
   const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ on: [...E.on], countries: E.countries, level: E.level, iceYear: E.iceYear })); } catch (e) { /* private mode */ } };
@@ -66,6 +70,33 @@
   };
 
   // ----- data -----
+  // the Hurricanes layer: Saffir-Simpson categories by the wind in knots (0: a tropical storm or weaker), their usual colours
+  const STORM_COLS = ["#7cc4e4", "#f2d64b", "#f5ac3b", "#f07c2a", "#e04848", "#b44fc9"];
+  const stormCat = w => (w >= 137 ? 5 : w >= 113 ? 4 : w >= 96 ? 3 : w >= 83 ? 2 : w >= 64 ? 1 : 0);
+  // HydroSHEDS' licence (Exhibit B) asks for this statement, word for word, with the data (also in CREDITS.md)
+  const HYDRO_CREDIT = "This product Gaia Quest incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within Gaia Quest, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org. Lehner, B., Verdin, K., Jarvis, A. (2008), Eos 89(10): 93-94.";
+  const RIVER_DETAIL = 8, RIVER_FINE = 30; // px per degree: zoomed in past these, HydroRIVERS' network, then its finer tiles
+  const HYDRO_W = [0, 0.6, 0.9, 1.3, 1.9, 2.6]; // line width by flow class (tools/build_hydro.py)
+  // the finer rivers' tiles (30°), each loaded the first time it's on screen while zoomed in
+  function needHydroTile(id) {
+    E.loading[id] = fetch(`data/earth/hydrorivers/${id.slice(6)}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(d => { E.data[id] = GG.unpack(d); if (E.view) E.view.requestDraw(); return E.data[id]; })
+      .catch(() => { delete E.loading[id]; });
+    return E.loading[id];
+  }
+  function hydroTilesOnScreen(view) {
+    const H = E.data.hydro; if (!H) return [];
+    const pts = [[0, 0], [view.w, 0], [0, view.h], [view.w, view.h], [view.w / 2, view.h / 2], [view.w / 2, 0], [view.w / 2, view.h], [0, view.h / 2], [view.w, view.h / 2]]
+      .map(([x, y]) => view.lonLatAt(x, y)).filter(Boolean);
+    if (!pts.length) return [];
+    const T = H.tile, xs = pts.map(p => Math.floor(p[0] / T)), ys = pts.map(p => Math.floor(p[1] / T)), out = [];
+    for (let x = Math.min(...xs); x <= Math.max(...xs); x++) for (let y = Math.min(...ys); y <= Math.max(...ys); y++)
+      if (H.tileSet.has(`${x}_${y}`)) out.push(`${x}_${y}`);
+    return out;
+  }
+  // drainage basins: by the ocean the water reaches (tools/build_hydro.py)
+  const BASIN_COLS = { atlantic: "#5b8fd6", pacific: "#3fb3a8", indian: "#e3a34a", arctic: "#a58ad6", southern: "#9aa7b0", inland: "#c9b27a" };
+  const BASIN_NAMES = { atlantic: "the Atlantic Ocean", pacific: "the Pacific Ocean", indian: "the Indian Ocean", arctic: "the Arctic Ocean", southern: "the Southern Ocean", inland: "no sea: an inland basin" }; // px per degree: zoomed in past this, the detailed rivers come in
   function need(id) {
     if (E.data[id] || E.loading[id]) return E.loading[id];
     // (not while the splash plays: the pictures' loading held it up for most of a second; after it, behind the menu)
@@ -80,7 +111,8 @@
       const S = { W: px.W, H: px.H, codes: px.codes || codesOf(px) };
       if (px.land) { S.codes._land = px.land; S.codes._sea = px.sea; } E.data.sealevel = Object.assign(S, { flat: null, flatFor: null, globe: null, globeKey: "", at: null });
       if (E.view) E.view.requestDraw(); return S; }).catch(() => { delete E.loading.sealevel; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); }); return E.loading.sealevel; }
-    E.loading[id] = fetch("data/earth/" + FILES[id]).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    if (id.startsWith("hydro:")) return needHydroTile(id);
+    E.loading[id] = fetch("data/earth/" + (id === "hydro" ? "hydrorivers.json" : FILES[id])).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(d => { E.data[id] = prep(id, GG.unpack(d)); if (E.view) E.view.requestDraw(); return E.data[id]; })
       .catch(() => { delete E.loading[id]; if (E.hooks.toast) E.hooks.toast("That layer didn't load. Check your connection.", 2600); });
     return E.loading[id];
@@ -143,6 +175,28 @@
     if (id === "rivers") { // (thinned by rank: the great rivers at world zoom, more as you zoom in)
       d.byRank = [[], [], []]; d.features.forEach(f => d.byRank[f.properties.rank <= 3 ? 0 : f.properties.rank <= 5 ? 1 : 2].push(f));
       d.named = d.features.filter(f => f.properties.name && (f.properties.length || f.properties.rank <= 4));
+    }
+    if (id === "basins") {
+      d.features.forEach(fixWinding);
+      d.rest = d.features.filter(f => f.properties.rest);
+      d.big = d.features.filter(f => !f.properties.rest).sort((a, b) => a.properties.area - b.properties.area); // (taps: the smallest)
+      d.big.forEach(f => { f.properties.label = d3.geoCentroid(f); });
+      d.byOcean = {}; d.features.forEach(f => (d.byOcean[f.properties.ocean] = d.byOcean[f.properties.ocean] || []).push(f));
+    }
+    if (id === "hydro") { d.tileSet = new Set(d.tiles); d.byQ = [[], [], [], [], [], []]; d.features.forEach(f => d.byQ[f.properties.q].push(f)); }
+    if (id === "storms") { // (tools/build_storms.py: each storm's track in runs of one Saffir-Simpson category)
+      d.byMonth = Array.from({ length: 13 }, () => STORM_COLS.map(() => [])); d.famous = STORM_COLS.map(() => []); d.labels = [];
+      d.storms.forEach(st => {
+        const t = st.t, n = t.length / 3, runs = [];
+        for (let i = 0; i + 1 < n; i++) {
+          const k = stormCat(Math.max(t[3 * i + 2], t[3 * i + 5]) || st.w), a = [t[3 * i], t[3 * i + 1]], b = [t[3 * i + 3], t[3 * i + 4]];
+          const last = runs[runs.length - 1];
+          if (last && last.k === k) last.c.push(b); else runs.push({ k, c: [a, b] });
+        }
+        st.runs = runs.map(r => ({ type: "Feature", geometry: { type: "LineString", coordinates: r.c }, properties: { s: st } }));
+        st.runs.forEach((f, i) => (st.famous ? d.famous : d.byMonth[st.m])[runs[i].k].push(f));
+        if (st.famous && n > 1) d.labels.push({ type: "Feature", geometry: { type: "LineString", coordinates: Array.from({ length: n }, (_, i) => [t[3 * i], t[3 * i + 1]]) }, properties: { name: st.n.replace(/^(Hurricane|Typhoon|Cyclone) /, "") } });
+      });
     }
     if (id === "glaciers") { d.today.features.forEach(fixWinding); needIceIndex(); return d.today; }
     if (id === "iceage") { d.lgm.features.forEach(f => { fixWinding(f); f.properties.label = d3.geoCentroid(f); }); return d.lgm; }
@@ -828,12 +882,33 @@
     if (sel && (sel.kind === "feature" || sel.kind === "boundary")) {
       paint(view, "sel:" + sel.kind + sel.id, [sel.o], { stroke: col.sel, width: 6, alpha: 0.9 });
     }
+    if (on("basins")) {
+      const B = D.basins;
+      Object.entries(B.byOcean).forEach(([oc, fs]) => paint(view, "basin:" + oc, fs, { fill: BASIN_COLS[oc], alpha: 0.42 }));
+      paint(view, "basinLines", B.big, { stroke: col.fg, width: ppd < 3 ? 0.5 : 0.8, alpha: 0.45 });
+      if (sel && sel.kind === "basin") paint(view, "sel:basin" + sel.id, [sel.o], { stroke: col.sel, width: 2.5, alpha: 0.9 });
+    }
     if (on("rivers")) {
       const R = D.rivers.byRank;
       paint(view, "riv0", R[0], { stroke: col.river, width: ppd < 3 ? 1.6 : 2.4, alpha: 0.9 });
       if (ppd > 1.6) paint(view, "riv1", R[1], { stroke: col.river, width: ppd < 5 ? 1 : 1.6, alpha: 0.85 });
       if (ppd > 4) paint(view, "riv2", R[2], { stroke: col.river, width: 1, alpha: 0.75 });
+      // zoomed in further: HydroSHEDS' river network (tools/build_hydro.py), each line as wide as its flow; further in,
+      // its smaller rivers in tiles (each loaded the first time it's on screen)
+      if (ppd > RIVER_DETAIL) {
+        if (!D.hydro) need("hydro");
+        else {
+          if (ppd > RIVER_FINE) hydroTilesOnScreen(view).forEach(k => { const t = E.data["hydro:" + k]; if (t) paint(view, "hyt" + k, t.features, { stroke: col.river, width: 0.5, alpha: 0.6 }); else need("hydro:" + k); });
+          D.hydro.byQ.forEach((fs, q) => q && paint(view, "hyq" + q, fs, { stroke: col.river, width: HYDRO_W[q] * (ppd > 20 ? 1.4 : 1), alpha: 0.8 }));
+        }
+      }
       if (sel && sel.kind === "river") paint(view, "sel:river" + sel.id, [sel.o], { stroke: col.sel, width: 4.5, alpha: 0.85 });
+    }
+    if (on("storms")) { // (this month's major storms since 1980, and the famous storms of any month, bolder)
+      const S = D.storms, M = E.month;
+      S.byMonth[M].forEach((fs, k) => paint(view, `storm${M}c${k}`, fs, { stroke: STORM_COLS[k], width: ppd < 3 ? 1 : 1.5, alpha: 0.75 }));
+      S.famous.forEach((fs, k) => paint(view, `stormFc${k}`, fs, { stroke: STORM_COLS[k], width: ppd < 3 ? 2.2 : 3, alpha: 0.95 }));
+      if (sel && sel.kind === "storm") paint(view, "sel:storm" + sel.id, sel.o.properties.s.runs, { stroke: col.sel, width: 5, alpha: 0.6 });
     }
     if (on("hotspots")) paint(view, "chains", D.hotspots.filter(h => h.line).map(h => h.line), { stroke: col.hot, width: 1.6, dash: [1, 4], alpha: 0.85 });
     // (the currents and winds are drawn on their own canvas, as the months glide by: drawFlows; their names here)
@@ -872,6 +947,9 @@
     if (on("currents")) drawLineLabels(view, ctx, fits, F.currents, f => col[f.properties.kind]);
     if (on("rivers")) drawLineLabels(view, ctx, fits, D.rivers.named.filter(f => f.properties.rank <= (ppd < 2 ? 2 : ppd < 5 ? 4 : 9)), () => col.river);
     if (on("seas")) drawSeaLabels(view, ctx, ppd, fits, false);
+    if (on("basins") && ppd > 1.4) D.basins.big.forEach(f => { if (f.properties.name && (f.properties.area > 1e6 || ppd > 3)) screenPts(view, f.properties.label, 0).forEach(([x, y]) =>
+      label(ctx, f.properties.name.replace(/ basin$/, ""), x, y, fits, { size: 10.5, italic: true, colour: col.fg })); });
+    if (on("storms") && ppd > 1.2) drawLineLabels(view, ctx, fits, D.storms.labels, () => col.fg);
     if (on("hotspots") && ppd > 5) E.hits.hot.forEach(h => label(ctx, h.o.name.replace(/ hotspot$/, ""), h.x + 9, h.y, fits, { colour: col.hot, align: "left" }));
     E.hits.place.forEach(h => { if (h.kind === "strait" && (h.o.pri === 0 ? ppd > 1.2 : ppd > 3)) label(ctx, h.o.name, h.x + 10, h.y, fits, { colour: col.sea, align: "left", size: 10.5, italic: true }); });
     if (ppd > 3.5) E.hits.place.forEach(h => { if (h.kind !== "strait") label(ctx, h.o.name, h.x + 9, h.y, fits, { colour: col.fg, align: "left", size: 10.5 }); });
@@ -1103,7 +1181,7 @@
       belts: win.filter(f => f.properties.kind !== "jet"), jets: win.filter(f => f.properties.kind === "jet") };
   }
   let playTimer = 0, target = null;
-  const seasonsShown = () => !!E.view && (E.on.has("currents") || E.on.has("winds") || E.on.has("glaciers"));
+  const seasonsShown = () => !!E.view && (E.on.has("currents") || E.on.has("winds") || E.on.has("glaciers") || E.on.has("storms"));
   // the month position changed: a new month's name, its current names and taps
   function monthMoved() {
     const m = Math.floor(wrapM(E.monthF));
@@ -1415,8 +1493,20 @@
     if (on("rivers")) { // (only the rivers drawn at this zoom)
       const ppd = view.pxPerDeg(), R = D.rivers.byRank, vis = R[0].concat(ppd > 1.6 ? R[1] : [], ppd > 4 ? R[2] : []);
       const r = nearestLine(view, vis, x, y, 8); if (r) return { kind: "river", o: r, id: r.properties.name || D.rivers.features.indexOf(r) };
+      const hy = ppd > RIVER_DETAIL && D.hydro ? D.hydro.features.concat(...(ppd > RIVER_FINE ? hydroTilesOnScreen(view).map(k => (E.data["hydro:" + k] || { features: [] }).features) : [])) : [];
+      const rd = hy.length && nearestLine(view, hy, x, y, 7);
+      if (rd) return { kind: "hydro", o: rd, id: "h" + rd.properties.f + "_" + rd.properties.a };
+    }
+    if (on("storms")) {
+      const S = D.storms, vis = S.famous.flat().concat(S.byMonth[E.month].flat());
+      const st = nearestLine(view, vis, x, y, 8); if (st) return { kind: "storm", o: st, id: st.properties.s.n + st.properties.s.y + st.properties.s.d };
     }
     if (on("ring") && nearestLine(view, [D.ring], x, y, ringWidth(view.pxPerDeg()) / 2 + 2)) return { kind: "ring", o: D.ring, id: "ring" };
+    if (on("basins")) {
+      const ll = view.lonLatAt(x, y);
+      const b = ll && (D.basins.big.find(f => d3.geoContains(f, ll)) || D.basins.rest.find(f => d3.geoContains(f, ll)));
+      if (b) return { kind: "basin", o: b, id: b.properties.name || b.properties.ocean + (b.properties.rest ? "-rest" : b.properties.area) };
+    }
     if (on("boundaries")) { const b = nearestLine(view, D.boundaries.features, x, y, 8); if (b) return { kind: "boundary", o: b, id: D.boundaries.features.indexOf(b) }; }
     const ll = view.lonLatAt(x, y);
     if (!ll) return null;
@@ -1568,6 +1658,27 @@
         rows: [["Depth", dm < 50 ? "under 50 m" : `about ${num(dm)} m`], ["That's", dm >= 8849 ? "deeper than Everest is high" : dm >= 3700 ? "deeper than the Titanic lies (3,800 m)" : dm >= 1000 ? "below where sunlight reaches" : dm >= 200 ? "beyond the continental shelf" : "on the continental shelf"]],
         note: "Drained of its water, the ocean floor shows its mountains, plains and trenches: long ridges where plates part, deep trenches where they sink, and flat abyssal plains of mud between. The deepest point, the Challenger Deep, is about 10,935 m down.",
         credit: "Ocean floor: NOAA ETOPO 2022 (public domain)." });
+    } else if (h.kind === "storm") {
+      const st = h.o.properties.s, S = E.data.storms, kind = S.kinds[st.b] || "Storm", cat = stormCat(st.w);
+      card({ name: st.n || `An unnamed ${kind.toLowerCase()}`, sub: [kind, S.basins[st.b], st.y].filter(Boolean).join(" · "),
+        rows: [["Strongest winds", st.w ? `about ${num(Math.round(st.w * 1.852 / 5) * 5)} km/h (${cat ? "category " + cat : "a tropical storm"})` : "not recorded"],
+          ["Lowest pressure", st.p ? `${num(st.p)} hPa` : ""], ["First seen", st.d]].filter(r => r[1]),
+        note: st.f || `One of the ${num(S.storms.length)} storms on this layer: every tropical storm since 1980 that reached category 3 (178 km/h), shown in the month of its peak. Colours: the Saffir-Simpson category along the track.`,
+        credit: S.credit + (st.f ? " Facts rounded, from general reference sources." : "") });
+    } else if (h.kind === "hydro") {
+      const q = h.o.properties;
+      card({ name: "A river", sub: "River · HydroSHEDS network",
+        rows: [["Mean flow", `about ${num(q.f)} m³ a second`], ["Land it drains", `about ${num(q.a)} km²`]],
+        note: "One of the rivers of HydroSHEDS' network, drawn as wide as its flow. The named rivers are Natural Earth's; this map's finer rivers have no names.",
+        credit: HYDRO_CREDIT, terms: true });
+    } else if (h.kind === "basin") {
+      const b = h.o.properties;
+      card({ name: b.rest ? `Land draining to ${BASIN_NAMES[b.ocean].replace(/^the /, "the ")}` : b.name || "A river basin",
+        sub: b.rest ? "Drainage basins · the smaller ones" : `Drainage basin · ${b.ocean === "inland" ? "inland" : "drains to " + BASIN_NAMES[b.ocean]}`,
+        rows: b.rest ? [] : [["Area", km2(b.area)], ["Its river", b.river], ["Its water reaches", BASIN_NAMES[b.ocean]]].filter(r => r[1]),
+        note: b.rest ? "All the smaller basins whose rivers reach this ocean (or, inland, no sea at all), coloured together. The great basins are outlined."
+          : b.ocean === "inland" ? "No river leaves this basin for the sea: its water ends in a lake or salt flat, or dries up (an endorheic basin)." : "All the rain that falls on this land and isn't lost to the air or the ground ends up in one river, and through it in the sea.",
+        credit: HYDRO_CREDIT, terms: true });
     } else if (h.kind === "river") {
       const big = p.length != null;
       card({ name: p.name || "River", sub: big ? `River · flows into ${p.mouth}` : "River",

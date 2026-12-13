@@ -11,7 +11,7 @@ T.run(async () => {
   T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
-  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,straits,currents,winds,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,sealevel,glaciers,iceage");
+  T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,straits,currents,winds,storms,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,basins,sealevel,glaciers,iceage");
   $("earthGroups").querySelector('[data-g="3"]').click(); await W(100);
   T.eq("a group in the Earth tab ticks its layers (Oceans)", ticked($("earthLayers")), "currents,features,seas,straits");
   $("earthLayers").querySelector('[data-l="volcanoes"]').click(); await W(100);

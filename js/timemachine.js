@@ -9,6 +9,9 @@
   const $ = id => document.getElementById(id);
   let api = null, idx = null, year = 1914, rows = [], eraCache = new Map(), playing = null, speed = 1, ghost = false, sel = null;
   let landFC = null, empires = null, empireOf = new Map(); // the featured empires' facts (data/empires.json), by polity number
+  // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
+  // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
+  let game = null;
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
   const ANCHORS = [[0, -3000], [180, -500], [330, 500], [480, 1000], [620, 1500], [770, 1800], [880, 1900], [1000, 2024]];
@@ -88,8 +91,9 @@
     for (const r of rows) {
       const P = idx.polities[r.p];
       ctx.beginPath(); path(r.g);
-      ctx.globalAlpha = sel && sel.p === r.p ? 1 : dark ? 0.7 : 0.82;
-      ctx.fillStyle = P.col; ctx.fill();
+      const gc = game && game.fill ? game.fill(r.p) : undefined;
+      ctx.globalAlpha = sel && sel.p === r.p ? 1 : gc ? 0.92 : dark ? 0.7 : 0.82;
+      ctx.fillStyle = gc || P.col; ctx.fill();
       ctx.globalAlpha = 0.9; ctx.lineWidth = sel && sel.p === r.p ? 2 : 0.6; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke();
     }
     ctx.restore(); ctx.globalAlpha = 1;
@@ -97,7 +101,8 @@
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
-    // names: the states big enough on screen to hold one
+    // names: the states big enough on screen to hold one (not in a game that asks for them)
+    if (game && !game.names) return;
     ctx.font = "600 11px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
     for (const r of rows) {
@@ -112,12 +117,13 @@
   }
 
   // ---------- tapping: the smallest state under the finger ----------
-  function rowAt(ll) {
+  function rowsAt(ll) {
     const [x, y] = ll;
     const hits = rows.filter(r => { const b = r.b; const inLon = b[0][0] <= b[1][0] ? x >= b[0][0] && x <= b[1][0] : x >= b[0][0] || x <= b[1][0];
       return inLon && y >= b[0][1] && y <= b[1][1] && d3.geoContains(r.g, ll); });
-    return hits.sort((a, b) => a.a - b.a)[0] || null;
+    return hits.sort((a, b) => a.a - b.a);
   }
+  const rowAt = ll => rowsAt(ll)[0] || null;
   function showCard(r) {
     const P = idx.polities[r.p], esc = api.esc, num = n => n.toLocaleString("en-GB");
     $("lcFlag").hidden = true;
@@ -160,6 +166,8 @@
     leave() {
       if (!api) return;
       play(false);
+      if (game && game.leave) game.leave();
+      game = null;
       api.main.overlay = null; api.main.noMarkers = false; api.main.requestDraw();
       GG.tmOn = false;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
@@ -167,13 +175,22 @@
     },
     onPoint(view, x, y) {
       const ll = view.lonLatAt(x, y); if (!ll) return true;
+      if (game) { if (game.tap) game.tap(ll, rowsAt(ll)); return true; }
       const r = rowAt(ll);
       sel = r;
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
       return true;
     },
-    setYear: y => setYear(y), get year() { return year; }, get rows() { return rows; }, rowAt, yearOf, valueOf,
+    setYear: y => setYear(y), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
+    get index() { return idx; }, get api() { return api; },
+    // a game takes over the map (null gives it back): the slider is hidden while it plays
+    setGame(g) {
+      game = g; sel = null;
+      $("tmBar").hidden = !!g;
+      if (api) { api.hideCard(); api.main.requestDraw(); }
+    },
+    get game() { return game; },
   };
 
   // ---------- the bar's controls ----------

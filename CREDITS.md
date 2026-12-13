@@ -1,0 +1,24 @@
+# Credits and licences
+
+Gaia Quest's data sources, with the statements their licences ask for. Each file's sources are recorded in
+`data/sources.json` (written by the builders through `tools/sources.py`), and each layer or game shows its own credit line.
+
+## HydroSHEDS (Earth mode: drainage basins, and the rivers when zoomed in)
+
+Used under the HydroSHEDS version 1 licence agreement (Technical Documentation v1.4, Appendix A), with the user's OK
+(2026-12-13). Only simplified shapes derived from HydroBASINS v1c and HydroRIVERS v1.0 are shipped
+(`data/earth/basins.json`, `data/earth/hydrorivers.json`, `data/earth/hydrorivers/`), built by `tools/build_hydro.py`.
+
+This product Gaia Quest incorporates data from the HydroSHEDS version 1 database which is © World Wildlife Fund, Inc. (2006-2022) and has been used herein under license. WWF has not evaluated the data as altered and incorporated within Gaia Quest, and therefore gives no warranty regarding its accuracy, completeness, currency or suitability for any particular purpose. Portions of the HydroSHEDS v1 database incorporate data which are the intellectual property rights of © USGS (2006-2008), NASA (2000-2005), ESRI (1992-1998), CIAT (2004-2006), UNEP-WCMC (1993), WWF (2004), Commonwealth of Australia (2007), and Her Royal Majesty and the British Crown and are used under license. The HydroSHEDS v1 database and more information are available at https://www.hydrosheds.org.
+
+Scientific citation: Lehner, B., Verdin, K., Jarvis, A. (2008): New global hydrography derived from spaceborne
+elevation data. Eos, Transactions, AGU, 89(10): 93-94.
+
+Clause 2.1.2 asks that end users be bound by terms at least as protective as the licence: `terms.html` (linked
+from Earth mode's credits and from each basin and river card) passes them on: no extraction or redistribution of the data,
+no warranty, no liability of WWF and the other owners.
+
+## Others
+
+See `tools/sources.py` for the full list (Natural Earth, NOAA IBTrACS, Cliopatria, Wikidata, geoBoundaries, OpenStreetMap
+and the rest), each with its licence and credit line.

@@ -422,6 +422,7 @@
   };
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
+  const LINE_REACH = 16;                                           // px: how far from a river a tap still counts for it (the Rivers games)
   const RING_MAX = 36;                                              // px
   // ring diameter: 22 px when the country is a dot, growing to 36 px; the whole ring is the tap area
   const ringSize = px => Math.min(RING_MAX, Math.max(22, px * 1.5 + 18));
@@ -1020,6 +1021,28 @@
     active(c) { return !this.opts.isActive || this.opts.isActive(c); }
     // an airport's dot, when Location dots are off: only once it's been answered (or shown by the hint)
     dotShown(c) { return !c.dot || !this.opts.dotShown || this.opts.dotShown(c); }
+    // the Rivers games: the parts are lines, stroked in their state's colour (a water blue while open), not filled
+    drawLineParts(ctx, k, pathOf) {
+      const groups = new Map();
+      this.geo.lines.forEach(f => {
+        const s = this.opts.getState(f.c), c = !this.active(f.c) ? this.col.off : s ? this.col[s] : this.col.lakepart;
+        if (!groups.has(c)) groups.set(c, []); groups.get(c).push(f);
+      });
+      ctx.lineCap = "round"; ctx.lineJoin = "round";
+      groups.forEach((fs, c) => { ctx.strokeStyle = c; ctx.lineWidth = (c === this.col.lakepart || c === this.col.off ? 1.8 : 3.2) / k; fs.forEach(f => ctx.stroke(pathOf(f))); });
+      ctx.lineCap = "butt";
+    }
+    // a tap on the Rivers games' map: the nearest open river within LINE_REACH px of the finger (the rivers are lines,
+    // so a tap can't be "on" one); nothing further away counts
+    lineAt(x, y, open) {
+      let best = null, bd = LINE_REACH;
+      for (const f of this.geo.lines) {
+        if (!open(f.c)) continue;
+        const gap = this.coastGap(f, x, y, bd);
+        if (gap < bd) { bd = gap; best = f.c; }
+      }
+      return best;
+    }
     fillFor(f) {
       if (!f.c) return f.id === this.selGrey ? this.col.sel : this.geo && this.geo.shaded && this.geo.shaded.includes(f.id) ? this.col.terr2 : this.col.terr;
       if (this.opts.isUnformed && this.opts.isUnformed(f.c)) return this.col.unformed; // statehood timeline: not a state yet
@@ -1235,6 +1258,7 @@
           lakes: this.geo.lakes ? new Path2D(path(this.geo.lakes) || "") : null,
           nations: this.geo.nationBorders ? new Path2D(path(this.geo.nationBorders) || "") : null,
           disputed: this.geo.disputed ? new Path2D(path(this.geo.disputed) || "") : null,
+          lines: this.geo.lines ? new Map(this.geo.lines.map(f => [f, new Path2D(path(f) || "")])) : null, // (the Rivers games)
         };
       }
       const P = this.flatPaths;
@@ -1292,6 +1316,7 @@
           ctx.strokeStyle = col.fg; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4 / t.k; ctx.lineCap = "round";
           ctx.setLineDash([0.1 / t.k, 3.2 / t.k]); ctx.stroke(P.disputed); ctx.setLineDash([]); ctx.lineCap = "butt"; ctx.globalAlpha = 1;
         }
+        if (P.lines) this.drawLineParts(ctx, t.k, f => P.lines.get(f));
         this.drawReserves(ctx, null, t.k, cull ? on : null);
         this.drawHistory(ctx, t.k);
       });
@@ -1330,6 +1355,7 @@
       if (this.geo.lakes) { const lk = lines(light ? this.geo.lakes110 : this.geo.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
       ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(light ? this.geo.coast110 : this.geo.coast50));
       if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(light ? this.geo.borders110 : this.geo.borders50)); }
+      if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
     }
@@ -1768,6 +1794,7 @@
     //  3. Otherwise: snap to the nearest open small country or oval close to the tap.
     resolveTap(x, y) {
       const open = this.opts.isOpen || (() => true);
+      if (this.geo && this.geo.lines) return this.lineAt(x, y, open); // (the Rivers games: lines, not shapes)
       const near = (a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y);
       const rings = this.hits.rings.filter(r => open(r.c) && Math.hypot(r.x - x, r.y - y) <= r.d / 2 + 3).sort(near);
       const ovals = this.hits.islands.filter(s => open(s.c) && d3.polygonContains(s.pts, [x, y])).sort(near);
@@ -1807,7 +1834,8 @@
     // screen distance from a point to a shape's outline (segments further than `limit` away are skipped)
     coastGap(f, x, y, limit) {
       const proj = this.projection(), offsets = this.copies();
-      const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+      const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.type === "LineString" ? [[g.coordinates]]
+        : g.type === "MultiLineString" ? g.coordinates.map(l => [l]) : g.coordinates;
       let best = Infinity;
       for (const poly of polys) for (const ring of poly) {
         let prev = null;

@@ -1,4 +1,304 @@
 {
+ "data/earth/basins.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-1_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-1_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-1_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-2_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-2_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-2_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-2_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-2_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-3_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-3_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-3_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-3_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-3_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-4_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-4_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-4_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-5_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-5_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-6_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/-6_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/0_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/0_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/0_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/0_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/0_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/1_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/1_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/1_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/1_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/1_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/2_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/2_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/2_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/3_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/3_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/3_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/3_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/3_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/4_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/4_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/4_0.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/4_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/4_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/5_-1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/5_-2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/5_1.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/hydrorivers/5_2.json": {
+  "sources": [
+   "hydrosheds"
+  ],
+  "commercial": false
+ },
+ "data/earth/storms.json": {
+  "sources": [
+   "ibtracs"
+  ],
+  "commercial": false
+ },
  "data/empires.json": {
   "sources": [
    "cliopatria",
@@ -97,6 +397,12 @@
   ],
   "commercial": false
  },
+ "data/islands-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/lakes-game.json": {
   "sources": [
    "naturalearth"
@@ -108,6 +414,30 @@
    "commons",
    "naturalearth",
    "wikidata"
+  ],
+  "commercial": false
+ },
+ "data/regions-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/rivers-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/seas-game.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/straits-game.json": {
+  "sources": [
+   "naturalearth"
   ],
   "commercial": false
  },

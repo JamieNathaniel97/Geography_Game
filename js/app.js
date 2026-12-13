@@ -11,7 +11,7 @@
   const geos = {}; // each country map's data once it's loaded, by dataset ("us", "uk", "at"...): see `once`
   const geoAP = {}; // airport sets, by dataset key
   let apCodes = [], apRegion = "world"; // the airports in this airport game (a random pick: startAirports), and its region
-  let lkIds = []; // the lakes in this lakes game (World_features_games.md, F1)
+  let lkIds = []; // the lakes (or seas, islands, regions) in this World features game (World_features_games.md, F1, F4–F6)
   let hcYear = 1914; // the Countries of YEAR games' year (Empires_and_wars.md, T5f)
   const apShown = new Set(); // airports whose dot the hint has shown (Location dots off)
   const apTries = new Map(); // Name the code: wrong tries per airport (two allowed)
@@ -47,7 +47,19 @@
     // airports (globe and flat, continents as regions), but shapes, not dots
     // (key "lakes", not "lk": that is Sri Lanka's map)
     lakes: { noun: "lake", nouns: "lakes", Nouns: "Lakes", world: true, noFlags: true, count: 0,
-      load: async () => (geoAP.lakes = await GG.loadLakes(geoWorld, lkIds)) },
+      load: async () => (geoAP.lakes = await GG.loadFeatures(geoWorld, "lakes", lkIds)) },
+    // the other World features (F4, F5, F6; tools/build_features_game.py), played like the lakes; the regions' noun is
+    // the set's ("desert", "peninsula": FEATS, below)
+    seas: { noun: "sea", nouns: "seas", Nouns: "Seas", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.seas = await GG.loadFeatures(geoWorld, "seas", lkIds)) },
+    islands: { noun: "island", nouns: "islands", Nouns: "Islands", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.islands = await GG.loadFeatures(geoWorld, "islands", lkIds)) },
+    regions: { noun: "region", nouns: "regions", Nouns: "Regions", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.regions = await GG.loadFeatures(geoWorld, "regions", lkIds)) },
+    straits: { noun: "strait", nouns: "straits", Nouns: "Straits", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.straits = await GG.loadFeatures(geoWorld, "straits", lkIds)) },
+    rivers: { noun: "river", nouns: "rivers", Nouns: "Rivers", world: true, noFlags: true, count: 0,
+      load: async () => (geoAP.rivers = await GG.loadFeatures(geoWorld, "rivers", lkIds)) },
     // the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f): that year's sovereign states on the world map, each
     // with its colonies as one part (a colony counts as its ruler: decided 2026-12-12)
     hc: { noun: "country", nouns: "countries", Nouns: "Countries", world: true, noFlags: true, count: 0,
@@ -725,7 +737,7 @@
   const isCountryMap = d => !!DATASETS[d] && d !== "world" && !DATASETS[d].world;
   const isAirports = (d = S.data) => d === "ap"; // (the airport games' own ways: hints, Name the code...)
   const isWorldSet = (d = S.data) => !!(DATASETS[d] && DATASETS[d].world); // airports or lakes: a set of things on the world map
-  const isLakes = (d = S.data) => d === "lakes";
+  const isFeat = (d = S.data) => ["lakes", "seas", "straits", "islands", "regions", "rivers"].includes(d); // a World features game
   const isHC = (d = S.data) => d === "hc"; // the Countries of 1914 / 1938 / 1960
   // Name games that ask one at a time (airports): the next one is chosen for you, and the arrows skip
   const prompted = () => !!(DATASETS[S.data] && DATASETS[S.data].prompted) && isName();
@@ -1059,7 +1071,7 @@
       showFocus(c);
       redraw(); return;
     }
-    if (finished) { reviewSel = c; flashName(c); if (isLakes() || isHC()) showLearnCard(c); redraw(); return; } // reviewing: tap any country to see its name (or capital); a lake: its card
+    if (finished) { reviewSel = c; flashName(c); if (isFeat() || isHC()) showLearnCard(c); redraw(); return; } // reviewing: tap any country to see its name (or capital); a lake: its card
     if (isName()) { tapName(c, view); return; }
     if (!target || state[c.iso] === "good" || state[c.iso] === "bad") return; // already-correct (green) and missed (red) countries do nothing
     // the next country appears instantly; the map keeps the green/red result
@@ -1226,6 +1238,7 @@
   function showLearnCard(c) {
     const i = c.info || {};
     if (i.kind === "Lake") { showLakeCard(c, i); return; }
+    if (i.kind === "Feature") { showFeatCard(c, i); return; }
     if (isHC() && i.year) { showHCCard(c, i); return; }
     if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
     $("lcMoreBtn").hidden = false; // (a timeline card hides it)
@@ -2002,7 +2015,7 @@
     earthCardNow = c;
     const rows = facts((c && c.more) || []);
     $("lcMore").innerHTML = (rows ? `<dl class="lcfacts">${rows}</dl>` : "") + (text ? `<p class="dspnote">${esc(text)}</p>` : "")
-      + (c && c.credit ? `<p class="hint2">${esc(c.credit)}</p>` : "");
+      + (c && c.credit ? `<p class="hint2">${esc(c.credit)}${c.terms ? ' <a href="terms.html" target="_blank" rel="noopener">Terms of use</a>' : ""}</p>` : "");
     $("lcMoreBtn").hidden = !(rows || text);
   }
   function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
@@ -2734,7 +2747,7 @@
     if (isWorldSet() || S.mode === "hist") {
       $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
       showMorePanel(true);
-      if (isAirports()) showAirportPanel(true); else if (isLakes()) showLakePanel(true); else if (isHC()) showHCPanel(true); else showHistPanel(true);
+      if (isAirports()) showAirportPanel(true); else if (isFeat()) showLakePanel(true, S.data); else if (isHC()) showHCPanel(true); else showHistPanel(true);
     }
   }
   function closeSetup() {
@@ -2914,43 +2927,98 @@
     main.overlay = ap.region === "europe" ? await apInsetDrawer() : null;
     main.requestDraw();
   };
-  // ---------- Lakes (World_features_games.md, F1): Find the lake or Name the lakes, the set, the region ----------
-  const lk = { mode: "find", set: "great", region: "world", ...(prefs.lakes || {}) };
-  const LK_HINTS = { find: "A lake's name comes up: tap it on the map.", name: "Tap any lake and type its name, until they're all named." };
-  const LK_SETS = { great: "Superior, Michigan, Huron, Erie and Ontario.", african: "The seven lakes of Africa's Great Rift Valley.",
-    largest: "The world's 50 largest lakes by area (not counting reservoirs).", deepest: "The 20 deepest lakes in the game.",
-    salt: "Salt and soda lakes, from the Caspian Sea to the Dead Sea.", reservoirs: "The largest lakes made by dams.",
-    all: "Every natural lake in the game." };
-  // the sets that are one region's own (the Great Lakes are all in North America): no region choice
-  const LK_FIXED = { great: "namerica", african: "africa" };
-  async function lakePot(set, region) {
-    const L = await GG.lakeData(), r = REGIONS[region];
-    return L.lakes.filter(l => l.sets.includes(set) && (region === "world" || r.test(l))).map(l => l.id);
+  // ---------- World features (World_features_games.md, F1, F4, F5, F6): lakes, seas, islands, deserts and regions ----------
+  // Each family plays the same Find / Name games, with its own sets; they share one panel (#lkPanel), whose set buttons
+  // are the family's. `fixed`: the sets that are one region's own (no region choice); `world`: no region choice at all
+  // (the seas: a sea has no continent).
+  const FEATS = {
+    lakes: { title: "Lakes", one: "lake", many: "lakes", find: "Find the lake", name: "Name the lakes",
+      sets: { great: ["The Great Lakes", "Superior, Michigan, Huron, Erie and Ontario."], african: ["African Great Lakes", "The seven lakes of Africa's Great Rift Valley."],
+        largest: ["50 largest", "The world's 50 largest lakes by area (not counting reservoirs)."], deepest: ["20 deepest", "The 20 deepest lakes in the game."],
+        salt: ["Salt lakes", "Salt and soda lakes, from the Caspian Sea to the Dead Sea."], reservoirs: ["Reservoirs", "The largest lakes made by dams."],
+        all: ["All lakes", "Every natural lake in the game."] },
+      fixed: { great: "namerica", african: "africa" }, credit: "Lake shapes: Natural Earth (public domain). Facts: Wikipedia's lake articles." },
+    seas: { title: "Seas, gulfs and bays", one: "sea", many: "seas", find: "Find the sea", name: "Name the seas", world: true,
+      sets: { oceans: ["Oceans", "The oceans, with the Atlantic and Pacific split at the Equator."], big: ["Big seas", "The big seas, gulfs and bays, from the Philippine Sea to Hudson Bay."],
+        med: ["The Mediterranean", "The Mediterranean and its seas: Adriatic, Aegean, Tyrrhenian..."], gulfs: ["Gulfs and bays", "The gulfs and bays, from the Gulf of Mexico to the Bay of Fundy."],
+        all: ["All seas", "Every sea, gulf and bay in the game."] },
+      credit: "Sea shapes: Natural Earth (public domain), as in Earth mode." },
+    islands: { title: "Islands", one: "island", many: "islands", find: "Find the island", name: "Name the islands",
+      sets: { largest: ["30 largest", "The world's 30 largest islands, from Greenland to Vancouver Island (Australia is a continent)."],
+        famous: ["Famous islands", "Islands everyone has heard of, big and small: Sicily, Bali, Zanzibar, Tahiti..."],
+        groups: ["Island groups", "Archipelagos and island groups: the Canaries, the Azores, Hawaii, the Philippines...", "island group", "island groups"] },
+      credit: "Island shapes: Natural Earth's geography regions (public domain)." },
+    regions: { title: "Deserts and regions", one: "region", many: "regions", find: "Find it", name: "Name them",
+      sets: { deserts: ["Deserts", "The world's deserts, from the Sahara to the Atacama.", "desert", "deserts"],
+        peninsulas: ["Peninsulas", "Peninsulas, from Arabia and Iberia to Kamchatka and Yucatán.", "peninsula", "peninsulas"],
+        plateaus: ["Plateaus", "Plateaus and highlands: Tibet, the Deccan, the Altiplano...", "plateau", "plateaus"],
+        plains: ["Plains and basins", "Plains, steppes and basins: the Great Plains, the Pampas, the Amazon Basin...", "plain or basin", "plains and basins"],
+        ranges: ["Mountain ranges", "The great mountain ranges, from the Andes to the Alps.", "mountain range", "mountain ranges"] },
+      credit: "Region shapes: Natural Earth's geography regions (public domain); their edges are rough." },
+  };
+  FEATS.straits = { title: "Straits and channels", one: "strait", many: "straits", find: "Find the strait", name: "Name the straits",
+    sets: { famous: ["Famous straits", "The straits that matter for shipping and history: Hormuz, Gibraltar, the Bosporus, Malacca..."],
+      all: ["All straits", "Those and many more straits, channels and sounds."] },
+    credit: "Strait areas: Natural Earth (public domain); a few drawn round their narrowest point." };
+  FEATS.rivers = { title: "Rivers", one: "river", many: "rivers", find: "Find the river", name: "Name the rivers",
+    sets: { great: ["Great rivers", "The world's great rivers, from the Nile and the Amazon to the Danube."],
+      capitals: ["Through capitals", "Rivers that flow through a capital city: the Thames, the Seine, the Danube..."],
+      major: ["Big rivers", "The big rivers on the world map, about 180 of them."],
+      more: ["Many more", "Every named river on the world map, big and small."] },
+    credit: "River lines: Natural Earth (public domain), with its detailed rivers of Europe, North America and Australia. Tap on or near a river." };
+  const wf = { fam: "lakes",
+    lakes: { mode: "find", set: "great", region: "world", ...(prefs.lakes || {}) },
+    ...Object.fromEntries(["seas", "straits", "islands", "regions", "rivers"].map(f => [f, { mode: "find", set: Object.keys(FEATS[f].sets)[0], region: "world", ...((prefs.wf || {})[f] || {}) }])) };
+  Object.keys(FEATS).forEach(f => { if (!FEATS[f].sets[wf[f].set]) wf[f].set = Object.keys(FEATS[f].sets)[0]; });
+  async function featPot(fam, set, region) {
+    const L = await GG.featData(fam), r = REGIONS[region];
+    return L.items.filter(l => l.sets.includes(set) && (region === "world" || r.test(l))).map(l => l.id);
   }
-  async function showLakePanel(on) {
+  const featRegion = (F, o) => (F.world ? "world" : (F.fixed && F.fixed[o.set]) || o.region);
+  async function showLakePanel(on, fam) {
+    if (fam) wf.fam = fam;
+    const F = FEATS[wf.fam], o = wf[wf.fam];
     $("lkPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
-    $("setupTitle").textContent = on ? "Lakes" : "More games";
+    $("setupTitle").textContent = on ? F.title : "More games";
     if (!on) return;
-    segSelect($("lkGame"), lk.mode); segSelect($("lkSet"), lk.set); segSelect($("lkRegion"), lk.region);
-    $("lkGameHint").textContent = LK_HINTS[lk.mode];
-    $("lkRegionField").hidden = !!LK_FIXED[lk.set];
-    const region = LK_FIXED[lk.set] || lk.region, n = (await lakePot(lk.set, region)).length;
-    $("lkSetHint").textContent = `${LK_SETS[lk.set]} ${n} ${n === 1 ? "lake" : "lakes"}${region !== "world" && !LK_FIXED[lk.set] ? " in " + REGIONS[region].name : ""}.`;
+    const [bf, bn] = $("lkGame").querySelectorAll("button");
+    bf.textContent = F.find; bn.textContent = F.name;
+    $("lkSetLabel").textContent = wf.fam === "regions" ? "Which" : F.many[0].toUpperCase() + F.many.slice(1);
+    const keys = Object.keys(F.sets);
+    if ($("lkSet").dataset.fam !== wf.fam) {
+      $("lkSet").innerHTML = keys.map(k => `<button data-v="${k}" type="button">${esc(F.sets[k][0])}</button>`).join("");
+      $("lkSet").dataset.fam = wf.fam;
+    }
+    segSelect($("lkGame"), o.mode); segSelect($("lkSet"), o.set); segSelect($("lkRegion"), o.region);
+    $("lkGameHint").textContent = o.mode === "find" ? `A ${noun1(F, o)}'s name comes up: tap it on the map.` : `Tap any ${noun1(F, o)} and type its name, until they're all named.`;
+    $("lkRegionField").hidden = !!(F.world || (F.fixed && F.fixed[o.set]));
+    $("lkCredit").textContent = F.credit;
+    const region = featRegion(F, o), n = (await featPot(wf.fam, o.set, region)).length;
+    $("lkSetHint").textContent = `${F.sets[o.set][1]} ${n} ${n === 1 ? noun1(F, o) : nounN(F, o)}${region !== "world" && !(F.fixed && F.fixed[o.set]) ? " in " + REGIONS[region].name : ""}.`;
     $("lkStart").disabled = !n;
   }
-  $("lkOpen").onclick = () => showLakePanel(true);
+  const noun1 = (F, o) => F.sets[o.set][2] || F.one, nounN = (F, o) => F.sets[o.set][3] || F.many;
+  $("lkOpen").onclick = () => showLakePanel(true, "lakes");
+  $("seaOpen").onclick = () => showLakePanel(true, "seas");
+  $("islOpen").onclick = () => showLakePanel(true, "islands");
+  $("rgOpen").onclick = () => showLakePanel(true, "regions");
+  $("rvOpen").onclick = () => showLakePanel(true, "rivers");
+  $("stOpen").onclick = () => showLakePanel(true, "straits");
   [["lkGame", "mode"], ["lkSet", "set"], ["lkRegion", "region"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    lk[key] = b.dataset.v; showLakePanel(true);
+    wf[wf.fam][key] = b.dataset.v; showLakePanel(true);
   }));
   $("lkStart").onclick = async () => {
-    savePrefs({ lakes: { ...lk } });
+    const fam = wf.fam, F = FEATS[fam], o = wf[fam];
+    if (fam === "lakes") savePrefs({ lakes: { ...o } });
+    else savePrefs({ wf: { ...(prefs.wf || {}), [fam]: { ...o } } });
     closeSetup(); closeInset(); showLakePanel(false); showMorePanel(false);
     S.weak = false; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName;
-    const region = LK_FIXED[lk.set] || lk.region;
-    lkIds = await lakePot(lk.set, region);
+    const region = featRegion(F, o);
+    try { lkIds = await featPot(fam, o.set, region); } catch (e) { toast(`Couldn't load the ${F.many}: check the connection.`, 3000); return; }
+    if (fam === "regions") Object.assign(DATASETS.regions, { noun: noun1(F, o), nouns: nounN(F, o) });
     S.data = null; // (a new set each game: the map is made again)
-    await startGame(lk.mode, region, region === "world" ? pick.view : "flat", "lakes");
+    await startGame(o.mode, region, region === "world" ? pick.view : "flat", fam);
   };
   // ---------- the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f; tools/build_hist_countries.py) ----------
   const hc = { mode: "find", year: "1914", ...(prefs.hc || {}) };
@@ -2989,6 +3057,40 @@
     setLearnMore(true);
     $("learnCard").hidden = false;
   }
+  // a sea's, island's or region's card (after the game, tap one to see it)
+  function showFeatCard(c, i) {
+    if (i.fam === "rivers") { showRiverCard(c, i); return; }
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = c.name;
+    $("lcSub").textContent = [i.fk, c.cont.join(" and ")].filter(Boolean).join(" · ");
+    const group = i.fk === "Island group";
+    $("lcMain").innerHTML = facts([
+      ["Also called", c.names.slice(1).filter(n => !c.name.startsWith(n)).join(", ")],
+      ["Part of the", i.ocean || ""],
+      ["Area", i.area && !group && i.fam !== "regions" ? `about ${num(i.area)} km²` : ""],
+      ["Deepest point", i.deepest || ""],
+      ["Joins", i.links || ""], ["Between", i.between || ""], ["Width", i.width || ""],
+    ]);
+    $("lcMore").innerHTML = (i.fact ? `<p class="dspnote">${esc(i.fact)}</p>` : "") + `<p class="dspnote">${esc(FEATS[i.fam].credit)}</p>`;
+    setLearnMore(true);
+    $("learnCard").hidden = false;
+  }
+  function showRiverCard(c, i) {
+    $("lcFlag").hidden = true;
+    $("lcName").textContent = c.name;
+    $("lcSub").textContent = ["River", c.cont.join(" and ")].join(" · ");
+    const cn = iso => { const k = geoWorld && geoWorld.byIso[iso]; return k ? k.name : iso; };
+    $("lcMain").innerHTML = facts([
+      ["Length", i.length ? `about ${num(i.length)} km` : i.km ? `about ${num(i.km)} km on this map` : ""],
+      [(i.countries || []).length > 1 ? "Countries" : "Country", (i.countries || []).map(cn).join(", ")],
+      [(i.caps || []).length > 1 ? "Capitals on it" : "Capital on it", (i.caps || []).join(", ")],
+    ]);
+    $("lcMore").innerHTML = `<dl class="lcfacts">${facts([
+      ["Ends in", i.mouth || ""], ["Flow", i.flow ? `about ${num(i.flow)} m³ a second` : ""], ["Basin", i.basin ? `about ${num(i.basin)} km²` : ""],
+    ])}</dl>` + (i.fact ? `<p class="dspnote">${esc(i.fact)}</p>` : "") + `<p class="dspnote">${esc(FEATS.rivers.credit.replace(/ Tap.*$/, ""))}</p>`;
+    setLearnMore(true);
+    $("learnCard").hidden = false;
+  }
   // a lake's card (the lakes games: after the game, tap a lake to see it)
   const LK_KIND = { fresh: "Freshwater lake", salt: "Salt lake", reservoir: "Reservoir (made by a dam)" };
   function showLakeCard(c, i) {
@@ -3021,6 +3123,8 @@
       cardShown: () => { setLearnMore(true); $("learnCard").hidden = false; } });
   }
   $("tmOpen").onclick = openTimeMachine;
+  // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
+  for (const [id, k] of [["tgFind", "find"], ["tgWar", "war"], ["tgSides", "sides"]]) $(id).onclick = async () => { await openTimeMachine(); if (GG.TimeMachine.active()) GG.TmGames.start(k); };
   $("earthBack").onclick = () => openSetup();
   // Earth mode: save the big layers' files for offline (js/earth.js saveOffline); the button says how far it's got
   async function earthOfflineLabel() {

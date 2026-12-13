@@ -247,6 +247,13 @@ def build():
     print(f"   vnotes/: {len(chunks)} files, the biggest {max(len(json.dumps(c)) for c in chunks.values()) // 1024} KB")
     print("volcanoes:", len(rows), "; famous not matched:", sorted(set(famous) - found))
 
+    # the nearest ocean is wrong for these enclosed seas: what they open into instead
+    OCEAN_FIX = {"Black Sea": "North Atlantic Ocean", "Sea of Azov": "North Atlantic Ocean",
+                 "Gulf of Bothnia": "North Atlantic Ocean", "Gulf of Finland": "North Atlantic Ocean",
+                 "Gulf of Riga": "North Atlantic Ocean", "South China Sea": "North Pacific Ocean",
+                 "Gulf of Thailand": "North Pacific Ocean", "Gulf of Tonkin": "North Pacific Ocean",
+                 "Bahía de Campeche": "North Atlantic Ocean", "Gulf of Honduras": "North Atlantic Ocean",
+                 "James Bay": "Arctic Ocean"}
     # ----- seas
     mp = load("ne_10m_geography_marine_polys.geojson")["features"]
     keep = [f for f in mp if f["properties"]["featurecla"] in ("ocean", "sea") or
@@ -261,6 +268,7 @@ def build():
         if kind != "ocean" and name not in ("Caspian Sea",):
             ocean = min(oceans, key=lambda o: o[1].distance(g))[0]
             ocean = ocean.title() if ocean.isupper() else ocean
+            ocean = OCEAN_FIX.get(name, ocean)
         gs = g.simplify(0.02, preserve_topology=True)
         if gs.is_empty:
             continue

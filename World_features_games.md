@@ -1,6 +1,6 @@
 # World features games – Ideas and plans
 
-Quizzes about the world's physical and human features rather than countries: lakes, rivers, mountains, seas, islands, deserts, landmarks, cities. Each idea has a number (F1, F2 and so on). Started 2026-12-11. Nothing is built yet. **Open questions** are at the end of each idea and in the summary at the bottom.
+Quizzes about the world's physical and human features rather than countries: lakes, rivers, mountains, seas, islands, deserts, landmarks, cities. Each idea has a number (F1, F2 and so on). Started 2026-12-11. **Built:** F1 Lakes (2026-12-11); F4 seas, F5 islands and F6 deserts and regions as Find / Name games (2026-12-12; `tools/build_features_game.py`, sharing the Lakes panel); F4 straits as areas (37 famous, 63 in all) and F2 rivers (2026-12-12; `tools/build_rivers.py`: Natural Earth's 1:10m rivers plus its detailed Europe, North America and Australia sets, about 900 rivers in the game; a tap within 16 px of a river counts, right or wrong, no distance score yet). Not yet: peaks, the rivers' extra quizzes (which river flows through this city, where it ends). **Open questions** are at the end of each idea and in the summary at the bottom.
 
 ## Where they go in the menu
 

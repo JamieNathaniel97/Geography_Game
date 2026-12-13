@@ -296,6 +296,17 @@
       c.ring = c.ringAdaptive = rings.has(c.iso) || c.sizeDeg < ringDeg;
     }
   }
+  // the Rivers games' parts: lines, so no circles; the anchor is the build's point half way along
+  function prepareLines(feats) {
+    for (const f of feats) {
+      const c = f.c;
+      f.centroid = d3.geoCentroid(f); f.radius = Math.PI;
+      c.feature = f; c.flagKey = ""; c.bounds = d3.geoBounds(f); c.anchor = c.anchorLL || f.centroid;
+      const b = c.bounds;
+      c.sizeDeg = Math.max((b[1][0] - b[0][0]) * Math.cos((b[0][1] + b[1][1]) / 2 * Math.PI / 180), b[1][1] - b[0][1]);
+      c.minPx = DEFAULT_MIN_PX; c.ring = c.ringAdaptive = false;
+    }
+  }
   // a country map stored as plain GeoJSON with its border and coast lines (tools/build_ca.py, tools/build_uk.py)
   async function loadShapes(shapesUrl, itemsUrl, kind, flagDir, rings, lakes, ringDeg) {
     const [fc, items] = await Promise.all([getJSON(shapesUrl), getJSON(itemsUrl)]);
@@ -378,25 +389,54 @@
   // Lakes (World_features_games.md, F1; tools/build_lakes_game.py): the lakes chosen for a game on the world map. Each
   // lake is a part with its own shape, drawn in a water colour (info.fill "lake") over the countries, which are a grey
   // background; small lakes (under about 0.7° across) get the adaptive circle the small countries have.
-  let lakeData = null;
-  GG.lakeData = async () => (lakeData = lakeData || await getJSON("data/lakes-game.json").then(GG.unpack));
-  GG.loadLakes = async (world, ids) => {
-    const L = await GG.lakeData(), byIso = {}, want = new Set(ids);
+  // The other World features (tools/build_features_game.py; F4, F5, F6): the seas, the islands, the deserts and other
+  // regions, played the same way. Each family's file has `items` (the lakes' has `lakes`); the seas have no shapes of
+  // their own: theirs are Earth mode's (data/earth/seas.json), picked by name. Seas and lakes are drawn in a water colour.
+  const FEAT_FILES = { lakes: "data/lakes-game.json", seas: "data/seas-game.json", straits: "data/straits-game.json", islands: "data/islands-game.json", regions: "data/regions-game.json", rivers: "data/rivers-game.json" };
+  const featData = {};
+  GG.featData = fam => (featData[fam] = featData[fam] || (async () => {
+    const D = await getJSON(FEAT_FILES[fam]).then(GG.unpack);
+    D.items = D.items || D.lakes;
+    if (D.src) { // (the seas: the shapes from Earth mode's file, by name)
+      const E = await getJSON(D.src).then(GG.unpack), byName = new Map(E.features.map(f => [f.properties.name, f.geometry]));
+      D.features = D.items.map(i => ({ type: "Feature", id: i.id, geometry: byName.get(i.ne) }));
+    }
+    return D;
+  })().catch(e => { delete featData[fam]; throw e; }));
+  GG.lakeData = () => GG.featData("lakes");
+  GG.loadFeatures = async (world, fam, ids) => {
+    const L = await GG.featData(fam), byIso = {}, want = new Set(ids);
     const shapes = new Map(L.features.map(f => [f.id, f.geometry]));
-    const items = L.lakes.filter(l => want.has(l.id)).map(l => {
-      const c = { ...l, capitals: [], car: false, capLL: [], flagKey: "",
-        info: { kind: "Lake", fill: "lake", area: l.area, depth: l.depth, countries: l.countries, inn: l.inn, out: l.out, fact: l.fact, lk: l.kind, flag: false } };
+    const water = fam === "lakes" || fam === "seas" || fam === "straits";
+    const items = L.items.filter(l => want.has(l.id) && shapes.get(l.id)).map(l => {
+      const c = { ...l, iso: l.iso || l.id, capitals: [], car: false, capLL: [], flagKey: "",
+        info: fam === "lakes"
+          ? { kind: "Lake", fill: "lake", area: l.area, depth: l.depth, countries: l.countries, inn: l.inn, out: l.out, fact: l.fact, lk: l.kind, flag: false }
+          : fam === "rivers"
+            ? { kind: "Feature", fam, fk: "River", line: true, km: l.km, length: l.length, flow: l.flow, basin: l.basin, mouth: l.mouth, fact: l.fact, caps: l.caps, countries: l.countries, flag: false }
+            : { kind: "Feature", fam, fk: l.kind, fill: water ? "lake" : undefined, area: l.area, ocean: l.ocean, deepest: l.deepest,
+              links: l.links, between: l.between, width: l.width, fact: l.fact, flag: false } };
       byIso[c.iso] = c;
       return c;
     });
-    const feats = items.map(c => ({ type: "Feature", id: c.id, geometry: shapes.get(c.id), c }));
-    prepareParts(feats, new Set(), "", 0.7);
+    // (smaller first, so a tap finds a small one before a big one round it; the shapes are drawn the other way, big
+    // first, so the small one is on top)
+    items.sort((a, b) => (a.area || 0) - (b.area || 0));
+    const feats = items.slice().reverse().map(c => ({ type: "Feature", id: c.id, geometry: shapes.get(c.id), c }));
     const ctx = fs => fs.map(f => ({ ...f, c: null })); // the countries, as background (no part of the game)
-    return { kind: "lakes", countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
+    if (fam === "rivers") { // (lines: drawn and tapped apart from the shapes, js/mapview.js drawLineParts and lineAt)
+      prepareLines(feats);
+      return { kind: fam, countries: items, byIso, f50: ctx(world.f50), f110: ctx(world.f110), lines: feats,
+        borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
+        lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
+    }
+    prepareParts(feats, new Set(), "", 0.7);
+    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
       borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
-      lakes: null, lakes110: null, // (the world map's own lakes would cover the game's)
-      clusters: [], ringPx: DEFAULT_MIN_PX };
+      lakes: water ? null : world.lakes, lakes110: water ? null : world.lakes110, // (the world map's own lakes would cover the game's)
+      clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
   };
+  GG.loadLakes = (world, ids) => GG.loadFeatures(world, "lakes", ids);
   // the Countries of 1914 / 1938 / 1960 (tools/build_hist_countries.py; Empires_and_wars.md T5f): each sovereign state of
   // that year as one part (its colonies included), over the world map's countries as a grey background
   let histCountries = null;

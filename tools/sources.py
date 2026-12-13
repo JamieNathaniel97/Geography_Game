@@ -29,6 +29,11 @@ SOURCES = {
     # ---- maps and places
     "naturalearth": ("Natural Earth", "public domain", "free", "Natural Earth (public domain)",
                      "https://www.naturalearthdata.com/about/terms-of-use/", "world map, lakes, rivers, features, many country maps"),
+    "hydrosheds": ("HydroSHEDS v1 (HydroBASINS, HydroRIVERS)", "HydroSHEDS licence agreement (WWF): free incl. commercial, required statement", "free",
+                   "Basins and detailed rivers: HydroSHEDS v1, © World Wildlife Fund, Inc. (2006-2022), used under licence",
+                   "https://www.hydrosheds.org", "Earth mode's drainage basins and detailed rivers (user's OK 2026-12-13)"),
+    "ibtracs": ("NOAA IBTrACS v04r01", "public domain (US government work)", "free", "Storm tracks: NOAA IBTrACS (public domain)",
+                "https://www.ncei.noaa.gov/products/international-best-track-archive", "Earth mode's Hurricanes layer"),
     "worldcountries": ("mledoze/countries", "ODbL 1.0", "free", "Country facts: mledoze/countries (ODbL)",
                        "https://github.com/mledoze/countries", "countries.json info"),
     "worldbank": ("World Bank Open Data", "CC BY 4.0", "free", "Population, income: World Bank (CC BY 4.0)",
