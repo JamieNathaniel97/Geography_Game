@@ -502,7 +502,7 @@
   GG.loadRU = lakes => loadShapes("data/ru-regions.json", "data/ru-parts.json", "ru", "ru/", RU_RINGS, lakes);
 
   // Fewer points in lines and outlines (Douglas–Peucker, tolerance in degrees), for things redrawn every frame
-  GG.simplify = function (g, tol) {
+  GG.simplify = function (g, tol, keepSmall = false) {
     const line = pts => {
       if (pts.length < 3) return pts;
       const keep = new Uint8Array(pts.length); keep[0] = keep[pts.length - 1] = 1;
@@ -520,7 +520,7 @@
       }
       return pts.filter((_, i) => keep[i]);
     };
-    const ring = r => { const out = line(r); return out.length >= 4 ? out : null; };
+    const ring = r => { const out = line(r); return out.length >= 4 ? out : keepSmall ? r : null; };
     const geom = gm => {
       const t = gm.type, c = gm.coordinates;
       if (t === "LineString") return { type: t, coordinates: line(c) };
@@ -544,6 +544,78 @@
     });
     return fc;
   };
+
+  // ----- the middle level (jobs/globe_detail.md, 2026-12-13): the 1:50m map simplified to about MID_TOL degrees, drawn
+  // while the globe spins on a device too slow to spin the full map (mapview.js, spinLevel). The 1:110m map used before
+  // leaves out most small islands, so they flickered on and off with every spin. This one is simplified on the topology's
+  // shared arcs, so neighbours still meet, and every arc keeps a few points, so no island or lake drops out.
+  const MID_TOL = 0.05;
+  async function simplifyTopo(topo, tol) {
+    const [sx, sy] = topo.transform.scale, [tx, ty] = topo.transform.translate, R = Math.PI / 180;
+    const arcs = [];
+    for (const a of topo.arcs) {
+      await breather(); // (in short steps: a spin just after the app opens stays smooth)
+      arcs.push(simplifyArc(a));
+    }
+    return { ...topo, arcs };
+    function simplifyArc(a) {
+      const n = a.length;
+      if (n <= 4) return a;
+      const qx = new Int32Array(n), qy = new Int32Array(n);
+      for (let i = 0, x = 0, y = 0; i < n; i++) { x += a[i][0]; y += a[i][1]; qx[i] = x; qy[i] = y; }
+      // in degrees, east-west scaled by the latitude's cosine (a degree of longitude near the poles is short)
+      const X = new Float64Array(n), Y = new Float64Array(n);
+      for (let i = 0; i < n; i++) { const lat = qy[i] * sy + ty; Y[i] = lat; X[i] = (qx[i] * sx + tx) * Math.cos(lat * R); }
+      // each point's importance: Douglas-Peucker's distance when it's picked, never more than its parent's
+      const imp = new Float64Array(n), stack = [0, n - 1, Infinity];
+      while (stack.length) {
+        const cap = stack.pop(), b = stack.pop(), a0 = stack.pop();
+        if (b - a0 < 2) continue;
+        const ax = X[a0], ay = Y[a0], dx = X[b] - ax, dy = Y[b] - ay, L = dx * dx + dy * dy;
+        let best = -1, bd = -1;
+        for (let i = a0 + 1; i < b; i++) {
+          const u = L ? Math.max(0, Math.min(1, ((X[i] - ax) * dx + (Y[i] - ay) * dy) / L)) : 0;
+          const ex = ax + u * dx - X[i], ey = ay + u * dy - Y[i], d = ex * ex + ey * ey;
+          if (d > bd) { bd = d; best = i; }
+        }
+        const v = Math.min(cap, Math.sqrt(bd)); imp[best] = v;
+        stack.push(a0, best, v, best, b, v);
+      }
+      // kept: the ends, every point that matters at this tolerance, and the most important few whatever their size
+      // (2, or 3 for an arc that is a whole ring: an island), so no ring collapses to a line
+      const keep = new Uint8Array(n); keep[0] = keep[n - 1] = 1;
+      const closed = qx[0] === qx[n - 1] && qy[0] === qy[n - 1], K = closed ? 3 : 2;
+      const top = [];
+      for (let i = 1; i < n - 1; i++) {
+        if (imp[i] >= tol) keep[i] = 1;
+        if (top.length < K || imp[i] > imp[top[top.length - 1]]) {
+          top.push(i); top.sort((p, q) => imp[q] - imp[p]); if (top.length > K) top.pop();
+        }
+      }
+      top.forEach(i => { keep[i] = 1; });
+      const out = [];
+      for (let i = 0, px = 0, py = 0; i < n; i++) if (keep[i]) { out.push([qx[i] - px, qy[i] - py]); px = qx[i]; py = qy[i]; }
+      return out;
+    }
+  }
+  // Built once, a moment after the world map loads (in short steps, so the app stays responsive). Until it's ready the
+  // globe spins with the 1:110m map, as before. GG.midLevel: { geom: id -> { src: the 1:50m geometry, geometry },
+  // coast, borders, lakes, src: { coast, borders, lakes } (the 1:50m ones they stand in for) }.
+  GG.midLevel = null;
+  let midDone; GG.midReady = new Promise(r => { midDone = r; });
+  async function buildMid(t50, byId, f50, coast50, borders50, lakes) {
+    const t0 = performance.now(), tm = await simplifyTopo(t50, MID_TOL), took = performance.now() - t0; // (with its pauses)
+    await pause();
+    const fm = GG.fixWinding({ features: await featuresOf(tm, byId) }).features;
+    const src = new Map(f50.map(f => [f.id, f.geometry])), geom = new Map();
+    fm.forEach(f => { if (src.has(f.id)) geom.set(f.id, { src: src.get(f.id), geometry: f.geometry }); });
+    await pause();
+    GG.midLevel = {
+      geom, coast: topojson.feature(tm, tm.objects.coast), borders: topojson.feature(tm, tm.objects.borders),
+      lakes: lakes && GG.simplify(lakes, MID_TOL / 2, true), src: { coast: coast50, borders: borders50, lakes }, took,
+    };
+    midDone(GG.midLevel);
+  }
 
   GG.loadGeo = async function () {
     const [t50, t110, countries, lakes] = await Promise.all([
@@ -590,6 +662,7 @@
       if (ISLANDS.has(c.iso)) c.shape = islandShape(c, polys.map(p => p[0]));
     }
     f110.forEach(f => { if (f.c) f.c.feature110 = f; });
+    setTimeout(() => buildMid(t50, byId, f50, coast50, borders50, lakes).catch(e => console.warn("middle level:", e)), 1500);
 
     const tuv = byIso.TUV;
     tuv.shape = islandShape(tuv, TUVALU.map(p => [p]));

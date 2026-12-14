@@ -686,12 +686,12 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(S.globe, 0, 0, view.w, view.h);
     }
     ctx.restore();
-    const G = view.geo, light = view.mode === "globe" && view.moving;
+    const G = view.geo, L = view.mode === "globe" ? view.landSet() : { level: "full", feats: G && G.f50, lakes: G && G.lakes };
     if (G && keep !== "none") {
       ctx.globalCompositeOperation = keep === "land" ? "destination-in" : "destination-out";
-      paint(view, light ? "mask110" : "mask50", light ? G.f110 : G.f50, { fill: "#000" }, ctx);
+      paint(view, "mask:" + L.level, L.feats, { fill: "#000" }, ctx); // (the same land as the map under it, at its level)
       ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
-      const lakes = light ? G.lakes110 : G.lakes; if (lakes) paint(view, light ? "masklk110" : "masklk", [lakes], { fill: "#000" }, ctx);
+      if (L.lakes) paint(view, "masklk:" + L.level, [L.lakes], { fill: "#000" }, ctx);
     }
     if (how && how.mask) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(how.mask, 0, 0); }
     ctx.globalCompositeOperation = "source-over";

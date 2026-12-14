@@ -126,4 +126,40 @@ T.run(async () => {
     return xs.filter(x => x > 0 && x < m.w).length;
   });
   T.check(`the History games' marks on every copy of the world (${onScreen.join(", ")} on screen)`, onScreen.every(n => n === 1));
+
+  // What the globe draws while it spins (jobs/globe_detail.md): the middle level keeps every island of the full map
+  // (the 1:110m map lost most, so they flickered), with far fewer points, and no shape turned inside out
+  const M = GG.midLevel || await GG.midReady;
+  const count = g => { let pts = 0, polys = 0; (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]).forEach(P => { polys++; P.forEach(r => { pts += r.length; }); }); return [pts, polys]; };
+  let pts = 0, ptsF = 0, polys = 0, polysF = 0, inside = 0;
+  M.geom.forEach(({ src, geometry }) => {
+    const a = count(geometry), b = count(src); pts += a[0]; ptsF += b[0]; polys += a[1]; polysF += b[1];
+    (geometry.type === "MultiPolygon" ? geometry.coordinates : [geometry.coordinates]).forEach(P => { if (d3.geoArea({ type: "Polygon", coordinates: P }) > 2 * Math.PI) inside++; });
+  });
+  T.check(`the middle level has every island and piece of land (${polys} of ${polysF})`, polys === polysF && polys > 1000);
+  T.check(`with under 40% of the points (${pts} of ${ptsF})`, pts < 0.4 * ptsF);
+  T.eq("no shape of it is turned inside out (it would cover the globe)", inside, 0);
+  T.check(`built in short steps, soon after the map (${M.took.toFixed(0)} ms)`, M.took < 3000);
+  T.metric("middle level: points", pts);
+  // which level a draw uses
+  const was = { moving: m.moving, level: m.spinLevel, t: m.t };
+  await T.start("find", "world", "globe", "world"); await W(300);
+  m.moving = true; m.spinLevel = "mid";
+  T.eq("spinning, zoomed out: the level picked for the spin", m.drawLevel(), "mid");
+  const L = m.landSet();
+  T.check("its shapes are the middle level's (the world's countries)", L.feats.some(f => f.c && M.geom.get(f.id) && f.geometry === M.geom.get(f.id).geometry));
+  m.draw(); // (each shape's prepared points are cached on it: a middle-level copy must have its own, not the full shape's)
+  T.check("drawn from its own points, not the full shape's cached ones", L.feats.every((f, i) => f === m.geo.f50[i] || !f._gp || f._gp !== m.geo.f50[i]._gp)
+    && L.feats.some((f, i) => f !== m.geo.f50[i] && f._gp));
+  T.check("its coastlines and borders too", L.coast === M.coast && L.borders === M.borders);
+  m.spinLevel = "full"; T.eq("on a fast device: the full map", m.landSet().feats, m.geo.f50);
+  m.spinLevel = "light"; T.eq("on a slow one: the 1:110m map", m.landSet().feats, m.geo.f110);
+  m.spinLevel = "mid"; m.t = d3.zoomIdentity.scale(5);
+  T.eq("zoomed in (only a part drawn): always the full map", m.drawLevel(), "full");
+  m.moving = false; m.t = was.t;
+  T.eq("standing still: the full map", m.drawLevel(), "full");
+  const n0 = GG.spinTimes().full.length;
+  m.t = d3.zoomIdentity.translate(m.t.x + 5, m.t.y).scale(m.t.k); m.draw();
+  T.check("a draw at a new view is timed (to pick the next spin's level)", GG.spinTimes().full.length === Math.min(9, n0 + 1));
+  m.moving = was.moving; m.spinLevel = was.level;
 });

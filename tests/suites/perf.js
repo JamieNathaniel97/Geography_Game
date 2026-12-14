@@ -32,9 +32,9 @@ T.run(async () => {
   await time("world globe while spinning", () => T.start("find", "world", "globe", "world"), true);
   // the globe turned a little before every draw, so no draw can reuse the last one's paths: what each frame of a spin
   // costs, and the first draw once the globe stops
-  const turning = async (label, setup, moving = false) => {
+  const turning = async (label, setup, moving = false, level = "light") => {
     await setup(); await W(800);
-    m.moving = moving; m.draw();
+    m.moving = moving; m.spinLevel = level; m.draw();
     busy(1000);
     const n = 20, t0 = performance.now();
     for (let i = 0; i < n; i++) { m.t = d3.zoomIdentity.translate(m.t.x + 3, m.t.y).scale(m.t.k); m.draw(); }
@@ -42,6 +42,10 @@ T.run(async () => {
   };
   await turning("world globe, Find", () => T.start("find", "world", "globe", "world"));
   await turning("world globe while spinning", () => T.start("find", "world", "globe", "world"), true);
+  // the levels a spin can draw (jobs/globe_detail.md): the middle level, and the full map (a fast device's choice)
+  await GG.midReady;
+  await turning("world globe spinning, middle level", () => T.start("find", "world", "globe", "world"), true, "mid");
+  await turning("world globe spinning, full map", () => T.start("find", "world", "globe", "world"), true, "full");
   await turning("world globe, Learning mode", () => T.start("explore", "world", "globe", "world"));
   await turning("Earth mode, globe, every layer", async () => { await T.start("earth", "world", "globe", "world"); E.state.on = new Set(all); await Promise.all(all.map(id => E.need(id))); });
   m.moving = false;

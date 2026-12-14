@@ -456,13 +456,13 @@
         .constrain((t, extent, te) => this.constrain(t, extent, te))
         // only switch to the lighter outlines once the view really moves, so a plain tap
         // (which also starts a zoom gesture) never drops the detail
-        .on("start", () => { clearTimeout(this.settle); })
+        .on("start", () => { clearTimeout(this.settle); if (!this.moving) this.spinLevel = spinLevel(); })
         .on("zoom", e => {
           const a = this.t, b = e.transform;
           if (a.x !== b.x || a.y !== b.y || a.k !== b.k) this.moving = true;
           this.t = b; this.requestDraw();
         })
-        .on("end", () => { clearTimeout(this.settle); this.settle = setTimeout(() => { this.moving = false; this.requestDraw(); }, 140); });
+        .on("end", () => { clearTimeout(this.settle); this.settle = setTimeout(() => { this.moving = false; spinSave(); this.requestDraw(); }, 140); });
       this.sel = d3.select(canvas).call(this.zoom).on("dblclick.zoom", null);
       canvas.addEventListener("click", e => this.handleClick(e));
       // redraw at the right size whenever the canvas changes size (e.g. the jump bar is hidden in region
@@ -1055,6 +1055,8 @@
       // (nothing while the splash covers the map: drawing it there held up the splash's frames; the app redraws once it goes)
       if (GG.splashShowing && this.canvas.id === "map") return;
       const ctx = this.ctx, dpr = this.dpr;
+      // (timed: how long the globe takes to draw on this device decides what it draws while spinning; spinLevel)
+      const t0 = performance.now(), gpc0 = this.gpc, level = this.mode === "globe" && this.canvas.id === "map" ? this.drawLevel() : null;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = this.col.bg; ctx.fillRect(0, 0, this.w, this.h);
       if (this.mode === "flat") this.drawFlat(); else this.drawGlobe();
@@ -1065,6 +1067,8 @@
       this.drawDisputes();
       this.drawOverlays();
       this.drawScaleBar();
+      // only a draw at a new view counts (one at the same view reuses its paths: a tap, a colour change)
+      if (level && (this.gpc !== gpc0 || this.moving) && !document.hidden) spinSample(level, performance.now() - t0, this.moving);
     }
     // The world's disputed territories (data/disputes.json; Learning mode only, set by the app as `disputes`): a dotted
     // outline round each area and a dotted ring round each speck (Dokdo, Rockall). A map with its own dotted disputed
@@ -1321,20 +1325,49 @@
         this.drawHistory(ctx, t.k);
       });
     }
+    // What the globe draws now: "full" (the 1:50m map), "mid" (geo.js, GG.midLevel) or "light" (the 1:110m map). Full
+    // whenever it stands still or is zoomed in (k >= 4: only a small part is drawn); while it spins, the level picked as
+    // the gesture began (spinLevel); light while the splash covers the map (keeps the splash smooth).
+    drawLevel() {
+      if (GG.splashShowing) return "light";
+      if (!this.moving || this.t.k >= 4 || this.geo.f50 === this.geo.f110) return "full";
+      return this.spinLevel === "mid" && !GG.midLevel ? "light" : this.spinLevel || "light";
+    }
+    // the shapes for drawLevel: { level, feats, coast, borders, lakes }. The middle level stands in only for the world
+    // map's own shapes (a game's parts, a country map's regions keep theirs); its features are made once per map.
+    landSet() {
+      const g = this.geo, level = this.drawLevel();
+      if (level === "light") return { level, feats: g.f110, coast: g.coast110, borders: g.borders110, lakes: g.lakes ? g.lakes110 : null };
+      const M = GG.midLevel;
+      if (level === "full" || !M) return { level: "full", feats: g.f50, coast: g.coast50, borders: g.borders50, lakes: g.lakes };
+      if (!this.midSet || this.midSet.geo !== g || this.midSet.f50 !== g.f50 || this.midSet.M !== M) {
+        const feats = g.f50.map(f => {
+          const m = M.geom.get(f.id);
+          if (!m || m.src !== f.geometry) return f;
+          const o = {}; // (not the caches made from the full shape: _gp, _pieces... start with "_")
+          for (const k in f) if (k[0] !== "_") o[k] = f[k];
+          o.geometry = m.geometry;
+          return o;
+        });
+        this.midSet = { geo: g, f50: g.f50, M, feats };
+      }
+      const swap = (mine, theirs, mid) => (mine && mine === theirs ? mid : mine);
+      return { level, feats: this.midSet.feats, coast: swap(g.coast50, M.src.coast, M.coast), borders: swap(g.borders50, M.src.borders, M.borders),
+        lakes: g.lakes ? swap(g.lakes, M.src.lakes, M.lakes) : null };
+    }
     drawGlobe() {
       const ctx = this.ctx, col = this.col, proj = this.projection();
       const path = d3.geoPath(proj, ctx);
-      // full detail is too slow to redraw every frame on a phone, so spin with the lighter outlines
-      // lighter outlines while spinning, and while the splash screen covers the map (keeps the splash smooth)
-      const light = (this.moving && this.t.k < 4) || GG.splashShowing;
-      const feats = light ? this.geo.f110 : this.geo.f50;
+      // while spinning: the full map, the middle level or the 1:110m map, whichever this device draws in time (drawLevel)
+      const L = this.landSet(), light = L.level === "light";
+      const feats = L.feats;
       const centre = this.centre();
       const R = proj.scale(), half = Math.hypot(this.w, this.h) / 2;
       const view = half >= R ? Math.PI / 2 : Math.asin(half / R);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = col.sea; ctx.fill();
       const groups = new Map();
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
-      const cull = !light && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
+      const cull = L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
       // the shapes' paths come from globePath: made fast, and kept while the globe stands still
       const lines = g => (cull ? this.globePath(g, "cull", () => piecesOf(g).filter(inView)) : this.globePath(g));
       feats.forEach(f => {
@@ -1352,9 +1385,9 @@
         ctx.globalCompositeOperation = "source-over";
       }
       ctx.lineJoin = "round";
-      if (this.geo.lakes) { const lk = lines(light ? this.geo.lakes110 : this.geo.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
-      ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(light ? this.geo.coast110 : this.geo.coast50));
-      if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(light ? this.geo.borders110 : this.geo.borders50)); }
+      if (L.lakes) { const lk = lines(L.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
+      ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(L.coast));
+      if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(L.borders)); }
       if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
@@ -1479,7 +1512,7 @@
       if (path) { // globe: a copy simplified to this zoom, only the pieces facing us (full detail was ~250 ms a frame)
         const proj = path.projection(), R = proj.scale(), centre = this.centre(), half = Math.hypot(this.w, this.h) / 2;
         // while the globe moves, a coarser copy (like the lighter coastlines)
-        const view = half >= R ? Math.PI / 2 : Math.asin(half / R), lv = this.resLevel(shapes, this.moving ? R / 3 : R);
+        const view = half >= R ? Math.PI / 2 : Math.asin(half / R), lv = this.resLevel(shapes, this.moving && this.drawLevel() !== "full" ? R / 3 : R);
         ctx.beginPath();
         lv.pieces.forEach(o => { if (d3.geoDistance(o.centroid, centre) <= view + o.radius) path(o); });
         const c = unitVec(centre), cv = Math.cos(Math.min(Math.PI / 2, view + 0.01));
@@ -1906,6 +1939,27 @@
   function mod(a, n) { return ((a % n) + n) % n; }
   // Zoomed in, most of the world is off screen, so shapes and lines are split into pieces (one polygon or line
   // each) that can be skipped when they're out of view. Made once per geometry, the first time it's needed.
+  // ----- how fast this device draws the globe (jobs/globe_detail.md): the last few draw times at a new view, for each
+  // level. A spin draws the full map if its draws take under FULL_MS, else the middle level (while that's under MID_MS),
+  // else the 1:110m map. Kept between visits (localStorage), so a phone knows from its first spin.
+  const FULL_MS = 14, MID_MS = 28, SPIN_KEY = "gq-spin"; // (ms of drawing: about 60 and 30 frames a second, with time to spare)
+  const SPIN = { full: [], mid: [], light: [] };
+  try { const v = JSON.parse(localStorage.getItem(SPIN_KEY) || "null"); if (v) ["full", "mid"].forEach(k => { if (v[k] > 0) SPIN[k].push(v[k], v[k], v[k]); }); } catch (e) { /* (private mode) */ }
+  const median = a => { const b = a.slice().sort((p, q) => p - q); return b[b.length >> 1]; };
+  function spinSample(level, ms, moving) {
+    const a = SPIN[level]; a.push(ms); if (a.length > 9) a.shift();
+  }
+  function spinLevel() {
+    if (SPIN.full.length >= 3 && median(SPIN.full) <= FULL_MS) return "full";
+    if (SPIN.mid.length >= 3 && median(SPIN.mid) > MID_MS) return "light";
+    return "mid";
+  }
+  function spinSave() {
+    const v = {}; ["full", "mid"].forEach(k => { if (SPIN[k].length >= 3) v[k] = +median(SPIN[k]).toFixed(1); });
+    try { localStorage.setItem(SPIN_KEY, JSON.stringify(v)); } catch (e) { /* (private mode) */ }
+  }
+  GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), level: spinLevel() });
+
   function piecesOf(g) {
     if (g._pieces) return g._pieces;
     const out = [], add = (type, coordinates) => out.push(capOf({ type, coordinates }));
