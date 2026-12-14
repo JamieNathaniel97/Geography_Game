@@ -141,6 +141,32 @@ T.run(async () => {
   T.eq("no shape of it is turned inside out (it would cover the globe)", inside, 0);
   T.check(`built in short steps, soon after the map (${M.took.toFixed(0)} ms)`, M.took < 3000);
   T.metric("middle level: points", pts);
+  // and its borders and coastlines follow the full map's as the globe draws them (great circles between points): every
+  // point left out lies within the tolerance of them. A border along a parallel (US-Canada, the 49th) used to lose its
+  // middle and bow a degree north while the globe spun.
+  const lines = g => (g.features || [g]).flatMap(f => f.geometry.type === "MultiLineString" ? f.geometry.coordinates : [f.geometry.coordinates]);
+  const vec = ([lo, la]) => { const r = Math.PI / 180, c = Math.cos(la * r); return [c * Math.cos(lo * r), c * Math.sin(lo * r), Math.sin(la * r)]; };
+  const off = (p, a, b) => { // degrees from point p to the great-circle arc a-b
+    const P = vec(p), A = vec(a), B = vec(b), X = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], N = X(A, B), l = Math.hypot(...N), ad = (u, v) => d3.geoDistance(u, v) * 180 / Math.PI;
+    if (l < 1e-12) return ad(p, a);
+    const t = dot(P, N) / l, Q = P.map((v, i) => v - t * N[i] / l);
+    return dot(X(A, Q), N) >= 0 && dot(X(Q, B), N) >= 0 ? Math.asin(Math.min(1, Math.abs(t))) * 180 / Math.PI : Math.min(ad(p, a), ad(p, b));
+  };
+  for (const [what, mid, full] of [["borders", M.borders, M.src.borders], ["coastlines", M.coast, M.src.coast]]) {
+    const lm = lines(mid), lf = lines(full);
+    let worst = 0, where = null, matched = lm.length === lf.length;
+    lm.forEach((L, k) => {
+      const F = lf[k]; let j = 0;
+      for (let i = 1; i < L.length && matched; i++) {
+        const a = L[i - 1], b = L[i];
+        while (j < F.length && (F[j][0] !== a[0] || F[j][1] !== a[1])) j++;
+        for (j++; j < F.length && (F[j][0] !== b[0] || F[j][1] !== b[1]); j++) { const d = off(F[j], a, b); if (d > worst) { worst = d; where = F[j]; } }
+        if (j >= F.length) matched = false;
+      }
+    });
+    T.check(`its ${what} stay within ${0.05}° of the full map's on the globe (at most ${worst.toFixed(3)}°${where ? " at " + where.map(v => v.toFixed(1)).join(",") : ""})`, matched && worst <= 0.05 * 1.2);
+  }
   // which level a draw uses
   const was = { moving: m.moving, level: m.spinLevel, t: m.t };
   await T.start("find", "world", "globe", "world"); await W(300);

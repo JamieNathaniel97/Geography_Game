@@ -563,22 +563,36 @@
       if (n <= 4) return a;
       const qx = new Int32Array(n), qy = new Int32Array(n);
       for (let i = 0, x = 0, y = 0; i < n; i++) { x += a[i][0]; y += a[i][1]; qx[i] = x; qy[i] = y; }
-      // in degrees, east-west scaled by the latitude's cosine (a degree of longitude near the poles is short)
-      const X = new Float64Array(n), Y = new Float64Array(n);
-      for (let i = 0; i < n; i++) { const lat = qy[i] * sy + ty; Y[i] = lat; X[i] = (qx[i] * sx + tx) * Math.cos(lat * R); }
-      // each point's importance: Douglas-Peucker's distance when it's picked, never more than its parent's
+      // measured on the sphere, from the great circle the globe draws between two kept points: on a flat grid of degrees a
+      // border along a parallel (the 49th, US-Canada) is a straight line and lost its middle, and the globe bowed it
+      // a degree towards the pole while it spun
+      const PX = new Float64Array(n), PY = new Float64Array(n), PZ = new Float64Array(n);
+      for (let i = 0; i < n; i++) {
+        const lo = (qx[i] * sx + tx) * R, la = (qy[i] * sy + ty) * R, c = Math.cos(la);
+        PX[i] = c * Math.cos(lo); PY[i] = c * Math.sin(lo); PZ[i] = Math.sin(la);
+      }
+      const ang = (i, j) => { const dx = PX[i] - PX[j], dy = PY[i] - PY[j], dz = PZ[i] - PZ[j]; return 2 * Math.asin(Math.min(1, Math.sqrt(dx * dx + dy * dy + dz * dz) / 2)) / R; };
+      // each point's importance: Douglas-Peucker's distance (in degrees) when it's picked, never more than its parent's
       const imp = new Float64Array(n), stack = [0, n - 1, Infinity];
       while (stack.length) {
         const cap = stack.pop(), b = stack.pop(), a0 = stack.pop();
         if (b - a0 < 2) continue;
-        const ax = X[a0], ay = Y[a0], dx = X[b] - ax, dy = Y[b] - ay, L = dx * dx + dy * dy;
+        let nx = PY[a0] * PZ[b] - PZ[a0] * PY[b], ny = PZ[a0] * PX[b] - PX[a0] * PZ[b], nz = PX[a0] * PY[b] - PY[a0] * PX[b];
+        const nl = Math.hypot(nx, ny, nz); nx /= nl || 1; ny /= nl || 1; nz /= nl || 1;
         let best = -1, bd = -1;
         for (let i = a0 + 1; i < b; i++) {
-          const u = L ? Math.max(0, Math.min(1, ((X[i] - ax) * dx + (Y[i] - ay) * dy) / L)) : 0;
-          const ex = ax + u * dx - X[i], ey = ay + u * dy - Y[i], d = ex * ex + ey * ey;
+          let d;
+          if (nl < 1e-12) d = ang(a0, i); // (the ends meet: a whole ring)
+          else {
+            const t = PX[i] * nx + PY[i] * ny + PZ[i] * nz, qx_ = PX[i] - t * nx, qy_ = PY[i] - t * ny, qz_ = PZ[i] - t * nz;
+            // within the arc from a0 to b: off it by the angle to its circle; beyond an end: by the angle to that end
+            const sa = (PY[a0] * qz_ - PZ[a0] * qy_) * nx + (PZ[a0] * qx_ - PX[a0] * qz_) * ny + (PX[a0] * qy_ - PY[a0] * qx_) * nz;
+            const sb = (qy_ * PZ[b] - qz_ * PY[b]) * nx + (qz_ * PX[b] - qx_ * PZ[b]) * ny + (qx_ * PY[b] - qy_ * PX[b]) * nz;
+            d = sa >= 0 && sb >= 0 ? Math.asin(Math.min(1, Math.abs(t))) / R : Math.min(ang(a0, i), ang(b, i));
+          }
           if (d > bd) { bd = d; best = i; }
         }
-        const v = Math.min(cap, Math.sqrt(bd)); imp[best] = v;
+        const v = Math.min(cap, bd); imp[best] = v;
         stack.push(a0, best, v, best, b, v);
       }
       // kept: the ends, every point that matters at this tolerance, and the most important few whatever their size

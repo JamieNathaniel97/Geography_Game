@@ -1,7 +1,7 @@
 // Keeps the app working offline. Bump CACHE when releasing a new version, or installed phones keep the old files,
 // and run tools/make_manifest.py (the files' fingerprints, so an update downloads only what changed; tests/run.py
 // checks they're up to date).
-const CACHE = "gaia-quest-v108";
+const CACHE = "gaia-quest-v109";
 const RELIEF_SINCE = 91; // (see activate)
 const SHELL = [
   "./", "index.html", "terms.html", "manifest.webmanifest", "css/app.css",
