@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-U.S. Minor Outlying Is.","geometry":{"type":"Polygon","q":[[-1600248,-3888,-52,126,211,37,-35,-96,-124,-67]],"s":4}}],"coast":{"type":"MultiLineString","q":[[-1600248,-3888,-52,126,211,37,-35,-96,-124,-67]],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

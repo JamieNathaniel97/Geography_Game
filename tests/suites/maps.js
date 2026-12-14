@@ -17,7 +17,9 @@ T.run(async () => {
     // 1. every part's own card from its anchor (its name first: Japan's cards add the Japanese name)
     for (const c of GG.debug.geo.countries.filter(c => m.active(c))) {
       await settle(); const p = pointOf(c); T.tap(p[0], p[1]); await W(150); n++;
-      if (T.card() === c.name || T.card().startsWith(c.name + " ")) ok++; else bad.push(c.name + " > " + T.card());
+      // (a part that's a disputed area, or inside one: the dispute's card, with a link to the part's: Crimea, Guyana's west)
+      const viaDispute = $("lcSub").textContent === "Disputed territory" && ($("dspUnder") || {}).textContent === c.name + "'s card ›";
+      if (T.card() === c.name || T.card().startsWith(c.name + " ") || viaDispute) ok++; else bad.push(c.name + " > " + T.card());
     }
   }
   const g = GG.debug.geo;
@@ -47,12 +49,16 @@ T.run(async () => {
     T.check(`${G[1]} isn't one of the parts`, !GG.debug.geo.countries.some(c => c.name === G[1]));
     if (!$("learnCard").hidden) $("lcClose").click();
   }
-  // a dispute inside a part (governed by this country): the part's card, with the dispute added (Bhutan's Doklam, v27)
+  // a dispute inside a part (governed by this country): the dispute's own card, only it highlighted, with a link to the
+  // part's card (Bhutan's Doklam; the user, 2026-12-14: not the part's card with the dispute added)
   const DSPIN = { bt: [[89.086, 27.57], "Haa", "Doklam (Chumbi salient)"], gy: [[-60.0, 6.0], "Cuyuni-Mazaruni", "Guayana Esequiba"] }[D];
   if (DSPIN) {
     m.sel.call(m.zoom.transform, d3.zoomIdentity); m.draw();
     await settle(); const p = m.projection()(DSPIN[0]); T.tap(p[0], p[1]); await W(300);
-    T.check(`a tap on ${DSPIN[2]} opens ${DSPIN[1]}'s card with the dispute on it`, T.card() === DSPIN[1] && $("lcMain").textContent.includes(DSPIN[2]), T.card() + " · " + $("lcMain").textContent.slice(0, 120));
+    T.check(`a tap on ${DSPIN[2]} opens its own card, with a link to ${DSPIN[1]}'s`, T.card() === DSPIN[2] && $("lcSub").textContent === "Disputed territory"
+      && ($("dspUnder") || {}).textContent === DSPIN[1] + "'s card ›", T.card() + " · " + (($("dspUnder") || {}).textContent || "no link"));
+    T.check("…and only the disputed area is highlighted", !!m.selDispute && !Object.keys(GG.debug.quiz().state || {}).length);
+    if ($("dspUnder")) { $("dspUnder").click(); await W(300); T.eq(`…the link opens ${DSPIN[1]}'s card`, T.card(), DSPIN[1]); }
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   for (const DSP of !DSP0 ? [] : Array.isArray(DSP0[0][0]) ? DSP0 : [DSP0]) {
@@ -145,7 +151,9 @@ T.run(async () => {
   for (const [ll, want] of SPOTS) {
     if (!$("learnCard").hidden) $("lcClose").click();
     await settle(); const p = m.projection()(ll); T.tap(p[0], p[1]); await W(300);
-    T.check(`a tap at ${ll.join(", ")} opens ${want}`, T.card() === want, T.card());
+    // (inside a disputed area: the dispute's card, with a link to the part's: Guyana's west, Bhutan's Gasa)
+    const viaDispute = $("lcSub").textContent === "Disputed territory" && ($("dspUnder") || {}).textContent === want + "'s card ›";
+    T.check(`a tap at ${ll.join(", ")} opens ${want}${viaDispute ? " (through its disputed area's card)" : ""}`, T.card() === want || viaDispute, T.card());
     if (!$("learnCard").hidden) $("lcClose").click();
   }
   // a tap on a neighbour inside the map (the Gambia in Senegal) opens none of the parts
@@ -180,23 +188,31 @@ T.run(async () => {
   const pct = s => { const x = /([\d.]+)%/.exec(s); return x ? +x[1] : 0; };
   if (!$("learnCard").hidden) $("lcClose").click();
   await settle();
-  let r = run(m, g, "whole map"); T.info(r);
+  // each part tapped where it's drawn: where the detail level is on, its detail pieces inside the detail level's window
+  // and its light shape outside it (a small map's whole view can have both: San Marino's tiles stop short of its west)
+  const asDrawn = label => {
+    if (!m.detailOn || !m.detailFcs) return run(m, g, label);
+    const saved = new Map(), contains = d3.geoContains;
+    for (const c of g.countries) {
+      if (!c.feature) continue;
+      const light = c.feature, fs = m.detailFcs.flatMap(fc => fc.features.filter(f => f.c === c)), det = { type: "FeatureCollection", features: fs };
+      saved.set(c, light);
+      c.feature = { type: "FeatureCollection", features: fs.length ? fs : [light], drawn: ll => (m.detailIn && !m.detailIn(ll) ? contains(light, ll) : fs.length > 0 && contains(det, ll)) };
+    }
+    d3.geoContains = (o, ll) => (o && o.drawn ? o.drawn(ll) : contains(o, ll));
+    try { return run(m, g, label); } finally { d3.geoContains = contains; saved.forEach((f, c) => { c.feature = f; }); }
+  };
+  let r = asDrawn("whole map"); T.info(r);
   T.check("the canvas and the map agree on size", /size OK/.test(r));
   T.metric("tap accuracy, whole map (%)", pct(r));
   const big = g.countries.filter(c => m.active(c) && !c.info.enclave).sort((a, b) => (b.info.pop || 0) - (a.info.pop || 0))[0];
   const zoomIn = f => { const q = pointOf(big); m.sel.call(m.zoom.transform, d3.zoomIdentity.translate(m.w / 2 - (q[0] - m.t.x) * f, m.h / 2 - (q[1] - m.t.y) * f).scale(m.t.k * f)); };
   zoomIn(2.5); await W(1500); m.draw();
-  r = run(m, g, "zoom x2.5"); T.info(r); T.metric("tap accuracy, zoom x2.5 (%)", pct(r));
+  r = asDrawn("zoom x2.5"); T.info(r); T.metric("tap accuracy, zoom x2.5 (%)", pct(r));
   zoomIn(3); for (let i = 0; i < 30 && !m.detailOn; i++) { await W(200); m.draw(); }
   if (!m.detailOn) { zoomIn(3); for (let i = 0; i < 30 && !m.detailOn; i++) { await W(200); m.draw(); } }
   T.metric("detail level loads zoomed in", m.detailOn ? "yes" : "no");
-  const saved = new Map();
-  if (m.detailOn && m.detailFcs) for (const c of g.countries) {
-    const fs = m.detailFcs.flatMap(fc => fc.features.filter(f => f.c === c));
-    if (fs.length) { saved.set(c, c.feature); c.feature = { type: "FeatureCollection", features: fs }; }
-  }
-  r = run(m, g, "zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
-  saved.forEach((f, c) => { c.feature = f; });
+  r = asDrawn("zoomed in"); T.info(r); T.metric("tap accuracy, zoomed in (%)", pct(r));
   // 5b. a new script's names on the cards (Armenian, Georgian): the card shows them and the font subset has every letter
   const SCRIPT = { am: ["Yerevan", "Երևան"], ge: ["Tbilisi", "თბილისი"], mn: ["Ulaanbaatar", "Улаанбаатар"], mm: ["Yangon Region", "ရန်ကုန်တိုင်းဒေသကြီး"], kh: ["Siem Reap", "សៀមរាប"], la: ["Luang Prabang", "ຫຼວງພະບາງ"], tw: ["Taipei", "臺北市", "GQ TC"],
     er: ["Northern Red Sea", "ዞባ ሰሜናዊ ቀይሕ ባሕሪ"], ly: ["Jabal al Gharbi", "ⴰⴷⵔⴰⵔ ⵏ ⵉⵏⴼⵓⵙⵏ"], il: ["Jerusalem", "מחוז ירושלים"], ps: ["Nablus", "محافظة نابلس · שכם"], bt: ["Thimphu", "ཐིམ་ཕུ་རྫོང་ཁག"], tj: ["Gorno-Badakhshan", "Вилояти Мухтори Кӯҳистони Бадахшон"], kp: ["Ryanggang", "량강도"], xk: ["Peja", "Пећки округ"], cy: ["Paphos", "Πάφος"], bn: ["Tutong", "داءيره توتوڠ"], sg: ["Central", "மத்திய வட்டாரம்"], mv: ["Malé", "މާލެ"] }[D];

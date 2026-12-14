@@ -1067,7 +1067,6 @@
       flashName(c);
       state[c.iso] = "flash";
       showLearnCard(c);
-      if (view.lastDispute) addDisputeToCard(view.lastDispute); // (Kashmir in India, Crimea in Ukraine: the card and the dispute)
       showFocus(c);
       redraw(); return;
     }
@@ -1297,26 +1296,31 @@
   const disputesFor = iso => disputesList.filter(d => d.country === iso);
   // the disputes drawn (and tappable) on a map in Learning mode: the territories, and on a country map whose NEW_MAPS row
   // lists them (`disputes`: {country: its grey area's id}), whole-country ones too, shaped as that grey area (Kosovo on
-  // Serbia's map)
+  // Serbia's map). Each area fitted to the lines of the map it's on: the world map picks its own (js/mapview.js,
+  // disputeShapes); a country map's come from data/disputes/<map>.json (tools/fit_disputes.py), loaded the first time
+  // (until then, and for one it doesn't list, the 1:10m shape).
+  const dspFits = {};
   const mapDisputes = data => {
     const own = (NEW_MAPS[data] || {}).disputes || {};
+    const fit = isCountryMap(data) ? dspFits[data] : null;
+    if (fit === undefined) {
+      dspFits[data] = null; // (loading)
+      GG.loadDisputeFits(data).then(f => {
+        dspFits[data] = f || {};
+        if (main && S.data === data && S.mode === "explore") { main.disputes = mapDisputes(data); main.requestDraw(); }
+      });
+    }
     return disputesList.flatMap(d => {
-      if (!d.country) return [data === "world" && d.wshape ? { ...d, shape: d.wshape } : d]; // (the world map: fitted to its own borders)
+      if (!d.country) {
+        const light = fit && fit.light && fit.light[d.id], detail = fit && fit.detail && fit.detail[d.id];
+        return [light || detail ? { ...d, shape: light || d.shape, detail: detail || null } : d];
+      }
       const fid = own[d.id] || own[d.country]; // (by the dispute's id where one country holds two: Israel's West Bank and Gaza, both Palestine's)
       const f = fid && geo && geo.kind === data && (geo.f50 || []).find(f => f.id === fid);
       return f ? [{ ...d, shape: f.geometry }] : [];
     });
   };
   const disputeRows = d => [["Governed by", d.admin], ["Claimed by", d.claim], ["Disputed since", d.since]];
-  // a card for a place that's (partly) disputed: a short line under the main facts, and the full dispute in More facts;
-  // the disputed area is highlighted grey
-  function addDisputeToCard(d) {
-    $("lcMain").insertAdjacentHTML("beforeend", facts([["Disputed", `${d.name}: governed by ${d.admin}, claimed by ${d.claim}`]]));
-    $("lcMore").insertAdjacentHTML("afterbegin", `<h4>Disputed: ${esc(d.name)}</h4><dl class="lcfacts">${facts(disputeRows(d))}` +
-      (d.info ? `<p class="dspnote">${esc(d.info)}</p>` : "") + "</dl>");
-    $("lcMoreBtn").hidden = false;
-    main.selDispute = d;
-  }
   // the world map's grey territories (shapes with no country of their own): tapped in Learning mode, a small card with whose
   // they are (the user, 2026-12-06); a disputed one opens its dispute card instead
   const UK = "United Kingdom", US = "United States", FR = "France", NL = "Netherlands", AU = "Australia", NZ = "New Zealand";
@@ -1346,6 +1350,12 @@
     "T-France overseas": ["France's overseas regions (French Guiana, Guadeloupe, Martinique, Réunion, Mayotte)", FR, "Overseas regions: parts of France and the EU"],
     "T-Indian Ocean Ter.": ["Christmas Island and the Cocos (Keeling) Islands", AU, "Australia's Indian Ocean Territories"],
     "T-Siachen Glacier": ["Siachen Glacier", "", "", "D-74"], "T-Tokelau": ["Tokelau", NZ, "A dependent territory"],
+    // (in the world map's finer levels only: Natural Earth's 1:10m map has them as shapes of their own)
+    "T-Clipperton I.": ["Clipperton Island", FR, "An uninhabited overseas possession of France"],
+    "T-Coral Sea Is.": ["Coral Sea Islands", AU, "An external territory"],
+    "T-U.S. Minor Outlying Is.": ["United States Minor Outlying Islands", US, "Unincorporated island territories (Wake, Midway, Johnston, Baker, Howland, Jarvis, Palmyra, Kingman, Navassa)"],
+    "T-Gibraltar": ["Gibraltar", UK, "", "D-33"], "T-Spratly Is.": ["Spratly Islands", "", "", "D-78"], "T-Scarborough Reef": ["Scarborough Shoal", "", "", "D-70"],
+    "T-Bajo Nuevo Bank": ["Bajo Nuevo Bank", "", "", "D-07"], "T-Serranilla Bank": ["Serranilla Bank", "", "", "D-71"],
   };
   function showTerritoryCard(t) {
     const [name, sov, status] = t;
@@ -1360,19 +1370,33 @@
     $("focusBtn").hidden = true;
     $("learnCard").hidden = false;
   }
-  function showDisputeCard(d) {
+  // `under`: the country or part whose land it's on, if any (a link to its card: Kashmir's to India's)
+  function showDisputeCard(d, under) {
     selected = null;
     $("lcFlag").hidden = true;
     $("lcName").textContent = d.name;
     $("lcSub").textContent = "Disputed territory";
-    $("lcMain").innerHTML = facts(disputeRows(d)) + (d.info ? `<p class="dspnote">${esc(d.info)}</p>` : "");
+    $("lcMain").innerHTML = facts(disputeRows(d)) + (d.info ? `<p class="dspnote">${esc(d.info)}</p>` : "") +
+      (under ? `<p class="dspunder"><button class="linkbtn" id="dspUnder" type="button">${esc(under.name)}'s card ›</button></p>` : "");
+    if (under) $("dspUnder").onclick = () => { main.selDispute = null; Object.keys(state).forEach(k => delete state[k]); tap(under, main); };
     $("lcMore").innerHTML = "";
     $("lcMoreBtn").hidden = true;
     setLearnMore(false);
     $("focusBtn").hidden = true;
     $("learnCard").hidden = false;
   }
-  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? mapDisputes(S.data) : null; main.requestDraw(); } });
+  GG.loadDisputes().then(ds => { disputesList = ds || []; if (main) { main.disputes = S.mode === "explore" ? mapDisputes(S.data) : null; showDspChip(); main.requestDraw(); } });
+  // The Disputed chip (Learning mode): the disputed areas' dotted outlines and rings on or off. Off at first on the world
+  // map (less clutter), on for a country map; each remembered. Off, they can still be tapped (the user, 2026-12-14).
+  const dspOn = data => (data === "world" ? !!prefs.dspWorld : prefs.dspMaps !== false);
+  function showDspChip() {
+    if (!main) return;
+    const shown = S.mode === "explore" && !!(main.disputes && main.disputes.length), on = shown && dspOn(S.data);
+    $("dspBtn").hidden = !shown;
+    main.showDisputes = on;
+    $("dspBtn").classList.toggle("on", on); $("dspBtn").setAttribute("aria-pressed", on);
+  }
+  $("dspBtn").onclick = () => { savePrefs(S.data === "world" ? { dspWorld: !dspOn("world") } : { dspMaps: !dspOn(S.data) }); showDspChip(); redraw(); };
   // US states: flag, region and abbreviation, capital, population; More facts in groups, like the country card
   const factGroup = (title, rows) => { const h = facts(rows); return h ? `<h4>${title}</h4><dl class="lcfacts">${h}</dl>` : ""; };
   // the UK and Ireland's countries (Learning mode's countries view)
@@ -3197,7 +3221,7 @@
   async function startHistory(cfg) {
     await startGame("explore", cfg.region, cfg.region === "world" ? pick.view : "flat", "world");
     S.mode = "hist";
-    main.disputes = null; main.selDispute = null; // (started as Learning mode: no disputed areas' dotted lines here)
+    main.disputes = null; main.selDispute = null; showDspChip(); // (started as Learning mode: no disputed areas' dotted lines here)
     $("jumpbar").hidden = true; // (no continent bar in the History games)
     $("giveup").hidden = false; resetGiveUp();
     $("magBtn").hidden = true; $("clock").hidden = true;
@@ -3412,6 +3436,7 @@
       : "Contains OS data © Crown copyright and database right 2026") +
       '. Ireland © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Flags: UK Flag Registry.';
     main.disputes = mode === "explore" ? mapDisputes(data) : null; // disputed territories: Learning mode only
+    showDspChip();
     const ukLearn = mode === "explore" && (data === "uk" || data === "ukc");
     // (and the countries with two sets built by tools/build_country.py: Belgium's provinces and regions)
     const setLearn = mode === "explore" && !!SETS[data] && !!NEW_MAPS[data];
@@ -3448,7 +3473,7 @@
     // flat map is Patterson (chosen 2026-11-14); ?proj= still picks another style for testing
     const q = new URLSearchParams(location.search);
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
-    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d); main.selDispute = d; main.selGrey = null; redraw(); } },
+    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d, view, under) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d, under); main.selDispute = d; main.selGrey = null; redraw(); } },
       onGrey: (f) => {
         // (a country map's own grey areas with a card: `greyCards` on its row, as Cyprus's UK bases)
         const t = S.data === "world" ? TERRITORIES[f.id] : ((NEW_MAPS[S.data] || {}).greyCards || {})[f.id];

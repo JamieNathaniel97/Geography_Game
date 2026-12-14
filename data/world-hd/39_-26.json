@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-010","geometry":{"type":"Polygon","q":[[12000000,-7500000,0,-11043,-239893,11043,239893,0]],"s":5}}],"coast":{"type":"MultiLineString","q":[[12000000,-7511043,-239893,11043]],"s":5},"borders":{"type":"MultiLineString","q":[],"s":0}}

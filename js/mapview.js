@@ -423,7 +423,8 @@
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
   const LINE_REACH = 16;                                           // px: how far from a river a tap still counts for it (the Rivers games)
-  const RING_MAX = 36;                                              // px
+  const RING_MAX = 36;
+  const DSP_RING = 8, DSP_SEA_REACH = 16, SMALL_DSP = 10;           // px: a dispute's ring's radius; its reach over the sea; an area this small gets a ring                                              // px
   // ring diameter: 22 px when the country is a dot, growing to 36 px; the whole ring is the tap area
   const ringSize = px => Math.min(RING_MAX, Math.max(22, px * 1.5 + 18));
   // d3-zoom's own rule for keeping the view inside translateExtent
@@ -1071,12 +1072,13 @@
       if (level && (this.gpc !== gpc0 || this.moving) && !document.hidden) spinSample(level, performance.now() - t0, this.moving);
     }
     // The world's disputed territories (data/disputes.json; Learning mode only, set by the app as `disputes`): a dotted
-    // outline round each area and a dotted ring round each speck (Dokdo, Rockall). A map with its own dotted disputed
-    // lines (India, Egypt) keeps those and shows only the rings.
+    // outline round each area, and a dotted ring round each speck (Dokdo, Rockall) and each area too small to see (under
+    // SMALL_DSP px across). A map with its own dotted disputed lines (India, Egypt) keeps those and shows only the rings.
+    // `showDisputes` false (the Disputed chip off): none drawn but the one picked; all can still be tapped.
     drawDisputes() {
       const ds = this.disputes;
       if (!ds || !ds.length) return;
-      const ctx = this.ctx, P = this.projection(), own = !!(this.geo && this.geo.disputed);
+      const ctx = this.ctx, P = this.projection(), own = !!(this.geo && this.geo.disputed), show = this.showDisputes !== false;
       // (on the globe, the shapes' paths for this view: globePath)
       const path = d3.geoPath(P, ctx), globe = this.mode !== "flat";
       const fill = sh => { if (globe) ctx.fill(this.globePath(sh)); else { ctx.beginPath(); path(sh); ctx.fill(); } };
@@ -1084,14 +1086,15 @@
       ctx.save(); ctx.strokeStyle = this.col.fg; ctx.globalAlpha = 0.65; ctx.lineCap = "round";
       const grey = "rgba(128, 128, 128, 0.55)"; // the tapped one (`selDispute`) is filled grey while its card is open
       const off = globe ? null : this.flatOffscreen(); // (flat map: a shape wholly off screen would draw nothing)
+      const rings = this.disputeRings();
       // each copy of the world on screen (the world's wrapping flat map; elsewhere just the one): the shapes as drawn for
       // the first copy, moved across by dx
       this.copies().forEach(dx => {
         ctx.setTransform(this.dpr, 0, 0, this.dpr, this.dpr * dx, 0);
         ds.forEach(d => {
-          const sel = d === this.selDispute, shape = d.shape && !(off && off(d.shape, dx));
-          if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(d.shape); ctx.globalAlpha = 0.65; }
-          if (shape && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(d.shape); }
+          const sel = !!this.selDispute && d.id === this.selDispute.id, S = this.disputeShapes(d), shape = S && !(off && off(S.fill, dx));
+          if (shape && sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; fill(S.fill); ctx.globalAlpha = 0.65; }
+          if (shape && (show || sel) && (!own || sel)) { ctx.lineWidth = 1.3; ctx.setLineDash([0.1, 3.2]); stroke(S.line); }
           // a speck's islands (the Spratlys, Senkaku...: the world map's shapes leave them out), in the land's colour, grey
           // when picked; from close enough that they're more than a dot
           const rp = d.isles && d.ring && this.pxPerDeg() >= 25 && this.visible(d.ring) && P(d.ring); // (only near the screen)
@@ -1100,21 +1103,60 @@
             ctx.strokeStyle = this.col.coast || this.col.fg; ctx.lineWidth = 0.6;
             if (globe) { const g = this.globePath(d.isles); ctx.fill(g); ctx.stroke(g); } else { ctx.beginPath(); path(d.isles); ctx.fill(); ctx.stroke(); }
             // (most are far smaller than a pixel: each island at least a dot, so you can see where they are)
-            if (!d.isleDots) d.isleDots = (d.isles.type === "Polygon" ? [d.isles.coordinates] : d.isles.coordinates).map(c => d3.geoCentroid({ type: "Polygon", coordinates: c }));
             ctx.beginPath();
-            d.isleDots.forEach(ll => { if (!this.visible(ll)) return; const q = P(ll); if (q) { ctx.moveTo(q[0] + 2.2, q[1]); ctx.arc(q[0], q[1], 2.2, 0, 2 * Math.PI); } });
+            isleDots(d).forEach(ll => { if (!this.visible(ll)) return; const q = P(ll); if (q) { ctx.moveTo(q[0] + 2.2, q[1]); ctx.arc(q[0], q[1], 2.2, 0, 2 * Math.PI); } });
             ctx.fill(); ctx.stroke();
             ctx.restore();
           }
-          if (d.ring && this.visible(d.ring)) {
-            const p = P(d.ring); if (!p || p[0] + dx < -20 || p[0] + dx > this.w + 20) return;
-            ctx.beginPath(); ctx.arc(p[0], p[1], 8, 0, 2 * Math.PI);
+          const r = rings.get(d);
+          if (r && (show || sel) && r[0] + dx > -20 && r[0] + dx < this.w + 20) {
+            ctx.beginPath(); ctx.arc(r[0], r[1], DSP_RING, 0, 2 * Math.PI);
             if (sel) { ctx.globalAlpha = 1; ctx.fillStyle = grey; ctx.fill(); ctx.globalAlpha = 0.65; }
             ctx.lineWidth = 1.5; ctx.setLineDash([0.1, 3]); ctx.stroke();
           }
         });
       });
       ctx.restore();
+    }
+    // A dispute's shapes as drawn now, { fill: its area (the highlight, taps), line: its dotted outline }, or null (a
+    // speck: a ring only). Fitted to the land drawn under it (tools/build_disputes.py, tools/fit_disputes.py): on the
+    // world map the finer level's own pieces when that's drawn (but whole, its 1:10m shape, for one mostly at sea), else
+    // the fit to the 1:50m map (s50) or, while the globe spins light, to the 1:110m one (s110); on a country map the fit
+    // to that map (the app's `shape`), or to its detail level when that's drawn (`detail`).
+    disputeShapes(d) {
+      const W = this.tierOn;
+      if (W && this.geo && this.geo.tiers) {
+        const sea = TIERS.find(T => T.key === W.key).index.sea || [];
+        if (!sea.includes(d.id)) {
+          const m = W.dsp || (W.dsp = new Map());
+          if (!m.has(d.id)) {
+            const ps = W.disputes.filter(p => p.id === d.id);
+            m.set(d.id, ps.length ? { fill: { type: "GeometryCollection", geometries: ps.map(p => p.geometry) },
+              line: { type: "GeometryCollection", geometries: ps.map(p => p.outline) } } : null);
+          }
+          return m.get(d.id); // (none: not in the tiles on screen, so off it)
+        }
+      }
+      const g = this.geo && this.geo.tiers ? (this.mode === "globe" && this.drawLevel() === "light" ? d.s110 : d.s50) || d.shape
+        : (this.detailOn && d.detail) || d.shape;
+      if (!g) return null;
+      return g._dsp || (g._dsp = { fill: g, line: g });
+    }
+    // where each ring is on screen (the first copy of a wrapping flat map): a speck's (`ring`), and an area's when it's
+    // under SMALL_DSP px across (its box's middle), so it can be seen and tapped. Map(dispute -> [x, y]), for this view.
+    disputeRings() {
+      const vk = this.mode + "," + this.t.x + "," + this.t.y + "," + this.t.k + "," + this.w + "," + this.h + "," + (this.tierOn && this.tierOn.sig) + "," + this.detailOn;
+      if (this.dspRings && this.dspRings.key === vk && this.dspRings.ds === this.disputes) return this.dspRings.map;
+      const P = this.projection(), path = d3.geoPath(P), map = new Map();
+      for (const d of this.disputes || []) {
+        if (d.ring) { if (this.visible(d.ring)) { const p = P(d.ring); if (p) map.set(d, p); } continue; }
+        const S = this.disputeShapes(d);
+        if (!S) continue;
+        const [[x0, y0], [x1, y1]] = path.bounds(S.fill);
+        if (isFinite(x0) && x1 - x0 < SMALL_DSP && y1 - y0 < SMALL_DSP) map.set(d, [(x0 + x1) / 2, (y0 + y1) / 2]);
+      }
+      this.dspRings = { key: vk, ds: this.disputes, map };
+      return map;
     }
     // On the flat map: a test (g, dx) for whether a shape drawn with this.projection(), moved dx px across (another copy
     // of the world), is wholly off screen (so it would draw nothing). The shape's box is taken once per map size in the map's own units (zoom 1, not cut to the map's edges, as
@@ -1125,7 +1167,7 @@
       if (!this.offBoxes || this.offBoxes.flat !== this.flat) {
         const base = this.style.factory().scale(this.flat.scale()).translate(this.flat.translate());
         if (!this.wrap && base.rotate && this.flat.rotate) base.rotate(this.flat.rotate());
-        this.offBoxes = { flat: this.flat, path: d3.geoPath(base), box: new Map() };
+        this.offBoxes = { flat: this.flat, path: d3.geoPath(base), box: new WeakMap() }; // (weak: the finer levels' shapes come and go)
       }
       const O = this.offBoxes, t = this.t, m = 1.5 * t.k + 6;
       return (g, dx = 0) => {
@@ -1136,45 +1178,46 @@
         return b[1][0] * t.k + x < -m || b[0][0] * t.k + x > this.w + m || b[1][1] * t.k + t.y < -m || b[0][1] * t.k + t.y > this.h + m;
       };
     }
-    // the dispute under a tap (a ring within reach, or inside an area), or null
+    // The dispute under a tap, or null: inside an area (its shape as drawn now) or a speck's islands; else, over the sea,
+    // a speck's island dots or ring, or a small area, within a finger's reach (DSP_SEA_REACH); over land, a ring only
+    // within its drawn circle, once zoomed in past a whole country's size (so a tap on Taiwan or Somaliland at world
+    // zoom isn't taken by a neighbouring speck's ring) and only while the rings are shown.
     disputeAt(x, y) {
       const ds = this.disputes;
       if (!ds || !ds.length) return null;
-      const P = this.projection(), path = d3.geoPath(P);
-      const ll = this.mode === "flat" ? this.lonLatAt(x, y) : P.invert([x, y]);
-      // 1. inside an area's own shape
-      if (ll) for (const d of ds) if ((d.shape && d3.geoContains(d.shape, ll)) || (d.isles && d3.geoContains(d.isles, ll))) return d;
-      const onLand = !!(this.landAt && this.landAt(x, y));
-      // 1b. a speck's island dots (drawn from close enough), within a finger's reach over the sea
-      if (!onLand && this.pxPerDeg() >= 25) {
-        let bi = null, bdi = 12;
+      const P = this.projection(), ll = this.lonLatAt(x, y), show = this.showDisputes !== false, ppd = this.pxPerDeg();
+      if (ll) for (const d of ds) {
+        const S = this.disputeShapes(d);
+        if ((S && d3.geoContains(S.fill, ll)) || (d.isles && d3.geoContains(d.isles, ll))) return d;
+      }
+      const onLand = !!(this.landAt(x, y) || this.greyAt(x, y)), copies = this.copies(); // (grey land too: Dhekelia by Northern Cyprus)
+      // a speck's island dots (drawn from close enough)
+      if (!onLand && ppd >= 25) {
+        let bi = null, bdi = DSP_SEA_REACH;
         for (const d of ds) if (d.isles && d.ring && this.visible(d.ring)) {
           const rp = P(d.ring); if (!rp || Math.abs(rp[1] - y) > 400) continue;
-          if (!d.isleDots) d.isleDots = (d.isles.type === "Polygon" ? [d.isles.coordinates] : d.isles.coordinates).map(c => d3.geoCentroid({ type: "Polygon", coordinates: c }));
-          for (const ll of d.isleDots) { const q = this.visible(ll) && P(ll); if (!q) continue;
-            for (const dx of this.copies()) { const dd = Math.hypot(q[0] + dx - x, q[1] - y); if (dd < bdi) { bdi = dd; bi = d; } } }
+          for (const q0 of isleDots(d)) { const q = this.visible(q0) && P(q0); if (!q) continue;
+            for (const dx of copies) { const dd = Math.hypot(q[0] + dx - x, q[1] - y); if (dd < bdi) { bdi = dd; bi = d; } } }
         }
         if (bi) return bi;
       }
-      // 2. the nearest ring: anywhere in reach over the sea, but only near its centre over a country's land (so a tap on
-      //    Taiwan or Somaliland at world zoom isn't taken by a neighbouring speck's ring)
-      let best = null, bd = onLand ? (this.pxPerDeg() >= 15 ? 6 : 0) : 14; // (over land, not at all when zoomed right out)
-      const copies = this.copies(); // (each copy of the world: the world's wrapping flat map)
-      for (const d of ds) if (d.ring && this.visible(d.ring)) {
-        const p = P(d.ring); if (!p) continue;
+      // the nearest ring (a speck's, or a small area's)
+      let best = null, bd = onLand ? (show && ppd >= 15 ? DSP_RING + 3 : 0) : DSP_SEA_REACH;
+      this.disputeRings().forEach((p, d) => {
         for (const dx of copies) { const dd = Math.hypot(p[0] + dx - x, p[1] - y); if (dd < bd) { bd = dd; best = d; } }
+      });
+      if (best || onLand) return best;
+      // an area's edge within reach over the sea (the Falklands, the Kurils): the nearest
+      let nb = null, nbd = DSP_SEA_REACH;
+      const path = d3.geoPath(P);
+      for (const d of ds) {
+        const S = this.disputeShapes(d); if (!S) continue;
+        const [[x0, y0], [x1, y1]] = path.bounds(S.fill);
+        if (!isFinite(x0) || !copies.some(dx => x >= x0 + dx - nbd && x <= x1 + dx + nbd && y >= y0 - nbd && y <= y1 + nbd)) continue;
+        const gap = this.coastGap({ geometry: S.fill }, x, y, nbd);
+        if (gap < nbd) { nbd = gap; nb = d; }
       }
-      if (best) return best;
-      // 3. small areas (the Falklands, the Kurils at whole-map zoom), over the sea: their box and a margin, the nearest first
-      if (onLand) return null;
-      let near = null, nd = Infinity;
-      for (const d of ds) if (d.shape) {
-        const [[x0, y0], [x1, y1]] = path.bounds(d.shape);
-        if (x1 - x0 < 60 && y1 - y0 < 60) for (const dx of copies) if (x >= x0 + dx - 8 && x <= x1 + dx + 8 && y >= y0 - 8 && y <= y1 + 8) {
-          const dd = Math.hypot((x0 + x1) / 2 + dx - x, (y0 + y1) / 2 - y); if (dd < nd) { nd = dd; near = d; }
-        }
-      }
-      return near;
+      return nb;
     }
     // insets' frames (Spain's Canaries): a screen-aligned rectangle round each projected frame, like a border line
     drawFrames() {
@@ -1280,8 +1323,14 @@
       // tiles on screen have loaded; until then the light map shows)
       const D = this.detailReady();
       this.detailOn = !!D;
-      const groups = new Map();
-      (D ? D.feats : P.features).forEach(({ f, p }) => { const c = this.fillFor(f); if (!groups.has(c)) groups.set(c, []); groups.get(c).push({ f, p }); });
+      // zoomed in on the world map: its finer level (1:10m, then full resolution), once the tiles on screen are in
+      this.tierOn = null;
+      const W = D ? null : this.tierReady(), WF = W && this.tierFlat(W);
+      // the land in layers: one, or (zoomed in across the edge of what a country map's detail tiles cover) the light map
+      // beyond that edge and the detail level within it, each clipped to its side
+      const groupsOf = list => { const gs = new Map(); list.forEach(o => { const c = this.fillFor(o.f); if (!gs.has(c)) gs.set(c, []); gs.get(c).push(o); }); return gs; };
+      const layers = (D && D.window ? [{ D: null, out: true }, { D, clip: D.window }] : [{ D }])
+        .map(L => ({ ...L, groups: groupsOf(L.D ? L.D.feats : WF ? WF.flatMap(o => o.feats) : P.features) }));
       const lo = t.k < 1.6 && P.coastLo && this.geo.coast110 !== this.geo.coast50;
       const Wk = this.BW * t.k;
       // the terrain, drawn once for the whole screen on the graphics card (js/glraster.js), if it can be
@@ -1293,27 +1342,52 @@
         const on = b => b[1][0] >= x0 && b[0][0] <= x1 && b[1][1] >= y0 && b[0][1] <= y1;
         const visible = list => { const out = new Path2D(); list.forEach(o => { if (on(o.b)) out.addPath(o.p); }); return out; };
         ctx.fillStyle = col.sea; ctx.fill(P.sphere);
-        groups.forEach((ps, c) => {
-          ctx.fillStyle = c;
-          // land not yet a state, and detail tiles (cut at the tile edges): stroke in its own colour to hide the seams
-          const seams = c === col.unformed || !!D;
-          if (seams) { ctx.strokeStyle = c; ctx.lineWidth = (D ? 0.6 : 1) / t.k; }
-          if (D) ps.forEach(({ p }) => { ctx.fill(p); ctx.stroke(p); });
-          else if (cull) { const v = visible(ps.flatMap(({ f }) => P.pieces.features.get(f))); ctx.fill(v); if (seams) ctx.stroke(v); }
-          else ps.forEach(({ p }) => { ctx.fill(p); if (seams) ctx.stroke(p); });
-        });
-        if (this.terrain && this.relief && (this.wrap || this.style.fit)) {
-          if (this.wrap) this.drawFlatRelief(dx); else this.drawUSRelief();
-          ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
+        // a layer's side: the detail level's window, or what's outside it (the screen less the window)
+        const side = L => {
+          if (L.clip) { ctx.clip(L.clip); return; }
+          if (!L.out) return;
+          const o = new Path2D(); o.rect(x0 - 1, y0 - 1, x1 - x0 + 2, y1 - y0 + 2); o.addPath(D.window); ctx.clip(o, "evenodd");
+        };
+        for (const L of layers) {
+          ctx.save(); side(L);
+          const relief = this.terrain && this.relief && (this.wrap || this.style.fit);
+          const land = relief ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
+          const keep = p => { if (land) land.addPath(p); };
+          L.groups.forEach((ps, c) => {
+            ctx.fillStyle = c;
+            // land not yet a state, and detail tiles (cut at the tile edges): stroke in its own colour to hide the seams
+            // (the world's tiles are filled as one path per colour, which leaves no seam)
+            const seams = c === col.unformed || !!L.D;
+            if (seams) { ctx.strokeStyle = c; ctx.lineWidth = (L.D ? 0.6 : 1) / t.k; }
+            if (L.D) ps.forEach(({ p }) => { ctx.fill(p); ctx.stroke(p); keep(p); });
+            else if (WF || cull) { const v = visible(WF ? ps : ps.flatMap(({ f }) => P.pieces.features.get(f))); ctx.fill(v); if (seams) ctx.stroke(v); keep(v); }
+            else ps.forEach(({ p }) => { ctx.fill(p); if (seams) ctx.stroke(p); keep(p); });
+          });
+          // the terrain, kept to the land as drawn: its shading comes from ETOPO's 1 km heights, and blurred or coarser than
+          // the coast it spilled out to sea (jobs/align_disputes.md)
+          if (relief) {
+            ctx.save(); ctx.clip(land);
+            if (this.wrap) this.drawFlatRelief(dx); else this.drawUSRelief();
+            ctx.restore();
+          }
+          ctx.restore();
         }
+        ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
         ctx.lineJoin = "round";
-        if (P.lakes) { const lakes = cull ? visible(P.pieces.lakes) : P.lakes; ctx.fillStyle = col.sea; ctx.fill(lakes); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5 / t.k; ctx.stroke(lakes); }
-        ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6 / t.k; ctx.stroke(D ? D.coast : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast);
-        if (this.borders) {
-          ctx.strokeStyle = col.border; ctx.lineWidth = 0.7 / t.k;
-          ctx.stroke(this.bordersOverride ? this.overridePath(P) : D ? D.borders : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders);
-          // the borders between the UK's nations, bolder so England, Scotland and Wales stand out
-          if (P.nations) { ctx.strokeStyle = col.fg; ctx.globalAlpha = 0.55; ctx.lineWidth = 2 / t.k; ctx.stroke(P.nations); ctx.globalAlpha = 1; }
+        // (the finer levels have the lakes cut out of the land already)
+        if (P.lakes && !WF) { const lakes = cull ? visible(P.pieces.lakes) : P.lakes; ctx.fillStyle = col.sea; ctx.fill(lakes); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5 / t.k; ctx.stroke(lakes); }
+        for (const L of layers) {
+          ctx.save(); side(L);
+          ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6 / t.k;
+          ctx.stroke(L.D ? L.D.coast : WF ? visible(WF.map(o => o.coast)) : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast);
+          if (this.borders) {
+            ctx.strokeStyle = col.border; ctx.lineWidth = 0.7 / t.k;
+            ctx.stroke(this.bordersOverride ? this.overridePath(P) : L.D ? L.D.borders : WF ? visible(WF.map(o => o.borders)) : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders);
+          }
+          ctx.restore();
+        }
+        if (this.borders && P.nations) { // the borders between the UK's nations, bolder so England, Scotland and Wales stand out
+          ctx.strokeStyle = col.fg; ctx.globalAlpha = 0.55; ctx.lineWidth = 2 / t.k; ctx.stroke(P.nations); ctx.globalAlpha = 1;
         }
         // disputed borders (India's Kashmir and China lines): dotted, shown even with Borders off
         if (P.disputed) {
@@ -1335,8 +1409,15 @@
     }
     // the shapes for drawLevel: { level, feats, coast, borders, lakes }. The middle level stands in only for the world
     // map's own shapes (a game's parts, a country map's regions keep theirs); its features are made once per map.
+    // On the world map zoomed in, the finer level (tierReady: its lines are lists, one per tile; no lakes, they're cut out
+    // of the land). `key` names the set (Earth mode keeps its mask's path by it). Also for the flat map (Earth mode).
     landSet() {
-      const g = this.geo, level = this.drawLevel();
+      const g = this.geo, level = this.mode === "globe" ? this.drawLevel() : "full";
+      this.tierOn = null;
+      if (level === "full") {
+        const W = this.tierReady();
+        if (W) return { level, key: W.sig, feats: W.feats, coast: W.coast, borders: W.borders, lakes: null, tier: W };
+      }
       if (level === "light") return { level, feats: g.f110, coast: g.coast110, borders: g.borders110, lakes: g.lakes ? g.lakes110 : null };
       const M = GG.midLevel;
       if (level === "full" || !M) return { level: "full", feats: g.f50, coast: g.coast50, borders: g.borders50, lakes: g.lakes };
@@ -1369,20 +1450,27 @@
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
       const cull = L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
       // the shapes' paths come from globePath: made fast, and kept while the globe stands still
-      const lines = g => (cull ? this.globePath(g, "cull", () => piecesOf(g).filter(inView)) : this.globePath(g));
+      // (a finer level's lines are a list, one per tile)
+      const lines = g => {
+        const list = Array.isArray(g) ? g : null;
+        return cull ? this.globePath(g, "cull", () => (list || [g]).flatMap(piecesOf).filter(inView)) : this.globePath(g, "", list);
+      };
       feats.forEach(f => {
         if (!inView(f)) return;
         const c = this.fillFor(f); if (!groups.has(c)) groups.set(c, []);
         if (cull) piecesOf(f).forEach(o => { if (inView(o)) groups.get(c).push(o); }); else groups.get(c).push(f);
       });
-      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); });
+      const land = this.terrain && this.relief ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
+      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
+      // the terrain, kept to the land as drawn (blurred or coarser than the coast, it spilled out to sea)
       if (this.terrain && this.relief) {
+        ctx.save(); ctx.clip(land);
         ctx.globalCompositeOperation = "multiply";
         ctx.imageSmoothingEnabled = true;
         const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic());
         if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gr, 0, 0); ctx.restore(); }
         else if (!(GG.glRaster && GG.glRaster.coming())) ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
-        ctx.globalCompositeOperation = "source-over";
+        ctx.restore();
       }
       ctx.lineJoin = "round";
       if (L.lakes) { const lk = lines(L.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
@@ -1391,6 +1479,94 @@
       if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+
+    // ----- the world map's finer levels (TIERS, below) -----
+    // The part of the world in view, grown by `grow` times its size: { boxes: [[w, s, e, n]] (lon/lat, w < e, either may be
+    // past ±180), cap: on the globe, {c, r}: the circle of the globe on screen (its centre [lon, lat] and radius, radians) }
+    viewArea(grow = 0) {
+      if (this.mode === "globe") {
+        const R = this.R0 * this.t.k, half = Math.hypot(this.w, this.h) / 2;
+        const r = (half >= R ? Math.PI / 2 : Math.asin(half / R)) * (1 + grow), c = this.centre(), rd = r * DEG;
+        const s = Math.max(-90, c[1] - rd), n = Math.min(90, c[1] + rd);
+        let dl = 180;
+        if (s > -90 && n < 90) { const q = Math.sin(Math.min(r, Math.PI / 2)) / Math.cos(c[1] * RAD); if (q < 1) dl = Math.asin(q) * DEG + 0.01; }
+        return { cap: { c, r }, boxes: [[c[0] - dl, s, c[0] + dl, n]] };
+      }
+      const t = this.t, BW = this.BW, BH = this.BH;
+      let x0 = -t.x / t.k, x1 = (this.w - t.x) / t.k, y0 = -t.y / t.k, y1 = (this.h - t.y) / t.k;
+      const gx = (x1 - x0) * grow, gy = (y1 - y0) * grow;
+      x0 -= gx; x1 += gx; y0 = Math.max(0, y0 - gy); y1 = Math.min(BH, y1 + gy);
+      if (y1 <= y0) return { boxes: [] };
+      const n = this.flat.invert([BW / 2, y0])[1], s = this.flat.invert([BW / 2, y1])[1];
+      if (x1 - x0 >= BW) return { boxes: [[-180, s, 180, n]] };
+      const w = this.flat.invert([mod(x0, BW), BH / 2])[0]; // (Patterson is cylindrical: longitude runs evenly across)
+      return { boxes: [[w, s, w + (x1 - x0) / BW * 360, n]] };
+    }
+    // The world map's finer level to draw now (TIERS: 1:10m zoomed in, full resolution further in), or null for the
+    // 1:50m map: { key, sig (its tiles, as a name), tiles, feats, coast: [lines], borders: [lines], disputes: [pieces] }.
+    // Kept in this.tierOn for taps. Only the world map (geo.tiers), and on the globe only when it draws the full map.
+    tierReady() {
+      const g = this.geo;
+      this.tierOn = null;
+      if (!g || !g.tiers || (this.mode === "flat" ? !this.wrap : this.drawLevel() !== "full")) return null;
+      const ppd = this.pxPerDeg(), want = TIERS.findIndex(T => ppd >= T.ppd);
+      if (want < 0) return null;
+      // (the globe turning, not far in: many tiles, slower than the 1:50m map (20 ms a new view against 16, on a laptop,
+      // at 20 px a degree), so that until it stops; the tiles still load)
+      const busy = this.mode === "globe" && this.moving && ppd < 40;
+      // (and the full-resolution level while the globe turns: its many points projected anew at every frame are slow,
+      // 85 ms a frame over Finland's islands on a laptop against 7 for 1:10m, so 1:10m stands in until it stops; the
+      // flat map keeps its tiles' paths, 10 ms. Its tiles still load, ready for when it stops)
+      const skip = this.mode === "globe" && this.moving && TIERS[want].key === "hd";
+      let A = null;
+      for (let i = want; i < TIERS.length; i++) {
+        const T = TIERS[i];
+        T.views.add(this);
+        if (!tierIndex(T)) continue;
+        A = A || this.viewArea(0.04); // (a little over: lines' widths, the globe's horizon)
+        const need = cellsIn(T, A);
+        if (need.length > T.keep * 0.75) continue; // (more than it keeps: they'd push each other out; a huge screen)
+        const es = need.map(name => tierTile(T, name, i === want || (skip && i === want + 1)));
+        // the tiles just beyond the screen, ahead of a pan (as long as they'd all be kept with those on it)
+        if (i === want) { const ahead = cellsIn(T, this.viewArea(0.3)); if (ahead.length <= T.keep * 0.75) ahead.forEach(name => tierTile(T, name, true)); }
+        if (busy) return null;
+        if (skip && i === want) continue;
+        if (es.every(Boolean)) return (this.tierOn = this.tierSet(T, es));
+      }
+      return null;
+    }
+    tierSet(T, es) {
+      const g = this.geo, sig = T.key + ":" + es.map(e => e.name).join(",");
+      const old = this.tierSetKept;
+      if (old && old.sig === sig && old.geo === g && old.es.every((e, i) => e === es[i])) return old;
+      if (!this.tierById || this.tierById.geo !== g) this.tierById = { geo: g, map: new Map(g.countries.map(c => [c.id, c])) };
+      const byId = this.tierById.map, feats = [], coast = [], borders = [], disputes = [];
+      for (const e of es) {
+        for (const f of e.fc.features) { if (f._geo !== g) { f._geo = g; f.c = byId.get(f.id) || null; } feats.push(f); }
+        coast.push(e.fc.coast); borders.push(e.fc.borders);
+        (e.fc.disputes || []).forEach(d => disputes.push(d));
+      }
+      return (this.tierSetKept = { key: T.key, deg: T.index.deg, sig, geo: g, es, feats, coast, borders, disputes });
+    }
+    // the tiles' paths on the flat map (made once per tile and map size): [{ b: box, feats: [{f, p}], coast, borders }]
+    tierFlat(W) {
+      const path = this.tierPath && this.tierPath.flat === this.flat ? this.tierPath.path : (this.tierPath = { flat: this.flat, path: d3.geoPath(this.flat) }).path;
+      return W.es.map(e => {
+        if (!e.flat || e.flat.flat !== this.flat) {
+          const b = path.bounds(e.fc);
+          e.flat = { flat: this.flat, b, feats: e.fc.features.map(f => ({ f, p: new Path2D(path(f) || ""), b })),
+            coast: { p: new Path2D(path(e.fc.coast) || ""), b }, borders: { p: new Path2D(path(e.fc.borders) || ""), b } };
+        }
+        return e.flat;
+      });
+    }
+    // the tier's features near a point (the tiles round it), for taps
+    tierNear(ll, m = 0) {
+      const W = this.tierOn;
+      if (!W || !ll) return null;
+      return W.es.filter(e => { const [, w, s, ee, n] = e.cell; return ll[1] >= s - m && ll[1] <= n + m && [ll[0], ll[0] + 360, ll[0] - 360].some(l => l >= w - m && l <= ee + m); })
+        .flatMap(e => e.fc.features);
     }
 
     // ----- the detail level (PLAN.md, "High-resolution coasts"; tools/detail.py): tiles of the country map fitted to a
@@ -1403,10 +1579,9 @@
       const pts = [[0, 0], [this.w / 2, 0], [this.w, 0], [0, this.h / 2], [this.w, this.h / 2], [0, this.h], [this.w / 2, this.h], [this.w, this.h], [this.w / 2, this.h / 2]]
         .map(([x, y]) => this.lonLatAt(x, y)).filter(Boolean);
       if (!pts.length) return null;
-      const w = Math.min(...pts.map(p => p[0])) - 0.5, e = Math.max(...pts.map(p => p[0])) + 0.5;
-      const s = Math.min(...pts.map(p => p[1])) - 0.5, n = Math.max(...pts.map(p => p[1])) + 0.5;
-      // only when the whole view is inside what the tiles cover (else part of it would be missing)
-      if (d.bounds && (w < d.bounds[0] - 0.5 || e > d.bounds[2] + 0.5 || s < d.bounds[1] - 0.5 || n > d.bounds[3] + 0.5)) return null;
+      const vw = Math.min(...pts.map(p => p[0])), ve = Math.max(...pts.map(p => p[0]));
+      const vs = Math.min(...pts.map(p => p[1])), vn = Math.max(...pts.map(p => p[1]));
+      const w = vw - 0.5, e = ve + 0.5, s = vs - 0.5, n = vn + 0.5;
       const need = d.tiles.filter(([, tw, ts, te, tn]) => te > w && tw < e && tn > s && ts < n);
       if (!this.detailTiles || this.detailTiles.geo !== this.geo) {
         this.detailTiles = { geo: this.geo, map: new Map(), byId: new Map(this.geo.countries.map(c => [c.id, c])) };
@@ -1420,7 +1595,8 @@
           fetch(d.dir + name + ".json").then(r => r.json()).then(fc => {
             GG.fixWinding(GG.unpack(fc));
             fc.features.forEach(f => { f.c = T.byId.get(f.id) || null; });
-            T.map.set(name, { fc });
+            const gs = fc.features.map(f => f.geometry), box = coordBox(gs), cell = d.tiles.find(t => t[0] === name);
+            T.map.set(name, { fc, box, cut: box && cell ? cutSides(gs, box, cell) : [false, false, false, false] });
             if (this.detailTiles === T) this.requestDraw();
           }).catch(() => T.map.delete(name));
           ready = false;
@@ -1437,10 +1613,49 @@
         }
         tile.feats.forEach(o => feats.push(o)); coast.addPath(tile.coast); borders.addPath(tile.borders); fcs.push(tile.fc);
       }
-      this.detailFcs = fcs;
-      return { feats, coast, borders };
+      // The detail level's window: its tiles' cells within d.bounds, less where a tile's shapes are cut off short of its
+      // cell (cutSides: the tiles were made for a smaller window than d.bounds says; San Marino's stop at 12.40°E, its
+      // light map's Acquaviva reaches 12.386°; Lesotho's hold little of South Africa), so there the light map is drawn
+      // and tapped, not blank "sea". (Where a coast ends short of the cell, the window keeps the cell: the light map's
+      // coarser coast would poke out past the detail's cape.) A view that isn't all inside the window (zoomed in at
+      // Sevastopol, near Ukraine's edge) gets the detail level inside it and the light map outside (`window`, drawFlat);
+      // before, it kept the light map, so the edges of a country never got detail. A cut side is drawn by the tiles as a
+      // line, so the window stops 1.5 px short of it.
+      const B = d.bounds || [-Infinity, -Infinity, Infinity, Infinity], rects = [], q = 1.5 / this.pxPerDeg();
+      for (const [name, tw, ts, te, tn] of need) {
+        const { box: b, cut: c } = T.map.get(name);
+        if (!b) continue;
+        const r = [Math.max(B[0], c[0] ? b[0] + q : tw), Math.max(B[1], c[1] ? b[1] + q : ts),
+          Math.min(B[2], c[2] ? b[2] - q : te), Math.min(B[3], c[3] ? b[3] - q : tn)];
+        if (r[0] < r[2] && r[1] < r[3]) rects.push(r);
+      }
+      const inRects = ([x, y]) => rects.some(r => x >= r[0] && x <= r[2] && y >= r[1] && y <= r[3]);
+      let across = false; // (the view sampled on a grid: is any of it outside the window?)
+      for (let i = 0; i <= 6 && !across; i++) for (let j = 0; j <= 6 && !across; j++) {
+        const ll = this.lonLatAt(this.w * i / 6, this.h * j / 6);
+        if (ll && !inRects(ll)) across = true;
+      }
+      this.detailFcs = fcs; this.detailIn = across ? inRects : null;
+      return { feats, coast, borders, window: across ? this.detailWindow(rects) : null };
     }
 
+    // the detail level's window (a list of [w, s, e, n] boxes) as a path on the map (zoom 1), its edges following the
+    // projection
+    detailWindow(rects) {
+      const key = rects.map(r => r.join(",")).join(";"), c = this.dwin;
+      if (c && c.flat === this.flat && c.key === key) return c.p;
+      const path = d3.geoPath(this.flat), p = new Path2D(), N = 16;
+      for (const [w, s, e, n] of rects) {
+        const ring = [];
+        for (let i = 0; i <= N; i++) ring.push([w, s + (n - s) * i / N]);
+        for (let i = 1; i <= N; i++) ring.push([w + (e - w) * i / N, n]);
+        for (let i = 1; i <= N; i++) ring.push([e, n - (n - s) * i / N]);
+        for (let i = 1; i <= N; i++) ring.push([e - (e - w) * i / N, s]);
+        p.addPath(new Path2D(path({ type: "Polygon", coordinates: [ring] }) || ""));
+      }
+      this.dwin = { flat: this.flat, key, p };
+      return p;
+    }
     // A history layer (Russia's timeline): `h` = { fc, year } or null. Each piece is tinted by whether Russia held it in
     // that year (strong), held it earlier but lost it (pale), or annexed it later without recognition (hatched);
     // today's border is outlined to compare with.
@@ -1804,18 +2019,16 @@
       const b = this.hits.bubbles.find(b => Math.hypot(b.x - x, b.y - y) <= b.r + 4);
       const onRing = this.hits.rings.some(r => open(r.c) && Math.hypot(r.x - x, r.y - y) <= r.d / 2 + 3);
       if (b && !onRing) { this.zoomToCountries(b.cl.members); return; }
-      // a disputed territory (Learning mode): over a country or part with its own card (Kashmir in India, Crimea), that card
-      // opens with the dispute added (lastDispute); over grey land or the sea (Aksai Chin, the Falklands), its own small card
+      // a disputed territory (Learning mode): its own card, and only it highlighted, wherever it is (Kashmir in India,
+      // Crimea, Aksai Chin, the Falklands; the user, 2026-12-14); the country or part under it is passed on for a link
       const dsp = this.opts.onDispute && this.disputeAt(x, y);
-      const under = dsp ? this.landAt(x, y) : null;
-      this.lastDispute = dsp && under && under.info !== undefined && open(under) ? dsp : null;
-      if (dsp && !this.lastDispute) { this.lastTap = [x, y]; this.opts.onDispute(dsp, this); return; }
+      if (dsp) { const under = this.landAt(x, y); this.lastTap = [x, y]; this.opts.onDispute(dsp, this, under && open(under) ? under : null); return; }
       // a grey territory (Learning mode on the world map: Greenland, Puerto Rico, the Falklands...): its own small card
-      if (this.opts.onGrey && !dsp) {
+      if (this.opts.onGrey) {
         const g = this.greyAt(x, y);
         if (g && this.opts.onGrey(g, this)) { this.lastTap = [x, y]; return; }
       }
-      const c = this.lastDispute ? under : this.resolveTap(x, y);
+      const c = this.resolveTap(x, y);
       this.lastTap = [x, y];
       if (c) this.opts.onTap(c, this);
     }
@@ -1853,7 +2066,7 @@
         // every shape on the map counts, including grey non-quiz land (Greenland, territories): a tap on or
         // nearest to those picks nothing
         const m = (SEA_REACH + 4) / ppd;
-        for (const f of this.geo.f50) {
+        for (const f of this.tierNear(ll, m) || this.geo.f50) {
           if (f.c && f.c.shape) continue; // island ovals are handled above
           const b = f.bounds || (f.bounds = d3.geoBounds(f));
           if (!inBounds([[b[0][0] - m, b[0][1] - m], [b[1][0] + m, b[1][1] + m]], ll)) continue;
@@ -1867,8 +2080,9 @@
     // screen distance from a point to a shape's outline (segments further than `limit` away are skipped)
     coastGap(f, x, y, limit) {
       const proj = this.projection(), offsets = this.copies();
-      const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.type === "LineString" ? [[g.coordinates]]
-        : g.type === "MultiLineString" ? g.coordinates.map(l => [l]) : g.coordinates;
+      const polysOf = g => (g.type === "GeometryCollection" ? g.geometries.flatMap(polysOf) : g.type === "Polygon" ? [g.coordinates]
+        : g.type === "LineString" ? [[g.coordinates]] : g.type === "MultiLineString" ? g.coordinates.map(l => [l]) : g.coordinates);
+      const polys = polysOf(f.geometry);
       let best = Infinity;
       for (const poly of polys) for (const ring of poly) {
         let prev = null;
@@ -1894,15 +2108,18 @@
       if (this.landAt(x, y)) return null;
       const ll = this.lonLatAt(x, y);
       if (!ll || !this.geo.f50) return null;
-      return this.geo.f50.find(f => !f.c && d3.geoContains(f, ll)) || null;
+      return (this.tierNear(ll) || this.geo.f50).find(f => !f.c && d3.geoContains(f, ll)) || null;
     }
     landAt(x, y) {
       const ll = this.lonLatAt(x, y);
       if (!ll) return null;
-      if (this.detailOn && this.detailFcs) { // zoomed in on the detail level: tap what's drawn
+      const inWin = !this.detailIn || this.detailIn(ll);
+      if (this.detailOn && this.detailFcs && inWin) { // zoomed in on the detail level: tap what's drawn (beyond its window, the light map)
         for (const fc of this.detailFcs) for (const f of fc.features) if (f.c && d3.geoContains(f, ll)) return f.c;
         return null;
       }
+      const near = this.tierNear(ll); // (the world's finer level, when it's drawn: what's drawn)
+      if (near) { for (const f of near) if (f.c && d3.geoContains(f, ll)) return f.c; return null; }
       for (const c of this.geo.countries) {
         if (!c.feature || !inBounds(c.bounds, ll)) continue;
         if (d3.geoContains(c.feature, ll)) return c;
@@ -1960,6 +2177,109 @@
   }
   GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), level: spinLevel() });
 
+  // ----- the world map's finer levels (jobs/align_disputes.md, 2026-12-14): Natural Earth's 1:10m map from 18 px a degree
+  // (data/world-10m, 10° tiles), and that map fitted to GSHHG's full-resolution shoreline from 220 (data/world-hd, 3°
+  // tiles; both by tools/build_world_detail.py, with the 1:50m map's ids, so colours, cards and taps work as before).
+  // A tile loads when it comes near the screen and is kept for every map of the world (the least recently used go
+  // beyond `keep`). Until all the tiles on screen are in, the level below shows (and, below 1:10m, the 1:50m map).
+  const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360 }, { key: "10m", dir: "data/world-10m/", ppd: 18, keep: 240 }];
+  TIERS.forEach(T => { T.index = null; T.cells = null; T.tiles = new Map(); T.views = new Set(); });
+  const tierRedraw = T => T.views.forEach(v => v.requestDraw());
+  // (a file that didn't come (offline, and never seen) is asked for again only after this long, not at every frame)
+  const TIER_RETRY = 20000;
+  // a tier's index ({deg, tol, tiles: [[name, w, s, e, n]]}), or null while it loads (or if it can't)
+  function tierIndex(T) {
+    if (T.cells) return T.index;
+    if (T.index && !(T.index.failed && Date.now() - T.index.failed > TIER_RETRY)) return null;
+    T.index = { loading: true };
+    fetch(T.dir + "index.json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(ix => {
+      T.cells = new Map(ix.tiles.map(c => [c[0], c])); T.index = ix; tierRedraw(T);
+    }).catch(() => { T.index = { failed: Date.now() }; });
+    return null;
+  }
+  // a tile ({fc}), or null while it loads; `load`: ask for it if it isn't here (else only look)
+  function tierTile(T, name, load) {
+    let e = T.tiles.get(name);
+    if (e && e.failed && load && Date.now() - e.failed > TIER_RETRY) { T.tiles.delete(name); e = null; }
+    if (e) { T.tiles.delete(name); T.tiles.set(name, e); return e.fc ? e : null; } // (the most recently used last)
+    if (!load) return null;
+    const mine = (e = { name });
+    T.tiles.set(name, e);
+    fetch(T.dir + name + ".json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(fc => {
+      GG.fixWinding(GG.unpack(fc));
+      (fc.disputes || []).forEach(d => GG.fixWinding({ features: [{ geometry: d.geometry }] }));
+      // each shape's cap (for the globe's culling) is the tile's: everything in it is within the cell
+      const cell = T.cells.get(name), cap = cellCap(cell);
+      fc.features.forEach(f => { f.centroid = cap.c; f.radius = cap.r; f.bounds = [[cell[1], cell[2]], [cell[3], cell[4]]]; });
+      e.fc = fc; e.cell = cell;
+      tierRedraw(T);
+    }).catch(() => { mine.failed = Date.now(); });
+    while (T.tiles.size > T.keep) T.tiles.delete(T.tiles.keys().next().value);
+    return null;
+  }
+  // a cell's centre and angular radius (radians), kept on it
+  function cellCap(cell) {
+    if (cell.cap) return cell.cap;
+    const [, w, s, e, n] = cell, c = [(w + e) / 2, (s + n) / 2];
+    let r = 0;
+    for (const p of [[w, s], [w, n], [e, s], [e, n], [c[0], s], [c[0], n]]) r = Math.max(r, d3.geoDistance(c, p));
+    return (cell.cap = { c, r: r + 1e-4 });
+  }
+  // the names of a tier's tiles in a view area (MapView.viewArea): the cells its boxes touch (and its cap, on the globe)
+  function cellsIn(T, A) {
+    const deg = T.index.deg, n = Math.round(360 / deg), out = [], seen = new Set();
+    for (const [w, s, e, nn] of A.boxes) {
+      for (let j = Math.floor(Math.max(-90, s) / deg); j * deg < Math.min(90, nn); j++) {
+        for (let i = Math.floor(w / deg); i * deg < e && i < Math.floor(w / deg) + n; i++) {
+          const name = ((((i + n / 2) % n) + n) % n) - n / 2 + "_" + j;
+          if (seen.has(name)) continue;
+          seen.add(name);
+          const cell = T.cells.get(name);
+          if (!cell) continue;
+          if (A.cap) { const k = cellCap(cell); if (d3.geoDistance(A.cap.c, k.c) - k.r > A.cap.r) continue; }
+          out.push(name);
+        }
+      }
+    }
+    return out;
+  }
+
+  // the box [w, s, e, n] round geometries' coordinates as they are (not on the sphere: a map's own longitudes, as its
+  // detail index's bounds), or null for none
+  function coordBox(geoms) {
+    const b = [Infinity, Infinity, -Infinity, -Infinity];
+    const scan = c => {
+      if (typeof c[0] === "number") { if (c[0] < b[0]) b[0] = c[0]; if (c[0] > b[2]) b[2] = c[0]; if (c[1] < b[1]) b[1] = c[1]; if (c[1] > b[3]) b[3] = c[1]; }
+      else for (const x of c) scan(x);
+    };
+    for (const g of geoms) if (g) (g.type === "GeometryCollection" ? g.geometries : [g]).forEach(q => scan(q.coordinates));
+    return isFinite(b[0]) ? b : null;
+  }
+  // A detail tile's shapes, [w, s, e, n]: which sides of their box (`b`) are cut straight, the shapes running along it
+  // for at least a fifth of its length (the tiles were made for a smaller window than the index's bounds: San Marino's
+  // stop at 12.40°E), rather than a coast's furthest point touching it (Crimea's cape). Only a side inside the tile's
+  // own cell [, w, s, e, n] counts.
+  function cutSides(geoms, b, cell) {
+    const len = [0, 0, 0, 0], E = 1e-9;
+    const ring = pts => {
+      for (let i = 1; i < pts.length; i++) {
+        const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+        if (Math.abs(x0 - b[0]) < E && Math.abs(x1 - b[0]) < E) len[0] += Math.abs(y1 - y0);
+        if (Math.abs(x0 - b[2]) < E && Math.abs(x1 - b[2]) < E) len[2] += Math.abs(y1 - y0);
+        if (Math.abs(y0 - b[1]) < E && Math.abs(y1 - b[1]) < E) len[1] += Math.abs(x1 - x0);
+        if (Math.abs(y0 - b[3]) < E && Math.abs(y1 - b[3]) < E) len[3] += Math.abs(x1 - x0);
+      }
+    };
+    const walk = c => { if (!c.length) return; if (typeof c[0][0] === "number") ring(c); else c.forEach(walk); };
+    for (const g of geoms) if (g) (g.type === "GeometryCollection" ? g.geometries : [g]).forEach(q => walk(q.coordinates));
+    const h = b[3] - b[1], w = b[2] - b[0];
+    return [b[0] > cell[1] + E && len[0] >= 0.2 * h, b[1] > cell[2] + E && len[1] >= 0.2 * w,
+      b[2] < cell[3] - E && len[2] >= 0.2 * h, b[3] < cell[4] - E && len[3] >= 0.2 * w];
+  }
+  // a speck's islands' middles (each at least a dot on the map)
+  function isleDots(d) {
+    return d.isleDots || (d.isleDots = (d.isles.type === "Polygon" ? [d.isles.coordinates] : d.isles.coordinates).map(c => d3.geoCentroid({ type: "Polygon", coordinates: c })));
+  }
   function piecesOf(g) {
     if (g._pieces) return g._pieces;
     const out = [], add = (type, coordinates) => out.push(capOf({ type, coordinates }));
@@ -2001,9 +2321,11 @@
     }
     return pts.filter((_, i) => keep[i]);
   }
-  // a piece's centre and angular radius (every point is within `radius` of `centre`)
+  // a piece's centre and angular radius (every point is within `radius` of `centre`). All of a polygon's rings: the 1:50m
+  // Antarctica is a ring round the pole with its coast as a hole, so its outer ring alone is a small cap at the pole
+  // and the piece was dropped as out of view when zoomed in (only part of it was highlighted).
   function capOf(geom) {
-    const pts = geom.type === "Polygon" ? geom.coordinates[0] : geom.coordinates;
+    const pts = geom.type === "Polygon" ? [].concat(...geom.coordinates) : geom.coordinates;
     let x = 0, y = 0, z = 0;
     for (const [lo, la] of pts) {
       const l = lo * Math.PI / 180, p = la * Math.PI / 180, cp = Math.cos(p);

@@ -686,10 +686,11 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.drawImage(S.globe, 0, 0, view.w, view.h);
     }
     ctx.restore();
-    const G = view.geo, L = view.mode === "globe" ? view.landSet() : { level: "full", feats: G && G.f50, lakes: G && G.lakes };
+    // (the same land as the map under it, at its level: on the world map zoomed in, its finer level's tiles, by `key`)
+    const G = view.geo, L = G ? view.landSet() : null;
     if (G && keep !== "none") {
       ctx.globalCompositeOperation = keep === "land" ? "destination-in" : "destination-out";
-      paint(view, "mask:" + L.level, L.feats, { fill: "#000" }, ctx); // (the same land as the map under it, at its level)
+      paint(view, "mask:" + (L.key || L.level), L.feats, { fill: "#000" }, ctx);
       ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
       if (L.lakes) paint(view, "masklk:" + L.level, [L.lakes], { fill: "#000" }, ctx);
     }
@@ -720,7 +721,7 @@
   // and drawn into every copy on screen; globe: one Path2D per group for the view (the map's globePath).
   let cacheFor = null, cache = new Map();
   function flatPath(view, key, objs) {
-    if (cacheFor !== view.flat) { cacheFor = view.flat; cache = new Map(); }
+    if (cacheFor !== view.flat || cache.size > 60) { cacheFor = view.flat; cache = new Map(); } // (a finer level's masks: a new key as tiles come and go)
     let p = cache.get(key);
     if (!p) {
       const path = d3.geoPath(view.flat); p = new Path2D();

@@ -13,7 +13,7 @@ T.run(async () => {
   const D = E.state.data;
   const sets = {
     "countries (1:50m)": g.f50, "countries (1:110m)": g.f110, coasts: [g.coast50, g.coast110], borders: [g.borders50, g.borders110],
-    lakes: [g.lakes, g.lakes110], "disputed areas": disputes.filter(d => d.shape).map(d => d.shape),
+    lakes: [g.lakes, g.lakes110], "disputed areas": disputes.flatMap(d => [d.shape, d.s50, d.s110]).filter(Boolean),
     "Earth: plates": D.plates.features, "Earth: boundaries": D.boundaries.features, "Earth: ridges and trenches": D.features.features,
     "Earth: Ring of Fire": [D.ring], "Earth: seas": D.seas.features, "Earth: hotspot trails": D.hotspots.filter(h => h.line).map(h => h.line),
   };
@@ -103,6 +103,7 @@ T.run(async () => {
   // the world's wrapping flat map: the disputed areas show on every copy of the world, and a tap finds one there too (the
   // same place one world's width to the left or right draws the same outlines and rings)
   await T.start("explore", "world", "flat", "world");
+  m.showDisputes = true; // (the Disputed chip: off at first on the world map)
   const strokes = () => { let n = 0; const ctx = m.ctx; ctx.stroke = function (...a) { n++; return CanvasRenderingContext2D.prototype.stroke.apply(this, a); }; m.drawDisputes(); delete ctx.stroke; return n; };
   const across = (lon, lat, deg, fn) => {
     m.lookAt(lon, lat, deg, false);

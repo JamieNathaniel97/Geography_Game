@@ -16,6 +16,7 @@ ones (do that only after checking a change is meant). Exit code 0 if everything 
 """
 import argparse
 import http.server
+import hashlib
 import json
 import os
 import pathlib
@@ -35,9 +36,9 @@ TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", "battles", "wrecks", "landmarks", "airports", "lakes", "hc",
          "timemachine", "earth", "pangea"]  # the tutorial demos (js/tutorial.js, js/tutorials.js): python tests/run.py demos
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "sw", "perf"]
+QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "align", "sw", "perf"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
-TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "perf": 300, "maps": 600, "quakes": 60}
+TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "align": 400, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "perf": 300, "maps": 600, "quakes": 60}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]
@@ -174,6 +175,23 @@ def file_checks():
     stale = sorted(f for f in set(want) | set(have) if want.get(f) != have.get(f))
     out.append(("pass" if not stale else "fail", f"sw-manifest.json: the fingerprints of all {len(want)} cached files are up to date" +
                 (f" ({len(stale)} not, e.g. {', '.join(stale[:4])}: run python tools/make_manifest.py)" if stale else "")))
+    # the disputed areas fitted to each country map's own lines (tools/fit_disputes.py): each file made from the map (and
+    # its detail tiles) as they are now, else the outlines may no longer meet the map's borders
+    stale = []
+    for f in sorted((ROOT / "data" / "disputes").glob("*.json")):
+        src = ROOT / "data" / f"{f.stem}-states.json"
+        try:
+            fc = json.loads(src.read_text(encoding="utf8"))
+            paths = [src] + [ROOT / fc["detail"]["dir"] / f"{t[0]}.json" for t in fc["detail"]["tiles"]] if fc.get("detail") else [src]
+            h = hashlib.sha256()
+            for q in paths:
+                h.update(q.read_bytes())
+            if json.loads(f.read_text(encoding="utf8"))["src"] != h.hexdigest()[:16]:
+                stale.append(f.stem)
+        except (OSError, ValueError, KeyError):
+            stale.append(f.stem)
+    out.append(("pass" if not stale else "fail", "data/disputes: every country map's fitted disputes are up to date" +
+                (f" ({', '.join(stale[:6])} not: run python tools/fit_disputes.py {' '.join(stale[:6])})" if stale else "")))
     # data sources (tools/sources.py): every source tagged and credited; no data file made from a reference-only source
     import sources
     probs = sources.check()

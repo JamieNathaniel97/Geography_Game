@@ -278,6 +278,7 @@ Decided 2026-11-15:
 - **Coast source:** GSHHG 2.3.7 full resolution (level f, about 100 m; free to use), already downloaded (`tools/downloads/uk/gshhg-shp-2.3.7.zip`). `tools/fetch_country_data.py` clips it per country to `tools/downloads/<code>/coast_f.geojson` (land L1 and lakes L2). OpenStreetMap's coast is finer but share-alike (ODbL), so not used.
 - **Region edges at the coast:** fit each region's shape to the new shoreline (trim or extend), as `fit_to_land` does in `tools/build_uk.py`.
 - **Later, not now:** redo the maps already built (US, Canada, India, China, Russia, Australia; the UK already uses GSHHG for its coast) with the detail level. Decided 2026-11-17 to leave them as they are for now and come back to it another time.
+- **The world map (2026-12-14, [jobs/align_disputes.md](jobs/align_disputes.md)):** two finer levels in tiles, Natural Earth 1:10m from 18 px a degree and the 1:10m map fitted to GSHHG full resolution from 220, with the 1:50m map's ids; the terrain is clipped to the land as drawn; the disputed areas are fitted to each level's (and each country map's) own lines.
 
 ### Continent assignments for borderline countries
 

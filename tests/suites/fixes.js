@@ -91,7 +91,8 @@ T.run(async () => {
   T.eq("a tap on the Falklands' grey opens their dispute card", await tapAt(-59, -51.7, 8), "Falkland Islands (Malvinas)");
   T.eq("a tap on one of the Paracel Islands opens their card", await tapAt(111.6, 16.2, 1.5, 111.201, 15.783), "Paracel Islands");
   const fk = (m.disputes || []).find(d => d.id === "D-31");
-  T.check("the world map's disputed areas follow its own borders (the Falklands: the grey territory's outline)", !!fk && fk.shape === fk.wshape, fk && Object.keys(fk).join(","));
+  m.world(false); await W(300); m.draw();
+  T.check("the world map's disputed areas follow its own borders (the Falklands: fitted to the 1:50m map)", !!fk && !!fk.s50 && m.disputeShapes(fk).fill === fk.s50, fk && Object.keys(fk).join(","));
   // 2026-12-06: a map's own heading that uses a shared fact's key (Iraq's "Tigris or Euphrates" is `river`) shows it once, not twice
   const iqRegion = (GG.debug.datasets().find(d => d[0] === "iq") || [])[1] || "iq";
   await T.start("explore", iqRegion, "flat", "iq"); await W(1200);

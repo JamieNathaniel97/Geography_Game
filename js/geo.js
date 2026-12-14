@@ -480,7 +480,14 @@
     my: ["MY-14", "MY-16", "MY-15"] };
   // the world's disputed territories (tools/build_disputes.py), loaded once
   let disputesP = null;
-  GG.loadDisputes = () => (disputesP = disputesP || getJSON("data/disputes.json").then(GG.unpack).catch(() => []));
+  // (each shape the right way round for d3: an area, not the whole world but it)
+  const fixGeoms = gs => gs.forEach(g => g && GG.fixWinding({ features: [{ geometry: g }] }));
+  GG.loadDisputes = () => (disputesP = disputesP || getJSON("data/disputes.json").then(GG.unpack)
+    .then(ds => { ds.forEach(d => fixGeoms([d.shape, d.s50, d.s110, d.isles])); return ds; }).catch(() => []));
+  // a country map's disputes fitted to its own lines (tools/fit_disputes.py): { light: {id: shape}, detail: {id: shape} }
+  // (detail: fitted to its detail level, where that covers the area), or null when it has none
+  GG.loadDisputeFits = code => getJSON(`data/disputes/${code}.json`).then(GG.unpack)
+    .then(f => { [f.light, f.detail].forEach(m => fixGeoms(Object.values(m || {}))); return f; }).catch(() => null);
   GG.loadCountry = (code, lakes, flagDir) => loadShapes(`data/${code}-states.json`, `data/${code}-parts.json`, code,
     (flagDir || code) + "/", new Set(C_RINGS[code] || []), lakes);
   // Germany's 16 states (tools/build_de.py), with a detail level; Berlin and Bremen get circles
@@ -689,6 +696,7 @@
     });
     return {
       countries, byIso, f50, f110, borders50, borders110, coast50, coast110, lakes,
+      tiers: true, // the world map's finer levels, tiled (js/mapview.js, TIERS)
       lakes110: lakes && GG.simplify(lakes, 0.08), // lighter lakes while the globe spins
       clusters: CLUSTERS.map(cl => ({ name: cl.name, members: cl.members.map(i => byIso[i]) })),
       ringPx: DEFAULT_MIN_PX,

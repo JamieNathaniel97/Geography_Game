@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"T-Coral Sea Is.","geometry":{"type":"Polygon","q":[[15441586,-2094125,122,-211,-127,-125,-123,44,6,248,122,44]],"s":5}}],"coast":{"type":"MultiLineString","q":[[15441586,-2094125,122,-211,-127,-125,-123,44,6,248,122,44]],"s":5},"borders":{"type":"MultiLineString","q":[],"s":0}}
