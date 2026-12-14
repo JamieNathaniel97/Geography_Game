@@ -29,6 +29,8 @@ NE = ROOT / "tools" / "downloads" / "ne10"
 BRDL = ROOT / "tools" / "downloads" / "br"
 sys.path.insert(0, str(ROOT / "tools"))
 from detail import build_detail, polygonal, lines_only  # noqa: E402
+from build_country import isle_hull  # noqa: E402
+from shapely.geometry import shape  # noqa: E402
 
 SIMPLIFY = 0.015
 WINDOW = (-84, -42, -24, 13)            # Brazil and its neighbours, with room for a tall phone screen and the far islands
@@ -38,8 +40,9 @@ ALT = {"AM": ["Amazon State"], "DF": ["Distrito Federal", "Federal District", "B
        "RJ": ["Rio"], "SP": ["Sao Paulo State"], "ES": ["Espirito Santo"], "MS": ["Mato Grosso do Sul"]}
 NOT_TYPO = {"PA": ["Paraná", "Paraíba"], "PR": ["Pará", "Paraíba"], "PB": ["Pará", "Paraná"]}
 SHOWN = {"DF": "Federal District"}
-# island ovals: (state, centre, radius in degrees)
-ISLES = [("PE", (-32.42, -3.85), 0.12), ("ES", (-29.33, -20.51), 0.1)]
+# far islands: one tap shape round each state's (build_country.isle_hull): Pernambuco's Fernando de Noronha and the St Peter and
+# St Paul Rocks, Espírito Santo's Trindade and Martim Vaz
+ISLES = [("PE", "hull", 0.15, None), ("ES", "hull", 0.12, (-30.0, -21.0, -28.5, -20.0))]   # (a box: the islands, not the mainland)
 CAP_LL = {}
 
 
@@ -55,6 +58,10 @@ def shapes():
     a0 = gpd.read_file(NE / "ne_10m_admin_0_countries.geojson")
     areas = {"BR-" + r["iso_3166_2"][3:]: polygonal(r.geometry) for _, r in a1[a1["adm0_a3"] == "BRA"].iterrows()}
     assert len(areas) == 27, len(areas)
+    # Natural Earth puts Fernando de Noronha and the St Peter and St Paul Rocks in Rio Grande do Norte: they're Pernambuco's
+    far = [q for q in getattr(areas["BR-RN"], "geoms", [areas["BR-RN"]]) if q.centroid.x > -33.0]
+    areas["BR-RN"] = polygonal(areas["BR-RN"].difference(unary_union(far)))
+    areas["BR-PE"] = polygonal(unary_union([areas["BR-PE"]] + far))
     brazil = unary_union(list(areas.values()))
     names, win = {}, box(*WINDOW)
     for _, r in a0[a0.intersects(win)].iterrows():
@@ -122,6 +129,7 @@ def indigenous_layer():
 def main():
     fc, extra = shapes()
     (ROOT / "data" / "br-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
+    shapes_of = {f["id"]: shape(f["geometry"]) for f in fc["features"]}
     import br_facts
     import capitals
     rows = json.loads((BRDL / "states.json").read_text(encoding="utf8"))
@@ -146,8 +154,7 @@ def main():
             it["anchorLL"] = extra[iso]["anchorLL"]
         if code in NOT_TYPO:
             it["notTypo"] = NOT_TYPO[code]
-        isles = [{"center": list(c), "ring": [[round(c[0] + r * math.cos(a), 3), round(c[1] + r * math.sin(a), 3)]
-                                              for a in [i * math.pi / 12 for i in range(24)]]} for s, c, r in ISLES if s == code]
+        isles = [h for k, _, pad, within in ISLES if k == code for h in [isle_hull(type("Cfg", (), {"WINDOW": WINDOW}), shapes_of[iso], pad, within)] if h]
         if isles:
             it["isles"] = isles
         ll = CAP_LL.get(row["capital"]) or capitals.find(row["capital"], a2="BR")

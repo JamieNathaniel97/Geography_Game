@@ -52,7 +52,8 @@ The config module has:
                     a framed inset's part gets a square tap area the shape of its frame (dashed and shaded like an island oval)
                     (Portugal's Azores and Madeira, framed; New Zealand's Chatham Islands, 360° east across the date line,
                     unframed). The shoreline for the detail level is moved the same way.
-  ISLES             [(code, (lon, lat), radius°[, lat radius°])]: a tappable oval around far islands (as Brazil's), in map coordinates
+  ISLES             [(code, (lon, lat), radius°[, lat radius°])]: a tappable oval around far islands (as Brazil's), in map coordinates;
+                    or (code, "hull"[, pad°[, box]]): one shape round all the part's islands (an island group), see isle_hull
   ENCLAVES          {code: dict(a3, name, capital, kind, fill, about)}: independent countries inside the map (South
                     Africa's Lesotho and Eswatini), drawn as shapes in their `fill` colour, in Learning mode only
   LABELS            [{"ll": [lon, lat], "text": ...}]: labels on grey areas that aren't disputed (Cyprus's UK Sovereign Base Areas)
@@ -95,6 +96,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from detail import build_detail, polygonal, lines_only, land, fit_to_land  # noqa: E402
 
 SIMPLIFY = 0.002   # these countries are small: half Germany's tolerance
+PART_GEOM = {}     # each part's final shape (for the island hulls)
 ND = 3             # decimals kept in the light map (a config's DECIMALS: 4 for Monaco and the Vatican)
 
 
@@ -280,6 +282,7 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     for k, g in geo.items():
         if k in parts or k in enclaves:
             nb = sorted({names[j] for j, h in geo.items() if j.startswith("T-") and g.boundary.intersection(h.boundary).length > 0.01})
+            PART_GEOM[k] = g
             extra[k] = {"coastal": bool(coast_u is not None and g.boundary.intersection(coast_u).length > 0.03), "borders": nb}
             main = max(getattr(g, "geoms", [g]), key=lambda p: p.area)
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
@@ -294,6 +297,28 @@ def flag(src, dst):
     im = Image.open(src).convert("RGBA")
     bg = Image.new("RGBA", im.size, (255, 255, 255, 255))
     Image.alpha_composite(bg, im).convert("RGB").save(dst, "WEBP", quality=88)
+
+
+def isle_hull(cfg, g, pad=None, within=None):
+    """A tap area round all of a part's islands: their convex hull, grown by `pad` degrees (1.5% of the map's width by
+    default). The part's mainland (its largest piece, if 8% of the map's width or more: tappable by itself) and the islets
+    within 1% of the width of it are left out; `within` (a box) keeps only the islands inside it (Nicaragua's Corn Islands)."""
+    W = cfg.WINDOW[2] - cfg.WINDOW[0]
+    pad = pad or 0.015 * W
+    polys = list(getattr(g, "geoms", [g]))
+    ext = lambda q: max(q.bounds[2] - q.bounds[0], q.bounds[3] - q.bounds[1])
+    main = max(polys, key=lambda q: q.area)
+    if ext(main) >= 0.08 * W:
+        near = main.buffer(0.01 * W)
+        polys = [q for q in polys if q is not main and not near.contains(q.representative_point())]
+    if within:
+        polys = [q for q in polys if box(*within).contains(q.representative_point())]
+    if not polys:
+        return None
+    h = unary_union(polys).convex_hull.buffer(pad, 6).simplify(pad * 0.08)
+    ring = [[round(x, 3), round(y, 3)] for x, y in h.exterior.coords[:-1]]
+    c = h.centroid
+    return {"center": [round(c.x, 3), round(c.y, 3)], "ring": ring}
 
 
 def make_items(cfg, table, facts, prefix, flag_dir, flag_key, extra, cap_ll_cache, moved=None):
@@ -335,7 +360,12 @@ def make_items(cfg, table, facts, prefix, flag_dir, flag_key, extra, cap_ll_cach
         it["capLL"] = lls
         isles = [{"center": list(c), "ring": [[round(c[0] + r[0] * math.cos(a), 3), round(c[1] + (r[1] if len(r) > 1 else r[0] * 0.75) * math.sin(a), 3)]
                                               for a in [i * math.pi / 12 for i in range(24)]]}
-                 for k, c, *r in getattr(cfg, "ISLES", []) if k == code and table is cfg.PARTS]
+                 for k, c, *r in getattr(cfg, "ISLES", []) if k == code and table is cfg.PARTS and c != "hull"]
+        for k, c, *r in getattr(cfg, "ISLES", []):  # one shape round a whole island group (Kiribati's Gilberts), not an oval each
+            if k == code and c == "hull" and table is cfg.PARTS and iso in PART_GEOM:
+                h = isle_hull(cfg, PART_GEOM[iso], *r)
+                if h:
+                    isles.append(h)
         for ins in getattr(cfg, "INSETS", []):  # a framed inset: its tap area is the frame itself, drawn dashed and shaded
             if code in ins["codes"] and ins.get("frame", True) and ins.get("tap", True) and table is cfg.PARTS:
                 fr = inset_tf(ins)(box(*ins["box"])).buffer(ins.get("pad", 0.25), join_style=2)
