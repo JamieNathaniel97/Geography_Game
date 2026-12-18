@@ -28,9 +28,15 @@ division and reunification).
   2014– and 2022–, Kashmir, Western Sahara, Northern Cyprus, Palestine, Israel's borders, Taiwan, Kosovo, Somaliland,
   Abkhazia and South Ossetia, Transnistria, Nagorno-Karabakh to 2023, and the Kuril Islands. Each of these timelines
   goes on the review list for the user's check.
-- **No regime symbols:** no swastikas, no rising-sun flags and no hammer and sickle as markers. Polities are shown as
-  plain colours and names only. Markers come from a small neutral set: battle swords, a capital dot, a white flag, a
-  radiation symbol (Hiroshima and Nagasaki, as the user decided), a treaty scroll, a crown, a ship.
+- **Historical flags and symbols, for accuracy (the user, 2026-12-18):** each polity shows the flag and emblem it
+  actually used at that year. That includes Nazi Germany's swastika flag, the Imperial Japanese rising-sun war flag,
+  the Soviet hammer and sickle, the Confederate flag, apartheid South Africa's flag and colonial flags. Flags go on the
+  polity's card, in the story's legend, and beside the caption when a polity first appears. They are dated
+  ("1935–1945") and always shown in context: never as decoration, and never on the splash, the icon or a menu. If a
+  polity changed flags (Germany 1871 / 1919 / 1933 / 1935 / 1949), use the one in use at the slider's year. Files come
+  from Wikimedia Commons (most historical flags are public domain). Check each licence (rule 3) and pace the downloads.
+  Map markers come from a small set: battle swords, a capital dot, a white flag, a radiation symbol (Hiroshima and
+  Nagasaki, as the user decided), a treaty scroll, a crown and a ship.
 - **Colours:** each empire keeps one colour through its whole life, as in the time machine. On a country's own
   timeline, the country is its usual colour and everything else is muted.
 - **Size:** one timeline or story is under about 300 KB packed. Shapes are reused from existing files wherever
@@ -148,8 +154,8 @@ of Japan, Ethiopian, Kongo, Benin, Akkadian, New Kingdom Egypt, Neo-Assyrian, Co
 - **Early modern:** Vijayanagara, Ayutthaya, Poland–Lithuania, Swedish Empire, Dutch Empire, Maratha, Durrani, Sikh
   Empire, Ashanti, Oyo, Sokoto Caliphate, Zulu kingdom, Joseon, Hawaiian Kingdom.
 - **Modern:** Napoleon's French Empire, Austria-Hungary, Prussia and the German Empire, the Italian colonial empire,
-  the Belgian colonial empire, Gran Colombia, the Empire of Brazil, the Soviet Union, Nazi Germany (plain colour and
-  name, no symbols; "occupied" shown as a lighter shade).
+  the Belgian colonial empire, Gran Colombia, the Empire of Brazil, the Soviet Union, Nazi Germany (its flag shown
+  as described in the shared rules; "occupied" as a lighter shade).
 - **Pre-Columbian Americas** (where the data allows): the Maya city-states (as an area story), Tiwanaku and Wari, the
   Toltecs, the Haudenosaunee Confederacy (as an area, with an "approximate" note).
 

@@ -27,7 +27,10 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
    the alternative.
 5. **Facts:** follow Timelines.md "Shared rules" (checked sources, `"check": true` when unsure, plain words, death
    tolls as sourced ranges). **Disputed land:** follow the app's dispute rules, take no side in captions, and put every
-   timeline that touches a dispute on the review's "sensitive: user check" list. **No regime symbols** as markers.
+   timeline that touches a dispute on the review's "sensitive: user check" list. **Historical flags and symbols are
+   shown** for accuracy (the user, 2026-12-18), as Timelines.md describes: the flag in use at that year, dated, in
+   context, on cards and in legends. Germany's §86a exemption covers historical and educational use; note it in
+   CREDITS.md.
 6. **Tests are the bar.** After each app change, run the quick set: `python tests/run.py --port 8795` (port 8790 may be
    held by another session). Add a suite for each new feature (`tests/suites/timelines.js`, `stories.js`,
    `features2.js`). Before committing a cached-file change, run `python tools/make_manifest.py`. The perf startup
