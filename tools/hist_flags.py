@@ -57,4 +57,16 @@ FLAGS = {
     "texas": ("Flag of Texas.svg", "the Lone Star flag: the Republic of Texas from 1839"),
     "fedca": ("Flag of the Federal Republic of Central America.svg", "the Federal Republic of Central America, 1823–1841"),
     "yucatan": ("Flag of the Republic of Yucatan.svg", "the Republic of Yucatán, 1841–1848"),
+    # ---- Britain and Ireland
+    "england": ("Flag of England.svg", "England: St George's Cross"),
+    "scotland": ("Flag of Scotland.svg", "Scotland: the Saltire"),
+    "gb-1707": ("Flag of Great Britain (1707–1800).svg", "the Kingdom of Great Britain, 1707–1800 (the first Union Flag)"),
+    "ie": ("Flag of Ireland.svg", "Ireland's tricolour: the Irish Free State from 1922, Ireland's flag in its 1937 constitution"),
+    # ---- Italy
+    "sardinia-1848": ("Flag of the Kingdom of Sardinia (1848-1851).svg", "the Kingdom of Sardinia, 1848–1851"),
+    "two-sicilies-1816": ("Flag of the Kingdom of the Two Sicilies (1816).svg", "the Kingdom of the Two Sicilies, 1816–1860"),
+    "papal-1825": ("Flag of the Papal States (1825-1870).svg", "the Papal States, 1825–1870"),
+    "it-1861": ("Flag of Italy (1861–1946).svg", "the Kingdom of Sardinia from 1851, then the Kingdom of Italy, 1861–1946"),
+    "it": ("Flag of Italy.svg", "the Italian Republic, since 1946"),
+    "yu-1946": ("Flag of Yugoslavia (1946-1992).svg", "Yugoslavia, 1946–1992"),
 }

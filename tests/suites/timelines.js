@@ -67,7 +67,11 @@ T.run(async () => {
       const geo = GG.debug.geo;
       TL.bar.setYear(t.min);
       const notYet = geo.countries.filter(c => TL.bar.hides(c));
-      T.check(`${it.id}: at ${t.min} the parts not formed yet can't be tapped`, notYet.length > 0 && notYet.every(c => !GG.debug.main.opts.isOpen(c)), notYet.length);
+      // (as many as its data has not formed, or in another country, at the start: none in Nigeria's, all of whose
+      // states began in its north or south)
+      const unitAt = (ch, y) => { let u = null; for (const [a, v] of ch) { if (a <= y) u = v; else break; } return u; };
+      const expect = Object.values(t.parts).filter(ch => { const u = unitAt(ch, t.min); return u === null || u === "#sea" || u[0] === "~"; }).length;
+      T.check(`${it.id}: at ${t.min} the parts not formed yet can't be tapped`, notYet.length === expect && notYet.every(c => !GG.debug.main.opts.isOpen(c)), `${notYet.length} hidden, ${expect} expected`);
       TL.bar.setYear(t.max);
       T.check(`${it.id}: at ${t.max} every part is open again`, geo.countries.every(c => !TL.bar.hides(c)));
     }
@@ -112,6 +116,23 @@ T.run(async () => {
   TL.bar.setYear(1845); await T.W(300);
   T.check("Mexico 1845: Yucatán (a republic then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MX-YUC"]));
   TL.bar.setYear(2024);
+  // the priority-2 parts timelines (maps with no border pairs of their own: the timeline file carries them)
+  const noteAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+    const n = document.querySelector("#learnCard .tlnote"), out = `${T.card()} | ${n ? n.textContent : "(no note)"}`;
+    $("lcClose").click(); return out;
+  };
+  T.eq("Canada 1870", await label("ca", 1870), "1870 Britain's Hudson's Bay lands join as the North-West Territories; Manitoba is a small square");
+  T.eq("Canada 1880: a tap on Alberta", await noteAt(1880, [-114.0, 54.5]), "Alberta | In 1880: part of the North-West Territories");
+  T.check("Canada 1880: Newfoundland (a British colony then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso.NL));
+  TL.bar.setYear(1999);
+  T.eq("India 1956", await label("in", 1956), "1956 States redrawn by language: Kerala, Mysore, Andhra Pradesh and others");
+  T.eq("India 1950: a tap on Kerala", await noteAt(1950, [76.4, 10.2]), "Kerala | In 1950: part of Travancore and Cochin (Travancore–Cochin from 1949; Malabar was part of Madras)");
+  TL.bar.setYear(2020);
+  T.eq("Nigeria 1967", await label("ng", 1967), "1967 12 states replace the regions; the east breaks away as Biafra, and civil war follows");
+  T.eq("Nigeria 1967: a tap on Enugu", await noteAt(1967, [7.45, 6.55]), "Enugu | In 1967: part of East-Central State");
+  TL.bar.setYear(1996);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

@@ -55,6 +55,14 @@
   "artist": "Original: Adolf Soetbeer , Otto von Bismarck Vector: B1mbo , Madden",
   "what": "black, white and red: the North German Confederation and the German Empire (1867–1918), and again 1933–1935"
  },
+ "england": {
+  "file": "Flag of England.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_England.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: traditional Vector: Nicholas Shanks",
+  "what": "England: St George's Cross"
+ },
  "fedca": {
   "file": "Flag of the Federal Republic of Central America.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Central_America.svg",
@@ -71,6 +79,14 @@
   "artist": "Original: Unknown Vector: SKopp",
   "what": "France"
  },
+ "gb-1707": {
+  "file": "Flag of Great Britain (1707–1800).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Great_Britain_(1707%E2%80%931800).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Hoshie",
+  "what": "the Kingdom of Great Britain, 1707–1800 (the first Union Flag)"
+ },
  "gdr": {
   "file": "Flag of the German Democratic Republic.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_German_Democratic_Republic.svg",
@@ -86,6 +102,30 @@
   "licence_url": "",
   "artist": "ThrashedParanoid and Peregrine981 .",
   "what": "black and yellow of the Habsburgs: the Austrian Empire"
+ },
+ "ie": {
+  "file": "Flag of Ireland.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Éire",
+  "what": "Ireland's tricolour: the Irish Free State from 1922, Ireland's flag in its 1937 constitution"
+ },
+ "it": {
+  "file": "Flag of Italy.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See below.",
+  "what": "the Italian Republic, since 1946"
+ },
+ "it-1861": {
+  "file": "Flag of Italy (1861–1946).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy_(1861%E2%80%931946).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r",
+  "what": "the Kingdom of Sardinia from 1851, then the Kingdom of Italy, 1861–1946"
  },
  "jp-1870": {
   "file": "Flag of Japan (1870–1999).svg",
@@ -183,6 +223,14 @@
   "artist": "Ningyou .",
   "what": "Spain's Cross of Burgundy, flown in New Spain"
  },
+ "papal-1825": {
+  "file": "Flag of the Papal States (1825-1870).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Papal_States_(1825-1870).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Tibetan Pop Rocks",
+  "what": "the Papal States, 1825–1870"
+ },
  "prussia-1803": {
   "file": "Flag of the Kingdom of Prussia (1803-1892).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Prussia_(1803-1892).svg",
@@ -223,6 +271,22 @@
   "artist": "Khardan",
   "what": "the Saar Protectorate, 1947–1956"
  },
+ "sardinia-1848": {
+  "file": "Flag of the Kingdom of Sardinia (1848-1851).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Sardinia_(1848-1851).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r",
+  "what": "the Kingdom of Sardinia, 1848–1851"
+ },
+ "scotland": {
+  "file": "Flag of Scotland.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Scotland.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "none known",
+  "what": "Scotland: the Saltire"
+ },
  "su": {
   "file": "Flag of the Soviet Union.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg",
@@ -254,6 +318,14 @@
   "licence_url": "",
   "artist": "Pumbaa80 .",
   "what": "the Republic of Texas, 1836–1839"
+ },
+ "two-sicilies-1816": {
+  "file": "Flag of the Kingdom of the Two Sicilies (1816).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_the_Two_Sicilies_(1816).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r Eagle of the Tyrol taken from Image:Tyrol Arms.svg by Ipankonin Lions and castels taken from Image:Escudo de Castilla y León.svg by Rastrojo &amp;",
+  "what": "the Kingdom of the Two Sicilies, 1816–1860"
  },
  "uk": {
   "file": "Flag of the United Kingdom (3-5).svg",
@@ -334,6 +406,14 @@
   "licence_url": "",
   "artist": "Flag design by the U.S. Government; SVG by Gunter Küchler / Berlin",
   "what": "the United States, 49 stars (1959–1960)"
+ },
+ "yu-1946": {
+  "file": "Flag of Yugoslavia (1946-1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1946-1992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Flag designed by Đorđe Andrejević-Kun [3] SVG coding: Zscout370",
+  "what": "Yugoslavia, 1946–1992"
  },
  "yucatan": {
   "file": "Flag of the Republic of Yucatan.svg",

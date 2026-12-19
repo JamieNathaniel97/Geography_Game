@@ -97,6 +97,9 @@ def main(keys):
             print(f"   {k}: {fname}: licence {m['licence']!r} is not free; not downloaded")
             refused.append(k)
             continue
+        if m["file"].replace("_", " ") != fname.replace("_", " "):  # (a redirect can lead to another flag: "Flag of Kingdom of
+            # Sardinia (1848).svg" leads to the 1816–1848 civil ensign)
+            print(f"   {k}: {fname} redirects to {m['file']}: check that it is the flag meant")
         png = get(m["url"])
         im = Image.open(io.BytesIO(png)).convert("RGBA")
         if im.width > WIDTH:

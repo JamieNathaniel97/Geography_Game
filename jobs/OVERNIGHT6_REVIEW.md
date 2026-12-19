@@ -28,6 +28,25 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   - **Taiwan in 1945:** the same card says Taiwan went "to the Republic of China".
   - **Korea:** "Japan annexes Korea. Its rule there lasts 35 years."
   - **Manchukuo** is called "a puppet state of Japan".
+- **India's states (timeline `in`): Kashmir.** Jammu and Kashmir is drawn as the map has it (the app's dispute rules),
+  in a unit named "the state of Jammu and Kashmir (the region is disputed)" from 1947. The captions:
+  - 1947: "Independence and Partition; most princely states join; war begins over Kashmir";
+  - 2019: "Jammu and Kashmir becomes two union territories, with Ladakh".
+
+  Also check 1948 "India takes over Hyderabad", 1961 "India takes Goa, Daman and Diu from Portugal" and 1975 "Sikkim
+  joins India".
+- **Nigeria's states (timeline `ng`): the civil war.** 1967: "12 states replace the regions; the east breaks away as
+  Biafra, and civil war follows". 1970: "The civil war ends, and the east rejoins Nigeria". Biafra isn't drawn.
+- **The United Kingdom and Ireland (story `ukireland`): Ireland's partition.** 1922: "After a war of independence, the
+  Irish Free State leaves the UK; Northern Ireland stays". The Irish Free State's card mentions the civil war
+  (1922–1923). Flags shown: England's cross, Scotland's saltire, the 1707 and 1801 Union Flags and Ireland's tricolour
+  (from 1922).
+- **Canada (timeline `ca`): Labrador.** 1927: "London's Privy Council draws Labrador's border, in Newfoundland's
+  favour". Quebec has never formally accepted the 1927 border; the caption doesn't say so.
+- **Italy, 1815–1954 (story `italy`): the eastern border.** 1947: "The peace treaty: Istria, Fiume and Zara go to
+  Yugoslavia; Trieste becomes a free territory". The exodus of Istria's Italians and the foibe killings aren't
+  mentioned. The Kingdom of Italy's card says "Mussolini's Fascists governed it from 1922 to 1943"; no Fascist symbol is
+  shown. Fiume 1918–1924 is "Fiume, disputed" (D'Annunzio, then the Free State).
 
 ## Decisions to check
 
@@ -131,6 +150,36 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **T1: the blue "changed this year" highlight now marks only parts of the country.** It no longer marks a part that
   left it or became a territory. On `de` that means the eastern Länder aren't highlighted in 1952, when they went into
   the GDR's districts. They are highlighted in 1990.
+- **T2: Italy, Spain and Argentina were shelved or "to discuss" in 2026-11.** The queue says to build them anyway and
+  flag them here. **Italy is built** (story `italy`); decide whether it ships.
+- **T2: the states timelines use today's parts.** Canada's, India's and Nigeria's timelines colour each of today's
+  provinces or states by the unit that held most of it, so older borders inside today's parts aren't drawn. Two
+  examples: India's Saurashtra appears as all of today's Gujarat until 1956, and Nigeria's Kogi is drawn in Kwara.
+  The captions name the changes. *Alternative:* historical shapes (none found that is free and fits the maps).
+- **T2 Canada: the old northern borders are lines, drawn by hand.** These are Ontario's and Quebec's 1867 border along
+  the height of land, Manitoba's 1870 square and its 1881 border, Ontario's 1889 border (the Albany River) and
+  Quebec's 1898 border (the Eastmain River). They're accurate to a few tens of kilometres. Two simplifications:
+  - From 1870, the whole of today's Manitoba is coloured as Manitoba, with the 1870 square drawn as a line inside it.
+  - The Arctic islands are drawn with the North-West Territories from 1870, not from 1880, when Britain handed them
+    over. They're one part with the mainland on the map.
+- **T2 India: Manipur and Tripura are drawn as India's from 1947.** They acceded in 1947, merged in 1949 and became
+  states in 1972, so they aren't highlighted in 1972. The captions say so.
+- **T2 Nigeria: Biafra (1967–1970) is in the captions only, not drawn.** The Northern Cameroons (joined in 1961) aren't
+  shown apart from Adamawa, Taraba and Borno. Ebonyi is drawn in Anambra, then Enugu, and the FCT in North-Western
+  State before 1976.
+- **T2 UK & Ireland: devolution (1999) is a caption, not a change on the map.** The story is drawn from the app's own
+  map of the UK's nations (`data/uk-nations.json`). The Isle of Man and the Channel Islands (Crown dependencies) aren't
+  drawn. 1536–1542 shows the "Lordship of Ireland" faintly: its card says England's kings held little beyond the Pale.
+- **T2 Italy: the old states are unions of today's provinces.** Lazio's south (Neapolitan until 1860), Massa (Modena's
+  from 1829), Benevento and Pontecorvo (Papal enclaves) and Menton (Monaco's) follow today's provinces instead.
+  - The Adriatic lands are cut from Slovenian municipalities and Croatian counties: the Slovene Littoral, Istria with
+    Opatija, Cres and Lošinj, Fiume, Zara and Zone B.
+  - Zara's province also had Lastovo, which isn't on the 1:50m land the map draws.
+  - In 1924, Zara is labelled beside the town, because a dot would cover the small enclave.
+- **T2 Italy: Sardinia's flags.** It has no flag before 1848. It shows the square tricolour with the Savoy arms for
+  1848–1851, then the 1851 flag, which the Kingdom of Italy kept until 1946. The Commons title first used, "Flag of
+  Kingdom of Sardinia (1848).svg", redirects to the 1816–1848 civil ensign. `fetch_hist_flags.py` now warns when a
+  title redirects; the only other redirect, the UK's flag to its 3:5 file, is correct.
 
 ## Waiting for data
 
@@ -145,6 +194,9 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **Cliopatria has no Japan 1946–1952.** The "Empire of Japan" (391) ends in 1945 and "Japan" (620) starts in 1953, so
   the time machine's own map shows Japan empty in those years. The Japan story draws its own pieces, so it isn't
   affected. Cliopatria's Empire of Japan also takes in Manchukuo and the occupied lands (the story splits them out).
+- **For B1 (bug hunt): Learning mode's title overlaps the hint under it on a 390 px phone** when it wraps to two lines
+  ("Tap any province or territory" on Canada's map, "Tap any state or union territory" on India's). Seen in the T2
+  screenshots. It isn't caused by the timelines.
 
 ## Per item
 
@@ -263,3 +315,79 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   in 1845. `stories` 18/18.
 - Checked in the real app with screenshots at 1821, 1822, 1823, 1824, 1836, 1841, 1848, 1853, 1857, 1858, 1902, 1931,
   1974 and today, and of the Texas and Gadsden cards.
+
+### T2 Canada (2026-12-19)
+
+- **Parts timeline `ca`, "How Canada grew"** (`tools/timelines/ca.py`, 16 KB, 13 stops, 1867–1999) on Canada's own map.
+  It shows Confederation, the North-West Territories and Manitoba (1870), British Columbia (1871), Prince Edward Island
+  (1873), the Arctic islands (1880), Manitoba's growth (1881), Ontario's (1889), Yukon and Quebec's growth (1898),
+  Alberta and Saskatchewan (1905), the 1912 extensions, Labrador (1927), Newfoundland (1949) and Nunavut (1999). The old
+  northern borders are timeline `lines`.
+- **Border pairs:** Canada's map file has borders but no pairs, so the timeline carries its own (`PAIRS = True`), as
+  `in` and `ng` do.
+- Facts from "Territorial evolution of Canada" (English Wikipedia).
+- **Tests:** the 1870 caption; a tap on Alberta in 1880 ("In 1880: part of the North-West Territories"); Newfoundland
+  can't be tapped in 1880. Screenshots of every stop were checked.
+
+### T2 India (2026-12-19)
+
+- **Parts timeline `in`, "How India's states formed"** (`tools/timelines/in.py`, 69 KB, 18 stops, 1947–2020). It shows
+  Independence and Partition, Hyderabad and Himachal (1948), Rajasthan (1949), the Part A, B and C states (1950),
+  Andhra (1953), Pondicherry and Dadra and Nagar Haveli (1954), the 1956 reorganisation, Gujarat and Maharashtra (1960),
+  Goa (1961), Nagaland (1963), Haryana (1966), the north-east (1972), Sikkim (1975), Goa, Mizoram and Arunachal as
+  states (1987), the three states of 2000, Telangana (2014), Jammu and Kashmir and Ladakh (2019), and the 2020 merger.
+  Before they joined, the French and Portuguese enclaves, Hyderabad and Sikkim are grey ("not part of India then").
+- Facts from "States and union territories of India", "States Reorganisation Act, 1956" and "Political integration of
+  India".
+- **Tests:** the 1956 caption, and a tap on Kerala in 1950 ("part of Travancore and Cochin"). Screenshots were checked.
+  Kashmir is on the sensitive list above.
+
+### T2 Nigeria (2026-12-19)
+
+- **Parts timeline `ng`, "How Nigeria's states formed"** (`tools/timelines/ng.py`, 34 KB, 11 stops, 1914–1996). It shows
+  Amalgamation, the south split in two (1939), the three regions (1954), independence, the Mid-West (1963), 12 states
+  (1967), the end of the war (1970), and 19, 21, 30 and 36 states.
+- Facts from "States of Nigeria", "Federal Capital Territory (Nigeria)", "Colony and Protectorate of Nigeria" and
+  "Eastern Region, Nigeria".
+- **Test changes:** the generic check "at the start, the parts not formed yet can't be tapped" expected at least one.
+  Nigeria has none in 1914, since every state began in the north or the south. The check now expects as many as the
+  timeline's data has. New checks: the 1967 caption, and a tap on Enugu in 1967 ("part of East-Central State").
+
+### T2 UK & Ireland (2026-12-19)
+
+- **Story `ukireland`, "The United Kingdom and Ireland, 1536–1999"** (`tools/timelines/ukireland.py`, 17 KB, 9 moments).
+  It covers Wales (1536), the Kingdom of Ireland (1542), the Union of the Crowns (1603), Great Britain (1707), the
+  United Kingdom (1801), the Free State and Northern Ireland (1922), Éire (1937), the Republic (1949) and devolution
+  (1999). It opens from the UK's and Ireland's Learning cards. The module is `ukireland`, not `uk`, so that a
+  later timeline on the UK's own map can take `uk`.
+- **Flags added:** England, Scotland, Great Britain 1707, Ireland (all public domain).
+- Facts are cited in the module (Laws in Wales Acts, Crown of Ireland Act, the Acts of Union, the Free State, the 1937
+  constitution, the Republic of Ireland Act, devolution).
+- **Checked** with screenshots of every moment.
+
+### T2 Italy (2026-12-19)
+
+- **Story `italy`, "Italy, 1815–1954"** (`tools/timelines/italy.py`, 18 KB, 13 moments). Moments:
+  - the states after Vienna, and 1848;
+  - Lombardy (1859);
+  - central Italy and Savoy and Nice (March 1860), and the Thousand (November 1860);
+  - the Kingdom (1861), Venetia (1866) and Rome (1870);
+  - Trentino, South Tyrol, Trieste and Istria (1919), and Fiume (1924);
+  - the republic (1946), the peace treaty (1947) and Trieste (1954).
+- It was shelved in 2026-11 (see "Decisions to check").
+- **Flags added:**
+  - Sardinia 1848, the Two Sicilies 1816, the Kingdom of Italy, the Republic and Yugoslavia 1946, all public domain;
+  - the Papal States 1825–1870, CC BY-SA 3.0, credited on its card.
+- **Fixes after the screenshots:**
+  - Zara was hidden under its dot. It is now labelled beside the town.
+  - Cres, Lošinj and Opatija (Italian 1920–1947) were missing. They're now part of Istria.
+  - Fiume is now only the city, west of the Rječina.
+  - The 1870 caption no longer says that Rome became the capital that year (it did in 1871).
+  - Sardinia's flag was the wrong file (see "Decisions to check").
+- **Caption changes in the other T2 items after the fact-check:**
+  - UK & Ireland: the Laws in Wales Acts are "passed in 1536 and 1543" in both the caption and the card (they had
+    1535 and 1542 in one place).
+  - India 1947: the caption no longer says Kashmir "joined".
+  - Canada 1927: the caption no longer says the border was "settled".
+- **Tests:** `timelines` 95/95 and `stories` 32/32. Every moment was checked by screenshot, and 1919, 1924, 1947 and
+  1954 again after the fixes.

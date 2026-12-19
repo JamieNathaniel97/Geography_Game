@@ -354,6 +354,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/england.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/fedca.webp": {
   "sources": [
    "commons"
@@ -366,6 +372,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/gb-1707.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/gdr.webp": {
   "sources": [
    "commons"
@@ -373,6 +385,24 @@
   "commercial": false
  },
  "data/flags/hist/habsburg.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ie.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/it-1861.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/it.webp": {
   "sources": [
    "commons"
   ],
@@ -450,6 +480,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/papal-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/prussia-1803.webp": {
   "sources": [
    "commons"
@@ -480,6 +516,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/sardinia-1848.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/scotland.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/su-1936.webp": {
   "sources": [
    "commons"
@@ -499,6 +547,12 @@
   "commercial": false
  },
  "data/flags/hist/texas.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/two-sicilies-1816.webp": {
   "sources": [
    "commons"
   ],
@@ -559,6 +613,12 @@
   "commercial": false
  },
  "data/flags/hist/us.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yu-1946.webp": {
   "sources": [
    "commons"
   ],
