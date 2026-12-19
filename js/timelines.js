@@ -244,6 +244,9 @@
   const S = { T: null, i: 0, timer: null, roll: null, playing: false, shownAt: 0, raf: 0, onExit: null, hatch: null };
   // the year the map shows (the time machine's)
   const tmYear = () => (GG.TimeMachine ? GG.TimeMachine.year : 0);
+  // the moment's own time, which the story's states and flags follow: a moment can fall within a year (1945.6 for August
+  // 1945), so that two moments in one year can differ; the time machine shows the whole year (Math.floor)
+  const storyY = () => { const y = tmYear(), s = S.T && S.T.stops[S.i]; return s && Math.floor(s.y) === y ? s.y : y; };
   function prep(t) {
     const H = t.holders || {};
     if (t.pieces && GG.fixWinding) GG.fixWinding(t.pieces);
@@ -267,8 +270,9 @@
     if (S.T.polMap.size && GG.TimeMachine) GG.TimeMachine.rows.forEach(r => { const h = S.T.polMap.get(r.p); if (h) { const k = holderAt(h, y); if (k) on.add(k); } });
     return Object.keys(S.T.H).filter(k => on.has(k));
   }
-  function legend(y) {
+  function legend() {
     if (!S.T) return; // (the story ended while the year loaded)
+    const y = storyY();
     const html = activeHolders(y).map(k => {
       const H = S.T.H[k], fl = flagOf(H, y);
       return `<span class="stchip"><i style="background:${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.n)}</span>`;
@@ -297,7 +301,7 @@
   function caption(i) {
     const s = S.T.stops[i];
     const flags = freshFlags(i).map(([fl, n]) => `<img class="stflag" src="data/flags/hist/${escH(fl)}.webp" alt="Flag of ${escH(n)}" title="Flag of ${escH(n)}">`).join("");
-    $("stCap").innerHTML = `<b>${fmtYear(s.y)}</b> ${flags}${escH(s.t)}`;
+    $("stCap").innerHTML = `<b>${fmtYear(Math.floor(s.y))}</b> ${flags}${escH(s.t)}`;
     $("stRange").value = i;
     $("stPrev").disabled = i === 0; $("stNext").disabled = i === S.T.stops.length - 1;
   }
@@ -306,12 +310,12 @@
   function rollTo(y, ms) {
     clearInterval(S.roll); S.roll = null;
     const TM = GG.TimeMachine, y0 = tmYear();
-    if (!ms || y0 === y) { TM.setYear(y).then(() => legend(y)); $("stYear").textContent = fmtYear(y); return; }
+    if (!ms || y0 === y) { TM.setYear(y).then(legend); $("stYear").textContent = fmtYear(y); return; }
     const t0 = performance.now();
     S.roll = setInterval(() => {
       const k = Math.min(1, (performance.now() - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
       const yy = Math.round(y0 + (y - y0) * e);
-      if (yy !== tmYear()) TM.setYear(yy).then(() => legend(tmYear()));
+      if (yy !== tmYear()) TM.setYear(yy).then(legend);
       $("stYear").textContent = fmtYear(yy);
       if (k >= 1) { clearInterval(S.roll); S.roll = null; }
     }, 90);
@@ -319,12 +323,12 @@
   function go(i, how = "step") {
     const T = S.T; if (!T) return;
     i = Math.max(0, Math.min(T.stops.length - 1, i));
-    const s = T.stops[i], prevY = tmYear();
+    const s = T.stops[i], prevY = tmYear(), ty = Math.floor(s.y);
     S.i = i; caption(i);
     const main = GG.TimeMachine.api.main;
     if (s.v) main.lookAt(s.v[0], s.v[1], s.v[2], true, how === "jump" ? 0 : 1400);
-    const dy = Math.abs(s.y - prevY);
-    rollTo(s.y, how === "jump" || how === "drag" ? 0 : Math.max(500, Math.min(1800, 300 + 25 * dy)));
+    const dy = Math.abs(ty - prevY);
+    rollTo(ty, how === "jump" || how === "drag" ? 0 : Math.max(500, Math.min(1800, 300 + 25 * dy)));
     S.shownAt = performance.now(); pulse();
     clearTimeout(S.timer);
     if (S.playing) S.timer = setTimeout(() => { if (S.i < T.stops.length - 1) go(S.i + 1); else play(false); }, dwell(s));
@@ -358,9 +362,9 @@
   // ---------- drawing (the time machine calls it after the world's states) ----------
   function draw(ctx, pt, proj, path, dark) {
     const T = S.T; if (!T) return;
-    const y = tmYear(), TM = GG.TimeMachine;
+    const y = storyY(), TM = GG.TimeMachine;
     ctx.save();
-    const fillAs = (k, draw) => {
+    const fillAs = (k, draw, isl) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
       const H = T.H[k]; if (!H) return;
       ctx.beginPath(); draw();
       ctx.globalAlpha = H.light ? (dark ? 0.4 : 0.45) : dark ? 0.78 : 0.82;
@@ -369,7 +373,7 @@
         if (!S.hatch) { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); S.hatch = ctx.createPattern(c, "repeat"); }
         ctx.globalAlpha = 0.9; ctx.fillStyle = S.hatch; ctx.fill();
       }
-      ctx.globalAlpha = 0.95; ctx.lineWidth = 0.8; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke();
+      if (!isl) { ctx.globalAlpha = 0.95; ctx.lineWidth = 0.8; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke(); }
     };
     // the states drawn as Cliopatria has them (`pol`, cut to the map's land), then the story's own pieces on top (the
     // builder cuts those to the same land already, so they need no clip: a clip of the whole world's land each frame was
@@ -384,7 +388,7 @@
     const big = new Map(); // holder -> its biggest piece (on the globe: each area is worked out once), for its name
     T.pieces.forEach(p => {
       const k = holderAt(p.f.properties.held, y); if (!k) return;
-      fillAs(k, () => path(p.f));
+      fillAs(k, () => path(p.f), p.f.properties.isl);
       if (!big.has(k) || big.get(k).ga < p.a) big.set(k, { ga: p.a, c: p.c, g: p.f });
     });
     if (T.polMap.size) TM.rows.forEach(r => {
@@ -397,13 +401,19 @@
     // biggest piece, biggest first, if there's room and it doesn't cover a label already placed
     ctx.font = "600 12px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     const boxes = [], hits = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    // the part of the map a name can go: on the canvas, and above the story's bar (and the credit line just above it)
+    const cv = ctx.canvas, CW = cv.clientWidth || cv.width, bar = $("stBar");
+    const CH = bar && !bar.hidden ? Math.min(cv.clientHeight || cv.height, bar.getBoundingClientRect().top - cv.getBoundingClientRect().top - 30) : cv.clientHeight || cv.height;
+    const inView = b => b[0] >= 2 && b[2] <= CW - 2 && b[1] >= 2 && b[3] <= CH;
     const age = performance.now() - S.shownAt;
     const marks = markersNow().map(([m, fresh]) => {
       const p = pt([m[1], m[2]]); if (!p) return null;
       const s = fresh && age < 900 ? 1 + 0.6 * Math.sin(Math.PI * age / 900) : 1;
       const lw = m[3] && m[0] !== "flag" ? ctx.measureText(m[3]).width : 0;
-      boxes.push(m[0] === "label" ? [p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9] : [p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 6 + lw, p[1] + ICON + 2]);
-      return [m, p, s];
+      // (an icon's label goes to its right, or to its left if it would run off the map)
+      const left = m[0] !== "label" && lw && p[0] + ICON + 6 + lw > CW - 2;
+      boxes.push(m[0] === "label" ? [p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9] : left ? [p[0] - ICON - 6 - lw, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2] : [p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 6 + lw, p[1] + ICON + 2]);
+      return [m, p, s, left];
     }).filter(Boolean);
     [...big.entries()].map(([k, b]) => { b.a = path.area(b.g); return [k, b]; }).sort((x, y) => y[1].a - x[1].a).forEach(([k, b]) => {
       if (b.a < 900) return;
@@ -414,7 +424,7 @@
       const s = w * 0.6;
       for (const [dx, dy] of [[0, 0], [0, 22], [0, -22], [0, 44], [0, -44], [s, 0], [-s, 0], [s, 30], [-s, 30], [s, -30], [-s, -30]]) {
         const p = [p0[0] + dx, p0[1] + dy], box = [p[0] - w / 2 - 3, p[1] - 9, p[0] + w / 2 + 3, p[1] + 9];
-        if (hits(box)) continue;
+        if (hits(box) || !inView(box)) continue;
         if (dx || dy) { const ll = proj.invert && proj.invert(p); if (!ll || !d3.geoContains(b.g, ll)) continue; }
         boxes.push(box);
         ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]);
@@ -422,10 +432,10 @@
         break;
       }
     });
-    marks.forEach(([m, p, s]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark));
+    marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
   }
   const ICON = 9; // half an icon's size, px
-  function drawMarker(ctx, kind, x, y, s, label, dark) {
+  function drawMarker(ctx, kind, x, y, s, label, dark, left) {
     const r = ICON * s, ink = "#17262b", halo = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.95)";
     ctx.save(); ctx.translate(x, y); ctx.lineJoin = "round"; ctx.lineCap = "round";
     const both = (fn, fill, lw = 1.6) => { ctx.beginPath(); fn(); ctx.lineWidth = lw + 3; ctx.strokeStyle = halo; ctx.stroke(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } ctx.lineWidth = lw; ctx.strokeStyle = ink; ctx.stroke(); };
@@ -471,7 +481,7 @@
     ctx.restore();
     if (label) {
       ctx.font = "600 12px Barlow, system-ui, sans-serif"; ctx.textAlign = "left"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-      const lx = kind === "label" ? x - ctx.measureText(label).width / 2 : x + ICON * s + 4;
+      const lw = ctx.measureText(label).width, lx = kind === "label" ? x - lw / 2 : left ? x - ICON * s - 4 - lw : x + ICON * s + 4;
       ctx.lineWidth = 3; ctx.strokeStyle = halo; ctx.strokeText(label, lx, y);
       ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(label, lx, y);
     }
@@ -486,7 +496,7 @@
   // ---------- taps: a piece of the story (its holder's card); anything else goes to the time machine's own card ----------
   function tap(ll) {
     const T = S.T; if (!T) return false;
-    const y = tmYear(), [x, yy] = ll;
+    const y = storyY(), [x, yy] = ll;
     const inBox = b => (b[0][0] <= b[1][0] ? x >= b[0][0] && x <= b[1][0] : x >= b[0][0] || x <= b[1][0]) && yy >= b[0][1] && yy <= b[1][1];
     const hits = T.pieces.filter(p => holderAt(p.f.properties.held, y) && inBox(p.b) && d3.geoContains(p.f, ll)).sort((a, b) => a.a - b.a);
     if (hits.length) { pieceCard(hits[0].f, y); return true; }
@@ -501,10 +511,11 @@
   function holderCard(k, y, f) {
     const T = S.T, H = T.H[k] || { n: k }, fl = flagOf(H, y);
     const img = $("lcFlag");
-    if (fl) { img.hidden = false; img.src = `data/flags/hist/${fl}.webp`; img.alt = `Flag of ${H.n} in ${fmtYear(y)}`; } else img.hidden = true;
+    const fy = y => fmtYear(Math.floor(y)); // (a moment within a year shows as its year)
+    if (fl) { img.hidden = false; img.src = `data/flags/hist/${fl}.webp`; img.alt = `Flag of ${H.n} in ${fy(y)}`; } else img.hidden = true;
     $("lcName").textContent = H.n;
-    $("lcSub").textContent = f ? `${f.properties.n} · ${fmtYear(y)}` : fmtYear(y);
-    const span = h => `${fmtYear(h[0])}–${h[1] === null ? "today" : fmtYear(h[1])}${h[2] && T.H[h[2]] ? ": " + T.H[h[2]].n : ""}`;
+    $("lcSub").textContent = f ? `${f.properties.n} · ${fy(y)}` : fy(y);
+    const span = h => `${fy(h[0])}–${h[1] === null ? "today" : fy(h[1])}${h[2] && T.H[h[2]] ? ": " + T.H[h[2]].n : ""}`;
     const rows = [];
     if (H.years) rows.push(["Years", H.years]);
     if (H.cap) rows.push(["Capital", H.cap]);
@@ -562,6 +573,6 @@
   TL.story = {
     start, stop,
     get on() { return !!S.T; }, get data() { return S.T; }, get index() { return S.i; }, get playing() { return S.playing; },
-    go: i => go(i, "jump"), play, markersNow: () => (S.T ? markersNow() : []), activeHolders: () => (S.T ? activeHolders(tmYear()) : []),
+    go: i => go(i, "jump"), play, markersNow: () => (S.T ? markersNow() : []), activeHolders: () => (S.T ? activeHolders(storyY()) : []),
   };
 })();

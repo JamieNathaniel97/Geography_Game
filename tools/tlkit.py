@@ -258,6 +258,18 @@ def tidy(g, tol=0.02, nd=2, clip=True):
     return shapely.orient_polygons(g, exterior_cw=True)  # (d3's winding: outer rings clockwise, holes anticlockwise)
 
 
+def view(w, s, e, n, pad=1.2):
+    """A story moment's camera (lon, lat, span) that shows the box w..e, s..n in the part of a phone's map the story's
+    caption doesn't cover. The time machine centres (lon, lat) on its canvas, with `span` degrees across 90% of its
+    width; on a 390 px phone the caption covers all but about 0.28 span below the centre, and the buttons the top, so the
+    band left is about 1.05 span tall and 1.1 span wide, its middle about 0.25 span above the centre. (Approximate
+    beyond a span of about 60, where the globe curves away.)"""
+    import math
+    mid = (s + n) / 2
+    span = pad * max((e - w) * math.cos(math.radians(mid)) / 1.1, (n - s) / 1.05)
+    return (round((w + e) / 2, 2), round(mid - 0.25 * span, 2), round(span, 1))
+
+
 def piece(pid, name, geom, held, clip=True, tol=0.02, **props):  # (clip "110" for stories: see tidy)
     """A feature for a land timeline or story: held = [(from, to or None, holder), ...]."""
     g = tidy(geom, tol=tol, clip=clip)

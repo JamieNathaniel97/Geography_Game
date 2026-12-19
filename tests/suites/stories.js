@@ -13,6 +13,7 @@ T.run(async () => {
   // a second of busy work before a timing, so the draw is timed with the CPU at full speed (as the perf suite does)
   const busy = ms => { const end = performance.now() + ms; let x = 0; while (performance.now() < end) x += Math.sqrt(x + 1); return x; };
   let worstAll = 0, frameAll = 0;
+  const yr = s => Math.floor(s.y); // (a moment can fall within a year: the time machine shows the whole year)
   for (const it of items) {
     const ok = await TL.story.start(it.id, { play: false });
     if (!T.check(`${it.id}: opens`, ok && !$("stBar").hidden && $("tmBar").hidden)) continue;
@@ -25,9 +26,9 @@ T.run(async () => {
     for (let i = 0; i < t.stops.length; i++) {
       const s = t.stops[i];
       TL.story.go(i);
-      await T.until(() => GG.TimeMachine.year === s.y, 5000);
+      await T.until(() => GG.TimeMachine.year === yr(s), 5000);
       await T.W(60);
-      if (GG.TimeMachine.year === s.y) years++;
+      if (GG.TimeMachine.year === yr(s)) years++;
       if ($("stCap").textContent.includes(s.t)) shown++;
       flags += $("stCap").querySelectorAll("img").length;
       marks += TL.story.markersNow().length;
@@ -40,7 +41,7 @@ T.run(async () => {
     T.check(`${it.id}: its own layer draws in under 20 ms at every moment`, worst < 20, `${worst.toFixed(1)} ms at ${t.stops[worstAt].y}`);
     // the whole frame at its slowest moment (the time machine's map and the story): under 50 ms
     TL.story.go(worstAt);
-    await T.until(() => GG.TimeMachine.year === t.stops[worstAt].y, 5000);
+    await T.until(() => GG.TimeMachine.year === yr(t.stops[worstAt]), 5000);
     await T.W(1500);
     busy(400); main.draw();
     const q = performance.now(); for (let k = 0; k < 5; k++) main.draw();
@@ -51,7 +52,7 @@ T.run(async () => {
     // a tap on a piece of the story held at the last moment: its holder's card
     const last = t.stops[t.stops.length - 1];
     TL.story.go(t.stops.length - 1);
-    await T.until(() => GG.TimeMachine.year === last.y, 5000);
+    await T.until(() => GG.TimeMachine.year === yr(last), 5000);
     const held = t.pieces.filter(p => TL.holderAt(p.f.properties.held, last.y));
     if (held.length) {
       const big = held.sort((a, b) => b.a - a.a)[0];

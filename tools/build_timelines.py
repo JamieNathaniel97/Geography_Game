@@ -22,9 +22,13 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  (Baden-Württemberg's three Länder of 1945–1952, divided Berlin)
   land:   PIECES  from tlkit.piece(...), TODAY (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
-          PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]
+          PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]; isl=1 for a piece of small islands (drawn
+                  with no outline, which would hide them)
           POL     (optional) [(Cliopatria polity number, holder, from, to)]: draw that state's own shape for the holder
-          STOPS   [{"y": year, "t": caption, "v": (lon, lat, span) the camera, "m": [(kind, lon, lat, label)] markers}]
+          STOPS   [{"y": year, "t": caption, "v": (lon, lat, span) the camera (tlkit.view fits a box above the
+                  caption), "m": [(kind, lon, lat, label)] markers}]. A year may have a fraction (1945.6, August 1945)
+                  so that two moments in one year can differ: the time machine shows the whole year, and the story's
+                  states and flags follow the fraction (holders' "from"/"to" and flag years may have fractions too)
           CONTEXT False to leave the world's other states out (default: drawn faint behind)
 
 Run: python tools/build_timelines.py [id ...]      (no ids: all)

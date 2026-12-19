@@ -15,6 +15,19 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   around six million Jews, and millions of others.", with Auschwitz and Treblinka labelled. The 1945 card for "Land lost
   in 1945" says "Most Germans there fled or were expelled". East Germany's flag gains the hammer and compass in October
   1959. Check the wording and the flags as shown (see CREDITS.md, "Historical flags").
+- **Japan, 1868–1990 (story `japan`).** These need checking:
+  - **The army's rising-sun war flag** is shown on the hatched "Occupied by Japan" lands (1937–1945), with "shown for
+    historical accuracy" on the card.
+  - **Nanjing, 1937:** "Japanese troops massacre civilians and prisoners: estimates of the dead run from 40,000 to over
+    300,000". The range is from Wikipedia's article: the Tokyo tribunal estimated more than 200,000, newer estimates
+    say 100,000–200,000, and others run from 40,000 to over 340,000.
+  - **The atomic bombs:** radiation symbols on Hiroshima and Nagasaki, and "killing 150,000 to 246,000 people, most of
+    them civilians".
+  - **The Kurils dispute:** the 1945 card for "Lost in 1945" says the Kurils went "to the Soviet Union; Japan still
+    claims the four southernmost islands". The southern Kurils are drawn as Japan's 1855–1945 and not coloured after 1945.
+  - **Taiwan in 1945:** the same card says Taiwan went "to the Republic of China".
+  - **Korea:** "Japan annexes Korea. Its rule there lasts 35 years."
+  - **Manchukuo** is called "a puppet state of Japan".
 
 ## Decisions to check
 
@@ -58,6 +71,27 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   its coast is coloured when the camera goes in close. The rest of the story stays on the 1:110m land the time machine
   draws.
 
+- **T1: a moment can fall within a year** (1945.47 for Okinawa in June, 1945.6 for the bombs, 1945.67 for the surrender), so
+  three 1945 moments can show different states. The time machine shows the whole year; the story's pieces, legend,
+  flags and cards follow the moment's exact time, and captions and cards show just the year. *Alternative:* one
+  moment per year (the bombs and the surrender would then show the same map).
+- **T1 Japan: colours.** Japan is red in every era (the Empire and today's Japan). Its colonies and the South Seas
+  Mandate are light red. Land it occupied is hatched light red, with the army's flag. Manchukuo is gold, the Korean
+  Empire and the Ryukyu Kingdom teal, and land lost in 1945 orange. Japan under Allied occupation 1945–1952 is slate, with
+  no flag: flying the Hinomaru needed the occupation's permission until 1949. Land under US rule is blue, with the US
+  flag of the year (48, 49, then 50 stars). *Alternative:* the occupation in Japan's red, hatched.
+- **T1 Japan: which Cliopatria years.** The "1942, at its height" moment uses Cliopatria's 1943 shape, because its 1942
+  row lacks most of the conquests of early 1942. The 1937 moment uses its 1938 shape (the conquests of 1937–1938).
+  French Indochina counts as "Occupied by Japan" from 1941, with a card note that its French officials stayed until March
+  1945. Shandong (1914–1922) and northern Sakhalin (1920–1925) aren't shown: no moment falls in those years.
+- **T1: cameras fitted above the caption** (`tlkit.view(w, s, e, n)`), because the story's bar covers the bottom ~40%
+  of a phone's map. Japan's views use it; Germany's were set by eye and left alone.
+- **T1: names stay on screen.** A state's name isn't drawn off the map's edge or under the story's bar; it moves to a
+  spot nearby, or is left out. A marker's label flips to the left of its icon at the map's right edge.
+- **T1: pieces of small islands are drawn without an outline** (`isl=1`): Okinawa, Amami, Ogasawara, the Kurils and the
+  mandate. The white outline that separates neighbouring states covered their fill.
+- **T1 Japan: 23 moments, about 1¾ minutes** (the same reason as Germany's).
+
 ## Waiting for data
 
 ## Problems
@@ -68,6 +102,9 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   - 144 "British Empire" includes Hanover 1820–1839.
   - 797 is Neuchâtel (Prussian 1815–1857).
   - Dates are sometimes a year out.
+- **Cliopatria has no Japan 1946–1952.** The "Empire of Japan" (391) ends in 1945 and "Japan" (620) starts in 1953, so
+  the time machine's own map shows Japan empty in those years. The Japan story draws its own pieces, so it isn't
+  affected. Cliopatria's Empire of Japan also takes in Manchukuo and the occupied lands (the story splits them out).
 
 ## Per item
 
@@ -133,3 +170,27 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   (see "Decisions to check"). `timelines` covers `de` (bar, stops, arrows, Play).
 - Checked in the real app with screenshots at 1834, 1919, 1938, 1942 (both moments), 1945, 1947, 1949, 1961 and 1990, in
   light and dark mode, and on the Nazi Germany card (flag, note, credit).
+
+### T1 Japan (2026-12-19)
+
+- **Story `japan`, "Japan, 1868–1990"** (`tools/timelines/japan.py`, 60 KB, 23 moments). It runs from the Meiji
+  Restoration through Hokkaidō (1869), the Kurils (1875), Ryukyu (1879), Taiwan (1895), the Russo-Japanese War and the
+  Korean protectorate (1905), Korea's annexation (1910) and the South Seas Mandate (1919). Then come Manchukuo (1932),
+  the war in China and Nanjing (1937), Pearl Harbor (1941), the greatest extent and Midway (1942), Saipan and Leyte
+  (1944), Iwo Jima and Okinawa, the atomic bombs (radiation symbols), and the surrender (white flag). After the war: the
+  occupation and the 1947 constitution, independence in 1952 (Okinawa and Ogasawara under US rule), the Shinkansen and
+  the Olympics (1964), Ogasawara (1968) and Okinawa (1972) returned, the Walkman (1979) and the bubble (1990). It opens
+  from Japan's Learning card and the "Stories and timelines" list.
+- **Engine changes:** moments within a year, cameras fitted above the caption (`tlkit.view`), names kept on screen,
+  marker labels that flip at the edge, island pieces with no outline, and a `clip="50"` option for pieces with islands
+  or a close-up coast (`tlkit.tidy`).
+- **Facts** checked against Wikipedia's articles on the bombings, Nanjing, the 1875 treaty, the Ryukyu Kingdom, Hokkaidō,
+  the Bonin and Amami Islands, the Okinawa reversion, the South Seas Mandate, Kwantung, Manchukuo and the bubble (cited
+  in the module's docstring). One claim was dropped: "the world's second-largest economy by 1968", which the sources
+  don't agree on.
+- **Tests:** stories 18/18 alone (Japan's layer 7.3 ms at worst, a whole frame 33.7 ms), timelines 49/49. One quick-set
+  run (3 pages at a time) failed Japan's whole frame: 66 ms at the 1942 globe view, where the time machine alone
+  draws in 22–47 ms. The wartime pieces then moved to the 1:110m land (the story's layer there 6 ms), and the suite
+  passes. **The whole-frame check can still fail under the quick set's parallel load:** that is the time machine's own
+  frame. Checked in the real app with screenshots of every moment and of the "Occupied by Japan" card (flag, note,
+  credit).
