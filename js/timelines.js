@@ -78,15 +78,20 @@
     clearInterval(timer); timer = null;
     $("tlPlay").textContent = "▶"; $("tlPlay").setAttribute("aria-label", "Play the timeline");
   }
-  // the borders that existed in year y: between parts in different units (or a unit and land not yet formed)
+  // the borders that existed in year y: between parts in different units (or a unit and land not yet formed), and the
+  // file's own lines for that year (borders inside a part: Baden-Württemberg's three Länder of 1945–1952, divided Berlin)
+  const lineCoords = g => (g.type === "LineString" ? [g.coordinates] : g.coordinates);
   function bordersAt(y) {
     const geo = api.geo();
     const test = (a, b) => { const ua = unitKey(a, y), ub = unitKey(b, y); return ua !== ub && (ua !== null || ub !== null); };
-    if (geo.bordersWhere) return geo.bordersWhere(test);
-    if (!T.pairs) return null;
-    const by = id => geo.byIso[id];
-    return { type: "MultiLineString", coordinates: T.pairs.filter(([a, b]) => test(by(a), by(b)))
-      .flatMap(([, , g]) => (g.type === "LineString" ? [g.coordinates] : g.coordinates)) };
+    const extra = (T.lines || []).filter(([a, b]) => a <= y && y < b).flatMap(([, , g]) => lineCoords(g));
+    let base;
+    if (geo.bordersWhere) base = geo.bordersWhere(test);
+    else if (T.pairs) {
+      const by = id => geo.byIso[id];
+      base = { type: "MultiLineString", coordinates: T.pairs.filter(([a, b]) => test(by(a), by(b))).flatMap(([, , g]) => lineCoords(g)) };
+    } else return null;
+    return extra.length ? { type: "MultiLineString", coordinates: lineCoords(base).concat(extra) } : base;
   }
   function labelParts(y) {
     const esc = api.esc;
@@ -241,7 +246,15 @@
   const tmYear = () => (GG.TimeMachine ? GG.TimeMachine.year : 0);
   function prep(t) {
     const H = t.holders || {};
-    const pieces = (t.pieces ? t.pieces.features : []).map(f => ({ f, b: d3.geoBounds(f), c: d3.geoCentroid(f), a: d3.geoArea(f) }));
+    if (t.pieces && GG.fixWinding) GG.fixWinding(t.pieces);
+    // (a piece's name goes on its biggest polygon: the middle of a scattered piece can fall outside it)
+    const labelAt = f => {
+      const g = f.geometry; if (g.type !== "MultiPolygon") return d3.geoCentroid(f);
+      let best = null, ba = -1;
+      g.coordinates.forEach(c => { const p = { type: "Polygon", coordinates: c }, a = d3.geoArea(p); if (a > ba) { ba = a; best = p; } });
+      return d3.geoCentroid(best);
+    };
+    const pieces = (t.pieces ? t.pieces.features : []).map(f => ({ f, b: d3.geoBounds(f), c: labelAt(f), a: d3.geoArea(f) }));
     const pol = new Map();
     (t.pol || []).forEach(([p, k, a, b]) => { if (!pol.has(p)) pol.set(p, []); pol.get(p).push([a, b === undefined ? null : b, k]); });
     return { ...t, H, pieces, polMap: pol };
@@ -255,15 +268,36 @@
     return Object.keys(S.T.H).filter(k => on.has(k));
   }
   function legend(y) {
+    if (!S.T) return; // (the story ended while the year loaded)
     const html = activeHolders(y).map(k => {
       const H = S.T.H[k], fl = flagOf(H, y);
       return `<span class="stchip"><i style="background:${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.n)}</span>`;
     }).join("");
     if ($("stLegend").innerHTML !== html) $("stLegend").innerHTML = html;
   }
+  // the holders with land in year y (from the file alone: the time machine may not have reached y yet)
+  function holdersIn(y) {
+    const on = new Set();
+    S.T.pieces.forEach(p => { const k = holderAt(p.f.properties.held, y); if (k) on.add(k); });
+    S.T.polMap.forEach(h => { const k = holderAt(h, y); if (k) on.add(k); });
+    return on;
+  }
+  // the flags shown beside a moment's caption: of each state that first appears then, or whose flag has changed since the
+  // moment before (dated and in context, as Timelines.md asks)
+  function freshFlags(i) {
+    const T = S.T, s = T.stops[i], y0 = i ? T.stops[i - 1].y : null;
+    const before = i ? holdersIn(y0) : new Set(), seen = new Set(), out = [];
+    holdersIn(s.y).forEach(k => {
+      const H = T.H[k], fl = flagOf(H, s.y);
+      if (!fl || seen.has(fl) || (before.has(k) && flagOf(H, y0) === fl)) return;
+      seen.add(fl); out.push([fl, H.n]);
+    });
+    return out.slice(0, 4);
+  }
   function caption(i) {
     const s = S.T.stops[i];
-    $("stCap").innerHTML = `<b>${fmtYear(s.y)}</b> ${escH(s.t)}`;
+    const flags = freshFlags(i).map(([fl, n]) => `<img class="stflag" src="data/flags/hist/${escH(fl)}.webp" alt="Flag of ${escH(n)}" title="Flag of ${escH(n)}">`).join("");
+    $("stCap").innerHTML = `<b>${fmtYear(s.y)}</b> ${flags}${escH(s.t)}`;
     $("stRange").value = i;
     $("stPrev").disabled = i === 0; $("stNext").disabled = i === S.T.stops.length - 1;
   }
@@ -326,7 +360,6 @@
     const T = S.T; if (!T) return;
     const y = tmYear(), TM = GG.TimeMachine;
     ctx.save();
-    ctx.beginPath(); path({ type: "FeatureCollection", features: TM.api.geo().f110 }); ctx.clip();
     const fillAs = (k, draw) => {
       const H = T.H[k]; if (!H) return;
       ctx.beginPath(); draw();
@@ -338,34 +371,58 @@
       }
       ctx.globalAlpha = 0.95; ctx.lineWidth = 0.8; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke();
     };
-    // the states drawn as Cliopatria has them (`pol`), then the story's own pieces on top
-    if (T.polMap.size) TM.rows.forEach(r => { const h = T.polMap.get(r.p); const k = h && holderAt(h, y); if (k) fillAs(k, () => path(r.g)); });
-    const big = new Map(); // holder -> its biggest piece on screen (for its name)
+    // the states drawn as Cliopatria has them (`pol`, cut to the map's land), then the story's own pieces on top (the
+    // builder cuts those to the same land already, so they need no clip: a clip of the whole world's land each frame was
+    // most of the layer's cost)
+    const polRows = T.polMap.size ? TM.rows.filter(r => { const h = T.polMap.get(r.p); return h && holderAt(h, y); }) : [];
+    if (polRows.length) {
+      ctx.save();
+      ctx.beginPath(); path({ type: "FeatureCollection", features: TM.api.geo().f110 }); ctx.clip();
+      polRows.forEach(r => fillAs(holderAt(T.polMap.get(r.p), y), () => path(r.g)));
+      ctx.restore();
+    }
+    const big = new Map(); // holder -> its biggest piece (on the globe: each area is worked out once), for its name
     T.pieces.forEach(p => {
       const k = holderAt(p.f.properties.held, y); if (!k) return;
       fillAs(k, () => path(p.f));
-      const a = path.area(p.f);
-      if (!big.has(k) || big.get(k).a < a) big.set(k, { a, c: p.c });
+      if (!big.has(k) || big.get(k).ga < p.a) big.set(k, { ga: p.a, c: p.c, g: p.f });
     });
-    if (T.polMap.size) TM.rows.forEach(r => { const h = T.polMap.get(r.p); const k = h && holderAt(h, y); if (!k) return; const a = path.area(r.g); if (!big.has(k) || big.get(k).a < a) { if (!r.c) r.c = d3.geoCentroid(r.g); big.set(k, { a, c: r.c }); } });
+    if (T.polMap.size) TM.rows.forEach(r => {
+      const h = T.polMap.get(r.p); const k = h && holderAt(h, y); if (!k) return;
+      if (r.ga === undefined) { r.ga = d3.geoArea(r.g); r.c = d3.geoCentroid(r.g); }
+      if (!big.has(k) || big.get(k).ga < r.ga) big.set(k, { ga: r.ga, c: r.c, g: r.g });
+    });
     ctx.restore(); ctx.globalAlpha = 1;
-    // names: each holder once, on its biggest piece, if there's room
+    // the moment's markers and their labels come first (where they are matters); then each holder's name once, on its
+    // biggest piece, biggest first, if there's room and it doesn't cover a label already placed
     ctx.font = "600 12px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
-    big.forEach((b, k) => {
-      if (b.a < 900) return;
-      const p = pt(b.c); if (!p) return;
-      const name = T.H[k].short || T.H[k].n;
-      if (ctx.measureText(name).width > Math.sqrt(b.a) * 2.2) return;
-      ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]);
-      ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
-    });
-    // the moment's own labels and markers
+    const boxes = [], hits = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     const age = performance.now() - S.shownAt;
-    markersNow().forEach(([m, fresh]) => {
-      const p = pt([m[1], m[2]]); if (!p) return;
+    const marks = markersNow().map(([m, fresh]) => {
+      const p = pt([m[1], m[2]]); if (!p) return null;
       const s = fresh && age < 900 ? 1 + 0.6 * Math.sin(Math.PI * age / 900) : 1;
-      drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark);
+      const lw = m[3] && m[0] !== "flag" ? ctx.measureText(m[3]).width : 0;
+      boxes.push(m[0] === "label" ? [p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9] : [p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 6 + lw, p[1] + ICON + 2]);
+      return [m, p, s];
+    }).filter(Boolean);
+    [...big.entries()].map(([k, b]) => { b.a = path.area(b.g); return [k, b]; }).sort((x, y) => y[1].a - x[1].a).forEach(([k, b]) => {
+      if (b.a < 900) return;
+      const p0 = pt(b.c); if (!p0) return;
+      const name = T.H[k].short || T.H[k].n, w = ctx.measureText(name).width;
+      if (w > Math.sqrt(b.a) * 2.2) return;
+      // its middle, or, if a label is there already, a spot nearby that's still on the piece
+      const s = w * 0.6;
+      for (const [dx, dy] of [[0, 0], [0, 22], [0, -22], [0, 44], [0, -44], [s, 0], [-s, 0], [s, 30], [-s, 30], [s, -30], [-s, -30]]) {
+        const p = [p0[0] + dx, p0[1] + dy], box = [p[0] - w / 2 - 3, p[1] - 9, p[0] + w / 2 + 3, p[1] + 9];
+        if (hits(box)) continue;
+        if (dx || dy) { const ll = proj.invert && proj.invert(p); if (!ll || !d3.geoContains(b.g, ll)) continue; }
+        boxes.push(box);
+        ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]);
+        ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
+        break;
+      }
     });
+    marks.forEach(([m, p, s]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark));
   }
   const ICON = 9; // half an icon's size, px
   function drawMarker(ctx, kind, x, y, s, label, dark) {
@@ -456,8 +513,14 @@
     $("lcMain").innerHTML = rows.map(([a, b]) => `<dt>${escH(a)}</dt><dd>${escH(b)}</dd>`).join("") +
       `<p class="lcnote">${escH(H.note || T.note || "Borders are approximate.")}</p>`;
     $("lcMore").innerHTML = H.flagNote ? `<p class="dspnote">${escH(H.flagNote)}</p>` : "";
+    if (fl) flagCredits().then(c => { // (the flag's author and licence, from Wikimedia Commons)
+      const x = c[fl];
+      if (x && $("lcName").textContent === H.n) $("lcMore").insertAdjacentHTML("beforeend", `<p class="flagcredit">Flag: ${escH([x.artist && x.artist.length < 80 ? x.artist : "", x.licence].filter(Boolean).join(" · "))} (<a href="${escH(x.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>)</p>`);
+    });
     GG.TimeMachine.api.cardShown();
   }
+  let creditsP = null;
+  const flagCredits = () => creditsP || (creditsP = getJSON("data/flags/hist/credits.json").catch(() => { creditsP = null; return {}; }));
 
   async function start(id, opts = {}) {
     const TM = GG.TimeMachine;

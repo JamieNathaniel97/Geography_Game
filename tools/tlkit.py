@@ -89,6 +89,14 @@ def land():
     return union(list(_world().values()))
 
 
+@functools.cache
+def land110():
+    """The world map's 1:110m land: the time machine clips every story to it, so a story's pieces need no finer coast."""
+    import geopandas as gpd
+    w = gpd.read_file(ROOT / "data" / "world-110m.json", layer="countries")
+    return union([polygonal(g) for g in w.geometry.values])
+
+
 # ----- Natural Earth's provinces -----
 
 @functools.cache
@@ -99,7 +107,7 @@ def _admin1():
 
 def admin1_names(a3):
     a = _admin1()
-    return sorted(a[a["adm0_a3"] == a3]["name"].tolist())
+    return sorted(n for n in a[a["adm0_a3"] == a3]["name"].tolist() if isinstance(n, str))
 
 
 def admin1(a3, names, grow=0.06):
@@ -235,16 +243,22 @@ def rounded(geom, nd=2):
 
 
 def tidy(g, tol=0.02, nd=2, clip=True):
-    """A piece ready to write: cut to the world's land (clip) or not, simplified (tol degrees), on a 10^-nd grid."""
+    """A piece ready to write: cut to the world's land (clip True: the 1:50m land; clip "110": the 1:110m land the time
+    machine draws, for stories, whose pieces it draws without a clip of its own; clip "50": the 1:50m land exactly, for a
+    story's piece with a coast that a moment shows close up) or not, simplified (tol degrees), on a 10^-nd grid."""
     g = polygonal(g)
-    if clip:
+    if clip == "110":
+        g = polygonal(g.intersection(land110()))
+    elif clip == "50":
+        g = polygonal(g.intersection(land()))
+    elif clip:
         g = polygonal(g.intersection(land().buffer(0.05)))
     g = polygonal(g.simplify(tol, preserve_topology=True))
     g = polygonal(shapely.set_precision(g, 10 ** -nd))
-    return g
+    return shapely.orient_polygons(g, exterior_cw=True)  # (d3's winding: outer rings clockwise, holes anticlockwise)
 
 
-def piece(pid, name, geom, held, clip=True, tol=0.02, **props):
+def piece(pid, name, geom, held, clip=True, tol=0.02, **props):  # (clip "110" for stories: see tidy)
     """A feature for a land timeline or story: held = [(from, to or None, holder), ...]."""
     g = tidy(geom, tol=tol, clip=clip)
     if g.is_empty:

@@ -306,6 +306,270 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/bohemia-moravia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/credits.json": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/danzig.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/de-1933.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/de-1935.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/de-brg-32.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/de-bwr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/de.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fedca.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/gdr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/habsburg.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/jp-1870.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/jp-army.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/korea-1899.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/manchukuo.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1821.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1823.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1864.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1893.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1916.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx-1934.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mx.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/new-spain.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/prussia-1803.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/qing-1889.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/roc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/saar-1920.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/saar-1947.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/su-1936.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/su.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/texas-1836.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/texas.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1837.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1845.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1846.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1847.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1848.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1851.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1912.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1959.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yucatan.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/hist-countries.json": {
   "sources": [
    "cliopatria",

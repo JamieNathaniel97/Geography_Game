@@ -18,6 +18,21 @@ Clause 2.1.2 asks that end users be bound by terms at least as protective as the
 from Earth mode's credits and from each basin and river card) passes them on: no extraction or redistribution of the data,
 no warranty, no liability of WWF and the other owners.
 
+## Historical flags (timelines and stories)
+
+The flags beside a story's captions, in its legend and on its cards are from Wikimedia Commons, kept in
+`data/flags/hist/` (fetched by `tools/fetch_hist_flags.py`, listed in `tools/hist_flags.py`). Each file's author and
+licence (public domain, CC0, CC BY or CC BY-SA) is in `data/flags/hist/credits.json` and shown on the card of the state
+that flew it.
+
+They include the flags of regimes such as Nazi Germany (its swastika flag), Imperial Japan (the army's rising-sun war
+flag), the Soviet Union, the Confederate States and apartheid South Africa. The user decided on 2026-12-18 that they're
+shown for historical accuracy: each one only as the flag in use at the slider's year, dated, in the context of that
+history, with a note on the card where it needs one. None is used as decoration: not on the splash screen, the icon, a
+menu or a button. Germany's §86a StGB restricts the symbols of banned organisations, but it allows their use for civic
+education, science, research or teaching, and for reporting on history (§86a(3) with §86(4)). This history map shows
+them only in that way. *(A note on intent, not legal advice.)*
+
 ## Others
 
 See `tools/sources.py` for the full list (Natural Earth, NOAA IBTrACS, Cliopatria, Wikidata, geoBoundaries, OpenStreetMap

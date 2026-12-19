@@ -54,7 +54,7 @@
   async function setYear(y, fromSlider) {
     year = Math.max(idx.start, Math.min(idx.end, Math.round(y)));
     const e = eraFor(year), want = year, all = await loadEra(e);
-    if (want !== year) return; // (a later year was asked for while this loaded)
+    if (want !== year || !api) return; // (a later year was asked for while this loaded, or the time machine was closed)
     rows = all.filter(r => r.f <= year && r.t >= year).sort((a, b) => b.a - a.a); // big first, so small ones draw on top
     const i = idx.eras.indexOf(e); if (idx.eras[i + 1]) loadEra(idx.eras[i + 1]); // (the next era, ready for Play)
     if (sel && !rows.some(r => r.p === sel.p)) sel = null;

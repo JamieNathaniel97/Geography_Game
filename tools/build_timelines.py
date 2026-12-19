@@ -18,6 +18,8 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
           UNITS  {key: name}
           COUNT  ("state", "states", "All 50 states") to say how many there are when STOPS has no caption for a year
           PAIRS  True to work out the borders between the map's parts (a map whose file has no border pairs)
+          LINES  [(from, to, line)] (or a function giving them): extra borders drawn in those years, inside a part
+                 (Baden-Württemberg's three Länder of 1945–1952, divided Berlin)
   land:   PIECES  from tlkit.piece(...), TODAY (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
           PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]
@@ -107,6 +109,8 @@ def build(tid):
             d["count"] = list(m.COUNT)
         if getattr(m, "PAIRS", False):
             d["pairs"] = tlkit.shared_borders(tlkit.map_parts(m.MAP))
+        if hasattr(m, "LINES"):
+            d["lines"] = [[a, b, g] for a, b, g in (m.LINES() if callable(m.LINES) else m.LINES)]
     else:
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
