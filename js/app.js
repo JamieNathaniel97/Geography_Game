@@ -862,7 +862,7 @@
   const NATION_REGION = { "N-ENG": "-eng", "N-SCO": "-sco", "N-WAL": "-wal", "N-NIR": "-nir", "N-IRL": "-roi" };
   const ukSet = () => (prefs.ukSet === "ukc" ? "ukc" : "uk");
   // Flag games leave out the counties with no registered flag
-  const inRegion = c => (S.region === "world" || REGIONS[S.region].test(c)) && !(tlOn() && c.info && c.info.year > tlYear)
+  const inRegion = c => (S.region === "world" || REGIONS[S.region].test(c)) && !TLB.hides(c)
     && !(flags() && c.info && c.info.flag === false) && !(caps() && !c.capitals.length);
   const regionCountries = () => geo.countries.filter(inRegion);
 
@@ -888,17 +888,13 @@
   // the airport games' answers, for the list at the end: code -> { ok, given } (given: what was tapped or typed instead)
   const apAnswers = new Map();
   let selected = null;   // naming games: the country whose name or capital is being typed
-  // statehood timeline (US Learning mode): the year shown; states that join that year are highlighted
-  let tlYear = 1959, tlTimer = null, tlKind = "us";
-  // a statehood-style timeline (US, Australia) is showing a year before its end
-  const TL_MAX = { us: 1959, au: 1915, br: 1988, ru: 2023 };
-  const tlOn = () => tlKind !== "ru" && tlYear < TL_MAX[tlKind];
-  const isUnformed = c => tlOn() && !!c.info && c.info.year > tlYear;
-  const tlBorders = new Map(); // year -> borders that existed then (between two states, or a state and land not yet a state)
+  // the timeline under a country's own Learning map (js/timelines.js: the US statehood timeline, Russia's, Nigeria's
+  // state splits...): which parts aren't formed in the year shown, and which change in it (highlighted)
+  const TLB = GG.Timelines.bar;
   // reviewing a finished game: the tapped country is shown in dark green (right), dark red (missed) or blue
   const getState = c => (flashing[c.iso] ? "flash" : finished && c === reviewSel ? (state[c.iso] === "good" ? "goodSel" : state[c.iso] === "bad" ? "badSel" : "sel")
     : c === selected ? "sel" : state[c.iso] ||
-    (tlOn() && c.info && c.info.year === tlYear ? "sel" : null));
+    (TLB.isNew(c) ? "sel" : null));
   // still to answer (Free tap, or a finished naming game: any country in the region); taps near small
   // open countries snap to them
   // once a game is finished every country in the region is open again, for reviewing the answers
@@ -1235,6 +1231,11 @@
   const facts = rows => rows.filter(r => r[1]).map(([k, v, html]) => `<dt>${esc(k)}</dt><dd>${html ? v : esc(v)}</dd>`).join("");
   let learnMore = false;
   function showLearnCard(c) {
+    showLearnCard0(c);
+    const note = TLB.cardNote(c);
+    if (note && !$("learnCard").hidden) $("lcMain").insertAdjacentHTML("afterbegin", note);
+  }
+  function showLearnCard0(c) {
     const i = c.info || {};
     if (i.kind === "Lake") { showLakeCard(c, i); return; }
     if (i.kind === "Feature") { showFeatCard(c, i); return; }
@@ -1925,19 +1926,15 @@
     setLearnMore(learnMore);
     $("learnCard").hidden = false;
   }
-  // a piece of Russia's timeline: when Russia held it and who from (approximate: drawn with today's borders)
-  function showHistoryCard(f) {
-    const pr = f.properties, y = tlYear;
-    const span = ([a, b]) => b === null ? `${a} to today` : `${a}–${b}`;
+  // a plain card (a piece of a land timeline, js/timelines.js: when it was held and who from): no flag, no more facts
+  function simpleCard({ name, sub, rows, note }) {
     $("lcFlag").hidden = true;
-    $("lcName").textContent = pr.name;
-    const st = GG.heldIn(f, y);
-    $("lcSub").textContent = st === "held" ? `Part of Russia in ${y}` : st === "annexed" ? "Annexed by Russia; most countries don't recognise it" : `No longer Russia's in ${y}`;
-    $("lcMain").innerHTML = facts([["Part of Russia", pr.held.map(span).join(", and ")],
-      ["Gained from", pr.from], ["Annexed", pr.annexed ? `${pr.annexed} (not recognised by most countries)` : ""]]);
-    $("lcMain").innerHTML += '<p class="lcnote">Approximate: drawn with today\'s borders, not the old ones.</p>';
+    $("lcName").textContent = name;
+    $("lcSub").textContent = sub;
+    $("lcMain").innerHTML = facts(rows);
+    if (note) $("lcMain").innerHTML += `<p class="lcnote">${esc(note)}</p>`;
     setLearnMore(false); $("lcMore").innerHTML = ""; $("lcMoreBtn").hidden = true;
-    $("focusBtn").hidden = true;
+    $("focusBtn").hidden = true; $("storyBtn").hidden = true;
     $("learnCard").hidden = false;
   }
   // Canada's provinces and territories (2021 census, areas from Statistics Canada)
@@ -2042,7 +2039,7 @@
       + (c && c.credit ? `<p class="hint2">${esc(c.credit)}${c.terms ? ' <a href="terms.html" target="_blank" rel="noopener">Terms of use</a>' : ""}</p>` : "");
     $("lcMoreBtn").hidden = !(rows || text);
   }
-  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
+  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; if (S.data === "world") $("storyBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
   // Focus: a button above the card that opens a country's own map in Learning mode ("Focus on <name> ›").
   // Only the US has its own map so far; the plan is one for every country (PLAN.md).
   // Countries with their own map: the Countries tab in the New game menu and the Focus button both use this list.
@@ -2091,6 +2088,7 @@
     }
     $("focusBtn").hidden = !focusOn;
     if (focusOn) $("focusBtn").textContent = `Focus on ${focusOn.focus} ›`;
+    if (S.data === "world") showStoryBtn(c);
   }
   // the view you left when you focused on a country (per map: the world, or the UK & Ireland countries view),
   // so the back button returns to exactly that, with the country's card open again
@@ -2102,6 +2100,60 @@
     const into = S.data === "world" && FOCUS_INTO[Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k] === focusOn)];
     startGame("explore", (into || focusOn).region, "flat", (into || focusOn).data);
   };
+  // ---------- stories (js/timelines.js, Timelines.md): "▶" a story about the country, on its card on the world map and
+  // on its own Learning map; the list of every timeline and story in More games. Stories play in the time machine; its ✕
+  // comes back to where you were. ----------
+  let storyItem = null, storySeq = 0;
+  const mapIso = d => Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === d && !COUNTRY_MAPS[k].own) || null;
+  async function showStoryBtn(c) {
+    const seq = ++storySeq;
+    storyItem = null; $("storyBtn").hidden = true;
+    if (S.mode !== "explore" || (GG.TimeMachine && GG.TimeMachine.active())) return;
+    const iso = c ? c.iso : isCountryMap(S.data) ? mapIso(S.data) : null;
+    if (!iso) return;
+    const list = await GG.Timelines.storiesOf(iso);
+    if (seq !== storySeq || !list.length || S.mode !== "explore") return;
+    storyItem = list[0];
+    $("storyBtn").textContent = `▶ ${storyItem.title}`;
+    $("storyBtn").setAttribute("aria-label", `Play the story: ${storyItem.title}`);
+    $("storyBtn").hidden = false;
+  }
+  async function playStory(id, comeBack) {
+    const from = comeBack ? { data: S.data, region: S.region, view: main.mode, t: main.t } : null;
+    await openTimeMachine();
+    if (!GG.TimeMachine.active()) return;
+    GG.Timelines.story.start(id, { onExit: from ? () => {
+      GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard();
+      Promise.resolve(startGame("explore", from.region, from.view, from.data)).then(() => main.setTransform(from.t, false));
+    } : null });
+  }
+  $("storyBtn").onclick = () => { if (storyItem) playStory(storyItem.id, true); };
+  // a timeline on a country's own map: that map, in Learning mode (its bar opens by itself)
+  function openMapTimeline(item) {
+    const m = COUNTRY_MAPS[item.subjects[0]] || Object.values(COUNTRY_MAPS).find(x => x.data === item.map);
+    if (!m) return;
+    closeSetup(); showMorePanel(false);
+    startGame("explore", isCountryMap(item.map) ? DATASETS[item.map].region || m.region : m.region, "flat", item.map);
+  }
+  const STORY_GROUPS = [["world", "The world"], ["empire", "Empires"], ["country", "Countries"], ["war", "Wars"]];
+  async function showStoryPanel(on) {
+    $("storyPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("setupTitle").innerHTML = on ? 'Timelines and stories<span class="beta">New</span>' : "More games";
+    if (!on) return;
+    const items = await GG.Timelines.index();
+    const yr = y => GG.Timelines.fmtYear(y);
+    $("storyList").innerHTML = STORY_GROUPS.map(([g, title]) => {
+      const list = items.filter(i => i.group === g);
+      if (!list.length) return "";
+      return `<span class="label">${title}</span>` + list.map(i => `<button type="button" data-id="${esc(i.id)}"><span>${esc(i.title)}<small>${yr(i.min)}–${i.max >= 2023 && i.kind === "land" ? "today" : yr(i.max)} · ${i.kind === "story" ? "story" : "timeline on its map"}</small></span> <small>›</small></button>`).join("");
+    }).join("") || '<p class="hint2">None yet.</p>';
+  }
+  $("storyOpen").onclick = () => showStoryPanel(true);
+  $("storyList").addEventListener("click", async e => {
+    const b = e.target.closest("button[data-id]"); if (!b) return;
+    const item = (await GG.Timelines.index()).find(i => i.id === b.dataset.id); if (!item) return;
+    if (item.kind === "story") { closeSetup(); showMorePanel(false); playStory(item.id, false); } else openMapTimeline(item);
+  });
   $("worldBtn").onclick = () => {
     // (counties go back to the UK & Ireland countries view, unless Ireland was opened straight from the world map)
     const irlFromWorld = /-ire$/.test(S.region) && !viewBefore.ukn;
@@ -2159,97 +2211,8 @@
     NT: "Native title over the whole area", NTP: "Native title in parts of this area", IPA: "Indigenous Protected Area" };
 
 
-  // ---------- statehood timeline (US Learning mode) ----------
-  // Drag through 1787 to 1959: states not yet in the Union are grey, the ones joining that year are highlighted.
-  // Play steps through each year a state joined.
-  // Russia: 1300 to today (2023 = today: the plain map; the stops come from data/ru-history.json)
-  let ruHist = null;
-  // Australia: colonies split from New South Wales, then Federation and the territories (Australia_plan.md)
-  const AU_TL = { 1788: "New South Wales, the first colony (the First Fleet)", 1825: "Van Diemen's Land (Tasmania) splits from New South Wales",
-    1829: "The Swan River Colony (Western Australia), a free settlement", 1836: "South Australia, a free colony with no convicts",
-    1851: "Victoria splits from New South Wales", 1859: "Queensland splits from New South Wales",
-    1901: "Federation: the six colonies become the states of Australia",
-    1911: "The Northern Territory (from South Australia) and the ACT (from New South Wales)",
-    1915: "Jervis Bay Territory: a seaport for Canberra" };
-  // Brazil: how today's states formed (Brazil_plan.md), from the first captaincies to the 1988 constitution
-  const BR_TL = { 1534: "The first captaincies: Bahia, Maranhão and Pernambuco", 1565: "Rio de Janeiro founded",
-    1616: "Grão-Pará, at the mouth of the Amazon", 1709: "São Paulo", 1720: "Minas Gerais, in the gold rush",
-    1748: "Goiás and Mato Grosso", 1760: "Rio Grande do Sul", 1799: "Ceará and Paraíba split off", 1810: "Espírito Santo",
-    1811: "Piauí", 1817: "Alagoas and Rio Grande do Norte split off", 1820: "Sergipe", 1821: "Santa Catarina",
-    1850: "Amazonas", 1853: "Paraná", 1960: "Brasília, the new capital: the Federal District", 1962: "Acre becomes a state",
-    1979: "Mato Grosso do Sul splits from Mato Grosso", 1982: "Rondônia becomes a state",
-    1988: "The new constitution: Amapá, Roraima and Tocantins" };
-  const TL_CAPTIONS = { au: AU_TL, br: BR_TL };
-  function setRuTimeline(year) {
-    tlYear = year;
-    $("tlRange").value = year;
-    const today = year >= TL_MAX.ru;
-    const stop = ruHist ? ruHist.stops.filter(s => s[0] <= year).pop() : null;
-    $("tlLabel").innerHTML = today ? "<b>Today</b> Drag back through Russia's history"
-      : `<b>${year}</b> ${stop ? esc(stop[0] === year ? stop[1] : `No change since ${stop[0]}`) : ""}`;
-    $("tlLegend").hidden = today;
-    main.setHistory(today || !ruHist ? null : { fc: ruHist, year });
-    if (!today) hideLearnCard();
-  }
-  function setTimeline(year) {
-    if (tlKind === "ru") { setRuTimeline(year); return; }
-    tlYear = year;
-    $("tlRange").value = year;
-    const states = geo.countries.filter(c => c.info && c.info.year <= year);
-    const joined = states.filter(c => c.info.year === year).sort((a, b) => a.info.order - b.info.order);
-    const n = states.length;
-    const note = joined.length ? `${joined.map(c => c.name).join(", ")} joined` : "";
-    if (TL_CAPTIONS[tlKind]) {
-      const caps = TL_CAPTIONS[tlKind], stop = Object.keys(caps).map(Number).filter(y => y <= year).pop();
-      $("tlLabel").innerHTML = `<b>${year}</b> ${esc(stop === year ? caps[year] : `No change since ${stop}`)}`;
-    } else $("tlLabel").innerHTML = `<b>${year}</b> ${n === 50 ? "All 50 states" : `${n} state${n === 1 ? "" : "s"}`}${note ? " · " + esc(note) : ""}`;
-    if (year >= TL_MAX[tlKind] || !geo.bordersWhere) main.setBordersOverride(null);
-    else {
-      if (!tlBorders.has(year)) tlBorders.set(year, geo.bordersWhere((a, b) => (a && a.info.year <= year) || (b && b.info.year <= year)));
-      main.setBordersOverride(tlBorders.get(year));
-    }
-    redraw();
-  }
-  function stopTimeline() { clearInterval(tlTimer); tlTimer = null; $("tlPlay").textContent = "▶"; $("tlPlay").setAttribute("aria-label", "Play the timeline"); }
-  function showTimeline(on, kind = "us") {
-    stopTimeline();
-    tlKind = kind;
-    $("timeline").hidden = !on;
-    $("timeline").classList.toggle("tl2", kind === "ru");
-    $("tlLegend").hidden = true;
-    $("mapwrap").classList.toggle("hastl", on);
-    tlYear = TL_MAX[kind]; // at its end: a switched-off timeline mustn't hide parts formed later (Brazil's 1988 states)
-    main.setBordersOverride(null);
-    main.setHistory(null);
-    const r = $("tlRange");
-    r.min = kind === "ru" ? 1300 : kind === "au" ? 1788 : kind === "br" ? 1534 : 1787; r.max = TL_MAX[kind];
-    $("tlPrev").setAttribute("aria-label", kind === "ru" ? "Previous change" : "Previous state to join");
-    $("tlNext").setAttribute("aria-label", kind === "ru" ? "Next change" : "Next state to join");
-    if (on && kind === "ru" && !ruHist) GG.loadRUHistory().then(h => { ruHist = h; if (tlKind === "ru") setTimeline(+r.value); }).catch(() => {});
-    if (on) setTimeline(TL_MAX[kind]);
-  }
-  $("tlRange").addEventListener("input", e => { stopTimeline(); setTimeline(+e.target.value); });
-  // the arrows jump to the previous or next year a state joined
-  const joinYears = () => tlKind === "ru" ? (ruHist ? ruHist.stops.map(s => s[0]).concat(TL_MAX.ru) : [TL_MAX.ru])
-    : TL_CAPTIONS[tlKind] ? Object.keys(TL_CAPTIONS[tlKind]).map(Number)
-    : [...new Set(geo.countries.map(c => c.info.year))].sort((a, b) => a - b);
-  const tlMin = () => +$("tlRange").min, tlMax = () => TL_MAX[tlKind];
-  $("tlPrev").onclick = () => { stopTimeline(); const y = joinYears().filter(y => y < tlYear).pop(); setTimeline(y || tlMin()); };
-  $("tlNext").onclick = () => { stopTimeline(); const y = joinYears().find(y => y > tlYear); setTimeline(y || tlMax()); };
-  $("tlPlay").onclick = () => {
-    if (tlTimer) { stopTimeline(); return; }
-    const years = joinYears();
-    let i = tlYear >= tlMax() ? 0 : years.findIndex(y => y > tlYear);
-    if (i < 0) i = 0;
-    setTimeline(years[i]);
-    $("tlPlay").textContent = "❚❚"; $("tlPlay").setAttribute("aria-label", "Pause the timeline");
-    tlTimer = setInterval(() => {
-      i++;
-      if (i >= years.length) { stopTimeline(); return; }
-      setTimeline(years[i]);
-      if (i === years.length - 1) stopTimeline();
-    }, tlKind === "ru" ? 1100 : 700);
-  };
+  // ---------- timelines (js/timelines.js): the bar under a country's own Learning map ----------
+  // (the US statehood timeline, Australia's, Brazil's and Russia's moved to data/timelines/ on 2026-12-19)
 
   // ---------- stats page ----------
   const MODE_NAMES = { find: "Find countries", name: "Name countries", findcap: "Find by capital", namecap: "Name capitals",
@@ -2530,10 +2493,10 @@
     }
     if (S.mode === "hist" && view === main && GG.History) return GG.History.onPoint(view, x, y);
     if (view === main && GG.TimeMachine && GG.TimeMachine.active()) return GG.TimeMachine.onPoint(view, x, y); // (the time machine: a state's card)
-    // Russia's timeline: a tap shows when that land was Russia's
+    // a land timeline (Russia's): a tap shows when that land was held, and from whom
     if (view === main && main.history) {
       const f = main.historyAt(x, y);
-      if (f) { showHistoryCard(f); return true; }
+      if (f) { TLB.historyCard(f); return true; }
     }
     if (!S.magnify || view !== main) return false;
     const ll = main.lonLatAt(x, y);
@@ -2878,7 +2841,7 @@
   }
   $("moreBtn").onclick = () => {
     $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
-    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = $("hcPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
+    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = $("hcPanel").hidden = $("storyPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
   $("moreBack").onclick = () => {
@@ -2886,6 +2849,7 @@
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
     if (!$("lkPanel").hidden) { showLakePanel(false); return; }
     if (!$("hcPanel").hidden) { showHCPanel(false); return; }
+    if (!$("storyPanel").hidden) { showStoryPanel(false); return; }
     showMorePanel(false);
   };
   // ---------- Airport codes (Misc_games.md, idea_01): the game, Easy / Hard / Capitals, the rounds, location dots ----------
@@ -3296,6 +3260,7 @@
     if (shown("inset")) { closeInset(); return true; }
     if (shown("layerPanel")) { GG.Earth.closePanel(); return true; }
     if (shown("learnCard")) { $("lcClose").click(); return true; }
+    if (shown("stBar")) { $("stQuit").click(); return true; } // a story: closed (back to where it was opened)
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world
     if (S.mode !== "explore" && S.mode !== "earth") { openSetup(); return true; } // in a game: the menu
@@ -3447,7 +3412,7 @@
     goTo(region, false);
     hideLearnCard();
     $("reviewBar").hidden = true; reviewSel = null;
-    showTimeline(mode === "explore" && ["us", "ru", "au", "br"].includes(data), ["ru", "au", "br"].includes(data) ? data : "us");
+    TLB.openFor(mode === "explore" && isCountryMap(data) ? data : null).then(() => showStoryBtn());
     showReserves();
     if (mode !== "nameflag") hideFlagGrid();
     if (mode === "explore" || mode === "earth") { Object.keys(state).forEach(k => delete state[k]); selected = null; startTime = 0; clearInterval(clockTimer); tickClock(); show(); } else newGame();
@@ -3483,9 +3448,10 @@
         if (d) { showDisputeCard(d); main.selDispute = d; main.selGrey = null; } else { showTerritoryCard(t); main.selDispute = null; main.selGrey = f.id; }
         redraw(); return true;
       },
-      isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, isUnformed,
+      isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, tlFill: c => TLB.fill(c),
       dotShown: c => S.apDots || finished || !!state[c.iso] || apShown.has(c) });
     main.lookAt(15, 25, 120, false);
+    TLB.init({ main, geo: () => geo, mapKey: () => S.data, redraw, hideCard: hideLearnCard, esc, simpleCard });
     GG.Earth.init({ card: earthCard, cardMore: text => earthCardMore(text), hideCard: hideLearnCard, toast, setBorders });
     buildRegionButtons();
     GG.debug = { main, geo, startGame, preload: d => DATASETS[d].load(), inset: () => insetView,

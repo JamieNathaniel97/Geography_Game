@@ -1,0 +1,278 @@
+"""Shapes and helpers for the timelines and stories (Timelines.md; tools/build_timelines.py builds them).
+
+Every piece of a land timeline or story is made from shapes already in the app or its downloads, so its coast and borders
+line up with the map it's drawn on:
+    country(a3)              a country of the world map (data/world-50m.json, its ISO3 code; "T-..." codes are the grey
+                             territories, as the world map has them)
+    admin1(a3, names)        provinces of one country (Natural Earth 1:10m admin 1, public domain; tools/downloads/ne10)
+    part(map, ids)           parts of one of the app's own country maps (data/<map>-*.json)
+    polity(no, year)         a state as Cliopatria draws it in that year (data/history: the time machine's map, CC BY 4.0)
+    box(w, s, e, n)          a lon/lat box, to cut a shape (shapely's intersection / difference)
+    union(*gs)               shapes joined
+    land()                   all the world map's land (pieces are cut to it: the time machine clips to the same land)
+A piece is written with piece(id, name, geom, held, **props): held is [(from, to or None, holder key), ...], each the
+years [from, to) a holder held it (to = the year it was lost).
+
+Packed with tools/geopack.py; js/geo.js GG.unpack reads it.
+"""
+import functools
+import json
+import pathlib
+import sys
+
+import shapely
+from shapely.geometry import box as _box, mapping, shape
+from shapely.ops import unary_union
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import geopack  # noqa: E402
+
+NE10 = ROOT / "tools" / "downloads" / "ne10"
+
+
+def polygonal(g):
+    """Only the areas of a shape (a collection's points and lines dropped), valid."""
+    if g is None or g.is_empty:
+        return shapely.Polygon()
+    g = shapely.make_valid(g)
+    if g.geom_type in ("Polygon", "MultiPolygon"):
+        return g
+    if hasattr(g, "geoms"):
+        ps = [p for x in g.geoms for p in (x.geoms if x.geom_type == "MultiPolygon" else [x]) if x.geom_type in ("Polygon", "MultiPolygon")]
+        return unary_union(ps) if ps else shapely.Polygon()
+    return shapely.Polygon()
+
+
+def box(w, s, e, n):
+    return _box(w, s, e, n)
+
+
+def union(*gs):
+    flat = []
+    for g in gs:
+        flat.extend(g if isinstance(g, (list, tuple)) else [g])
+    return polygonal(unary_union([g for g in flat if g is not None and not g.is_empty]))
+
+
+# ----- the world map's countries (ISO3 -> the world map's numeric id) -----
+
+@functools.cache
+def _countries():
+    return json.loads((ROOT / "data" / "countries.json").read_text(encoding="utf8"))
+
+
+@functools.cache
+def _world():
+    import geopandas as gpd
+    w = gpd.read_file(ROOT / "data" / "world-50m.json", layer="countries")
+    out = {}
+    for i, g in zip(w["id"], w.geometry.values):
+        g = polygonal(g)
+        out[str(i)] = union(out[str(i)], g) if str(i) in out else g
+    return out
+
+
+def country(a3):
+    """A country of the world map by its ISO3 code (or a grey territory's world-map id, "T-...")."""
+    W = _world()
+    if a3 in W:
+        return W[a3]
+    ids = {c["iso"]: c["id"] for c in _countries()}
+    if a3 not in ids:
+        raise KeyError(f"no country {a3} on the world map")
+    return W[ids[a3]]
+
+
+@functools.cache
+def land():
+    return union(list(_world().values()))
+
+
+# ----- Natural Earth's provinces -----
+
+@functools.cache
+def _admin1():
+    import geopandas as gpd
+    return gpd.read_file(NE10 / "ne_10m_admin_1_states_provinces.geojson")
+
+
+def admin1_names(a3):
+    a = _admin1()
+    return sorted(a[a["adm0_a3"] == a3]["name"].tolist())
+
+
+def admin1(a3, names, grow=0.06):
+    """These provinces of one country (Natural Earth names, as admin1_names lists them), grown a little out to sea (the
+    world map's coast is simpler) but not into the country's other provinces."""
+    a = _admin1()
+    rows = a[a["adm0_a3"] == a3]
+    have = set(rows["name"])
+    missing = [n for n in names if n not in have]
+    if missing:
+        raise KeyError(f"{a3}: no province {missing}; it has {sorted(have)}")
+    mine = union([polygonal(g) for n, g in zip(rows["name"], rows.geometry.values) if n in names])
+    if not grow:
+        return mine
+    others = union([polygonal(g) for n, g in zip(rows["name"], rows.geometry.values) if n not in names])
+    return polygonal(mine.buffer(grow).difference(others))
+
+
+# ----- the app's own country maps -----
+
+def _map_file(m):
+    for pat in (f"{m}-states.json", f"{m}-provinces.json", f"{m}-regions.json", f"{m}-counties.json"):
+        p = ROOT / "data" / pat
+        if p.exists():
+            return p
+    raise FileNotFoundError(f"no shapes file for the map {m}")
+
+
+@functools.cache
+def map_parts(m):
+    """{part id: shape} of one of the app's country maps."""
+    p = _map_file(m)
+    if m == "us":  # (a topology: us-atlas)
+        import geopandas as gpd
+        w = gpd.read_file(p, layer="states")
+        return {str(i): polygonal(g) for i, g in zip(w["id"], w.geometry.values)}
+    fc = geopack.load(p)
+    out = {}
+    for f in fc["features"]:
+        g = polygonal(shape(f["geometry"]))
+        out[f["id"]] = union(out[f["id"]], g) if f["id"] in out else g
+    return out
+
+
+def part(m, ids):
+    P = map_parts(m)
+    missing = [i for i in ids if i not in P]
+    if missing:
+        raise KeyError(f"{m}: no part {missing}")
+    return union([P[i] for i in ids])
+
+
+# ----- Cliopatria (the time machine's states) -----
+
+@functools.cache
+def _clio_index():
+    return json.loads((ROOT / "data" / "history" / "index.json").read_text(encoding="utf8"))
+
+
+@functools.cache
+def _clio_arcs():
+    d = json.loads((ROOT / "data" / "history" / "arcs.json").read_text(encoding="utf8"))
+    out = []
+    for q in d["arcs"]:
+        pts, x, y = [], 0, 0
+        for i in range(0, len(q), 2):
+            x += q[i]
+            y += q[i + 1]
+            pts.append((x * d["grid"], y * d["grid"]))
+        out.append(pts)
+    return out
+
+
+@functools.cache
+def _clio_era(fname):
+    return json.loads((ROOT / "data" / "history" / fname).read_text(encoding="utf8"))["rows"]
+
+
+def _clio_shape(polys):
+    arcs = _clio_arcs()
+    out = []
+    for poly in polys:
+        rings = []
+        for ring in poly:
+            pts, i = [], 0
+            for d in ring:
+                i += d
+                a = arcs[i] if i >= 0 else list(reversed(arcs[~i]))
+                pts.extend(a[:-1])
+            if len(pts) >= 3:
+                pts.append(pts[0])
+                rings.append(pts)
+        if rings:
+            out.append(shapely.Polygon(rings[0], rings[1:]))
+    return polygonal(shapely.MultiPolygon(out) if out else shapely.Polygon())
+
+
+def polity_names(pattern):
+    """[(number, name, from, to)] of Cliopatria's states whose name matches (a regular expression)."""
+    import re
+    P = _clio_index()["polities"]
+    return [(i, p["n"], p["from"], p["to"]) for i, p in enumerate(P) if re.search(pattern, p["n"])]
+
+
+def polity(no, year):
+    """Cliopatria's shape for state `no` in `year` (empty if it has none then)."""
+    idx = _clio_index()
+    for e in idx["eras"]:
+        if e["from"] <= year <= e["to"]:
+            for p, f, t, a, polys in _clio_era(e["file"]):
+                if p == no and f <= year <= t:
+                    return _clio_shape(polys)
+    return shapely.Polygon()
+
+
+def polity_years(no):
+    """The years Cliopatria's shape for state `no` changes: [(from, to)] of each of its rows."""
+    out = []
+    for e in _clio_index()["eras"]:
+        for p, f, t, a, polys in _clio_era(e["file"]):
+            if p == no:
+                out.append((f, t))
+    return sorted(set(out))
+
+
+# ----- writing -----
+
+def rounded(geom, nd=2):
+    def r(c):
+        return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
+    m = mapping(geom)
+    return {"type": m["type"], "coordinates": r(json.loads(json.dumps(m["coordinates"])))}
+
+
+def tidy(g, tol=0.02, nd=2, clip=True):
+    """A piece ready to write: cut to the world's land (clip) or not, simplified (tol degrees), on a 10^-nd grid."""
+    g = polygonal(g)
+    if clip:
+        g = polygonal(g.intersection(land().buffer(0.05)))
+    g = polygonal(g.simplify(tol, preserve_topology=True))
+    g = polygonal(shapely.set_precision(g, 10 ** -nd))
+    return g
+
+
+def piece(pid, name, geom, held, clip=True, tol=0.02, **props):
+    """A feature for a land timeline or story: held = [(from, to or None, holder), ...]."""
+    g = tidy(geom, tol=tol, clip=clip)
+    if g.is_empty:
+        raise ValueError(f"piece {pid} ({name}) is empty")
+    pr = {"n": name, "held": [list(h) for h in held]}
+    pr.update({k: v for k, v in props.items() if v not in (None, "", [])})
+    return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g)}
+
+
+def shared_borders(parts, nd=3):
+    """[[a, b, lines]] for every pair of parts that share a border (for a parts timeline on a map with no border pairs of
+    its own: only the borders between parts in different units are drawn)."""
+    ids = sorted(parts)
+    tree = shapely.STRtree([parts[i] for i in ids])
+    out = []
+    for n, a in enumerate(ids):
+        ga = parts[a]
+        for m in tree.query(ga.buffer(0.001)):
+            b = ids[m]
+            if b <= a:
+                continue
+            gb = parts[b]
+            line = ga.boundary.intersection(gb.boundary)
+            ls = [x for x in getattr(line, "geoms", [line]) if x.geom_type in ("LineString", "MultiLineString")]
+            if not ls:
+                continue
+            merged = shapely.line_merge(unary_union(ls))
+            if merged.is_empty or merged.length < 1e-4:
+                continue
+            out.append([a, b, rounded(merged, nd)])
+    return out

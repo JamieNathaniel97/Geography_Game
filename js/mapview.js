@@ -955,11 +955,11 @@
     }
 
     // ----- moving the view -----
-    setTransform(t, animate) {
-      (animate ? this.sel.transition().duration(650) : this.sel).call(this.zoom.transform, t);
+    setTransform(t, animate, ms = 650) {
+      (animate && ms ? this.sel.transition().duration(ms) : this.sel).call(this.zoom.transform, t);
     }
-    // centre on lon/lat with `spanDeg` degrees across the shorter side of the screen
-    lookAt(lon, lat, spanDeg, animate = true) {
+    // centre on lon/lat with `spanDeg` degrees across the shorter side of the screen (`ms`: how long the move takes)
+    lookAt(lon, lat, spanDeg, animate = true, ms = 650) {
       const side = Math.min(this.w, this.h) * 0.9;
       if (this.mode === "flat") {
         const k = Math.max(this.zoom.scaleExtent()[0], Math.min(MAX_K, side / (spanDeg * this.flat.scale() * RAD)));
@@ -968,12 +968,12 @@
         let x = p[0];
         if (this.crop && this.wrap) { const [x0, , x1] = this.cropRect(); while (x < x0) x += this.BW; while (x > x1) x -= this.BW; }
         else if (this.wrap) { const cx = this.baseCentreX(); while (x - cx > this.BW / 2) x -= this.BW; while (cx - x > this.BW / 2) x += this.BW; }
-        this.setTransform(d3.zoomIdentity.translate(this.w / 2 - k * x, this.h / 2 - k * p[1]).scale(k), animate);
+        this.setTransform(d3.zoomIdentity.translate(this.w / 2 - k * x, this.h / 2 - k * p[1]).scale(k), animate, ms);
       } else {
         const k = Math.max(0.9, Math.min(MAX_K, side / (spanDeg * this.R0 * RAD)));
         const cur = this.centre()[0];
         let L = lon; while (L - cur > 180) L -= 360; while (cur - L > 180) L += 360;
-        this.setTransform(this.globeTransform(L, lat, k), animate);
+        this.setTransform(this.globeTransform(L, lat, k), animate, ms);
       }
     }
     // fit a lon/lat box [[w,s],[e,n]] (e may be > 180 for boxes crossing the date line)
@@ -1046,7 +1046,8 @@
     }
     fillFor(f) {
       if (!f.c) return f.id === this.selGrey ? this.col.sel : this.geo && this.geo.shaded && this.geo.shaded.includes(f.id) ? this.col.terr2 : this.col.terr;
-      if (this.opts.isUnformed && this.opts.isUnformed(f.c)) return this.col.unformed; // statehood timeline: not a state yet
+      // a parts timeline (js/timelines.js) at an earlier year: not formed yet (sand), another country's then, or under the sea
+      const tf = this.opts.tlFill && this.opts.tlFill(f.c); if (tf) return this.col[tf];
       if (!this.active(f.c)) return this.col.off; // outside the quiz region
       const s = this.opts.getState(f.c);
       const fill = f.c.info && f.c.info.fill; // (an enclave's own colour: Lesotho, Eswatini; "lake": a lake in the lakes games)
@@ -1656,9 +1657,10 @@
       this.dwin = { flat: this.flat, key, p };
       return p;
     }
-    // A history layer (Russia's timeline): `h` = { fc, year } or null. Each piece is tinted by whether Russia held it in
-    // that year (strong), held it earlier but lost it (pale), or annexed it later without recognition (hatched);
-    // today's border is outlined to compare with.
+    // A history layer (a "land" timeline, js/timelines.js: Russia's): `h` = { fc, year, colourOf } or null. Each piece is
+    // tinted by whether it was held in that year (strong), held earlier but lost (pale), or annexed later without
+    // recognition (hatched); today's border is outlined to compare with. colourOf(f, year): a holder's own colour, when
+    // a timeline has several (null: the map's history colour).
     setHistory(h) { this.history = h; this.requestDraw(); }
     drawHistory(ctx, k) {
       const h = this.history; if (!h) return;
@@ -1677,7 +1679,7 @@
       ctx.save();
       this.histPaths.pieces.forEach(({ f, p }) => {
         const st = GG.heldIn(f, y); if (!st) return;
-        ctx.fillStyle = col.hist; ctx.globalAlpha = st === "held" ? 0.55 : 0.16; ctx.fill(p);
+        ctx.fillStyle = (h.colourOf && h.colourOf(f, y)) || col.hist; ctx.globalAlpha = st === "held" ? 0.55 : 0.16; ctx.fill(p);
         if (st === "annexed") {
           ctx.globalAlpha = 0.8; ctx.save(); ctx.scale(1 / k, 1 / k); // keep the hatching a fixed size on screen
           ctx.fillStyle = this.hatch; ctx.fill(p_scaled(p, k)); ctx.restore();

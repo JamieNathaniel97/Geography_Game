@@ -1,0 +1,155 @@
+"""Builds the timelines and stories (Timelines.md; jobs/OVERNIGHT6.md T0): data/timelines/<id>.json and
+data/timelines/index.json, which the app reads with js/timelines.js.
+
+Each timeline is a module in tools/timelines/ (one file per id), defining:
+    TITLE        what it's called in menus ("How the United States grew", "Germany, 1815–1990")
+    KIND         "parts": a country map's own parts forming, joining, splitting and merging (the US statehood timeline)
+                 "land":  land a country held, year by year, drawn on its own map (Russia's timeline)
+                 "story": a guided story on the world map in the time machine: the camera moves, captions, markers
+    MAP          the map it's drawn on: a country map's dataset key ("us", "ru"), or "world" (stories)
+    GROUP        "country", "empire", "world" or "war" (the stories menu's sections)
+    SUBJECTS     what it belongs to: ISO3 codes of the countries it's about, or empire ids, for the "story" buttons
+    MIN, MAX     its years (MAX is "today" for a land timeline)
+    STOPS        [(year, caption)] for parts and land; for stories a list of dicts (see below)
+    CREDIT       the sources, shown with it
+  parts:  PARTS  {part id: [(year, unit), ...]}: each part's unit from that year on (unit "@" = the part itself; a key
+                 of UNITS = part of that unit; "~KEY" = belonged to another country then, UNITS[KEY] says which; "#sea" =
+                 under the sea then, as the Dutch polders were; before its first year the land is "not yet formed")
+          UNITS  {key: name}
+          COUNT  ("state", "states", "All 50 states") to say how many there are when STOPS has no caption for a year
+          PAIRS  True to work out the borders between the map's parts (a map whose file has no border pairs)
+  land:   PIECES  from tlkit.piece(...), TODAY (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO
+  story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
+          PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]
+          POL     (optional) [(Cliopatria polity number, holder, from, to)]: draw that state's own shape for the holder
+          STOPS   [{"y": year, "t": caption, "v": (lon, lat, span) the camera, "m": [(kind, lon, lat, label)] markers}]
+          CONTEXT False to leave the world's other states out (default: drawn faint behind)
+
+Run: python tools/build_timelines.py [id ...]      (no ids: all)
+"""
+import importlib
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+import geopack  # noqa: E402
+import tlkit  # noqa: E402
+
+OUT = ROOT / "data" / "timelines"
+MODS = ROOT / "tools" / "timelines"
+MARKERS = {"battle", "capital", "city", "whiteflag", "radiation", "treaty", "crown", "ship", "label", "flag", "star", "wall"}
+
+
+def stop_list(m):
+    out = []
+    for s in m.STOPS:
+        if isinstance(s, dict):
+            out.append(s)
+        else:
+            out.append({"y": s[0], "t": s[1], **(s[2] if len(s) > 2 else {})})
+    return out
+
+
+def check(m, d):
+    """Mistakes a timeline file mustn't have (the app's tests check the same on every file)."""
+    errs = []
+    ys = [s["y"] for s in d["stops"]]
+    if ys != sorted(ys):
+        errs.append("stops out of order")
+    if any(y < d["min"] or y > d["max"] for y in ys):
+        errs.append("a stop outside MIN..MAX")
+    if d["kind"] == "parts":
+        P = tlkit.map_parts(d["map"])
+        for pid, ch in d["parts"].items():
+            if pid not in P:
+                errs.append(f"no part {pid} on the map {d['map']}")
+            if [c[0] for c in ch] != sorted(c[0] for c in ch):
+                errs.append(f"{pid}: changes out of order")
+            for y, u in ch:
+                if u and u not in ("@", "#sea") and u.lstrip("~") not in d.get("units", {}):
+                    errs.append(f"{pid}: unknown unit {u}")
+        if d.get("stops") and not d.get("count"):
+            years = sorted({c[0] for ch in d["parts"].values() for c in ch})
+            missing = [y for y in years if y not in ys and d["min"] <= y <= d["max"]]
+            if missing:
+                errs.append(f"no caption for the change years {missing}")
+    if d["kind"] in ("land", "story"):
+        H = d.get("holders", {})
+        for f in d.get("pieces", {}).get("features", []):
+            for h in f["properties"]["held"]:
+                if len(h) > 2 and h[2] not in H:
+                    errs.append(f"piece {f['id']}: unknown holder {h[2]}")
+        for p in d.get("pol", []):
+            if p[1] not in H:
+                errs.append(f"polity {p[0]}: unknown holder {p[1]}")
+        for s in d["stops"]:
+            for mk in s.get("m", []):
+                if mk[0] not in MARKERS:
+                    errs.append(f"{s['y']}: unknown marker {mk[0]}")
+    if errs:
+        raise SystemExit(f"{d['id']}: " + "; ".join(errs))
+
+
+def build(tid):
+    m = importlib.import_module(f"timelines.{tid}")
+    d = {"id": tid, "title": m.TITLE, "kind": m.KIND, "map": m.MAP, "group": getattr(m, "GROUP", "country"),
+         "subjects": list(getattr(m, "SUBJECTS", [])), "min": m.MIN, "max": m.MAX, "stops": stop_list(m),
+         "credit": getattr(m, "CREDIT", "")}
+    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT"):
+        if hasattr(m, k):
+            d[k.lower()] = getattr(m, k)
+    if m.KIND == "parts":
+        d["parts"] = {k: [list(c) for c in v] for k, v in m.PARTS.items()}
+        d["units"] = getattr(m, "UNITS", {})
+        if hasattr(m, "COUNT"):
+            d["count"] = list(m.COUNT)
+        if getattr(m, "PAIRS", False):
+            d["pairs"] = tlkit.shared_borders(tlkit.map_parts(m.MAP))
+    else:
+        d["holders"] = getattr(m, "HOLDERS", {})
+        pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
+        if pieces:
+            d["pieces"] = {"type": "FeatureCollection", "features": pieces}
+        if hasattr(m, "POL"):
+            d["pol"] = [list(p) for p in m.POL]
+        if hasattr(m, "today"):
+            d["today"] = m.today()
+        if hasattr(m, "LEGEND"):
+            d["legend"] = m.LEGEND
+        if getattr(m, "CONTEXT", True) is False:
+            d["context"] = False
+    check(m, d)
+    OUT.mkdir(exist_ok=True)
+    text = geopack.dumps(d, ensure_ascii=False, separators=(",", ":"))
+    (OUT / f"{tid}.json").write_text(text, encoding="utf8")
+    print(f"wrote data/timelines/{tid}.json: {len(text) // 1024} KB, {len(d['stops'])} stops")
+    return d
+
+
+def write_index():
+    items = []
+    for p in sorted(OUT.glob("*.json")):
+        if p.name == "index.json":
+            continue
+        d = json.loads(p.read_text(encoding="utf8"))
+        items.append({"id": d["id"], "title": d["title"], "kind": d["kind"], "map": d["map"], "group": d["group"],
+                      "subjects": d["subjects"], "min": d["min"], "max": d["max"], "stops": len(d["stops"]),
+                      "kb": round(p.stat().st_size / 1024)})
+    order = {"world": 0, "empire": 1, "country": 2, "war": 3}
+    items.sort(key=lambda i: (order.get(i["group"], 9), i["title"]))
+    (OUT / "index.json").write_text(json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print(f"wrote data/timelines/index.json: {len(items)} timelines and stories")
+
+
+def main(ids):
+    if not ids:
+        ids = sorted(p.stem for p in MODS.glob("*.py") if not p.stem.startswith("_"))
+    for tid in ids:
+        build(tid)
+    write_index()
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

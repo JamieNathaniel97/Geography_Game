@@ -344,7 +344,8 @@ def shapes():
     return out, extra, geo, a1, crimea
 
 
-# ----- Russia's expansion and decline (the Learning mode timeline): data/ru-history.json -----
+# ----- Russia's expansion and decline (the Learning mode timeline): data/timelines/ru.json (js/timelines.js, a "land"
+# timeline; tools/build_timelines.py describes the format) -----
 # Approximate: each piece is today's oblasts, countries or provinces (Natural Earth, public domain), not the historical
 # borders, which ran elsewhere. `held`: the years Russia (the Tsardom, the Empire, then the Soviet Union) held it.
 # Sources: (kind, ...): ("ru", codes) today's subjects; ("a0", A3) a whole country; ("a1", A3, names) provinces of one;
@@ -471,7 +472,7 @@ def history(geo, a1, crimea):
             g = geo["T-" + a3].intersection(mine.buffer(0.08).difference(others))
         g = polygonal(g)
         assert not g.is_empty, pid
-        props = {"name": name, "held": held, "from": frm}
+        props = {"n": name, "held": held, "from": frm}
         if annexed:
             props["annexed"] = annexed
         feats.append({"type": "Feature", "id": pid, "properties": props, "geometry": rounded(shapely.set_precision(g, 0.01), 2)})
@@ -480,10 +481,14 @@ def history(geo, a1, crimea):
     assert not missing, f"no caption for {missing}"
     russia = unary_union([g for k, g in geo.items() if k.startswith("RU-")])
     today = rounded(shapely.set_precision(russia.boundary, 0.01), 2)
-    out = {"type": "FeatureCollection", "features": feats, "today": today,
-           "stops": [[y, STOPS[y]] for y in sorted(STOPS)]}
-    (ROOT / "data" / "ru-history.json").write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
-    print("wrote data/ru-history.json:", len(feats), "pieces,", len(STOPS), "stops")
+    out = {"id": "ru", "title": "How Russia grew and shrank", "kind": "land", "map": "ru", "group": "country", "subjects": ["RUS"],
+           "min": 1300, "max": 2023, "stops": [{"y": y, "t": STOPS[y]} for y in sorted(STOPS)], "credit": "",
+           "intro": "Drag back through Russia's history", "who": "Russia", "whose": "Russia's", "speed": 1100, "two_line": True,
+           "prev": "Previous change", "next": "Next change", "note": "Approximate: drawn with today's borders, not the old ones.",
+           "holders": {"RU": {"n": "Russia"}}, "pieces": {"type": "FeatureCollection", "features": feats}, "today": today}
+    (ROOT / "data" / "timelines").mkdir(exist_ok=True)
+    (ROOT / "data" / "timelines" / "ru.json").write_text(geopack.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
+    print("wrote data/timelines/ru.json:", len(feats), "pieces,", len(STOPS), "stops (python tools/build_timelines.py rewrites the index)")
 
 
 def flags():
@@ -557,4 +562,4 @@ def main(only=None):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else None)  # "history": just data/ru-history.json
+    main(sys.argv[1] if len(sys.argv) > 1 else None)  # "history": just data/timelines/ru.json

@@ -327,6 +327,28 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tqchoices .chip.wrong { background: #d64541; color: #fff; border-color: #d64541; }
 .tqchoices .chip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .tqdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 2px; vertical-align: -1px; }
+/* a story on the time machine's map (js/timelines.js) */
+.stbar { align-items: flex-start; }
+.stbar .tlbody, .stbar .tlrow { min-width: 0; max-width: 100%; }
+.sthead { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.styear { font: 700 18px var(--display); font-variant-numeric: tabular-nums; flex: none; }
+.sttitle { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sthead .linkbtn { font-size: 16px; padding: 0 4px; }
+.stcap { font-size: 14px; line-height: 1.3; min-height: 2.6em; }
+.stcap b { font-weight: 700; margin-right: 4px; }
+.stlegend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 11px; color: var(--muted); }
+.stlegend:empty { display: none; }
+.stchip { display: inline-flex; align-items: center; gap: 4px; }
+.stchip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.stchip img { height: 11px; width: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.stcredit { font-size: 9px; color: var(--muted); }
+.stcredit:empty { display: none; }
+.stplaybtn { grid-column: 1 / -1; justify-self: start; margin-top: 6px; }
+#storyBtn { flex: none; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.storylist button span small { display: block; color: var(--muted); font-size: 11px; font-weight: 400; margin-top: 1px; }
+.tlnote { margin: 0 0 4px; font-weight: 600; color: var(--fg); }
+#mapwrap.hasst .lcwrap { bottom: calc(var(--sth, 150px) + 16px); max-height: calc(100% - var(--sth, 150px) - 26px); }
+#mapwrap.hasst #tmCredit { bottom: calc(var(--sth, 150px) + 16px); }
 #mapwrap.hastl .lcwrap { bottom: 78px; max-height: calc(100% - 88px); }
 #mapwrap.hastl .lcwrap.expanded { max-height: calc(70% - 68px); }
 .lchead { display: flex; gap: 12px; align-items: center; padding-right: 44px; } /* room for the close button */

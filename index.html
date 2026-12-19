@@ -128,6 +128,21 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button></div>
       </div>
     </div>
+    <!-- a story on the time machine's map (js/timelines.js): the year, its caption, the states in it, ‹ › and Play -->
+    <div class="timeline stbar" id="stBar" hidden>
+      <button class="btn tlplay" id="stPlay" type="button" aria-label="Pause the story">❚❚</button>
+      <div class="tlbody">
+        <div class="sthead"><span class="styear" id="stYear"></span><span class="sttitle" id="stTitle"></span><button class="linkbtn" id="stQuit" type="button" aria-label="Close the story">✕</button></div>
+        <div class="stcap" id="stCap" aria-live="polite"></div>
+        <div class="stlegend" id="stLegend"></div>
+        <div class="tlrow">
+          <button class="btn tlstep" id="stPrev" type="button" aria-label="Previous moment">‹</button>
+          <input type="range" id="stRange" min="0" max="1" step="1" value="0" aria-label="Moment in the story">
+          <button class="btn tlstep" id="stNext" type="button" aria-label="Next moment">›</button>
+        </div>
+        <div class="stcredit" id="stCredit"></div>
+      </div>
+    </div>
     <!-- games on the time machine's map (js/tmgames.js): the question, the score, the choices -->
     <div class="timeline tqbar" id="tqBar" hidden>
       <div class="tlbody">
@@ -156,6 +171,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <button class="mbbtn lbstep" type="button" data-ystep="1" aria-label="A year later">›</button>
           <button class="mbbtn mbplay" id="icePlay" type="button" aria-label="Play through the years, month by month"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path id="icePlayIcon" d="M8 5l11 7-11 7z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
       </div>
+    <button class="chip" id="storyBtn" type="button" hidden>▶ Story</button>
     <button class="chip" id="focusBtn" type="button" hidden>Focus</button>
     <div class="learncard" id="learnCard" hidden>
       <!-- first in the card and sticky, so they stay in the top corners while a long card scrolls:
@@ -287,6 +303,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <button class="linkbtn backlink" id="moreBack" type="button">‹ Back</button>
       <div class="cpcols moregames">
         <div class="cpcol"><span class="label">History</span>
+          <button type="button" id="storyOpen"><span>Timelines and stories<span class="beta">New</span></span> <small>›</small></button>
           <button type="button" id="tmOpen"><span>Time machine<span class="beta">New</span></span> <small>›</small></button>
           <button type="button" id="tgFind"><span>Find the empire<span class="beta">New</span></span> <small>›</small></button>
           <button type="button" id="tgWar"><span>Who's at war?<span class="beta">New</span></span> <small>›</small></button>
@@ -350,6 +367,12 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <p class="hint2" id="hcYearHint"></p></div>
         <button class="btn primary" id="hcStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2">Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0); where it has none, today's borders (Natural Earth).</p></div>
+      </div>
+      <!-- Timelines and stories (Timelines.md; js/timelines.js): every one, by kind -->
+      <div id="storyPanel" hidden>
+        <p class="hint2">A story plays on the time machine's map, following what happened with a caption at each moment. A timeline is on a country's own map: drag through the years.</p>
+        <div class="cpcol storylist" id="storyList"></div>
+        <div class="panelfoot"><p class="hint2">Borders are approximate: Cliopatria, Seshat Global History Databank (CC BY 4.0), and Natural Earth (public domain).</p></div>
       </div>
       <!-- Airport codes: choose the game, the set and the region, then Start (Misc_games.md) -->
       <div id="apPanel" hidden>
@@ -480,6 +503,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 <script src="js/quakes-live.js"></script>
 <script src="js/earth.js"></script>
 <script src="js/pangea.js"></script>
+<script src="js/timelines.js"></script>
 <script src="js/app.js"></script>
 <script src="js/history.js"></script>
 <script src="js/timemachine.js"></script>

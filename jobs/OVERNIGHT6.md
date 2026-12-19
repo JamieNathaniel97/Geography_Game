@@ -59,7 +59,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
 
 ### Part 1: timelines (the user's priority: "as many country and empire timelines as possible")
 
-- [ ] **T0 One timeline engine.** Replace the special cases (`TL_MAX`, `tlKind`, `setRuTimeline` in app.js) with a
+- [x] **T0 One timeline engine.** Replace the special cases (`TL_MAX`, `tlKind`, `setRuTimeline` in app.js) with a
       data-driven engine: `data/timelines/<id>.json` (packed) describing the kind (A parts / B land held / C story, see
       Timelines.md), its stops (year, what changes, caption, camera, markers) and its shapes. `js/timelines.js` holds
       the slider, ‹ ›, Play, the caption strip and the marker set. Port **US, Australia, Brazil and Russia** to it

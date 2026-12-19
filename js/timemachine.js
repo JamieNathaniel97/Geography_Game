@@ -12,6 +12,9 @@
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
+  // a story playing on the map (js/timelines.js): { draw(ctx, pt, proj, path, dark) its own layer, tap(ll) -> handled,
+  // muted: the world's states drawn faintly behind it, nameless }
+  let story = null;
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
   const ANCHORS = [[0, -3000], [180, -500], [330, 500], [480, 1000], [620, 1500], [770, 1800], [880, 1900], [1000, 2024]];
@@ -88,21 +91,23 @@
     const path = d3.geoPath(proj, ctx), dark = GG.isDark && GG.isDark();
     ctx.save();
     ctx.beginPath(); path(landFC); ctx.clip();
+    const muted = story && story.muted;
     for (const r of rows) {
       const P = idx.polities[r.p];
       ctx.beginPath(); path(r.g);
       const gc = game && game.fill ? game.fill(r.p) : undefined;
-      ctx.globalAlpha = sel && sel.p === r.p ? 1 : gc ? 0.92 : dark ? 0.7 : 0.82;
-      ctx.fillStyle = gc || P.col; ctx.fill();
+      ctx.globalAlpha = sel && sel.p === r.p ? 1 : gc ? 0.92 : muted ? (dark ? 0.5 : 0.6) : dark ? 0.7 : 0.82;
+      ctx.fillStyle = gc || (muted ? (dark ? "#3c4744" : "#dcd8cc") : P.col); ctx.fill();
       ctx.globalAlpha = 0.9; ctx.lineWidth = sel && sel.p === r.p ? 2 : 0.6; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke();
     }
     ctx.restore(); ctx.globalAlpha = 1;
+    if (story) story.draw(ctx, pt, proj, path, dark);
     if (ghost && api.geo().borders110) { // today's borders, faint, on top
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
-    // names: the states big enough on screen to hold one (not in a game that asks for them)
-    if (game && !game.names) return;
+    // names: the states big enough on screen to hold one (not in a game that asks for them, nor behind a story)
+    if ((game && !game.names) || story) return;
     ctx.font = "600 11px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
     for (const r of rows) {
@@ -146,6 +151,14 @@
       (E.after && E.after.length ? `<dt>After it</dt><dd>${esc(E.after.join(", "))}</dd>` : "") + "</dl>" : "") +
       (P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "");
     api.cardShown();
+    // a featured empire with a story (js/timelines.js, Timelines.md): play it from its card
+    if (E && GG.Timelines && !(GG.Timelines.story && GG.Timelines.story.on)) GG.Timelines.storiesOf(E.id).then(list => {
+      if (!list.length || !sel || sel.p !== r.p || $("learnCard").hidden) return;
+      const b = document.createElement("button");
+      b.className = "btn primary stplaybtn"; b.type = "button"; b.textContent = "▶ Play its story";
+      b.onclick = () => GG.Timelines.story.start(list[0].id);
+      $("lcMain").appendChild(b);
+    });
   }
 
   GG.TimeMachine = {
@@ -168,6 +181,8 @@
       play(false);
       if (game && game.leave) game.leave();
       game = null;
+      if (story && GG.Timelines) GG.Timelines.story.stop(false);
+      story = null;
       api.main.overlay = null; api.main.noMarkers = false; api.main.requestDraw();
       GG.tmOn = false;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
@@ -176,6 +191,7 @@
     onPoint(view, x, y) {
       const ll = view.lonLatAt(x, y); if (!ll) return true;
       if (game) { if (game.tap) game.tap(ll, rowsAt(ll)); return true; }
+      if (story && story.tap(ll)) { sel = null; api.main.requestDraw(); return true; }
       const r = rowAt(ll);
       sel = r;
       if (r) showCard(r); else api.hideCard();
@@ -191,6 +207,13 @@
       if (api) { api.hideCard(); api.main.requestDraw(); }
     },
     get game() { return game; },
+    // a story takes over the slider (null gives it back); the map stays the time machine's
+    setStory(st) {
+      story = st; sel = null; play(false);
+      $("tmBar").hidden = !!st || !!game;
+      if (api) { api.hideCard(); api.main.requestDraw(); }
+    },
+    get story() { return story; },
   };
 
   // ---------- the bar's controls ----------

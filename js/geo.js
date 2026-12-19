@@ -497,7 +497,6 @@
   const BR_RINGS = new Set(["BR-DF"]);
   GG.loadBR = lakes => loadShapes("data/br-states.json", "data/br-parts.json", "br", "br/", BR_RINGS, lakes);
   // Russia's expansion timeline (tools/build_ru.py history): approximate pieces with the years Russia held them
-  GG.loadRUHistory = () => getJSON("data/ru-history.json").then(GG.unpack);
   // "held" (Russia's that year), "lost" (held earlier), "annexed" (annexed since, not recognised), or null
   GG.heldIn = (f, y) => {
     const pr = f.properties;
