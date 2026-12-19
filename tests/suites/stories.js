@@ -72,6 +72,40 @@ T.run(async () => {
     T.check(`${it.id}: ✕ gives the slider back`, $("stBar").hidden && !$("tmBar").hidden && !TL.story.on);
   }
   T.info(`stories: the slowest story layer drew in ${worstAll.toFixed(1)} ms, the slowest whole frame in ${frameAll.toFixed(1)} ms`);
+  // China's story: some of its lands' holders, tapped at their moments (the card names the holder)
+  if (items.some(i => i.id === "china")) {
+    await TL.story.start("china", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    T.eq("China's story, 1759: Lhasa", await tapAt(1759.5, [91.1, 29.7]), "Tibet under the Qing");
+    T.eq("China's story, 1937: Taiwan", await tapAt(1937.95, [121.0, 23.8]), "Japan's colonies");
+    T.eq("China's story, 1949: Chongqing", await tapAt(1949.75, [106.5, 29.6]), "Republic of China");
+    T.eq("China's story, 1999: Taiwan", await tapAt(1999, [121.0, 23.8]), "Taiwan (the Republic of China)");
+    $("stQuit").click(); await T.W(200);
+  }
+  // South Africa's story: the Boer republics, the British Transvaal, the Nieuwe Republiek and South West Africa
+  if (items.some(i => i.id === "southafrica")) {
+    await TL.story.start("southafrica", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    T.eq("South Africa's story, 1854: Bloemfontein", await tapAt(1854.2, [26.2, -29.0]), "Orange Free State");
+    T.eq("South Africa's story, 1879: Pretoria", await tapAt(1879.7, [28.2, -25.7]), "British colonies");
+    T.eq("South Africa's story, 1884: Vryheid", await tapAt(1884.62, [30.8, -27.75]), "Nieuwe Republiek");
+    T.eq("South Africa's story, 1960: Windhoek", await tapAt(1960.22, [17.1, -22.6]), "South West Africa, ruled by South Africa");
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

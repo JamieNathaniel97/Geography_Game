@@ -824,8 +824,8 @@
 
     // ----- cropped region maps -----
     // box: [[west, south], [east, north]] (east may be > 180). The view can't leave the box or zoom out past it,
-    // and everything outside it is faded out.
-    setCrop(box) {
+    // and everything outside it is faded out (mask false: not faded; a land timeline's wider view, Bolivia's lost lands).
+    setCrop(box, mask = true) {
       if (!box) { this.crop = null; this.applyMode(); this.requestDraw(); return; }
       const [[w, s], [e, n]] = box, ring = [];
       const N = 24;
@@ -834,7 +834,7 @@
       for (let i = 1; i <= N; i++) ring.push([e, n - (n - s) * i / N]);
       for (let i = 1; i < N; i++) ring.push([e - (e - w) * i / N, s]);
       ring.push(ring[0]);
-      this.crop = { box, polygon: { type: "Polygon", coordinates: [ring.map(([lo, la]) => [lo > 180 ? lo - 360 : lo, la])] } };
+      this.crop = { box, mask, polygon: { type: "Polygon", coordinates: [ring.map(([lo, la]) => [lo > 180 ? lo - 360 : lo, la])] } };
       this.applyMode();
       this.requestDraw();
     }
@@ -1062,7 +1062,7 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.fillStyle = this.col.bg; ctx.fillRect(0, 0, this.w, this.h);
       if (this.mode === "flat") this.drawFlat(); else this.drawGlobe();
-      if (this.crop) this.drawCropMask();
+      if (this.crop && this.crop.mask) this.drawCropMask();
       if (this.earth) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); this.earth.draw(this); } // Earth mode's layers (js/earth.js)
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       this.drawFrames();

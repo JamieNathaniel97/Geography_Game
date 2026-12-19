@@ -270,15 +270,16 @@ def view(w, s, e, n, pad=1.2):
     return (round((w + e) / 2, 2), round(mid - 0.25 * span, 2), round(span, 1))
 
 
-def piece(pid, name, geom, held, clip=True, tol=0.02, **props):  # (clip "110" for stories: see tidy)
-    """A feature for a land timeline or story: held = [(from, to or None, holder), ...]."""
-    g = tidy(geom, tol=tol, clip=clip)
+def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "110" for stories: see tidy)
+    """A feature for a land timeline or story: held = [(from, to or None, holder), ...]. nd: its grid, 10^-nd degrees (3
+    for a piece as small as Hong Kong, drawn close up)."""
+    g = tidy(geom, tol=tol, nd=nd, clip=clip)
     if g.is_empty:
         raise ValueError(f"piece {pid} ({name}) is empty")
     pr = {"n": name, "held": [list(h) for h in held]}
     # (from_: the "from" note, Python's keyword spelled with a trailing underscore)
     pr.update({("from" if k == "from_" else k): v for k, v in props.items() if v not in (None, "", [])})
-    return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g)}
+    return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g, nd)}
 
 
 def shared_borders(parts, nd=3):

@@ -312,13 +312,43 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/batavia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/bg-1879.webp": {
   "sources": [
    "commons"
   ],
   "commercial": false
  },
+ "data/flags/hist/bo-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bo-1826.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bo.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/bohemia-moravia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cl.webp": {
   "sources": [
    "commons"
   ],
@@ -474,6 +504,24 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/mn-1911.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mn-1924.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mn-1945.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/mx-1821.webp": {
   "sources": [
    "commons"
@@ -516,6 +564,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/natalia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/nejd-1921.webp": {
   "sources": [
    "commons"
@@ -523,6 +577,18 @@
   "commercial": false
  },
  "data/flags/hist/new-spain.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/nieuwe.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ofs.webp": {
   "sources": [
    "commons"
   ],
@@ -552,6 +618,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/prc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/prussia-1750.webp": {
   "sources": [
    "commons"
@@ -564,13 +636,55 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/pt-1830.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pt.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/py-1842.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/qing-1862.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/qing-1889.webp": {
   "sources": [
    "commons"
   ],
   "commercial": false
  },
+ "data/flags/hist/roc-1912.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/roc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ru-1858.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ru.webp": {
   "sources": [
    "commons"
   ],
@@ -648,6 +762,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/tibet.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/tr.webp": {
   "sources": [
    "commons"
@@ -720,6 +840,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/voc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/yemen-1927.webp": {
   "sources": [
    "commons"
@@ -733,6 +859,24 @@
   "commercial": false
  },
  "data/flags/hist/yucatan.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/za-1928.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/za.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/zar.webp": {
   "sources": [
    "commons"
   ],

@@ -7,6 +7,14 @@
   "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
   "what": "the First Republic of Armenia, 1918–1920"
  },
+ "batavia": {
+  "file": "Bataafse Republiek nationale vlag.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bataafse_Republiek_nationale_vlag.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Anonymous Unknown author",
+  "what": "the Batavian Republic (the Netherlands, 1795–1806)"
+ },
  "bg-1879": {
   "file": "Flag of Bulgaria.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg",
@@ -15,6 +23,30 @@
   "artist": "SKopp",
   "what": "Bulgaria, 1879–1946 (and again since 1990)"
  },
+ "bo": {
+  "file": "Flag of Bolivia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See file history' below for details.",
+  "what": "Bolivia, since 1851"
+ },
+ "bo-1825": {
+  "file": "Civil flag of Bolivia (1825-1826).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Civil_flag_of_Bolivia_(1825-1826).svg",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "",
+  "what": "Bolivia's first flag, 1825–1826"
+ },
+ "bo-1826": {
+  "file": "Flag of Bolivia (1826-1851).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia_(1826-1851).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Fornax assumed (based on copyright claims). See File history , below, for details.",
+  "what": "Bolivia, 1826–1851"
+ },
  "bohemia-moravia": {
   "file": "Flag of the Protectorate of Bohemia and Moravia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Protectorate_of_Bohemia_and_Moravia.svg",
@@ -22,6 +54,14 @@
   "licence_url": "",
   "artist": "Zirland",
   "what": "the Protectorate of Bohemia and Moravia, 1939–1945"
+ },
+ "cl": {
+  "file": "Flag of Chile.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See file history below for details.",
+  "what": "Chile (adopted in 1817)"
  },
  "crete-1898": {
   "file": "Flag of Cretan State.svg",
@@ -215,6 +255,30 @@
   "artist": "Urmas",
   "what": "Manchukuo, Japan's puppet state in Manchuria, 1932–1945"
  },
+ "mn-1911": {
+  "file": "Flag of Mongolia (1911—1921).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia_(1911%E2%80%941921).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday",
+  "what": "the Bogd Khanate of Mongolia, 1911–1924"
+ },
+ "mn-1924": {
+  "file": "Flag of Mongolia (1924–1940).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia_(1924%E2%80%931940).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Drawn by Joins2003",
+  "what": "the Mongolian People's Republic, 1924–1940"
+ },
+ "mn-1945": {
+  "file": "Flag of the Mongolian People's Republic (1945–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Mongolian_People%27s_Republic_(1945%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Drawn by User:latebird",
+  "what": "the Mongolian People's Republic, 1945–1992"
+ },
  "mx": {
   "file": "Flag of Mexico.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg",
@@ -271,6 +335,14 @@
   "artist": "TownDown",
   "what": "Mexico, 1934–1968"
  },
+ "natalia": {
+  "file": "Flag of Natalia Republic.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Natalia_Republic.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Himasaram",
+  "what": "the Natalia Republic, 1839–1843"
+ },
  "nejd-1921": {
   "file": "Flag of the Sultanate of Nejd.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Nejd.svg",
@@ -286,6 +358,22 @@
   "licence_url": "",
   "artist": "Ningyou .",
   "what": "Spain's Cross of Burgundy, flown in New Spain"
+ },
+ "nieuwe": {
+  "file": "Flag of Nieuwe Republiek.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nieuwe_Republiek.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Himasaram",
+  "what": "the Nieuwe Republiek, 1884–1888"
+ },
+ "ofs": {
+  "file": "Flag of the Orange Free State.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Orange_Free_State.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "David Benbennick wrote this file",
+  "what": "the Orange Free State, 1857–1902"
  },
  "ottoman-1844": {
   "file": "Flag of the Ottoman Empire (1844–1922).svg",
@@ -319,6 +407,14 @@
   "artist": "Arvedui89",
   "what": "Poland, 1928–1980"
  },
+ "prc": {
+  "file": "Flag of the People's Republic of China.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_China.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Zeng Liansong",
+  "what": "the People's Republic of China, since 1949"
+ },
  "prussia-1750": {
   "file": "Flag of the Kingdom of Prussia (1750-1801).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Prussia_(1750-1801).svg",
@@ -335,6 +431,38 @@
   "artist": "Drawing created by David Liuzzo",
   "what": "the Kingdom of Prussia, 1803–1892"
  },
+ "pt": {
+  "file": "Flag of Portugal.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Columbano Bordalo Pinheiro (1910; generic design) Vector: Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources)",
+  "what": "the Portuguese Republic, since 1911"
+ },
+ "pt-1830": {
+  "file": "Flag of Portugal (1830–1910).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1830%E2%80%931910).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Tonyjeff , based on ancient national symbol.",
+  "what": "the Kingdom of Portugal, 1830–1910"
+ },
+ "py-1842": {
+  "file": "Flag of Paraguay (1842–1954).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay_(1842%E2%80%931954).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Kaiser Torikka",
+  "what": "Paraguay, 1842–1954"
+ },
+ "qing-1862": {
+  "file": "Flag of China (1862–1889).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1862%E2%80%931889).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Sodacan",
+  "what": "the Qing dynasty's triangular yellow dragon flag, 1862–1889"
+ },
  "qing-1889": {
   "file": "Flag of China (1889–1912).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1889%E2%80%931912).svg",
@@ -350,6 +478,30 @@
   "licence_url": "",
   "artist": "Sun Yat-sen",
   "what": "the Republic of China, since 1928"
+ },
+ "roc-1912": {
+  "file": "Flag of China (1912–1928).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1912%E2%80%931928).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: en:Provisional Government of the Republic of China (1912) Vector: Kibinsky",
+  "what": "the Republic of China's five-coloured flag (\"Five Races Under One Union\"), 1912–1928"
+ },
+ "ru": {
+  "file": "Flag of Russia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Peter the Great",
+  "what": "white, blue and red: the Russian Empire's flag from 1896, and Russia's since 1991"
+ },
+ "ru-1858": {
+  "file": "Flag of Russia (1858–1896).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia_(1858%E2%80%931896).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Кёне, Бернгард Васильевич",
+  "what": "the Russian Empire's black, yellow and white flag, 1858–1896"
  },
  "sa-1932": {
   "file": "Flag of Saudi Arabia (1932–1934).svg",
@@ -447,6 +599,14 @@
   "artist": "Pumbaa80 .",
   "what": "the Republic of Texas, 1836–1839"
  },
+ "tibet": {
+  "file": "Flag of Tibet.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tibet.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown author Unknown author",
+  "what": "the snow lion flag adopted in 1916 by the 13th Dalai Lama's government (in its modern drawing)"
+ },
  "tr": {
   "file": "Flag of Turkey.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg",
@@ -543,6 +703,14 @@
   "artist": "Flag design by the U.S. Government; SVG by Gunter Küchler / Berlin",
   "what": "the United States, 49 stars (1959–1960)"
  },
+ "voc": {
+  "file": "Flag of the Dutch East India Company.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Himasaram",
+  "what": "the Dutch East India Company (VOC), which ran the Cape 1652–1795"
+ },
  "yemen-1927": {
   "file": "Flag of the Mutawakkilite Kingdom of Yemen.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg",
@@ -566,5 +734,29 @@
   "licence_url": "",
   "artist": "Heraldry",
   "what": "the Republic of Yucatán, 1841–1848"
+ },
+ "za": {
+  "file": "Flag of South Africa.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Flag design by Frederick Brownell , image by Wikimedia Commons users",
+  "what": "South Africa, since 27 April 1994"
+ },
+ "za-1928": {
+  "file": "Flag of South Africa (1928–1994, dark colors).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa_(1928%E2%80%931994,_dark_colors).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Parliament of South Africa (Vector graphics image by Denelson83 )",
+  "what": "South Africa, 1928–1994 (the apartheid years from 1948)"
+ },
+ "zar": {
+  "file": "Flag of Transvaal.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Transvaal.svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Himasaram",
+  "what": "the Vierkleur of the South African Republic (the Transvaal), 1857–1902"
  }
 }

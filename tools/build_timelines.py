@@ -24,7 +24,10 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
                  PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
                  name for a part not yet formed ("Not yet a state"). A stop may have "f": [(flag file, whose)] flags.
-                 A piece's "as" ("Run by Greece") words its card for land run but not made part of the country.
+                 A piece's "as" ("Run by Greece") words its card for land run but not made part of the country,
+                 until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929).
+                 BOX ((west, south), (east, north)): for land beyond the country's own map, the view the map may zoom
+                 out to, and does once you leave today (Bolivia's lost coast, the Puna, Acre and the Chaco).
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
           PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]; isl=1 for a piece of small islands (drawn
                   with no outline, which would hide them)
@@ -107,7 +110,7 @@ def build(tid):
     d = {"id": tid, "title": m.TITLE, "kind": m.KIND, "map": m.MAP, "group": getattr(m, "GROUP", "country"),
          "subjects": list(getattr(m, "SUBJECTS", [])), "min": m.MIN, "max": m.MAX, "stops": stop_list(m),
          "credit": getattr(m, "CREDIT", "")}
-    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED"):
+    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX"):
         if hasattr(m, k):
             d[k.lower()] = getattr(m, k)
     if m.KIND == "parts" or hasattr(m, "PARTS"):  # (a land timeline can show its map's parts forming too: Mexico's)

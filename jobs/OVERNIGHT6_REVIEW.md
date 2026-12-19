@@ -79,6 +79,118 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **How Saudi Arabia was united (timeline `sa`): the south.** Asir (from 1920), Najran and Jazan (from 1934), which
   Yemen claimed until the Treaty of Jeddah (2000), are drawn as Saudi from those years. The Yemeni coast that Saudi
   forces took in 1934 is "Occupied by the Saudi state". The Ikhwan's raids and al-Hasa's Shia aren't mentioned.
+- **How Argentina's provinces formed (timeline `ar`): shelved "to discuss" in 2026-11, built anyway.** Check these:
+  - 1982: "Argentina and the United Kingdom fight a war over the Falkland Islands (Malvinas)". The islands aren't on
+    Argentina's map, so nothing is drawn; the caption takes no side and gives no toll.
+  - 1879: "The Conquest of the Desert (to 1885): over 1,000 Mapuche killed and 15,000 displaced". These are Wikipedia's
+    figures, and only a lower bound. Some historians call it a genocide; the caption doesn't use the word.
+  - The Chaco and Patagonia are "Indigenous peoples' land" until they were made national territories (1872, 1878), and
+    the captions say their peoples still held most of them then.
+  - 1955: "Perón is overthrown" (a military coup). 1951: the provinces named Presidente Perón and Eva Perón.
+  - The Southern Patagonian Ice Field (the undrawn stretch of the Chilean border) is left as the map draws it.
+- **How Chile grew (timeline `cl`): the Mapuche, and Bolivia's coast.** Check these:
+  - 1862: "The army advances into Mapuche land: the Occupation of Araucanía (1861–1883)"; 1883: "…Villarrica falls,
+    ending Mapuche independence". The cards say each piece was taken from "the Mapuche". No toll is given (no source
+    gives one).
+  - 1904: "Bolivia, in a peace treaty, cedes its coast and is left landlocked". Bolivia's claim to the sea (and the 2018
+    world court ruling) isn't mentioned.
+  - Tacna and Arica are "Held by Chile" from 1880; Tacna "returns to Peru" and Arica "stays Chilean" in 1929.
+- **How Bolivia lost its borderlands (timeline `bo`): the coast, and the Chaco War.** Check these:
+  - 1935: "The war ends with Paraguay holding most of the Chaco: 85,000 to 130,000 killed". The range adds up
+    Wikipedia's figures for each side (Bolivia 50,000–80,000, Paraguay 35,000–50,000; "Chaco War", its infobox).
+  - 1932: "…over land thought to hold oil". Wikipedia says the same, but notes that historians doubt the oil companies
+    caused the war, and that Bolivia also wanted a river port to the Atlantic.
+  - 1884: "…cutting Bolivia off from the sea"; 1904: "The peace treaty cedes the coast to Chile". Bolivia's claim to
+    the sea (and the 2018 world court ruling) isn't mentioned, as in Chile's timeline.
+  - The Chaco Boreal is "Claimed by Bolivia" (not "Part of Bolivia") until 1935: Paraguay claimed it too, and held its
+    river shore. Its card says both claimed it.
+  - 1899: "Brazilian rubber tappers in Acre rise against Bolivia: the Acre War". No toll is given.
+
+- **China's provinces since 1949 (timeline `cn`): Tibet, Taiwan, Hong Kong and Macau.** Check these:
+  - Tibet's part is "the Tibet Area, governed by the Dalai Lama's government until 1959" from 1949 to 1965, then the
+    Tibet Autonomous Region. "The Tibet Area" is the People's Republic's own name for it; the wording says neither
+    "part of" nor "not part of" the People's Republic.
+  - 1950: "The army takes Hainan, and defeats Tibet's army at Chamdo". 1951: "After Chamdo, Tibet's delegates sign an
+    agreement accepting Chinese rule". 1959: "An uprising in Tibet is crushed; the Dalai Lama flees to India", with no
+    toll (the figures are disputed: Wikipedia, "1959 Tibetan uprising").
+  - Taiwan isn't drawn (it isn't on China's map). Hainan is "the Republic of China (not part of the People's Republic
+    then)" in 1949; Hong Kong and Macau are "British Hong Kong" and "Portuguese Macau" until 1997 and 1999.
+- **China, 1644–1999 (story `china`): Taiwan, Tibet, Xinjiang, Mongolia, the death tolls and the flags.** Check these:
+  - **Taiwan:** the Kingdom of Tungning 1662–1683, the Qing to 1895, Japan's colony to 1945, the Republic of China to
+    1949, then "Taiwan (the Republic of China)", with the app's own dispute wording on its card (data/disputes.json):
+    "Governed separately since the Chinese Civil War ended in 1949; recognised by only about a dozen countries, but
+    self-governing and democratic. The People's Republic of China claims it." The 1949 moment: "By December, the
+    Nationalist government has retreated to Taiwan."
+  - **Tibet:** "Tibet under the Qing" (a pale gold) 1720–1912. Its card says: "From 1720 a Qing garrison, and from
+    1727 Qing officials (ambans), stayed in Lhasa, while Tibet's own government ran most of its affairs. How much power
+    the Qing had there changed over time, and is still argued about."
+    - Then "Tibet" 1912–1951, with its snow lion flag from 1916. Its card says: "Governed by the 13th Dalai Lama's
+      government after Chinese troops were expelled in 1912–1913, and run as an independent state; China claimed it
+      throughout, and no major power recognised its independence." The People's Republic's from 1951.
+    - The snow lion flag is banned in the People's Republic today. It's shown for 1916–1951 only, dated, on Tibet's
+      card and in the legend.
+    - The captions: 1912 "Mongolia and Tibet break away"; 1951 "The People's Liberation Army takes Hainan (1950) and
+      defeats Tibet's army at Chamdo. In 1951 Tibet's delegates sign an agreement accepting Chinese rule."; 1959 "An
+      uprising in Tibet is crushed and the Dalai Lama flees to India."
+  - **Xinjiang:** "Rebel states in Xinjiang", 1864–1877 (the Hui and Uyghur revolts, and Yaqub Beg's Yettishar). The
+    "East Turkestan Republic", 1944–1949, in three northern districts: "A state set up with Soviet backing by rebels…
+    It became part of the People's Republic in 1949." Neither has a flag shown (East Turkestan flags are political
+    symbols today).
+  - **Mongolia:** the Khalkha Mongols to 1691 and the Qing to 1911, then Mongolia (Chinese troops occupied it
+    1919–1921). 1945: "China accepts Mongolia's independence after a vote." It isn't drawn after January 1946.
+  - **Death tolls**, all as ranges from English Wikipedia:
+    - 1759: "an estimated 420,000 to 800,000 Dzungars die from war and disease" ("Dzungar genocide": 70–80% of the
+      Dzungars, around 420,000 to 480,000, with other estimates of 600,000 to 800,000).
+    - 1853: the Taiping war "kills an estimated 20 to 70 million people" ("Taiping Rebellion").
+    - 1937: Nanjing, "estimates of the dead run from 40,000 to over 300,000" (as in Japan's story).
+    - 1959: the famine, "most estimates of the dead run from 15 to 46 million" ("Great Chinese Famine"; all the
+      estimates run from 3.5 to 55 million).
+    - 1966: the Cultural Revolution, "estimates of the dead range from hundreds of thousands to millions".
+    - 1989: "Troops crush the pro-democracy protests centred on Beijing's Tiananmen Square. Estimates of the dead range
+      from several hundred to the low thousands."
+  - **The Opium War:** "Britain wins the First Opium War, which began when China tried to stamp out the opium trade."
+  - **Flags shown:** the Qing's dragon flags (from 1862); the Republic's five-coloured flag (1912) and its flag from 28
+    October 1928; the People's Republic's; Mongolia's (none for 1940–1945); Tibet's; Manchukuo's; the Imperial Japanese
+    Army's war flag on occupied land (with the historical-accuracy note); the Soviet flag on "Soviet forces" (Manchuria
+    1945–1946, Port Arthur until 1955); Russia's; Britain's; Portugal's. The 1898 moment puts the lease-holders' flags
+    on the map (Germany's black, white and red, Russia's, Britain's twice, France's).
+  - **Disputed borders** follow the app's world map, as everywhere in the app: Aksai Chin is drawn with China and
+    Arunachal Pradesh with India.
+
+- **South Africa, 1652–1994 (story `southafrica`) and its provinces (timeline `za`): apartheid, the homelands, the
+  tolls and the flags.** Check these:
+  - **The orange, white and blue flag of 1928–1994** is on the Union's card and map from 31 May 1928 until 1994,
+    through the apartheid years; the card's flag note says so. Before it, the Union Flag (1910–1928); after it, today's
+    flag.
+  - **The Vierkleur** (the South African Republic's flag) is shown on the Transvaal only, 1857–1902, dated. Far-right
+    groups have used it since; it appears nowhere outside those years.
+  - **Apartheid and the vote:** 1910 "Outside the Cape, only white men can vote."; 1913 "The Natives Land Act bars Black
+    South Africans from buying land outside reserves that cover about 7% of the country."; 1948 "The National Party wins
+    the election and brings in apartheid: laws that class every person by race and keep the races apart."; the Union's
+    card: "Until 1994 power stayed with its white minority, entrenched from 1948 by apartheid."
+  - **The homelands aren't drawn.** 1981: "Four homelands are declared independent: Transkei (1976), Bophuthatswana
+    (1977), Venda (1979) and Ciskei (1981). Only South Africa recognises them; their people lose South African
+    citizenship." 1994: "The homelands rejoin South Africa". `za` says the same in its captions.
+  - **Death tolls**, from English Wikipedia:
+    - 1839: Blood River, "over 3,000 Zulu soldiers are killed" ("Battle of Blood River").
+    - 1902: the camps, "about 26,000 Boer women and children and 20,000 or more Black Africans died" ("Second Boer
+      War").
+    - 1960: Sharpeville, "killing 69 by the police count (at least 91, later research found)" ("Sharpeville
+      massacre").
+    - 1976: Soweto, "176 die that day, and over 700 in the unrest by the end of 1976" ("Soweto uprising").
+    - 1994: "some 14,000 people died in political violence in 1990–1994" (the Truth and Reconciliation Commission's
+      figure, in "Apartheid").
+    - German South West Africa's card: "In the genocide of 1904–1908, German troops and camps killed 40,000 to 80,000
+      Herero and about 10,000 Nama." ("Herero and Nama genocide").
+  - **South West Africa** is "South West Africa, ruled by South Africa" (hatched) 1915–1990. 1968: "The UN ends South
+    Africa's mandate in South West Africa (1966), but South Africa stays." Walvis Bay stays South African until 1994.
+  - **The Khoikhoi and the Xhosa:** 1652 "The Khoikhoi, who grazed their herds there, are pushed out."; 1745 smallpox
+    "devastates the Khoikhoi"; 1780 "the first of nine frontier wars" with the Xhosa. African lands with no Cliopatria
+    shape (the Xhosa, Mpondo, Pedi, Venda and Tswana) are left as plain land; on `za` they are "Outside the colonies and
+    Boer republics".
+  - **Lesotho and Eswatini on South Africa's map (`za`):** they are drawn, as the map has them, in the "another
+    country's" fill: "Lesotho, independent since 1966 (not part of South Africa)". In 1871–1884 Lesotho is "part of
+    the Cape Colony", which it was.
 
 ## Decisions to check
 
@@ -281,6 +393,117 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   - Jazan is drawn from its annexation (1934); the 1930 caption says it became a protectorate.
   - The Yemeni coast from Midi to Hodeida, held in April–June 1934, is drawn by hand.
 
+- **T2 Argentina: built though it was shelved** ("to discuss before" in Timelines.md), as the queue said. A parts
+  timeline like Nigeria's, 1810–1996: one stop past the catalogue's 1991, for Buenos Aires City's autonomy (1996).
+- **T2 Argentina: the units before the provinces.** 1810: the viceroyalty's three intendancies (Buenos Aires, Córdoba,
+  Salta) and the Guaraní Missions. Then Cuyo (1813); the Littoral with Artigas's League of the Free Peoples (Entre Ríos
+  and Corrientes from 1814, Misiones 1815, Santa Fe 1816); the Republic of Entre Ríos (1820–1821); the State of Buenos
+  Aires (1852–1861, drawn as another country's); all of Entre Ríos as the capital district (1854–1860).
+- **T2 Argentina: Misiones is simplified.** It is "fought over by Corrientes and Paraguay, which held much of it" from
+  1821 to 1870, then Corrientes's to 1881. The sources differ: Spanish Wikipedia has Paraguay moving in in 1821;
+  English Wikipedia has Corrientes taking it in 1830 and Paraguay occupying it in 1838.
+- **T2 Argentina: Santa Cruz is a province from 1956.** That is the year of decree-law 21,178, which made it a province.
+  English Wikipedia's "Provinces of Argentina" says 1955: the 1955 law put it in a province of "Patagonia" with Tierra
+  del Fuego, which was never set up (drawn for 1955–1956). Its own article says 1957. **Check.**
+- **T2 Argentina: La Pampa is "Eva Perón Province" from 1951.** Its convention chose the name in December 1951 (Spanish
+  Wikipedia); English Wikipedia says 1952.
+- **T2 Argentina: what isn't drawn.** The frontier with the indigenous peoples' land inside today's Buenos Aires,
+  Córdoba, San Luis, Mendoza and Santa Fe (to the 1870s; the note says so), and the Los Andes territory in the Puna
+  (1900–1943, a caption). The military zone of Comodoro Rivadavia (1944–1955) is drawn as two lines: the 44°45′ S
+  parallel in Chubut, and in Santa Cruz the Deseado (Natural Earth), with the Ecker and Pinturas drawn by hand.
+- **T2 Argentina: no flags.** A parts timeline shows no flags (only land timelines show a stop's flags). *Alternative:*
+  let parts timelines show them too (the State of Buenos Aires, the Confederation).
+
+- **T2 Chile: land held, like Greece's,** from independence (1818). Today's regions are cut along straight lines where
+  they were gained in parts: the Arauco coast (1862), Araucanía at the Malleco (1862) and the Cautín (1881, 1883), Los
+  Lagos at 41.3° S (Osorno 1820, Chiloé 1826), and Antofagasta at 24° S (1866, 1879). Tacna is Peru's Tacna region south
+  of the Sama river, drawn by hand.
+- **T2 Chile: Antofagasta and Tarapacá are "Part of Chile" from 1879**, when Chile took them; their cards give the
+  treaties (Tarapacá 1883, Bolivia's coast 1904). **Tacna and Arica are "Held by Chile"** from 1880, because the Treaty
+  of Ancón left them to a vote; Arica's card then says "Part of Chile" from 1929. This needed a new option, `as_to` (the
+  year a piece's "as" wording ends).
+- **T2 Chile: Aysén is drawn from 1881,** the treaty that left it to Chile, though Chile counted it as its own before
+  and it was settled only from the 1900s. *Alternative:* from 1826, with Chiloé, whose islands reached that far.
+- **T2 Chile: not drawn:** the Puna de Atacama, which Chile claimed and mostly lost to Argentina in 1899, Tarata (held
+  1885–1925 with Tacna), and the Antarctic claim. Easter Island is the map's inset. Only Chile's flag is shown (1818).
+
+- **T2 Bolivia: land held, like Chile's,** from independence (1825): the departments (Tarija from 1826), and four
+  pieces lost. They are the coast (Chile's Antofagasta region north of 24° S), the Puna de Atacama (Argentina's Los Andes
+  territory, drawn by hand and cut at 27° S), Acre (Brazil's state) and the Chaco Boreal (Paraguay's three Chaco
+  departments, Natural Earth).
+- **T2 Bolivia: the Chaco is "Claimed by Bolivia",** 1825–1935, not "Part of Bolivia": both countries claimed it, and
+  Paraguay held its river shore. *Alternative:* draw it as Bolivia's, as Bolivian maps of the time did.
+- **T2 Bolivia: Acre is drawn from 1825,** though the border there was first agreed with Brazil in 1867, and Bolivia
+  hardly governed it before the 1890s.
+- **T2 Bolivia: not drawn:** the Amazon land given up to Brazil in 1867 (a caption); the strip south of 24° S claimed
+  until 1866; the border changes with Peru (1909); the Peru–Bolivian Confederation (1836–1839, a caption).
+- **T2 Bolivia: the 1825 flag is CC BY 3.0** (credited on the flag's card). The others are public domain.
+- **T2 Bolivia: the map zooms out (engine change, and Bolivia's map rebuilt).** The lost land lies beyond Bolivia's
+  own map: Acre reaches 7° S, the Puna 27° S. The map couldn't zoom out past Bolivia, so the Puna couldn't be seen at
+  all, and Acre and the coast were cut off. Two changes fix this:
+  - **New `box` option.** It lets the map zoom out that far, using the region games' crop without the fade. The first
+    time you leave today, it zooms out to the box, above the bar.
+  - **Bolivia's map rebuilt with a wider grey surround,** so the zoomed-out view isn't half empty (`tools/bo_facts.py`
+    WINDOW). Its file grew from 34 KB to 99 KB. The departments, detail tiles, facts and flags are byte-for-byte the
+    same.
+
+  *Alternative:* no zoom (the Puna stays unseen).
+- **T1 Mexico (seen while doing this): its lost northern land is off screen in a wide desktop window.** The map fits
+  Mexico's height there and can't zoom out. On phones it shows. A `box` would fix desktops but leave more empty map
+  above and below on phones, since Mexico's grey surround ends at 45° N and 7° N. Not done.
+
+- **T2 China: two timelines, as the table's "C + A" asks.** "China's provinces since 1949" (`cn`, parts, on China's
+  own map) and "China, 1644–1999" (`china`, a story on the time machine's map).
+- **T2 China (parts): drawn with today's 33 parts**, each in the unit that held most of it then. Not drawn (captions
+  only): the provinces now split between today's parts (Pingyuan, Chahar, Suiyuan, Rehe, Xikang), Inner Mongolia's
+  growth and its cutting up (1969–1979), and the big cities run by the central government in 1949–1954. The Yangtze is
+  drawn as a line for 1949–1952, when it split Jiangsu and Anhui into two regions each.
+- **T2 China (story): what isn't drawn.**
+  - The Qing conquest is shown at its start (1644) and end (1662) only: the south stays "Southern Ming" until 1662,
+    though the Qing took it in stages from 1645.
+  - Not shown at all: the revolt of the Three Feudatories (1673–1681), the warlords as separate states (1916–1928,
+    the Republic's card says it), the Communists' land before 1948 (Yan'an is a marker in 1934), and Japan's gains
+    after 1938 (its occupied land is drawn as it was in 1938 for all of 1937–1945).
+  - The small leases of 1898 (Qingdao, Weihaiwei, Guangzhouwan) are flags at their places, not drawn; Port Arthur and
+    Dalian are drawn.
+- **T2 China (story): the lands lost to Russia are Cliopatria's Qing,** north of the Amur and east of the Ussuri (split
+  along the lower Amur, Natural Earth's river), and the land near Lake Balkhash (Kazakhstan and Kyrgyzstan). The
+  Balkhash land is drawn as the Qing's from 1759 to 1864, though its Kazakh and Kyrgyz herders were held loosely; its
+  card says so.
+- **T2 China (story): the Ili valley is a hand-drawn shape** (along the Borohoro and Tian Shan ridges), Russian
+  1871–1883.
+- **T2 China (story): Manchuria is drawn as Manchukuo had it** (with Rehe and the east of Inner Mongolia) through the
+  whole story, so Manchukuo appears with Rehe from 1932, a year early (Japan took Rehe in 1933; its card says so).
+
+- **T2 South Africa: two timelines, as the table's "C + A" asks.** "How South Africa's provinces formed" (`za`, parts,
+  on South Africa's own map) and "South Africa, 1652–1994" (`southafrica`, a story on the time machine's map).
+- **T2 South Africa (parts): drawn with today's nine provinces, and Lesotho and Eswatini**, each in the unit that held
+  most of it then (worked out from the story's shapes). KwaZulu-Natal is Natalia's and then Natal's from 1839, with
+  about 38% of it against the Zulu Kingdom's 35%; North West is the Transvaal's from 1852 (57%); the Eastern and
+  Northern Cape are the Cape's from 1848 (about 70% of each). Not drawn (captions only): the eastern frontier's rivers,
+  Griqualand West, British Kaffraria, the Transkei, Zululand, the Vryheid move of 1903 and the homelands.
+- **T2 South Africa (parts): Swaziland is "under British rule" from 1902** (formally a British protectorate from 1903;
+  the parts timeline's years are whole). Lesotho and Eswatini use the "another country's" fill, which can't be tapped.
+- **T2 South Africa (story): the Vierkleur is CC BY-SA 3.0**, credited on the Transvaal's card, as the Papal States'
+  flag is. *Alternative:* no flag for the Transvaal.
+- **T2 South Africa (story): the Union Flag for 1910–1928**, the Union's official flag until 1928. The Red Ensign
+  with the Union's badge was used too, but its Commons files are CC BY-SA. *Alternative:* the Red Ensign, credited on
+  the card.
+- **T2 South Africa (story): drawn by hand or with approximate dates.**
+  - The eastern frontier: the Ceded Territory (1819), British Kaffraria (Queen Adelaide Province 1835–1836, and from
+    1847) and the Transkei (taken in stages, 1879–1894; drawn from 1885). The Fish and Keiskamma are hand-drawn lines;
+    the Great Kei is Natural Earth's.
+  - The northern Karoo is the Cape's from 1824 and Namaqualand from 1847 (Cliopatria has them by 1822).
+  - The Nieuwe Republiek is a hand-drawn shape around Vryheid, about 12,100 km² (Cliopatria puts it by the coast, in
+    the north-east of Zululand).
+  - Walvis Bay is a hand-drawn outline.
+- **T2 South Africa (story): not drawn:** the homelands (captions only, as Timelines.md asks), the Griqua states,
+  Stellaland and Goshen, and the African kingdoms Cliopatria has no shapes for.
+- **T2 South Africa (story): Walvis Bay's handover (March 1994) and the election (April 1994) are at the start of
+  1994**, because a moment can't pass the story's last year. *Alternative:* end the story in 1995.
+- **Kit: a parts card for a part that never joins the country** (its last unit is another country's) says "(not part
+  of South Africa)", without "then" (`cardNote` in `js/timelines.js`). No earlier timeline has such a part.
+
 ## Waiting for data
 
 ## Problems
@@ -298,8 +521,15 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   ("Tap any province or territory" on Canada's map, "Tap any state or union territory" on India's). Seen in the T2
   screenshots. It isn't caused by the timelines.
 - **Fixed: a story piece's "before" note was never shown.** `tlkit.piece(..., from_=...)` wrote the key `from_`,
-  and the app reads `from`. It affected 2 pieces in the Germany story and 3 in Poland's; `tlkit.piece` now writes
-  `from`. Germany's file changed in nothing else.
+  and the app reads `from`. It affected 3 pieces in Poland's story (Germany's module renamed the key itself, so its
+  file didn't change); `tlkit.piece` now writes `from`.
+
+- **The time machine draws its own states on the 1:110m land, so they spill over the sea in close-ups.** In China's
+  story the Pearl River Delta moments (1842, 1997, 1999) show the faint background states over the estuary and Hong
+  Kong's harbours, which the 1:110m land fills in. The story's own pieces there use the 1:10m coast. Clipping the
+  background to the 1:50m land when zoomed in would fix it, but the draw is timed per frame; not done.
+- **Cliopatria's "Communist Party of China" row for 1938–1939 takes in Xinjiang** (it was Sheng Shicai's, allied to
+  the Soviet Union). China's story doesn't use that row.
 
 ## Per item
 
@@ -582,3 +812,129 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   "Al-Jawf Province", "Saudi conquest of Hejaz" and "Saudi–Yemeni war (1934)" (English Wikipedia).
 - **Checked** with screenshots at 8 years. **Tests:** `timelines` 126/126 (new: the 1921 label, Medina in 1930 and the
   Yemeni coast in 1934), `stories` 53/53, `sw` 22/22.
+
+### T2 Argentina (2026-12-19)
+
+- **Parts timeline `ar`, "How Argentina's provinces formed"** (`tools/timelines/ar.py`, 38 KB, 28 stops, 1810–1996), on
+  Argentina's own map. Shelved "to discuss" in 2026-11 and built anyway, as the queue said: see the sensitive list.
+- Stops: the May Revolution (1810); Cuyo (1813); the Littoral siding with Artigas (1814–1816); independence (1816); the
+  provinces governing themselves (1820); Catamarca (1821); Jujuy (1834); Buenos Aires breaking away (1852) and rejoining
+  (1861); all of Entre Ríos as the capital district (1854–1860); Misiones after the War of the Triple Alliance (1870); the
+  Chaco (1872), Patagonia (1878) and the eight national territories (1884); the Conquest of the Desert (1879); the
+  federal capital (1880); the 1881 treaty with Chile; Los Andes (1900); the military zone (1944); the territories
+  becoming provinces (1951, 1953, 1955, 1956, 1990); the Falklands war (1982); Buenos Aires City's autonomy (1996).
+- Facts from English Wikipedia ("Provinces of Argentina", the provinces' own articles, "Federal League", "State of
+  Buenos Aires", "Federalization of Buenos Aires", "Conquest of the Desert") and Spanish Wikipedia ("Territorios
+  nacionales de Argentina", "Territorio Federal de Entre Ríos", the intendancies, "Zona Militar de Comodoro Rivadavia").
+- **Checked** with screenshots of every stop, and every caption fits its two lines. **Tests:** `timelines` 138/138
+  (new: the 1852 label, Buenos Aires untappable in 1855, Mendoza's note in 1815 and Chubut's in 1900).
+
+### T2 Chile (2026-12-19)
+
+- **Land timeline `cl`, "How Chile grew"** (`tools/timelines/cl.py`, 78 KB, 15 stops, 1818 to today), on Chile's own
+  map. 23 pieces: the central regions (1818), Valdivia and Osorno (1820), Chiloé (1826), Magallanes (1843), the Arauco
+  coast and Malleco (1862), Taltal (1866), Antofagasta and Tarapacá (1879), Arica (1880), Araucanía to the Cautín and
+  Aysén (1881), Villarrica (1883) and Easter Island (1888); and Tacna, held 1880–1929. The other stops are captions: the
+  1902 arbitration, the 1904 treaty with Bolivia and the 1984 Beagle Channel treaty.
+- **Engine:** a land piece's "as" can end at a year (`as_to`), for land held first and made part of the country later.
+- **Flag added:** Chile's (public domain).
+- Facts from "Occupation of Araucanía", "War of the Pacific", "Treaty of Ancón", "Tacna–Arica compromise", "Chiloé
+  Archipelago", "Capture of Valdivia", "Fuerte Bulnes", "Magallanes Region", "Aysén Region", "Easter Island", the 1881
+  and 1904 treaties and "Puna de Atacama dispute" (English Wikipedia), and "Provincia de Tacna (Chile)" (Spanish).
+- **Checked** with screenshots of every stop; every caption fits. **Tests:** `timelines` 149/149 (new: the 1879 label,
+  Arica's card in 1900 and 1950 with both spans, Tacna's in 1930).
+
+### T2 Bolivia (2026-12-19)
+
+- **Land timeline `bo`, "How Bolivia lost its borderlands"** (`tools/timelines/bo.py`, 19 KB, 14 stops, 1825 to
+  today), on Bolivia's own map, which zooms out to show the land lost. 13 pieces: the 9 departments (Tarija from 1826),
+  the coast and the Puna (held to 1879), Acre (to 1903) and the Chaco Boreal (claimed to 1935).
+- Stops:
+  - independence (1825); Tarija (1826); the Peru–Bolivian Confederation (1836);
+  - the treaties with Chile (1866) and Brazil (1867);
+  - the War of the Pacific (1879), the truce (1884) and the peace treaty (1904);
+  - the Puna given up to Argentina (1889);
+  - the Acre War (1899) and the Treaty of Petrópolis (1903);
+  - the Chaco War (1932, 1935) and its peace treaty (1938).
+- **Engine:** a land timeline's `box`, the view the map may zoom out to (`js/timelines.js`). `setCrop(box, mask)` in
+  `js/mapview.js` can now leave out the fade.
+- **Map:** Bolivia's map rebuilt with a wider grey surround (see the decisions).
+- **Flags added:** Bolivia's of 1825–1826 (CC BY 3.0), 1826–1851 and today's; Paraguay's of 1842–1954.
+- Facts from "Treaty of Ayacucho", "Treaty of Petrópolis", "Acre War", "Chaco War", "War of the Pacific", the 1904
+  treaty and "Puna de Atacama dispute" (English Wikipedia), and "Territorio Nacional de Los Andes" (Spanish).
+- **Checked** with screenshots of every stop on a phone and on a desktop window; every caption fits.
+- **Tests:** `timelines` 163/163 (new: the zoom-out, the 1879 label, the coast's card in 1870, the Puna's in 1880, the
+  Chaco's in 1900, Acre's in 1910, and the crop going with the map).
+
+### T2 China (2026-12-19)
+
+- **Parts timeline `cn`, "China's provinces since 1949"** (`tools/timelines/cn.py`, 99 KB, 14 stops, 1949–1999), on
+  China's own map:
+  - 1949: the founding, with some provinces split into regions; 1950: Hainan and Chamdo; 1951: the agreement with
+    Tibet; 1952: Jiangsu, Anhui and Sichuan reunited;
+  - 1954 and 1955: provinces formed, merged and dissolved; 1955 and 1958: Xinjiang, Guangxi and Ningxia become
+    autonomous regions; Tianjin part of Hebei 1958–1967;
+  - 1959: the uprising in Tibet; 1965: the Tibet Autonomous Region; 1969: Inner Mongolia cut up until 1979;
+  - 1988: Hainan province; 1997: Chongqing, and Hong Kong returned; 1999: Macau returned.
+- **Story `china`, "China, 1644–1999"** (`tools/timelines/china.py`, 75 KB, 29 moments), on the time machine's map:
+  - **The Qing:** the conquest (1644, 1662), Taiwan (1683), Nerchinsk and the Khalkha (1691), Lhasa (1720), the
+    Dzungars and the greatest extent (1759).
+  - **The 19th century:** the Opium War and Hong Kong (1842); the Taiping (1853, 1864); Beijing, the Summer Palace,
+    the Amur and the Ussuri (1860); Xinjiang (1864, 1884); Taiwan to Japan (1895); the leases (1898); the Boxers
+    (1900).
+  - **The Republic:** the 1911 revolution (1912); the Nationalists (1928); Manchukuo (1932); the Long March (1934);
+    Nanjing (1937); Japan's surrender (1945); the civil war (1948).
+  - **The People's Republic:** its founding (1949); Hainan and Tibet (1951); the famine and the Tibetan uprising
+    (1959); the Cultural Revolution (1966); the reforms (1978); Tiananmen (1989); Hong Kong (1997) and Macau (1999).
+  - 34 pieces: today's regions, the lands lost to Russia, Hong Kong (Hong Kong Island, Kowloon and the New
+    Territories) and Macau, and the regions each moment splits off (the Shun, the Taiping, occupied China, the
+    Communists' land in 1948, the south-west still Nationalist in 1949, the East Turkestan Republic). Each region is
+    drawn once at any moment, so no colours mix.
+- **Kit:** `tlkit.piece(..., nd=3)`, a finer grid (0.001°) for pieces as small as Hong Kong.
+- **Flags added** (all public domain): the Qing's of 1862–1889, the Republic's of 1912–1928, the People's Republic's,
+  Tibet's, Mongolia's of 1911–1924, 1924–1940 and 1945–1992, Russia's of 1858–1896 and today's, and Portugal's of
+  1830–1910 and today's.
+- Facts from the English Wikipedia articles listed in each file's docstring, read 2026-12-19.
+- **Checked** with screenshots of every stop of both, on a phone; every caption fits. Fixed after the first look:
+  - the Ili valley, first a box, is now a shape along the ridges;
+  - Beijing's label no longer runs into Shanhai Pass's;
+  - the 1898 flags no longer overlap;
+  - the delta's close-ups now use the 1:10m coast and Natural Earth's Hong Kong districts (the app's China map has
+    only 70 points for Hong Kong).
+- **Tests:** `timelines` 177/177 (new for `cn`: the 1958 label; the cards of Ningxia in 1956, Jiangsu in 1950 and
+  Tibet in 1955; Hong Kong untappable in 1990). `stories` 64/64 (new: taps on Lhasa in 1759, Taiwan in 1937 and 1999,
+  and Chongqing in 1949). The story's own layer draws in 5.9 ms at worst, a whole frame in 31.2 ms (1945).
+
+### T2 South Africa (2026-12-19)
+
+- **Parts timeline `za`, "How South Africa's provinces formed"** (`tools/timelines/za.py`, 33 KB, 22 stops,
+  1652–1994), on South Africa's own map: the Dutch Cape (1652, 1780), British rule (1795), Natalia and Natal (1839,
+  1843), the Orange River Sovereignty (1848), the Transvaal and the Free State (1852, 1854), Basutoland (1868, 1871,
+  1884), the Transvaal under Britain (1877–1881), Swaziland (1894, 1902), the colonies of 1900, the Union (1910),
+  Lesotho and Eswatini (1966, 1968), the homelands (1976, 1981) and the nine provinces (1994).
+- **Story `southafrica`, "South Africa, 1652–1994"** (`tools/timelines/southafrica.py`, 26 KB, 31 moments), on the
+  time machine's map:
+  - **The Dutch and British Cape:** 1652, the trekboers (1745), the Fish River border (1780), Muizenberg (1795),
+    Blaauwberg (1806), the 1820 settlers, the end of slavery (1834).
+  - **The Boer republics and the Zulu Kingdom:** the Great Trek (1836), Blood River and Natalia (1839), Natal (1843),
+    Harry Smith (1848), the two republics (1854), the diamond fields (1871), the Anglo-Zulu War (1879), Majuba (1881),
+    the Nieuwe Republiek and German South West Africa (1884), gold (1886).
+  - **War and Union:** the Second Boer War (1899), Vereeniging and the camps (1902), the Union (1910), the Land Act
+    (1913), South West Africa (1915).
+  - **Apartheid and its end:** 1948, Sharpeville (1960), the republic (1961), Rivonia (1964), Lesotho and Swaziland
+    (1968), Soweto (1976), the homelands (1981), Mandela freed and Namibia (1990), the election (1994).
+- **Flags added:** the Dutch East India Company's, the Batavian Republic's, Natalia's, the Orange Free State's, the
+  Nieuwe Republiek's, South Africa's of 1928–1994 and today's (all public domain), and the Vierkleur (CC BY-SA 3.0,
+  credited on its card).
+- **Kit:** `cardNote` drops "then" for a part that never joins the country (see Decisions).
+- Facts from the English Wikipedia articles listed in each file's docstring, read 2026-12-19.
+- **Checked** with screenshots of every stop of both, on a phone; every caption fits. Fixed after the first look:
+  - the Swazi kingdom no longer shows from 1652 (it starts in 1745);
+  - the Union is four province pieces from 1910, not the old colonies' many outlines;
+  - the labels for the Great Fish River, Natalia, Isandlwana and the Swazi kingdom no longer collide (two close-up
+    views added, for Natal and Zululand);
+  - the Nieuwe Republiek, first Cliopatria's (by the coast), is drawn around Vryheid.
+- **Tests:** `timelines` 192/192 (new for `za`: the 1910 label; the cards of the Free State in 1860, Gauteng in 1880
+  and Lesotho in 1875; Lesotho untappable in 1950 and the Western Cape in 1700). `stories` 75/75 (new: taps on the
+  Free State in 1854, the Transvaal in 1879, Vryheid in 1884 and South West Africa in 1960). The story's own layer
+  draws in 1.6 ms at worst, a whole frame in 20.3 ms.

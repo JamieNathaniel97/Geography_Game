@@ -9,7 +9,7 @@ departments' articles. Games 5 and 6 use the department flags (official, all 9).
 
 A3, A2 = "BOL", "BO"
 CONT = "South America"
-WINDOW = (-76.0, -27.0, -52.0, -6.0)   # Bolivia and its neighbours, with room for a tall phone screen
+WINDOW = (-88.0, -38.0, -44.0, 2.0)   # Bolivia and its neighbours, with room for a tall phone screen and its timeline's wider view
 DETAIL = (-69.7, -23.0, -57.4, -9.6)   # where the high-resolution shoreline (Lake Titicaca) was downloaded
 POP_SOURCE, POP_YEAR, TOTAL = "INE, 2024 census", "2024", 11365333
 LANDLOCKED = True

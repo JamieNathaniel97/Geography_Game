@@ -50,6 +50,9 @@
   // The bar under a country's own map: parts and land timelines
   // ====================================================================================================================
   let api = null, T = null, year = 0, timer = null, openSeq = 0, histFC = null;
+  // a land timeline's wider view (its "box": Bolivia's lost coast, Acre and the Chaco lie off Bolivia's own map): the
+  // crop it set on the map (so the map can zoom out that far), and whether it has zoomed out to it yet
+  let boxCrop = null, boxFitted = false;
   const borderCache = new Map();
   const changesOf = c => (T && T.parts && c ? T.parts[c.id] || T.parts[c.iso] : undefined);
   // "formed", "unformed" (not yet formed: the sand colour), "other" (another country's then), "sea" (under the sea then)
@@ -107,6 +110,16 @@
     const note = joined.length ? `${joined.map(c => c.name).join(", ")} joined` : "";
     return `<b>${y}</b> ${n === listed.length ? all : `${n} ${n === 1 ? one : many}`}${note ? " · " + esc(note) : ""}`;
   }
+  // zoom out to a land timeline's box, above the bar (which covers the foot of the map): the box (and the crop, which
+  // keeps the view centred on it) is stretched south by the share of the map the bar covers, so its south edge clears it
+  function fitBoxAboveBar() {
+    const main = api.main, [[w, s], [e, n]] = T.box;
+    const cv = main.canvas.getBoundingClientRect(), bar = $("timeline").getBoundingClientRect();
+    const cover = cv.height > 0 ? Math.max(0, Math.min(0.5, (cv.bottom - bar.top) / cv.height)) : 0;
+    const b = [[w, n - (n - s) / (1 - cover)], [e, n]];
+    if (main.crop === boxCrop) { main.setCrop(b, false); boxCrop = main.crop; }
+    main.fitBox(b);
+  }
   function setYear(y) {
     year = y;
     $("tlRange").value = y;
@@ -119,6 +132,7 @@
       $("tlLabel").innerHTML = today ? `<b>Today</b> ${esc(T.intro || "")}`
         : `<b>${y}</b> ${flags}${stop ? esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
       $("tlLegend").hidden = today;
+      if (!today && boxCrop && !boxFitted) { boxFitted = true; fitBoxAboveBar(); } // (once: then the view is yours)
       main.setHistory(today ? null : { fc: histFC, year: y, colourOf: histColour });
       if (T.parts) { // its parts forming, as a parts timeline shows them
         if (today) main.setBordersOverride(null);
@@ -154,6 +168,8 @@
     $("tlLegend").hidden = true;
     $("mapwrap").classList.remove("hastl");
     if (api && T) { api.main.setBordersOverride(null); api.main.setHistory(null); }
+    if (api && boxCrop && api.main.crop === boxCrop) api.main.setCrop(null); // (unless a game has set its own since)
+    boxCrop = null; boxFitted = false;
     T = null; histFC = null; year = 0; borderCache.clear();
   }
   async function openFor(map) {
@@ -167,6 +183,7 @@
     if (seq !== openSeq || api.mapKey() !== map) return null;
     T = t;
     if (T.kind === "land") histFC = { type: "FeatureCollection", features: T.pieces.features, today: T.today };
+    if (T.box && !api.main.crop) { api.main.setCrop(T.box, false); boxCrop = api.main.crop; }
     $("timeline").hidden = false;
     $("timeline").classList.toggle("tl2", !!T.two_line);
     $("tlLegend").innerHTML = legendHTML();
@@ -194,13 +211,18 @@
       });
       return;
     }
+    // (pr.as: land run but not made part of the country, "Run by Greece": the Smyrna zone of 1919–1922; until pr.as_to
+    // when it became part of the country later: Arica, held by Chile from 1880 and Chile's from 1929)
+    const part = `Part of ${T.who}`, asNow = pr.as && !(pr.as_to && y >= pr.as_to) ? pr.as : "";
+    const heldRows = pr.as && pr.as_to
+      ? [[pr.as, `${pr.held[0][0]}–${pr.as_to}`], [part, span([pr.as_to, pr.held[pr.held.length - 1][1]])]]
+      : [[pr.as || part, pr.held.map(span).join(", and ")]];
     api.simpleCard({
       name: pr.n,
-      // (pr.as: land run but not made part of the country, "Run by Greece": the Smyrna zone of 1919–1922)
-      sub: st === "held" ? `${pr.as || `Part of ${T.who}`} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it`
-        : pr.as ? `No longer ${pr.as[0].toLowerCase() + pr.as.slice(1)} in ${y}` : `No longer ${T.whose} in ${y}`,
-      rows: [[pr.as || `Part of ${T.who}`, pr.held.map(span).join(", and ")], ["Gained from", pr.from],
-        ["Annexed", pr.annexed ? `${pr.annexed} (not recognised by most countries)` : ""]],
+      sub: st === "held" ? `${asNow || part} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it`
+        : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${T.whose} in ${y}`,
+      rows: heldRows.concat([["Gained from", pr.from],
+        ["Annexed", pr.annexed ? `${pr.annexed} (not recognised by most countries)` : ""]]),
       note: T.note || "",
     });
   }
@@ -210,8 +232,12 @@
     const ch = changesOf(c); if (!ch) return "";
     const u = unitAt(ch, year), esc = api.esc;
     if (u === "@") return ""; // (itself then too: nothing to say)
-    const what = u === null ? (T.unformed || "not yet formed").toLowerCase() : u === "#sea" ? "under the sea"
-      : u[0] === "~" ? `${unitName(u)} (not part of ${T.who || "the country"} then)` : `part of ${unitName(u)}`;
+    // (a part whose last unit is another country's never joined: Lesotho and Eswatini on South Africa's map; and the
+    // unformed text keeps its capitals after the first letter: "outside the colonies and Boer republics")
+    const last = ch[ch.length - 1][1], never = typeof last === "string" && last[0] === "~";
+    const unf = T.unformed || "Not yet formed";
+    const what = u === null ? unf[0].toLowerCase() + unf.slice(1) : u === "#sea" ? "under the sea"
+      : u[0] === "~" ? `${unitName(u)} (not part of ${T.who || "the country"}${never ? "" : " then"})` : `part of ${unitName(u)}`;
     return `<p class="lcnote tlnote">In ${year}: ${esc(what)}</p>`;
   }
   $("tlRange").addEventListener("input", e => { if (!T) return; stopTimer(); setYear(+e.target.value); });

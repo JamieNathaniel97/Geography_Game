@@ -133,6 +133,27 @@ T.run(async () => {
   T.eq("Nigeria 1967", await label("ng", 1967), "1967 12 states replace the regions; the east breaks away as Biafra, and civil war follows");
   T.eq("Nigeria 1967: a tap on Enugu", await noteAt(1967, [7.45, 6.55]), "Enugu | In 1967: part of East-Central State");
   TL.bar.setYear(1996);
+  // Argentina's (shelved in 2026-11 and built anyway): intendancies, Artigas's league, the breakaway State of Buenos Aires
+  T.eq("Argentina 1852", await label("ar", 1852), "1852 Rosas, who ruled the Confederation from 1835, falls; Buenos Aires breaks away");
+  T.check("Argentina 1855: Buenos Aires (broken away then) can't be tapped", (TL.bar.setYear(1855), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["AR-B"])));
+  T.eq("Argentina 1815: a tap on Mendoza", await noteAt(1815, [-68.47, -34.75]), "Mendoza | In 1815: part of Cuyo (Mendoza, San Juan and San Luis)");
+  T.eq("Argentina 1900: a tap on Chubut", await noteAt(1900, [-68.5, -44.0]), "Chubut | In 1900: part of the national territory of Chubut");
+  TL.bar.setYear(1996);
+  // China's (its provinces since 1949): provinces merged and split, Hong Kong British until 1997, the Tibet Area
+  T.eq("China 1958", await label("cn", 1958), "1958 Guangxi and Ningxia become autonomous regions; Tianjin joins Hebei");
+  T.eq("China 1956: a tap on Ningxia", await noteAt(1956, [106.2, 37.3]), "Ningxia | In 1956: part of Gansu, with Ningxia");
+  T.eq("China 1950: a tap on Jiangsu", await noteAt(1950, [119.4, 33.2]), "Jiangsu | In 1950: part of Jiangsu, split into two regions along the Yangtze (Subei and Sunan)");
+  T.eq("China 1955: a tap on Tibet", await noteAt(1955, [88.0, 31.5]), "Tibet | In 1955: part of the Tibet Area, governed by the Dalai Lama's government until 1959");
+  T.check("China 1990: Hong Kong (British then) can't be tapped", (TL.bar.setYear(1990), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CN-HK"])));
+  TL.bar.setYear(1999);
+  // South Africa's (its provinces): colonies and Boer republics, the Union's four provinces, Lesotho in the Cape 1871–1884
+  T.eq("South Africa 1910", await label("za", 1910), "1910 The four British colonies unite as the Union of South Africa, as its four provinces");
+  T.eq("South Africa 1860: a tap on the Free State", await noteAt(1860, [26.0, -28.8]), "Free State | In 1860: part of the Orange Free State, a Boer republic");
+  T.eq("South Africa 1880: a tap on Gauteng", await noteAt(1880, [28.3, -26.2]), "Gauteng | In 1880: part of the Transvaal, annexed by Britain");
+  T.eq("South Africa 1875: a tap on Lesotho", await noteAt(1875, [28.2, -29.5]), "Lesotho | In 1875: part of the Cape Colony (British from 1795; Dutch again in 1803–1806)");
+  T.check("South Africa 1950: Lesotho (Basutoland then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-LS"])));
+  T.check("South Africa 1700: the Western Cape (outside the colony then) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-WC"])));
+  TL.bar.setYear(1994);
   // Greece's: a land timeline reaching past today's borders (Eastern Thrace, the Smyrna zone), with a zone it only ran
   T.eq("Greece 1920", await label("gr", 1920), "1920 Greece gains Western and Eastern Thrace, and runs the Smyrna zone");
   T.check("Greece's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Greece thenLost earlierToday", $("tlLegend").textContent);
@@ -149,8 +170,31 @@ T.run(async () => {
   T.eq("Saudi Arabia 1921", await label("sa", 1921), "1921 Ha'il falls; Ibn Saud, now Sultan of Nejd, ends the Rashidi emirate");
   T.eq("Saudi Arabia 1930: a tap on Medina", await cardAt(1930, [39.6, 24.5]), "Medina | Part of the Saudi state in 1930");
   T.eq("Saudi Arabia 1934: a tap on Yemen's coast", await cardAt(1934, [43.0, 15.3]), "The Tihamah coast of Yemen, to Hodeida | Occupied by the Saudi state in 1934");
+  // Chile's: Arica held from 1880 and Chile's from 1929 (a piece's "as" until "as_to"), Tacna held 1880–1929
+  T.eq("Chile 1879", await label("cl", 1879), "1879 The War of the Pacific: Chile takes Bolivia's coast and Peru's Tarapacá");
+  T.eq("Chile 1900: a tap on Arica", await cardAt(1900, [-69.74, -18.34]), "Arica and Parinacota | Held by Chile in 1900");
+  TL.bar.setYear(1950); await T.W(500);
+  { const s = T.screenOf([-69.74, -18.34]); T.tap(s[0], s[1]); await T.W(600); }
+  T.eq("Chile 1950: a tap on Arica", `${T.card()} | ${$("lcSub").textContent}`, "Arica and Parinacota | Part of Chile in 1950");
+  T.check("Chile 1950: Arica's card has both spans", /Held by Chile\s*1880–1929/.test($("lcMain").textContent) && /Part of Chile\s*1929 to today/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 120));
+  $("lcClose").click();
+  T.eq("Chile 1930: a tap on Tacna", await cardAt(1930, [-70.25, -17.95]), "Tacna | No longer held by Chile in 1930");
+  TL.bar.setYear(2024);
+  // Bolivia's: the land it lost lies off its own map, so the map may zoom out to it (its "box": a crop with no fade),
+  // and does once you leave today; the Chaco was claimed, not held
+  await T.start("explore", regs.bo, "flat", "bo"); await T.until(() => TL.bar.on, 8000);
+  const bm = GG.debug.main, k0 = bm.t.k;
+  T.check("Bolivia: the map may zoom out to the land it lost", !!bm.crop && bm.crop.mask === false && bm.zoom.scaleExtent()[0] < k0, `crop ${!!bm.crop}, min zoom ${bm.zoom.scaleExtent()[0]}, zoom ${k0}`);
+  TL.bar.setYear(1879); await T.W(900);
+  T.eq("Bolivia 1879", $("tlLabel").textContent, "1879 Chile occupies Bolivia's coast: the War of the Pacific");
+  T.check("Bolivia 1879: leaving today zooms out to it", bm.t.k < k0 - 0.01, `${k0} -> ${bm.t.k}`);
+  T.eq("Bolivia 1870: a tap on the coast", await cardAt(1870, [-69.6, -22.6]), "The Litoral (Bolivia's coast, around Antofagasta) | Part of Bolivia in 1870");
+  T.eq("Bolivia 1880: a tap on the Puna", await cardAt(1880, [-67.6, -25.0]), "The Puna de Atacama | No longer Bolivia's in 1880");
+  T.eq("Bolivia 1900: a tap on the Chaco", await cardAt(1900, [-60.5, -22.0]), "The Chaco Boreal | Claimed by Bolivia in 1900");
+  T.eq("Bolivia 1910: a tap on Acre", await cardAt(1910, [-70.0, -9.6]), "Acre | No longer Bolivia's in 1910");
   TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);
+  T.check("…nor Bolivia's crop", !GG.debug.main.crop);
 });
