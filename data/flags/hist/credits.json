@@ -1,4 +1,20 @@
 {
+ "am-1918": {
+  "file": "Flag of Armenia (1918–1922).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia_(1918%E2%80%931922).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
+  "what": "the First Republic of Armenia, 1918–1920"
+ },
+ "bg-1879": {
+  "file": "Flag of Bulgaria.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SKopp",
+  "what": "Bulgaria, 1879–1946 (and again since 1990)"
+ },
  "bohemia-moravia": {
   "file": "Flag of the Protectorate of Bohemia and Moravia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Protectorate_of_Bohemia_and_Moravia.svg",
@@ -6,6 +22,14 @@
   "licence_url": "",
   "artist": "Zirland",
   "what": "the Protectorate of Bohemia and Moravia, 1939–1945"
+ },
+ "crete-1898": {
+  "file": "Flag of Cretan State.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cretan_State.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Vectorization: Froztbyte",
+  "what": "the Cretan State, 1898–1913"
  },
  "danzig": {
   "file": "Flag of the Free City of Danzig.svg",
@@ -95,6 +119,14 @@
   "artist": "Deutsche Demokratische Republik Flaggenentwurf: Fritz Behrendt",
   "what": "East Germany, 1959–1990: hammer, compass and wreath"
  },
+ "gr-1822": {
+  "file": "Flag of Greece (1822-1978).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Greece_(1822-1978).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "(of code) User:Makaristos",
+  "what": "Greece's flag on land, 1822–1978 (except 1970–1975)"
+ },
  "habsburg": {
   "file": "Flag of the Habsburg Monarchy.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Habsburg_Monarchy.svg",
@@ -102,6 +134,22 @@
   "licence_url": "",
   "artist": "ThrashedParanoid and Peregrine981 .",
   "what": "black and yellow of the Habsburgs: the Austrian Empire"
+ },
+ "hejaz-1917": {
+  "file": "Flag of Hejaz (1917).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hejaz_(1917).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at English Wikipedia / ( Original text: Orange Tuesday ( talk ) )",
+  "what": "the Kingdom of Hejaz, 1917–1920"
+ },
+ "hejaznejd-1926": {
+  "file": "Flag of the Kingdom of Hejaz and Nejd.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Hejaz_and_Nejd.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SALEM",
+  "what": "the Kingdom of Hejaz and Nejd, 1926–1932"
  },
  "ie": {
   "file": "Flag of Ireland.svg",
@@ -150,6 +198,14 @@
   "licence_url": "",
   "artist": "Lumia1234",
   "what": "the Korean Empire, 1897–1910"
+ },
+ "lt-1918": {
+  "file": "Flag of Lithuania (1918–1940).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania_(1918%E2%80%931940).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: Conti The SVG code is valid . This flag was created with a text editor . Previ",
+  "what": "Lithuania, 1918–1940"
  },
  "manchukuo": {
   "file": "Flag of Manchukuo.svg",
@@ -215,6 +271,14 @@
   "artist": "TownDown",
   "what": "Mexico, 1934–1968"
  },
+ "nejd-1921": {
+  "file": "Flag of the Sultanate of Nejd.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Nejd.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SALEM",
+  "what": "the Sultanate of Nejd, 1921–1926"
+ },
  "new-spain": {
   "file": "Flag of Cross of Burgundy.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cross_of_Burgundy.svg",
@@ -223,6 +287,14 @@
   "artist": "Ningyou .",
   "what": "Spain's Cross of Burgundy, flown in New Spain"
  },
+ "ottoman-1844": {
+  "file": "Flag of the Ottoman Empire (1844–1922).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_(1844%E2%80%931922).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:Orwellianist",
+  "what": "the Ottoman Empire, 1844–1922 (flown by Ankara's government too)"
+ },
  "papal-1825": {
   "file": "Flag of the Papal States (1825-1870).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Papal_States_(1825-1870).svg",
@@ -230,6 +302,30 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "artist": "Tibetan Pop Rocks",
   "what": "the Papal States, 1825–1870"
+ },
+ "pl-1919": {
+  "file": "Flag of Poland (1919–1928).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Poland_(1919%E2%80%931928).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Arvedui89",
+  "what": "the Republic of Poland, 1919–1928"
+ },
+ "pl-1928": {
+  "file": "Flag of Poland (1928–1980).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Poland_(1928%E2%80%931980).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Arvedui89",
+  "what": "Poland, 1928–1980"
+ },
+ "prussia-1750": {
+  "file": "Flag of the Kingdom of Prussia (1750-1801).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kingdom_of_Prussia_(1750-1801).svg",
+  "licence": "Attribution",
+  "licence_url": "",
+  "artist": "Drawing created by David Liuzzo",
+  "what": "the Kingdom of Prussia, 1750–1801"
  },
  "prussia-1803": {
   "file": "Flag of the Kingdom of Prussia (1803-1892).svg",
@@ -254,6 +350,30 @@
   "licence_url": "",
   "artist": "Sun Yat-sen",
   "what": "the Republic of China, since 1928"
+ },
+ "sa-1932": {
+  "file": "Flag of Saudi Arabia (1932–1934).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia_(1932%E2%80%931934).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at English Wikipedia / ( Original text: Orange Tuesday ( talk ) )",
+  "what": "Saudi Arabia, 1932–1934"
+ },
+ "sa-1934": {
+  "file": "Flag of Saudi Arabia (1934–1938).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia_(1934%E2%80%931938).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at English Wikipedia / ( Original text: Orange Tuesday ( talk ) )",
+  "what": "Saudi Arabia, 1934–1938"
+ },
+ "sa-1938": {
+  "file": "Flag of Saudi Arabia (1938–1973).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia_(1938%E2%80%931973).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at English Wikipedia",
+  "what": "Saudi Arabia, 1938–1973"
  },
  "saar-1920": {
   "file": "Flag of Saar 1920-1935.svg",
@@ -303,6 +423,14 @@
   "artist": "created by rotemliss from Image:Flag of the Soviet Union.svg .",
   "what": "the Soviet Union, 1936–1955"
  },
+ "teutonic": {
+  "file": "Flag of the Teutonic Order.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Teutonic_Order.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SVG by the uploader",
+  "what": "the banner of the Teutonic Order"
+ },
  "texas": {
   "file": "Flag of Texas.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg",
@@ -318,6 +446,14 @@
   "licence_url": "",
   "artist": "Pumbaa80 .",
   "what": "the Republic of Texas, 1836–1839"
+ },
+ "tr": {
+  "file": "Flag of Turkey.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "David Benbennick (original author)",
+  "what": "the Republic of Turkey (its design fixed in law in 1936)"
  },
  "two-sicilies-1816": {
   "file": "Flag of the Kingdom of the Two Sicilies (1816).svg",
@@ -406,6 +542,14 @@
   "licence_url": "",
   "artist": "Flag design by the U.S. Government; SVG by Gunter Küchler / Berlin",
   "what": "the United States, 49 stars (1959–1960)"
+ },
+ "yemen-1927": {
+  "file": "Flag of the Mutawakkilite Kingdom of Yemen.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Urmas (SVG file)",
+  "what": "the Kingdom of Yemen, 1927–1962"
  },
  "yu-1946": {
   "file": "Flag of Yugoslavia (1946-1992).svg",

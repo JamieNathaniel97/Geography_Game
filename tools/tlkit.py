@@ -276,7 +276,8 @@ def piece(pid, name, geom, held, clip=True, tol=0.02, **props):  # (clip "110" f
     if g.is_empty:
         raise ValueError(f"piece {pid} ({name}) is empty")
     pr = {"n": name, "held": [list(h) for h in held]}
-    pr.update({k: v for k, v in props.items() if v not in (None, "", [])})
+    # (from_: the "from" note, Python's keyword spelled with a trailing underscore)
+    pr.update({("from" if k == "from_" else k): v for k, v in props.items() if v not in (None, "", [])})
     return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g)}
 
 

@@ -196,8 +196,10 @@
     }
     api.simpleCard({
       name: pr.n,
-      sub: st === "held" ? `Part of ${T.who} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it` : `No longer ${T.whose} in ${y}`,
-      rows: [[`Part of ${T.who}`, pr.held.map(span).join(", and ")], ["Gained from", pr.from],
+      // (pr.as: land run but not made part of the country, "Run by Greece": the Smyrna zone of 1919–1922)
+      sub: st === "held" ? `${pr.as || `Part of ${T.who}`} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it`
+        : pr.as ? `No longer ${pr.as[0].toLowerCase() + pr.as.slice(1)} in ${y}` : `No longer ${T.whose} in ${y}`,
+      rows: [[pr.as || `Part of ${T.who}`, pr.held.map(span).join(", and ")], ["Gained from", pr.from],
         ["Annexed", pr.annexed ? `${pr.annexed} (not recognised by most countries)` : ""]],
       note: T.note || "",
     });

@@ -48,6 +48,38 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   mentioned. The Kingdom of Italy's card says "Mussolini's Fascists governed it from 1922 to 1943"; no Fascist symbol is
   shown. Fiume 1918–1924 is "Fiume, disputed" (D'Annunzio, then the Free State).
 
+- **Poland, 966–1945 (story `poland`).** Check these:
+  - 1939: Nazi Germany's swastika flag on the annexed land and on the hatched General Government ("Flag shown for
+    historical accuracy"). The General Government's card says "The death camps of Treblinka, Sobibór, Bełżec and
+    Majdanek were built here". The annexed land's card mentions Auschwitz.
+  - 1922: "Wars and plebiscites set its borders; Lithuania disputes Vilnius".
+  - 1945: the card for the land Poland gained says "Its Germans fled or were expelled, and Poles from the lost east
+    were resettled here".
+  - The Soviet Union's 1936 flag is shown in 1939 and 1945.
+- **How Greece grew (timeline `gr`): Greece and Turkey.** Check these:
+  - Eastern Thrace (1920–1922), the Smyrna zone (1919–1922) and Imbros and Tenedos (1912/1913–1923) are drawn as land
+    Greece lost. The zone's and the islands' cards say "Run by Greece", not "Part of Greece". The islands are named
+    "Imbros and Tenedos (Gökçeada and Bozcaada)".
+  - 1922: "Defeated by Turkish forces, Greece loses Smyrna and Eastern Thrace". The fire of Smyrna and the killings
+    aren't mentioned. 1923: "The Treaty of Lausanne: Greece and Turkey exchange about 1.6 million people".
+  - 1974: "The junta falls after the Cyprus crisis; a vote ends the monarchy". Cyprus is on the dispute list; the
+    caption names neither the coup nor the Turkish invasion.
+  - 1941: Nazi Germany's swastika flag, the Kingdom of Italy's and Bulgaria's beside "Germany, Italy and Bulgaria
+    invade and occupy Greece". The occupation isn't drawn (see the decisions).
+  - Northern Epirus (southern Albania), which the Greek army held in 1912–1916 and 1940–1941, isn't drawn or named.
+- **Turkey, 1912–1939 (story `turkey`).** Check these:
+  - 1915: "The Armenian genocide: deportations and massacres kill 600,000 to 1.5 million Armenians." The range is
+    Wikipedia's (citing Morris and Ze'evi, 2019); its lead says "around one million". Turkey's government rejects the
+    word genocide; the caption uses it, as Wikipedia does. The Assyrian and Greek killings aren't mentioned.
+  - 1920: the Treaty of Sèvres's plan, hatched: "Armenia (planned)", "Kurdish self-rule (planned)", the French and
+    Italian zones and the Straits zone, all drawn roughly from today's provinces.
+  - 1922: "Turkish forces retake Smyrna; the Greek army leaves Anatolia." The fire of Smyrna isn't mentioned.
+  - 1939: "Hatay's assembly votes to join Turkey; Syria objects." Hatay is drawn as Turkey's from 1939.
+  - Ankara's government (1920–1923) shows the Ottoman flag, which it flew.
+- **How Saudi Arabia was united (timeline `sa`): the south.** Asir (from 1920), Najran and Jazan (from 1934), which
+  Yemen claimed until the Treaty of Jeddah (2000), are drawn as Saudi from those years. The Yemeni coast that Saudi
+  forces took in 1934 is "Occupied by the Saudi state". The Ikhwan's raids and al-Hasa's Shia aren't mentioned.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -164,7 +196,9 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
     over. They're one part with the mainland on the map.
 - **T2 India: Manipur and Tripura are drawn as India's from 1947.** They acceded in 1947, merged in 1949 and became
   states in 1972, so they aren't highlighted in 1972. The captions say so.
-- **T2 Nigeria: Biafra (1967–1970) is in the captions only, not drawn.** The Northern Cameroons (joined in 1961) aren't
+- **T2 Nigeria: Biafra (1967–1970) is in the captions only, not drawn.** Timelines.md asks for "a dotted story
+  overlay", but a parts timeline can't draw one yet. *Alternative:* make `ng` a land timeline with its states
+  forming, as Mexico's is, and draw Biafra as a piece with its own colour (about an hour's work). The Northern Cameroons (joined in 1961) aren't
   shown apart from Adamawa, Taraba and Borno. Ebonyi is drawn in Anambra, then Enugu, and the FCT in North-Western
   State before 1976.
 - **T2 UK & Ireland: devolution (1999) is a caption, not a change on the map.** The story is drawn from the app's own
@@ -176,10 +210,76 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
     Opatija, Cres and Lošinj, Fiume, Zara and Zone B.
   - Zara's province also had Lastovo, which isn't on the 1:50m land the map draws.
   - In 1924, Zara is labelled beside the town, because a dot would cover the small enclave.
+- **T2 Spain: built as a story and a parts timeline,** as Timelines.md's "C + A" says. The story is called "Spain and
+  Portugal, 711–1512", because Portugal's founding is part of the same history; it opens from both countries'
+  Learning cards. The parts timeline is "Spain's autonomous communities", 1978–1995, on the communities map. Spain was
+  "to discuss" in 2026-11; decide whether it ships.
+- **T2 Spain: how the story is drawn.**
+  - Each of today's provinces and Portuguese districts is shown with the state that held most of it. Huesca and Lleida
+    are cut along the old frontier in the Pyrenean foothills (42.28° N and 41.9° N).
+  - The Duero valley and the land south of it, emptied in the 740s, are left uncoloured, labelled "Empty borderland",
+    until they were resettled (856–1085, place by place).
+  - León and Castile are drawn as one state in 1037–1157 and as two in 1157–1230. The 1065–1072 split isn't shown.
+  - The County of Aragon (809–1035) is shown on its own, though Pamplona's kings ruled it from about 925.
+  - The Catalan counties are one state, "Catalan counties", from 988.
+  - Septimania (to 759) and Roussillon (the Crown of Aragon's from 1172) are included.
+  - Ceuta (Portugal's from 1415) isn't drawn. Menorca (taken in 1287) is shown with Majorca from 1229.
+  - *Alternative:* Cliopatria's shapes for each year (coarser, and its medieval Iberian states are thin).
+- **T2 Spain: no flags in the story.** The medieval kingdoms flew heraldic banners, and the ones on Wikimedia Commons are
+  modern reconstructions (several CC BY-SA). *Alternative:* the Crown of Castile's and Aragon's banners as
+  reconstructions, credited.
 - **T2 Italy: Sardinia's flags.** It has no flag before 1848. It shows the square tricolour with the Savoy arms for
   1848–1851, then the 1851 flag, which the Kingdom of Italy kept until 1946. The Commons title first used, "Flag of
   Kingdom of Sardinia (1848).svg", redirects to the 1816–1848 civil ensign. `fetch_hist_flags.py` now warns when a
   title redirects; the only other redirect, the UK's flag to its 3:5 file, is correct.
+
+- **T2 Greece: land held, like Russia's timeline, with no parts forming.** Greece's 13 regions date from 1987, so
+  the map's regions aren't coloured as forming. Instead the land Greece held each year is tinted, as in Russia's
+  timeline, which lets a piece cut across today's regions. *Alternative:* Mexico's kind, with each region Greek or
+  not, which can't split the South Aegean (the Cyclades 1832, the Dodecanese 1947), Epirus (Arta 1881) or Eastern
+  Macedonia and Thrace (the Nestos).
+- **T2 Greece: the old borders inside today's regions.**
+  - The Nestos (Natural Earth's river) divides Macedonia (1913) from Western Thrace (1920).
+  - These are drawn by hand: the Arachthos for Arta (1881); the Othrys line, which puts the Domokos district (in
+    today's Central Greece) with Thessaly (1881); and Thessaly's 1881–1912 northern border by the Meluna pass and
+    Tempe, so Elassona is Greek from 1913.
+  - Longitude 26.1° E divides the Cyclades from the Dodecanese. Kythira goes with the Ionian Islands (1864), and the
+    Northern Sporades with the kingdom of 1832.
+  - Not drawn: the 1897 border changes, the Karagach triangle (1920–1923) and northern Epirus.
+- **T2 Greece: the Smyrna zone is the province of İzmir, Manisa west of 27.92° E and Ayvalık.** These are the
+  zone's districts as Wikipedia lists them. The Greek army's advance into Anatolia beyond the zone (1920–1922, towards
+  Ankara) is a caption (1921), not drawn: it was a front line, not land Greece ran.
+- **T2 Greece: the Balkan Wars' gains are drawn from 1913,** the year of the treaties, though most were taken in
+  late 1912. Imbros and Tenedos, run by the Greek navy from November 1912, are also drawn from 1913.
+- **T2 Greece: the occupation of 1941–1944 is captions only.** The map keeps Greece whole, as land Greece held by
+  right, with its government in exile. *Alternative:* draw the German, Italian and Bulgarian zones (they changed in
+  1943).
+- **T2: a land timeline's piece can say "Run by Greece"** (a piece's `as`) instead of "Part of Greece" on its card,
+  for land a country ran but didn't annex. It is used for the Smyrna zone and Imbros and Tenedos.
+
+- **T2 Turkey: a story from 1912 to 1939,** as Timelines.md says, starting with Italy taking Libya, before the Balkan
+  Wars. 22 moments, about 1¾ minutes. The Ottoman Empire, Ankara's government and the republic are all red (one
+  country, as Japan is red in every era); British, French and Italian troops are one grey holder, "Occupied by the
+  Allies".
+- **T2 Turkey: shapes.** To 1918, Cliopatria's for each year. From 1919, Natural Earth's Turkish provinces, cut into
+  the zones: the Smyrna zone (as in the Greece timeline), the land the Greek army took (to the Eskişehir–Afyon line),
+  Eastern Thrace to the Chatalja lines (28.55° E), Cilicia (French), Antalya (Italian) and Constantinople (Allied).
+  Sèvres's plan, from today's provinces:
+  - Armenia: Trabzon, Rize, Gümüşhane, Bayburt, Erzurum, Erzincan, Ağrı, Muş, Bitlis and Van;
+  - Kurdish self-rule: Diyarbakır, Batman, Siirt, Şırnak, Hakkari, Mardin, Bingöl, Tunceli and Elazığ;
+  - the French zone: Cilicia with Adıyaman, Malatya and Sivas;
+  - the Italian zone: Antalya, Muğla, Burdur, Isparta, Denizli, Konya, Karaman and Aydın south of the Menderes;
+  - the Straits zone: Kocaeli, Yalova and Çanakkale's Asian shore (Constantinople is drawn as occupied).
+  - Ardahan and Artvin (Georgia's in 1918–1921) aren't drawn in 1919–1920.
+- **T2 Turkey: no flags for Serbia or the Hatay State.** The files on Wikimedia Commons are CC BY-SA.
+
+- **T2 Saudi Arabia: land held, like Greece's,** each of today's 13 regions from the year most of it came under Saudi
+  rule. Each region's card says how and from whom. The cards say "Part of the Saudi state", not "Part of Saudi
+  Arabia", because the name dates from 1932; the note lists the state's names.
+  - Al-Baha is drawn with the Hejaz (1924): no source found gives its own year. **Check.**
+  - The northern borderlands are drawn with Ha'il (1921); al-Jawf from 1922, when its Saudi governor took office.
+  - Jazan is drawn from its annexation (1934); the 1930 caption says it became a protectorate.
+  - The Yemeni coast from Midi to Hodeida, held in April–June 1934, is drawn by hand.
 
 ## Waiting for data
 
@@ -197,6 +297,9 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **For B1 (bug hunt): Learning mode's title overlaps the hint under it on a 390 px phone** when it wraps to two lines
   ("Tap any province or territory" on Canada's map, "Tap any state or union territory" on India's). Seen in the T2
   screenshots. It isn't caused by the timelines.
+- **Fixed: a story piece's "before" note was never shown.** `tlkit.piece(..., from_=...)` wrote the key `from_`,
+  and the app reads `from`. It affected 2 pieces in the Germany story and 3 in Poland's; `tlkit.piece` now writes
+  `from`. Germany's file changed in nothing else.
 
 ## Per item
 
@@ -391,3 +494,91 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   - Canada 1927: the caption no longer says the border was "settled".
 - **Tests:** `timelines` 95/95 and `stories` 32/32. Every moment was checked by screenshot, and 1919, 1924, 1947 and
   1954 again after the fixes.
+
+### T2 Spain (2026-12-19)
+
+- **Story `spain`, "Spain and Portugal, 711–1512"** (`tools/timelines/spain.py`, 42 KB, 15 moments). It runs from the
+  Umayyad conquest (711) and Covadonga (722), through the Emirate (756), the Spanish March (801), León and the Douro
+  (914), the caliphate at its height (1000) and the taifas (1031). Then come Toledo (1085), the Almoravids and El Cid's
+  Valencia (1094), Lisbon (1147), Las Navas de Tolosa (1212), and Córdoba, Seville, Valencia and Majorca (1236–1248).
+  It ends with Ferdinand and Isabella (1479), Granada (1492, white flag) and Navarre (1512). There are 53 pieces and
+  21 states in all.
+- **Parts timeline `es`, "Spain's autonomous communities"** (`tools/timelines/es.py`, 23 KB, 6 stops, 1978–1995): the
+  constitution, then each community on its Statute of Autonomy's date (from the table in Wikipedia's "Statute of
+  Autonomy"), and Ceuta and Melilla in 1995. Its bar shows the story's "▶" button.
+- Facts from "Reconquista", "Timeline of the Muslim presence in the Iberian Peninsula", "Emirate of Granada",
+  "Autonomous communities of Spain" and "Statute of Autonomy" (English Wikipedia).
+- **Checked** with screenshots of every moment and every stop. **Tests:** `timelines` 104/104, `stories` 39/39.
+
+### T2 Poland (2026-12-19)
+
+- **Story `poland`, "Poland, 966–1945"** (`tools/timelines/poland.py`, 41 KB, 18 moments, 49 pieces). Moments:
+  - Mieszko I (966), the first king (1025) and the duchies (1138);
+  - the kingdom reunited (1320), Jadwiga and Jogaila (1386), Grunwald (1410) and Royal Prussia (1466);
+  - the Union of Lublin (1569) and the Commonwealth at its largest (1619);
+  - the three partitions, which show who took what;
+  - the Duchy of Warsaw (1807) and the Congress of Vienna (1815);
+  - rebirth (1918) and the 1922 borders;
+  - the 1939 division into the annexed land, the General Government, the Soviet share and Vilnius;
+  - the borders moved west (1945).
+- **Shapes are Cliopatria's for each moment's year.** From 1772 on, the Commonwealth's land of 1771 is split among that
+  year's holders. Cliopatria's Prussia is wrong after 1806 (a sliver in 1807–1808, only Neuchâtel from 1815), as the
+  Germany story found. The fixes: Prussia's 1796 land for 1807, and its "German Confederation" shape (470) from 1815.
+  The 1939 annexed land uses the Germany story's Reich mask. The Vilnius region is today's Vilnius county inside the
+  1937 border.
+- **Flags added:** the Teutonic Order's banner, Prussia 1750–1801 (attribution licence), Poland 1919–1928 and
+  1928–1980, and Lithuania 1918–1940.
+- **Checked** with screenshots of every moment. **Tests:** `stories` 46/46.
+
+### T2 Greece (2026-12-19)
+
+- **Land timeline `gr`, "How Greece grew"** (`tools/timelines/gr.py`, 34 KB, 24 stops, 1832 to today), on Greece's
+  own map. 14 pieces: the kingdom of 1832, the Ionian Islands (1864), Thessaly and Arta (1881), the Balkan Wars' gains
+  (Macedonia, Epirus, Elassona, Crete, the north Aegean islands and Mount Athos, 1913), Western Thrace (1920) and the
+  Dodecanese (1947). The land lost: Eastern Thrace (1920–1922), the Smyrna zone (1919–1922) and Imbros and Tenedos
+  (1913–1923). The other stops are captions: Athens the capital (1834), George I (1863), the 1897 war, the Cretan State
+  (1898), the First World War (1917), the advance into Anatolia (1921), Lausanne (1923), the republic (1924) and
+  monarchy (1935), the Italian invasion (1940), the occupation (1941) and liberation (1944), the junta (1967, 1974) and
+  the European Community (1981).
+- **Greece's own pieces are simplified together** (`shapely.coverage_simplify`), so the borders they share stay
+  shared. Simplified one by one, they left a pale sliver along the Othrys line.
+- **Flags added:** Greece's land flag (1822–1978), the Cretan State's and Bulgaria's (all public domain).
+- **Engine change:** a piece's `as` ("Run by Greece") words its card (see the decisions).
+- Facts from "Territorial evolution of Greece", "Zone of Smyrna", "Western Thrace", "Imbros", "Cretan State",
+  "Principality of Samos" and "Treaty of Sèvres" (English Wikipedia).
+- **Checked** with screenshots at 9 years and the flagged captions. **Tests:** `timelines` 116/116 (new: Greece's 1920
+  caption, its legend, the Smyrna zone's card in 1921 and 1930, and Macedonia's in 1930).
+
+### T2 Turkey (2026-12-19)
+
+- **Story `turkey`, "Turkey, 1912–1939"** (`tools/timelines/turkey.py`, 51 KB, 22 moments, 36 pieces). Moments:
+  - Italy takes Libya (1912), the Balkan Wars (1913), the First World War (1914), Gallipoli and the Armenian genocide
+    (1915), Baghdad, Jerusalem and the Arab revolt (1917), and the armistice of Mudros (1918);
+  - the Greek landing at Smyrna and Kemal at Samsun (1919), the Treaty of Sèvres's plan (1920), the Sakarya (1921),
+    Smyrna retaken (1922) and the sultanate abolished (1922);
+  - Lausanne and the republic (1923), the caliphate abolished (1924), Mosul (1926), the Latin alphabet (1928), the vote
+    for women and the name Atatürk (1934), Montreux (1936), the Hatay State and Atatürk's death (1938), and Hatay
+    joining Turkey (1939).
+- It opens from Turkey's card and from the Ottoman Empire's (subjects `TUR` and `ottoman`).
+- **Pieces of one colour side by side are drawn as one piece** (the Smyrna zone with the Greek army's later gains;
+  Turkey with Hatay from 1939), because two pieces simplified apart leave a pale seam between them.
+- **Flags added:** the Ottoman Empire (1844–1922), Turkey, the Kingdom of Hejaz (1917) and the First Republic of
+  Armenia (all public domain).
+- Facts from "Turkish War of Independence", "Treaty of Sèvres", "Treaty of Lausanne", "Balkan Wars", "Italo-Turkish
+  War", "Partition of the Ottoman Empire", "Mosul question", "Hatay State" and "Armenian genocide" (English Wikipedia).
+- **Checked** with screenshots of every moment. **Tests:** `timelines` 117/117, `stories` 53/53, `sw` 22/22.
+
+### T2 Saudi Arabia (2026-12-19)
+
+- **Land timeline `sa`, "How Saudi Arabia was united"** (`tools/timelines/sa.py`, 23 KB, 18 stops, 1902 to today), on
+  Saudi Arabia's own map. 14 pieces: the 13 regions, each from the year it came under Saudi rule (Riyadh 1902, Qassim
+  1906, the Eastern Province 1913, Asir 1920, Ha'il and the north 1921, al-Jawf 1922, Makkah and al-Baha 1924, Medina
+  and Tabuk 1925, Najran and Jazan 1934), and the Yemeni coast held in 1934. The other stops are captions: the British
+  treaty (1915), King of the Hejaz (1926), the Treaty of Jeddah (1927), the Ikhwan revolt (1929), Jazan a protectorate
+  (1930), Saudi Arabia (1932), oil (1938), Ibn Saud's death (1953) and the border treaty with Yemen (2000).
+- **Flags added:** the Sultanate of Nejd, the Kingdom of Hejaz and Nejd, Saudi Arabia 1932–1934, 1934–1938 and
+  1938–1973, and the Kingdom of Yemen (all public domain). The Idrisid emirate's flag on Commons is CC BY-SA: not used.
+- Facts from "Unification of Saudi Arabia", "Emirate of Jabal Shammar", "Idrisid Emirate of Asir", "Asir Province",
+  "Al-Jawf Province", "Saudi conquest of Hejaz" and "Saudi–Yemeni war (1934)" (English Wikipedia).
+- **Checked** with screenshots at 8 years. **Tests:** `timelines` 126/126 (new: the 1921 label, Medina in 1930 and the
+  Yemeni coast in 1934), `stories` 53/53, `sw` 22/22.

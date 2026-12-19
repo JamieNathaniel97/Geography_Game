@@ -306,6 +306,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/am-1918.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bg-1879.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/bohemia-moravia.webp": {
   "sources": [
    "commons"
@@ -313,6 +325,12 @@
   "commercial": false
  },
  "data/flags/hist/credits.json": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/crete-1898.webp": {
   "sources": [
    "commons"
   ],
@@ -384,7 +402,25 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/gr-1822.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/habsburg.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/hejaz-1917.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/hejaznejd-1926.webp": {
   "sources": [
    "commons"
   ],
@@ -421,6 +457,12 @@
   "commercial": false
  },
  "data/flags/hist/korea-1899.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/lt-1918.webp": {
   "sources": [
    "commons"
   ],
@@ -474,13 +516,43 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/nejd-1921.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/new-spain.webp": {
   "sources": [
    "commons"
   ],
   "commercial": false
  },
+ "data/flags/hist/ottoman-1844.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/papal-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pl-1919.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pl-1928.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/prussia-1750.webp": {
   "sources": [
    "commons"
   ],
@@ -499,6 +571,24 @@
   "commercial": false
  },
  "data/flags/hist/roc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/sa-1932.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/sa-1934.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/sa-1938.webp": {
   "sources": [
    "commons"
   ],
@@ -540,6 +630,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/teutonic.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/texas-1836.webp": {
   "sources": [
    "commons"
@@ -547,6 +643,12 @@
   "commercial": false
  },
  "data/flags/hist/texas.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tr.webp": {
   "sources": [
    "commons"
   ],
@@ -613,6 +715,12 @@
   "commercial": false
  },
  "data/flags/hist/us.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yemen-1927.webp": {
   "sources": [
    "commons"
   ],

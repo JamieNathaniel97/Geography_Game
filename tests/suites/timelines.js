@@ -133,6 +133,23 @@ T.run(async () => {
   T.eq("Nigeria 1967", await label("ng", 1967), "1967 12 states replace the regions; the east breaks away as Biafra, and civil war follows");
   T.eq("Nigeria 1967: a tap on Enugu", await noteAt(1967, [7.45, 6.55]), "Enugu | In 1967: part of East-Central State");
   TL.bar.setYear(1996);
+  // Greece's: a land timeline reaching past today's borders (Eastern Thrace, the Smyrna zone), with a zone it only ran
+  T.eq("Greece 1920", await label("gr", 1920), "1920 Greece gains Western and Eastern Thrace, and runs the Smyrna zone");
+  T.check("Greece's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Greece thenLost earlierToday", $("tlLegend").textContent);
+  const cardAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+    const out = `${T.card()} | ${$("lcSub").textContent}`; $("lcClose").click(); return out;
+  };
+  T.eq("Greece 1921: a tap on Smyrna", await cardAt(1921, [27.3, 38.45]), "Smyrna (İzmir) and its zone | Run by Greece in 1921");
+  T.eq("Greece 1930: a tap on Smyrna", await cardAt(1930, [27.3, 38.45]), "Smyrna (İzmir) and its zone | No longer run by Greece in 1930");
+  T.eq("Greece 1930: a tap on Thessaloniki", await cardAt(1930, [22.95, 40.65]), "Macedonia | Part of Greece in 1930");
+  TL.bar.setYear(2024);
+  // Saudi Arabia's: the regions as they came under Saudi rule, and the Yemeni coast held for a few weeks in 1934
+  T.eq("Saudi Arabia 1921", await label("sa", 1921), "1921 Ha'il falls; Ibn Saud, now Sultan of Nejd, ends the Rashidi emirate");
+  T.eq("Saudi Arabia 1930: a tap on Medina", await cardAt(1930, [39.6, 24.5]), "Medina | Part of the Saudi state in 1930");
+  T.eq("Saudi Arabia 1934: a tap on Yemen's coast", await cardAt(1934, [43.0, 15.3]), "The Tihamah coast of Yemen, to Hodeida | Occupied by the Saudi state in 1934");
+  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

@@ -24,6 +24,7 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
                  PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
                  name for a part not yet formed ("Not yet a state"). A stop may have "f": [(flag file, whose)] flags.
+                 A piece's "as" ("Run by Greece") words its card for land run but not made part of the country.
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
           PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]; isl=1 for a piece of small islands (drawn
                   with no outline, which would hide them)
