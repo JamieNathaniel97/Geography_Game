@@ -91,6 +91,46 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **T1: pieces of small islands are drawn without an outline** (`isl=1`): Okinawa, Amami, Ogasawara, the Kurils and the
   mandate. The white outline that separates neighbouring states covered their fill.
 - **T1 Japan: 23 moments, about 1¾ minutes** (the same reason as Germany's).
+- **T1 Mexico: one timeline on Mexico's own map, not a story.** Mexico_plan.md asks for "Mexico's expansion and
+  decline", like Russia's, and for the states forming. (Timelines.md's kind B says "the world map zoomed around it";
+  T0's land timelines are drawn on the country's own map, as Russia's is, and Mexico's map shows its neighbours.) A
+  map has one timeline bar, so both are in one land timeline:
+  - The land Mexico held outside today's borders is drawn over the map in the history colour. It is red while held
+    and faint once lost.
+  - Mexico's own states are coloured to show how they formed: a state (the map's colour); "Not yet a state" (beige,
+    for a territory or a state not yet made); or another country's then (grey: Chiapas before 1824, the Republic of
+    Yucatán 1841–1848).
+  - The states that change in a year are highlighted blue, as on the US timeline.
+- **T1 Mexico: the lost land is drawn with today's US states**, cut at the old borders: the Adams–Onís line (the
+  Arkansas River, then the 42nd parallel) and the Gila River.
+  - Eastern New Mexico, south-west Kansas, the Oklahoma panhandle and parts of Colorado and Wyoming are shown as
+    Mexico's until 1848. Texas claimed them from 1836 but never held them.
+  - All of today's Texas is shown lost in 1836, though Mexico held the land south of the Nueces until 1846. The Texas
+    card says so.
+- **T1 Mexico: the Gadsden Purchase is drawn bigger than its stated size.** Wikipedia gives 29,640 sq mi (76,770 km²).
+  The land between the Gila (and about 32°22′ N in New Mexico) and today's border measures about 95,000 km². The
+  shape follows the river, as maps of the purchase do.
+- **T1 Mexico: simplifications.**
+  - The centralist years (1835–1846), when the states became departments, aren't shown: the states stay as they were.
+  - Yucatán rejoined Mexico in 1843–1846. This is left out: "Territorial evolution of Mexico" gives 1841–1848.
+  - Guerrero (1849) was made from parts of three states. It's drawn as coming from the State of Mexico.
+  - Quintana Roo was divided between Yucatán and Campeche in 1931–1935. Its card says so, but its borders stay drawn.
+  - Soconusco (part of Chiapas, which joined in 1842) isn't shown.
+- **T1 Mexico: the map opens on Mexico**, so at first California and the north-west of the lost land are off the
+  left edge: pinch out to see them. Land timelines have no camera of their own, and adding one would change how the
+  map opens.
+- **T1 Mexico: the flags** are on 9 captions, all public domain, because land timelines show no credit line:
+  - the First Mexican Empire (1821), the Republic (1823 and 1867), the Second Empire (1864) and Mexico in 1917
+  - Texas (1836) and Yucatán (1841)
+  - the US with 27, 29 and 31 stars (1845, 1848, 1853)
+
+  The Federal Republic of Central America's flag (CC BY-SA) is left out.
+- **T1: a part's card for another country's land now says "(not part of Mexico then)"** (the timeline's `who`, or
+  "the country"). It used to say "(not yet part of the country)", which was wrong for Yucatán's breakaway. This also
+  changes the wording for East Germany's Länder on `de` (1952–1990).
+- **T1: the blue "changed this year" highlight now marks only parts of the country.** It no longer marks a part that
+  left it or became a territory. On `de` that means the eastern Länder aren't highlighted in 1952, when they went into
+  the GDR's districts. They are highlighted in 1990.
 
 ## Waiting for data
 
@@ -194,3 +234,32 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   passes. **The whole-frame check can still fail under the quick set's parallel load:** that is the time machine's own
   frame. Checked in the real app with screenshots of every moment and of the "Occupied by Japan" card (flag, note,
   credit).
+
+### T1 Mexico (2026-12-19)
+
+- **Land timeline `mx`, "Mexico's expansion and decline"** (`tools/timelines/mx.py`, 49 KB, 26 stops), on Mexico's
+  own map:
+  - **The land:** independence (1821); Central America in the Mexican Empire (1822–1823); Texas (1836); the Republic
+    of Yucatán (1841–1848); the land lost to the US in 1848; the Gadsden Purchase (1853).
+  - **The states forming:** the 1823–1824 states, then Sonora and Sinaloa (1830), Aguascalientes (1835, 1857),
+    Guerrero (1849), Colima and Tlaxcala (1856), Nuevo León and Coahuila (1857–1864), Campeche (1858, 1863),
+    Hidalgo and Morelos (1869), Tepic/Nayarit (1884, 1917), Quintana Roo (1902, 1931, 1935), Baja California (1952),
+    and Baja California Sur and Quintana Roo (1974).
+  - **Captions:** Maximilian's empire (1864–1867) and the 1917 constitution, with the flags of their years.
+- **Engine changes:**
+  - A land timeline can carry `PARTS` (builder and `js/timelines.js`): borders, fills, card notes, and a "Not yet a
+    state" key in the legend.
+  - A tap on a `base` piece goes to the part under it while the parts are shown (`js/app.js`).
+  - Land timeline stops can show flags (`"f"`).
+  - The card wording and the highlight changes are under "Decisions to check".
+- **Facts** are from "Territorial evolution of Mexico", "List of states of Mexico" and "Gadsden Purchase" (English
+  Wikipedia, in `tools/downloads/mx/wiki/`). Campeche's 1858 split and Quintana Roo's 1931–1935 division were added
+  from the first.
+- **The draw-time check is now best of 3 at the slowest stop.** A quick-set run failed "ru: no stop takes 50 ms to
+  draw" at 119 ms. Russia's slowest stop takes 38 ms alone; the quick set runs three pages at a time. The slowest stop
+  is now timed again three times and the best time counts.
+- **Tests:** `timelines` 62/62. It now also checks parts on land timelines, Mexico's 1836 caption, its legend, a tap
+  on Texas in 1840, the card note on Sonora in 1826 ("part of Sonora and Sinaloa"), and that Yucatán can't be tapped
+  in 1845. `stories` 18/18.
+- Checked in the real app with screenshots at 1821, 1822, 1823, 1824, 1836, 1841, 1848, 1853, 1857, 1858, 1902, 1931,
+  1974 and today, and of the Texas and Gadsden cards.

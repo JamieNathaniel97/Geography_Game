@@ -20,7 +20,10 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
           PAIRS  True to work out the borders between the map's parts (a map whose file has no border pairs)
           LINES  [(from, to, line)] (or a function giving them): extra borders drawn in those years, inside a part
                  (Baden-Württemberg's three Länder of 1945–1952, divided Berlin)
-  land:   PIECES  from tlkit.piece(...), TODAY (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO
+  land:   PIECES  from tlkit.piece(...) (base=1: the country's own land, whose taps go to the map's part under it),
+                 today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
+                 PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
+                 name for a part not yet formed ("Not yet a state"). A stop may have "f": [(flag file, whose)] flags.
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
           PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]; isl=1 for a piece of small islands (drawn
                   with no outline, which would hide them)
@@ -66,7 +69,7 @@ def check(m, d):
         errs.append("stops out of order")
     if any(y < d["min"] or y > d["max"] for y in ys):
         errs.append("a stop outside MIN..MAX")
-    if d["kind"] == "parts":
+    if d.get("parts"):
         P = tlkit.map_parts(d["map"])
         for pid, ch in d["parts"].items():
             if pid not in P:
@@ -103,10 +106,10 @@ def build(tid):
     d = {"id": tid, "title": m.TITLE, "kind": m.KIND, "map": m.MAP, "group": getattr(m, "GROUP", "country"),
          "subjects": list(getattr(m, "SUBJECTS", [])), "min": m.MIN, "max": m.MAX, "stops": stop_list(m),
          "credit": getattr(m, "CREDIT", "")}
-    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT"):
+    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED"):
         if hasattr(m, k):
             d[k.lower()] = getattr(m, k)
-    if m.KIND == "parts":
+    if m.KIND == "parts" or hasattr(m, "PARTS"):  # (a land timeline can show its map's parts forming too: Mexico's)
         d["parts"] = {k: [list(c) for c in v] for k, v in m.PARTS.items()}
         d["units"] = getattr(m, "UNITS", {})
         if hasattr(m, "COUNT"):
@@ -115,7 +118,7 @@ def build(tid):
             d["pairs"] = tlkit.shared_borders(tlkit.map_parts(m.MAP))
         if hasattr(m, "LINES"):
             d["lines"] = [[a, b, g] for a, b, g in (m.LINES() if callable(m.LINES) else m.LINES)]
-    else:
+    if m.KIND != "parts":
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
         if pieces:

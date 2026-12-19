@@ -66,7 +66,7 @@
     return u === null ? null : u === "@" ? "@" + c.id : u;
   }
   const unitName = u => (T.units && T.units[u.replace(/^~/, "")]) || u;
-  const partsOn = () => !!T && T.kind === "parts" && year < T.max;
+  const partsOn = () => !!T && !!T.parts && year < T.max; // (a land timeline can carry parts too: Mexico's states)
   const stopYears = () => (T.stops || []).map(s => s.y);
   // the years ‹ › and Play move between: the captions' years, or else every year a part changed
   function stepYears() {
@@ -112,12 +112,19 @@
     $("tlRange").value = y;
     const main = api.main;
     if (T.kind === "land") {
-      const today = y >= T.max;
+      const today = y >= T.max, esc = api.esc;
       const stop = (T.stops || []).filter(s => s.y <= y).pop();
-      $("tlLabel").innerHTML = today ? `<b>Today</b> ${api.esc(T.intro || "")}`
-        : `<b>${y}</b> ${stop ? api.esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
+      // (a stop's flags, dated and in context: the flags of that year's changes)
+      const flags = stop && stop.y === y && stop.f ? stop.f.map(([k, n]) => `<img class="stflag" src="data/flags/hist/${esc(k)}.webp" alt="Flag of ${esc(n)}" title="Flag of ${esc(n)}">`).join("") : "";
+      $("tlLabel").innerHTML = today ? `<b>Today</b> ${esc(T.intro || "")}`
+        : `<b>${y}</b> ${flags}${stop ? esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
       $("tlLegend").hidden = today;
       main.setHistory(today ? null : { fc: histFC, year: y, colourOf: histColour });
+      if (T.parts) { // its parts forming, as a parts timeline shows them
+        if (today) main.setBordersOverride(null);
+        else { if (!borderCache.has(y)) borderCache.set(y, bordersAt(y)); main.setBordersOverride(borderCache.get(y)); }
+        api.redraw();
+      }
       if (!today) api.hideCard();
       return;
     }
@@ -137,7 +144,8 @@
   }
   function legendHTML() {
     const H = T.holders || {}, keys = Object.keys(H);
-    if (keys.length <= 1) return `<span><i></i>${api.esc(T.who || (H[keys[0]] || {}).n || "")} then</span><span><i class="lost"></i>Lost earlier</span><span><i class="now"></i>Today</span>`;
+    const unf = T.unformed ? `<span><i class="unf"></i>${api.esc(T.unformed)}</span>` : "";
+    if (keys.length <= 1) return `<span><i></i>${api.esc(T.who || (H[keys[0]] || {}).n || "")} then</span><span><i class="lost"></i>Lost earlier</span>${unf}<span><i class="now"></i>Today</span>`;
     return keys.map(k => `<span><i style="background:${H[k].col}"></i>${api.esc(H[k].n)}</span>`).join("") + '<span><i class="now"></i>Today</span>';
   }
   function close() {
@@ -200,8 +208,8 @@
     const ch = changesOf(c); if (!ch) return "";
     const u = unitAt(ch, year), esc = api.esc;
     if (u === "@") return ""; // (itself then too: nothing to say)
-    const what = u === null ? "not yet formed" : u === "#sea" ? "under the sea"
-      : u[0] === "~" ? `${unitName(u)} (not yet part of the country)` : `part of ${unitName(u)}`;
+    const what = u === null ? (T.unformed || "not yet formed").toLowerCase() : u === "#sea" ? "under the sea"
+      : u[0] === "~" ? `${unitName(u)} (not part of ${T.who || "the country"} then)` : `part of ${unitName(u)}`;
     return `<p class="lcnote tlnote">In ${year}: ${esc(what)}</p>`;
   }
   $("tlRange").addEventListener("input", e => { if (!T) return; stopTimer(); setYear(+e.target.value); });
@@ -231,8 +239,9 @@
     partsOn,
     // a part not yet formed (or another country's, or under the sea) in the year shown: not part of the game's region
     hides: c => partsOn() && stateOf(c) !== "formed",
-    // a part that changed in the year shown (highlighted)
-    isNew: c => { if (!partsOn()) return false; const ch = changesOf(c); return !!ch && ch.some(([a]) => a === year); },
+    // a part that changed in the year shown (highlighted), and is a part of the country in it (not one that left it, or
+    // became a territory: Mexico's)
+    isNew: c => { if (!partsOn()) return false; const ch = changesOf(c); return !!ch && ch.some(([a]) => a === year) && stateOf(c) === "formed"; },
     // the colour key a part is drawn in, or null for its usual one
     fill: c => { if (!partsOn()) return null; const s = stateOf(c); return s === "unformed" ? "unformed" : s === "other" ? "terr" : s === "sea" ? "sea" : null; },
     historyCard, cardNote, setYear: y => T && setYear(y), stepYears: () => (T ? stepYears() : []),

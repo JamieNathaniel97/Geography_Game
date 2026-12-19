@@ -50,15 +50,20 @@ T.run(async () => {
     await T.until(() => !$("timeline").hidden && TL.bar.on, 8000);
     if (!T.check(`${it.id}: its bar shows on its map`, !$("timeline").hidden && TL.bar.data && TL.bar.data.id === it.id)) continue;
     const years = TL.bar.stepYears();
-    let said = 0, worst = 0;
+    let said = 0, worst = 0, worstY = years[0];
     for (const y of years) {
       TL.bar.setYear(y);
-      const a = performance.now(); GG.debug.main.draw(); worst = Math.max(worst, performance.now() - a);
+      const a = performance.now(); GG.debug.main.draw(); const ms = performance.now() - a;
+      if (ms > worst) { worst = ms; worstY = y; }
       if ($("tlLabel").textContent.includes(t.kind === "land" && y >= t.max ? "Today" : String(y))) said++;
     }
+    // the slowest stop timed again, best of 3 (one slow frame can be the machine, not the map: the quick set runs three
+    // pages at a time, and Russia's slowest stop took 38 ms alone but up to 119 ms beside two other pages)
+    TL.bar.setYear(worstY);
+    for (let k = 0; k < 3; k++) { const a = performance.now(); GG.debug.main.draw(); worst = Math.min(worst, performance.now() - a); }
     T.check(`${it.id}: each of its ${years.length} stops draws and says its year`, said === years.length, `${said} of ${years.length}`);
-    T.check(`${it.id}: no stop takes 50 ms to draw`, worst < 50, `${worst.toFixed(1)} ms`);
-    if (t.kind === "parts") {
+    T.check(`${it.id}: no stop takes 50 ms to draw`, worst < 50, `${worst.toFixed(1)} ms at ${worstY}, best of 3`);
+    if (t.parts) { // (a parts timeline, or a land timeline with its parts forming too: Mexico's)
       const geo = GG.debug.geo;
       TL.bar.setYear(t.min);
       const notYet = geo.countries.filter(c => TL.bar.hides(c));
@@ -92,6 +97,21 @@ T.run(async () => {
   const p = T.screenOf([24.0, 55.3]); T.tap(p[0], p[1]); await T.W(600);
   T.eq("Russia 1795: a tap on Lithuania", `${T.card()} | ${$("lcSub").textContent}`, "Lithuania | Part of Russia in 1795");
   $("lcClose").click();
+  // Mexico's: a land timeline with its states forming as well
+  T.eq("Mexico 1836", await label("mx", 1836), "1836 Texas wins its independence");
+  T.check("Mexico's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Mexico thenLost earlierNot yet a stateToday", $("tlLegend").textContent);
+  TL.bar.setYear(1840); await T.W(500);
+  let q = T.screenOf([-99.0, 31.0]); T.tap(q[0], q[1]); await T.W(600);
+  T.eq("Mexico 1840: a tap on Texas", `${T.card()} | ${$("lcSub").textContent}`, "Texas | No longer Mexico's in 1840");
+  $("lcClose").click();
+  TL.bar.setYear(1826); await T.W(500);
+  q = T.screenOf([-110.5, 29.5]); T.tap(q[0], q[1]); await T.W(600);
+  const note = document.querySelector("#learnCard .tlnote");
+  T.eq("Mexico 1826: a tap on Sonora", `${T.card()} | ${note ? note.textContent : "(no note)"}`, "Sonora | In 1826: part of Sonora and Sinaloa (the State of the West)");
+  $("lcClose").click();
+  TL.bar.setYear(1845); await T.W(300);
+  T.check("Mexico 1845: Yucatán (a republic then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MX-YUC"]));
+  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

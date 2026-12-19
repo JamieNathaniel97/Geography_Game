@@ -291,6 +291,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--hist); vertical-align: -1px; margin-right: 3px; }
 .tllegend i.lost { opacity: 0.3; }
 .tllegend i.now { background: none; border: 1.5px dashed var(--fg); }
+.tllegend i.unf { background: var(--unformed); box-shadow: inset 0 0 0 1px var(--border); }
 .tllabel b { font: 700 16px var(--display); margin-right: 4px; font-variant-numeric: tabular-nums; }
 .tlrow { display: flex; align-items: center; gap: 8px; }
 .credit { position: absolute; left: 8px; bottom: 6px; max-width: 70%; font-size: 10px; line-height: 1.3; color: var(--muted);
@@ -341,7 +342,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stchip { display: inline-flex; align-items: center; gap: 4px; }
 .stchip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
 .stchip img { height: 11px; width: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
-.stcap .stflag { height: 15px; width: auto; vertical-align: -2px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
+.stcap .stflag, .tllabel .stflag { height: 15px; width: auto; vertical-align: -2px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .flagcredit { font-size: 11px; color: var(--muted); margin: 6px 0 0; }
 .stcredit { font-size: 9px; color: var(--muted); }
 .stcredit:empty { display: none; }

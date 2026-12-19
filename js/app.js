@@ -2496,7 +2496,8 @@
     // a land timeline (Russia's): a tap shows when that land was held, and from whom
     if (view === main && main.history) {
       const f = main.historyAt(x, y);
-      if (f) { TLB.historyCard(f); return true; }
+      // (the country's own land, on a timeline that shows its parts forming: the part's own card, with its state then)
+      if (f && !(f.properties.base && TLB.partsOn())) { TLB.historyCard(f); return true; }
     }
     if (!S.magnify || view !== main) return false;
     const ll = main.lonLatAt(x, y);

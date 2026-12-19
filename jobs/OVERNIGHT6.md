@@ -70,7 +70,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       story" on empire cards in the time machine. Tests in `tests/suites/timelines.js`: every timeline loads, every
       stop draws without errors, years only go up, every part id exists on its map, play reaches the end, and no
       frame is over 50 ms on the perf machine. Commit.
-- [ ] **T1 Priority 1 country timelines:** Germany, Japan and Mexico, exactly as in Timelines.md (the user decided
+- [x] **T1 Priority 1 country timelines:** Germany, Japan and Mexico, exactly as in Timelines.md (the user decided
       these on 2026-11-18: Germany East red / West blue; Japan's radiation symbol and white flag). Commit each.
 - [ ] **T2 Priority 2 country timelines**, in the table's order (Canada, India, Nigeria, UK & Ireland, Italy, Spain,
       Poland, Greece, Turkey, Saudi Arabia, Argentina, Chile, Bolivia, China, South Africa, Pakistan & Bangladesh,
