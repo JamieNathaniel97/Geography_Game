@@ -54,7 +54,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
 
 ### Setup
 
-- [ ] **S0 Setup:** check the disk, create the worktree (rule 1), write [OVERNIGHT6_REVIEW.md](OVERNIGHT6_REVIEW.md)'s
+- [x] **S0 Setup:** check the disk, create the worktree (rule 1), write [OVERNIGHT6_REVIEW.md](OVERNIGHT6_REVIEW.md)'s
       headings and commit it.
 
 ### Part 1: timelines (the user's priority: "as many country and empire timelines as possible")
