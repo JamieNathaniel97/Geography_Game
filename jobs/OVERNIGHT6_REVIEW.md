@@ -192,6 +192,143 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
     country's" fill: "Lesotho, independent since 1966 (not part of South Africa)". In 1871–1884 Lesotho is "part of
     the Cape Colony", which it was.
 
+- **Pakistan and Bangladesh, 1947–2018 (story `pakistan`): Kashmir, 1971, Partition, Balochistan and the flags.**
+  Check these:
+  - **Kashmir** is drawn hatched from October 1947 as "Indian-administered Kashmir" (Jammu, the Kashmir valley and
+    Ladakh: "Pakistan disputes it") and "Pakistani-administered Kashmir" (Azad Kashmir and Gilgit-Baltistan: "India
+    claims them"); before that, as "Jammu and Kashmir (princely state)". Aksai Chin and the Shaksgam valley stay with
+    China, as the world map has them. The Siachen Glacier is "held mostly by India" from April 1984. No flag is shown
+    on any of these. The captions:
+    - 1949: "Tribal fighters from Pakistan invaded Kashmir in October 1947; its maharaja joined India, and war followed.
+      A UN ceasefire on 1 January 1949 leaves Kashmir divided along the front line."
+    - 1963: "Pakistan and China agree their border in the Karakoram (March 1963). India, which claims the land, rejects
+      the deal; it leaves the Shaksgam valley on China's side."
+    - 1965: "…ends in a UN ceasefire, with neither side winning" (Wikipedia's result: inconclusive).
+    - 1972: the Line of Control; 1984: "Indian troops take control of most of the Siachen Glacier…"; 1999: "Fighting at
+      Kargil (May–July 1999) after Pakistani troops and militants cross the Line of Control; they pull back in July."
+  - **Junagadh** (on the app's dispute list): 1948, "Junagadh's ruler chose Pakistan, but India took it over." Not
+    drawn.
+  - **1971:** "On 25 March 1971 the army cracks down in East Pakistan, and Bangladesh declares independence. In the war,
+    estimates of the dead run from 300,000 to 3 million; 10 million flee to India." The word "genocide" isn't used
+    (see Decisions). The white flag at Dhaka on 16 December: "Pakistan's forces in the east surrender at Dhaka…; about
+    93,000 Pakistanis become prisoners."
+  - **Death tolls**, all from English Wikipedia: Partition, "uproots 12 to 20 million people; 200,000 to 2 million
+    die" ("Partition of India"); the Bhola cyclone, 300,000 to 500,000; 1971, 300,000 to 3 million ("1971 Bangladesh
+    genocide", whose lowest figure, 26,000, is the Pakistani commission's); the 1974 famine, "from 27,000 (the
+    government's) to 1.5 million"; the 1991 cyclone, about 138,000; the 2005 earthquake, "some 87,000 to 89,000"
+    (87,350 officially, 88,714 in the article's summary). 1952: police kill "several" students (the article names four
+    and gives no total).
+  - **Balochistan:** 1948, "Kalat in March 1948 after seven months of independence" (Baloch nationalists dispute the
+    accession; the story only gives the dates).
+  - **Wording to check:** 1977, "Zia rules under martial law and brings in Islamic laws"; 1980, Pakistan "backs the
+    mujahideen fighting the Soviet army"; Benazir Bhutto, "the first woman elected to lead a Muslim-majority country".
+  - **Flags:** the Union Flag on British India, Pakistan's, India's, Bangladesh's of 1971 (with the map) and of 1972,
+    and Muscat and Oman's red flag on Gwadar until 1958.
+
+- **Yugoslavia, 1918–2019 (story `yugoslavia`): Kosovo, the Axis regimes and their flags, the war crimes and the
+  death tolls, the wars of the 1990s and Macedonia's name.** Check these:
+  - **Kosovo** follows the app's dispute rules. From June 1999 it is "Kosovo, under UN administration" (hatched): "Run
+    by the UN mission (UNMIK) under Security Council Resolution 1244… Formally still part of Yugoslavia, then of
+    Serbia." From February 2008 it is "Kosovo" (hatched, with Kosovo's flag): "Its assembly declared independence from
+    Serbia on 17 February 2008. Serbia rejects this and claims Kosovo; many countries recognise Kosovo, others do not.
+    In 2010 the International Court of Justice found that the declaration did not break international law." The 2008
+    caption: "Kosovo's assembly declares independence from Serbia (17 February 2008). Serbia rejects it; many countries
+    recognise Kosovo and others do not." Its part's card says "Part of Serbia from 1912" (the Balkan Wars).
+    *Check:* Kosovo's flag on its holder from 2008, as for a controller.
+  - **The Axis regimes' flags**, shown dated and in context, never on the splash, the icon or a menu, each with "Flag
+    shown for historical accuracy.": the Independent State of Croatia (NDH, 1941–1945, the Ustaše's flag), Nazi
+    Germany (on "Nazi Germany" and "Occupied by Germany"), and Albania under Italian rule (1939–1943). The kingdoms of
+    Italy, Hungary and Bulgaria show their flags of the time, as in earlier stories.
+  - **The Ustaše's crimes:** 1941, "The Ustaše regime murders Serbs, Jews and Roma; 77,000 to 100,000 die at its
+    Jasenovac camps alone." (the US Holocaust Memorial Museum gives 77,000 to 99,000, the article's summary 83,000 to
+    100,000; higher and lower figures are argued over politically). The NDH's card: "An Axis puppet state run by the
+    Ustaše, Croatian fascists led by Ante Pavelić… Its regime murdered Serbs, Jews and Roma, at Jasenovac and
+    elsewhere."
+  - **Srebrenica:** 1995, "Bosnian Serb forces kill more than 8,000 Bosniak men and boys at Srebrenica (July 1995), a
+    genocide, international courts rule." (the Yugoslavia tribunal and the International Court of Justice; Serbia and
+    Republika Srpska's leaders reject the word).
+  - **Operation Storm:** 1995, "Croatia's army retakes most of the Serb-held land; 150,000 to 200,000 Serbs flee."
+    (Croatia marks it as a victory, Serbia as an expulsion; the caption gives only the facts and the range).
+  - **The exodus from Istria:** 1948, "Between 230,000 and 350,000 people, most of them Italians, leave Istria and the
+    coast by the 1950s." (the range from "Istrian–Dalmatian exodus"). The foibe killings aren't mentioned.
+  - **Death tolls**, all from English Wikipedia: the Second World War, "About 1 million Yugoslavs died, by researchers'
+    estimates (900,000 to 1.15 million); the government claimed 1.7 million."; Croatia's war, "about 20,000"; Bosnia's,
+    "Some 97,000 to 105,000 people were killed or went missing"; Kosovo's, "About 13,500"; the Skopje earthquake,
+    "more than 1,000".
+  - **The 1990s wars aren't drawn as they moved.** Croatia is "Croatia, at war" (hatched) from June 1991 to the Erdut
+    Agreement (November 1995), with its card saying "Serb rebels, backed by Yugoslavia's army, held more than a quarter
+    of it as the Republic of Serbian Krajina"; Bosnia is "Bosnia and Herzegovina, at war" (hatched) from April 1992 to
+    Dayton: "Bosnian Serb forces, backed by Serbia, took about 70% of the country in 1992."
+  - **Macedonia's name and flags:** "Republic of Macedonia" (1991–2019): "Greece objected to its name and flag; it
+    joined the UN in 1993 under a provisional name, 'the former Yugoslav Republic of Macedonia'." The flag of 1992–1995,
+    with the Vergina sun, is shown until October 1995, with "an ancient symbol that Greece objected to". "North
+    Macedonia" from February 2019 (the Prespa Agreement).
+  - **Montenegro in 1918:** "In November 1918 an assembly at Podgorica deposed Nicholas and joined Serbia, a vote his
+    supporters rejected." It is drawn as Serbia's from then until the union on 1 December.
+  - **Wording to check:** 1941, "Tito's communist Partisans and the royalist Chetniks rise against the occupiers" (the
+    Chetniks later worked with the Axis; the caption speaks only of 1941); 1934, "a Macedonian revolutionary working
+    with the Ustaše"; 1989, Milošević "strips Kosovo and Vojvodina of most of their autonomy".
+
+- **The Soviet Union, 1922–1991 (story `ussr`): the Baltic states, the famines, the Terror, Katyn, the deportations, the
+  war and its flag, Crimea, the Kurils and the conflicts of 1988–1991.** Check these:
+  - **The Baltic states:** 1940, "In June 1940 the Soviet Union occupies Estonia, Latvia and Lithuania, annexing them in
+    August, which most Western countries never recognise." Their cards: "Occupied by the Soviet Union in June 1940 and
+    annexed in August, which most Western countries never recognised; independent again in 1991." From 1940 to 1991 they
+    are drawn as Soviet republics (the "Soviet Union" holder; pieces named "Estonia (the Estonian SSR)" and so on), as
+    the story draws who ruled; from their declarations of 1990 they are "Independence declared" (hatched) until the
+    Soviet recognition on 6 September 1991.
+  - **The famine of 1930–1933:** "Collectivisation brings famine (1930–1933): 5.7 to 8.7 million die. In Ukraine the
+    Holodomor, which Ukraine and many states call a genocide, kills 3.5 to 5 million; in Kazakhstan, 1.3 to 2.3
+    million." (ranges from "Soviet famine of 1930–1933", "Holodomor" and "Kazakh famine of 1930–1933"; the genocide
+    question is attributed, not settled).
+  - **The Great Terror:** "the NKVD, the secret police, shoots about 680,000 people in 1937–1938 by its own records;
+    with deaths in prisons and labour camps, 950,000 to 1.2 million die." ("Great Purge").
+  - **Katyn:** "the NKVD shoots 21,857 Polish officers and other prisoners taken in 1939, by Soviet records, at Katyn
+    and elsewhere. The Soviet Union blamed Germany until 1990."
+  - **The deportations:** "In 1943–1944 Stalin deports whole peoples accused of helping the Germans, 1.9 million people:
+    Chechens, Ingush, Kalmyks, Crimean Tatars and others. 20% to 46% of the Crimean Tatars die." (NKVD data against
+    Crimean Tatar activists' count, "Population transfer in the Soviet Union"). The caption doesn't take up whether they
+    were genocides, as some parliaments have declared.
+  - **The war:** Soviet land held by the Axis is "Occupied by Germany" (hatched), with Nazi Germany's flag, dated and in
+    context, never on the splash, the icon or a menu, with "Flag shown for historical accuracy." Its card: "Soviet land
+    held by Germany and its allies (Hungarian, Italian and Slovak troops among them). In the Holocaust the Nazis
+    murdered most of the Jews in the land they held, and millions of other civilians and prisoners died." Finland's and
+    Romania's held land shows their flags of the time. The dead: "20 to 26.6 million Soviet people have died in the war"
+    (the Soviet-era figure to Russia's official count, "World War II casualties of the Soviet Union"); Leningrad, "1 to
+    1.5 million people will die in 872 days, most of them of hunger".
+  - **Crimea** is drawn as Russia's (the RSFSR's) until February 1954 and Ukraine's from then to the story's end in
+    1991: "In February 1954 Crimea is transferred from Russia to Ukraine, marking 300 years since the Pereiaslav treaty
+    between Ukraine's Cossacks and Moscow's tsar." The story ends before 2014, so it doesn't reach the app's own dispute
+    record for Crimea.
+  - **The southern Kurils** follow the app's dispute rules (light, hatched, controller wording): "Southern Kurils, held
+    by the Soviet Union" from 1945, "held by Russia" from 26 December 1991. Card: "Iturup, Kunashir, Shikotan and the
+    Habomai islands, taken by the Soviet Union in 1945. Japan claims them as its Northern Territories; the dispute has
+    kept the two countries from signing a peace treaty." 1945: "Japan still claims the southernmost Kurils, its
+    'Northern Territories'."
+  - **Nagorno-Karabakh, South Ossetia and Transnistria** are "Fought over" (grey, hatched, no flag) from the fighting or
+    the declaration (Transnistria November 1990, South Ossetia January 1991, Karabakh September 1991) to the end. Card:
+    "Regions fought over as the Soviet Union broke up, each declaring itself a republic…" 1988: "Nagorno-Karabakh, a
+    mostly Armenian region of Azerbaijan, voted to join Armenia, and violence followed."
+  - **Other tolls:** Afghanistan, "14,500 to over 26,000 Soviet soldiers and 562,000 to 2 million Afghan civilians die";
+    Chernobyl, "30 die within three months; estimates of later deaths from radiation run from 4,000 to 16,000"; the
+    Armenian earthquake, "25,000 to 50,000" (sources in the file's docstring).
+  - **Wording to check:** 1922, "after the civil war that followed the 1917 revolution"; 1939, the pact "secretly
+    divides eastern Europe"; 1940, "Finland holds out, but in March 1940 it gives up 9% of its land"; 1985, "the
+    republics begin to voice old grievances"; the end, "its red flag has come down over the Kremlin".
+
+- **How the Netherlands took shape (land timeline `nl`): the war, the Holocaust, the Hunger Winter and the 1953 flood.**
+  - **The war:** 1940, "Germany invades; after it bombs Rotterdam (700 to 900 killed), the Dutch surrender", with Nazi
+    Germany's flag, dated and in context. 711 died in the bombing of 14 May by an official list of 2022; about 900 by
+    earlier counts (at least 1,150 in all the bombing of 10–14 May).
+  - **The Holocaust:** 1942, "the Nazis start deporting Jews: 102,000 will be murdered" ("The Holocaust in the
+    Netherlands": 102,000, three-quarters of the 140,000–150,000 Jews there in 1939).
+  - **The Hunger Winter:** 1945, "after a famine killing 20,000 to 22,000" (the article's "about 20,000"; its infobox
+    22,000).
+  - **The 1953 flood:** "drowns 1,836 people, most in Zeeland" (the count for the Netherlands).
+  - **The German border land, 1949–1963:** Elten and the Selfkant are "Run by the Netherlands" (not hatched: the Allies
+    allowed it, so it isn't an annexation most countries refused to recognise). English Wikipedia calls it an
+    annexation.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -504,6 +641,145 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **Kit: a parts card for a part that never joins the country** (its last unit is another country's) says "(not part
   of South Africa)", without "then" (`cardNote` in `js/timelines.js`). No earlier timeline has such a part.
 
+- **T2 Pakistan & Bangladesh: one story, as the table's "C" asks:** "Pakistan and Bangladesh, 1947–2018"
+  (`pakistan`), opened from both countries' cards.
+- **T2 Pakistan & Bangladesh (story): Kashmir as two holders,** "Indian-administered Kashmir" and
+  "Pakistani-administered Kashmir", hatched, and the Siachen Glacier on its own from 1984. Azad Kashmir and
+  Gilgit-Baltistan were separate holders until the screenshots showed the legend too long; the card's second line
+  still names the part tapped. *Alternative:* separate holders again.
+- **T2 Pakistan & Bangladesh (story): the 1947–1949 war isn't drawn as it moved.** Kashmir is shown divided along the
+  1949 line from 26 October 1947, the day of the accession.
+- **T2 Pakistan & Bangladesh (story): not drawn:** the other princely states (the pieces' names and notes name them),
+  Kalat's independence (August 1947 to March 1948), the 1971 changes to the ceasefire line, the Rann of Kutch award
+  (1968), Islamabad's capital territory, Junagadh, and the India–Bangladesh enclaves (a label in 2015). British India
+  is one piece (1858–1947), with the princely states not drawn apart except Kashmir (its card says so).
+- **T2 Pakistan & Bangladesh (story): Gwadar is a hand-drawn strip of coast** (approximate, about the size of today's
+  Gwadar tehsil).
+- **T2 Pakistan & Bangladesh (story): "genocide" isn't used for 1971.** The caption gives the range of the dead and the
+  refugees. Wikipedia's article is "1971 Bangladesh genocide"; Bangladesh and many scholars call it that, and Pakistan
+  rejects it. *Alternative:* "…in what Bangladesh and many historians call a genocide".
+- **T2 Pakistan & Bangladesh (story): no flag for the princely state of Kashmir.** Commons' "Flag of Jammu and Kashmir
+  (1936-1953)" is the red plough flag, which Wikipedia says the National Conference party adopted in 1939 and the state
+  in 1952, so its dates are doubtful.
+- **T2 Pakistan & Bangladesh (story): Bangladesh's 1971 flag is CC BY-SA 3.0**, credited on its card, as the
+  Vierkleur is. *Alternative:* no flag until January 1972.
+- **T2 Pakistan & Bangladesh (story): the tribal areas join Khyber Pakhtunkhwa at the start of 2018** (31 May 2018),
+  because a moment can't pass the story's last year.
+- **T2 Pakistan & Bangladesh (story): Dhaka is spelled "Dhaka" throughout** (English used "Dacca" until 1982); the cards
+  of East Bengal and East Pakistan give "Dacca (Dhaka)".
+
+- **T2 Yugoslavia: one story, as the table's "C" asks:** "Yugoslavia, 1918–2019" (`yugoslavia`), opened from the cards
+  of Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro, North Macedonia and Kosovo.
+- **T2 Yugoslavia (story): it runs to 2019**, past the federation's end (1992) and the name's (2003), so the successor
+  states end on a settled map with North Macedonia's new name. *Alternative:* end it in 2006 or 2008.
+- **T2 Yugoslavia (story): flags.** Serbia's civil tricolour for the Kingdom of Serbia (Commons' state flag of the
+  kingdom is CC BY-SA and doubtful in detail); the Habsburgs' black and yellow for Austria-Hungary, as in the Italy
+  story; the Partisans' starred tricolour for Democratic Federal Yugoslavia and the Federal People's Republic until
+  February 1946, then the federal flag. All 17 new flags are public domain.
+- **T2 Yugoslavia (story): in 1918 Serbia and Montenegro are drawn as the kingdoms,** not as the Central Powers'
+  occupation zones the caption mentions. *Alternative:* hatched occupation zones.
+- **T2 Yugoslavia (story): the 1941 partition follows Cliopatria, corrected where it is wrong:** Italy's and Germany's
+  zones inside the NDH (which Cliopatria draws as theirs) are the NDH's, since they weren't annexations; Italy's
+  Province of Ljubljana is built from Natural Earth's municipalities, because Cliopatria's line leaves Ljubljana and
+  Novo Mesto German; Split, the Kaštela and Trogir (Italy's province of Spalato) are added by a hand-drawn box; the
+  Bay of Kotor is drawn as annexed (Italy's province of Cattaro), not occupied; and the islands go by the list in
+  "Governorate of Dalmatia" (Italian: Krk, Rab, the islands off Zadar and Šibenik, Šolta, Vis, Korčula, Mljet; the
+  NDH's: Pag, Brač, Hvar and the islands off Dubrovnik). Small leftover slivers go to the neighbour they touch most.
+- **T2 Yugoslavia (story): hand-drawn and approximate:** the Trieste zones, Rijeka's strip, Cres and Lošinj, Zadar,
+  the Split box, and boxes that cut Cliopatria's 1913 Bulgaria to its four districts (Tsaribrod, Bosilegrad, Strumica
+  and the Timok strip).
+- **T2 Yugoslavia (story): liberation dates by the month,** from the articles: Belgrade 20 October 1944, Dalmatia's
+  coast and Zadar end of October, Skopje mid-November, Kosovo mid-November, Montenegro and the Bay of Kotor
+  mid-December (Kotor fell about a month earlier), Prekmurje and Međimurje April 1945. The rest of the NDH and the
+  north turn Yugoslav at the war's end in May 1945, and the fronts in between aren't drawn.
+- **T2 Yugoslavia (story): the Adriatic pieces use the exact 1:50m coast,** as in the Italy story, so the islands show
+  (the 1:110m land has none there).
+- **T2 Yugoslavia (story): not drawn:** Lastovo and Palagruža (Italian 1920–1943; too small), Italy's occupation of
+  northern Dalmatia (1918–1921), the Free State of Fiume (1920–1924; Rijeka's card says so), the Banovina of Croatia
+  (1939–1941; the caption describes it), the fronts of 1941–1945, the Krajina and the Bosnian war fronts.
+- **T2 the USSR: one story, as the table's "C" asks:** "The Soviet Union, 1922–1991" (`ussr`). Its slider runs to 1992
+  so that the last moment (26 December 1991) shows the 15 states, and the "Fought over" regions stay drawn to the end.
+- **T2 the USSR (story): one "Soviet Union" holder for all the union republics,** with the republics as its pieces
+  ("Ukraine (the Ukrainian SSR)" and so on on the card), so the white lines between pieces are the republics' borders
+  and the legend stays short. The republics take their own colours at independence.
+- **T2 the USSR (story): neighbours are left to the time machine's own map** (muted), as in the other stories; Finland,
+  Romania and Germany are drawn only where they held Soviet land, and the Baltic states, the Bukharan and Khorezm
+  republics and Tuva as holders until they became Soviet.
+- **T2 the USSR (story): the war is drawn at four moments** (December 1941, November 1942, November 1943, October 1944),
+  because Cliopatria's rows are different seasons (its 1942 row is the furthest advance of 1941; with its rows Minsk was
+  freed in 1943). Cliopatria's 1942 and 1943 rows are used, less Leningrad (with the Oranienbaum bridgehead) and
+  Sevastopol, plus a hand-drawn North Caucasus and Don bend; November 1943 is a hand-drawn front, October 1944 the
+  Courland pocket. The land changes hands at set dates between the moments (early 1942, June 1942, spring 1943, summer
+  1944), so the months are approximate. Petrozavodsk and Lake Onega's west shore are added to Cliopatria's Finland,
+  which leaves them out.
+- **T2 the USSR (story): approximate cuts:** Belarus's 1922 core (provinces west of 29.6° E), the Budjak line down the
+  Dniester estuary, the Bukharan and Khorezm republics by provinces, hand-drawn boxes for Pechory, Narva, Abrene, Memel
+  and Courland, and Sakhalin split at 50° N.
+- **T2 the USSR (story): flags.** The Soviet flags of 1923, 1936 and 1955; the Bukharan republic's; the Baltic states'
+  (Lithuania's interwar flag and its 1988 one); Nazi Germany's, Romania's and Finland's for the land they held; the
+  successor states' flags of 1991 where they were new (Russia's of 1991–1993, Belarus's white-red-white, Georgia's of
+  1990–2004, and Ukraine's, Moldova's, Armenia's, Azerbaijan's and Uzbekistan's). None for Khorezm, Tuva or the "Fought
+  over" regions, nor for Kazakhstan, Kyrgyzstan, Tajikistan and Turkmenistan, whose Soviet-era flags lasted into 1992.
+- **T2 the USSR (story): not drawn:** the autonomous republics; the Japanese occupation of northern Sakhalin (it joins
+  the story in May 1925); the Soviet occupation of the Vilnius region in September–October 1939; Franz Josef Land, which
+  the 1:110m land lacks (the map's own land shows there).
+- **T2 the Netherlands: a land timeline with its provinces forming (Mexico's pattern), not the table's "A".** Belgium
+  and the Dutch king's Luxembourg lie off the nl map's own parts, and the polders are smaller than its provinces. So it
+  is a land timeline ("How the Netherlands took shape", `nl`) whose parts also change: Holland one province until 1840,
+  Limburg Belgian 1830–1839 and Flevoland under water until 1942. The alternative is a parts timeline with only those
+  three changes, without Belgium, Luxembourg or the polders' stages.
+- **T2 the Netherlands: a new kind of piece, "sea".** Land that was water then (the Haarlemmermeer, the Wieringermeer,
+  the Noordoostpolder, East and South Flevoland) is drawn as the sea, with a coast, in the years it was water. A tap
+  gives "Water in 1840 / Land from 1852, pumped dry by steam engines", and the legend gains "Water then"
+  (`js/mapview.js`, `js/timelines.js`, `css/app.css`; documented in `tools/build_timelines.py`). The alternative is to
+  leave the polders out and show only Flevoland as a whole under water until 1942.
+- **T2 the Netherlands: beyond the table's row.** It adds the Haarlemmermeer (1852), the Luxembourg Crisis (1867), the
+  1940 invasion, the Holocaust, the Hunger Winter, the German border land of 1949–1963 and the 1953 flood. Its slider
+  runs to today, as every land timeline's does, not to 1986.
+- **T2 the Netherlands: Luxembourg is "Ruled by the Dutch king"** (its cards), in the same history colour as the Dutch
+  land: the Greek Smyrna zone's "Run by Greece" is the precedent. It is shown as lost in 1830–1839, when Belgian rebels
+  held all but its capital. The alternative is a second colour for the king's personal union.
+- **T2 the Netherlands: shapes drawn by hand (approximate):**
+  - the East Cantons' west edge (Eupen-Malmedy, Prussian 1815–1920, left out of the kingdom of 1815): 986 km² against
+    about 1,040;
+  - the Haarlemmermeer, 195 km² (170 km² of land by the article);
+  - the Wieringermeer, 171 km² against 200;
+  - the Knardijk, splitting the Flevopolder 582:460 km² against 540:430;
+  - the Selfkant, 49 km² against 41, and Elten, 25 km² against 20, cut from the map's Germany.
+- **T2 the Netherlands: flags.** The Dutch flag (1815), Belgium's on 1839 rather than 1830 (its vertical tricolour dates
+  from 1831), Luxembourg's (1890) and Nazi Germany's (1940). All are public domain.
+- **T2 the Netherlands: short captions** (at most 91 characters), because the bar shows two lines and cuts the rest. The
+  details went to the cards: Luxembourg's sale to France, Wilhelmina's age (10), the Duivelsberg kept in 1963. A new
+  test checks that every caption fits.
+- **T2 the Netherlands: the legend capitalises its first word** ("The Netherlands then"). Saudi Arabia's now reads "The
+  Saudi state then" instead of "the Saudi state then".
+- **T2 the Netherlands: not drawn:**
+  - Urk and Schokland, islands until the Noordoostpolder surrounded them (too small at this scale);
+  - the smaller reclamations (the Zuidplaspolder, the Maasvlakte);
+  - Neutral Moresnet;
+  - the smaller border strips of 1949, and the Duivelsberg, kept in 1963;
+  - the colonies, which belong to the Dutch Empire's story (T5).
+- **T2 Switzerland: a parts timeline, as the table's "A" asks** ("How Switzerland grew", `ch`, 1291–1979), with each
+  canton drawn with today's borders. Before a canton joined, its land is "not yet a canton", whether it was the
+  confederates' subject land (the Aargau, the Thurgau, the Ticino, the Vaud), an ally (the Three Leagues, St. Gallen,
+  the Valais, Geneva, Neuchâtel) or foreign. The alternative is a land timeline with the subject lands and allies in
+  their own colours.
+- **T2 Switzerland: Obwalden and Nidwalden are separate from 1291** ("Unterwalden never consisted of a single unified
+  jurisdiction"; the caption names Unterwalden). Basel (until 1833) and Appenzell (until 1597) are one canton each.
+- **T2 Switzerland: the Helvetic Republic (1798–1803) is one unit** with no borders inside. Its own cantons
+  (Waldstätten, Linth, Säntis, Léman, Bellinzona, Lugano and others) are not drawn. Graubünden joins it in 1799, and the
+  Valais leaves in 1802.
+- **T2 Switzerland: France's lands are "another state's" (grey):** the Jura from 1798 (annexed in 1793: the card says
+  so), Geneva from 1798 and the Valais from 1810; the Valais is a separate republic 1802–1810. Neuchâtel (Prussian, then
+  Berthier's) is "not yet a canton" until 1815.
+- **T2 Switzerland: the joining years follow "Cantons of Switzerland"** (Geneva, the Valais and Neuchâtel in 1815,
+  though the Diet raised them to full members on 12 September 1814; Neuchâtel's Prussian claim lasted to 1857).
+- **T2 Switzerland: one stop with no change on the map,** 1648 (the Peace of Westphalia). The 1848 caption names the
+  Sonderbund War ("a civil war of 26 days") without its dead (93 to 111 by two counts).
+- **T2 Switzerland: flags in a parts timeline's caption** (new in `js/timelines.js`, as land timelines already had): the
+  Helvetic Republic's tricolour (1798) and the Swiss flag (1848, the federal troops' flag from 1841). Both are public
+  domain. The cantons' own flags are not shown.
+
 ## Waiting for data
 
 ## Problems
@@ -530,6 +806,21 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   background to the 1:50m land when zoomed in would fix it, but the draw is timed per frame; not done.
 - **Cliopatria's "Communist Party of China" row for 1938–1939 takes in Xinjiang** (it was Sheng Shicai's, allied to
   the Soviet Union). China's story doesn't use that row.
+- **Fixed: the kit's 1:110m land had a band round the world at Chukotka's latitudes.** Shapely read the world maps'
+  rings that cross the date line (Russia's, Fiji's) as shapes spanning the whole world, so stories cut to the 1:110m
+  land kept anything there (the browser's d3 was never affected). `tlkit.dateline()` makes such rings whole and cuts
+  them at ±180°. Rebuilt with it, Germany's story loses Lofoten and Vesterålen from occupied Norway (the 1:110m land has
+  them as sea, as for Norway's other islands); China's and Japan's change only by rounding.
+- **Cliopatria's Finland of 1942 leaves out Petrozavodsk** (its line cuts across Lake Onega's west shore): the USSR
+  story adds it by hand.
+- **The timing checks fail under load.** In one run of four suites together, China's and Germany's story frames took
+  65.2 and 52.4 ms (the bar is 50); run alone, all pass (31.1 and 35.4 ms). The USSR's own layer is the heaviest (14.5
+  ms at worst against 8.4 ms for the next): about 9,000 points at any moment, 30% of them the 1:50m coast where it lies
+  inside the 1:110m land. Filling its pieces out to the 1:110m coast would cut that by about a quarter and fill the
+  Arctic gulfs (the Ob's, the Yenisei's) that the 1:110m land has as land; not done.
+- **A land timeline's caption is cut without warning past two lines.** The Netherlands' first captions, up to 162
+  characters, lost their ends: the build only checks 200. The Netherlands now has a test that every caption fits. The
+  other land timelines (all 84 characters or fewer) were checked by eye.
 
 ## Per item
 
@@ -938,3 +1229,152 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   and Lesotho in 1875; Lesotho untappable in 1950 and the Western Cape in 1700). `stories` 75/75 (new: taps on the
   Free State in 1854, the Transvaal in 1879, Vryheid in 1884 and South West Africa in 1960). The story's own layer
   draws in 1.6 ms at worst, a whole frame in 20.3 ms.
+
+### T2 Pakistan & Bangladesh (2026-12-19)
+
+- **Story `pakistan`, "Pakistan and Bangladesh, 1947–2018"** (`tools/timelines/pakistan.py`, 39 KB, 28 moments), on
+  the time machine's map:
+  - **1947–1958:** British India; Partition and the two wings; the princely states and Junagadh (1948); the Kashmir
+    ceasefire (1949); the language movement (1952); One Unit and the Islamic republic (1956); Gwadar and Ayub Khan's
+    coup (1958).
+  - **1963–1972:** the border deal with China; the 1965 war; One Unit's end (1970); the Bhola cyclone and the election;
+    the crackdown and Bangladesh's independence (1971); Simla and the Line of Control (1972).
+  - **1974–2018:** recognition and famine (1974); Mujib's killing (1975); Zia (1977); the Afghan war (1980); Siachen
+    (1984); Benazir Bhutto (1988); the 1991 cyclone; the nuclear tests (1998); Kargil and Musharraf (1999); the
+    earthquake (2005); Benazir Bhutto's killing (2007); Khyber Pakhtunkhwa (2010); the enclave swap (2015); the tribal
+    areas joining Khyber Pakhtunkhwa (2018).
+  - 22 pieces from the world map's own countries, cut along Natural Earth's provinces: Pakistan's provinces as they
+    were in 1947–1955 and from 1970, One Unit's West Pakistan (with Gwadar from 1958), the tribal areas, the east wing
+    (East Bengal, East Pakistan, Bangladesh), India, British India, the princely state of Kashmir and its two
+    administered parts, and the Siachen Glacier.
+- **Flags added:** Pakistan's, India's, Bangladesh's and Muscat and Oman's (public domain), and Bangladesh's 1971 flag
+  (CC BY-SA 3.0, credited on its card).
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-19.
+- **Checked** with screenshots of all 28 moments on a phone; every caption fits. Fixed after the first look:
+  - the legend, which hid the south of the map: shorter names, and the two Pakistani-administered parts as one holder;
+  - Gilgit-Baltistan's label and Gilgit's marker under the map's buttons: the west view moved;
+  - Simla off screen in 1972: a view reaching further south;
+  - Junagadh's marker off screen in 1948: dropped (the caption names it);
+  - Peshawar's label hidden by Islamabad's in 2018: Islamabad dropped there.
+- **Tests:** `stories` 91/91 (new: taps on Lahore in 1947, Azad Kashmir and Srinagar in 1949, Bahawalpur and Gwadar in
+  1956, Dhaka in 1971, Siachen in 1984, and Waziristan in 2015 and 2018). `timelines` 193/193. The story's own layer
+  draws in 4.2 ms at worst, a whole frame in 29.1 ms.
+
+### T2 Yugoslavia (2026-12-20)
+
+- **Story `yugoslavia`, "Yugoslavia, 1918–2019"** (`tools/timelines/yugoslavia.py`, 50 KB, 33 moments), on the time
+  machine's map:
+  - **1918–1939:** the divided South Slavs; the State of Slovenes, Croats and Serbs and the kingdom; Carinthia and
+    Rapallo (1920); the dictatorship and the name Yugoslavia (1929); Marseille (1934); the Banovina (1939).
+  - **1941–1948:** the coup, the invasion and the partition; the Ustaše's camps and the risings; Italy's surrender and
+    Jajce (1943); Belgrade (1944); the war's end and its dead; the Federal People's Republic (1945); the peace treaty
+    and the Free Territory of Trieste (1947); the break with Stalin and the exodus (1948).
+  - **1954–1989:** the London Memorandum; the Non-Aligned summit (1961); the Socialist Federal Republic and Skopje's
+    earthquake (1963); the 1974 constitution; Tito's death (1980); Milošević and Kosovo's autonomy (1989).
+  - **1991–2019:** independence and the ten-day war; Vukovar; Bosnia's war and the Federal Republic (1992);
+    Srebrenica, Storm and Dayton (1995); the Kosovo war and UN rule (1999); Milošević's fall (2000); Serbia and
+    Montenegro (2003); Montenegro's independence (2006); Kosovo's declaration (2008); Croatia in the EU (2013);
+    North Macedonia (2019).
+  - 41 pieces from the world map's own seven countries, cut along Natural Earth's provinces and municipalities and
+    Cliopatria's 1913 and 1941 borders (see Decisions), plus Italy's Zone A strip.
+- **Flags added (17, all public domain):** Serbia's civil flag, Montenegro's of 1905–1918, the Kingdom of
+  Yugoslavia's, the NDH's, Hungary's of 1915–1946, Albania's of 1939–1943, the Partisans', the Federal Republic of
+  Yugoslavia's, and Slovenia's, Croatia's, Bosnia's (1992 and 1998), Macedonia's (1992 and 1995), Montenegro's,
+  Serbia's and Kosovo's.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-19/20.
+- **Checked** with screenshots of all 33 moments on a phone; every caption fits. Fixed after the first looks:
+  - slivers of Bulgaria along Serbia's border (Cliopatria's 1913 line): Bulgaria cut to its four districts;
+  - Zadar missing in 1920–1943: drawn;
+  - the islands blank (the 1:110m land has none there): the coastal pieces on the 1:50m coast;
+  - every island the NDH's in 1941: the Governorate's list;
+  - Macedonia cut off and Belgrade's marker under the buttons in the south view: the view moved, markers dropped;
+  - Italy's and Germany's zones reaching into the NDH, and slivers: merged and settled;
+  - a bug that gave Italy's Montenegro zone all of Serbia (an identity test on Shapely's parts): fixed;
+  - Ljubljana and Novo Mesto in Germany's zone, and Split and Trogir in the NDH (Cliopatria's lines): redrawn; the
+    Bay of Kotor drawn as annexed.
+- **Tests:** `stories` 120/120 (new: taps on Kragujevac and Zagreb in 1918, Istria in 1920, Ljubljana, Maribor,
+  Sarajevo, Kragujevac, Skopje, Split, Korčula, Brač, Herceg Novi and Cetinje in 1941, Ljubljana in 1943, Belgrade in
+  1944, Koper in 1947, Sarajevo and Belgrade in 1995, Pristina in 1999 and 2008, Podgorica in 2003 and Skopje in
+  2019). `timelines` 194/194, `sw` 22/22, `smoke` 24/24, files 8/8. The story's own layer draws in 2.9 ms at worst, a
+  whole frame in 30.9 ms.
+
+### T2 the Soviet Union (2026-12-20)
+
+- **Story `ussr`, "The Soviet Union, 1922–1991"** (`tools/timelines/ussr.py`, 133 KB, 32 moments), on the time machine's
+  map:
+  - **1922–1938:** the union (1922); Lenin's death and Central Asia's delimitation (1924); collectivisation and the
+    Tajik republic (1929); the famine, the Holodomor and the Kazakh famine (1933); the 1936 constitution; the Great
+    Terror (1938).
+  - **1939–1945:** the pact and Poland (1939); the Winter War, Katyn, the Baltic states and Bessarabia (1940); the
+    invasion and Leningrad (1941); Stalingrad (1942); Kursk and Kyiv (1943); the deportations; Bagration, Tuva and
+    Petsamo (1944); victory, Königsberg and Transcarpathia; the war with Japan and the Kurils (1945).
+  - **1949–1989:** the bomb (1949); Crimea (1954); the secret speech and Karelia (1956); Sputnik and Gagarin (1961);
+    Afghanistan (1979); Gorbachev (1985); Chernobyl (1986); Karabakh and the earthquake (1988); the Baltic Way (1989).
+  - **1990–1991:** Lithuania's declaration; Vilnius, the referendum and Georgia; the coup and the declarations; the
+    Baltic states recognised; Ukraine's referendum and Belovezha; the end.
+  - 110 pieces from the world map's 15 successor states and eastern Poland, cut into atoms that each have one owner
+    between two moments and simplified together (see Decisions); the Kurils on the 1:50m coast.
+- **Kit:** `tlkit.dateline()`, used for the world maps (see Problems). Rebuilt with it: `germany.json`, `china.json` and
+  `japan.json`.
+- **Flags added (15, all public domain):** the Soviet flag of 1923–1936, the Bukharan People's Soviet Republic's,
+  Estonia's, Latvia's, Lithuania's (today's), Finland's, Romania's, Ukraine's, Belarus's of 1991–1995, Moldova's,
+  Georgia's of 1990–2004, Armenia's, Azerbaijan's, Uzbekistan's and Russia's of 1991–1993.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of all 32 moments on a phone; every caption fits. Fixed after the first looks:
+  - the war wrong with Cliopatria's rows as bands (different seasons; Minsk freed in 1943): four moments (see
+    Decisions);
+  - the Courland box reaching into Lithuania: cut to Latvia; Petrozavodsk outside Finland's zone: added;
+  - the Kurils as one piece: the disputed south and the north apart;
+  - the whole union small and low on the globe: the camera moved; Minsk, Kharkiv and Tbilisi, crowded on the opening
+    globe, dropped;
+  - Mednoye's label under the map's buttons, Kyiv's under Pereiaslav's mark, the Baltic moment of 1991 on the globe, and
+    the last moment's map under its 17-row legend: views changed;
+  - Chernobyl's "30 die at once" (2 did, and 28 within three months), the war's dead rounded to 27 million (26.6 in the
+    source), and the Holocaust sentence on the occupied land's card: corrected.
+- **Tests:** `stories` 153/153 (new: 26 taps: Moscow, Bukhara, Khiva, Kyzyl and Tartu in 1922; Lviv and Vilnius in 1939;
+  Vyborg in 1940; Leningrad, Kyiv, Petrozavodsk, Odesa and Sevastopol in 1941; Rostov in 1942; Kyiv and Minsk in 1943;
+  Riga and Courland in 1944; Iturup in 1945 and 1991; Vilnius in 1990; South Ossetia, Riga, Kyiv, Almaty and
+  Transnistria in 1991). `timelines` 195/195, `sw` 22/22, `smoke` 24/24, files 8/8. The story's own layer draws in 14.5
+  ms at worst, a whole frame in 41.1 ms: the heaviest story so far (see Problems).
+
+### T2 the Netherlands (2026-12-20)
+
+- **Land timeline `nl`, "How the Netherlands took shape"** (`tools/timelines/nl.py`, 27 KB, 19 stops, 1815 to today), on
+  the Netherlands' own map. The map zooms out to its box to show Belgium and Luxembourg once you leave today.
+  - **1815–1890:** the kingdom of 1815 with today's Belgium and the king's Luxembourg; Belgium's revolt (1830); the
+    Treaty of London (1839); Holland split (1840); the Haarlemmermeer drained (1852); Luxembourg neutral (1867);
+    Wilhelmina, and Luxembourg's own ruler (1890).
+  - **1918–1986:** the Zuiderzee Act (1918); the Wieringermeer (1930); the Afsluitdijk (1932); the invasion (1940); the
+    Noordoostpolder and the Holocaust (1942); the Hunger Winter, liberation and the Wieringermeer flooded (1945); the
+    German border land (1949); the 1953 flood; East Flevoland (1957); the land returned (1963); South Flevoland (1968);
+    Flevoland the 12th province (1986).
+  - Parts: Holland (one province until 1840), Limburg (Belgian 1830–1839) and Flevoland (under water until 1942, the new
+    polders "run by the state" until 1986). Pieces: today's Belgium in three (the south, Limburg and western Luxembourg,
+    less the East Cantons), Luxembourg, Elten and the Selfkant, and five "sea" pieces.
+- **Engine:** "sea" pieces (see Decisions): drawn as the sea with a coast while they were water, tapped as water, and
+  "Water then" in the legend.
+- **Flags added (3, all public domain):** the Netherlands', Belgium's and Luxembourg's.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of 14 stops and 4 cards on a phone. Fixed after the first looks:
+  - the Noordoostpolder piece swallowing the Flevopolder (shapely's `.geoms` makes new objects on each reading, so an
+    identity test never matched);
+  - every caption too long for the bar's two lines (see Problems).
+- **Tests:** `timelines` 218/218. New: 15 checks: the label and legend; taps on Brussels (1820), Luxembourg (1850 and
+  1835), the Selfkant (1955), the Haarlemmermeer (1840 and 1900), Lelystad (1950 and 1960), the Noordoostpolder (1930)
+  and Haarlem (1820); Limburg (1835) and Flevoland (1930) not tappable; and every caption fitting. Also `stories`
+  153/153, `sw` 22/22, `smoke` 24/24, `files` 8/8.
+
+### T2 Switzerland (2026-12-20)
+
+- **Parts timeline `ch`, "How Switzerland grew"** (`tools/timelines/ch.py`, 26 KB, 19 stops, 1291–1979), on
+  Switzerland's own map: the founding (1291), the eight (1332–1353), the thirteen (1481–1513), Appenzell's split (1597),
+  Westphalia (1648), the Helvetic Republic (1798, 1799, 1802), the Act of Mediation (1803), the Valais annexed (1810),
+  the 22 cantons and neutrality (1815), Basel's split (1833), the federal state (1848) and Jura (1979).
+- **Engine:** a parts timeline's stops may carry flags, like a land timeline's (`flagsOf`, shared by both); documented
+  in `tools/build_timelines.py`.
+- **Flags added (2, both public domain):** the Helvetic Republic's and Switzerland's.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of 11 years on a phone. One fix: the 1815 caption, cut by the bar's two lines, was
+  shortened.
+- **Tests:** `timelines` 235/235. New: the label; notes on Zurich (1800), Basel-Landschaft (1700) and the Jura (1900);
+  Geneva (1805) and Vaud (1700) not tappable; the Helvetic flag in 1798 and none in 1799; every caption fitting.

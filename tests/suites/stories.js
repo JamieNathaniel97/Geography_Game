@@ -106,6 +106,103 @@ T.run(async () => {
     T.eq("South Africa's story, 1960: Windhoek", await tapAt(1960.22, [17.1, -22.6]), "South West Africa, ruled by South Africa");
     $("stQuit").click(); await T.W(200);
   }
+  if (items.some(i => i.id === "pakistan")) {
+    await TL.story.start("pakistan", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    T.eq("Pakistan's story, 1947: Lahore", await tapAt(1947.62, [74.0, 31.0]), "Pakistan");
+    T.eq("Pakistan's story, 1949: Azad Kashmir", await tapAt(1949.0, [73.8, 33.6]), "Pakistani-administered Kashmir");
+    T.eq("Pakistan's story, 1949: Srinagar", await tapAt(1949.0, [74.8, 34.1]), "Indian-administered Kashmir");
+    T.eq("Pakistan's story, 1956: Bahawalpur, One Unit", await tapAt(1956.22, [71.7, 29.4]), "West Pakistan (One Unit)");
+    T.eq("Pakistan's story, 1956: Gwadar", await tapAt(1956.22, [62.4, 25.25]), "Muscat and Oman");
+    T.eq("Pakistan's story, 1971: Dhaka", await tapAt(1971.23, [90.4, 23.8]), "East Pakistan, at war");
+    T.eq("Pakistan's story, 1984: Siachen", await tapAt(1984.28, [77.05, 35.45]), "Siachen Glacier, held mostly by India");
+    T.eq("Pakistan's story, 2015: Waziristan", await tapAt(2015.58, [70.0, 32.6]), "Tribal areas (FATA)");
+    T.eq("Pakistan's story, 2018: Waziristan", await tapAt(2018.0, [70.0, 32.6]), "Pakistan");
+    $("stQuit").click(); await T.W(200);
+  }
+  // Yugoslavia's story: 1918, Rapallo, the Axis partition (by Cliopatria, with the hand-drawn Province of Ljubljana, Split and
+  // the island rule), the Trieste zones, the wars, UN-run Kosovo and the successor states
+  if (items.some(i => i.id === "yugoslavia")) {
+    await TL.story.start("yugoslavia", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    T.eq("Yugoslavia's story, 1918: Kragujevac", await tapAt(1918.0, [20.9, 44.0]), "Kingdom of Serbia");
+    T.eq("Yugoslavia's story, 1918: Zagreb", await tapAt(1918.0, [16.0, 45.8]), "Austria-Hungary");
+    T.eq("Yugoslavia's story, 1920: Istria", await tapAt(1920.87, [13.9, 45.2]), "Kingdom of Italy");
+    T.eq("Yugoslavia's story, 1941: Ljubljana", await tapAt(1941.29, [14.51, 46.05]), "Kingdom of Italy");
+    T.eq("Yugoslavia's story, 1941: Maribor", await tapAt(1941.29, [15.65, 46.55]), "Nazi Germany");
+    T.eq("Yugoslavia's story, 1941: Sarajevo", await tapAt(1941.29, [18.4, 43.85]), "Independent State of Croatia (NDH)");
+    T.eq("Yugoslavia's story, 1941: Kragujevac", await tapAt(1941.29, [20.9, 44.0]), "Occupied by Germany");
+    T.eq("Yugoslavia's story, 1941: Skopje", await tapAt(1941.29, [21.43, 42.0]), "Kingdom of Bulgaria");
+    T.eq("Yugoslavia's story, 1941: Split", await tapAt(1941.29, [16.47, 43.53]), "Kingdom of Italy");
+    T.eq("Yugoslavia's story, 1941: Korčula", await tapAt(1941.29, [16.95, 42.95]), "Kingdom of Italy");
+    T.eq("Yugoslavia's story, 1941: Brač", await tapAt(1941.29, [16.65, 43.32]), "Independent State of Croatia (NDH)");
+    T.eq("Yugoslavia's story, 1941: Herceg Novi", await tapAt(1941.29, [18.54, 42.46]), "Kingdom of Italy");
+    T.eq("Yugoslavia's story, 1941: Cetinje", await tapAt(1941.29, [18.92, 42.39]), "Occupied by Italy");
+    T.eq("Yugoslavia's story, 1943: Ljubljana", await tapAt(1943.91, [14.51, 46.05]), "Occupied by Germany");
+    T.eq("Yugoslavia's story, 1944: Belgrade", await tapAt(1944.99, [20.46, 44.82]), "Democratic Federal Yugoslavia");
+    T.eq("Yugoslavia's story, 1947: Koper", await tapAt(1947.71, [13.75, 45.53]), "Free Territory of Trieste, Zone B (Yugoslav)");
+    T.eq("Yugoslavia's story, 1995: Sarajevo", await tapAt(1995.53, [18.4, 43.85]), "Bosnia and Herzegovina, at war");
+    T.eq("Yugoslavia's story, 1995: Belgrade", await tapAt(1995.53, [20.46, 44.82]), "Federal Republic of Yugoslavia");
+    T.eq("Yugoslavia's story, 1999: Pristina", await tapAt(1999.44, [21.17, 42.66]), "Kosovo, under UN administration");
+    T.eq("Yugoslavia's story, 2003: Podgorica", await tapAt(2003.09, [19.26, 42.44]), "Serbia and Montenegro");
+    T.eq("Yugoslavia's story, 2008: Pristina", await tapAt(2008.13, [21.17, 42.66]), "Kosovo");
+    T.eq("Yugoslavia's story, 2019: Skopje", await tapAt(2019.0, [21.43, 42.0]), "North Macedonia");
+    $("stQuit").click(); await T.W(200);
+  }
+  // the Soviet Union's story: the republics and their neighbours of 1922, 1939–1940, the war's four moments (Cliopatria,
+  // with hand-drawn fronts, Leningrad, Sevastopol and Petrozavodsk), the Kurils, and the declarations of 1990–1991
+  if (items.some(i => i.id === "ussr")) {
+    await TL.story.start("ussr", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    T.eq("The Soviet Union's story, 1922: Moscow", await tapAt(1922.99, [37.62, 55.75]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1922: Bukhara", await tapAt(1922.99, [64.42, 39.77]), "Bukharan People's Soviet Republic");
+    T.eq("The Soviet Union's story, 1922: Khiva", await tapAt(1922.99, [60.36, 41.38]), "Khorezm People's Soviet Republic");
+    T.eq("The Soviet Union's story, 1922: Kyzyl", await tapAt(1922.99, [94.45, 51.72]), "Tuvan People's Republic");
+    T.eq("The Soviet Union's story, 1922: Tartu", await tapAt(1922.99, [26.72, 58.38]), "Estonia");
+    T.eq("The Soviet Union's story, 1939: Lviv", await tapAt(1939.88, [24.03, 49.84]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1939: Vilnius", await tapAt(1939.88, [25.28, 54.69]), "Lithuania");
+    T.eq("The Soviet Union's story, 1940: Vyborg", await tapAt(1940.27, [28.73, 60.71]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1941: Leningrad", await tapAt(1941.92, [30.32, 59.94]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1941: Kyiv", await tapAt(1941.92, [30.52, 50.45]), "Occupied by Germany");
+    T.eq("The Soviet Union's story, 1941: Petrozavodsk", await tapAt(1941.92, [34.35, 61.79]), "Held by Finland");
+    T.eq("The Soviet Union's story, 1941: Odesa", await tapAt(1941.92, [30.5, 46.6]), "Held by Romania");
+    T.eq("The Soviet Union's story, 1941: Sevastopol", await tapAt(1941.92, [33.6, 44.6]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1942: Rostov", await tapAt(1942.88, [39.7, 47.23]), "Occupied by Germany");
+    T.eq("The Soviet Union's story, 1943: Kyiv", await tapAt(1943.85, [30.52, 50.45]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1943: Minsk", await tapAt(1943.85, [27.56, 53.9]), "Occupied by Germany");
+    T.eq("The Soviet Union's story, 1944: Riga", await tapAt(1944.8, [24.25, 56.9]), "Soviet Union");
+    T.eq("The Soviet Union's story, 1944: Courland", await tapAt(1944.8, [21.97, 56.97]), "Occupied by Germany");
+    T.eq("The Soviet Union's story, 1945: Iturup", await tapAt(1945.67, [147.86, 45.1]), "Southern Kurils, held by the Soviet Union");
+    T.eq("The Soviet Union's story, 1990: Vilnius", await tapAt(1990.36, [25.28, 54.69]), "Independence declared");
+    T.eq("The Soviet Union's story, 1991: South Ossetia", await tapAt(1991.28, [44.13, 42.4]), "Fought over");
+    T.eq("The Soviet Union's story, 1991: Riga, September", await tapAt(1991.69, [24.25, 56.9]), "Latvia");
+    T.eq("The Soviet Union's story, 1991: Kyiv, December", await tapAt(1991.99, [30.52, 50.45]), "Ukraine");
+    T.eq("The Soviet Union's story, 1991: Almaty", await tapAt(1991.99, [76.95, 43.24]), "Kazakhstan");
+    T.eq("The Soviet Union's story, 1991: Transnistria", await tapAt(1991.99, [29.27, 47.27]), "Fought over");
+    T.eq("The Soviet Union's story, 1991: Iturup", await tapAt(1991.99, [147.86, 45.1]), "Southern Kurils, held by Russia");
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

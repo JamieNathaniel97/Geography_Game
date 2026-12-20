@@ -21,6 +21,7 @@ import pathlib
 import sys
 
 import shapely
+import shapely.affinity
 from shapely.geometry import box as _box, mapping, shape
 from shapely.ops import unary_union
 
@@ -48,6 +49,58 @@ def box(w, s, e, n):
     return _box(w, s, e, n)
 
 
+def dateline(g):
+    """A map file's shape with its rings that cross the date line made whole, in -180..180. The world map's files store a
+    ring that crosses it (Russia's Chukotka, Wrangel Island, Fiji) as one that jumps from 180 to -180, which d3 draws
+    right on the sphere but shapely reads as a ring running back across the whole map: a false band of land around the
+    world (Russia's ran over Scandinavia, the Atlantic and Canada at 65-69 N). Each such polygon's longitudes are made
+    continuous, and it is cut at the date line, the part past it moved back by 360 degrees."""
+    if g is None or g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon"):
+        return g
+    jumps = lambda cs: sum(abs(a[0] - b[0]) > 180 for a, b in zip(cs, cs[1:]))
+
+    def unwrap(cs):
+        out, off, prev = [], 0.0, None
+        for x, y in cs:
+            if prev is not None:
+                if x + off - prev > 180:
+                    off -= 360
+                elif prev - (x + off) > 180:
+                    off += 360
+            out.append((x + off, y))
+            prev = x + off
+        return out
+    parts, fixed = [], False
+    for p in getattr(g, "geoms", [g]):
+        rings = [list(p.exterior.coords)] + [list(r.coords) for r in p.interiors]
+        n = [jumps(r) for r in rings]
+        if not any(n) or any(k % 2 for k in n):  # (none; or a ring around a pole, Antarctica's, which crosses once: as it is)
+            parts.append(p)
+            continue
+        shell = unwrap(rings[0])
+        mid = sum(x for x, _ in shell) / len(shell)  # (the shell kept where most of it is)
+        k = -360 * round(mid / 360) if abs(mid) > 180 else 0
+        shell = [(x + k, y) for x, y in shell]
+        sp = shapely.Polygon(shell)
+        holes = []
+        for r in rings[1:]:
+            r = unwrap(r)
+            for d in (0, 360, -360):  # (a hole moved to where the shell is)
+                if sp.contains(shapely.Point(r[0][0] + d, r[0][1])):
+                    holes.append([(x + d, y) for x, y in r])
+                    break
+        fixed = True
+        q = shapely.make_valid(shapely.Polygon(shell, holes))
+        for lo, shift in ((-540, 360), (-180, 0), (180, -360)):
+            bit = q.intersection(_box(lo, -90, lo + 360, 90))
+            if not bit.is_empty:
+                parts.append(shapely.affinity.translate(bit, shift))
+    if not fixed:
+        return g  # (as it was read: polygonal() makes it valid, as before)
+    flat = [x for q in parts for x in getattr(q, "geoms", [q]) if x.geom_type == "Polygon" and not x.is_empty]
+    return shapely.MultiPolygon(flat)
+
+
 def union(*gs):
     flat = []
     for g in gs:
@@ -68,7 +121,7 @@ def _world():
     w = gpd.read_file(ROOT / "data" / "world-50m.json", layer="countries")
     out = {}
     for i, g in zip(w["id"], w.geometry.values):
-        g = polygonal(g)
+        g = polygonal(dateline(g))
         out[str(i)] = union(out[str(i)], g) if str(i) in out else g
     return out
 
@@ -94,7 +147,7 @@ def land110():
     """The world map's 1:110m land: the time machine clips every story to it, so a story's pieces need no finer coast."""
     import geopandas as gpd
     w = gpd.read_file(ROOT / "data" / "world-110m.json", layer="countries")
-    return union([polygonal(g) for g in w.geometry.values])
+    return union([polygonal(dateline(g)) for g in w.geometry.values])
 
 
 # ----- Natural Earth's provinces -----

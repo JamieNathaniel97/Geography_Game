@@ -193,6 +193,54 @@ T.run(async () => {
   T.eq("Bolivia 1900: a tap on the Chaco", await cardAt(1900, [-60.5, -22.0]), "The Chaco Boreal | Claimed by Bolivia in 1900");
   T.eq("Bolivia 1910: a tap on Acre", await cardAt(1910, [-70.0, -9.6]), "Acre | No longer Bolivia's in 1910");
   TL.bar.setYear(2024);
+  // the Netherlands': Belgium and the Dutch king's Luxembourg off its own map (a box), Holland one province until 1840,
+  // and the land won from the water ("sea" pieces: drawn and tapped as water only in the years they were water)
+  T.eq("Netherlands 1839", await label("nl", 1839), "1839 The Dutch recognise Belgium; Limburg and Luxembourg are split between them");
+  T.check("the Netherlands' legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "The Netherlands thenLost earlierWater thenToday", $("tlLegend").textContent);
+  T.eq("Netherlands 1820: a tap on Brussels", await cardAt(1820, [4.35, 50.85]), "The southern provinces (today's Belgium) | Part of the Netherlands in 1820");
+  T.eq("Netherlands 1850: a tap on Luxembourg", await cardAt(1850, [6.13, 49.75]), "Luxembourg | Ruled by the Dutch king in 1850");
+  T.eq("Netherlands 1835: a tap on Luxembourg", await cardAt(1835, [6.13, 49.75]), "Luxembourg | No longer ruled by the Dutch king in 1835");
+  T.eq("Netherlands 1955: a tap on the Selfkant", await cardAt(1955, [5.89, 51.016]), "The Selfkant (Tudderen) | Run by the Netherlands in 1955");
+  T.eq("Netherlands 1840: a tap on the Haarlemmermeer", await cardAt(1840, [4.68, 52.29]), "The Haarlemmermeer | Water in 1840");
+  T.eq("Netherlands 1950: a tap on Lelystad", await cardAt(1950, [5.47, 52.5]), "East Flevoland | Water in 1950");
+  T.eq("Netherlands 1930: a tap on the Noordoostpolder", await cardAt(1930, [5.75, 52.71]), "The Noordoostpolder | Water in 1930");
+  T.eq("Netherlands 1820: a tap on Haarlem", await noteAt(1820, [4.64, 52.38]), "North Holland | In 1820: part of Holland, one province until 1840");
+  T.eq("Netherlands 1960: a tap on Lelystad", await noteAt(1960, [5.47, 52.5]), "Flevoland | In 1960: part of the new IJsselmeer polders, run by the state (the Noordoostpolder was part of Overijssel 1962–1986)");
+  T.eq("Netherlands 1900: a tap on the Haarlemmermeer", await noteAt(1900, [4.68, 52.29]), "North Holland | (no note)");
+  T.check("Netherlands 1835: Limburg (Belgium's then) can't be tapped", (TL.bar.setYear(1835), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-LI"])));
+  T.check("Netherlands 1930: Flevoland (under water then) can't be tapped", (TL.bar.setYear(1930), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-FL"])));
+  { // (the bar shows two lines of caption and cuts the rest: a flag is as wide as its picture, once it has loaded)
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Netherlands caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2024);
+  // Switzerland's: the cantons joining; the Helvetic Republic one state (1798–1803); France's Geneva, Jura and Valais;
+  // Bern with the Jura 1815–1979; and a parts timeline's flags (beside its caption, in the stop's own year)
+  T.eq("Switzerland 1353", await label("ch", 1353), "1353 Bern joins: the eight cantons");
+  T.eq("Switzerland 1800: a tap on Zurich", await noteAt(1800, [8.6, 47.4]), "Zurich | In 1800: part of the Helvetic Republic, one state in place of the cantons");
+  T.eq("Switzerland 1700: a tap on Basel-Landschaft", await noteAt(1700, [7.75, 47.46]), "Basel-Landschaft | In 1700: part of Basel, one canton until 1833");
+  T.eq("Switzerland 1900: a tap on the Jura", await noteAt(1900, [7.3, 47.36]), "Jura | In 1900: part of Bern, which held the Jura from 1815 to 1979");
+  T.check("Switzerland 1805: Geneva (France's then) can't be tapped", (TL.bar.setYear(1805), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-GE"])));
+  T.check("Switzerland 1700: Vaud (not yet a canton) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-VD"])));
+  TL.bar.setYear(1798);
+  T.check("Switzerland 1798: the Helvetic Republic's flag shows", !!$("tlLabel").querySelector('img[src$="hist/helvetic.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+  TL.bar.setYear(1799);
+  T.check("Switzerland 1799: no flag a year on", !$("tlLabel").querySelector("img"), $("tlLabel").innerHTML.slice(0, 160));
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Switzerland caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(1979);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

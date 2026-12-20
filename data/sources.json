@@ -306,13 +306,61 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/al-1939.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/am-1918.webp": {
   "sources": [
    "commons"
   ],
   "commercial": false
  },
+ "data/flags/hist/am.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/az.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ba-1992.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ba.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/batavia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bd-1971.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bd.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/be.webp": {
   "sources": [
    "commons"
   ],
@@ -343,6 +391,24 @@
   "commercial": false
  },
  "data/flags/hist/bohemia-moravia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bukhara-psr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/by-1991.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ch.webp": {
   "sources": [
    "commons"
   ],
@@ -402,6 +468,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ee.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/england.webp": {
   "sources": [
    "commons"
@@ -414,7 +486,19 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/fi.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/fr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fry.webp": {
   "sources": [
    "commons"
   ],
@@ -427,6 +511,12 @@
   "commercial": false
  },
  "data/flags/hist/gdr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ge-1990.webp": {
   "sources": [
    "commons"
   ],
@@ -456,7 +546,31 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/helvetic.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/hr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/hu-1915.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ie.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/in.webp": {
   "sources": [
    "commons"
   ],
@@ -498,7 +612,55 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/lt.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/lu.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/lv.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/manchukuo.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/md.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/me-1905.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/me.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mk-1992.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mk.webp": {
   "sources": [
    "commons"
   ],
@@ -517,6 +679,12 @@
   "commercial": false
  },
  "data/flags/hist/mn-1945.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/muscat.webp": {
   "sources": [
    "commons"
   ],
@@ -570,6 +738,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ndh.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/nejd-1921.webp": {
   "sources": [
    "commons"
@@ -588,6 +762,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/nl.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ofs.webp": {
   "sources": [
    "commons"
@@ -601,6 +781,12 @@
   "commercial": false
  },
  "data/flags/hist/papal-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pk.webp": {
   "sources": [
    "commons"
   ],
@@ -666,6 +852,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ro.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/roc-1912.webp": {
   "sources": [
    "commons"
@@ -678,7 +870,25 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/rs-civil.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/rs.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ru-1858.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ru-1991.webp": {
   "sources": [
    "commons"
   ],
@@ -732,6 +942,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/si.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/su-1924.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/su-1936.webp": {
   "sources": [
    "commons"
@@ -775,6 +997,12 @@
   "commercial": false
  },
  "data/flags/hist/two-sicilies-1816.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ua.webp": {
   "sources": [
    "commons"
   ],
@@ -840,13 +1068,37 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/uz.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/voc.webp": {
   "sources": [
    "commons"
   ],
   "commercial": false
  },
+ "data/flags/hist/xk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/yemen-1927.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yu-1918.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yu-1943.webp": {
   "sources": [
    "commons"
   ],

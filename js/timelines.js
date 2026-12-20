@@ -96,12 +96,15 @@
     } else return null;
     return extra.length ? { type: "MultiLineString", coordinates: lineCoords(base).concat(extra) } : base;
   }
+  // a stop's flags, dated and in context: the flags of that year's changes (in its own year only)
+  const flagsOf = (stop, y) => (stop && stop.y === y && stop.f ? stop.f.map(([k, n]) => `<img class="stflag" src="data/flags/hist/${api.esc(k)}.webp" alt="Flag of ${api.esc(n)}" title="Flag of ${api.esc(n)}">`).join("") : "");
   function labelParts(y) {
     const esc = api.esc;
     if (T.stops && T.stops.length) {
       const ys = stopYears(), stop = ys.filter(s => s <= y).pop();
       if (stop === undefined) return `<b>${y}</b>`;
-      return `<b>${y}</b> ${esc(stop === y ? T.stops[ys.indexOf(stop)].t : `No change since ${stop}`)}`;
+      const s = T.stops[ys.indexOf(stop)];
+      return `<b>${y}</b> ${flagsOf(s, y)}${esc(stop === y ? s.t : `No change since ${stop}`)}`;
     }
     const geo = api.geo(), listed = geo.countries.filter(c => changesOf(c));
     const n = listed.filter(c => stateOf(c, y) === "formed").length;
@@ -127,10 +130,8 @@
     if (T.kind === "land") {
       const today = y >= T.max, esc = api.esc;
       const stop = (T.stops || []).filter(s => s.y <= y).pop();
-      // (a stop's flags, dated and in context: the flags of that year's changes)
-      const flags = stop && stop.y === y && stop.f ? stop.f.map(([k, n]) => `<img class="stflag" src="data/flags/hist/${esc(k)}.webp" alt="Flag of ${esc(n)}" title="Flag of ${esc(n)}">`).join("") : "";
       $("tlLabel").innerHTML = today ? `<b>Today</b> ${esc(T.intro || "")}`
-        : `<b>${y}</b> ${flags}${stop ? esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
+        : `<b>${y}</b> ${flagsOf(stop, y)}${stop ? esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
       $("tlLegend").hidden = today;
       if (!today && boxCrop && !boxFitted) { boxFitted = true; fitBoxAboveBar(); } // (once: then the view is yours)
       main.setHistory(today ? null : { fc: histFC, year: y, colourOf: histColour });
@@ -159,7 +160,10 @@
   function legendHTML() {
     const H = T.holders || {}, keys = Object.keys(H);
     const unf = T.unformed ? `<span><i class="unf"></i>${api.esc(T.unformed)}</span>` : "";
-    if (keys.length <= 1) return `<span><i></i>${api.esc(T.who || (H[keys[0]] || {}).n || "")} then</span><span><i class="lost"></i>Lost earlier</span>${unf}<span><i class="now"></i>Today</span>`;
+    // (land that was water then: the Dutch polders before they were drained)
+    const sea = T.pieces && T.pieces.features.some(f => f.properties.sea) ? '<span><i class="sea"></i>Water then</span>' : "";
+    const who = T.who || (H[keys[0]] || {}).n || "";
+    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span><span><i class="lost"></i>Lost earlier</span>${unf}${sea}<span><i class="now"></i>Today</span>`;
     return keys.map(k => `<span><i style="background:${H[k].col}"></i>${api.esc(H[k].n)}</span>`).join("") + '<span><i class="now"></i>Today</span>';
   }
   function close() {
@@ -198,6 +202,8 @@
   // a piece of a land timeline (a tap on it): when it was held and who it came from
   function historyCard(f) {
     const pr = f.properties, y = year;
+    // (a polder while it was water: when it became land)
+    if (pr.sea) { api.simpleCard({ name: pr.n, sub: `Water in ${y}`, rows: [["Land from", pr.sea]], note: T.note || "" }); return; }
     const st = GG.heldIn(f, y);
     const span = h => (h[1] === null ? `${h[0]} to today` : `${h[0]}–${h[1]}`);
     const H = T.holders || {};

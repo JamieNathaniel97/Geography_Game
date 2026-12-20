@@ -1660,7 +1660,9 @@
     // A history layer (a "land" timeline, js/timelines.js: Russia's): `h` = { fc, year, colourOf } or null. Each piece is
     // tinted by whether it was held in that year (strong), held earlier but lost (pale), or annexed later without
     // recognition (hatched); today's border is outlined to compare with. colourOf(f, year): a holder's own colour, when
-    // a timeline has several (null: the map's history colour).
+    // a timeline has several (null: the map's history colour). A piece with "sea" is land that was water then (the
+    // Dutch polders, before they were drained: its held years are the years it was water): drawn as the sea, with a
+    // coast, only in those years.
     setHistory(h) { this.history = h; this.requestDraw(); }
     drawHistory(ctx, k) {
       const h = this.history; if (!h) return;
@@ -1679,6 +1681,12 @@
       ctx.save();
       this.histPaths.pieces.forEach(({ f, p }) => {
         const st = GG.heldIn(f, y); if (!st) return;
+        if (f.properties.sea) {
+          if (st !== "held") return;
+          ctx.globalAlpha = 1; ctx.fillStyle = col.sea; ctx.fill(p);
+          ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6 / k; ctx.stroke(p);
+          return;
+        }
         ctx.fillStyle = (h.colourOf && h.colourOf(f, y)) || col.hist; ctx.globalAlpha = st === "held" ? 0.55 : 0.16; ctx.fill(p);
         if (st === "annexed") {
           ctx.globalAlpha = 0.8; ctx.save(); ctx.scale(1 / k, 1 / k); // keep the hatching a fixed size on screen
@@ -1689,11 +1697,14 @@
       ctx.stroke(this.histPaths.today); ctx.setLineDash([]);
       ctx.restore();
     }
-    // the history piece under a screen point (taps on the timeline), or null
+    // the history piece under a screen point (taps on the timeline), or null (a "sea" piece only while it was water)
     historyAt(x, y) {
       if (!this.history) return null;
       const ll = this.lonLatAt(x, y); if (!ll) return null;
-      return this.history.fc.features.find(f => GG.heldIn(f, this.history.year) && d3.geoContains(f, ll)) || null;
+      return this.history.fc.features.find(f => {
+        const st = GG.heldIn(f, this.history.year);
+        return st && (st === "held" || !f.properties.sea) && d3.geoContains(f, ll);
+      }) || null;
     }
 
     // Indigenous reserved lands (Learning mode layer): shapes tinted and outlined; the smallest ones are dots,

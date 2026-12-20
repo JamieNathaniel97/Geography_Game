@@ -10,7 +10,8 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
     GROUP        "country", "empire", "world" or "war" (the stories menu's sections)
     SUBJECTS     what it belongs to: ISO3 codes of the countries it's about, or empire ids, for the "story" buttons
     MIN, MAX     its years (MAX is "today" for a land timeline)
-    STOPS        [(year, caption)] for parts and land; for stories a list of dicts (see below)
+    STOPS        [(year, caption)] for parts and land, or (year, caption, {"f": [(flag file, whose)]}) to show the flags
+                 of that year's changes beside its caption; for stories a list of dicts (see below)
     CREDIT       the sources, shown with it
   parts:  PARTS  {part id: [(year, unit), ...]}: each part's unit from that year on (unit "@" = the part itself; a key
                  of UNITS = part of that unit; "~KEY" = belonged to another country then, UNITS[KEY] says which; "#sea" =
@@ -23,9 +24,11 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
   land:   PIECES  from tlkit.piece(...) (base=1: the country's own land, whose taps go to the map's part under it),
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
                  PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
-                 name for a part not yet formed ("Not yet a state"). A stop may have "f": [(flag file, whose)] flags.
+                 name for a part not yet formed ("Not yet a state").
                  A piece's "as" ("Run by Greece") words its card for land run but not made part of the country,
                  until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929).
+                 A piece with "sea" (its card's "Land from": "1852, pumped dry by steam engines") is land that was water
+                 in its held years (the Haarlemmermeer and the Zuiderzee polders): drawn as the sea, with a coast, then.
                  BOX ((west, south), (east, north)): for land beyond the country's own map, the view the map may zoom
                  out to, and does once you leave today (Bolivia's lost coast, the Puna, Acre and the Chaco).
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}

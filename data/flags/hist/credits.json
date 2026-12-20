@@ -1,4 +1,20 @@
 {
+ "al-1939": {
+  "file": "Flag of Albania (1939–1943).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania_(1939%E2%80%931943).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r",
+  "what": "Albania under Italian rule, 1939–1943"
+ },
+ "am": {
+  "file": "Flag of Armenia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Stepan Malkhasyants Vector: SKopp",
+  "what": "Armenia, since 1990"
+ },
  "am-1918": {
   "file": "Flag of Armenia (1918–1922).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia_(1918%E2%80%931922).svg",
@@ -7,6 +23,30 @@
   "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
   "what": "the First Republic of Armenia, 1918–1920"
  },
+ "az": {
+  "file": "Flag of Azerbaijan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SKopp and others",
+  "what": "Azerbaijan, since 1991 (1918–1920, and the Azerbaijani SSR's last year)"
+ },
+ "ba": {
+  "file": "Flag of Bosnia and Herzegovina.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mladen Kolobarić",
+  "what": "Bosnia and Herzegovina, since February 1998"
+ },
+ "ba-1992": {
+  "file": "Flag of Bosnia and Herzegovina (1992–1998).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina_(1992%E2%80%931998).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "The authors of the final version of the officially adopted flag are Prof. Dr. Enver Imamović and graphic designer Zvonimir Bebek. Other authors from the Working",
+  "what": "the Republic of Bosnia and Herzegovina, 1992–1998"
+ },
  "batavia": {
   "file": "Bataafse Republiek nationale vlag.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Bataafse_Republiek_nationale_vlag.svg",
@@ -14,6 +54,30 @@
   "licence_url": "",
   "artist": "Anonymous Unknown author",
   "what": "the Batavian Republic (the Netherlands, 1795–1806)"
+ },
+ "bd": {
+  "file": "Flag of Bangladesh.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Bangladesh, since January 1972"
+ },
+ "bd-1971": {
+  "file": "Flag of Bangladesh (1971).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh_(1971).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Himasaram / Nirvik12 (Valid SVG Version)",
+  "what": "Bangladesh in 1971, with the country's map in the disc"
+ },
+ "be": {
+  "file": "Flag of Belgium.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Dbenbenn and others",
+  "what": "Belgium, since 1831"
  },
  "bg-1879": {
   "file": "Flag of Bulgaria.svg",
@@ -54,6 +118,30 @@
   "licence_url": "",
   "artist": "Zirland",
   "what": "the Protectorate of Bohemia and Moravia, 1939–1945"
+ },
+ "bukhara-psr": {
+  "file": "Flag of the Bukharan People's Soviet Republic.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Bukharan_People%27s_Soviet_Republic.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mysid",
+  "what": "the Bukharan People's Soviet Republic, 1920–1924"
+ },
+ "by-1991": {
+  "file": "Flag of Belarus (1918, 1991–1995).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Belarus_(1918,_1991%E2%80%931995).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "BetacommandBot",
+  "what": "Belarus, 1918 and 1991–1995"
+ },
+ "ch": {
+  "file": "Flag of Switzerland.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Switzerland.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Unknown Vector: User:Marc Mongenet Credits: User:-xfi- User:Zscout370",
+  "what": "Switzerland: the white cross on red, the federal troops' flag from 1841"
  },
  "cl": {
   "file": "Flag of Chile.svg",
@@ -119,6 +207,14 @@
   "artist": "Original: Adolf Soetbeer , Otto von Bismarck Vector: B1mbo , Madden",
   "what": "black, white and red: the North German Confederation and the German Empire (1867–1918), and again 1933–1935"
  },
+ "ee": {
+  "file": "Flag of Estonia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Unknown author Vector: SKopp , PeepP and ‍others",
+  "what": "Estonia, 1918–1940 and since 1990"
+ },
  "england": {
   "file": "Flag of England.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_England.svg",
@@ -135,6 +231,14 @@
   "artist": "Huhsunqu",
   "what": "the Federal Republic of Central America, 1823–1841"
  },
+ "fi": {
+  "file": "Flag of Finland.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown",
+  "what": "Finland, since 1918"
+ },
  "fr": {
   "file": "Flag of France.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France.svg",
@@ -142,6 +246,14 @@
   "licence_url": "",
   "artist": "Original: Unknown Vector: SKopp",
   "what": "France"
+ },
+ "fry": {
+  "file": "Flag of Serbia and Montenegro (1992–2006).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details. ( www.gov.yu )",
+  "what": "the Federal Republic of Yugoslavia, then Serbia and Montenegro, 1992–2006"
  },
  "gb-1707": {
   "file": "Flag of Great Britain (1707–1800).svg",
@@ -158,6 +270,14 @@
   "licence_url": "",
   "artist": "Deutsche Demokratische Republik Flaggenentwurf: Fritz Behrendt",
   "what": "East Germany, 1959–1990: hammer, compass and wreath"
+ },
+ "ge-1990": {
+  "file": "Flag of Georgia (1990–2004).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia_(1990%E2%80%932004).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jon Harald Søby",
+  "what": "Georgia, 1918–1921 and 1990–2004"
  },
  "gr-1822": {
   "file": "Flag of Greece (1822-1978).svg",
@@ -191,6 +311,30 @@
   "artist": "SALEM",
   "what": "the Kingdom of Hejaz and Nejd, 1926–1932"
  },
+ "helvetic": {
+  "file": "Flag of the Helvetic Republic (French).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Helvetic_Republic_(French).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Made by Wikipedian Philippe317",
+  "what": "the Helvetic Republic, 1798–1803 (green, red and gold)"
+ },
+ "hr": {
+  "file": "Flag of Croatia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370, Ma Ga (based on Decision of the Parliament )",
+  "what": "Croatia, since December 1990"
+ },
+ "hu-1915": {
+  "file": "Flag of Hungary (1915-1918, 1919-1946).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1915-1918,_1919-1946).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:Zscout370 , colour correction: User:R-41 , current version: Thommy",
+  "what": "the Kingdom of Hungary, 1915–1918 and 1919–1946"
+ },
  "ie": {
   "file": "Flag of Ireland.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ireland.svg",
@@ -198,6 +342,14 @@
   "licence_url": "",
   "artist": "Éire",
   "what": "Ireland's tricolour: the Irish Free State from 1922, Ireland's flag in its 1937 constitution"
+ },
+ "in": {
+  "file": "Flag of India.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_India.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Government of India",
+  "what": "India, since 1947"
  },
  "it": {
   "file": "Flag of Italy.svg",
@@ -239,6 +391,14 @@
   "artist": "Lumia1234",
   "what": "the Korean Empire, 1897–1910"
  },
+ "lt": {
+  "file": "Flag of Lithuania.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: SKopp The SVG code is valid . This flag was created with a text editor . Previ",
+  "what": "Lithuania, since 1988 (the colours darkened in 2004)"
+ },
  "lt-1918": {
   "file": "Flag of Lithuania (1918–1940).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania_(1918%E2%80%931940).svg",
@@ -247,6 +407,22 @@
   "artist": "Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: Conti The SVG code is valid . This flag was created with a text editor . Previ",
   "what": "Lithuania, 1918–1940"
  },
+ "lu": {
+  "file": "Flag of Luxembourg.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Drawn by User:SKopp",
+  "what": "Luxembourg (red, white and light blue, in use from the 1840s)"
+ },
+ "lv": {
+  "file": "Flag of Latvia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Latvia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Ansis Cīrulis Vector: SKopp",
+  "what": "Latvia, 1918–1940 and since 1990"
+ },
  "manchukuo": {
   "file": "Flag of Manchukuo.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Manchukuo.svg",
@@ -254,6 +430,46 @@
   "licence_url": "",
   "artist": "Urmas",
   "what": "Manchukuo, Japan's puppet state in Manchuria, 1932–1945"
+ },
+ "md": {
+  "file": "Flag of Moldova.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Gheorghe Vrabie",
+  "what": "Moldova, since 1990"
+ },
+ "me": {
+  "file": "Flag of Montenegro.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "B1mbo , Froztbyte , Great Brightstar",
+  "what": "Montenegro, since 2004"
+ },
+ "me-1905": {
+  "file": "Flag of Montenegro (1905–1918).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro_(1905%E2%80%931918).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "w:Kingdom of Montenegro (Vector graphics image by B1mbo )",
+  "what": "the Principality, then the Kingdom, of Montenegro, 1905–1918"
+ },
+ "mk": {
+  "file": "Flag of North Macedonia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:SKopp , redrawn by User:Gabbe",
+  "what": "North Macedonia (the Republic of Macedonia until 2019), since October 1995"
+ },
+ "mk-1992": {
+  "file": "Flag of Macedonia (1992–1995).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Macedonia_(1992%E2%80%931995).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mysid",
+  "what": "the Republic of Macedonia, 1992–1995"
  },
  "mn-1911": {
   "file": "Flag of Mongolia (1911—1921).svg",
@@ -278,6 +494,14 @@
   "licence_url": "",
   "artist": "Drawn by User:latebird",
   "what": "the Mongolian People's Republic, 1945–1992"
+ },
+ "muscat": {
+  "file": "Flag of Muscat.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Muscat.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "the Sultanate of Muscat and Oman, until 1970"
  },
  "mx": {
   "file": "Flag of Mexico.svg",
@@ -343,6 +567,14 @@
   "artist": "Himasaram",
   "what": "the Natalia Republic, 1839–1843"
  },
+ "ndh": {
+  "file": "Flag of Croatia (1941–1945).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Croatia_(1941%E2%80%931945).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "public domain by User:Zscout370",
+  "what": "the Independent State of Croatia, an Axis puppet state, 1941–1945"
+ },
  "nejd-1921": {
   "file": "Flag of the Sultanate of Nejd.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Nejd.svg",
@@ -367,6 +599,14 @@
   "artist": "Himasaram",
   "what": "the Nieuwe Republiek, 1884–1888"
  },
+ "nl": {
+  "file": "Flag of the Netherlands.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Zscout370",
+  "what": "the Netherlands (red, white and blue, the kingdom's flag from 1815)"
+ },
  "ofs": {
   "file": "Flag of the Orange Free State.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Orange_Free_State.svg",
@@ -390,6 +630,14 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "artist": "Tibetan Pop Rocks",
   "what": "the Papal States, 1825–1870"
+ },
+ "pk": {
+  "file": "Flag of Pakistan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:Zscout370",
+  "what": "Pakistan, since August 1947"
  },
  "pl-1919": {
   "file": "Flag of Poland (1919–1928).svg",
@@ -471,6 +719,14 @@
   "artist": "Original: zh:清朝政府 Vector: Sodacan",
   "what": "the Qing dynasty's yellow dragon flag, 1889–1912"
  },
+ "ro": {
+  "file": "Flag of Romania.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "AdiJapan",
+  "what": "Romania: the tricolour of the kingdom (1867–1947) and of today's republic"
+ },
  "roc": {
   "file": "Flag of the Republic of China.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg",
@@ -487,6 +743,22 @@
   "artist": "Original: en:Provisional Government of the Republic of China (1912) Vector: Kibinsky",
   "what": "the Republic of China's five-coloured flag (\"Five Races Under One Union\"), 1912–1928"
  },
+ "rs": {
+  "file": "Flag of Serbia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Serbia, since 2004 (redrawn in 2010)"
+ },
+ "rs-civil": {
+  "file": "Civil flag of Serbia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Civil_flag_of_Serbia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "National Assembly of the Republic of Serbia (Serbian Parliament)",
+  "what": "Serbia's red, blue and white tricolour, used since the 1830s"
+ },
  "ru": {
   "file": "Flag of Russia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg",
@@ -502,6 +774,14 @@
   "licence_url": "",
   "artist": "Кёне, Бернгард Васильевич",
   "what": "the Russian Empire's black, yellow and white flag, 1858–1896"
+ },
+ "ru-1991": {
+  "file": "Flag of Russia (1991–1993).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Russia_(1991%E2%80%931993).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "svg by R-41 , reworked by Pianist",
+  "what": "Russia, 1991–1993"
  },
  "sa-1932": {
   "file": "Flag of Saudi Arabia (1932–1934).svg",
@@ -559,6 +839,14 @@
   "artist": "none known",
   "what": "Scotland: the Saltire"
  },
+ "si": {
+  "file": "Flag of Slovenia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Marko Pogačnik Vector: Achim1999",
+  "what": "Slovenia, since 1991"
+ },
  "su": {
   "file": "Flag of the Soviet Union.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg",
@@ -566,6 +854,14 @@
   "licence_url": "",
   "artist": "СССР",
   "what": "the Soviet Union, 1955–1991"
+ },
+ "su-1924": {
+  "file": "Flag of the Soviet Union (1924–1936).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union_(1924%E2%80%931936).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Supreme Dragon",
+  "what": "the Soviet Union, 1923–1936"
  },
  "su-1936": {
   "file": "Flag of the Soviet Union (1936 – 1955).svg",
@@ -622,6 +918,14 @@
   "licence_url": "",
   "artist": "F l a n k e r Eagle of the Tyrol taken from Image:Tyrol Arms.svg by Ipankonin Lions and castels taken from Image:Escudo de Castilla y León.svg by Rastrojo &amp;",
   "what": "the Kingdom of the Two Sicilies, 1816–1860"
+ },
+ "ua": {
+  "file": "Flag of Ukraine.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Government of Ukraine",
+  "what": "Ukraine, since 1991 (made official in 1992)"
  },
  "uk": {
   "file": "Flag of the United Kingdom (3-5).svg",
@@ -703,6 +1007,14 @@
   "artist": "Flag design by the U.S. Government; SVG by Gunter Küchler / Berlin",
   "what": "the United States, 49 stars (1959–1960)"
  },
+ "uz": {
+  "file": "Flag of Uzbekistan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Farhod Yoʻldoshev",
+  "what": "Uzbekistan, since November 1991"
+ },
  "voc": {
   "file": "Flag of the Dutch East India Company.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_East_India_Company.svg",
@@ -711,6 +1023,14 @@
   "artist": "Himasaram",
   "what": "the Dutch East India Company (VOC), which ran the Cape 1652–1795"
  },
+ "xk": {
+  "file": "Flag of Kosovo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Cradel (current version), earlier version by Ningyou",
+  "what": "Kosovo, since February 2008"
+ },
  "yemen-1927": {
   "file": "Flag of the Mutawakkilite Kingdom of Yemen.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Mutawakkilite_Kingdom_of_Yemen.svg",
@@ -718,6 +1038,22 @@
   "licence_url": "",
   "artist": "Urmas (SVG file)",
   "what": "the Kingdom of Yemen, 1927–1962"
+ },
+ "yu-1918": {
+  "file": "Flag of Yugoslavia (1918–1941).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1918%E2%80%931941).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Fibonacci",
+  "what": "the Kingdom of Serbs, Croats and Slovenes, then the Kingdom of Yugoslavia, 1918–1941"
+ },
+ "yu-1943": {
+  "file": "Flag of Yugoslavia (1943–1946).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_(1943%E2%80%931946).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "the Partisans' Yugoslavia, 1943–1946"
  },
  "yu-1946": {
   "file": "Flag of Yugoslavia (1946-1992).svg",
