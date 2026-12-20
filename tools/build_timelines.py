@@ -29,6 +29,8 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929).
                  A piece with "sea" (its card's "Land from": "1852, pumped dry by steam engines") is land that was water
                  in its held years (the Haarlemmermeer and the Zuiderzee polders): drawn as the sea, with a coast, then.
+                 A piece with "annexed" (a year) was annexed without most countries' recognition: hatched from then
+                 (Crimea, 2014), until its "annexed_to" year if the annexation ended (East Timor, 1976–1999).
                  BOX ((west, south), (east, north)): for land beyond the country's own map, the view the map may zoom
                  out to, and does once you leave today (Bolivia's lost coast, the Puna, Acre and the Chaco).
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}

@@ -497,10 +497,11 @@
   const BR_RINGS = new Set(["BR-DF"]);
   GG.loadBR = lakes => loadShapes("data/br-states.json", "data/br-parts.json", "br", "br/", BR_RINGS, lakes);
   // Russia's expansion timeline (tools/build_ru.py history): approximate pieces with the years Russia held them
-  // "held" (Russia's that year), "lost" (held earlier), "annexed" (annexed since, not recognised), or null
+  // "held" (Russia's that year), "lost" (held earlier), "annexed" (annexed since, not recognised: until annexed_to, if
+  // the annexation ended, East Timor's 1976–1999), or null
   GG.heldIn = (f, y) => {
     const pr = f.properties;
-    if (pr.annexed && y >= pr.annexed) return "annexed";
+    if (pr.annexed && y >= pr.annexed && !(pr.annexed_to && y >= pr.annexed_to)) return "annexed";
     if (pr.held.some(([a, b]) => a <= y && (b === null || y < b))) return "held";
     return pr.held.some(([a]) => a <= y) ? "lost" : null;
   };

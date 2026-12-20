@@ -329,6 +329,95 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
     allowed it, so it isn't an annexation most countries refused to recognise). English Wikipedia calls it an
     annexation.
 
+- **How Malaysia formed (land timeline `my`): Sabah, the Emergency, the confrontation, Singapore's separation and the
+  riots of 13 May 1969.**
+  - **Sabah** is claimed by the Philippines (the app's disputes list: "dormant", since 1962). The timeline draws it as
+    North Borneo, a British crown colony, until 1963 and as Malaysia's from then, as the app's own map draws it. No
+    caption or card mentions the claim, and none takes a side.
+  - **The Emergency:** 1948, "The Emergency, a communist guerrilla war, begins"; 1960, "The Emergency ends after 12
+    years: about 11,000 killed". The source gives one total, not a range: 11,107 in the infobox of "Malayan Emergency",
+    "some 11,000" in its text. It also records British killings of civilians (Batang Kali) and forced resettlement into
+    "new villages"; the caption names neither side's conduct.
+  - **Singapore, 1965:** "Singapore separates from Malaysia (9 August 1965) and becomes independent". "Separates" is the
+    word of the Proclamation of Singapore; many accounts say it was expelled. Card: "...a self-governing colony from
+    1959, which joined Malaysia on 16 September 1963; it separated on 9 August 1965 and became an independent republic."
+  - **The confrontation:** 1966, "Indonesia ends its armed confrontation of Malaysia, begun in 1963" (no toll given).
+  - **13 May 1969:** "Riots after an election: 196 dead by the official count, 600 to over 1,000 by others". From "13
+    May incident": "official sources cited 196 fatalities", and other sources give "from nearly 600 to over a thousand,
+    with most victims being Chinese". The caption doesn't name the communities involved (mainly Malay and Chinese, in
+    Kuala Lumpur).
+
+- **How Indonesia formed (land timeline `id`): the revolution, the killings of 1965–1966, West New Guinea and the Act of
+  Free Choice, and East Timor.**
+  - **The revolution:** 1945, "Sukarno and Hatta declare independence (17 August); the Dutch fight it"; 1949, "After a
+    war killing 97,000 to 150,000 Indonesians, the Dutch hand over sovereignty" ("Indonesian National Revolution":
+    97,421 confirmed, 100,000–150,000 by the highest estimate). Dutch deaths (4,585 to 15,000) and those of Indo and
+    European civilians (5,500 to 30,000) are not in the caption.
+  - **1965–1966:** "After a failed coup, 500,000 to over a million people are killed as suspected communists" (the
+    infobox's range; its text cites estimates of up to 3 million). The caption names no perpetrator.
+  - **West New Guinea:** grey (the Netherlands', then the UN's) until 1963; "run by Indonesia until the Act of Free
+    Choice (1969)" from 1 May 1963; Indonesia's from 1969. 1969: "In the 'Act of Free Choice', 1,025 Papuans chosen by
+    the army vote for Indonesian rule". The source calls the vote controversial: 1,025 people selected by the military,
+    out of about 800,000, voted unanimously by show of hands. The caption states those facts and passes no verdict. The
+    Morning Star flag is not shown.
+  - **East Timor** follows the app's dispute rules: light and hatched from its annexation (17 July 1976) until 1999,
+    never drawn as Indonesia's own. Card: "Annexed by Indonesia; most countries don't recognise it", "Held by Indonesia
+    1976–1999", "Annexed 1976–1999 (not recognised by most countries)"; after 1999, "No longer held by Indonesia". 1975:
+    "East Timor declares independence (28 November); Indonesia invades on 7 December"; 1976: "...unrecognised by the UN;
+    100,000 to 200,000 die by 1999" (the CAVR's minimum of 102,800 conflict deaths, most from hunger and illness, to
+    estimates of 200,000 or more).
+
+- **Korea, 1910–1953 (story `korea`): Japanese rule, the comfort women, and the war.**
+  - **1919:** "Japan crushes them: 553 killed by its own count, 7,509 by a Korean one" ("March 1st Movement": Japan's
+    report to 11 April; a Korean estimate of 1920; the infobox's range is 798 to 7,509).
+  - **From 1939:** "Japan's war mobilises some 5.4 million Koreans: about 450,000 men are sent to work in Japan, and
+    women are forced into military brothels as 'comfort women'". The number of women is left out (most historians:
+    20,000 to 200,000 in all, mostly from Korea and China). Japan and South Korea still dispute this history; the
+    wording follows "Comfort women" and "Korea under Japanese rule".
+  - **The war:** "North Korea invades the South" (25 June 1950), as the sources say; the toll at the armistice is "about
+    a million soldiers and 1.5 to 3 million civilians" ("Korean War"). The alleged war crimes the source names (among
+    them the Bodo League massacre of suspected communists in the South, and the UN's bombing of the North) are not in
+    the captions.
+  - **The two states** are named as each calls itself, and both cards say each "claimed to be the only lawful government
+    of all Korea". Japan's flag is shown, dated, on Japanese-ruled Korea.
+
+- **Vietnam, 1858–1976 (story `vietnam`): the conquest, the famine, two wars, and South Vietnam's flag.**
+  - **The conquest** is told through its treaties (1862, 1867 and 1874, 1884); the fighting itself is only in the 1858
+    caption ("France and Spain attack").
+  - **The famine:** "A famine in the north kills 400,000 to 2 million people in 1944–1945" ("Vietnamese famine of 1945",
+    which says the toll is unknown and disputed). Its causes aren't given.
+  - **The tolls:** the First Indochina War "killed 400,000 to 840,000 people" ("First Indochina War": 400,000 to
+    842,707; the caption rounds the top down); the Vietnam War: "966,000 to 3 million Vietnamese died in it" ("Vietnam
+    War": 966,000 to 3,010,000). American and other foreign dead aren't given.
+  - **Names:** each state as it called itself (the Democratic Republic of Vietnam, the State of Vietnam, the Republic of
+    Vietnam, the Republic of South Vietnam), with "North" or "South Vietnam" in brackets from 1954. "The communists' Tet
+    Offensive" follows "Vietnam War" ("the communists under Lê Duẩn launched the Tet Offensive"); the 1955 referendum is
+    "marred by fraud" as "South Vietnam" says. The Gulf of Tonkin incident is named without detail ("Vietnam War" says
+    McNamara misled Congress about the raids that provoked it).
+  - **South Vietnam's flag** (yellow, three red stripes) is shown dated, on the State of Vietnam and the Republic of
+    Vietnam (1954–1975) only. It is still flown by many overseas Vietnamese as the "Heritage and Freedom Flag" and is
+    contentious in Vietnam (in 2024 Vietnamese celebrities were criticised for having performed abroad where it was
+    shown: "Flag of South Vietnam"). The Republic of South Vietnam's (1975–1976) is the National Liberation Front's.
+
+- **Austria and Hungary, 1867–1955 (story `austriahungary`): Trianon, Hungary's wartime gains, the Anschluss and the
+  Holocaust.**
+  - **Trianon:** "gives most of Hungary's land to its neighbours, leaving 3.3 million Hungarians outside" ("Treaty of
+    Trianon"; its "28% of the land and 36% of the population" is marked citation needed, so no percentages).
+  - **Hungary's gains of 1938–1941** are drawn light and hatched, "Taken by Hungary, 1938–1941". The caption says
+    Hungary "regains land lost at Trianon" ("First Vienna Award": "Hungary thus regained...") and names the means:
+    "German and Italian awards (1938, 1940) and invasions (1939, 1941)". The card adds that the peace treaties of 1947
+    restored the Trianon borders.
+  - **The Anschluss:** "a plebiscite on 10 April reports 99.7% approval" ("reports", not "shows": the source gives the
+    figure without comment).
+  - **The Holocaust:** "About 65,000 Austrian Jews will be murdered in the Holocaust" ("History of the Jews in Austria",
+    an estimate); "Over 434,000 Jews are deported from 15 May to 9 July, most to Auschwitz; about 564,000 Hungarian Jews
+    die in the Holocaust" ("The Holocaust in Hungary": 434,351 to 437,402 deported by the Hungarian and German counts;
+    564,000 dead, 1941–1945).
+  - **The war of 1914:** "1.2 to 1.5 million of Austria-Hungary's soldiers die" ("World War I casualties": 1,200,000 to
+    1,494,200 military dead); civilian deaths aren't given. Princip is "a Bosnian Serb student", as the source says.
+  - **Flags:** Nazi Germany's swastika flag is shown, dated, on annexed Austria (1938–1945), as in the Germany story;
+    the Hungarian People's Republic's (1949–1956) likewise.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -779,6 +868,104 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **T2 Switzerland: flags in a parts timeline's caption** (new in `js/timelines.js`, as land timelines already had): the
   Helvetic Republic's tricolour (1798) and the Swiss flag (1848, the federal troops' flag from 1841). Both are public
   domain. The cantons' own flags are not shown.
+- **T2 Malaysia & Singapore: a land timeline on Malaysia's map,** with its states forming (the Mexico pattern),
+  1946–2024. Singapore is a piece in the history colour, 1963–1965, because the map's Singapore is a context feature
+  that parts can't colour. Brunei, which stayed out, is never coloured. The alternative is a parts timeline, which
+  couldn't show Singapore at all.
+- **T2 Malaysia & Singapore: it starts with the Malayan Union (1 April 1946).** The Straits Settlements (from 1826), the
+  Federated Malay States (1895) and the Japanese occupation (1941–1945) are left out. The alternative is to start in
+  1826, with the British settlements and protected states as units.
+- **T2 Malaysia & Singapore: Selangor and Sabah are drawn whole throughout.** Only the federal territories change when
+  they are carved out (Kuala Lumpur 1974 and Putrajaya 2001 from Selangor, Labuan 1984 from Sabah). Their cards say
+  "part of Selangor" or "part of Sabah" before then.
+- **T2 Malaysia & Singapore: Labuan is North Borneo's from 1946.** It joined that colony on 15 July 1946, three months
+  after the timeline starts, having been part of the Straits Settlements before that.
+- **T2 Malaysia & Singapore: Malaya's flag is the public-domain 3:2 drawing** ("Flag of Malaya (1950–1963) (3-2).svg").
+  The 1:2 file, in the proportion actually flown, is CC BY-SA 2.5, and caption flags must be public domain. The flag's
+  credit records that it is "drawn 3:2, flown 1:2". The alternative is the 1:2 file, with a credit on the card.
+- **T2 Malaysia & Singapore: five stops with no change on the map:** 1948 (the Federation), 1957 (independence), 1960
+  (the Emergency's end), 1966 (the confrontation's end) and 1969 (the riots).
+- **T2 Malaysia & Singapore: Singapore's card uses the piece's "as" text** ("Part of Malaysia"), so that once it has
+  left the card says "No longer part of Malaysia" and not the engine's default, "No longer Malaysia's". The engine
+  itself is unchanged.
+- **T2 Indonesia: a land timeline on Indonesia's map, with its provinces forming,** eight in 1945 to 38 in 2022, from
+  the years in "Provinces of Indonesia". As with Malaysia, a province once formed is drawn whole, and only the parts
+  split from it later change.
+- **T2 Indonesia: 1945–1949 shows the Republic's eight provinces, as it proclaimed them.** The Dutch held much of the
+  land during the war and set up federal states of their own (not drawn; nor are the federation's 16 members of
+  1949–1950, seven states and nine territories, which the captions mention). On 14 June 2023 the Netherlands recognised
+  17 August 1945 as Indonesia's independence day, while holding that sovereignty passed in 1949. The alternative is to
+  draw 1945–1949 as "fought over" (sand, untappable), with no provinces until 1950.
+- **T2 Indonesia: not drawn:** the Special Region of Surakarta (1945–1946, inside today's Central Java) and the
+  short-lived Aceh province of 1949–1950 (the table has Aceh split from North Sumatra in 1956).
+- **T2 Indonesia: West New Guinea is in Indonesia's colour from 1963,** as "run by Indonesia until the Act of Free
+  Choice", and is Indonesia's own from 1969. Parts can't be hatched; the alternative is to keep it grey until 1969.
+- **T2 Indonesia: an annexation can now end** (`annexed_to`, in `js/geo.js` and the card; documented in
+  `tools/build_timelines.py`). East Timor is hatched 1976–1999 and "lost" after. Russia's Crimea is unchanged. There's
+  still no legend entry for the hatching, as with Crimea; the alternative is an "Annexed, not recognised" entry on both
+  legends.
+- **T2 Indonesia: East Timor is not one of the timeline's subjects,** so its own card has no link to it. The alternative
+  is to add it, as Singapore is on Malaysia's.
+- **T2 Indonesia: stops with no change on the map:** 1949, 1962 (grey to grey: Dutch to the UN), 1965, 1975 and 1998.
+- **T2 Indonesia: flags:** Indonesia's (1945) and East Timor's (2002), both public domain. No Dutch, UN or Morning Star
+  flags.
+- **T2 Korea: a story, 1910–1953, as the table asks,** ending at the armistice. The alternative is to carry it on to
+  today (the DMZ incidents, both states joining the UN in 1991, the summits of 2018).
+- **T2 Korea: the war's fronts are four hand-drawn keyframes,** approximate: the Pusan Perimeter (early August 1950),
+  the UN's furthest advance (late November 1950), Line D (January 1951), and from July 1951 the armistice line itself
+  (today's border on the world map), which the front was close to. The recaptures of Seoul (September 1950, March 1951)
+  are in the captions only. Jeju is drawn as the South's throughout.
+- **T2 Korea: the armistice sits at 1953.0 on the slider,** though it was signed on 27 July (a story's moments can't
+  pass its MAX; the caption gives the date). The alternative is MAX 1954.
+- **T2 Korea: flags:** South Korea's as set out by law in October 1949, shown from August 1948 too (the flags flown in
+  1948 varied); North Korea's of 1948–1992. The war's two sides show the same flags as the two states (no UN or Chinese
+  flags).
+- **T2 Vietnam: a story, 1858–1976, as the table asks,** ending at reunification. The alternative is to carry on to 1979
+  (Cambodia and the war with China).
+- **T2 Vietnam: Tonkin, Annam and Cochinchina are today's provinces grouped** (Natural Earth admin 1), so their borders
+  are approximate; the two halves of Cochinchina (1862, 1867) likewise.
+- **T2 Vietnam: 1945–1946 is cut at the 16th parallel:** the Democratic Republic north of it and France south of it from
+  23 September 1945, when France "declared French authority restored south of the 16th parallel" ("First Indochina
+  War"). In fact France took months to retake the south (guerrilla war began at once), and Chinese Nationalist troops
+  were in the north until 1946. The alternative is to draw the south as fought over from September 1945.
+- **T2 Vietnam: all of Vietnam is "fought over" from 19 December 1946 to the Geneva conference,** hatched, without lines
+  of control (my sources give none to draw). The alternative is hand-drawn zones, as in Korea's story, from a map
+  source.
+- **T2 Vietnam: Cambodia and Laos are drawn as French protectorates only until the coup of March 1945;** after that the
+  time machine's own world map shows them. The alternative is to carry them to their independence in 1953. Laos starts
+  late in 1893, after the crisis with Siam (formally part of French Indochina from 1899).
+- **T2 Vietnam: North Vietnam's flag change of 30 November 1955 shows beside the 1965 caption,** the next moment (the
+  story engine shows each changed flag at the next stop); the card's flag note explains it. The alternative is an extra
+  stop in late 1955.
+- **T2 Vietnam: reunification sits at 1976.0 on the slider,** though it was on 2 July (a story's moments can't pass its
+  MAX; the caption gives the date). Tet and the Paris accords sit early in 1968 and 1973; their days aren't in my
+  sources, and the captions give only the years. The alternative is MAX 1977.
+- **T2 Austria/Hungary: one story for both,** "Austria and Hungary, 1867–1955", as the table's "(at, hu)" suggests. The
+  alternative is two stories, or carrying Hungary on to 1956.
+- **T2 Austria/Hungary: the two halves are today's provinces grouped,** inside Cliopatria's outline of 1912–1914 (used
+  for all of 1867–1918, so small changes such as Spizza in 1878 aren't shown). Primorje-Gorski Kotar is counted in
+  Croatia-Slavonia, though its islands were Austrian, and Prekmurje is cut off along a hand-drawn line for the Mura.
+- **T2 Austria/Hungary: the lost lands are drawn only from November 1918 to the end of 1921,** by today's borders
+  (Italy's share by Cliopatria's Italy of 1920), though most were confirmed only by the treaties of 1919–1920 (and
+  Galicia's east first formed a short-lived West Ukrainian People's Republic). After 1921 only Austria and Hungary are
+  drawn. The alternative is to carry the neighbours on, which would need their changes from 1938 too.
+- **T2 Austria/Hungary: Hungary in 1918–1920 is one holder, "Hungary in revolution and war",** without a flag, at its
+  Trianon borders from November 1918; in fact Károlyi's government lost control of about 75% of the pre-war land over
+  that winter ("Treaty of Trianon"). The Soviet Republic of 1919 is on the card, not drawn apart. The regency starts at
+  1920.0 (Horthy's election date isn't in my sources).
+- **T2 Austria/Hungary: Burgenland passes to Austria late in 1921** (drawn from 1921.85), after the crisis was settled
+  in the autumn; the handover's date isn't in my sources.
+- **T2 Austria/Hungary: Hungary's gains are Cliopatria's, and end at 1945.0;** they were retaken during 1944–1945, at
+  different dates by region. Cliopatria's Hungary of 1940 predates the award of 30 August, so northern Transylvania is
+  cut from its 1941 shape (the part in today's Romania).
+- **T2 Austria/Hungary: the zones are drawn from 9 July 1945,** when they were agreed (troops moved until the end of
+  July); Upper Austria is cut along a hand-drawn Danube, the Styrian Salzkammergut (in the American zone with Upper
+  Austria) is left in the British zone with Styria, and Vienna is one hatched area, not four sectors.
+- **T2 Austria/Hungary: the State Treaty sits at 1955.0 on the slider,** though it was signed on 15 May (a story's
+  moments can't pass its MAX; the caption gives the date). Hungary's own 1955 is left out (the Warsaw Pact's date isn't
+  in my sources).
+- **T2 Austria/Hungary: flags:** Hungary's flag of 1869–1874 is shown from 1867 (Commons has none for 1867–1869), and
+  the Habsburg black and yellow stands for the Austrian half.
 
 ## Waiting for data
 
@@ -821,6 +1008,16 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 - **A land timeline's caption is cut without warning past two lines.** The Netherlands' first captions, up to 162
   characters, lost their ends: the build only checks 200. The Netherlands now has a test that every caption fits. The
   other land timelines (all 84 characters or fewer) were checked by eye.
+- **North Korea's flag (found in T2 Korea):** Commons' "Flag of North Korea.svg" now redirects to "Flag of North Korea
+  (2026–present).svg", and the file page lists separate 1948–1992 and 1992–2026 versions (I haven't checked what changed
+  in 2026). The app's own North Korea flag (`data/flags/PRK.webp`, from Flagpedia) should be checked against it. Not
+  changed here.
+- **Cliopatria's Hungary of 1938–1944 (found in T2 Austria/Hungary)** leaves out Košice and Cluj, though both went to
+  Hungary ("First Vienna Award": Horthy "solemnly entered the main town, Košice (Kassa)" on 11 November 1938; "Second
+  Vienna Award": Hungary's labour camps for Romanians "near Kolozsvár (now Cluj)" in North Transylvania), and has
+  Uzhhorod and Mukachevo only from 1939, though they were in the award of November 1938. The time machine's own layer
+  has the same faults (a tap on Cluj in 1941 says "Kingdom of Romania"), and the story's gains follow it. A fix needs
+  better borders for 1938–1944 than I have. Not changed here.
 
 ## Per item
 
@@ -1378,3 +1575,91 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   shortened.
 - **Tests:** `timelines` 235/235. New: the label; notes on Zurich (1800), Basel-Landschaft (1700) and the Jura (1900);
   Geneva (1805) and Vaud (1700) not tappable; the Helvetic flag in 1798 and none in 1799; every caption fitting.
+
+### T2 Malaysia & Singapore (2026-12-20)
+
+- **Land timeline `my`, "How Malaysia formed"** (`tools/timelines/my.py`, 20 KB, 11 stops, 1946–2024), on Malaysia's own
+  map, with East Malaysia in the map's own frame: the Malayan Union (1946), the Federation and the Emergency (1948),
+  independence (1957), the Emergency's end (1960), Malaysia (1963), Singapore's separation (1965), the confrontation's
+  end (1966), 13 May (1969), and the federal territories (Kuala Lumpur 1974, Labuan 1984, Putrajaya 2001). Its subjects
+  are Malaysia and Singapore.
+- **Flags added (3, all public domain):** the Federation of Malaya's (1950–1963), Malaysia's and Singapore's; Britain's
+  (1946) was already there.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of 8 years and Singapore's card on a phone. Two fixes: Sabah (1984) and Selangor (2001)
+  had lit up whole when only Labuan and Putrajaya changed. Every caption fits the bar's two lines.
+- **Tests:** the label; the legend; the flags of 1957, 1963 and 1965; Singapore's card in 1964 and 1970; notes on Kuala
+  Lumpur (1950), Putrajaya (1990), Labuan (1970 and 1990) and Sabah (1970); Sarawak and Sabah (1950) not tappable; every
+  caption fitting. The taps in East Malaysia use the map's own points, since the map moves it.
+
+### T2 Indonesia (2026-12-20)
+
+- **Land timeline `id`, "How Indonesia formed"** (`tools/timelines/id.py`, 90 KB, 25 stops, 1945–2024), on Indonesia's
+  own map: independence (1945), Sumatra split and Yogyakarta taken (1948), the handover (1949), the unitary republic
+  (1950), the provinces splitting (1956–1967, 1999–2004, 2012, 2022), West New Guinea (1962, 1963, 1969), 1965, East
+  Timor (1975, 1976, 1999, 2002) and Suharto's fall (1998).
+- **Engine:** `annexed_to`, the end of an annexation (see Decisions).
+- **Flags added (2, both public domain):** Indonesia's and East Timor's.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20. Where they disagree on
+  Operation Kraai's first day (18 or 19 December 1948), the caption says "December".
+- **Checked** with screenshots of 11 years and East Timor's card (1980, 2005) on a phone, and East Timor's hatching
+  close up. Fixes: the 1945 caption (cut by its flag) and the 1975 one ("it" was ambiguous).
+- **Tests:** `timelines` 281/281. New: the label; the legend; East Timor annexed 1976–1999 only (`GG.heldIn`); its card
+  in 1980 and 2005; notes on Riau (1946, 1950), Central Kalimantan (1957), Bali (1950), Papua (1965) and Highland Papua
+  (2010); Papua not tappable in 1950 and 1962; the 1945 flag; every caption fitting. Provinces only a few pixels wide at
+  this zoom (Jakarta, Yogyakarta, the Riau Islands) are not tapped.
+
+### T2 Korea (2026-12-20)
+
+- **Story `korea`, "Korea, 1910–1953"** (`tools/timelines/korea.py`, 15 KB, 12 stops), on the time machine's world map:
+  the protectorate (1910), annexation (1910), the March 1st Movement (1919), the war mobilisation (1939), the two zones
+  (1945), the two states (1948), the invasion (June 1950), the Pusan Perimeter (August 1950), the UN advance and China's
+  entry (November 1950), Seoul's second fall (January 1951), the talks (July 1951) and the armistice (1953).
+- **Flags added (2, both public domain):** South Korea's of 1949–1984 and North Korea's of 1948–1992. A first download
+  of North Korea's 2026 flag was removed, with its source record.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of all 12 stops. Fixes before that: three card notes I couldn't source were reworded or
+  dropped (Korea's flag banned under Japan; what changed in South Korea's flag in 1984; "two-thirds" for 16 of 25
+  million).
+- **Tests:** `stories` 174/174. New: taps on Seoul, Pyongyang, Taegu, Kanggye, Daejeon and Kaesong at each phase, on
+  both sides of each front line.
+
+### T2 Vietnam (2026-12-20)
+
+- **Story `vietnam`, "Vietnam, 1858–1976"** (`tools/timelines/vietnam.py`, 19 KB, 17 stops), on the time machine's world
+  map: the attack on Tourane (1858), the Treaty of Saigon (1862), the western provinces (1867), the protectorates over
+  Annam and Tonkin (1884), French Indochina (1887), Japan's troops (1940), the coup and the famine (1945), the
+  Democratic Republic and France's return (1945), the war and the State of Vietnam (1946, 1949), Điện Biên Phủ and
+  Geneva (1954), the Republic of Vietnam (1955), the Marines (1965), Tet (1968), the Paris accords (1973), the fall of
+  Saigon (1975) and reunification (1976).
+- **Flags added (4, all public domain):** the Democratic Republic of Vietnam's of 1945–1955, Vietnam's, South Vietnam's,
+  and the National Liberation Front's (the Republic of South Vietnam's).
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-20.
+- **Checked** with screenshots of all 17 stops, twice. Fixes after the first look: 1945–1946 cut at the 16th parallel
+  rather than Cochinchina's border (as the source has it); the Democratic Republic of 1945 no longer called "North
+  Vietnam"; "Under Japan" for the label that read "Japan"; and captions that went beyond the sources: Japan entered only
+  northern Indochina in 1940; China gave up its overlordship in an accord before the war with France, not after losing
+  it; North Vietnam formed the Provisional Revolutionary Government, with Viet Cong delegates; France "set up" the State
+  of Vietnam rather than "uniting" Vietnam.
+- **Tests:** `stories` 198/198 (and `files`). New: taps on Saigon, Cần Thơ, Huế, Hanoi, Phnom Penh, Phonsavan and Buôn
+  Ma Thuột in each phase, and the two flags beside the September 1945 caption.
+
+### T2 Austria and Hungary (2026-12-20)
+
+- **Story `austriahungary`, "Austria and Hungary, 1867–1955"** (`tools/timelines/austriahungary.py`, 26 KB, 14 stops),
+  on the time machine's world map: the Compromise (1867), Bosnia occupied (1878) and annexed (1908), Sarajevo (1914),
+  the break-up (1918), Saint-Germain (1919), Trianon (1920), Burgenland and Sopron (1921), the Anschluss (1938),
+  Hungary's gains (1938–1941), the German occupation of Hungary and the Holocaust (1944), 1945 and Austria's zones, the
+  People's Republic (1949) and the State Treaty (1955).
+- **Flags added (6, all public domain):** Hungary's of 1869–1874, 1874–1896 and 1896–1915, Austria's red-white-red, and
+  Hungary's of 1946–1949 and 1949–1956.
+- Facts from the English Wikipedia articles listed in the file's docstring (30), read 2026-12-20.
+- **Checked** with screenshots of all 14 stops, twice. Fixes after the first look: the pieces are now drawn per period
+  (the halves whole to 1918, the lost lands in 1918–1921, Austria whole from 1921, its zones only in 1945–1955), as the
+  first build showed later borders (1918's, and the 1945 zones) inside the earlier states; and Hungary's gains of
+  1940–1941 were recut (Cliopatria's 1940 shape lacks northern Transylvania; border slivers dropped). The first test run
+  found Cliopatria leaving Košice and Cluj out of the gains (see Problems).
+- **Tests:** `stories` 237/237 (an earlier run failed `italy: opens` once, a timing flake; it passed on the re-run).
+  New: taps in both halves, Bosnia, each lost land, Burgenland (1918, 1921), Sopron, Vienna in each period, four of
+  Hungary's gains, all five zones (Freistadt, north of the Danube, in the Soviet zone), and the 1867 caption's two
+  flags.

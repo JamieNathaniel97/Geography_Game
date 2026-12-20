@@ -161,4 +161,35 @@ FLAGS = {
     # ---- Switzerland
     "helvetic": ("Flag of the Helvetic Republic (French).svg", "the Helvetic Republic, 1798–1803 (green, red and gold)"),
     "ch": ("Flag of Switzerland.svg", "Switzerland: the white cross on red, the federal troops' flag from 1841"),
+    # ---- Malaysia and Singapore
+    "malaya": ("Flag of Malaya (1950–1963) (3-2).svg", "the Federation of Malaya, 1950–1963 (11 stripes and an 11-point star; drawn 3:2, flown 1:2)"),
+    "my": ("Flag of Malaysia.svg", "Malaysia, since 16 September 1963 (14 stripes and a 14-point star)"),
+    "sg": ("Flag of Singapore.svg", "Singapore, since December 1959"),
+    # ---- Indonesia and East Timor
+    "id": ("Flag of Indonesia.svg", "Indonesia, since 17 August 1945 (the Merah Putih, red and white)"),
+    "tl": ("Flag of East Timor.svg", "East Timor (Timor-Leste), independent since 20 May 2002"),
+    # ---- Korea
+    "kr-1949": ("Flag of South Korea (1949–1984).svg", "South Korea, 1949–1984 (the Taegukgi as standardised in October 1949)"),
+    "kp-1948": ("Flag of North Korea (1948–1992).svg", "North Korea, 1948–1992 (adopted 8 September 1948)"),
+    # ---- Vietnam
+    "vn-1945": ("Flag of North Vietnam (1945–1955).svg", "the Democratic Republic of Vietnam, 1945–1955 (the star made straighter on 30 November 1955)"),
+    "vn": ("Flag of Vietnam.svg", "the Democratic Republic of Vietnam from 30 November 1955; Vietnam since 1976"),
+    "rvn": ("Flag of South Vietnam.svg", "the State of Vietnam (1949–1955) and the Republic of Vietnam (1955–1975), first adopted on 2 June 1948"),
+    "prg": ("Flag of the National Liberation Front of South Vietnam, Flag of South Vietnam (1975–1976).svg",
+            "the National Liberation Front, and the Republic of South Vietnam, 1975–1976"),
+    # ---- Austria and Hungary
+    "hu-1869": ("Flag of Hungary (1869-1874).svg", "the Kingdom of Hungary, 1869–1874"),
+    "hu-1874": ("Flag of Hungary (1874-1896).svg", "the Kingdom of Hungary, 1874–1896"),
+    "hu-1896": ("Flag of Hungary (1896-1915).svg", "the Kingdom of Hungary, 1896–1915"),
+    "at": ("Flag of Austria (1230–1934, 1945–2000).svg", "Austria's red-white-red: the republic from 1918, and again from 1945"),
+    "hu-1946": ("Flag of Hungary (1946-1949, 1956-1957; 1-2 aspect ratio).svg", "the Republic of Hungary, 1946–1949"),
+    "hu-1949": ("Flag of Hungary (1949-1956; 1-2 aspect ratio).svg", "the Hungarian People's Republic, 1949–1956"),
+    # ---- Ethiopia and Eritrea
+    "et-1897": ("Flag of Ethiopia (1897–1914).svg", "Menelik II's tricolour, 1897–1913: red, yellow and green, with the first letter of his name"),
+    "et-1914": ("Flag of Ethiopia (1897–1974).svg", "the Ethiopian Empire's imperial flag, with the Lion of Judah (1914–1936, 1941–1974)"),
+    "et-1975": ("Flag of Ethiopia (1975–1987).svg", "Ethiopia's plain tricolour, its civil flag under the Derg (1975–1987)"),
+    "et-1991": ("Flag of Ethiopia (1991–1996).svg", "Ethiopia's plain tricolour, the Transitional Government's civil flag (1991–1996)"),
+    "er-1952": ("Flag of Eritrea (1952-1961).svg", "Eritrea in the federation with Ethiopia, 1952–1962"),
+    "eplf": ("Flag of the EPLF.svg", "the Eritrean People's Liberation Front (EPLF)"),
+    "er-1993": ("Flag of Eritrea (1993–1995).svg", "Eritrea, 1993–1995 (first raised on 24 May 1993)"),
 }

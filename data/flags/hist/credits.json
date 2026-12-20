@@ -23,6 +23,14 @@
   "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
   "what": "the First Republic of Armenia, 1918–1920"
  },
+ "at": {
+  "file": "Flag of Austria (1230–1934, 1945–2000).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria_(1230%E2%80%931934,_1945%E2%80%932000).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SpinnerLaserzthe2nd",
+  "what": "Austria's red-white-red: the republic from 1918, and again from 1945"
+ },
  "az": {
   "file": "Flag of Azerbaijan.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg",
@@ -223,6 +231,62 @@
   "artist": "Original: traditional Vector: Nicholas Shanks",
   "what": "England: St George's Cross"
  },
+ "eplf": {
+  "file": "Flag of the EPLF.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_EPLF.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Permjak",
+  "what": "the Eritrean People's Liberation Front (EPLF)"
+ },
+ "er-1952": {
+  "file": "Flag of Eritrea (1952-1961).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea_(1952-1961).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk ) Original uploader was Orange Tuesday at en.wikipedia",
+  "what": "Eritrea in the federation with Ethiopia, 1952–1962"
+ },
+ "er-1993": {
+  "file": "Flag of Eritrea (1993–1995).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea_(1993%E2%80%931995).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk )",
+  "what": "Eritrea, 1993–1995 (first raised on 24 May 1993)"
+ },
+ "et-1897": {
+  "file": "Flag of Ethiopia (1897–1914).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia_(1897%E2%80%931914).svg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Thommy",
+  "what": "Menelik II's tricolour, 1897–1913: red, yellow and green, with the first letter of his name"
+ },
+ "et-1914": {
+  "file": "Flag of Ethiopia (1897–1974).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia_(1897%E2%80%931974).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Oren neu dag",
+  "what": "the Ethiopian Empire's imperial flag, with the Lion of Judah (1914–1936, 1941–1974)"
+ },
+ "et-1975": {
+  "file": "Flag of Ethiopia (1975–1987).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia_(1975%E2%80%931987).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Johannes Rössel",
+  "what": "Ethiopia's plain tricolour, its civil flag under the Derg (1975–1987)"
+ },
+ "et-1991": {
+  "file": "Flag of Ethiopia (1991–1996).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia_(1991%E2%80%931996).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "Ethiopia's plain tricolour, the Transitional Government's civil flag (1991–1996)"
+ },
  "fedca": {
   "file": "Flag of the Federal Republic of Central America.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federal_Republic_of_Central_America.svg",
@@ -327,6 +391,30 @@
   "artist": "Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370, Ma Ga (based on Decision of the Parliament )",
   "what": "Croatia, since December 1990"
  },
+ "hu-1869": {
+  "file": "Flag of Hungary (1869-1874).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1869-1874).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Thommy",
+  "what": "the Kingdom of Hungary, 1869–1874"
+ },
+ "hu-1874": {
+  "file": "Flag of Hungary (1874-1896).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1874-1896).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Thommy",
+  "what": "the Kingdom of Hungary, 1874–1896"
+ },
+ "hu-1896": {
+  "file": "Flag of Hungary (1896-1915).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1896-1915).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Thommy",
+  "what": "the Kingdom of Hungary, 1896–1915"
+ },
  "hu-1915": {
   "file": "Flag of Hungary (1915-1918, 1919-1946).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1915-1918,_1919-1946).svg",
@@ -334,6 +422,30 @@
   "licence_url": "",
   "artist": "User:Zscout370 , colour correction: User:R-41 , current version: Thommy",
   "what": "the Kingdom of Hungary, 1915–1918 and 1919–1946"
+ },
+ "hu-1946": {
+  "file": "Flag of Hungary (1946-1949, 1956-1957; 1-2 aspect ratio).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1946-1949,_1956-1957;_1-2_aspect_ratio).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Thommy",
+  "what": "the Republic of Hungary, 1946–1949"
+ },
+ "hu-1949": {
+  "file": "Flag of Hungary (1949-1956; 1-2 aspect ratio).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Hungary_(1949-1956;_1-2_aspect_ratio).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Thommy",
+  "what": "the Hungarian People's Republic, 1949–1956"
+ },
+ "id": {
+  "file": "Flag of Indonesia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Indonesia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jayakatwang",
+  "what": "Indonesia, since 17 August 1945 (the Merah Putih, red and white)"
  },
  "ie": {
   "file": "Flag of Ireland.svg",
@@ -391,6 +503,22 @@
   "artist": "Lumia1234",
   "what": "the Korean Empire, 1897–1910"
  },
+ "kp-1948": {
+  "file": "Flag of North Korea (1948–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_(1948%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Sshu94",
+  "what": "North Korea, 1948–1992 (adopted 8 September 1948)"
+ },
+ "kr-1949": {
+  "file": "Flag of South Korea (1949–1984).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea_(1949%E2%80%931984).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Xfigpower",
+  "what": "South Korea, 1949–1984 (the Taegukgi as standardised in October 1949)"
+ },
  "lt": {
   "file": "Flag of Lithuania.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg",
@@ -422,6 +550,14 @@
   "licence_url": "",
   "artist": "Original: Ansis Cīrulis Vector: SKopp",
   "what": "Latvia, 1918–1940 and since 1990"
+ },
+ "malaya": {
+  "file": "Flag of Malaya (1950–1963) (3-2).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaya_(1950%E2%80%931963)_(3-2).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Sangjinhwa",
+  "what": "the Federation of Malaya, 1950–1963 (11 stripes and an 11-point star; drawn 3:2, flown 1:2)"
  },
  "manchukuo": {
   "file": "Flag of Manchukuo.svg",
@@ -559,6 +695,14 @@
   "artist": "TownDown",
   "what": "Mexico, 1934–1968"
  },
+ "my": {
+  "file": "Flag of Malaysia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "MapGrid (old version SKopp , Zscout370 and Ranking Update )",
+  "what": "Malaysia, since 16 September 1963 (14 stripes and a 14-point star)"
+ },
  "natalia": {
   "file": "Flag of Natalia Republic.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Natalia_Republic.svg",
@@ -662,6 +806,14 @@
   "licence_url": "",
   "artist": "Zeng Liansong",
   "what": "the People's Republic of China, since 1949"
+ },
+ "prg": {
+  "file": "Flag of the National Liberation Front of South Vietnam, Flag of South Vietnam (1975–1976).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_National_Liberation_Front_of_South_Vietnam,_Flag_of_South_Vietnam_(1975%E2%80%931976).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "the National Liberation Front, and the Republic of South Vietnam, 1975–1976"
  },
  "prussia-1750": {
   "file": "Flag of the Kingdom of Prussia (1750-1801).svg",
@@ -783,6 +935,14 @@
   "artist": "svg by R-41 , reworked by Pianist",
   "what": "Russia, 1991–1993"
  },
+ "rvn": {
+  "file": "Flag of South Vietnam.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Vietnam.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "(many, see history)",
+  "what": "the State of Vietnam (1949–1955) and the Republic of Vietnam (1955–1975), first adopted on 2 June 1948"
+ },
  "sa-1932": {
   "file": "Flag of Saudi Arabia (1932–1934).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia_(1932%E2%80%931934).svg",
@@ -838,6 +998,14 @@
   "licence_url": "",
   "artist": "none known",
   "what": "Scotland: the Saltire"
+ },
+ "sg": {
+  "file": "Flag of Singapore.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Government of Singapore Vector: Zscout370",
+  "what": "Singapore, since December 1959"
  },
  "si": {
   "file": "Flag of Slovenia.svg",
@@ -902,6 +1070,14 @@
   "licence_url": "",
   "artist": "Unknown author Unknown author",
   "what": "the snow lion flag adopted in 1916 by the 13th Dalai Lama's government (in its modern drawing)"
+ },
+ "tl": {
+  "file": "Flag of East Timor.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history , below, for details.",
+  "what": "East Timor (Timor-Leste), independent since 20 May 2002"
  },
  "tr": {
   "file": "Flag of Turkey.svg",
@@ -1014,6 +1190,22 @@
   "licence_url": "",
   "artist": "Farhod Yoʻldoshev",
   "what": "Uzbekistan, since November 1991"
+ },
+ "vn": {
+  "file": "Flag of Vietnam.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "the Democratic Republic of Vietnam from 30 November 1955; Vietnam since 1976"
+ },
+ "vn-1945": {
+  "file": "Flag of North Vietnam (1945–1955).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_North_Vietnam_(1945%E2%80%931955).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File History below for details.",
+  "what": "the Democratic Republic of Vietnam, 1945–1955 (the star made straighter on 30 November 1955)"
  },
  "voc": {
   "file": "Flag of the Dutch East India Company.svg",

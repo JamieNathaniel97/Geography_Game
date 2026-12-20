@@ -241,6 +241,64 @@ T.run(async () => {
     T.check("every Switzerland caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(1979);
+  // Malaysia's: a land timeline with its states forming (East Malaysia drawn in its own frame, nearer the peninsula: the
+  // taps there are the map's own points), Singapore a piece (1963–1965), and federal territories carved out later
+  T.eq("Malaysia 1963", await label("my", 1963), "1963 Malaya joins Singapore, Sabah and Sarawak as Malaysia; Brunei stays out");
+  T.check("Malaysia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Malaysia thenLost earlierToday", $("tlLegend").textContent);
+  T.check("Malaysia 1963: Malaysia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/my.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+  T.eq("Malaysia 1964: a tap on Singapore", await cardAt(1964, [103.822, 1.36]), "Singapore | Part of Malaysia in 1964");
+  T.eq("Malaysia 1970: a tap on Singapore", await cardAt(1970, [103.822, 1.36]), "Singapore | No longer part of Malaysia in 1970");
+  T.eq("Malaysia 1950: a tap on Kuala Lumpur", await noteAt(1950, [101.691, 3.155]), "Kuala Lumpur | In 1950: part of Selangor");
+  T.eq("Malaysia 1990: a tap on Putrajaya", await noteAt(1990, [101.703, 2.937]), "Putrajaya | In 1990: part of Selangor");
+  T.eq("Malaysia 1970: a tap on Labuan", await noteAt(1970, [104.92, -1.678]), "Labuan | In 1970: part of Sabah");
+  T.eq("Malaysia 1970: a tap on Sabah", await noteAt(1970, [106.471, -1.721]), "Sabah | (no note)");
+  T.eq("Malaysia 1990: a tap on Labuan", await noteAt(1990, [104.92, -1.678]), "Labuan | (no note)");
+  T.check("Malaysia 1950: Sarawak (a British colony then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-13"])));
+  T.check("Malaysia 1950: Sabah (North Borneo then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-12"])));
+  TL.bar.setYear(1957);
+  T.check("Malaysia 1957: Malaya's flag shows", !!$("tlLabel").querySelector('img[src$="hist/malaya.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+  TL.bar.setYear(1965);
+  T.check("Malaysia 1965: Singapore's flag shows", !!$("tlLabel").querySelector('img[src$="hist/sg.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Malaysia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2024);
+  // Indonesia's: a land timeline with its provinces forming (eight in 1945, 38 in 2022), West New Guinea Dutch, then
+  // the UN's, then Indonesia's; and East Timor annexed without recognition, 1976–1999 (an annexation with an end)
+  T.eq("Indonesia 1969", await label("id", 1969), "1969 In the \"Act of Free Choice\", 1,025 Papuans chosen by the army vote for Indonesian rule");
+  T.check("Indonesia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Indonesia thenLost earlierToday", $("tlLegend").textContent);
+  {
+    const tl = TL.bar.data.pieces.features.find(f => f.id === "tl");
+    T.eq("Indonesia: East Timor annexed 1976–1999 only", [1975, 1976, 1998, 1999, 2010].map(y => GG.heldIn(tl, y) || "-").join(" "), "- annexed annexed lost lost");
+  }
+  T.eq("Indonesia 1980: a tap on East Timor", await cardAt(1980, [125.476, -8.893]), "East Timor | Annexed by Indonesia; most countries don't recognise it");
+  T.eq("Indonesia 2005: a tap on East Timor", await cardAt(2005, [125.476, -8.893]), "East Timor | No longer held by Indonesia in 2005");
+  T.eq("Indonesia 1946: a tap on Riau", await noteAt(1946, [101.803, 0.132]), "Riau | In 1946: part of Sumatra, one province until 1948");
+  T.eq("Indonesia 1950: a tap on Riau", await noteAt(1950, [101.803, 0.132]), "Riau | In 1950: part of Central Sumatra (1948–1957)");
+  T.eq("Indonesia 1957: a tap on Central Kalimantan", await noteAt(1957, [113.702, -1.781]), "Central Kalimantan | In 1957: part of South Kalimantan");
+  T.eq("Indonesia 1950: a tap on Bali", await noteAt(1950, [115.209, -8.358]), "Bali | In 1950: part of the Lesser Sunda Islands (Nusa Tenggara from 1954), one province until 1958");
+  T.eq("Indonesia 1965: a tap on Papua", await noteAt(1965, [137.928, -2.358]), "Papua | In 1965: part of West Irian, run by Indonesia until the Act of Free Choice (1969)");
+  T.eq("Indonesia 2010: a tap on Highland Papua", await noteAt(2010, [139.618, -4.285]), "Highland Papua | In 2010: part of Papua (named West Irian until 1973, then Irian Jaya until 2002)");
+  T.check("Indonesia 1950: Papua (Dutch then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
+  T.check("Indonesia 1962: Papua (the UN's then) can't be tapped", (TL.bar.setYear(1962), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
+  TL.bar.setYear(1945);
+  T.check("Indonesia 1945: Indonesia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/id.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Indonesia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

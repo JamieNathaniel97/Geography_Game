@@ -203,6 +203,118 @@ T.run(async () => {
     T.eq("The Soviet Union's story, 1991: Iturup", await tapAt(1991.99, [147.86, 45.1]), "Southern Kurils, held by Russia");
     $("stQuit").click(); await T.W(200);
   }
+  // Korea's story: the empire, Japanese rule, the two zones at the 38th parallel, the two states, and the war's fronts
+  // (hand-drawn: the Pusan Perimeter, the UN's furthest advance, Line D; then the armistice line)
+  if (items.some(i => i.id === "korea")) {
+    await TL.story.start("korea", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const SEOUL = [126.98, 37.57], PYONGYANG = [125.75, 39.03], SOUTH = "Held by South Korea and the UN forces", NORTH = "Held by North Korea and China's forces";
+    T.eq("Korea's story, 1910: Seoul", await tapAt(1910, SEOUL), "The Korean Empire");
+    T.eq("Korea's story, 1919: Pyongyang", await tapAt(1919.17, PYONGYANG), "Korea under Japanese rule (Chōsen)");
+    T.eq("Korea's story, 1945: Pyongyang", await tapAt(1945.62, PYONGYANG), "The Soviet zone (north of the 38th parallel)");
+    T.eq("Korea's story, 1945: Seoul", await tapAt(1945.62, SEOUL), "The US zone (south of the 38th parallel)");
+    T.eq("Korea's story, 1948: Seoul", await tapAt(1948.69, SEOUL), "South Korea (the Republic of Korea)");
+    T.eq("Korea's story, 1950: Taegu, in the Pusan Perimeter", await tapAt(1950.6, [128.6, 35.87]), SOUTH);
+    T.eq("Korea's story, 1950: Seoul, taken", await tapAt(1950.6, SEOUL), NORTH);
+    T.eq("Korea's story, 1950: Pyongyang, taken by the UN", await tapAt(1950.89, PYONGYANG), SOUTH);
+    T.eq("Korea's story, 1950: Kanggye, still the North's", await tapAt(1950.89, [126.6, 40.97]), NORTH);
+    T.eq("Korea's story, 1951: Seoul, taken again", await tapAt(1951.02, SEOUL), NORTH);
+    T.eq("Korea's story, 1951: Daejeon", await tapAt(1951.02, [127.38, 36.35]), SOUTH);
+    T.eq("Korea's story, 1951: Kaesong", await tapAt(1951.52, [126.55, 37.97]), NORTH);
+    T.eq("Korea's story, 1953: Seoul", await tapAt(1953.0, SEOUL), "South Korea (the Republic of Korea)");
+    T.eq("Korea's story, 1953: Pyongyang", await tapAt(1953.0, PYONGYANG), "North Korea (the Democratic People's Republic of Korea)");
+    $("stQuit").click(); await T.W(200);
+  }
+  // Vietnam's story: Đại Nam taken province by province, the protectorates and French Indochina, Japan's control, the
+  // Democratic Republic north of the 16th parallel (1945), the war, the 17th parallel (1954) and reunification (1976)
+  if (items.some(i => i.id === "vietnam")) {
+    await TL.story.start("vietnam", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const HANOI = [105.85, 21.03], SAIGON = [106.7, 10.78], HUE = [107.5, 16.4], CANTHO = [105.78, 10.03], DAINAM = "Đại Nam (the Nguyễn dynasty's Vietnam)";
+    T.eq("Vietnam's story, 1858: Saigon", await tapAt(1858, SAIGON), DAINAM);
+    T.eq("Vietnam's story, 1862: Saigon, ceded", await tapAt(1862.43, SAIGON), "French Cochinchina");
+    T.eq("Vietnam's story, 1862: Cần Thơ, not yet", await tapAt(1862.43, CANTHO), DAINAM);
+    T.eq("Vietnam's story, 1867: Cần Thơ", await tapAt(1867.5, CANTHO), "French Cochinchina");
+    T.eq("Vietnam's story, 1884: Huế", await tapAt(1884.43, HUE), "Annam (a French protectorate)");
+    T.eq("Vietnam's story, 1884: Hanoi", await tapAt(1884.43, HANOI), "Tonkin (a French protectorate)");
+    T.eq("Vietnam's story, 1887: Phnom Penh", await tapAt(1887.79, [104.92, 11.56]), "Cambodia (a French protectorate)");
+    T.eq("Vietnam's story, 1940: Phonsavan, Laos", await tapAt(1940.73, [103.2, 19.45]), "Laos (a French protectorate)");
+    T.eq("Vietnam's story, 1945: Saigon, March", await tapAt(1945.19, SAIGON), "Under Japanese control");
+    T.eq("Vietnam's story, 1945: Hanoi, September", await tapAt(1945.73, HANOI), "The Democratic Republic of Vietnam");
+    T.eq("Vietnam's story, 1945: Buôn Ma Thuột, south of the 16th parallel", await tapAt(1945.73, [108.05, 12.67]), "French control, declared restored south of the 16th parallel");
+    T.eq("Vietnam's story, 1945: the flags beside the caption", [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" "), "vn-1945.webp fr.webp");
+    T.eq("Vietnam's story, 1946: Huế", await tapAt(1946.97, HUE), "Fought over by France and the Viet Minh");
+    T.eq("Vietnam's story, 1954: Hanoi", await tapAt(1954.55, HANOI), "North Vietnam (the Democratic Republic of Vietnam)");
+    T.eq("Vietnam's story, 1954: Huế", await tapAt(1954.55, HUE), "The State of Vietnam (South Vietnam)");
+    T.eq("Vietnam's story, 1955: Saigon", await tapAt(1955.82, SAIGON), "The Republic of Vietnam (South Vietnam)");
+    T.eq("Vietnam's story, 1975: Saigon", await tapAt(1975.33, SAIGON), "The Republic of South Vietnam");
+    T.eq("Vietnam's story, 1976: Saigon", await tapAt(1976.0, SAIGON), "The Socialist Republic of Vietnam");
+    $("stQuit").click(); await T.W(200);
+  }
+  // Austria and Hungary's story: the dual monarchy's halves and Bosnia, the lands lost in 1918–1920, Burgenland, the
+  // Anschluss, Hungary's gains of 1938–1941, Austria's occupation zones (Upper Austria cut at the Danube) and 1955
+  if (items.some(i => i.id === "austriahungary")) {
+    await TL.story.start("austriahungary", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const VIENNA = [16.37, 48.21], BUDAPEST = [19.04, 47.5], SARAJEVO = [18.41, 43.86], KRAKOW = [19.94, 50.06], CLUJ = [23.6, 46.77],
+      EISENSTADT = [16.52, 47.85], CIS = "Austria (Cisleithania), the Austrian half of Austria-Hungary",
+      TRANS = "Hungary (Transleithania), the Hungarian half of Austria-Hungary", REGENCY = "The Kingdom of Hungary (a regency)",
+      GAIN = "Taken by Hungary, 1938–1941", SOVIET = "Austria: the Soviet zone";
+    T.eq("Austria and Hungary's story, 1867: Vienna", await tapAt(1867.43, VIENNA), CIS);
+    T.eq("Austria and Hungary's story, 1867: Kraków", await tapAt(1867.43, KRAKOW), CIS);
+    T.eq("Austria and Hungary's story, 1867: Budapest", await tapAt(1867.43, BUDAPEST), TRANS);
+    T.eq("Austria and Hungary's story, 1867: Zagreb", await tapAt(1867.43, [15.98, 45.81]), TRANS);
+    T.eq("Austria and Hungary's story, 1867: Cluj", await tapAt(1867.43, CLUJ), TRANS);
+    T.eq("Austria and Hungary's story, 1867: the flags beside the caption", [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" "), "habsburg.webp hu-1869.webp");
+    T.eq("Austria and Hungary's story, 1878: Sarajevo", await tapAt(1878.53, SARAJEVO), "Bosnia and Herzegovina, occupied by Austria-Hungary");
+    T.eq("Austria and Hungary's story, 1908: Sarajevo", await tapAt(1908.76, SARAJEVO), "Bosnia and Herzegovina, annexed by Austria-Hungary");
+    T.eq("Austria and Hungary's story, 1918: Prague", await tapAt(1918.88, [14.42, 50.09]), "Czechoslovakia (lost by Austria-Hungary)");
+    T.eq("Austria and Hungary's story, 1918: Kraków", await tapAt(1918.88, KRAKOW), "Poland (lost by Austria-Hungary)");
+    T.eq("Austria and Hungary's story, 1918: Cluj", await tapAt(1918.88, CLUJ), "Romania (lost by Austria-Hungary)");
+    T.eq("Austria and Hungary's story, 1918: Ljubljana", await tapAt(1918.88, [14.51, 46.06]), "The Kingdom of Serbs, Croats and Slovenes (lost by Austria-Hungary)");
+    T.eq("Austria and Hungary's story, 1918: Bolzano", await tapAt(1918.88, [11.35, 46.5]), "Italy (lost by Austria-Hungary)");
+    T.eq("Austria and Hungary's story, 1918: Vienna", await tapAt(1918.88, VIENNA), "Austria (the First Republic)");
+    T.eq("Austria and Hungary's story, 1918: Eisenstadt, still Hungary's", await tapAt(1918.88, EISENSTADT), "Hungary in revolution and war");
+    T.eq("Austria and Hungary's story, 1920: Budapest", await tapAt(1920.43, BUDAPEST), REGENCY);
+    T.eq("Austria and Hungary's story, 1921: Eisenstadt, now Austria's", await tapAt(1921.96, EISENSTADT), "Austria (the First Republic)");
+    T.eq("Austria and Hungary's story, 1921: Sopron, Hungary's by the vote", await tapAt(1921.96, [16.59, 47.68]), REGENCY);
+    T.eq("Austria and Hungary's story, 1938: Vienna", await tapAt(1938.2, VIENNA), "Part of Nazi Germany");
+    T.eq("Austria and Hungary's story, 1941: Lučenec, southern Slovakia", await tapAt(1941.5, [19.67, 48.33]), GAIN);
+    T.eq("Austria and Hungary's story, 1941: Khust", await tapAt(1941.5, [23.3, 48.17]), GAIN);
+    T.eq("Austria and Hungary's story, 1941: Vișeu de Sus, Maramureș", await tapAt(1941.5, [24.43, 47.71]), GAIN);
+    T.eq("Austria and Hungary's story, 1941: Novi Sad", await tapAt(1941.5, [19.83, 45.25]), GAIN);
+    T.eq("Austria and Hungary's story, 1945: Innsbruck", await tapAt(1945.52, [11.39, 47.27]), "Austria: the French zone");
+    T.eq("Austria and Hungary's story, 1945: Salzburg", await tapAt(1945.52, [13.04, 47.8]), "Austria: the American zone");
+    T.eq("Austria and Hungary's story, 1945: Graz", await tapAt(1945.52, [15.44, 47.07]), "Austria: the British zone");
+    T.eq("Austria and Hungary's story, 1945: St. Pölten", await tapAt(1945.52, [15.63, 48.2]), SOVIET);
+    T.eq("Austria and Hungary's story, 1945: Freistadt, north of the Danube", await tapAt(1945.52, [14.5, 48.51]), SOVIET);
+    T.eq("Austria and Hungary's story, 1945: Eisenstadt", await tapAt(1945.52, EISENSTADT), SOVIET);
+    T.eq("Austria and Hungary's story, 1945: Vienna", await tapAt(1945.52, VIENNA), "Vienna, divided among the four powers");
+    T.eq("Austria and Hungary's story, 1949: Budapest", await tapAt(1949.63, BUDAPEST), "The Hungarian People's Republic");
+    T.eq("Austria and Hungary's story, 1955: Vienna", await tapAt(1955.0, VIENNA), "Austria (the Second Republic)");
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

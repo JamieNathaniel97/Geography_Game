@@ -228,7 +228,8 @@
       sub: st === "held" ? `${asNow || part} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it`
         : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${T.whose} in ${y}`,
       rows: heldRows.concat([["Gained from", pr.from],
-        ["Annexed", pr.annexed ? `${pr.annexed} (not recognised by most countries)` : ""]]),
+        ["Annexed", pr.annexed
+          ? `${pr.annexed}${pr.annexed_to ? `–${pr.annexed_to}` : ""} (not recognised by most countries)` : ""]]),
       note: T.note || "",
     });
   }
