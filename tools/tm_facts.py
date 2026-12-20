@@ -1,6 +1,8 @@
 """Turkmenistan's 5 regions and Ashgabat (Turkmenistan_plan.md): the config for tools/build_country.py and the Learning card
-facts. Arkadag (a new city with regional status since 2023, Ahal's seat) isn't drawn: OpenStreetMap has no outline for it
-yet, and the 2022 census counts it inside Ahal (567 people); a line on Ahal's card (the batch file allows building 6).
+facts. Arkadag (a new city, Ahal's seat from 20 December 2022, a "city of national importance" by a 2023 law) isn't a part
+of its own: it is a city of Ahal province (Wikipedia, "Arkadag" and "Regions of Turkmenistan"), and the 2022 census counts
+it inside Ahal (567 people); a line on Ahal's card. (OpenStreetMap has had an outline for it since 2026, relation 15654588,
+but it stays inside Ahal, checked 2026-12-20: see jobs/v26_v33_decisions.md.)
 Card fact fields: see tools/at_facts.py; Turkmenistan's own three: desert (desert or crater), silk (ancient Silk Road city),
 horse (horse, carpet or gas). Written from general knowledge and the downloaded Wikipedia articles
 (tools/downloads/tm/wiki/); facts not found are left out.
@@ -49,7 +51,7 @@ FACTS = {
               club="FC Ahal and Altyn Asyr", landmark="The white marble city: the Neutrality Monument and the Independence Monument", historic="Rebuilt after the 1948 earthquake, which destroyed the city",
               known="Ashgabat, the capital, with the most white marble buildings in the world (Guinness record)", silk="Nisa, the early Parthian capital, now inside the city (UNESCO)",
               horse="The Akhal-Teke horse, on the national emblem", unesco="Parthian Fortresses of Nisa"),
-    "A": dict(known="The Kopet Dag foothills and Arkadag, the new city that became Ahal's seat in 2023",
+    "A": dict(known="The Kopet Dag foothills and Arkadag, the new city that became Ahal's seat in 2022",
               desert="The Darvaza gas crater (\"Door to Hell\"), burning since 1971", horse="The Akhal-Teke horse, bred in the Ahal oasis", wonder="The Kow Ata underground lake"),
     "M": dict(known="Mary and the Murghab oasis", silk="Ancient Merv, one of the largest cities in the world in the 12th century (UNESCO)", unesco="State Historical and Cultural Park \"Ancient Merv\"",
               horse="The Galkynysh gas field, one of the largest in the world", desert="The Karakum desert"),

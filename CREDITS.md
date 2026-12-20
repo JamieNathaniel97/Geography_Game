@@ -23,6 +23,9 @@ no warranty, no liability of WWF and the other owners.
 - Andorra la Vella's coat of arms (Andorra's map, its card and games 5 and 6): "Emblem of Andorra la Vella" by Heralder,
   Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), shown as a smaller WebP. Credited
   on the map; approved by the user on 2026-12-20.
+- Ngiwal's state flag (Palau's map, its card and games 5 and 6): "Flag of Ngiwal" by Meeepmep, Wikimedia Commons,
+  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), drawn from the Palau government's Ngiwal page; shown as a
+  smaller WebP. Credited on the map; approved by the user on 2026-12-20 (as for Andorra).
 
 ## Others
 

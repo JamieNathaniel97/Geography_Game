@@ -1,7 +1,9 @@
 """Kiribati's 3 island groups (Kiribati_plan.md): the config for tools/build_country.py and the Learning card facts.
 The Gilbert Islands (with Banaba), the Phoenix Islands and the Line Islands, across 4,000 km and the 180th meridian (the map
-runs from 169°E to about 203°E, centred on 186°E); each group gets an oval. (geoBoundaries draws only Kanton of the Phoenix
-group and only the northern Line Islands; the uninhabited others are left out.)
+runs from 169°E to about 210°E, centred on 189.5°E); each group gets ovals. (geoBoundaries draws only Kanton of the Phoenix
+group and only the northern Line Islands; tools/ki_groups.py adds the uninhabited others from the coastline file, GSHHG,
+as the user asked on 2026-12-20: the Phoenix group's oval is wider, and the Line group has two more, round Malden and
+Starbuck and round Vostok, Caroline and Flint.)
 Card fact fields: see tools/at_facts.py; the batch's three for every small Pacific state: reef (atoll, lagoon or reef), history
 (World War II or nuclear history, or an ancient site), life (island life or the threat from the sea). Written from general
 knowledge and the downloaded Wikipedia articles (tools/downloads/ki/wiki/); facts not found are left out.
@@ -14,8 +16,8 @@ source (hectares, as km²). No games 5 and 6 (no flags).
 """
 
 A3, A2 = "KIR", "KI"
-WINDOW = (168.5, -5.5, 204.0, 6.5)
-DETAIL = (169.0, -3.5, 203.5, 5.0)
+WINDOW = (168.5, -12.5, 211.5, 6.5)
+DETAIL = (169.0, -12.0, 211.0, 5.5)
 POP_SOURCE, POP_YEAR, TOTAL = "National Statistics Office, 2020 census", "2020", 119438
 FLAGS = "no-flags"
 CONT = "Oceania"
@@ -23,7 +25,8 @@ FILL_A3 = False
 NO_GREY = True
 DETAIL_LAND = "parts"   # (the shoreline file stops at 180°)
 SHAPES = dict(file="groups.geojson", name="name", groups={"G": ["Gilbert Islands"], "P": ["Phoenix Islands"], "L": ["Line Islands"]})
-ISLES = [("G", (174.75, 0.4), 2.4, 3.4), ("G", (169.53, -0.86), 0.35, 0.35), ("P", (187.6, -3.6), 1.9, 1.4), ("L", (201.2, 3.2), 1.9, 1.9)]
+ISLES = [("G", (174.75, 0.4), 2.4, 3.4), ("G", (169.53, -0.86), 0.35, 0.35), ("P", (187.4, -3.7), 2.3, 1.4), ("L", (201.2, 3.2), 1.9, 1.9),
+         ("L", (204.6, -4.8), 0.9, 1.3), ("L", (208.7, -10.6), 1.5, 1.2)]
 CAP_LL = {"South Tarawa": [173.015, 1.330], "Kanton": [188.290, -2.810], "London": [202.530, 1.985]}
 
 K = "Island group"

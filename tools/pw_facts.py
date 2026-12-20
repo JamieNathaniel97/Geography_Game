@@ -8,7 +8,8 @@ Shapes: Natural Earth's 16 (public domain; geoBoundaries' PLW ADM1 agrees).
 Names: English (the Palauan spellings).
 Populations: the Bureau of Budget and Planning, the 2020 census (13 April; via citypopulation.de); they add up to 17,413 (the
 census total, 17,614, also counts 173 people abroad and 28 of unknown residence). Areas: the same source.
-No games 5 and 6: 15 of the 16 state flags are on Commons (Ngiwal's isn't); the 15 show on their cards.
+Flags: all 16 from Commons. Ngiwal's (added 2026-12-20) is "Flag of Ngiwal.png" by Meeepmep, CC BY-SA 4.0, drawn from the
+Palau government's state page; credited on the map (js/app.js) and in CREDITS.md.
 """
 
 A3, A2 = "PLW", "PW"

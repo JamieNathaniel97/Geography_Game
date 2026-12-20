@@ -1,0 +1,1 @@
+{"type":"FeatureCollection","features":[{"type":"Feature","id":"KI-P","geometry":{"type":"Polygon","q":[[1892858,-37170,38,-38,8,-34,-22,-20,-32,8,-46,62,12,30,42,-8]],"s":4}}],"coast":{"type":"LineString","q":[1892816,-37162,42,-8,38,-38,8,-34,-22,-20,-32,8,-46,62,12,30],"s":4},"borders":{"type":"MultiLineString","q":[],"s":0}}

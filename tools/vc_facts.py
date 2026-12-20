@@ -9,7 +9,9 @@ Names: English, "Saint" and "St." both accepted.
 Populations: the Statistical Office, the 2023 census (15 June), household population by census division (via
 citypopulation.de), summed into the parishes: St George = Kingstown, its suburbs and Calliaqua; Charlotte = Georgetown,
 Colonarie, Sandy Bay, Bridgetown and Marriaqua (a judgement call from the 2000 parish figures: with Marriaqua, Charlotte's
-2012 divisions come to its 2000 size); St Andrew = Layou; St David = Chateaubelair; St Patrick = Barrouallie; the Grenadines
+2012 divisions come to its 2000 size; checked 2026-12-20: the census has no parish figures, and Marriaqua, Kingstown, its
+suburbs and Layou each straddle two parishes (Statoids, from the 2001 census report), so only the Grenadines and St David
+are exact: the other four cards say "2023 estimate"); St Andrew = Layou; St David = Chateaubelair; St Patrick = Barrouallie; the Grenadines
 = the Northern and Southern Grenadines. They add up to 108,764 (the census total, 109,296, also counts 532 people in
 institutions). Areas: the parishes list article. No games 5 and 6 (no flags).
 """
@@ -17,7 +19,7 @@ institutions). Areas: the parishes list article. No games 5 and 6 (no flags).
 A3, A2 = "VCT", "VC"
 WINDOW = (-61.6, 12.45, -60.95, 13.45)
 DETAIL = (-61.5, 12.5, -61.05, 13.4)
-POP_SOURCE, POP_YEAR, TOTAL = "Statistical Office, 2023 census (household population)", "2023", 108764
+POP_SOURCE, POP_YEAR, TOTAL = "Statistical Office, 2023 census (household population by census division; parish totals approximate)", "2023", 108764
 FLAGS = "no-flags"
 CONT = "North America"
 ISLES = [("06", (-61.3, 12.78), 0.16, 0.3)]   # the Grenadines
@@ -33,11 +35,11 @@ def P(name, seat, pop, area, *names, capAlt=(), **kw):
 
 
 PARTS = {
-    "04": P("Saint George", "Kingstown", 52955, 52),
-    "01": P("Charlotte", "Georgetown", 30219, 149),
+    "04": P("Saint George", "Kingstown", 52955, 52, popYear="2023 estimate"),
+    "01": P("Charlotte", "Georgetown", 30219, 149, popYear="2023 estimate"),
     "06": P("Grenadines", "Port Elizabeth", 8722, 43, "The Grenadines", "Grenadines Parish"),
-    "02": P("Saint Andrew", "Layou", 6344, 29),
-    "05": P("Saint Patrick", "Barrouallie", 5624, 37),
+    "02": P("Saint Andrew", "Layou", 6344, 29, popYear="2023 estimate"),
+    "05": P("Saint Patrick", "Barrouallie", 5624, 37, popYear="2023 estimate"),
     "03": P("Saint David", "Chateaubelair", 4900, 80),
 }
 
