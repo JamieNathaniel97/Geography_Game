@@ -612,8 +612,9 @@
     li: { a3: "LIE", name: "Liechtenstein", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "liechtenstein", count: 11, lang: "German", emblems: true,
       groups: [["ob", "Oberland"], ["ub", "Unterland"]],
       specials: [["Castle", "castle"], ["Oberland or Unterland", "region"], ["Industry or finance", "industry"]] },
-    // Andorra: 7 parishes (Natural Earth); no flag games (6 of 7 coats of arms)
-    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, noFlags: true, lang: "Catalan",
+    // Andorra: 7 parishes (Natural Earth); games 5 and 6 use their coats of arms (Andorra la Vella's CC BY-SA, credited)
+    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, lang: "Catalan", emblems: true,
+      credit: "Andorra la Vella's coat of arms: Heralder, CC BY-SA 4.0, via Wikimedia Commons.",
       specials: [["Ski area or mountain", "ski"], ["Church or historic house", "church"], ["Shopping or tourism", "shop"]] },
     // San Marino: 9 castelli (geoBoundaries); games 5 and 6 use their coats of arms
     sm: { a3: "SMR", name: "San Marino", noun: "castello", nouns: "castelli", Nouns: "Castelli", style: "sanmarino", count: 9, lang: "Italian", emblems: true,
