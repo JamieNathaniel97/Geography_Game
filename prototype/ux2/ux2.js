@@ -12,6 +12,10 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const UX = (window.UX = {});
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  // hooks for a page that restyles the shared screens (mix.html): UX.on("ask" | "answer" | "end", f). Unused by R, H, M, K
+  const hooks = {};
+  UX.on = (ev, f) => (hooks[ev] = hooks[ev] || []).push(f);
+  const emit = (ev, d) => (hooks[ev] || []).forEach(f => { try { f(d); } catch (e) { console.error(e); } });
   let VERSION = "?", stack = [], sheetOpen = false, ignorePop = false;
 
   // ---------- settings (per example, kept on the phone) ----------
@@ -71,7 +75,7 @@
   UX.log = log;
   document.addEventListener("click", e => {
     const el = e.target.closest("button, a, summary, [data-log], .land, .ring");
-    if (!el || el.closest(".uxpanel, .uxtasks")) return;
+    if (!el || el.closest(".uxpanel, .uxtasks, .mxpanel, .mxtab")) return; // (the test helpers' own buttons aren't the app's)
     log("tap", el.dataset.log || (el.classList.contains("land") || el.classList.contains("ring") ? "map: " + (el.dataset.iso || "?") : (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim()) || el.className);
   }, true);
 
@@ -168,6 +172,7 @@
   const BOX = { europe: [[-26, 33], [50, 72]], asia: [[24, -12], [150, 62]], africa: [[-27, -37], [60, 38]], namerica: [[-170, 5], [-50, 75]],
     samerica: [[-93, -57], [-33, 14]], oceania: [[110, -50], [-148, 22]] };
   const CONT = { europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
+  UX.BOX = BOX; UX.CONT = CONT;
   UX.NAMES = { world: "the world", europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
   UX.inRegion = (c, region) => !region || region === "world" || (c.cont || []).includes(CONT[region]);
   const R = 12; // a tiny country's circle, in screen px
@@ -191,10 +196,12 @@
       const w = this.w = Math.max(280, el.clientWidth), h = this.h = Math.max(300, el.clientHeight);
       const proj = this.proj = d3.geoPatterson();
       const box = BOX[o.region];
+      // room kept clear at the top and bottom, for a question and buttons floating over the map (mix.html; 0 elsewhere)
+      const ins = this.ins = Object.assign({ t: 0, b: 0 }, UX.mapInset ? UX.mapInset(el) : {});
       if (o.region === "oceania") proj.rotate([-160, 0]);
       if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
-        proj.fitExtent([[6, 6], [w - 6, h - 6]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
-      else proj.fitExtent([[4, 4], [w - 4, h - 4]], { type: "Sphere" });
+        proj.fitExtent([[6, 6 + ins.t], [w - 6, h - 6 - ins.b]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
+      else proj.fitExtent([[4, 4 + ins.t], [w - 4, h - 4 - ins.b]], { type: "Sphere" });
       const path = this.path = d3.geoPath(proj);
       // zoom in until a degree of the earth is 40 px (16x for a continent; much more for the whole world, where at 16x
       // Rwanda is still only 35 px across)
@@ -272,10 +279,11 @@
       const x0 = d3.min(cl.m, d => d.x), x1 = d3.max(cl.m, d => d.x), y0 = d3.min(cl.m, d => d.y), y1 = d3.max(cl.m, d => d.y), pad = 70;
       let k = Math.min((this.w - 2 * pad) / Math.max(x1 - x0, 1e-6), (this.h - 2 * pad) / Math.max(y1 - y0, 1e-6));
       k = Math.min(this.kmax, Math.max(this.t.k * 2, k));
-      const t = d3.zoomIdentity.translate(this.w / 2 - (x0 + x1) / 2 * k, this.h / 2 - (y0 + y1) / 2 * k).scale(k);
+      const t = d3.zoomIdentity.translate(this.w / 2 - (x0 + x1) / 2 * k, this.cy() - (y0 + y1) / 2 * k).scale(k);
       this.svg.transition().duration(500).call(this.zoom.transform, t);
     }
     setRegion(region) { if (this.o.region === region) return; this.o.region = region; this.t = d3.zoomIdentity; this.state = {}; this.build(); }
+    cy() { return (this.h + this.ins.t - this.ins.b) / 2; } // (the middle of the part of the map not under a floating question)
     zoomBy(f) { this.svg.transition().duration(300).call(this.zoom.scaleBy, f); }
     // the screen position of a map point
     scr(xy) { return [xy[0] * this.t.k + this.t.x, xy[1] * this.t.k + this.t.y]; }
@@ -384,7 +392,7 @@
       if (inf.b && inf.size > 0) { const [[x0, y0], [x1, y1]] = inf.b; k = Math.max(1, 0.5 / Math.max((x1 - x0) * pad / this.w, (y1 - y0) * pad / this.h)); }
       else k = this.kmax / 2;
       k = Math.min(k, Math.max(10, this.kmax * 0.6));
-      const t = d3.zoomIdentity.translate(this.w / 2 - inf.xy[0] * k, this.h / 2 - inf.xy[1] * k).scale(k);
+      const t = d3.zoomIdentity.translate(this.w / 2 - inf.xy[0] * k, this.cy() - inf.xy[1] * k).scale(k);
       this.svg.transition().duration(700).call(this.zoom.transform, t);
     }
     home() { this.svg.transition().duration(500).call(this.zoom.transform, d3.zoomIdentity); }
@@ -463,6 +471,7 @@
       if (a.kind === "name") { map.set(a.c, "sel"); map.flyTo(a.c, 4); const inp = sec.querySelector(".nameinput"); inp.value = ""; }
       if (G.first && G.q === 0) { coach.hidden = false; coach.innerHTML = `<span>👆</span><span>${kids ? "Tap the right place on the map!" : a.kind === "name" ? "The yellow country is the one to name. Type its name and press OK." : "<b>Tap the country on the map.</b> Tiny countries have a circle. Tap a circle with a number to zoom in."}</span>`; }
       say(kids ? kidsAsk(a) : "");
+      emit("ask", { a, q: G.q, n: asks.length, ask, sec });
       clearTimeout(nudge);
       nudge = setTimeout(() => { if (asks[G.q] !== a) return; const sub = a.c && a.c.info && a.c.info.sub; const where = !sub ? "" : a.kind === "find" ? `${a.name} is in ${sub}. ` : `It's in ${sub}. `;
         coach.hidden = false; coach.innerHTML = `<span>💡</span><span>${esc(kids ? `Look carefully! ${a.kind === "continent" ? "" : where}` : where)}${kids ? "" : "Pinch or tap <b>+</b> to zoom in, or tap <b>Hint</b>."}</span>`; say(kids ? "Look carefully!" : ""); }, 7000);
@@ -490,13 +499,16 @@
       ask.className = "ask " + (ok ? "ok" : "no");
       ask.textContent = ok ? (kids ? "✓ Great job! ⭐" : `✓ Right: ${a.kind === "continent" ? a.cont : a.name}`) : a.kind === "name" ? `✗ It's ${a.name}` : (kids ? `✗ Good try! That was ${c.name}. ${a.name} is the ✓ one.` : `✗ That was ${c.name}. ${a.name} is marked ✓`);
       say(ask.textContent.replace(/[✓✗]/g, ""));
+      emit("answer", { ok, a, got: c, ask, sec, wait: ok ? 1100 : 2600 });
       setTimeout(() => { G.busy = false; if (a.kind === "continent") map.clear(); if (a.kind !== "name") map.home(); next(); }, ok ? 1100 : 2600);
     }
     G.answer = answer;
     sec.querySelector("[data-hint]").onclick = () => { const a = asks[G.q]; if (!a || !a.c) return; G.hinted = true; map.flyTo(a.c, 9); coach.hidden = false; coach.innerHTML = `<span>💡</span><span>It's somewhere here${a.c.info && a.c.info.sub ? ", in " + esc(a.c.info.sub) : ""}.</span>`; };
     sec.querySelector("[data-skip]").onclick = () => { const a = asks[G.q]; if (!a || G.busy) return; G.results.push({ a, got: null, ok: false, skipped: true }); dots[G.q].classList.add("no"); dots[G.q].textContent = "–";
       if (a.c) { map.set(a.c, "good"); map.mark(a.c, "good", "✓ " + a.name); map.pulse(a.c); map.flyTo(a.c); }
-      ask.className = "ask no"; ask.textContent = `Skipped: ${a.name}${a.c ? " is marked ✓" : ""}`; G.busy = true; setTimeout(() => { G.busy = false; map.home(); next(); }, 1800); };
+      ask.className = "ask no"; ask.textContent = `Skipped: ${a.name}${a.c ? " is marked ✓" : ""}`;
+      emit("answer", { ok: false, skipped: true, a, got: null, ask, sec, wait: 1800 });
+      G.busy = true; setTimeout(() => { G.busy = false; map.home(); next(); }, 1800); };
     const ok = sec.querySelector("[data-ok]");
     if (ok) { const inp = sec.querySelector(".nameinput");
       const check = () => { const a = asks[G.q]; if (!a || !inp.value.trim()) return; const good = [a.c.name, ...(a.c.names || [])].some(x => norm(x) === norm(inp.value)); answer(good ? a.c : null, good); };
@@ -510,9 +522,9 @@
   // ---------- the end of a game, review ----------
   UX.end = g => {
     const res = g.results, n = res.filter(r => r.ok).length, missed = res.filter(r => !r.ok && r.a.c);
-    const key = "gqux2.best." + VERSION + "." + (g.cfg.label || "") + "." + (g.cfg.region || ""), best = +localStorage.getItem(key) || 0, isBest = n > best;
+    const key = "gqux2.best." + VERSION + "." + (g.cfg.label || "") + "." + (g.cfg.region || ""), best = +localStorage.getItem(key) || 0, isBest = !g.demo && n > best;
     if (isBest) localStorage.setItem(key, n);
-    const plays = JSON.parse(localStorage.getItem("gqux2.plays." + VERSION) || "[]"); plays.push({ label: g.cfg.label, region: g.cfg.region, n, of: res.length, t: Date.now() }); localStorage.setItem("gqux2.plays." + VERSION, JSON.stringify(plays.slice(-50)));
+    if (!g.demo) { const plays = JSON.parse(localStorage.getItem("gqux2.plays." + VERSION) || "[]"); plays.push({ label: g.cfg.label, region: g.cfg.region, n, of: res.length, t: Date.now() }); localStorage.setItem("gqux2.plays." + VERSION, JSON.stringify(plays.slice(-50))); }
     const sec = $('section[data-screen="results"]');
     const praise = g.kids ? (n === res.length ? "Amazing! ⭐⭐⭐" : n ? "Well done! ⭐" : "Good try! Let's play again!")
       : n === res.length ? "Perfect!" + (isBest ? " New best 🎉" : "") : n ? `You found ${n}, and now you know where ${res.length - n} more ${res.length - n === 1 ? "is" : "are"}.${isBest ? " New best 🎉" : ""}` : "Now you know where they are: try them again.";
@@ -525,6 +537,7 @@
     prac.onclick = () => UX.play({ ...g.cfg, only: missed.map(r => r.a.c.iso), label: (g.cfg.label || "") + ": practice" });
     sec.querySelectorAll(".answers li").forEach(li => li.onclick = () => UX.review(g, +li.dataset.i));
     UX.go("results", true);
+    emit("end", { g, n, of: res.length, praise, isBest, missed, sec });
   };
   UX.review = async (g, i) => {
     const sec = $('section[data-screen="review"]'), box = sec.querySelector(".rvmap");

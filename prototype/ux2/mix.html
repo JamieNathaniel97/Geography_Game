@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-look="classic"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gaia Quest example M+: mix and match</title><link rel="stylesheet" href="ux2.css"><link rel="stylesheet" href="mix.css"></head>
+<body><div class="mxbg" aria-hidden="true"></div><div class="app">
+<!-- M+ (mix and match): example M (today's structure with the audit's fixes, m.html) with a Variants panel that switches
+     each part on its own: the look, the title, how a game is chosen, where Play / Learn / Earth and Help / Settings sit,
+     the game screen, progress, right-or-wrong feedback, the zoom buttons, the end screen, text size and motion. The menu
+     below is drawn by mix.js for the chosen variants; the game, end screen and the rest come from ux2.js. -->
+<section data-screen="menu">
+  <div class="top mtop"></div>
+  <div class="mhero" hidden></div>
+  <div class="msec"></div>
+  <div data-pane="play" class="playpane"></div>
+  <div data-pane="learn" hidden>
+    <div class="infocard"><span class="ic">📖</span><div><b>Learn about the world</b><small>No score and no clock: tap any country on the map to read about it.</small></div></div>
+    <button type="button" class="go" data-go="learn">Open the map</button>
+  </div>
+  <div data-pane="earth" hidden>
+    <div class="infocard"><span class="ic">🌋</span><div><b>Earth</b><small>Plates, volcanoes, oceans, the ice age, and Rewind to Pangea.</small></div></div>
+    <button type="button" class="go" onclick="UX.soon('Earth mode')">Open Earth mode</button>
+  </div>
+  <div class="mfoot"></div>
+</section>
+<section data-screen="more">
+  <div class="top"><button type="button" class="back">‹ Back</button><h1>More games</h1></div>
+  <div class="sectionlabel">History</div>
+  <div class="opts"><button type="button" class="opt" onclick="UX.go('tm')"><b>⏳ Time machine</b><small>The world's states and empires in any year</small></button>
+    <button type="button" class="opt" onclick="UX.go('history')"><b>👑 Famous people</b><small>Where were they born?</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Famous battles')"><b>⚔️ Famous battles</b><small>Where were they fought?</small></button></div>
+  <div class="sectionlabel">World features</div>
+  <div class="opts"><button type="button" class="opt" onclick="UX.soon('Lakes')"><b>🏔️ Lakes</b><small>Find the lakes of the world</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Landmarks')"><b>🗽 Landmarks</b><small>Famous places, from photos</small></button>
+    <button type="button" class="opt" onclick="UX.soon('Airport codes')"><b>✈️ Airport codes</b><small>LHR, JFK, NRT...</small></button></div>
+</section>
+</div>
+<nav class="tabbar mxbar" hidden></nav>
+<script src="../../vendor/d3.min.js"></script><script src="../../vendor/topojson-client.min.js"></script><script src="../../vendor/d3-geo-projection.min.js"></script>
+<script src="ux2.js"></script>
+<script src="mix.js"></script>
+</body></html>
