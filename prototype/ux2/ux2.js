@@ -169,12 +169,27 @@
     list.forEach(c => { if (!c.feature && c.ll) { c.feature = { type: "Feature", id: c.id, geometry: { type: "Point", coordinates: [c.ll[1], c.ll[0]] }, c }; } });
     return { feats, list, byIso: Object.fromEntries(list.map(c => [c.iso, c])) };
   })());
+  // one country's own map (mix.html's country games): the app's state files, on the country's own projection
+  let USA = null;
+  UX.usa = () => USA || (USA = (async () => {
+    const [topo, list] = await Promise.all([fetch("../../data/us-states.json").then(r => r.json()), fetch("../../data/states.json").then(r => r.json())]);
+    const byId = {}; list.forEach(c => { byId[c.id] = c; c.flagSrc = `../../data/flags/us/${c.iso}.webp`; c.info = Object.assign({}, c.info, { area: c.info && c.info.areaSqMi ? Math.round(c.info.areaSqMi * 2.59) : 0 }); });
+    const feats = topo.objects.states.geometries.map(g => ({ type: "Feature", id: g.id, geometry: topojson.feature(topo, g).geometry, c: byId[g.id] || null }));
+    feats.forEach(f => { if (f.c) f.c.feature = f; });
+    return { feats, list, byIso: Object.fromEntries(list.map(c => [c.iso, c])) };
+  })());
+  // a region that's a country's own map: how to load it, project it and name its parts
+  const LOCAL = { usa: { load: () => UX.usa(), proj: () => d3.geoAlbersUsa(), noun: "state", label: "Map of the United States" } };
+  UX.LOCAL = LOCAL;
+  UX.dataFor = region => (LOCAL[region] ? LOCAL[region].load() : UX.world());
+  UX.noun = region => (LOCAL[region] ? LOCAL[region].noun : "country");
+  UX.flagSrc = c => c.flagSrc || `../../data/flags/${c.iso}.webp`;
   const BOX = { europe: [[-26, 33], [50, 72]], asia: [[24, -12], [150, 62]], africa: [[-27, -37], [60, 38]], namerica: [[-170, 5], [-50, 75]],
     samerica: [[-93, -57], [-33, 14]], oceania: [[110, -50], [-148, 22]] };
   const CONT = { europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
   UX.BOX = BOX; UX.CONT = CONT;
   UX.NAMES = { world: "the world", europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
-  UX.inRegion = (c, region) => !region || region === "world" || (c.cont || []).includes(CONT[region]);
+  UX.inRegion = (c, region) => !region || region === "world" || !!LOCAL[region] || (c.cont || []).includes(CONT[region]);
   const R = 12; // a tiny country's circle, in screen px
   const SMALL_KM2 = 25000; // countries smaller than this (micro-states, small islands, Luxembourg, Cyprus...) get a circle
   const ringOn = (d, k) => d.ring && (d.pt || d.size * k < 24); // ...while they're under 24 px on screen
@@ -188,27 +203,30 @@
       this.el = el; this.o = o || {}; this.t = d3.zoomIdentity;
       el.classList.add("mapwrap");
       el.innerHTML = `<div class="maploading">Loading the map…</div>`;
-      this.ready = UX.world().then(W => { this.W = W; this.build(); return this; });
+      this.ready = UX.dataFor(this.o.region).then(W => { this.W = W; this.build(); return this; });
     }
     build() {
       const el = this.el, o = this.o, W = this.W;
       el.innerHTML = "";
       const w = this.w = Math.max(280, el.clientWidth), h = this.h = Math.max(300, el.clientHeight);
-      const proj = this.proj = d3.geoPatterson();
+      const loc = LOCAL[o.region];
+      const proj = this.proj = loc ? loc.proj() : d3.geoPatterson();
       const box = BOX[o.region];
       // room kept clear at the top and bottom, for a question and buttons floating over the map (mix.html; 0 elsewhere)
       const ins = this.ins = Object.assign({ t: 0, b: 0 }, UX.mapInset ? UX.mapInset(el) : {});
       if (o.region === "oceania") proj.rotate([-160, 0]);
-      if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
+      if (loc) proj.fitExtent([[10, 10 + ins.t], [w - 10, h - 10 - ins.b]], { type: "FeatureCollection", features: W.feats });
+      else if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
         proj.fitExtent([[6, 6 + ins.t], [w - 6, h - 6 - ins.b]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
       else proj.fitExtent([[4, 4 + ins.t], [w - 4, h - 4 - ins.b]], { type: "Sphere" });
       const path = this.path = d3.geoPath(proj);
       // zoom in until a degree of the earth is 40 px (16x for a continent; much more for the whole world, where at 16x
       // Rwanda is still only 35 px across)
       this.kmax = Math.max(16, Math.round(40 / (proj.scale() * Math.PI / 180)));
-      const svg = this.svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "World map");
+      const svg = this.svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", loc ? loc.label : "World map");
       const g = this.g = svg.append("g");
-      g.append("path").attr("d", path({ type: "Sphere" })).attr("fill", "var(--sea)");
+      if (loc) g.append("rect").attr("x", -w).attr("y", -h).attr("width", 3 * w).attr("height", 3 * h).attr("fill", "var(--sea)");
+      else g.append("path").attr("d", path({ type: "Sphere" })).attr("fill", "var(--sea)");
       const inPool = c => !!c && (!o.pool || o.pool.has(c.iso));
       this.inPool = inPool;
       const polys = W.feats.filter(f => f.geometry.type !== "Point");
@@ -415,7 +433,8 @@
   UX.play = async (cfg, replace) => {
     UX.last = cfg;
     const sec = $('section[data-screen="game"]');
-    const W = await UX.world();
+    const W = await UX.dataFor(cfg.mode === "continent" || cfg.mode === "history" ? "world" : cfg.region);
+    const noun = UX.noun(cfg.region), typed = ["name", "namecap", "nameflag"].includes(cfg.mode), shows = cfg.mode === "name" || cfg.mode === "namecap"; // (shows: the one to name is lit on the map)
     const kids = !!cfg.kids, n = cfg.n || (kids ? 3 : 5);
     let pool, asks;
     if (cfg.mode === "continent") {
@@ -443,7 +462,7 @@
         <div class="ask"></div><div class="dots">${asks.map(() => "<i></i>").join("")}</div></div>
       <div class="mapzone"><div class="gm"></div><div class="coach" hidden></div></div>
       <div class="gamebtns"><button type="button" class="tbtn" data-hint>💡 Hint</button><button type="button" class="tbtn" data-skip>Skip ›</button></div>
-      ${cfg.mode === "name" ? `<div class="pad" style="margin-top:8px;display:flex;gap:8px"><input class="nameinput" placeholder="Type the country's name" style="flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:var(--panel);color:var(--fg)" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="tbtn" data-ok>OK</button></div>` : ""}`;
+      ${typed ? `<div class="pad" style="margin-top:8px;display:flex;gap:8px"><input class="nameinput" placeholder="${cfg.mode === "namecap" ? "Type the capital" : `Type the ${noun}'s name`}" style="flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:var(--panel);color:var(--fg)" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="tbtn" data-ok>OK</button></div>` : ""}`;
     const gm = sec.querySelector(".gm");
     if (replace) { UX.closeSheet(true); UX.go("game", true); } else UX.go("game");
     const map = new Map2(gm, { region: cfg.mode === "continent" || cfg.mode === "history" ? "world" : cfg.region, pool, onPick: c => answer(c), plain: () => G && G.first && G.q === 0, // (the teaching question: no close-up yet)
@@ -453,8 +472,9 @@
     const ask = sec.querySelector(".ask"), coach = sec.querySelector(".coach"), dots = [...sec.querySelectorAll(".dots i")];
     coach.onclick = () => { coach.hidden = true; }; // (a tap puts the tip away)
     let nudge = null, clock = null;
-    const sayAsk = a => a.kind === "capital" ? `Tap the country whose capital is ${a.c.capitals[0]}` : a.kind === "flag" ? "Tap the country with this flag"
-      : a.kind === "history" ? `Where was ${a.who} born? Tap the country` : a.kind === "continent" ? `Tap ${a.cont}` : a.kind === "name" ? "What is this country called? Type it below" : `Tap ${a.name} on the map`;
+    const sayAsk = a => a.kind === "capital" ? `Tap the ${noun} whose capital is ${a.c.capitals[0]}` : a.kind === "flag" ? `Tap the ${noun} with this flag`
+      : a.kind === "history" ? `Where was ${a.who} born? Tap the country` : a.kind === "continent" ? `Tap ${a.cont}` : a.kind === "name" ? `What is this ${noun} called? Type it below`
+      : a.kind === "namecap" ? `What is the capital of ${a.name}?` : a.kind === "nameflag" ? `Whose flag is this? Type the ${noun}` : `Tap ${a.name} on the map`;
     function say(t) { if (t && kids && prefs.sound) UX.speak(t); }
     function miss(icon, t) { if (G.busy) return; coach.hidden = false; coach.innerHTML = `<span>${icon}</span><span>${esc(t)}</span>`; say(t); }
     const kidsAsk = a => !kids ? sayAsk(a) : a.kind === "find" ? `Where is ${a.name}?` : a.kind === "flag" ? "Which country has this flag? Tap it!" : sayAsk(a);
@@ -465,11 +485,11 @@
     function setAsk() {
       const a = asks[G.q];
       if (perCont) { map.setRegion(regionOf(a.c)); sec.querySelector(".what span").textContent = "In " + UX.NAMES[regionOf(a.c)]; }
-      ask.className = "ask"; ask.innerHTML = (a.kind === "flag" ? `<img class="flagq" src="../../data/flags/${a.c.iso}.webp" alt="A flag">` : "") + esc(kidsAsk(a));
+      ask.className = "ask"; ask.innerHTML = (a.kind === "flag" || a.kind === "nameflag" ? `<img class="flagq" src="${UX.flagSrc(a.c)}" alt="A flag">` : "") + esc(kidsAsk(a));
       dots.forEach((d, i) => d.classList.toggle("now", i === G.q));
       coach.hidden = true;
-      if (a.kind === "name") { map.set(a.c, "sel"); map.flyTo(a.c, 4); const inp = sec.querySelector(".nameinput"); inp.value = ""; }
-      if (G.first && G.q === 0) { coach.hidden = false; coach.innerHTML = `<span>👆</span><span>${kids ? "Tap the right place on the map!" : a.kind === "name" ? "The yellow country is the one to name. Type its name and press OK." : "<b>Tap the country on the map.</b> Tiny countries have a circle. Tap a circle with a number to zoom in."}</span>`; }
+      if (typed) { if (shows) { map.set(a.c, "sel"); map.flyTo(a.c, 4); } const inp = sec.querySelector(".nameinput"); inp.value = ""; }
+      if (G.first && G.q === 0) { coach.hidden = false; coach.innerHTML = `<span>👆</span><span>${kids ? "Tap the right place on the map!" : a.kind === "name" ? `The yellow ${noun} is the one to name. Type its name and press OK.` : a.kind === "namecap" ? `The yellow ${noun} is the one. Type its capital and press OK.` : a.kind === "nameflag" ? `Type the ${noun} this flag belongs to, then press OK.` : `<b>Tap the ${noun} on the map.</b> Tiny ${noun === "country" ? "countries" : noun + "s"} have a circle. Tap a circle with a number to zoom in.`}</span>`; }
       say(kids ? kidsAsk(a) : "");
       emit("ask", { a, q: G.q, n: asks.length, ask, sec });
       clearTimeout(nudge);
@@ -479,9 +499,9 @@
     if (prefs.timer && !kids) { const ck = sec.querySelector(".clock"); clock = setInterval(() => { if (G && G.map === map) { const s = Math.round((Date.now() - G.t0) / 1000); ck.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; } else clearInterval(clock); }, 500); }
     function next() { G.q++; if (G.q < asks.length) setAsk(); else finish(); }
     function finish() { clearTimeout(nudge); clearInterval(clock); localStorage.setItem("gqux2.played." + VERSION, "1"); UX.end(G); }
-    function answer(c, typed) {
+    function answer(c, good) {
       const a = asks[G.q]; if (!a || G.busy) return;
-      const ok = a.kind === "continent" ? (c.cont || []).includes(a.cont) : a.kind === "name" ? !!typed : c === a.c;
+      const ok = a.kind === "continent" ? (c.cont || []).includes(a.cont) : typed ? !!good : c === a.c;
       G.results.push({ a, got: c, ok, hinted: G.hinted }); G.hinted = false;
       dots[G.q].classList.add(ok ? "ok" : "no"); dots[G.q].textContent = ok ? "✓" : "✗";
       G.busy = true;
@@ -490,17 +510,18 @@
         if (!ok) map.set(c, "bad");
       } else {
         const target = a.c;
-        if (ok) { map.set(target, "good"); map.mark(target, "good", kids ? "✓ " + target.name : "✓"); }
+        if (ok) { map.set(target, "good"); map.mark(target, "good", kids || a.kind === "nameflag" ? "✓ " + target.name : "✓"); if (a.kind === "nameflag") map.flyTo(target); }
         else {
-          if (a.kind !== "name") { map.set(c, "bad"); map.mark(c, "bad", "✗"); }
-          setTimeout(() => { map.set(target, "good"); map.mark(target, "good", "✓ " + target.name); map.pulse(target); if (a.kind !== "name") map.flyTo(target); }, 500);
+          if (!typed) { map.set(c, "bad"); map.mark(c, "bad", "✗"); }
+          setTimeout(() => { map.set(target, "good"); map.mark(target, "good", "✓ " + target.name); map.pulse(target); if (!shows) map.flyTo(target); }, 500);
         }
       }
       ask.className = "ask " + (ok ? "ok" : "no");
-      ask.textContent = ok ? (kids ? "✓ Great job! ⭐" : `✓ Right: ${a.kind === "continent" ? a.cont : a.name}`) : a.kind === "name" ? `✗ It's ${a.name}` : (kids ? `✗ Good try! That was ${c.name}. ${a.name} is the ✓ one.` : `✗ That was ${c.name}. ${a.name} is marked ✓`);
+      const capOf = a.kind === "namecap" ? `${a.c.capitals[0]}, the capital of ${a.name}` : a.name;
+      ask.textContent = ok ? (kids ? "✓ Great job! ⭐" : `✓ Right: ${a.kind === "continent" ? a.cont : capOf}`) : typed ? `✗ It's ${capOf}` : (kids ? `✗ Good try! That was ${c.name}. ${a.name} is the ✓ one.` : `✗ That was ${c.name}. ${a.name} is marked ✓`);
       say(ask.textContent.replace(/[✓✗]/g, ""));
       emit("answer", { ok, a, got: c, ask, sec, wait: ok ? 1100 : 2600 });
-      setTimeout(() => { G.busy = false; if (a.kind === "continent") map.clear(); if (a.kind !== "name") map.home(); next(); }, ok ? 1100 : 2600);
+      setTimeout(() => { G.busy = false; if (a.kind === "continent") map.clear(); if (!shows) map.home(); next(); }, ok ? 1100 : 2600);
     }
     G.answer = answer;
     sec.querySelector("[data-hint]").onclick = () => { const a = asks[G.q]; if (!a || !a.c) return; G.hinted = true; map.flyTo(a.c, 9); coach.hidden = false; coach.innerHTML = `<span>💡</span><span>It's somewhere here${a.c.info && a.c.info.sub ? ", in " + esc(a.c.info.sub) : ""}.</span>`; };
@@ -511,7 +532,7 @@
       G.busy = true; setTimeout(() => { G.busy = false; map.home(); next(); }, 1800); };
     const ok = sec.querySelector("[data-ok]");
     if (ok) { const inp = sec.querySelector(".nameinput");
-      const check = () => { const a = asks[G.q]; if (!a || !inp.value.trim()) return; const good = [a.c.name, ...(a.c.names || [])].some(x => norm(x) === norm(inp.value)); answer(good ? a.c : null, good); };
+      const check = () => { const a = asks[G.q]; if (!a || !inp.value.trim()) return; const good = (a.kind === "namecap" ? a.c.capitals || [] : [a.c.name, ...(a.c.names || [])]).some(x => norm(x) === norm(inp.value)); answer(good ? a.c : null, good); };
       ok.onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); }; }
     setAsk();
   };
@@ -555,7 +576,7 @@
   const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : n >= 1e3 ? Math.round(n / 1e3) + " thousand" : String(n);
   UX.card = (c, kids) => {
     const i = c.info || {};
-    const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2><img src="../../data/flags/${c.iso}.webp" alt="" style="height:26px;vertical-align:-4px;border-radius:3px;margin-right:6px">${esc(c.name)}</h2>
+    const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2><img src="${UX.flagSrc(c)}" alt="" style="height:26px;vertical-align:-4px;border-radius:3px;margin-right:6px">${esc(c.name)}</h2>
       <p style="margin:6px 0">${esc((c.cont || []).join(" and "))}${i.sub && !(c.cont || []).includes(i.sub) ? " · " + esc(i.sub) : ""}</p>
       <p style="margin:6px 0">Capital: <b>${esc(c.capitals[0] || "–")}</b>${i.pop ? ` · ${fmt(i.pop)} people` : ""}</p>
       ${kids ? `<button type="button" class="go ghost" data-say>🔊 Hear about ${esc(c.name)}</button>` : `<details class="adv" style="margin:0"><summary>More facts</summary><p>Area: ${i.area ? i.area.toLocaleString("en-GB") + " km²" : "–"}<br>Languages: ${esc((i.langs || []).join(", ") || "–")}<br>Currency: ${esc(i.currency || "–")}</p></details>`}`);

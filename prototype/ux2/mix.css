@@ -37,6 +37,7 @@
 .seg button { flex: 1; min-height: 44px; border: 0; border-radius: 10px; background: none; font-weight: 600; color: var(--muted); padding: 0 4px; }
 .seg button.on { background: var(--panel); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.14); }
 .seg4 button { font-size: 15px; }
+.seg6 { display: grid; grid-template-columns: repeat(3, 1fr); } .seg6 button { font-size: 14px; }
 .utabs { display: flex; margin: 0 16px 14px; border-bottom: 1px solid var(--line); }
 .utabs button { flex: 1; min-height: 48px; border: 0; border-bottom: 3px solid transparent; margin-bottom: -1px; background: none; font-weight: 600; font-size: 16px; color: var(--muted); }
 .utabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
@@ -80,6 +81,18 @@ html[data-sections="bottom"] .startbar { bottom: calc(61px + env(safe-area-inset
 .rtile.wide b { font-size: 16px; }
 .rtile.on { border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--panel)); padding: 7px 5px; }
 .rtile.wide.on { padding: 5px 11px; }
+/* Tiles: the six games in two rows of three (Find it, Type it), and one country's own map */
+.gtiles.g3 { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
+.gtiles.g3 .gtile { min-height: 82px; align-items: center; justify-content: center; text-align: center; padding: 10px 4px; }
+.gtiles.g3 .gtile.on { padding: 9px 3px; }
+.gtiles.g3 .gtile .gic { font-size: 28px; margin-bottom: 2px; }
+.gtiles.g3 .gtile b { font-size: 16px; }
+.gtiles.g3 .gtile.on::after { width: 20px; height: 20px; top: 5px; right: 5px; font-size: 12px; }
+.gtiles + .gline { margin: 2px 16px 10px; color: var(--muted); }
+.rtile .rtx { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.rtile .rtx small { color: var(--muted); font-size: 13px; }
+.rtile.moremaps { min-height: 56px; }
+.rtiles + .sectionlabel, .rtiles + .rtiles { margin-top: 6px; }
 .sil path.in { fill: color-mix(in srgb, var(--accent) 55%, var(--panel)); }
 .sil path.out { fill: color-mix(in srgb, var(--fg) 11%, transparent); }
 .rtile.on .sil path.in { fill: var(--accent); }

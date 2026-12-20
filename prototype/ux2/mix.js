@@ -16,12 +16,12 @@
   const ASPECTS = [
     { group: "Everywhere" },
     { k: "look", name: "Look", opts: [
+      ["glass", "Glass / Night", "Light: frosted panels over a soft colourful background. Dark: Night, like the splash screen's globe, with a soft green glow. Both have a faint map behind."],
       ["clean", "Clean", "Whiter and flatter, with soft shadows instead of outlines, and more space."],
-      ["atlas", "Atlas", "An old printed atlas: parchment, ink blue, a serif title font and a faint map behind."],
-      ["glass", "Glass / Night", "Light: frosted panels over a soft colourful background. Dark: Night, like the splash screen's globe, with a soft green glow. Both have a faint map behind."]] },
+      ["atlas", "Atlas", "An old printed atlas: parchment, ink blue, a serif title font and a faint map behind."]] },
     { k: "mode", name: "Light or dark", opts: [
-      ["light", "Light", "Glass. (Clean and Atlas are always light.)"],
-      ["dark", "Dark", "Night. (Clean and Atlas are always light.)"]] },
+      ["dark", "Dark", "Night. (Clean and Atlas are always light.)"],
+      ["light", "Light", "Glass. (Clean and Atlas are always light.)"]] },
     { k: "size", name: "Text size", opts: [
       ["normal", "Normal", "As today."],
       ["large", "Large", "Bigger words, and buttons at least 52 px tall."]] },
@@ -33,9 +33,9 @@
       ["logo", "Logo", "A small spinning globe and \"Gaia Quest\"."],
       ["globe", "Big globe", "The splash screen's globe turning above the menu, with the name under it."]] },
     { k: "menu", name: "Choosing a game", opts: [
+      ["tiles", "Tiles", "Tiles for the games (Find it and Type it), the continents' shapes to choose where, or one country's own map."],
       ["list", "List", "As in M: the game, then where, then Start."],
       ["pinned", "Start at the bottom", "The same, but Start is always on screen at the bottom, under your thumb."],
-      ["tiles", "Tiles", "Big tiles for the games, and the continents' shapes to choose where."],
       ["map", "Tap the map", "Choose where by tapping a continent on a little world map."]] },
     { k: "sections", name: "Play, Learn, Earth", opts: [
       ["segment", "Switch", "One bar split in three, like a light switch."],
@@ -65,12 +65,8 @@
   const PARTS = ASPECTS.filter(a => a.k);
   const DEFAULTS = Object.fromEntries(PARTS.map(a => [a.k, a.opts[0][0]]));
   const MIXES = [
-    ["Starting point", {}],
-    ["Thumb-friendly", { menu: "pinned", sections: "bottom", fb: "banner", end: "first", motion: "on" }],
-    ["Atlas", { look: "atlas", title: "logo", fb: "stamp", end: "party" }],
-    ["Night", { look: "glass", mode: "dark", title: "globe", menu: "map", fb: "banner", end: "ring", motion: "on" }],
-    ["Clean", { look: "clean", menu: "pinned", end: "first" }],
-    ["Glass", { look: "glass", title: "globe", menu: "map", fb: "stamp", end: "ring", motion: "on" }],
+    ["Your picks", {}],
+    ["Your picks, light", { mode: "light" }],
   ];
 
   // ---------- kept on this phone ----------
@@ -98,18 +94,27 @@
   }
 
   // ---------- the games and places ----------
+  // {n} {ns} {Ns}: the map's own word (country, countries; state, states...). grp: find (tap the map) or type (type the answer)
   const GAMES = [
-    { v: "find", name: "Find the country", tile: "Countries", seg: "Countries", ic: "🌍", line: "A country's name comes up: tap it on the map", say: "Find countries", label: "Countries" },
-    { v: "capital", name: "Find by capital", tile: "Capitals", seg: "Capitals", ic: "🏛️", line: "A capital city comes up: tap its country", say: "Find capitals", label: "Capitals" },
-    { v: "flag", name: "Find by flag", tile: "Flags", seg: "Flags", ic: "🚩", line: "A flag comes up: tap its country", say: "Find flags", label: "Flags" },
-    { v: "name", name: "Name the countries", tile: "Name them", seg: "Name", ic: "⌨️", line: "A country is shown: type its name", say: "Name countries", label: "Name the countries" },
+    { v: "find", grp: "find", name: "Find the {n}", tile: "{Ns}", seg: "{Ns}", ic: "🌍", line: "A {n}'s name comes up: tap it on the map", say: "Find {ns}", label: "{Ns}" },
+    { v: "capital", grp: "find", name: "Find by capital", tile: "Capitals", seg: "Capitals", ic: "🏛️", line: "A capital city comes up: tap its {n}", say: "Find capitals", label: "Capitals" },
+    { v: "flag", grp: "find", name: "Find by flag", tile: "Flags", seg: "Flags", ic: "🚩", line: "A flag comes up: tap its {n}", say: "Find flags", label: "Flags" },
+    { v: "name", grp: "type", name: "Name the {ns}", tile: "{Ns}", seg: "Name", ic: "🌍", line: "A {n} lights up on the map: type its name", say: "Name {ns}", label: "Name the {ns}" },
+    { v: "namecap", grp: "type", name: "Name the capitals", tile: "Capitals", seg: "Name caps", ic: "🏛️", line: "A {n} lights up on the map: type its capital", say: "Name capitals", label: "Name the capitals" },
+    { v: "nameflag", grp: "type", name: "Name the flags", tile: "Flags", seg: "Name flags", ic: "🚩", line: "A flag comes up: type the {n} it belongs to", say: "Name flags", label: "Name the flags" },
   ];
+  const NOUNS = { world: ["country", "countries", "Countries"], usa: ["state", "states", "States"] };
+  const words = r => NOUNS[r] || NOUNS.world;
+  const local = (g, r) => { const [n, ns, Ns] = words(r), f = t => t.replace(/\{Ns\}/g, Ns).replace(/\{ns\}/g, ns).replace(/\{n\}/g, n); return Object.fromEntries(Object.entries(g).map(([k, v]) => [k, f(v)])); };
+  const games = () => GAMES.map(g => local(g, pick.region));
   // [key, chip, name, in a sentence]
   const WHERE = [["world", "World", "The world", "the world"], ["europe", "Europe", "Europe", "Europe"], ["africa", "Africa", "Africa", "Africa"],
     ["asia", "Asia", "Asia", "Asia"], ["namerica", "N. America", "North America", "North America"], ["samerica", "S. America", "South America", "South America"],
     ["oceania", "Oceania", "Oceania", "Oceania"]];
-  const game = v => GAMES.find(g => g.v === v) || GAMES[0];
-  const place = r => WHERE.find(w => w[0] === r) || WHERE[0];
+  // one country's own map (the real app has them for most countries; this example has the United States)
+  const COUNTRIES = [["usa", "USA", "The United States", "the United States", "50 states"]];
+  const game = v => local(GAMES.find(g => g.v === v) || GAMES[0], pick.region);
+  const place = r => WHERE.concat(COUNTRIES).find(w => w[0] === r) || WHERE[0];
   const what = () => `${game(pick.mode).name} · ${place(pick.region)[2]}`;
   function start() {
     const g = game(pick.mode);
@@ -258,7 +263,7 @@
       `<button type="button" class="frow" data-go="${to}">${ICON[ic]}<b>${w}</b><i>›</i></button>`).join("")}</div>`;
   }
 
-  const gameOpts = (cls = "", withMore) => `<div class="opts ${cls}" data-pick="mode">${GAMES.map(g =>
+  const gameOpts = (cls = "", withMore) => `<div class="opts ${cls}" data-pick="mode">${games().map(g =>
       `<button type="button" class="opt${pick.mode === g.v ? " on" : ""}" data-v="${g.v}">${g.v === "find" ? `<span class="rec">Start here</span>` : ""}<b>${g.name}</b><small>${g.line}</small></button>`).join("")}
     ${withMore ? `<button type="button" class="opt morerow" data-go="more"><b>More games ›</b><small>History, lakes, landmarks, airports</small></button>` : ""}</div>`;
   const whereChips = () => `<div class="chips" data-pick="region">${WHERE.map(([v, chip]) => `<button type="button" class="chip${pick.region === v ? " on" : ""}" data-v="${v}">${chip}</button>`).join("")}</div>`;
@@ -269,14 +274,23 @@
     list: () => `<div class="sectionlabel">1. Choose a game</div>${gameOpts()}<div class="sectionlabel">2. Where</div>${whereChips()}
       <button type="button" class="go" data-start>Start: <span data-what>${esc(what())}</span></button>${moreBtn()}`,
     pinned: () => `<div class="sectionlabel">Choose a game</div>${gameOpts("", true)}<div class="sectionlabel">Where?</div>${whereChips()}${startBar()}`,
-    tiles: () => `<div class="sectionlabel">Choose a game</div>
-      <div class="gtiles" data-pick="mode">${GAMES.map(g => `<button type="button" class="gtile${pick.mode === g.v ? " on" : ""}" data-v="${g.v}"><span class="gic">${g.ic}</span><b>${g.tile}</b><small>${g.line}</small></button>`).join("")}
-        <button type="button" class="gtile wide" data-go="more"><span class="gic">🧭</span><span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
+    tiles: () => {
+      const tile = g => `<button type="button" class="gtile${pick.mode === g.v ? " on" : ""}" data-v="${g.v}"><span class="gic">${g.ic}</span><b>${g.tile}</b></button>`;
+      return `<div class="sectionlabel">Find it on the map</div>
+      <div class="gtiles g3" data-pick="mode">${games().filter(g => g.grp === "find").map(tile).join("")}</div>
+      <div class="sectionlabel">Type the answer</div>
+      <div class="gtiles g3" data-pick="mode">${games().filter(g => g.grp === "type").map(tile).join("")}</div>
+      <p class="lead gline">${game(pick.mode).line}.</p>
+      <div class="gtiles"><button type="button" class="gtile wide" data-go="more"><span class="gic">🧭</span><span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
       <div class="sectionlabel">Where?</div>
       <div class="rtiles" data-pick="region">${WHERE.map(([v, , full]) => `<button type="button" class="rtile${v === "world" ? " wide" : ""}${pick.region === v ? " on" : ""}" data-v="${v}"><svg class="sil" data-r="${v}" aria-hidden="true"></svg><b>${v === "world" ? "The whole world" : full}</b></button>`).join("")}</div>
-      ${startBar()}`,
+      <div class="sectionlabel">Or one country's own map</div>
+      <div class="rtiles" data-pick="region">${COUNTRIES.map(([v, , full, , sub]) => `<button type="button" class="rtile wide${pick.region === v ? " on" : ""}" data-v="${v}"><svg class="sil" data-r="${v}" aria-hidden="true"></svg><span class="rtx"><b>${full}</b><small>${sub}</small></span></button>`).join("")}
+        <button type="button" class="rtile wide moremaps" data-countries><span class="rtx"><b>More countries ›</b><small>Canada, the UK, India, China and 180 more</small></span></button></div>
+      ${startBar()}`;
+    },
     map: () => `<div class="sectionlabel">Which game?</div>
-      <div class="seg seg4" data-pick="mode">${GAMES.map(g => `<button type="button" class="${pick.mode === g.v ? "on" : ""}" data-v="${g.v}">${g.seg}</button>`).join("")}</div>
+      <div class="seg seg6" data-pick="mode">${games().map(g => `<button type="button" class="${pick.mode === g.v ? "on" : ""}" data-v="${g.v}">${g.seg}</button>`).join("")}</div>
       <p class="lead gline">${game(pick.mode).line}.</p>
       <div class="sectionlabel">Where? Tap a continent</div>
       <div class="pickmap"><svg role="img" aria-label="World map: tap a continent"></svg></div>
@@ -294,14 +308,16 @@
   };
   function renderPlay() {
     const p = $(".playpane");
-    p.innerHTML = MENUS[S.menu]();
+    p.innerHTML = MENUS[S.menu](); shownNoun = words(pick.region)[0];
     p.classList.toggle("haspin", !!$(".startbar", p));
     if (S.menu === "tiles") drawShapes(p);
     if (S.menu === "map") drawPicker(p);
   }
   // after a new choice: mark it, and rewrite the labels that name it
+  let shownNoun = null;
   function updatePick() {
-    if (S.menu === "quick" || S.menu === "sentence") { renderPlay(); return; }
+    const nn = words(pick.region)[0];
+    if (S.menu === "quick" || S.menu === "sentence" || (shownNoun && nn !== shownNoun)) { renderPlay(); return; } // (a country's map: the games' words change)
     $$("[data-pick]").forEach(box => $$("[data-v]", box).forEach(b => b.classList.toggle("on", b.dataset.v === pick[box.dataset.pick])));
     $$("[data-what]").forEach(el => { el.textContent = what(); });
     const gl = $(".gline"); if (gl) gl.textContent = game(pick.mode).line + ".";
@@ -310,8 +326,11 @@
   // Tiles: each continent's shape, from the map
   async function drawShapes(p) {
     const T = await topo110();
-    $$("svg.sil", p).forEach(el => {
-      const r = el.dataset.r, w = el.clientWidth || 100, h = el.clientHeight || 54, path = d3.geoPath(regionProj(r, w, h));
+    $$("svg.sil", p).forEach(async el => {
+      const r = el.dataset.r;
+      if (r === "usa") { const U = await UX.usa(), w = el.clientWidth || 104, h = el.clientHeight || 54, path = d3.geoPath(d3.geoAlbersUsa().fitExtent([[3, 3], [w - 3, h - 3]], { type: "FeatureCollection", features: U.feats }));
+        el.setAttribute("viewBox", `0 0 ${w} ${h}`); el.innerHTML = U.feats.map(f => `<path class="in" d="${path(f) || ""}"/>`).join(""); return; }
+      const w = el.clientWidth || 100, h = el.clientHeight || 54, path = d3.geoPath(regionProj(r, w, h));
       el.setAttribute("viewBox", `0 0 ${w} ${h}`);
       el.innerHTML = T.noAnt.map(f => { const d = path(f); if (!d) return ""; const inside = !!f.c && (r === "world" || UX.inRegion(f.c, r)); return `<path class="${inside ? "in" : "out"}" d="${d}"/>`; }).join("");
     });
@@ -345,7 +364,7 @@
   // the Sentence menu's words: a card to change them
   function pillSheet(kind) {
     const list = kind === "mode"
-      ? GAMES.map(g => `<button type="button" class="opt${pick.mode === g.v ? " on" : ""}" data-v="${g.v}"><b>${g.say}</b><small>${g.line}</small></button>`)
+      ? games().map(g => `<button type="button" class="opt${pick.mode === g.v ? " on" : ""}" data-v="${g.v}"><b>${g.say}</b><small>${g.line}</small></button>`)
       : WHERE.map(([v, , full]) => `<button type="button" class="opt${pick.region === v ? " on" : ""}" data-v="${v}"><b>${v === "world" ? "The whole world" : full}</b></button>`);
     const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2>${kind === "mode" ? "Which game?" : "Where?"}</h2><div class="opts sheetopts">${list.join("")}</div>`);
     $$("[data-v]", s).forEach(b => { b.onclick = () => { pick[kind] = b.dataset.v; save(); UX.closeSheet(); renderPlay(); }; });
@@ -360,6 +379,7 @@
     if (t.closest("[data-surprise]")) { pick.mode = anyOf(GAMES).v; pick.region = anyOf(WHERE)[0]; save(); renderPlay(); const sl = $(".sline"); if (sl) { sl.classList.remove("flash"); void sl.offsetWidth; sl.classList.add("flash"); } return; }
     const rc = t.closest("[data-recent]"); if (rc) { Object.assign(pick, recent[+rc.dataset.recent]); start(); return; }
     const sh = t.closest("[data-sheet]"); if (sh) { pillSheet(sh.dataset.sheet); return; }
+    if (t.closest("[data-countries]")) { UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2>One country's own map</h2><p>The real app has its own map for most countries: Canada's provinces, the UK's counties, India's states and many more. Each has the same six games, in its own words (provinces, counties, regions...).</p><p>This example has the United States, to show how they'd look.</p>`); return; }
     if (t.closest("[data-world]")) { pick.region = "world"; save(); updatePick(); return; }
     const opt = t.closest("[data-pick] [data-v]"); if (opt) { pick[opt.closest("[data-pick]").dataset.pick] = opt.dataset.v; save(); updatePick(); }
   }
@@ -369,7 +389,7 @@
     const sec = S.game === "full" && el.closest('section[data-screen="game"]'); if (!sec) return {};
     const r = el.getBoundingClientRect(), qb = $(".qbar", sec);
     const low = [$(".gamebtns", sec), $(".nameinput", sec) && $(".nameinput", sec).parentElement].filter(Boolean);
-    const extra = UX.last && UX.last.mode === "flag" ? 96 : 34; // (the question isn't written yet: a line, or a flag and a line)
+    const extra = UX.last && (UX.last.mode === "flag" || UX.last.mode === "nameflag") ? 96 : 34; // (the question isn't written yet: a line, or a flag and a line)
     return { t: qb ? Math.max(0, qb.getBoundingClientRect().bottom - r.top + extra) : 0,
       b: low.length ? Math.max(0, r.bottom - Math.min(...low.map(x => x.getBoundingClientRect().top)) + 6) : 0 };
   };
@@ -384,8 +404,9 @@
     if (S.fb === "banner") {
       const a = d.a; d.ask.className = "ask"; d.ask.innerHTML = askHTML; // (the question stays; the banner says what happened)
       const head = d.ok ? "Right!" : d.skipped ? "Skipped" : "Not quite";
-      const line = d.ok ? (a.kind === "continent" ? a.cont : a.name) : d.skipped ? `${a.name} is marked ✓ on the map`
-        : a.kind === "name" ? `It's ${a.name}` : `That was ${d.got ? d.got.name : "?"}. ${a.kind === "continent" ? a.cont : a.name} is marked ✓`;
+      const nm = a.kind === "namecap" ? `${a.c.capitals[0]}, the capital of ${a.name}` : a.name, typed = ["name", "namecap", "nameflag"].includes(a.kind);
+      const line = d.ok ? (a.kind === "continent" ? a.cont : nm) : d.skipped ? `${a.name} is marked ✓ on the map`
+        : typed ? `It's ${nm}` : `That was ${d.got ? d.got.name : "?"}. ${a.kind === "continent" ? a.cont : a.name} is marked ✓`;
       $$(".fbanner").forEach(x => x.remove());
       const el = document.createElement("div"); el.className = "fbanner " + (d.ok ? "ok" : "no"); el.setAttribute("role", "status");
       el.innerHTML = `<span class="fbic">${d.ok ? "✓" : d.skipped ? "–" : "✗"}</span><span><b>${head}</b><br>${esc(line)}</span>`;
@@ -404,8 +425,8 @@
     let list = $(".reslist", sec);
     if (!list) { list = document.createElement("div"); list.className = "reslist"; sec.appendChild(list); }
     const body = $(".resbody", sec);
-    const mark = r => (r.ok ? "✓" : r.skipped ? "–" : "✗"), nameOf = r => (r.a.kind === "history" ? r.a.who + " → " + r.a.name : r.a.name);
-    const note = r => (r.ok ? "right" : r.skipped ? "skipped" : "you tapped " + (r.got ? r.got.name : "?"));
+    const mark = r => (r.ok ? "✓" : r.skipped ? "–" : "✗"), nameOf = r => (r.a.kind === "history" ? r.a.who + " → " + r.a.name : r.a.kind === "namecap" ? `${r.a.c.capitals[0]} (${r.a.name})` : r.a.name);
+    const note = r => (r.ok ? "right" : r.skipped ? "skipped" : ["name", "namecap", "nameflag"].includes(r.a.kind) ? "not this time" : "you tapped " + (r.got ? r.got.name : "?"));
     const rows = `<ul class="answers">${res.map((r, i) => `<li data-i="${i}" data-log="answer: ${esc(r.a.name)}"><span>${mark(r)} ${esc(nameOf(r))}</span><span class="${r.ok ? "ok" : "no"}">${esc(note(r))}</span></li>`).join("")}</ul>`;
     const head = `<div class="sectionlabel">Your answers <small>(tap one to see it on the map)</small></div>`;
     if (S.end === "ring") {
@@ -413,7 +434,7 @@
       body.innerHTML = `<div class="ringbox"><svg class="scorering" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle cx="60" cy="60" r="52" class="fg" transform="rotate(-90 60 60)" style="stroke-dasharray:0 ${C}" data-to="${(C * frac).toFixed(1)} ${C.toFixed(1)}"/></svg>
           <div class="ringtxt"><b>${n}</b><small>of ${of} right</small></div></div>
         <div class="stars" role="img" aria-label="${stars} stars out of 3">${[1, 2, 3].map(i => `<span class="${i <= stars ? "lit" : ""}">★</span>`).join("")}</div><p class="praise">${esc(d.praise)}</p>`;
-      list.innerHTML = head + `<div class="atiles">${res.map((r, i) => `<button type="button" class="atile ${r.ok ? "ok" : "no"}${r.a.c ? "" : " noimg"}" data-i="${i}" data-log="answer: ${esc(r.a.name)}">${r.a.c ? `<img src="../../data/flags/${r.a.c.iso}.webp" alt="">` : ""}<span class="nm">${esc(nameOf(r))}</span><span class="mk">${mark(r)}</span><small>${esc(note(r))}</small></button>`).join("")}</div>`;
+      list.innerHTML = head + `<div class="atiles">${res.map((r, i) => `<button type="button" class="atile ${r.ok ? "ok" : "no"}${r.a.c ? "" : " noimg"}" data-i="${i}" data-log="answer: ${esc(r.a.name)}">${r.a.c ? `<img src="${UX.flagSrc(r.a.c)}" alt="">` : ""}<span class="nm">${esc(nameOf(r))}</span><span class="mk">${mark(r)}</span><small>${esc(note(r))}</small></button>`).join("")}</div>`;
       requestAnimationFrame(() => requestAnimationFrame(() => { const fg = $(".scorering .fg", body); if (fg) fg.style.strokeDasharray = fg.dataset.to; }));
     } else if (S.end === "party") {
       const medal = frac === 1 ? "🏆" : frac >= 0.8 ? "🥇" : frac >= 0.5 ? "🥈" : frac > 0 ? "🥉" : "🌱";
