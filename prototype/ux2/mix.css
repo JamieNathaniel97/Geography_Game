@@ -1,6 +1,6 @@
 /* Example M+, mix and match (mix.html, mix.js). Each part is an attribute on <html>, set by the Variants panel:
    data-look, data-size, data-motion, data-title, data-menu, data-sections, data-hdr, data-game, data-progress, data-fb,
-   data-zoom, data-end. The first option of each (classic, list, chips, pills, top, dots, text, right, list...) is M. */
+   data-zoom, data-end (and data-mode: Glass in dark mode shows as data-look="night"). The first option of each is the starting point. */
 
 .mxbg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .mxbg svg { position: absolute; inset: 0; width: 100%; height: 100%; }

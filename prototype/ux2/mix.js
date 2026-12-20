@@ -12,16 +12,16 @@
   const root = document.documentElement;
   const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // ---------- the parts that switch (the first option of each is M as it is) ----------
+  // ---------- the parts that switch (the first option of each is the starting point) ----------
   const ASPECTS = [
     { group: "Everywhere" },
     { k: "look", name: "Look", opts: [
-      ["classic", "Classic", "Today's colours and fonts (and dark when the phone is in dark mode)."],
       ["clean", "Clean", "Whiter and flatter, with soft shadows instead of outlines, and more space."],
       ["atlas", "Atlas", "An old printed atlas: parchment, ink blue, a serif title font and a faint map behind."],
-      ["bold", "Bold", "Bright and chunky; buttons have a ledge and press in like keys."],
-      ["night", "Night", "Dark, like the splash screen's globe, with a soft green glow and a faint map behind."],
-      ["glass", "Glass", "Frosted panels over a soft colourful background with a faint map."]] },
+      ["glass", "Glass / Night", "Light: frosted panels over a soft colourful background. Dark: Night, like the splash screen's globe, with a soft green glow. Both have a faint map behind."]] },
+    { k: "mode", name: "Light or dark", opts: [
+      ["light", "Light", "Glass. (Clean and Atlas are always light.)"],
+      ["dark", "Dark", "Night. (Clean and Atlas are always light.)"]] },
     { k: "size", name: "Text size", opts: [
       ["normal", "Normal", "As today."],
       ["large", "Large", "Bigger words, and buttons at least 52 px tall."]] },
@@ -30,35 +30,22 @@
       ["on", "Gentle", "Screens fade in, buttons dip when pressed, pop-up cards slide up."]] },
     { group: "The menu", show: "menu", showLabel: "Show the menu" },
     { k: "title", name: "Title", opts: [
-      ["plain", "Plain", "\"New game\", as in M."],
       ["logo", "Logo", "A small spinning globe and \"Gaia Quest\"."],
       ["globe", "Big globe", "The splash screen's globe turning above the menu, with the name under it."]] },
     { k: "menu", name: "Choosing a game", opts: [
       ["list", "List", "As in M: the game, then where, then Start."],
       ["pinned", "Start at the bottom", "The same, but Start is always on screen at the bottom, under your thumb."],
       ["tiles", "Tiles", "Big tiles for the games, and the continents' shapes to choose where."],
-      ["map", "Tap the map", "Choose where by tapping a continent on a little world map."],
-      ["sentence", "Sentence", "One line, \"Find countries in Europe\": tap a word to change it. Plus Surprise me."],
-      ["quick", "Play now", "A big Play now at the top, your last 3 games under it, then the full choice."]] },
+      ["map", "Tap the map", "Choose where by tapping a continent on a little world map."]] },
     { k: "sections", name: "Play, Learn, Earth", opts: [
-      ["chips", "Chips", "Rounded buttons in a row, as in M."],
       ["segment", "Switch", "One bar split in three, like a light switch."],
-      ["tabs", "Tabs", "Words with a line under the one you're on."],
       ["bottom", "Bottom bar", "Along the bottom of the screen, with icons, within thumb reach."]] },
     { k: "hdr", name: "Help and Settings", opts: [
-      ["pills", "Pills", "Top right: an icon and a word in a rounded button."],
-      ["stack", "Icons with words", "Top right: an icon with its word underneath."],
-      ["plain", "Plain words", "Top right: just the words, in colour."],
-      ["footer", "At the bottom", "Not in the top bar: rows at the bottom of the menu."]] },
+      ["stack", "Icons with words", "Top right: an icon with its word underneath."]] },
     { group: "In a game", show: "game", showLabel: "▶ Try a game" },
     { k: "game", name: "Game screen", opts: [
-      ["top", "Question on top", "As in M: the question, then the map, then Hint and Skip."],
-      ["bottom", "Question at the bottom", "The map on top; the question and buttons down by your thumb."],
-      ["full", "Full-screen map", "The map fills the screen; the question and buttons float over it."],
-      ["slim", "Slim", "A thinner top and a one-line question: more room for the map."]] },
+      ["full", "Full-screen map", "The map fills the screen; the question and buttons float over it."]] },
     { k: "progress", name: "Progress", opts: [
-      ["dots", "Dots", "A dot for each question, with ✓ or ✗."],
-      ["bar", "Bar", "A bar in pieces that fill in."],
       ["count", "Count", "\"Question 3 of 5 · ✓ 2 right\"."]] },
     { k: "fb", name: "Right or wrong", opts: [
       ["text", "In the question", "As in M: the question changes into what happened."],
@@ -78,21 +65,22 @@
   const PARTS = ASPECTS.filter(a => a.k);
   const DEFAULTS = Object.fromEntries(PARTS.map(a => [a.k, a.opts[0][0]]));
   const MIXES = [
-    ["M as it is", {}],
-    ["Thumb-friendly", { menu: "pinned", sections: "bottom", hdr: "stack", game: "bottom", fb: "banner", end: "first", motion: "on" }],
-    ["Atlas", { look: "atlas", title: "logo", menu: "sentence", sections: "tabs", hdr: "plain", game: "slim", progress: "count", fb: "stamp", end: "party" }],
-    ["Bold", { look: "bold", title: "logo", menu: "tiles", sections: "segment", hdr: "stack", game: "full", progress: "bar", fb: "stamp", end: "ring", motion: "on" }],
-    ["Night", { look: "night", title: "globe", menu: "map", sections: "tabs", hdr: "stack", game: "full", progress: "bar", fb: "banner", end: "ring", motion: "on" }],
-    ["Clean", { look: "clean", menu: "quick", sections: "segment", hdr: "plain", game: "slim", progress: "bar", end: "first" }],
-    ["Glass", { look: "glass", title: "globe", menu: "map", sections: "segment", game: "full", fb: "stamp", end: "ring", motion: "on" }],
+    ["Starting point", {}],
+    ["Thumb-friendly", { menu: "pinned", sections: "bottom", fb: "banner", end: "first", motion: "on" }],
+    ["Atlas", { look: "atlas", title: "logo", fb: "stamp", end: "party" }],
+    ["Night", { look: "glass", mode: "dark", title: "globe", menu: "map", fb: "banner", end: "ring", motion: "on" }],
+    ["Clean", { look: "clean", menu: "pinned", end: "first" }],
+    ["Glass", { look: "glass", title: "globe", menu: "map", fb: "stamp", end: "ring", motion: "on" }],
   ];
 
   // ---------- kept on this phone ----------
   const KEY = "gqux2.mix";
   const stored = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } })();
   const S = Object.assign({}, DEFAULTS, stored.pick || {});
+  if (S.look === "night") { S.look = "glass"; S.mode = "dark"; } // (Night is now Glass's dark mode)
   PARTS.forEach(a => { if (!a.opts.some(o => o[0] === S[a.k])) S[a.k] = DEFAULTS[a.k]; }); // (an option since renamed)
   const likes = stored.likes || {};
+  PARTS.forEach(a => { if (likes[a.k]) likes[a.k] = likes[a.k].filter(v => a.opts.some(o => o[0] === v)); }); // (options since removed)
   const pick = Object.assign({ mode: "find", region: "world" }, stored.game || {});
   let recent = stored.recent || [];
   const optName = (a, v) => (a.opts.find(o => o[0] === v) || [v, v])[1];
@@ -461,9 +449,10 @@
   // ---------- switching ----------
   function apply(k) {
     PARTS.forEach(a => { root.dataset[a.k] = S[a.k]; });
+    if (S.look === "glass" && S.mode === "dark") root.dataset.look = "night"; // (Night is Glass's dark mode)
     if (!k || k === "title" || k === "hdr" || k === "sections") { renderTop(); renderSections(); renderFoot(); }
     if (!k || k === "menu") renderPlay();
-    if (!k || k === "look") { drawBg(); Globe.refresh(); }
+    if (!k || k === "look" || k === "mode") { drawBg(); Globe.refresh(); }
     if (k === "end") renderEnd();
     if (k === "game" && UX.current() === "game" && UX.last) UX.play(UX.last, true); // (the map is sized for its layout: start again)
     showBar();
@@ -495,7 +484,7 @@
           <div class="mxchips">${a.opts.map(([v, l]) => `<button type="button" data-k="${a.k}" data-v="${v}" class="${S[a.k] === v ? "on" : ""}">${lk.includes(v) ? "♥ " : ""}${l}</button>`).join("")}</div>
           <p class="mxdesc">${cur[2]}</p></div>`;
       }
-      return out + `<div class="mxfoot"><button type="button" data-copy>Copy my picks</button><button type="button" data-reset>Back to M as it is</button></div>
+      return out + `<div class="mxfoot"><button type="button" data-copy>Copy my picks</button><button type="button" data-reset>Back to the starting point</button></div>
         <p class="mxnote">Your picks and likes also show on the <a href="index.html#results">results page</a>.</p>`;
     };
     const open = on => { P.hidden = !on; tab.setAttribute("aria-expanded", on); if (on) { const st = inner.scrollTop; inner.innerHTML = html(); inner.scrollTop = st; } };
