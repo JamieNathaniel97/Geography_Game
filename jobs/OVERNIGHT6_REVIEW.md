@@ -9,6 +9,9 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 
 ## Sensitive timelines: user check before release
 
+**Checked and approved by the user (2026-12-20)** for every T2 timeline built so far (Canada to Yemen): "the sensitive
+info for me to check on t2 is all ok. i approve of it all for historical accuracy."
+
 - **Germany, 1815–1990 (story `germany`).** Nazi Germany's flags: black, white and red 1933–1935, the swastika flag
   from September 1935, and the swastika flag again on the hatched "Occupied by Nazi Germany" lands 1939–1944. Each card
   says "Flags shown for historical accuracy". The 1942 Holocaust moment says "In the Holocaust, Nazi Germany murders
