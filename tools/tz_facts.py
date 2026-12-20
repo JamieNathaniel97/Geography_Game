@@ -24,8 +24,7 @@ _G = {"01": "Arusha", "02": "Dar-es-salaam", "03": "Dodoma", "04": "Iringa", "05
       "17": "Mtwara", "18": "Mwanza", "19": "Pwani", "20": "Rukwa", "21": "Ruvuma", "22": "Shinyanga", "23": "Singida", "24": "Tabora", "25": "Tanga",
       "26": "Manyara", "27": "Geita", "28": "Katavi", "29": "Njombe", "30": "Simiyu", "31": "Songwe"}
 SHAPES = dict(file="geoboundaries/TZA_ADM1.geojson", name="shapeName", groups={c: [n] for c, n in _G.items()})
-ISLES = [("06", (39.76, -5.00), 0.17, 0.13), ("10", (39.72, -5.32), 0.17, 0.13), ("07", (39.33, -5.85), 0.15, 0.13),
-         ("15", (39.15, -6.16), 0.12, 0.10), ("11", (39.48, -6.20), 0.15, 0.15)]
+ISLES = [("06", "hull"), ("10", "hull"), ("07", "hull"), ("15", "hull"), ("11", "hull")]
 CAP_LL = {"Arusha": [36.683, -3.367], "Dar es Salaam": [39.283, -6.817], "Dodoma": [35.742, -6.173], "Iringa": [35.693, -7.770], "Bukoba": [31.812, -1.332],
           "Wete": [39.722, -5.063], "Mkokotoni": [39.252, -5.874], "Kigoma": [29.627, -4.877], "Moshi": [37.340, -3.335], "Mkoani": [39.650, -5.367],
           "Koani": [39.316, -6.133], "Lindi": [39.714, -9.997], "Musoma": [33.800, -1.500], "Mbeya": [33.460, -8.900], "Zanzibar City": [39.199, -6.165],

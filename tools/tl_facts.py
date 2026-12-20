@@ -20,7 +20,7 @@ FILL_A3 = True
 SHAPES = dict(file="osm/admin4.geojson", name="name", groups={
     "AL": ["Aileu"], "AN": ["Ainaru"], "AT": ["Ataúru"], "BA": ["Baukau"], "BO": ["Bobonaru"], "CO": ["Kova Lima"], "DI": ["Dili"], "ER": ["Ermera"],
     "LA": ["Lautém"], "LI": ["Likisá"], "MT": ["Manatutu"], "MF": ["Manufahi"], "OE": ["Oe-Cusse Ambeno"], "VI": ["Vikeke"]})
-ISLES = [("AT", (125.60, -8.24), 0.17, 0.12)]   # Atauro
+ISLES = [("AT", "hull")]   # Atauro
 CAP_LL = {"Aileu": [125.567, -8.728], "Ainaro": [125.507, -8.992], "Vila Maumeta": [125.607, -8.217], "Baucau": [126.457, -8.466], "Maliana": [125.219, -8.992],
           "Suai": [125.256, -9.313], "Dili": [125.579, -8.556], "Gleno": [125.437, -8.724], "Lospalos": [127.002, -8.519], "Liquiçá": [125.342, -8.588],
           "Manatuto": [126.010, -8.511], "Same": [125.649, -9.000], "Pante Macassar": [124.367, -9.200], "Viqueque": [126.367, -8.867]}

@@ -14,7 +14,7 @@ DETAIL = (166.0, -47.5, 184.2, -34.2)
 POP_SOURCE, POP_YEAR, TOTAL, TOTAL_TOL = "Stats NZ, Census 2023", "2023 census", 4993923, 25
 DROP = ("X01~", "X03~", "X04~", "X05~", "X06~", "X07~")
 INSETS = [dict(codes=["CIT"], box=(-177.0, -44.5, -175.9, -43.5), to=(-176.45 + 360, -44.0), frame=False)]
-ISLES = [("CIT", (183.55, -44.0), 0.55)]
+ISLES = [("CIT", "hull")]
 FLAGS = "no-flags"
 CAP_LL = {"Waitangi": [-176.56, -43.95], "Stratford": [174.284, -39.338]}
 

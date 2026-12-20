@@ -19,7 +19,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "Bureau of Budget and Planning, 2020 census", "202
 CONT = "Oceania"
 SIMPLIFY, DECIMALS, DETAIL_TOL = 0.0003, 4, 0.0003   # (small, narrow states: finer lines)
 INSETS = [dict(codes=["050", "370"], box=(130.9, 2.75, 132.4, 5.5), scale=0.22, to=(133.65, 7.35), part_box=True, pad=0.06)]
-ISLES = [("010", (134.15, 6.905), 0.04), ("100", (134.72, 8.07), 0.05)]
+ISLES = [("010", "hull"), ("100", "hull")]
 CAP_LL = {}
 
 K = "State"

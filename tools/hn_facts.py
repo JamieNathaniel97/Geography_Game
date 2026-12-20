@@ -14,7 +14,7 @@ DETAIL = (-89.4, 12.9, -83.1, 17.5)   # where the high-resolution shoreline was 
 POP_SOURCE, POP_YEAR, TOTAL = "INE, 2013 census", "2013", 8303771
 TOTAL_TOL = 431
 FLAGS = "flags"
-ISLES = [("IB", (-86.3, 16.33), 0.55, 0.24)]
+ISLES = [("IB", "hull")]
 CAP_LL = {"La Ceiba": [-86.793, 15.759], "Roatán": [-86.535, 16.317], "Choluteca": [-87.192, 13.300], "Trujillo": [-85.957, 15.917],
           "Comayagua": [-87.637, 14.452], "Santa Rosa de Copán": [-88.779, 14.767], "San Pedro Sula": [-88.025, 15.505], "Yuscarán": [-86.851, 13.944],
           "Tegucigalpa": [-87.207, 14.072], "Puerto Lempira": [-83.776, 15.264], "La Esperanza": [-88.177, 14.311], "La Paz": [-87.672, 14.320],

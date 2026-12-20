@@ -29,6 +29,8 @@ NE = ROOT / "tools" / "downloads" / "ne10"
 JPDL = ROOT / "tools" / "downloads" / "jp"
 sys.path.insert(0, str(ROOT / "tools"))
 from detail import build_detail, polygonal, lines_only  # noqa: E402
+from build_country import isle_hull  # noqa: E402
+from shapely.geometry import shape  # noqa: E402
 
 SIMPLIFY = 0.006
 WINDOW = (121.5, 23.5, 149, 46.2)       # Japan from Yonaguni to Hokkaido, the Ogasawara Islands at the edge
@@ -36,10 +38,10 @@ DETAIL = (122.0, 24.0, 146.5, 46.0)     # where the high-resolution shoreline wa
 SUFFIX = {"01": "", "13": "to", "26": "fu", "27": "fu"}   # the rest are -ken
 KIND = {"01": "Circuit (dō)", "13": "Metropolis (to)", "26": "Urban prefecture (fu)", "27": "Urban prefecture (fu)"}
 CAP_ALT = {"Tokyo": ["Shinjuku"], "Kobe": ["Kōbe"]}
-# island ovals: (prefecture, centre, radius in degrees of latitude)
-ISLES = [("47", (127.85, 26.45), 0.42), ("47", (125.3, 24.78), 0.2), ("47", (124.0, 24.35), 0.4), ("47", (131.25, 25.85), 0.12),
-         ("47", (126.75, 26.2), 0.16), ("13", (139.6, 33.9), 0.45), ("13", (142.18, 27.05), 0.25),
-         ("46", (129.4, 28.25), 0.35), ("46", (128.85, 27.6), 0.25), ("46", (130.55, 30.45), 0.3), ("32", (133.2, 36.18), 0.2)]
+# far islands: one tap shape round each prefecture's (build_country.isle_hull; a box keeps only the islands, not the mainland):
+# Okinawa's whole chain (Okinawa, Miyako, Yaeyama, the Daito islands), Tokyo's Izu and Ogasawara islands (with Okinotorishima
+# and Minamitorishima), Kagoshima's Satsunan islands (Tanegashima, Yakushima, Tokara, Amami), Shimane's Oki islands
+ISLES = [("47", None, None), ("13", None, (135.5, 20.0, 154.5, 35.0)), ("46", None, (128.0, 26.8, 131.5, 31.0)), ("32", None, (132.5, 35.9, 133.6, 36.5))]
 # fixes for the infobox symbols (missing ones)
 SYMBOL_FIX = {"13": {"flower": "Somei-yoshino cherry", "tree": "Ginkgo", "bird": "Black-headed gull"},
               "34": {"flower": "Japanese maple"}}
@@ -144,6 +146,7 @@ def shapes():
 def main():
     fc, extra = shapes()
     (ROOT / "data" / "jp-states.json").write_text(geopack.dumps(fc, separators=(",", ":")), encoding="utf8")
+    shapes_of = {f["id"]: shape(f["geometry"]) for f in fc["features"]}
     import jp_facts
     import capitals
     syms = symbols()
@@ -178,8 +181,7 @@ def main():
               "flagKey": "jp/" + iso}
         if "anchorLL" in extra.get(iso, {}):
             it["anchorLL"] = extra[iso]["anchorLL"]
-        isles = [{"center": list(c), "ring": [[round(c[0] + r * math.cos(a) / math.cos(math.radians(c[1])), 3), round(c[1] + r * math.sin(a), 3)]
-                                              for a in [i * math.pi / 12 for i in range(24)]]} for p, c, r in ISLES if p == code]
+        isles = [h for k, pad, within in ISLES if k == code for h in [isle_hull(type("Cfg", (), {"WINDOW": WINDOW}), shapes_of[iso], pad, within)] if h]
         if isles:
             it["isles"] = isles
         ll = CAP_LL.get(row["capital"]) or capitals.find(row["capital"], a2="JP")

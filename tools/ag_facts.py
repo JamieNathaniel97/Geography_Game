@@ -18,7 +18,7 @@ DETAIL = (-62.4, 16.88, -61.62, 17.75)
 POP_SOURCE, POP_YEAR, TOTAL = "Statistics Division, 2011 census", "2011", 85567
 FLAGS = "no-flags"
 CONT = "North America"
-ISLES = [("10", (-61.8, 17.63), 0.13, 0.14), ("11", (-62.345, 16.94), 0.03, 0.03)]   # Barbuda and Redonda
+ISLES = [("10", "hull"), ("11", "hull")]   # Barbuda and Redonda
 CAP_LL = {"St. John's": [-61.846, 17.121], "Parham": [-61.765, 17.084], "Codrington": [-61.823, 17.637]}
 
 K = "Parish"

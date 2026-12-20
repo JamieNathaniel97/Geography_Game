@@ -15,7 +15,7 @@ DETAIL = (-87.8, 10.6, -82.6, 15.1)   # where the high-resolution shoreline (the
 POP_SOURCE, POP_YEAR, TOTAL = "INIDE, estimates for 2023", "2023", 6803888
 FLAGS = "flags"
 FIT_LIGHT = True   # (Natural Earth's departments cover Lakes Nicaragua and Managua: cut to the high-resolution land)
-ISLES = [("AS", (-82.98, 12.23), 0.2)]
+ISLES = [("AS", "hull", None, (-83.2, 12.0, -82.9, 12.4))]
 CAP_LL = {"Boaco": [-85.660, 12.472], "Jinotepe": [-86.200, 11.850], "Chinandega": [-87.131, 12.629], "Juigalpa": [-85.367, 12.100], "Estelí": [-86.354, 13.092],
           "Granada": [-85.956, 11.930], "Jinotega": [-86.000, 13.091], "León": [-86.878, 12.435], "Somoto": [-86.583, 13.483], "Managua": [-86.251, 12.136],
           "Masaya": [-86.094, 11.974], "Matagalpa": [-85.917, 12.917], "Ocotal": [-86.475, 13.633], "Rivas": [-85.833, 11.433], "San Carlos": [-84.783, 11.117],

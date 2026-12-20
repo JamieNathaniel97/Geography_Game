@@ -22,7 +22,7 @@ DETAIL = (-61.5, 12.5, -61.05, 13.4)
 POP_SOURCE, POP_YEAR, TOTAL = "Statistical Office, 2023 census (household population by census division; parish totals approximate)", "2023", 108764
 FLAGS = "no-flags"
 CONT = "North America"
-ISLES = [("06", (-61.3, 12.78), 0.16, 0.3)]   # the Grenadines
+ISLES = [("06", "hull")]   # the Grenadines
 CAP_LL = {"Georgetown": [-61.127, 13.282], "Port Elizabeth": [-61.244, 13.013], "Layou": [-61.243, 13.199], "Chateaubelair": [-61.243, 13.290], "Kingstown": [-61.227, 13.158],
           "Barrouallie": [-61.274, 13.236]}
 

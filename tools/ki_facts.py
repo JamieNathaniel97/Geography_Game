@@ -25,8 +25,10 @@ FILL_A3 = False
 NO_GREY = True
 DETAIL_LAND = "parts"   # (the shoreline file stops at 180°)
 SHAPES = dict(file="groups.geojson", name="name", groups={"G": ["Gilbert Islands"], "P": ["Phoenix Islands"], "L": ["Line Islands"]})
-ISLES = [("G", (174.75, 0.4), 2.4, 3.4), ("G", (169.53, -0.86), 0.35, 0.35), ("P", (187.4, -3.7), 2.3, 1.4), ("L", (201.2, 3.2), 1.9, 1.9),
-         ("L", (204.6, -4.8), 0.9, 1.3), ("L", (208.7, -10.6), 1.5, 1.2)]
+# one tap shape round each island group (build_country.isle_hull); boxes split the Gilberts from Banaba, and the Line Islands
+# into north (Teraina, Tabuaeran, Kiritimati), central (Malden, Starbuck) and south (Vostok, Caroline, Flint)
+ISLES = [("G", "hull", None, (171.5, -3.5, 177.5, 4.5)), ("G", "hull", None, (169.0, -1.5, 170.0, -0.3)), ("P", "hull"),
+         ("L", "hull", None, (199.0, 0.0, 204.0, 5.0)), ("L", "hull", None, (203.0, -6.5, 206.0, -3.0)), ("L", "hull", None, (206.0, -12.0, 211.0, -9.0))]
 CAP_LL = {"South Tarawa": [173.015, 1.330], "Kanton": [188.290, -2.810], "London": [202.530, 1.985]}
 
 K = "Island group"
