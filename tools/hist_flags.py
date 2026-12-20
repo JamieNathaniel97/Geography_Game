@@ -192,4 +192,16 @@ FLAGS = {
     "er-1952": ("Flag of Eritrea (1952-1961).svg", "Eritrea in the federation with Ethiopia, 1952–1962"),
     "eplf": ("Flag of the EPLF.svg", "the Eritrean People's Liberation Front (EPLF)"),
     "er-1993": ("Flag of Eritrea (1993–1995).svg", "Eritrea, 1993–1995 (first raised on 24 May 1993)"),
+    # ---- Sudan and South Sudan
+    "cfs": ("Flag of the Congo Free State.svg", "the Congo Free State, King Leopold II's (the Lado Enclave, 1894–1910)"),
+    "sd-1956": ("Flag of Sudan (1956–1970).svg", "Sudan, 1956–1970: blue, yellow and green"),
+    "sd": ("Flag of Sudan.svg", "Sudan, since 20 May 1970"),
+    "ss-2005": ("Flag of South Sudan (2011–2023, upright star).svg", "Southern Sudan from 2005 and South Sudan from 2011, as drawn before the 2023 standard"),
+    # ---- Yemen
+    "ye-1918": ("Flag of Yemen 1918.svg", "the Kingdom of Yemen, 1918–1923"),
+    "aden": ("Flag of Aden (1937–1963).svg", "the Colony of Aden, 1937–1963"),
+    "fsa": ("Flag of the Federation of South Arabia.svg", "the Federation of South Arabia, 1962–1967"),
+    "yar": ("Flag of the Yemen Arab Republic.svg", "the Yemen Arab Republic (North Yemen), 1962–1990"),
+    "ye-s": ("Flag of South Yemen.svg", "South Yemen, 1967–1990"),
+    "ye": ("Flag of Yemen.svg", "the Republic of Yemen, since 22 May 1990"),
 }

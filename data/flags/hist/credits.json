@@ -1,4 +1,12 @@
 {
+ "aden": {
+  "file": "Flag of Aden (1937–1963).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Aden_(1937%E2%80%931963).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "O",
+  "what": "the Colony of Aden, 1937–1963"
+ },
  "al-1939": {
   "file": "Flag of Albania (1939–1943).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania_(1939%E2%80%931943).svg",
@@ -142,6 +150,14 @@
   "licence_url": "",
   "artist": "BetacommandBot",
   "what": "Belarus, 1918 and 1991–1995"
+ },
+ "cfs": {
+  "file": "Flag of the Congo Free State.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Congo_Free_State.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See file history below for details.",
+  "what": "the Congo Free State, King Leopold II's (the Lado Enclave, 1894–1910)"
  },
  "ch": {
   "file": "Flag of Switzerland.svg",
@@ -318,6 +334,14 @@
   "licence_url": "",
   "artist": "See File history below for details. ( www.gov.yu )",
   "what": "the Federal Republic of Yugoslavia, then Serbia and Montenegro, 1992–2006"
+ },
+ "fsa": {
+  "file": "Flag of the Federation of South Arabia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Federation_of_South_Arabia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "R-41",
+  "what": "the Federation of South Arabia, 1962–1967"
  },
  "gb-1707": {
   "file": "Flag of Great Britain (1707–1800).svg",
@@ -999,6 +1023,22 @@
   "artist": "none known",
   "what": "Scotland: the Saltire"
  },
+ "sd": {
+  "file": "Flag of Sudan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Sudan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Sudan, since 20 May 1970"
+ },
+ "sd-1956": {
+  "file": "Flag of Sudan (1956–1970).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Sudan_(1956%E2%80%931970).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mysid",
+  "what": "Sudan, 1956–1970: blue, yellow and green"
+ },
  "sg": {
   "file": "Flag of Singapore.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg",
@@ -1014,6 +1054,14 @@
   "licence_url": "",
   "artist": "Original: Marko Pogačnik Vector: Achim1999",
   "what": "Slovenia, since 1991"
+ },
+ "ss-2005": {
+  "file": "Flag of South Sudan (2011–2023, upright star).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan_(2011%E2%80%932023,_upright_star).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "NorthTension",
+  "what": "Southern Sudan from 2005 and South Sudan from 2011, as drawn before the 2023 standard"
  },
  "su": {
   "file": "Flag of the Soviet Union.svg",
@@ -1222,6 +1270,38 @@
   "licence_url": "",
   "artist": "Cradel (current version), earlier version by Ningyou",
   "what": "Kosovo, since February 2008"
+ },
+ "yar": {
+  "file": "Flag of the Yemen Arab Republic.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Yemen_Arab_Republic.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "B1mbo",
+  "what": "the Yemen Arab Republic (North Yemen), 1962–1990"
+ },
+ "ye": {
+  "file": "Flag of Yemen.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Nightstallion et al., see File history below for details.",
+  "what": "the Republic of Yemen, since 22 May 1990"
+ },
+ "ye-1918": {
+  "file": "Flag of Yemen 1918.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Yemen_1918.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Makaristos",
+  "what": "the Kingdom of Yemen, 1918–1923"
+ },
+ "ye-s": {
+  "file": "Flag of South Yemen.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Yemen.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "National Front - الجبهة القومية",
+  "what": "South Yemen, 1967–1990"
  },
  "yemen-1927": {
   "file": "Flag of the Mutawakkilite Kingdom of Yemen.svg",

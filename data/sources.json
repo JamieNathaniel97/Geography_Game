@@ -306,6 +306,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/aden.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/al-1939.webp": {
   "sources": [
    "commons"
@@ -409,6 +415,12 @@
   "commercial": false
  },
  "data/flags/hist/by-1991.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cfs.webp": {
   "sources": [
    "commons"
   ],
@@ -547,6 +559,12 @@
   "commercial": false
  },
  "data/flags/hist/fry.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fsa.webp": {
   "sources": [
    "commons"
   ],
@@ -1062,6 +1080,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/sd-1956.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/sd.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/sg.webp": {
   "sources": [
    "commons"
@@ -1069,6 +1099,12 @@
   "commercial": false
  },
  "data/flags/hist/si.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ss-2005.webp": {
   "sources": [
    "commons"
   ],
@@ -1225,6 +1261,30 @@
   "commercial": false
  },
  "data/flags/hist/xk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/yar.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ye-1918.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ye-s.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ye.webp": {
   "sources": [
    "commons"
   ],

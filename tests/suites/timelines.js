@@ -299,6 +299,29 @@ T.run(async () => {
     T.check("every Indonesia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(2024);
+  // Ethiopia's: a parts timeline, 1992–2023: the SNNPR one region until it split (Sidama 2020, South West 2021, South
+  // and Central Ethiopia 2023), and Dire Dawa within Oromia until 1993
+  const SNNPR = "part of the Southern Nations, Nationalities, and Peoples' Region (SNNPR), 1992–2023";
+  T.eq("Ethiopia 2020", await label("et", 2020), "2020 Sidama becomes a region, after a referendum in November 2019");
+  T.eq("Ethiopia 1992: a tap on Adama", await noteAt(1992, [39.27, 8.54]), "Oromia | In 1992: part of Oromia, which included Dire Dawa until 1993");
+  T.eq("Ethiopia 1995: a tap on Adama", await noteAt(1995, [39.27, 8.54]), "Oromia | (no note)");
+  T.eq("Ethiopia 1995: a tap on Hosaena", await noteAt(1995, [37.854, 7.55]), `Central Ethiopia | In 1995: ${SNNPR}`);
+  T.eq("Ethiopia 2019: a tap on Yirgalem", await noteAt(2019, [38.41, 6.75]), `Sidama | In 2019: ${SNNPR}`);
+  T.eq("Ethiopia 2020: a tap on Yirgalem", await noteAt(2020, [38.41, 6.75]), "Sidama | (no note)");
+  T.eq("Ethiopia 2020: a tap on Bonga", await noteAt(2020, [36.233, 7.267]), `South West Ethiopia Peoples' | In 2020: ${SNNPR}`);
+  T.eq("Ethiopia 2021: a tap on Bonga", await noteAt(2021, [36.233, 7.267]), "South West Ethiopia Peoples' | (no note)");
+  T.eq("Ethiopia 2022: a tap on Wolaita Sodo", await noteAt(2022, [37.756, 6.856]), `South Ethiopia | In 2022: ${SNNPR}`);
+  T.eq("Ethiopia 2023: a tap on Wolaita Sodo", await noteAt(2023, [37.756, 6.856]), "South Ethiopia | (no note)");
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Ethiopia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2023);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

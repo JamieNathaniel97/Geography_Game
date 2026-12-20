@@ -315,6 +315,138 @@ T.run(async () => {
     T.eq("Austria and Hungary's story, 1955: Vienna", await tapAt(1955.0, VIENNA), "Austria (the Second Republic)");
     $("stQuit").click(); await T.W(200);
   }
+  // Ethiopia and Eritrea's story: the empire growing (Cliopatria's shapes), Eritrea Italian, Italian East Africa, British,
+  // federated, annexed, held by the Derg, run by the EPLF and independent; Italian Somaliland only in 1935–1941
+  if (items.some(i => i.id === "ethiopia")) {
+    await TL.story.start("ethiopia", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const ADDIS = [38.75, 9.04], ASMARA = [38.94, 15.34], EMP = "The Ethiopian Empire", IEA = "Italian East Africa";
+    T.eq("Ethiopia's story, 1889: Addis Ababa", await tapAt(1889.33, ADDIS), EMP);
+    T.eq("Ethiopia's story, 1889: Asmara", await tapAt(1889.33, ASMARA), "Held or claimed by Italy (the colony of Eritrea from 1890)");
+    T.eq("Ethiopia's story, 1889: the flag beside the caption (Italy's; Ethiopia's tricolour came in 1897)", flags(), "it-1861.webp");
+    T.eq("Ethiopia's story, 1890: Asmara", await tapAt(1890.0, ASMARA), "Eritrea, an Italian colony");
+    T.eq("Ethiopia's story, 1896: Jimma, conquered", await tapAt(1896.17, [36.83, 7.67]), EMP);
+    T.eq("Ethiopia's story, 1900: Jijiga, conquered", await tapAt(1900.5, [42.8, 9.35]), EMP);
+    T.eq("Ethiopia's story, 1900: Menelik's tricolour beside the caption", flags(), "et-1897.webp");
+    T.eq("Ethiopia's story, 1908: Gambela", await tapAt(1908.0, [34.58, 8.25]), EMP);
+    T.eq("Ethiopia's story, 1935: Mogadishu", await tapAt(1935.76, [45.34, 2.04]), "Italian Somaliland");
+    T.eq("Ethiopia's story, 1935: the flags beside the caption", flags(), "et-1914.webp it-1861.webp");
+    T.eq("Ethiopia's story, 1936: Addis Ababa", await tapAt(1936.42, ADDIS), IEA);
+    T.eq("Ethiopia's story, 1936: Asmara", await tapAt(1936.42, ASMARA), IEA);
+    T.eq("Ethiopia's story, 1941: Addis Ababa", await tapAt(1941.34, ADDIS), EMP);
+    T.eq("Ethiopia's story, 1941: Asmara", await tapAt(1941.34, ASMARA), "Eritrea, under British administration");
+    T.eq("Ethiopia's story, 1952: Asmara", await tapAt(1952.71, ASMARA), "Eritrea, federated with Ethiopia");
+    T.eq("Ethiopia's story, 1952: Eritrea's flag beside the caption", flags(), "er-1952.webp");
+    T.eq("Ethiopia's story, 1962: Asmara", await tapAt(1962.87, ASMARA), "Eritrea, annexed by Ethiopia");
+    T.eq("Ethiopia's story, 1974: Addis Ababa", await tapAt(1974.7, ADDIS), "Ethiopia under the Derg (a military junta; from 1987 the People's Democratic Republic)");
+    T.eq("Ethiopia's story, 1974: Asmara", await tapAt(1974.7, ASMARA), "Eritrea, held by Ethiopia's Derg");
+    T.eq("Ethiopia's story, 1991: Addis Ababa", await tapAt(1991.4, ADDIS), "Ethiopia (the Transitional Government)");
+    T.eq("Ethiopia's story, 1991: Asmara", await tapAt(1991.4, ASMARA), "Eritrea, run by the EPLF (independent in all but name)");
+    T.eq("Ethiopia's story, 1991: the flags beside the caption", flags(), "et-1991.webp eplf.webp");
+    T.eq("Ethiopia's story, 1993: Keren", await tapAt(1993.0, [38.45, 15.78]), "Eritrea");
+    $("stQuit").click(); await T.W(200);
+  }
+  // Sudan and South Sudan's story: the Mahdist State, the condominium, the Lado Enclave (to 1910) and Darfur (to 1916)
+  // joining it, the Southern Policy, independence, the south's wars and self-rule, Darfur at war, Abyei and South Sudan
+  if (items.some(i => i.id === "sudan")) {
+    await TL.story.start("sudan", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const KH = [32.5, 15.6], JUBA = [31.58, 4.85], FASHER = [25.35, 13.63], ABYEI = [28.44, 9.6], WAU = [28.0, 7.7], YEI = [30.68, 4.09];
+    const CONDO = "Anglo-Egyptian Sudan (ruled jointly by Britain and Egypt)", LADO = "The Lado Enclave, leased to King Leopold II for his lifetime";
+    T.eq("Sudan's story, 1898: Khartoum", await tapAt(1898.67, KH), "The Mahdist State");
+    T.eq("Sudan's story, 1898: El Fasher", await tapAt(1898.67, FASHER), "The Mahdist State");
+    T.eq("Sudan's story, 1898: Wau", await tapAt(1898.67, WAU), "The south: lost by Egypt in the 1880s, and fought over by Mahdists, local peoples and Europeans");
+    T.eq("Sudan's story, 1898: Yei, in the Lado Enclave", await tapAt(1898.67, YEI), LADO);
+    T.eq("Sudan's story, 1898: the flag beside the caption (the Congo Free State's; the Mahdists had none)", flags(), "cfs.webp");
+    T.eq("Sudan's story, 1899: Khartoum", await tapAt(1899.05, KH), CONDO);
+    T.eq("Sudan's story, 1899: El Fasher", await tapAt(1899.05, FASHER), "The Sultanate of Darfur (Ali Dinar)");
+    T.eq("Sudan's story, 1899: Wau", await tapAt(1899.05, WAU), CONDO);
+    T.eq("Sudan's story, 1899: Britain's flag beside the caption", flags(), "uk.webp");
+    T.eq("Sudan's story, 1910: Yei, no longer leased", await tapAt(1910.44, YEI), CONDO);
+    T.eq("Sudan's story, 1910: no new flag", flags(), "");
+    T.eq("Sudan's story, 1916: El Fasher, annexed", await tapAt(1916.85, FASHER), CONDO);
+    T.eq("Sudan's story, 1930: Wau", await tapAt(1930.0, WAU), "Southern Sudan, run apart from the north (Britain's 'Southern Policy')");
+    T.eq("Sudan's story, 1930: Khartoum", await tapAt(1930.0, KH), CONDO);
+    T.eq("Sudan's story, 1947: Wau", await tapAt(1947.45, WAU), CONDO);
+    T.eq("Sudan's story, 1955: Juba", await tapAt(1955.63, JUBA), "Southern Sudan, at war: the government against southern rebels (the Anyanya)");
+    T.eq("Sudan's story, 1956: Khartoum", await tapAt(1956.0, KH), "Sudan");
+    T.eq("Sudan's story, 1956: the flag of 1956 beside the caption", flags(), "sd-1956.webp");
+    T.eq("Sudan's story, 1972: Juba", await tapAt(1972.16, JUBA), "The Southern Sudan Autonomous Region");
+    T.eq("Sudan's story, 1972: the flag of 1970 beside the caption", flags(), "sd.webp");
+    T.eq("Sudan's story, 1983: Juba", await tapAt(1983.43, JUBA), "Southern Sudan, at war: the government against the SPLA");
+    T.eq("Sudan's story, 2003: El Fasher", await tapAt(2003.15, FASHER), "Darfur, at war: the government and the Janjaweed militia against rebels");
+    T.eq("Sudan's story, 2003: Khartoum", await tapAt(2003.15, KH), "Sudan");
+    T.eq("Sudan's story, 2005: Juba", await tapAt(2005.52, JUBA), "Southern Sudan, self-governing under the 2005 peace deal");
+    T.eq("Sudan's story, 2005: Abyei", await tapAt(2005.52, ABYEI), "Abyei, given a special status by the 2005 peace deal");
+    T.eq("Sudan's story, 2005: Southern Sudan's flag beside the caption", flags(), "ss-2005.webp");
+    T.eq("Sudan's story, 2011: Juba", await tapAt(2011.0, JUBA), "South Sudan");
+    T.eq("Sudan's story, 2011: Abyei", await tapAt(2011.0, ABYEI), "Abyei: claimed by Sudan and South Sudan, run jointly (with UN peacekeepers)");
+    $("stQuit").click(); await T.W(200);
+  }
+  // Yemen's story: the kingdom's independence and Hodeidah (British, Idrisid, the Imam's, Saudi), Aden a Crown colony,
+  // the protectorate split in two, the north's revolution, the federation and the Aden Emergency, South Yemen, unification
+  if (items.some(i => i.id === "yemen")) {
+    await TL.story.start("yemen", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const SANAA = [44.21, 15.35], HOD = [43.2, 14.8], ADEN = [45.0, 12.85], LAHIJ = [44.88, 13.06], TAIZ = [44.02, 13.58], MUKALLA = [49.0, 14.8];
+    const KINGDOM = "The Kingdom of Yemen (the Mutawakkilite Kingdom)", COLONY = "The Colony of Aden", FSA = "The Federation of South Arabia (under British protection)";
+    T.eq("Yemen's story, 1919: Sanaa", await tapAt(1919.04, SANAA), KINGDOM);
+    T.eq("Yemen's story, 1919: Hodeidah", await tapAt(1919.04, HOD), "Hodeidah, occupied by Britain");
+    T.eq("Yemen's story, 1919: Aden", await tapAt(1919.04, ADEN), "Aden, ruled as part of British India");
+    T.eq("Yemen's story, 1919: Lahij", await tapAt(1919.04, LAHIJ), "The Aden Protectorate (states under British protection)");
+    T.eq("Yemen's story, 1919: the kingdom's flag of 1918 and Britain's beside the caption", flags(), "ye-1918.webp uk.webp");
+    T.eq("Yemen's story, 1925: Hodeidah, the Imam's", await tapAt(1925.29, HOD), KINGDOM);
+    T.eq("Yemen's story, 1925: no flag (the kingdom's of 1923–1927 is not shown)", flags(), "");
+    T.eq("Yemen's story, 1934: Hodeidah, occupied", await tapAt(1934.37, HOD), "Hodeidah, occupied by Saudi Arabia");
+    T.eq("Yemen's story, 1934: the kingdom's flag of 1927 beside the caption", flags(), "yemen-1927.webp");
+    T.eq("Yemen's story, 1937: Aden", await tapAt(1937.25, ADEN), COLONY);
+    T.eq("Yemen's story, 1937: the Colony of Aden's flag beside the caption", flags(), "aden.webp");
+    T.eq("Yemen's story, 1948: Taiz", await tapAt(1948.13, TAIZ), KINGDOM);
+    T.eq("Yemen's story, 1948: Lahij", await tapAt(1948.13, LAHIJ), "The Western Aden Protectorate");
+    T.eq("Yemen's story, 1948: the Hadhramaut", await tapAt(1948.13, MUKALLA), "The Eastern Aden Protectorate (the Hadhramaut)");
+    T.eq("Yemen's story, 1948: Britain's flag beside the caption (the protectorate split in 1940)", flags(), "uk.webp");
+    T.eq("Yemen's story, 1962: Sanaa", await tapAt(1962.74, SANAA), "North Yemen, at war: the Yemen Arab Republic against the royalists");
+    T.eq("Yemen's story, 1962: Lahij", await tapAt(1962.74, LAHIJ), FSA);
+    T.eq("Yemen's story, 1962: Aden, not yet in the federation", await tapAt(1962.74, ADEN), COLONY);
+    T.eq("Yemen's story, 1962: the republic's and the federation's flags beside the caption", flags(), "yar.webp fsa.webp");
+    T.eq("Yemen's story, 1963: Aden, in the federation", await tapAt(1963.79, ADEN), FSA);
+    T.eq("Yemen's story, 1963: the Hadhramaut", await tapAt(1963.79, MUKALLA), "The Protectorate of South Arabia (the states outside the federation)");
+    T.eq("Yemen's story, 1963: Britain's flag beside the caption", flags(), "uk.webp");
+    T.eq("Yemen's story, 1967: Aden", await tapAt(1967.92, ADEN), "The People's Republic of Southern Yemen");
+    T.eq("Yemen's story, 1967: South Yemen's flag beside the caption", flags(), "ye-s.webp");
+    T.eq("Yemen's story, 1970: Sanaa", await tapAt(1970.92, SANAA), "The Yemen Arab Republic (North Yemen)");
+    T.eq("Yemen's story, 1970: the Hadhramaut", await tapAt(1970.92, MUKALLA), "The People's Democratic Republic of Yemen (South Yemen)");
+    T.eq("Yemen's story, 1970: both republics' flags beside the caption", flags(), "yar.webp ye-s.webp");
+    T.eq("Yemen's story, 1986: Aden", await tapAt(1986.04, ADEN), "South Yemen, at war: rival factions of its ruling party");
+    T.eq("Yemen's story, 1990: Sanaa", await tapAt(1990.0, SANAA), "The Republic of Yemen");
+    T.eq("Yemen's story, 1990: Aden", await tapAt(1990.0, ADEN), "The Republic of Yemen");
+    T.eq("Yemen's story, 1990: the Republic of Yemen's flag beside the caption", flags(), "ye.webp");
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

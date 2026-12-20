@@ -418,6 +418,75 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   - **Flags:** Nazi Germany's swastika flag is shown, dated, on annexed Austria (1938–1945), as in the Germany story;
     the Hungarian People's Republic's (1949–1956) likewise.
 
+- **Ethiopia and Eritrea, 1889–1993 (story `ethiopia`) and Ethiopia's regions (parts timeline `et`): conquest, colonial
+  war, annexation and civil war.**
+  - **Menelik's conquests:** "Menelik's armies conquer lands south, west and east of the old empire, home to the Oromo,
+    Wolayta, Gurage and others. Ivory, coffee, gold and slaves pay for their guns" ("Menelik II": he "conquered southern
+    territories inhabited by Oromo, Wolayta and Gurage peoples, exploiting ivory, coffee, gold, and slave trade revenues
+    to fund arms"). The same story gives him Adwa; the article calls him a controversial figure, praised as a symbol of
+    African resistance.
+  - **Death tolls, each the source's range:** Adwa, "about 6,000 on the Italian side ... and 3,886 to 7,000 Ethiopians"
+    ("Battle of Adwa"); the war of 1935–1936, "250,000 to 270,000 Ethiopians" ("Second Italo-Ethiopian War"; Ethiopia's
+    memorandum of 1946 claimed far more, not used); the civil war of 1974–1991, "400,000 to 579,000, and famine 1.2
+    million" ("Ethiopian Civil War"). Italy's mustard gas is named, "against the 1925 Geneva Protocol".
+  - **The annexation of 1962:** "With its autonomy hollowed out, the Eritrean Assembly votes to end the federation"
+    ("Ethiopian–Eritrean Federation": the constitution "had effectively ceased to function" by 1958, and the Assembly
+    voted unanimously). Eritrea in 1962–1991 is drawn hatched in Ethiopia's colour, "Eritrea, annexed by Ethiopia" and
+    "Eritrea, held by Ethiopia's Derg" (controller wording), not as plain Ethiopia; 1991–1993 is "Eritrea, run by the
+    EPLF (independent in all but name)".
+  - **Western Tigray** ("a disputed zone", run by Amhara Region officials since November 2020: "Western Tigray") is
+    shown within Tigray on the regions map, as the map draws it; no caption mentions it. The border war of 1998–2000 and
+    Badme are outside the story, which ends in 1993.
+  - **Flags:** Italy's royal flag on Eritrea (1890–1936) and Italian East Africa (1936–1941); the Lion of Judah flag
+    dated 1914–1974 (Menelik's own tricolour before it); the Derg's years with Ethiopia's plain civil tricolour, not its
+    emblem flags (see Decisions).
+
+- **Sudan and South Sudan, 1898–2011 (story `sudan`): conquest, two civil wars, Darfur and Abyei.**
+  - **Death tolls, each the source's figures:** Omdurman, "about 12,000 Mahdists are killed; Kitchener loses 47 or 48
+    men" ("Battle of Omdurman"); the first civil war, "500,000 to 1 million" ("First Sudanese Civil War"); the second,
+    "1 to 2 million" ("Second Sudanese Civil War": mostly civilians, of starvation and drought); Darfur, "10,000
+    (Sudan's figure) to 300,000 (UN)" ("War in Darfur": the UN's estimate and the government's).
+  - **Darfur:** the caption says the government "strikes back with the Janjaweed militia" ("War in Darfur": one side is
+    "the Sudanese military, police, and the Janjaweed"; the government publicly denies supporting them, and the article
+    says the evidence shows it did). The holder's note gives the ICC's indictment of al-Bashir for genocide, a matter of
+    record; the article's "campaign of ethnic cleansing" is not in a caption. Darfur from 2003 is hatched in Sudan's
+    colour: "Darfur, at war: the government and the Janjaweed militia against rebels".
+  - **Abyei:** its own piece from 2005 (the disputes map's shape, D-02), hatched: "Abyei, given a special status by the
+    2005 peace deal", then from 2011 the disputes map's wording, "Abyei: claimed by Sudan and South Sudan, run jointly
+    (with UN peacekeepers)". The caption takes no side: "Abyei's own vote never happens; UN peacekeepers move in."
+  - **Other disputed land follows the world map,** with no caption: Hala'ib with Egypt throughout, Bir Tawil, Kafia
+    Kingi and Heglig inside Sudan's outline, the Ilemi Triangle with Kenya. Two of these have a history the map doesn't
+    show (see Decisions): Sudan ran Hala'ib under the 1902 line, and Kafia Kingi was part of the south until 1960.
+  - **The south before 1899** is hatched grey, "The south: lost by Egypt in the 1880s, and fought over by Mahdists,
+    local peoples and Europeans" ("South Sudan": Equatoria "ceased to exist as an Egyptian outpost in 1889"; the Azande
+    fought the French, the Belgians and the Mahdists). The Southern Policy is worded as "Anglo-Egyptian Sudan" words it,
+    "to restrict northern influence"; the article's claim that Britain divided Sudan in two from 1924 is tagged
+    "citation needed" and is not used.
+  - **Flags:** Britain's flag alone for the condominium, with a note that Egypt's flew beside it ("Flag of Sudan"); no
+    flag for the Mahdists (theirs on Commons is CC BY, and they had several banners) or the SPLA (CC BY-SA); South
+    Sudan's flag from 2005, the year it was adopted for the self-governing south.
+
+- **Yemen, 1918–1990 (story `yemen`): a coup, two civil wars and a colonial revolt.**
+  - **Death tolls, each the source's figures:** the coup of 1948, "about 5,000 die" ("Alwaziri coup": "around 5,000
+    fatalities"); the north's civil war, "100,000 to 200,000" ("North Yemen civil war", its infobox); the South's
+    fighting of 1986, "4,000 to 6,000 die" ("South Yemen civil war", which also gives the 60,000 refugees in the
+    holder's note). The Saudi–Yemeni war's "2,100 soldiers and civilians killed" is not used.
+  - **The Aden Emergency (1963–1967):** "In October tribesmen of Radfan attack British troops, starting a revolt led by
+    the NLF and FLOSY", with a battle symbol on Radfan; then "Britain leaves on 30 November 1967 and the NLF takes
+    power". The wording calls it neither terrorism nor liberation.
+  - **The north's civil war (1962–1970)** is hatched: "North Yemen, at war: the Yemen Arab Republic against the
+    royalists". Its note names Egypt's army on the republic's side and Saudi Arabia, Jordan and others on the royalists'
+    ("North Yemen civil war"). Only the republic's flag is shown (see Decisions).
+  - **South Yemen** is "the Marxist South" (caption) and "the Arab world's only communist state" (note), as "South
+    Yemen" says; the NLF's Marxist wing took over in June 1969.
+  - **Borders:** no disputed areas are drawn. The borders with Saudi Arabia and Oman are today's (the world map). The
+    land given up by the Treaty of Taif is named in the caption, "Yemen gives up Asir, Jizan and Najran" ("Saudi–Yemeni
+    war (1934)": the treaty "transferred Jizan, Asir and Najran to Saudi Arabia"), but not drawn; South Yemen's note
+    says its borders were ill-defined.
+  - **Flags:** Britain's flag for Aden until 1937 and for the protectorates, whose states had flags of their own, as the
+    holder's note says; the Colony of Aden's flag (1937–1963) and the federation's. None for the kingdom in 1923–1927 or
+    for the Idrisids (both CC BY-SA on Commons).
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -966,6 +1035,88 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   in my sources).
 - **T2 Austria/Hungary: flags:** Hungary's flag of 1869–1874 is shown from 1867 (Commons has none for 1867–1869), and
   the Habsburg black and yellow stands for the Austrian half.
+- **T2 Ethiopia & Eritrea: the story ends in 1993,** as the table's row has it; the border war of 1998–2000 ("about
+  70,000 lives": "Eritrea") and the peace of 2018 are left out. The alternative is one more stop, with Badme under the
+  dispute rules.
+- **T2 Ethiopia & Eritrea: the empire grows through Cliopatria's shapes** of 1890–1894, 1895–1899 and 1900–1907, cut to
+  today's Ethiopia, then the world map's own Ethiopia from 1908. Its 1769–1889 shape is not used, as it leaves out Addis
+  Ababa (Menelik's capital from 1886) and Harar (taken in 1887), so the 1889 stops show the 1890 shape. Cliopatria's
+  dates are rough: Kaffa, conquered in the 1890s, appears only in its 1908 shape.
+- **T2 Ethiopia & Eritrea: all of Eritrea is hatched in 1889, "Held or claimed by Italy";** in fact Italy held the coast
+  (Massawa, Assab) and took Asmara in August, after the treaty. The alternative is a coastal strip drawn by hand (my
+  sources don't give its extent).
+- **T2 Ethiopia & Eritrea: Italian Somaliland is drawn only in 1935–1941,** for the invasion and Italian East Africa
+  (today's Somalia without Somaliland); British Somaliland (Italy's from August 1940 to 1941), Djibouti and Sudan are
+  left blank throughout.
+- **T2 Ethiopia & Eritrea: British rule in Eritrea starts at 1941.25 (April),** as "Ethiopian–Eritrean Federation" has
+  it; "British Military Administration (Eritrea)" says 25 February (marked "more citations needed") and "Italian
+  Eritrea" 19 May.
+- **T2 Ethiopia & Eritrea: dates:** the annexation at 15 November 1962 ("Ethiopian–Eritrean Federation"); independence
+  at 1993.0 on the slider (24 May 1993, the "Eritrea" article's date in law; a story's moments can't pass its MAX),
+  though the referendum article says independence "was declared on 27 April 1993".
+- **T2 Ethiopia & Eritrea: flags:** the Derg (1974–1991) is shown with the plain tricolour, Ethiopia's civil flag,
+  because the Derg's and the People's Democratic Republic's emblem flags are CC BY-SA on Commons; the flag note says so
+  ("Flag of Ethiopia": emblem flags were "uncommonly used in public outside of government usage"). Menelik's tricolour
+  of 1897 is CC0, taken as public domain.
+- **T2 Ethiopia's regions: from 1992, with the SNNPR already merged** (the five southern regions merged after the
+  elections of 21 June 1992, and the map has no shapes for them); Addis Ababa on its own throughout ("Regions of
+  Ethiopia" says it and Dire Dawa "became chartered cities in 2004", but "Addis Ababa" gives its charter as Proclamation
+  87/1997, so its charter isn't a stop); Dire Dawa within Oromia in 1992 ("Dire Dawa": Oromia, "of which Dire Dawa was
+  part of at the time"). No timeline for Eritrea's regions (one change, in 1996).
+- **T2 Sudan & South Sudan: the story starts at Omdurman (1898),** not with the Mahdist revolt (1881) or the Mahdist
+  State's rise (1885). At its first stop the Mahdist State covers all of today's Sudan, Darfur included, and the south
+  is hatched grey. Cliopatria's Mahdist shapes give the Mahdists the whole south, so they are not used. The alternative
+  is an earlier start with the Mahdist revolt.
+- **T2 Sudan & South Sudan: the condominium covers all the north (without Darfur) from January 1899,** although the
+  Khalifa held out in Kordofan until November 1899 ("Battle of Umm Diwaykarat": the Mahdists "still controlled the
+  territory of Kordofan, Darfur, and lands bordering Ethiopia"). Fashoda goes in the 1899 caption, not a stop of its
+  own, so the north is never shown as Mahdist after Omdurman. The article gives the gunboats' arrival as 18 September
+  and Kitchener's as 19 September, so the caption says "autumn 1898". The alternative is Kordofan hatched as Mahdist
+  until November 1899, with one more stop.
+- **T2 Sudan & South Sudan: the Lado Enclave is drawn by hand,** only its part in today's South Sudan: west of the Nile,
+  up to 5° 30′ N. Lado and Darfur stay separate pieces for one stop after they join Sudan (1910 and 1916), drawn in the
+  condominium's colour, so those stops outline them. The transfer date is 10 June 1910 ("Lado Enclave", both text and
+  infobox).
+- **T2 Sudan & South Sudan: the Southern Policy's lighter colour runs 1930–1946,** from the 1930 directive to the 1946
+  reversal. "South Sudan" says Britain treated the south as distinct from 1898, a policy "legalised in 1930". The
+  alternative is to start the lighter colour in 1899.
+- **T2 Sudan & South Sudan: Abyei is left in the north until 2005.** It was moved into Kordofan only in 1905, and the
+  extent of that move was itself the dispute settled by the 2009 arbitration. The alternative is an Abyei piece from
+  1898, with the south's holders until 1905.
+- **T2 Sudan & South Sudan: Hala'ib stays with Egypt throughout,** as the world map draws it. In fact the 1902 line gave
+  its administration to Sudan, both countries claimed it from 1956, and Egypt sent troops in 1958 ("Hala'ib Triangle").
+  **Kafia Kingi stays in Darfur throughout,** though it was moved north only in 1960 ("Kafia Kingi"). The alternative is
+  to draw both by their history, hatched where disputed.
+- **T2 Sudan & South Sudan: South Sudan's flag** is Commons' "(2011–2023, upright star)" file, used for both the
+  self-governing south (2005–2011) and South Sudan in 2011, as Wikipedia's article on the region does. The sky-blue
+  standard of 2023 comes after the story ends.
+- **T2 Yemen: one line between north and south for the whole story,** Cliopatria's line between the Yemen Arab Republic
+  and South Yemen (its 1973–1989 shapes), cut to today's Yemen, from 1918 to 1990. The line is coarse: it puts Dhala (Ad
+  Dali'), the capital of the Emirate of Dhala, one of the federation's states, on the north's side ("Emirate of Dhala";
+  "Federation of South Arabia"). The alternative is a hand-drawn line.
+- **T2 Yemen: the protectorate's two halves are today's governorates.** The east (the Eastern Aden Protectorate, from
+  1963 the Protectorate of South Arabia) is Hadramawt and Al Mahrah, and everything else outside Aden is the west (the
+  Western Aden Protectorate, then the federation). So the three Wahidi sultanates, in the Eastern Protectorate and later
+  federation states, are drawn in the west throughout. Upper Yafa, in the Western Protectorate but outside the
+  federation, is drawn with the federation ("Protectorate of South Arabia"). The alternative is to draw the states' own
+  borders by hand.
+- **T2 Yemen: Asir, Jizan and Najran are not drawn.** Saudi Arabia's border is the world map's, so the land given up in
+  1934 is only named in the caption. The alternative is to draw it as contested, hatched, until 1934.
+- **T2 Yemen: the federation appears whole in April 1962,** when it took the name Federation of South Arabia. Its start
+  as six states in February 1959, and the states that joined later, aren't drawn: until 1962 the whole west is the
+  Western Aden Protectorate. The alternative is to show the federation growing, state by state.
+- **T2 Yemen: the kingdom's flag of 1923–1927 is not shown** (it is CC BY-SA on Commons). The 1925 caption has no flag,
+  and the kingdom's card says which of its flags are shown. The alternative is to use it, with a credit on the caption
+  and the legend.
+- **T2 Yemen: the north at war (1962–1970) shows only the republic's flag,** and the card says the royalists kept the
+  kingdom's. The alternative is both flags, or none.
+- **T2 Yemen: Hodeidah's occupations (British 1919–1921, Idrisid 1921–1925, Saudi 1934) are drawn as the whole Al
+  Hudaydah governorate,** the coastal plain around the port. The articles name the port (Britain also held Al Luhayyah
+  and Kamaran, "Idrisid Emirate of Asir") but don't say how far inland each occupier held. The alternative is to mark
+  the port alone.
+- **T2 Yemen: the protectorate's split in 1940 has no stop of its own.** The 1948 caption mentions it in brackets,
+  because the two new halves bring Britain's flag beside a caption that is otherwise about the coup in the north. The
+  alternative is a stop in 1940.
 
 ## Waiting for data
 
@@ -1663,3 +1814,79 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
   New: taps in both halves, Bosnia, each lost land, Burgenland (1918, 1921), Sopron, Vienna in each period, four of
   Hungary's gains, all five zones (Freistadt, north of the Danube, in the Soviet zone), and the 1867 caption's two
   flags.
+
+### T2 Ethiopia and Eritrea (2026-12-20)
+
+- **Story `ethiopia`, "Ethiopia and Eritrea, 1889–1993"** (`tools/timelines/ethiopia.py`, 12 KB, 15 stops), on the time
+  machine's world map: the Treaty of Wuchale (1889) and the colony of Eritrea (1890), Adwa and the Treaty of Addis Ababa
+  (1896), Menelik's conquests and borders (to 1908), Italy's invasion (1935) and Italian East Africa (1936), liberation
+  and British Eritrea (1941), the federation (1952), the war of independence (1961) and the annexation (1962), the Derg
+  (1974), the rebels' victory (1991) and Eritrea's independence (1993).
+- **Parts timeline `et`, "How Ethiopia's regions formed"** (`tools/timelines/et.py`, 27 KB, 7 stops, 1992–2023), on
+  Ethiopia's own map: the Transitional Government's regions and the SNNPR (1992), Dire Dawa under the federal government
+  (1993), the constitution's nine regions (1995), Dire Dawa chartered (2004), Sidama (2020), South West (2021) and the
+  SNNPR's end in South and Central Ethiopia (2023).
+- **Flags added (7):** Menelik's tricolour of 1897 (CC0), the imperial flag with the Lion of Judah, Ethiopia's plain
+  tricolours of 1975–1987 and 1991–1996, Eritrea's of 1952 and 1993, and the EPLF's (all public domain).
+- Facts from the English Wikipedia articles listed in the files' docstrings (26 for the story, 7 for the regions), read
+  2026-12-20.
+- **Checked** with screenshots of all 22 stops. Fix after the first look: Massawa's and Asmara's labels overlapped in
+  1890 (Asmara dropped there). The regions map draws the SNNPR as one region until it splits; its last stop, at the
+  timeline's end, shows today's map without the highlight, as every parts timeline does.
+- **Tests:** timelines 304/304, stories 267/267 (files 8/8). New: in the story, taps on Addis Ababa, Asmara, Jimma,
+  Jijiga, Gambela, Mogadishu and Keren through the periods, and the flags beside four captions (Italy's alone in 1889,
+  Menelik's tricolour in 1900, 1935's two, 1991's two); on the regions map, taps on Oromia (1992, 1995), Central
+  Ethiopia, Sidama, South West and South Ethiopia before and after their splits, and every caption fitting the bar.
+
+### T2 Sudan and South Sudan (2026-12-20)
+
+- **Story `sudan`, "Sudan and South Sudan, 1898–2011"** (`tools/timelines/sudan.py`, 15 KB, 13 stops), on the time
+  machine's world map: Omdurman (1898) and the condominium (1899); the Lado Enclave joins Sudan (1910); Darfur annexed
+  (1916); the Southern Policy (1930) and its reversal (1946–1947); the Torit mutiny (1955) and independence (1956); the
+  Addis Ababa Agreement and southern self-rule (1972); its end and the second civil war (1983); war in Darfur (2003);
+  the peace deal (2005); South Sudan's independence (2011).
+- **Flags added (4, all public domain):** the Congo Free State's (for the Lado Enclave), Sudan's of 1956–1970 and of
+  1970, and South Sudan's as drawn before the 2023 standard.
+- Facts from the 27 English Wikipedia articles listed in the file's docstring, read 2026-12-20; marker coordinates from
+  the articles' own.
+- **Checked** with screenshots of all 13 stops. Fixes after the first look:
+  - The legends of up to four holders hid South Sudan's south and Juba, so the main camera is moved 3.8° further south
+    (`lifted`).
+  - The 1910 and 1916 stops showed nothing changing, so Lado and Darfur are now outlined there.
+  - Lado's and Rejaf's labels overlapped (Rejaf dropped).
+- **Tests:** stories 302/302, timelines 305/305 (files 8/8). New: taps on Khartoum, El Fasher, Wau, Yei (in the Lado
+  Enclave), Juba and Abyei through the periods, and the flags beside six captions: the Congo Free State's alone in 1898,
+  Britain's in 1899, none in 1910, the flag of 1956, the flag of 1970 by 1972, and South Sudan's in 2005.
+
+### T2 Yemen (2026-12-20)
+
+- **Story `yemen`, "Yemen, 1918–1990"** (`tools/timelines/yemen.py`, 13 KB, 11 stops), on the time machine's world map:
+  independence, and Britain's occupation of Hodeidah (1919); the Imam takes Hodeidah from the Idrisids (1925); the
+  Saudi–Yemeni war (1934); Aden a Crown colony (1937); the coup of 1948; the revolution and civil war in the north
+  (1962); the federation and the Aden Emergency (1963); South Yemen's independence (1967); the end of the north's war
+  and the People's Democratic Republic (1970); the South's fighting of 1986; unification (1990).
+- **Flags added (6, all public domain):** the kingdom's of 1918, the Colony of Aden's, the Federation of South Arabia's,
+  the Yemen Arab Republic's, South Yemen's and the Republic of Yemen's. The kingdom's flag of 1927 and Britain's were
+  already there.
+- Facts from the 15 English Wikipedia articles listed in the file's docstring, read 2026-12-20, and "Emirate of Dhala"
+  for a note in Decisions. The Treaty of Taif ends the Saudi occupation on 14 June 1934, the war article's date; no stop
+  falls between May and June 1934, so no stop shows it. Socotra and the colony's islands are too small for the time
+  machine's 1:110m land.
+- **Checked** with screenshots of all 11 stops. Fixes after the first look:
+  - The legends of four holders hid Aden in the close view of the north, so that camera is moved 1.1° further south
+    (`lifted`).
+  - Radfan's and Aden's labels overlapped in 1963 (Aden dropped).
+  - The 1948 caption now mentions the protectorate's split in 1940, which brings Britain's flag beside it.
+- **Tests:** stories 340/340, timelines 306/306 (files 8/8). New: taps on Sanaa, Hodeidah, Aden, Lahij, Taiz and the
+  Hadhramaut through the periods, and the flags beside ten captions: the kingdom's of 1918 and Britain's in 1919, none
+  in 1925, the kingdom's of 1927 by 1934, the Colony of Aden's in 1937, Britain's in 1948 and 1963, the republic's and
+  the federation's in 1962, South Yemen's in 1967, both republics' in 1970, and the Republic of Yemen's in 1990.
+
+### T2 parked after Yemen (2026-12-20)
+
+- **T2 is parked here at the user's request** ("finish off Yemen then park T2 for now", 2026-12-20). 28 of its 37 are
+  done (Canada to Yemen) and committed on `overnight6`, not pushed. Left, in the table's order: the UAE, the
+  Philippines, Thailand, Iran, Morocco, Egypt, Colombia & Panama, Peru and Paraguay. T2 stays unticked, so a later run
+  starts with the UAE.
+- Not started: T3 onwards. Item Z (the summary above, the CACHE bump and removing the worktree) is not done either; the
+  worktree stays for the next run.
