@@ -22,7 +22,7 @@ TOTAL_TOL = 953
 FLAGS = "flags"
 SHAPES = dict(file="geoboundaries/TWN_ADM1.geojson", name="shapeISO", groups={c: [f"TW-{c}"] for c in
               ["NWT", "TPE", "TAO", "TXG", "TNN", "KHH", "ILA", "HSQ", "MIA", "CHA", "NAN", "YUN", "CYQ", "PIF", "TTT", "HUA", "PEN", "KEE", "HSZ", "CYI", "KIN", "LIE"]})
-ISLES = [("KIN", (118.35, 24.45), 0.28, 0.2), ("LIE", (120.2, 26.2), 0.4, 0.3), ("PEN", (119.58, 23.55), 0.3, 0.32)]
+ISLES = [("KIN", "hull"), ("LIE", "hull"), ("PEN", "hull")]
 CAP_LL = {"Banqiao": [121.459, 25.014], "Taipei": [121.565, 25.033], "Taoyuan": [121.301, 24.993], "Taichung": [120.647, 24.162], "Tainan": [120.213, 22.999],
           "Kaohsiung": [120.301, 22.627], "Yilan": [121.753, 24.757], "Zhubei": [121.004, 24.839], "Miaoli": [120.821, 24.560], "Changhua": [120.542, 24.081],
           "Nantou": [120.684, 23.916], "Douliu": [120.544, 23.709], "Taibao": [120.333, 23.459], "Pingtung": [120.488, 22.674], "Taitung": [121.144, 22.756],

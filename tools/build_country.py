@@ -288,7 +288,14 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
             # (and when far islands pull the whole part's centre off its mainland: Ho Chi Minh City's Côn Đảo, 2025)
             if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05 or not main.buffer(-0.02).contains(g.centroid):
-                p = shapely.maximum_inscribed_circle(main, min(0.01, math.sqrt(main.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
+                # (inside the full-detail shape too: the light shape can smooth over a bay the detail level keeps, so the
+                # anchor would be in the sea there: Muharraq's, 2026-12-20)
+                full = areas[k] if k in areas else main
+                if lp_detail is not None and not lp_detail.is_empty and full.intersects(lp_detail):
+                    full = full.intersection(lp_detail)
+                both = polygonal(main.intersection(full))
+                both = max(getattr(both, "geoms", [both]), key=lambda p: p.area) if not both.is_empty else main
+                p = shapely.maximum_inscribed_circle(both, min(0.01, math.sqrt(both.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
                 extra[k]["anchorLL"] = [round(p[0], ND), round(p[1], ND)]
     return out, extra
 

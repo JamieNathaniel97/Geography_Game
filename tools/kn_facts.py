@@ -7,14 +7,15 @@ railway or plantations), heritage (historic site). Written from general knowledg
 (tools/downloads/kn/wiki/); facts not found are left out.
 Shapes: Natural Earth's 14 (public domain; geoBoundaries' are CC BY-SA: not used).
 Names: English, "Saint" and "St." both accepted, with and without the town.
-Populations: the Department of Statistics, the 2011 census (May; its parish table, stats.gov.kn); they add up to 47,195, the
-census total (St Kitts 34,918, Nevis 12,277). Areas: measured from the shapes. No games 5 and 6 (no flags).
+Populations: the Department of Statistics, the 2022 census: Table 2, "Population Movement by Parish 2001 - 2022", of its
+census report (2021-2022; via the CARICOM statistics portal; found 2026-12-20, replacing the 2011 figures, which its 2011
+column matches); they add up to 51,320, the census total (St Kitts 38,138, Nevis 13,182). Areas: measured from the shapes. No games 5 and 6 (no flags).
 """
 
 A3, A2 = "KNA", "KN"
 WINDOW = (-62.95, 17.05, -62.45, 17.48)
 DETAIL = (-62.9, 17.08, -62.5, 17.45)
-POP_SOURCE, POP_YEAR, TOTAL = "Department of Statistics, 2011 census", "2011", 47195
+POP_SOURCE, POP_YEAR, TOTAL = "Department of Statistics, 2022 census", "2022", 51320
 FLAGS = "no-flags"
 CONT = "North America"
 CAP_LL = {}
@@ -31,20 +32,20 @@ def P(saint, town, pop, area, island, **kw):
 
 
 _P = {
-    "03": P("Saint George", "Basseterre", 12635, 35, SK, kind="Parish (the capital)"),
-    "11": P("Saint Peter", "Basseterre", 4670, 15, SK),
-    "07": P("Saint John", "Figtree", 3827, 17, NV),
-    "08": P("Saint Mary", "Cayon", 3435, 10, SK),
-    "06": P("Saint John", "Capisterre", 2962, 21, SK),
-    "02": P("Saint Anne", "Sandy Point", 2626, 17, SK),
-    "13": P("Saint Thomas", "Middle Island", 2535, 30, SK),
-    "04": P("Saint George", "Gingerland", 2496, 17, NV),
-    "09": P("Saint Paul", "Capisterre", 2432, 13, SK),
-    "12": P("Saint Thomas", "Lowland", 2069, 18, NV),
-    "05": P("Saint James", "Windward", 2038, 32, NV),
-    "01": P("Christ Church", "Nichola Town", 1922, 21, SK),
-    "10": P("Saint Paul", "Charlestown", 1847, 4, NV),
-    "14": P("Trinity", "Palmetto Point", 1701, 15, SK),
+    "03": P("Saint George", "Basseterre", 13652, 35, SK, kind="Parish (the capital)"),
+    "11": P("Saint Peter", "Basseterre", 5667, 15, SK),
+    "07": P("Saint John", "Figtree", 4416, 17, NV),
+    "08": P("Saint Mary", "Cayon", 3341, 10, SK),
+    "06": P("Saint John", "Capisterre", 2972, 21, SK),
+    "02": P("Saint Anne", "Sandy Point", 2969, 17, SK),
+    "13": P("Saint Thomas", "Middle Island", 2657, 30, SK),
+    "04": P("Saint George", "Gingerland", 2323, 17, NV),
+    "09": P("Saint Paul", "Capisterre", 2468, 13, SK),
+    "12": P("Saint Thomas", "Lowland", 2265, 18, NV),
+    "05": P("Saint James", "Windward", 2290, 32, NV),
+    "01": P("Christ Church", "Nichola Town", 2064, 21, SK),
+    "10": P("Saint Paul", "Charlestown", 1888, 4, NV),
+    "14": P("Trinity", "Palmetto Point", 2348, 15, SK),
 }
 PARTS = {c: v[0] for c, v in _P.items()}
 

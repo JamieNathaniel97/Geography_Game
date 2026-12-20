@@ -6,15 +6,15 @@ Shapes: Natural Earth's 7 (public domain; geoBoundaries' AND ADM1 agrees).
 Names: Catalan (the official language), with the plain spellings and the Spanish and French forms.
 Populations: the Department of Statistics, 31 December 2025 (estimates from the register; via citypopulation.de); they add up
 to 89,058, the national total. Areas: the same source.
-No games 5 and 6: 6 of the 7 parish coats of arms are on Commons; Andorra la Vella's (the "Emblem of Andorra la Vella") is
-CC BY-SA, which needs the user's approval (a decision to check). The 6 show on their cards.
+Games 5 and 6 use the 7 parish coats of arms from Commons. Andorra la Vella's ("Emblem of Andorra la Vella.svg", by
+Heralder) is CC BY-SA 4.0: the user approved it, with its credit on the map (2026-12-20).
 """
 
 A3, A2 = "AND", "AD"
 WINDOW = (1.30, 42.38, 1.85, 42.70)   # Andorra and its neighbours, with room for a tall phone screen
 DETAIL = (1.38, 42.42, 1.80, 42.67)   # where the high-resolution data was downloaded (lakes: landlocked)
 POP_SOURCE, POP_YEAR, TOTAL = "Department of Statistics, 31 December 2025", "2025", 89058
-FLAGS = "coats"     # (the 6 coats of arms on Commons show on their cards; games 5 and 6 are off)
+FLAGS, EMBLEMS = "coats", True   # (games 5 and 6 use the 7 coats of arms; Andorra la Vella's is credited on the map)
 LANDLOCKED = True
 CAP_LL = {"Andorra la Vella": [1.522, 42.507], "Canillo": [1.598, 42.567], "Encamp": [1.583, 42.535], "Escaldes-Engordany": [1.535, 42.510], "La Massana": [1.515, 42.545],
           "Ordino": [1.534, 42.568], "Sant Julià de Lòria": [1.492, 42.464]}

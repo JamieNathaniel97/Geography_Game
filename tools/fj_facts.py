@@ -25,8 +25,7 @@ SHAPES = dict(file="provinces.geojson", name="name", groups={
     "C01": ["Naitasiri"], "C02": ["Namosi"], "C03": ["Rewa"], "C04": ["Serua"], "C05": ["Tailevu"], "E01": ["Kadavu"], "E02": ["Lau"], "E03": ["Lomaiviti"],
     "N01": ["Bua"], "N02": ["Cakaudrove"], "N03": ["Macuata"], "W01": ["Ba"], "W02": ["Nadroga-Navosa"], "W03": ["Ra"], "R": ["Rotuma"]})
 INSETS = [dict(codes=["R"], box=(176.95, -12.58, 177.2, -12.42), scale=2.5, to=(177.3, -15.95), part_box=True, pad=0.12)]
-ISLES = [("E02", (180.95, -17.35), 0.45, 0.4), ("E02", (181.2, -18.25), 0.3, 0.3), ("E02", (181.3, -19.2), 0.42, 0.5), ("E02", (181.35, -20.65), 0.13, 0.13),
-         ("E03", (179.05, -17.75), 0.3, 0.42)]
+ISLES = [("E02", "hull"), ("E03", "hull")]
 CAP_LL = {"Ba": [177.670, -17.533], "Nabouwalu": [178.700, -16.990], "Savusavu": [179.340, -16.780], "Vunisea": [178.160, -19.050], "Tubou": [181.167, -18.224],
           "Levuka": [178.830, -17.680], "Labasa": [179.390, -16.430], "Sigatoka": [177.514, -18.140], "Rakiraki": [178.150, -17.380], "Navua": [178.170, -18.220],
           "Ahau": [177.070, -12.500]}

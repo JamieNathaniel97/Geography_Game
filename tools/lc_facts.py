@@ -6,15 +6,18 @@ heritage (historic site or culture). Written from general knowledge and the down
 (tools/downloads/lc/wiki/); facts not found are left out.
 Shapes: geoBoundaries LCA ADM1 (CC0), the 10; fitted to Natural Earth's outline (FILL_A3).
 Names: English, with the French/Kwéyòl.
-Populations: the Central Statistics Office, the 2010 census (final, as listed in "Quarters of Saint Lucia"; no 2022 figures
-by district found); they add up to 159,585 (the table's total, 165,596, is larger: not explained there). Areas: the same table.
+Populations: the Central Statistics Office, the 2022 census (12/13 March), household population by district: Table A.2 of
+its provisional report (release 2, revisions 2.5 and 2.7 agree; stats.gov.lc, 2024; found 2026-12-20, replacing the 2010
+figures); they add up to 171,835, one more than the table's household total, 171,834 (172,948 residents with the 1,114
+in institutions). Areas: the same table.
 No games 5 and 6 (no flags).
 """
 
 A3, A2 = "LCA", "LC"
 WINDOW = (-61.2, 13.65, -60.7, 14.15)
 DETAIL = (-61.12, 13.69, -60.85, 14.12)
-POP_SOURCE, POP_YEAR, TOTAL = "Central Statistics Office, 2010 census", "2010", 159585
+POP_SOURCE, POP_YEAR, TOTAL = "Central Statistics Office, 2022 census (provisional, household population)", "2022", 171834
+TOTAL_TOL = 1   # (the table's districts add up to one more than its total)
 FLAGS = "no-flags"
 CONT = "North America"
 FILL_A3 = True
@@ -31,16 +34,16 @@ def P(name, pop, mi2, *names, **kw):
 
 
 PARTS = {
-    "02": P("Castries", 65656, 39.65, kind="District (the capital)"),
-    "06": P("Gros Islet", 20872, 38.73),
-    "08": P("Micoud", 16284, 43.29),
-    "11": P("Vieux Fort", 14754, 19.22, "Vieux-Fort"),
-    "05": P("Dennery", 12767, 27.93),
-    "10": P("Soufrière", 7657, 22.55, "Soufriere"),
-    "07": P("Laborie", 7363, 13.05),
-    "03": P("Choiseul", 6128, 10.00),
-    "01": P("Anse la Raye", 6060, 14.52, "Anse-la-Raye", "Anse La Raye"),
-    "12": P("Canaries", 2044, 9.38),
+    "02": P("Castries", 60614, 39.65, kind="District (the capital)"),
+    "06": P("Gros Islet", 29953, 38.73),
+    "08": P("Micoud", 16693, 43.29),
+    "11": P("Vieux Fort", 19669, 19.22, "Vieux-Fort"),
+    "05": P("Dennery", 12943, 27.93),
+    "10": P("Soufrière", 8322, 22.55, "Soufriere"),
+    "07": P("Laborie", 8507, 13.05),
+    "03": P("Choiseul", 7122, 10.00),
+    "01": P("Anse la Raye", 5841, 14.52, "Anse-la-Raye", "Anse La Raye"),
+    "12": P("Canaries", 2171, 9.38),
 }
 
 FACTS = {

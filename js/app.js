@@ -612,8 +612,9 @@
     li: { a3: "LIE", name: "Liechtenstein", noun: "municipality", nouns: "municipalities", Nouns: "Municipalities", style: "liechtenstein", count: 11, lang: "German", emblems: true,
       groups: [["ob", "Oberland"], ["ub", "Unterland"]],
       specials: [["Castle", "castle"], ["Oberland or Unterland", "region"], ["Industry or finance", "industry"]] },
-    // Andorra: 7 parishes (Natural Earth); no flag games (6 of 7 coats of arms)
-    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, noFlags: true, lang: "Catalan",
+    // Andorra: 7 parishes (Natural Earth); games 5 and 6 use their coats of arms (Andorra la Vella's CC BY-SA, credited)
+    ad: { a3: "AND", name: "Andorra", noun: "parish", nouns: "parishes", Nouns: "Parishes", style: "andorra", count: 7, lang: "Catalan", emblems: true,
+      credit: "Andorra la Vella's coat of arms: Heralder, CC BY-SA 4.0, via Wikimedia Commons.",
       specials: [["Ski area or mountain", "ski"], ["Church or historic house", "church"], ["Shopping or tourism", "shop"]] },
     // San Marino: 9 castelli (geoBoundaries); games 5 and 6 use their coats of arms
     sm: { a3: "SMR", name: "San Marino", noun: "castello", nouns: "castelli", Nouns: "Castelli", style: "sanmarino", count: 9, lang: "Italian", emblems: true,
@@ -711,8 +712,8 @@
     tv: { a3: "TUV", name: "Tuvalu", noun: "island", nouns: "islands", Nouns: "Islands", style: "tuvalu", count: 9, noFlags: true, noCaps: true, lang: "Tuvaluan", cont: "Oceania",
       credit: "Islands: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
-    // Palau: 16 states (Natural Earth), the southwest islands in an inset; no capital or flag games
-    pw: { a3: "PLW", name: "Palau", noun: "state", nouns: "states", Nouns: "States", style: "palau", count: 16, noFlags: true, noCaps: true, lang: "Palauan", cont: "Oceania",
+    // Palau: 16 states (Natural Earth), the southwest islands in an inset; no capital games; games 5 and 6 use their flags
+    pw: { a3: "PLW", name: "Palau", noun: "state", nouns: "states", Nouns: "States", style: "palau", count: 16, noCaps: true, credit: "Ngiwal's flag: Meeepmep, CC BY-SA 4.0, via Wikimedia Commons.", lang: "Palauan", cont: "Oceania",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
     // Micronesia: 4 states (Natural Earth), island ovals; games 5 and 6 use their flags
     fm: { a3: "FSM", name: "Micronesia", noun: "state", nouns: "states", Nouns: "States", style: "micronesia", count: 4, lang: "English", cont: "Oceania",
@@ -723,7 +724,7 @@
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
     // Kiribati: the 3 island groups (geoBoundaries, joined across the 180th meridian), each an oval; no flag games
     ki: { a3: "KIR", name: "Kiribati", noun: "island group", nouns: "island groups", Nouns: "Island groups", style: "kiribati", count: 3, noFlags: true, lang: "Gilbertese", cont: "Oceania",
-      credit: "Island groups: geoBoundaries, from © OpenStreetMap contributors (ODbL).",
+      credit: "Island groups: geoBoundaries, from © OpenStreetMap contributors (ODbL); the uninhabited islands: GSHHG (LGPL).",
       specials: [["Atoll, lagoon or reef", "reef"], ["War, nuclear or ancient history", "history"], ["Island life or the sea", "life"]] },
   };
   Object.entries(NEW_MAPS).forEach(([d, m]) => {

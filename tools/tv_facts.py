@@ -22,8 +22,8 @@ NO_GREY = True
 DETAIL_LAND = "parts"
 SHAPES = dict(file="islands.geojson", name="name", groups={"FUN": ["Funafuti"], "NMA": ["Nanumanga"], "NMG": ["Nanumea"], "NLK": ["Niulakita"], "NIT": ["Niutao"],
               "NUI": ["Nui"], "NKF": ["Nukufetau"], "NKL": ["Nukulaelae"], "VAI": ["Vaitupu"]})
-ISLES = [("FUN", (179.19, -8.5), 0.12), ("NMA", (176.32, -6.29), 0.1), ("NMG", (176.1, -5.67), 0.1), ("NLK", (179.51, -10.77), 0.1), ("NIT", (177.34, -6.1), 0.1),
-         ("NUI", (177.16, -7.24), 0.1), ("NKF", (178.38, -8.05), 0.1), ("NKL", (179.84, -9.4), 0.1), ("VAI", (178.68, -7.48), 0.1)]
+ISLES = [("FUN", "hull"), ("NMA", "hull"), ("NMG", "hull"), ("NLK", "hull"), ("NIT", "hull"), ("NUI", "hull"), ("NKF", "hull"), ("NKL", "hull"),
+         ("VAI", "hull")]
 CAP_LL = {}
 
 K = "Island"

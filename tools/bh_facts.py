@@ -19,7 +19,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "Information & eGovernment Authority, 31 December 
 FILL_A3 = True
 SHAPES = dict(file="geoboundaries/BHR_ADM1.geojson", name="shapeName", groups={"13": ["Capital Governorate"], "14": ["Southern Governorate"],
               "15": ["Muharraq Governorate"], "17": ["Northern Governorate"]})
-ISLES = [("14", (50.77, 25.66), 0.07, 0.09)]   # the Hawar islands
+ISLES = [("14", "hull", None, (50.7, 25.55, 50.85, 25.8))]   # the Hawar islands
 CAP_LL = {"Manama": [50.586, 26.223], "Muharraq": [50.611, 26.257]}
 
 K = "Governorate"

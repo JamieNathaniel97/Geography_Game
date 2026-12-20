@@ -16,7 +16,7 @@ DETAIL = (-61.85, 11.98, -61.35, 12.56)
 POP_SOURCE, POP_YEAR, TOTAL = "Central Statistics Office, 2022 census", "2022", 108279
 FLAGS = "no-flags"
 CONT = "North America"
-ISLES = [("10", (-61.45, 12.48), 0.07, 0.07)]   # Carriacou and Petite Martinique
+ISLES = [("10", "hull")]   # Carriacou and Petite Martinique
 CAP_LL = {"St. George's": [-61.745, 12.058], "Grenville": [-61.623, 12.122], "Gouyave": [-61.727, 12.166], "Victoria": [-61.708, 12.190], "Sauteurs": [-61.640, 12.218],
           "Hillsborough": [-61.459, 12.481]}
 
