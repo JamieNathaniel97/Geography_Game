@@ -249,7 +249,7 @@
     $(".mtop").innerHTML = title + btns;
     const hero = $(".mhero");
     hero.hidden = S.title !== "globe";
-    hero.innerHTML = S.title === "globe" ? `<canvas class="spin" aria-hidden="true"></canvas><div class="mname">Gaia Quest</div><div class="mtag">Choose a game, then where in the world</div>` : "";
+    hero.innerHTML = S.title === "globe" ? `<canvas class="spin" aria-hidden="true"></canvas><div class="mname">Gaia Quest</div>` : "";
     fitTop();
     Globe.refresh();
   }
@@ -359,7 +359,6 @@
     sec.innerHTML = `<div class="top"><button type="button" class="back">‹ Back</button><h1>Choose a game</h1></div>
       <div class="wgame"><span class="wpic">${pic}</span><div class="wtx"><small>You're playing</small><b>${esc(m ? m.name : place(pick.region)[2])}</b></div><button type="button" class="chip" data-stepback>Change</button></div>
       ${gameRows(games())}<p class="lead gline">${esc(game(pick.mode).line)}.</p>
-      <div class="gtiles"><button type="button" class="gtile wide" data-go="more">${gicon("more")}<span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
       ${startBar()}`;
     drawShapes(sec);
   }
@@ -403,7 +402,10 @@
     const opt = t.closest('[data-pick="mode"] [data-v]'); if (opt) { pick.mode = opt.dataset.v; save(); const y = window.scrollY; renderGames(); window.scrollTo(0, y); }
   }
   const MENUS = {
-    steps: () => `<div class="sectionlabel">Where would you like to play?</div>${whereBody()}${nextBar()}`,
+    steps: () => `<div class="sectionlabel">Where would you like to play?</div>${whereBody()}
+      <div class="sectionlabel">Or something different</div>
+      <div class="gtiles"><button type="button" class="gtile wide" data-go="more">${gicon("more")}<span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
+      ${nextBar()}`,
     list: () => `<div class="sectionlabel">1. Choose a game</div>${gameOpts()}<div class="sectionlabel">2. Where</div>${whereChips()}
       <button type="button" class="go" data-start>Start: <span data-what>${esc(what())}</span></button>${moreBtn()}`,
     pinned: () => `<div class="sectionlabel">Choose a game</div>${gameOpts("", true)}<div class="sectionlabel">Where?</div>${whereChips()}${startBar()}`,
