@@ -35,11 +35,15 @@ T.run(async () => {
   for (const d of ["at", "cz", "pl", "nl", "be"]) { $("statsData").querySelector(`[data-v="${d}"]`).click(); await W(150); }
   T.eq("stats tabs switch (last: Belgium's provinces)", $("statsSkill").querySelector('[data-v="country"]').textContent, "Provinces");
   $("statsClose").click(); await W(200);
-  // after a game on a country's map: its "<name> menu" button, to its games with the set and region played
+  // after a game on a country's map: the menu opens with nothing chosen, and the country is first in One country's
+  // Recent, with the set and region played (the user, 2026-12-21)
   $("menuBtn").click(); await W(300);
-  T.check("the menu offers Belgium's menu", !$("countryMenuBtn").hidden && $("countryMenuBtn").textContent.includes("Belgium menu"), $("countryMenuBtn").textContent);
-  $("countryMenuBtn").click(); await W(300);
-  T.eq("…with the regions set played", setTxt(), "Provinces (11) | Regions (3)*");
+  T.check("the menu opens with nothing chosen", $("segData").querySelector(".on").dataset.v === "world" && !$("regions").querySelector(".on") && $("startBtn").classList.contains("off"));
+  $("segData").querySelector('[data-v="countries"]').click(); await W(300);
+  const rec = $("countryList").querySelector(".crecent .crow");
+  T.check("One country: Belgium first in Recent", !!rec && rec.dataset.v === "BEL", rec ? rec.textContent : "no Recent");
+  rec.click(); await W(200); $("startBtn").click(); await W(300);
+  T.eq("…its games, with the regions set played", setTxt(), "Provinces (11) | Regions (3)*");
   T.check("…and no game chosen", $("startBtn").classList.contains("off") && !$("segGame").querySelector(".on"));
   $("stepBack").click(); await W(200);
   $("segData").querySelector('[data-v="countries"]').click(); await W(300);

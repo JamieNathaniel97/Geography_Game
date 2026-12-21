@@ -221,8 +221,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <!-- Play, step 1: where -->
       <div class="mpane" id="tabGame">
         <div class="sectionlabel">Where would you like to play?</div>
-        <!-- the map you were on was one country's: straight to its games (with the region you played) -->
-        <button class="cmenu" id="countryMenuBtn" type="button" hidden></button>
         <div class="seg wseg" id="segData"><button data-v="world" class="on" type="button">Continents</button><button data-v="countries" type="button">One country</button></div>
         <div class="rtiles" id="regions"></div>
         <div class="cpick" id="countryPick" hidden>
@@ -234,13 +232,19 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="gtiles"><button class="gtile wide" id="moreBtn" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg></span><span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
       </div>
       <!-- Learn: Learning mode, the clip of how it works (Learning_mode_clip.md; js/tutorial.js + tools/record_clip.py), then
-           Discover (the world) or one country's own map -->
+           where, as in Play: the world (Globe or Flat map) or one country's own map; Discover opens it (the user, 2026-12-21) -->
       <div class="mpane learnpanel" id="learnPanel" hidden>
         <p class="mlead">No score and no clock: tap anything on the map to read about it.</p>
         <div class="clipbox"><video id="learnClip" muted loop playsinline preload="none"
           aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video></div>
-        <div class="sectionlabel">Or one country's own map</div>
-        <div class="cpick" id="learnPick">
+        <div class="sectionlabel">What would you like to explore?</div>
+        <div class="seg wseg" id="segLearnData"><button data-v="world" class="on" type="button">The world</button><button data-v="countries" type="button">One country</button></div>
+        <div class="wgame lworld" id="learnWorld"><span class="wpic" id="learnWPic"></span><div class="wtx"><small>You're exploring</small><b>The whole world</b></div>
+          <!-- Globe or Flat map (on = globe): the same choice as Settings > Learning map -->
+          <label class="switchfield" id="learnViewField"><span class="switch"><input type="checkbox" id="learnViewSwitch" checked><span class="knob"></span></span>
+            <span id="learnViewLabel">Globe</span></label></div>
+        <div class="cpick" id="learnPick" hidden>
+          <div class="cchip" id="learnChip" hidden></div>
           <input class="csearch" id="learnSearch" type="search" placeholder="Search for a country" autocomplete="off" spellcheck="false" aria-label="Search for a country">
           <div class="clist" id="learnList"></div>
         </div>
@@ -435,15 +439,16 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <section><h3>Scores and Settings</h3>
         <p><b>Scores</b> shows how well you know each region, your weakest countries, your personal bests and recent games. <b>Settings</b> has a <b>timer</b>, <b>Knowledge gaps</b> (the countries you most need to practise), the light or dark <b>theme</b>, and the globe or flat map for Learning mode and Earth.</p></section>
     </div>
-    <!-- Next (Where), Start (a game, Earth) or Discover (Learning mode), always at the bottom -->
-    <div class="startbar" id="startBar">
-      <div class="startwarn" id="startWarn" role="alert" hidden></div>
-      <button class="go" id="startBtn" type="button"><span id="startLabel">Start</span><small id="startWhat"></small></button>
-    </div>
-    <div class="mtoast" id="menuToast" hidden></div>
     <!-- (no close button: the menu is its own page. The tests and the demos still use this to put it away) -->
     <button id="setupClose" type="button" hidden>Close</button>
   </div>
+  <!-- Next (Where), Start (a game, Earth) or Discover (Learning mode): floating at the bottom of the screen, outside the
+       page that scrolls (so it stays put) -->
+  <div class="startbar" id="startBar">
+    <div class="startwarn" id="startWarn" role="alert" hidden></div>
+    <button class="go" id="startBtn" type="button"><span id="startLabel">Start</span><small id="startWhat"></small></button>
+  </div>
+  <div class="mtoast" id="menuToast" hidden></div>
 </div>
 
 <!-- the end of a game (UX_PORT.md): Game over / Perfect! / Finished! / Time's up!, the score, hints used, the personal best;

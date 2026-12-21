@@ -2666,11 +2666,22 @@
 
   // ---------- the menu (UX_PORT.md): its own page. Play: Where?, then Choose a game. Learn, Earth, More games, Settings,
   // Help. Nothing is chosen when it opens: Next and Start stay greyed until you choose (the user, 2026-12-21) ----------
-  const pick = { mode: null, region: null, view: "globe", learnView: "globe", weak: false, timer: false, paceFind: 5, paceName: 10, data: "world", tab: "world", country: null };
+  const pick = { mode: null, region: null, view: "globe", learnView: "globe", weak: false, timer: false, paceFind: 5, paceName: 10, data: "world", tab: "world", country: null, learnTab: "world", learnCountry: null };
   const isNameMode = m => m === "name" || m === "namecap" || m === "nameflag";
   function segSelect(el, v) { el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
   let menuPage = "main", shownPage = "", optFrom = "main", section = "game";
-  let lastCountry = null, lastData = null, lastRegion = null; // the country map you were on: its "<name> menu" button
+  // the country maps you opened last (newest first, 3 at most), each with the set and region you played: the "Recent" group
+  // at the top of the One country lists (the user, 2026-12-21: nothing stays chosen in the menu)
+  const RECENT_MAX = 3;
+  const recentList = () => (Array.isArray(prefs.recent) ? prefs.recent : []).filter(r => r && COUNTRY_MAPS[r.iso] && DATASETS[r.data]);
+  function noteRecent(data, region) {
+    if (!isCountryMap(data)) return;
+    const md = data === "ukc" || data === "ukn" ? "uk" : data, fam = SETS[data] || [data]; // (fam: a country's two sets)
+    const iso = /-ire$/.test(region) ? "IRL" : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === md || fam.includes(COUNTRY_MAPS[k].data));
+    if (!iso) return;
+    const r = { iso, data: data === "ukn" ? "ukc" : data, region: data === "ukn" ? "ukc" : region };
+    savePrefs({ recent: [r].concat(recentList().filter(x => x.iso !== iso)).slice(0, RECENT_MAX) });
+  }
   const openConts = new Set(); // the country list's open continents (all closed when the app starts)
   const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const capFirst = s => (s ? s[0].toUpperCase() + s.slice(1) : "");
@@ -2724,7 +2735,8 @@
       box.innerHTML = hits.length ? hits.map(countryRow).join("") : `<p class="cnone">No country map matches that</p>`;
       return;
     }
-    box.innerHTML = CONTS.map(ct => {
+    const rec = recentList();
+    box.innerHTML = (rec.length ? `<div class="cgrp crecent"><div class="clabel">Recent</div>${rec.map((r, i) => countryRow([r.iso, COUNTRY_MAPS[r.iso]]).replace('class="crow"', `class="crow" data-recent="${i}"`)).join("")}</div>` : "") + CONTS.map(ct => {
       const ms = mapsIn(ct), open = openConts.has(ct);
       return `<div class="cgrp"><button type="button" class="chead${open ? " open" : ""}" data-cont="${ct}" aria-expanded="${open}"><b>${ct}</b><small>${ms.length}</small><i>›</i></button>${open ? ms.map(countryRow).join("") : ""}</div>`;
     }).join("");
@@ -2733,10 +2745,12 @@
     const box = e.currentTarget, h = e.target.closest(".chead");
     if (h) { const ct = h.dataset.cont; if (openConts.has(ct)) openConts.delete(ct); else openConts.add(ct); buildCountryList(box, ""); return; }
     const b = e.target.closest(".crow"); if (!b) return;
-    const iso = b.dataset.v, m = COUNTRY_MAPS[iso];
-    // Learn: straight to that country's own map (the UK and Ireland open on their countries view)
-    if (learn) { const to = FOCUS_INTO[iso] || m; delete viewBefore.ukn; closeSetup(); closeInset(); startGame("explore", to.region, "flat", to.data); return; }
-    pick.country = iso; pick.data = m.data; pick.region = m.region; pick.mode = null;
+    const iso = b.dataset.v, m = COUNTRY_MAPS[iso], rec = b.dataset.recent != null && recentList()[+b.dataset.recent];
+    // Learn: that country is chosen (Discover opens its map)
+    if (learn) { pick.learnCountry = iso; $("learnSearch").value = ""; renderMenu(); return; }
+    // (a Recent one: the set and region you played last)
+    pick.country = iso; pick.data = rec && rec.iso === iso ? rec.data : m.data; pick.region = rec && rec.iso === iso ? rec.region : m.region; pick.mode = null;
+    $("countrySearch").value = "";
     renderMenu();
   }
   $("countryList").addEventListener("click", e => onListClick(e, false));
@@ -2744,7 +2758,9 @@
   $("countrySearch").addEventListener("input", () => buildCountryList($("countryList"), $("countrySearch").value));
   $("learnSearch").addEventListener("input", () => buildCountryList($("learnList"), $("learnSearch").value));
   $("countryChip").addEventListener("click", e => { if (e.target.closest(".cx")) { pick.country = null; pick.region = null; pick.data = "world"; pick.mode = null; renderMenu(); } });
-  $("countryMenuBtn").onclick = () => { pick.tab = "countries"; pick.country = lastCountry; pick.data = lastData; pick.region = lastRegion; pick.mode = null; menuPage = "games"; renderMenu(); };
+  $("learnChip").addEventListener("click", e => { if (e.target.closest(".cx")) { pick.learnCountry = null; renderMenu(); } });
+  $("segLearnData").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.learnTab = b.dataset.v; pick.learnCountry = null; renderMenu(); } });
+  $("learnViewSwitch").addEventListener("change", () => { pick.learnView = $("learnViewSwitch").checked ? "globe" : "flat"; savePrefs({ learnView: pick.learnView }); renderMenu(); });
   $("segData").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     pick.tab = b.dataset.v; pick.country = null; pick.region = null; pick.data = "world"; pick.mode = null; renderMenu();
@@ -2763,18 +2779,13 @@
   function openSetup() {
     $("nameInput").blur(); // (the keyboard goes while the menu is open)
     unpause();
-    // the country map you were on (not Learning mode's countries view): the Where page's "<name> menu" button
-    const mapData = S.data === "ukc" || S.data === "ukn" ? "uk" : S.data, fam = SETS[S.data] || [S.data]; // (fam: a country's two sets)
-    lastCountry = !S.idle && isCountryMap(S.data) ? (/-ire$/.test(S.region) ? "IRL"
-      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || fam.includes(COUNTRY_MAPS[k].data)) || null) : null;
-    lastData = S.data === "ukn" ? "ukc" : S.data; lastRegion = S.data === "ukn" ? "ukc" : S.region;
-    Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world",
+    Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world", learnTab: "world", learnCountry: null,
       view: prefs.worldView === "flat" ? "flat" : "globe", learnView: prefs.learnView === "flat" ? "flat" : "globe",
       weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10, cd: !!S.cd, ut: S.ut !== false });
     // it opens on Learn or Earth if you were there, else Play
     section = S.idle ? "game" : S.mode === "earth" ? "earth" : S.mode === "explore" && !GG.tmOn ? "learn" : "game";
     menuPage = "main";
-    $("countrySearch").value = ""; $("learnSearch").value = ""; $("countryList").innerHTML = "";
+    $("countrySearch").value = ""; $("learnSearch").value = ""; $("countryList").innerHTML = ""; $("learnList").innerHTML = "";
     $("setup").hidden = false;
     menuBackground();
     renderMenu();
@@ -2803,14 +2814,18 @@
     segSelect($("segData"), pick.tab);
     $("regions").hidden = countries; $("countryPick").hidden = !countries;
     if (!countries) segSelect($("regions"), pick.region || "");
-    const lc = lastCountry && COUNTRY_MAPS[lastCountry];
-    $("countryMenuBtn").hidden = !lc;
-    if (lc) $("countryMenuBtn").innerHTML = `${flagImg(lastCountry)}<span class="rtx"><b>${esc(lc.name)} menu</b><small>Its games, with the region you played</small></span><i>›</i>`;
     const chosen = countries && pick.country && COUNTRY_MAPS[pick.country];
     $("countryChip").hidden = !chosen; $("countrySearch").hidden = !!chosen; $("countryList").hidden = !!chosen;
     if (chosen) $("countryChip").innerHTML = `${flagImg(pick.country)}<b>${esc(chosen.name)}</b><button type="button" class="cx" aria-label="Choose another country">×</button>`;
     else if (countries && !$("countryList").childElementCount) buildCountryList($("countryList"), $("countrySearch").value);
-    if (section === "learn" && !$("learnList").childElementCount) buildCountryList($("learnList"), $("learnSearch").value);
+    // Learn: the world (Globe or Flat map) or one country, as in Play
+    const lCountries = pick.learnTab === "countries", lChosen = lCountries && pick.learnCountry && COUNTRY_MAPS[pick.learnCountry];
+    segSelect($("segLearnData"), pick.learnTab);
+    $("learnWorld").hidden = lCountries; $("learnPick").hidden = !lCountries;
+    if (!lCountries) { $("learnWPic").innerHTML = tileSil("world"); $("learnViewSwitch").checked = pick.learnView !== "flat"; $("learnViewLabel").textContent = pick.learnView === "flat" ? "Flat map" : "Globe"; }
+    $("learnChip").hidden = !lChosen; $("learnSearch").hidden = !!lChosen; $("learnList").hidden = !!lChosen;
+    if (lChosen) $("learnChip").innerHTML = `${flagImg(pick.learnCountry)}<b>${esc(lChosen.name)}</b><button type="button" class="cx" aria-label="Choose another country">×</button>`;
+    else if (section === "learn" && lCountries && !$("learnList").childElementCount) buildCountryList($("learnList"), $("learnSearch").value);
     if (menuPage === "games") renderGames();
     showOptions();
     startBar();
@@ -2872,7 +2887,7 @@
     if (!show) return;
     let label, what = "", ready = true;
     if (menuPage === "games") { label = "▶ Start"; ready = !!pick.mode; what = ready ? `${gameName(pick.mode, wordsOf(pick.data))} · ${REGIONS[pick.region].name}` : ""; }
-    else if (section === "learn") label = "▶ Discover";
+    else if (section === "learn") { label = "▶ Discover"; ready = pick.learnTab !== "countries" || !!pick.learnCountry; what = !ready ? "" : pick.learnTab === "countries" ? COUNTRY_MAPS[pick.learnCountry].name : `The world · ${pick.learnView === "flat" ? "Flat map" : "Globe"}`; }
     else if (section === "earth") label = "▶ Start";
     else { label = "Next ›"; ready = pick.tab === "countries" ? !!pick.country : !!pick.region; what = ready ? placeLine() : ""; }
     $("startLabel").textContent = label; $("startWhat").textContent = what;
@@ -2880,14 +2895,20 @@
   }
   $("startBtn").onclick = () => {
     if ($("startBtn").classList.contains("off")) {
-      $("startWarn").textContent = menuPage === "games" ? "Please choose a game" : pick.tab === "countries" ? "Please choose a country" : "Please choose a place";
+      $("startWarn").textContent = menuPage === "games" ? "Please choose a game" : (section === "learn" ? pick.learnTab : pick.tab) === "countries" ? "Please choose a country" : "Please choose a place";
       $("startWarn").hidden = false;
       return;
     }
     if (menuPage === "main" && section === "game") { menuPage = "games"; renderMenu(); return; }
     closeSetup(); closeInset();
     if (menuPage === "main" && section === "earth") { startGame("earth", "world", pick.learnView, "world"); return; } // Earth mode (js/earth.js)
-    if (menuPage === "main" && section === "learn") { magnifierIntro(() => startGame("explore", "world", pick.learnView, "world")); return; } // Discover
+    // Discover: the magnifying glass zooms into the world or the country's own map (the UK and Ireland open on their
+    // countries view)
+    if (menuPage === "main" && section === "learn") {
+      if (pick.learnTab === "countries") { const to = FOCUS_INTO[pick.learnCountry] || COUNTRY_MAPS[pick.learnCountry]; delete viewBefore.ukn; magnifierIntro(() => startGame("explore", to.region, "flat", to.data)); }
+      else magnifierIntro(() => startGame("explore", "world", pick.learnView, "world"));
+      return;
+    }
     S.weak = pick.weak; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName; S.cd = !!pick.cd; S.ut = pick.ut !== false;
     startGame(pick.mode, pick.region, pick.region === "world" ? pick.view : "flat", pick.data);
   };
@@ -2976,7 +2997,7 @@
   $("setupClose").onclick = closeSetup; // (hidden: the tests and the demos put the menu away with it)
   // the menu's globe (the splash's, turning slowly): 30 frames a second, only while the main page shows; still with
   // reduced motion. Countries in random shades of the splash's green
-  let mgRaf = 0, mgLast = 0, mgOrder = null;
+  let mgRaf = 0, mgLast = 0, mgOrder = null, mgT0 = null; // (mgT0: one start time, so a redraw of the menu never restarts the spin)
   const mgGrat = d3.geoGraticule10();
   function menuGlobe(on) {
     cancelAnimationFrame(mgRaf); mgRaf = 0;
@@ -2984,7 +3005,9 @@
     const cv = $("menuGlobe"), ctx = cv.getContext("2d"), feats = geoWorld.f110.filter(f => f.c);
     const shades = ["#2b5f55", "#30744f", "#36894d", "#3ca355", "#3cbf6a"];
     if (!mgOrder) mgOrder = feats.map(() => Math.floor(Math.random() * shades.length));
-    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (mgT0 === null) mgT0 = performance.now();
+    const t0 = mgT0;
     const draw = now => {
       if (!still) mgRaf = requestAnimationFrame(draw);
       if (!still && now - mgLast < 33) return;
@@ -3434,7 +3457,8 @@
       else if (menuPage === "options") $("optBack").click();
       else if (menuPage === "more") $("moreBack").click();
       else if (menuPage === "games") $("stepBack").click();
-      else if (pick.tab === "countries" && pick.country) { pick.country = null; pick.region = null; pick.data = "world"; renderMenu(); }
+      else if (section === "game" && pick.tab === "countries" && pick.country) { pick.country = null; pick.region = null; pick.data = "world"; renderMenu(); }
+      else if (section === "learn" && pick.learnTab === "countries" && pick.learnCountry) { pick.learnCountry = null; renderMenu(); }
       else return false; // the main page: "Press back again to exit"
       return true;
     }
@@ -3542,10 +3566,17 @@
     if (mode === "explore" && (data === "uk" || data === "ukc") && (region === "uk" || region === "ukc")) { data = "ukn"; region = "ukn"; }
     // the historic counties are in Learning mode only: a game (e.g. a remembered one) uses the ceremonial counties
     if (mode !== "explore" && data === "uk") { data = "ukc"; region = region.replace(/^uk(?!c)/, "ukc"); }
-    if (data !== S.data || !geo) return useData(data).then(() => startGame(mode, region, view, data, opts));
+    if (data !== S.data || !geo) {
+      // another map: the last game's (still coloured: a given-up Asia all red) isn't shown while this one loads (the user,
+      // 2026-12-21)
+      Object.keys(state).forEach(k => delete state[k]); selected = null;
+      $("mapwrap").classList.add("swapping");
+      return useData(data).then(() => startGame(mode, region, view, data, opts)).finally(() => $("mapwrap").classList.remove("swapping"));
+    }
     // a country map's own regions (England, Scotland...), or else the whole map
     if (isCountryMap(data)) { if (dataOfRegion(region) !== data) region = DATASETS[data].region; view = "flat"; }
     S.mode = mode; S.region = region; S.idle = !!opts.idle; // (idle: the map behind the menu at the start: nothing to play)
+    if (!opts.idle) noteRecent(data, region);
     if (!opts.idle) savePrefs({ game: { mode, region, data, cd: !!S.cd, ut: S.ut !== false, weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10 },
       ...(region === "world" && mode !== "explore" && mode !== "earth" ? { worldView: view } : {}) });
     // region games are cropped to the region (no jump bar there)

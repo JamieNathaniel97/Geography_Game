@@ -48,8 +48,13 @@ T.run(async () => {
   T.eq(`tapping a missed (red) country (${red.name}) counts nothing`, $("score").textContent, before);
   // Learning mode: Ireland from the Countries list opens its counties; back goes to the world map
   $("menuBtn").click(); await W(300); $("setupTabs").querySelector('[data-v="learn"]').click(); await W(200);
+  T.check("Learn: The world is ready to Discover", $("segLearnData").querySelector(".on").dataset.v === "world" && !$("startBtn").classList.contains("off"));
+  $("segLearnData").querySelector('[data-v="countries"]').click(); await W(200);
+  T.check("Learn: One country greys Discover until one is chosen", $("startBtn").classList.contains("off"));
   $("learnSearch").value = "Ireland"; $("learnSearch").dispatchEvent(new Event("input")); await W(200);
-  $("learnList").querySelector('[data-v="IRL"]').click();
+  $("learnList").querySelector('[data-v="IRL"]').click(); await W(200);
+  T.check("…Ireland chosen (a chip), Discover ready", !$("learnChip").hidden && $("learnChip").textContent.includes("Ireland") && !$("startBtn").classList.contains("off"), $("learnChip").textContent);
+  $("startBtn").click();
   await T.until(() => GG.debug.geo && /^uk/.test(GG.debug.geo.kind || ""), 8000); await W(1200);
   T.check("Learning mode: Ireland opens on its counties", /^ukc?$/.test(GG.debug.geo.kind), GG.debug.geo.kind);
   T.eq("Learning mode: Ireland's back button", $("worldBtn").textContent, "‹ World map");
@@ -71,10 +76,10 @@ T.run(async () => {
     T.check("…a tap on the other part answers it, and both turn green", q.state[minskCity.iso] === "good" && q.state[minskReg.iso] === "good",
       `${q.state[minskCity.iso]} / ${q.state[minskReg.iso]}`);
   }
-  // the menu after a country's game: a "Belarus menu" button to its games (nothing chosen: the user, 2026-12-21)
-  $("menuBtn").click(); await W(300);
-  T.check("the menu offers Belarus's menu", !$("countryMenuBtn").hidden && $("countryMenuBtn").textContent.includes("Belarus menu"), $("countryMenuBtn").textContent);
-  $("countryMenuBtn").click(); await W(300);
+  // the menu after a country's game: nothing chosen; Belarus first in One country's Recent (the user, 2026-12-21)
+  const recentFirst = async () => { $("menuBtn").click(); await W(300); $("segData").querySelector('[data-v="countries"]').click(); await W(300);
+    const r = $("countryList").querySelector(".crecent .crow"); if (r) { r.click(); await W(200); $("startBtn").click(); await W(300); } return r ? r.dataset.v : "no Recent"; };
+  T.eq("the menu's Recent: Belarus first", await recentFirst(), "BLR");
   T.check("…which opens Belarus's games, none chosen", !$("pgGames").hidden && $("stepChosen").textContent === "Belarus" && $("startBtn").classList.contains("off"), $("stepChosen").textContent);
   $("setupClose").click(); await W(300);
   const ukcRegion = (GG.debug.datasets().find(d => d[0] === "ukc") || [])[1] || "ukc";
@@ -82,8 +87,8 @@ T.run(async () => {
   const twinNames = n => { const c = GG.debug.geo.countries.find(x => x.name === n); return c ? GG.debug.quiz().twins(c).map(t => t.name).sort().join(" + ") : "(none)"; };
   T.check("Britain by county town: London is one question", /City of London/.test(twinNames("Greater London")) && /Greater London/.test(twinNames("Greater London")), twinNames("Greater London"));
   T.check("…and Aberdeen", twinNames("Aberdeenshire").includes("City of Aberdeen"), twinNames("Aberdeenshire"));
-  $("menuBtn").click(); await W(300); $("countryMenuBtn").click(); await W(300);
-  T.check("the UK's menu button opens the UK's games", !$("pgGames").hidden && $("stepChosen").textContent === "Britain & Ireland", $("stepChosen").textContent);
+  T.eq("…after a Britain game: Britain first", await recentFirst(), "GBR");
+  T.check("…which opens the UK's games", !$("pgGames").hidden && $("stepChosen").textContent === "Britain & Ireland", $("stepChosen").textContent);
   $("setupClose").click(); await W(300);
   // 2026-12-06: the world map's grey territories open a card in Learning mode (a disputed one its dispute card), and the
   // small disputed islands are drawn and tappable

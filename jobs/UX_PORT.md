@@ -251,3 +251,14 @@ know" chip; the airport hint is once a question and counts as a hint; zoom shows
 - Asked the user (2026-12-21): the smaller map: 1 a slimmer header (recommended: on wide screens the box in the top
   row beside Pause, slimmer everywhere), 2 the map under the box (old size and place; the box hides a strip), or
   3 keep it. Then their review; nothing merged or pushed until "go".
+
+### Status: 2026-12-21, the user's phone test (round 2)
+- The user tested on their phone (served from this PC: scratchpad phone_server.py, port 8080, no-cache) and asked for:
+  Next floating at the bottom (it was inside the scrolling page: now a child of #setup); the menu globe not restarting
+  its spin (one start time, mgT0); no flash of the last game's map (a given-up Asia, red) while another map loads
+  (startGame clears state and hides #map, #mapwrap.swapping); **4a**: nothing stays chosen: the "<country> menu"
+  button is gone, One country lists have a "Recent" group (prefs.recent: the last 3 country maps opened, with the set
+  and region played); **Learn like Play**: The world (Globe / Flat switch) or One country (search, list, chip), then
+  Discover, which plays the magnifying-glass zoom into the world or the country's map.
+- Quick suite passes (menu and fixes tests updated) except perf startup (the machine).
+- Still open: the smaller map (1 slimmer header / 2 map under the box / 3 keep).
