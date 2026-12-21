@@ -235,8 +235,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
            where, as in Play: the world (Globe or Flat map) or one country's own map; Discover opens it (the user, 2026-12-21) -->
       <div class="mpane learnpanel" id="learnPanel" hidden>
         <p class="mlead">No score and no clock: tap anything on the map to read about it.</p>
-        <div class="clipbox"><video id="learnClip" muted loop playsinline preload="none"
-          aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video></div>
         <div class="sectionlabel">What would you like to explore?</div>
         <div class="seg wseg" id="segLearnData"><button data-v="world" class="on" type="button">The world</button><button data-v="countries" type="button">One country</button></div>
         <div class="wgame lworld" id="learnWorld"><span class="wpic" id="learnWPic"></span><div class="wtx"><small>You're exploring</small><b>The whole world</b></div>
@@ -248,6 +246,10 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <input class="csearch" id="learnSearch" type="search" placeholder="Search for a country" autocomplete="off" spellcheck="false" aria-label="Search for a country">
           <div class="clist" id="learnList"></div>
         </div>
+        <!-- how it works: the clip, under the choices (the user, 2026-12-21) -->
+        <div class="sectionlabel">How it works</div>
+        <div class="clipbox"><video id="learnClip" muted loop playsinline preload="none"
+          aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video></div>
       </div>
       <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
       <div class="mpane earthpanel" id="earthPanel" hidden>
