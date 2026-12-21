@@ -33,7 +33,7 @@
       ["logo", "Logo", "A small spinning globe and \"Gaia Quest\"."],
       ["globe", "Big globe", "The splash screen's globe turning above the menu, with the name under it."]] },
     { k: "menu", name: "Choosing a game", opts: [
-      ["steps", "Two steps", "Choose a game and press Next; then choose where (a continent or one country) and press Start."],
+      ["steps", "Two steps", "Choose where (a continent or one country) and press Next; then choose the game and press Start, as in the app."],
       ["tiles", "Tiles, one screen", "The game tiles and the places on one screen, with Start at the bottom."],
       ["list", "List", "As in M: the game, then where, then Start."],
       ["pinned", "Start at the bottom", "The same, but Start is always on screen at the bottom, under your thumb."],
@@ -79,7 +79,7 @@
   const PARTS = ASPECTS.filter(a => a.k);
   const DEFAULTS = Object.fromEntries(PARTS.map(a => [a.k, a.opts[0][0]]));
   const MIXES = [
-    ["Your picks", { title: "logo" }],
+    ["Your picks", { title: "logo", icons: "line" }],
     ["Your picks, light", { mode: "light" }],
   ];
 
@@ -321,44 +321,47 @@
   // the pencil lines' wobble (SVG filters, once)
   document.body.insertAdjacentHTML("beforeend", `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="gq-rough"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter><filter id="gq-rough2"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="1" seed="9"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter></svg>`);
 
-  // ---------- two steps: the game (Next), then where (Start) ----------
-  const tileOf = g => `<button type="button" class="gtile${pick.mode === g.v ? " on" : ""}" data-v="${g.v}">${gicon(g.v)}<b>${g.tile}</b></button>`;
-  const worldGames = () => GAMES.map(g => local(g, "world"));
+  // ---------- two steps: where (Next), then the game (Start), as in the app ----------
+  // can this map play this game? (flags and capitals: not every country's parts have them)
+  const fits = (r, mode) => { const m = mapOf(r); if (!m) return true; const have = SUBJ[mode] === "flag" ? m.flags : SUBJ[mode] === "capital" ? m.caps : m.n; return have >= Math.min(5, m.n); };
+  const noFit = mode => (SUBJ[mode] === "flag" ? "No flags here" : "No capitals here");
+  const tileOf = g => { const ok = fits(pick.region, g.v);
+    return `<button type="button" class="gtile${pick.mode === g.v && ok ? " on" : ""}" ${ok ? `data-v="${g.v}"` : "disabled"}>${gicon(g.v)}<b>${g.tile}</b>${ok ? "" : `<small class="nofit">${noFit(g.v)}</small>`}</button>`; };
   const gameRows = list => `<div class="sectionlabel">Find it on the map</div>
       <div class="gtiles g3 icons-${S.icons}" data-pick="mode">${list.filter(g => g.grp === "find").map(tileOf).join("")}</div>
       <div class="sectionlabel">Type the answer</div>
       <div class="gtiles g3 icons-${S.icons}" data-pick="mode">${list.filter(g => g.grp === "type").map(tileOf).join("")}</div>`;
-  const nextBar = () => `<div class="startbar"><button type="button" class="go" data-next><span>Next ›</span><small data-gname>${esc(local(GAMES.find(g => g.v === pick.mode) || GAMES[0], "world").name)}</small></button></div>`;
-  // can this map play this game? (flags and capitals: not every country's parts have them)
-  const fits = (r, mode) => { const m = mapOf(r); if (!m) return true; const have = SUBJ[mode] === "flag" ? m.flags : SUBJ[mode] === "capital" ? m.caps : m.n; return have >= Math.min(5, m.n); };
-  const whyNot = mode => (SUBJ[mode] === "flag" ? "No flags for this game" : "No capitals for this game");
   const flagImg = iso => `<img class="cflag" src="../../data/flags/${iso}.webp" alt="" loading="lazy">`;
+  const placeLine = () => { const m = mapOf(pick.region); return m ? `${m.name} · ${m.n} ${m.nouns}` : place(pick.region)[2]; };
+  const nextBar = () => `<div class="startbar"><button type="button" class="go" data-next><span>Next ›</span><small>${esc(placeLine())}</small></button></div>`;
   let wtab = "cont", cq = "";
-  function renderWhere() {
-    const sec = $('section[data-screen="where"]'); if (!sec) return;
-    if (!fits(pick.region, pick.mode)) pick.region = "world";
-    const g = game(pick.mode), m = mapOf(pick.region), isC = !!m;
+  // step 1: the continents, and one country's own map (in the layout chosen: Variants, One country)
+  function whereBody() {
+    const m = mapOf(pick.region), isC = !!m;
     const contTiles = () => `<div class="rtiles" data-pick="region">${WHERE.map(([v, , full]) => `<button type="button" class="rtile${v === "world" ? " wide" : ""}${pick.region === v ? " on" : ""}" data-v="${v}"><svg class="sil" data-r="${v}" aria-hidden="true"></svg><b>${v === "world" ? "The whole world" : full}</b></button>`).join("")}</div>`;
     const chosen = isC ? `<div class="rtiles" data-pick="region"><button type="button" class="rtile wide on cchosen" data-v="${pick.region}">${flagImg(m.iso)}<span class="rtx"><b>${esc(m.name)}</b><small>${m.n} ${esc(m.nouns)}</small></span>${S.where === "toggle" ? "" : `<span class="chg" data-picker>Change</span>`}</button></div>` : "";
-    let body = "";
-    if (S.where === "toggle") {
-      body = `<div class="seg wseg"><button type="button" class="${wtab === "cont" ? "on" : ""}" data-wtab="cont">Continents</button><button type="button" class="${wtab === "one" ? "on" : ""}" data-wtab="one">One country</button></div>
+    if (S.where === "toggle") return `<div class="seg wseg"><button type="button" class="${wtab === "cont" ? "on" : ""}" data-wtab="cont">Continents</button><button type="button" class="${wtab === "one" ? "on" : ""}" data-wtab="one">One country</button></div>
         ${wtab === "cont" ? contTiles() : chosen + countryList(false)}`;
-    } else if (S.where === "tile") {
-      body = contTiles() + `<div class="sectionlabel">Or one country's own map</div>${chosen || `<div class="rtiles"><button type="button" class="rtile wide onec" data-picker><span class="fstrip">${["USA", "FRA", "JPN", "BRA", "IND"].map(flagImg).join("")}</span><span class="rtx"><b>One country ›</b><small>Its states, provinces or regions</small></span></button></div>`}`;
-    } else if (S.where === "cards") {
+    if (S.where === "tile") return contTiles() + `<div class="sectionlabel">Or one country's own map</div>${chosen || `<div class="rtiles"><button type="button" class="rtile wide onec" data-picker><span class="fstrip">${["USA", "FRA", "JPN", "BRA", "IND"].map(flagImg).join("")}</span><span class="rtx"><b>One country ›</b><small>Its states, provinces or regions</small></span></button></div>`}`;
+    if (S.where === "cards") {
       const pop = POPULAR.filter(mapOf), order = isC ? [pick.region].concat(pop.filter(r => r !== pick.region)) : pop;
-      body = contTiles() + `<div class="sectionlabel">Or one country's own map</div>
-        <div class="ccards" data-pick="region">${order.map(r => { const c = mapOf(r), ok = fits(r, pick.mode); return `<button type="button" class="ccard${pick.region === r ? " on" : ""}" ${ok ? `data-v="${r}"` : "disabled"}>${flagImg(c.iso)}<b>${esc(c.name)}</b><small>${ok ? `${c.n} ${esc(c.nouns)}` : whyNot(pick.mode)}</small></button>`; }).join("")}
+      return contTiles() + `<div class="sectionlabel">Or one country's own map</div>
+        <div class="ccards" data-pick="region">${order.map(r => { const c = mapOf(r); return `<button type="button" class="ccard${pick.region === r ? " on" : ""}" data-v="${r}">${flagImg(c.iso)}<b>${esc(c.name)}</b><small>${c.n} ${esc(c.nouns)}</small></button>`; }).join("")}
           <button type="button" class="ccard all" data-picker><span class="allic">›</span><b>All countries</b><small>${MAPS ? MAPS.list.length : ""} maps</small></button></div>`;
-    } else {
-      body = contTiles() + `<div class="sectionlabel">Or one country's own map</div>${chosen}${countryList(true)}`;
     }
-    sec.innerHTML = `<div class="top"><button type="button" class="back">‹ Back</button><h1>Where?</h1></div>
-      <div class="wgame">${gicon(pick.mode)}<div class="wtx"><small>Your game</small><b>${esc(g.name)}</b></div><button type="button" class="chip" data-stepback>Change</button></div>
-      <div class="wbody">${body}</div>${startBar()}`;
+    return contTiles() + `<div class="sectionlabel">Or one country's own map</div>${chosen}${countryList(true)}`;
+  }
+  // step 2: the six games, in the chosen map's own words; the ones it can't play are greyed
+  function renderGames() {
+    const sec = $('section[data-screen="games"]'); if (!sec) return;
+    if (!fits(pick.region, pick.mode)) { pick.mode = (GAMES.find(g => fits(pick.region, g.v)) || GAMES[0]).v; save(); }
+    const m = mapOf(pick.region), pic = m ? flagImg(m.iso) : `<svg class="sil" data-r="${pick.region}" aria-hidden="true"></svg>`;
+    sec.innerHTML = `<div class="top"><button type="button" class="back">‹ Back</button><h1>Choose a game</h1></div>
+      <div class="wgame"><span class="wpic">${pic}</span><div class="wtx"><small>You're playing</small><b>${esc(m ? m.name : place(pick.region)[2])}</b></div><button type="button" class="chip" data-stepback>Change</button></div>
+      ${gameRows(games())}<p class="lead gline">${esc(game(pick.mode).line)}.</p>
+      <div class="gtiles"><button type="button" class="gtile wide" data-go="more">${gicon("more")}<span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
+      ${startBar()}`;
     drawShapes(sec);
-    wireSearch(sec, S.where === "search");
   }
   function wireSearch(box, popularFirst) {
     const inp = $(".csearch", box); if (!inp) return;
@@ -367,11 +370,11 @@
   }
   // the countries with their own map: a search box and a list, by continent (or the popular ones until you type)
   const countryList = popularFirst => `<div class="cpick"><input class="csearch" type="search" placeholder="Search for a country" autocomplete="off" spellcheck="false">${countryItems(popularFirst)}</div>`;
-  const fold = x => x.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const fold = x => x.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   function countryItems(popularFirst) {
     if (!MAPS) return `<div class="clist"><p class="lead">Loading the countries…</p></div>`;
     const q = fold(cq.trim());
-    const row = c => { const ok = fits(c.r, pick.mode); return `<button type="button" class="crow${pick.region === c.r ? " on" : ""}" ${ok ? `data-v="${c.r}"` : "disabled"}>${flagImg(c.iso)}<span class="rtx"><b>${esc(c.name)}</b><small>${ok ? `${c.n} ${esc(c.nouns)}` : whyNot(pick.mode)}</small></span></button>`; };
+    const row = c => `<button type="button" class="crow${pick.region === c.r ? " on" : ""}" data-v="${c.r}">${flagImg(c.iso)}<span class="rtx"><b>${esc(c.name)}</b><small>${c.n} ${esc(c.nouns)}</small></span></button>`;
     if (q) { const hits = MAPS.list.filter(c => fold(c.name).includes(q)).slice(0, 30); return `<div class="clist" data-pick="region">${hits.length ? hits.map(row).join("") : `<p class="lead">No country by that name has its own map yet.</p>`}</div>`; }
     if (popularFirst) return `<div class="clist" data-pick="region"><div class="clabel">Popular</div>${POPULAR.map(mapOf).filter(Boolean).slice(0, 6).map(row).join("")}</div>`;
     const conts = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"];
@@ -383,20 +386,24 @@
     const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2>One country's own map</h2><p class="lead">Play its states, provinces or regions.</p>${countryList(false)}`);
     s.classList.add("tall");
     wireSearch(s, false);
-    s.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { pick.region = b.dataset.v; save(); UX.closeSheet(); renderWhere(); } });
+    s.addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { pick.region = b.dataset.v; save(); UX.closeSheet(); renderPlay(); } });
   }
-  function onWhereClick(e) {
+  // step 1's taps (the menu's own handler passes them here first)
+  function onWhereTap(t) {
+    if (t.closest("[data-picker]")) { pickerSheet(); return true; }
+    const wt = t.closest("[data-wtab]"); if (wt) { wtab = wt.dataset.wtab; renderPlay(); return true; }
+    const opt = t.closest('[data-pick="region"] [data-v]'); if (opt) { pick.region = opt.dataset.v; save(); const y = window.scrollY; renderPlay(); window.scrollTo(0, y); return true; }
+    return false;
+  }
+  function onGamesClick(e) {
     const t = e.target;
     if (t.closest("[data-stepback]")) { UX.back(); return; }
-    if (t.closest("[data-picker]")) { pickerSheet(); return; }
-    const wt = t.closest("[data-wtab]"); if (wt) { wtab = wt.dataset.wtab; renderWhere(); return; }
+    const go = t.closest("[data-go]"); if (go) { UX.go(go.dataset.go); return; }
     if (t.closest("[data-start]")) { start(); return; }
-    const opt = t.closest("[data-pick] [data-v]"); if (opt) { pick.region = opt.dataset.v; save(); const y = window.scrollY; renderWhere(); window.scrollTo(0, y); }
+    const opt = t.closest('[data-pick="mode"] [data-v]'); if (opt) { pick.mode = opt.dataset.v; save(); const y = window.scrollY; renderGames(); window.scrollTo(0, y); }
   }
   const MENUS = {
-    steps: () => `${gameRows(worldGames())}<p class="lead gline">${local(GAMES.find(g => g.v === pick.mode) || GAMES[0], "world").line}.</p>
-      <div class="gtiles"><button type="button" class="gtile wide" data-go="more">${gicon("more")}<span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
-      ${nextBar()}`,
+    steps: () => `<div class="sectionlabel">Where would you like to play?</div>${whereBody()}${nextBar()}`,
     list: () => `<div class="sectionlabel">1. Choose a game</div>${gameOpts()}<div class="sectionlabel">2. Where</div>${whereChips()}
       <button type="button" class="go" data-start>Start: <span data-what>${esc(what())}</span></button>${moreBtn()}`,
     pinned: () => `<div class="sectionlabel">Choose a game</div>${gameOpts("", true)}<div class="sectionlabel">Where?</div>${whereChips()}${startBar()}`,
@@ -433,6 +440,7 @@
     p.innerHTML = MENUS[S.menu](); shownNoun = words(pick.region)[0];
     p.classList.toggle("haspin", !!$(".startbar", p));
     if (S.menu === "tiles" || S.menu === "steps") drawShapes(p);
+    if (S.menu === "steps") wireSearch(p, S.where === "search");
     if (S.menu === "map") drawPicker(p);
   }
   // after a new choice: mark it, and rewrite the labels that name it
@@ -484,7 +492,7 @@
   let byIso = null;
   const topoC = iso => (byIso ? byIso[iso] : null);
   UX.world().then(W => { byIso = W.byIso; });
-  UX.maps().then(M => { MAPS = M; if (UX.current() === "where") renderWhere(); else renderPlay(); });
+  UX.maps().then(M => { MAPS = M; if (mapOf(pick.region)) wtab = "one"; if (UX.current() === "games") renderGames(); else renderPlay(); });
 
   // the Sentence menu's words: a card to change them
   function pillSheet(kind) {
@@ -501,7 +509,8 @@
     const go = t.closest("[data-go]"); if (go) { UX.go(go.dataset.go); return; }
     const tab = t.closest("[data-t]"); if (tab) { pane = tab.dataset.t; renderSections(); return; }
     if (t.closest("[data-start]")) { start(); return; }
-    if (t.closest("[data-next]")) { UX.go("where"); return; }
+    if (t.closest("[data-next]")) { UX.go("games"); return; }
+    if (S.menu === "steps" && onWhereTap(t)) return;
     if (t.closest("[data-surprise]")) { pick.mode = anyOf(GAMES).v; pick.region = anyOf(WHERE)[0]; save(); renderPlay(); const sl = $(".sline"); if (sl) { sl.classList.remove("flash"); void sl.offsetWidth; sl.classList.add("flash"); } return; }
     const rc = t.closest("[data-recent]"); if (rc) { Object.assign(pick, recent[+rc.dataset.recent]); start(); return; }
     const sh = t.closest("[data-sheet]"); if (sh) { pillSheet(sh.dataset.sheet); return; }
@@ -598,8 +607,8 @@
     PARTS.forEach(a => { root.dataset[a.k] = S[a.k]; });
     if (S.look === "glass" && S.mode === "dark") root.dataset.look = "night"; // (Night is Glass's dark mode)
     if (!k || k === "title" || k === "hdr" || k === "sections") { renderTop(); renderSections(); renderFoot(); }
-    if (!k || k === "menu" || k === "icons") renderPlay();
-    if (k === "where" || k === "icons") renderWhere();
+    if (!k || k === "menu" || k === "icons" || k === "where") renderPlay();
+    if (k === "icons") renderGames();
     if (!k || k === "look" || k === "mode") { drawBg(); Globe.refresh(); }
     if (k === "end") renderEnd();
     if (k === "game" && UX.current() === "game" && UX.last) UX.play(UX.last, true); // (the map is sized for its layout: start again)
@@ -658,8 +667,8 @@
   UX.addShared({ backLabel: "Menu", chooseAnother: () => UX.home("menu") });
   $('section[data-screen="menu"]').addEventListener("click", onMenuClick);
   $(".mxbar").addEventListener("click", onMenuClick);
-  $('section[data-screen="where"]').addEventListener("click", onWhereClick);
-  UX.onShow(id => { showBar(); if (id === "menu") { renderPlay(); fitTop(); Globe.refresh(); } if (id === "where") { cq = ""; wtab = mapOf(pick.region) ? "one" : "cont"; renderWhere(); window.scrollTo(0, 0); } });
+  $('section[data-screen="games"]').addEventListener("click", onGamesClick);
+  UX.onShow(id => { showBar(); if (id === "menu") { renderPlay(); fitTop(); Globe.refresh(); } if (id === "games") { renderGames(); window.scrollTo(0, 0); } });
   apply();
   panel();
   UX.init("MX", UX.TASKS, "menu", { small: "circles" });

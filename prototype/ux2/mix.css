@@ -420,14 +420,19 @@ html[data-look="glass"] .pickmap { background: var(--sea); }
 .gtile.on .gic.gi-line, .gtile.on .gic.gi-duo, .gtile.on .gic.gi-solid, .gtile.on .gic.gi-sketch { color: var(--accent); }
 
 /* ---------- Where? (step 2) ---------- */
-section[data-screen="where"] { padding-bottom: 110px; }
+section[data-screen="games"] { padding-bottom: 110px; }
+.wgame .wpic { display: grid; place-items: center; width: 56px; height: 40px; flex: none; }
+.wgame .wpic .sil { width: 56px; height: 40px; }
+.wgame .wpic .sil path.out { display: none; }
+.gtile:disabled { opacity: .45; }
+.gtile .nofit { color: var(--muted); font-size: 11.5px; line-height: 1.1; margin-top: 1px; }
 .wgame { display: flex; align-items: center; gap: 12px; margin: 4px 16px 14px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
 .wgame .gic { display: grid; place-items: center; width: 40px; height: 40px; color: var(--accent); flex: none; }
 .wgame .gic .gico { width: 30px; height: 30px; } .wgame .gic.gi-badge .gico { width: 22px; height: 22px; }
 .wgame .wtx { flex: 1; display: flex; flex-direction: column; } .wgame .wtx small { color: var(--muted); font-size: 12.5px; } .wgame .wtx b { font: 700 19px var(--display); }
 .wgame .chip { flex: none; }
 .wseg { margin-top: 0; }
-.rtile .cflag, .crow .cflag, .ccard .cflag { width: 46px; height: 31px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.3); flex: none; }
+.rtile .cflag, .crow .cflag, .ccard .cflag, .wgame .wpic .cflag { width: 46px; height: 31px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.3); flex: none; }
 .rtile.cchosen { justify-content: flex-start; gap: 14px; }
 .rtile.cchosen .rtx { flex: 1; }
 .rtile .chg { flex: none; font-weight: 700; color: var(--accent); font-size: 14px; padding: 6px 4px; }
