@@ -244,4 +244,10 @@ know" chip; the airport hint is once a question and counts as a hint; zoom shows
 - Seen while checking: in Learning mode (and every game) on a phone the new top row and box take 156 px at the top
   (was 83 px), so the map's area is 73 px shorter. Wide maps keep their scale (centred lower); tall ones (Chile...)
   are drawn about 10% smaller on a 390x844 phone. That's the approved M+ layout (the box at the top), but tell the user.
-- Then: the second full run (with the exact taps); the user's review; nothing merged or pushed until "go".
+- The second full run (exact taps): 3971 passed, 3 failed: perf startup (the machine) and maps:ru "Arkhangelsk Oblast >
+  Nenets": the test's point for a part with no anchor is the middle of its whole shape, and Arkhangelsk's (pulled
+  north-east by Novaya Zemlya and Franz Josef Land) is on the coast just inside Nenets on main too; the rounded-down taps
+  had landed on the right side by luck. Now in maps.js KNOWN, and the ru baseline is 82 (ru, cn, kg pass).
+- Asked the user (2026-12-21): the smaller map: 1 a slimmer header (recommended: on wide screens the box in the top
+  row beside Pause, slimmer everywhere), 2 the map under the box (old size and place; the box hides a strip), or
+  3 keep it. Then their review; nothing merged or pushed until "go".
