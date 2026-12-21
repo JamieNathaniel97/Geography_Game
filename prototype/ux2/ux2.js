@@ -229,7 +229,8 @@
   UX.inRegion = (c, region) => !region || region === "world" || !!localOf(region) || (c.cont || []).includes(CONT[region]);
   const R = 12; // a tiny country's circle, in screen px
   const SMALL_KM2 = 25000; // countries smaller than this (micro-states, small islands, Luxembourg, Cyprus...) get a circle
-  const ringOn = (d, k) => d.ring && (d.pt || d.size * k < 24 || d.eq * k < 6); // (or its land is tiny: scattered atolls) // ...while they're under 24 px on screen
+  const ringOn = (d, k) => d.ring && (d.simple ? d.pt : d.pt || d.size * k < 24 || d.eq * k < 6); // (or its land is tiny: scattered atolls)
+  // (o.simple, mix.html's game: a small plain circle only for a place with no shape on the map, no numbered groups, no magnifier) // ...while they're under 24 px on screen
   const FINGER = 10; // px: about 1.5 mm, how far from its aim a fingertip lands at best (Bi, Li and Zhai 2013)
   const CLUSTER_PX = 16; // circles closer than this on screen merge into one numbered circle: tap it to zoom in (map-app clustering)
 
@@ -280,10 +281,10 @@
         const xy = pt ? proj(c.feature.geometry.coordinates) : path.centroid(c.feature);
         if (!xy || !isFinite(xy[0])) continue;
         this.info.set(c, { xy, b, size, pt, eq });
-        if (inPool(c) && (pt || size < 24 * 16 || eq < 6) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, eq, pt, ring: pt || size < 6 || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
+        if (inPool(c) && (pt || size < 24 * 16 || eq < 6) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, eq, pt, simple: !!o.simple, ring: pt || size < 6 || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
       }
       this.rings = g.selectAll("circle.ring").data(this.small).join("circle").attr("class", "ring")
-        .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", R).attr("data-iso", d => d.c.iso).style("display", d => (ringOn(d, 1) ? null : "none"));
+        .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", o.simple ? 6 : R).attr("data-iso", d => d.c.iso).style("display", d => (ringOn(d, 1) ? null : "none"));
       this.clusterG = g.append("g");
       this.markG = g.append("g");
       this.recluster(1);
@@ -301,7 +302,7 @@
     onZoom(t) {
       this.t = t; this.g.attr("transform", t);
       const k = t.k;
-      this.rings.attr("r", R / k);
+      this.rings.attr("r", (this.o.simple ? 6 : R) / k);
       this.recluster(k);
       this.markG.selectAll("text").style("font-size", 13 / k + "px").style("stroke-width", 3 / k + "px");
     }
@@ -309,7 +310,7 @@
     // than CLUSTER_PX); a country that's been answered or hinted always keeps its own circle
     recluster(k) {
       let cl = this.small.filter(d => ringOn(d, k) && !this.cls(d.c)).map(d => ({ m: [d], x: d.x, y: d.y }));
-      if (k < this.kmax) for (;;) {
+      if (k < this.kmax && !this.o.simple) for (;;) {
         let best = null, bd = CLUSTER_PX / k;
         for (let i = 0; i < cl.length; i++) for (let j = i + 1; j < cl.length; j++) {
           const dd = Math.hypot(cl[i].x - cl[j].x, cl[i].y - cl[j].y);
@@ -348,7 +349,7 @@
       const hit = e.target.dataset && e.target.dataset.iso ? this.W.byIso[e.target.dataset.iso] : null;
       const direct = hit && this.inPool(hit) ? hit : null;
       const pick = c => this.o.onPick && this.o.onPick(c);
-      const k = this.t.k, magnify = prefs.small === "magnify" && !(this.o.plain && this.o.plain());
+      const k = this.t.k, magnify = prefs.small === "magnify" && !this.o.simple && !(this.o.plain && this.o.plain());
       const dist = d => { const p = this.scr([d.x, d.y]); return Math.hypot(p[0] - sx, p[1] - sy); };
       if (hit && !direct) { if (this.o.onOff) this.o.onOff(hit); return; } // a greyed-out country, not in this game
       // children: the country under the finger, or a bright one just off it (their misses land close to the target:

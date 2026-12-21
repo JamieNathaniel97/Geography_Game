@@ -643,7 +643,7 @@
       <button type="button" class="chip rhint" data-rhint>${BULB} Hint</button>
       <div class="rtoast" hidden></div>`;
     if (UX.current() !== "rgame") UX.go("rgame"); else window.scrollTo(0, 0);
-    const map = R.map = new UX.Map2($(".rmap", sec), { region: cfg.region, pool: new Set(pool.map(c => c.iso)), onPick: c => rTap(c) });
+    const map = R.map = new UX.Map2($(".rmap", sec), { region: cfg.region, pool: new Set(pool.map(c => c.iso)), simple: true, onPick: c => rTap(c) });
     await map.ready;
     R.clock = setInterval(() => { if (!R || R.finished) return; $$(".rclock", sec).forEach(el => { el.textContent = fmtClock(Math.round((Date.now() - R.t0) / 1000)); }); }, 500);
     rShow();
@@ -716,29 +716,23 @@
     if (!R.order.length) { rFinish(); return; }
     rShow();
   }
-  // Hint (as in the history games): zoom to the area. The world: the continent; a continent: its part of it (Western
-  // Europe...); a country's own map: a generous frame round it, a little off-centre so it doesn't give it away
+  // Hint: a small note saying where it is, once per question (no zooming). The world and the continents: its part of
+  // the world (Western Europe...); a country's own map: its part of the country where the data has one (the US: the
+  // South...), or else which way from the middle (the north-east...)
   function rHint() {
     const c = target(); if (!c || R.hinted) return;
     R.hinted = true; $("[data-rhint]", R.sec).disabled = true;
-    const map = R.map, r = R.cfg.region, inf = map.info.get(c); if (!inf) return;
-    let group = null;
-    if (r === "world") group = R.W.list.filter(x => (x.cont || []).length === 1 && x.cont[0] === (c.cont || [])[0]);
-    else if (!UX.localOf(r) && c.info && c.info.sub) group = R.W.list.filter(x => UX.inRegion(x, r) && x.info && x.info.sub === c.info.sub);
-    let box;
-    if (group && group.length > 1) {
-      // each country's middle (not its whole outline: France's would reach French Guiana), and the asked one's own outline
-      const pts = group.concat([c]).map(x => map.info.get(x)).filter(Boolean).map(i => i.xy);
-      if (inf.b && inf.size < map.w / 2) pts.push(inf.b[0], inf.b[1]);
-      box = [[d3.min(pts, q => q[0]) - 12, d3.min(pts, q => q[1]) - 12], [d3.max(pts, q => q[0]) + 12, d3.max(pts, q => q[1]) + 12]];
-    } else {
-      const s = Math.max(60, (inf.size || 0) * 3), jx = (Math.random() - 0.5) * s * 0.4, jy = (Math.random() - 0.5) * s * 0.4;
-      box = [[inf.xy[0] + jx - s / 2, inf.xy[1] + jy - s / 2], [inf.xy[0] + jx + s / 2, inf.xy[1] + jy + s / 2]];
+    let where = "";
+    if (!UX.localOf(R.cfg.region)) where = (c.info && c.info.sub) || (c.cont || [])[0] || "";
+    else if (c.info && typeof c.info.region === "string" && c.info.region) where = "the " + c.info.region.replace(/^the /i, "");
+    if (!where) {
+      const all = d3.geoCentroid({ type: "FeatureCollection", features: R.W.feats.filter(f => f.c) }), me = d3.geoCentroid(c.feature);
+      const dx = me[0] - all[0], dy = me[1] - all[1], b = d3.geoBounds({ type: "FeatureCollection", features: R.W.feats.filter(f => f.c) });
+      const sx = dx / Math.max(1e-6, (b[1][0] - b[0][0]) / 2), sy = dy / Math.max(1e-6, (b[1][1] - b[0][1]) / 2);
+      const ns = sy > 0.25 ? "north" : sy < -0.25 ? "south" : "", ew = sx > 0.25 ? "east" : sx < -0.25 ? "west" : "";
+      where = ns || ew ? `the ${ns}${ns && ew ? "-" : ""}${ew}` : "the middle";
     }
-    const [[x0, y0], [x1, y1]] = box, pad = 24, top = map.ins.t, bot = map.ins.b;
-    const k = Math.min(map.kmax, Math.max(1, Math.min((map.w - 2 * pad) / Math.max(x1 - x0, 1), (map.h - top - bot - 2 * pad) / Math.max(y1 - y0, 1))));
-    const tr = d3.zoomIdentity.translate(map.w / 2 - (x0 + x1) / 2 * k, map.cy() - (y0 + y1) / 2 * k).scale(k);
-    map.svg.transition().duration(600).call(map.zoom.transform, tr);
+    rToast(`💡 It's in ${where}`, 3500);
   }
   function onRgameClick(e) {
     const t = e.target;
