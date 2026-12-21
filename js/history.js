@@ -159,6 +159,7 @@
     guesses = []; hinted = false; typed = null;
     phase = isWhere() ? "where" : "which";
     $("histHint").hidden = !isWhere(); $("histHint").disabled = false;
+    $("histSkip").hidden = phase !== "which"; // (Don't know: shows the answer and moves on, 0 points; UX_PORT.md)
     $("histPhoto").hidden = true;
     $("histNext").hidden = true;
     $("histChoices").innerHTML = ""; $("histChoices").hidden = true;
@@ -298,6 +299,7 @@
     total += s;
     results.push({ item: x, score: s, right });
     phase = "shown";
+    $("histSkip").hidden = true;
     $("histInput").blur();
     $("target").textContent = right ? `Right: ${x.name}${m && !m.exact ? ` (you typed “${$("histInput").value.trim()}”)` : ""}` : `It was ${x.name}`;
     setScore();
@@ -382,7 +384,7 @@
     $("histEnd").hidden = false;
     $("histAgain").onclick = () => { $("histEnd").hidden = true; GG.History.start(cfg, api); };
     $("histMenu").onclick = () => { $("histEnd").hidden = true; api.openMenu(); };
-    $("histNext").hidden = true; $("histHint").hidden = true;
+    $("histNext").hidden = true; $("histHint").hidden = true; $("histSkip").hidden = true;
     $("target").textContent = `Finished: ${total} points`;
   }
 
@@ -470,8 +472,13 @@
   document.addEventListener("DOMContentLoaded", () => {
     $("histHint").onclick = hint;
     $("histNext").onclick = next;
+    $("histSkip").onclick = giveUpRound;
   });
   GG.History.giveUp = () => { if (!giveUpRound()) end(true); };
+  // the app's Pause card (UX_PORT.md): how far the game has got; Give up ends the whole game (no personal best)
+  GG.History.over = () => phase === "done";
+  GG.History.quit = () => { if (phase !== "idle" && phase !== "done") end(true); };
+  GG.History.progress = () => ({ round: Math.min(round + 1, rounds.length), rounds: rounds.length, total });
   GG.History.score = score; // (for tests)
   GG.History.namesOf = namesOf; // (for tests: the names accepted for an item)
   GG.History.current = () => (phase === "idle" ? null : it()); // (the tutorial demos: where to tap)

@@ -20,45 +20,56 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
   <div class="splashtag">Learn your world</div>
 </div>
 <div id="app">
-  <header class="bar">
-    <div class="barside">
-    <button class="iconbtn" id="menuBtn" type="button" aria-label="New game" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    </button>
-    <button class="iconbtn" id="statsBtn" type="button" aria-label="Your stats" aria-haspopup="dialog">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-    </button>
-    </div>
-    <div class="prompt">
+  <!-- the game's top (UX_PORT.md, 2026-12-21): a row with Pause (a scored game) or ‹ Menu, the game's title in the middle and
+       Play again once it's finished; then the box: ‹ the name, capital or flag (or the typing box) ›, the count and the clock.
+       It sits on the map's own background colour, above the map (the map isn't drawn under it, so its framing is as before) -->
+  <header class="bar" id="gameBar">
+    <div class="gtop">
+      <div class="gside">
+        <button class="gbtn" id="pauseBtn" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2" fill="currentColor"/></svg><span>Pause</span></button>
+        <button class="gbtn back" id="menuBtn" type="button" aria-haspopup="dialog">‹ Menu</button>
+      </div>
       <div class="eyebrow" id="eyebrow">Find</div>
-      <div class="target" id="target">Loading map…</div>
-      <img class="targetflag" id="targetFlag" alt="" hidden>
-      <input class="nameinput" id="nameInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off"
-        spellcheck="false" enterkeyhint="done" placeholder="Type the name" aria-label="Country name" hidden>
+      <div class="gside right">
+        <button class="gbtn again" id="againBtn" type="button" hidden>Play again</button>
+      </div>
     </div>
-    <div class="barside right">
-      <button class="btn" id="nameClose" type="button" aria-label="Stop naming this country" hidden>✕</button>
-      <button class="btn arrow" id="prev" type="button" aria-label="Previous country">‹</button>
-      <button class="btn arrow" id="fwd" type="button" aria-label="Next country">›</button>
+    <div class="gbox" id="gameBox">
+      <div class="grow">
+        <button class="btn arrow" id="prev" type="button" aria-label="Previous country">‹</button>
+        <div class="prompt">
+          <div class="target" id="target">Loading map…</div>
+          <img class="targetflag" id="targetFlag" alt="" hidden>
+          <div class="nameline" id="nameLine">
+            <input class="nameinput" id="nameInput" type="text" autocomplete="off" autocorrect="off" autocapitalize="off"
+              spellcheck="false" enterkeyhint="done" placeholder="Type the name" aria-label="Country name" hidden>
+            <button class="btn nameclose" id="nameClose" type="button" aria-label="Stop naming this country" hidden>✕</button>
+          </div>
+        </div>
+        <button class="btn arrow" id="fwd" type="button" aria-label="Next country">›</button>
+      </div>
+      <div class="subbar">
+        <span class="score" id="score"></span>
+        <span class="clock" id="clock" hidden>0:00</span>
+      </div>
     </div>
   </header>
-  <div class="subbar">
-    <span class="score" id="score"></span>
-    <span class="clock" id="clock" hidden>0:00</span>
-    <button class="linkbtn" id="giveup" type="button">Give up</button>
-  </div>
   <main id="mapwrap">
     <canvas id="map" aria-label="World map. Tap a country."></canvas>
     <!-- the way back, one clear button at the top left (the user, 2026-12-12): only one shows at a time -->
     <button class="backbtn" id="worldBtn" type="button" hidden>‹ World map</button>
     <button class="backbtn" id="earthBack" type="button" hidden>‹ Back</button>
+    <!-- Hint (bottom left): the Find games' "It's in ..." note and the airport games' hint, once a question; any hint and
+         the game can't set a personal best. Zoom (bottom right). Both sit just above the jump bar -->
+    <button class="chip hintbtn" id="hintBtn" type="button" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg><span>Hint</span></button>
+    <div class="zoomctl" id="zoomCtl" hidden><button type="button" id="zoomIn" aria-label="Zoom in">+</button><button type="button" id="zoomOut" aria-label="Zoom out">−</button></div>
     <div class="mapctl">
-        <button class="chip hintbtn" id="hintBtn" type="button" aria-label="Hint" title="Hint" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg></button>
       <button class="chip" id="viewBtn" type="button">Flat map</button>
       <button class="chip on" id="bordersBtn" type="button" aria-pressed="true">Borders</button>
       <button class="chip" id="terrainBtn" type="button" aria-pressed="false">Terrain</button>
       <button class="chip" id="dspBtn" type="button" aria-pressed="false" hidden>Disputed</button>
-      <button class="chip" id="magBtn" type="button" aria-pressed="false">Magnifier</button>
+      <!-- the Magnifier: off the screen for now (the user, 2026-12-21: "remove it but keep the function in the files") -->
+      <button class="chip" id="magBtn" type="button" aria-pressed="false" hidden>Magnifier</button>
       <button class="chip" id="resBtn" type="button" aria-pressed="false" hidden>Reservations</button>
       <button class="chip" id="setBtn" type="button" hidden>Ceremonial counties</button>
       <button class="chip" id="layersBtn" type="button" aria-expanded="false" aria-controls="layerPanel" hidden>Layers</button>
@@ -97,7 +108,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="histcard" id="histCard" hidden></div>
       <div class="histchoices" id="histChoices" hidden></div>
       <input id="histInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" hidden>
-      <div class="row"><button class="chip" id="histHint" type="button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg> Hint (half points)</button><button class="btn primary" id="histNext" type="button" hidden>Next ›</button></div>
+      <div class="row"><button class="chip" id="histHint" type="button"><svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" style="vertical-align:-3px"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg> Hint (half points)</button><button class="chip" id="histSkip" type="button" hidden>Don't know</button><button class="btn primary" id="histNext" type="button" hidden>Next ›</button></div>
     </div>
     <div class="histend" id="histEnd" hidden></div>
     <div class="histscore" id="histScore" hidden></div>
@@ -190,121 +201,124 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
   </nav>
 </div>
 
-<div class="overlay" id="setup" hidden>
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
-    <div class="sheethead"><h2 id="setupTitle">New game</h2>
-      <div class="headbtns">
-        <!-- help: a placeholder for now (a help function comes later) -->
-        <button class="iconbtn" id="helpBtn" type="button" aria-label="Help"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.4-2.7 4.1"/><circle cx="12" cy="17.6" r=".6" fill="currentColor"/></svg></button>
-        <button class="iconbtn cog" id="optBtn" type="button" aria-label="Options" aria-pressed="false">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span class="badge" id="optBadge" hidden></span>
-        </button>
-        <button class="btn" id="setupClose" type="button">Close</button>
+<!-- The menu (UX_PORT.md, 2026-12-21): its own page, not a card over a game. The main page has the turning globe, Help /
+     Scores / Settings, and Play / Learn / Earth. Play is two steps: Where? (Continents or One country, then Next) and
+     Choose a game (Start). More games, Settings and Help are pages of their own, each with ‹ Back. Every time the menu
+     opens nothing is chosen: Next and Start stay grey until you choose. -->
+<div class="overlay menupage" id="setup" hidden>
+  <div class="mbg" id="menuBg" aria-hidden="true"></div>
+  <div class="mcol" role="dialog" aria-modal="true" aria-labelledby="setupTitle">
+    <!-- the main page -->
+    <div class="mpage" id="pgMain">
+      <div class="mtop">
+        <h2 class="vh" id="setupTitle">Gaia Quest: new game</h2><span class="sp"></span>
+        <button class="hb" id="helpBtn" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.4a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.2-2.6 4"/><path d="M12 17.7h.01" stroke-width="2.6"/></svg><span>Help</span></button>
+        <button class="hb" id="statsBtn" type="button" aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20.5h16M7 17v-6M12 17V6.5M17 17v-4"/></svg><span>Scores</span></button>
+        <button class="hb cog" id="optBtn" type="button" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.08 10.23L21.93 10.78L21.93 13.22L19.08 13.77L18.26 15.76L19.88 18.16L18.16 19.88L15.76 18.26L13.77 19.08L13.22 21.93L10.78 21.93L10.23 19.08L8.24 18.26L5.84 19.88L4.12 18.16L5.74 15.76L4.92 13.77L2.07 13.22L2.07 10.78L4.92 10.23L5.74 8.24L4.12 5.84L5.84 4.12L8.24 5.74L10.23 4.92L10.78 2.07L13.22 2.07L13.77 4.92L15.76 5.74L18.16 4.12L19.88 5.84L18.26 8.24Z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span><span class="badge" id="optBadge" hidden></span></button>
+      </div>
+      <div class="mhero"><canvas class="spin" id="menuGlobe" aria-hidden="true"></canvas><div class="mname">Gaia Quest</div></div>
+      <div class="seg mtabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Play</button><button data-v="learn" type="button" role="tab">Learn</button><button data-v="earth" type="button" role="tab">Earth<span class="beta">Beta</span></button></div>
+      <!-- Play, step 1: where -->
+      <div class="mpane" id="tabGame">
+        <div class="sectionlabel">Where would you like to play?</div>
+        <!-- the map you were on was one country's: straight to its games (with the region you played) -->
+        <button class="cmenu" id="countryMenuBtn" type="button" hidden></button>
+        <div class="seg wseg" id="segData"><button data-v="world" class="on" type="button">Continents</button><button data-v="countries" type="button">One country</button></div>
+        <div class="rtiles" id="regions"></div>
+        <div class="cpick" id="countryPick" hidden>
+          <div class="cchip" id="countryChip" hidden></div>
+          <input class="csearch" id="countrySearch" type="search" placeholder="Search for a country" autocomplete="off" spellcheck="false" aria-label="Search for a country">
+          <div class="clist" id="countryList"></div>
+        </div>
+        <div class="sectionlabel">Or something different</div>
+        <div class="gtiles"><button class="gtile wide" id="moreBtn" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg></span><span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
+      </div>
+      <!-- Learn: Learning mode, the clip of how it works (Learning_mode_clip.md; js/tutorial.js + tools/record_clip.py), then
+           Discover (the world) or one country's own map -->
+      <div class="mpane learnpanel" id="learnPanel" hidden>
+        <p class="mlead">No score and no clock: tap anything on the map to read about it.</p>
+        <div class="clipbox"><video id="learnClip" muted loop playsinline preload="none"
+          aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video></div>
+        <div class="sectionlabel">Or one country's own map</div>
+        <div class="cpick" id="learnPick">
+          <input class="csearch" id="learnSearch" type="search" placeholder="Search for a country" autocomplete="off" spellcheck="false" aria-label="Search for a country">
+          <div class="clist" id="learnList"></div>
+        </div>
+      </div>
+      <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
+      <div class="mpane earthpanel" id="earthPanel" hidden>
+        <p class="eplead">The Earth itself: no countries, no score. Choose the layers to start with:</p>
+        <!-- the same ready-made groups and checkboxes as the map's Layers panel (js/earth.js) -->
+        <div class="lpgroups" id="earthGroups"></div>
+        <div class="lplist eplayers" id="earthLayers"></div>
+        <p class="hint2">Tap anything for its card; <b>Layers</b> (top right) changes them.</p>
+        <!-- Rewind to Pangea: its own screen (js/pangea.js) -->
+        <button class="btn pgentry" id="pangeaBtn" type="button"><b>Rewind to Pangea</b><span>Watch the continents drift over 230 million years</span></button>
       </div>
     </div>
-    <!-- two kinds of play: a scored game, or Learning mode (tap anything, read its card, focus on a country) -->
-    <div class="seg tabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Game</button><button data-v="learn" type="button" role="tab">Learning mode</button><button data-v="earth" type="button" role="tab">Earth<span class="beta">Beta</span></button></div>
-    <div class="tabpanel" id="tabGame">
-    <div class="seg" id="segData"><button data-v="world" class="on" type="button">World</button><button data-v="countries" type="button">Countries</button></div>
-    <!-- Countries: one country's own map (US states now; Canada and the UK to come) -->
-    <div id="countryList" class="clist" hidden></div>
-    <div id="countryPage" class="cpage" hidden>
-      <div class="cphead"><button class="linkbtn backlink" id="cpBack" type="button">‹ Countries</button><h3 id="cpName"></h3></div>
-      <div class="cpopts" id="cpOpts" hidden>
-        <div class="field" id="cpSetField"><span class="label">Counties</span>
-          <div class="seg" id="cpSet"><button data-v="uk" type="button">Historic</button><button data-v="ukc" type="button">Ceremonial</button></div></div>
-        <div class="field"><span class="label">Region</span>
-          <div class="seg" id="cpRegion"><button data-v="all" type="button">All</button><button data-v="-eng" type="button">England</button><button data-v="-sco" type="button">Scotland</button><button data-v="-wal" type="button">Wales</button><button data-v="-ire" type="button">Ireland</button></div></div>
-        <div class="field" id="cpCDField"><span class="label">Crown Dependencies <small>Man, Jersey, Guernsey, Alderney, Sark</small></span>
-          <div class="seg" id="cpCD"><button data-v="off" type="button">Off</button><button data-v="on" type="button">On</button></div></div>
+    <!-- Play, step 2: the game -->
+    <div class="mpage" id="pgGames" hidden>
+      <div class="mtop"><button class="back" id="stepBack" type="button">‹ Back</button><h2>Choose a game</h2></div>
+      <div class="wgame"><span class="wpic" id="wPic"></span><div class="wtx"><small>You're playing</small><b id="stepChosen"></b></div>
+        <!-- the world: Globe or Flat map (on = globe) -->
+        <label class="switchfield" id="viewField"><span class="switch"><input type="checkbox" id="viewSwitch" checked><span class="knob"></span></span>
+          <span id="viewLabel">Globe</span></label>
+        <button class="chip" id="changeBtn" type="button">Change</button></div>
+      <!-- a country's own choices: Britain and Ireland's region and the Crown Dependencies; a map's own regions (Turkey's);
+           Spain's and Belgium's two sets; India's union territories -->
+      <div class="cpage" id="countryPage" hidden>
+        <div class="cpopts" id="cpOpts" hidden>
+          <div class="field" id="cpSetField"><span class="label">Counties</span>
+            <div class="seg" id="cpSet"><button data-v="uk" type="button">Historic</button><button data-v="ukc" type="button">Ceremonial</button></div></div>
+          <div class="field"><span class="label">Region</span>
+            <div class="seg" id="cpRegion"><button data-v="all" type="button">All</button><button data-v="-eng" type="button">England</button><button data-v="-sco" type="button">Scotland</button><button data-v="-wal" type="button">Wales</button><button data-v="-ire" type="button">Ireland</button></div></div>
+          <div class="field" id="cpCDField"><span class="label">Crown Dependencies <small>Man, Jersey, Guernsey, Alderney, Sark</small></span>
+            <div class="seg" id="cpCD"><button data-v="off" type="button">Off</button><button data-v="on" type="button">On</button></div></div>
+        </div>
+        <div class="field" id="cpESField" hidden><span class="label">Set</span>
+          <div class="seg" id="cpES"><button data-v="es" type="button">Communities (19)</button><button data-v="esp" type="button">Provinces (52)</button></div></div>
+        <div class="field" id="cpUTField" hidden><span class="label">Union territories</span>
+          <div class="seg" id="cpUT"><button data-v="on" type="button">On (36)</button><button data-v="off" type="button">Off (28 states)</button></div></div>
       </div>
-      <div class="field" id="cpESField" hidden><span class="label">Set</span>
-        <div class="seg" id="cpES"><button data-v="es" type="button">Communities (19)</button><button data-v="esp" type="button">Provinces (52)</button></div></div>
-      <div class="field" id="cpUTField" hidden><span class="label">Union territories</span>
-        <div class="seg" id="cpUT"><button data-v="on" type="button">On (36)</button><button data-v="off" type="button">Off (28 states)</button></div></div>
-      <div class="cpcols" id="cpGames">
-        <div class="cpcol"><span class="label">Find <small>tap it on the map</small></span>
-          <button data-v="find" type="button">States</button><button data-v="findcap" type="button">Capitals</button><button data-v="findflag" type="button">Flags</button></div>
-        <div class="cpcol"><span class="label">Name <small>type the answer</small></span>
-          <button data-v="name" type="button">States</button><button data-v="namecap" type="button">Capitals</button><button data-v="nameflag" type="button">Flags</button></div>
-      </div>
-    </div>
-    <div id="worldPanel">
-    <!-- choose the region, then the game, in one box that keeps its size (2026-11-18): Start only once both are chosen -->
-    <div class="stepbox" id="stepBox">
-      <div class="stephead"><button class="linkbtn stepback backlink" id="stepBack" type="button" hidden>‹ Region</button>
-        <span class="stepinstr" id="stepInstr">Choose region</span><span class="stepchosen" id="stepChosen"></span></div>
-      <div class="stepbody">
-        <div class="regions" id="regions"></div>
-        <div class="cpcols stepoff" id="segGame">
-        <div class="cpcol"><span class="label">Find <small>tap it on the map</small></span>
-          <button data-v="find" type="button">Countries</button><button data-v="findcap" type="button">By capital</button><button data-v="findflag" type="button">By flag</button></div>
-        <div class="cpcol"><span class="label">Name <small>type the answer</small></span>
-          <button data-v="name" type="button">Countries</button><button data-v="namecap" type="button">Capitals</button><button data-v="nameflag" type="button">Flags</button></div>
-      </div>
-      </div>
+      <!-- the six games, in the map's own words; the ones it can't play are greyed -->
+      <div class="sectionlabel">Find it on the map</div>
+      <div class="gtiles g3" id="segGame"></div>
+      <div class="sectionlabel">Type the answer</div>
+      <div class="gtiles g3" id="segGame2"></div>
+      <p class="gline" id="gameLine"></p>
+      <!-- Knowledge gaps or the timer switched on (Settings): said here, above Start -->
+      <button class="linkbtn optline" id="optLine" type="button" hidden></button>
       <span id="gameSummary" hidden></span><span id="regionSummary" hidden></span>
     </div>
-    </div>
-    <!-- Learning mode (World): a looping clip of how it works (Learning_mode_clip.md; js/tutorial.js + tools/record_clip.py),
-         with the old steps as its captions: 1 Tap a country, 2 Info, 3 Focus on -->
-    <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
-    <div id="earthPanel" class="earthpanel" hidden>
-      <p class="eplead">The Earth itself: no countries, no score. Choose the layers to start with:</p>
-      <!-- the same ready-made groups and checkboxes as the map's Layers panel (js/earth.js) -->
-      <div class="lpgroups" id="earthGroups"></div>
-      <div class="lplist eplayers" id="earthLayers"></div>
-      <p class="hint2">Tap anything for its card; <b>Layers</b> (top right) changes them.</p>
-      <!-- Rewind to Pangea: its own screen (js/pangea.js) -->
-      <button class="btn pgentry" id="pangeaBtn" type="button"><b>Rewind to Pangea</b><span>Watch the continents drift over 230 million years</span></button>
-    </div>
-    <div id="learnPanel" class="learnpanel" hidden>
-      <video id="learnClip" muted loop playsinline preload="none"
-        aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video>
-    </div>
-    </div>
-    <!-- Help: a short guide to the app -->
-    <div class="tabpanel helppane" id="tabHelp" hidden>
-      <button class="linkbtn backlink" id="helpBack" type="button">‹ Back</button>
-      <section><h3>Games</h3>
-        <p><b>Find</b>: a name, capital or flag appears at the top. Tap that country on the map.</p>
-        <p><b>Name</b>: tap a country, then type its name, capital or flag's country. Small spelling slips are forgiven.</p>
-        <p>Pick the game and the region, then <b>Start</b>. <b>Give up</b> shows the answers; tap any country to review them.</p></section>
-      <section><h3>Learning mode</h3>
-        <p>No score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
-      <section><h3>Earth</h3>
-        <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
-      <section><h3>The map</h3>
-        <p>Drag to move, pinch or scroll to zoom. Tiny countries have a circle round them. The buttons on the right switch <b>Borders</b>, <b>Terrain</b> and globe or flat map.</p></section>
-      <section><h3>Countries</h3>
-        <p>The <b>Countries</b> tab has games on one country's own map: US states, Canada's provinces, British and Irish counties, and more.</p></section>
-      <section><h3>Options and stats</h3>
-        <p>The cog sets a <b>timer</b>, <b>Knowledge gaps</b> (the countries you most need to practise) and the light or dark <b>theme</b>. The chart button at the top of the map shows your stats and best times.</p></section>
-    </div>
-    <!-- More games: History (History_games.md) and Misc (Misc_games.md); each opens once built -->
-    <div class="tabpanel" id="tabMore" hidden>
-      <button class="linkbtn backlink" id="moreBack" type="button">‹ Back</button>
-      <div class="cpcols moregames">
-        <div class="cpcol"><span class="label">History</span>
-          <button type="button" id="tmOpen"><span>Time machine<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="tgFind"><span>Find the empire<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="tgWar"><span>Who's at war?<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="tgSides"><span>Pick the sides<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="hcOpen"><span>Countries of 1914, 1938, 1960<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" data-topic="people"><span>Historical figures<span class="beta">Beta</span></span> <small>›</small></button>
-          <button type="button" data-topic="battles"><span>Famous battles<span class="beta">Beta</span></span> <small>›</small></button>
-          <button type="button" data-topic="wrecks"><span>Famous shipwrecks<span class="beta">Beta</span></span> <small>›</small></button></div>
-        <div class="cpcol"><span class="label">World features</span>
-          <button type="button" id="lkOpen"><span>Lakes<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="seaOpen"><span>Seas, gulfs and bays<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="stOpen"><span>Straits and channels<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="rvOpen"><span>Rivers<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="islOpen"><span>Islands<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" id="rgOpen"><span>Deserts and regions<span class="beta">New</span></span> <small>›</small></button>
-          <button type="button" data-topic="landmarks"><span>Landmarks<span class="beta">New</span></span> <small>›</small></button>
-          <span class="label">Misc</span>
-          <button type="button" id="apOpen">Airport codes <small>›</small></button></div>
+    <!-- More games: History (History_games.md), World features (World_features_games.md) and Misc (Misc_games.md) -->
+    <div class="mpage" id="tabMore" hidden>
+      <div class="mtop"><button class="back" id="moreBack" type="button">‹ Back</button><h2 id="moreTitle">More games</h2></div>
+      <div class="moregames">
+        <div class="sectionlabel">History</div>
+        <div class="mlist">
+          <button type="button" class="mrow" id="tmOpen"><span><b>Time machine<span class="beta">New</span></b><small>The world's states and empires in any year</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="tgFind"><span><b>Find the empire<span class="beta">New</span></b><small>An empire comes up: tap it on the map of its time</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="tgWar"><span><b>Who's at war?<span class="beta">New</span></b><small>Two states at war: which war was it?</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="tgSides"><span><b>Pick the sides<span class="beta">New</span></b><small>A war comes up: colour in each side</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="hcOpen"><span><b>Countries of 1914, 1938, 1960<span class="beta">New</span></b><small>The world's countries as they were then</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-topic="people"><span><b>Historical figures<span class="beta">Beta</span></b><small>Where were they born, and where did they die?</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-topic="battles"><span><b>Famous battles<span class="beta">Beta</span></b><small>Where was it fought?</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-topic="wrecks"><span><b>Famous shipwrecks<span class="beta">Beta</span></b><small>Where did it sink?</small></span><i>›</i></button>
+        </div>
+        <div class="sectionlabel">World features</div>
+        <div class="mlist">
+          <button type="button" class="mrow" id="lkOpen"><span><b>Lakes<span class="beta">New</span></b><small>From the Great Lakes to the Dead Sea</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="seaOpen"><span><b>Seas, gulfs and bays<span class="beta">New</span></b><small>The oceans and their seas, gulfs and bays</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="stOpen"><span><b>Straits and channels<span class="beta">New</span></b><small>Hormuz, Gibraltar, the Bosporus…</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="rvOpen"><span><b>Rivers<span class="beta">New</span></b><small>From the Nile and the Amazon to the Danube</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="islOpen"><span><b>Islands<span class="beta">New</span></b><small>The largest, the famous, and island groups</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="rgOpen"><span><b>Deserts and regions<span class="beta">New</span></b><small>Deserts, peninsulas, plateaus, plains and ranges</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-topic="landmarks"><span><b>Landmarks<span class="beta">New</span></b><small>Famous places around the world, and from photos</small></span><i>›</i></button>
+        </div>
+        <div class="sectionlabel">Misc</div>
+        <div class="mlist">
+          <button type="button" class="mrow" id="apOpen"><span><b>Airport codes</b><small>LHR, JFK, NRT… find the airport or name its code</small></span><i>›</i></button>
+        </div>
       </div>
       <!-- History games: choose the game and what's in it, then Start (History_games.md) -->
       <div id="histPanel" hidden>
@@ -371,53 +385,99 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="panelfoot"><p class="hint2">Airport data: OurAirports (public domain). Best-known airports: ACI World's 2024 ranking and Wikipedia's busiest-airport lists.</p></div>
       </div>
     </div>
-    <div class="tabpanel" id="tabOptions" hidden>
-      <button class="linkbtn backlink" id="optBack" type="button">‹ Back</button>
+    <!-- Settings -->
+    <div class="mpage" id="tabOptions" hidden>
+      <div class="mtop"><button class="back" id="optBack" type="button">‹ Back</button><h2>Settings</h2></div>
+      <div class="mfields">
       <div class="field" id="questionsField"><span class="label">Game mode</span>
         <div class="seg" id="segQuestions"><button data-v="all" class="on" type="button">Whole region</button><button data-v="weak" type="button">Knowledge gaps (20)</button></div>
         <p class="hint2">Knowledge gaps asks the 20 countries you most need to practise. Find games only.</p>
       </div>
       <p class="hint2" id="questionsNA" hidden>Knowledge gaps is only for the Find games.</p>
+      <div class="field" id="timerField"><span class="label">Timer</span>
+        <div class="seg" id="segTimer"><button data-v="off" class="on" type="button">Off</button><button data-v="on" type="button">On</button></div>
+        <div id="paceBox" hidden>
+          <span class="label">Seconds per country: Find games</span>
+          <div class="seg" id="segPace"><button data-v="3" type="button">3</button><button data-v="5" type="button">5</button><button data-v="10" type="button">10</button><button data-v="15" type="button">15</button><button data-v="20" type="button">20</button></div>
+          <span class="label">Seconds per country: Name games</span>
+          <div class="seg" id="segPaceName"><button data-v="3" type="button">3</button><button data-v="5" type="button">5</button><button data-v="10" type="button">10</button><button data-v="15" type="button">15</button><button data-v="20" type="button">20</button></div>
+          <p class="hint2" id="paceTotal"></p>
+        </div>
+      </div>
       <div class="field" id="themeField"><span class="label">Theme</span>
         <div class="seg" id="segTheme"><button data-v="auto" type="button">Auto</button><button data-v="light" type="button">Light</button><button data-v="dark" type="button">Dark</button></div>
         <p class="hint2">Auto follows your phone's light or dark mode.</p>
       </div>
-      <div class="field" id="learnViewField" hidden><span class="label">Map</span>
+      <div class="field" id="learnViewField"><span class="label">Learning mode and Earth map</span>
         <div class="seg" id="segLearnView"><button data-v="globe" class="on" type="button">Globe</button><button data-v="flat" type="button">Flat map</button></div>
       </div>
-      <div class="field" id="timerField"><span class="label">Timer</span>
-        <div class="seg" id="segTimer"><button data-v="off" class="on" type="button">Off</button><button data-v="on" type="button">On</button></div>
-        <div id="paceBox" hidden>
-          <span class="label">Seconds per country</span>
-          <div class="seg" id="segPace"><button data-v="3" type="button">3</button><button data-v="5" type="button">5</button><button data-v="10" type="button">10</button><button data-v="15" type="button">15</button><button data-v="20" type="button">20</button></div>
-          <p class="hint2" id="paceTotal"></p>
-        </div>
       </div>
     </div>
-    <div class="gamerow" id="gameRow">
-      <!-- pinned above Start (doesn't scroll with the games). Globe / Flat map: a small switch (on = globe); world games only -->
-      <label class="switchfield" id="viewField"><span class="switch"><input type="checkbox" id="viewSwitch" checked><span class="knob"></span></span>
-        <span id="viewLabel">Globe</span></label>
-      <button class="btn morebtn" id="moreBtn" type="button">More games ›</button>
+    <!-- Help: a short guide to the app -->
+    <div class="mpage helppane" id="tabHelp" hidden>
+      <div class="mtop"><button class="back" id="helpBack" type="button">‹ Back</button><h2>How to play</h2></div>
+      <section><h3>Choosing a game</h3>
+        <p><b>Play</b>: choose where (a continent, the whole world, or <b>One country</b>'s own map of its states, provinces or counties) and press <b>Next</b>. Then choose one of the six games and press <b>Start</b>.</p>
+        <p><b>More games</b> has History, lakes, seas, rivers, islands, landmarks and airport codes.</p></section>
+      <section><h3>The games</h3>
+        <p><b>Find</b>: a name, capital or flag comes up in the box at the top. Tap it on the map. The ‹ › arrows skip to another one.</p>
+        <p><b>Type the answer</b>: tap a country, then type its name or capital (no need to press enter). In Name the flags, type the country under each flag. Small spelling slips are forgiven.</p>
+        <p><b>Hint</b> (bottom left) says which part of the world it's in, once a question. A game with any hint can't set a personal best.</p></section>
+      <section><h3>Pause and give up</h3>
+        <p><b>Pause</b> stops the clock and hides the map. From there, <b>Resume</b>, or <b>Give up</b> to end the game and see your score. Your phone's back button pauses too.</p>
+        <p>At the end, <b>Review</b> shows every answer: tap any country to see its name, in dark green (right) or dark red (missed).</p></section>
+      <section><h3>Learn</h3>
+        <p>Learning mode has no score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
+      <section><h3>Earth</h3>
+        <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
+      <section><h3>The map</h3>
+        <p>Drag to move, pinch or scroll to zoom, or use <b>+</b> and <b>−</b>. Tiny countries have a circle round them. The buttons on the right switch <b>Borders</b>, <b>Terrain</b> and globe or flat map.</p></section>
+      <section><h3>Scores and Settings</h3>
+        <p><b>Scores</b> shows how well you know each region, your weakest countries, your personal bests and recent games. <b>Settings</b> has a <b>timer</b>, <b>Knowledge gaps</b> (the countries you most need to practise), the light or dark <b>theme</b>, and the globe or flat map for Learning mode and Earth.</p></section>
     </div>
-    <button class="btn primary wide" id="startBtn" type="button">Start</button>
-    <div class="startwarn" id="startWarn" role="alert" hidden></div>
-    
+    <!-- Next (Where), Start (a game, Earth) or Discover (Learning mode), always at the bottom -->
+    <div class="startbar" id="startBar">
+      <div class="startwarn" id="startWarn" role="alert" hidden></div>
+      <button class="go" id="startBtn" type="button"><span id="startLabel">Start</span><small id="startWhat"></small></button>
+    </div>
+    <div class="mtoast" id="menuToast" hidden></div>
+    <!-- (no close button: the menu is its own page. The tests and the demos still use this to put it away) -->
+    <button id="setupClose" type="button" hidden>Close</button>
   </div>
 </div>
 
-<div class="overlay" id="results" hidden>
-  <div class="sheet results" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+<!-- the end of a game (UX_PORT.md): Game over / Perfect! / Finished! / Time's up!, the score, hints used, the personal best;
+     Review, Play again, Menu -->
+<div class="overlay results" id="results" hidden>
+  <div class="sheet rcard" role="dialog" aria-modal="true" aria-labelledby="resultsTitle">
+    <div class="reyebrow" id="resultsEyebrow"></div>
     <h2 id="resultsTitle">Finished!</h2>
     <div class="bigscore"><span id="resultsScore">0 / 0</span><small id="resultsWhat"></small></div>
     <p class="detail" id="resultsDetail"></p>
-    <p class="newbest" id="resultsBest" hidden>New personal best!</p>
+    <p class="rhints" id="resultsHints"></p>
+    <p class="newbest" id="resultsBest" hidden>🎉 New personal best!</p>
+    <p class="nobest" id="resultsNoBest" hidden>No new personal best: hints were used</p>
+    <p class="pbline" id="resultsPB" hidden></p>
     <div class="rlist" id="resultsList" hidden></div>
     <div class="resultbtns">
-      <button class="btn" id="reviewBtn" type="button">Review</button>
-      <button class="btn primary" id="replayBtn" type="button">Play again</button>
-      <button class="btn" id="listBtn" type="button">Games list</button>
+      <button class="go ghost" id="reviewBtn" type="button">Review</button>
+      <button class="go" id="replayBtn" type="button">Play again</button>
+      <button class="go ghost" id="listBtn" type="button">Menu</button>
     </div>
+  </div>
+</div>
+
+<!-- Pause (a scored game): the clock stops and the map is hidden; Resume, or Give up (the game ends and shows its score) -->
+<div class="overlay paused" id="paused" hidden>
+  <div class="sheet pcard" role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="reyebrow">Paused</div>
+    <div class="ptitle" id="pauseTitle"></div>
+    <div class="pbar" id="pauseBarBox"><i id="pauseBar"></i></div>
+    <div class="pnums"><span id="pauseScore"></span><span id="pauseClock"></span></div>
+    <div class="pleft" id="pauseLeft"></div>
+    <button class="go" id="resumeBtn" type="button">▶ Resume</button>
+    <button class="go ghost danger" id="giveup" type="button">Give up</button>
+    <p class="pnote">Give up ends this game and shows your score.</p>
   </div>
 </div>
 
@@ -447,9 +507,10 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
   </div>
 </div>
 
-<div class="overlay" id="stats" hidden>
+<!-- Scores (the menu's top right): its own page, like the menu's -->
+<div class="overlay statspage" id="stats" hidden>
   <div class="sheet statssheet" role="dialog" aria-modal="true" aria-labelledby="statsTitle">
-    <div class="sheethead"><h2 id="statsTitle">Your stats</h2><button class="btn" id="statsClose" type="button">Close</button></div>
+    <div class="mtop"><button class="back" id="statsClose" type="button">‹ Back</button><h2 id="statsTitle">Scores</h2></div>
     <div class="seg" id="statsData"><button data-v="world" class="on" type="button">World</button><button data-v="us" type="button">US states</button><button data-v="ca" type="button">Canada</button><button data-v="in" type="button">India</button><button data-v="cn" type="button">China</button><button data-v="ru" type="button">Russia</button><button data-v="au" type="button">Australia</button><button data-v="mx" type="button">Mexico</button><button data-v="br" type="button">Brazil</button><button data-v="de" type="button">Germany</button><button data-v="jp" type="button">Japan</button><button data-v="fr" type="button">France</button><button data-v="it" type="button">Italy</button><button data-v="es" type="button">Spain</button><button data-v="esp" type="button">Spain (provinces)</button><button data-v="ng" type="button">Nigeria</button><button data-v="ar" type="button">Argentina</button><button data-v="at" type="button">Austria</button><button data-v="cz" type="button">Czechia</button><button data-v="pl" type="button">Poland</button><button data-v="nl" type="button">Netherlands</button><button data-v="be" type="button">Belgium</button><button data-v="ber" type="button">Belgium (regions)</button><button data-v="se" type="button">Sweden</button><button data-v="za" type="button">South Africa</button><button data-v="nz" type="button">New Zealand</button><button data-v="pt" type="button">Portugal</button><button data-v="co" type="button">Colombia</button><button data-v="ch" type="button">Switzerland</button><button data-v="cl" type="button">Chile</button><button data-v="my" type="button">Malaysia</button><button data-v="kr" type="button">South Korea</button><button data-v="pe" type="button">Peru</button><button data-v="eg" type="button">Egypt</button><button data-v="ukc" type="button">UK & Ireland</button><button data-v="ee" type="button">Estonia</button><button data-v="lt" type="button">Lithuania</button><button data-v="lv" type="button">Latvia</button><button data-v="is" type="button">Iceland</button><button data-v="dk" type="button">Denmark</button><button data-v="fi" type="button">Finland</button><button data-v="no" type="button">Norway</button><button data-v="hu" type="button">Hungary</button><button data-v="ro" type="button">Romania</button><button data-v="gr" type="button">Greece</button><button data-v="ua" type="button">Ukraine</button><button data-v="tr" type="button">Turkey</button><button data-v="pk" type="button">Pakistan</button><button data-v="th" type="button">Thailand</button><button data-v="vn" type="button">Vietnam</button><button data-v="ph" type="button">Philippines</button><button data-v="id" type="button">Indonesia</button><button data-v="sa" type="button">Saudi Arabia</button><button data-v="ir" type="button">Iran</button><button data-v="et" type="button">Ethiopia</button><button data-v="ke" type="button">Kenya</button><button data-v="ma" type="button">Morocco</button><button data-v="sk" type="button">Slovakia</button><button data-v="si" type="button">Slovenia</button><button data-v="bg" type="button">Bulgaria</button><button data-v="hr" type="button">Croatia</button><button data-v="rs" type="button">Serbia</button><button data-v="uy" type="button">Uruguay</button><button data-v="bo" type="button">Bolivia</button><button data-v="cu" type="button">Cuba</button><button data-v="ec" type="button">Ecuador</button><button data-v="ve" type="button">Venezuela</button><button data-v="lk" type="button">Sri Lanka</button><button data-v="bd" type="button">Bangladesh</button><button data-v="np" type="button">Nepal</button><button data-v="uz" type="button">Uzbekistan</button><button data-v="kz" type="button">Kazakhstan</button><button data-v="tn" type="button">Tunisia</button><button data-v="gh" type="button">Ghana</button><button data-v="tz" type="button">Tanzania</button><button data-v="cd" type="button">DR Congo</button><button data-v="dz" type="button">Algeria</button><button data-v="by" type="button">Belarus</button><button data-v="mk" type="button">North Macedonia</button><button data-v="al" type="button">Albania</button><button data-v="md" type="button">Moldova</button><button data-v="ba" type="button">Bosnia and Herzegovina</button><button data-v="am" type="button">Armenia</button><button data-v="jo" type="button">Jordan</button><button data-v="ge" type="button">Georgia</button><button data-v="az" type="button">Azerbaijan</button><button data-v="iq" type="button">Iraq</button><button data-v="ae" type="button">United Arab Emirates</button><button data-v="om" type="button">Oman</button><button data-v="cr" type="button">Costa Rica</button><button data-v="hn" type="button">Honduras</button><button data-v="gt" type="button">Guatemala</button><button data-v="do" type="button">Dominican Republic</button><button data-v="pa" type="button">Panama</button><button data-v="mz" type="button">Mozambique</button><button data-v="mn" type="button">Mongolia</button><button data-v="ci" type="button">Côte d'Ivoire</button><button data-v="mm" type="button">Myanmar</button><button data-v="ug" type="button">Uganda</button><button data-v="zm" type="button">Zambia</button><button data-v="sn" type="button">Senegal</button><button data-v="cm" type="button">Cameroon</button><button data-v="mg" type="button">Madagascar</button><button data-v="ao" type="button">Angola</button><button data-v="kg" type="button">Kyrgyzstan</button><button data-v="kh" type="button">Cambodia</button><button data-v="la" type="button">Laos</button><button data-v="af" type="button">Afghanistan</button><button data-v="tw" type="button">Taiwan</button><button data-v="sv" type="button">El Salvador</button><button data-v="ht" type="button">Haiti</button><button data-v="py" type="button">Paraguay</button><button data-v="ni" type="button">Nicaragua</button><button data-v="pg" type="button">Papua New Guinea</button><button data-v="na" type="button">Namibia</button><button data-v="zw" type="button">Zimbabwe</button><button data-v="rw" type="button">Rwanda</button><button data-v="sd" type="button">Sudan</button><button data-v="ml" type="button">Mali</button><button data-v="mr" type="button">Mauritania</button><button data-v="ne" type="button">Niger</button><button data-v="ly" type="button">Libya</button><button data-v="td" type="button">Chad</button><button data-v="bf" type="button">Burkina Faso</button><button data-v="tg" type="button">Togo</button><button data-v="bj" type="button">Benin</button><button data-v="lr" type="button">Liberia</button><button data-v="gm" type="button">The Gambia</button><button data-v="gw" type="button">Guinea-Bissau</button><button data-v="gn" type="button">Guinea</button><button data-v="sl" type="button">Sierra Leone</button><button data-v="ga" type="button">Gabon</button><button data-v="gq" type="button">Equatorial Guinea</button><button data-v="cg" type="button">Republic of the Congo</button><button data-v="cf" type="button">Central African Republic</button><button data-v="bi" type="button">Burundi</button><button data-v="dj" type="button">Djibouti</button><button data-v="er" type="button">Eritrea</button><button data-v="mw" type="button">Malawi</button><button data-v="ss" type="button">South Sudan</button><button data-v="so" type="button">Somalia</button><button data-v="sz" type="button">Eswatini</button><button data-v="ls" type="button">Lesotho</button><button data-v="bw" type="button">Botswana</button><button data-v="st" type="button">São Tomé and Príncipe</button><button data-v="km" type="button">Comoros</button><button data-v="cv" type="button">Cabo Verde</button><button data-v="mu" type="button">Mauritius</button><button data-v="sc" type="button">Seychelles</button><button data-v="kw" type="button">Kuwait</button><button data-v="lb" type="button">Lebanon</button><button data-v="sy" type="button">Syria</button><button data-v="ye" type="button">Yemen</button><button data-v="il" type="button">Israel</button><button data-v="ps" type="button">Palestine</button><button data-v="bt" type="button">Bhutan</button><button data-v="tl" type="button">Timor-Leste</button><button data-v="tj" type="button">Tajikistan</button><button data-v="tm" type="button">Turkmenistan</button><button data-v="kp" type="button">North Korea</button><button data-v="lu" type="button">Luxembourg</button><button data-v="mt" type="button">Malta</button><button data-v="me" type="button">Montenegro</button><button data-v="xk" type="button">Kosovo</button><button data-v="cy" type="button">Cyprus</button><button data-v="li" type="button">Liechtenstein</button><button data-v="ad" type="button">Andorra</button><button data-v="sm" type="button">San Marino</button><button data-v="bh" type="button">Bahrain</button><button data-v="qa" type="button">Qatar</button><button data-v="bn" type="button">Brunei</button><button data-v="sg" type="button">Singapore</button><button data-v="mv" type="button">Maldives</button><button data-v="mc" type="button">Monaco</button><button data-v="va" type="button">Vatican City</button><button data-v="sr" type="button">Suriname</button><button data-v="gy" type="button">Guyana</button><button data-v="bz" type="button">Belize</button><button data-v="jm" type="button">Jamaica</button><button data-v="tt" type="button">Trinidad and Tobago</button><button data-v="bs" type="button">The Bahamas</button><button data-v="bb" type="button">Barbados</button><button data-v="gd" type="button">Grenada</button><button data-v="dm" type="button">Dominica</button><button data-v="lc" type="button">Saint Lucia</button><button data-v="vc" type="button">Saint Vincent and the Grenadines</button><button data-v="kn" type="button">Saint Kitts and Nevis</button><button data-v="ag" type="button">Antigua and Barbuda</button><button data-v="ws" type="button">Samoa</button><button data-v="to" type="button">Tonga</button><button data-v="vu" type="button">Vanuatu</button><button data-v="sb" type="button">Solomon Islands</button><button data-v="fj" type="button">Fiji</button><button data-v="nr" type="button">Nauru</button><button data-v="tv" type="button">Tuvalu</button><button data-v="pw" type="button">Palau</button><button data-v="fm" type="button">Micronesia</button><button data-v="mh" type="button">Marshall Islands</button><button data-v="ki" type="button">Kiribati</button></div>
     <div class="seg" id="statsSkill"><button data-v="country" class="on" type="button">Countries</button><button data-v="capital" type="button">Capitals</button><button data-v="flag" type="button">Flags</button></div>
     <section><h3>How well you know each region</h3><p class="hint2">Known = right at least 3 times in 4.</p><div id="statsRegions"></div></section>
