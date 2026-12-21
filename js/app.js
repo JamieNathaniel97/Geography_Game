@@ -912,7 +912,7 @@
   let startTime = 0, endTime = 0;
   // hints used this game (any hint and it can't set a personal best), the questions already hinted (one hint each), and
   // when the game was paused (0: it isn't; the clock stops while it is). UX_PORT.md
-  let hints = 0, pausedAt = 0;
+  let hints = 0, pausedAt = 0, hintNote = null; // (hintNote: the question whose "It's in ..." note is showing)
   const hinted = new Set();
   // the game's title, top centre: "Find the country · Europe"
   const placeName = () => (S.region === "world" ? "The world" : REGIONS[S.region] ? REGIONS[S.region].name : "");
@@ -953,7 +953,7 @@
     total = list.length;
     order = d3.shuffle(list); idx = 0; nGood = nBad = 0; finished = gaveUp = false; selected = null; reviewSel = null; $("reviewBar").hidden = true;
     apShown.clear(); apTries.clear(); apHintFor = null;
-    hints = 0; hinted.clear(); unpause();
+    hints = 0; hinted.clear(); unpause(); toast(null); hintNote = null;
     if (S.mode === "nameflag") buildFlagGrid(); else hideFlagGrid();
     startTime = Date.now();
     startClock();
@@ -1025,6 +1025,7 @@
     $("prev").hidden = $("fwd").hidden = !(isFind() || prompted()) || finished;
     // Hint: once a question (greyed once that one has had its hint); zoom: the scored map games
     const asked = isAirports() ? apAsked() : target;
+    if (hintNote && hintNote !== asked) { hintNote = null; if ($("toast").textContent.startsWith("💡")) toast(null); } // (its question has gone)
     $("hintBtn").hidden = !hintable() || finished;
     $("hintBtn").disabled = !!asked && hinted.has(asked);
     $("zoomCtl").hidden = !zoomable();
@@ -1073,6 +1074,7 @@
       $("score").innerHTML = `<b>${nGood}</b> / ${total} <span class="wrong">· ${nBad} wrong</span>`;
     }
     setTopRow();
+    $("mapwrap").classList.toggle("flatmap", main.mode === "flat");
     redraw();
   }
   function redraw() { main.requestDraw(); if (inset) inset.requestDraw(); }
@@ -1122,7 +1124,7 @@
     const c = isAirports() ? apAsked() : target;
     if (!c || finished || pausedAt || hinted.has(c) || !hintable()) return;
     hinted.add(c); hints++;
-    if (!isAirports()) { toast(`💡 It's ${hintWhere(c)}`, 3500); show(); return; } // the Find games: roughly where it is
+    if (!isAirports()) { hintNote = c; toast(`💡 It's ${hintWhere(c)}`, 3500); show(); return; } // the Find games: roughly where it is
     if (S.mode === "name") { apHintFor = c; show(); return; }   // Name the code: its first letter
     // Find / Name the city: zoom to the area (a generous frame, a little off-centre so it doesn't give it away)
     const span = 12, jx = (Math.random() - 0.5) * span * 0.5, jy = (Math.random() - 0.5) * span * 0.5;
@@ -2557,7 +2559,10 @@
   $("zoomOut").onclick = () => zoomBy(1 / 1.6);
 
   // ---------- map controls ----------
-  function setViewButton() { $("viewBtn").textContent = main.mode === "globe" ? "Flat map" : "Globe"; }
+  function setViewButton() {
+    $("viewBtn").textContent = main.mode === "globe" ? "Flat map" : "Globe";
+    $("mapwrap").classList.toggle("flatmap", main.mode === "flat"); // (Hint sits above the flat map's scale bar: css)
+  }
   $("viewBtn").onclick = () => {
     main.setMode(main.mode === "globe" ? "flat" : "globe"); setViewButton();
     if (S.region === "world") savePrefs({ worldView: main.mode });
