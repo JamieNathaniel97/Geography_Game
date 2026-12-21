@@ -219,3 +219,15 @@ know" chip; the airport hint is once a question and counts as a hint; zoom shows
 - Next: those 3 suites; the new tests from step 12; check the demos (js/tutorials.js) still run; screenshots of every
   menu page, the game, Pause and results in both themes (**nothing checked by eye yet**); then v114 + make_manifest +
   the full run; re-record the clip.
+
+### Status: 2026-12-21, night
+- All the quick suites pass (menu, fixes and back rewritten for the new menu), the demos too; a new `uxport` suite
+  (34 checks): the map's colours as before in light and dark (main.col against main 61a5159c's values), Pause, Hint
+  once a question and counted, personal bests (new / blocked by hints / the one to beat), the completion card, Review's
+  dark red, History's Pause and Give up.
+- Screenshots of every menu page and game screen, both themes (scratchpad port_shots.py, more_shots.py): fixed the Hint
+  chip over the flat map's scale bar (it sits above it on flat maps: #mapwrap.flatmap), the ⌄ arrow over a More games
+  page's Start, and a hint note left over from the last question or game.
+- The "<country> menu" button also comes back after a country's second set (Belgium's regions, Spain's provinces) and
+  after Learning mode's UK & Ireland countries view.
+- Then: the Learning clip re-recorded (both themes), CACHE v114 + make_manifest, the full test run.
