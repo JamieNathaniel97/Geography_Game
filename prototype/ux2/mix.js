@@ -69,7 +69,7 @@
   const PARTS = ASPECTS.filter(a => a.k);
   const DEFAULTS = Object.fromEntries(PARTS.map(a => [a.k, a.opts[0][0]]));
   const MIXES = [
-    ["Your picks", { title: "globe", icons: "line", where: "toggle" }],
+    ["Your picks", { title: "globe", icons: "line", where: "toggle", gbox: "in" }],
     ["Your picks, light", { mode: "light" }],
   ];
 
@@ -744,8 +744,8 @@
     if (newBest) { B[key] = R.nGood; try { localStorage.setItem(BESTKEY, JSON.stringify(B)); } catch (e) { /* private mode */ } }
     const what = named ? (R.mode === "nameflag" ? "flags named" : R.mode === "namecap" ? "capitals named" : `${words(R.cfg.region)[1]} named`) : "right first time";
     const bestLine = newBest ? `<p class="rrbest">🎉 New personal best!</p>`
-      : beat && R.hints ? `<p class="rrnobest">No new personal best: hints were used${best ? ` (your best is ${best})` : ""}</p>`
-      : best ? `<p class="rrmuted">Your best: ${best} / ${R.total}</p>` : "";
+      : beat && R.hints ? `<p class="rrnobest">No new personal best: hints were used</p>${best ? `<p class="rrmuted">Personal best: ${best} / ${R.total}</p>` : ""}`
+      : best ? `<p class="rrmuted">Personal best: ${best} / ${R.total}</p>` : "";
     $(".rrcard", R.sec).innerHTML = `<div class="rpeyebrow">${esc(game(R.mode).name)} · ${esc(place(R.cfg.region)[2])}</div>
       <h2 class="rrtitle">${gaveUp ? "Game over" : pct === 100 ? "Perfect!" : "Finished!"}</h2>
       <div class="rrscore"><b>${R.nGood} / ${R.total}</b><small>${what}</small></div>
