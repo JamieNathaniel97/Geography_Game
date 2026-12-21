@@ -46,6 +46,7 @@
     if (ignorePop) { ignorePop = false; return; }
     const sh = $(".sheet"); if (sh) { sh.remove(); sheetOpen = false; log("back", "close card"); return; }
     if (closeLoupe()) { history.pushState({ id: UX.current() }, ""); return; } // (back closes the magnifier first)
+    if (UX.backGuard && UX.backGuard()) { history.pushState({ id: UX.current() }, ""); return; } // (a page can keep back for itself: mix.html's game pauses)
     if (stack.length > 1) stack.pop();
     const id = stack[stack.length - 1];
     if (id) { show(id); log("back", id); }
