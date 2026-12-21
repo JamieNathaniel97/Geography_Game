@@ -397,3 +397,56 @@ html[data-look="glass"] .pickmap { background: var(--sea); }
 .mxchips button.on { background: #8a4a0f; border-color: #8a4a0f; color: #fff; font-weight: 700; }
 .mxdesc { margin: 5px 2px 0; font-size: 13px; color: #6b5440; }
 .mxfoot { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; padding-top: 12px; border-top: 1px dashed #e8b98a; }
+
+/* ---------- game icons (Variants: Game icons) ---------- */
+.gtile .gic { display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 4px; color: var(--accent); font-size: 0; }
+.gtile .gic .gico { width: 34px; height: 34px; }
+.gic.gi-badge { width: 44px; height: 44px; border-radius: 50%; color: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.22); }
+.gic.gi-badge .gico { width: 24px; height: 24px; }
+.gic.gi-sketch .gico { width: 38px; height: 38px; }
+.gic.gi-map { position: relative; width: 56px; }
+.gic.gi-map .sil.mini { width: 56px; height: 40px; }
+.sil.mini path.out { display: none; }
+.sil.mini path.in { fill: var(--accent); }
+.gic.gi-map .star { position: absolute; left: 52%; top: 30%; transform: translate(-50%, -50%); color: var(--flash); font-size: 17px; line-height: 1; text-shadow: 0 0 3px rgba(0,0,0,.7); }
+.gic.gi-flags { position: relative; width: 60px; }
+.gic.gi-flags img { position: absolute; width: 30px; height: 20px; object-fit: cover; border-radius: 3px; box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.gic.gi-flags img:nth-child(1) { left: 4px; top: 4px; transform: rotate(-10deg); }
+.gic.gi-flags img:nth-child(2) { left: 15px; top: 11px; z-index: 1; }
+.gic.gi-flags img:nth-child(3) { left: 26px; top: 18px; z-index: 2; transform: rotate(8deg); }
+.gtiles.icons-none .gtile { min-height: 64px; }
+.gtiles.icons-none .gtile b { font-size: 18px; }
+.gtile.wide .gic { margin: 0; flex: none; }
+.gtile.on .gic.gi-line, .gtile.on .gic.gi-duo, .gtile.on .gic.gi-solid, .gtile.on .gic.gi-sketch { color: var(--accent); }
+
+/* ---------- Where? (step 2) ---------- */
+section[data-screen="where"] { padding-bottom: 110px; }
+.wgame { display: flex; align-items: center; gap: 12px; margin: 4px 16px 14px; padding: 10px 12px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); }
+.wgame .gic { display: grid; place-items: center; width: 40px; height: 40px; color: var(--accent); flex: none; }
+.wgame .gic .gico { width: 30px; height: 30px; } .wgame .gic.gi-badge .gico { width: 22px; height: 22px; }
+.wgame .wtx { flex: 1; display: flex; flex-direction: column; } .wgame .wtx small { color: var(--muted); font-size: 12.5px; } .wgame .wtx b { font: 700 19px var(--display); }
+.wgame .chip { flex: none; }
+.wseg { margin-top: 0; }
+.rtile .cflag, .crow .cflag, .ccard .cflag { width: 46px; height: 31px; object-fit: cover; border-radius: 4px; box-shadow: 0 1px 4px rgba(0,0,0,.3); flex: none; }
+.rtile.cchosen { justify-content: flex-start; gap: 14px; }
+.rtile.cchosen .rtx { flex: 1; }
+.rtile .chg { flex: none; font-weight: 700; color: var(--accent); font-size: 14px; padding: 6px 4px; }
+.rtile.onec { justify-content: flex-start; gap: 14px; min-height: 66px; }
+.fstrip { display: flex; flex: none; }
+.fstrip img.cflag { width: 30px; height: 21px; margin-left: -9px; border: 1.5px solid var(--panel); } .fstrip img.cflag:first-child { margin-left: 0; }
+.cpick { margin: 0 16px; }
+.csearch { width: 100%; min-height: 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); padding: 0 14px; font: inherit; font-size: 16px; margin-bottom: 8px; }
+.clist { display: flex; flex-direction: column; gap: 6px; }
+.clabel { margin: 10px 2px 2px; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.crow { display: flex; align-items: center; gap: 12px; text-align: left; min-height: 54px; padding: 8px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.crow .rtx { display: flex; flex-direction: column; } .crow b { font-size: 16px; } .crow small { color: var(--muted); font-size: 13px; }
+.crow.on { border: 2px solid var(--accent); padding: 7px 11px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.crow:disabled, .ccard:disabled { opacity: .45; }
+.ccards { display: flex; gap: 10px; overflow-x: auto; padding: 2px 16px 10px; scroll-snap-type: x mandatory; scroll-padding-left: 16px; scrollbar-width: none; }
+.ccards::-webkit-scrollbar { display: none; }
+.ccard { flex: 0 0 116px; scroll-snap-align: start; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px; min-height: 120px; border-radius: 16px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); text-align: left; }
+.ccard b { font-size: 15px; line-height: 1.15; } .ccard small { color: var(--muted); font-size: 12.5px; line-height: 1.2; }
+.ccard.on { border: 2px solid var(--accent); padding: 11px; background: color-mix(in srgb, var(--accent) 12%, var(--panel)); }
+.ccard.all { justify-content: center; } .ccard .allic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); font-size: 22px; font-weight: 800; }
+.sheet.tall { max-height: 88vh; overflow: auto; }
+.sheet.tall .cpick { margin: 0; }

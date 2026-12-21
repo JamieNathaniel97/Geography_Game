@@ -178,21 +178,58 @@
     feats.forEach(f => { if (f.c) f.c.feature = f; });
     return { feats, list, byIso: Object.fromEntries(list.map(c => [c.iso, c])) };
   })());
+  // any other country's own map (region "c:fr"): the app's packed files (js/geo.js GG.unpack: whole numbers in steps of
+  // 10^-s degrees, each point the step from the one before; shared borders as arcs), drawn on an equal-area view centred on it
+  const P10 = [1, 10, 100, 1000, 10000, 100000, 1000000];
+  const unLine = (a, d) => { const o = []; for (let i = 0, x = 0, y = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x / d, y / d]); } return o; };
+  function unpackFile(o) {
+    const A = o.arcs && Array.isArray(o.arcs.q) ? o.arcs : null, ad = A ? P10[A.s === undefined ? 3 : A.s] : 1;
+    const arcs = A ? A.q.map(a => unLine(a, 1)) : [];
+    const join = refs => { const out = []; refs.forEach((r, i) => { const a = arcs[r < 0 ? ~r : r], pts = r < 0 ? a.slice().reverse() : a; (i ? pts.slice(1) : pts).forEach(p => out.push([p[0] / ad, p[1] / ad])); }); return out; };
+    const geom = g => {
+      if (g.a) return { type: g.type, coordinates: g.type === "MultiPolygon" ? g.a.map(p => p.map(join)) : g.type === "LineString" ? join(g.a) : g.a.map(join) };
+      const d = P10[g.s === undefined ? 3 : g.s], q = g.q;
+      return { type: g.type, coordinates: g.type === "Point" ? [q[0] / d, q[1] / d] : g.type === "MultiPolygon" ? q.map(p => p.map(r => unLine(r, d))) : g.type === "LineString" || g.type === "MultiPoint" ? unLine(q, d) : q.map(r => unLine(r, d)) };
+    };
+    return o.features.map(f => ({ type: "Feature", id: f.id, geometry: geom(f.geometry) }));
+  }
+  // d3 wants each polygon's outer ring clockwise: a ring that covers more than half the globe is the wrong way round
+  const fixWinding = f => {
+    const fix = rings => (d3.geoArea({ type: "Polygon", coordinates: rings }) > 2 * Math.PI ? rings.map(r => r.slice().reverse()) : rings);
+    const g = f.geometry; if (g.type === "Polygon") g.coordinates = fix(g.coordinates); else if (g.type === "MultiPolygon") g.coordinates = g.coordinates.map(fix);
+    return f;
+  };
+  let MAPS = null;
+  UX.maps = () => MAPS || (MAPS = fetch("maps.json").then(r => r.json()).then(list => { const by = {}; list.forEach(m => { by[m.r] = m; }); return { list, by }; }));
+  const COUNTRY = {};
+  UX.countryMap = a2 => COUNTRY[a2] || (COUNTRY[a2] = (async () => {
+    const M = (await UX.maps()).by["c:" + a2];
+    UX.setNoun("c:" + a2, M.noun);
+    const [fc, list] = await Promise.all([fetch(`../../data/${M.shapes}`).then(r => r.json()), fetch(`../../data/${a2}-parts.json`).then(r => r.json())]);
+    const byId = {}; list.forEach(c => { byId[c.id] = c; c.info = c.info || {}; if (c.info.flag) c.flagSrc = `../../data/flags/${c.flagKey || a2 + "/" + c.iso}.webp`; });
+    const feats = unpackFile(fc).map(f => Object.assign(fixWinding(f), { c: byId[f.id] || null }));
+    feats.forEach(f => { if (f.c) f.c.feature = f; });
+    const ctr = d3.geoCentroid({ type: "FeatureCollection", features: feats.filter(f => f.c) });
+    return { feats, list: list.filter(c => c.feature), byIso: Object.fromEntries(list.map(c => [c.iso, c])), rot: [-ctr[0], -ctr[1]], meta: M };
+  })());
   // a region that's a country's own map: how to load it, project it and name its parts
   const LOCAL = { usa: { load: () => UX.usa(), proj: () => d3.geoAlbersUsa(), noun: "state", label: "Map of the United States" } };
-  UX.LOCAL = LOCAL;
-  UX.dataFor = region => (LOCAL[region] ? LOCAL[region].load() : UX.world());
-  UX.noun = region => (LOCAL[region] ? LOCAL[region].noun : "country");
+  const localOf = r => LOCAL[r] || (typeof r === "string" && r.startsWith("c:") ? (LOCAL[r] = { load: () => UX.countryMap(r.slice(2)), proj: W => d3.geoAzimuthalEqualArea().rotate(W.rot),
+    noun: "region", label: "Map" }) : null);
+  UX.LOCAL = LOCAL; UX.localOf = localOf;
+  UX.dataFor = region => (localOf(region) ? localOf(region).load() : UX.world());
+  UX.setNoun = (region, noun) => { const l = localOf(region); if (l) l.noun = noun; };
+  UX.noun = region => (localOf(region) ? localOf(region).noun : "country");
   UX.flagSrc = c => c.flagSrc || `../../data/flags/${c.iso}.webp`;
   const BOX = { europe: [[-26, 33], [50, 72]], asia: [[24, -12], [150, 62]], africa: [[-27, -37], [60, 38]], namerica: [[-170, 5], [-50, 75]],
     samerica: [[-93, -57], [-33, 14]], oceania: [[110, -50], [-148, 22]] };
   const CONT = { europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
   UX.BOX = BOX; UX.CONT = CONT;
   UX.NAMES = { world: "the world", europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
-  UX.inRegion = (c, region) => !region || region === "world" || !!LOCAL[region] || (c.cont || []).includes(CONT[region]);
+  UX.inRegion = (c, region) => !region || region === "world" || !!localOf(region) || (c.cont || []).includes(CONT[region]);
   const R = 12; // a tiny country's circle, in screen px
   const SMALL_KM2 = 25000; // countries smaller than this (micro-states, small islands, Luxembourg, Cyprus...) get a circle
-  const ringOn = (d, k) => d.ring && (d.pt || d.size * k < 24); // ...while they're under 24 px on screen
+  const ringOn = (d, k) => d.ring && (d.pt || d.size * k < 24 || d.eq * k < 6); // (or its land is tiny: scattered atolls) // ...while they're under 24 px on screen
   const FINGER = 10; // px: about 1.5 mm, how far from its aim a fingertip lands at best (Bi, Li and Zhai 2013)
   const CLUSTER_PX = 16; // circles closer than this on screen merge into one numbered circle: tap it to zoom in (map-app clustering)
 
@@ -209,13 +246,13 @@
       const el = this.el, o = this.o, W = this.W;
       el.innerHTML = "";
       const w = this.w = Math.max(280, el.clientWidth), h = this.h = Math.max(300, el.clientHeight);
-      const loc = LOCAL[o.region];
-      const proj = this.proj = loc ? loc.proj() : d3.geoPatterson();
+      const loc = localOf(o.region);
+      const proj = this.proj = loc ? loc.proj(W) : d3.geoPatterson();
       const box = BOX[o.region];
       // room kept clear at the top and bottom, for a question and buttons floating over the map (mix.html; 0 elsewhere)
       const ins = this.ins = Object.assign({ t: 0, b: 0 }, UX.mapInset ? UX.mapInset(el) : {});
       if (o.region === "oceania") proj.rotate([-160, 0]);
-      if (loc) proj.fitExtent([[10, 10 + ins.t], [w - 10, h - 10 - ins.b]], { type: "FeatureCollection", features: W.feats });
+      if (loc) proj.fitExtent([[10, 10 + ins.t], [w - 10, h - 10 - ins.b]], { type: "FeatureCollection", features: W.feats.filter(f => f.c) }); // (the country's own parts: its neighbours are grey context)
       else if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
         proj.fitExtent([[6, 6 + ins.t], [w - 6, h - 6 - ins.b]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
       else proj.fitExtent([[4, 4 + ins.t], [w - 4, h - 4 - ins.b]], { type: "Sphere" });
@@ -243,7 +280,7 @@
         const xy = pt ? proj(c.feature.geometry.coordinates) : path.centroid(c.feature);
         if (!xy || !isFinite(xy[0])) continue;
         this.info.set(c, { xy, b, size, pt, eq });
-        if (inPool(c) && (pt || size < 24 * 16) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, pt, ring: pt || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
+        if (inPool(c) && (pt || size < 24 * 16 || eq < 6) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, eq, pt, ring: pt || size < 6 || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
       }
       this.rings = g.selectAll("circle.ring").data(this.small).join("circle").attr("class", "ring")
         .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", R).attr("data-iso", d => d.c.iso).style("display", d => (ringOn(d, 1) ? null : "none"));
@@ -445,7 +482,9 @@
       asks = PEOPLE.slice().sort(() => Math.random() - 0.5).slice(0, n).map(([who, iso]) => ({ kind: "history", who, c: W.byIso[iso], name: W.byIso[iso].name }));
       pool = new Set(W.list.map(c => c.iso));
     } else {
-      let cands = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!cfg.only || cfg.only.includes(c.iso)));
+      const needCap = cfg.mode === "capital" || cfg.mode === "namecap", needFlag = cfg.mode === "flag" || cfg.mode === "nameflag";
+      let cands = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!cfg.only || cfg.only.includes(c.iso))
+        && (!needCap || (c.capitals && c.capitals[0])) && (!needFlag || !localOf(cfg.region) || c.flagSrc));
       if (cfg.big) cands = cands.filter(c => c.info && c.info.areaRank && c.info.areaRank <= cfg.big);
       pool = new Set((kids && cfg.big ? cands : W.list.filter(c => UX.inRegion(c, cfg.region))).map(c => c.iso)); // (kids: only the game's countries are bright)
       const order = cands.slice().sort(() => Math.random() - 0.5);
