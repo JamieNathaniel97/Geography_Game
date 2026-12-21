@@ -465,6 +465,7 @@
   const PEOPLE = [["Napoleon", "FRA"], ["Cleopatra", "EGY"], ["Mahatma Gandhi", "IND"], ["William Shakespeare", "GBR"], ["Frida Kahlo", "MEX"],
     ["Nelson Mandela", "ZAF"], ["Marie Curie", "POL"], ["Albert Einstein", "DEU"], ["Confucius", "CHN"], ["Simón Bolívar", "VEN"]];
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  UX.norm = norm;
   UX.last = null;
   let G = null; // the game being played
   UX.play = async (cfg, replace) => {

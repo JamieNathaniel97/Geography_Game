@@ -466,3 +466,66 @@ section[data-screen="games"] { padding-bottom: 110px; }
 .chead b { flex: 1; font-size: 16px; } .chead small { color: var(--muted); font-weight: 700; font-size: 13px; }
 .chead i { font-style: normal; font-size: 22px; color: var(--muted); transition: transform .15s; } .chead.open i { transform: rotate(90deg); }
 .cgrp { display: flex; flex-direction: column; gap: 6px; padding: 0 0 6px 8px; }
+
+/* ---------- the game, as the app plays it (round 4) ---------- */
+section[data-screen="rgame"] { position: relative; height: 100vh; height: 100dvh; padding: 0; overflow: hidden; }
+section[data-screen="rgame"] [hidden] { display: none !important; }
+.rmap { position: absolute; inset: 0; display: flex; }
+.rmap.mapwrap { margin: 0; border-radius: 0; border: 0; min-height: 0; box-shadow: none; }
+.rmap .zoomctl { bottom: calc(12px + env(safe-area-inset-bottom)); }
+.rtop { position: absolute; top: 0; left: 0; right: 0; z-index: 7; display: grid; grid-template-columns: 96px minmax(0, 1fr) 96px; align-items: center; gap: 6px; padding: 10px 10px 0; pointer-events: none; }
+.rtop > * { pointer-events: auto; }
+.rtop .rmenu { justify-self: start; margin: 0; box-shadow: 0 2px 10px rgba(0,0,0,.2); }
+.rtitle { text-align: center; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); line-height: 1.25; text-shadow: 0 0 4px var(--bg), 0 0 8px var(--bg); }
+.rgive { justify-self: end; border: 0; background: color-mix(in srgb, var(--panel) 88%, transparent); color: var(--accent); font: 600 14px var(--body); padding: 9px 12px; border-radius: 999px; box-shadow: 0 2px 10px rgba(0,0,0,.2); text-align: center; line-height: 1.1; }
+.rgive.confirm { color: var(--bad); }
+.rhead { position: absolute; inset: 0; z-index: 6; display: flex; flex-direction: column; gap: 8px; padding: 62px 10px calc(70px + env(safe-area-inset-bottom)); pointer-events: none; }
+.rhead > * { pointer-events: auto; }
+.rbox { border-radius: 16px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 6px 22px rgba(0,0,0,.22); padding: 8px; }
+.rrow { display: flex; align-items: center; gap: 6px; }
+.rmid { flex: 1; min-width: 0; display: grid; justify-items: center; align-content: center; min-height: 44px; }
+.rtarget { font: 700 25px/1.15 var(--display); text-align: center; overflow-wrap: anywhere; }
+.rtarget:empty { display: none; }
+.rflag { height: 58px; max-width: 100%; border-radius: 4px; box-shadow: 0 1px 6px rgba(0,0,0,.3); }
+.rinput { display: flex; gap: 6px; width: 100%; }
+.rinput input { flex: 1; min-width: 0; font: 600 20px var(--display); color: var(--fg); background: var(--bg); border: 2px solid var(--accent); border-radius: 10px; padding: 6px 10px; outline: none; }
+.rclose { border: 1px solid var(--line); background: var(--panel); color: var(--fg); border-radius: 10px; width: 44px; font-size: 18px; }
+.rarrow { flex: none; width: 44px; height: 44px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 26px; line-height: 1; padding: 0 0 3px; display: grid; place-items: center; }
+.rstats { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 13.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rstats b { color: var(--fg); } .rstats .wrong { color: var(--muted); }
+.rclock { font-weight: 700; color: var(--fg); }
+.rin { margin-top: 4px; }
+.rstrip { align-self: center; display: flex; align-items: center; gap: 8px; padding: 4px; border-radius: 999px; background: color-mix(in srgb, var(--panel) 90%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.rstrip .rarrow { width: 40px; height: 40px; border-radius: 50%; }
+.rstrip .rstats { padding: 0 6px; }
+/* where the count, the clock and the arrows sit (Variants) */
+html[data-gbox="in"] .rstrip { display: none; }
+html[data-gbox="out"] .rbox .rarrow, html[data-gbox="out"] .rin, html[data-gbox="split"] .rin, html[data-gbox="split"] .rstrip .rarrow { display: none; }
+html[data-gbox="split"] .rstrip { padding: 6px 10px; }
+/* the map's own buttons, top right as in the app (not working: to see how they look) */
+.rctl { align-self: flex-end; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; }
+.rctl .chip, .rhint { box-shadow: 0 1px 6px rgba(0,0,0,.25); }
+.rctl .chip { min-height: 0; padding: 5px 12px; font-size: 13px; font-weight: 500; border-radius: 999px; }
+.rhint { position: absolute; left: 10px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 6; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px; font-weight: 600; }
+.rhint:disabled { opacity: .5; }
+html[data-zoom="left"] .rhint { left: auto; right: 10px; }
+.rtoast { position: absolute; left: 50%; bottom: calc(66px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 8; max-width: calc(100% - 32px); background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 8px 14px; font-size: 14.5px; box-shadow: 0 4px 14px rgba(0,0,0,.3); pointer-events: none; text-align: center; }
+.mapwrap .land.flash { fill: var(--flash); }
+/* Name the flags: a grid of flags with a box under each (the map is behind it) */
+.rflags { flex: 1; min-height: 0; overflow-y: auto; margin: 0 -10px calc(-70px - env(safe-area-inset-bottom)); padding: 0 12px 24px; background: var(--bg); -webkit-overflow-scrolling: touch; }
+.rowpick { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 0; background: var(--bg); font-size: 13px; color: var(--muted); }
+.rowpick .seg { margin: 0; } .rowpick .seg button { min-height: 34px; padding: 0 11px; }
+.rgrid { display: grid; grid-template-columns: repeat(var(--per-row, 4), minmax(0, 1fr)); gap: 8px; }
+.rgrid.dense { gap: 6px; }
+.rgrid .fcard { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 6px; display: grid; gap: 5px; min-width: 0; }
+.rgrid .fcard img { width: 100%; aspect-ratio: 3 / 2; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,.25)); }
+.rgrid .fcard input { width: 100%; min-width: 0; font: 500 14px var(--body); color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; outline: none; }
+.rgrid .fcard input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.rgrid .fcard .fname { font: 600 14px/1.2 var(--body); padding: 5px 2px; overflow-wrap: break-word; }
+.rgrid .fcard.good { border-color: var(--good); } .rgrid .fcard.good .fname { color: var(--good); }
+.rgrid .fcard.bad { border-color: var(--bad); } .rgrid .fcard.bad .fname { color: var(--bad); }
+.rgrid.dense .fcard { padding: 4px; } .rgrid.dense .fcard input { font-size: 12px; padding: 4px 5px; }
+section[data-screen="rgame"]:has(.rflags) .rhint, section[data-screen="rgame"]:has(.rflags) .rmap .zoomctl { display: none; }
+section[data-screen="rgame"]:has(.rflags) .rctl { display: none; }
+section[data-screen="rgame"]:has(.rflags) .rmap { visibility: hidden; }
+section[data-screen="rgame"]:has(.rflags) { background: var(--bg); }

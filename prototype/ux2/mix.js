@@ -47,39 +47,29 @@
       ["maps", "Real pictures", "A continent's shape, the shape with a capital's star, and real flags."],
       ["none", "Words only", "No icons: bigger words."]] },
     { k: "where", name: "One country (on the Where screen)", opts: [
+      ["search", "A search box", "Type a country's name under the continents; popular ones shown until you type."],
       ["toggle", "Switch at the top", "Continents | One country: the second shows a searchable list of countries."],
       ["tile", "A tile with the continents", "A \"One country\" tile under the continents opens the list."],
-      ["cards", "A row of cards", "Popular countries in a row you swipe sideways; the last card opens the full list."],
-      ["search", "A search box", "Type a country's name under the continents; popular ones shown until you type."]] },
+      ["cards", "A row of cards", "Popular countries in a row you swipe sideways; the last card opens the full list."]] },
     { k: "sections", name: "Play, Learn, Earth", opts: [
       ["segment", "Switch", "One bar split in three, like a light switch."],
       ["bottom", "Bottom bar", "Along the bottom of the screen, with icons, within thumb reach."]] },
     { k: "hdr", name: "Help and Settings", opts: [
       ["stack", "Icons with words", "Top right: an icon with its word underneath."]] },
     { group: "In a game", show: "game", showLabel: "▶ Try a game" },
-    { k: "game", name: "Game screen", opts: [
-      ["full", "Full-screen map", "The map fills the screen; the question and buttons float over it."]] },
-    { k: "progress", name: "Progress", opts: [
-      ["count", "Count", "\"Question 3 of 5 · ✓ 2 right\"."]] },
-    { k: "fb", name: "Right or wrong", opts: [
-      ["text", "In the question", "As in M: the question changes into what happened."],
-      ["stamp", "Big ✓ or ✗", "A big mark pops up on the map, as well."],
-      ["banner", "Banner", "A strip slides up from the bottom saying what happened; the question stays."]] },
+    { k: "gbox", name: "Count, clock and arrows", opts: [
+      ["in", "In the box", "The arrows either side of the name; the count and the clock under it."],
+      ["out", "Under the box", "The box has only the name; the arrows, count and clock sit in a strip under it."],
+      ["split", "Arrows in, numbers under", "The arrows either side of the name; the count and the clock in a strip under the box."]] },
     { k: "zoom", name: "Zoom buttons", opts: [
       ["right", "Right", "Bottom right, as today."],
       ["left", "Left", "Bottom left, for left thumbs."],
       ["none", "None", "Pinch to zoom only."]] },
-    { group: "After a game", show: "end", showLabel: "Show an example" },
-    { k: "end", name: "End screen", opts: [
-      ["list", "List", "As in M: the score, your answers, then the buttons."],
-      ["first", "Buttons first", "The score and Play again at the top; your answers below."],
-      ["ring", "Score ring", "A ring and stars, answers as tiles with flags, buttons always on screen."],
-      ["party", "Celebration", "A medal, confetti for a good score, answers folded away, buttons always on screen."]] },
   ];
   const PARTS = ASPECTS.filter(a => a.k);
   const DEFAULTS = Object.fromEntries(PARTS.map(a => [a.k, a.opts[0][0]]));
   const MIXES = [
-    ["Your picks", { title: "globe", icons: "line" }],
+    ["Your picks", { title: "globe", icons: "line", where: "search" }],
     ["Your picks, light", { mode: "light" }],
   ];
 
@@ -137,7 +127,7 @@
     const g = game(pick.mode);
     recent = [{ mode: pick.mode, region: pick.region }].concat(recent.filter(r => r.mode !== pick.mode || r.region !== pick.region)).slice(0, 3);
     save();
-    UX.play({ mode: pick.mode, region: pick.region, label: g.label, what: what() });
+    playReal({ mode: pick.mode, region: pick.region, label: g.label, what: what() });
   }
 
   // ---------- drawn icons (the same line style everywhere, instead of a mix of emoji and symbols) ----------
@@ -534,6 +524,9 @@
 
   // ---------- in a game: room for a floating question, a big ✓ or ✗, a banner ----------
   UX.mapInset = el => {
+    const rg = el.closest('section[data-screen="rgame"]');
+    if (rg) { const r = rg.getBoundingClientRect(), low = [$(".rstrip", rg), $(".rbox", rg)].filter(x => x && x.offsetParent).map(x => x.getBoundingClientRect().bottom);
+      return { t: Math.max(0, Math.max(...low) - r.top + 4), b: 64 }; }
     const sec = S.game === "full" && el.closest('section[data-screen="game"]'); if (!sec) return {};
     const r = el.getBoundingClientRect(), qb = $(".qbar", sec);
     const low = [$(".gamebtns", sec), $(".nameinput", sec) && $(".nameinput", sec).parentElement].filter(Boolean);
@@ -613,7 +606,166 @@
     if (UX.current() !== "results") UX.go("results");
     UX.end({ cfg: UX.last, asks, results, kids: false, demo: true });
   }
-  const tryGame = () => UX.play({ mode: "find", region: "europe", label: "Countries", what: "Find the country · Europe" }, UX.current() === "game");
+  const tryGame = () => playReal({ mode: pick.mode, region: pick.region });
+
+  // ---------- the game, played as the app plays it (round 4: the user's own gameplay, only the look is new) ----------
+  // Find games: the whole region; a right tap goes green; a wrong one turns the asked country red, flashes the tapped one
+  // and says "Missed" at the bottom, then the next one comes straight away (no marks, no flying to it). ‹ › go round the
+  // ones left. Name games: tap any country, then type (no OK: it's taken as soon as it's right). Name the flags: a grid of
+  // flags with a box under each. Give up asks twice; at the end tap any country to see its name. (The ✓ / ✗ marks and the
+  // flying map stay in ux2.js, for a kids' mode.)
+  let R = null;
+  const capOf = c => (c.capitals || [])[0] || "";
+  const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const fmtClock = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+  const BULB = `<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+  async function playReal(cfg) {
+    const sec = $('section[data-screen="rgame"]');
+    if (R) { clearInterval(R.clock); R = null; }
+    const W = await UX.dataFor(cfg.region), local = !!UX.localOf(cfg.region);
+    const [noun] = words(cfg.region), mode = cfg.mode, find = SUBJ[mode] && ["find", "capital", "flag"].includes(mode);
+    const needCap = SUBJ[mode] === "capital", needFlag = SUBJ[mode] === "flag";
+    const pool = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!needCap || capOf(c)) && (!needFlag || !local || c.flagSrc));
+    R = { cfg, W, mode, find, noun, order: shuffle(pool.slice()), total: pool.length, idx: 0, nGood: 0, nBad: 0, state: {}, finished: false, selected: null, hinted: false, t0: Date.now(), sec };
+    const title = `${game(mode).name} · ${place(cfg.region)[2]}`;
+    const arrows = d => `<button type="button" class="rarrow" data-rstep="${d}" aria-label="${d < 0 ? "Previous" : "Next"} ${noun}">${d < 0 ? "‹" : "›"}</button>`;
+    const stats = `<span class="rscore"></span><span class="rclock">0:00</span>`;
+    sec.innerHTML = `<div class="rmap"></div>
+      <div class="rtop"><button type="button" class="back rmenu">‹ Menu</button><div class="rtitle">${esc(title)}</div><button type="button" class="rgive" data-rgive>Give up</button></div>
+      <div class="rhead"><div class="rbox">
+        <div class="rrow">${arrows(-1)}<div class="rmid"><div class="rtarget"></div><img class="rflag" alt="Which ${noun} has this flag?" hidden>
+          <div class="rinput" hidden><input type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button type="button" class="rclose" data-rclose aria-label="Stop naming this ${noun}">✕</button></div></div>${arrows(1)}</div>
+        <div class="rstats rin">${stats}</div>
+      </div>
+      <div class="rstrip">${arrows(-1)}<div class="rstats rout">${stats}</div>${arrows(1)}</div>
+      <div class="rctl"><button type="button" class="chip">Flat map</button><button type="button" class="chip on" aria-pressed="true">Borders</button><button type="button" class="chip" aria-pressed="false">Terrain</button></div>
+      ${mode === "nameflag" ? `<div class="rflags"><div class="rowpick"><span>Flags per row</span><div class="seg rperrow">${[3, 4, 5, 6, 7].map(n => `<button type="button" data-per="${n}" class="${n === 4 ? "on" : ""}">${n}</button>`).join("")}</div></div><div class="rgrid">${R.order.map(c => `<div class="fcard" data-iso="${c.iso}"><img src="${UX.flagSrc(c)}" alt="A flag" loading="lazy"><input type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${noun[0].toUpperCase() + noun.slice(1)}"></div>`).join("")}</div></div>` : ""}</div>
+      <button type="button" class="chip rhint" data-rhint>${BULB} Hint</button>
+      <div class="rtoast" hidden></div>`;
+    if (UX.current() !== "rgame") UX.go("rgame"); else window.scrollTo(0, 0);
+    const map = R.map = new UX.Map2($(".rmap", sec), { region: cfg.region, pool: new Set(pool.map(c => c.iso)), onPick: c => rTap(c) });
+    await map.ready;
+    R.clock = setInterval(() => { if (!R || R.finished) return; $$(".rclock", sec).forEach(el => { el.textContent = fmtClock(Math.round((Date.now() - R.t0) / 1000)); }); }, 500);
+    rShow();
+  }
+  const target = () => (R && R.find && !R.finished ? R.order[R.idx] || null : null);
+  function rShow() {
+    const sec = R.sec, t = $(".rtarget", sec), flag = $(".rflag", sec), box = $(".rinput", sec), inp = $("input", box), c = target();
+    const typing = (R.mode === "name" || R.mode === "namecap") && R.selected && !R.finished;
+    flag.hidden = !(R.mode === "flag" && c); if (c && R.mode === "flag") flag.src = UX.flagSrc(c);
+    box.hidden = !typing; t.hidden = typing;
+    if (typing) inp.placeholder = R.mode === "namecap" ? `Capital of ${R.selected.name}` : "Type the name";
+    $$("[data-rstep]", sec).forEach(b => { b.hidden = !R.find || R.finished; });
+    $("[data-rhint]", sec).hidden = !R.find || R.finished; $("[data-rhint]", sec).disabled = R.hinted;
+    const score = R.finished ? `<b>${R.nGood}</b> / ${R.total} · ${R.nBad} wrong · tap any ${R.noun} to see it`
+      : R.find ? `<b>${R.nGood}</b> / ${R.total} <span class="wrong">· ${R.nBad} wrong</span>` : `<b>${R.nGood}</b> / ${R.total} named`;
+    $$(".rscore", sec).forEach(el => { el.innerHTML = score; });
+    if (R.finished) t.textContent = R.find ? `${R.nGood} of ${R.total} right` : `${R.nGood} of ${R.total} named`;
+    else if (R.find) t.textContent = R.mode === "flag" ? "" : R.mode === "capital" ? capOf(c) : c.name;
+    else if (!typing) t.textContent = R.mode === "nameflag" ? `Type each flag's ${R.noun}` : `Tap a ${R.noun}`;
+    t.className = "rtarget";
+  }
+  function rToast(text, ms) {
+    const el = $(".rtoast", R.sec); el.textContent = text; el.hidden = false;
+    clearTimeout(rToast.t); rToast.t = setTimeout(() => { el.hidden = true; }, ms);
+  }
+  function rTap(c) {
+    if (!R) return;
+    const sec = R.sec, map = R.map;
+    if (R.finished) { const t = $(".rtarget", sec); t.textContent = R.mode === "capital" || R.mode === "namecap" ? `${capOf(c)} · ${c.name}` : c.name; return; }
+    if (R.mode === "name" || R.mode === "namecap") { // tap any country, then type
+      if (R.state[c.iso] === "good") return;
+      if (R.selected && !R.state[R.selected.iso]) map.set(R.selected, "");
+      R.selected = c; map.set(c, "sel"); rShow();
+      const inp = $(".rinput input", sec); inp.value = ""; inp.focus(); return;
+    }
+    if (!R.find) return;
+    const tg = target(); if (!tg || R.state[c.iso] === "good" || R.state[c.iso] === "bad") return;
+    if (c === tg) { R.state[tg.iso] = "good"; map.set(tg, "good"); R.nGood++; }
+    else {
+      R.state[tg.iso] = "bad"; map.set(tg, "bad"); R.nBad++;
+      map.set(c, "sel"); setTimeout(() => { if (R && !R.state[c.iso]) map.set(c, ""); }, 450); // the tapped one flashes once
+      rToast(R.mode === "flag" ? `Missed: that was the flag of ${tg.name}` : R.mode === "capital" ? `Missed: ${capOf(tg)} is in ${tg.name}` : `Missed: that was ${c.name}`, R.mode === "find" ? 1800 : 2400);
+    }
+    rNext();
+  }
+  function rNext() {
+    R.order.splice(R.idx, 1); R.hinted = false;
+    if (R.idx >= R.order.length) R.idx = 0;
+    if (!R.order.length) { rFinish(); return; }
+    rShow();
+  }
+  function rStep(d) { if (!R.find || R.order.length < 2) return; R.idx = (R.idx + d + R.order.length) % R.order.length; R.hinted = false; rShow(); }
+  function rFinish(gaveUp) {
+    R.finished = true; clearInterval(R.clock);
+    if (gaveUp) R.order.forEach(c => { if (!R.state[c.iso]) { R.state[c.iso] = "bad"; R.map.set(c, "bad"); R.nBad++; } });
+    if (R.mode === "nameflag") $$(".rgrid .fcard", R.sec).forEach(card => { if (card.classList.contains("good")) return; card.classList.add("bad"); const inp = $("input", card); if (inp) inp.replaceWith(Object.assign(document.createElement("div"), { className: "fname", textContent: R.W.byIso[card.dataset.iso].name })); });
+    if (R.selected && R.state[R.selected.iso] !== "good") R.map.set(R.selected, R.state[R.selected.iso] || "");
+    R.selected = null; R.order = [];
+    const g = $("[data-rgive]", R.sec); g.textContent = "Play again"; g.classList.remove("confirm");
+    $(".rtitle", R.sec).textContent = `Finished · ${place(R.cfg.region)[2]}`;
+    rShow();
+  }
+  // a typed name (or capital): taken as soon as it's right
+  function rTyped(inp) {
+    const c = R && R.selected; if (!c) return;
+    const list = R.mode === "namecap" ? c.capitals || [] : [c.name, ...(c.names || [])];
+    if (!list.some(x => UX.norm(x) === UX.norm(inp.value))) return;
+    R.state[c.iso] = "good"; R.map.set(c, "good"); R.nGood++; R.selected = null; inp.value = "";
+    R.order = R.order.filter(x => x !== c);
+    if (!R.order.length) { rFinish(); return; }
+    rShow();
+  }
+  // Hint (as in the history games): zoom to the area. The world: the continent; a continent: its part of it (Western
+  // Europe...); a country's own map: a generous frame round it, a little off-centre so it doesn't give it away
+  function rHint() {
+    const c = target(); if (!c || R.hinted) return;
+    R.hinted = true; $("[data-rhint]", R.sec).disabled = true;
+    const map = R.map, r = R.cfg.region, inf = map.info.get(c); if (!inf) return;
+    let group = null;
+    if (r === "world") group = R.W.list.filter(x => (x.cont || []).length === 1 && x.cont[0] === (c.cont || [])[0]);
+    else if (!UX.localOf(r) && c.info && c.info.sub) group = R.W.list.filter(x => UX.inRegion(x, r) && x.info && x.info.sub === c.info.sub);
+    let box;
+    if (group && group.length > 1) {
+      // each country's middle (not its whole outline: France's would reach French Guiana), and the asked one's own outline
+      const pts = group.concat([c]).map(x => map.info.get(x)).filter(Boolean).map(i => i.xy);
+      if (inf.b && inf.size < map.w / 2) pts.push(inf.b[0], inf.b[1]);
+      box = [[d3.min(pts, q => q[0]) - 12, d3.min(pts, q => q[1]) - 12], [d3.max(pts, q => q[0]) + 12, d3.max(pts, q => q[1]) + 12]];
+    } else {
+      const s = Math.max(60, (inf.size || 0) * 3), jx = (Math.random() - 0.5) * s * 0.4, jy = (Math.random() - 0.5) * s * 0.4;
+      box = [[inf.xy[0] + jx - s / 2, inf.xy[1] + jy - s / 2], [inf.xy[0] + jx + s / 2, inf.xy[1] + jy + s / 2]];
+    }
+    const [[x0, y0], [x1, y1]] = box, pad = 24, top = map.ins.t, bot = map.ins.b;
+    const k = Math.min(map.kmax, Math.max(1, Math.min((map.w - 2 * pad) / Math.max(x1 - x0, 1), (map.h - top - bot - 2 * pad) / Math.max(y1 - y0, 1))));
+    const tr = d3.zoomIdentity.translate(map.w / 2 - (x0 + x1) / 2 * k, map.cy() - (y0 + y1) / 2 * k).scale(k);
+    map.svg.transition().duration(600).call(map.zoom.transform, tr);
+  }
+  function onRgameClick(e) {
+    const t = e.target;
+    const st = t.closest("[data-rstep]"); if (st) { rStep(+st.dataset.rstep); return; }
+    if (t.closest("[data-rhint]")) { rHint(); return; }
+    if (t.closest("[data-rclose]")) { if (R.selected && !R.state[R.selected.iso]) R.map.set(R.selected, ""); R.selected = null; rShow(); return; }
+    const per = t.closest("[data-per]"); if (per) { $(".rgrid", R.sec).style.setProperty("--per-row", per.dataset.per); $(".rgrid", R.sec).classList.toggle("dense", +per.dataset.per >= 6); $$("[data-per]", R.sec).forEach(b => b.classList.toggle("on", b === per)); return; }
+    const img = t.closest(".fcard img"); if (img) { const i = $("input", img.closest(".fcard")); if (i) i.focus(); return; }
+    const g = t.closest("[data-rgive]"); if (g) {
+      if (R.finished) { g.textContent = "Give up"; playReal(R.cfg); return; }
+      if (!g.classList.contains("confirm")) { g.classList.add("confirm"); g.textContent = "Tap again to give up"; clearTimeout(onRgameClick.t); onRgameClick.t = setTimeout(() => { g.classList.remove("confirm"); if (R && !R.finished) g.textContent = "Give up"; }, 3000); return; }
+      rFinish(true);
+    }
+  }
+  function onRgameInput(e) {
+    const inp = e.target; if (!R || R.finished) return;
+    const card = inp.closest(".fcard");
+    if (!card) { rTyped(inp); return; }
+    const c = R.W.byIso[card.dataset.iso];
+    if (![c.name, ...(c.names || [])].some(x => UX.norm(x) === UX.norm(inp.value))) return; // no reaction until it's right
+    R.state[c.iso] = "good"; R.map.set(c, "good"); R.nGood++; R.order = R.order.filter(x => x !== c);
+    card.classList.add("good"); inp.replaceWith(Object.assign(document.createElement("div"), { className: "fname", textContent: c.name }));
+    if (!R.order.length) { rFinish(); return; }
+    const cards = $$(".rgrid .fcard", R.sec), i = cards.indexOf(card), nx = cards.slice(i + 1).concat(cards.slice(0, i)).find(k => !k.classList.contains("good"));
+    const ni = nx && $("input", nx); if (ni) { ni.focus({ preventScroll: true }); nx.scrollIntoView({ block: "nearest", behavior: "smooth" }); }
+    rShow();
+  }
 
   // ---------- switching ----------
   function apply(k) {
@@ -681,10 +833,12 @@
   $('section[data-screen="menu"]').addEventListener("click", onMenuClick);
   $(".mxbar").addEventListener("click", onMenuClick);
   $('section[data-screen="games"]').addEventListener("click", onGamesClick);
+  $('section[data-screen="rgame"]').addEventListener("click", onRgameClick);
+  $('section[data-screen="rgame"]').addEventListener("input", onRgameInput);
   UX.onShow(id => { showBar(); if (id === "menu") { renderPlay(); fitTop(); Globe.refresh(); } if (id === "games") { renderGames(); window.scrollTo(0, 0); } });
   apply();
   panel();
   UX.init("MX", UX.TASKS, "menu", { small: "circles" });
   save();
-  window.MX = { S, set, useMix, demoEnd, tryGame, pick, MIXES }; // (for the scripted checks)
+  window.MX = { S, set, useMix, demoEnd, tryGame, pick, MIXES, R: () => R, rTap: c => rTap(c) }; // (for the scripted checks)
 })();
