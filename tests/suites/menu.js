@@ -5,22 +5,28 @@ T.run(async () => {
   const { $, W } = T;
   await T.ready();
   if ($("setup").hidden) $("menuBtn").click(); await W(300);
+  T.check("nothing is chosen when the menu opens: Next is greyed", $("startBtn").classList.contains("off") && !$("regions").querySelector(".on"));
+  $("startBtn").click(); await W(200);
+  T.eq("…and it says what to choose", $("startWarn").hidden ? "" : $("startWarn").textContent, "Please choose a place");
   $("segData").querySelector('[data-v="countries"]').click(); await W(300);
+  for (let i = 0; i < 6; i++) { const h = $("countryList").querySelector(".chead:not(.open)"); if (!h) break; h.click(); await W(80); } // (they fold)
   const want = ["AUT", "CZE", "POL", "NLD", "BEL", "SWE", "ZAF", "NZL", "PRT", "COL", "CHE", "CHL", "MYS", "KOR", "PER", "EGY",
     "USA", "CAN", "GBR", "IRL", "IND", "CHN", "RUS", "AUS", "MEX", "BRA", "DEU", "JPN", "FRA", "ITA", "ESP", "NGA", "ARG"];
-  const missing = want.filter(k => { const b = $("countryList").querySelector(`[data-v="${k}"]`); return !b || b.disabled; });
+  const missing = want.filter(k => !$("countryList").querySelector(`.crow[data-v="${k}"]`));
   T.check("every country map is listed and can be opened", !missing.length, missing.join(", "));
   T.check("Belgium's regions set isn't listed on its own", !$("countryList").querySelector('[data-v="ber"]'));
-  const open = async k => { $("countryList").querySelector(`[data-v="${k}"]`).click(); await W(300); };
+  // a country: its row, then Next (its Choose a game page)
+  const open = async k => { $("countryList").querySelector(`.crow[data-v="${k}"]`).click(); await W(300); $("startBtn").click(); await W(300); };
+  const tile = v => $("segGame").querySelector(`[data-v="${v}"]`);
   const setTxt = () => [...$("cpES").querySelectorAll("button")].map(b => b.textContent + (b.classList.contains("on") ? "*" : "")).join(" | ");
   await open("BEL");
   T.check("Belgium's page shows the set switch", !$("cpESField").hidden);
   T.eq("Belgium's sets", setTxt(), "Provinces (11)* | Regions (3)");
-  T.check("Belgium's flag games are shown", !$("cpGames").querySelector('[data-v="findflag"]').hidden);
+  T.check("Belgium's flag games are shown", !tile("findflag").disabled);
   $("cpES").querySelector('[data-v="ber"]').click(); await W(300);
   T.eq("Belgium's sets after choosing Regions", setTxt(), "Provinces (11) | Regions (3)*");
-  T.eq("the Find button says Regions", $("cpGames").querySelector('[data-v="find"]').textContent, "Regions");
-  $("cpGames").querySelector('[data-v="find"]').click(); await W(200);
+  T.eq("the Find tile says Regions", tile("find").querySelector("b").textContent, "Regions");
+  tile("find").click(); await W(200);
   $("startBtn").click();
   await T.until(() => GG.debug.geo && GG.debug.geo.kind === "ber", 8000); await W(800);
   T.eq("a Belgium regions game loads the regions map", GG.debug.geo.kind, "ber");
@@ -29,8 +35,14 @@ T.run(async () => {
   for (const d of ["at", "cz", "pl", "nl", "be"]) { $("statsData").querySelector(`[data-v="${d}"]`).click(); await W(150); }
   T.eq("stats tabs switch (last: Belgium's provinces)", $("statsSkill").querySelector('[data-v="country"]').textContent, "Provinces");
   $("statsClose").click(); await W(200);
-  $("menuBtn").click(); await W(300); $("segData").querySelector('[data-v="countries"]').click(); await W(300);
-  if (!$("countryPage").hidden) { $("cpBack").click(); await W(200); }
+  // after a game on a country's map: its "<name> menu" button, to its games with the set and region played
+  $("menuBtn").click(); await W(300);
+  T.check("the menu offers Belgium's menu", !$("countryMenuBtn").hidden && $("countryMenuBtn").textContent.includes("Belgium menu"), $("countryMenuBtn").textContent);
+  $("countryMenuBtn").click(); await W(300);
+  T.eq("…with the regions set played", setTxt(), "Provinces (11) | Regions (3)*");
+  T.check("…and no game chosen", $("startBtn").classList.contains("off") && !$("segGame").querySelector(".on"));
+  $("stepBack").click(); await W(200);
+  $("segData").querySelector('[data-v="countries"]').click(); await W(300);
   await open("ESP");
   T.eq("Spain's sets", setTxt(), "Communities (19)* | Provinces (52)");
   $("setupClose").click(); await W(300);

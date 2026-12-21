@@ -2759,10 +2759,10 @@
     $("nameInput").blur(); // (the keyboard goes while the menu is open)
     unpause();
     // the country map you were on (not Learning mode's countries view): the Where page's "<name> menu" button
-    const mapData = S.data === "ukc" ? "uk" : S.data;
+    const mapData = S.data === "ukc" || S.data === "ukn" ? "uk" : S.data, fam = SETS[S.data] || [S.data]; // (fam: a country's two sets)
     lastCountry = !S.idle && isCountryMap(S.data) ? (/-ire$/.test(S.region) ? "IRL"
-      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || COUNTRY_MAPS[k].data === S.data) || null) : null;
-    lastData = S.data; lastRegion = S.region;
+      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || fam.includes(COUNTRY_MAPS[k].data)) || null) : null;
+    lastData = S.data === "ukn" ? "ukc" : S.data; lastRegion = S.data === "ukn" ? "ukc" : S.region;
     Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world",
       view: prefs.worldView === "flat" ? "flat" : "globe", learnView: prefs.learnView === "flat" ? "flat" : "globe",
       weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10, cd: !!S.cd, ut: S.ut !== false });
