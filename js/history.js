@@ -478,7 +478,7 @@
   // the app's Pause card (UX_PORT.md): how far the game has got; Give up ends the whole game (no personal best)
   GG.History.over = () => phase === "done";
   GG.History.quit = () => { if (phase !== "idle" && phase !== "done") end(true); };
-  GG.History.progress = () => ({ round: Math.min(round + 1, rounds.length), rounds: rounds.length, total });
+  GG.History.progress = () => ({ round: Math.min(round + 1, rounds.length), rounds: rounds.length, done: results.length, total });
   GG.History.score = score; // (for tests)
   GG.History.namesOf = namesOf; // (for tests: the names accepted for an item)
   GG.History.current = () => (phase === "idle" ? null : it()); // (the tutorial demos: where to tap)

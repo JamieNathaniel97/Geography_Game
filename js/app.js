@@ -910,6 +910,27 @@
   // `order` holds the countries still to answer. Find the country: the arrows move through it with no penalty.
   let order = [], idx = 0, target = null, nGood = 0, nBad = 0, finished = false, gaveUp = false, total = 0, reviewSel = null;
   let startTime = 0, endTime = 0;
+  // hints used this game (any hint and it can't set a personal best), the questions already hinted (one hint each), and
+  // when the game was paused (0: it isn't; the clock stops while it is). UX_PORT.md
+  let hints = 0, pausedAt = 0;
+  const hinted = new Set();
+  // the game's title, top centre: "Find the country · Europe"
+  const placeName = () => (S.region === "world" ? "The world" : REGIONS[S.region] ? REGIONS[S.region].name : "");
+  function gameTitle(mode = S.mode) {
+    if (isAirports()) return { find: "Find the airport", name: "Name the code", namecap: "Name the city" }[mode] || "Airport codes";
+    if (mode === "findflag") return `Find by ${emblem()}`;
+    if (mode === "nameflag") return `Name the ${emblems()}`;
+    if (mode === "findcap") return `Find by ${capWord()}`;
+    if (mode === "namecap") return `Name the ${capWord(2)}`;
+    return mode === "name" ? `Name the ${nouns()}` : `Find the ${noun()}`;
+  }
+  // Hint (bottom left): the Find games of countries, capitals and flags, and the airport games. Zoom (bottom right): the
+  // scored map games
+  const hintable = () => (isAirports() ? isFind() || isName() : isFind() && !isFeat() && !isHC());
+  const zoomable = () => (isFind() || isName()) && S.mode !== "nameflag" && !(isAirports() && S.mode === "name");
+  // a scored game still being played (History: until its end card)
+  const inPlay = () => (S.mode === "hist" ? !!(GG.History && GG.History.active() && !GG.History.over())
+    : (isFind() || isName()) && !finished && !!startTime);
   // capitals games: parts that share their capital are one question (Greater London and the City of London; Aberdeen City
   // and Aberdeenshire; Minsk City and Minsk Region, run from Minsk; the user, 2026-12-06): either part answers it, and
   // both turn green or red together. `order` holds one of them.
@@ -932,6 +953,7 @@
     total = list.length;
     order = d3.shuffle(list); idx = 0; nGood = nBad = 0; finished = gaveUp = false; selected = null; reviewSel = null; $("reviewBar").hidden = true;
     apShown.clear(); apTries.clear(); apHintFor = null;
+    hints = 0; hinted.clear(); unpause();
     if (S.mode === "nameflag") buildFlagGrid(); else hideFlagGrid();
     startTime = Date.now();
     startClock();
@@ -966,12 +988,12 @@
   function tickClock() {
     const el = $("clock");
     if (S.mode === "explore" || !startTime) { el.hidden = true; return; }
-    const secs = Math.floor(((finished ? endTime : Date.now()) - startTime) / 1000);
+    const secs = Math.floor(((finished ? endTime : pausedAt || Date.now()) - startTime) / 1000);
     const shown = timeLimit ? Math.max(0, timeLimit - secs) : secs;
     el.hidden = false;
     el.textContent = `${Math.floor(shown / 60)}:${String(shown % 60).padStart(2, "0")}`;
     el.classList.toggle("low", !!timeLimit && shown <= 10 && !finished);
-    if (timeLimit && !finished && shown <= 0) timeUp();
+    if (timeLimit && !finished && !pausedAt && shown <= 0) timeUp();
   }
   function timeUp() {
     order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
@@ -1001,23 +1023,24 @@
     $("targetFlag").hidden = !(S.mode === "findflag" && target);
     if (S.mode === "findflag" && target) { $("targetFlag").src = flagSrc(target); $("targetFlag").alt = `Which ${noun()} has this flag?`; }
     $("prev").hidden = $("fwd").hidden = !(isFind() || prompted()) || finished;
-    $("hintBtn").hidden = !isAirports() || finished || S.mode === "explore";
+    // Hint: once a question (greyed once that one has had its hint); zoom: the scored map games
+    const asked = isAirports() ? apAsked() : target;
+    $("hintBtn").hidden = !hintable() || finished;
+    $("hintBtn").disabled = !!asked && hinted.has(asked);
+    $("zoomCtl").hidden = !zoomable();
     showApBig();
-    // the airport Name games: the typing box goes on its own row at the bottom of the banner, under the prompt
-    // (Name the code: it goes under the airport's name, in the middle of the screen)
-    const bar = document.querySelector(".bar"), inp = $("nameInput"), big = !$("apBig").hidden, wide = prompted() && !big;
-    const home = big ? $("apBigInput") : wide ? bar : document.querySelector(".prompt");
-    if (inp.parentNode !== home) home.appendChild(inp);
-    bar.classList.toggle("wideinput", wide);
+    // the airport Name games: the typing box goes on its own row in the box, under the prompt (Name the code: under the
+    // airport's name, in the middle of the screen)
+    const inp = $("nameInput"), big = !$("apBig").hidden, wide = prompted() && !big;
+    const [home, before] = big ? [$("apBigInput"), null] : wide ? [$("gameBox"), $("gameBox").querySelector(".subbar")] : [$("nameLine"), $("nameClose")];
+    if (inp.parentNode !== home) home.insertBefore(inp, before);
     $("nameInput").placeholder = isAirports() ? (caps() ? "Type the city" : "Type the code")
       : caps() ? `Capital of ${selected ? selected.name : ""}` : "Type the name";
-    $("giveup").hidden = mode === "explore" || mode === "earth";
     $("nameInput").hidden = !typing;
     // ✕ closes the box in the tap-any-country Name games; the airport games always ask one, so it isn't shown there
     $("nameClose").hidden = !typing || prompted();
     t.hidden = typing && !prompted();
     if (typing && prompted()) t.textContent = caps() ? selected.code : "What's its code?"; // (Name the code: the airport is in big letters below)
-    resetGiveUp();
     if (mode === "earth") {
       $("eyebrow").textContent = "Earth";
       t.textContent = "Tap anything";
@@ -1031,26 +1054,25 @@
       t.textContent = title("tapAny", `Tap any ${noun()}`);
       $("score").textContent = `Tap any ${noun()} to learn about it.`;
     } else if (isName()) {
-      $("eyebrow").textContent = (finished ? "Finished" : flags() ? "Name the flags" : caps() ? `Name the ${capWord(2)}` : `Name the ${nouns()}`) + where;
+      $("eyebrow").textContent = finished ? "Finished · " + placeName() : gameTitle() + " · " + placeName();
       if (finished) {
         t.textContent = `${nGood} of ${total} named`;
         $("score").textContent = flags() ? "Missed flags are shown in red." : `Tap any ${noun()} to see its ${caps() ? capWord() : "name"}.`;
-        $("giveup").textContent = "Play again";
       } else {
         if (!typing) t.textContent = flags() ? title("flagEach", `Type each flag's ${noun()}`) : title("tapOne", `Tap a ${noun()}`);
         if (prompted() && selected) setTimeout(keepSelectedInView, 50);
         $("score").innerHTML = `<b>${nGood}</b> / ${total} named` + (nBad ? ` <span class="wrong">· ${nBad} wrong</span>` : "");
       }
     } else if (finished) {
-      $("eyebrow").textContent = "Finished" + where;
+      $("eyebrow").textContent = "Finished · " + placeName();
       t.textContent = `${nGood} of ${total} right`;
       $("score").innerHTML = `<b>${nGood}</b> / ${total} <span class="wrong">· ${nBad} wrong</span> · tap any ${noun()} to see it`;
-      $("giveup").textContent = "Play again";
     } else {
-      $("eyebrow").textContent = (S.mode === "findflag" ? `Find by ${emblem()}` : caps() ? `Find by ${capWord()}` : "Find") + where + (S.weak ? " · knowledge gaps" : "");
+      $("eyebrow").textContent = gameTitle() + " · " + placeName() + (S.weak ? " · knowledge gaps" : "");
       t.textContent = S.mode === "findflag" ? "" : caps() ? capital(target) : target.name;
       $("score").innerHTML = `<b>${nGood}</b> / ${total} <span class="wrong">· ${nBad} wrong</span>`;
     }
+    setTopRow();
     redraw();
   }
   function redraw() { main.requestDraw(); if (inset) inset.requestDraw(); }
@@ -1095,15 +1117,55 @@
   let apHintFor = null;
   // the airport being asked: Find's target, or the Name games' selected one
   const apAsked = () => (S.mode === "find" ? target : selected);
+  // Hint (bottom left): once a question, and counted: any hint and the game can't set a personal best (UX_PORT.md)
   $("hintBtn").onclick = () => {
-    const c = apAsked(); if (!c || finished) return;
-    if (S.mode === "name") { apHintFor = c; showApBig(); return; }   // Name the code: its first letter
+    const c = isAirports() ? apAsked() : target;
+    if (!c || finished || pausedAt || hinted.has(c) || !hintable()) return;
+    hinted.add(c); hints++;
+    if (!isAirports()) { toast(`💡 It's ${hintWhere(c)}`, 3500); show(); return; } // the Find games: roughly where it is
+    if (S.mode === "name") { apHintFor = c; show(); return; }   // Name the code: its first letter
     // Find / Name the city: zoom to the area (a generous frame, a little off-centre so it doesn't give it away)
     const span = 12, jx = (Math.random() - 0.5) * span * 0.5, jy = (Math.random() - 0.5) * span * 0.5;
     main.fitBox([[c.anchor[0] + jx - span / 2, c.anchor[1] + jy - span / 2], [c.anchor[0] + jx + span / 2, c.anchor[1] + jy + span / 2]]);
     if (S.mode === "namecap") apShown.add(c); // Name the city: show its dot
-    redraw();
+    show();
   };
+  // Where a Find game's hint says the answer is. The world: its sub-region ("Southern Europe"). A country's map: its own
+  // regions (Turkey's Black Sea region, the US's Midwest; Britain and Ireland's nations) when they group the parts, else a
+  // direction ("the north-east"). Never a group that holds only the answer (it would give it away), and never the game's
+  // own region (South America's countries are all in South America).
+  function hintGroup(c) {
+    const i = c.info || {};
+    if (S.data === "world") return i.sub ? { name: i.sub, text: "in " + (i.sub === "Caribbean" ? "the Caribbean" : i.sub) } : null;
+    const uk = S.data === "uk" || S.data === "ukc";
+    let r = uk ? i.nation : i.region || (i.facts && i.facts.region);
+    if (!r || typeof r !== "string") return null;
+    r = r.replace(/\s*\(.*?\)/g, "").split(",")[0].trim().replace(/^The /, "");
+    if (!r) return null;
+    if (uk) return { name: r, text: "in " + (/^Republic/.test(r) ? "the " + r : r) };
+    if (/^[a-z]/.test(r)) return { name: r, text: r === "coast" ? "on the coast" : "in the " + r }; // (Venezuela: the east...)
+    return { name: r, text: "in the " + r + (/region$/i.test(r) ? "" : " region") };
+  }
+  function hintWhere(c) {
+    const pool = regionCountries(), g = hintGroup(c);
+    if (g) {
+      const n = new Map();
+      pool.forEach(x => { const h = hintGroup(x); if (h) n.set(h.name, (n.get(h.name) || 0) + 1); });
+      const most = S.data === "world" ? Infinity : Math.max(2, Math.floor(pool.length / 3)); // (nearly one each: no help)
+      if (n.size >= 2 && n.size <= most && n.get(g.name) > 1 && g.name !== placeName() && g.name !== c.name) return g.text;
+    }
+    // a direction: the answer's label point against the game's parts (longitudes cut at the widest gap, for the date line)
+    const pts = pool.map(x => x.anchor).filter(Boolean);
+    if (pts.length < 2 || !c.anchor) return "on the map";
+    const lons = pts.map(p => p[0]).sort((a, b) => a - b);
+    let cut = lons[0], gap = lons[0] + 360 - lons[lons.length - 1];
+    for (let k = 1; k < lons.length; k++) if (lons[k] - lons[k - 1] > gap) { gap = lons[k] - lons[k - 1]; cut = lons[k]; }
+    const X = lon => (((lon - cut) % 360) + 360) % 360, ys = pts.map(p => p[1]);
+    const w = Math.max(...pts.map(p => X(p[0]))) || 1, y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const fx = X(c.anchor[0]) / w, fy = (c.anchor[1] - y0) / ((y1 - y0) || 1);
+    const ns = fy > 2 / 3 ? "north" : fy < 1 / 3 ? "south" : "", ew = fx > 2 / 3 ? "east" : fx < 1 / 3 ? "west" : "";
+    return "in the " + (ns && ew ? `${ns}-${ew}` : ns || ew || "centre");
+  }
   // the Europe inset: each island group's land (moved like its airports) inside a frame, with its name
   async function apInsetDrawer() {
     const A = await GG.airportData();
@@ -1199,7 +1261,7 @@
   });
   $("nameInput").addEventListener("keydown", e => { if (e.key === "Escape") { e.preventDefault(); closeName(); } });
   // Name the code: keep the keyboard open (tapping elsewhere doesn't close it while the game is on)
-  const overlayOpen = () => !$("setup").hidden || !$("stats").hidden || !$("results").hidden || !$("pangea").hidden;
+  const overlayOpen = () => !$("setup").hidden || !$("stats").hidden || !$("results").hidden || !$("pangea").hidden || !$("paused").hidden;
   $("nameInput").addEventListener("blur", () => {
     // (only while the page itself has focus: otherwise, e.g. switching apps, focus can't stick and this would loop)
     setTimeout(() => { if (!$("apBig").hidden && !overlayOpen() && document.hasFocus()) $("nameInput").focus(); }, 0);
@@ -1208,22 +1270,60 @@
   $("nameClose").onclick = closeName;
   window.addEventListener("resize", () => setTimeout(keepSelectedInView, 50));
 
-  // Give up: tap once to arm, again to confirm; the rest are shown in red
-  let giveUpTimer;
-  function resetGiveUp() { clearTimeout(giveUpTimer); const b = $("giveup"); b.classList.remove("confirm"); b.textContent = "Give up"; }
-  $("giveup").onclick = () => {
-    if (S.mode === "hist") { GG.History.giveUp(); return; }
-    if (finished) { newGame(); return; }
-    const b = $("giveup");
-    if (!b.classList.contains("confirm")) {
-      b.classList.add("confirm"); b.textContent = "Tap again to give up";
-      giveUpTimer = setTimeout(resetGiveUp, 3000);
-      return;
+  // ---------- Pause (a scored game): the clock stops and the map is blurred; Resume, or Give up (UX_PORT.md) ----------
+  const fmtClock = n => `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+  function unpause() { pausedAt = 0; $("paused").hidden = true; $("app").classList.remove("paused"); }
+  function pauseGame() {
+    if (pausedAt || !inPlay()) return false;
+    pausedAt = Date.now();
+    $("nameInput").blur(); $("histInput").blur();
+    $("pauseTitle").textContent = $("eyebrow").textContent;
+    let done, of, nums, left;
+    if (S.mode === "hist") {
+      const p = GG.History.progress();
+      done = p.done; of = p.rounds;
+      nums = `Round <b>${p.round}</b> of ${p.rounds}`;
+      left = `<b>${p.total.toLocaleString("en-GB")}</b> points`;
+      $("pauseClock").textContent = "";
+    } else {
+      done = total - order.length; of = total;
+      nums = `<b>${nGood}</b> / ${total} ` + (isFind() ? `· ${nBad} wrong` : "named" + (nBad ? ` · ${nBad} wrong` : ""));
+      const k = order.length, w = k === 1 ? (flags() ? emblem() : caps() ? capWord() : noun()) : (flags() ? emblems() : caps() ? capWord(2) : nouns());
+      left = `${k} ${w} to go` + (hints ? ` · 💡 ${hints} hint${hints === 1 ? "" : "s"} used` : "");
+      $("pauseClock").textContent = $("clock").hidden ? "" : "⏱ " + $("clock").textContent;
     }
-    order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
-    order = []; gaveUp = true; selected = null; $("nameInput").blur();
-    finish();
+    $("pauseBar").style.width = (100 * done / Math.max(1, of)).toFixed(1) + "%";
+    $("pauseScore").innerHTML = nums; $("pauseLeft").innerHTML = left;
+    $("paused").hidden = false; $("app").classList.add("paused");
+    return true;
+  }
+  function resumeGame() {
+    if (!pausedAt) return;
+    startTime += Date.now() - pausedAt;
+    unpause(); tickClock();
+    if (!$("apBig").hidden) $("nameInput").focus();
+  }
+  $("pauseBtn").onclick = pauseGame;
+  $("resumeBtn").onclick = resumeGame;
+  // Give up: one tap (Pause is the safety step); the rest are shown in red and the score comes up
+  $("giveup").onclick = () => {
+    if (!pausedAt) return;
+    if (S.mode === "hist") { unpause(); GG.History.quit(); setTopRow(); return; }
+    if (!finished) {
+      order.forEach(c => { if (!state[c.iso]) { mark(c, "bad"); nBad++; } });
+      order = []; gaveUp = true; selected = null; $("nameInput").blur();
+      finish(); // (its time: up to the pause)
+    }
+    unpause();
   };
+  // the top row: Pause while a scored game is on, else ‹ Menu; Play again once a game (not History: it has its own) is over
+  function setTopRow() {
+    const on = inPlay();
+    $("pauseBtn").hidden = !on; $("menuBtn").hidden = on;
+    $("againBtn").hidden = !(finished && S.mode !== "hist" && (isFind() || isName()));
+  }
+  $("againBtn").onclick = () => { closeResults(); newGame(); };
+  new MutationObserver(() => setTopRow()).observe($("histEnd"), { attributes: true, attributeFilter: ["hidden"] });
 
   // ---------- Learning mode card ----------
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
@@ -2386,27 +2486,35 @@
   }
 
   // ---------- end of a game: results pop-up ----------
-  let newBest = false;
+  let bestInfo = null; // GG.Stats.game's answer: { newBest, blocked, best }
   function finish() {
-    finished = true; endTime = Date.now();
+    finished = true; endTime = pausedAt || Date.now();
     if (S.mode === "nameflag") { revealFlagGrid(); document.activeElement && document.activeElement.blur(); }
     // naming games: record every country in the region once, named or not
     if (isName()) regionCountries().forEach(c => GG.Stats.answer(S.mode, c.iso, state[c.iso] === "good"));
-    newBest = GG.Stats.game(S.mode, S.region, nGood, total, Math.round((endTime - startTime) / 1000), gaveUp, S.weak && isFind());
+    bestInfo = GG.Stats.game(S.mode, S.region, nGood, total, Math.round((endTime - startTime) / 1000), gaveUp, S.weak && isFind(), hints);
     tickClock();
     show();
     openResults();
   }
   function openResults() {
-    const secs = Math.round((endTime - startTime) / 1000), time = `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-    const pct = Math.round(100 * nGood / Math.max(1, total));
+    const secs = Math.round((endTime - startTime) / 1000), pct = Math.round(100 * nGood / Math.max(1, total));
     const named = isName();
+    $("resultsEyebrow").textContent = gameTitle() + " · " + placeName();
     $("resultsTitle").textContent = gaveUp === "time" ? "Time's up!" : gaveUp ? "Game over" : pct === 100 ? "Perfect!" : "Finished!";
     $("resultsScore").textContent = `${nGood} / ${total}`;
-    $("resultsWhat").textContent = named ? (flags() ? "flags named" : caps() ? `${capWord(2)} named` : `${nouns()} named`) : "right first time";
+    $("resultsWhat").textContent = named ? (flags() ? `${emblems()} named` : caps() ? `${capWord(2)} named` : `${nouns()} named`) : "right first time";
     const missed = total - nGood;
-    $("resultsDetail").textContent = `${pct}% · ${missed} ${named ? "not named" : "missed"} · ${time}`;
-    $("resultsBest").hidden = !newBest;
+    $("resultsDetail").textContent = `${pct}% · ${missed} ${named ? "not named" : "missed"} · ${fmtClock(secs)}`;
+    $("resultsHints").hidden = !hintable();
+    $("resultsHints").textContent = hints ? `💡 ${hints} hint${hints === 1 ? "" : "s"} used` : "No hints used";
+    // the personal best: new (no hints), not counted (hints used), or the one to beat; none for knowledge gaps games
+    const b = bestInfo || {}, best = b.best, weak = S.weak && isFind();
+    const pb = best ? `Personal best: ${best.score !== undefined ? `${best.score} / ${best.total}` : best.pct + "%"} · ${fmtClock(best.secs)}` : "";
+    $("resultsBest").hidden = !b.newBest;
+    $("resultsNoBest").hidden = !b.blocked;
+    $("resultsPB").hidden = !pb || !!b.newBest || weak;
+    $("resultsPB").textContent = pb;
     apResultsList();
     $("results").hidden = false;
   }
@@ -2426,19 +2534,27 @@
     }).join("");
     box.querySelectorAll(".rlrow").forEach(b => b.onclick = () => {
       const c = items.find(x => x.code === b.dataset.code);
-      closeResults(); $("reviewBar").hidden = false;
+      closeResults();
       reviewSel = c; flashName(c);
       main.lookAt(c.anchor[0], c.anchor[1], 12);
       redraw();
     });
   }
   function closeResults() { $("results").hidden = true; }
-  $("reviewBtn").onclick = () => { closeResults(); $("reviewBar").hidden = false; toast(`Tap any ${noun()} to see its answer.`, 2500); };
+  $("reviewBtn").onclick = () => { closeResults(); toast(`Tap any ${noun()} to see its answer.`, 2500); };
   $("reviewBar").onclick = () => { $("reviewBar").hidden = true; openSetup(); };
   $("replayBtn").onclick = () => { closeResults(); newGame(); };
   $("listBtn").onclick = () => { closeResults(); openSetup(); };
   $("prev").onclick = () => step(-1);
   $("fwd").onclick = () => step(1);
+  // + and − (bottom right): zoom about the middle (no animation with reduced motion)
+  const zoomBy = f => {
+    if (!main || main.locked) return;
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    (still ? main.sel : main.sel.transition().duration(220)).call(main.zoom.scaleBy, f);
+  };
+  $("zoomIn").onclick = () => zoomBy(1.6);
+  $("zoomOut").onclick = () => zoomBy(1 / 1.6);
 
   // ---------- map controls ----------
   function setViewButton() { $("viewBtn").textContent = main.mode === "globe" ? "Flat map" : "Globe"; }
@@ -2543,149 +2659,233 @@
     return true;
   }
 
-  // ---------- setup screen (New game) ----------
-  const pick = { mode: "find", region: "world", view: "globe", weak: false, timer: false, paceFind: 5, paceName: 10, data: "world" };
+  // ---------- the menu (UX_PORT.md): its own page. Play: Where?, then Choose a game. Learn, Earth, More games, Settings,
+  // Help. Nothing is chosen when it opens: Next and Start stay greyed until you choose (the user, 2026-12-21) ----------
+  const pick = { mode: null, region: null, view: "globe", learnView: "globe", weak: false, timer: false, paceFind: 5, paceName: 10, data: "world", tab: "world", country: null };
   const isNameMode = m => m === "name" || m === "namecap" || m === "nameflag";
   function segSelect(el, v) { el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
+  let menuPage = "main", shownPage = "", optFrom = "main", section = "game";
+  let lastCountry = null, lastData = null, lastRegion = null; // the country map you were on: its "<name> menu" button
+  const openConts = new Set(); // the country list's open continents (all closed when the app starts)
+  const fold = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const capFirst = s => (s ? s[0].toUpperCase() + s.slice(1) : "");
+  // a map's own words: "country", "county town", "coat of arms"...
+  const wordsOf = d => { const ds = DATASETS[d] || {}; return { noun: ds.noun, nouns: ds.nouns, Nouns: ds.Nouns || capFirst(ds.nouns),
+    cap: ds.cap || "capital", caps: ds.caps || "capitals", emblem: emblem(d), emblems: emblems(d) }; };
+  const gameName = (m, w) => ({ find: `Find the ${w.noun}`, findcap: `Find by ${w.cap}`, findflag: `Find by ${w.emblem}`,
+    name: `Name the ${w.nouns}`, namecap: `Name the ${w.caps}`, nameflag: `Name the ${w.emblems}` })[m] || "";
+  const gameLine = (m, w) => ({ find: `A ${w.noun}'s name comes up: tap it on the map.`, findcap: `A ${w.cap} comes up: tap its ${w.noun}.`,
+    findflag: `A ${w.emblem} comes up: tap its ${w.noun}.`, name: `Tap any ${w.noun} and type its name, until they're all named.`,
+    namecap: `Tap any ${w.noun} and type its ${w.cap}.`, nameflag: `Type the ${w.noun} under each ${w.emblem}.` })[m] || "";
+  // the game tiles' outline icons
+  const ICO = '<svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
+  const GLYPH = {
+    place: ICO + '<path d="M12 21s-6.5-6.1-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.9 12 21 12 21z"/><circle cx="12" cy="9.8" r="2.3"/></svg>',
+    capital: ICO + '<path d="m12 3.5 2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></svg>',
+    flag: ICO + '<path d="M5 21V4"/><path d="M5 4.5c4-2 6 2 10 0 1.5-.7 3-1 4-.8v9c-1-.2-2.5.1-4 .8-4 2-6-2-10 0"/></svg>',
+  };
+  // Where: the world and the continents, each with its shape (no Caribbean here: the user, 2026-12-21; it stays on the
+  // map's jump bar)
+  const TILE_REGIONS = ["world", "europe", "asia", "africa", "namerica", "samerica", "oceania"];
+  const silCache = {};
+  function tileSil(key) {
+    if (silCache[key]) return silCache[key];
+    const wide = key === "world", w = wide ? 200 : 120, h = 76, r = REGIONS[key];
+    const P = (d3.geoPatterson || d3.geoEquirectangular)();
+    if (key === "oceania") P.rotate([-160, 0]);
+    const inR = f => wide || r.test(f.c);
+    if (wide) P.fitExtent([[3, 3], [w - 3, h - 3]], { type: "Sphere" });
+    else { const [[w0, s0], [e0, n0]] = r.crop; P.fitExtent([[3, 3], [w - 3, h - 3]], { type: "MultiPoint", coordinates: [[w0, s0], [e0, n0], [w0, n0], [e0, s0]] }); }
+    const path = d3.geoPath(P), fs = geoWorld.f110.filter(f => f.c);
+    return (silCache[key] = `<svg class="sil" viewBox="0 0 ${w} ${h}" aria-hidden="true"><path class="out" d="${wide ? "" : fs.filter(f => !inR(f)).map(f => path(f) || "").join("")}"/>` +
+      `<path class="in" d="${fs.filter(inR).map(f => path(f) || "").join("")}"/></svg>`);
+  }
   function buildRegionButtons() {
-    $("regions").innerHTML = "";
-    Object.entries(REGIONS).filter(([, r]) => !r.us).forEach(([key, r]) => {
-      const n = key === "world" ? geoWorld.countries.length : geoWorld.countries.filter(r.test).length;
-      const b = document.createElement("button");
-      b.type = "button"; b.dataset.v = key;
-      b.innerHTML = `<span>${r.name}</span><small>${n}</small>`;
-      $("regions").appendChild(b);
-    });
+    $("regions").innerHTML = TILE_REGIONS.map(k => `<button type="button" class="rtile${k === "world" ? " wide" : ""}" data-v="${k}">${tileSil(k)}<b>${k === "world" ? "The whole world" : REGIONS[k].name}</b></button>`).join("");
   }
-  // ---------- the World game: choose the region, then the game (one box, two steps; 2026-11-18) ----------
-  // Both steps sit in the same place in the box (the hidden one keeps its space), so the menu never changes size.
-  const steps = { region: false, game: false, at: "region" };
-  function showStep(at) {
-    steps.at = at;
-    $("regions").classList.toggle("stepoff", at !== "region");
-    $("segGame").classList.toggle("stepoff", at !== "game");
-    $("stepInstr").textContent = at === "region" ? "Choose region" : "Choose game";
-    $("stepBack").hidden = at !== "game";
-    $("stepChosen").textContent = at === "game" && steps.region ? REGIONS[pick.region].name : "";
-    setStartReady();
+  // One country: a search box and the continents (they fold); a row per country map: its flag, name and how many parts
+  const CONTS = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"];
+  const byName = ([, a], [, b]) => a.name.localeCompare(b.name, "en");
+  const mapsIn = ct => Object.entries(COUNTRY_MAPS).filter(([, m]) => !m.soon && (Array.isArray(m.cont) ? m.cont.includes(ct) : m.cont === ct)).sort(byName);
+  const flagImg = iso => { const c = geoWorld.byIso[iso]; return c ? `<img class="cflag" src="${flagSrc(c)}" alt="" loading="lazy">` : ""; };
+  function countryRow([iso, m]) {
+    const ds = DATASETS[m.data] || {};
+    return `<button type="button" class="crow" data-v="${iso}">${flagImg(iso)}<span class="rtx"><b>${esc(m.name)}</b><small>${ds.count ? `${ds.count} ${ds.nouns}` : ""}</small></span><i>›</i></button>`;
   }
-  // Start: greyed until the region and the game are both chosen (World games only)
-  const worldGameStep = () => pick.tab === "world" && !pick.learn && !pick.earth;
-  const startReady = () => !worldGameStep() || (steps.region && steps.game);
-  function setStartReady() { $("startBtn").classList.toggle("notready", !startReady()); if (startReady()) $("startWarn").hidden = true; }
-  $("stepBack").onclick = () => showStep("region");
-  const GAME_NAMES = { find: "Find · Countries", findcap: "Find · By capital", findflag: "Find · By flag",
-    name: "Name · Countries", namecap: "Name · Capitals", nameflag: "Name · Flags" };
-  // Countries tab: continent headings (the Caribbean is part of North America) with a button per country map (the flags
-  // load as they're shown: the app's start once fetched all ~200 for this list, unseen)
-  function buildCountryList() {
-    const conts = ["Europe", "Asia", "Africa", "North America", "South America", "Oceania"];
-    $("countryList").innerHTML = conts.map(ct => {
-      const inCont = m => (Array.isArray(m.cont) ? m.cont.includes(ct) : m.cont === ct);
-      const btns = Object.entries(COUNTRY_MAPS).filter(([, m]) => inCont(m)).sort(([, a], [, b]) => a.name.localeCompare(b.name, "en")).map(([iso, m]) => {
-        const c = geoWorld.byIso[iso];
-        return `<button type="button" data-v="${iso}"${m.soon ? " disabled" : ""}>${c ? `<img src="${flagSrc(c)}" alt="" loading="lazy">` : ""}` +
-          `<span>${esc(m.name)}</span>${m.soon ? "<small>soon</small>" : ""}</button>`;
-      }).join("");
-      const n = Object.values(COUNTRY_MAPS).filter(inCont).length;
-      const open = (prefs.openConts || []).includes(ct);
-      return `<details data-cont="${ct}"${open ? " open" : ""}><summary><h3>${ct}</h3><span class="ccount">${n}</span></summary>` +
-        `${btns ? `<div class="cbtns">${btns}</div>` : `<p class="none">More countries to come</p>`}</details>`;
-    }).join("");
-    $("countryList").querySelectorAll("details").forEach(d => d.addEventListener("toggle", () => {
-      savePrefs({ openConts: [...$("countryList").querySelectorAll("details[open]")].map(x => x.dataset.cont) });
-    }));
-  }
-  // World, the list of countries, or one country's page (its Find and Name games)
-  // the menu's title: the tab you're on
-  const setupName = () => (pick.earth ? "Earth" : pick.learn ? "Learning mode" : "New game");
-  function showData() {
-    const earth = !!pick.earth, countries = pick.tab === "countries" && !earth, learn = pick.learn && !earth;
-    segSelect($("segData"), pick.tab);
-    segSelect($("setupTabs"), earth ? "earth" : learn ? "learn" : "game");
-    $("setupTitle").textContent = setupName();
-    $("segData").hidden = earth;
-    $("earthPanel").hidden = !earth || !!GG.splashShowing; // (drawing its list held up the splash: it shows once that's gone)
-    $("worldPanel").hidden = countries || learn || earth;
-    $("learnPanel").hidden = countries || !learn;
-    // Learning mode's Countries: just the list (a tap opens that country's map)
-    $("countryList").hidden = !countries || (!learn && !!pick.country);
-    $("countryPage").hidden = !countries || learn || !pick.country;
-    playClip(!countries && learn);
-    if (countries && pick.country) {
-      const m = COUNTRY_MAPS[pick.country], ds = DATASETS[pick.data];
-      $("cpName").textContent = m.page || m.name;
-      $("cpGames").querySelectorAll('[data-v="find"], [data-v="name"]').forEach(b => { b.textContent = m.unit; });
-      const capsLabel = ds.caps ? ds.caps[0].toUpperCase() + ds.caps.slice(1) : "Capitals";
-      $("cpGames").querySelectorAll('[data-v="findcap"], [data-v="namecap"]').forEach(b => { b.textContent = capsLabel; });
-      segSelect($("cpGames"), pick.mode);
-      // Britain and Ireland: county set, region and the Crown Dependencies, chosen before each game
-      const uk = pick.data === "uk" || pick.data === "ukc", groups = ds.groups;
-      $("cpOpts").hidden = !(uk || groups) || !!m.own; // (Ireland's own page: just its counties)
-      // the Region picker: Britain and Ireland's nations, or a map's own regions (Turkey's), in a wrapping grid
-      const cpr = $("cpRegion");
-      if (!cpr.dataset.uk) cpr.dataset.uk = cpr.innerHTML;
-      cpr.classList.toggle("wrap", !!groups);
-      cpr.innerHTML = groups ? `<button data-v="all" type="button">All</button>` + groups.map(([k, l]) => `<button data-v="-${k}" type="button">${esc(l)}</button>`).join("")
-        : cpr.dataset.uk;
-      if (groups) {
-        $("cpSetField").hidden = true; $("cpCDField").hidden = true;
-        segSelect(cpr, pick.region.slice(ds.region.length) || "all");
-      }
-      // no county in Ireland has a registered flag: no flag games there (shown again for every other choice)
-      const noFlags = (uk && /-ire$/.test(pick.region)) || !!DATASETS[pick.data].noFlags;
-      // India: union territories on or off
-      $("cpUTField").hidden = pick.data !== "in";
-      // Spain: communities or provinces
-      const sets = SETS[pick.data];
-      $("cpESField").hidden = !sets;
-      if (sets) {
-        $("cpES").innerHTML = sets.map(d => `<button data-v="${d}" type="button">${DATASETS[d].Nouns} (${DATASETS[d].count})</button>`).join("");
-        segSelect($("cpES"), pick.data);
-        $("cpGames").querySelectorAll('[data-v="find"], [data-v="name"]').forEach(b => { b.textContent = DATASETS[pick.data].Nouns; });
-      }
-      if (pick.data === "in") segSelect($("cpUT"), pick.ut === false ? "off" : "on");
-      $("cpGames").querySelectorAll('[data-v="findflag"], [data-v="nameflag"]').forEach(b => {
-        b.hidden = noFlags; b.textContent = ds.emblems ? ds.emblems[0].toUpperCase() + ds.emblems.slice(1) : "Flags"; });
-      if (noFlags && /flag$/.test(pick.mode)) { pick.mode = pick.mode.replace("flag", ""); segSelect($("cpGames"), pick.mode); }
-      // no capitals (Monaco's wards, the Vatican's landmarks): no capital games
-      const noCaps = !!DATASETS[pick.data].noCaps;
-      $("cpGames").querySelectorAll('[data-v="findcap"], [data-v="namecap"]').forEach(b => { b.hidden = noCaps; });
-      if (noCaps && /cap$/.test(pick.mode)) { pick.mode = pick.mode.replace("cap", ""); segSelect($("cpGames"), pick.mode); }
-      if (uk) {
-        $("cpSetField").hidden = true; // games use the ceremonial counties (the historic ones: Learning mode only)
-        segSelect($("cpSet"), pick.data);
-        segSelect($("cpRegion"), pick.region.replace(/^ukc?/, "") || "all");
-        segSelect($("cpCD"), pick.cd ? "on" : "off");
-
-        $("cpCDField").hidden = pick.region !== pick.data; // whole map only
-      }
+  function buildCountryList(box, q) {
+    q = fold((q || "").trim());
+    if (q) {
+      const hits = Object.entries(COUNTRY_MAPS).filter(([, m]) => !m.soon && fold(m.name).includes(q)).sort(byName).slice(0, 30);
+      box.innerHTML = hits.length ? hits.map(countryRow).join("") : `<p class="cnone">No country map matches that</p>`;
+      return;
     }
-    $("startBtn").hidden = countries && (learn || !pick.country); // pick a country first
-    $("startBtn").textContent = learn ? "Discover" : "Start";
-    setStartReady();
-    if (!countries && !learn) { segSelect($("segGame"), steps.game ? pick.mode : ""); $("viewField").hidden = pick.region !== "world"; }
-    $("gameRow").hidden = countries || learn || earth; // the switch and More games: the Game tab's World view
+    box.innerHTML = CONTS.map(ct => {
+      const ms = mapsIn(ct), open = openConts.has(ct);
+      return `<div class="cgrp"><button type="button" class="chead${open ? " open" : ""}" data-cont="${ct}" aria-expanded="${open}"><b>${ct}</b><small>${ms.length}</small><i>›</i></button>${open ? ms.map(countryRow).join("") : ""}</div>`;
+    }).join("");
   }
+  function onListClick(e, learn) {
+    const box = e.currentTarget, h = e.target.closest(".chead");
+    if (h) { const ct = h.dataset.cont; if (openConts.has(ct)) openConts.delete(ct); else openConts.add(ct); buildCountryList(box, ""); return; }
+    const b = e.target.closest(".crow"); if (!b) return;
+    const iso = b.dataset.v, m = COUNTRY_MAPS[iso];
+    // Learn: straight to that country's own map (the UK and Ireland open on their countries view)
+    if (learn) { const to = FOCUS_INTO[iso] || m; delete viewBefore.ukn; closeSetup(); closeInset(); startGame("explore", to.region, "flat", to.data); return; }
+    pick.country = iso; pick.data = m.data; pick.region = m.region; pick.mode = null;
+    renderMenu();
+  }
+  $("countryList").addEventListener("click", e => onListClick(e, false));
+  $("learnList").addEventListener("click", e => onListClick(e, true));
+  $("countrySearch").addEventListener("input", () => buildCountryList($("countryList"), $("countrySearch").value));
+  $("learnSearch").addEventListener("input", () => buildCountryList($("learnList"), $("learnSearch").value));
+  $("countryChip").addEventListener("click", e => { if (e.target.closest(".cx")) { pick.country = null; pick.region = null; pick.data = "world"; pick.mode = null; renderMenu(); } });
+  $("countryMenuBtn").onclick = () => { pick.tab = "countries"; pick.country = lastCountry; pick.data = lastData; pick.region = lastRegion; pick.mode = null; menuPage = "games"; renderMenu(); };
   $("segData").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    pick.tab = b.dataset.v; pick.country = null;
-    if (pick.tab === "world") { pick.data = "world"; if (REGIONS[pick.region].us) pick.region = "world"; segSelect($("regions"), pick.region); }
-    showData(); showOptions();
+    pick.tab = b.dataset.v; pick.country = null; pick.region = null; pick.data = "world"; pick.mode = null; renderMenu();
   });
-  $("countryList").addEventListener("click", e => {
+  $("regions").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    pick.region = b.dataset.v; pick.data = "world"; pick.mode = null; renderMenu();
+  });
+  $("setupTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { section = b.dataset.v; renderMenu(); } });
+  $("stepBack").onclick = () => { menuPage = "main"; renderMenu(); };
+  $("changeBtn").onclick = () => { menuPage = "main"; renderMenu(); };
+  ["segGame", "segGame2"].forEach(id => $(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
-    const m = COUNTRY_MAPS[b.dataset.v];
-    // Learning mode: straight to that country's own map (the UK and Ireland open on their countries view)
-    if (pick.learn) {
-      const to = FOCUS_INTO[b.dataset.v] || m;
-      delete viewBefore.ukn; // (from the list: back goes to the world map)
-      closeSetup(); closeInset(); startGame("explore", to.region, "flat", to.data); return;
+    pick.mode = b.dataset.v; renderMenu();
+  }));
+  function openSetup() {
+    $("nameInput").blur(); // (the keyboard goes while the menu is open)
+    unpause();
+    // the country map you were on (not Learning mode's countries view): the Where page's "<name> menu" button
+    const mapData = S.data === "ukc" ? "uk" : S.data;
+    lastCountry = !S.idle && isCountryMap(S.data) ? (/-ire$/.test(S.region) ? "IRL"
+      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || COUNTRY_MAPS[k].data === S.data) || null) : null;
+    lastData = S.data; lastRegion = S.region;
+    Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world",
+      view: prefs.worldView === "flat" ? "flat" : "globe", learnView: prefs.learnView === "flat" ? "flat" : "globe",
+      weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10, cd: !!S.cd, ut: S.ut !== false });
+    // it opens on Learn or Earth if you were there, else Play
+    section = S.idle ? "game" : S.mode === "earth" ? "earth" : S.mode === "explore" && !GG.tmOn ? "learn" : "game";
+    menuPage = "main";
+    $("countrySearch").value = ""; $("learnSearch").value = ""; $("countryList").innerHTML = "";
+    $("setup").hidden = false;
+    menuBackground();
+    renderMenu();
+    // playing an airport, World features, 1914 or History game: that game's page first (More games › …)
+    if (!S.idle && (isWorldSet() || S.mode === "hist")) {
+      showMorePanel(true);
+      if (isAirports()) showAirportPanel(true); else if (isFeat()) showLakePanel(true, S.data); else if (isHC()) showHCPanel(true); else showHistPanel(true);
     }
-    pick.country = b.dataset.v; pick.data = m.data; pick.region = m.region;
-    showData(); showOptions();
-  });
-  $("cpBack").onclick = () => { pick.country = null; showData(); };
+  }
+  function closeSetup() {
+    $("setup").hidden = true; playClip(false); menuGlobe(false);
+    if (!$("apBig").hidden && document.hasFocus()) setTimeout(() => $("nameInput").focus(), 0); // back to Name the code: the keyboard again
+  }
+  // draws the page the menu is on
+  function renderMenu() {
+    const pages = { main: "pgMain", games: "pgGames", more: "tabMore", options: "tabOptions", help: "tabHelp" };
+    Object.entries(pages).forEach(([k, id]) => { $(id).hidden = k !== menuPage; });
+    if (shownPage !== menuPage) { shownPage = menuPage; document.querySelector("#setup .mcol").scrollTop = 0; }
+    const onMain = menuPage === "main", open = !$("setup").hidden;
+    segSelect($("setupTabs"), section);
+    $("tabGame").hidden = section !== "game"; $("learnPanel").hidden = section !== "learn";
+    $("earthPanel").hidden = section !== "earth" || !!GG.splashShowing; // (drawing its list held up the splash)
+    playClip(open && onMain && section === "learn");
+    // Where
+    const countries = pick.tab === "countries";
+    segSelect($("segData"), pick.tab);
+    $("regions").hidden = countries; $("countryPick").hidden = !countries;
+    if (!countries) segSelect($("regions"), pick.region || "");
+    const lc = lastCountry && COUNTRY_MAPS[lastCountry];
+    $("countryMenuBtn").hidden = !lc;
+    if (lc) $("countryMenuBtn").innerHTML = `${flagImg(lastCountry)}<span class="rtx"><b>${esc(lc.name)} menu</b><small>Its games, with the region you played</small></span><i>›</i>`;
+    const chosen = countries && pick.country && COUNTRY_MAPS[pick.country];
+    $("countryChip").hidden = !chosen; $("countrySearch").hidden = !!chosen; $("countryList").hidden = !!chosen;
+    if (chosen) $("countryChip").innerHTML = `${flagImg(pick.country)}<b>${esc(chosen.name)}</b><button type="button" class="cx" aria-label="Choose another country">×</button>`;
+    else if (countries && !$("countryList").childElementCount) buildCountryList($("countryList"), $("countrySearch").value);
+    if (section === "learn" && !$("learnList").childElementCount) buildCountryList($("learnList"), $("learnSearch").value);
+    if (menuPage === "games") renderGames();
+    showOptions();
+    startBar();
+    menuGlobe(open && onMain);
+  }
+  // Choose a game: what you're playing, a country's own options, the six games in the map's own words
+  function renderGames() {
+    const d = pick.data, ds = DATASETS[d], w = wordsOf(d), world = d === "world", m = pick.country && COUNTRY_MAPS[pick.country];
+    $("stepChosen").textContent = world ? (pick.region === "world" ? "The world" : REGIONS[pick.region].name) : m ? m.page || m.name : REGIONS[pick.region].name;
+    $("wPic").innerHTML = world ? tileSil(pick.region) : m ? flagImg(pick.country) : "";
+    $("viewField").hidden = !(world && pick.region === "world"); setViewSwitch(); // (region games are always flat)
+    $("countryPage").hidden = world;
+    if (!world) countryOptions();
+    const uk = d === "uk" || d === "ukc", noFlags = (uk && /-ire$/.test(pick.region)) || !!ds.noFlags, noCaps = !!ds.noCaps;
+    if (pick.mode && ((noFlags && /flag$/.test(pick.mode)) || (noCaps && /cap$/.test(pick.mode)))) pick.mode = null;
+    const tile = (v, title, ico, off, why) => `<button type="button" class="gtile${pick.mode === v ? " on" : ""}" data-v="${v}"${off ? " disabled" : ""}>` +
+      `<span class="gic">${GLYPH[ico]}</span><span class="gtx"><b>${esc(title)}</b>${off ? `<small>${why}</small>` : ""}</span></button>`;
+    const capsT = capFirst(w.caps), embT = capFirst(w.emblems), noF = `No ${w.emblems} here`;
+    $("segGame").innerHTML = tile("find", w.Nouns, "place") + tile("findcap", capsT, "capital", noCaps, "No capitals here") + tile("findflag", embT, "flag", noFlags, noF);
+    $("segGame2").innerHTML = tile("name", w.Nouns, "place") + tile("namecap", capsT, "capital", noCaps, "No capitals here") + tile("nameflag", embT, "flag", noFlags, noF);
+    $("gameLine").textContent = pick.mode ? gameLine(pick.mode, w) : "";
+    // Knowledge gaps or the timer on (Settings): said here, above Start
+    const find = /^find/.test(pick.mode || ""), parts = [find && pick.weak ? "Knowledge gaps" : "",
+      pick.timer ? `Timer: ${isNameMode(pick.mode) ? pick.paceName : pick.paceFind} s a ${w.noun}` : ""].filter(Boolean);
+    $("optLine").hidden = !parts.length; $("optLine").textContent = parts.length ? `${parts.join(" · ")} (Settings)` : "";
+  }
+  // Britain and Ireland: the region and the Crown Dependencies; a map's own regions (Turkey's); Spain's two sets; India's
+  // union territories
+  function countryOptions() {
+    const m = COUNTRY_MAPS[pick.country] || {}, ds = DATASETS[pick.data], uk = pick.data === "uk" || pick.data === "ukc", groups = ds.groups;
+    $("cpOpts").hidden = !(uk || groups) || !!m.own; // (Ireland's own page: just its counties)
+    const cpr = $("cpRegion");
+    if (!cpr.dataset.uk) cpr.dataset.uk = cpr.innerHTML;
+    cpr.classList.toggle("wrap", !!groups);
+    cpr.innerHTML = groups ? `<button data-v="all" type="button">All</button>` + groups.map(([k, l]) => `<button data-v="-${k}" type="button">${esc(l)}</button>`).join("") : cpr.dataset.uk;
+    if (groups) { $("cpSetField").hidden = true; $("cpCDField").hidden = true; segSelect(cpr, pick.region.slice(ds.region.length) || "all"); }
+    $("cpUTField").hidden = pick.data !== "in";
+    if (pick.data === "in") segSelect($("cpUT"), pick.ut === false ? "off" : "on");
+    const sets = SETS[pick.data];
+    $("cpESField").hidden = !sets;
+    if (sets) { $("cpES").innerHTML = sets.map(d => `<button data-v="${d}" type="button">${DATASETS[d].Nouns} (${DATASETS[d].count})</button>`).join(""); segSelect($("cpES"), pick.data); }
+    if (uk) {
+      $("cpSetField").hidden = true; // games use the ceremonial counties (the historic ones: Learning mode only)
+      segSelect($("cpSet"), pick.data);
+      segSelect(cpr, pick.region.replace(/^ukc?/, "") || "all");
+      segSelect($("cpCD"), pick.cd ? "on" : "off");
+      $("cpCDField").hidden = pick.region !== pick.data; // whole map only
+    }
+  }
+  // the bar at the bottom: Next (Where), Start (a game, Earth) or Discover (Learning mode); greyed until there's a choice
+  function placeLine() {
+    if (!pick.region) return "";
+    const ds = DATASETS[pick.data], n = countFor(pick.data, pick.region, "find", pick.cd) || ds.count || 0;
+    return `${REGIONS[pick.region].name}${n ? ` · ${n} ${n === 1 ? ds.noun : ds.nouns}` : ""}`;
+  }
+  function startBar() {
+    const show = menuPage === "main" || menuPage === "games";
+    $("startBar").hidden = !show; $("startWarn").hidden = true;
+    if (!show) return;
+    let label, what = "", ready = true;
+    if (menuPage === "games") { label = "▶ Start"; ready = !!pick.mode; what = ready ? `${gameName(pick.mode, wordsOf(pick.data))} · ${REGIONS[pick.region].name}` : ""; }
+    else if (section === "learn") label = "▶ Discover";
+    else if (section === "earth") label = "▶ Start";
+    else { label = "Next ›"; ready = pick.tab === "countries" ? !!pick.country : !!pick.region; what = ready ? placeLine() : ""; }
+    $("startLabel").textContent = label; $("startWhat").textContent = what;
+    $("startBtn").classList.toggle("off", !ready);
+  }
+  $("startBtn").onclick = () => {
+    if ($("startBtn").classList.contains("off")) {
+      $("startWarn").textContent = menuPage === "games" ? "Please choose a game" : pick.tab === "countries" ? "Please choose a country" : "Please choose a place";
+      $("startWarn").hidden = false;
+      return;
+    }
+    if (menuPage === "main" && section === "game") { menuPage = "games"; renderMenu(); return; }
+    closeSetup(); closeInset();
+    if (menuPage === "main" && section === "earth") { startGame("earth", "world", pick.learnView, "world"); return; } // Earth mode (js/earth.js)
+    if (menuPage === "main" && section === "learn") { magnifierIntro(() => startGame("explore", "world", pick.learnView, "world")); return; } // Discover
+    S.weak = pick.weak; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName; S.cd = !!pick.cd; S.ut = pick.ut !== false;
+    startGame(pick.mode, pick.region, pick.region === "world" ? pick.view : "flat", pick.data);
+  };
   $("setBtn").onclick = () => {
     if (SETS[S.data]) { const d = SETS[S.data].find(x => x !== S.data); startGame("explore", DATASETS[d].region, "flat", d); return; }
     const d = S.data === "uk" ? "ukc" : "uk"; savePrefs({ ukSet: d }); startGame("explore", d + S.region.replace(/^ukc?/, ""), "flat", d);
@@ -2693,28 +2893,19 @@
   const ukRegionPart = r => r.replace(/^ukc?/, "");
   $("cpSet").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    pick.region = b.dataset.v + ukRegionPart(pick.region); pick.data = b.dataset.v;
-    showData(); showOptions();
+    pick.region = b.dataset.v + ukRegionPart(pick.region); pick.data = b.dataset.v; renderMenu();
   });
   $("cpRegion").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
     const base = DATASETS[pick.data].groups ? DATASETS[pick.data].region : pick.data; // (the UK's region keys are its set's: "ukc-eng")
-    pick.region = base + (b.dataset.v === "all" ? "" : b.dataset.v);
-    showData(); showOptions();
+    pick.region = base + (b.dataset.v === "all" ? "" : b.dataset.v); renderMenu();
   });
   $("cpES").addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b) return;
-    pick.data = b.dataset.v; pick.region = DATASETS[pick.data].region;
-    showData(); showOptions();
+    pick.data = b.dataset.v; pick.region = DATASETS[pick.data].region; renderMenu();
   });
-  $("cpUT").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    pick.ut = b.dataset.v === "on"; showData(); showOptions();
-  });
-  $("cpCD").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    pick.cd = b.dataset.v === "on"; showData(); showOptions();
-  });
+  $("cpUT").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.ut = b.dataset.v === "on"; renderMenu(); } });
+  $("cpCD").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.cd = b.dataset.v === "on"; renderMenu(); } });
   // how many a game would ask: the region's parts (UK: with or without the Crown Dependencies; flags: only those with one)
   function countFor(data, region, mode, cd) {
     const g = geoFor(data);
@@ -2725,59 +2916,97 @@
     [S.cd, S.mode, S.ut] = keep;
     return n;
   }
-  $("cpGames").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    pick.mode = b.dataset.v; segSelect($("cpGames"), pick.mode); showOptions();
-  });
-  // the cog: Options (knowledge gaps, timer) in place of the games
-  function showOptPanel(on) {
-    $("tabOptions").hidden = !on; $("tabGame").hidden = on; $("setupTabs").hidden = on;
-    $("gameRow").hidden = on || pick.tab === "countries" || pick.learn || pick.earth;
-    $("setupTitle").textContent = on ? "Options" : setupName();
-    $("optBtn").classList.toggle("on", on); $("optBtn").setAttribute("aria-pressed", on);
-  }
-  $("optBtn").onclick = () => { if (!$("tabHelp").hidden) showHelpPanel(false); showOptPanel($("tabOptions").hidden); };
-  $("optBack").onclick = () => showOptPanel(false);
-  function openSetup() {
-    $("nameInput").blur(); // (the keyboard goes while the menu is open)
-    // opens on the tab you're playing in: Learning mode, or a scored game
-    pick.learn = S.mode === "explore"; pick.earth = S.mode === "earth";
-    pick.mode = S.mode === "explore" ? (prefs.game && prefs.game.mode !== "explore" ? prefs.game.mode : "find") : S.mode;
-    pick.region = S.region; pick.view = S.region === "world" ? main.mode : "globe"; pick.data = S.data;
-    const mapData = S.data === "ukc" ? "uk" : S.data; // both county sets are one entry in the list
-    pick.country = S.data === "world" ? null : /-ire$/.test(S.region) ? "IRL"
-      : Object.keys(COUNTRY_MAPS).find(k => COUNTRY_MAPS[k].data === mapData || COUNTRY_MAPS[k].data === S.data) || null;
-    pick.cd = !!S.cd; pick.ut = S.ut !== false;
-    // a game on a country's map: the menu opens on that country's page, with the region played (the user, 2026-12-06);
-    // anything else opens on Game › World
-    const inCountry = !!pick.country && !pick.learn && !pick.earth;
-    pick.tab = inCountry ? "countries" : "world";
-    if (S.data !== "world" && !inCountry) { pick.data = "world"; pick.region = "world"; pick.view = "globe"; pick.country = null; }
-    if (!MODE_NAMES[pick.mode]) pick.mode = "find"; // (after a History game)
-    if (!$("countryList").childElementCount) buildCountryList();
-    segSelect($("segGame"), pick.mode); segSelect($("regions"), pick.region); setViewSwitch();
-    if (pick.learn && pick.region !== "world" && !isCountryMap(pick.data)) pick.region = "world";
-    $("viewField").hidden = pick.region !== "world";
-    segSelect($("segTheme"), prefs.theme === "light" || prefs.theme === "dark" ? prefs.theme : "auto");
-    pick.weak = !!S.weak; pick.timer = !!S.timer;
-    pick.paceFind = S.paceFind || 5; pick.paceName = S.paceName || 10;
+  // Settings: game mode (knowledge gaps), the timer and its paces, the theme, Learning mode's and Earth's map. They take
+  // effect at once and are remembered
+  function showOptions() {
     segSelect($("segQuestions"), pick.weak ? "weak" : "all"); segSelect($("segTimer"), pick.timer ? "on" : "off");
-    steps.region = steps.game = false; segSelect($("segGame"), ""); segSelect($("regions"), ""); $("startWarn").hidden = true; showStep("region");
-    $("tabMore").hidden = true; $("tabHelp").hidden = true; $("helpBtn").classList.remove("on");
-    showOptPanel(false);
-    showData();
-    showOptions();
-    $("setup").hidden = false;
-    // playing an airport or History game: that game's options first (More games › …)
-    if (isWorldSet() || S.mode === "hist") {
-      $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
-      showMorePanel(true);
-      if (isAirports()) showAirportPanel(true); else if (isFeat()) showLakePanel(true, S.data); else if (isHC()) showHCPanel(true); else showHistPanel(true);
-    }
+    $("questionsNA").hidden = true;
+    segSelect($("segLearnView"), pick.learnView);
+    segSelect($("segTheme"), prefs.theme === "light" || prefs.theme === "dark" ? prefs.theme : "auto");
+    $("paceBox").hidden = !pick.timer;
+    segSelect($("segPace"), String(pick.paceFind)); segSelect($("segPaceName"), String(pick.paceName));
+    const mode = pick.mode || "find", pace = isNameMode(mode) ? pick.paceName : pick.paceFind;
+    if (pick.region) {
+      let all = countFor(pick.data, pick.region, mode, pick.cd); if (all === null) all = DATASETS[pick.data].count || 0;
+      const n = /^find/.test(mode) && pick.weak ? Math.min(WEAK_COUNT, all) : all;
+      $("paceTotal").textContent = `${REGIONS[pick.region].name}: ${n} × ${pace} s = ${fmtClock(n * pace)}`;
+    } else $("paceTotal").textContent = "";
+    const on = [pick.weak ? "Knowledge gaps" : "", pick.timer ? "Timer" : ""].filter(Boolean);
+    $("optBadge").hidden = !on.length; $("optBadge").textContent = on.length;
+    $("optBtn").setAttribute("aria-label", on.length ? `Settings: ${on.join(", ")}` : "Settings");
   }
-  function closeSetup() {
-    $("setup").hidden = true; playClip(false);
-    if (!$("apBig").hidden && document.hasFocus()) setTimeout(() => $("nameInput").focus(), 0); // back to Name the code: the keyboard again
+  const setOpt = (k, v) => { pick[k] = v; S[k] = v; savePrefs({ game: { ...(prefs.game || {}), [k]: v } }); renderMenu(); };
+  $("segQuestions").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setOpt("weak", b.dataset.v === "weak"); });
+  $("segTimer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setOpt("timer", b.dataset.v === "on"); });
+  $("segPace").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setOpt("paceFind", +b.dataset.v); });
+  $("segPaceName").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setOpt("paceName", +b.dataset.v); });
+  $("segLearnView").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.learnView = b.dataset.v; savePrefs({ learnView: pick.learnView }); renderMenu(); } });
+  $("optBtn").onclick = () => { optFrom = "main"; menuPage = "options"; renderMenu(); };
+  $("optLine").onclick = () => { optFrom = "games"; menuPage = "options"; renderMenu(); };
+  $("optBack").onclick = () => { menuPage = optFrom; renderMenu(); };
+  // the world's Globe / Flat map switch, next to "You're playing The world" (on = globe)
+  function setViewSwitch() {
+    $("viewSwitch").checked = pick.view !== "flat";
+    $("viewLabel").textContent = pick.view === "flat" ? "Flat map" : "Globe";
+  }
+  $("viewSwitch").addEventListener("change", () => { pick.view = $("viewSwitch").checked ? "globe" : "flat"; setViewSwitch(); });
+  // More games: the list, then each game's own page (with its Start)
+  function showMorePanel(on) {
+    menuPage = on ? "more" : "main";
+    if (on) $("moreTitle").textContent = "More games";
+    renderMenu();
+  }
+  $("moreBtn").onclick = () => {
+    ["apPanel", "histPanel", "lkPanel", "hcPanel"].forEach(id => { $(id).hidden = true; });
+    document.querySelector("#tabMore .moregames").hidden = false; // the list first
+    showMorePanel(true);
+  };
+  $("moreBack").onclick = () => {
+    if (!$("apPanel").hidden) { showAirportPanel(false); return; }
+    if (!$("histPanel").hidden) { showHistPanel(false); return; }
+    if (!$("lkPanel").hidden) { showLakePanel(false); return; }
+    if (!$("hcPanel").hidden) { showHCPanel(false); return; }
+    showMorePanel(false);
+  };
+  $("setupClose").onclick = closeSetup; // (hidden: the tests and the demos put the menu away with it)
+  // the menu's globe (the splash's, turning slowly): 30 frames a second, only while the main page shows; still with
+  // reduced motion. Countries in random shades of the splash's green
+  let mgRaf = 0, mgLast = 0, mgOrder = null;
+  const mgGrat = d3.geoGraticule10();
+  function menuGlobe(on) {
+    cancelAnimationFrame(mgRaf); mgRaf = 0;
+    if (!on || !geoWorld || !geoWorld.f110) return;
+    const cv = $("menuGlobe"), ctx = cv.getContext("2d"), feats = geoWorld.f110.filter(f => f.c);
+    const shades = ["#2b5f55", "#30744f", "#36894d", "#3ca355", "#3cbf6a"];
+    if (!mgOrder) mgOrder = feats.map(() => Math.floor(Math.random() * shades.length));
+    const still = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, t0 = performance.now();
+    const draw = now => {
+      if (!still) mgRaf = requestAnimationFrame(draw);
+      if (!still && now - mgLast < 33) return;
+      mgLast = now;
+      const r = cv.getBoundingClientRect(); if (!r.width) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5), cw = Math.round(r.width * dpr), ch = Math.round(r.height * dpr);
+      if (cv.width !== cw || cv.height !== ch) { cv.width = cw; cv.height = ch; }
+      const W = r.width, H = r.height, R = Math.min(W, H) / 2 - 3, cx = W / 2, cy = H / 2;
+      const rot = [-15 + (still ? 0 : ((now - t0) / 1000) * 6), -18];
+      const proj = d3.geoOrthographic().rotate(rot).scale(R).translate([cx, cy]), path = d3.geoPath(proj, ctx);
+      const fast = GG.gpOrtho && GG.gpOrtho(rot, R, [cx, cy], 90 + 1e-6, 0.5, proj);
+      const shape = (g, out, fill) => (fast ? fast(g, out, fill) : d3.geoPath(proj, out)(g));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+      ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = "#1c3c47"; ctx.fill();
+      ctx.beginPath(); shape(mgGrat, ctx); ctx.strokeStyle = "rgba(127,208,234,.12)"; ctx.lineWidth = 0.6; ctx.stroke();
+      shades.forEach((col, s) => { ctx.beginPath(); feats.forEach((f, i) => { if (mgOrder[i] === s) shape(f, ctx, true); }); ctx.fillStyle = col; ctx.fill(); });
+      ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = "rgba(127,208,234,.35)"; ctx.lineWidth = 1; ctx.stroke();
+    };
+    if (still) draw(performance.now()); else mgRaf = requestAnimationFrame(draw);
+  }
+  // the menu's background: the world, faintly (the night look: glowing coasts; the glass look: pale land)
+  function menuBackground() {
+    if ($("menuBg").childElementCount || !geoWorld || !geoWorld.f110) return;
+    const P = (d3.geoPatterson || d3.geoEquirectangular)().rotate([-15, 0]).fitWidth(1000, { type: "Sphere" });
+    const path = d3.geoPath(P), h = Math.ceil(path.bounds({ type: "Sphere" })[1][1]);
+    $("menuBg").innerHTML = `<svg viewBox="0 0 1000 ${h}" preserveAspectRatio="xMidYMid slice"><path class="bgg" d="${path(d3.geoGraticule10())}"/>` +
+      `<path class="bgl" d="${geoWorld.f110.map(f => path(f) || "").join("")}"/></svg>`;
   }
   // ---------- theme: Auto (the phone's light or dark mode), Light or Dark (Options) ----------
   const isDark = () => document.documentElement.dataset.theme ? document.documentElement.dataset.theme === "dark"
@@ -2815,80 +3044,7 @@
     if (on && !still) { if (v.preload === "none") v.preload = "auto"; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
     else if (!on) v.pause();
   }
-  $("menuBtn").onclick = openSetup;
-  $("setupClose").onclick = closeSetup;
-  $("setup").addEventListener("click", e => { if (e.target === $("setup")) closeSetup(); });
-  $("segGame").addEventListener("click", e => { const b = e.target.closest("button"); if (b && !b.disabled) { pick.mode = b.dataset.v; segSelect($("segGame"), pick.mode); steps.game = true; setStartReady(); showOptions(); } });
-  // Options tab: knowledge gaps only for the Find games; the timer for every scored game
-  function showOptions() {
-    const find = pick.mode === "find" || pick.mode === "findcap" || pick.mode === "findflag";
-    // Learning mode: only what applies there (the World map's globe or flat view)
-    const learn = !!pick.learn || !!pick.earth; // (Earth mode: only the map's view, like Learning mode)
-    $("questionsField").hidden = !find || learn;
-    $("questionsNA").hidden = find || learn;
-    $("timerField").hidden = pick.mode === "explore" || learn;
-    $("learnViewField").hidden = !learn || (pick.tab !== "world" && !pick.earth);
-    segSelect($("segLearnView"), pick.view);
-    $("gameSummary").textContent = GAME_NAMES[pick.mode] || "";
-    $("paceBox").hidden = !pick.timer;
-    const pace = isNameMode(pick.mode) ? pick.paceName : pick.paceFind;
-    segSelect($("segPace"), String(pace));
-    const r = REGIONS[pick.region];
-    let all = countFor(pick.data, pick.region, pick.mode, pick.cd);
-    if (all === null) { DATASETS[pick.data].load().then(showOptions).catch(() => {}); all = DATASETS[pick.data].count || 0; }
-    const n = find && pick.weak ? Math.min(20, all) : all, secs = n * pace;
-    $("paceTotal").textContent = `${r.name}: ${n} × ${pace} s = ${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, "0")}`;
-    $("regionSummary").textContent = `${r.name} · ${all}`;
-    const parts = learn ? [] : [find && pick.weak ? "Knowledge gaps" : "", pick.timer && pick.mode !== "explore" ? `Timer ${pace} s` : ""].filter(Boolean);
-    $("optBadge").hidden = !parts.length; $("optBadge").textContent = parts.length; // options switched on
-    $("optBtn").setAttribute("aria-label", parts.length ? `Options: ${parts.join(", ")}` : "Options");
-  }
-  // Game or Learning mode (both keep the World / Countries choice)
-  $("setupTabs").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    pick.learn = b.dataset.v === "learn"; pick.earth = b.dataset.v === "earth";
-    if (pick.learn) pick.country = null;
-    showData(); showOptions();
-  });
-  $("segLearnView").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.view = b.dataset.v; setViewSwitch(); showOptions(); } });
-  $("segQuestions").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.weak = b.dataset.v === "weak"; segSelect($("segQuestions"), b.dataset.v); showOptions(); } });
-  $("segTimer").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { pick.timer = b.dataset.v === "on"; segSelect($("segTimer"), b.dataset.v); showOptions(); } });
-  $("segPace").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    if (isNameMode(pick.mode)) pick.paceName = +b.dataset.v; else pick.paceFind = +b.dataset.v;
-    showOptions();
-  });
-  $("regions").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    pick.region = b.dataset.v; segSelect($("regions"), pick.region);
-    $("viewField").hidden = pick.region !== "world"; // region games are always flat (chosen 2026-11-14)
-    steps.region = true; showStep("game");
-    showOptions();
-  });
-  // the Globe / Flat switch (on = globe)
-  function setViewSwitch() {
-    $("viewSwitch").checked = pick.view !== "flat";
-    $("viewLabel").textContent = pick.view === "flat" ? "Flat map" : "Globe";
-  }
-  $("viewSwitch").addEventListener("change", () => { pick.view = $("viewSwitch").checked ? "globe" : "flat"; setViewSwitch(); segSelect($("segLearnView"), pick.view); });
-  // More games: History and Misc, in place of the game choices (all "soon" until they're built)
-  function showMorePanel(on) {
-    $("tabMore").hidden = !on; $("tabGame").hidden = on; $("setupTabs").hidden = on; $("startBtn").hidden = on || $("startBtn").dataset.wasHidden === "1";
-    $("gameRow").hidden = on || pick.tab === "countries" || pick.learn || pick.earth;
-    $("setupTitle").textContent = on ? "More games" : setupName();
-  }
-  $("moreBtn").onclick = () => {
-    $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : "";
-    $("apPanel").hidden = $("histPanel").hidden = $("lkPanel").hidden = $("hcPanel").hidden = true; document.querySelector("#tabMore .moregames").hidden = false; // the list first
-    showMorePanel(true);
-  };
-  $("moreBack").onclick = () => {
-    if (!$("apPanel").hidden) { showAirportPanel(false); return; }
-    if (!$("histPanel").hidden) { showHistPanel(false); return; }
-    if (!$("lkPanel").hidden) { showLakePanel(false); return; }
-    if (!$("hcPanel").hidden) { showHCPanel(false); return; }
-    showMorePanel(false);
-  };
+  $("menuBtn").onclick = () => { if (GG.TimeMachine && GG.TimeMachine.active()) { $("tmExit").click(); return; } openSetup(); };
   // ---------- Airport codes (Misc_games.md, idea_01): the game, Easy / Hard / Capitals, the rounds, location dots ----------
   const ap = { mode: "find", level: "easy", region: "world", length: "10", dots: "off", ...(prefs.airports || {}) };
   if (!["easy", "hard", "capitals"].includes(ap.level)) ap.level = "easy";
@@ -2922,7 +3078,7 @@
   }
   async function showAirportPanel(on) {
     $("apPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
-    $("setupTitle").textContent = on ? "Airport codes" : "More games";
+    $("moreTitle").textContent = on ? "Airport codes" : "More games";
     if (!on) return;
     segSelect($("apGame"), ap.mode); segSelect($("apLevel"), ap.level); segSelect($("apRegion"), ap.region);
     segSelect($("apLength"), ap.length); segSelect($("apDots"), ap.dots);
@@ -3004,7 +3160,7 @@
     if (fam) wf.fam = fam;
     const F = FEATS[wf.fam], o = wf[wf.fam];
     $("lkPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
-    $("setupTitle").textContent = on ? F.title : "More games";
+    $("moreTitle").textContent = on ? F.title : "More games";
     if (!on) return;
     const [bf, bn] = $("lkGame").querySelectorAll("button");
     bf.textContent = F.find; bn.textContent = F.name;
@@ -3053,7 +3209,7 @@
     1960: "The end of 1960, the year of African independence." };
   async function showHCPanel(on) {
     $("hcPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
-    $("setupTitle").textContent = on ? `Countries of ${hc.year}` : "More games";
+    $("moreTitle").textContent = on ? `Countries of ${hc.year}` : "More games";
     if (!on) return;
     segSelect($("hcGame"), hc.mode); segSelect($("hcYear"), hc.year);
     $("hcGameHint").textContent = HC_HINTS[hc.mode];
@@ -3176,7 +3332,7 @@
   async function showHistPanel(on) {
     $("histPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
     const T = GG.History.TOPICS[hp.topic];
-    $("setupTitle").innerHTML = on ? `${T.title}<span class="beta">Beta</span>` : "More games";
+    $("moreTitle").innerHTML = on ? `${T.title}<span class="beta">Beta</span>` : "More games";
     if (!on) return;
     const eras = GG.History.ERAS.filter(([v]) => !T.eras || T.eras.includes(v));
     if (!T.kinds.some(k => k[0] === hp.kind)) hp.kind = "all";
@@ -3224,7 +3380,6 @@
     S.mode = "hist";
     main.disputes = null; main.selDispute = null; showDspChip(); // (started as Learning mode: no disputed areas' dotted lines here)
     $("jumpbar").hidden = true; // (no continent bar in the History games)
-    $("giveup").hidden = false; resetGiveUp();
     $("magBtn").hidden = true; $("clock").hidden = true;
     const ok = await GG.History.start(cfg, {
       main, toast,
@@ -3236,44 +3391,27 @@
       openMenu: () => { GG.History.stop(); openSetup(); },
     });
     if (!ok) { GG.History.stop(); S.mode = "explore"; show(); }
+    setTopRow();
   }
   let histLock = null;
 
-  // The menus: a small arrow near the bottom of the panel while it has more below (a tap scrolls down); it sits just
-  // above a Start button that's inside the panel (History, Airports), else at the panel's bottom edge
+  // The menu: a small arrow near the bottom while the page has more below; a tap scrolls down (kept: the user, 2026-12-21)
   {
-    const sheet = document.querySelector("#setup .sheet"), hint = document.createElement("button");
+    const col = document.querySelector("#setup .mcol"), hint = document.createElement("button");
     hint.className = "scrollhint"; hint.type = "button"; hint.hidden = true; hint.setAttribute("aria-label", "Scroll down for more");
     hint.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    sheet.append(hint);
-    const panelNow = () => [...sheet.querySelectorAll(".tabpanel")].find(p => !p.hidden);
-    const place = () => {
-      const p = !$("setup").hidden && panelNow(), more = !!p && p.scrollHeight - p.scrollTop - p.clientHeight > 12;
-      if (hint.hidden !== !more) hint.hidden = !more; // (only on a change: the observer below watches it too)
-      if (!more) return;
-      const s = sheet.getBoundingClientRect(), pr = p.getBoundingClientRect();
-      const st = [...p.querySelectorAll(".btn.primary")].find(b => b.offsetParent);
-      hint.style.top = ((st ? Math.min(pr.bottom, st.getBoundingClientRect().top) : pr.bottom) - s.top - 44) + "px";
-    };
+    $("setup").append(hint);
+    const place = () => { const more = !$("setup").hidden && col.scrollHeight - col.scrollTop - col.clientHeight > 12; if (hint.hidden !== !more) hint.hidden = !more; };
     let queued = false;
     const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; place(); }); } };
-    sheet.addEventListener("scroll", later, true);
+    col.addEventListener("scroll", later, { passive: true });
     window.addEventListener("resize", later);
     new MutationObserver(later).observe($("setup"), { subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "class"] });
-    hint.onclick = () => { const p = panelNow(); if (p) p.scrollBy({ top: p.clientHeight * 0.7, behavior: "smooth" }); };
+    hint.onclick = () => col.scrollBy({ top: col.clientHeight * 0.7, behavior: "smooth" });
   }
-
-  // help: a short "how to play" pane, in place of the games (like More games)
-  function showHelpPanel(on) {
-    if (on) { $("startBtn").dataset.wasHidden = $("startBtn").hidden ? "1" : ""; showOptPanel(false); $("tabMore").hidden = true; }
-    $("tabHelp").hidden = !on; $("tabGame").hidden = on; $("setupTabs").hidden = on;
-    $("startBtn").hidden = on || $("startBtn").dataset.wasHidden === "1";
-    $("gameRow").hidden = on || pick.tab === "countries" || pick.learn || pick.earth;
-    $("helpBtn").classList.toggle("on", on);
-    $("setupTitle").textContent = on ? "How to play" : setupName();
-  }
-  $("helpBtn").onclick = () => showHelpPanel($("tabHelp").hidden);
-  $("helpBack").onclick = () => showHelpPanel(false);
+  // Help: a short guide, its own page
+  $("helpBtn").onclick = () => { menuPage = "help"; renderMenu(); };
+  $("helpBack").onclick = () => { menuPage = "main"; renderMenu(); };
 
   // ---------- the phone's back button: it closes what's on top instead of leaving the app ----------
   // Chrome: a CloseWatcher takes the back press (no history entry, so no page-slide animation); each press
@@ -3285,13 +3423,14 @@
     if (shown("pangea")) { GG.Pangea.close(); return true; }
     if (shown("stats")) { closeStats(); return true; }
     if (shown("results")) { $("reviewBtn").click(); return true; }
+    if (shown("paused")) return true; // (paused: Resume or Give up)
     if (shown("setup")) {
-      if (shown("tabHelp")) $("helpBack").click();
-      else if (shown("tabOptions")) $("optBack").click();
-      else if (shown("tabMore")) $("moreBack").click();
-      else if (shown("countryPage")) $("cpBack").click();
-      else if (shown("stepBack")) $("stepBack").click();
-      else closeSetup();
+      if (menuPage === "help") $("helpBack").click();
+      else if (menuPage === "options") $("optBack").click();
+      else if (menuPage === "more") $("moreBack").click();
+      else if (menuPage === "games") $("stepBack").click();
+      else if (pick.tab === "countries" && pick.country) { pick.country = null; pick.region = null; pick.data = "world"; renderMenu(); }
+      else return false; // the main page: "Press back again to exit"
       return true;
     }
     if (shown("inset")) { closeInset(); return true; }
@@ -3299,10 +3438,15 @@
     if (shown("learnCard")) { $("lcClose").click(); return true; }
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world
-    if (S.mode !== "explore" && S.mode !== "earth") { openSetup(); return true; } // in a game: the menu
+    if (inPlay()) { pauseGame(); return true; }                                    // in a game: Pause
+    if (S.mode !== "explore" && S.mode !== "earth") { openSetup(); return true; } // a finished game: the menu
     return false;
   }
-  const backNothing = () => toast("Press back again to exit", 2000);
+  const backNothing = () => {
+    if ($("setup").hidden) { toast("Press back again to exit", 2000); return; }
+    const t = $("menuToast"); t.textContent = "Press back again to exit"; t.hidden = false;
+    clearTimeout(backNothing.t); backNothing.t = setTimeout(() => { t.hidden = true; }, 2000);
+  };
   if ("CloseWatcher" in window) {
     let watcher = null;
     const arm = () => {
@@ -3324,18 +3468,6 @@
       else backNothing();
     });
   }
-  $("startBtn").onclick = () => {
-    if (!startReady()) {
-      $("startWarn").textContent = `Please choose a ${!steps.region || steps.at === "region" ? "region" : "game"}`;
-      $("startWarn").hidden = false;
-      return;
-    }
-    closeSetup(); closeInset();
-    if (pick.earth) { startGame("earth", "world", pick.view, "world"); return; } // Earth mode (js/earth.js)
-    if (pick.learn) { magnifierIntro(() => startGame("explore", "world", pick.view, "world")); return; } // Discover: through a magnifying glass
-    S.weak = pick.weak; S.timer = pick.timer; S.paceFind = pick.paceFind; S.paceName = pick.paceName; S.cd = !!pick.cd; S.ut = pick.ut !== false;
-    startGame(pick.mode, pick.region, pick.region === "world" ? pick.view : "flat", pick.data);
-  };
 
   // ---------- the start of Learning mode ("Discover"): a magnifying glass in the middle of the screen rushes towards
   // you; the map shows through its lens (magnified at first), and the rim passes out around the edges of the screen.
@@ -3397,7 +3529,7 @@
     if (insetView) insetView.setGeo(geo, style);
     GG.debug.geo = geo;
   }
-  function startGame(mode, region, view, data = S.data) {
+  function startGame(mode, region, view, data = S.data, opts = {}) {
     if (GG.TimeMachine && GG.TimeMachine.active() && !tmStarting) GG.TimeMachine.leave(); // (any other game ends the time machine)
     if (main && main.overlay && S.mode !== "hist") main.overlay = null;
     if (GG.History && S.mode === "hist") { GG.History.stop(); clearTimeout(histLock); main.setCrop(null); }
@@ -3405,17 +3537,17 @@
     if (mode === "explore" && (data === "uk" || data === "ukc") && (region === "uk" || region === "ukc")) { data = "ukn"; region = "ukn"; }
     // the historic counties are in Learning mode only: a game (e.g. a remembered one) uses the ceremonial counties
     if (mode !== "explore" && data === "uk") { data = "ukc"; region = region.replace(/^uk(?!c)/, "ukc"); }
-    if (data !== S.data || !geo) return useData(data).then(() => startGame(mode, region, view, data));
+    if (data !== S.data || !geo) return useData(data).then(() => startGame(mode, region, view, data, opts));
     // a country map's own regions (England, Scotland...), or else the whole map
     if (isCountryMap(data)) { if (dataOfRegion(region) !== data) region = DATASETS[data].region; view = "flat"; }
-    S.mode = mode; S.region = region;
-    savePrefs({ game: { mode, region, data, cd: !!S.cd, ut: S.ut !== false, weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10 },
-      ...(region === "world" ? { worldView: view } : {}) });
+    S.mode = mode; S.region = region; S.idle = !!opts.idle; // (idle: the map behind the menu at the start: nothing to play)
+    if (!opts.idle) savePrefs({ game: { mode, region, data, cd: !!S.cd, ut: S.ut !== false, weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10 },
+      ...(region === "world" && mode !== "explore" && mode !== "earth" ? { worldView: view } : {}) });
     // region games are cropped to the region (no jump bar there)
     main.setCrop(region === "world" ? null : REGIONS[region].crop);
     // (no map in Name the flags; no continent bar in the airport games, 2026-11-18)
     $("jumpbar").hidden = region !== "world" || mode === "nameflag" || isWorldSet(data);
-    $("magBtn").hidden = mode === "explore" || mode === "earth"; // no magnifier in Learning mode or Earth mode
+    $("magBtn").hidden = true; // (the Magnifier chip is off the screen for now: the user, 2026-12-21; its code stays)
     // Earth mode (js/earth.js): its layers on the world map; the Borders chip is Earth mode's own country-borders switch
     // (off at first: see the chip's click); #mapwrap.earthmode lets the card fold (css)
     $("mapwrap").classList.toggle("earthmode", mode === "earth");
@@ -3455,7 +3587,8 @@
   }
 
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { e.preventDefault(); closeSetup(); closeInset(); closeResults(); closeStats(); }
+    if (e.key === "Escape") { if (e.defaultPrevented) return; e.preventDefault(); backStep(); return; } // (as the back button)
+    if (pausedAt || !$("setup").hidden) return; // (the arrows: only in a game being played)
     if (e.key === "ArrowLeft") step(-1);
     if (e.key === "ArrowRight") step(1);
   });
@@ -3502,20 +3635,18 @@
       const region = REGIONS[q.get("region")] ? q.get("region") : "world";
       startGame("find", region, region === "world" ? q.get("view") || "globe" : "flat", isCountryMap(q.get("data")) ? q.get("data") : "world");
     } else {
-      // reopen where you left off: your last game starts behind the New game screen, ready to go
+      // the menu first (UX_PORT.md), over the world map with nothing to play; your settings as you left them
       if (prefs.borders === false) setBorders(false);
       if (prefs.terrain) setTerrainOn(true);
       const g = prefs.game || {};
       S.weak = !!g.weak; S.cd = !!g.cd; S.ut = g.ut !== false; S.timer = !!g.timer; S.paceFind = g.paceFind || 5; S.paceName = g.paceName || 10;
-      const region = REGIONS[g.region] ? g.region : "world";
-      const mode = ["find", "name", "findcap", "namecap", "findflag", "nameflag", "explore", "earth"].includes(g.mode) ? g.mode : "find";
-      const ready = startGame(mode, region, region === "world" ? (prefs.worldView === "flat" ? "flat" : "globe") : "flat", isCountryMap(g.data) ? g.data : "world");
+      const ready = startGame("explore", "world", prefs.worldView === "flat" ? "flat" : "globe", "world", { idle: true });
       Promise.resolve(ready).then(openSetup); // first screen: choose a game
     }
     if (q.get("terrain")) $("terrainBtn").click();
     if (q.get("at")) { const [lo, la, sp] = q.get("at").split(",").map(Number); main.lookAt(lo, la, sp, false); }
     GG.onSplashGone = () => { main.requestDraw(); if (resAfterSplash) { resAfterSplash = false; showReserves(); } };
-    if (GG.afterSplash) GG.afterSplash(() => { if (!$("setup").hidden) showData(); }); // (the Earth panel, kept back while the splash played)
+    if (GG.afterSplash) GG.afterSplash(() => { if (!$("setup").hidden) renderMenu(); }); // (the Earth panel, kept back while the splash played)
     GG.splashDone();
     let lastW = main.w;
     window.addEventListener("resize", () => {
