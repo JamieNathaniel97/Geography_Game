@@ -626,7 +626,7 @@
     const [noun] = words(cfg.region), mode = cfg.mode, find = SUBJ[mode] && ["find", "capital", "flag"].includes(mode);
     const needCap = SUBJ[mode] === "capital", needFlag = SUBJ[mode] === "flag";
     const pool = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!needCap || capOf(c)) && (!needFlag || !local || c.flagSrc));
-    R = { cfg, W, mode, find, noun, order: shuffle(pool.slice()), total: pool.length, idx: 0, nGood: 0, nBad: 0, state: {}, finished: false, selected: null, hinted: false, t0: Date.now(), sec };
+    R = { cfg, W, mode, find, noun, hints: 0, order: shuffle(pool.slice()), total: pool.length, idx: 0, nGood: 0, nBad: 0, state: {}, finished: false, selected: null, hinted: false, t0: Date.now(), sec };
     const title = `${game(mode).name} · ${place(cfg.region)[2]}`;
     const arrows = d => `<button type="button" class="rarrow" data-rstep="${d}" aria-label="${d < 0 ? "Previous" : "Next"} ${noun}">${d < 0 ? "‹" : "›"}</button>`;
     const stats = `<span class="rscore"></span><span class="rclock">0:00</span>`;
@@ -647,7 +647,8 @@
         <div class="rpstats"></div>
         <button type="button" class="go" data-rresume>▶ Resume</button>
         <button type="button" class="go ghost rpgive" data-rgiveup>Give up</button>
-        <p class="rpnote">Give up ends this game and goes back to the menu.</p></div></div>`;
+        <p class="rpnote">Give up ends this game and shows your score.</p></div></div>
+      <div class="rresults" hidden><div class="rpcard rrcard" role="dialog" aria-label="Results"></div></div>`;
     if (UX.current() !== "rgame") UX.go("rgame"); else window.scrollTo(0, 0);
     const map = R.map = new UX.Map2($(".rmap", sec), { region: cfg.region, pool: new Set(pool.map(c => c.iso)), simple: true, onPick: c => rTap(c) });
     await map.ready;
@@ -663,7 +664,7 @@
     const left = R.order.length, done = R.total - left;
     $(".rpstats", R.sec).innerHTML = `<div class="rpbar"><i style="width:${(100 * done / Math.max(1, R.total)).toFixed(1)}%"></i></div>
       <div class="rpnums"><span><b>${R.nGood}</b> / ${R.total} ${R.find ? `· ${R.nBad} wrong` : "named"}</span><span>⏱ ${fmtClock(rSecs())}</span></div>
-      <div class="rpleft">${left} ${left === 1 ? R.noun : words(R.cfg.region)[1]} to go</div>`;
+      <div class="rpleft">${left} ${left === 1 ? R.noun : words(R.cfg.region)[1]} to go${R.hints ? ` · 💡 ${R.hints} hint${R.hints === 1 ? "" : "s"} used` : ""}</div>`;
     $(".rpaused", R.sec).hidden = false; R.sec.classList.add("paused");
   }
   function rResume() {
@@ -671,7 +672,7 @@
     R.t0 += Date.now() - R.paused; R.paused = 0;
     $(".rpaused", R.sec).hidden = true; R.sec.classList.toggle("paused", false);
   }
-  function rGiveUp() { if (!R) return; clearInterval(R.clock); R.finished = true; R = null; UX.home("menu"); }
+  function rGiveUp() { if (!R || R.finished) return; rResume(); rFinish(true); }
   // the phone's back button pauses a game (a second back while paused does nothing: Resume or Give up)
   UX.backGuard = () => { if (UX.current() !== "rgame" || !R || R.finished) return false; rPause(); return true; };
   const target = () => (R && R.find && !R.finished ? R.order[R.idx] || null : null);
@@ -723,7 +724,7 @@
   }
   function rStep(d) { if (!R.find || R.order.length < 2) return; R.idx = (R.idx + d + R.order.length) % R.order.length; R.hinted = false; rShow(); }
   function rFinish(gaveUp) {
-    R.finished = true; clearInterval(R.clock);
+    R.finished = true; R.end = Date.now(); clearInterval(R.clock);
     if (gaveUp) R.order.forEach(c => { if (!R.state[c.iso]) { R.state[c.iso] = "bad"; R.map.set(c, "bad"); R.nBad++; } });
     if (R.mode === "nameflag") $$(".rgrid .fcard", R.sec).forEach(card => { if (card.classList.contains("good")) return; card.classList.add("bad"); const inp = $("input", card); if (inp) inp.replaceWith(Object.assign(document.createElement("div"), { className: "fname", textContent: R.W.byIso[card.dataset.iso].name })); });
     if (R.selected && R.state[R.selected.iso] !== "good") R.map.set(R.selected, R.state[R.selected.iso] || "");
@@ -731,6 +732,28 @@
     $("[data-rpause]", R.sec).hidden = true; $(".rmenu", R.sec).hidden = false; $("[data-ragain]", R.sec).hidden = false;
     $(".rtitle", R.sec).textContent = `Finished · ${place(R.cfg.region)[2]}`;
     rShow();
+    rResults(gaveUp);
+  }
+  // personal bests, per game and place, on this phone; a game with hints can't set one
+  const BESTKEY = "gqux2.mxbest";
+  const bests = () => { try { return JSON.parse(localStorage.getItem(BESTKEY)) || {}; } catch (e) { return {}; } };
+  function rResults(gaveUp) {
+    const secs = Math.round(((R.end = R.end || Date.now()) - R.t0) / 1000), pct = Math.round(100 * R.nGood / Math.max(1, R.total));
+    const named = !R.find, missed = R.total - R.nGood, key = `${R.mode}.${R.cfg.region}`, B = bests(), best = B[key] || 0;
+    const beat = R.nGood > best, newBest = beat && !R.hints && R.nGood > 0;
+    if (newBest) { B[key] = R.nGood; try { localStorage.setItem(BESTKEY, JSON.stringify(B)); } catch (e) { /* private mode */ } }
+    const what = named ? (R.mode === "nameflag" ? "flags named" : R.mode === "namecap" ? "capitals named" : `${words(R.cfg.region)[1]} named`) : "right first time";
+    const bestLine = newBest ? `<p class="rrbest">🎉 New personal best!</p>`
+      : beat && R.hints ? `<p class="rrnobest">No new personal best: hints were used${best ? ` (your best is ${best})` : ""}</p>`
+      : best ? `<p class="rrmuted">Your best: ${best} / ${R.total}</p>` : "";
+    $(".rrcard", R.sec).innerHTML = `<div class="rpeyebrow">${esc(game(R.mode).name)} · ${esc(place(R.cfg.region)[2])}</div>
+      <h2 class="rrtitle">${gaveUp ? "Game over" : pct === 100 ? "Perfect!" : "Finished!"}</h2>
+      <div class="rrscore"><b>${R.nGood} / ${R.total}</b><small>${what}</small></div>
+      <p class="rrdetail">${pct}% · ${missed} ${named ? "not named" : "missed"} · ${fmtClock(secs)}</p>
+      <p class="rrhints">💡 ${R.hints ? `${R.hints} hint${R.hints === 1 ? "" : "s"} used` : "No hints used"}</p>
+      ${bestLine}
+      <div class="rrbtns"><button type="button" class="go ghost" data-rreview>Review</button><button type="button" class="go" data-ragain>Play again</button><button type="button" class="go ghost" data-rmenu>Menu</button></div>`;
+    $(".rresults", R.sec).hidden = false;
   }
   // a typed name (or capital): taken as soon as it's right
   function rTyped(inp) {
@@ -747,7 +770,7 @@
   // South...), or else which way from the middle (the north-east...)
   function rHint() {
     const c = target(); if (!c || R.hinted) return;
-    R.hinted = true; $("[data-rhint]", R.sec).disabled = true;
+    R.hinted = true; R.hints++; $("[data-rhint]", R.sec).disabled = true;
     let where = "";
     if (!UX.localOf(R.cfg.region)) where = (c.info && c.info.sub) || (c.cont || [])[0] || "";
     else if (c.info && typeof c.info.region === "string" && c.info.region) where = "the " + c.info.region.replace(/^the /i, "");
@@ -771,6 +794,8 @@
     if (t.closest("[data-rresume]")) { rResume(); return; }
     if (t.closest("[data-rgiveup]")) { rGiveUp(); return; }
     if (t.closest("[data-ragain]")) { playReal(R.cfg); return; }
+    if (t.closest("[data-rreview]")) { $(".rresults", R.sec).hidden = true; return; } // the map, every one right or wrong: tap any to see it
+    if (t.closest("[data-rmenu]")) { UX.home("menu"); return; }
   }
   function onRgameInput(e) {
     const inp = e.target; if (!R || R.finished) return;

@@ -545,3 +545,16 @@ section[data-screen="rgame"].paused .rmap, section[data-screen="rgame"].paused .
 .rpcard .go { margin: 0; width: 100%; }
 .rpcard .rpgive { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 60%, transparent); }
 .rpnote { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+/* the completion card (as the app's results) */
+.rresults { position: absolute; inset: 0; z-index: 21; display: grid; place-items: center; padding: 20px; background: color-mix(in srgb, var(--bg) 45%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rrtitle { margin: 0; font: 700 28px var(--display); }
+.rrscore { display: flex; flex-direction: column; align-items: center; }
+.rrscore b { font: 800 48px/1 var(--display); font-variant-numeric: tabular-nums; }
+.rrscore small { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.rrdetail, .rrhints, .rrmuted { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 15px; }
+.rrhints { color: var(--fg); }
+.rrbest { margin: 0; font-weight: 700; color: var(--good); font-size: 17px; }
+.rrnobest { margin: 0; font-size: 14px; color: var(--flash); }
+.rrbtns { display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 8px; margin-top: 6px; }
+.rrbtns .go { margin: 0; min-height: 50px; padding: 0 6px; font-size: 16px; }
