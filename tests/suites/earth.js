@@ -7,8 +7,8 @@ T.run(async () => {
   const m = GG.debug.main, E = GG.Earth;
   $("menuBtn").click(); await W(300);
   $("setupTabs").querySelector('[data-v="earth"]').click(); await W(200);
-  T.eq("the Earth tab's title", $("setupTitle").textContent, "Earth");
-  T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("segData").hidden && $("worldPanel").hidden);
+  T.eq("the Earth tab is chosen", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");
+  T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("tabGame").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
   T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,straits,currents,winds,storms,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,basins,sealevel,glaciers,iceage");

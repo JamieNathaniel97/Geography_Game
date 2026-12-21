@@ -207,3 +207,15 @@ v114 + manifest, the full test run, and the clip re-record.
 
 **Tell the user when it's done**: History's old Give up (which showed the answer in "Which one?") is now the "Don't
 know" chip; the airport hint is once a question and counts as a hint; zoom shows only in scored map games.
+
+### Status: 2026-12-21, evening
+- app.js steps 1-11 are done (commit 21a26eae). The smoke test passes, and so does the whole quick suite except:
+  - **menu, fixes, back**: these tests still drive the old menu. Update them to the new ids: region tiles
+    `#regions [data-v]`, `#segData`, `#countryList .chead` / `.crow[data-v]`, Next and Start are `#startBtn`, games are
+    `#segGame` / `#segGame2 [data-v]`, `#stepBack`, `#optBtn`. back.js also needs: back in a game pauses, and the exit
+    message is in #menuToast when the menu is open.
+  - **files, sw**: the manifest is stale; `python tools/make_manifest.py` at release fixes them.
+- features, earth and airports tests are updated (moreTitle; the Earth tab; Pause, then Give up).
+- Next: those 3 suites; the new tests from step 12; check the demos (js/tutorials.js) still run; screenshots of every
+  menu page, the game, Pause and results in both themes (**nothing checked by eye yet**); then v114 + make_manifest +
+  the full run; re-record the clip.

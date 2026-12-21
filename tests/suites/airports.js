@@ -22,7 +22,7 @@ T.run(async () => {
   const second = Q().target, other = Q().order.find(c => c !== second && c.dot && d3.geoDistance(c.anchor, second.anchor) * 6371 > 300);
   await tapOn(other);
   T.eq("a tap on another airport is wrong", Q().state[second.iso], "bad");
-  $("giveup").click(); await W(200); $("giveup").click();
+  $("pauseBtn").click(); await W(200); $("giveup").click();
   await T.until(() => !$("results").hidden, 5000);
   T.check("the results show a list of the answers", !$("resultsList").hidden && $("resultsList").querySelectorAll(".rlrow").length === Q().total, $("resultsList").querySelectorAll(".rlrow").length + " rows");
   const rows = [...$("resultsList").querySelectorAll(".rlrow")];
