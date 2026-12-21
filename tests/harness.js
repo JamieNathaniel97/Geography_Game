@@ -48,10 +48,15 @@
       if (!$("setup").hidden) $("setupClose").click();
       await W(200);
     },
-    // a tap on the main map at screen point (x, y), relative to the canvas
+    // a tap on the main map at screen point (x, y), relative to the canvas. (Chrome rounds a made-up click's clientX/Y
+    // down to whole pixels, so where the canvas starts part-way through a pixel the tap landed up to 1 px off, and a
+    // point next to a border could open the neighbour: the exact point is set on the event, so where the map sits on
+    // the page can't change a test.)
     tap(x, y) {
       const m = GG.debug.main, r = m.canvas.getBoundingClientRect();
-      m.canvas.dispatchEvent(new MouseEvent("click", { clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+      const e = new MouseEvent("click", { clientX: r.left + x, clientY: r.top + y, bubbles: true });
+      Object.defineProperties(e, { clientX: { value: r.left + x }, clientY: { value: r.top + y } });
+      m.canvas.dispatchEvent(e);
     },
     // where a [lon, lat] is on screen (on a wrapping flat map: the copy that's on screen)
     screenOf(ll) {

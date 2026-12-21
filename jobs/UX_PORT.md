@@ -231,3 +231,17 @@ know" chip; the airport hint is once a question and counts as a hint; zoom shows
 - The "<country> menu" button also comes back after a country's second set (Belgium's regions, Spain's provinces) and
   after Learning mode's UK & Ireland countries view.
 - Then: the Learning clip re-recorded (both themes), CACHE v114 + make_manifest, the full test run.
+
+### Status: 2026-12-21, after the full run
+- v114 built (CACHE gaia-quest-v114, make_manifest), the Learning clip re-recorded (both themes): commit 2f17d717.
+- The first full run: 3970 passed, 4 failed. **perf startup** fails on main too (1554 ms on main against its 781 ms
+  baseline: this machine, not the port). **maps:cn (Hebei > Beijing) and maps:kg (Vorukh > Batken Region)** were the
+  tests, not the map: Chrome rounds a made-up click's clientX/Y down to whole pixels, and the new top row and box
+  moved the map's canvas to another fraction of a pixel (top 82.58 px on main, 155.55 px now), so the test's tap
+  landed up to 1 px off. Hebei's anchor and the Vorukh point are both less than half a pixel from a border at the
+  whole-map view; at the exact points the map gives the right answers on both versions (same lon/lat, same part:
+  mapview.js and the data are unchanged). Fix: tests/harness.js T.tap sets the exact point on the event.
+- Seen while checking: in Learning mode (and every game) on a phone the new top row and box take 156 px at the top
+  (was 83 px), so the map's area is 73 px shorter. Wide maps keep their scale (centred lower); tall ones (Chile...)
+  are drawn about 10% smaller on a 390x844 phone. That's the approved M+ layout (the box at the top), but tell the user.
+- Then: the second full run (with the exact taps); the user's review; nothing merged or pushed until "go".
