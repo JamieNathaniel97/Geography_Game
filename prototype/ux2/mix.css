@@ -455,3 +455,14 @@ section[data-screen="games"] { padding-bottom: 110px; }
 .ccard.all { justify-content: center; } .ccard .allic { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: color-mix(in srgb, var(--accent) 20%, transparent); color: var(--accent); font-size: 22px; font-weight: 800; }
 .sheet.tall { max-height: 88vh; overflow: auto; }
 .sheet.tall .cpick { margin: 0; }
+
+/* the chosen country (toggle and search layouts): a chip you can clear */
+.cchip { display: inline-flex; align-items: center; gap: 8px; margin: 0 16px 10px; padding: 4px 4px 4px 6px; border-radius: 999px; border: 2px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--panel)); }
+.cchip .cflag { width: 30px; height: 20px; object-fit: cover; border-radius: 3px; }
+.cchip b { font-size: 15px; }
+.cchip .cx { display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--fg) 12%, transparent); color: var(--fg); font-size: 20px; line-height: 1; padding: 0; }
+/* continents that fold */
+.chead { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: color-mix(in srgb, var(--panel) 70%, transparent); color: var(--fg); text-align: left; }
+.chead b { flex: 1; font-size: 16px; } .chead small { color: var(--muted); font-weight: 700; font-size: 13px; }
+.chead i { font-style: normal; font-size: 22px; color: var(--muted); transition: transform .15s; } .chead.open i { transform: rotate(90deg); }
+.cgrp { display: flex; flex-direction: column; gap: 6px; padding: 0 0 6px 8px; }
