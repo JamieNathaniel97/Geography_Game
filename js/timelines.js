@@ -2,6 +2,8 @@
 // data/timelines/ (tools/build_timelines.py; data/timelines/index.json lists them all):
 //   "parts" a country map's own parts forming, joining, splitting and merging, year by year (the US statehood timeline,
 //           Australia, Brazil, Nigeria's state splits): each part's unit at a year; borders only between different units
+//           (with "subs": parts made of sub-parts that moved between units on their own, the Philippines' provinces
+//           between its regions: each sub-part's unit, and the borders between sub-parts in different units)
 //   "land"  land a country held, drawn on its own map (Russia's timeline): pieces with the years they were held
 //   "story" a guided story on the time machine's world map (js/timemachine.js): the camera moves between moments, a
 //           caption for each, markers (battles, a white flag, a radiation symbol...), the states of the story in their
@@ -55,11 +57,17 @@
   let boxCrop = null, boxFitted = false;
   const borderCache = new Map();
   const changesOf = c => (T && T.parts && c ? T.parts[c.id] || T.parts[c.iso] : undefined);
+  // a part made of sub-parts that moved between units on their own (the Philippines' regions, whose provinces moved
+  // between regions): its sub-parts' ids, or null. T.subs = {id: {p: part id, n: name, ch: [[year, unit], ...]}}
+  const subsOf = c => (T && T.subsBy && c ? T.subsBy[c.id] || T.subsBy[c.iso] || null : null);
+  const kindOf = u => (u === null ? "unformed" : u === "#sea" ? "sea" : u[0] === "~" ? "other" : "formed");
   // "formed", "unformed" (not yet formed: the sand colour), "other" (another country's then), "sea" (under the sea then)
+  // (a part with sub-parts: formed if any of them is)
   function stateOf(c, y = year) {
+    const subs = subsOf(c);
+    if (subs) { const st = subs.map(s => kindOf(unitAt(T.subs[s].ch, y))); return st.includes("formed") ? "formed" : st[0]; }
     const ch = changesOf(c); if (!ch) return "formed";
-    const u = unitAt(ch, y);
-    return u === null ? "unformed" : u === "#sea" ? "sea" : u[0] === "~" ? "other" : "formed";
+    return kindOf(unitAt(ch, y));
   }
   // the unit a part is in (parts in the same unit have no border between them); null: not formed
   function unitKey(c, y = year) {
@@ -89,7 +97,13 @@
     const test = (a, b) => { const ua = unitKey(a, y), ub = unitKey(b, y); return ua !== ub && (ua !== null || ub !== null); };
     const extra = (T.lines || []).filter(([a, b]) => a <= y && y < b).flatMap(([, , g]) => lineCoords(g));
     let base;
-    if (geo.bordersWhere) base = geo.bordersWhere(test);
+    if (T.subpairs) { // (sub-parts: the borders between sub-parts in different units, which include the parts' own)
+      const uk = id => {
+        const s = T.subs[id]; if (!s) return unitKey(geo.byIso[id], y);
+        const u = unitAt(s.ch, y); return u === "@" ? "@" + s.p : u;
+      };
+      base = { type: "MultiLineString", coordinates: T.subpairs.filter(([a, b]) => { const ua = uk(a), ub = uk(b); return ua !== ub && (ua !== null || ub !== null); }).flatMap(([, , g]) => lineCoords(g)) };
+    } else if (geo.bordersWhere) base = geo.bordersWhere(test);
     else if (T.pairs) {
       const by = id => geo.byIso[id];
       base = { type: "MultiLineString", coordinates: T.pairs.filter(([a, b]) => test(by(a), by(b))).flatMap(([, , g]) => lineCoords(g)) };
@@ -145,7 +159,7 @@
     }
     $("tlLabel").innerHTML = labelParts(y);
     const geo = api.geo();
-    if (y >= T.max || !(geo.bordersWhere || T.pairs)) main.setBordersOverride(null);
+    if (y >= T.max || !(geo.bordersWhere || T.pairs || T.subpairs)) main.setBordersOverride(null);
     else {
       if (!borderCache.has(y)) borderCache.set(y, bordersAt(y));
       main.setBordersOverride(borderCache.get(y));
@@ -186,6 +200,10 @@
     try { t = await TL.load(item.id); } catch (e) { return null; }
     if (seq !== openSeq || api.mapKey() !== map) return null;
     T = t;
+    if (T.subs && !T.subsBy) { // (each part's sub-parts, once per file)
+      T.subsBy = {};
+      Object.entries(T.subs).forEach(([id, s]) => (T.subsBy[s.p] = T.subsBy[s.p] || []).push(id));
+    }
     if (T.kind === "land") histFC = { type: "FeatureCollection", features: T.pieces.features, today: T.today };
     if (T.box && !api.main.crop) { api.main.setCrop(T.box, false); boxCrop = api.main.crop; }
     $("timeline").hidden = false;
@@ -233,19 +251,46 @@
       note: T.note || "",
     });
   }
+  // the unformed text, for a card's note: it keeps its capitals after the first letter ("outside the colonies and Boer
+  // republics")
+  const unformedText = () => { const unf = T.unformed || "Not yet formed"; return unf[0].toLowerCase() + unf.slice(1); };
+  // what a unit was, for a card's note: "part of X", "X (not part of the country then)", "not yet formed"...
+  function unitWhat(u, never) {
+    return u === null ? unformedText() : u === "#sea" ? "under the sea"
+      : u[0] === "~" ? `${unitName(u)} (not part of ${T.who || "the country"}${never ? "" : " then"})` : `part of ${unitName(u)}`;
+  }
+  const andList = ns => (ns.length < 2 ? ns.join("") : `${ns.slice(0, -1).join(", ")} and ${ns[ns.length - 1]}`);
+  // a part with sub-parts: which of them were where ("Abra, Benguet and Mountain Province were in Region I (Ilocos);
+  // Apayao, Ifugao and Kalinga in Region II (Cagayan Valley)"), leaving out those already in the part's own unit
+  // (T.self[part]); "part of X" when all of them were in one other unit
+  function subsNote(c, subs) {
+    const self = T.self ? T.self[c.id] || T.self[c.iso] : undefined, groups = new Map();
+    for (const s of subs) {
+      const u = unitAt(T.subs[s].ch, year), k = u === "@" ? self : u;
+      if (k === self) continue;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(T.subs[s].n);
+    }
+    if (!groups.size) return "";
+    const [[k0, n0]] = groups;
+    if (groups.size === 1 && n0.length === subs.length) return unitWhat(k0, false);
+    return [...groups].map(([k, ns], i) => {
+      ns.sort((a, b) => a.localeCompare(b));
+      const where = k === null ? unformedText() : k === "#sea" ? "under the sea" : `in ${unitName(k)}`;
+      return `${andList(ns)}${i ? "" : ns.length > 1 ? " were" : " was"} ${where}`;
+    }).join("; ");
+  }
   // the note on a part's card while a parts timeline shows an earlier year: what it was part of then
   function cardNote(c) {
     if (!partsOn()) return "";
+    const esc = api.esc, subs = subsOf(c);
+    if (subs) { const what = subsNote(c, subs); return what ? `<p class="lcnote tlnote">In ${year}: ${esc(what)}</p>` : ""; }
     const ch = changesOf(c); if (!ch) return "";
-    const u = unitAt(ch, year), esc = api.esc;
+    const u = unitAt(ch, year);
     if (u === "@") return ""; // (itself then too: nothing to say)
-    // (a part whose last unit is another country's never joined: Lesotho and Eswatini on South Africa's map; and the
-    // unformed text keeps its capitals after the first letter: "outside the colonies and Boer republics")
+    // (a part whose last unit is another country's never joined: Lesotho and Eswatini on South Africa's map)
     const last = ch[ch.length - 1][1], never = typeof last === "string" && last[0] === "~";
-    const unf = T.unformed || "Not yet formed";
-    const what = u === null ? unf[0].toLowerCase() + unf.slice(1) : u === "#sea" ? "under the sea"
-      : u[0] === "~" ? `${unitName(u)} (not part of ${T.who || "the country"}${never ? "" : " then"})` : `part of ${unitName(u)}`;
-    return `<p class="lcnote tlnote">In ${year}: ${esc(what)}</p>`;
+    return `<p class="lcnote tlnote">In ${year}: ${esc(unitWhat(u, never))}</p>`;
   }
   $("tlRange").addEventListener("input", e => { if (!T) return; stopTimer(); setYear(+e.target.value); });
   $("tlPrev").onclick = () => { if (!T) return; stopTimer(); const y = stepYears().filter(v => v < year).pop(); setYear(y || T.min); };
@@ -276,7 +321,12 @@
     hides: c => partsOn() && stateOf(c) !== "formed",
     // a part that changed in the year shown (highlighted), and is a part of the country in it (not one that left it, or
     // became a territory: Mexico's)
-    isNew: c => { if (!partsOn()) return false; const ch = changesOf(c); return !!ch && ch.some(([a]) => a === year) && stateOf(c) === "formed"; },
+    isNew: c => {
+      if (!partsOn()) return false;
+      const subs = subsOf(c);
+      if (subs) return subs.some(s => T.subs[s].ch.some(([a]) => a === year)) && stateOf(c) === "formed";
+      const ch = changesOf(c); return !!ch && ch.some(([a]) => a === year) && stateOf(c) === "formed";
+    },
     // the colour key a part is drawn in, or null for its usual one
     fill: c => { if (!partsOn()) return null; const s = stateOf(c); return s === "unformed" ? "unformed" : s === "other" ? "terr" : s === "sea" ? "sea" : null; },
     historyCard, cardNote, setYear: y => T && setYear(y), stepYears: () => (T ? stepYears() : []),

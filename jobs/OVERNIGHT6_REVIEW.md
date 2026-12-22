@@ -1153,6 +1153,37 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
 - **T2 UAE: today's borders throughout, as the note says.** Some came much later: Dubai and Abu Dhabi fought over
   theirs in 1947–1948 and settled it only in 1979, and Abu Dhabi's border with Saudi Arabia dates from the 1974 Treaty
   of Jeddah. Neither is shown.
+- **T2 Philippines (regions): the laws are followed where the regions' articles disagree, 1990–2001.** Executive Order
+  429 (1990) put Lanao del Norte in Region IX and South Cotabato in Region XII. The "Northern Mindanao" and
+  "Soccsksargen" articles keep Lanao del Norte in XII until 2001, and "South Cotabato", "Davao Region" and
+  "Soccsksargen" keep South Cotabato in XI. Republic Act 7901 (1995) moved Sultan Kudarat to Region XI (the list in
+  "Regions of the Philippines" says XII), and Republic Act 8744 (1998) moved it back. The alternative is to follow the
+  articles.
+- **T2 Philippines (regions): today's regions light up when any of their provinces moves,** because the map's parts are
+  today's regions. In 1990, Northern Mindanao lights up because Misamis Occidental and Lanao del Norte, drawn in it, moved
+  to Region IX; the Zamboanga Peninsula, which gained them, doesn't. The card says where each province was. Provinces
+  made later are drawn in the region of the province they came from (Aurora in Quezon's until 2002, Sarangani in South
+  Cotabato's). The alternative is to light up the region a province joined, which isn't a part of the map.
+- **T2 Philippines (regions): left out or simplified.**
+  - Region IX's two sub-regions of 1975–1989 (IX-A: Basilan, Sulu and Tawi-Tawi; IX-B: the Zamboangas) aren't drawn,
+    and the autonomous status of Regions IX and XII (from 1975) isn't mentioned.
+  - Southern Tagalog is "Region IV" throughout 1972–2002. In 1976–1978 Metro Manila was Region IV and Southern Tagalog
+    Region IV-A.
+  - Metro Manila was created in 1975 but is drawn as a region from 1976. Its four districts are one province.
+  - Cities that moved on their own aren't shown: Marawi and Iligan. Cotabato City and Isabela City are, because the map
+    has them as units.
+  - Cards give each region its first name, with its later name in brackets ("Region IX (Western Mindanao, the
+    Zamboanga Peninsula from 2001)").
+- **T2 Philippines (regions): the ARMM is dated 1989,** the year of its law (1 August) and its plebiscite (November). It
+  was inaugurated on 6 November 1990. The alternative is 1990.
+- **T2 Philippines (regions): Palawan's move of 2005 is only in a caption.** Executive Order 429 of 2005 moved it to
+  Western Visayas (23 May), and Administrative Order 129 put the move on hold (19 August), so the map keeps it in
+  Mimaropa.
+- **T2 Philippines (regions): it runs to 2025, not the plan's 2019,** because a parts timeline's last stop shows the
+  map as it is today. Ending in 2019 would show Bangsamoro's start with Sulu already outside it and the Negros Island
+  Region already back. Sulu is "no region" from the Supreme Court's ruling (9 September 2024) to Executive Order 91 (30
+  July 2025), which put it in the Zamboanga Peninsula. The Negros Island Region ran from 2015 to 2017 and came back in
+  2024. The alternative is to end in 2019.
 
 ## Waiting for data
 
@@ -1955,3 +1986,35 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   no, yes) and the Fujairah–Sharjah border in 1890, 1901 and 1960 (no, yes, yes); Dubai and Sharjah keeping their
   border in 1971; card notes on Ras Al Khaimah (1860, 1890, 1910), Fujairah (1890, 1950) and Dubai (1900, 1971); the
   flags of 1892, 1968 and 1971 and none in 1900; every caption fitting.
+
+### T2 the Philippines (2026-12-22)
+
+- **Parts timeline `ph`, "How the Philippines' regions formed"** (`tools/timelines/ph.py`, 10 KB, 17 stops, 1972–2025),
+  on the Philippines' own map: the 11 regions of 1972, Pangasinan moving to Ilocos (1973), Region XII and Metro Manila
+  (1975, 1976), the Cordillera (1987), the ARMM (1989), Mindanao regrouped (1990), Caraga and Sultan Kudarat (1995,
+  1998), Basilan in the ARMM and the regions renamed (2001), Calabarzon and Mimaropa (2002), Palawan's move put on hold
+  (2005), the Negros Island Region (2015–2017, and back in 2024), Bangsamoro (2019) and Sulu (2024, 2025). Its span,
+  the laws it follows and what it leaves out are under Decisions.
+- **New in the engine: provinces that move between regions** (`SUBS` in a parts timeline's module; `subs`, `self` and
+  `subpairs` in its JSON). The map's parts are today's 18 regions, but the regions were remade from whole provinces, so
+  the timeline lists the map's 84 provinces (geoBoundaries' 87, with Metro Manila's four districts as one) and the
+  region each was in, year by year. The build cuts each region into its provinces (`tlkit.cut_subparts`) and keeps the
+  line between each pair of neighbouring provinces (`tlkit.near_borders`). The app then draws a line wherever two
+  neighbours were in different regions that year, lights up a region when any of its provinces moved, and the region's
+  card says where its provinces were ("In 1980: Abra, Benguet and Mountain Province were in Region I (Ilocos); Apayao,
+  Ifugao and Kalinga in Region II (Cagayan Valley)"). Timelines without `SUBS` work as before, and their tests pass.
+- No flags: a region isn't a state.
+- Facts from "Regions of the Philippines" and 10 other English Wikipedia articles, and four laws (Executive Orders 429
+  and 36, Republic Acts 7901 and 8744, as the Lawphil Project has them), read 2026-12-22 and listed in the file's
+  docstring. The provinces' shapes are geoBoundaries' (CC BY 3.0 IGO, already a source), as is the map's.
+- **Checked** with screenshots of all 17 stops, zoomed in on Mindanao for 1975, 1989, 1990 and 2001, and taps on the
+  Cordillera (1980), Soccsksargen (1996) and the Zamboanga Peninsula (2024). Fix: the first 1990 test expected the
+  Zamboanga Peninsula to light up. It doesn't, because the provinces that moved into Region IX are drawn where they are
+  today (see Decisions), so the test was corrected.
+- **Tests:** `timelines` 362/362 (files 8/8); `stories` 340/340 and `smoke` 24/24 with the engine change, before a last
+  tidy of its code. New: the 1987 caption; 84 provinces in 18 regions; the lines between Abra and Ilocos Sur (1980,
+  1990), Abra and Kalinga (1980, 1990), Pangasinan and Tarlac (1972, 1973), Aurora and Quezon (2001, 2002), the two
+  Lanaos (1972, 1980, 1990, 2010), Sultan Kudarat and Cotabato (1990, 1996, 1999), Cotabato City and Maguindanao (1980,
+  2010, 2019) and the two Negros provinces (2014, 2015, 2017, 2024); the regions that light up in 1990; card notes on
+  the Cordillera (1980), Ilocos (1972), Central Luzon (1990), Calabarzon (1980), Northern Mindanao (1980), Soccsksargen
+  (1996, and none in 2010) and the Zamboanga Peninsula (2024); every caption fitting.

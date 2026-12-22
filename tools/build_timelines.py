@@ -21,6 +21,11 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
           PAIRS  True to work out the borders between the map's parts (a map whose file has no border pairs)
           LINES  [(from, to, line)] (or a function giving them): extra borders drawn in those years, inside a part
                  (Baden-Württemberg's three Länder of 1945–1952, divided Berlin)
+          SUBS   for a map whose parts' own pieces moved between units (the Philippines' provinces between its
+                 regions): {sub id: (part id, name, [(year, unit), ...])}, each sub-part's units as PARTS gives a part's
+                 (keys of UNITS; "@" = its part's own unit), with PARTS = {}. Then SELF {part id: unit key}: the unit a part
+                 is in today (its card has no note while all its sub-parts are in it), and sub_shapes(): {sub id: shape},
+                 cut to the map's parts (tlkit.cut_subparts), for the borders between sub-parts (tlkit.near_borders)
   land:   PIECES  from tlkit.piece(...) (base=1: the country's own land, whose taps go to the map's part under it),
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
                  PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
@@ -78,7 +83,7 @@ def check(m, d):
         errs.append("stops out of order")
     if any(y < d["min"] or y > d["max"] for y in ys):
         errs.append("a stop outside MIN..MAX")
-    if d.get("parts"):
+    if d.get("parts") or d.get("subs"):
         P = tlkit.map_parts(d["map"])
         for pid, ch in d["parts"].items():
             if pid not in P:
@@ -88,8 +93,25 @@ def check(m, d):
             for y, u in ch:
                 if u and u not in ("@", "#sea") and u.lstrip("~") not in d.get("units", {}):
                     errs.append(f"{pid}: unknown unit {u}")
+        for sid, s in d.get("subs", {}).items():
+            if s["p"] not in P:
+                errs.append(f"sub {sid}: no part {s['p']} on the map {d['map']}")
+            ch = s["ch"]
+            if [c[0] for c in ch] != sorted(c[0] for c in ch):
+                errs.append(f"sub {sid}: changes out of order")
+            for y, u in ch:
+                if u and u not in ("@", "#sea") and u.lstrip("~") not in d.get("units", {}):
+                    errs.append(f"sub {sid}: unknown unit {u}")
+        if d.get("subs"):
+            have = {s["p"] for s in d["subs"].values()}
+            mine = {p for p in P if not p.startswith("T-")}
+            if have != mine:
+                errs.append(f"sub-parts cover {sorted(have)}, the map's parts are {sorted(mine)}")
+            for p, u in d.get("self", {}).items():
+                if u not in d.get("units", {}):
+                    errs.append(f"self {p}: unknown unit {u}")
         if d.get("stops") and not d.get("count"):
-            years = sorted({c[0] for ch in d["parts"].values() for c in ch})
+            years = sorted({c[0] for ch in d["parts"].values() for c in ch} | {c[0] for s in d.get("subs", {}).values() for c in s["ch"]})
             missing = [y for y in years if y not in ys and d["min"] <= y <= d["max"]]
             if missing:
                 errs.append(f"no caption for the change years {missing}")
@@ -127,6 +149,10 @@ def build(tid):
             d["pairs"] = tlkit.shared_borders(tlkit.map_parts(m.MAP))
         if hasattr(m, "LINES"):
             d["lines"] = [[a, b, g] for a, b, g in (m.LINES() if callable(m.LINES) else m.LINES)]
+        if hasattr(m, "SUBS"):
+            d["subs"] = {sid: {"p": p, "n": n, "ch": [list(c) for c in ch]} for sid, (p, n, ch) in m.SUBS.items()}
+            d["self"] = dict(m.SELF)
+            d["subpairs"] = tlkit.near_borders(m.sub_shapes())
     if m.KIND != "parts":
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])

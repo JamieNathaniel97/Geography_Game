@@ -371,6 +371,55 @@ T.run(async () => {
     T.check("every UAE caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(1972);
+  // the Philippines': a parts timeline whose provinces (sub-parts) move between regions, 1972–2025: a border wherever
+  // two neighbouring provinces were in different regions, and a region's card saying where its provinces were
+  T.eq("Philippines 1987", await label("ph", 1987), "1987 The Cordillera Administrative Region is formed from Ilocos and Cagayan Valley");
+  {
+    const t = TL.bar.data;
+    T.eq("Philippines: 84 provinces in 18 regions", `${Object.keys(t.subs).length} in ${new Set(Object.values(t.subs).map(s => s.p)).size}`, "84 in 18");
+    const drawn = (y, a, b) => {
+      TL.bar.setYear(y);
+      const p = t.subpairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)); if (!p) return "no pair";
+      const g = p[2], first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
+      return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first) ? "yes" : "no";
+    };
+    T.eq("Philippines: Abra–Ilocos Sur in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Ilocos Sur")).join(" "), "no yes");
+    T.eq("Philippines: Abra–Kalinga in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Kalinga")).join(" "), "yes no");
+    T.eq("Philippines: Pangasinan–Tarlac in 1972 and 1973", [1972, 1973].map(y => drawn(y, "Pangasinan", "Tarlac")).join(" "), "no yes");
+    T.eq("Philippines: Aurora–Quezon in 2001 and 2002", [2001, 2002].map(y => drawn(y, "Aurora", "Quezon")).join(" "), "no yes");
+    T.eq("Philippines: Lanao del Norte–Lanao del Sur in 1972, 1980, 1990 and 2010",
+      [1972, 1980, 1990, 2010].map(y => drawn(y, "Lanao del Norte", "Lanao del Sur")).join(" "), "no no yes yes");
+    T.eq("Philippines: Sultan Kudarat–Cotabato in 1990, 1996 and 1999",
+      [1990, 1996, 1999].map(y => drawn(y, "Sultan Kudarat", "Cotabato")).join(" "), "no yes no");
+    T.eq("Philippines: Cotabato City–Maguindanao in 1980, 2010 and 2019",
+      [1980, 2010, 2019].map(y => drawn(y, "Cotabato City", "Maguindanao")).join(" "), "no yes no");
+    T.eq("Philippines: Negros Occidental–Negros Oriental in 2014, 2015, 2017 and 2024",
+      [2014, 2015, 2017, 2024].map(y => drawn(y, "Negros Occidental", "Negros Oriental")).join(" "), "yes no yes no");
+    TL.bar.setYear(1990);
+    // (1990: Misamis Occidental and Lanao del Norte to Region IX, South Cotabato and Sarangani to XII, Surigao del Sur to
+    // XI; drawn in today's Northern Mindanao, Soccsksargen and Caraga, so those light up; the Zamboanga Peninsula doesn't)
+    const lit = ["PH-09", "PH-10", "PH-12", "PH-13", "PH-14", "PH-01"].filter(id => TL.bar.isNew(GG.debug.geo.byIso[id]));
+    T.eq("Philippines 1990: the regions whose provinces moved light up", lit.join(" "), "PH-10 PH-12 PH-13");
+  }
+  T.eq("Philippines 1980: a tap on the Cordillera", await noteAt(1980, [120.8, 17.5]),
+    "Cordillera | In 1980: Abra, Benguet and Mountain Province were in Region I (Ilocos); Apayao, Ifugao and Kalinga in Region II (Cagayan Valley)");
+  T.eq("Philippines 1972: a tap on the Ilocos Region", await noteAt(1972, [120.4, 15.9]), "Ilocos Region | In 1972: Pangasinan was in Region III (Central Luzon)");
+  T.eq("Philippines 1990: a tap on Central Luzon", await noteAt(1990, [121.6, 15.8]), "Central Luzon | In 1990: Aurora was in Region IV (Southern Tagalog)");
+  T.eq("Philippines 1980: a tap on Calabarzon", await noteAt(1980, [121.6, 14.0]), "Calabarzon | In 1980: part of Region IV (Southern Tagalog)");
+  T.eq("Philippines 1980: a tap on Northern Mindanao", await noteAt(1980, [123.9, 8.0]), "Northern Mindanao | In 1980: Lanao del Norte was in Region XII (Central Mindanao, Soccsksargen from 2001)");
+  T.eq("Philippines 1996: a tap on Soccsksargen", await noteAt(1996, [124.85, 6.4]), "Soccsksargen | In 1996: Sultan Kudarat was in Region XI (Southern Mindanao, the Davao Region from 2001)");
+  T.eq("Philippines 2010: a tap on Soccsksargen", await noteAt(2010, [124.85, 6.4]), "Soccsksargen | (no note)");
+  T.eq("Philippines 2024: a tap on the Zamboanga Peninsula", await noteAt(2024, [121.0, 6.0]),
+    "Zamboanga Peninsula | In 2024: Sulu was in no region (out of Bangsamoro by a Supreme Court ruling in September 2024, until July 2025)");
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Philippines caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2025);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

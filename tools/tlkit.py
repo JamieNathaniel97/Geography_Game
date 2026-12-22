@@ -335,6 +335,77 @@ def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "
     return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g, nd)}
 
 
+def cut_subparts(m, path, field, groups):
+    """{sub-part name: shape} for a parts timeline's sub-parts (SUBS: provinces that moved between a map's regions): each
+    one's own shape, from a GeoJSON file of them (its name in `field`), cut to its part on the map m (groups: {part id:
+    [names]}). The bits of a part that none of its sub-parts covers (the map's coast and borders were fitted and
+    simplified; the file's weren't) go to the sub-part they share the longest border with, so that the sub-parts tile
+    their part and the borders between them meet the map's own borders."""
+    fc = json.loads(pathlib.Path(path).read_text(encoding="utf8"))
+    names_all, geoms = [], []
+    for f in fc["features"]:
+        names_all.append(f["properties"][field])
+        geoms.append(polygonal(shape(f["geometry"]).buffer(0)))
+    # (simplified together, so neighbours keep one border: the file's detail is far finer than any map draws)
+    geoms = list(shapely.coverage_simplify(shapely.GeometryCollection(geoms).geoms, 0.001))
+    raw = {}
+    for n, g in zip(names_all, geoms):
+        g = polygonal(g.buffer(0))
+        raw[n] = union(raw[n], g) if n in raw else g
+    P = map_parts(m)
+    out = {}
+    for pid, names in groups.items():
+        missing = [n for n in names if n not in raw]
+        if missing:
+            raise KeyError(f"{path}: no {missing}")
+        R = P[pid].buffer(0)
+        pieces = {n: polygonal(raw[n].intersection(R)) for n in names}
+        bnd = {n: pieces[n].boundary for n in names}
+        rest = polygonal(R.difference(unary_union(list(pieces.values()))))
+        extra = {n: [] for n in names}
+        for g in getattr(rest, "geoms", [rest]):
+            if g.is_empty or g.area < 1e-12:
+                continue
+            gb = g.buffer(1e-6)
+            touch = {n: gb.intersection(bnd[n]).length for n in names if gb.intersects(bnd[n])}
+            if touch and max(touch.values()) > 0:
+                best = max(touch, key=touch.get)
+            else:
+                p = g.representative_point()
+                best = min(names, key=lambda n: p.distance(bnd[n]))
+            extra[best].append(g)
+        for n in names:
+            if extra[n]:
+                pieces[n] = polygonal(unary_union([pieces[n]] + extra[n]))
+        out.update(pieces)
+    return out
+
+
+def near_borders(parts, eps=1e-5, tol=0.002, nd=3):
+    """[[a, b, lines]] for every pair of shapes that meet, as shared_borders gives, but found within eps degrees rather
+    than exactly (shapes cut by cut_subparts share their borders to within rounding, not vertex for vertex), and
+    simplified (tol degrees)."""
+    ids = sorted(parts)
+    tree = shapely.STRtree([parts[i] for i in ids])
+    out = []
+    for a in ids:
+        ga = parts[a]
+        for m in tree.query(ga.buffer(eps)):
+            b = ids[m]
+            if b <= a:
+                continue
+            line = ga.boundary.intersection(parts[b].buffer(eps))
+            ls = [x for x in getattr(line, "geoms", [line]) if x.geom_type in ("LineString", "MultiLineString")]
+            if not ls:
+                continue
+            merged = shapely.line_merge(unary_union(ls))
+            if merged.is_empty or merged.length < 1e-3:
+                continue
+            merged = merged.simplify(tol)
+            out.append([a, b, rounded(merged, nd)])
+    return out
+
+
 def shared_borders(parts, nd=3):
     """[[a, b, lines]] for every pair of parts that share a border (for a parts timeline on a map with no border pairs of
     its own: only the borders between parts in different units are drawn)."""
