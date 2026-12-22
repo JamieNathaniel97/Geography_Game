@@ -92,7 +92,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     </div>
     <div class="credit" id="resCredit" hidden>Reservations: US Census Bureau.</div>
     <div class="credit" id="mapCredit" hidden></div>
-    <div class="credit" id="tmCredit" hidden>Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0). Approximate, especially before 1500.</div>
+    <div class="credit" id="tmCredit" hidden>Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0). Approximate, especially before 1500; the movement between dates is illustrative.</div>
     <div class="flagpanel" id="flagPanel" hidden>
       <div class="rowpick"><span>Flags per row</span>
         <div class="seg" id="segPerRow"><button data-v="3" type="button">3</button><button data-v="4" type="button">4</button><button data-v="5" type="button">5</button><button data-v="6" type="button">6</button><button data-v="7" type="button">7</button></div>
@@ -136,8 +136,14 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <input type="range" id="tmRange" min="0" max="1000" step="1" value="880" aria-label="Year">
           <button class="btn tlstep" id="tmNext" type="button" aria-label="Next change">›</button>
         </div>
-        <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button></div>
+        <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button><button class="chip" id="tmFollow" type="button" aria-haspopup="dialog">Follow an empire</button><button class="chip" id="tmReplay" type="button" hidden>↻ Replay</button><button class="chip" id="tmAll" type="button" hidden>✕ All empires</button></div>
       </div>
+    </div>
+    <!-- one empire alone, from its birth to its end: search every state, or pick one of the featured empires -->
+    <div class="tmpicker" id="tmPicker" role="dialog" aria-label="Follow an empire" hidden>
+      <div class="lphead"><span>Follow an empire</span><button class="btn lpclose" id="tmPickClose" type="button" aria-label="Close">✕</button></div>
+      <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">
+      <div class="tmlist" id="tmList"></div>
     </div>
     <!-- games on the time machine's map (js/tmgames.js): the question, the score, the choices -->
     <div class="timeline tqbar" id="tqBar" hidden>
@@ -189,6 +195,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         </div>
       </div>
       <dl class="lcfacts" id="lcMain"></dl>
+      <div class="lcfollow" id="lcFollow"></div><!-- the time machine: follow this empire alone (js/timemachine.js) -->
       <div class="lcmore" id="lcMore" hidden></div>
       <button class="linkbtn lcmorebtn" id="lcMoreBtn" type="button" aria-expanded="false">More facts</button>
     </div>
@@ -434,6 +441,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <p>At the end, <b>Review</b> shows every answer: tap any country to see its name, in dark green (right) or dark red (missed).</p></section>
       <section><h3>Learn</h3>
         <p>Learning mode has no score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
+      <section><h3>Time machine</h3>
+        <p>The world's states and empires in any year from 3000 BC (<b>More games</b>, History). Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move. Tap a state for its card: the button beside ✕ folds it away to just its name. <b>Follow an empire</b> (or the button on its card) shows one empire alone, from its birth to its end.</p></section>
       <section><h3>Earth</h3>
         <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>

@@ -21,8 +21,15 @@ T.run(async () => {
   const D = await (await fetch("data/hist-countries.json")).json();
   for (const [y, lo, hi] of [[1914, 50, 65], [1938, 65, 80], [1960, 100, 125]])
     T.check(`${y} has a fair number of sovereign states (${D.years[y].states.length})`, D.years[y].states.length >= lo && D.years[y].states.length <= hi);
+  // each year's own borders, and every shape the right way round (a reversed one is the whole world but itself)
+  for (const y of [1914, 1938, 1960]) {
+    const L = await GG.loadHistCountries(GG.debug.geo, y), bad = L.countries.filter(c => { const f = L.f50.find(q => q.id === c.id && q.c === c); return !f || d3.geoArea(f) > 3; });
+    T.check(`${y} has its borders (${L.borders50.coordinates.length} lines)`, L.borders50.coordinates.length > 200 && L.borders110 === L.borders50);
+    T.check(`${y}: every state's shape is the right way round`, !bad.length, bad.map(c => c.name).slice(0, 6).join(", "));
+  }
   // 1914: a whole Find game, a tap on each state's anchor
   await open(1914);
+  T.check("there's no Borders button here, and the borders show", $("bordersBtn").hidden && m.borders);
   T.eq("the 1914 map loads", GG.debug.geo.countries.length, D.years[1914].states.length);
   if (m.mode !== "flat") { $("viewBtn").click(); await W(800); }
   const total = GG.debug.quiz().total;
@@ -52,4 +59,14 @@ T.run(async () => {
   T.check("1960 has West Germany, East Germany and Nigeria", ["West Germany", "East Germany", "Nigeria"].every(n => names.includes(n)));
   await open(1938);
   T.check("1938 has Czechoslovakia and no Austria", GG.debug.geo.countries.some(c => c.name === "Czechoslovakia") && !GG.debug.geo.countries.some(c => c.name === "Austria"));
+  // the player's own Borders setting: off elsewhere, not here, and back as it was afterwards
+  await T.start("find", "world", "flat", "world");
+  T.check("another game has the Borders button", !$("bordersBtn").hidden && m.borders);
+  $("bordersBtn").click(); await W(200);
+  T.check("it switches the borders off", !m.borders);
+  await T.start("find", "world", "flat", "hc");
+  T.check("the borders show here with that setting off", m.borders && $("bordersBtn").hidden);
+  await T.start("find", "world", "flat", "world");
+  T.check("the setting is still off in the next game", !m.borders && !$("bordersBtn").hidden);
+  $("bordersBtn").click();
 });

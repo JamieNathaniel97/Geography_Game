@@ -439,6 +439,7 @@
   GG.loadLakes = (world, ids) => GG.loadFeatures(world, "lakes", ids);
   // the Countries of 1914 / 1938 / 1960 (tools/build_hist_countries.py; Empires_and_wars.md T5f): each sovereign state of
   // that year as one part (its colonies included), over the world map's countries as a grey background
+  // (its borders are that year's, the lines the states share)
   let histCountries = null;
   GG.histCountryData = async () => (histCountries = histCountries || await getJSON("data/hist-countries.json").then(GG.unpack));
   GG.loadHistCountries = async (world, year) => {
@@ -455,7 +456,7 @@
     prepareParts(feats, new Set(), "", 1.2);
     const ctx = fs => fs.map(f => ({ ...f, c: null })); // today's countries, as background (no part of the game)
     return { kind: "hc", year, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
-      borders50: [], borders110: [], coast50: world.coast50, coast110: world.coast110,
+      borders50: D.borders, borders110: D.borders, coast50: world.coast50, coast110: world.coast110,
       lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: (await GG.histCountryData()).credit };
   };
   // Argentina's 23 provinces and the City of Buenos Aires (tools/build_ar.py), with a detail level; the city gets a circle
