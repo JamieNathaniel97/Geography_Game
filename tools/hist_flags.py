@@ -219,4 +219,13 @@ FLAGS = {
     # ---- Thailand (as "Flag of Thailand" dates them)
     "siam-1855": ("Flag of Thailand 1855.svg", "Siam, 1855–1916: the white elephant on red"),
     "th": ("Flag of Thailand.svg", "Siam, then Thailand, since 28 September 1917: the Trairanga (tricolour)"),
+    # ---- Iran (as "Flag of Iran" dates them; not Agha Mohammad Khan's, known from one unidentified portrait)
+    "safavid-1501": ("Flag of Persia (1502–1524).png", "Safavid Persia under Ismail I, 1501–1524"),
+    "safavid-1576": ("Safavid Flag.svg", "Safavid Persia, 1576–1732: the lion and sun"),
+    "afsharid": ("Afsharid Imperial Standard (3 Stripes).svg",
+                 "Nader Shah's Persia, 1736–1747: one of its imperial standards"),
+    "qajar-1834": ("Mohammad Shah Qajar Flag.svg",
+                   "Qajar Persia under Mohammad Shah and Naser al-Din Shah, 1834–1896"),
+    "ir-1933": ("State Flag of Iran (1925).svg",
+                "Iran's state flag, 1933–1964: green, white and red, with the lion and sun"),
 }

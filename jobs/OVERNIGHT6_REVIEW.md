@@ -561,6 +561,32 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - **Flags:** Siam's white elephant (1855–1916) and France's flag in 1867, Britain's in 1909, and Thailand's Trairanga
     (from 1917) in 1941.
 
+- **Iran, 1501–today (land timeline `ir`): Persia's land beyond today's border, the Caucasus, and the provinces.**
+  - **"Greater Iran":** Iranian nationalists speak of lands "lost" to Russia, the Ottomans and Britain. The captions say
+    what Persia "cedes", "leaves" or "takes", and from whom. They never say "lost" or "took back", though the legend says
+    "Lost earlier", as every land timeline's does.
+  - **The Caucasus:** Shirvan, Karabakh and Derbent (today Azerbaijan, Armenia's Syunik and southern Dagestan), Talysh,
+    and Erivan and Nakhchivan (today Armenia and Azerbaijan's exclave) are "Part of Persia" until 1813 and 1828. Their
+    cards say that after 1747 they were khanates under their own khans. Karabakh is one piece with Shirvan and Syunik,
+    drawn by today's lines. The conflict over it isn't mentioned.
+  - **Georgia:** Kartli and Kakheti are "A vassal of Persia" (1510–1590, 1606–1724, 1735–1747), drawn in Persia's
+    colour, as Siam's vassal states are. Their card calls them "Georgian kingdoms under their own kings". Georgian
+    histories stress the kingdoms' own rule; Persian ones the shah's. The piece uses Natural Earth's Shida Kartli, which
+    takes in South Ossetia; that dispute isn't mentioned.
+  - **Bahrain** is "Part of Persia" in 1602–1717 and 1736–1783. Its card says Persia, then Iran, claimed it until 1970,
+    and that it became independent in 1971. Abu Musa and the Tunbs (held by Iran since 1971, claimed by the UAE) aren't
+    in the timeline.
+  - **Herat** (Afghanistan) and **Baghdad** (Iraq) are "Part of Persia" in the years the shahs held them.
+  - **The Hotaki Afghans:** "Afghan rebels take Isfahan, ending Safavid rule" (1722).
+  - **Left out:** the Soviet-backed governments in Tabriz and Mahabad (1945–1946), and the Russian and British
+    occupations of 1909–1921 and 1941–1946. The provinces with peoples of their own (Azerbaijan, Kurdistan, Khuzestan,
+    Baluchistan) are named only as provinces.
+  - **Flags:** the Safavids' (1501, 1588), one of Nader Shah's standards (1736), Mohammad Shah's (1856), and the Pahlavi
+    state flag of 1933–1964 (1935). The lion and sun is charged today: "Flag of Iran" says Iran's government has banned
+    it on ornaments and jewellery since the war of 2026, and its opponents fly it. No flag from 1964 on is shown, as no
+    stop needs one. The flag the article gives for Agha Mohammad Khan is left out: it says the design is known only from
+    one unidentified portrait.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -1313,6 +1339,40 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - A piece's card now lists each span under what the land was then, cut at its `as_to` and at the change of name: "A
     vassal state of Siam: 1867–1904", "Part of Thailand: 1941–1946". Before, a piece held twice with an `as_to` showed one
     wrong span (1867–1941). Arica's card is unchanged.
+
+- **T2 Iran: one land timeline, from 1501, with the provinces forming (as Mexico's).** The plan asks for the Safavid
+  core, the losses to Russia (1813, 1828), Herat (1857) and the provinces to the Khorasan split (2004). It starts with
+  the Safavid state (Ismail I at Tabriz, 1501). Inside today's Iran each province is Persia's from the year the Safavids
+  took it, and another's while others held it (the Ottomans, the Uzbeks, the Hotaki Afghans, Russia): grey, and not
+  tappable, as Mexico's Yucatán is in 1845. Beyond it, seven pieces. All the dynasties (Safavid, Hotaki, Afsharid,
+  Zand, Qajar) are "Persia", and so is the land after Nader Shah's death (1747) until the Qajars reunited it (1796),
+  though rival rulers held it.
+- **T2 Iran: governorates are "Not yet a province".** From 1947 many of today's provinces were governorates-general
+  (farmandari-ye kol), outside any province, before they were raised to provinces (Bushehr, Zanjan and Yazd in
+  1969–1973, for example). They are drawn in the sand colour, as Mexico's territories are "Not yet a state". So are
+  Tehran and Karaj, put directly under the Interior Ministry in 1977, until Tehran province was made in 1978.
+- **T2 Iran: dates where the sources differ.**
+  - Hormozgan: a province in 1964 (Persian Wikipedia's history of the provinces) or 1967 (its list of provinces). The
+    timeline follows the history: 1964, as "the province of the Gulf's ports and islands", named Hormozgan in 1976.
+  - Tehran province: 1978 (Persian Wikipedia's "Tehran province": 25 Mehr 1357, 17 October 1978) or 1986 (English
+    Wikipedia's table). The timeline follows the Persian article; 1986 is when Qom joined it.
+  - Kohgiluyeh: in the Seventh Province (Fars) in 1938, by the county list of 1938 (Behbahan county). English Wikipedia
+    says it was first part of Khuzestan. The timeline follows the county list.
+  - Mazandaran, Gorgan and Yazd: 1504, as "Ismail I" dates them; Sistan with Khorasan in 1510. Erivan was retaken in
+    1604 but is drawn from 1606, with Shirvan.
+- **T2 Iran: left out.**
+  - Short wars and occupations: the Ottomans in Tabriz (1514, 1534, 1548), the Uzbeks in Herat (1524–1528), the
+    Russian and British occupations (1909–1921, 1941–1946) and the governments in Tabriz and Mahabad (1945–1946).
+  - Lands harder to date: Merv and the Turkmen lands (given up in 1881), Kandahar, eastern Anatolia (1507–1514), Afghan
+    Sistan (split off in 1872) and Nader Shah's land in India.
+  - The Omani lease of Bandar Abbas (1794–1868), the princes of Gilan and Mazandaran under the shah (to 1592 and 1596),
+    and Baluchistan's loose rule until the 1870s.
+  - County moves after 1938 (Tabas to Yazd in 2002, Kashan's and Golpayegan's).
+- **T2 Iran: shapes.** Inside Iran, the map's provinces: each of 1938's ten provinces is drawn as the provinces its
+  counties lie in today, so its borders are approximate. Beyond it, Natural Earth's provinces: Iraq's eight central
+  governorates; Azerbaijan's districts and Armenia's provinces for the khanates (Lori, Tavush and Shirak left out);
+  Dagestan south of 42.3° N for Derbent; five Georgian regions; Herat province; Bahrain. Natural Earth names Lachin
+  district "Lankaran" too: it is split off by longitude and drawn with Karabakh, not Talysh.
 
 ## Waiting for data
 
@@ -2229,3 +2289,47 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - the flags beside four captions, and every caption fitting the bar.
 
   Arica's card is unchanged.
+
+### T2 Iran (2026-12-22)
+
+- **Land timeline `ir`, "How Iran's borders and provinces formed"** (`tools/timelines/iran.py`, 54 KB, 51 stops,
+  1501–today), on Iran's own map, with its provinces forming, as Mexico's states do. The map zooms out to the land
+  beyond it. The stops:
+  - the Safavid state (1501) and its conquests to 1510: central Persia, Mazandaran, Baghdad and Khorasan, with
+    Georgia's kings as vassals;
+  - the wars with the Ottomans and the Uzbeks: Baghdad (1534, 1624, 1638), Khorasan (1588, 1598), Tabriz, the Caucasus
+    and the west (1590, 1603, 1606);
+  - Bahrain (1602) and Hormuz (1622);
+  - the Afghans, the Ottomans and Russia (1722–1732), and Nader Shah (1735, 1736, 1747);
+  - Bahrain to the Bani Utbah (1783), the Qajars (1796), the treaties of Gulistan (1813) and Turkmenchay (1828), Herat
+    (1856, 1857), and the name Iran (1935);
+  - the ten numbered provinces (1938), then 20 stops to Alborz (2010), with governorates "not yet a province".
+
+  How it is drawn and dated is under Decisions; the wording is under Sensitive timelines.
+- **Flags added (5):** the Safavids' flag under Ismail I and their lion and sun flag (1576–1732), one of Nader Shah's
+  standards, Mohammad Shah's flag (1834–1896; CC BY-SA 3.0, credited on its card) and the state flag of 1933–1964 (the
+  others public domain). Commons redirects the last file to "State flag of Iran (1933–1964).svg". All checked by eye.
+- No change to the engine. (A change to say "not part of Persia then" on a part's note was made and taken out: provinces
+  others held can't be tapped, so the note never shows.)
+- Facts from the 39 English Wikipedia articles listed in the file's docstring, and from Persian Wikipedia: the history
+  and the list of the provinces, the articles on Qom and Tehran provinces and on the ten numbered provinces of 1938, and
+  the navbox of 1937's provinces. All were read 2026-12-22 and are in `tools/downloads/ir/wiki/` (76 files downloaded
+  today). The other land is Natural Earth's provinces (public domain, already a source).
+- **Checked** with a checker over the module (every map part in it, every change year a stop, no change that changes
+  nothing, each piece's bounds), screenshots of all 51 stops and today, and the flags by eye. Fixes:
+  - Natural Earth's mislabelled "Lankaran" (Lachin) had put Talysh's piece as far west as 45.9° E.
+  - "Ismail I" dates Mazandaran, Gorgan and Yazd to 1504: a stop was added and the three moved to it.
+  - Four units' names had brackets inside them ("the Afghans' (Hotaki) realm"); reworded.
+  - Tehran is itself, not "part of Tehran province", after Alborz left it (2010).
+  - Agha Mohammad Khan's flag was dropped (see Sensitive timelines).
+  - The first tests tapped provinces others held, and a governorate: they can't be tapped (as in Mexico's), so those
+    checks now say so.
+- **Tests:** `timelines` 457/457, `smoke` 24/24, `files` 8/8. New: 48 checks, 40 of them Iran's own (the rest
+  are the checks every timeline gets):
+  - the box and the zoom out, and the legend's Persia before 1935 and Iran after;
+  - 13 taps on the pieces (Baghdad, Kartli and Kakheti, Ganja, Yerevan, Lankaran, Herat), Bahrain held in 1650, and
+    Bahrain and Herat not tappable before Persia held them;
+  - the card rows of Herat and of Kartli and Kakheti, each span listed;
+  - five provinces others held, or governorates, not tappable, and Zanjan tappable in 1950; the notes on six provinces
+    (Yazd in 1725, East Azerbaijan in 1800 and 1950, Zanjan in 1950, Qom in 1990, none for Tehran in 2015);
+  - the flags beside four captions, and every caption fitting the bar.

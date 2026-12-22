@@ -15,6 +15,14 @@
   "artist": "Abdulla Mohammed Al Maainah",
   "what": "the United Arab Emirates, since 2 December 1971"
  },
+ "afsharid": {
+  "file": "Afsharid Imperial Standard (3 Stripes).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Afsharid_Imperial_Standard_(3_Stripes).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday",
+  "what": "Nader Shah's Persia, 1736–1747: one of its imperial standards"
+ },
  "al-1939": {
   "file": "Flag of Albania (1939–1943).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania_(1939%E2%80%931943).svg",
@@ -511,6 +519,14 @@
   "artist": "Government of India",
   "what": "India, since 1947"
  },
+ "ir-1933": {
+  "file": "State flag of Iran (1933–1964).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:State_flag_of_Iran_(1933%E2%80%931964).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk )",
+  "what": "Iran's state flag, 1933–1964: green, white and red, with the lion and sun"
+ },
  "it": {
   "file": "Flag of Italy.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
@@ -935,6 +951,14 @@
   "artist": "Kaiser Torikka",
   "what": "Paraguay, 1842–1954"
  },
+ "qajar-1834": {
+  "file": "Mohammad Shah Qajar Flag.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mohammad_Shah_Qajar_Flag.svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Orange Tuesday",
+  "what": "Qajar Persia under Mohammad Shah and Naser al-Din Shah, 1834–1896"
+ },
  "qing-1862": {
   "file": "Flag of China (1862–1889).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_China_(1862%E2%80%931889).svg",
@@ -1062,6 +1086,22 @@
   "licence_url": "",
   "artist": "Khardan",
   "what": "the Saar Protectorate, 1947–1956"
+ },
+ "safavid-1501": {
+  "file": "Flag of Persia (1502–1524).png",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Persia_(1502%E2%80%931524).png",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk )",
+  "what": "Safavid Persia under Ismail I, 1501–1524"
+ },
+ "safavid-1576": {
+  "file": "Safavid Flag.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Safavid_Flag.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Safavid_Flag.png : Orange Tuesday ( talk ) The original uploader was Orange Tuesday at English Wikipedia . derivative work: Himasaram ( talk )",
+  "what": "Safavid Persia, 1576–1732: the lion and sun"
  },
  "sardinia-1848": {
   "file": "Flag of the Kingdom of Sardinia (1848-1851).svg",

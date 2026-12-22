@@ -318,6 +318,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/afsharid.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/al-1939.webp": {
   "sources": [
    "commons"
@@ -696,6 +702,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ir-1933.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/it-1861.webp": {
   "sources": [
    "commons"
@@ -1014,6 +1026,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/qajar-1834.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/qing-1862.webp": {
   "sources": [
    "commons"
@@ -1105,6 +1123,18 @@
   "commercial": false
  },
  "data/flags/hist/saar-1947.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/safavid-1501.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/safavid-1576.webp": {
   "sources": [
    "commons"
   ],

@@ -490,6 +490,76 @@ T.run(async () => {
     T.check("every Thailand caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(2024);
+  // Iran's: Persia's land beyond today's border (a box), its provinces forming from 1938 (a land timeline with parts,
+  // as Mexico's), the country's name by the year (Persia until 1935), and land others held inside today's Iran
+  await T.start("explore", regs.ir, "flat", "ir"); await T.until(() => TL.bar.on, 8000);
+  const irm = GG.debug.main, irk0 = irm.t.k;
+  T.check("Iran: the map may zoom out to the land Persia held", !!irm.crop && irm.crop.mask === false && irm.zoom.scaleExtent()[0] < irk0, `crop ${!!irm.crop}, min zoom ${irm.zoom.scaleExtent()[0]}, zoom ${irk0}`);
+  TL.bar.setYear(1828); await T.W(900);
+  T.eq("Iran 1828", $("tlLabel").textContent, "1828 Persia cedes Erivan, Nakhchivan and Talysh to Russia (Treaty of Turkmenchay)");
+  T.check("Iran 1828: leaving today zooms out to it", irm.t.k < irk0 - 0.01, `${irk0} -> ${irm.t.k}`);
+  T.check("Iran 1828: the legend says Persia", !$("tlLegend").hidden && $("tlLegend").textContent === "Persia thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
+  TL.bar.setYear(1950);
+  T.check("Iran 1950: the legend says Iran", $("tlLegend").textContent === "Iran thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
+  const BAGHDAD = [44.4, 33.3], TBILISI = [44.8, 41.7], GANJA = [46.36, 40.68], YEREVAN = [44.51, 40.18], LANKARAN = [48.75, 38.75];
+  const HERAT = [62.2, 34.35], BAHRAIN = [50.55, 26.05], TABRIZ = [46.6, 38.0], ZANJAN = [48.5, 36.6];
+  const GEO = "Kartli and Kakheti (eastern Georgia)";
+  T.eq("Iran 1520: a tap on Baghdad", await cardAt(1520, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1520");
+  T.eq("Iran 1600: a tap on Baghdad", await cardAt(1600, BAGHDAD), "Baghdad and central Iraq | No longer Persia's in 1600");
+  T.eq("Iran 1630: a tap on Baghdad", await cardAt(1630, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1630");
+  T.eq("Iran 1700: a tap on Tbilisi", await cardAt(1700, TBILISI), `${GEO} | A vassal of Persia in 1700`);
+  T.eq("Iran 1760: a tap on Tbilisi", await cardAt(1760, TBILISI), `${GEO} | No longer a vassal of Persia in 1760`);
+  T.eq("Iran 1800: a tap on Ganja", await cardAt(1800, GANJA), "Shirvan, Karabakh and Derbent | Part of Persia in 1800");
+  T.eq("Iran 1820: a tap on Ganja", await cardAt(1820, GANJA), "Shirvan, Karabakh and Derbent | No longer Persia's in 1820");
+  T.eq("Iran 1725: a tap on Yerevan", await cardAt(1725, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1725");
+  T.eq("Iran 1820: a tap on Yerevan", await cardAt(1820, YEREVAN), "Erivan and Nakhchivan | Part of Persia in 1820");
+  T.eq("Iran 1830: a tap on Yerevan", await cardAt(1830, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1830");
+  T.eq("Iran 1820: a tap on Lankaran", await cardAt(1820, LANKARAN), "Talysh (Lankaran) | Part of Persia in 1820");
+  T.eq("Iran 1856: a tap on Herat", await cardAt(1856, HERAT), "Herat | Part of Persia in 1856");
+  T.eq("Iran 1950: a tap on Herat", await cardAt(1950, HERAT), "Herat | No longer Iran's in 1950");
+  {
+    const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = irm.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
+    T.eq("Iran 1650: Bahrain is Persia's", pieceAt(1650, BAHRAIN), "Bahrain");
+    T.eq("Iran 1550: Bahrain, not Persia's yet, can't be tapped", pieceAt(1550, BAHRAIN), "(none)");
+    T.eq("Iran 1505: Herat, not Persia's yet, can't be tapped", pieceAt(1505, HERAT), "(none)");
+    const rowsAt = async (y, ll) => {
+      TL.bar.setYear(y); await T.W(500);
+      const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+      const t = $("lcMain").textContent; $("lcClose").click(); return t;
+    };
+    const he = await rowsAt(1950, HERAT);
+    T.check("Iran 1950: Herat's card: part of Persia four times, 1510 to 1857", /Part of Persia\s*1510–1588, and 1598–1717, and 1732–1747, and 1856–1857/.test(he), he.slice(0, 160));
+    const ge = await rowsAt(1760, TBILISI);
+    T.check("Iran 1760: Kartli and Kakheti's card: a vassal three times, 1510 to 1747", /A vassal of Persia\s*1510–1590, and 1606–1724, and 1735–1747/.test(ge), ge.slice(0, 160));
+    // the provinces inside today's border: what each was part of then
+    // (a province others held then, or a governorate, can't be tapped, as Mexico's Yucatán can't be in 1845)
+    const shut = (y, id) => (TL.bar.setYear(y), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso[id]));
+    T.check("Iran 1725: Isfahan (the Hotaki Afghans' then) can't be tapped", shut(1725, "IR-04"));
+    T.check("Iran 1725: Gilan (Russia's then) can't be tapped", shut(1725, "IR-19"));
+    T.check("Iran 1595: Kermanshah (the Ottomans' then) can't be tapped", shut(1595, "IR-17"));
+    T.check("Iran 1550: Hormozgan (the Kingdom of Hormuz then) can't be tapped", shut(1550, "IR-23"));
+    T.check("Iran 1970: Zanjan (a governorate then) can't be tapped", shut(1970, "IR-11"));
+    T.check("Iran 1950: Zanjan (in the First Province then) can be tapped", !shut(1950, "IR-11"));
+    T.eq("Iran 1725: a tap on Yazd, still Persia's", await noteAt(1725, [55.0, 32.3]), "Yazd | In 1725: part of Persia");
+    T.eq("Iran 1800: a tap on East Azerbaijan", await noteAt(1800, TABRIZ), "East Azerbaijan | In 1800: part of Persia");
+    T.eq("Iran 1950: a tap on East Azerbaijan", await noteAt(1950, TABRIZ), "East Azerbaijan | In 1950: part of Azerbaijan, one province in 1946–1958");
+    T.eq("Iran 1950: a tap on Zanjan", await noteAt(1950, ZANJAN), "Zanjan | In 1950: part of the First Province (Gilan from 1960)");
+    T.eq("Iran 1990: a tap on Qom", await noteAt(1990, [50.9, 34.6]), "Qom | In 1990: part of Tehran province");
+    T.eq("Iran 2015: a tap on Tehran", await noteAt(2015, [51.5, 35.6]), "Tehran | (no note)");
+    // the flags beside the captions
+    const flagsIR = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
+    T.eq("Iran 1501: the Safavids' first flag", flagsIR(1501), "safavid-1501.webp");
+    T.eq("Iran 1736: Nader Shah's flag", flagsIR(1736), "afsharid.webp");
+    T.eq("Iran 1935: Iran's flag of 1933", flagsIR(1935), "ir-1933.webp");
+    T.eq("Iran 1938: no flag", flagsIR(1938), "");
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Iran caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);
