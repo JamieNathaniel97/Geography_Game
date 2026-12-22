@@ -7,6 +7,7 @@ thumbnail width), paced at one every 2.5 s, waiting as long as a 429's Retry-Aft
 
 Run: python tools/fetch_hist_flags.py [key ...]      (no keys: every flag not downloaded yet)
 """
+import html
 import io
 import json
 import pathlib
@@ -68,7 +69,11 @@ def info(files):
             ii = p["imageinfo"][0]
             em = ii.get("extmetadata", {})
             val = lambda k: (em.get(k) or {}).get("value", "")
-            artist = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", val("Artist"))).strip()
+            # (the Artist field's HTML as text, its entities decoded and without the "valid SVG" and "made with
+            # Inkscape" badges some authors add to it)
+            artist = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", val("Artist")))).strip()
+            artist = re.sub(r"(\s+i)?\s+(The source code of this SVG is valid|This [\w-]* ?vector image was created "
+                            r"with)\b.*$", "", artist).strip()
             out[name] = {"url": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"], "licence": val("LicenseShortName"),
                          "licence_url": val("LicenseUrl"), "artist": artist[:160], "file": p["title"][5:]}
         time.sleep(1)

@@ -29,9 +29,11 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
   land:   PIECES  from tlkit.piece(...) (base=1: the country's own land, whose taps go to the map's part under it),
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
                  PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
-                 name for a part not yet formed ("Not yet a state").
+                 name for a part not yet formed ("Not yet a state"); WAS (year, name, its possessive) for a country
+                 that changed its name: the old one, before that year, in the cards and the legend (Siam until 1939).
                  A piece's "as" ("Run by Greece") words its card for land run but not made part of the country,
-                 until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929).
+                 until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929);
+                 the card lists each span it was held under what it was then ("A vassal state of Siam: 1867–1904").
                  A piece with "sea" (its card's "Land from": "1852, pumped dry by steam engines") is land that was water
                  in its held years (the Haarlemmermeer and the Zuiderzee polders): drawn as the sea, with a coast, then.
                  A piece with "annexed" (a year) was annexed without most countries' recognition: hatched from then
@@ -150,7 +152,7 @@ def build(tid):
     d = {"id": tid, "title": m.TITLE, "kind": m.KIND, "map": m.MAP, "group": getattr(m, "GROUP", "country"),
          "subjects": list(getattr(m, "SUBJECTS", [])), "min": m.MIN, "max": m.MAX, "stops": stop_list(m),
          "credit": getattr(m, "CREDIT", "")}
-    for k in ("INTRO", "WHO", "WHOSE", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX"):
+    for k in ("INTRO", "WHO", "WHOSE", "WAS", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX"):
         if hasattr(m, k):
             d[k.lower()] = getattr(m, k)
     if m.KIND == "parts" or hasattr(m, "PARTS"):  # (a land timeline can show its map's parts forming too: Mexico's)

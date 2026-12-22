@@ -216,4 +216,7 @@ FLAGS = {
     "ph-1919": ("Flag of the Philippines (1919-1936).svg", "the Philippines, 1919–1936"),
     "ph-1936": ("Flag of the Philippines (1936–1985, 1986–1998).svg", "the Philippines, 1936–1985 and 1986–1998"),
     "ph-1943": ("Flag of the Philippines (1943–1945).svg", "the Japanese-sponsored Second Philippine Republic, 1943–1945"),
+    # ---- Thailand (as "Flag of Thailand" dates them)
+    "siam-1855": ("Flag of Thailand 1855.svg", "Siam, 1855–1916: the white elephant on red"),
+    "th": ("Flag of Thailand.svg", "Siam, then Thailand, since 28 September 1917: the Trairanga (tricolour)"),
 }

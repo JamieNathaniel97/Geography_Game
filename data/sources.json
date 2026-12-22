@@ -1146,6 +1146,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/siam-1855.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ss-2005.webp": {
   "sources": [
    "commons"
@@ -1183,6 +1189,12 @@
   "commercial": false
  },
  "data/flags/hist/texas.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/th.webp": {
   "sources": [
    "commons"
   ],

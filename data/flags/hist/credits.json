@@ -1111,6 +1111,14 @@
   "artist": "Original: Marko Pogačnik Vector: Achim1999",
   "what": "Slovenia, since 1991"
  },
+ "siam-1855": {
+  "file": "Flag of Siam (1855).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Siam_(1855).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Xiengyod & Sodacan",
+  "what": "Siam, 1855–1916: the white elephant on red"
+ },
  "ss-2005": {
   "file": "Flag of South Sudan (2011–2023, upright star).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan_(2011%E2%80%932023,_upright_star).svg",
@@ -1166,6 +1174,14 @@
   "licence_url": "",
   "artist": "Pumbaa80 .",
   "what": "the Republic of Texas, 1836–1839"
+ },
+ "th": {
+  "file": "Flag of Thailand.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Zscout370",
+  "what": "Siam, then Thailand, since 28 September 1917: the Trairanga (tricolour)"
  },
  "tibet": {
   "file": "Flag of Tibet.svg",

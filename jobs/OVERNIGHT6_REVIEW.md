@@ -538,6 +538,28 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     Philippine flag of 1919 and of 1936 for the Commonwealth and the Republic; Japan's flag, then the 1943 republic's. No
     flags for the Moro sultanates, the other peoples, the Katipunan (its many flags are often mixed up) or the land
     fought over.
+- **Thailand, 1867–today (land timeline `th`): Siam's "lost territories", its vassal states, and its wartime gains.**
+  - **"Lost territories"** are a Thai nationalist idea of the 1930s, whose maps overstate Siam's reach ("Territorial
+    losses of Thailand": the maps "are not factually accurate"). The captions say what Siam "cedes" or "gives up", and
+    to whom. They never say "lost" or "took back".
+  - **Vassal states:** lands that kept their own rulers and paid tribute are "A vassal state of Siam" on their cards.
+    Beyond today's border: Luang Prabang, Champasak and the Malay sultanates. Inside it: Lanna until 1899 and Patani until
+    1902, and Satun is "Part of Kedah, a vassal state of Siam" until 1909. The Sip Song Chau Tai, which paid tribute to
+    China, Vietnam, Luang Prabang and Siam, is "Claimed by Siam". All of them are drawn in Siam's colour, and the note
+    says what a vassal state was.
+  - **Patani:** "Siam deposes Patani's last raja and takes over the Malay kingdom's seven provinces" (1902). The later
+    conflict in the Malay Muslim south isn't mentioned.
+  - **The Second World War:** "After a short war and Japan's mediation, France cedes land in Laos and Cambodia to
+    Thailand" (1941), returned "to join the United Nations" (1946). Thailand is "Allied with Japan" in 1942 (the
+    articles: an alliance signed on 21 December 1941). Japan "hands" it the Malay states and the Shan land (1943),
+    given "back to Britain" (1945). On the cards, the land is "Part of Thailand", as Thailand made it provinces, and
+    Kengtung is "Occupied by Thailand" in 1942. The notes say how each piece was gained and given back. It isn't hatched:
+    see Decisions.
+  - **Preah Vihear:** the temple dispute with Cambodia (the International Court's ruling of 1962, and its
+    interpretation in 2013: "Cambodian–Thai border dispute") isn't in the timeline. The app has no dispute for it, and today's border is the map's. Mlu Prey's card ("Preah Vihear and
+    western Stung Treng") says it was ceded to France in 1904 and was Thailand's in 1941–1946.
+  - **Flags:** Siam's white elephant (1855–1916) and France's flag in 1867, Britain's in 1909, and Thailand's Trairanga
+    (from 1917) in 1941.
 
 ## Decisions to check
 
@@ -1260,6 +1282,37 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   Masbate, Catanduanes, Basilan and the Sulu islands.
 - **T2 Philippines (story): Spain's red and yellow flag (1821–1898) is CC BY-SA 3.0**, credited on Spain's card, as the
   Vierkleur and Bangladesh's flag of 1971 are. The alternative is the Cross of Burgundy throughout.
+- **T2 Thailand: the slider runs to today, so 1939–1946 is in it.** The plan gives 1867–1909, Siam's losses. Every land
+  timeline runs to today, and without the land Thailand held in 1941–1946 the map would be wrong for those years. So the
+  name Thailand (1939) and the wartime land are in it, with six stops of their own.
+- **T2 Thailand: the wartime land is "Part of Thailand", not hatched.** Thailand made it provinces (Phra Tabong,
+  Phibunsongkhram, Lan Chang and Nakhon Champassak; the four Malay states; Saharat Thai Doem), and Kengtung is "Occupied
+  by Thailand" until Japan handed it over in August 1943. East Timor, annexed without the UN's recognition, is hatched
+  under the dispute rules, but the plan doesn't put these lands under them. Hatching them would be one property per
+  piece.
+- **T2 Thailand: Siam's vassal states inside today's Thailand.** These are Lanna (Chiang Mai, Chiang Rai, Mae Hong Son,
+  Lamphun, Lampang, Phayao, Phrae and Nan) until 1899, when it became Monthon Phayap; Patani (Pattani, Yala and
+  Narathiwat) until 1902, when its last raja was deposed; and Satun, part of Kedah, until 1909. Without them, Chiang Mai
+  would be "Part of Siam" in 1880 while Luang Prabang was a vassal. Lanna is one group, dated by the monthon of 1899
+  (the articles on Chiang Mai and Nan); Phrae was put under a Siamese governor in 1897 ("Ngiao rebellion"). The parts of
+  Songkhla that were Patani's aren't marked. Two stops say when (1899, 1902).
+- **T2 Thailand: dates.** Trat and Koh Kong went to France on 22 January 1904, before the treaty (13 February), and Trat
+  came back by the agreement of 23 March 1907. "1893 Franco-Siamese crisis" says France held Chanthaburi and Trat until
+  1907; "Trat province", the 1904 treaty's article and "Rattanakosin Kingdom" say Chanthaburi until 1904 and Trat
+  1904–1907, which the timeline follows. The other dates:
+  - the land in Laos and Cambodia: 1941 (the Tokyo treaty of 9 May; the provinces from 23 July) to 1946;
+  - the Malay states: 1943 to 1945 (18 October 1943 to September 1945);
+  - the Shan land: 1942 to 1945 (Kengtung taken on 27 May 1942, handed over on 18 August 1943).
+- **T2 Thailand: shapes.** Today's provinces, so approximate, with the Mekong through Champasak and Stung Treng and the
+  Salween through Shan State drawn by hand. Not drawn: Stung Treng east of the Mekong and Ratanakiri (Lao land when
+  ceded in 1893, Cambodian since), the demilitarised zone of 1893 along the Mekong, and Dan Sai (French 1904–1907). Siem
+  Reap province is drawn whole in 1941–1946, though its town and Angkor stayed French. Chanthaburi stays Siam's: France
+  occupied it in 1893–1904, which the 1904 caption says.
+- **T2 Thailand: two small changes to the land engine.**
+  - `WAS` gives a land timeline's old name and the year it changed (Siam until 1939), for the cards and the legend.
+  - A piece's card now lists each span under what the land was then, cut at its `as_to` and at the change of name: "A
+    vassal state of Siam: 1867–1904", "Part of Thailand: 1941–1946". Before, a piece held twice with an `as_to` showed one
+    wrong span (1867–1941). Arica's card is unchanged.
 
 ## Waiting for data
 
@@ -2140,3 +2193,39 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   moments (Manila, Cebu, Cotabato, Zamboanga, Jolo, southern Palawan, the Cordillera, Lanao, Cavite, Panay, Negros and
   Leyte, each with its holder then; the flags beside 11 captions, and none in 1571); and the coast test: Tayabas Bay is
   sea with `OWN`, and shows the time machine's state without it.
+
+### T2 Thailand (2026-12-22)
+
+- **Land timeline `th`, "How Thailand's borders were drawn"** (`tools/timelines/thailand.py`, 67 KB, 14 stops,
+  1867–today), on Thailand's own map. The map zooms out to the land beyond it. The stops:
+  - France's protectorate over Cambodia (1867) and the Sip Song Chau Tai (1888);
+  - the Paknam crisis and Laos east of the Mekong (1893);
+  - Lanna (1899) and Patani (1902) made part of Siam;
+  - the land west of the Mekong and Koh Kong, for Chanthaburi (1904), and Inner Cambodia, for Trat (1907);
+  - the Malay sultanates (1909) and the name Thailand (1939);
+  - in the war, the land gained in Laos and Cambodia (1941), the Shan States (1942) and the Malay states (1943), and
+    their return (1945, 1946).
+
+  How it is drawn and dated is under Decisions; the wording is under Sensitive timelines.
+- **Flags added (2, both public domain):** Siam's white elephant flag of 1855 and Thailand's Trairanga. Commons
+  redirects the first file to "Flag of Siam (1855).svg"; checked by eye. France's and Britain's flags were already
+  there. The flag fetcher now decodes HTML entities in a file's author, and drops Commons' "valid SVG" and "made with
+  Inkscape" badges, which had got into the Siam flag's credit.
+- **Two small changes to the land engine, for every land timeline:** `WAS`, and each span a piece was held listed on its
+  card under what the land was then (see Decisions).
+- Facts from the 36 English Wikipedia articles listed in the file's docstring, read 2026-12-22, all in
+  `tools/downloads/th/wiki/en/`, with 51 downloaded today. The other land is Natural Earth's provinces (public domain,
+  already a source).
+- **Checked** with screenshots of all 14 stops and today, and taps on 12 pieces in the years around their changes.
+  - Before the build, the draft was corrected: Kengtung is "Occupied" in 1942, as it was handed over only in 1943; the
+    vassal states inside today's border were added; and "takes back" and "its land" were reworded.
+  - After the first look, the 1867 and 1942 captions didn't fit the bar and were shortened.
+- **Tests:** `timelines` 409/409, `smoke` 24/24, `files` 8/8, `stories` 395/395 (on their own). A stories run just
+  after the computer restarted had eight frames over 50 ms, in other stories; the rerun had none. New: 46 checks for
+  Thailand:
+  - the box and the zoom out, and the legend's Siam before 1939 and Thailand after;
+  - 26 taps on the pieces in the years around their changes, and Kengtung, never Siam's, not tappable in 1900;
+  - the card rows of Sainyabuli, Chiang Mai and Trat, each span under what the land was then;
+  - the flags beside four captions, and every caption fitting the bar.
+
+  Arica's card is unchanged.

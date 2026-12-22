@@ -147,6 +147,7 @@
       $("tlLabel").innerHTML = today ? `<b>Today</b> ${esc(T.intro || "")}`
         : `<b>${y}</b> ${flagsOf(stop, y)}${stop ? esc(stop.y === y ? stop.t : `No change since ${stop.y}`) : ""}`;
       $("tlLegend").hidden = today;
+      if (T.was && !today) $("tlLegend").innerHTML = legendHTML(y); // (the country's name then: Siam until 1939)
       if (!today && boxCrop && !boxFitted) { boxFitted = true; fitBoxAboveBar(); } // (once: then the view is yours)
       main.setHistory(today ? null : { fc: histFC, year: y, colourOf: histColour });
       if (T.parts) { // its parts forming, as a parts timeline shows them
@@ -171,12 +172,16 @@
     const k = holderAt(f.properties.held, y), H = T && T.holders && T.holders[k];
     return H && H.col ? H.col : null;
   }
-  function legendHTML() {
+  // a land timeline's country by its name in year y: its old name before the year it changed (Siam, which took the
+  // name Thailand in 1939: the timeline's "was")
+  const whoIn = y => (T.was && y < T.was[0] ? T.was[1] : T.who);
+  const whoseIn = y => (T.was && y < T.was[0] ? T.was[2] : T.whose);
+  function legendHTML(y) {
     const H = T.holders || {}, keys = Object.keys(H);
     const unf = T.unformed ? `<span><i class="unf"></i>${api.esc(T.unformed)}</span>` : "";
     // (land that was water then: the Dutch polders before they were drained)
     const sea = T.pieces && T.pieces.features.some(f => f.properties.sea) ? '<span><i class="sea"></i>Water then</span>' : "";
-    const who = T.who || (H[keys[0]] || {}).n || "";
+    const who = whoIn(y) || (H[keys[0]] || {}).n || "";
     if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span><span><i class="lost"></i>Lost earlier</span>${unf}${sea}<span><i class="now"></i>Today</span>`;
     return keys.map(k => `<span><i style="background:${H[k].col}"></i>${api.esc(H[k].n)}</span>`).join("") + '<span><i class="now"></i>Today</span>';
   }
@@ -236,16 +241,19 @@
       return;
     }
     // (pr.as: land run but not made part of the country, "Run by Greece": the Smyrna zone of 1919–1922; until pr.as_to
-    // when it became part of the country later: Arica, held by Chile from 1880 and Chile's from 1929)
-    const part = `Part of ${T.who}`, asNow = pr.as && !(pr.as_to && y >= pr.as_to) ? pr.as : "";
-    const heldRows = pr.as && pr.as_to
-      ? [[pr.as, `${pr.held[0][0]}–${pr.as_to}`], [part, span([pr.as_to, pr.held[pr.held.length - 1][1]])]]
-      : [[pr.as || part, pr.held.map(span).join(", and ")]];
+    // when it became part of the country later: Arica, held by Chile from 1880 and Chile's from 1929. Each span it was
+    // held goes under what it was then, cut at as_to and at the country's change of name: "A vassal state of Siam:
+    // 1867–1904" and "Part of Thailand: 1941–1946")
+    const asAt = t => (pr.as && !(pr.as_to && t >= pr.as_to) ? pr.as : "");
+    const what = t => asAt(t) || `Part of ${whoIn(t)}`, asNow = asAt(y);
+    const cuts = [pr.as && pr.as_to, T.was && T.was[0]].filter(Boolean), spans = new Map();
+    pr.held.forEach(h => cuts.reduce((hs, c) => hs.flatMap(([a, b]) => (a < c && (b === null || b > c) ? [[a, c], [c, b]] : [[a, b]])), [h])
+      .forEach(s => spans.set(what(s[0]), (spans.get(what(s[0])) || []).concat(span(s)))));
     api.simpleCard({
       name: pr.n,
-      sub: st === "held" ? `${asNow || part} in ${y}` : st === "annexed" ? `Annexed by ${T.who}; most countries don't recognise it`
-        : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${T.whose} in ${y}`,
-      rows: heldRows.concat([["Gained from", pr.from],
+      sub: st === "held" ? `${what(y)} in ${y}` : st === "annexed" ? `Annexed by ${whoIn(y)}; most countries don't recognise it`
+        : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${whoseIn(y)} in ${y}`,
+      rows: [...spans].map(([k, v]) => [k, v.join(", and ")]).concat([["Gained from", pr.from],
         ["Annexed", pr.annexed
           ? `${pr.annexed}${pr.annexed_to ? `–${pr.annexed_to}` : ""} (not recognised by most countries)` : ""]]),
       note: T.note || "",

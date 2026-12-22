@@ -420,6 +420,76 @@ T.run(async () => {
     T.check("every Philippines caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(2025);
+  // Thailand's: the land Siam gave up, off its own map (a box); the country's name by the year (Siam until 1939: "was");
+  // its vassal states, inside today's border and beyond it, with each span on a card under what the land was then (a
+  // piece's "as" until its "as_to"); and the land Thailand held in the Second World War
+  await T.start("explore", regs.th, "flat", "th"); await T.until(() => TL.bar.on, 8000);
+  const thm = GG.debug.main, thk0 = thm.t.k;
+  T.check("Thailand: the map may zoom out to the land Siam gave up", !!thm.crop && thm.crop.mask === false && thm.zoom.scaleExtent()[0] < thk0, `crop ${!!thm.crop}, min zoom ${thm.zoom.scaleExtent()[0]}, zoom ${thk0}`);
+  TL.bar.setYear(1893); await T.W(900);
+  T.eq("Thailand 1893", $("tlLabel").textContent, "1893 French gunboats force their way to Bangkok: Siam gives up Laos east of the Mekong");
+  T.check("Thailand 1893: leaving today zooms out to it", thm.t.k < thk0 - 0.01, `${thk0} -> ${thm.t.k}`);
+  T.check("Thailand 1893: the legend says Siam", !$("tlLegend").hidden && $("tlLegend").textContent === "Siam thenLost earlierToday", $("tlLegend").textContent);
+  TL.bar.setYear(1950);
+  T.check("Thailand 1950: the legend says Thailand", $("tlLegend").textContent === "Thailand thenLost earlierToday", $("tlLegend").textContent);
+  const KORAT = [102.1, 15.0], CHIANGMAI = [98.98, 18.79], PATTANI = [101.436, 6.732], SATUN = [99.932, 6.918], TRAT = [102.555, 12.398];
+  const SAINYABULI = [101.4, 19.2], BATTAMBANG = [103.2, 13.1], KEDAH = [100.6, 5.9], KENGTUNG = [99.6, 21.3];
+  const INNER = "Battambang, Siem Reap and Sisophon (Inner Cambodia)", SHAN = "Kengtung and eastern Mongpan (the Shan States east of the Salween)";
+  T.eq("Thailand 1880: a tap on Korat", await cardAt(1880, KORAT), "Nakhon Ratchasima | Part of Siam in 1880");
+  T.eq("Thailand 1950: a tap on Korat", await cardAt(1950, KORAT), "Nakhon Ratchasima | Part of Thailand in 1950");
+  T.eq("Thailand 1880: a tap on Chiang Mai", await cardAt(1880, CHIANGMAI), "Chiang Mai | A vassal state of Siam in 1880");
+  T.eq("Thailand 1900: a tap on Chiang Mai", await cardAt(1900, CHIANGMAI), "Chiang Mai | Part of Siam in 1900");
+  T.eq("Thailand 1900: a tap on Pattani", await cardAt(1900, PATTANI), "Pattani | A vassal state of Siam in 1900");
+  T.eq("Thailand 1905: a tap on Pattani", await cardAt(1905, PATTANI), "Pattani | Part of Siam in 1905");
+  T.eq("Thailand 1900: a tap on Satun", await cardAt(1900, SATUN), "Satun | Part of Kedah, a vassal state of Siam in 1900");
+  T.eq("Thailand 1905: a tap on Trat", await cardAt(1905, TRAT), "Trat | No longer Siam's in 1905");
+  T.eq("Thailand 1910: a tap on Trat", await cardAt(1910, TRAT), "Trat | Part of Siam in 1910");
+  T.eq("Thailand 1880: a tap on the Sip Song Chau Tai", await cardAt(1880, [103.5, 21.6]), "The Sip Song Chau Tai (the Twelve Tai Lands) | Claimed by Siam in 1880");
+  T.eq("Thailand 1880: a tap on Luang Prabang", await cardAt(1880, [102.4, 20.2]), "Luang Prabang and the north-east, east of the Mekong | A vassal state of Siam in 1880");
+  T.eq("Thailand 1900: a tap on Vientiane", await cardAt(1900, [102.75, 18.45]), "Vientiane and the middle Mekong, east of the river | No longer Siam's in 1900");
+  T.eq("Thailand 1900: a tap on Champasak west of the Mekong", await cardAt(1900, [105.75, 14.5]), "Champasak west of the Mekong, with Bassac | A vassal state of Siam in 1900");
+  T.eq("Thailand 1900: a tap on Champasak east of it", await cardAt(1900, [106.3, 14.9]), "Champasak east of the Mekong | No longer a vassal state of Siam in 1900");
+  T.eq("Thailand 1905: a tap on Battambang", await cardAt(1905, BATTAMBANG), `${INNER} | Part of Siam in 1905`);
+  T.eq("Thailand 1920: a tap on Battambang", await cardAt(1920, BATTAMBANG), `${INNER} | No longer Siam's in 1920`);
+  T.eq("Thailand 1942: a tap on Battambang", await cardAt(1942, BATTAMBANG), `${INNER} | Part of Thailand in 1942`);
+  T.eq("Thailand 1950: a tap on Battambang", await cardAt(1950, BATTAMBANG), `${INNER} | No longer Thailand's in 1950`);
+  T.eq("Thailand 1920: a tap on Sainyabuli", await cardAt(1920, SAINYABULI), "Sainyabuli, west of the Mekong | No longer a vassal state of Siam in 1920");
+  T.eq("Thailand 1942: a tap on Sainyabuli", await cardAt(1942, SAINYABULI), "Sainyabuli, west of the Mekong | Part of Thailand in 1942");
+  T.eq("Thailand 1900: a tap on Kedah", await cardAt(1900, KEDAH), "Kedah and Perlis | A vassal state of Siam in 1900");
+  T.eq("Thailand 1930: a tap on Kedah", await cardAt(1930, KEDAH), "Kedah and Perlis | No longer a vassal state of Siam in 1930");
+  T.eq("Thailand 1944: a tap on Kelantan", await cardAt(1944, [102.1, 5.3]), "Kelantan | Part of Thailand in 1944");
+  T.eq("Thailand 1942: a tap on Kengtung", await cardAt(1942, KENGTUNG), `${SHAN} | Occupied by Thailand in 1942`);
+  T.eq("Thailand 1944: a tap on Kengtung", await cardAt(1944, KENGTUNG), `${SHAN} | Part of Thailand in 1944`);
+  T.eq("Thailand 1950: a tap on Kengtung", await cardAt(1950, KENGTUNG), `${SHAN} | No longer Thailand's in 1950`);
+  {
+    const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = thm.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
+    T.eq("Thailand 1900: Kengtung, never Siam's, can't be tapped", pieceAt(1900, KENGTUNG), "(none)");
+    // (each span on the card under what the land was then)
+    const rowsAt = async (y, ll) => {
+      TL.bar.setYear(y); await T.W(500);
+      const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+      const t = $("lcMain").textContent; $("lcClose").click(); return t;
+    };
+    const sy = await rowsAt(1942, SAINYABULI);
+    T.check("Thailand 1942: Sainyabuli's card: a vassal state 1867–1904, part of Thailand 1941–1946", /A vassal state of Siam\s*1867–1904/.test(sy) && /Part of Thailand\s*1941–1946/.test(sy), sy.slice(0, 160));
+    const cm = await rowsAt(1950, CHIANGMAI);
+    T.check("Thailand 1950: Chiang Mai's card: a vassal state to 1899, part of Siam to 1939, part of Thailand since", /A vassal state of Siam\s*1867–1899/.test(cm) && /Part of Siam\s*1899–1939/.test(cm) && /Part of Thailand\s*1939 to today/.test(cm), cm.slice(0, 160));
+    const tr = await rowsAt(1950, TRAT);
+    T.check("Thailand 1950: Trat's card: part of Siam 1867–1904 and 1907–1939", /Part of Siam\s*1867–1904, and 1907–1939/.test(tr), tr.slice(0, 160));
+    // the flags beside the captions, of each stop's changes
+    const flagsTH = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
+    T.eq("Thailand 1867: Siam's and France's flags beside the caption", flagsTH(1867), "siam-1855.webp fr.webp");
+    T.eq("Thailand 1909: Britain's flag", flagsTH(1909), "uk.webp");
+    T.eq("Thailand 1941: Thailand's flag", flagsTH(1941), "th.webp");
+    T.eq("Thailand 1893: no flag", flagsTH(1893), "");
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every Thailand caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);
