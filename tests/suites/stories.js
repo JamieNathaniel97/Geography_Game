@@ -527,6 +527,75 @@ T.run(async () => {
     T.check("…where the time machine's land shows without the story's own land", !isSea(without), without.join());
     $("stQuit").click(); await T.W(200);
   }
+  // Morocco's story: the French and Spanish zones, the Rif Republic, Tangier, Ifni and Cape Juby, independence, the Ifni
+  // War, Western Sahara divided, Mauritania's withdrawal, the wall; Western Sahara under the dispute rules
+  if (items.some(i => i.id === "morocco")) {
+    await TL.story.start("morocco", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const FES = [-5.0, 34.03], RABAT = [-6.5, 33.9], TETOUAN = [-5.37, 35.57], TANGIER = [-5.83, 35.7], AJDIR = [-3.93, 35.15];
+    const CHAOUEN = [-5.27, 35.17], SIDIIFNI = [-10.17, 29.38], IFNI = [-10.3, 29.2], TARFAYA = [-11.0, 28.0];
+    const SMARA = [-11.66, 26.74], LAAYOUNE = [-13.2, 27.15], TIRIS = [-15.0, 23.0], EAST = [-9.5, 26.5];
+    const FR = "Morocco under French protection (the French zone)", ES = "Morocco under Spanish protection (Spain's zones)";
+    const RIF = "The Republic of the Rif", MA = "Morocco (independent; a kingdom from 1957)", IFNIES = "Ifni, a Spanish colony";
+    const SAHARA = "Spanish Sahara, a Spanish colony", TANGZ = "The Tangier International Zone";
+    const WSMAR = "Western Sahara, held in part by Morocco, at war with the Polisario Front";
+    T.eq("Morocco's story, 1912: Fes", await tapAt(1912.9, FES), FR);
+    T.eq("Morocco's story, 1912: Tétouan", await tapAt(1912.9, TETOUAN), ES);
+    T.eq("Morocco's story, 1912: Tangier", await tapAt(1912.9, TANGIER), "Tangier, its status left open");
+    T.eq("Morocco's story, 1912: Smara, not yet occupied", await tapAt(1912.9, SMARA), "Spain's, not yet occupied (bar a few coastal forts)");
+    T.eq("Morocco's story, 1912: Morocco's old flag and Spain's beside the caption", flags(), "ma-1666.webp es-1785.webp");
+    T.eq("Morocco's story, 1921: Ajdir", await tapAt(1921.71, AJDIR), RIF);
+    T.eq("Morocco's story, 1921: Chefchaouen, still Spain's", await tapAt(1921.71, CHAOUEN), ES);
+    T.eq("Morocco's story, 1921: Cape Juby, occupied in 1916", await tapAt(1921.71, TARFAYA), ES);
+    T.eq("Morocco's story, 1921: Morocco's flag of 1915 and the Rif's beside the caption", flags(), "ma.webp rif.webp");
+    T.eq("Morocco's story, 1924: Chefchaouen, given up by Spain", await tapAt(1924.9, CHAOUEN), RIF);
+    T.eq("Morocco's story, 1925: Tangier", await tapAt(1925.42, TANGIER), TANGZ);
+    T.eq("Morocco's story, 1925: no flag (Tangier's came in 1953)", flags(), "");
+    T.eq("Morocco's story, 1926: Ajdir", await tapAt(1926.4, AJDIR), ES);
+    T.eq("Morocco's story, 1934: Sidi Ifni", await tapAt(1934.27, SIDIIFNI), IFNIES);
+    T.eq("Morocco's story, 1934: Smara", await tapAt(1934.27, SMARA), SAHARA);
+    T.eq("Morocco's story, 1934: the Spanish Republic's flag beside the caption", flags(), "es-1931.webp");
+    T.eq("Morocco's story, 1940: Tangier", await tapAt(1940.45, TANGIER), "Tangier, occupied by Spain");
+    T.eq("Morocco's story, 1940: Franco's flag of 1938 beside the caption", flags(), "es-1938.webp");
+    T.eq("Morocco's story, 1953: Tangier", await tapAt(1953.64, TANGIER), TANGZ);
+    T.eq("Morocco's story, 1953: Tangier's flag and Spain's of 1945 beside the caption", flags(), "tangier.webp es-1945.webp");
+    T.eq("Morocco's story, 1956: Rabat", await tapAt(1956.83, RABAT), MA);
+    T.eq("Morocco's story, 1956: Tétouan", await tapAt(1956.83, TETOUAN), MA);
+    T.eq("Morocco's story, 1956: Tangier", await tapAt(1956.83, TANGIER), MA);
+    T.eq("Morocco's story, 1956: Cape Juby, still Spain's", await tapAt(1956.83, TARFAYA), ES);
+    T.eq("Morocco's story, 1956: Morocco's flag beside the caption", flags(), "ma.webp");
+    T.eq("Morocco's story, 1957: Ifni's hinterland", await tapAt(1957.9, IFNI), "Ifni's hinterland, taken by Moroccan irregulars");
+    T.eq("Morocco's story, 1957: Sidi Ifni, held by Spain", await tapAt(1957.9, SIDIIFNI), IFNIES);
+    T.eq("Morocco's story, 1957: El Aaiún", await tapAt(1957.9, LAAYOUNE), "Spanish Sahara, at war: Moroccan irregulars against Spain");
+    T.eq("Morocco's story, 1958: Cape Juby", await tapAt(1958.27, TARFAYA), MA);
+    T.eq("Morocco's story, 1958: Ifni's hinterland", await tapAt(1958.27, IFNI), MA);
+    T.eq("Morocco's story, 1958: Sidi Ifni", await tapAt(1958.27, SIDIIFNI), IFNIES);
+    T.eq("Morocco's story, 1969: Sidi Ifni", await tapAt(1969.5, SIDIIFNI), MA);
+    T.eq("Morocco's story, 1969: El Aaiún", await tapAt(1969.5, LAAYOUNE), SAHARA);
+    T.eq("Morocco's story, 1975: El Aaiún", await tapAt(1975.87, LAAYOUNE), "Western Sahara, run jointly by Spain, Morocco and Mauritania");
+    T.eq("Morocco's story, 1975: no flag (none on disputed land)", flags(), "");
+    T.eq("Morocco's story, 1976: Laayoune", await tapAt(1976.29, LAAYOUNE), WSMAR);
+    T.eq("Morocco's story, 1976: Tiris al-Gharbiyya", await tapAt(1976.29, TIRIS), "Tiris al-Gharbiyya, held in part by Mauritania, at war with the Polisario Front");
+    T.eq("Morocco's story, 1979: Tiris al-Gharbiyya", await tapAt(1979.61, TIRIS), WSMAR);
+    T.eq("Morocco's story, 1987: Laayoune", await tapAt(1987.29, LAAYOUNE), "Western Sahara west of the wall, held by Morocco (at war)");
+    T.eq("Morocco's story, 1987: east of the wall", await tapAt(1987.29, EAST), "Western Sahara east of the wall, held by the Polisario Front (at war)");
+    T.eq("Morocco's story, 1991: Laayoune", await tapAt(1991.0, LAAYOUNE), "Western Sahara west of the wall, held by Morocco");
+    T.eq("Morocco's story, 1991: east of the wall", await tapAt(1991.0, EAST), "Western Sahara east of the wall, held by the Polisario Front");
+    T.eq("Morocco's story, 1991: Rabat", await tapAt(1991.0, RABAT), MA);
+    // the dispute rules: Western Sahara's holders from 1975 hatched, pale and flagless, in two shades either side of the wall
+    const H = TL.story.data.H, ws = ["tri", "ws_mar_war", "ws_mrt_war", "ws_w_war", "ws_e_war", "ws_w", "ws_e"];
+    T.check("Morocco's story: Western Sahara's holders are hatched, pale and flagless", ws.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])), ws.filter(k => !(H[k] && H[k].hatch && H[k].light)).join());
+    T.check("…in two shades, west and east of the wall", H.ws_w.col !== H.ws_e.col && H.ws_w.col === H.ws_w_war.col && H.ws_e.col === H.ws_e_war.col);
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

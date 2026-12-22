@@ -228,4 +228,12 @@ FLAGS = {
                    "Qajar Persia under Mohammad Shah and Naser al-Din Shah, 1834–1896"),
     "ir-1933": ("State Flag of Iran (1925).svg",
                 "Iran's state flag, 1933–1964: green, white and red, with the lion and sun"),
+    # ---- Morocco (as "Flag of Morocco" dates them; Spain's as their Commons files do)
+    "ma-1666": ("Flag of Morocco (1666–1915).svg", "Morocco, 1666–1915: plain red"),
+    "ma": ("Flag of Morocco.svg", "Morocco, since 17 November 1915: the green star on red"),
+    "rif": ("Flag of the Republic of the Rif.svg", "the Republic of the Rif, 1921–1926"),
+    "tangier": ("Flag of the Tangier International Zone.svg", "the Tangier International Zone, 1953–1957"),
+    "es-1931": ("Flag of Spain (1931–1939).svg", "the Second Spanish Republic, 1931–1939: red, yellow and purple"),
+    "es-1938": ("Flag of Spain (1938–1945).svg", "Franco's Spain, 1938–1945: the eagle of Saint John"),
+    "es-1945": ("Flag of Spain (1945–1977).svg", "Franco's Spain, 1945–1977"),
 }

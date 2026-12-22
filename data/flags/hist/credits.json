@@ -303,6 +303,30 @@
   "artist": "previous version User:Ignaciogavira ; current version HansenBCN , designs from SanchoPanzaXXI",
   "what": "Spain, 1785–1873 and 1875–1931 (in the Philippines from 1821)"
  },
+ "es-1931": {
+  "file": "Flag of Spain (1931–1939).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1931%E2%80%931939).svg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "SanchoPanzaXXI",
+  "what": "the Second Spanish Republic, 1931–1939: red, yellow and purple"
+ },
+ "es-1938": {
+  "file": "Flag of Spain (1938–1945).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1938%E2%80%931945).svg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "SanchoPanzaXXI",
+  "what": "Franco's Spain, 1938–1945: the eagle of Saint John"
+ },
+ "es-1945": {
+  "file": "Flag of Spain (1945–1977).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1945%E2%80%931977).svg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "SanchoPanzaXXI",
+  "what": "Franco's Spain, 1945–1977"
+ },
  "et-1897": {
   "file": "Flag of Ethiopia (1897–1914).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia_(1897%E2%80%931914).svg",
@@ -614,6 +638,22 @@
   "licence_url": "",
   "artist": "Original: Ansis Cīrulis Vector: SKopp",
   "what": "Latvia, 1918–1940 and since 1990"
+ },
+ "ma": {
+  "file": "Flag of Morocco.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Denelson83 , Zscout370",
+  "what": "Morocco, since 17 November 1915: the green star on red"
+ },
+ "ma-1666": {
+  "file": "Flag of Morocco (1666–1915).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco_(1666%E2%80%931915).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Flad",
+  "what": "Morocco, 1666–1915: plain red"
  },
  "malaya": {
   "file": "Flag of Malaya (1950–1963) (3-2).svg",
@@ -975,6 +1015,14 @@
   "artist": "Original: zh:清朝政府 Vector: Sodacan",
   "what": "the Qing dynasty's yellow dragon flag, 1889–1912"
  },
+ "rif": {
+  "file": "Flag of the Republic of the Rif.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Rif.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mysid",
+  "what": "the Republic of the Rif, 1921–1926"
+ },
  "ro": {
   "file": "Flag of Romania.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg",
@@ -1190,6 +1238,14 @@
   "licence_url": "",
   "artist": "created by rotemliss from Image:Flag of the Soviet Union.svg .",
   "what": "the Soviet Union, 1936–1955"
+ },
+ "tangier": {
+  "file": "Flag of the Tangier International Zone.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Tangier_International_Zone.svg",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Samhanin",
+  "what": "the Tangier International Zone, 1953–1957"
  },
  "teutonic": {
   "file": "Flag of the Teutonic Order.svg",

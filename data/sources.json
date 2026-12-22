@@ -540,6 +540,24 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/es-1931.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/es-1938.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/es-1945.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/et-1897.webp": {
   "sources": [
    "commons"
@@ -769,6 +787,18 @@
   "commercial": false
  },
  "data/flags/hist/lv.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ma-1666.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ma.webp": {
   "sources": [
    "commons"
   ],
@@ -1044,6 +1074,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/rif.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ro.webp": {
   "sources": [
    "commons"
@@ -1201,6 +1237,12 @@
   "commercial": false
  },
  "data/flags/hist/su.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tangier.webp": {
   "sources": [
    "commons"
   ],

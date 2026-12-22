@@ -587,6 +587,42 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     stop needs one. The flag the article gives for Agha Mohammad Khan is left out: it says the design is known only from
     one unidentified portrait.
 
+- **Morocco and Western Sahara, 1912–1991 (story `morocco`): Western Sahara, the Rif, Ceuta and Melilla, and the
+  flags.**
+  - **Western Sahara** follows the dispute rules from the Madrid Accords (November 1975): hatched, pale and flagless,
+    named for who holds it, with who claims it in the notes. It is pale grey west of the wall and darker grey east of
+    it, as on Morocco's map; Mauritania's share (1976–1979) is a sandy grey. The names:
+    - "Western Sahara, run jointly by Spain, Morocco and Mauritania" (1975–1976);
+    - "Western Sahara, held in part by Morocco, at war with the Polisario Front" and "Tiris al-Gharbiyya, held in part
+      by Mauritania, at war with the Polisario Front" (1976–1987). "In part" because they held the towns, and from 1980
+      Morocco's walls, while the Polisario's fighters ranged through the desert (the note says so);
+    - "Western Sahara west of the wall, held by Morocco" and "Western Sahara east of the wall, held by the Polisario
+      Front" ("(at war)" until 1991).
+
+    Each note says the Sahrawi Arab Democratic Republic (or Morocco) claims it, and that the UN lists Western Sahara as
+    a non-self-governing territory. The UN's view that the annexation is "null and void" (the partition article) is
+    not quoted. Morocco's claim to Spanish Sahara before 1975 and the World Court's opinion of October 1975 are left
+    out.
+  - **The captions on Western Sahara:**
+    - 1975: "About 350,000 unarmed Moroccans cross into Spanish Sahara in the Green March", and the Madrid Accords;
+    - 1976: "Spain leaves … and the Polisario Front proclaims the Sahrawi Arab Democratic Republic. Morocco and
+      Mauritania divide the territory (14 April) and fight the Polisario";
+    - 1979: "Worn down by the war, Mauritania makes peace with the Polisario Front and gives up its claim … Morocco
+      takes over its share within days";
+    - 1987: the wall "round most of the territory. East of it lies a strip held by the Polisario Front";
+    - 1991: "A UN ceasefire … with a referendum on the territory's future promised; it has never been held. The wall
+      still divides Western Sahara." The note of the land west of the wall says the ceasefire broke down in 2020.
+  - **The Rif:** the Republic of the Rif is drawn as a state (green, hatched as at war, with its flag) in 1921–1926.
+    Annual: "8,000 to 19,000 soldiers die, by different counts" ("Rif War": some 8,000; "Battle of Annual": 13,192, or
+    12,000–19,000). The Rif's card says "Spain bombed the Rif with chemical weapons" ("Rif War").
+  - **Mohammed V:** "France deposes Sultan Mohammed V, who backed the independence movement, and exiles him to Corsica
+    and Madagascar".
+  - **Ceuta and Melilla** (Spanish, claimed by Morocco) are too small to draw; the cards of Spain's zone and of
+    independent Morocco say so, and that Morocco claims them.
+  - **Flags:** Morocco's on both protectorates ("Flag of Morocco": it stayed in use on land); the Rif's; Tangier's
+    (1953); Spain's on its colonies and occupied Tangier: the monarchy's, the Republic's (1931), Franco's of 1938 and
+    1945, and none from July 1936 to early 1938.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -1373,6 +1409,29 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   governorates; Azerbaijan's districts and Armenia's provinces for the khanates (Lori, Tavush and Shirak left out);
   Dagestan south of 42.3° N for Derbent; five Georgian regions; Herat province; Bahrain. Natural Earth names Lachin
   district "Lankaran" too: it is split off by longitude and drawn with Karabakh, not Talysh.
+
+- **T2 Morocco: a story to 1991, not 1979.** The plan's span is 1912–1979 and asks for "two shades as on the map": the
+  story runs on to the wall (1987) and the ceasefire (1991), so that it ends on the map's two zones. *Alternative:* end
+  in 1979, with all of Western Sahara one grey.
+- **T2 Morocco: holders merged, to keep the legend short.** Spain's protectorate is one holder for its two zones (the
+  north, and Cape Juby from 1916, as "Spanish protectorate in Morocco" has them); Ifni (to 1934), Cape Juby (to 1916)
+  and Spanish Sahara (to 1934) share "Spain's, not yet occupied (bar a few coastal forts)". With a holder each, the
+  legends of 1912–1934 ran to seven rows and hid the south.
+- **T2 Morocco: dates where the sources differ.**
+  - The Republic of the Rif: proclaimed 18 September 1921 ("Republic of the Rif", its infobox) or April 1925 (the same
+    article's text). The story uses 1921.
+  - Abd el-Krim's surrender: 26 May 1926 (27 May in some sources, says "Abd el-Krim").
+  - Spain's withdrawal from Chefchaouen: "Rif War" gives only 1924; it is drawn from late 1924 (Cliopatria's shape of
+    1924–1925).
+  - The Treaty of Angra de Cintra: signed 1 April 1958; Tarfaya handed over on 10 April (drawn from 10 April).
+  - Morocco's takeover of Tiris al-Gharbiyya: 11 August 1979 ("Western Sahara War") or 14 August ("Dakhla, Western
+    Sahara", the day Mauritania gave up its claims). The story uses 11 August, "within days" of the peace of 5 August.
+- **T2 Morocco: shapes.** The partition line of 1976 is the treaty's (the coast at 24° N, through 23° N, 13° W); the
+  wall is the world map's line between Morocco and its grey territory. Spain's northern zone, the Rif (1922–1923 and
+  1924–1925), Tangier and the Tarfaya strip are Cliopatria's, with the slivers to the map's coast added to them. Ifni is
+  drawn by hand (Cliopatria's is misplaced): about 25 km inland of the coast from 29.1° to 29.65° N, about 1,600 km²
+  (the article: 1,502 km²), with Sidi Ifni the land within about 8 km of the town. Tangier and Ifni use the 1:50m
+  coast; the 1:110m one cuts Sidi Ifni away.
 
 ## Waiting for data
 
@@ -2333,3 +2392,45 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - five provinces others held, or governorates, not tappable, and Zanjan tappable in 1950; the notes on six provinces
     (Yazd in 1725, East Azerbaijan in 1800 and 1950, Zanjan in 1950, Qom in 1990, none for Tehran in 2015);
   - the flags beside four captions, and every caption fitting the bar.
+
+### T2 Morocco (2026-12-22)
+
+- **Story `morocco`, "Morocco and Western Sahara, 1912–1991"** (`tools/timelines/morocco.py`, 19 KB, 17 stops), on the
+  time machine's world map:
+  - the Treaty of Fes and Spain's zones (1912);
+  - the Rif War: Annual and the Republic of the Rif (1921), Spain's withdrawal from Chefchaouen (1924), the Rif's attack
+    on the French and the Tangier zone (1925), Abd el-Krim's surrender (1926);
+  - Spain in Ifni and the Saharan interior (1934), Spain in Tangier (1940–1945);
+  - Mohammed V's exile (1953), independence and Tangier's return (1956);
+  - the Ifni War (1957), the Tarfaya strip (1958), Sidi Ifni (1969);
+  - the Green March and the Madrid Accords (1975), the partition (1976), Mauritania's withdrawal (1979), the wall
+    (1987) and the ceasefire (1991).
+
+  How it is drawn and dated is under Decisions; the wording is under Sensitive timelines.
+- **Flags added (7):** Morocco's of 1666–1915 and since 1915, the Republic of the Rif's (all public domain), the
+  Tangier zone's, and Spain's of 1931, 1938 and 1945 (CC BY-SA 4.0, credited on their cards). Spain's monarchy flag was
+  already there. All checked by eye.
+- Facts from the 27 English Wikipedia articles listed in the file's docstring, read 2026-12-22, in
+  `tools/downloads/ma/wiki/en/` (50 downloaded today; the rest are the map's, from 2026-11-27). Three titles had no
+  article: the World Court's opinion, the Algiers Agreement of 1979 and the Mauritanian–Polisario treaty.
+- **Checked** with screenshots of all 17 stops (twice) and the flags by eye. Fixes:
+  - The world map's Morocco stops at the wall; the land east of it is a grey territory of its own, now joined to it.
+  - Slivers between Cliopatria's coast and the map's had made three extra bits of the French zone on the Rif's coast:
+    a sliver is now told apart by its thinness as well as its size.
+  - With a holder each for the unoccupied south and Cape Juby, the legends ran to seven rows and hid the south: merged
+    (see Decisions), and the cameras of the long-legend stops moved for the taller caption (`low`).
+  - Rabat's and Fes's labels, and Chefchaouen's and Ajdir's, overlapped: the north is shown closer.
+  - Sidi Ifni was almost cut away by the 1:110m coast: Tangier and Ifni use the 1:50m one. Ifni was made deeper, to
+    come near its area.
+- **Tests:** `stories` 447/447 (`files` 8/8), `timelines` 458/458, `smoke` 24/24. New: 52 story checks, 45 of
+  them Morocco's own (the rest are the checks every story gets):
+  - 35 taps through the periods: Fes, Tétouan, Tangier (five holders), Smara, Ajdir, Chefchaouen, Cape Juby, Sidi Ifni
+    and Ifni's hinterland, El Aaiún, Tiris al-Gharbiyya, the land east of the wall, and Rabat;
+  - the flags beside eight captions: Morocco's old flag and Spain's in 1912, Morocco's of 1915 and the Rif's in 1921,
+    none in 1925 and 1975, the Spanish Republic's in 1934, Franco's of 1938 in 1940, Tangier's and Spain's of 1945 in
+    1953, and Morocco's in 1956;
+  - Western Sahara's holders hatched, pale and flagless, in two shades either side of the wall.
+
+  The first run had five failures, all in the new checks: two tap points (Rabat, and Cape Juby on its coast) were at
+  sea on the 1:110m coast, and were moved inland. The `stories` suite now takes about 560 s with all its stories, so
+  its time limit in `tests/run.py` is raised from 600 s to 900 s.
