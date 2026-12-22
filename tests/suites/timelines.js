@@ -322,6 +322,55 @@ T.run(async () => {
     T.check("every Ethiopia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
   }
   TL.bar.setYear(2023);
+  // the UAE's: a parts timeline, 1853–1972: the Trucial States, the UAE's forerunner (in the map's colour, each sheikhdom
+  // a unit), Ras Al Khaimah apart from Sharjah 1869–1900 and from 1921, Fujairah apart from 1901, six emirates in 1971
+  // (Ras Al Khaimah outside: grey, not tappable) and the seventh in 1972
+  T.eq("UAE 1971", await label("ae", 1971), "1971 British protection ends; on 2 December six emirates form the UAE");
+  {
+    const by = GG.debug.geo.byIso, open = id => GG.debug.main.opts.isOpen(by[id]);
+    const SIX = ["AE-AZ", "AE-DU", "AE-SH", "AE-AJ", "AE-UQ", "AE-FU"];
+    TL.bar.setYear(1960);
+    T.check("UAE 1960: every sheikhdom can be tapped", SIX.concat("AE-RK").every(open));
+    TL.bar.setYear(1971);
+    T.check("UAE 1971: Ras Al Khaimah (not yet joined) can't be tapped", !open("AE-RK"));
+    T.check("UAE 1971: the six founding emirates can", SIX.every(open), SIX.filter(id => !open(id)).join(", "));
+    // a border between two emirates is drawn in a year when they're ruled apart
+    const drawn = (y, a, b) => {
+      TL.bar.setYear(y);
+      const p = TL.bar.data.pairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)), g = p[2];
+      const first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
+      return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first);
+    };
+    T.eq("UAE: the Ras Al Khaimah–Sharjah border in 1860, 1890, 1910 and 1930",
+      [1860, 1890, 1910, 1930].map(y => (drawn(y, "AE-RK", "AE-SH") ? "yes" : "no")).join(" "), "no yes no yes");
+    T.eq("UAE: the Fujairah–Sharjah border in 1890, 1901 and 1960",
+      [1890, 1901, 1960].map(y => (drawn(y, "AE-FU", "AE-SH") ? "yes" : "no")).join(" "), "no yes yes");
+    T.check("UAE 1971: Dubai and Sharjah keep their border as emirates of the UAE", drawn(1971, "AE-DU", "AE-SH"));
+  }
+  const TS = "one of the Trucial States";
+  T.eq("UAE 1860: a tap on Ras Al Khaimah", await noteAt(1860, [55.98, 25.7]), `Ras Al Khaimah | In 1860: part of the sheikhdom of Sharjah, ${TS}`);
+  T.eq("UAE 1890: a tap on Ras Al Khaimah", await noteAt(1890, [55.98, 25.7]), `Ras Al Khaimah | In 1890: part of the sheikhdom of Ras Al Khaimah, ${TS}`);
+  T.eq("UAE 1910: a tap on Ras Al Khaimah", await noteAt(1910, [55.98, 25.7]), `Ras Al Khaimah | In 1910: part of the sheikhdom of Sharjah, ${TS}`);
+  T.eq("UAE 1890: a tap on Fujairah", await noteAt(1890, [56.3, 25.4]), `Fujairah | In 1890: part of the sheikhdom of Sharjah, ${TS}`);
+  T.eq("UAE 1950: a tap on Fujairah", await noteAt(1950, [56.3, 25.4]), "Fujairah | In 1950: part of the sheikhdom of Fujairah, free of Sharjah from 1901 (a Trucial State only from 1952)");
+  T.eq("UAE 1900: a tap on Dubai", await noteAt(1900, [55.3, 25.1]), `Dubai | In 1900: part of the sheikhdom of Dubai, ${TS}`);
+  T.eq("UAE 1971: a tap on Dubai", await noteAt(1971, [55.3, 25.1]), "Dubai | (no note)");
+  T.eq("UAE 1972: a tap on Ras Al Khaimah", await noteAt(1972, [55.98, 25.7]), "Ras Al Khaimah | (no note)");
+  for (const [y, f] of [[1892, "uk"], [1900, ""], [1968, "trucial"], [1971, "ae"]]) {
+    TL.bar.setYear(y);
+    const img = $("tlLabel").querySelector("img");
+    T.check(`UAE ${y}: ${f ? `the flag ${f}` : "no flag"} beside the caption`, f ? !!img && img.getAttribute("src").endsWith(`hist/${f}.webp`) : !img, $("tlLabel").innerHTML.slice(0, 160));
+  }
+  {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check("every UAE caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
+  }
+  TL.bar.setYear(1972);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);

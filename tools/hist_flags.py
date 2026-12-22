@@ -204,4 +204,7 @@ FLAGS = {
     "yar": ("Flag of the Yemen Arab Republic.svg", "the Yemen Arab Republic (North Yemen), 1962–1990"),
     "ye-s": ("Flag of South Yemen.svg", "South Yemen, 1967–1990"),
     "ye": ("Flag of Yemen.svg", "the Republic of Yemen, since 22 May 1990"),
+    # ---- the United Arab Emirates
+    "trucial": ("Flag of the Trucial States.svg", "the Trucial States Council, 1968–1971"),
+    "ae": ("Flag of the United Arab Emirates.svg", "the United Arab Emirates, since 2 December 1971"),
 }

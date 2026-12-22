@@ -490,6 +490,19 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     holder's note says; the Colony of Aden's flag (1937–1963) and the federation's. None for the kingdom in 1923–1927 or
     for the Idrisids (both CC BY-SA on Commons).
 
+- **The UAE, 1853–1972 (parts timeline `ae`): the islands in the 1972 caption.**
+  - **The caption:** "Ras Al Khaimah joins, after Iran took control of the Tunbs". "Trucial States" says Ras Al Khaimah
+    joined after "the Iranian seizure of the islands Greater and Lesser Tunbs from Ras Al Khaimah" on 30 November 1971.
+    The wording takes no side: "took control", not "seized", "occupied" or "recovered". Abu Musa isn't named: Sharjah
+    and Iran agreed to share it the day before Iran's troops landed ("Emirate of Umm Al Quwain", "Seizure of Abu Musa and
+    the Greater and Lesser Tunbs").
+  - **The islands aren't drawn by the timeline.** They aren't parts of the UAE's map: the disputes layer shows them,
+    dotted, as before.
+  - **The colonial name "Pirate Coast" isn't used.** The 1853 caption says only that the sheikhs agree a lasting truce at
+    sea with Britain.
+  - **Flags:** Britain's beside the 1892 caption (the Exclusive Agreement), the Trucial States Council's (1968–1971)
+    beside 1968, and the UAE's beside 1971. The sheikhdoms' own red flags aren't shown.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -1120,6 +1133,26 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
 - **T2 Yemen: the protectorate's split in 1940 has no stop of its own.** The 1948 caption mentions it in brackets,
   because the two new halves bring Britain's flag beside a caption that is otherwise about the coup in the north. The
   alternative is a stop in 1940.
+- **T2 UAE: it runs 1853–1972, not the plan's 1971–1972.** The plan's two stops (the six emirates, then Ras Al Khaimah)
+  would show almost nothing. So it starts with the Trucial States: Ras Al Khaimah independent of Sharjah (1869), joined
+  to it again (1900–1921), Fujairah breaking away (1901, recognised by Britain in 1952), then oil and the union talks.
+  The alternative is the plan's two stops alone.
+- **T2 UAE: the Trucial States are drawn in the map's own colour,** as the UAE's forerunner (as Switzerland's Helvetic
+  Republic is), with a border wherever two sheikhdoms were ruled apart. They light up when they change, and a tap names
+  the sheikhdom ("In 1910: part of the sheikhdom of Sharjah, one of the Trucial States"). The first build drew them
+  grey ("not part of the UAE then") and untappable, but the screenshots showed almost nothing: grey land, with thin
+  lines changing in the north-east. In 1971 Ras Al Khaimah turns grey ("on its own until it joined on 10 February
+  1972"). The alternative is grey before 1971.
+- **T2 UAE: it starts in 1853 (the Perpetual Maritime Truce), not 1820 (the General Maritime Treaty).** In 1820, Dubai
+  was a dependency of Abu Dhabi (until 1833, "History of Dubai"), and the east coast was Muscat's (until 1850, "Emirate
+  of Fujairah"). Sharjah's east-coast exclaves are one part with its west, so the map can't draw that. The 1820 treaty is
+  left out. The alternative is to start in 1820, with Sharjah's east coast shown as Sharjah's 30 years too early.
+- **T2 UAE: Kalba (a Trucial State 1936–1951 or 1952) is only in captions.** It is part of Sharjah's part, with no
+  part of its own. The articles differ on when it went back to Sharjah: 1951 ("Trucial States") or 1952 ("Kalba"). The
+  1952 caption says only that it is back. The alternative is to draw it with a hand-made line.
+- **T2 UAE: today's borders throughout, as the note says.** Some came much later: Dubai and Abu Dhabi fought over
+  theirs in 1947–1948 and settled it only in 1979, and Abu Dhabi's border with Saudi Arabia dates from the 1974 Treaty
+  of Jeddah. Neither is shown.
 
 ## Waiting for data
 
@@ -1893,3 +1926,32 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   starts with the UAE.
 - Not started: T3 onwards. Item Z (the summary above, the CACHE bump and removing the worktree) is not done either; the
   worktree stays for the next run.
+
+### T2 resumed (2026-12-22)
+
+- **The user restarted T2 from the UAE** ("carry on from the UAE", at max effort). The worktree and branch are as the
+  last run left them. `main` has moved on since (the UX port, v114, pushed 2026-12-21), and `overnight6` hasn't been
+  merged with it, so the merge will need care in item Z.
+- **New screenshot tool:** the last run's screenshot script was lost with its scratchpad. A new one (Playwright with
+  Chrome, a 390×844 window at 2× scale, the worktree served on port 8796) takes each stop of a timeline, zoomed in where
+  needed, plus taps with the card's text. It's a temporary file, not in the repo.
+
+### T2 the UAE (2026-12-22)
+
+- **Parts timeline `ae`, "How the UAE formed"** (`tools/timelines/ae.py`, 7 KB, 13 stops, 1853–1972), on the UAE's own
+  map: the Perpetual Maritime Truce (1853), Ras Al Khaimah independent of Sharjah (1869), the Exclusive Agreement
+  (1892), Ras Al Khaimah joined to Sharjah again (1900–1921), Fujairah breaking away (1901), Kalba (1936), Fujairah
+  recognised and the rulers' council (1952), oil (1962, 1966), Sheikh Zayed (1966), the union talks (1968), the six
+  emirates (1971) and Ras Al Khaimah (1972). The span and the colour of the Trucial States are under Decisions.
+- **Flags added (2, both public domain):** the Trucial States Council's (1968–1971; Commons redirects the file to its
+  dated name, checked by eye) and the UAE's. Britain's was already there.
+- Facts from the 19 English Wikipedia articles listed in the file's docstring (10 downloaded today to
+  `tools/downloads/ae/wiki/en/`), read 2026-12-22.
+- **Checked** with screenshots of 9 years at the map's own view and 7 zoomed in on the north, and taps on Ras Al
+  Khaimah (1860, 1971), Fujairah (1950) and Dubai (1900). Fix after the first look: the Trucial States, first drawn grey
+  and untappable, are now in the map's colour (see Decisions).
+- **Tests:** `timelines` 334/334, `files` 8/8. New: the 1971 caption; every sheikhdom tappable in 1960; Ras Al Khaimah
+  not tappable in 1971 and the six tappable; the Ras Al Khaimah–Sharjah border in 1860, 1890, 1910 and 1930 (no, yes,
+  no, yes) and the Fujairah–Sharjah border in 1890, 1901 and 1960 (no, yes, yes); Dubai and Sharjah keeping their
+  border in 1971; card notes on Ras Al Khaimah (1860, 1890, 1910), Fujairah (1890, 1950) and Dubai (1900, 1971); the
+  flags of 1892, 1968 and 1971 and none in 1900; every caption fitting.

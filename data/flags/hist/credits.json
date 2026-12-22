@@ -7,6 +7,14 @@
   "artist": "O",
   "what": "the Colony of Aden, 1937–1963"
  },
+ "ae": {
+  "file": "Flag of the United Arab Emirates.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Abdulla Mohammed Al Maainah",
+  "what": "the United Arab Emirates, since 2 December 1971"
+ },
  "al-1939": {
   "file": "Flag of Albania (1939–1943).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Albania_(1939%E2%80%931943).svg",
@@ -1134,6 +1142,14 @@
   "licence_url": "",
   "artist": "David Benbennick (original author)",
   "what": "the Republic of Turkey (its design fixed in law in 1936)"
+ },
+ "trucial": {
+  "file": "Flag of the Trucial States (1968–1971).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Trucial_States_(1968%E2%80%931971).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Svyatoslav",
+  "what": "the Trucial States Council, 1968–1971"
  },
  "two-sicilies-1816": {
   "file": "Flag of the Kingdom of the Two Sicilies (1816).svg",

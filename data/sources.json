@@ -312,6 +312,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ae.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/al-1939.webp": {
   "sources": [
    "commons"
@@ -1159,6 +1165,12 @@
   "commercial": false
  },
  "data/flags/hist/tr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/trucial.webp": {
   "sources": [
    "commons"
   ],
