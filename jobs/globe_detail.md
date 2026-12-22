@@ -32,3 +32,25 @@ level a draw uses; draws are timed), tests/suites/perf.js (a spin at each level)
 
 **To check on a real phone:** spin the globe and watch the islands (Greece, the Philippines, the Caribbean). The level
 the phone picked: `GG.spinTimes()` in the console (remote debugging).
+
+## Islands vanishing again (2026-12-22)
+
+**The problem (the user):** coastlines dropped out again while the globe turned, noticed after the UX port (v114). The
+port wasn't the cause: v113 and v114 do the same on a slowed CPU (4x), and the drawing code hadn't changed.
+
+**The cause:** once the middle level's draws took over 28 ms, a spin dropped to the 1:110m map. The middle level was only
+timed while it was drawn, so it never got another chance, and the slow time was kept in `localStorage`, so reopening the
+app didn't help.
+
+**Now (v115):**
+
+- A spin never draws less than the middle level once that's built. On a slowed CPU (4x) it takes about 43 ms a draw
+  against 25 for the 1:110m map: less smooth on a slow phone, but nothing vanishes. (A lighter level at 0.15°, every
+  island kept, was tried: 37 ms, not worth it.)
+- Zoomed in a little (18 to 40 px a degree) the 1:10m coastlines stay while it turns if their draws take under 28 ms
+  (`spinNear`); before, never. Too slow: the 1:50m map until it stops, as before.
+- The draw as the globe stops is timed too, so a slow spell passes. Close-ups (k >= 4) no longer count as the full map's time.
+
+**Not changed:** from 220 px a degree, the 1:10m level still stands in for the full-resolution coast while it turns.
+
+**Tests:** tests/suites/spin.js. On a phone: `GG.spinTimes()`.

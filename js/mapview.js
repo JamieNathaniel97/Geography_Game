@@ -457,7 +457,7 @@
         .constrain((t, extent, te) => this.constrain(t, extent, te))
         // only switch to the lighter outlines once the view really moves, so a plain tap
         // (which also starts a zoom gesture) never drops the detail
-        .on("start", () => { clearTimeout(this.settle); if (!this.moving) this.spinLevel = spinLevel(); })
+        .on("start", () => { clearTimeout(this.settle); if (!this.moving) { this.spinLevel = spinLevel(); this.spinNear = spinNear(); } })
         .on("zoom", e => {
           const a = this.t, b = e.transform;
           if (a.x !== b.x || a.y !== b.y || a.k !== b.k) this.moving = true;
@@ -1069,7 +1069,15 @@
       this.drawOverlays();
       this.drawScaleBar();
       // only a draw at a new view counts (one at the same view reuses its paths: a tap, a colour change)
-      if (level && (this.gpc !== gpc0 || this.moving) && !document.hidden) spinSample(level, performance.now() - t0, this.moving);
+      // (zoomed out, where the level is chosen; and zoomed in a little, the 1:10m tiles: `near`. Closer in, only a small
+      // part is drawn, which says nothing of either)
+      // (and the draw as the globe stops, at the same view but in more detail than the turn's: none of its paths were made.
+      // It's how a device that turned with less finds out it could do more)
+      const drew = level && level + (this.tierOn ? this.tierOn.key : ""), finer = drew !== this.drew; this.drew = drew;
+      if (level && (this.gpc !== gpc0 || this.moving || finer) && !document.hidden) {
+        const what = this.t.k < 4 ? level : this.tierOn && this.tierOn.key === "10m" && this.pxPerDeg() < NEAR_PPD ? "near" : null;
+        if (what) spinSample(what, performance.now() - t0);
+      }
     }
     // The world's disputed territories (data/disputes.json; Learning mode only, set by the app as `disputes`): a dotted
     // outline round each area, and a dotted ring round each speck (Dokdo, Rockall) and each area too small to see (under
@@ -1401,11 +1409,12 @@
     }
     // What the globe draws now: "full" (the 1:50m map), "mid" (geo.js, GG.midLevel) or "light" (the 1:110m map). Full
     // whenever it stands still or is zoomed in (k >= 4: only a small part is drawn); while it spins, the level picked as
-    // the gesture began (spinLevel); light while the splash covers the map (keeps the splash smooth).
+    // the gesture began (spinLevel); light only while the splash covers the map (keeps it smooth) and until the middle level is
+    // built, a moment after the start: it leaves out most small islands.
     drawLevel() {
       if (GG.splashShowing) return "light";
       if (!this.moving || this.t.k >= 4 || this.geo.f50 === this.geo.f110) return "full";
-      return this.spinLevel === "mid" && !GG.midLevel ? "light" : this.spinLevel || "light";
+      return this.spinLevel === "full" ? "full" : GG.midLevel ? "mid" : "light";
     }
     // the shapes for drawLevel: { level, feats, coast, borders, lakes }. The middle level stands in only for the world
     // map's own shapes (a game's parts, a country map's regions keep theirs); its features are made once per map.
@@ -1512,9 +1521,9 @@
       if (!g || !g.tiers || (this.mode === "flat" ? !this.wrap : this.drawLevel() !== "full")) return null;
       const ppd = this.pxPerDeg(), want = TIERS.findIndex(T => ppd >= T.ppd);
       if (want < 0) return null;
-      // (the globe turning, not far in: many tiles, slower than the 1:50m map (20 ms a new view against 16, on a laptop,
-      // at 20 px a degree), so that until it stops; the tiles still load)
-      const busy = this.mode === "globe" && this.moving && ppd < 40;
+      // (the globe turning, not far in: many tiles, up to twice the 1:50m map's work, so on a device too slow for them
+      // (spinNear) that until it stops; the tiles still load)
+      const busy = this.mode === "globe" && this.moving && ppd < NEAR_PPD && this.spinNear === false;
       // (and the full-resolution level while the globe turns: its many points projected anew at every frame are slow,
       // 85 ms a frame over Finland's islands on a laptop against 7 for 1:10m, so 1:10m stands in until it stops; the
       // flat map keeps its tiles' paths, 10 ms. Its tiles still load, ready for when it stops)
@@ -2157,25 +2166,27 @@
   // Zoomed in, most of the world is off screen, so shapes and lines are split into pieces (one polygon or line
   // each) that can be skipped when they're out of view. Made once per geometry, the first time it's needed.
   // ----- how fast this device draws the globe (jobs/globe_detail.md): the last few draw times at a new view, for each
-  // level. A spin draws the full map if its draws take under FULL_MS, else the middle level (while that's under MID_MS),
-  // else the 1:110m map. Kept between visits (localStorage), so a phone knows from its first spin.
-  const FULL_MS = 14, MID_MS = 28, SPIN_KEY = "gq-spin"; // (ms of drawing: about 60 and 30 frames a second, with time to spare)
-  const SPIN = { full: [], mid: [], light: [] };
+  // level. A spin draws the full map if its draws take under FULL_MS, else the middle level, never less: a slow device
+  // used to drop to the 1:110m map, so islands vanished, and for good (the middle level was timed only while it was
+  // drawn, and the slow time was kept between visits; 2026-12-22). Zoomed in a little (18 to NEAR_PPD px a degree) the
+  // 1:10m tiles stay while it turns if they take under NEAR_MS. The full map and the tiles are timed whenever the globe
+  // stops too, so a slow spell passes. Kept between visits (localStorage), so a phone knows from its first spin.
+  const FULL_MS = 14, NEAR_MS = 28, NEAR_PPD = 40, SPIN_KEY = "gq-spin"; // (ms of drawing: about 60 and 30 frames a second, with time to spare)
+  const SPIN = { full: [], mid: [], light: [], near: [] };
   try { const v = JSON.parse(localStorage.getItem(SPIN_KEY) || "null"); if (v) ["full", "mid"].forEach(k => { if (v[k] > 0) SPIN[k].push(v[k], v[k], v[k]); }); } catch (e) { /* (private mode) */ }
   const median = a => { const b = a.slice().sort((p, q) => p - q); return b[b.length >> 1]; };
-  function spinSample(level, ms, moving) {
+  function spinSample(level, ms) {
     const a = SPIN[level]; a.push(ms); if (a.length > 9) a.shift();
   }
   function spinLevel() {
-    if (SPIN.full.length >= 3 && median(SPIN.full) <= FULL_MS) return "full";
-    if (SPIN.mid.length >= 3 && median(SPIN.mid) > MID_MS) return "light";
-    return "mid";
+    return SPIN.full.length >= 3 && median(SPIN.full) <= FULL_MS ? "full" : "mid";
   }
+  const spinNear = () => SPIN.near.length < 3 || median(SPIN.near) <= NEAR_MS; // (not timed yet: tried)
   function spinSave() {
     const v = {}; ["full", "mid"].forEach(k => { if (SPIN[k].length >= 3) v[k] = +median(SPIN[k]).toFixed(1); });
     try { localStorage.setItem(SPIN_KEY, JSON.stringify(v)); } catch (e) { /* (private mode) */ }
   }
-  GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), level: spinLevel() });
+  GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), near: SPIN.near.slice(), level: spinLevel(), nearOn: spinNear() });
 
   // ----- the world map's finer levels (jobs/align_disputes.md, 2026-12-14): Natural Earth's 1:10m map from 18 px a degree
   // (data/world-10m, 10° tiles), and that map fitted to GSHHG's full-resolution shoreline from 220 (data/world-hd, 3°
