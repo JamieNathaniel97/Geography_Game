@@ -47,6 +47,10 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                   so that two moments in one year can differ: the time machine shows the whole year, and the story's
                   states and flags follow the fraction (holders' "from"/"to" and flag years may have fractions too)
           CONTEXT False to leave the world's other states out (default: drawn faint behind)
+          OWN     (optional) [ISO3]: countries whose land the story's pieces cover, cut at a finer coast than the time
+                  machine's 1:110m land (the Philippines' islands, at the 1:10m coast the world map shows close up): the
+                  time machine draws none of the world's states on their land, so its coarser coast doesn't show
+                  past the pieces' (written as "own", their 1:110m land a little grown)
 
 Run: python tools/build_timelines.py [id ...]      (no ids: all)
 """
@@ -73,6 +77,15 @@ def stop_list(m):
         else:
             out.append({"y": s[0], "t": s[1], **(s[2] if len(s) > 2 else {})})
     return out
+
+
+def own_land(a3s):
+    """A story's OWN: these countries' 1:110m land (the time machine's), grown 0.05° (so no hairline of it shows at its
+    edge), without holes (the app cuts it out of the time machine's land with the even-odd rule), as GeoJSON."""
+    import shapely
+    g = tlkit.union([tlkit.country(a3, "110m") for a3 in a3s]).buffer(0.05)
+    g = tlkit.union([shapely.Polygon(p.exterior) for p in getattr(g, "geoms", [g])])
+    return tlkit.rounded(tlkit.tidy(g, tol=0.02, nd=2, clip=False), 2)
 
 
 def check(m, d):
@@ -166,6 +179,8 @@ def build(tid):
             d["legend"] = m.LEGEND
         if getattr(m, "CONTEXT", True) is False:
             d["context"] = False
+        if getattr(m, "OWN", None):
+            d["own"] = own_land(m.OWN)
     check(m, d)
     OUT.mkdir(exist_ok=True)
     text = geopack.dumps(d, ensure_ascii=False, separators=(",", ":"))

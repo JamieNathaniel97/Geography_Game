@@ -5,6 +5,7 @@ line up with the map it's drawn on:
     country(a3)              a country of the world map (data/world-50m.json, its ISO3 code; "T-..." codes are the grey
                              territories, as the world map has them)
     admin1(a3, names)        provinces of one country (Natural Earth 1:10m admin 1, public domain; tools/downloads/ne10)
+    lakes10(w, s, e, n)      Natural Earth's 1:10m lakes in a box: the world map cuts them out of its 1:10m land
     part(map, ids)           parts of one of the app's own country maps (data/<map>-*.json)
     polity(no, year)         a state as Cliopatria draws it in that year (data/history: the time machine's map, CC BY 4.0)
     box(w, s, e, n)          a lon/lat box, to cut a shape (shapely's intersection / difference)
@@ -17,6 +18,7 @@ Packed with tools/geopack.py; js/geo.js GG.unpack reads it.
 """
 import functools
 import json
+import math
 import pathlib
 import sys
 
@@ -116,9 +118,9 @@ def _countries():
 
 
 @functools.cache
-def _world():
+def _world(scale="50m"):
     import geopandas as gpd
-    w = gpd.read_file(ROOT / "data" / "world-50m.json", layer="countries")
+    w = gpd.read_file(ROOT / "data" / f"world-{scale}.json", layer="countries")
     out = {}
     for i, g in zip(w["id"], w.geometry.values):
         g = polygonal(dateline(g))
@@ -126,14 +128,15 @@ def _world():
     return out
 
 
-def country(a3):
-    """A country of the world map by its ISO3 code (or a grey territory's world-map id, "T-...")."""
-    W = _world()
+def country(a3, scale="50m"):
+    """A country of the world map by its ISO3 code (or a grey territory's world-map id, "T-..."); scale "110m": its
+    land as the time machine draws it (the world map's 1:110m file)."""
+    W = _world(scale)
     if a3 in W:
         return W[a3]
     ids = {c["iso"]: c["id"] for c in _countries()}
-    if a3 not in ids:
-        raise KeyError(f"no country {a3} on the world map")
+    if a3 not in ids or ids[a3] not in W:
+        raise KeyError(f"no country {a3} on the world map's {scale} file")
     return W[ids[a3]]
 
 
@@ -177,6 +180,19 @@ def admin1(a3, names, grow=0.06):
         return mine
     others = union([polygonal(g) for n, g in zip(rows["name"], rows.geometry.values) if n not in names])
     return polygonal(mine.buffer(grow).difference(others))
+
+
+@functools.cache
+def _lakes10():
+    import geopandas as gpd
+    return [polygonal(g) for g in gpd.read_file(NE10 / "ne_10m_lakes.geojson").geometry.values]
+
+
+def lakes10(w, s, e, n):
+    """Natural Earth's 1:10m lakes (public domain) that reach into the box w..e, s..n: the world map cuts them out of its
+    1:10m land (tools/build_world_detail.py), so a piece at that coast leaves them out too."""
+    b = _box(w, s, e, n)
+    return union([g for g in _lakes10() if g.intersects(b)])
 
 
 # ----- the app's own country maps -----
@@ -323,6 +339,19 @@ def view(w, s, e, n, pad=1.2):
     return (round((w + e) / 2, 2), round(mid - 0.25 * span, 2), round(span, 1))
 
 
+def label_point(g):
+    """Where the app should put a piece's name, if not where it would (the middle of the piece's biggest polygon): when
+    that middle is off the polygon, or close to its edge (a piece wrapped around another, as northern Luzon is around
+    the Cordillera), the point of the polygon farthest from its edges, [lon, lat]; otherwise None."""
+    from shapely.ops import polylabel
+    big = max(getattr(g, "geoms", [g]), key=lambda p: p.area)
+    c = big.centroid
+    if big.contains(c) and big.boundary.distance(c) > 0.1 * math.sqrt(big.area):
+        return None
+    p = polylabel(big, tolerance=0.01)
+    return [round(p.x, 2), round(p.y, 2)]
+
+
 def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "110" for stories: see tidy)
     """A feature for a land timeline or story: held = [(from, to or None, holder), ...]. nd: its grid, 10^-nd degrees (3
     for a piece as small as Hong Kong, drawn close up)."""
@@ -330,6 +359,9 @@ def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "
     if g.is_empty:
         raise ValueError(f"piece {pid} ({name}) is empty")
     pr = {"n": name, "held": [list(h) for h in held]}
+    lab = label_point(g)
+    if lab:
+        pr["lab"] = lab
     # (from_: the "from" note, Python's keyword spelled with a trailing underscore)
     pr.update({("from" if k == "from_" else k): v for k, v in props.items() if v not in (None, "", [])})
     return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g, nd)}

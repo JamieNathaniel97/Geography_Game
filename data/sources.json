@@ -498,6 +498,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/eic-1707.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/england.webp": {
   "sources": [
    "commons"
@@ -517,6 +523,12 @@
   "commercial": false
  },
  "data/flags/hist/er-1993.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/es-1785.webp": {
   "sources": [
    "commons"
   ],
@@ -918,6 +930,30 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ph-1898.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ph-1919.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ph-1936.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ph-1943.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/pk.webp": {
   "sources": [
    "commons"
@@ -1225,6 +1261,18 @@
   "commercial": false
  },
  "data/flags/hist/us-1851.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1896.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1908.webp": {
   "sources": [
    "commons"
   ],

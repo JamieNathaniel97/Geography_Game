@@ -344,8 +344,10 @@
   function prep(t) {
     const H = t.holders || {};
     if (t.pieces && GG.fixWinding) GG.fixWinding(t.pieces);
-    // (a piece's name goes on its biggest polygon: the middle of a scattered piece can fall outside it)
+    // (a piece's name goes on its biggest polygon: the middle of a scattered piece can fall outside it; "lab", from the
+    // builder, where the middle of that polygon is off it too, as for a piece wrapped around another)
     const labelAt = f => {
+      if (f.properties.lab) return f.properties.lab;
       const g = f.geometry; if (g.type !== "MultiPolygon") return d3.geoCentroid(f);
       let best = null, ba = -1;
       g.coordinates.forEach(c => { const p = { type: "Polygon", coordinates: c }, a = d3.geoArea(p); if (a > ba) { ba = a; best = p; } });
@@ -519,7 +521,8 @@
       for (const [dx, dy] of [[0, 0], [0, 22], [0, -22], [0, 44], [0, -44], [s, 0], [-s, 0], [s, 30], [-s, 30], [s, -30], [-s, -30]]) {
         const p = [p0[0] + dx, p0[1] + dy], box = [p[0] - w / 2 - 3, p[1] - 9, p[0] + w / 2 + 3, p[1] + 9];
         if (hits(box) || !inView(box)) continue;
-        if (dx || dy) { const ll = proj.invert && proj.invert(p); if (!ll || !d3.geoContains(b.g, ll)) continue; }
+        const ll = dx || dy ? proj.invert && proj.invert(p) : b.c; // (the middle too: a state's can be off it)
+        if (!ll || !d3.geoContains(b.g, ll)) continue;
         boxes.push(box);
         ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]);
         ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
@@ -634,7 +637,7 @@
     try { t = await TL.load(id); } catch (e) { TM.api.toast("This story isn't ready yet", 2600); return false; }
     stop(false);
     S.T = prep(t); S.i = 0; S.onExit = opts.onExit || null;
-    TM.setStory({ draw, tap, muted: t.context !== false });
+    TM.setStory({ draw, tap, muted: t.context !== false, own: t.own || null });
     $("stTitle").textContent = t.title;
     $("stCredit").textContent = t.credit || "";
     $("stRange").max = t.stops.length - 1;

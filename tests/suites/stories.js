@@ -447,6 +447,86 @@ T.run(async () => {
     T.eq("Yemen's story, 1990: the Republic of Yemen's flag beside the caption", flags(), "ye.webp");
     $("stQuit").click(); await T.W(200);
   }
+  // the Philippines' story: Spanish Cebu and Manila, the Moro sultanates and the peoples outside Spanish rule, Britain in
+  // Manila, Spain's push south (Cotabato, Sulu, Lanao), the revolution, the US, the Commonwealth, Japan's occupation and
+  // the islands retaken, independence
+  if (items.some(i => i.id === "philippines")) {
+    await TL.story.start("philippines", { play: false });
+    const tapAt = async (y, ll) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const MANILA = [120.98, 14.6], CEBU = [123.8, 10.4], COTABATO = [124.5, 7.0], ZAMBO = [122.08, 6.95], JOLO = [121.0, 6.0];
+    const PALAWAN_S = [117.7, 8.9], CORD = [120.95, 17.05], LANAO = [124.1, 7.75], CAVITE = [120.9, 14.3], PANAY = [122.5, 11.0];
+    const NEGROS = [123.0, 10.4], LEYTE = [124.85, 11.0];
+    const SPAIN = "The Spanish Philippines", MORO = "The Moro sultanates (Muslim, not under Spanish rule)";
+    const FREE = "Other peoples and states, not under Spanish rule", PART = "Partly under Spanish rule";
+    const REV = "Held by the Philippine revolutionaries", US = "Under US rule", CW = "The Commonwealth of the Philippines";
+    const JP = "Under Japanese occupation";
+    T.eq("the Philippines' story, 1565: Cebu, Spanish", await tapAt(1565.32, CEBU), SPAIN);
+    T.eq("the Philippines' story, 1565: Maynila, not yet", await tapAt(1565.32, MANILA), FREE);
+    T.eq("the Philippines' story, 1565: the Cotabato basin, Maguindanao's", await tapAt(1565.32, COTABATO), MORO);
+    T.eq("the Philippines' story, 1565: the Cross of Burgundy beside the caption", flags(), "new-spain.webp");
+    T.eq("the Philippines' story, 1571: Manila, Spanish", await tapAt(1571.48, MANILA), SPAIN);
+    T.eq("the Philippines' story, 1571: no new flag", flags(), "");
+    T.eq("the Philippines' story, 1635: the fort at Zamboanga", await tapAt(1635.48, ZAMBO), SPAIN);
+    T.eq("the Philippines' story, 1635: Jolo, Sulu's", await tapAt(1635.48, JOLO), MORO);
+    T.eq("the Philippines' story, 1635: southern Palawan, Brunei's", await tapAt(1635.48, PALAWAN_S), MORO);
+    T.eq("the Philippines' story, 1762: Manila", await tapAt(1762.77, MANILA), "Manila, occupied by Britain");
+    T.eq("the Philippines' story, 1762: southern Palawan, ceded in 1749", await tapAt(1762.77, PALAWAN_S), SPAIN);
+    T.eq("the Philippines' story, 1762: the Cordillera, outside Spanish rule", await tapAt(1762.77, CORD), FREE);
+    T.eq("the Philippines' story, 1762: the East India Company's flag beside the caption", flags(), "eic-1707.webp");
+    T.eq("the Philippines' story, 1872: the Cordillera, since 1846", await tapAt(1872.13, CORD), PART);
+    T.eq("the Philippines' story, 1872: Spain's red and yellow flag beside the caption", flags(), "es-1785.webp");
+    T.eq("the Philippines' story, 1878: the Cotabato basin, since 1861", await tapAt(1878.55, COTABATO), PART);
+    T.eq("the Philippines' story, 1878: Jolo, the sultan submits", await tapAt(1878.55, JOLO), PART);
+    T.eq("the Philippines' story, 1878: Lanao, still free of Spain", await tapAt(1878.55, LANAO), MORO);
+    T.eq("the Philippines' story, 1896: Lanao, Marawi taken in 1895", await tapAt(1896.66, LANAO), PART);
+    T.eq("the Philippines' story, 1896: Cavite", await tapAt(1896.66, CAVITE), "In revolt against Spain (eight provinces under martial law)");
+    T.eq("the Philippines' story, 1896: Manila, Spanish", await tapAt(1896.66, MANILA), SPAIN);
+    T.eq("the Philippines' story, June 1898: Cavite", await tapAt(1898.45, CAVITE), REV);
+    T.eq("the Philippines' story, June 1898: Manila, still Spanish", await tapAt(1898.45, MANILA), SPAIN);
+    T.eq("the Philippines' story, June 1898: the revolutionaries' flag beside the caption", flags(), "ph-1898.webp");
+    T.eq("the Philippines' story, December 1898: Manila", await tapAt(1898.99, MANILA), US);
+    T.eq("the Philippines' story, December 1898: Panay (Iloilo given up)", await tapAt(1898.99, PANAY), REV);
+    T.eq("the Philippines' story, December 1898: Negros", await tapAt(1898.99, NEGROS), REV);
+    T.eq("the Philippines' story, December 1898: the US flag beside the caption", flags(), "us-1896.webp");
+    T.eq("the Philippines' story, 1899: Negros, under US protection", await tapAt(1899.09, NEGROS), US);
+    T.eq("the Philippines' story, 1899: Panay", await tapAt(1899.09, PANAY), "Fought over by the US and the Philippine Republic");
+    T.eq("the Philippines' story, 1899: Jolo", await tapAt(1899.09, JOLO), "Under US control, gradually; Moro resistance until 1913");
+    T.eq("the Philippines' story, 1902: Panay", await tapAt(1902.5, PANAY), US);
+    T.eq("the Philippines' story, 1935: Manila", await tapAt(1935.87, MANILA), CW);
+    T.eq("the Philippines' story, 1935: the flag of 1919 beside the caption", flags(), "ph-1919.webp");
+    T.eq("the Philippines' story, 1941: Manila", await tapAt(1941.94, MANILA), "Fought over: Japan's invasion");
+    T.eq("the Philippines' story, 1942: Manila", await tapAt(1942.27, MANILA), JP);
+    T.eq("the Philippines' story, 1942: Japan's flag beside the caption", flags(), "jp-1870.webp");
+    T.eq("the Philippines' story, 1943: the Japanese-sponsored republic's flag beside the caption", (TL.story.go(TL.story.data.stops.findIndex(s => s.y === 1943.79)), await T.W(300), flags()), "ph-1943.webp");
+    T.eq("the Philippines' story, 1944: Leyte, retaken", await tapAt(1944.8, LEYTE), CW);
+    T.eq("the Philippines' story, 1944: Manila, still occupied", await tapAt(1944.8, MANILA), JP);
+    T.eq("the Philippines' story, 1944: the Commonwealth's flag beside the caption", flags(), "ph-1936.webp");
+    T.eq("the Philippines' story, 1945: Manila, retaken", await tapAt(1945.17, MANILA), CW);
+    T.eq("the Philippines' story, 1945: the Cordillera, where Yamashita held out", await tapAt(1945.17, CORD), JP);
+    T.eq("the Philippines' story, 1946: Manila", await tapAt(1946.0, MANILA), "The Republic of the Philippines");
+    T.eq("the Philippines' story, 1946: Jolo", await tapAt(1946.0, JOLO), "The Republic of the Philippines");
+    T.eq("the Philippines' story, 1946: the Republic's flag beside the caption", flags(), "ph-1936.webp");
+    // the islands at the world map's own coast: the time machine's coarser land, with its states on it, doesn't show past
+    // it (Tayabas Bay, which the 1:110m Luzon runs over, and the time machine's state of 1946 with it)
+    const BAY = [121.532, 13.779];
+    main.lookAt(BAY[0], BAY[1], 3, false); await T.W(600); main.draw();
+    const sea = (() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = main.col.sea; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; })();
+    const px = () => { const q = T.screenOf(BAY); return [...main.ctx.getImageData(Math.round(q[0] * main.dpr), Math.round(q[1] * main.dpr), 1, 1).data]; };
+    const isSea = v => v.slice(0, 3).every((x, i) => Math.abs(x - sea[i]) <= 3);
+    const st = GG.TimeMachine.story, own = st.own, withOwn = px();
+    st.own = null; main.draw(); const without = px(); st.own = own; main.draw();
+    T.check("the Philippines' story: Tayabas Bay is sea, though the time machine's coarser Luzon covers it", isSea(withOwn), withOwn.join());
+    T.check("…where the time machine's land shows without the story's own land", !isSea(without), without.join());
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

@@ -247,6 +247,14 @@
   "artist": "Original: Unknown author Vector: SKopp , PeepP and ‍others",
   "what": "Estonia, 1918–1940 and since 1990"
  },
+ "eic-1707": {
+  "file": "Flag of the British East India Company (1707).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_East_India_Company_(1707).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Yaddah assumed (based on copyright claims).",
+  "what": "the British East India Company, flown in occupied Manila 1762–1764"
+ },
  "england": {
   "file": "Flag of England.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_England.svg",
@@ -278,6 +286,14 @@
   "licence_url": "",
   "artist": "Orange Tuesday ( talk )",
   "what": "Eritrea, 1993–1995 (first raised on 24 May 1993)"
+ },
+ "es-1785": {
+  "file": "Flag of Spain (1785–1873, 1875–1931).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Spain_(1785%E2%80%931873,_1875%E2%80%931931).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "previous version User:Ignaciogavira ; current version HansenBCN , designs from SanchoPanzaXXI",
+  "what": "Spain, 1785–1873 and 1875–1931 (in the Philippines from 1821)"
  },
  "et-1897": {
   "file": "Flag of Ethiopia (1897–1914).svg",
@@ -807,6 +823,38 @@
   "artist": "Tibetan Pop Rocks",
   "what": "the Papal States, 1825–1870"
  },
+ "ph-1898": {
+  "file": "Flag of the Philippines (1898–1901).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines_(1898%E2%80%931901).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "the Philippine revolutionaries and the First Philippine Republic, 1898–1901"
+ },
+ "ph-1919": {
+  "file": "Flag of the Philippines (1919–1936).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines_(1919%E2%80%931936).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User 50",
+  "what": "the Philippines, 1919–1936"
+ },
+ "ph-1936": {
+  "file": "Flag of the Philippines (1936–1985, 1986–1998).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines_(1936%E2%80%931985,_1986%E2%80%931998).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Philippine Heraldry Committee",
+  "what": "the Philippines, 1936–1985 and 1986–1998"
+ },
+ "ph-1943": {
+  "file": "Flag of the Philippines (1943–1945).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines_(1943%E2%80%931945).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User 50",
+  "what": "the Japanese-sponsored Second Philippine Republic, 1943–1945"
+ },
  "pk": {
   "file": "Flag of Pakistan.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg",
@@ -1230,6 +1278,22 @@
   "licence_url": "",
   "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
   "what": "the United States, 31 stars (1851–1858)"
+ },
+ "us-1896": {
+  "file": "Flag of the United States (1896–1908).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1896%E2%80%931908).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+  "what": "the United States, 45 stars (1896–1908)"
+ },
+ "us-1908": {
+  "file": "Flag of the United States (1908–1912).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1908%E2%80%931912).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+  "what": "the United States, 46 stars (1908–1912)"
  },
  "us-1912": {
   "file": "Flag of the United States (1912-1959).svg",

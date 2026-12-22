@@ -503,6 +503,42 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - **Flags:** Britain's beside the 1892 caption (the Exclusive Agreement), the Trucial States Council's (1968–1971)
     beside 1968, and the UAE's beside 1971. The sheikhdoms' own red flags aren't shown.
 
+- **The Philippines, 1565–1946 (story `philippines`): conquest, the Moro wars, a revolution, two wars and an occupation.**
+  - **Death tolls, each the source's figures:**
+    - The war with the US: "over 20,000 Filipino and 4,200 American soldiers died, and 200,000 to 250,000 civilians,
+      mostly of famine and disease" ("Philippine–American War"; the civilians are the modern historians' estimate). The
+      article's other estimates, of up to a million, are not used.
+    - The Bataan Death March: "5,000 to 18,000 Filipino and 500 to 650 American prisoners die" ("Bataan Death March").
+    - Manila in 1945: "at least 100,000 civilians, many murdered by Japanese troops and others by US shelling". "Battle
+      of Manila (1945)" says Japanese forces "committed mass murder against Filipino civilians, while American firepower
+      also killed many people". The first draft named only the murders.
+    - The whole of the Second World War: "500,000 to over a million Filipinos" (the 1946 caption). The lower figure is
+      from "Japanese occupation of the Philippines" (around 500,000 during the occupation), the higher from "History of
+      the Philippines (1898–1946)".
+  - **The war with the US (1899–1902)** is hatched grey: "Fought over by the US and the Philippine Republic". Its note
+    says the US "answered with scorched-earth campaigns and camps for civilians" ("Philippine–American War": "reprisals
+    and scorched earth campaigns", civilians "forcibly relocated … to concentration camps, where thousands of them
+    died"). The US name of the time, "the Philippine Insurrection", isn't used.
+  - **The Moros:** "The Moro sultanates (Muslim, not under Spanish rule)". "Moro" was Spain's name for them, and is used
+    by the articles and by Bangsamoro today. The 1635 caption names "its long wars with the Muslim sultanates", whose
+    raiders "seize captives on Spanish-ruled coasts" ("Spanish–Moro conflict"). From 1899 the south is "Under US control,
+    gradually; Moro resistance until 1913" (Bud Bagsak). The massacre at Bud Dajo (1906) isn't mentioned.
+  - **Peoples outside Spanish rule** (the Cordillera until 1846, inland Mindanao) are "Other peoples and states, not under
+    Spanish rule", in a light colour. The note names Rajah Tupas's Cebu and Rajah Sulayman's Maynila, and says Spain
+    gathered villages into towns.
+  - **Japan's occupation:** "Under Japanese occupation". Laurel's republic is one Japan "sets up" (the caption), not a
+    holder of its own. Its flag, the 1898 colours, is shown beside the 1943 caption, and the flag note explains it. The
+    guerrillas "hold much of the countryside" (the article: 60% of the islands), which isn't drawn.
+  - **Sabah isn't mentioned** (the app's dispute D-59, the Philippines' dormant claim as the Sultanate of Sulu's heir).
+    The story draws only today's Philippines. The Sultanate of Sulu's lands in Borneo are Cliopatria's, drawn faintly
+    behind and nameless, as in every story. Scarborough Shoal and the Spratlys aren't drawn either: the time machine
+    shows no disputes.
+  - **Flags:** Spain's Cross of Burgundy until 1821, then Spain's red and yellow flag; the British East India Company's
+    for occupied Manila; the revolutionaries' flag of 1898 ("the exact shade of its blue is debated"); the US flags; the
+    Philippine flag of 1919 and of 1936 for the Commonwealth and the Republic; Japan's flag, then the 1943 republic's. No
+    flags for the Moro sultanates, the other peoples, the Katipunan (its many flags are often mixed up) or the land
+    fought over.
+
 ## Decisions to check
 
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
@@ -1184,6 +1220,46 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   Region already back. Sulu is "no region" from the Supreme Court's ruling (9 September 2024) to Executive Order 91 (30
   July 2025), which put it in the Zamboanga Peninsula. The Negros Island Region ran from 2015 to 2017 and came back in
   2024. The alternative is to end in 2019.
+- **T2 Philippines (story): Mindanao and Sulu follow the articles, not Cliopatria.** Cliopatria's Spain covers almost
+  all of Mindanao from 1609, and its Maguindanao about a third of the islands in 1565–1608. The story draws Caraga as
+  Spanish from 1622, the north coast and Zamboanga from 1635 (Zamboanga abandoned 1663–1718), Basilan from 1726, Davao
+  from 1848 and Bukidnon from 1850. The Cotabato basin is "Partly under Spanish rule" from 1861, Sulu from 1878 and
+  Lanao from 1895. The south (South Cotabato and Sarangani) and the south-west of the Zamboanga peninsula stay with the
+  sultanates until 1899. Luzon and the Visayas follow Cliopatria, each province from the first of its shapes that covers
+  most of it. Everything is drawn by today's provinces, so it is approximate. The alternative is Cliopatria's shapes
+  everywhere.
+- **T2 Philippines (story): every piece is drawn from 1565.** Land not yet under Spain is "Other peoples and states,
+  not under Spanish rule" (light sage) or one of "The Moro sultanates" (green), so that Cliopatria's own states don't
+  show through. The alternative is to leave it undrawn, which shows Cliopatria's Maguindanao, or its Spain, faintly.
+- **T2 Philippines (story): "Partly under Spanish rule"** (gold, light and hatched) for the Cordillera from La Montañosa
+  (1846), the Cotabato basin from 1861, Sulu from 1878 and Lanao from 1895, all until 1899. Spain held forts and
+  districts there, and the sultans kept much of their power: Sulu's treaty of 1878 is a protectorate in its Tausug text.
+  The alternatives are Spanish from those years, or outside Spanish rule until 1899.
+- **T2 Philippines (story): dates where the articles differ or are vague.**
+  - Iloilo's surrender: 25 December 1898 ("Philippine Revolution") or 26 December ("History of the Philippines
+    (1898–1946)"). The stop is at the year's end.
+  - Southern Palawan: ceded by Brunei in 1749 ("Palawan"), not Cliopatria's 1752.
+  - The Visayas are the revolutionaries' from 17 November 1898, when their flag was first raised outside Luzon, at Santa
+    Barbara on Panay. Cebu, Bohol and the small islands are drawn from that date too: Bohol's own government dates
+    from August, and Cebu's isn't dated in the articles.
+  - Negros: its revolution of 3–6 November 1898; under US rule, not fought over, from the war's start (US troops landed
+    unopposed on 2 February 1899; the Republic of Negros was under US protection from 30 April).
+  - 1898 on Luzon: the provinces around Manila, Tayabas and the Camarines are the revolutionaries' from late May (the
+    articles' "late May and June"), the rest of Luzon and Mindoro from August. Mindanao and Palawan stay as they were
+    until the war with the US.
+  - The retaking of 1944–1945 is drawn in stages: Samar and Leyte from 20 October 1944, Mindoro from 15 December, Manila
+    and the central plain by 3 March 1945, Tayabas, the Bicol peninsula, the rest of the Visayas and Palawan by mid-1945
+    (no single date), Mindanao and Sulu by Japan's surrender (15 August), and northern Luzon and the Cordillera, where
+    Yamashita held out, on 2 September.
+- **T2 Philippines (story): the islands are drawn at the 1:10m coast, with a new `OWN` for stories.** The world map
+  draws Natural Earth's 1:10m land from 18 px a degree, and every camera of this story is closer than that. The pieces
+  are Natural Earth's provinces at their own 1:10m coast, without the two lakes the world map leaves out (Laguna de Bay
+  and Taal), and the time machine draws no state on the Philippines' 1:110m land, whose coarser coast showed as pale
+  shapes over the sea (in Tayabas Bay and the Tañon Strait, for example). Islands under about 12 km², and Batanes,
+  aren't drawn. No other story uses `OWN`. The alternative is the stories' usual 1:110m pieces, which leave out Bohol,
+  Masbate, Catanduanes, Basilan and the Sulu islands.
+- **T2 Philippines (story): Spain's red and yellow flag (1821–1898) is CC BY-SA 3.0**, credited on Spain's card, as the
+  Vierkleur and Bangladesh's flag of 1971 are. The alternative is the Cross of Burgundy throughout.
 
 ## Waiting for data
 
@@ -2018,3 +2094,49 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   2010, 2019) and the two Negros provinces (2014, 2015, 2017, 2024); the regions that light up in 1990; card notes on
   the Cordillera (1980), Ilocos (1972), Central Luzon (1990), Calabarzon (1980), Northern Mindanao (1980), Soccsksargen
   (1996, and none in 2010) and the Zamboanga Peninsula (2024); every caption fitting.
+- **Story `philippines`, "The Philippines, 1565–1946"** (`tools/timelines/philippines.py`, 48 KB, 19 stops), on the
+  time machine's world map: Legazpi at Cebu (1565) and Spanish Manila (1571); the lowlands and the Manila galleons
+  (1600); the fort at Zamboanga in the wars with the Moro sultanates (1635); Britain in Manila (1762); the Gomburza
+  priests (1872); Spain's push south, to Davao, Cotabato and Jolo (1878); the Katipunan's revolt and Rizal's execution
+  (1896); Manila Bay and the declaration at Kawit (June 1898); the Treaty of Paris and Iloilo (December 1898); the
+  Republic at Malolos and the war with the US (1899); the war's end (1902); the Commonwealth (1935); Japan's attack
+  (1941); Bataan and Corregidor (1942); Laurel's republic (1943); Leyte (1944); Manila (1945); independence (1946). How
+  it is drawn is under Decisions; the tolls and the wording under Sensitive timelines.
+- **Flags added (8):** the British East India Company's, Spain's red and yellow flag of 1785 (CC BY-SA 3.0, credited on
+  Spain's card), the revolutionaries' flag of 1898, the US flags of 45 and 46 stars, the Philippine flags of 1919 and
+  1936, and the flag of the Japanese-sponsored republic of 1943 (all public domain but Spain's). The Cross of Burgundy,
+  the US flag of 48 stars and Japan's were already there. All were checked by eye, the ones Commons redirects included.
+- **Three small changes to the story engine, for every story:**
+  - `OWN` (in the JSON, `own`): land the story draws itself at a finer coast. The time machine draws no state on it,
+    so its coarser land doesn't show past the story's coast (see Decisions). Only this story uses it.
+  - A piece's name goes on its `lab` point, which the build adds (`tlkit.label_point`) when the middle of the piece's
+    biggest polygon is off it or close to its edge. Northern Luzon, wrapped around the Cordillera, put "Spanish" on the
+    Cordillera's hatching. Other stories get the point when they are next built.
+  - A holder's name is no longer drawn where the middle of its land is off that land: the middle is now checked, as the
+    spots around it already were.
+  - In `tlkit`: `country(a3, "110m")` and `lakes10()`.
+- Facts from the 58 English Wikipedia articles listed in the file's docstring (4 downloaded today: "Cebu", "Republic of
+  Negros", "Negros Revolution" and "Federal State of the Visayas"), read 2026-12-22. The provinces are Natural Earth's
+  (public domain, already a source).
+- **Checked** with screenshots of all 19 stops, several times over. Fixes after the first looks:
+  - Cebu was missing: at 1:110m it would have merged into Negros. It is a land of its own.
+  - Cliopatria's states showed through where nothing was drawn (its Maguindanao, then its Spain): every piece is now
+    drawn from 1565.
+  - The fact checks moved Cotabato to 1861, Lanao to 1895 (Marawi), southern Palawan to 1749 and Basilan to 1726, and
+    put Negros under US rule from the war's start.
+  - Labels overlapped: Zamboanga and Maguindanao (1635), the Manila Bay battle and Kawit (June 1898: the battle marker
+    is dropped), and Malolos and Manila (1899: a closer camera).
+  - Cebu's ship marker hid the island: it is a city marker.
+  - Pale slivers along the coasts close up, first from 1:50m pieces on the world map's 1:10m land, then from the time
+    machine's 1:110m land: fixed with the 1:10m provinces and `OWN`.
+  - The 1943 flag's note said its sun had a face; it didn't.
+  - The Manila 1945 caption now says US shelling killed civilians too, as the article does.
+  - The tests found the December 1898 caption at 212 letters (the limit is 200): shortened. The first spot for the new
+    coast test, in Sibuguey Bay, had no time machine state on it in any year, so the test couldn't show what `OWN` does
+    there: it is now in Tayabas Bay, under the time machine's state of 1946.
+- **Tests:** `stories` 395/395, `timelines` 363/363, `smoke` 24/24, `files` 8/8. Stories ran on their own: with all
+  three suites at once, the whole frames of Austria-Hungary (79 ms) and China (69 ms) went over 50 ms, and both are under
+  it alone (their stories' own layers, where the label change is, stayed under 20 ms). New: 46 taps and flags over all 19
+  moments (Manila, Cebu, Cotabato, Zamboanga, Jolo, southern Palawan, the Cordillera, Lanao, Cavite, Panay, Negros and
+  Leyte, each with its holder then; the flags beside 11 captions, and none in 1571); and the coast test: Tayabas Bay is
+  sea with `OWN`, and shows the time machine's state without it.

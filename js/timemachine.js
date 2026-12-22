@@ -13,7 +13,8 @@
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
   // a story playing on the map (js/timelines.js): { draw(ctx, pt, proj, path, dark) its own layer, tap(ll) -> handled,
-  // muted: the world's states drawn faintly behind it, nameless }
+  // muted: the world's states drawn faintly behind it, nameless; own: land the story draws itself at a finer coast (a
+  // GeoJSON geometry, without holes), where no state is drawn, so the map's coarser land doesn't show past that coast }
   let story = null;
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
@@ -91,6 +92,7 @@
     const path = d3.geoPath(proj, ctx), dark = GG.isDark && GG.isDark();
     ctx.save();
     ctx.beginPath(); path(landFC); ctx.clip();
+    if (story && story.own) { ctx.beginPath(); ctx.rect(-1e6, -1e6, 2e6, 2e6); path(story.own); ctx.clip("evenodd"); }
     const muted = story && story.muted;
     for (const r of rows) {
       const P = idx.polities[r.p];

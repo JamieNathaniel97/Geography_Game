@@ -207,4 +207,13 @@ FLAGS = {
     # ---- the United Arab Emirates
     "trucial": ("Flag of the Trucial States.svg", "the Trucial States Council, 1968–1971"),
     "ae": ("Flag of the United Arab Emirates.svg", "the United Arab Emirates, since 2 December 1971"),
+    # ---- the Philippines (as the table in "Flag of the Philippines" dates them; Spain's Cross of Burgundy is new-spain)
+    "eic-1707": ("Flag of the British East India Company (1707).svg", "the British East India Company, flown in occupied Manila 1762–1764"),
+    "es-1785": ("Flag of Spain (1785-1873 and 1875-1931).svg", "Spain, 1785–1873 and 1875–1931 (in the Philippines from 1821)"),
+    "ph-1898": ("Flag of the Philippines (1898–1901).svg", "the Philippine revolutionaries and the First Philippine Republic, 1898–1901"),
+    "us-1896": ("US flag 45 stars.svg", "the United States, 45 stars (1896–1908)"),
+    "us-1908": ("US flag 46 stars.svg", "the United States, 46 stars (1908–1912)"),
+    "ph-1919": ("Flag of the Philippines (1919-1936).svg", "the Philippines, 1919–1936"),
+    "ph-1936": ("Flag of the Philippines (1936–1985, 1986–1998).svg", "the Philippines, 1936–1985 and 1986–1998"),
+    "ph-1943": ("Flag of the Philippines (1943–1945).svg", "the Japanese-sponsored Second Philippine Republic, 1943–1945"),
 }
