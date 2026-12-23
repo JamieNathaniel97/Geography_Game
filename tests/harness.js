@@ -64,6 +64,15 @@
       if (p && m.mode === "flat" && m.wrap) { const Wk = m.BW * m.t.k; while (p[0] < 0) p[0] += Wk; while (p[0] > m.w) p[0] -= Wk; }
       return p;
     },
+    // like the user's phone: the canvas's blend modes ("multiply", "screen"...) draw nothing at all. `seen`: those asked for
+    noBlend() {
+      const P = CanvasRenderingContext2D.prototype, plain = /^((source|destination)-(over|in|out|atop)|lighter|copy|xor)$/, was = {}, seen = new Set();
+      for (const f of ["drawImage", "fill", "fillRect", "stroke", "strokeRect", "fillText", "strokeText"]) {
+        was[f] = P[f];
+        P[f] = function (...a) { const op = this.globalCompositeOperation; if (!plain.test(op)) { seen.add(op); return undefined; } return was[f].apply(this, a); };
+      }
+      return { seen, undo() { Object.assign(P, was); } };
+    },
     // the card's name and the line under it, or "(no card)"
     card() { return $("learnCard").hidden ? "(no card)" : $("lcName").textContent; },
     // start a game or mode and wait for its map

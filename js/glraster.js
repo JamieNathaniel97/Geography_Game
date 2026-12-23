@@ -14,7 +14,7 @@
    GG.glRaster.render(view, R, alpha) draws picture R for the view onto a canvas the size of the map's canvas and returns
    it (draw it straight away: the canvas is shared), or null when WebGL 2 isn't available (the callers then draw it the
    old way). R is the caller's: { src: image or canvas, ver: bump when src changes, tiles: { levels: [{ ppd, deg, has(key),
-   url(key) }] }, glow: light on the slopes instead of the picture itself, [r, g, b, how strongly], or null }, keys "x_y" from 180°W and 90°N. ?nogl=1 turns it off (for comparisons). */
+   url(key) }] }, ink: a colour laid on instead of the picture itself, the thicker the darker the picture is there, [r, g, b, how strongly], or null; gain: the picture made this much brighter first }, keys "x_y" from 180°W and 90°N. ?nogl=1 turns it off (for comparisons). */
 (function () {
   "use strict";
   const GG = (window.GG = window.GG || {});
@@ -30,7 +30,8 @@ uniform sampler2D uWorld, uDetail;
 uniform int uGlobe, uHasDetail, uMode, uRise;
 uniform sampler2D uLut; uniform float uCut;
 uniform vec2 uC; uniform float uR, uH, uLon0, uSp, uCp, uAlpha;
-uniform vec4 uGlow; // the terrain in the dark theme: the slopes' light (rgb) and how strongly (0: the picture as it is)
+uniform vec4 uInk; // the terrain: its colour (js/mapview.js INKS) and how strongly (0: the picture as it is)
+uniform float uGain;
 uniform vec4 uDet; // the detail picture: west longitude, north latitude, width and height in degrees
 in vec2 vUV; out vec4 o;
 const float DEG = 57.29577951308232;
@@ -68,9 +69,9 @@ void main() {
       c = dc + c * (1.0 - dc.a);
     }
   }
-  if (uGlow.a > 0.0) { // (white, flat, is clear; the darker the slope the more light)
-    float a = c.a > 0.0 ? (1.0 - pow(clamp(c.r / c.a, 0.0, 1.0), uGlow.a)) * uAlpha * edge : 0.0;
-    o = vec4(uGlow.rgb * a, a);
+  if (uInk.a > 0.0) { // (white, flat, is clear)
+    float a = c.a > 0.0 ? (1.0 - pow(clamp(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)) / c.a * uGain, 0.0, 1.0), uInk.a)) * uAlpha * edge : 0.0;
+    o = vec4(uInk.rgb * a, a);
     return;
   }
   o = c * (uAlpha * edge);
@@ -109,7 +110,7 @@ void main() {
     try {
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
       U = {};
-      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uGlow", "uDet", "uScale", "uOff"]
+      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uInk", "uGain", "uDet", "uScale", "uOff"]
         .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
       quad = mesh(new Float32Array([-1, -1, 0, 0, 1, -1, 0, 0, -1, 1, 0, 0, 1, 1, 0, 0]));
       aniso = gl.getExtension("EXT_texture_filter_anisotropic");
@@ -323,7 +324,7 @@ void main() {
     if (view.mode === "flat" && !view.wrap) return null;
     if (broken || off) return null;
     if (!R.shown && !R.since) { R.since = performance.now(); setTimeout(() => view.requestDraw(), PATIENCE + 20); }
-    if (R.shown) return draw(view, R, alpha, R.glow);
+    if (R.shown) return draw(view, R, alpha, R.ink);
     const out = draw(view, R, alpha, null); // (as it is, the first time: `blank` looks at it)
     if (out) {
       if (isImg(R.src) && blank(view)) { // (the card drew nothing)
@@ -332,7 +333,7 @@ void main() {
         return null;
       }
       R.shown = true; R.since = 0;
-      return R.glow ? draw(view, R, alpha, R.glow) : out;
+      return R.ink ? draw(view, R, alpha, R.ink) : out;
     }
     return out;
   }
@@ -347,7 +348,7 @@ void main() {
     for (let i = 0; i < px.length; i += 4) if (px[i] > 8 && px[i + 3] > 8) return false;
     return !gl.isContextLost(); // (lost just now: started again at the next draw)
   }
-  function draw(view, R, alpha, glow) {
+  function draw(view, R, alpha, ink) {
     if (!init()) return null;
     if (!ready()) {
       if (performance.now() - R.since > GIVE_UP) { broken = true; gl = null; return null; }
@@ -387,7 +388,7 @@ void main() {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, det ? det.tex : s.tex); gl.uniform1i(U.uDetail, 1);
     gl.uniform1i(U.uHasDetail, det ? 1 : 0);
     if (det) gl.uniform4f(U.uDet, det.w, det.n, det.dl, det.dh);
-    gl.uniform1f(U.uAlpha, alpha); gl.uniform4fv(U.uGlow, glow || [0, 0, 0, 0]); gl.uniform1f(U.uH, H);
+    gl.uniform1f(U.uAlpha, alpha); gl.uniform4fv(U.uInk, ink || [0, 0, 0, 0]); gl.uniform1f(U.uGain, R.gain || 1); gl.uniform1f(U.uH, H);
     const level = R.kind === "level";
     gl.uniform1i(U.uMode, level ? 1 : 0);
     if (level) { // (the sea level's colours: a 256 x 1 picture, sent again when they change)

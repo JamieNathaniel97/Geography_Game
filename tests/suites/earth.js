@@ -183,6 +183,23 @@ T.run(async () => {
   m.lookAt(-35, 30, 40, false); await W(1200);
   const px = (() => { const c = m.canvas.getContext("2d"), p = T.screenOf([-35, 30]); return [...c.getImageData(Math.round(p[0] * m.dpr), Math.round(p[1] * m.dpr), 1, 1).data]; })();
   T.check(`the drained ocean is drawn over the sea: the deep Atlantic's floor brown, not sea blue (${px.slice(0, 3)})`, px[0] > px[2] + 15);
+  // its ridges and plains show, on a canvas whose blend modes draw nothing (like the user's phone's), on the graphics card
+  // or without it, on the globe and the flat map
+  { const phone = T.noBlend(), gl = GG.glRaster, was = m.mode, got = {};
+    const rough = () => { // how much the lightness varies over the Mid-Atlantic Ridge
+      const c = m.canvas.getContext("2d"), p = T.screenOf([-38, 28]), n = 60, d = c.getImageData(Math.round(p[0] * m.dpr) - n, Math.round(p[1] * m.dpr) - n, 2 * n, 2 * n).data, L = [];
+      for (let i = 0; i < d.length; i += 4) L.push(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]);
+      const a = L.reduce((s, v) => s + v, 0) / L.length; return { a, sd: Math.sqrt(L.reduce((s, v) => s + (v - a) ** 2, 0) / L.length) };
+    };
+    for (const mode of ["globe", "flat"]) for (const card of [true, false]) {
+      if (m.mode !== mode) { m.setMode(mode); await W(500); }
+      GG.glRaster = card ? gl : null; m.lookAt(-38, 28, 20, false); await W(card ? 1500 : 2500); m.draw();
+      got[mode + (card ? "" : ", no card")] = rough();
+    }
+    GG.glRaster = gl; phone.undo(); if (m.mode !== was) { m.setMode(was); await W(500); } m.lookAt(-35, 30, 40, false); await W(600);
+    const say = Object.entries(got).map(([k, v]) => `${k}: ${v.sd.toFixed(1)} about ${v.a.toFixed(0)}`).join("; ");
+    T.check("the dry sea floor's ridges and plains show, whatever the canvas can do", Object.values(got).every(v => v.sd > 6) && !phone.seen.size, say);
+    T.check("…the same with the graphics card or without it", ["globe", "flat"].every(k => Math.abs(got[k].a - got[k + ", no card"].a) < 12), say); }
   T.eq("a tap on the Mariana Trench, drained", await tapLL([142.2, 11.35]), "Sea level −10,500 m");
   T.check("…its depth", /about ([\d,]+) m under today's sea/.test($("lcMain").textContent) && +/about ([\d,]+) m under/.exec($("lcMain").textContent)[1].replace(/,/g, "") > 7000, $("lcMain").textContent.slice(0, 120));
   // with WebGL 2 (tests/run.py --gl): drawn on the graphics card, with a detail picture from the finer tiles once zoomed in

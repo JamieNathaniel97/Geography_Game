@@ -434,9 +434,12 @@
     const lo = size - k * b, hi = -k * a;
     return lo > hi ? [(lo + hi) / 2, (lo + hi) / 2] : [lo, hi];
   }
-  // the dark theme's terrain: slopes light up in this colour (see shade); GLOW_N: how strongly
-  const GLOW = [216, 205, 172], GLOW_N = 2;
-  const GLOW_A = Uint8Array.from({ length: 256 }, (_, g) => Math.round(255 * (1 - (g / 255) ** GLOW_N))); // (a grey's light: its alpha)
+  // The terrain is a colour laid over the land, clear where it's flat and thicker the darker the shaded relief is there:
+  // black in the light theme (the same sum as multiplying by the relief), a pale light on the slopes in the dark one, as
+  // shadows on land that's nearly black hardly showed. Laid on plainly: the canvas's blend modes ("multiply" and the
+  // like) draw nothing at all on the user's phone (2026-12-23), so nothing in the app may use them. [r, g, b, how strongly]
+  const INKS = [[0, 0, 0, 1], [216, 205, 172, 2]].map(([r, g, b, n]) => ({ rgb: [r, g, b], gl: [r / 255, g / 255, b / 255, n],
+    a: Uint8Array.from({ length: 256 }, (_, v) => Math.round(255 * (1 - (v / 255) ** n))) })); // (a: each grey's alpha)
   const COVER_GAP = 8, REACH = 0.4, REACH_GAP = 16; // (px; of the map's width; px: see constrain and reachBox)
 
   const p_scaled = (p, k) => { const out = new Path2D(); out.addPath(p, new DOMMatrix([k, 0, 0, k, 0, 0])); return out; };
@@ -568,37 +571,19 @@
       }
       this.requestDraw();
     }
-    // The terrain put on the land (already clipped to): src, a canvas, by put(canvas). Light theme: the slopes darken it
-    // (multiply). Dark theme: they light it up, in GLOW; shadows on land that's nearly black hardly showed (the user,
-    // 2026-12-23). `lit`: the canvas is that light already (js/glraster.js, globeRelief and makeUSRelief make it so).
-    shade(src, put, lit) {
-      const ctx = this.ctx;
-      ctx.save();
-      if (!this.col.dark) { ctx.globalCompositeOperation = "multiply"; put(src); }
-      else if (lit) { ctx.globalCompositeOperation = "source-over"; put(src); }
-      else { // (land × grey, then the light added: the same sum)
-        const g = this.glowOf(src);
-        for (let i = 0; i < GLOW_N; i++) { ctx.globalCompositeOperation = "multiply"; put(src); ctx.globalCompositeOperation = "lighter"; put(g); }
-      }
-      ctx.restore();
+    // the terrain's colour for the theme (INKS), and a canvas of grey relief turned into it
+    ink() { return INKS[this.col.dark ? 1 : 0]; }
+    inkOn(cv) {
+      const cx = cv.getContext("2d"), im = cx.getImageData(0, 0, cv.width, cv.height), d = im.data, { rgb: [r, g, b], a } = this.ink();
+      for (let i = 0; i < d.length; i += 4) { d[i + 3] = a[d[i]]; d[i] = r; d[i + 1] = g; d[i + 2] = b; }
+      cx.putImageData(im, 0, 0);
+      return cv;
     }
     // the dark theme's terrain is bright where it's steep, and the borders were lost on it: a dark edge under them
     underBorders(path, k) {
       if (!this.col.dark || !this.terrain || !this.relief) return;
       const ctx = this.ctx;
       ctx.save(); ctx.strokeStyle = "rgba(8,16,18,.6)"; ctx.lineWidth = 2.4 / k; ctx.lineJoin = "round"; ctx.stroke(path); ctx.restore();
-    }
-    // a grey relief canvas the other way round, in GLOW: black where it's flat (kept with it; `still`: not since redrawn)
-    glowOf(src) {
-      let g = src.glow;
-      if (g && src.still) return g;
-      if (!g) g = src.glow = document.createElement("canvas");
-      if (g.width !== src.width || g.height !== src.height) { g.width = src.width; g.height = src.height; }
-      const c = g.getContext("2d");
-      c.globalCompositeOperation = "copy"; c.drawImage(src, 0, 0);
-      c.globalCompositeOperation = "difference"; c.fillStyle = "#fff"; c.fillRect(0, 0, g.width, g.height);
-      c.globalCompositeOperation = "multiply"; c.fillStyle = `rgb(${GLOW})`; c.fillRect(0, 0, g.width, g.height);
-      return g;
     }
     // the relief re-drawn into the flat map's own shape once, row by row (Patterson is cylindrical:
     // each map row is one latitude, and longitude runs evenly across)
@@ -611,11 +596,11 @@
         const sy = Math.max(0, Math.min(r.h - 1, Math.floor((90 - ll[1]) / 180 * r.h)));
         cx.drawImage(r.img, 0, sy, r.w, 1, 0, y, TW, 1);
       }
-      cv.still = true; this.flatRelief = cv;
+      this.flatRelief = this.inkOn(cv);
     }
     // Terrain on one copy of the flat map. Zoomed out it uses the whole-world image; zoomed in it adds
     // sharper 512 px tiles for just the area on screen (loaded as needed). Both are stacked on a
-    // screen-sized layer first, then multiplied onto the map once, so the shading never doubles up.
+    // screen-sized layer first, then laid on the map once, so the shading never doubles up.
     drawFlatRelief(dx) {
       const ctx = this.ctx, t = this.t, dpr = this.dpr, ox = t.x + dx;
       if (!this.glRelief && GG.glRaster && GG.glRaster.coming(this.reliefPic())) return; // (the graphics card is getting ready: a moment)
@@ -625,23 +610,25 @@
         const y0 = Math.max(0, Math.floor(t.y * dpr)), y1 = Math.min(H, Math.ceil((t.y + this.BH * t.k) * dpr));
         if (x1 <= x0 || y1 <= y0) return;
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
-        this.shade(this.glRelief, c => ctx.drawImage(c, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0), true);
+        ctx.drawImage(this.glRelief, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
         ctx.restore();
         return;
       }
+      if (this.inkFor !== this.ink()) { this.inkFor = this.ink(); this.flatRelief = this.tileCache = null; } // (the theme changed)
       if (!this.flatRelief) this.buildFlatRelief();
       const toMap = c => c.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * ox, dpr * t.y);
       const lvl = this.tileLevel();
-      if (!lvl) { toMap(ctx); this.shade(this.flatRelief, c => ctx.drawImage(c, 0, 0, this.BW, this.BH)); return; }
+      if (!lvl) { toMap(ctx); ctx.drawImage(this.flatRelief, 0, 0, this.BW, this.BH); return; }
       const W = this.canvas.width, H = this.canvas.height;
       if (!this.reliefLayer || this.reliefLayer.width !== W || this.reliefLayer.height !== H) {
         this.reliefLayer = document.createElement("canvas"); this.reliefLayer.width = W; this.reliefLayer.height = H;
       }
       const rc = this.reliefLayer.getContext("2d");
-      rc.setTransform(1, 0, 0, 1, 0, 0); rc.fillStyle = "#fff"; rc.fillRect(0, 0, W, H);
+      rc.setTransform(1, 0, 0, 1, 0, 0); rc.clearRect(0, 0, W, H);
       toMap(rc);
       rc.save(); rc.beginPath(); rc.rect(0, 0, this.BW, this.BH); rc.clip();
       rc.drawImage(this.flatRelief, 0, 0, this.BW, this.BH);
+      rc.setTransform(1, 0, 0, 1, 0, 0);
       // which tiles are on screen
       const k = t.k, BW = this.BW, BH = this.BH, tileDeg = this.relief.tiles.size * 360 / lvl.w;
       const bx0 = Math.max(0, -ox / k), bx1 = Math.min(BW, (this.w - ox) / k);
@@ -655,19 +642,22 @@
             if (!lvl.set.has(tx + "_" + ty)) continue; // all flat or sea: nothing to add
             const tile = this.getTile(lvl, tx, ty, tileDeg);
             if (!tile) continue;
-            rc.drawImage(tile.cv, tx * tileDeg / 360 * BW, tile.yT, tileDeg / 360 * BW, tile.yB - tile.yT);
+            // (in place of what's there, on whole pixels: a part-covered edge would leave a line between two tiles)
+            const X = u => Math.round(dpr * (ox + u * tileDeg / 360 * BW * k)), Y = v => Math.round(dpr * (t.y + v * k));
+            const x0 = X(tx), y0 = Y(tile.yT), w = X(tx + 1) - x0, h = Y(tile.yB) - y0;
+            if (w > 0 && h > 0) { rc.clearRect(x0, y0, w, h); rc.drawImage(tile.cv, x0, y0, w, h); }
           }
         }
       }
       rc.restore();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      this.shade(this.reliefLayer, c => ctx.drawImage(c, 0, 0));
+      ctx.drawImage(this.reliefLayer, 0, 0);
     }
     // the terrain as a picture for js/glraster.js (the whole-world image and every tile level)
     reliefPic() {
       const r = this.relief;
       if (!r.pic) r.pic = { src: r.img, ver: 1, tiles: r.tiles ? { levels: r.tiles.gl } : null };
-      r.pic.glow = this.col.dark ? [...GLOW.map(v => v / 255), GLOW_N] : null;
+      r.pic.ink = this.ink().gl;
       return r.pic;
     }
     // sharpest tile level needed at this zoom, or null when the whole-world image is sharp enough
@@ -697,7 +687,7 @@
           const sr = Math.max(0, Math.min(S - 1, Math.floor((latT - lat) / tileDeg * S)));
           cx.drawImage(img, 0, sr, S, 1, 0, r, S, 1);
         }
-        e.cv = cv; e.yT = yT; e.yB = yB; // in this map size's coordinates (the cache is cleared on resize)
+        e.cv = this.inkOn(cv); e.yT = yT; e.yB = yB; // in this map size's coordinates (the cache is cleared on resize)
         this.requestDraw();
       };
       img.onerror = () => cache.delete(key);
@@ -716,7 +706,7 @@
       if (!mine || u.want < want * 0.6) this.buildUSRelief(want);
       if (!mine) return;
       const k = this.BW / u.BW; // (the map's size since it was made)
-      this.shade(u.cv, c => this.ctx.drawImage(c, u.x0 * k, u.y0 * k, (u.x1 - u.x0) * k, (u.y1 - u.y0) * k), true);
+      this.ctx.drawImage(u.cv, u.x0 * k, u.y0 * k, (u.x1 - u.x0) * k, (u.y1 - u.y0) * k);
     }
     async buildUSRelief(TW) {
       if (this.usReliefBusy) return;
@@ -730,7 +720,7 @@
     async makeUSRelief(TW) {
       const geo = this.geo;
       const flat = this.flat, BW = this.BW, BH = this.BH, r = this.relief;
-      const want = TW, dark = this.col.dark;
+      const want = TW, dark = this.col.dark, ink = this.ink();
       // the map's own box (0 to BW, 0 to BH) and the land past it that can be seen: the neighbours' runs on where the screen
       // is taller, or as the map is moved (applyMode's limits), and the terrain used to stop at the box in a straight line
       const b = d3.geoPath(flat).bounds({ type: "FeatureCollection", features: geo.f50 }), part = (v, lo, hi) => (isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
@@ -785,6 +775,7 @@
       }
       const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH;
       const SL = 48, cx = cv.getContext("2d"), img = cx.createImageData(TW, SL), d = img.data; // (48 rows at a time)
+      const { rgb: [red, green, blue], a: alpha } = ink;
       for (let y = 0; y < TH; y++) {
         if (y % SL === 0) { if (y) cx.putImageData(img, 0, y - SL); await pause(); if (this.geo !== geo) return; }
         const j = Math.floor(y / G), fy = y / G - j;
@@ -801,8 +792,7 @@
             lon = ll[0]; lat = ll[1];
           }
           const g = sample(lon, lat);
-          if (dark) { d[i] = GLOW[0]; d[i + 1] = GLOW[1]; d[i + 2] = GLOW[2]; d[i + 3] = GLOW_A[Math.round(g)]; }
-          else { d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; }
+          d[i] = red; d[i + 1] = green; d[i + 2] = blue; d[i + 3] = alpha[Math.round(g)];
         }
       }
       cx.putImageData(img, 0, Math.floor((TH - 1) / SL) * SL);
@@ -834,7 +824,7 @@
       let L = Math.ceil(Math.log2((r.w / 360) / samplesPerDeg));
       L = Math.max(0, Math.min(r.levels.length - 1, L));
       const lev = r.levels[L], grey = lev.grey, rw = lev.w, rh = lev.h;
-      const d = this.reliefImg.data;
+      const d = this.reliefImg.data, { rgb: [red, green, blue], a: alpha } = this.ink();
       const lon0 = -g.rotate[0], phi0 = -g.rotate[1] * RAD, sp = Math.sin(phi0), cp = Math.cos(phi0);
       const cxs = this.w / 2, cys = this.h / 2;
       for (let j = 0, i = 0; j < ch; j++) {
@@ -854,8 +844,7 @@
             const bot = grey[rb + ua] + (grey[rb + ub] - grey[rb + ua]) * du;
             v = top + (bot - top) * dv;
           }
-          if (dark) { d[i] = GLOW[0]; d[i + 1] = GLOW[1]; d[i + 2] = GLOW[2]; d[i + 3] = GLOW_A[Math.round(v)]; }
-          else { d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
+          d[i] = red; d[i + 1] = green; d[i + 2] = blue; d[i + 3] = alpha[Math.round(v)];
         }
       }
       this.reliefCv.getContext("2d").putImageData(this.reliefImg, 0, 0);
@@ -1592,8 +1581,8 @@
         ctx.save(); ctx.clip(land);
         ctx.imageSmoothingEnabled = true;
         const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic()), old = !gr && !(GG.glRaster && GG.glRaster.coming(this.reliefPic()));
-        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); this.shade(gr, c => ctx.drawImage(c, 0, 0), true); ctx.restore(); }
-        else if (old) this.shade(this.globeRelief(this.moving ? 2.5 : 1), c => ctx.drawImage(c, 0, 0, this.w, this.h), true); // 0.4 resolution while spinning
+        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gr, 0, 0); ctx.restore(); }
+        else if (old) ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
         ctx.restore();
       }
       ctx.lineJoin = "round";

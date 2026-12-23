@@ -1,12 +1,15 @@
 // The terrain shows, in every kind of game and in both themes (the user, 2026-12-23: "the terrain not displaying in any
 // game", then "toggling the button just lightens the globe"): the slopes stand out from the flat ground by STRONG or more in
 // lightness (darker in the light theme, lit up in the dark one), and the flat ground itself hardly changes. A check for a
-// slight difference (7) passed while nobody could see it. And it still shows when the
-// graphics card never gets round to drawing it (js/glraster.js, PATIENCE) or its picture doesn't load at first.
+// slight difference (7) passed while nobody could see it. All of it on a canvas like the user's phone's, whose blend modes
+// ("multiply") draw nothing: the light theme had no terrain at all there. And it still shows when the graphics card never
+// gets round to drawing it (js/glraster.js, PATIENCE) or its picture doesn't load at first.
 T.run(async () => {
   const { $, W } = T;
   await T.ready();
-  const m = GG.debug.main, root = document.documentElement;
+  const m = GG.debug.main, root = document.documentElement, phone = T.noBlend();
+  { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = "#fff"; c.fillRect(0, 0, 4, 4); c.globalCompositeOperation = "multiply"; c.fillStyle = "#000"; c.fillRect(0, 0, 4, 4);
+    T.check("(the test's canvas is like the phone's: \"multiply\" draws nothing)", c.getImageData(1, 1, 1, 1).data[0] === 255 && phone.seen.has("multiply")); phone.seen.clear(); }
   const theme = async t => { if (t) root.dataset.theme = t; else delete root.dataset.theme; m.readColours(); m.requestDraw(); await W(60); };
   const Y = v => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
   const light = (d, i) => { const y = 0.2126 * Y(d[i]) + 0.7152 * Y(d[i + 1]) + 0.0722 * Y(d[i + 2]); return y > 0.008856 ? 116 * Math.cbrt(y) - 16 : 903.3 * y; };
@@ -99,4 +102,6 @@ T.run(async () => {
   } finally { GG.loadRelief = load; m.relief = m.relief || had; }
   if (m.terrain) $("terrainBtn").click();
   await theme(null);
+  T.check("no blend mode was used for any of it", !phone.seen.size, [...phone.seen].join(", "));
+  phone.undo();
 });
