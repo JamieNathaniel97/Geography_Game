@@ -36,8 +36,27 @@ T.run(async () => {
   T.eq("Learning mode: a card opens", T.card(), "France");
   await back();
   T.check("back closes the card", $("learnCard").hidden);
+  T.eq("…and the box at the top asks for a tap again", $("target").textContent, "Tap any country");
+  T.tap(p[0], p[1]); await W(400); T.eq("(a card again: its name at the top)", $("target").textContent, "France");
+  $("lcClose").click(); await W(100); T.eq("closed with ✕: the same", $("target").textContent, "Tap any country");
+  for (const mode of ["explore", "earth"]) {
+    await T.start(mode, "world", "globe", "world"); await W(300);
+    await back();
+    const b = $("menuAsk"), r = b.getBoundingClientRect();
+    T.check(`${mode}: back with nothing open asks "Return to menu?"`, !b.hidden && b.textContent === "Return to menu?" && $("setup").hidden);
+    T.check(`${mode}: …which can be tapped`, r.height >= 44 && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === b);
+    await back();
+    T.check(`${mode}: back again: the menu`, !$("setup").hidden && b.hidden);
+    $("setupClose").click(); await W(200);
+    await back(); b.click(); await W(200);
+    T.check(`${mode}: or a tap on it`, !$("setup").hidden && b.hidden);
+    $("setupClose").click(); await W(200);
+    await back(); await W(4200); T.check(`${mode}: left alone, it goes`, b.hidden && $("setup").hidden);
+    await back(); T.check(`${mode}: …and the next press asks again`, !b.hidden && $("setup").hidden);
+  }
   await back();
-  T.eq("back with nothing to close: the exit message", $("toast").hidden ? "" : $("toast").textContent, "Press back again to exit");
+  for (let i = 0; i < 4 && $("menuToast").hidden; i++) await back(); // (Learn's pages, to the main page)
+  T.eq("on through the menu to its main page: the exit message", $("menuToast").hidden ? "" : $("menuToast").textContent, "Press back again to exit");
   T.check("…and the next press leaves (no watcher left)", !GG.testBack());
   T.eq("no history entries were added", history.length, 1);
 });

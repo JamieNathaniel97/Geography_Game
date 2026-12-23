@@ -2159,7 +2159,11 @@
       + (c && c.credit ? `<p class="hint2">${esc(c.credit)}${c.terms ? ' <a href="terms.html" target="_blank" rel="noopener">Terms of use</a>' : ""}</p>` : "");
     $("lcMoreBtn").hidden = !(rows || text);
   }
-  function hideLearnCard() { if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } } // the next card opens collapsed
+  function hideLearnCard() {
+    // (Learning mode: the box at the top named the country; with its card gone, it asks for a tap again)
+    if (S.mode === "explore" && !GG.tmOn && !$("learnCard").hidden) $("target").textContent = title("tapAny", `Tap any ${noun()}`);
+    if (GG.Earth) GG.Earth.clearSel(); $("learnCard").hidden = true; $("focusBtn").hidden = true; setLearnMore(false); if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); }
+  } // the next card opens collapsed
   // Focus: a button above the card that opens a country's own map in Learning mode ("Focus on <name> ›").
   // Only the US has its own map so far; the plan is one for every country (PLAN.md).
   // Countries with their own map: the Countries tab in the New game menu and the Focus button both use this list.
@@ -2628,6 +2632,7 @@
   function toast(text, ms) {
     const el = $("toast"); clearTimeout(toastTimer);
     if (!text) { el.hidden = true; return; }
+    askMenu(false); // (they share a place)
     el.textContent = text; el.hidden = false;
     if (ms) toastTimer = setTimeout(() => (el.hidden = true), ms);
   }
@@ -2802,6 +2807,7 @@
     pick.mode = b.dataset.v; renderMenu();
   }));
   function openSetup() {
+    askMenu(false);
     $("nameInput").blur(); // (the keyboard goes while the menu is open)
     unpause();
     Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world", learnTab: "world", learnCountry: null,
@@ -3515,8 +3521,15 @@
   // ---------- the phone's back button: it closes what's on top instead of leaving the app ----------
   // Chrome: a CloseWatcher takes the back press (no history entry, so no page-slide animation); each press
   // closes one thing and a new watcher goes in. Other browsers: a spare history entry does the same job.
-  // With nothing left to close: "Press back again to exit" (no new watcher or spare, so the next press leaves).
+  // Learning mode and Earth mode with nothing open: "Return to menu?", a button; a tap on it or another press goes there.
+  // On the menu's main page, with nothing left to close: "Press back again to exit" (no new watcher or spare, so the next press leaves).
   // (Chrome limits watchers and history entries made without a tap, so a tap also puts one in.)
+  function askMenu(on) {
+    clearTimeout(askMenu.t); $("menuAsk").hidden = !on;
+    if (on) { toast(null); askMenu.t = setTimeout(() => { $("menuAsk").hidden = true; }, 4000); }
+  }
+  $("menuAsk").onclick = () => openSetup();
+  $("map").addEventListener("pointerdown", () => askMenu(false)); // (carrying on with the map: no, then)
   const shown = id => $(id) && !$(id).hidden;
   function backStep() {
     if (GG.Photo && GG.Photo.close()) return true; // (a photo, full screen)
@@ -3544,11 +3557,11 @@
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world
     if (inPlay()) { pauseGame(); return true; }                                    // in a game: Pause
-    if (S.mode !== "explore" && S.mode !== "earth") { openSetup(); return true; } // a finished game: the menu
-    return false;
+    // a finished game: the menu; Learning mode and Earth mode: asked first
+    if ((S.mode !== "explore" && S.mode !== "earth") || shown("menuAsk")) openSetup(); else askMenu(true);
+    return true;
   }
   const backNothing = () => {
-    if ($("setup").hidden) { toast("Press back again to exit", 2000); return; }
     const t = $("menuToast"); t.textContent = "Press back again to exit"; t.hidden = false;
     clearTimeout(backNothing.t); backNothing.t = setTimeout(() => { t.hidden = true; }, 2000);
   };
@@ -3693,7 +3706,7 @@
     if (setLearn) $("setBtn").textContent = DATASETS[SETS[data].find(x => x !== data)].Nouns;
     if (main.mode !== view) { main.setMode(view); setViewButton(); }
     goTo(region, false);
-    hideLearnCard();
+    hideLearnCard(); askMenu(false);
     $("reviewBar").hidden = true; reviewSel = null;
     showTimeline(mode === "explore" && ["us", "ru", "au", "br"].includes(data), ["ru", "au", "br"].includes(data) ? data : "us");
     showReserves();
