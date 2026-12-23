@@ -4,10 +4,11 @@ N7) from the hand-checked list in tools/sovereign_years.py:
     the same borders as the time machine), plus today's borders (Natural Earth 1:10m, public domain) where Cliopatria
     has none for it;
   - a state drawn from today's borders is cut out of any Cliopatria shape it overlaps (Nigeria out of British Africa in 1960);
-  - every shape is clipped to the land (Natural Earth's countries) so the coasts are clean;
+  - the time machine's shapes run on past the coast (tools/coast.py), and today's are taken a little out to sea too; every
+    shape is then cut to the very land the game draws (data/world-50m.json), so its coast is the map's, point for point;
   - a year's states are then cut into one set of pieces that share their edges (an overlap goes to the smaller state, a
-    sliver between neighbours to the one it borders most) and simplified together to about 5 km, so neighbours keep the
-    same line between them; those shared lines are the year's borders ("borders": the map draws them; coasts are left out);
+    sliver between neighbours to the one it borders most) and the lines between them simplified together to about 5 km (not the coasts), so neighbours keep the
+    same line; those shared lines are the year's borders ("borders": the map draws them; coasts are left out);
   - packed (tools/geopack.py).
 Colonies count as their ruler (decided 2026-12-12): British India is part of the United Kingdom's shape in 1914.
 
@@ -89,12 +90,13 @@ def on_grid(g):
     return shapely.transform(g, lambda c: np.round(np.round(c / PREC) * PREC, 2) + 0.0)  # (+ 0.0: no -0)
 
 
-def share_edges(geoms):
+def share_edges(geoms, land):
     """One year's shapes ({id: geometry}, overlapping and not quite meeting) as a coverage: neighbours share their edges.
     Simplified together, on the PREC grid."""
     ids = [k for k, g in geoms.items() if not g.is_empty]
     fine = [polys_only(make_valid(set_precision(geoms[k], 0.0005))) for k in ids]
-    faces = list(polygonize(unary_union([g.boundary for g in fine])))
+    # (and the coast: it closes the gap between two neighbours where that runs out to sea)
+    faces = list(polygonize(unary_union([g.boundary for g in fine] + [set_precision(land, 0.0005).boundary])))
     tree = shapely.STRtree(fine)
     size = [g.area for g in fine]
     owner = [None] * len(faces)
@@ -122,7 +124,7 @@ def share_edges(geoms):
         if j is not None:
             parts[j].append(f)
     whole = [polys_only(unary_union(p)) if p else Polygon() for p in parts]
-    small = shapely.coverage_simplify(np.array(whole, dtype=object), TOL)
+    small = shapely.coverage_simplify(np.array(whole, dtype=object), TOL, simplify_boundary=False)
     out = {}
     for k, w, g in zip(ids, whole, small):
         g = on_grid(g)
@@ -146,12 +148,35 @@ def shared_lines(geoms):
     return m if m.geom_type == "MultiLineString" else MultiLineString([m])
 
 
+def drawn_land():
+    """The land the game draws (the world map's 1:50m countries), whole. Its outlines cross the 180° line as they are (Russia's
+    goes from 180 straight to -180), which flat geometry takes for a line right round the world: followed past 180 here,
+    then cut there. (Antarctica, round the pole, is left out: no state of these years has any of it.)"""
+    out = []
+    for g in gpd.read_file(ROOT / "data" / "world-50m.json", layer="countries").geometry.values:
+        for p in getattr(g, "geoms", [g]):
+            rings = []
+            for r in [p.exterior, *p.interiors]:
+                c = np.array(r.coords)
+                c[:, 0] -= 360 * np.cumsum(np.round(np.diff(c[:, 0], prepend=c[0, 0]) / 360))
+                rings.append(c)
+            if abs(rings[0][0, 0] - rings[0][-1, 0]) > 1:
+                continue
+            q = make_valid(Polygon(rings[0], [h - [360 * round((h[0, 0] - rings[0][0, 0]) / 360), 0] for h in rings[1:]]))
+            out += [shapely.transform(shapely.clip_by_rect(q, -180 + s, -90, 180 + s, 90), lambda c, s=s: c - [s, 0]) for s in (-360, 0, 360)]
+    return polys_only(make_valid(unary_union([make_valid(g) for g in out if not g.is_empty])))
+
+
 def main():
     commercial = sources.commercial_flag()
     ne = gpd.read_file(DL / "ne10" / "ne_10m_admin_0_countries.geojson")
     ne["geometry"] = ne.geometry.apply(lambda g: make_valid(simplify(g, 0.01)))
     code = {r.ADM0_A3: r.geometry for r in ne.itertuples()}
-    land = make_valid(unary_union(list(ne.geometry)))
+    ne_land = make_valid(unary_union(list(ne.geometry)))
+    land = drawn_land()
+    lakes = make_valid(unary_union(list(make_valid(gpd.GeoDataFrame.from_features(geopack.load(str(ROOT / "data" / "lakes.json"))).geometry.values))))
+    # today's shape of some countries, and the sea by them (their own coast is Natural Earth's finer one, a little off the map's)
+    seaward = lambda g: polys_only(unary_union([g, make_valid(g.buffer(0.08, quad_segs=2).difference(ne_land))]))
     cont_of = [(r.geometry, r.CONTINENT) for r in ne.itertuples()]
     out = {"credit": "Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0); where it has none, today's borders (Natural Earth).",
            "years": {}}
@@ -174,7 +199,7 @@ def main():
                 if c not in code:
                     problems.append(f"{name}: no Natural Earth shape {c}")
             geoms[sid] = unary_union(parts) if parts else Polygon()
-            from_today[sid] = unary_union(today) if today else Polygon()
+            from_today[sid] = seaward(unary_union(today)) if today else Polygon()
         cut = unary_union([g for g in from_today.values() if not g.is_empty])
         feats, items = [], []
         exact = {}
@@ -183,7 +208,7 @@ def main():
             if not g.is_empty:
                 g = polys_only(make_valid(g.difference(cut)))
             exact[sid] = polys_only(make_valid(unary_union([g, from_today[sid]]).intersection(land)))
-        met = share_edges(exact)
+        met = share_edges(exact, land)
         for sid, name, aka, pols, isos, note in states:
             g = met.get(sid, Polygon())
             if g.is_empty:
@@ -199,7 +224,8 @@ def main():
             items.append({"id": f"{year}-{sid}", "name": name, "also": aka, "note": note, "cont": [CONT.get(cont, "World")] if cont else [],
                           "anchorLL": [round(pt.x, 3), round(pt.y, 3)], "today": bool(isos) and not pols})
             feats.append({"type": "Feature", "id": f"{year}-{sid}", "properties": {}, "geometry": mapping(g)})
-        lines = shared_lines(met)
+        lines = shared_lines(met).difference(lakes)  # (none across the open water of a lake: the source has its own rough shores there)
+        lines = lines if lines.geom_type == "MultiLineString" else MultiLineString([lines])
         out["years"][str(year)] = {"states": items, "features": feats, "borders": mapping(lines)}
         print(f"{year}: {len(items)} states, {len(lines.geoms)} border lines" + (f"; {len(problems)} problems" if problems else ""))
         for p in problems:

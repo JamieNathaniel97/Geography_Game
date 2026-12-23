@@ -34,6 +34,56 @@ T.run(async () => {
   const p = m.projection()([12.5, 41.9]); T.tap(p[0], p[1]); await W(400);
   T.eq("a tap on Rome in AD 117 opens the Roman Empire's card", T.card(), "Roman Empire");
   T.check("the card has the featured empire's facts (capital Rome, how it rose)", /Rome/.test($("lcMain").textContent) && /How it rose/.test($("lcMore").textContent));
+  $("lcClose").click();
+  // the coasts (tools/coast.py): held land runs all the way to the sea as drawn, at every zoom, on the headlands and islands
+  // too; land nobody held stays empty, and no state's shape crosses a strait
+  const holder = ll => { const q = TM().rowAt(ll); return q ? idx.polities[q.p].n : null; };
+  const PLACES = [
+    [117, [[24.27, 40.2, "Mount Athos"], [23.45, 39.97, "Kassandra"], [22.48, 36.45, "Cape Matapan"], [19.85, 39.6, "Corfu"], [16.65, 43.32, "Brač"], [26.2, 35.2, "Crete's east end"],
+      [15.6, 38.25, "Messina"], [18.35, 39.82, "Italy's heel"], [15.67, 37.95, "Italy's toe"], [-5.6, 50.1, "Land's End"], [25.4, 36.4, "Santorini"], [13.9, 40.73, "Ischia"], [14.24, 40.55, "Capri"]], n => n === "Roman Empire"],
+    [1300, [[-5.65, 50.08, "Land's End"], [1.4, 51.35, "Kent"]], n => /Kingdom of England/.test(n)],
+    [1914, [[8.2, 40.6, "Sardinia's west"], [12.45, 37.8, "Marsala"]], n => n === "Kingdom of Italy"],
+    [1914, [[-82.5, 41.4, "Lake Erie's south shore"], [-87.3, 41.7, "Chicago"], [-81.1, 25.2, "Florida's tip"], [-70.0, 41.7, "Cape Cod"]], n => /United States/.test(n)],
+    [1700, [[19.85, 39.6, "Corfu"]], n => n === "Republic of Venice"],
+    [1700, [[12.6, 56.03, "Helsingør (Sweden's rough coast poked over the strait)"], [11, 57.27, "Læsø"]], n => n === "Denmark-Norway"],
+    // (and what must stay empty, or another's)
+    [117, [[-8, 53, "Ireland"], [18.5, 57.5, "Gotland"], [10, 56, "Jutland"]], n => n === null],
+    [1700, [[14.4, 35.88, "Malta (its Knights aren't in the data)"]], n => n === null],
+    [1300, [[1.75, 50.9, "Calais, across the strait from Kent"]], n => !/Kingdom of England/.test(n)],
+  ];
+  for (const [y, list, ok] of PLACES) {
+    await TM().setYear(y);
+    const off = list.filter(([lon, lat]) => !ok(holder([lon, lat])));
+    T.check(`${y}: ${list.map(q => q[2]).join(", ")}: held as they should be`, !off.length, off.map(([a, c, n]) => `${n}: ${holder([a, c])}`).join("; "));
+  }
+  // how much of the land on screen has no state on it (%), where all of it was held
+  const bare = async (y, lon, lat, span) => {
+    await TM().setYear(y); m.lookAt(lon, lat, span, false); await W(300); await T.until(() => !m.tierOn || m.tierReady(), 4000); await W(900);
+    const read = c => c.getContext("2d").getImageData(0, 0, c.width, c.height).data, a = read(TM().mask), b = read(TM().layer);
+    let land = 0, none = 0; for (let i = 3; i < a.length; i += 4) if (a[i] > 250) { land++; if (b[i] < 200) none++; }
+    return land > 2000 ? 100 * none / land : 100;
+  };
+  for (const mode of ["flat", "globe"]) {
+    m.setMode(mode); await W(500);
+    for (const [name, ...v] of [["Italy and Greece", 117, 18, 39.5, 9], ["Crete", 117, 24.9, 35.2, 3], ["southern Britain", 1914, -2, 52, 8], ["the Great Lakes", 1914, -84, 44, 12], ["Japan", 1914, 134, 34, 7], ["the bay of Naples", 117, 14.3, 40.7, 0.9]]) {
+      const x = await bare(...v);
+      T.check(`${mode}: the states reach the sea round ${name}, ${v[0]}`, x < 0.5, x.toFixed(2) + "% of the land is bare");
+    }
+  }
+  // a tap on the sea is a tap on the sea, though the shapes run on past the coast
+  m.setMode("flat"); await TM().setYear(117); m.lookAt(12.2, 41.6, 2, false); await W(900);
+  { const s = T.screenOf([12.15, 41.6]), l = T.screenOf([12.5, 41.75]);
+    const land = p => TM().mask.getContext("2d").getImageData(Math.round(p[0] * m.dpr), Math.round(p[1] * m.dpr), 1, 1).data[3] > 127;
+    T.check("(the map there is drawn: sea, then land)", await T.until(() => land(l) && !land(s), 8000), JSON.stringify({ sea: s, land: l, size: [m.w, m.h] }));
+    T.tap(s[0], s[1]); await W(300); T.check("a tap on the sea just off Rome opens no card", $("learnCard").hidden, T.card());
+    T.tap(l[0], l[1]); await W(300); T.eq("a tap on the land beside it does", T.card(), "Roman Empire"); $("lcClose").click(); }
+  // near the date line the flat map shows two copies of the world: a tap on either finds its states
+  await TM().setYear(1914); m.lookAt(-170, 40, 110, false); await W(900);
+  { const two = await T.until(() => m.landNow && m.landNow.copies.size === 2, 5000), got = [];
+    for (const [ll, want] of [[[138.5, 36.3], /Japan/], [[160, 56], /Russian/], [[-152, 65], /United States/], [[-120.5, 44], /United States/]]) {
+      const q = T.screenOf(ll); 
+      T.tap(q[0], q[1]); await W(200); if (!want.test(T.card())) got.push(`${want}: ${T.card()}`); if (!$("learnCard").hidden) $("lcClose").click(); }
+    T.check("both copies of the world by the date line take taps", two && !got.length, `${two ? "" : "one copy; "}${got.join("; ")}`); }
   // ‹ › move to the next and previous change
   await TM().setYear(1914);
   $("tmNext").click(); await W(600);

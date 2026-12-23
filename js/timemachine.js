@@ -9,7 +9,7 @@
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
   let api = null, idx = null, year = 1914, rows = [], eraCache = new Map(), playing = null, speed = 1, ghost = false, sel = null;
-  let landFC = null, empires = null, empireOf = new Map(); // the featured empires' facts (data/empires.json), by polity number
+  let empires = null, empireOf = new Map(); // the featured empires' facts (data/empires.json), by polity number
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
@@ -232,8 +232,32 @@
   // The states are drawn solid on a canvas of their own, laid over the map see-through: a moving front then covers what it
   // passes over, instead of mixing with it. A shape's path is kept: on the flat map for as long as the map's size stays
   // (drawn through the zoom), on the globe until the view moves.
-  let layer = null, layerKey = "";
-  const landPath = {};
+  // The layer is then cut to the land exactly as the map drew it (main.landNow: whichever coast this zoom has, less the
+  // lakes), kept as a picture of its own (`mask`) for as long as the view stays.
+  let layer = null, layerKey = "", mask = null, maskKey = "", pick = {};
+  // the map's land as last drawn, on a canvas scaled by q and shifted: every copy of the world on screen (near the date line
+  // the flat map shows two)
+  function paintLand(c, q, sx = 0, sy = 0) {
+    const main = api.main, t = main.t;
+    for (const [dx, L] of main.landNow.copies) {
+      c.save(); c.setTransform(q, 0, 0, q, q * sx, q * sy); if (main.mode === "flat") c.transform(t.k, 0, 0, t.k, t.x + dx, t.y);
+      c.fill(L.land); if (L.lakes) { c.globalCompositeOperation = "destination-out"; c.fill(L.lakes); }
+      c.restore();
+    }
+  }
+  // is there land as drawn within a finger's reach (px) of a point on screen? (The shapes run on out to sea: a tap there is
+  // a tap on the sea.)
+  let near = null;
+  function onLand(x, y, reach = 7) {
+    if (!api.main.landNow) return false;
+    const w = 4 * reach;
+    if (!near) { near = document.createElement("canvas"); near.width = near.height = w; }
+    const c = near.getContext("2d", { willReadFrequently: true }); c.clearRect(0, 0, w, w);
+    paintLand(c, 2, reach - x, reach - y);
+    const d = c.getImageData(0, 0, w, w).data;
+    for (let i = 3; i < d.length; i += 4) if (d[i] > 127) return true;
+    return false;
+  }
   // Paths are kept by polygon, so a state that changed only makes the polygons that are new. Flat map: joined from the
   // border arcs, each projected once (straight between points, as the points are close); globe: js/mapview.js's globePath.
   let polyPaths = new Map(), polyView = null, arcXY = [];
@@ -266,8 +290,8 @@
     const tr = ctx.getTransform(), dx = tr.e / tr.a; // (this copy of the wrapping flat map: how far along; none of it on screen, nothing to draw)
     if (flat && (t.x + dx > main.w || t.x + dx + main.BW * t.k < 0)) return;
     const path = d3.geoPath(proj, ctx), P = row => pathOf(row, view, main);
-    const land = () => { if (landPath.of !== landFC || landPath.view !== view) { const q = flat ? new Path2D(d3.geoPath(main.flat)(landFC) || "") : main.globePath(landFC, "tm", landFC.features);
-      Object.assign(landPath, { of: landFC, view, path: q }); } return landPath.path; };
+    const L = main.landNow && main.landNow.copies.get(flat ? main.copies().find(q => Math.abs(q - dx) < 0.5) : 0);
+    if (!L) return;
     const place = c => { if (flat) c.transform(t.k, 0, 0, t.k, t.x, t.y); };
     const edge = dark ? "#0b1417" : "#ffffff";
     const colOf = p => (game && game.fill && game.fill(p)) || idx.polities[p].col;
@@ -300,26 +324,39 @@
       if (m.loss) front(c, m.F, m.T, m.loss, 1 - e, col);
       if (m.T) { front(c, m.T, m.F, m.gain, e, col); outline(c, m.T, e * e); }
     };
-    const key = [main.canvas.width, main.canvas.height, tr.e, t.x, t.y, t.k, main.mode, dark, drawn, year].join();
-    if (!layer) layer = document.createElement("canvas");
+    const W = main.canvas.width, H = main.canvas.height, at = [W, H, t.x, t.y, t.k, main.mode, main.landNow.key].join(), key = [at, tr.e, dark, drawn, year].join();
+    if (!layer) { layer = document.createElement("canvas"); mask = document.createElement("canvas"); maskKey = ""; }
+    // a canvas the map's size, cleared, drawn on in the map's own units
+    const fresh = (cv, fn) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+      const c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); c.setTransform(tr); place(c); c.lineJoin = "round"; fn(c); c.restore(); };
+    if (at !== maskKey) { maskKey = at; fresh(mask, c => paintLand(c, main.dpr)); }
+    const cut = c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "destination-in"; c.drawImage(mask, 0, 0); c.restore(); };
     if (game || key !== layerKey) { // (a still map keeps its picture; a game's colours change at any time)
       layerKey = key;
-      if (layer.width !== main.canvas.width || layer.height !== main.canvas.height) { layer.width = main.canvas.width; layer.height = main.canvas.height; }
-      const c = layer.getContext("2d"), now2 = byPolity(rows);
-      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, layer.width, layer.height);
-      c.save(); c.setTransform(tr); place(c); c.lineJoin = "round";
-      c.clip(land());
+      const now2 = byPolity(rows);
+      fresh(layer, c => {
       // beneath: land passing to a neighbour, fading at the last
       for (const [p, m] of moves) if (m.under) { c.globalAlpha = Math.min(1, (1 - ease(m, now)) * 3); c.fillStyle = colOf(p); c.fill(P(m.under)); c.globalAlpha = 1; }
       const list = [...now2].map(([p, rs]) => [p, rs, rs[0].a]);
       for (const [p, m] of moves) if (!now2.has(p)) list.push([p, [], m.a]);
       list.sort((a, b) => b[2] - a[2]).forEach(([p, rs]) => state(c, p, rs));
-      c.restore();
+      cut(c);
+      });
     }
     const chosen = sel && !game && !moves.has(sel.p) ? rows.filter(r => r.p === sel.p) : [];
-    if (chosen.length) { ctx.save(); place(ctx); ctx.clip(land()); ctx.fillStyle = colOf(sel.p); chosen.forEach(r => ctx.fill(P(r))); ctx.restore(); } // (the chosen state: solid)
-    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = game && game.fill ? 0.92 : dark ? 0.72 : 0.84; ctx.drawImage(layer, 0, 0); ctx.restore();
-    if (chosen.length) { ctx.save(); place(ctx); ctx.clip(land()); ctx.lineWidth = 2.4 / k; ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; chosen.forEach(r => ctx.stroke(P(r))); ctx.restore(); }
+    // the chosen state: solid, under the rest, and outlined on top: its borders, and the coast as far as it holds it
+    // (the shapes run on out to sea, so the coast isn't in their own outline)
+    if (chosen.length && pick.key !== key + sel.p + colOf(sel.p)) {
+      pick.key = key + sel.p + colOf(sel.p);
+      if (!pick.fill) { pick.fill = document.createElement("canvas"); pick.line = document.createElement("canvas"); }
+      fresh(pick.fill, c => { c.fillStyle = colOf(sel.p); chosen.forEach(r => c.fill(P(r))); cut(c); });
+      fresh(pick.line, c => { c.lineWidth = 2.4 / k; c.strokeStyle = dark ? "#e4ecee" : "#17262b"; chosen.forEach(r => c.stroke(P(r))); cut(c);
+        const all = new Path2D(); chosen.forEach(r => all.addPath(P(r))); c.clip(all); c.lineWidth = 1.2 / k; c.stroke(L.coast); });
+    }
+    const lay = (cv, a) => { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = a; ctx.drawImage(cv, 0, 0); ctx.restore(); };
+    if (chosen.length) lay(pick.fill, 1);
+    lay(layer, game && game.fill ? 0.92 : dark ? 0.72 : 0.84);
+    if (chosen.length) lay(pick.line, 1);
     if (ghost && api.geo().borders110) { // today's borders, faint, on top
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -473,9 +510,8 @@
       api = a; sel = null;
       try { idx = idx || await getJSON("data/history/index.json"); }
       catch (e) { api.toast("The time machine's map isn't ready yet", 3000); api = null; return false; }
-      landFC = { type: "FeatureCollection", features: api.geo().f110 };
       if (!empires) getJSON("data/empires.json").then(list => { empires = list; if (!$("tmPicker").hidden) fillList(); list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); }).catch(() => {});
-      api.main.overlay = draw;
+      api.main.overlay = draw; api.main.wantLand = true;
       api.main.noMarkers = true; api.main.disputes = null; // (no small-country circles or disputed outlines: the states are the map)
       $("tmBar").hidden = false; $("mapwrap").classList.add("tmmode");
       $("tmCredit").hidden = false; $("tmExit").hidden = false;
@@ -488,16 +524,17 @@
       cancelAnimationFrame(clock); clock = 0;
       if (game && game.leave) game.leave();
       game = null;
-      $("mapwrap").classList.remove("tmmode"); layer = null; layerKey = "";
-      api.main.overlay = null; api.main.noMarkers = false; api.main.requestDraw();
+      $("mapwrap").classList.remove("tmmode"); layer = mask = null; layerKey = maskKey = ""; pick = {};
+      api.main.overlay = null; api.main.wantLand = false; api.main.landNow = null; api.main.noMarkers = false; api.main.requestDraw();
       GG.tmOn = false;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
       api = null; sel = null;
     },
     onPoint(view, x, y) {
       const ll = view.lonLatAt(x, y); if (!ll) return true;
-      if (game) { if (game.tap) game.tap(ll, rowsAt(ll)); return true; }
-      const r = rowAt(ll);
+      const hits = onLand(x, y) ? rowsAt(ll) : [];
+      if (game) { if (game.tap) game.tap(ll, hits); return true; }
+      const r = hits[0] || null;
       sel = r; closeList();
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
@@ -517,7 +554,7 @@
     follow: name => { const o = allNames().find(x => x.name === name); return o ? follow(o) : null; }, unfollow,
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
-    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, play, step,
+    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step,
   };
 
   // ---------- the bar's controls ----------
