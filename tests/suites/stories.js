@@ -685,6 +685,66 @@ T.run(async () => {
     T.check("Egypt's story: the Gaza Strip's holders are hatched, pale and flagless", gz.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])));
     $("stQuit").click(); await T.W(200);
   }
+  if (items.some(i => i.id === "colombia")) {
+    await TL.story.start("colombia", { play: false });
+    const tapAt = async (y, ll, span = 12) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], span, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const BOGOTA = [-74.0, 4.5], CARACAS = [-66.5, 9.6], COAST = [-74.6, 9.6], GUAYANA = [-64.5, 6.5], PANAMA = [-81.0, 8.5];
+    const QUITO = [-78.3, -0.8], GUAYAQUIL = [-79.9, -1.6], LOJA = [-79.4, -4.0], MAYNAS = [-76.3, -3.6], CAUCA = [-76.9, 2.2], ZONE = [-79.7, 9.12];
+    const FREE = "Held by Bolívar's patriots", GC = "The Republic of Colombia (Gran Colombia)", SPAIN = "Under Spain", GYE = "The Free Province of Guayaquil";
+    const NG = "The Republic of New Granada", USC = "The United States of Colombia", COL = "The Republic of Colombia", PST = "The State of Panama (self-governing)";
+    T.eq("Colombia's story, 1819: Bogotá after Boyacá", await tapAt(1819.6, BOGOTA), FREE);
+    T.eq("Colombia's story, 1819: near Caracas", await tapAt(1819.6, CARACAS), SPAIN);
+    T.eq("Colombia's story, 1819: the Caribbean coast", await tapAt(1819.6, COAST), SPAIN);
+    T.eq("Colombia's story, 1819: Spain's flag beside the caption", flags(), "es-1785.webp");
+    T.eq("Colombia's story, Angostura: Bogotá", await tapAt(1819.96, BOGOTA), GC);
+    T.eq("Colombia's story, Angostura: Guayana", await tapAt(1819.96, GUAYANA), GC);
+    T.eq("Colombia's story, Angostura: its first flag beside the caption", flags(), "co-1819.webp");
+    T.eq("Colombia's story, June 1821: near Caracas", await tapAt(1821.48, CARACAS), GC);
+    T.eq("Colombia's story, June 1821: Panama, still Spain's", await tapAt(1821.48, PANAMA, 6), SPAIN);
+    T.eq("Colombia's story, November 1821: Panama", await tapAt(1821.91, PANAMA, 6), GC);
+    T.eq("Colombia's story, November 1821: its own flag beside the caption", flags(), "co-1821.webp");
+    T.eq("Colombia's story, 1822: Quito", await tapAt(1822.42, QUITO), GC);
+    T.eq("Colombia's story, 1822: Guayaquil", await tapAt(1822.42, GUAYAQUIL), GYE);
+    T.eq("Colombia's story, 1822: Guayaquil's flag beside the caption", flags(), "guayaquil.webp");
+    T.eq("Colombia's story, 1822: Maynas", await tapAt(1822.42, MAYNAS), "Jaén and Maynas: claimed by both sides");
+    T.eq("Colombia's story, 1824: Guayaquil", await tapAt(1824.94, GUAYAQUIL), GC);
+    T.eq("Colombia's story, 1829: Loja", await tapAt(1829.15, LOJA), "Held by Peru's army and navy");
+    T.eq("Colombia's story, 1829: Quito", await tapAt(1829.15, QUITO), GC);
+    T.eq("Colombia's story, 1829: Peru's flag beside the caption", flags(), "pe-1825.webp");
+    T.eq("Colombia's story, 1830: near Caracas", await tapAt(1830.96, CARACAS), "Venezuela");
+    T.eq("Colombia's story, 1830: Quito", await tapAt(1830.96, QUITO), "Ecuador");
+    T.eq("Colombia's story, 1830: Bogotá", await tapAt(1830.96, BOGOTA), GC);
+    T.eq("Colombia's story, 1830: Venezuela's and Ecuador's flags beside the caption", flags(), "ve-1830.webp ec-1830.webp");
+    T.eq("Colombia's story, 1831: Popayán", await tapAt(1831.8, CAUCA), "The Cauca, joined to Ecuador");
+    T.check("…its card tells the land's whole story, past this piece's own years", $("lcMain").textContent.includes("with Ecuador 1830–1832"), $("lcMain").textContent.slice(0, 200));
+    T.eq("Colombia's story, 1831: Panama", await tapAt(1831.8, PANAMA, 6), NG);
+    T.eq("Colombia's story, 1840: Panama", await tapAt(1840.88, PANAMA, 6), "The Free State of the Isthmus");
+    T.eq("Colombia's story, 1840: Popayán, back in New Granada", await tapAt(1840.88, CAUCA), NG);
+    T.eq("Colombia's story, 1840: New Granada's flag of 1834 beside the caption", flags(), "co-1834.webp");
+    T.eq("Colombia's story, 1846: Panama", await tapAt(1846.95, PANAMA, 6), NG);
+    T.eq("Colombia's story, 1855: Panama", await tapAt(1855.16, PANAMA, 6), PST);
+    T.eq("Colombia's story, 1863: Bogotá", await tapAt(1863.35, BOGOTA), USC);
+    T.check("…in the State of Cundinamarca", $("lcSub").textContent.startsWith("The State of Cundinamarca"), $("lcSub").textContent);
+    T.eq("Colombia's story, 1863: today's flag beside the caption", flags(), "co.webp");
+    T.eq("Colombia's story, 1886: Panama", await tapAt(1886.6, PANAMA, 6), COL);
+    T.eq("Colombia's story, 1903: Panama", await tapAt(1903.84, PANAMA, 6), "The Republic of Panama");
+    T.eq("Colombia's story, 1903: Bogotá", await tapAt(1903.84, BOGOTA), COL);
+    T.eq("Colombia's story, 1903: Panama's first flag beside the caption", flags(), "pa-1903.webp");
+    T.eq("Colombia's story, 1904: the Canal Zone", await tapAt(1904.0, ZONE, 1.5), "The Panama Canal Zone, run by the US");
+    T.eq("Colombia's story, 1904: Panama outside it", await tapAt(1904.0, PANAMA, 6), "The Republic of Panama");
+    T.eq("Colombia's story, 1904: today's flag of Panama and the United States' beside the caption", flags(), "pa.webp us-1896.webp");
+    const M = TL.story.data.H.maynas;
+    T.check("Colombia's story: Jaén and Maynas are hatched, pale and flagless", M && M.hatch && M.light && !(M.flags || []).some(f => f[1]));
+    $("stQuit").click(); await T.W(200);
+  }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
   const d = TL.story.data;

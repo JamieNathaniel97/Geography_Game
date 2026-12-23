@@ -652,6 +652,28 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - **Flags:** Egypt's red flag to 1922, the green one to 1958 (with the revolution's flag of 1952 as a marker), the
     United Arab Republic's (its card says Syria used the same flag from 1980 to 2024) and that of 1972. Britain's on
     Sudan and the Canal Zone, the Ottoman Empire's in Sinai in 1915, and Israel's. None for the Axis army of 1942.
+- **Colombia and Panama, 1819–1904 (story `colombia`): Jaén and Maynas, Guayaquil, and Panama's separation.** Check the
+  wording:
+  - **Jaén and Maynas**, the land between Quito and the Amazon that Colombia (later Ecuador) and Peru both claimed, is
+    "Jaén and Maynas: claimed by both sides", 1822–1834: pale, hatched and flagless. Its card gives both sides' reasons
+    ("part of the old lands of Quito"; "a royal order of 1802 and because Peru governed them") and says it was "settled
+    only in 1942 and 1998". The caption on the peace of 1829 says it "leaves the border vague": the sources disagree on
+    what it gave to whom.
+  - **Guayaquil (1822):** "In July Bolívar takes over Guayaquil, an independent province since 1820, against its
+    leaders' wishes." Its card: "Some there wanted to join Colombia, some Peru, and some neither."
+  - **The war of 1829:** Guayaquil and Loja are "Held by Peru's army and navy", hatched, with Peru's flag.
+  - **Panama's separation (1903):** "Panama declares independence (3 November 1903), backed by the US: its warships keep
+    Colombia from landing troops, and it recognises the new republic within days." The next caption says the canal
+    treaty was signed "for Panama by a Frenchman, Bunau-Varilla". Not said: how far the US planned it, or that no
+    Panamanian signed.
+  - **The Canal Zone** is "The Panama Canal Zone, run by the US" (1904–1979), hatched, with the US flag; its card says
+    the treaty let the US "use, occupy and control it 'in perpetuity'", and that Panama has run the canal since 1999.
+  - **Deaths:** 5,000–10,000 on the railway, about 22,000 on the French canal, and an estimated 100,000–180,000 in the
+    Thousand Days' War. No figures for the other wars.
+  - **The Essequibo**, which Gran Colombia and then Venezuela claimed against Britain, is left blank, as the time
+    machine has it until 1885. It is only named in the file's notes, not in the story.
+  - **Flags:** the State of Panama (1855–1886) and the Free State of 1840 have none, as the ones on Commons give no
+    source. Panama's first flag is shown for November 1903 only.
 
 ## Decisions to check
 
@@ -1489,6 +1511,28 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   shared among eight pages that run side by side, and the drawing times are measured on one more page, run alone (pages
   beside it slow the drawing, so timings there fail for no reason). `--stories egypt` runs one story. Every check is
   kept. *Alternative:* one page, and a longer time limit.
+- **T2 Colombia: one story for both countries, as planned, but ending in 1904** with the Canal Zone, not in 1903:
+  "Colombia and Panama, 1819–1904". *Alternative:* a second story for Panama alone, from 1821 to 1999, when it took over
+  the canal (here 1999 is only on the Canal Zone's card).
+- **T2 Colombia: Gran Colombia's borders are Cliopatria's** (its New Granada, Venezuela and Ecuador of 1834–1840), so
+  they match the time machine. In the Amazon they are claims, as the story's note says. The change of 1853, when New
+  Granada's south-eastern border moves in, has no caption. *Alternative:* today's borders, simpler but wrong.
+- **T2 Colombia: the parts within the states are today's provinces**, joined: what Spain still held in 1819, the Free
+  Province of Guayaquil, the Cauca, what Peru held in 1829, and the nine states of 1863. No free map of the old
+  provinces was found. They are close for the nine states and rough for the rest. *Alternative:* no inner borders, and
+  only names on the map.
+- **T2 Colombia: one date for lands that changed hands more than once.** New Granada's coast and Popayán pass to
+  Colombia together in November 1820 (Santa Marta fell then, Cartagena in October 1821; Popayán was fought over from
+  1819 to 1821). Venezuela passes whole at Carabobo, though Puerto Cabello held out to late 1823. Panama's two short
+  breaks, in 1830 and 1831, are only in a caption. *Alternative:* more moments, for more detail than the story needs.
+- **T2 Colombia: when New Granada began** is given as 20 October 1831, the convention's vote; its founding law followed
+  on 17 November.
+- **T2 Colombia: when Colombia recognised Panama** is given as 1921, when it ratified the Thomson–Urrutia Treaty of 1914
+  and was paid $25 million. One article has Colombia recognising it in 1909; another says the treaty of that year was
+  never ratified. *Alternative:* say 1909.
+- **T2 Colombia: the Canal Zone is drawn by hand**, 8 km each side of the canal without Panama City and Colón (about
+  1,080 km²; the source gives 1,432 for the Zone, without saying when). Gatún Lake, made for the canal by 1913, shows
+  faintly on the maps of 1881 and 1904, as the app's lakes are today's.
 
 ## Waiting for data
 
@@ -2529,3 +2573,29 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - taps through every period, with Sinai's and Gaza's holders and Syria not drawn once the union ended (1961);
   - the flags beside the captions of 1882, 1899, 1915, 1922, 1953, November 1956, 1958 and 1973;
   - Sinai's history in words on its card, and Gaza hatched, pale and flagless.
+
+### T2 Colombia and Panama (2026-12-23)
+
+- **Story `colombia`, "Colombia and Panama, 1819–1904"** (`tools/timelines/colombia.py`, 41 KB, 20 stops), on the time
+  machine's world map:
+  - Boyacá and Gran Colombia's founding (1819), Carabobo and Cúcuta (1821), Panama's independence from Spain (1821),
+    Pichincha and Guayaquil (1822), and the union at its largest, with Ayacucho (1824);
+  - Bolívar's dictatorship (1828), the war with Peru (1829), the breakup (1830) and New Granada (1831);
+  - the Free State of the Isthmus (1840), the treaty with the US (1846), the railway and the State of Panama (1855), and
+    the nine states of 1863;
+  - the French canal (1881), the Republic of 1886, the Thousand Days' War (1902), the treaty Colombia's Senate rejected
+    and Panama's separation (1903), and the Canal Zone (1904).
+
+  How it is drawn is under Decisions; the wording is under Sensitive timelines.
+- **Flags added (11, all with free licences):** Gran Colombia's of 1819 and 1821, New Granada's two, Colombia's,
+  Guayaquil's of 1820, Peru's of 1825, Venezuela's and Ecuador's of 1830, and Panama's first and present ones. All
+  checked by eye.
+- Facts from the Wikipedia articles (English and Spanish) listed in the file's docstring, read 2026-12-23, in
+  `tools/downloads/co/wiki/`.
+- **Checked** with screenshots of all 20 stops (ten again after changes, and five in dark mode), eight taps with the
+  cards' text, and the flags by eye. Fixes: Venezuela's labels were under the map's buttons; Guayaquil was named twice;
+  the names of the nine states ran into each other; and a hairline gap showed beside the Canal Zone.
+- **Tests:** `stories` 579/579, `timelines` 460/460, `smoke` 24/24, `files` 8/8. The drawing times passed on the page's
+  second try: on the first, three were over their limits (22.1 ms of 20 and 58.2 ms of 50 at worst) while other commands
+  ran on this computer. New: 42 checks of Colombia's own (taps through every period, the flags beside 10 captions, the
+  Cauca's history in words on its card, and Jaén and Maynas hatched, pale and flagless).

@@ -450,6 +450,36 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/co-1819.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/co-1821.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/co-1831.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/co-1834.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/co.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/credits.json": {
   "sources": [
    "commons"
@@ -493,6 +523,12 @@
   "commercial": false
  },
  "data/flags/hist/de.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ec-1830.webp": {
   "sources": [
    "commons"
   ],
@@ -655,6 +691,12 @@
   "commercial": false
  },
  "data/flags/hist/gr-1822.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/guayaquil.webp": {
   "sources": [
    "commons"
   ],
@@ -996,7 +1038,25 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/pa-1903.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pa.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/papal-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pe-1825.webp": {
   "sources": [
    "commons"
   ],
@@ -1417,6 +1477,12 @@
   "commercial": false
  },
  "data/flags/hist/uz.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ve-1830.webp": {
   "sources": [
    "commons"
   ],

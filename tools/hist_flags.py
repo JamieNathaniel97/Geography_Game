@@ -245,4 +245,17 @@ FLAGS = {
             "the United Arab Republic, 1958–1971: two stars, for Egypt and Syria"),
     "eg-1972": ("Flag of Egypt (1972–1984).svg", "Egypt, in the Federation of Arab Republics, 1972–1984"),
     "il": ("Flag of Israel.svg", "Israel, since 1948"),
+    # ---- Colombia and Panama, and their neighbours (as "Flag of Colombia", "Flag of Gran Colombia" and "Flag of Panama"
+    # date them; not the State of Panama's of 1855-1886, whose articles give no source)
+    "co-1819": ("Flag of Gran Colombia (1819–1820).svg", "the Republic of Colombia (Gran Colombia), its first flag: Venezuela's, 1819–1821"),
+    "co-1821": ("Flag of Gran Colombia.svg", "the Republic of Colombia (Gran Colombia), 1821–1831"),
+    "co-1831": ("Flag of New Granada (1830-1834).svg", "New Granada, to 1834"),
+    "co-1834": ("Flag of New Granada.svg", "New Granada, 1834–1858, and the Granadine Confederation, to 1861"),
+    "co": ("Flag of Colombia.svg", "Colombia, since 1861"),
+    "guayaquil": ("Bandera de la Provincia Libre de Guayaquil.svg", "the Free Province of Guayaquil, 1820–1822"),
+    "pe-1825": ("Flag of Peru (1825–1884).svg", "Peru, 1825–1884"),
+    "ve-1830": ("Flag of Venezuela (1830-1836).svg", "Venezuela, 1830–1836"),
+    "ec-1830": ("Flag of Ecuador (1830–1835).svg", "Ecuador, 1830–1835"),
+    "pa-1903": ("Flag of Panama (1903).svg", "Panama, the first flag, November 1903"),
+    "pa": ("Flag of Panama.svg", "Panama, since December 1903"),
 }
