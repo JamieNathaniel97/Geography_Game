@@ -198,7 +198,7 @@ T.run(async () => {
     }
     GG.glRaster = gl; phone.undo(); if (m.mode !== was) { m.setMode(was); await W(500); } m.lookAt(-35, 30, 40, false); await W(600);
     const say = Object.entries(got).map(([k, v]) => `${k}: ${v.sd.toFixed(1)} about ${v.a.toFixed(0)}`).join("; ");
-    T.check("the dry sea floor's ridges and plains show, whatever the canvas can do", Object.values(got).every(v => v.sd > 6) && !phone.seen.size, say);
+    T.check("the dry sea floor's ridges and plains show, whatever the canvas can do", Object.values(got).every(v => v.sd > 10) && !phone.seen.size, say);
     T.check("…the same with the graphics card or without it", ["globe", "flat"].every(k => Math.abs(got[k].a - got[k + ", no card"].a) < 12), say); }
   T.eq("a tap on the Mariana Trench, drained", await tapLL([142.2, 11.35]), "Sea level −10,500 m");
   T.check("…its depth", /about ([\d,]+) m under today's sea/.test($("lcMain").textContent) && +/about ([\d,]+) m under/.exec($("lcMain").textContent)[1].replace(/,/g, "") > 7000, $("lcMain").textContent.slice(0, 120));
