@@ -22,7 +22,7 @@ FLAGS = "no-flags"
 FILL_A3 = True
 ISLES = [("LI", (9.40, 0.95), 0.16, 0.11)]   # Corisco and the Elobeys
 SHAPES = dict(file="osm/admin4.geojson", name="ISO3166-2", groups={c: [f"GQ-{c}"] for c in ["AN", "BN", "BS", "CS", "DJ", "KN", "LI", "WN"]})
-INSETS = [dict(codes=["AN"], box=(5.55, -1.52, 5.70, -1.35), scale=3, to=(7.7, 0.4), part_box=True, pad=0.15)]
+INSETS = [dict(codes=["AN"], box=(5.55, -1.52, 5.70, -1.35), scale=3, to=(8.0, 0.4), part_box=True, pad=0.15)]
 CAP_LL = {"San Antonio de Palé": [5.632, -1.407], "Malabo": [8.783, 3.750], "Luba": [8.555, 3.457], "Evinayong": [10.567, 1.433], "Ebibeyin": [11.335, 2.152],
           "Bata": [9.767, 1.863], "Mongomo": [11.317, 1.627], "Ciudad de la Paz": [10.817, 1.600]}
 

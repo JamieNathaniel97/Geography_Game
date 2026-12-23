@@ -1403,6 +1403,11 @@
   // disputeShapes); a country map's come from data/disputes/<map>.json (tools/fit_disputes.py), loaded the first time
   // (until then, and for one it doesn't list, the 1:10m shape).
   const dspFits = {};
+  // whether the country whose map is open claims or governs a disputed area (the map can be moved to those near its edge)
+  const ownDispute = d => {
+    const n = ((REGIONS[(DATASETS[S.data] || {}).region] || {}).name || "").replace(/\s*\(.*$/, "").toLowerCase();
+    return !!n && `${d.claim || ""}, ${d.admin || ""}`.toLowerCase().split(/[^\p{L}\p{M}' -]+|\band\b/u).some(x => x.trim().replace(/^the /, "") === n.replace(/^the /, ""));
+  };
   const mapDisputes = data => {
     const own = (NEW_MAPS[data] || {}).disputes || {};
     const fit = isCountryMap(data) ? dspFits[data] : null;
@@ -2125,6 +2130,13 @@
     $("learnCard").hidden = false;
     $("learnCard").scrollTop = 0;
   }
+  // how much of the map's foot the card covers: a flat map can be moved up to see what's behind it (mapview.js, setCover)
+  function cardCover() {
+    if (!main) return;
+    const m = $("map").getBoundingClientRect(), r = $("learnCard").getBoundingClientRect();
+    main.setCover($("learnCard").hidden || !r.height ? 0 : m.bottom - r.top);
+  }
+  if (window.ResizeObserver) { const ro = new ResizeObserver(cardCover); ro.observe($("learnCard")); ro.observe($("map")); }
   // Earth mode's card folds away to just its name (the button beside close, or a tap on the name), and stays folded for
   // the next card until it's opened again; remembered on the phone. (Learning mode's cards don't fold: css)
   function setFold(on) {
@@ -3652,7 +3664,7 @@
     // flat map is Patterson (chosen 2026-11-14); ?proj= still picks another style for testing
     const q = new URLSearchParams(location.search);
     const style = GG.FLAT_STYLES[q.get("proj")] ? q.get("proj") : "patterson";
-    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, onTap: tap, onPoint, onDispute: (d, view, under) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d, under); main.selDispute = d; main.selGrey = null; redraw(); } },
+    main = new GG.MapView($("map"), { geo, mode: "globe", flatStyle: style, getState, ownDispute, onTap: tap, onPoint, onDispute: (d, view, under) => { if (S.mode === "explore") { Object.keys(state).forEach(k => delete state[k]); showDisputeCard(d, under); main.selDispute = d; main.selGrey = null; redraw(); } },
       onGrey: (f) => {
         // (a country map's own grey areas with a card: `greyCards` on its row, as Cyprus's UK bases)
         const t = S.data === "world" ? TERRITORIES[f.id] : ((NEW_MAPS[S.data] || {}).greyCards || {})[f.id];
