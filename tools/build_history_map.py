@@ -3,6 +3,7 @@
                               name, Wikipedia and Wikidata ids, years, the empire it belongs to, and a colour that lasts
                               its whole life (an empire's colonies and vassals share its hue, lighter)
   data/history/<from>_<to>.json  one per era: every shape in force in those years [polity, from, to, area km², arcs]
+  data/history/pace.json      how much changes each year, for Play's speed (tools/build_history_pace.py, run at the end)
   data/history/arcs.json      every stretch of border, once (shared arcs, as TopoJSON): whole steps of 0.02°, each point
                               as the step from the one before; a shape in an era file is polygons of rings of arc numbers
                               (~i: arc i walked backwards; each number but a ring's first is the change from the one before). This cut the files from 31 MB to a fraction (2026-12-12).
@@ -33,6 +34,7 @@ from shapely import set_precision, make_valid
 from shapely.geometry import MultiPolygon, Polygon
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_history_pace  # noqa: E402
 import coast  # noqa: E402
 import sources  # noqa: E402
 
@@ -312,6 +314,7 @@ def main():
     (OUT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
     sources.record(OUT / "index.json", ["cliopatria"], commercial)
     print(f"{len(pol)} polities, {len(changes)} change years; arcs and eras {total // 1024} KB in all, index {(OUT / 'index.json').stat().st_size // 1024} KB")
+    build_history_pace.build()
 
 
 if __name__ == "__main__":

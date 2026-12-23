@@ -410,6 +410,13 @@
   ],
   "commercial": false
  },
+ "data/history/pace.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/islands-game.json": {
   "sources": [
    "naturalearth"

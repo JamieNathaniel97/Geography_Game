@@ -7,9 +7,32 @@ T.run(async () => {
   const m = GG.debug.main, TM = () => GG.TimeMachine;
   $("menuBtn").click(); await W(300);
   $("moreBtn").click(); await W(300);
-  $("tmOpen").click();
+  $("tmOpen").click(); await W(300);
+  // its page comes first: all empires (from a year), just one, or several
+  const which = async v => { $("tmWhich").querySelector(`[data-v="${v}"]`).click(); await W(150); };
+  const picks = () => [...$("tmList").querySelectorAll("button b")].map(b => b.textContent);
+  const tick = async n => { [...$("tmList").querySelectorAll(".tmpick")].find(b => b.dataset.name === n).click(); await W(120); };
+  T.check("a page comes before the map", !$("setup").hidden && !$("tmPanel").hidden && !TM().active() && $("moreTitle").textContent === "Time machine");
+  T.check("…on All empires, from 1914", $("tmWhich").querySelector(".on").dataset.v === "all" && $("tmYears").querySelector(".on").dataset.v === "1914" && $("tmFind").hidden && $("tmStart").offsetHeight > 0);
+  await which("one");
+  T.check("Just one: a list to tap, no Start", await T.until(() => picks().length > 35, 8000) && $("tmFrom").hidden && $("tmStart").hidden && !$("tmList").querySelector("[aria-pressed]"));
+  await which("some");
+  T.check("Several: nothing to show until one is ticked", $("tmStart").disabled && !$("tmStart").hidden && $("tmChosen").hidden);
+  await tick("Roman Empire"); await tick("Han dynasty");
+  T.check("two ticked", $("tmStart").textContent === "Show 2 empires" && $("tmChosen").children.length === 2 && $("tmList").querySelectorAll('[aria-pressed="true"]').length === 2);
+  await tick("Roman Empire"); $("tmChosen").firstElementChild.click(); await W(120);
+  T.check("ticked again, or tapped at the top, they come off", $("tmStart").disabled && !$("tmList").querySelector('[aria-pressed="true"]'));
+  for (const n of picks().slice(0, 9)) await tick(n);
+  T.check("eight at most", $("tmChosen").children.length === 8 && /most at once/.test($("tmWhichHint").textContent));
+  while ($("tmChosen").children.length) $("tmChosen").firstElementChild.click();
+  await which("all");
+  $("tmFromYear").value = "44 BC"; $("tmFromYear").dispatchEvent(new Event("input")); await W(100);
+  T.check("a typed year unticks the ready ones", !$("tmYears").querySelector(".on"));
+  $("tmYears").querySelector('[data-v="1914"]').click(); $("tmStart").click();
   T.check("the time machine opens", await T.until(() => TM().active() && !$("tmBar").hidden && TM().rows.length > 0, 15000));
   T.check("its overlay is on the map", !!m.overlay);
+  await T.until(() => $("mapwrap").offsetWidth > 0 && $("viewBtn").offsetWidth > 0, 3000);
+  T.check("no Borders or Disputed buttons over it (Terrain and the globe stay)", !$("bordersBtn").offsetWidth && !$("dspBtn").offsetWidth && $("terrainBtn").offsetWidth > 0 && $("viewBtn").offsetWidth > 0);
   T.check("the credit shows", !$("tmCredit").hidden);
   { const b = $("tmExit").getBoundingClientRect(), mw = $("mapwrap").getBoundingClientRect();
     T.check("its back button shows at the top left", !$("tmExit").hidden && b.left - mw.left < 30 && b.top - mw.top < 30); }
@@ -142,9 +165,44 @@ T.run(async () => {
   $("tmAll").click(); await W(500);
   T.check("All empires brings the others back at the same year", !TM().following && TM().rows.length > 50 && TM().year >= 1206 && TM().year < 1300);
   TM().play(false);
+  // Play's pace: a quiet year as long as the speed gives it, a busy one longer; following, only its own changes count
+  T.check("how much changes each year is in", await T.until(() => TM().ready, 8000));
+  m.setMode("flat"); m.world(false); await W(500);
+  const all1294 = TM().dwell(1294), quiet = TM().dwell(1301);
+  T.check("the whole map: the year the Mongol Empire splits up lasts, a quiet one doesn't", all1294 > 0.5 && Math.abs(quiet - 1 / 25) < 0.01, `${all1294.toFixed(2)} s, ${quiet.toFixed(3)} s`);
+  m.lookAt(-70, -15, 40, false); await W(500);
+  T.check("…but not with only South America in view", TM().dwell(1294) < 0.1, TM().dwell(1294).toFixed(2));
+  await TM().follow("Inca Empire"); TM().play(false); await W(900);
+  T.check("following the Incas, the Mongols don't count, and 1540 does", TM().hold(1294) === 0 && TM().dwell(1540) > 0.7, `${TM().hold(1294)}, ${TM().dwell(1540).toFixed(2)}`);
+  await TM().follow("Mongol Empire"); TM().play(false); await W(900);
+  T.check("following the Mongols, 1294 lasts longer still", TM().dwell(1294) > all1294 && TM().dwell(1294) <= 2.4, TM().dwell(1294).toFixed(2));
+  { const slow = TM().dwell(1294); TM().speed = 10; const fast = TM().dwell(1294), run = TM().dwell(1301); TM().speed = 1;
+    T.check("10×: quiet years ten times quicker, busy ones about three", Math.abs(run - 1 / 250) < 0.002 && fast > slow / 4 && fast < slow / 2.5, `${slow.toFixed(2)} s, ${fast.toFixed(2)} s`); }
+  await TM().setYear(1293); { const t = performance.now(), need = TM().dwell(1294) * 1000; TM().play(true);
+    await T.until(() => TM().year > 1294, 9000); const took = performance.now() - t; TM().play(false);
+    T.check("Play does stay on it that long", took > need * 0.9 && took < need + 1500, `${Math.round(took)} ms of ${Math.round(need)}`); }
+  await TM().unfollow(); await W(300);
+  // several at once: only they are on the map, each in its own colour, with a key
+  await TM().follow("Roman Empire", "Han dynasty", "Inca Empire"); TM().play(false);
+  { const F3 = TM().following; await TM().setYear(100); await W(300);
+    const keys = [...$("tmKey").children], on = keys.map(b => !b.classList.contains("off"));
+    T.check("three empires: only they are on the map", F3.parts.length === 3 && TM().rows.length >= 2 && TM().rows.every(q => F3.pols.has(q.p)));
+    T.check("the key names them, the Incas faint in AD 100", !$("tmKey").hidden && keys.map(b => b.textContent).join() === "Roman Empire,Han dynasty,Inca Empire" && on.join() === "true,true,false", on.join());
+    T.check("the bar says how many are there", /2 of 3 on the map/.test($("tmEra").textContent), $("tmEra").textContent);
+    T.check("each has its own colour", new Set(F3.parts.map(q => q.col)).size === 3 && new Set(TM().rows.map(q => F3.cols.get(q.p))).size === 2);
+    keys[1].click(); await W(300); T.eq("a tap on the key opens that one's card", T.card(), "Han Dynasty"); $("lcClose").click();
+    T.check("it runs from the first's birth to the last's end", F3.from === -500 && F3.to >= 1532);
+    const gap = F3.empty.find(([a, b]) => a < 1000 && b > 1000);
+    T.check("the centuries with none of them go by in a second or so", !!gap && (gap[1] - gap[0]) * TM().dwell(1000) < 1.5, JSON.stringify(F3.empty));
+    $("tmFollow").click(); await W(200);
+    T.check("Change opens the chooser on them", !$("tmPicker").hidden && $("tmPicker").contains($("tmPanel")) && $("tmChosen").children.length === 3 && $("tmStart").textContent === "Show 3 empires");
+    { const l = $("tmList").getBoundingClientRect(), g = $("tmStart").getBoundingClientRect(), mw = $("mapwrap").getBoundingClientRect(); T.check("…with room for its list, inside the map", l.height > 90 && l.bottom <= g.top + 1 && g.bottom <= mw.bottom, `${Math.round(l.height)} px`); }
+    $("tmChosen").children[2].click(); await W(100); $("tmStart").click();
+    T.check("one taken off: two are followed", await T.until(() => TM().following && TM().following.parts.length === 2 && TM().playing, 8000) && $("tmPicker").hidden);
+    TM().play(false); $("tmFollow").click(); await W(200); await which("all"); $("tmYears").querySelector('[data-v="800"]').click(); $("tmStart").click(); await W(600);
+    T.check("All empires from the chooser: everything, in the year picked", !TM().following && TM().year === 800 && TM().rows.length > 30 && $("tmKey").hidden && $("tmPicker").hidden); }
   // the list and its search (accents and capitals don't matter), and the card's button
   $("tmFollow").click(); await W(200);
-  const picks = () => [...$("tmList").querySelectorAll("button b")].map(b => b.textContent);
   T.check("the list has the featured empires", picks().length > 35 && picks().includes("Inca Empire") && !picks().includes("Kingdom of Benin"), picks().length);
   const search = async q => { $("tmSearch").value = q; $("tmSearch").dispatchEvent(new Event("input")); await W(100); return picks(); };
   T.check("the search finds any state", (await search("BURGUND")).length > 0 && (await search("roman emp"))[0] === "Roman Empire");
@@ -160,4 +218,15 @@ T.run(async () => {
   // leaving
   $("tmExit").click(); await W(500);
   T.check("Back ends it (no bar, no back button, no overlay)", !TM().active() && $("tmBar").hidden && $("tmExit").hidden && !m.overlay);
+  T.check("…at the page it was opened from, as it was left", !$("setup").hidden && !$("tmPanel").hidden && $("tabMore").contains($("tmPanel")) && $("tmWhich").querySelector(".on").dataset.v === "all" && $("tmYears").querySelector(".on").dataset.v === "1914");
+  await which("one"); [...$("tmList").querySelectorAll(".tmpick")].find(b => b.dataset.name === "Mongol Empire").click();
+  T.check("Just one, from the menu: straight to its birth, playing", await T.until(() => TM().active() && TM().following && TM().playing, 10000) && $("setup").hidden && TM().following.name === "Mongol Empire" && TM().year < 1260);
+  T.check("…and no other state was on the map first", TM().rows.every(q => TM().following.pols.has(q.p)));
+  // the phone's back button: the map, its page, More games, the menu
+  document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); await W(100);
+  GG.testBack(); await W(500); T.check("the phone's back button: its page", !TM().active() && !$("setup").hidden && !$("tmPanel").hidden);
+  GG.testBack(); await W(300); T.check("again: More games", $("tmPanel").hidden && !$("tabMore").hidden && $("tmOpen").offsetHeight > 0);
+  GG.testBack(); await W(300); T.check("again: the menu", !$("pgMain").hidden);
+  await T.start("explore", "world", "flat", "world"); await W(400);
+  T.check("the Borders button is back in Learning mode", $("bordersBtn").offsetWidth > 0);
 });

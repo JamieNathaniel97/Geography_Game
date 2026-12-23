@@ -2997,7 +2997,7 @@
     renderMenu();
   }
   $("moreBtn").onclick = () => {
-    ["apPanel", "histPanel", "lkPanel", "hcPanel"].forEach(id => { $(id).hidden = true; });
+    ["apPanel", "histPanel", "lkPanel", "hcPanel", "tmPanel"].forEach(id => { $(id).hidden = true; });
     document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
@@ -3006,6 +3006,7 @@
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
     if (!$("lkPanel").hidden) { showLakePanel(false); return; }
     if (!$("hcPanel").hidden) { showHCPanel(false); return; }
+    if (!$("tmPanel").hidden) { showTmPanel(false); return; }
     showMorePanel(false);
   };
   $("setupClose").onclick = closeSetup; // (hidden: the tests and the demos put the menu away with it)
@@ -3334,19 +3335,25 @@
     $("learnCard").hidden = false;
   }
   // ---------- the time machine (Empires_and_wars.md, T1; js/timemachine.js): the world map in Learning mode with the
-  // states of any year from 3000 BC over it ----------
+  // states of any year from 3000 BC over it. Its page first (the user, 2026-12-23): all empires, just one, or several ----------
+  function showTmPanel(on) {
+    GG.TimeMachine.page(on); document.querySelector("#tabMore .moregames").hidden = on;
+    $("moreTitle").textContent = on ? "Time machine" : "More games";
+  }
+  GG.tmMenu = { esc, saved: prefs.tm, save: tm => savePrefs({ tm }), start: c => openTimeMachine(c) }; // (js/timemachine.js, loaded after this, takes it up)
+  $("tmOpen").onclick = () => { showTmPanel(true); document.querySelector("#setup .mcol").scrollTop = 0; };
   let tmStarting = false;
-  async function openTimeMachine() {
-    closeSetup(); closeInset(); showMorePanel(false);
+  async function openTimeMachine(choice) {
+    closeSetup(); closeInset(); showTmPanel(false); showMorePanel(false);
     if (GG.TimeMachine.active()) GG.TimeMachine.leave();
-    tmStarting = true; GG.tmOn = true;
+    tmStarting = true; GG.tmOn = true; $("mapwrap").classList.add("tmmode");
     try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
     tmMore = true; setFold(false);
     setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
-    await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
-      cardShown: () => { setLearnMore(tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } });
+    const ok = await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
+      cardShown: () => { setLearnMore(tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } }, choice);
+    if (!ok) { GG.tmOn = false; $("mapwrap").classList.remove("tmmode"); setBorders(prefs.borders !== false); } // (offline before its files were kept: the plain map)
   }
-  $("tmOpen").onclick = openTimeMachine;
   // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
   for (const [id, k] of [["tgFind", "find"], ["tgWar", "war"], ["tgSides", "sides"]]) $(id).onclick = async () => { await openTimeMachine(); if (GG.TimeMachine.active()) GG.TmGames.start(k); };
   $("earthBack").onclick = () => openSetup();
@@ -3366,7 +3373,12 @@
   $("layersBtn").addEventListener("click", () => earthOfflineLabel());
   // the card and the credit sit above the bar, whatever its height
   if (window.ResizeObserver) new ResizeObserver(() => $("mapwrap").style.setProperty("--tmh", $("tmBar").offsetHeight + "px")).observe($("tmBar"));
-  $("tmExit").onclick = () => { GG.TimeMachine.leave(); setFold(!!prefs.earthFold); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
+  // back to where it was opened from: its own page, or (from one of its games) the More games list
+  $("tmExit").onclick = () => {
+    const playing = !!GG.TimeMachine.game;
+    GG.TimeMachine.leave(); setFold(!!prefs.earthFold); setBorders(prefs.borders !== false); hideLearnCard(); openSetup();
+    section = "game"; $("moreBtn").click(); if (!playing) showTmPanel(true);
+  };
   GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
   const hp = { topic: "people", game: "where", kind: "all", era: "all", region: "world", length: "10", mc: "off", level: "easy", ...(prefs.history || {}) };
@@ -3483,6 +3495,7 @@
     if (shown("layerPanel")) { GG.Earth.closePanel(); return true; }
     if (GG.TimeMachine && GG.TimeMachine.listOpen) { GG.TimeMachine.closeList(); return true; }
     if (shown("learnCard")) { $("lcClose").click(); return true; }
+    if (GG.TimeMachine && GG.TimeMachine.active()) { $("tmExit").click(); return true; } // the time machine: its page in the menu
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world
     if (inPlay()) { pauseGame(); return true; }                                    // in a game: Pause

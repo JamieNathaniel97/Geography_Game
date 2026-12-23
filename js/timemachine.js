@@ -2,9 +2,11 @@
 // today, with the states and empires of each year drawn over it from Cliopatria (Seshat Global History Databank, CC BY 4.0;
 // tools/build_history_map.py). A slider (uneven: the centuries of antiquity are short, recent decades long), ‹ › to the
 // previous or next year the map changes, Play with three speeds, typing a year, and "Today's borders" drawn faintly on top.
-// Tap a state for its card. "Follow an empire" shows one empire alone, from its birth to its end; playing, the borders
-// move between the years the map changes instead of jumping (see "movement"). The app (js/app.js) enters it from More games › History › Time machine with
-// GG.TimeMachine.enter(api); the map draws it through main.overlay and passes taps to GG.TimeMachine.onPoint.
+// Tap a state for its card. A page before the map (and "Choose empires" on it) asks what to show: all empires, one alone
+// from its birth to its end, or several (see "choosing"). Playing, the borders move between the years the map changes
+// instead of jumping (see "movement"), and time slows down when a lot changes at once (see "pace"). The app (js/app.js)
+// opens that page from More games › History › Time machine and enters with GG.TimeMachine.enter(api, choice); the map
+// draws it through main.overlay and passes taps to GG.TimeMachine.onPoint.
 (function () {
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
@@ -13,8 +15,9 @@
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
-  // one empire alone (from its card, or the "Follow an empire" list): { name, pols: Set of polity numbers, from, to (the
-  // years it has shapes), changes: the years they change (once its files are in), ended: it has shrunk away }
+  // one empire alone, or several (from a card, or the chooser): { name, parts: [{ name, pols, col }], pols: Set of all their
+  // polity numbers, cols: Map polity -> colour (several only), from, to (the years they have shapes), changes: the years
+  // they change, empty: stretches with none of them on the map (both once their files are in), ended: they've all gone }
   let focus = null;
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
@@ -92,9 +95,12 @@
     if (focus) focus.ended = year > focus.to;
     if (!fromSlider) $("tmRange").value = sliderValue(year);
     $("tmYear").textContent = fmtYear(year);
+    const many = focus && focus.parts.length > 1, there = many ? focus.parts.filter(q => q.pols.some(p => rows.some(r => r.p === p))) : [];
     $("tmEra").textContent = !focus ? `${eraName(year)} · ${rows.length} states and empires`
+      : many ? (focus.ended ? "The last of them has gone" : there.length ? `${there.length} of ${focus.parts.length} on the map` : "None of them on the map")
       : focus.ended ? `${focus.name}: its end on this map`
       : rows.length ? `${focus.name} · ${areaText(Math.max(...rows.map(r => r.a)))}` : `${focus.name}: no territory on the map`;
+    if (many) [...$("tmKey").children].forEach((b, i) => b.classList.toggle("off", !there.includes(focus.parts[i])));
     focusTools();
     if (sel) showCard(sel, true);
     api.main.requestDraw();
@@ -114,9 +120,11 @@
     if (!api) return;
     const now = performance.now(), dt = Math.min(100, now - last) / 1000; last = now;
     if (playing && !loading) {
-      acc += yps(year) * speed * dt;
-      if (acc >= 1) {
-        const n = Math.floor(acc), y = Math.min(year + n, lastYear()); acc -= n; loading = true;
+      acc += dt; // (the time not yet spent, in seconds)
+      let y = year;
+      for (const end = lastYear(); y < end;) { const d = dwell(y); if (acc < d) break; acc -= d; y++; }
+      if (y !== year) {
+        loading = true;
         setYear(y, false, true).catch(() => { play(false); if (api) api.toast("These years didn't load: check the connection.", 2600); })
           .finally(() => { loading = false; });
         if (y >= lastYear()) play(false);
@@ -136,8 +144,51 @@
     run();
   }
 
+  // ---------- pace: how long Play stays on each year ----------
+  // As long as the chosen speed gives it, or longer when a lot changes at once: by the share of the land in view that changes
+  // hands that year (data/history/pace.json, tools/build_history_pace.py), counting only the followed empires' own changes
+  // while following. A faster speed shortens the quiet years more than the busy ones. A stretch with none of the followed
+  // empires on the map goes by quickly.
+  const HOLD = 2.4, SHARE = 0.17, OWN = 0.11, EMPTY = 1.2; // the longest on one year (s); the share that gets it 63% of that (OWN: following); a whole empty stretch (s)
+  let paceData = null, seen = { key: "", at: 0, n: new Map(), land: 0 }, kept = new Map();
+  const cellArea = c => { const s = 10 * Math.floor(c / 36) - 90; return 6371 ** 2 * 10 * RAD * (Math.sin((s + 10) * RAD) - Math.sin(s * RAD)) / 1000; };
+  // the 10-degree cells of the world on screen, by how many of a grid of points on it fall in each
+  function look() {
+    const m = api.main, key = [m.mode, m.w, m.h, m.t.x, m.t.y, m.t.k].join(), now = performance.now();
+    if (seen.key === key || (seen.key && now - seen.at < 300)) return; // (while the view moves, now and then is enough)
+    const gap = Math.max(16, Math.min(40, m.pxPerDeg() * 7)), n = new Map(); let land = 0;
+    for (let x = gap / 2; x < m.w; x += gap) for (let y = gap / 2; y < m.h; y += gap) {
+      const ll = m.lonLatAt(x, y); if (!ll) continue;
+      const c = 36 * Math.min(17, Math.floor((ll[1] + 90) / 10)) + Math.min(35, Math.floor((ll[0] + 180) / 10));
+      n.set(c, (n.get(c) || 0) + 1);
+    }
+    for (const [c, k] of n) land += k * (paceData.land[c] || 0) / cellArea(c);
+    seen = { key, at: now, n, land }; kept.clear();
+  }
+  // how long a year's changes need (s): none, for most years
+  function hold(y) {
+    if (!paceData || game) return 0;
+    look();
+    let s = kept.get(y);
+    if (s === undefined) {
+      const l = paceData.years[y] || []; let sum = 0;
+      for (let i = 0; i < l.length; i += 2 + 2 * l[i + 1]) { // (the whole map, -1, comes first)
+        if (focus ? !focus.pols.has(l[i]) : l[i] !== -1) continue;
+        for (let j = i + 2; j < i + 2 + 2 * l[i + 1]; j += 2) { const k = seen.n.get(l[j]); if (k) sum += k * l[j + 1] / cellArea(l[j]); }
+      }
+      kept.set(y, (s = seen.land ? HOLD * (1 - Math.exp(-sum / seen.land / (focus ? OWN : SHARE))) : 0));
+    }
+    return s / Math.sqrt(speed);
+  }
+  function dwell(y) {
+    const s = 1 / (yps(y) * speed), gap = focus && focus.empty && focus.empty.find(([a, b]) => y >= a && y <= b);
+    return gap ? Math.min(s, EMPTY / (gap[1] - gap[0] + 1)) : Math.max(s, hold(y));
+  }
+  // how long from this year to another, playing (ms; "long enough" past 3 s)
+  const timeTo = y => { let s = 0; for (let v = year; v < y && s < 3; v++) s += dwell(v); return s * 1000; };
+
   // ---------- movement: the borders between one year's shapes and the next's ----------
-  // A state that changed is drawn part-way for up to 0.9 s from the year it changed: the land it gains fills outward from
+  // A state that changed is drawn part-way for about 0.9 s (up to 2 s in a year with a lot to see) from the year it changed: the land it gains fills outward from
   // its old border (the old shape with an ever wider outline, kept inside the new shape), and land it loses to nobody
   // draws back the same way; land it loses to a neighbour stays until the neighbour's own front has covered it. A new
   // state, or a new piece far from the rest (a colony), grows from its middle. Only the polygons that changed move.
@@ -199,7 +250,8 @@
     // (a state under about 8 pixels across changes at once, and so does one due to change again too soon to see it move)
     const small = 64 / (api.main.pxPerDeg() / RAD / 6371) ** 2, brief = playing ? 140 : 0;
     // (how long a move has: until the state's next change, at this speed)
-    const gapOf = is => (playing ? (is.length ? Math.min(...is.map(r => r.t)) + 1 - year : 99) * 1000 / (yps(year) * speed) : 700);
+    const gapOf = is => (!playing ? 700 : is.length ? timeTo(Math.min(...is.map(r => r.t)) + 1) : 3000);
+    const full = playing ? Math.max(900, 850 * hold(year)) : 900;
     const born = [], gone = [], changed = [];
     for (const [p, rs] of B) { const was = A.get(p); if (!was) born.push(p); else if (was.length !== rs.length || was.some((r, i) => r !== rs[i])) changed.push([p, was, rs]); }
     for (const p of A.keys()) if (!B.has(p)) gone.push(p);
@@ -208,7 +260,7 @@
     const used = new Set();
     for (const p of born) {
       const rs = B.get(p), col = idx.polities[p].col, E = empireOf.get(p), pts = inside(rs.flatMap(r => r.g.coordinates));
-      const from = gone.find(q => (idx.polities[q].col === col || (E && E.pol.includes(q))) && pts.filter(ll => A.get(q).some(r => holds(r, ll))).length >= pts.length * 0.3);
+      const from = gone.find(q => (idx.polities[q].col === col || (E && E.pol.includes(q)) || (focus && focus.cols && focus.cols.get(q) === focus.cols.get(p))) && pts.filter(ll => A.get(q).some(r => holds(r, ll))).length >= pts.length * 0.3);
       if (from !== undefined) used.add(from);
       changed.push([p, from === undefined ? [] : A.get(from), rs]);
     }
@@ -224,7 +276,7 @@
       const lost = inside(f).filter(ll => !t.some(q => inPoly(q, ll)));
       const under = lost.length > 0 && lost.filter(ll => after.some(r => r.p !== p && holds(r, ll))).length * 2 >= lost.length;
       moves.set(p, { a: Math.max(...(is.length ? is : was).map(r => r.a)), keep, F, T, gain: spread(f, t), loss: lost.length && !under ? spread(t, f) : null, under: under ? F : null,
-        t0: now, ms: Math.max(120, Math.min(900, gap)) });
+        t0: now, ms: Math.max(120, Math.min(full, gap)) });
     }
   }
 
@@ -294,7 +346,7 @@
     if (!L) return;
     const place = c => { if (flat) c.transform(t.k, 0, 0, t.k, t.x, t.y); };
     const edge = dark ? "#0b1417" : "#ffffff";
-    const colOf = p => (game && game.fill && game.fill(p)) || idx.polities[p].col;
+    const colOf = p => (game && game.fill && game.fill(p)) || (focus && focus.cols && focus.cols.get(p)) || idx.polities[p].col;
     const px = (rad, lat) => rad * main.pxPerDeg() / RAD / k * (flat ? 1 / Math.cos(Math.min(70, lat) * RAD) : 1);
     const spot = ll => (flat ? main.flat(ll) : main.visible(ll) ? proj(ll) : null);
     // the part of `to` reached so far (e: 0-1) from `from`, with a thin edge along its front
@@ -420,7 +472,7 @@
     const opts = followable(r.p), sig = opts.map(o => o.name).join("|"), box = $("lcFollow");
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig; box.textContent = "";
-      opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = `Follow ${o.name}`; b.onclick = () => follow(o); box.appendChild(b); });
+      opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = `Follow ${o.name}`; b.onclick = () => follow([o]); box.appendChild(b); });
     }
     if (!fresh) api.cardShown();
   }
@@ -435,44 +487,118 @@
     if (!E && P.rel) { const i = idx.polities.findIndex(q => q.n === P.rel); if (i >= 0 && strip(P.rel) !== strip(P.n)) out.push({ name: strip(P.rel), pols: withParts(i) }); }
     return out.filter(o => !(focus && focus.name === o.name));
   }
-  async function follow({ name, pols }) {
-    const ps = pols.map(p => idx.polities[p]);
-    play(false); closeList(); sel = null; api.hideCard(); moves.clear();
-    const f = focus = { name, pols: new Set(pols), from: d3.min(ps, p => p.from), to: d3.max(ps, p => p.to), changes: null, ended: false };
-    $("tmBar").classList.add("following"); rows = []; year = f.from;
-    // the view: its land when it was largest
-    const top = ps.reduce((a, b) => (b.peak > a.peak ? b : a)), all = await loadEra(eraFor(top.peakYear));
-    if (focus !== f || !api) return;
-    const at = all.filter(r => f.pols.has(r.p) && r.f <= top.peakYear && r.t >= top.peakYear);
-    if (at.length) {
-      const g = { type: "MultiPolygon", coordinates: at.flatMap(r => r.g.coordinates) }, [[w, s], [e0, n]] = d3.geoBounds(g), e = e0 < w ? e0 + 360 : e0, c = d3.geoCentroid(g);
-      if (api.main.mode === "flat") { if (e - w > 150) api.main.world(); else api.main.fitBox([[w - (e - w) * 0.08 - 1, s - (n - s) * 0.2 - 1], [e + (e - w) * 0.08 + 1, n + (n - s) * 0.08 + 1]]); }
-      else api.main.lookAt(c[0], c[1], Math.min(150, Math.max(12, (n - s) * 1.3, (e - w) * Math.cos(c[1] * RAD) * 1.2)));
+  // several at once each get a colour of their own (none the green of the land), and a key in the bar
+  const MIX = ["#c9463d", "#2f74c0", "#e3a21a", "#7d4fb0", "#12938a", "#d9639c", "#8d5a2b", "#5d6f7c"];
+  async function follow(chosen) {
+    const many = chosen.length > 1, parts = chosen.map((q, i) => ({ name: q.name, pols: q.pols, col: MIX[i % MIX.length] }));
+    const pols = new Set(parts.flatMap(q => q.pols)), ps = [...pols].map(p => idx.polities[p]);
+    play(false); closeList(); sel = null; api.hideCard(); moves.clear(); kept.clear();
+    const f = focus = { name: many ? `${parts.length} empires` : parts[0].name, parts, pols, cols: null, from: d3.min(ps, p => p.from), to: d3.max(ps, p => p.to), changes: null, empty: null, ended: false };
+    if (many) { // (a state in two of them, like the Raj in the British Empire, goes with the smaller)
+      f.cols = new Map();
+      [...parts].sort((a, b) => b.pols.length - a.pols.length).forEach(q => q.pols.forEach(p => f.cols.set(p, q.col)));
     }
-    await setYear(f.from, false, true);
+    showKey();
+    $("tmBar").classList.add("following"); rows = []; year = f.from;
+    try {
+      // the view: their land, each when it was largest
+      const land = (await Promise.all(parts.map(async q => {
+        const top = q.pols.map(p => idx.polities[p]).reduce((a, b) => (b.peak > a.peak ? b : a)), all = await loadEra(eraFor(top.peakYear));
+        return all.filter(r => q.pols.includes(r.p) && r.f <= top.peakYear && r.t >= top.peakYear);
+      }))).flat();
+      if (focus !== f || !api) return;
+      if (land.length) {
+        const g = { type: "MultiPolygon", coordinates: land.flatMap(r => r.g.coordinates) }, [[w, s], [e0, n]] = d3.geoBounds(g), e = e0 < w ? e0 + 360 : e0, c = d3.geoCentroid(g);
+        if (api.main.mode === "flat") { if (e - w > 150) api.main.world(); else api.main.fitBox([[w - (e - w) * 0.08 - 1, s - (n - s) * 0.2 - 1], [e + (e - w) * 0.08 + 1, n + (n - s) * 0.08 + 1]]); }
+        else api.main.lookAt(c[0], c[1], Math.min(150, Math.max(12, (n - s) * 1.3, (e - w) * Math.cos(c[1] * RAD) * 1.2)));
+      }
+      await setYear(f.from, false, true);
+    } catch (err) {
+      if (focus === f && api) { api.toast("These years didn't load: check the connection.", 2600); unfollow(); }
+      return;
+    }
     await new Promise(r => setTimeout(r, 700)); // (the view gets there first)
     if (focus !== f || !api || year !== f.from) return;
     play(true);
-    // the years its shapes change, for ‹ ›
+    // the years their shapes change, for ‹ ›, and the stretches with none of them on the map, for Play
     Promise.all(idx.eras.filter(x => x.to >= f.from && x.from <= f.to).map(loadEra)).then(list => {
-      const c = new Set(list.flat().filter(r => f.pols.has(r.p)).map(r => r.f)); c.add(lastYear());
-      if (focus === f) f.changes = [...c].sort((a, b) => a - b);
+      if (focus !== f) return;
+      const own = list.flat().filter(r => f.pols.has(r.p)).sort((a, b) => a.f - b.f), c = new Set(), empty = [];
+      let to = f.from;
+      own.forEach(r => { c.add(r.f); if (r.t < f.to) c.add(r.t + 1); if (r.f > to + 2) empty.push([to + 2, r.f - 1]); to = Math.max(to, r.t); });
+      c.add(lastYear());
+      f.changes = [...c].sort((a, b) => a - b); f.empty = empty;
     }).catch(() => {});
+  }
+  // the key: each empire's colour, faint while it isn't on the map; a tap opens its card
+  function showKey() {
+    const box = $("tmKey"), many = !!focus && focus.parts.length > 1;
+    box.textContent = ""; box.hidden = !many;
+    if (many) focus.parts.forEach(q => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "tmkeyb off";
+      b.innerHTML = `<i style="background:${q.col}"></i>${api.esc(q.name)}`;
+      b.onclick = () => { const r = rows.find(r => q.pols.includes(r.p)); if (!r) return; sel = r; showCard(r); api.main.requestDraw(); };
+      box.appendChild(b);
+    });
   }
   function unfollow(show = true) {
     if (!focus) return;
-    focus = null; sel = null; moves.clear();
+    focus = null; sel = null; moves.clear(); kept.clear();
     $("tmBar").classList.remove("following");
-    focusTools();
+    showKey(); focusTools();
     if (show && api) { api.hideCard(); return setYear(year); }
   }
-  // the bar's buttons: Follow an empire; following one, back to them all; at its end, Replay too
+  // the bar's buttons: Choose empires; following, change them or go back to them all; at the end, Replay too
   function focusTools() {
-    $("tmFollow").hidden = !!focus;
+    $("tmFollow").textContent = focus ? "Change" : "Choose empires";
     $("tmAll").hidden = !focus; $("tmAll").textContent = focus && focus.ended ? "Show all empires" : "✕ All empires";
     $("tmReplay").hidden = !(focus && focus.ended);
     $("tmSpeed").hidden = $("tmGhost").hidden = !!(focus && focus.ended); // (room for the two on one row)
   }
+  // ---------- choosing: all empires (from which year), one, or several ----------
+  // #tmPanel is the time machine's page in the menu (js/app.js, showTmPanel), and moves into #tmPicker on the map ("Choose
+  // empires"). One: a tap follows it. Several: tick them, then Show.
+  const MOST = MIX.length, WHICH = { all: "The whole map of that year. Press ▶ to watch it change.", one: "Tap one to follow it alone, from its birth to its end.",
+    some: `Tick up to ${MOST}. Each gets its own colour.` };
+  const YEARS = [[-3000, "The first states"], [-500, "Persia and Greece"], [117, "Rome at its largest"], [800, "Charlemagne"], [1279, "The Mongols"], [1530, "Incas and Ottomans"], [1700, "The age of sail"], [1914, "The First World War"]];
+  const menu = GG.tmMenu; // the app's side: { esc, saved: { which, year }, save(that), start(choice) }
+  const choice = { which: "all", year: 1914, picks: [] };
+  let left = { which: "all", year: 1914, ...(menu.saved || {}) }; // (as the page was left: the panel on the map changes `choice`)
+  function placePanel(onMap) { const box = $(onMap ? "tmPicker" : "tabMore"); if ($("tmPanel").parentElement !== box) box.appendChild($("tmPanel")); }
+  // begin: straight away on the map, or by opening the map from the menu
+  function begin(c) {
+    if (!api) { left = { which: choice.which, year: choice.year }; menu.save(left); menu.start(c); return; }
+    closeList();
+    if (c.parts) { follow(c.parts); return; }
+    if (focus) unfollow(false);
+    setYear(c.year);
+  }
+  function showChoice() {
+    const { which, picks } = choice, box = $("tmChosen");
+    $("tmWhich").querySelectorAll("button").forEach(b => { b.classList.toggle("on", b.dataset.v === which); b.setAttribute("aria-pressed", b.dataset.v === which); });
+    $("tmWhichHint").textContent = WHICH[which];
+    $("tmFrom").hidden = which !== "all"; $("tmFind").hidden = which === "all";
+    $("tmYears").querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.v === choice.year));
+    box.hidden = which !== "some" || !picks.length; box.textContent = "";
+    picks.forEach((o, i) => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "tmchip"; b.setAttribute("aria-label", `Remove ${o.name}`);
+      b.innerHTML = `<i style="background:${MIX[i]}"></i>${menu.esc(o.name)}<span aria-hidden="true">✕</span>`;
+      b.onclick = () => choose(o); box.appendChild(b);
+    });
+    const go = $("tmStart"); go.hidden = which === "one"; go.disabled = which === "some" && !picks.length;
+    go.textContent = which === "some" ? (picks.length ? `Show ${picks.length === 1 ? "1 empire" : picks.length + " empires"}` : "Show them") : api ? `Show all empires in ${fmtYear(choice.year)}` : "Start";
+  }
+  function choose(o) {
+    if (choice.which === "one") { begin({ parts: [o] }); return; }
+    const i = choice.picks.findIndex(q => q.name === o.name);
+    if (i >= 0) choice.picks.splice(i, 1);
+    else if (choice.picks.length >= MOST) { $("tmWhichHint").textContent = `${MOST} is the most at once: take one off first.`; return; }
+    else choice.picks.push(o);
+    if ($("tmSearch").value) { $("tmSearch").value = ""; fillList(); $("tmList").scrollTop = 0; } // (ready to look for the next)
+    showChoice(); markList();
+  }
+  const markList = () => $("tmList").querySelectorAll(".tmpick").forEach(b => { const on = choice.which === "some" && choice.picks.some(q => q.name === b.dataset.name);
+    b.classList.toggle("on", on); if (choice.which === "some") b.setAttribute("aria-pressed", on); else b.removeAttribute("aria-pressed"); });
   // the list: the featured empires in date order, or every state whose name matches the search
   const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let names = null;
@@ -489,38 +615,61 @@
     return list;
   }
   function fillList() {
+    if (!idx) { $("tmList").textContent = ""; return; } // (its files aren't in yet)
     const q = plain($("tmSearch").value.trim()), all = allNames(), box = $("tmList");
     const start = o => (o.key.startsWith(q) ? 0 : o.key.includes(" " + q) ? 1 : 2);
     const hits = q ? all.filter(o => o.key.includes(q)).sort((a, b) => start(a) - start(b) || (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.from - b.from)
       : all.filter(o => o.top).sort((a, b) => a.from - b.from);
     box.textContent = "";
     hits.slice(0, 80).forEach(o => {
-      const b = document.createElement("button"); b.type = "button"; b.className = "tmpick";
-      b.innerHTML = `<b>${api.esc(o.name)}</b><small>${fmtYear(o.from)} – ${o.to >= 2024 ? "today" : fmtYear(o.to)}</small>`;
-      b.onclick = () => follow(o); box.appendChild(b);
+      const b = document.createElement("button"); b.type = "button"; b.className = "tmpick"; b.dataset.name = o.name;
+      b.innerHTML = `<b>${menu.esc(o.name)}</b><small>${fmtYear(o.from)} – ${o.to >= 2024 ? "today" : fmtYear(o.to)}</small>`;
+      b.onclick = () => choose(o); box.appendChild(b);
     });
+    markList();
     if (!hits.length || hits.length > 80) { const p = document.createElement("p"); p.className = "hint2"; p.textContent = hits.length ? `And ${hits.length - 80} more: keep typing.` : "No state or empire by that name."; box.appendChild(p); }
   }
-  function openList() { play(false); sel = null; api.hideCard(); $("tmSearch").value = ""; $("tmPicker").hidden = false; fillList(); $("tmList").scrollTop = 0; api.main.requestDraw(); }
+  // on the map: over it, at the year it's on, and at the list
+  function openList() {
+    play(false); sel = null; api.hideCard(); placePanel(true);
+    choice.year = Math.min(year, idx.end); if (choice.which === "all") choice.which = "one";
+    if (focus && focus.parts.length > 1) { choice.which = "some"; choice.picks = focus.parts.map(q => ({ name: q.name, pols: q.pols })); }
+    $("tmSearch").value = ""; $("tmFromYear").value = ""; $("tmPicker").hidden = false; $("tmPanel").hidden = false;
+    showChoice(); fillList(); $("tmList").scrollTop = 0; api.main.requestDraw();
+  }
   function closeList() { $("tmPicker").hidden = true; }
+
+  // the states, the featured empires' facts, and how much changes each year (Play manages without the last two)
+  async function loadIndex() {
+    idx = idx || await getJSON("data/history/index.json");
+    if (!empires) getJSON("data/empires.json").then(list => { empires = list; list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); if (!$("tmPanel").hidden) fillList(); }).catch(() => {});
+    if (!paceData) getJSON("data/history/pace.json").then(d => { paceData = d; kept.clear(); seen.key = ""; }).catch(() => {});
+  }
 
   GG.TimeMachine = {
     active: () => !!api,
-    async enter(a, startYear = 1914) {
+    // the page before the map, shown or put away
+    page(on) {
+      if (!on) { if (!api) $("tmPanel").hidden = true; return; }
+      placePanel(false); Object.assign(choice, left); $("tmPanel").hidden = false; $("tmSearch").value = ""; $("tmFromYear").value = "";
+      showChoice(); fillList();
+      loadIndex().then(() => { if (!$("tmPanel").hidden) fillList(); }).catch(() => { $("tmWhichHint").textContent = "The time machine's map didn't load: connect to the internet and try again."; });
+    },
+    // choice: { year } for every state then, or { parts: [{ name, pols }] } to follow one or several from the start
+    async enter(a, { year: startYear = 1914, parts } = {}) {
       api = a; sel = null;
-      try { idx = idx || await getJSON("data/history/index.json"); }
+      try { await loadIndex(); }
       catch (e) { api.toast("The time machine's map isn't ready yet", 3000); api = null; return false; }
-      if (!empires) getJSON("data/empires.json").then(list => { empires = list; if (!$("tmPicker").hidden) fillList(); list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); }).catch(() => {});
       api.main.overlay = draw; api.main.wantLand = true;
       api.main.noMarkers = true; api.main.disputes = null; // (no small-country circles or disputed outlines: the states are the map)
       $("tmBar").hidden = false; $("mapwrap").classList.add("tmmode");
       $("tmCredit").hidden = false; $("tmExit").hidden = false;
-      await setYear(startYear);
+      if (parts) follow(parts); else await setYear(startYear);
       return true;
     },
     leave() {
       if (!api) return;
-      play(false); closeList(); unfollow(false); moves.clear(); rows = [];
+      play(false); closeList(); placePanel(false); $("tmPanel").hidden = true; unfollow(false); moves.clear(); rows = [];
       cancelAnimationFrame(clock); clock = 0;
       if (game && game.leave) game.leave();
       game = null;
@@ -551,10 +700,11 @@
     },
     get game() { return game; },
     clearSel() { if (sel && api) { sel = null; api.main.requestDraw(); } }, // (its card was closed)
-    follow: name => { const o = allNames().find(x => x.name === name); return o ? follow(o) : null; }, unfollow,
+    follow: (...names) => { const list = names.map(n => allNames().find(x => x.name === n)); return list.every(Boolean) ? follow(list) : null; }, unfollow,
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
-    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step,
+    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold,
+    get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
   };
 
   // ---------- the bar's controls ----------
@@ -565,20 +715,29 @@
   $("tmFollow").onclick = () => ($("tmPicker").hidden ? openList() : closeList());
   $("tmPickClose").onclick = closeList;
   $("tmSearch").addEventListener("input", fillList);
+  $("tmWhich").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; choice.which = b.dataset.v; showChoice(); markList(); });
+  $("tmYears").innerHTML = YEARS.map(([y, t]) => `<button type="button" data-v="${y}"><b>${fmtYear(y)}</b><small>${t}</small></button>`).join("");
+  $("tmYears").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; choice.year = +b.dataset.v; $("tmFromYear").value = ""; showChoice(); });
+  $("tmFromYear").addEventListener("input", e => { const y = readYear(e.target.value); if (y !== null) { choice.year = Math.max(-3000, Math.min(2024, y)); showChoice(); } });
+  $("tmFromYear").addEventListener("keydown", e => { if (e.key === "Enter") $("tmStart").click(); });
+  $("tmStart").onclick = () => begin(choice.which === "some" ? { parts: [...choice.picks] } : { year: choice.year });
   $("tmAll").onclick = () => unfollow();
   $("tmReplay").onclick = () => play(true);
   $("tmSpeed").onclick = () => { speed = speed === 1 ? 3 : speed === 3 ? 10 : 1; $("tmSpeed").textContent = speed + "×"; };
   $("tmGhost").onclick = () => { ghost = !ghost; $("tmGhost").classList.toggle("on", ghost); $("tmGhost").setAttribute("aria-pressed", ghost); api && api.main.requestDraw(); };
-  // tap the year to type one ("1066", "44 BC", "-44")
+  // a year as typed ("1066", "44 BC", "AD 117", "-44"), or null
+  function readYear(s) {
+    const m = s.trim().toUpperCase().match(/^(?:AD\s*)?(-?\d{1,4})\s*(BC|BCE|AD|CE)?$/); if (!m) return null;
+    return m[2] === "BC" || m[2] === "BCE" ? -Math.abs(+m[1]) : +m[1];
+  }
+  // tap the year to type one
   $("tmYear").onclick = () => {
     const box = $("tmYearInput"); box.hidden = false; $("tmYear").hidden = true; box.value = ""; box.focus();
   };
   const typed = () => {
-    const box = $("tmYearInput"), s = box.value.trim().toUpperCase();
+    const box = $("tmYearInput"), y = readYear(box.value);
     box.hidden = true; $("tmYear").hidden = false;
-    const m = s.match(/^(-?\d{1,4})\s*(BC|BCE|AD|CE)?$/); if (!m) return;
-    let y = +m[1]; if (m[2] === "BC" || m[2] === "BCE") y = -Math.abs(y);
-    play(false); setYear(y);
+    if (y !== null) { play(false); setYear(y); }
   };
   $("tmYearInput").addEventListener("keydown", e => { if (e.key === "Enter") typed(); if (e.key === "Escape") { $("tmYearInput").hidden = true; $("tmYear").hidden = false; } });
   $("tmYearInput").addEventListener("blur", typed);
