@@ -24,13 +24,13 @@ Famous people from history (leaders, scientists, artists, writers, composers, ph
 5. **The real places appear:** a **baby symbol** at the real birth place and a **skull symbol** at the real death place, each labelled with the place name and year ("Ajaccio, 1769", "Saint Helena, 1821"). A thin line joins each guess to the real place, with the distance ("212 km away").
 6. The map zooms out just enough to show all four marks, then a "Next ›" button moves on.
 
-- **Scoring (decided 2026-11-17): each round is worth up to 100 points**, so a 10-round game is out of **1,000**. A place's score is **100** within 20 km, and **1** means the opposite side of the Earth (20,000 km away). In between, the score falls on a log scale, so being close matters most:
+- **Scoring (decided 2026-11-17; the curve changed by the user 2026-12-22): each round is worth up to 100 points**, so a 10-round game is out of **1,000**. A place's score is **100** within 25 km, and **0** from 12,500 km away: a big circle on the other side of the globe. In between, the score falls from 99 on a softened log scale:
 
-  `score = 100 − 99 × log(d / 20) / log(1000)`, rounded, where d is the distance in km (100 at 20 km or less, 1 at 20,000 km)
+  `score = 99 × (1 − log(1 + (d − 25) / 700) / log(1 + 12,475 / 700))`, rounded, where d is the distance in km (js/history.js, `score`)
 
-  | Distance | 20 km | 50 km | 100 km | 200 km | 500 km | 1,000 km | 2,000 km | 5,000 km | 10,000 km | 20,000 km |
+  | Distance | 25 km | 50 km | 100 km | 250 km | 500 km | 1,000 km | 2,000 km | 5,000 km | 10,000 km | 12,500 km |
   | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-  | Score | 100 | 87 | 77 | 67 | 54 | 44 | 34 | 21 | 11 | 1 |
+  | Score | 100 | 98 | 96 | 90 | 82 | 70 | 54 | 28 | 7 | 0 |
 
   Each person gets two place scores (birth and death), shown next to the symbols, and **the round's score is their average** (out of 100). The running total builds up round by round: after 3 rounds a player might have 240, and a perfect fourth round adds 100. The end-of-game pop-up shows the total (out of 100 × the number of rounds: 1,000 for 10, 5,000 for 50), the average per round, the average distance, and the best and worst guesses. Personal bests use the total for the 10, 20 and 50 lengths, and the average per round for Marathon.
 - **Symbols:** drawn as small SVG icons (a baby's face, a skull), not emoji, so they look the same on every phone and work offline.
@@ -91,7 +91,7 @@ Famous battles from every era, from Kadesh (about 1274 BC) to the late 20th cent
 3. **One tap:** a dot appears where the user tapped.
    - **Hint button:** tapping **Hint** before answering zooms the map to the general area (the same frame as H1a's Hint: the real place inside a generous, slightly random margin, at least about 1,500 km across). The round's score is then **halved**: a perfect answer earns 50 instead of 100 (it's half of whatever the tap scores, not a cap on the game). The round shows a small "hint" mark.
 4. **The real place appears** as a **crossed-swords symbol** (an **anchor** for naval battles), labelled with the place and year, with a line from the tap and the distance.
-5. **Score: up to 100 per round**, the same distance formula as H1 (100 within 20 km, 1 at 20,000 km), so a 10-battle game is out of 1,000. With a hint, the round's score is halved (a perfect answer earns 50). Example: a player on 300 after three rounds can reach 400 with a perfect fourth answer, or 350 if they used the hint.
+5. **Score: up to 100 per round**, the same distance formula as H1 (100 within 25 km, 0 from 12,500 km), so a 10-battle game is out of 1,000. With a hint, the round's score is halved (a perfect answer earns 50). Example: a player on 300 after three rounds can reach 400 with a perfect fourth answer, or 350 if they used the hint.
 
 **Big-area battles** (decided 2026-11-17): battles fought over a large area (the Battle of Britain, Gallipoli, Normandy, Kursk, Midway and others, listed in `AREAS` in `tools/battles_extra.py`) are **shapes, not points**. When the answer is shown, the whole area is highlighted, like a country highlight. A tap anywhere inside scores the full 100; outside, the score uses the distance to the nearest edge of the area.
 
@@ -154,7 +154,7 @@ Famous shipwrecks from every era, from the Bronze Age Uluburun wreck to the 20th
 1. A ship comes up at the top with the year it sank: **"RMS Titanic · 1912"**.
 2. **No zooming in**, as in H2a: the map stays on the whole chosen region. **Hint** zooms to the general area and halves the round's score.
 3. **One tap**, then the real place appears as a **sunken-ship symbol** (a small SVG of a ship on its side, different from the naval battle anchor), labelled with the place and year, with a line from the tap and the distance.
-4. **Score: up to 100 per round**, the same distance formula as H1 and H2 (100 within 20 km, 1 at 20,000 km). A hint halves it.
+4. **Score: up to 100 per round**, the same distance formula as H1 and H2 (100 within 25 km, 0 from 12,500 km). A hint halves it.
 
 ### Game H3b: Which ship was it?
 

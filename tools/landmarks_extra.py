@@ -96,7 +96,8 @@ NATURAL = {"Matterhorn", "Giant's Causeway", "Mount Fuji", "Hạ Long Bay", "Vic
 # the card (decided 2026-12-12: Jerusalem's Old City under Israel*)
 JERUSALEM_NOTE = ("Jerusalem's Old City is under Israeli control; its status is disputed and most countries do not "
                   "recognise it as Israeli territory.")
-DISPUTED = {"Western Wall": ("ISR", JERUSALEM_NOTE), "Dome of the Rock": ("ISR", JERUSALEM_NOTE)}
+DISPUTED = {"Western Wall": ("ISR", JERUSALEM_NOTE), "Dome of the Rock": ("ISR", JERUSALEM_NOTE),
+            "Church of the Holy Sepulchre": ("ISR", JERUSALEM_NOTE)}
 
 # big areas: a tap within this many km of the point counts as spot on (World_features_games.md F7: "scored like the
 # big-area battles"), by title; rough radii of the area, 2026-12-12
