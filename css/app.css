@@ -292,7 +292,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tmbar .tlbody, .tmbar .tlrow { min-width: 0; max-width: 100%; }
 .tmtools { display: flex; gap: 6px; flex-wrap: wrap; }
 .tmtools .chip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
-#tmCredit { bottom: 118px; }
+#tmCredit { bottom: calc(var(--tmh, 100px) + 14px); }
 /* games on the time machine's map (js/tmgames.js) */
 .tqbar { align-items: stretch; }
 .tqhead { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--muted); }
@@ -328,14 +328,29 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #lcWrap.expanded .lchead { padding-left: 44px; } /* room for "fewer facts" */
 /* Earth mode: the card folds away to just its name (the fold button beside close, or a tap on the name: js/app.js) */
 .lctools .lcfold { display: none; }
-#mapwrap.earthmode .lctools .lcfold { display: grid; margin-left: auto; }
-#mapwrap.earthmode .lcclose { margin-left: 8px; }
-#mapwrap.earthmode .lchead { padding-right: 88px; } /* room for fold and close */
-#mapwrap.earthmode .lcname { cursor: pointer; }
-#mapwrap.earthmode #lcWrap.folded .learncard { padding: 6px 12px; gap: 0; }
-#mapwrap.earthmode #lcWrap.folded .lctools { margin-bottom: -32px; }
-#mapwrap.earthmode #lcWrap.folded .lchead { min-height: 32px; }
-#mapwrap.earthmode #lcWrap.folded :is(.lcsub, #lcMain, #lcMore, #lcMoreBtn, #lcLess) { display: none; }
+#mapwrap:is(.earthmode, .tmmode) .lctools .lcfold { display: grid; margin-left: auto; }
+#mapwrap:is(.earthmode, .tmmode) .lcclose { margin-left: 8px; }
+#mapwrap:is(.earthmode, .tmmode) .lchead { padding-right: 88px; } /* room for fold and close */
+#mapwrap:is(.earthmode, .tmmode) .lcname { cursor: pointer; }
+#mapwrap:is(.earthmode, .tmmode) #lcWrap.folded .learncard { padding: 6px 12px; gap: 0; }
+#mapwrap:is(.earthmode, .tmmode) #lcWrap.folded .lctools { margin-bottom: -32px; }
+#mapwrap:is(.earthmode, .tmmode) #lcWrap.folded .lchead { min-height: 32px; }
+#mapwrap:is(.earthmode, .tmmode) #lcWrap.folded :is(.lcsub, #lcMain, #lcMore, #lcMoreBtn, #lcLess) { display: none; }
+/* the time machine: the card (and the credit) above its bar, so Play stays in reach; folded, the name and its dates */
+#mapwrap.tmmode .lcwrap { bottom: calc(var(--tmh, 100px) + 16px); max-height: calc(100% - var(--tmh, 100px) - 26px); }
+#mapwrap.tmmode .lcwrap.expanded { max-height: calc(70% - var(--tmh, 100px)); }
+#mapwrap.tmmode #lcWrap.folded .lcfollow { display: none; }
+.lcfollow { display: none; }
+#mapwrap.tmmode .lcfollow { display: flex; flex-wrap: wrap; gap: 6px; }
+.lcfollow:empty { display: none !important; }
+.tmpicker { position: absolute; left: 10px; right: 10px; bottom: calc(var(--tmh, 100px) + 16px); max-height: calc(100% - var(--tmh, 100px) - 90px); z-index: 5;
+  display: flex; flex-direction: column; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
+.tmpicker[hidden] { display: none; }
+.tmlist { overflow-y: auto; min-height: 0; display: grid; gap: 2px; }
+.tmpick { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; min-height: 44px; padding: 8px 6px; border: 0; border-bottom: 1px solid var(--line);
+  background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; align-items: center; }
+.tmpick b { font-weight: 600; }
+.tmpick small { flex: none; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
 .lcfacts { display: grid; grid-template-columns: 9.2em 1fr; gap: 3px 10px; margin: 0; font-size: 14px; }
 .lcfacts dt { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 2px; }
 .lcfacts dd { margin: 0; min-width: 0; }

@@ -2,7 +2,8 @@
 // today, with the states and empires of each year drawn over it from Cliopatria (Seshat Global History Databank, CC BY 4.0;
 // tools/build_history_map.py). A slider (uneven: the centuries of antiquity are short, recent decades long), ‹ › to the
 // previous or next year the map changes, Play with three speeds, typing a year, and "Today's borders" drawn faintly on top.
-// Tap a state for its card. The app (js/app.js) enters it from More games › History › Time machine with
+// Tap a state for its card. "Follow an empire" shows one empire alone, from its birth to its end; playing, the borders
+// move between the years the map changes instead of jumping (see "movement"). The app (js/app.js) enters it from More games › History › Time machine with
 // GG.TimeMachine.enter(api); the map draws it through main.overlay and passes taps to GG.TimeMachine.onPoint.
 (function () {
   const GG = (window.GG = window.GG || {});
@@ -12,6 +13,9 @@
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
+  // one empire alone (from its card, or the "Follow an empire" list): { name, pols: Set of polity numbers, from, to (the
+  // years it has shapes), changes: the years they change (once its files are in), ended: it has shrunk away }
+  let focus = null;
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
   const ANCHORS = [[0, -3000], [180, -500], [330, 500], [480, 1000], [620, 1500], [770, 1800], [880, 1900], [1000, 2024]];
@@ -43,60 +47,279 @@
       return pts;
     })) };
   }
+  // (a row's shape and box are made when they're first wanted: a whole era's at once held Play up)
+  class Row {
+    constructor(q, arcs) { [this.p, this.f, this.t, this.a, this.q] = q; this.arcs = arcs; }
+    get g() { return this._g || (this._g = shape(this.q, this.arcs)); }
+    // [[west, south], [east, north]] (the data's shapes are cut at the date line)
+    get b() {
+      if (this._b) return this._b;
+      let w = 999, s = 999, e = -999, n = -999;
+      for (const poly of this.q) { let i = 0; for (const d of poly[0]) { i += d; const a = this.arcs[i < 0 ? ~i : i], q = a.box || (a.box = boxOf(a));
+        if (q[0] < w) w = q[0]; if (q[1] < s) s = q[1]; if (q[2] > e) e = q[2]; if (q[3] > n) n = q[3]; } }
+      return (this._b = [[w, s], [e, n]]);
+    }
+    get keys() { return this._k || (this._k = this.q.map(poly => JSON.stringify(poly))); } // each polygon's arcs: the same arcs are the same shape
+  }
   async function loadEra(e) {
-    if (!eraCache.has(e.file)) eraCache.set(e.file, Promise.all([getJSON("data/history/" + e.file), loadArcs()]).then(([d, arcs]) =>
-      d.rows.map(([p, f, t, a, polys]) => { const g = shape(polys, arcs); return { p, f, t, a, g, b: d3.geoBounds(g) }; })));
+    if (!eraCache.has(e.file)) {
+      const load = Promise.all([getJSON("data/history/" + e.file), loadArcs()]).then(([d, arcs]) => d.rows.map(q => new Row(q, arcs)));
+      load.catch(() => eraCache.delete(e.file)); // (offline: tried again the next time it's wanted)
+      eraCache.set(e.file, load);
+    }
     return eraCache.get(e.file);
   }
-  async function setYear(y, fromSlider) {
-    year = Math.max(idx.start, Math.min(idx.end, Math.round(y)));
-    const e = eraFor(year), want = year, all = await loadEra(e);
-    if (want !== year) return; // (a later year was asked for while this loaded)
-    rows = all.filter(r => r.f <= year && r.t >= year).sort((a, b) => b.a - a.a); // big first, so small ones draw on top
-    const i = idx.eras.indexOf(e); if (idx.eras[i + 1]) loadEra(idx.eras[i + 1]); // (the next era, ready for Play)
-    if (sel && !rows.some(r => r.p === sel.p)) sel = null;
-    if (!fromSlider) $("tmRange").value = valueOf(year);
+  const strip = n => n.replace(/^\((.*)\)$/, "$1"); // "(British Empire)": a group of states in the data
+  // the years on the slider: all of them, or the followed empire's own (its last step: the year after it, when it's gone)
+  const firstYear = () => (focus ? focus.from : idx.start);
+  const lastYear = () => (focus ? Math.min(idx.end, focus.to + 1) : idx.end);
+  const sliderYear = v => (focus ? Math.round(focus.from + (lastYear() - focus.from) * v / 1000) : yearOf(v));
+  const sliderValue = y => (focus ? 1000 * (y - focus.from) / Math.max(1, lastYear() - focus.from) : valueOf(y));
+  // smooth: the borders move from the year before's to this one's (Play and ‹ ›); else the map is at once this year's
+  async function setYear(y, fromSlider, smooth) {
+    year = Math.max(firstYear(), Math.min(lastYear(), Math.round(y)));
+    const e = eraFor(year), want = year, asked = focus, all = await loadEra(e);
+    if (want !== year || asked !== focus || !api) return; // (another year or empire was asked for while this loaded, or it closed)
+    const before = rows;
+    rows = all.filter(r => r.f <= year && r.t >= year && (!focus || focus.pols.has(r.p))).sort((a, b) => b.a - a.a); // big first, so small ones draw on top
+    if (smooth && canMove()) startMoves(before, rows); else moves.clear();
+    drawn++;
+    const i = idx.eras.indexOf(e); if (idx.eras[i + 1]) loadEra(idx.eras[i + 1]).catch(() => {}); // (the next era, ready for Play)
+    if (sel) { // the same state's row this year, or the next part of the same featured empire (the Roman Republic, then the Empire)
+      const E = empireOf.get(sel.p);
+      sel = rows.find(r => r.p === sel.p) || (E && rows.find(r => E.pol.includes(r.p))) || null;
+    }
+    if (focus) focus.ended = year > focus.to;
+    if (!fromSlider) $("tmRange").value = sliderValue(year);
     $("tmYear").textContent = fmtYear(year);
-    $("tmEra").textContent = `${eraName(year)} · ${rows.length} states and empires`;
-    if (sel) showCard(sel);
+    $("tmEra").textContent = !focus ? `${eraName(year)} · ${rows.length} states and empires`
+      : focus.ended ? `${focus.name}: its end on this map`
+      : rows.length ? `${focus.name} · ${areaText(Math.max(...rows.map(r => r.a)))}` : `${focus.name}: no territory on the map`;
+    focusTools();
+    if (sel) showCard(sel, true);
     api.main.requestDraw();
+    if (moves.size) run();
   }
+  const areaText = a => `${(Math.round(a / 1000) * 1000).toLocaleString("en-GB")} km²`;
   function step(dir) {
-    const c = idx.changes;
+    const c = focus && focus.changes || idx.changes;
     const y = dir > 0 ? c.find(v => v > year) : [...c].reverse().find(v => v < year);
-    if (y !== undefined) setYear(y);
+    if (y !== undefined) setYear(y, false, true);
+  }
+  // Play, and the moving borders: one clock, running while either needs it
+  let clock = 0, last = 0, acc = 0, loading = false;
+  function run() { if (!clock) { last = performance.now(); clock = requestAnimationFrame(tick); } }
+  function tick() {
+    clock = 0;
+    if (!api) return;
+    const now = performance.now(), dt = Math.min(100, now - last) / 1000; last = now;
+    if (playing && !loading) {
+      acc += yps(year) * speed * dt;
+      if (acc >= 1) {
+        const n = Math.floor(acc), y = Math.min(year + n, lastYear()); acc -= n; loading = true;
+        setYear(y, false, true).catch(() => { play(false); if (api) api.toast("These years didn't load: check the connection.", 2600); })
+          .finally(() => { loading = false; });
+        if (y >= lastYear()) play(false);
+      }
+    }
+    let done = false;
+    for (const [p, m] of moves) if (now >= m.t0 + m.ms) { moves.delete(p); done = true; }
+    if (moves.size || done) { drawn++; api.main.requestDraw(); }
+    if (playing || moves.size) { clock = requestAnimationFrame(tick); }
   }
   function play(on) {
-    clearInterval(playing); playing = null;
+    playing = !!on; acc = 0;
     $("tmPlay").textContent = on ? "❚❚" : "▶";
     $("tmPlay").setAttribute("aria-label", on ? "Pause" : "Play");
     if (!on) return;
-    if (year >= idx.end) setYear(idx.start);
-    let acc = 0;
-    playing = setInterval(() => {
-      acc += yps(year) * speed * 0.1;
-      if (acc < 1) return;
-      const n = Math.floor(acc); acc -= n;
-      if (year + n >= idx.end) { setYear(idx.end); play(false); return; }
-      setYear(year + n);
-    }, 100);
+    if (year >= lastYear()) { if (focus) rows = []; setYear(firstYear(), false, !!focus); }
+    run();
+  }
+
+  // ---------- movement: the borders between one year's shapes and the next's ----------
+  // A state that changed is drawn part-way for up to 0.9 s from the year it changed: the land it gains fills outward from
+  // its old border (the old shape with an ever wider outline, kept inside the new shape), and land it loses to nobody
+  // draws back the same way; land it loses to a neighbour stays until the neighbour's own front has covered it. A new
+  // state, or a new piece far from the rest (a colony), grows from its middle. Only the polygons that changed move.
+  const moves = new Map(); // polity -> { a (area: its place in the drawing order), keep, F (before), T (after), gain, loss, under, t0, ms }
+  let drawn = 0; // (counts the changes to what's drawn, so a still map keeps its picture)
+  const RAD = Math.PI / 180, NEAR = 1.5 * RAD;
+  const still = window.matchMedia ? matchMedia("(prefers-reduced-motion: reduce)") : { matches: false };
+  const canMove = () => !game && !still.matches;
+  const piece = (rows, not, want) => { // some of the polygons of a state's rows, as a shape of its own
+    const q = rows.flatMap(r => r.q.filter((_, i) => not.has(r.keys[i]) === want));
+    return q.length ? new Row([rows[0].p, 0, 0, 0, q], rows[0].arcs) : null; };
+  const unit = ([x, y]) => { const c = Math.cos(y * RAD); return [c * Math.cos(x * RAD), c * Math.sin(x * RAD), Math.sin(y * RAD)]; };
+  const sample = (list, n) => { if (list.length <= n) return list; const out = []; for (let i = 0; i < n; i++) out.push(list[Math.floor(i * list.length / n)]); return out; };
+  const inPoly = (poly, [x, y]) => { let on = false;
+    for (const ring of poly) for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) on = !on;
+    } return on; };
+  const boxOf = ring => { let a = 999, b = 999, c = -999, d = -999; for (const [x, y] of ring) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
+  const inBox = (b, [x, y]) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3];
+  // how the shape `to` is filled from `from`: { w: how far its front has to go (radians; stretch: the flat map's, at that
+  // latitude), seeds: the pieces that grow from their own middle [{ c, r }] }
+  function spread(from, to) {
+    const out = { w: 0, lat: 0, seeds: [] };
+    const fPts = sample(from.flatMap(p => p[0]), 240), fU = fPts.map(unit), fBox = from.map(p => boxOf(p[0]));
+    const inFrom = ll => from.some((p, i) => inBox(fBox[i], ll) && inPoly(p, ll));
+    for (const poly of to) {
+      const pts = sample(poly[0], 60), box = boxOf(poly[0]);
+      let far = 0, lat = 0, joined = false;
+      if (fPts.length) {
+        for (const ll of pts) {
+          if (inFrom(ll)) { joined = true; continue; }
+          const u = unit(ll); let d = 9;
+          for (const v of fU) { const q = (u[0] - v[0]) ** 2 + (u[1] - v[1]) ** 2 + (u[2] - v[2]) ** 2; if (q < d) d = q; }
+          d = Math.sqrt(d); if (d < NEAR) joined = true;
+          if (d > far) far = d;
+          lat = Math.max(lat, Math.abs(ll[1]));
+        }
+        if (!joined) joined = fPts.some(ll => inBox(box, ll) && inPoly(poly, ll));
+      }
+      if (joined) { out.w = Math.max(out.w, far * 1.1); out.lat = Math.max(out.lat, lat); continue; }
+      const m = [d3.mean(pts, q => q[0]), d3.mean(pts, q => q[1])], u = unit(m);
+      out.seeds.push({ c: m, r: Math.max(...pts.map(q => { const v = unit(q); return Math.hypot(u[0] - v[0], u[1] - v[1], u[2] - v[2]); })) * 1.05, lat: Math.max(...pts.map(q => Math.abs(q[1]))) });
+    }
+    return out;
+  }
+  // points a little inside a shape's outline (for asking whose land it is now)
+  const inside = polys => sample(polys.flatMap(p => { const c = [d3.mean(p[0], q => q[0]), d3.mean(p[0], q => q[1])];
+    return sample(p[0], 12).map(([x, y]) => [x * 0.85 + c[0] * 0.15, y * 0.85 + c[1] * 0.15]); }), 16);
+  function byPolity(list) {
+    const m = new Map();
+    for (const r of list) { const o = m.get(r.p); if (o) o.push(r); else m.set(r.p, [r]); }
+    return m;
+  }
+  const holds = (r, ll) => { const b = r.b; const inLon = b[0][0] <= b[1][0] ? ll[0] >= b[0][0] && ll[0] <= b[1][0] : ll[0] >= b[0][0] || ll[0] <= b[1][0];
+    return inLon && ll[1] >= b[0][1] && ll[1] <= b[1][1] && r.g.coordinates.some(p => inPoly(p, ll)); };
+  function startMoves(before, after) {
+    const A = byPolity(before), B = byPolity(after), now = performance.now();
+    // (a state under about 8 pixels across changes at once, and so does one due to change again too soon to see it move)
+    const small = 64 / (api.main.pxPerDeg() / RAD / 6371) ** 2, brief = playing ? 140 : 0;
+    // (how long a move has: until the state's next change, at this speed)
+    const gapOf = is => (playing ? (is.length ? Math.min(...is.map(r => r.t)) + 1 - year : 99) * 1000 / (yps(year) * speed) : 700);
+    const born = [], gone = [], changed = [];
+    for (const [p, rs] of B) { const was = A.get(p); if (!was) born.push(p); else if (was.length !== rs.length || was.some((r, i) => r !== rs[i])) changed.push([p, was, rs]); }
+    for (const p of A.keys()) if (!B.has(p)) gone.push(p);
+    // a new state that carries on from one that ended (the Roman Republic, then the Empire: the data gives them one
+    // colour) starts from its land, so the empire doesn't vanish and grow again
+    const used = new Set();
+    for (const p of born) {
+      const rs = B.get(p), col = idx.polities[p].col, E = empireOf.get(p), pts = inside(rs.flatMap(r => r.g.coordinates));
+      const from = gone.find(q => (idx.polities[q].col === col || (E && E.pol.includes(q))) && pts.filter(ll => A.get(q).some(r => holds(r, ll))).length >= pts.length * 0.3);
+      if (from !== undefined) used.add(from);
+      changed.push([p, from === undefined ? [] : A.get(from), rs]);
+    }
+    for (const p of gone) if (!used.has(p)) changed.push([p, A.get(p), []]);
+    for (const [p, was, is] of changed) {
+      const a = Math.max(...was.map(r => r.a), ...is.map(r => r.a)), gap = gapOf(is);
+      if (a < small || gap < brief) { moves.delete(p); continue; }
+      const k0 = new Set(was.flatMap(r => r.keys)), k1 = new Set(is.flatMap(r => r.keys));
+      const F = piece(was, k1, false), T = piece(is, k0, false), keep = piece(is, k0, true);
+      if (!F && !T) { moves.delete(p); continue; }
+      const f = F ? F.g.coordinates : [], t = T ? T.g.coordinates : [];
+      // the land it loses: under a neighbour now (drawn beneath, until the neighbour covers it), or nobody's (it draws back)
+      const lost = inside(f).filter(ll => !t.some(q => inPoly(q, ll)));
+      const under = lost.length > 0 && lost.filter(ll => after.some(r => r.p !== p && holds(r, ll))).length * 2 >= lost.length;
+      moves.set(p, { a: Math.max(...(is.length ? is : was).map(r => r.a)), keep, F, T, gain: spread(f, t), loss: lost.length && !under ? spread(t, f) : null, under: under ? F : null,
+        t0: now, ms: Math.max(120, Math.min(900, gap)) });
+    }
   }
 
   // ---------- drawing (main.overlay): the states, clipped to the map's own land, with names on the big ones ----------
+  // The states are drawn solid on a canvas of their own, laid over the map see-through: a moving front then covers what it
+  // passes over, instead of mixing with it. A shape's path is kept: on the flat map for as long as the map's size stays
+  // (drawn through the zoom), on the globe until the view moves.
+  let layer = null, layerKey = "";
+  const landPath = {};
+  // Paths are kept by polygon, so a state that changed only makes the polygons that are new. Flat map: joined from the
+  // border arcs, each projected once (straight between points, as the points are close); globe: js/mapview.js's globePath.
+  let polyPaths = new Map(), polyView = null, arcXY = [];
+  function pathOf(row, view, main) {
+    if (row.pv === view) return row.path;
+    const flat = main.mode === "flat";
+    if (polyView !== view || polyPaths.size > 8000) { polyPaths = new Map(); if (flat && polyView !== view) arcXY = []; polyView = view; }
+    const xy = i => { let a = arcXY[i]; if (!a) { a = arcXY[i] = new Float32Array(row.arcs[i].length * 2); row.arcs[i].forEach((ll, k) => { const p = main.flat(ll); a[2 * k] = p[0]; a[2 * k + 1] = p[1]; }); } return a; };
+    const make = (poly, n) => {
+      if (!flat) return main.globePath({ type: "Polygon", coordinates: row.g.coordinates[n] });
+      const p = new Path2D();
+      for (const ring of poly) {
+        let i = 0, begun = false;
+        for (const d of ring) {
+          i += d; const back = i < 0, a = xy(back ? ~i : i), m = a.length / 2;
+          for (let k = 0; k < m - 1; k++) { const j = 2 * (back ? m - 1 - k : k); if (begun) p.lineTo(a[j], a[j + 1]); else { p.moveTo(a[j], a[j + 1]); begun = true; } }
+        }
+        p.closePath();
+      }
+      return p;
+    };
+    const all = row.q.length === 1 ? null : new Path2D(); let one = null;
+    row.q.forEach((poly, n) => { const key = row.keys[n]; let p = polyPaths.get(key); if (!p) polyPaths.set(key, (p = make(poly, n))); if (all) all.addPath(p); else one = p; });
+    row.pv = view; return (row.path = all || one);
+  }
   function draw(ctx, pt, proj) {
-    if (!rows.length) return;
-    const path = d3.geoPath(proj, ctx), dark = GG.isDark && GG.isDark();
-    ctx.save();
-    ctx.beginPath(); path(landFC); ctx.clip();
-    for (const r of rows) {
-      const P = idx.polities[r.p];
-      ctx.beginPath(); path(r.g);
-      const gc = game && game.fill ? game.fill(r.p) : undefined;
-      ctx.globalAlpha = sel && sel.p === r.p ? 1 : gc ? 0.92 : dark ? 0.7 : 0.82;
-      ctx.fillStyle = gc || P.col; ctx.fill();
-      ctx.globalAlpha = 0.9; ctx.lineWidth = sel && sel.p === r.p ? 2 : 0.6; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke();
+    if (!rows.length && !moves.size) return;
+    const main = api.main, dark = !!(GG.isDark && GG.isDark()), flat = main.mode === "flat", t = main.t, now = performance.now();
+    const view = flat ? main.flat : `${t.x},${t.y},${t.k},${main.w},${main.h}`, k = flat ? t.k : 1; // (k: the paths' own scale)
+    const tr = ctx.getTransform(), dx = tr.e / tr.a; // (this copy of the wrapping flat map: how far along; none of it on screen, nothing to draw)
+    if (flat && (t.x + dx > main.w || t.x + dx + main.BW * t.k < 0)) return;
+    const path = d3.geoPath(proj, ctx), P = row => pathOf(row, view, main);
+    const land = () => { if (landPath.of !== landFC || landPath.view !== view) { const q = flat ? new Path2D(d3.geoPath(main.flat)(landFC) || "") : main.globePath(landFC, "tm", landFC.features);
+      Object.assign(landPath, { of: landFC, view, path: q }); } return landPath.path; };
+    const place = c => { if (flat) c.transform(t.k, 0, 0, t.k, t.x, t.y); };
+    const edge = dark ? "#0b1417" : "#ffffff";
+    const colOf = p => (game && game.fill && game.fill(p)) || idx.polities[p].col;
+    const px = (rad, lat) => rad * main.pxPerDeg() / RAD / k * (flat ? 1 / Math.cos(Math.min(70, lat) * RAD) : 1);
+    const spot = ll => (flat ? main.flat(ll) : main.visible(ll) ? proj(ll) : null);
+    // the part of `to` reached so far (e: 0-1) from `from`, with a thin edge along its front
+    const front = (c, to, from, s, e, col) => {
+      const w = px(s.w, s.lat) * e, target = P(to);
+      const far = Math.max(px(s.w, s.lat), ...s.seeds.map(q => px(q.r, q.lat))) * k;
+      c.fillStyle = col;
+      if (far < 2.5) { if (e > 0.5 || (from && !s.seeds.length)) c.fill(target); return; } // (too small to see it move)
+      c.save(); c.clip(target);
+      const at = s.seeds.map(q => ({ p: spot(q.c), r: px(q.r, q.lat) * e })).filter(q => q.p);
+      const discs = more => { c.beginPath(); at.forEach(q => { c.moveTo(q.p[0] + q.r + more, q.p[1]); c.arc(q.p[0], q.p[1], q.r + more, 0, 2 * Math.PI); }); c.fill(); };
+      c.strokeStyle = edge; c.fillStyle = edge; c.lineWidth = 2 * w + 1.6 / k;
+      if (from) c.stroke(P(from));
+      if (at.length) discs(0.8 / k);
+      c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 2 * w;
+      if (from) { c.fill(P(from)); if (w > 0) c.stroke(P(from)); }
+      if (at.length) discs(0);
+      c.restore();
+    };
+    const outline = (c, g, a = 1) => { c.globalAlpha = a; c.strokeStyle = edge; c.lineWidth = 0.7 / k; c.stroke(P(g)); c.globalAlpha = 1; };
+    const state = (c, p, rs) => {
+      const m = moves.get(p), col = colOf(p);
+      c.fillStyle = col;
+      if (!m) { rs.forEach(r => { c.fill(P(r)); outline(c, r); }); return; }
+      const e = ease(m, now);
+      if (m.keep) { c.fill(P(m.keep)); outline(c, m.keep); }
+      if (m.loss) front(c, m.F, m.T, m.loss, 1 - e, col);
+      if (m.T) { front(c, m.T, m.F, m.gain, e, col); outline(c, m.T, e * e); }
+    };
+    const key = [main.canvas.width, main.canvas.height, tr.e, t.x, t.y, t.k, main.mode, dark, drawn, year].join();
+    if (!layer) layer = document.createElement("canvas");
+    if (game || key !== layerKey) { // (a still map keeps its picture; a game's colours change at any time)
+      layerKey = key;
+      if (layer.width !== main.canvas.width || layer.height !== main.canvas.height) { layer.width = main.canvas.width; layer.height = main.canvas.height; }
+      const c = layer.getContext("2d"), now2 = byPolity(rows);
+      c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, layer.width, layer.height);
+      c.save(); c.setTransform(tr); place(c); c.lineJoin = "round";
+      c.clip(land());
+      // beneath: land passing to a neighbour, fading at the last
+      for (const [p, m] of moves) if (m.under) { c.globalAlpha = Math.min(1, (1 - ease(m, now)) * 3); c.fillStyle = colOf(p); c.fill(P(m.under)); c.globalAlpha = 1; }
+      const list = [...now2].map(([p, rs]) => [p, rs, rs[0].a]);
+      for (const [p, m] of moves) if (!now2.has(p)) list.push([p, [], m.a]);
+      list.sort((a, b) => b[2] - a[2]).forEach(([p, rs]) => state(c, p, rs));
+      c.restore();
     }
-    ctx.restore(); ctx.globalAlpha = 1;
+    const chosen = sel && !game && !moves.has(sel.p) ? rows.filter(r => r.p === sel.p) : [];
+    if (chosen.length) { ctx.save(); place(ctx); ctx.clip(land()); ctx.fillStyle = colOf(sel.p); chosen.forEach(r => ctx.fill(P(r))); ctx.restore(); } // (the chosen state: solid)
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = game && game.fill ? 0.92 : dark ? 0.72 : 0.84; ctx.drawImage(layer, 0, 0); ctx.restore();
+    if (chosen.length) { ctx.save(); place(ctx); ctx.clip(land()); ctx.lineWidth = 2.4 / k; ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; chosen.forEach(r => ctx.stroke(P(r))); ctx.restore(); }
     if (ghost && api.geo().borders110) { // today's borders, faint, on top
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -106,15 +329,21 @@
     ctx.font = "600 11px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     ctx.lineJoin = "round";
     for (const r of rows) {
-      const a = path.area(r.g); if (a < 1800) continue;
+      // (its size on screen, from its area: near enough, and much quicker than measuring its outline)
+      let a = r.a * (main.pxPerDeg() / RAD / 6371) ** 2 * 1.4; if (a < 900) continue;
+      const m = moves.get(r.p); if (m && !m.F && ease(m, now) < 0.6) continue; // (a new state: named once it's there)
       if (!r.c) r.c = d3.geoCentroid(r.g);
       const p = pt(r.c); if (!p) continue;
-      const name = idx.polities[r.p].n.replace(/^\((.*)\)$/, "$1");
+      a *= flat ? 1 / Math.cos(Math.min(75, Math.abs(r.c[1])) * RAD) / 1.4 : Math.cos(d3.geoDistance(r.c, main.centre())) / 1.4;
+      if (a < 1800) continue;
+      const name = strip(idx.polities[r.p].n);
       if (ctx.measureText(name).width > Math.sqrt(a) * 1.6) continue;
       ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.85)"; ctx.strokeText(name, p[0], p[1]);
       ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
     }
   }
+  // how far a move has got, 0-1 (short ones evenly, so one runs into the next)
+  const ease = (m, now) => { const x = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); return m.ms < 600 ? x : d3.easeCubicInOut(x); };
 
   // ---------- tapping: the smallest state under the finger ----------
   function rowsAt(ll) {
@@ -124,15 +353,18 @@
     return hits.sort((a, b) => a.a - b.a);
   }
   const rowAt = ll => rowsAt(ll)[0] || null;
-  function showCard(r) {
-    const P = idx.polities[r.p], esc = api.esc, num = n => n.toLocaleString("en-GB");
+  const setHTML = (el, h) => { if (el.dataset.tm !== h || !el.childElementCount) { el.innerHTML = h; el.dataset.tm = h; } };
+  // a state's card. fresh: the year moved on, so only the facts change; a card that was closed stays closed, and a folded one folded
+  function showCard(r, fresh) {
+    if (fresh && $("learnCard").hidden) return;
+    const P = idx.polities[r.p], esc = api.esc;
     $("lcFlag").hidden = true;
-    $("lcName").textContent = P.n.replace(/^\((.*)\)$/, "$1");
+    $("lcName").textContent = strip(P.n);
     $("lcSub").textContent = `${fmtYear(P.from)} – ${P.to >= 2024 ? "today" : fmtYear(P.to)}`;
     const rows2 = [
-      [`Area in ${fmtYear(year)}`, `${num(Math.round(r.a / 1000) * 1000)} km²`],
-      ["At its largest", `${num(Math.round(P.peak / 1000) * 1000)} km² (${fmtYear(P.peakYear)})`],
-      ["Part of", P.rel ? P.rel.replace(/^\((.*)\)$/, "$1") : ""],
+      [`Area in ${fmtYear(year)}`, areaText(r.a)],
+      ["At its largest", `${areaText(P.peak)} (${fmtYear(P.peakYear)})`],
+      ["Part of", P.rel ? strip(P.rel) : ""],
     ].filter(x => x[1]);
     const E = empireOf.get(r.p);
     if (E) { // a featured empire: its own facts
@@ -142,11 +374,98 @@
       $("lcSub").textContent = [E.own !== E.n ? E.own : "", `${fmtYear(E.years[0])} – ${fmtYear(E.years[1])}`].filter(Boolean).join(" · ");
     }
     $("lcMain").innerHTML = rows2.filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
-    $("lcMore").innerHTML = (E ? `<dl class="lcfacts"><dt>How it rose</dt><dd>${esc(E.rose)}</dd><dt>How it fell</dt><dd>${esc(E.fell)}</dd>` +
+    const more = (E ? `<dl class="lcfacts"><dt>How it rose</dt><dd>${esc(E.rose)}</dd><dt>How it fell</dt><dd>${esc(E.fell)}</dd>` +
       (E.after && E.after.length ? `<dt>After it</dt><dd>${esc(E.after.join(", "))}</dd>` : "") + "</dl>" : "") +
       (P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "");
-    api.cardShown();
+    if (!fresh) delete $("lcMore").dataset.tm;
+    setHTML($("lcMore"), more);
+    // "Follow the Roman Empire": rebuilt only when the choices change, so a tap isn't lost while time runs
+    const opts = followable(r.p), sig = opts.map(o => o.name).join("|"), box = $("lcFollow");
+    if (box.dataset.sig !== sig) {
+      box.dataset.sig = sig; box.textContent = "";
+      opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = `Follow ${o.name}`; b.onclick = () => follow(o); box.appendChild(b); });
+    }
+    if (!fresh) api.cardShown();
   }
+
+  // ---------- following one empire ----------
+  const withParts = p => [p, ...idx.polities.flatMap((q, i) => (i !== p && q.rel === idx.polities[p].n ? [i] : []))];
+  // what a tapped state can be followed as: the featured empire it belongs to, the state itself, or the group it's part of
+  function followable(p) {
+    const P = idx.polities[p], E = empireOf.get(p), out = [];
+    if (E) out.push({ name: E.n, pols: E.pol });
+    if (!E || (E.pol.length > 1 && !(strip(P.n) === E.n))) out.push({ name: strip(P.n), pols: withParts(p) });
+    if (!E && P.rel) { const i = idx.polities.findIndex(q => q.n === P.rel); if (i >= 0 && strip(P.rel) !== strip(P.n)) out.push({ name: strip(P.rel), pols: withParts(i) }); }
+    return out.filter(o => !(focus && focus.name === o.name));
+  }
+  async function follow({ name, pols }) {
+    const ps = pols.map(p => idx.polities[p]);
+    play(false); closeList(); sel = null; api.hideCard(); moves.clear();
+    const f = focus = { name, pols: new Set(pols), from: d3.min(ps, p => p.from), to: d3.max(ps, p => p.to), changes: null, ended: false };
+    $("tmBar").classList.add("following"); rows = []; year = f.from;
+    // the view: its land when it was largest
+    const top = ps.reduce((a, b) => (b.peak > a.peak ? b : a)), all = await loadEra(eraFor(top.peakYear));
+    if (focus !== f || !api) return;
+    const at = all.filter(r => f.pols.has(r.p) && r.f <= top.peakYear && r.t >= top.peakYear);
+    if (at.length) {
+      const g = { type: "MultiPolygon", coordinates: at.flatMap(r => r.g.coordinates) }, [[w, s], [e0, n]] = d3.geoBounds(g), e = e0 < w ? e0 + 360 : e0, c = d3.geoCentroid(g);
+      if (api.main.mode === "flat") { if (e - w > 150) api.main.world(); else api.main.fitBox([[w - (e - w) * 0.08 - 1, s - (n - s) * 0.2 - 1], [e + (e - w) * 0.08 + 1, n + (n - s) * 0.08 + 1]]); }
+      else api.main.lookAt(c[0], c[1], Math.min(150, Math.max(12, (n - s) * 1.3, (e - w) * Math.cos(c[1] * RAD) * 1.2)));
+    }
+    await setYear(f.from, false, true);
+    await new Promise(r => setTimeout(r, 700)); // (the view gets there first)
+    if (focus !== f || !api || year !== f.from) return;
+    play(true);
+    // the years its shapes change, for ‹ ›
+    Promise.all(idx.eras.filter(x => x.to >= f.from && x.from <= f.to).map(loadEra)).then(list => {
+      const c = new Set(list.flat().filter(r => f.pols.has(r.p)).map(r => r.f)); c.add(lastYear());
+      if (focus === f) f.changes = [...c].sort((a, b) => a - b);
+    }).catch(() => {});
+  }
+  function unfollow(show = true) {
+    if (!focus) return;
+    focus = null; sel = null; moves.clear();
+    $("tmBar").classList.remove("following");
+    focusTools();
+    if (show && api) { api.hideCard(); return setYear(year); }
+  }
+  // the bar's buttons: Follow an empire; following one, back to them all; at its end, Replay too
+  function focusTools() {
+    $("tmFollow").hidden = !!focus;
+    $("tmAll").hidden = !focus; $("tmAll").textContent = focus && focus.ended ? "Show all empires" : "✕ All empires";
+    $("tmReplay").hidden = !(focus && focus.ended);
+    $("tmSpeed").hidden = $("tmGhost").hidden = !!(focus && focus.ended); // (room for the two on one row)
+  }
+  // the list: the featured empires in date order, or every state whose name matches the search
+  const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  let names = null;
+  function allNames() {
+    if (names) return names;
+    const featured = empires ? empires.filter(E => E.pol.length).map(E => ({ name: E.n, pols: E.pol, own: E.own, top: true, years: E.years })) : [];
+    const has = new Set(featured.map(o => plain(o.name)));
+    const parent = new Set(idx.polities.filter(P => P.n[0] === "(").map(P => strip(P.n)));
+    const rest = idx.polities.map((P, p) => ({ name: strip(P.n), p, group: P.n[0] === "(" }))
+      .filter(o => !has.has(plain(o.name)) && (o.group || !parent.has(o.name))).map(o => ({ name: o.name, pols: withParts(o.p) }));
+    const list = [...featured, ...rest];
+    list.forEach(o => { const ps = o.pols.map(p => idx.polities[p]); [o.from, o.to] = o.years || [d3.min(ps, p => p.from), d3.max(ps, p => p.to)]; o.key = plain(o.name + " " + (o.own || "")); });
+    if (empires) names = list; // (the featured ones not in yet: made again next time)
+    return list;
+  }
+  function fillList() {
+    const q = plain($("tmSearch").value.trim()), all = allNames(), box = $("tmList");
+    const start = o => (o.key.startsWith(q) ? 0 : o.key.includes(" " + q) ? 1 : 2);
+    const hits = q ? all.filter(o => o.key.includes(q)).sort((a, b) => start(a) - start(b) || (b.top ? 1 : 0) - (a.top ? 1 : 0) || a.from - b.from)
+      : all.filter(o => o.top).sort((a, b) => a.from - b.from);
+    box.textContent = "";
+    hits.slice(0, 80).forEach(o => {
+      const b = document.createElement("button"); b.type = "button"; b.className = "tmpick";
+      b.innerHTML = `<b>${api.esc(o.name)}</b><small>${fmtYear(o.from)} – ${o.to >= 2024 ? "today" : fmtYear(o.to)}</small>`;
+      b.onclick = () => follow(o); box.appendChild(b);
+    });
+    if (!hits.length || hits.length > 80) { const p = document.createElement("p"); p.className = "hint2"; p.textContent = hits.length ? `And ${hits.length - 80} more: keep typing.` : "No state or empire by that name."; box.appendChild(p); }
+  }
+  function openList() { play(false); sel = null; api.hideCard(); $("tmSearch").value = ""; $("tmPicker").hidden = false; fillList(); $("tmList").scrollTop = 0; api.main.requestDraw(); }
+  function closeList() { $("tmPicker").hidden = true; }
 
   GG.TimeMachine = {
     active: () => !!api,
@@ -155,19 +474,21 @@
       try { idx = idx || await getJSON("data/history/index.json"); }
       catch (e) { api.toast("The time machine's map isn't ready yet", 3000); api = null; return false; }
       landFC = { type: "FeatureCollection", features: api.geo().f110 };
-      if (!empires) getJSON("data/empires.json").then(list => { empires = list; list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); }).catch(() => {});
+      if (!empires) getJSON("data/empires.json").then(list => { empires = list; if (!$("tmPicker").hidden) fillList(); list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); }).catch(() => {});
       api.main.overlay = draw;
       api.main.noMarkers = true; api.main.disputes = null; // (no small-country circles or disputed outlines: the states are the map)
-      $("tmBar").hidden = false;
+      $("tmBar").hidden = false; $("mapwrap").classList.add("tmmode");
       $("tmCredit").hidden = false; $("tmExit").hidden = false;
       await setYear(startYear);
       return true;
     },
     leave() {
       if (!api) return;
-      play(false);
+      play(false); closeList(); unfollow(false); moves.clear(); rows = [];
+      cancelAnimationFrame(clock); clock = 0;
       if (game && game.leave) game.leave();
       game = null;
+      $("mapwrap").classList.remove("tmmode"); layer = null; layerKey = "";
       api.main.overlay = null; api.main.noMarkers = false; api.main.requestDraw();
       GG.tmOn = false;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
@@ -177,27 +498,38 @@
       const ll = view.lonLatAt(x, y); if (!ll) return true;
       if (game) { if (game.tap) game.tap(ll, rowsAt(ll)); return true; }
       const r = rowAt(ll);
-      sel = r;
+      sel = r; closeList();
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
       return true;
     },
-    setYear: y => setYear(y), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
+    setYear: (y, fromSlider, smooth) => setYear(y, fromSlider, smooth), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
     get index() { return idx; }, get api() { return api; },
     // a game takes over the map (null gives it back): the slider is hidden while it plays
     setGame(g) {
-      game = g; sel = null;
+      game = g; sel = null; play(false); closeList(); moves.clear();
+      if (focus) unfollow(!g);
       $("tmBar").hidden = !!g;
       if (api) { api.hideCard(); api.main.requestDraw(); }
     },
     get game() { return game; },
+    clearSel() { if (sel && api) { sel = null; api.main.requestDraw(); } }, // (its card was closed)
+    follow: name => { const o = allNames().find(x => x.name === name); return o ? follow(o) : null; }, unfollow,
+    closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
+    // (for the tests)
+    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, play, step,
   };
 
   // ---------- the bar's controls ----------
-  $("tmRange").addEventListener("input", e => { play(false); setYear(yearOf(+e.target.value), true); });
+  $("tmRange").addEventListener("input", e => { play(false); setYear(sliderYear(+e.target.value), true); });
   $("tmPrev").onclick = () => { play(false); step(-1); };
   $("tmNext").onclick = () => { play(false); step(1); };
   $("tmPlay").onclick = () => play(!playing);
+  $("tmFollow").onclick = () => ($("tmPicker").hidden ? openList() : closeList());
+  $("tmPickClose").onclick = closeList;
+  $("tmSearch").addEventListener("input", fillList);
+  $("tmAll").onclick = () => unfollow();
+  $("tmReplay").onclick = () => play(true);
   $("tmSpeed").onclick = () => { speed = speed === 1 ? 3 : speed === 3 ? 10 : 1; $("tmSpeed").textContent = speed + "×"; };
   $("tmGhost").onclick = () => { ghost = !ghost; $("tmGhost").classList.toggle("on", ghost); $("tmGhost").setAttribute("aria-pressed", ghost); api && api.main.requestDraw(); };
   // tap the year to type one ("1066", "44 BC", "-44")

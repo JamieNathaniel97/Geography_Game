@@ -2114,8 +2114,9 @@
     $("lcWrap").classList.toggle("expanded", on);
     $("lcLess").hidden = !on; // the pinned "fewer facts" arrow, top left
   }
-  $("lcLess").onclick = () => { setLearnMore(false); $("learnCard").scrollTop = 0; };
-  $("lcMoreBtn").onclick = () => setLearnMore(!learnMore);
+  let tmMore = true; // the time machine's cards open with all their facts, until they're cut down to fewer
+  $("lcLess").onclick = () => { tmMore = false; setLearnMore(false); $("learnCard").scrollTop = 0; };
+  $("lcMoreBtn").onclick = () => { setLearnMore(!learnMore); if (GG.tmOn) tmMore = learnMore; };
   // Earth mode's cards (js/earth.js): a name, a line under it, facts, a note; More facts: more rows, a longer text, the credit
   function earthCard(c) {
     selected = null;
@@ -2145,10 +2146,11 @@
     $("lcFoldIcon").setAttribute("d", on ? "M6 15l6-6 6 6" : "M6 16h12"); // folded: an up arrow; open: a bar
     if (on) { setLearnMore(false); $("learnCard").scrollTop = 0; }
   }
-  const toggleFold = () => { const on = !$("lcWrap").classList.contains("folded"); setFold(on); savePrefs({ earthFold: on }); };
+  // (the time machine's cards fold too, for as long as it's open; remembered on the phone only for Earth mode)
+  const toggleFold = () => { const on = !$("lcWrap").classList.contains("folded"); setFold(on); if (!GG.tmOn) savePrefs({ earthFold: on }); };
   setFold(!!prefs.earthFold);
   $("lcFold").onclick = toggleFold;
-  $("lcName").addEventListener("click", () => { if (S.mode === "earth") toggleFold(); });
+  $("lcName").addEventListener("click", () => { if (S.mode === "earth" || GG.tmOn) toggleFold(); });
   let earthCardNow = null;
   function earthCardMore(text, c = earthCardNow) { // (text: a volcano's summary, which arrives after the card opens)
     earthCardNow = c;
@@ -2230,7 +2232,7 @@
       redraw();
     });
   };
-  $("lcClose").onclick = () => { hideLearnCard(); Object.keys(state).forEach(k => delete state[k]); redraw(); };
+  $("lcClose").onclick = () => { hideLearnCard(); if (GG.TimeMachine) GG.TimeMachine.clearSel(); Object.keys(state).forEach(k => delete state[k]); redraw(); };
   // ---------- Reservations layer (country Learning maps only; too heavy for the world globe) ----------
   // US: reservations and Oklahoma tribal areas (US Census). Canada: First Nations reserves, and Indigenous settlement
   // and owned lands (Natural Resources Canada). One file per country, loaded the first time it's needed.
@@ -3339,9 +3341,10 @@
     if (GG.TimeMachine.active()) GG.TimeMachine.leave();
     tmStarting = true; GG.tmOn = true;
     try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
+    tmMore = true; setFold(false);
     setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
     await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
-      cardShown: () => { setLearnMore(true); $("learnCard").hidden = false; } });
+      cardShown: () => { setLearnMore(tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } });
   }
   $("tmOpen").onclick = openTimeMachine;
   // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
@@ -3361,7 +3364,9 @@
     } catch (e) { sub.textContent = "Offline saving isn't available in this browser"; b.disabled = false; }
   };
   $("layersBtn").addEventListener("click", () => earthOfflineLabel());
-  $("tmExit").onclick = () => { GG.TimeMachine.leave(); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
+  // the card and the credit sit above the bar, whatever its height
+  if (window.ResizeObserver) new ResizeObserver(() => $("mapwrap").style.setProperty("--tmh", $("tmBar").offsetHeight + "px")).observe($("tmBar"));
+  $("tmExit").onclick = () => { GG.TimeMachine.leave(); setFold(!!prefs.earthFold); setBorders(prefs.borders !== false); hideLearnCard(); openSetup(); };
   GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
   const hp = { topic: "people", game: "where", kind: "all", era: "all", region: "world", length: "10", mc: "off", level: "easy", ...(prefs.history || {}) };
@@ -3501,6 +3506,7 @@
     if (S.mode === "hist" && GG.History.back()) return true; // (the review: its map, its list, the summary)
     if (shown("inset")) { closeInset(); return true; }
     if (shown("layerPanel")) { GG.Earth.closePanel(); return true; }
+    if (GG.TimeMachine && GG.TimeMachine.listOpen) { GG.TimeMachine.closeList(); return true; }
     if (shown("learnCard")) { $("lcClose").click(); return true; }
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world
@@ -3628,6 +3634,9 @@
     else if (main.earth) { GG.Earth.leave(main); setBorders(prefs.borders !== false); }
     if (mode === "explore" && S.magnify) setMag(false);
     $("viewBtn").hidden = region !== "world"; // no globe for region games
+    // the Countries of 1914 / 1938 / 1960: that year's borders always show (without them it's one green shape), so no button
+    $("bordersBtn").hidden = isHC();
+    if (!tmStarting && mode !== "earth") setBorders(isHC() || prefs.borders !== false);
     $("worldBtn").hidden = !(mode === "explore" && isCountryMap(data)); // back from Focus on a country
     $("earthBack").hidden = mode !== "earth"; // Earth mode: back to the menu (its Earth tab)
     // counties -> the countries view (Ireland opened on its own goes back to the world map)
