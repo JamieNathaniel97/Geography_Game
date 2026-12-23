@@ -133,20 +133,20 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="timeline tmbar" id="tmBar" hidden>
       <button class="btn tlplay" id="tmPlay" type="button" aria-label="Play">▶</button>
       <div class="tlbody">
-        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="1066 or 44 BC" hidden aria-label="Year"><span id="tmEra"></span></div>
+        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="BC or AD" hidden aria-label="Year"><span id="tmEra"></span></div>
         <div class="tlrow">
           <button class="btn tlstep" id="tmPrev" type="button" aria-label="Previous change">‹</button>
           <input type="range" id="tmRange" min="0" max="1000" step="1" value="880" aria-label="Year">
           <button class="btn tlstep" id="tmNext" type="button" aria-label="Next change">›</button>
         </div>
-        <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button><button class="chip" id="tmFollow" type="button" aria-haspopup="dialog">Follow an empire</button><button class="chip" id="tmReplay" type="button" hidden>↻ Replay</button><button class="chip" id="tmAll" type="button" hidden>✕ All empires</button></div>
       </div>
+      <!-- several empires at once: each one's colour and name -->
+      <div class="tmkey" id="tmKey" hidden></div>
+      <div class="tmtools"><button class="chip" id="tmSpeed" type="button" aria-label="Play speed">1×</button><button class="chip" id="tmGhost" type="button" aria-pressed="false">Today's borders</button><button class="chip" id="tmFollow" type="button" aria-haspopup="dialog">Choose empires</button><button class="chip" id="tmReplay" type="button" hidden>↻ Replay</button><button class="chip" id="tmAll" type="button" hidden>✕ All empires</button></div>
     </div>
-    <!-- one empire alone, from its birth to its end: search every state, or pick one of the featured empires -->
-    <div class="tmpicker" id="tmPicker" role="dialog" aria-label="Follow an empire" hidden>
-      <div class="lphead"><span>Follow an empire</span><button class="btn lpclose" id="tmPickClose" type="button" aria-label="Close">✕</button></div>
-      <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">
-      <div class="tmlist" id="tmList"></div>
+    <!-- "Choose empires" on the time machine's map: holds #tmPanel, its page from the menu, while it's open -->
+    <div class="tmpicker" id="tmPicker" role="dialog" aria-label="Choose empires" hidden>
+      <div class="lphead"><span>Choose empires</span><button class="btn lpclose" id="tmPickClose" type="button" aria-label="Close">✕</button></div>
     </div>
     <!-- games on the time machine's map (js/tmgames.js): the question, the score, the choices -->
     <div class="timeline tqbar" id="tqBar" hidden>
@@ -312,7 +312,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="moregames">
         <div class="sectionlabel">History</div>
         <div class="mlist">
-          <button type="button" class="mrow" id="tmOpen"><span><b>Time machine<span class="beta">New</span></b><small>The world's states and empires in any year</small></span><i>›</i></button>
+          <button type="button" class="mrow" id="tmOpen"><span><b>Time machine<span class="beta">New</span></b><small>Every empire in any year, or follow just one or a few</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgFind"><span><b>Find the empire<span class="beta">New</span></b><small>An empire comes up: tap it on the map of its time</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgWar"><span><b>Who's at war?<span class="beta">New</span></b><small>Two states at war: which war was it?</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgSides"><span><b>Pick the sides<span class="beta">New</span></b><small>A war comes up: colour in each side</small></span><i>›</i></button>
@@ -370,6 +370,21 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <div class="seg wrap" id="lkRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
         <button class="btn primary" id="lkStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2" id="lkCredit">Lake shapes: Natural Earth (public domain). Facts: Wikipedia's lake articles.</p></div>
+      </div>
+      <!-- the time machine, before its map (js/timemachine.js, "choosing"): every state from a year, one empire alone, or several -->
+      <div id="tmPanel" hidden>
+        <div class="field" id="tmWhichField"><span class="label">Show</span>
+          <div class="seg" id="tmWhich"><button data-v="all" class="on" type="button">All empires</button><button data-v="one" type="button">Just one</button><button data-v="some" type="button">Several</button></div>
+          <p class="hint2" id="tmWhichHint" aria-live="polite"></p></div>
+        <div class="field" id="tmFrom"><span class="label">Start in</span>
+          <div class="tmyears" id="tmYears"></div>
+          <input class="csearch" id="tmFromYear" type="text" inputmode="text" autocomplete="off" placeholder="Or type a year (BC or AD)" aria-label="Or type a year"></div>
+        <div class="tmfind" id="tmFind" hidden>
+          <div class="tmchosen" id="tmChosen" hidden></div>
+          <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">
+          <div class="tmlist" id="tmList"></div>
+        </div>
+        <button class="btn primary" id="tmStart" type="button">Start</button>
       </div>
       <!-- the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f) -->
       <div id="hcPanel" hidden>
@@ -446,7 +461,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <section><h3>Learn</h3>
         <p>Learning mode has no score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
       <section><h3>Time machine</h3>
-        <p>The world's states and empires in any year from 3000 BC (<b>More games</b>, History). Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move. Tap a state for its card: the button beside ✕ folds it away to just its name. <b>Follow an empire</b> (or the button on its card) shows one empire alone, from its birth to its end.</p></section>
+        <p>The world's states and empires in any year from 3000 BC (<b>More games</b>, History). First choose <b>All empires</b>, <b>Just one</b> (from its birth to its end) or <b>Several</b>; on the map, <b>Choose empires</b> changes it.</p>
+        <p>Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move: time slows down when a lot changes at once. Tap a state for its card: the button beside ✕ folds it away to just its name.</p></section>
       <section><h3>Earth</h3>
         <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>

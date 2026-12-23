@@ -69,6 +69,17 @@ Candidates, each checked for licence before use:
   3. **Countries of 1914 / 1938 / 1960** take the same shapes, cut to the 1:50m land that game draws.
   - **Cost:** 1.53 MB compressed (was 1.21 MB). Small islands far out that the source leaves out (Ulleungdo,
     Hachijojima) stay empty.
+- **A page before the map, a pace of its own, fewer buttons (done 2026-12-23, v119; the user's asks after v117):**
+  1. **The page:** All empires (from a ready or a typed year), Just one (a tap follows it from its birth to its end) or
+     Several (up to 8, each in its own colour, with a key in the bar). The same page is the map's "Choose empires" panel
+     (`#tmPanel` moves between the two). Back returns to it. It is to become the Learn tab's History page (release 2).
+  2. **The pace:** each year lasts as long as the chosen speed gives it, or longer (2.4 s at most at 1×) by the share of
+     the land in view that changes that year; following, only the followed empires' changes count, and they count for more.
+     3× and 10× shorten the busy years less than the quiet ones. Stretches with none of them on the map take about a second.
+     Data: `data/history/pace.json` (83 KB compressed, `tools/build_history_pace.py`, which the map's builder runs too).
+  3. **No Borders or Disputed buttons** over the time machine's map or its games.
+  - **Known:** the list gives the usual dates of the 43 featured empires, but Play runs over the years their states have on this
+    map, which can be wider (Alexander's empire starts with Macedon in 675 BC) or narrower (the Spanish Empire, 1516).
 - **Accuracy:** the card says how precise each border is ("approximate before 1500", historical-basemaps' BORDERPRECISION field). Nomadic and contested lands are drawn as fuzzy-edged areas, not hard lines.
 
 ---
