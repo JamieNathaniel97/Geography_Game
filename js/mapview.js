@@ -1006,6 +1006,55 @@
       }
       return p;
     }
+    // The full-resolution tiles' paths on the globe (TIERS "hd"), still or turning. Projecting their points afresh at every
+    // frame took 85 ms, so they used to give way to the 1:10m map while the globe turned, and the coast flickered. Zoomed in
+    // that far, a small turn moves the map on screen almost exactly as a flat picture (shift, turn, stretch): each tile's
+    // path is made once, for the view at the time (the anchor), and moved to where the globe is now. All tiles share the
+    // anchor, so there are no seams. The error grows with the turn since the anchor and is largest at the screen's corners:
+    // past HD_ERR px (HD_ERR_MOVING while it turns) a new anchor is made.
+    hdView() {
+      const c = this.gpCache();
+      if (c.hd) return c.hd;
+      const V = c.V, M = V.M, half = Math.hypot(this.w, this.h) / 2;
+      let A = this.hdAnchor, Q = null;
+      if (A) {
+        const N = A.V.M, q = (i, j) => M[3 * i] * N[3 * j] + M[3 * i + 1] * N[3 * j + 1] + M[3 * i + 2] * N[3 * j + 2];
+        Q = [0, 1, 2].map(i => [q(i, 0), q(i, 1), q(i, 2)]); // (from the anchor's frame to this view's)
+        const turn = Math.hypot(Q[0][1], Q[0][2]), s = V.k / A.V.k; // (the sine of the turn between them)
+        const err = turn * half * half / (2 * V.k);
+        if (Q[0][0] < 0.5 || err > (this.moving ? HD_ERR_MOVING : HD_ERR) || s > HD_ZOOM || s < 1 / HD_ZOOM) A = null;
+      }
+      if (!A) {
+        const r = this.globeState().rotate, d = 0.3 / HD_ZOOM; // (finer, so it still holds zoomed in from here)
+        const proj = d3.geoOrthographic().rotate([r[0], r[1]]).scale(V.k).translate([0, 0]).clipAngle(90).precision(d);
+        A = this.hdAnchor = { V: gpViewOf([r[0], r[1]], V.k, [0, 0], 90, d * d, proj), line: new WeakMap(), fill: new WeakMap() };
+        Q = [[1, 0, 0], [0, 1, 0], [0, 0, 1]];
+      }
+      // the flat movement that matches the turn exactly at the middle of the screen
+      const s = V.k / A.V.k, [a0, b0, c0] = Q[0], J = (i, j) => Q[i][j] - Q[i][0] * Q[0][j] / a0;
+      const a = s * J(1, 1), b = -s * J(2, 1), cc = -s * J(1, 2), d = s * J(2, 2), x0 = A.V.k * b0, y0 = -A.V.k * c0;
+      return (c.hd = { A, m: new DOMMatrix([a, b, cc, d, V.tx - a * x0 - cc * y0, V.ty - b * x0 - d * y0]) });
+    }
+    // several of the tiles' shapes (or lines) as one path for the current view, kept until it changes; `key` names them
+    hdPath(key, parts, fill = false) {
+      const { A, m } = this.hdView(), c = this.gpCache(), t = fill ? "hd|fill" : "hd";
+      let kept = c.paths.get(t); if (!kept) c.paths.set(t, (kept = new Map()));
+      let p = kept.get(key);
+      if (!p) {
+        p = new Path2D();
+        const made = fill ? A.fill : A.line;
+        // (only the groups of pieces on screen: a tile is wider than the screen, and may hold thousands of islands)
+        const V = c.V, M = V.M, r = Math.asin(Math.min(1, (Math.hypot(this.w, this.h) / 2 + 4) / V.k));
+        for (const g of parts) for (const o of hdGroups(g)) {
+          if (gpAcos(M[0] * o.c[0] + M[1] * o.c[1] + M[2] * o.c[2]) > r + o.radius) continue;
+          let q = made.get(o);
+          if (!q) { q = new Path2D(); for (const P of o.pieces) gpDraw(A.V, P, q, fill); made.set(o, q); }
+          p.addPath(q, m);
+        }
+        kept.set(key, p);
+      }
+      return p;
+    }
     // A point [lon, lat] on the globe: where it is on screen, or null when it's behind the globe or within `edge` radians of
     // the horizon. The same as d3.geoDistance(ll, centre) < π/2 - edge and then the projection, from the paths' matrix
     // (Earth mode's 1,200 volcanoes and the points along its named lines, every frame). The point's unit vector is kept on it.
@@ -1562,11 +1611,14 @@
       ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = col.sea; ctx.fill();
       const groups = new Map();
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
-      const cull = L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
+      // (the full-resolution tiles whole: their paths are made once and moved, hdPath)
+      const hd = !!(L.tier && L.tier.key === "hd");
+      const cull = !hd && L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
       // the shapes' paths come from globePath: made fast, and kept while the globe stands still
       // (a finer level's lines are a list, one per tile)
       const lines = g => {
         const list = Array.isArray(g) ? g : null;
+        if (hd) return this.hdPath(g, list || [g]);
         return cull ? this.globePath(g, "cull", () => (list || [g]).flatMap(piecesOf).filter(inView)) : this.globePath(g, "", list);
       };
       feats.forEach(f => {
@@ -1575,7 +1627,7 @@
         if (cull) piecesOf(f).forEach(o => { if (inView(o)) groups.get(c).push(o); }); else groups.get(c).push(f);
       });
       const land = this.wantLand || (this.terrain && this.relief) ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
-      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
+      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(hd ? this.hdPath(f, [f], true) : this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
       // the terrain, kept to the land as drawn (blurred or coarser than the coast, it spilled out to sea)
       if (this.terrain && this.relief) {
         ctx.save(); ctx.clip(land);
@@ -1624,15 +1676,13 @@
       const g = this.geo;
       this.tierOn = null;
       if (!g || !g.tiers || (this.mode === "flat" ? !this.wrap : this.drawLevel() !== "full")) return null;
-      const ppd = this.pxPerDeg(), want = TIERS.findIndex(T => ppd >= T.ppd);
+      // (a level on screen stays until a little below where it comes in, so a pinch about that point doesn't flip it)
+      const ppd = this.pxPerDeg(), last = this.tierLast, want = TIERS.findIndex(T => ppd >= T.ppd * (T.key === last ? TIER_HOLD : 1));
+      this.tierLast = null;
       if (want < 0) return null;
       // (the globe turning, not far in: many tiles, up to twice the 1:50m map's work, so on a device too slow for them
       // (spinNear) that until it stops; the tiles still load)
       const busy = this.mode === "globe" && this.moving && ppd < NEAR_PPD && this.spinNear === false;
-      // (and the full-resolution level while the globe turns: its many points projected anew at every frame are slow,
-      // 85 ms a frame over Finland's islands on a laptop against 7 for 1:10m, so 1:10m stands in until it stops; the
-      // flat map keeps its tiles' paths, 10 ms. Its tiles still load, ready for when it stops)
-      const skip = this.mode === "globe" && this.moving && TIERS[want].key === "hd";
       let A = null;
       for (let i = want; i < TIERS.length; i++) {
         const T = TIERS[i];
@@ -1641,12 +1691,12 @@
         A = A || this.viewArea(0.04); // (a little over: lines' widths, the globe's horizon)
         const need = cellsIn(T, A);
         if (need.length > T.keep * 0.75) continue; // (more than it keeps: they'd push each other out; a huge screen)
-        const es = need.map(name => tierTile(T, name, i === want || (skip && i === want + 1)));
+        // (the next level down too: it stands in until these are here)
+        const es = need.map(name => tierTile(T, name, i <= want + 1));
         // the tiles just beyond the screen, ahead of a pan (as long as they'd all be kept with those on it)
-        if (i === want) { const ahead = cellsIn(T, this.viewArea(0.3)); if (ahead.length <= T.keep * 0.75) ahead.forEach(name => tierTile(T, name, true)); }
+        if (i === want) { const ahead = cellsIn(T, this.viewArea(T.ahead)); if (ahead.length <= T.keep * 0.75) ahead.forEach(name => tierTile(T, name, true)); }
         if (busy) return null;
-        if (skip && i === want) continue;
-        if (es.every(Boolean)) return (this.tierOn = this.tierSet(T, es));
+        if (es.every(Boolean)) { this.tierLast = T.key; return (this.tierOn = this.tierSet(T, es)); }
       }
       return null;
     }
@@ -2298,7 +2348,9 @@
   // tiles; both by tools/build_world_detail.py, with the 1:50m map's ids, so colours, cards and taps work as before).
   // A tile loads when it comes near the screen and is kept for every map of the world (the least recently used go
   // beyond `keep`). Until all the tiles on screen are in, the level below shows (and, below 1:10m, the 1:50m map).
-  const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360 }, { key: "10m", dir: "data/world-10m/", ppd: 18, keep: 240 }];
+  const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360, ahead: 1 }, { key: "10m", dir: "data/world-10m/", ppd: 18, keep: 240, ahead: 0.3 }];
+  const TIER_HOLD = 0.85; // (a level stays on screen down to this much of its `ppd`)
+  const HD_ERR = 0.5, HD_ERR_MOVING = 1.5, HD_ZOOM = 8; // (MapView.hdView: px, px, and how far zoomed from the anchor)
   TIERS.forEach(T => { T.index = null; T.cells = null; T.tiles = new Map(); T.views = new Set(); });
   const tierRedraw = T => T.views.forEach(v => v.requestDraw());
   // (a file that didn't come (offline, and never seen) is asked for again only after this long, not at every frame)
@@ -2529,6 +2581,23 @@
     for (const r of rs) for (let i = 0; i < r.n; i++) lo = Math.min(lo, r.v[3 * i] * c[0] + r.v[3 * i + 1] * c[1] + r.v[3 * i + 2] * c[2]);
     return { closed, rings: rs, c, radius: L > 1e-9 ? gpAcos(lo) : Math.PI,
       small: !closed || d3.geoArea({ type, coordinates }) <= TAU, geom: { type, coordinates } };
+  }
+  // a full-resolution tile's shape, its pieces in groups about HD_GROUP degrees across, each with a cap (hdPath skips those
+  // off screen). A long piece is a group's own, so it doesn't widen the others' cap
+  const HD_GROUP = 0.5;
+  function hdGroups(g) {
+    if (g._hdg) return g._hdg;
+    const groups = new Map(), wide = HD_GROUP * RAD;
+    gpPieces(g).forEach((P, i) => {
+      if (!P.c) return; // (a point: none in the tiles)
+      const key = P.radius > wide ? "own" + i : P.c.map(v => Math.floor(v / wide)).join();
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(P);
+    });
+    return (g._hdg = [...groups.values()].map(pieces => {
+      const v = [0, 1, 2].map(i => pieces.reduce((t, P) => t + P.c[i], 0)), L = Math.hypot(...v), c = v.map(x => x / L);
+      return { pieces, c, radius: Math.max(...pieces.map(P => gpAcos(P.c[0] * c[0] + P.c[1] * c[1] + P.c[2] * c[2]) + P.radius)) + 1e-6 };
+    }));
   }
   // The view, for d3.geoOrthographic().rotate([rotate[0], rotate[1]]).scale(k).translate(tr).clipAngle(clipDeg) with
   // precision² d2 (`proj`, that projection, draws what this leaves to d3): its turn as d3 does it (the longitude turn,
