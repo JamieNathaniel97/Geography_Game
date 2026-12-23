@@ -24,6 +24,62 @@ T.run(async () => {
   }
   const g = GG.debug.geo;
   T.metric("parts", g.countries.length);
+  // what's on screen (the user, 2026-12-22: Temotu's box covered the foot of Makira and ran off the screen, and lay
+  // behind the card): each inset's box is wholly in the starting view and covers no other part; and with a card open,
+  // all its facts showing, the map can be moved up until every part is clear of it, and goes back once it's closed
+  {
+    if (!$("learnCard").hidden) $("lcClose").click();
+    m.moving = false; m.sel.interrupt(); m.world(false); m.draw(); await settle(); await W(250);
+    const P = m.projection(), path = d3.geoPath(P), act = g.countries.filter(c => m.active(c));
+    const boxOf = ring => { const q = ring.map(p => P(p)), x = q.map(p => p[0]), y = q.map(p => p[1]); return [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)]; };
+    const sq = [...act.flatMap(c => [c.shape, ...(c.isles || [])].filter(s => s && s.square).map(s => ({ c, b: boxOf(s.ring) }))), ...(g.frames || []).map(f => ({ c: null, b: boxOf(f) }))];
+    const off = sq.filter(({ b }) => b[0] < -1 || b[2] > m.w + 1 || b[1] < -1 || b[3] > m.h + 1).map(({ c, b }) => `${c ? c.name : "frame"} ${b.map(Math.round)}`);
+    T.check(`the insets' boxes are wholly in the starting view (${sq.length})`, !off.length, off.join(" | "));
+    const over = [];
+    for (const { c, b } of sq) if (c) for (const f of g.f50) {
+      if (!f.c || f.c === c || !m.active(f.c)) continue;
+      const own = sq.some(o => o.c === f.c && o.b.every((v, i) => Math.abs(v - b[i]) < 1)); // (two parts sharing a box: Palau's Sonsorol and Hatohobei)
+      let n = 0; const walk = a => { if (typeof a[0] !== "number") { a.forEach(walk); return; } const p = P(a); if (p && p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]) n++; };
+      if (!own) walk(f.geometry.coordinates);
+      if (n) over.push(`${c.name}'s over ${f.c.name}`);
+    }
+    T.check("and cover no other part", !over.length, over.join(", "));
+    // north is up (Costa Rica, the Dominican Republic, Guatemala, Honduras and Panama were upside down: a longitude's sign)
+    const ll = m.lonLatAt(m.w / 2, m.h / 2), a = P(ll), u = P([ll[0], ll[1] + 0.02]);
+    T.check("north is up", u[1] < a[1] && Math.abs(u[0] - a[0]) < (a[1] - u[1]), `${(Math.atan2(u[0] - a[0], a[1] - u[1]) * 180 / Math.PI).toFixed(0)}°`);
+    if (D === "mh") { // Wake Island, which the Marshall Islands claim: its ring wholly in the starting view
+      const p = P([166.642, 19.287]);
+      T.check("Wake Island is in the starting view", p[0] > 12 && p[0] < m.w - 12 && p[1] > 12, p.map(Math.round).join(", "));
+    }
+    const R = m.reachBox(); // the country's own disputed areas near the map's edge: the map can be moved to all of them
+    if (R) {
+      const t0 = m.t, far = [];
+      for (const [dx, dy] of [[4000, 0], [-4000, 0], [0, 4000], [0, -4000]]) {
+        const t = m.constrain(t0.translate(dx / t0.k, dy / t0.k), [[0, 0], [m.w, m.h]], m.zoom.translateExtent());
+        if (dx > 0 && t.applyX(R[0][0]) < 0) far.push("west"); if (dx < 0 && t.applyX(R[1][0]) > m.w) far.push("east");
+        if (dy > 0 && t.applyY(R[0][1]) < 0) far.push("north"); if (dy < 0 && t.applyY(R[1][1]) > m.h) far.push("south");
+      }
+      T.check("its own disputed areas can all be moved into view", !far.length, far.join(", "));
+    }
+    if (m.mode === "flat" && !m.crop) {
+      const low = act.reduce((a, c) => { const y = path.bounds(c.feature)[1][1]; return y > a.y ? { c, y } : a; }, { y: -1e9 });
+      const start = { x: m.t.x, y: m.t.y }, p = pointOf(low.c);
+      T.tap(p[0], p[1]); await W(200);
+      if (!$("learnCard").hidden && !$("lcMoreBtn").hidden) $("lcMoreBtn").click();
+      await W(300);
+      const top = () => $("learnCard").getBoundingClientRect().top - m.canvas.getBoundingClientRect().top;
+      if (T.check(`a card opens for the southernmost part (${low.c.name})`, !$("learnCard").hidden)) {
+        m.sel.call(m.zoom.translateBy, 0, -3000 / m.t.k); m.draw();
+        const y = d3.geoPath(m.projection()).bounds(low.c.feature)[1][1];
+        T.check("the map moves up clear of the card", y <= top() + 1, `${low.c.name} ends at ${y.toFixed(0)}, the card starts at ${top().toFixed(0)}`);
+        await W(250); $("lcClose").click(); await W(700);
+        const rest = m.constrain(m.t, [[0, 0], [m.w, m.h]], m.zoom.translateExtent()); // (its usual limits: a tall map can rest a little higher)
+        T.check("and goes back once it's closed", !m.cover && Math.abs(m.t.x - rest.x) < 1 && Math.abs(m.t.y - rest.y) < 1,
+          `${(m.t.x - start.x).toFixed(1)}, ${(m.t.y - start.y).toFixed(1)} from the start`);
+        m.sel.interrupt(); m.sel.call(m.zoom.transform, d3.zoomIdentity.translate(start.x, start.y).scale(m.t.k)); m.draw(); await W(250); // (as it was, for the tests below)
+      }
+    }
+  }
   // (by design: the middle of a small part's circle counts as the small part, and the City of London's circle is at
   // Greater London's middle. Arkhangelsk Oblast has no anchor in the data, and the middle of its whole shape, pulled
   // north-east by Novaya Zemlya and Franz Josef Land, is on the coast just inside Nenets: the taps landed on it only
