@@ -6,9 +6,9 @@ T.run(async () => {
   await T.ready();
   const m = GG.debug.main, E = GG.Earth;
   $("menuBtn").click(); await W(300);
-  $("setupTabs").querySelector('[data-v="earth"]').click(); await W(200);
-  T.eq("the Earth tab is chosen", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");
-  T.check("the Earth tab shows its panel, not the world games", !$("earthPanel").hidden && $("tabGame").hidden);
+  $("setupTabs").querySelector('[data-v="learn"]').click(); await W(150); $("learnTiles").querySelector('[data-v="earth"]').click(); await W(200);
+  T.eq("Learn › The Earth opens", $("learnTitle").textContent, "The Earth");
+  T.check("it shows its panel, not Learning mode's or the main page", $("earthPanel").offsetHeight > 0 && $("learnPanel").hidden && $("pgMain").hidden);
   // the layers are chosen before Start: the same ready-made groups and checkboxes as the map's Layers panel
   const ticked = el => [...el.querySelectorAll("input:checked")].map(i => i.dataset.l).sort().join(",");
   T.eq("the Earth tab lists every layer", [...$("earthLayers").querySelectorAll("input")].map(i => i.dataset.l).join(","), "plates,boundaries,features,volcanoes,hotspots,ring,seas,straits,currents,winds,storms,quakes,live,ranges,places,craters,fossils,seafloor,climate,rivers,basins,sealevel,glaciers,iceage");
@@ -304,7 +304,7 @@ T.run(async () => {
   T.check("…and the sea ice's bar", $("iceBar").hidden);
   await T.start("earth", "world", "flat", "world");
   $("menuBtn").click(); await W(300);
-  T.eq("the menu reopens on the Earth tab", ($("setupTabs").querySelector(".on") || {}).dataset.v, "earth");
+  T.check("the menu reopens on Learn › The Earth", $("earthPanel").offsetHeight > 0 && $("learnTitle").textContent === "The Earth");
   // offline (the user, 2026-12-12): every file a layer needs is in the install's list (sw.js) or saved by "Download for
   // offline", which puts them all in the app's cache
   const swText = await (await fetch("sw.js", { cache: "no-store" })).text();

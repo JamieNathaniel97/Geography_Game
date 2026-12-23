@@ -561,7 +561,7 @@
     $("tmSpeed").hidden = $("tmGhost").hidden = !!(focus && focus.ended); // (room for the two on one row)
   }
   // ---------- choosing: all empires (from which year), one, or several ----------
-  // #tmPanel is the time machine's page in the menu (js/app.js, showTmPanel), and moves into #tmPicker on the map ("Choose
+  // #tmPanel is Learn › History in the menu (js/app.js, openLearn), and moves into #tmPicker on the map ("Choose
   // empires"). One: a tap follows it. Several: tick them, then Show.
   const MOST = MIX.length, WHICH = { all: "The whole map of that year. Press ▶ to watch it change.", one: "Tap one to follow it alone, from its birth to its end.",
     some: `Tick up to ${MOST}. Each gets its own colour.` };
@@ -569,7 +569,7 @@
   const menu = GG.tmMenu; // the app's side: { esc, saved: { which, year }, save(that), start(choice) }
   const choice = { which: "all", year: 1914, picks: [] };
   let left = { which: "all", year: 1914, ...(menu.saved || {}) }; // (as the page was left: the panel on the map changes `choice`)
-  function placePanel(onMap) { const box = $(onMap ? "tmPicker" : "tabMore"); if ($("tmPanel").parentElement !== box) box.appendChild($("tmPanel")); }
+  function placePanel(onMap) { const box = $(onMap ? "tmPicker" : "pgLearn"); if ($("tmPanel").parentElement !== box) box.appendChild($("tmPanel")); }
   // begin: straight away on the map, or by opening the map from the menu
   function begin(c) {
     if (!api) { left = { which: choice.which, year: choice.year }; menu.save(left); menu.start(c); return; }

@@ -32,7 +32,7 @@ T.run(async () => {
   // the menu opens, and its four tabs are there
   $("menuBtn").click(); await W(300);
   T.check("the menu opens", !$("setup").hidden);
-  T.eq("the menu's tabs", [...$("setupTabs").querySelectorAll("button")].map(b => b.dataset.v).join(","), "game,learn,earth");
+  T.eq("the menu's tabs", [...$("setupTabs").querySelectorAll("button")].map(b => b.dataset.v).join(","), "game,learn");
   $("setupClose").click(); await W(200);
   // the stats screen opens and closes
   $("statsBtn").click(); await W(300);

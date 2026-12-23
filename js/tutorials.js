@@ -106,7 +106,7 @@
     // the time machine: the years go by, a change, then Rome's card in AD 117
     async timemachine(K, begin) {
       K0 = K;
-      $("menuBtn").click(); await K.W(400); $("moreBtn").click(); await K.W(400); $("tmOpen").click(); await K.W(400);
+      $("menuBtn").click(); await K.W(400); $("setupTabs").querySelector('[data-v="learn"]').click(); await K.W(400); $("learnTiles").querySelector('[data-v="history"]').click(); await K.W(400);
       $("tmWhich").querySelector('[data-v="all"]').click(); $("tmYears").querySelector('[data-v="1914"]').click(); $("tmStart").click();
       await K.until(() => GG.TimeMachine.active() && GG.TimeMachine.rows.length); await K.W(800);
       begin(); K.fingerFade(1, 500);

@@ -358,7 +358,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tmpicker { position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: calc(100% - 20px); z-index: 5; /* (over the bar: the list needs the room) */
   display: flex; flex-direction: column; gap: 8px; background: linear-gradient(var(--panel), var(--panel)), var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .tmpicker[hidden] { display: none; }
-/* #tmPanel: the time machine's page in the menu, or its panel over the map */
+/* #tmPanel: the time machine's page in the menu (Learn, History), or its panel over the map */
 #tmPanel { display: flex; flex-direction: column; gap: 14px; }
 #tmPanel[hidden], #tmPanel .field[hidden], .tmfind[hidden], .tmchosen[hidden] { display: none; }
 #tmPicker #tmPanel { flex: 0 1 auto; min-height: 0; gap: 10px; }
@@ -382,8 +382,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tmchip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 10px; border: 1px solid var(--ui-line); border-radius: 999px; background: var(--ui-card); color: var(--ui-fg); font: 600 14px var(--body); cursor: pointer; }
 .tmchip span { color: var(--ui-muted); font-size: 12px; }
 .tmlist { overflow-y: auto; min-height: 0; display: grid; align-content: start; }
-#tabMore .tmlist { overflow: visible; padding: 0 14px; border-radius: 14px; background: var(--ui-card); }
-#tabMore .tmlist:empty { padding: 0; }
+#pgLearn .tmlist { overflow: visible; padding: 0 14px; border-radius: 14px; background: var(--ui-card); }
+#pgLearn .tmlist:empty { padding: 0; }
 .tmpick { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 48px; padding: 8px 2px; border: 0; border-bottom: 1px solid var(--line);
   background: none; color: var(--fg); font: inherit; text-align: left; cursor: pointer; }
 .tmpick:last-child { border-bottom: 0; }
@@ -771,6 +771,11 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gtile .nofit { color: var(--ui-muted); font-size: 11.5px; line-height: 1.1; margin-top: 1px; }
 .gtile.wide { grid-column: 1 / -1; min-height: 64px; flex-direction: row; align-items: center; gap: 12px; }
 .gtile.wide .gic { margin: 0; flex: none; }
+/* Learn's three tiles: large, one under another */
+.gtile.ltile { grid-column: 1 / -1; min-height: 104px; flex-direction: row; align-items: center; gap: 14px; padding: 14px 16px; }
+.gtile.ltile .gic { margin: 0; flex: none; width: 60px; height: 60px; border-radius: 16px; background: var(--ui-hi); }
+.gtile.ltile b { font-size: 22px; line-height: 1.15; }
+.gtile.ltile small { font-size: 14px; margin-top: 2px; }
 .gtile .gtx { flex: 1; display: flex; flex-direction: column; }
 .gtile .chev { font-style: normal; font-size: 24px; color: var(--ui-muted); }
 .gtiles.g3 { grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 4px; }
@@ -840,12 +845,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mrow b { font-weight: 600; font-size: 16px; } .mrow small { color: var(--ui-muted); font-size: 13px; line-height: 1.25; }
 .mrow > i { font-style: normal; font-size: 22px; color: var(--ui-muted); }
 .mrow:active { background: var(--ui-hi); }
-#histPanel, #lkPanel, #hcPanel, #apPanel, #tabMore > #tmPanel { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px; }
-#tabMore > #tmPanel[hidden] { display: none; }
+#histPanel, #lkPanel, #hcPanel, #apPanel, #pgLearn > #tmPanel { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px; }
+#pgLearn > #tmPanel[hidden] { display: none; }
 #histPanel .field, #apPanel .field { margin-bottom: 0; }
-#tabMore .btn.primary { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2; width: 100%; min-height: 56px; margin-top: 4px; border: 0;
+#tabMore .btn.primary, #pgLearn .btn.primary { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 2; width: 100%; min-height: 56px; margin-top: 4px; border: 0;
   border-radius: 14px; background: var(--ui-accent); color: var(--ui-accent-fg); font: 700 20px var(--display); box-shadow: var(--ui-go-shadow); }
-#tabMore .btn.primary:disabled { opacity: .5; box-shadow: none; }
+#tabMore .btn.primary:disabled, #pgLearn .btn.primary:disabled { opacity: .5; box-shadow: none; }
 .panelfoot .hint2 { margin: 0; text-align: center; }
 /* Learn: the clip, then one country's map; Earth: the layers */
 .clipbox { margin: 0 16px; aspect-ratio: 510 / 550; max-height: 50vh; border-radius: 14px; overflow: hidden; background: var(--bg); box-shadow: var(--ui-shadow); }
@@ -878,7 +883,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 #setup .scrollhint { bottom: calc(102px + env(safe-area-inset-bottom, 0px)); z-index: 9; }
 #setup:has(#startBar[hidden]) .scrollhint { bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 /* a More games page's own Start (sticky at the bottom): the arrow sits above it */
-#setup:has(#tabMore:not([hidden]) > div:not([hidden]) > .btn.primary) .scrollhint { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
+#setup:has(#tabMore:not([hidden]) > div:not([hidden]) > .btn.primary) .scrollhint, #setup:has(#pgLearn:not([hidden]) > div:not([hidden]) > .btn.primary) .scrollhint { bottom: calc(82px + env(safe-area-inset-bottom, 0px)); }
 
 /* the end of a game and Pause: a card over the map */
 .overlay.results { background: color-mix(in srgb, var(--ui-bg) 45%, transparent); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }

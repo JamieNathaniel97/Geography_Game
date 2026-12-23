@@ -2678,12 +2678,21 @@
     return true;
   }
 
-  // ---------- the menu (UX_PORT.md): its own page. Play: Where?, then Choose a game. Learn, Earth, More games, Settings,
+  // ---------- the menu (UX_PORT.md): its own page. Play: Where?, then Choose a game. Learn and its pages, More games, Settings,
   // Help. Nothing is chosen when it opens: Next and Start stay greyed until you choose (the user, 2026-12-21) ----------
   const pick = { mode: null, region: null, view: "globe", learnView: "globe", weak: false, timer: false, paceFind: 5, paceName: 10, data: "world", tab: "world", country: null, learnTab: "world", learnCountry: null };
   const isNameMode = m => m === "name" || m === "namecap" || m === "nameflag";
   function segSelect(el, v) { el.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === v)); }
   let menuPage = "main", shownPage = "", optFrom = "main", section = "game";
+  // Learn's pages (the user, 2026-12-22: Play has a score, Learn doesn't); learnPage is the one open (menuPage "learn")
+  const LEARN = { countries: "Countries today", history: "History", earth: "The Earth" };
+  let learnPage = "countries";
+  const onLearn = p => menuPage === "learn" && learnPage === p;
+  function openLearn(p) {
+    section = "learn"; menuPage = "learn"; learnPage = p;
+    GG.TimeMachine.page(p === "history"); // (its page: all empires, just one, or several)
+    renderMenu();
+  }
   // the country maps you opened last (newest first, 3 at most), each with the set and region you played: the "Recent" group
   // at the top of the One country lists (the user, 2026-12-21: nothing stays chosen in the menu)
   const RECENT_MAX = 3;
@@ -2784,6 +2793,8 @@
     pick.region = b.dataset.v; pick.data = "world"; pick.mode = null; renderMenu();
   });
   $("setupTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { section = b.dataset.v; renderMenu(); } });
+  $("learnTiles").addEventListener("click", e => { const b = e.target.closest("button"); if (b) openLearn(b.dataset.v); });
+  $("learnBack").onclick = () => { menuPage = "main"; renderMenu(); };
   $("stepBack").onclick = () => { menuPage = "main"; renderMenu(); };
   $("changeBtn").onclick = () => { menuPage = "main"; renderMenu(); };
   ["segGame", "segGame2"].forEach(id => $(id).addEventListener("click", e => {
@@ -2796,9 +2807,10 @@
     Object.assign(pick, { mode: null, region: null, country: null, tab: "world", data: "world", learnTab: "world", learnCountry: null,
       view: prefs.worldView === "flat" ? "flat" : "globe", learnView: prefs.learnView === "flat" ? "flat" : "globe",
       weak: !!S.weak, timer: !!S.timer, paceFind: S.paceFind || 5, paceName: S.paceName || 10, cd: !!S.cd, ut: S.ut !== false });
-    // it opens on Learn or Earth if you were there, else Play
-    section = S.idle ? "game" : S.mode === "earth" ? "earth" : S.mode === "explore" && !GG.tmOn ? "learn" : "game";
-    menuPage = "main";
+    // it opens on Learn's page if you were there, else Play (the time machine: tmExit sees to it)
+    const learning = !S.idle && !GG.tmOn && (S.mode === "earth" || S.mode === "explore");
+    section = learning ? "learn" : "game"; menuPage = learning ? "learn" : "main";
+    if (learning) learnPage = S.mode === "earth" ? "earth" : "countries";
     $("countrySearch").value = ""; $("learnSearch").value = ""; $("countryList").innerHTML = ""; $("learnList").innerHTML = "";
     $("setup").hidden = false;
     menuBackground();
@@ -2815,14 +2827,17 @@
   }
   // draws the page the menu is on
   function renderMenu() {
-    const pages = { main: "pgMain", games: "pgGames", more: "tabMore", options: "tabOptions", help: "tabHelp" };
+    const pages = { main: "pgMain", learn: "pgLearn", games: "pgGames", more: "tabMore", options: "tabOptions", help: "tabHelp" };
     Object.entries(pages).forEach(([k, id]) => { $(id).hidden = k !== menuPage; });
-    if (shownPage !== menuPage) { shownPage = menuPage; document.querySelector("#setup .mcol").scrollTop = 0; }
+    const page = menuPage + (menuPage === "learn" ? learnPage : "");
+    if (shownPage !== page) { shownPage = page; document.querySelector("#setup .mcol").scrollTop = 0; }
     const onMain = menuPage === "main", open = !$("setup").hidden;
     segSelect($("setupTabs"), section);
-    $("tabGame").hidden = section !== "game"; $("learnPanel").hidden = section !== "learn";
-    $("earthPanel").hidden = section !== "earth" || !!GG.splashShowing; // (drawing its list held up the splash)
-    playClip(open && onMain && section === "learn");
+    $("tabGame").hidden = section !== "game"; $("learnTiles").hidden = section !== "learn";
+    $("learnTitle").textContent = LEARN[learnPage];
+    $("learnPanel").hidden = !onLearn("countries"); $("earthPanel").hidden = !onLearn("earth");
+    if (!onLearn("history") && GG.TimeMachine) GG.TimeMachine.page(false);
+    playClip(open && onLearn("countries"));
     // Where
     const countries = pick.tab === "countries";
     segSelect($("segData"), pick.tab);
@@ -2839,7 +2854,7 @@
     if (!lCountries) { $("learnWPic").innerHTML = tileSil("world"); $("learnViewSwitch").checked = pick.learnView !== "flat"; $("learnViewLabel").textContent = pick.learnView === "flat" ? "Flat map" : "Globe"; }
     $("learnChip").hidden = !lChosen; $("learnSearch").hidden = !!lChosen; $("learnList").hidden = !!lChosen;
     if (lChosen) $("learnChip").innerHTML = `${flagImg(pick.learnCountry)}<b>${esc(lChosen.name)}</b><button type="button" class="cx" aria-label="Choose another country">×</button>`;
-    else if (section === "learn" && lCountries && !$("learnList").childElementCount) buildCountryList($("learnList"), $("learnSearch").value);
+    else if (onLearn("countries") && lCountries && !$("learnList").childElementCount) buildCountryList($("learnList"), $("learnSearch").value);
     if (menuPage === "games") renderGames();
     showOptions();
     startBar();
@@ -2896,29 +2911,29 @@
     return `${REGIONS[pick.region].name}${n ? ` · ${n} ${n === 1 ? ds.noun : ds.nouns}` : ""}`;
   }
   function startBar() {
-    const show = menuPage === "main" || menuPage === "games";
+    const show = menuPage === "games" || (menuPage === "main" && section === "game") || onLearn("countries") || onLearn("earth"); // (History has its own Start)
     $("startBar").hidden = !show; $("startWarn").hidden = true;
     if (!show) return;
     let label, what = "", ready = true;
     if (menuPage === "games") { label = "▶ Start"; ready = !!pick.mode; what = ready ? `${gameName(pick.mode, wordsOf(pick.data))} · ${REGIONS[pick.region].name}` : ""; }
-    else if (section === "learn") { label = "▶ Discover"; ready = pick.learnTab !== "countries" || !!pick.learnCountry; what = !ready ? "" : pick.learnTab === "countries" ? COUNTRY_MAPS[pick.learnCountry].name : `The world · ${pick.learnView === "flat" ? "Flat map" : "Globe"}`; }
-    else if (section === "earth") label = "▶ Start";
+    else if (onLearn("countries")) { label = "▶ Discover"; ready = pick.learnTab !== "countries" || !!pick.learnCountry; what = !ready ? "" : pick.learnTab === "countries" ? COUNTRY_MAPS[pick.learnCountry].name : `The world · ${pick.learnView === "flat" ? "Flat map" : "Globe"}`; }
+    else if (onLearn("earth")) label = "▶ Start";
     else { label = "Next ›"; ready = pick.tab === "countries" ? !!pick.country : !!pick.region; what = ready ? placeLine() : ""; }
     $("startLabel").textContent = label; $("startWhat").textContent = what;
     $("startBtn").classList.toggle("off", !ready);
   }
   $("startBtn").onclick = () => {
     if ($("startBtn").classList.contains("off")) {
-      $("startWarn").textContent = menuPage === "games" ? "Please choose a game" : (section === "learn" ? pick.learnTab : pick.tab) === "countries" ? "Please choose a country" : "Please choose a place";
+      $("startWarn").textContent = menuPage === "games" ? "Please choose a game" : (onLearn("countries") ? pick.learnTab : pick.tab) === "countries" ? "Please choose a country" : "Please choose a place";
       $("startWarn").hidden = false;
       return;
     }
     if (menuPage === "main" && section === "game") { menuPage = "games"; renderMenu(); return; }
     closeSetup(); closeInset();
-    if (menuPage === "main" && section === "earth") { startGame("earth", "world", pick.learnView, "world"); return; } // Earth mode (js/earth.js)
+    if (onLearn("earth")) { startGame("earth", "world", pick.learnView, "world"); return; } // Earth mode (js/earth.js)
     // Discover: the magnifying glass zooms into the world or the country's own map (the UK and Ireland open on their
     // countries view)
-    if (menuPage === "main" && section === "learn") {
+    if (onLearn("countries")) {
       if (pick.learnTab === "countries") { const to = FOCUS_INTO[pick.learnCountry] || COUNTRY_MAPS[pick.learnCountry]; delete viewBefore.ukn; magnifierIntro(() => startGame("explore", to.region, "flat", to.data)); }
       else magnifierIntro(() => startGame("explore", "world", pick.learnView, "world"));
       return;
@@ -3007,7 +3022,7 @@
     renderMenu();
   }
   $("moreBtn").onclick = () => {
-    ["apPanel", "histPanel", "lkPanel", "hcPanel", "tmPanel"].forEach(id => { $(id).hidden = true; });
+    ["apPanel", "histPanel", "lkPanel", "hcPanel"].forEach(id => { $(id).hidden = true; });
     document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
@@ -3016,7 +3031,6 @@
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
     if (!$("lkPanel").hidden) { showLakePanel(false); return; }
     if (!$("hcPanel").hidden) { showHCPanel(false); return; }
-    if (!$("tmPanel").hidden) { showTmPanel(false); return; }
     showMorePanel(false);
   };
   $("setupClose").onclick = closeSetup; // (hidden: the tests and the demos put the menu away with it)
@@ -3345,16 +3359,11 @@
     $("learnCard").hidden = false;
   }
   // ---------- the time machine (Empires_and_wars.md, T1; js/timemachine.js): the world map in Learning mode with the
-  // states of any year from 3000 BC over it. Its page first (the user, 2026-12-23): all empires, just one, or several ----------
-  function showTmPanel(on) {
-    GG.TimeMachine.page(on); showMoreList(!on);
-    $("moreTitle").textContent = on ? "Time machine" : "More games";
-  }
+  // states of any year from 3000 BC over it. Its page first (Learn, History): all empires, just one, or several ----------
   GG.tmMenu = { esc, saved: prefs.tm, save: tm => savePrefs({ tm }), start: c => openTimeMachine(c) }; // (js/timemachine.js, loaded after this, takes it up)
-  $("tmOpen").onclick = () => showTmPanel(true);
   let tmStarting = false;
   async function openTimeMachine(choice) {
-    closeSetup(); closeInset(); showTmPanel(false); showMorePanel(false);
+    closeSetup(); closeInset(); showMorePanel(false);
     if (GG.TimeMachine.active()) GG.TimeMachine.leave();
     tmStarting = true; GG.tmOn = true; $("mapwrap").classList.add("tmmode");
     try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
@@ -3383,11 +3392,11 @@
   $("layersBtn").addEventListener("click", () => earthOfflineLabel());
   // the card and the credit sit above the bar, whatever its height
   if (window.ResizeObserver) new ResizeObserver(() => $("mapwrap").style.setProperty("--tmh", $("tmBar").offsetHeight + "px")).observe($("tmBar"));
-  // back to where it was opened from: its own page, or (from one of its games) the More games list
+  // back to where it was opened from: Learn's History page, or (from one of its games) the More games list
   $("tmExit").onclick = () => {
     const playing = !!GG.TimeMachine.game;
     GG.TimeMachine.leave(); setFold(!!prefs.earthFold); setBorders(prefs.borders !== false); hideLearnCard(); openSetup();
-    section = "game"; $("moreBtn").click(); if (!playing) showTmPanel(true);
+    if (playing) { section = "game"; $("moreBtn").click(); } else openLearn("history");
   };
   GG.isDark = () => isDark();
   // ---------- History games (History_games.md, js/history.js): the game and what's in it, then Start ----------
@@ -3521,7 +3530,8 @@
       else if (menuPage === "more") $("moreBack").click();
       else if (menuPage === "games") $("stepBack").click();
       else if (section === "game" && pick.tab === "countries" && pick.country) { pick.country = null; pick.region = null; pick.data = "world"; renderMenu(); }
-      else if (section === "learn" && pick.learnTab === "countries" && pick.learnCountry) { pick.learnCountry = null; renderMenu(); }
+      else if (onLearn("countries") && pick.learnTab === "countries" && pick.learnCountry) { pick.learnCountry = null; renderMenu(); }
+      else if (menuPage === "learn") $("learnBack").click();
       else return false; // the main page: "Press back again to exit"
       return true;
     }
@@ -3751,7 +3761,6 @@
     if (q.get("terrain")) $("terrainBtn").click();
     if (q.get("at")) { const [lo, la, sp] = q.get("at").split(",").map(Number); main.lookAt(lo, la, sp, false); }
     GG.onSplashGone = () => { main.requestDraw(); if (resAfterSplash) { resAfterSplash = false; showReserves(); } };
-    if (GG.afterSplash) GG.afterSplash(() => { if (!$("setup").hidden) renderMenu(); }); // (the Earth panel, kept back while the splash played)
     GG.splashDone();
     let lastW = main.w;
     window.addEventListener("resize", () => {

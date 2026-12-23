@@ -1,4 +1,4 @@
-// Rewind to Pangea (jobs/geoscience.md, stage 5): its own screen from the Earth tab. The plate model's data (every piece
+// Rewind to Pangea (jobs/geoscience.md, stage 5): its own screen from Learn › The Earth. The plate model's data (every piece
 // has a rotation, today is today, Pangaea closes), the time bar (the slider, the moments' ticks, the period band,
 // previous / next, play to today, the speed), the age, era and card, the options, the draw time, and closing (the X and
 // the back button).
@@ -7,8 +7,8 @@ T.run(async () => {
   await T.ready();
   const Pg = GG.Pangea, P = Pg.state;
   $("menuBtn").click(); await W(300);
-  $("setupTabs").querySelector('[data-v="earth"]').click(); await W(200);
-  T.check("the Earth tab has the Rewind to Pangea button", !!$("pangeaBtn") && !$("pangeaBtn").hidden);
+  $("setupTabs").querySelector('[data-v="learn"]').click(); await W(150); $("learnTiles").querySelector('[data-v="earth"]').click(); await W(200);
+  T.check("Learn › The Earth has the Rewind to Pangea button", !!$("pangeaBtn") && !$("pangeaBtn").hidden);
   $("pangeaBtn").click();
   await T.until(() => !!P.D && !$("pgLoading").hidden === false, 15000);
   await W(300);

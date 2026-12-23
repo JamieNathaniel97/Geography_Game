@@ -10,7 +10,7 @@ This builds on what's already there: the statehood timeline slider (US, Canada, 
 
 ### Where it lives
 
-- A **"Time machine"** entry at the top of the **History** column in More games, opening its own screen (like Rewind to Pangea): the world map with historical borders, a year slider along the bottom, and a card that opens when anything is tapped.
+- **Learn › History** in the menu (v123; until then a "Time machine" row in More games, History), opening its own screen (like Rewind to Pangea): the world map with historical borders, a year slider along the bottom, and a card that opens when anything is tapped.
 - The same slider can also be switched on in **Learning mode** on the world map (the "time slider" idea in PLAN.md).
 
 ### The slider

@@ -47,7 +47,7 @@ T.run(async () => {
   await tapC(red);
   T.eq(`tapping a missed (red) country (${red.name}) counts nothing`, $("score").textContent, before);
   // Learning mode: Ireland from the Countries list opens its counties; back goes to the world map
-  $("menuBtn").click(); await W(300); $("setupTabs").querySelector('[data-v="learn"]').click(); await W(200);
+  $("menuBtn").click(); await W(300); $("setupTabs").querySelector('[data-v="learn"]').click(); await W(100); $("learnTiles").querySelector('[data-v="countries"]').click(); await W(200);
   T.check("Learn: The world is ready to Discover", $("segLearnData").querySelector(".on").dataset.v === "world" && !$("startBtn").classList.contains("off"));
   $("segLearnData").querySelector('[data-v="countries"]').click(); await W(200);
   T.check("Learn: One country greys Discover until one is chosen", $("startBtn").classList.contains("off"));

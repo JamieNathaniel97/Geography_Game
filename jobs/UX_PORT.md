@@ -262,3 +262,14 @@ know" chip; the airport hint is once a question and counts as a hint; zoom shows
   Discover, which plays the magnifying-glass zoom into the world or the country's map.
 - Quick suite passes (menu and fixes tests updated) except perf startup (the machine).
 - Still open: the smaller map (1 slimmer header / 2 map under the box / 3 keep).
+
+### 2026-12-23: Play / Learn (v123, branch `learnmenu`)
+- The user's rule: **Play has a score, Learn doesn't.** The main tabs are Play and Learn. Learn is three large tiles
+  (#learnTiles), each its own page in #pgLearn (menuPage "learn", `learnPage`; openLearn): **Countries today**
+  (#learnPanel, Learning mode), **History** (#tmPanel, the time machine's page) and **The Earth** (#earthPanel, with
+  Rewind to Pangea). This replaces the Earth tab and the Time machine row in More games.
+- Back: a chosen country, the page, the tiles. ‹ Menu on a map returns to the page it was opened from; a time machine
+  game (Find the empire, Who's at war?, Pick the sides) to More games, where the scored history games stay.
+- **When `overnight6` is merged:** its "Timelines and stories" row (it adds it to More games) moves to Learn › History
+  (no score).
+- Tests: tests/suites/learn.js.

@@ -212,8 +212,9 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 </div>
 
 <!-- The menu (UX_PORT.md, 2026-12-21): its own page, not a card over a game. The main page has the turning globe, Help /
-     Scores / Settings, and Play / Learn / Earth. Play is two steps: Where? (Continents or One country, then Next) and
-     Choose a game (Start). More games, Settings and Help are pages of their own, each with ‹ Back. Every time the menu
+     Scores / Settings, and Play / Learn: Play has a score, Learn doesn't. Play is two steps: Where? (Continents or One
+     country, then Next) and Choose a game (Start). Learn has three tiles: Countries today, History and The Earth. Those,
+     More games, Settings and Help are pages of their own, each with ‹ Back. Every time the menu
      opens nothing is chosen: Next and Start stay grey until you choose. -->
 <div class="overlay menupage" id="setup" hidden>
   <div class="mbg" id="menuBg" aria-hidden="true"></div>
@@ -227,7 +228,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <button class="hb cog" id="optBtn" type="button" aria-label="Settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.08 10.23L21.93 10.78L21.93 13.22L19.08 13.77L18.26 15.76L19.88 18.16L18.16 19.88L15.76 18.26L13.77 19.08L13.22 21.93L10.78 21.93L10.23 19.08L8.24 18.26L5.84 19.88L4.12 18.16L5.74 15.76L4.92 13.77L2.07 13.22L2.07 10.78L4.92 10.23L5.74 8.24L4.12 5.84L5.84 4.12L8.24 5.74L10.23 4.92L10.78 2.07L13.22 2.07L13.77 4.92L15.76 5.74L18.16 4.12L19.88 5.84L18.26 8.24Z"/><circle cx="12" cy="12" r="3"/></svg><span>Settings</span><span class="badge" id="optBadge" hidden></span></button>
       </div>
       <div class="mhero"><canvas class="spin" id="menuGlobe" aria-hidden="true"></canvas><div class="mname">Gaia Quest</div></div>
-      <div class="seg mtabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Play</button><button data-v="learn" type="button" role="tab">Learn</button><button data-v="earth" type="button" role="tab">Earth<span class="beta">Beta</span></button></div>
+      <div class="seg mtabs" id="setupTabs" role="tablist"><button data-v="game" class="on" type="button" role="tab">Play</button><button data-v="learn" type="button" role="tab">Learn</button></div>
       <!-- Play, step 1: where -->
       <div class="mpane" id="tabGame">
         <div class="sectionlabel">Where would you like to play?</div>
@@ -241,10 +242,23 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="sectionlabel">Or something different</div>
         <div class="gtiles"><button class="gtile wide" id="moreBtn" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="m15.6 8.4-2.2 5-5 2.2 2.2-5z"/></svg></span><span class="gtx"><b>More games</b><small>History, lakes, landmarks, airports</small></span><i class="chev">›</i></button></div>
       </div>
-      <!-- Learn: Learning mode, the clip of how it works (Learning_mode_clip.md; js/tutorial.js + tools/record_clip.py), then
+      <!-- Learn (the user, 2026-12-22): no score in any of it. Three tiles, each its own page (#pgLearn) -->
+      <div class="mpane" id="learnTiles" hidden>
+        <p class="mlead">No score and no clock: look around at your own pace.</p>
+        <div class="gtiles">
+          <button class="gtile ltile" data-v="countries" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 4.5c4-2 6 2 10 0 1.5-.7 3-1 4-.8v9c-1-.2-2.5.1-4 .8-4 2-6-2-10 0"/></svg></span><span class="gtx"><b>Countries today</b><small>Tap any country for its flag, capital and facts</small></span><i class="chev">›</i></button>
+          <button class="gtile ltile" data-v="history" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9 12 4l8.5 5z"/><path d="M6 9v8M10 9v8M14 9v8M18 9v8M4.5 17h15M3 20.5h18"/></svg></span><span class="gtx"><b>History</b><small>Every empire since 3000 BC, on the map year by year</small></span><i class="chev">›</i></button>
+          <button class="gtile ltile" data-v="earth" type="button"><span class="gic"><svg class="gico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 20 9 9.5h5.5L21.5 20z"/><path d="m9 9.5 1.6 2 1.2-1.4 1.4 1.6 1.3-2.2"/><path d="M11.7 6.6c-1.6-1.2.9-2 0-3.6M14.6 6.2c-.9-.8.5-1.4 0-2.4"/></svg></span><span class="gtx"><b>The Earth<span class="beta">Beta</span></b><small>Volcanoes, plates, seas, winds and climate</small></span><i class="chev">›</i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Learn's pages: Countries today (Learning mode), History (the time machine) and The Earth (js/app.js, openLearn) -->
+    <div class="mpage" id="pgLearn" hidden>
+      <div class="mtop"><button class="back" id="learnBack" type="button">‹ Back</button><h2 id="learnTitle">Countries today</h2></div>
+      <!-- Countries today: Learning mode, the clip of how it works (Learning_mode_clip.md; js/tutorial.js + tools/record_clip.py), then
            where, as in Play: the world (Globe or Flat map) or one country's own map; Discover opens it (the user, 2026-12-21) -->
       <div class="mpane learnpanel" id="learnPanel" hidden>
-        <p class="mlead">No score and no clock: tap anything on the map to read about it.</p>
+        <p class="mlead">Tap anything on the map to read about it.</p>
         <div class="sectionlabel">What would you like to explore?</div>
         <div class="seg wseg" id="segLearnData"><button data-v="world" class="on" type="button">The world</button><button data-v="countries" type="button">One country</button></div>
         <div class="wgame lworld" id="learnWorld"><span class="wpic" id="learnWPic"></span><div class="wtx"><small>You're exploring</small><b>The whole world</b></div>
@@ -260,6 +274,21 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="sectionlabel">How it works</div>
         <div class="clipbox"><video id="learnClip" muted loop playsinline preload="none"
           aria-label="How Learning mode works: tap a country, read its card, then focus on it to see its states"></video></div>
+      </div>
+      <!-- the time machine, before its map (js/timemachine.js, "choosing"): every state from a year, one empire alone, or several -->
+      <div id="tmPanel" hidden>
+        <div class="field" id="tmWhichField"><span class="label">Show</span>
+          <div class="seg" id="tmWhich"><button data-v="all" class="on" type="button">All empires</button><button data-v="one" type="button">Just one</button><button data-v="some" type="button">Several</button></div>
+          <p class="hint2" id="tmWhichHint" aria-live="polite"></p></div>
+        <div class="field" id="tmFrom"><span class="label">Start in</span>
+          <div class="tmyears" id="tmYears"></div>
+          <input class="csearch" id="tmFromYear" type="text" inputmode="text" autocomplete="off" placeholder="Or type a year (BC or AD)" aria-label="Or type a year"></div>
+        <div class="tmfind" id="tmFind" hidden>
+          <div class="tmchosen" id="tmChosen" hidden></div>
+          <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">
+          <div class="tmlist" id="tmList"></div>
+        </div>
+        <button class="btn primary" id="tmStart" type="button">Start</button>
       </div>
       <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
       <div class="mpane earthpanel" id="earthPanel" hidden>
@@ -312,7 +341,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="moregames">
         <div class="sectionlabel">History</div>
         <div class="mlist">
-          <button type="button" class="mrow" id="tmOpen"><span><b>Time machine<span class="beta">New</span></b><small>Every empire in any year, or follow just one or a few</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgFind"><span><b>Find the empire<span class="beta">New</span></b><small>An empire comes up: tap it on the map of its time</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgWar"><span><b>Who's at war?<span class="beta">New</span></b><small>Two states at war: which war was it?</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgSides"><span><b>Pick the sides<span class="beta">New</span></b><small>A war comes up: colour in each side</small></span><i>›</i></button>
@@ -370,21 +398,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <div class="seg wrap" id="lkRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
         <button class="btn primary" id="lkStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2" id="lkCredit">Lake shapes: Natural Earth (public domain). Facts: Wikipedia's lake articles.</p></div>
-      </div>
-      <!-- the time machine, before its map (js/timemachine.js, "choosing"): every state from a year, one empire alone, or several -->
-      <div id="tmPanel" hidden>
-        <div class="field" id="tmWhichField"><span class="label">Show</span>
-          <div class="seg" id="tmWhich"><button data-v="all" class="on" type="button">All empires</button><button data-v="one" type="button">Just one</button><button data-v="some" type="button">Several</button></div>
-          <p class="hint2" id="tmWhichHint" aria-live="polite"></p></div>
-        <div class="field" id="tmFrom"><span class="label">Start in</span>
-          <div class="tmyears" id="tmYears"></div>
-          <input class="csearch" id="tmFromYear" type="text" inputmode="text" autocomplete="off" placeholder="Or type a year (BC or AD)" aria-label="Or type a year"></div>
-        <div class="tmfind" id="tmFind" hidden>
-          <div class="tmchosen" id="tmChosen" hidden></div>
-          <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">
-          <div class="tmlist" id="tmList"></div>
-        </div>
-        <button class="btn primary" id="tmStart" type="button">Start</button>
       </div>
       <!-- the Countries of 1914 / 1938 / 1960 (Empires_and_wars.md, T5f) -->
       <div id="hcPanel" hidden>
@@ -450,7 +463,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <div class="mtop"><button class="back" id="helpBack" type="button">‹ Back</button><h2>How to play</h2></div>
       <section><h3>Choosing a game</h3>
         <p><b>Play</b>: choose where (a continent, the whole world, or <b>One country</b>'s own map of its states, provinces or counties) and press <b>Next</b>. Then choose one of the six games and press <b>Start</b>.</p>
-        <p><b>More games</b> has History, lakes, seas, rivers, islands, landmarks and airport codes.</p></section>
+        <p><b>More games</b> has history games, lakes, seas, rivers, islands, landmarks and airport codes.</p></section>
       <section><h3>The games</h3>
         <p><b>Find</b>: a name, capital or flag comes up in the box at the top. Tap it on the map. The ‹ › arrows skip to another one.</p>
         <p><b>Type the answer</b>: tap a country, then type its name or capital (no need to press enter). In Name the flags, type the country under each flag. Small spelling slips are forgiven.</p>
@@ -459,12 +472,13 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <p><b>Pause</b> stops the clock and hides the map. From there, <b>Resume</b>, or <b>Give up</b> to end the game and see your score. Your phone's back button pauses too.</p>
         <p>At the end, <b>Review</b> shows every answer: tap any country to see its name, in dark green (right) or dark red (missed).</p></section>
       <section><h3>Learn</h3>
-        <p>Learning mode has no score: tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
-      <section><h3>Time machine</h3>
-        <p>The world's states and empires in any year from 3000 BC (<b>More games</b>, History). First choose <b>All empires</b>, <b>Just one</b> (from its birth to its end) or <b>Several</b>; on the map, <b>Choose empires</b> changes it.</p>
+        <p>Nothing in <b>Learn</b> has a score: choose <b>Countries today</b>, <b>History</b> or <b>The Earth</b>.</p>
+        <p>In Countries today, tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
+      <section><h3>History: the time machine</h3>
+        <p>The world's states and empires in any year from 3000 BC. First choose <b>All empires</b>, <b>Just one</b> (from its birth to its end) or <b>Several</b>; on the map, <b>Choose empires</b> changes it.</p>
         <p>Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move: time slows down when a lot changes at once. Tap a state for its card: the button beside ✕ folds it away to just its name.</p></section>
-      <section><h3>Earth</h3>
-        <p>The Earth itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
+      <section><h3>The Earth</h3>
+        <p>The planet itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>
         <p>Drag to move, pinch or scroll to zoom, or use <b>+</b> and <b>−</b>. Tiny countries have a circle round them. The buttons on the right switch <b>Borders</b>, <b>Terrain</b> and globe or flat map.</p></section>
       <section><h3>Scores and Settings</h3>

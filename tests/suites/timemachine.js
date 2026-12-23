@@ -1,4 +1,4 @@
-// The time machine (Empires_and_wars.md, T1; js/timemachine.js): opens from More games › History; every era's file
+// The time machine (Empires_and_wars.md, T1; js/timemachine.js): opens from Learn › History; every era's file
 // loads and has states; Rome in AD 117 is the Roman Empire under a tap; ‹ › move to the next change; a typed year
 // ("44 BC") is read; the shapes are rebuilt from the shared arcs; Leave ends it (no bar, no overlay).
 T.run(async () => {
@@ -6,13 +6,12 @@ T.run(async () => {
   await T.ready();
   const m = GG.debug.main, TM = () => GG.TimeMachine;
   $("menuBtn").click(); await W(300);
-  $("moreBtn").click(); await W(300);
-  $("tmOpen").click(); await W(300);
+  $("setupTabs").querySelector('[data-v="learn"]').click(); await W(150); $("learnTiles").querySelector('[data-v="history"]').click(); await W(300);
   // its page comes first: all empires (from a year), just one, or several
   const which = async v => { $("tmWhich").querySelector(`[data-v="${v}"]`).click(); await W(150); };
   const picks = () => [...$("tmList").querySelectorAll("button b")].map(b => b.textContent);
   const tick = async n => { [...$("tmList").querySelectorAll(".tmpick")].find(b => b.dataset.name === n).click(); await W(120); };
-  T.check("a page comes before the map", !$("setup").hidden && !$("tmPanel").hidden && !TM().active() && $("moreTitle").textContent === "Time machine");
+  T.check("a page comes before the map", !$("setup").hidden && !$("tmPanel").hidden && !TM().active() && $("learnTitle").textContent === "History");
   T.check("…on All empires, from 1914", $("tmWhich").querySelector(".on").dataset.v === "all" && $("tmYears").querySelector(".on").dataset.v === "1914" && $("tmFind").hidden && $("tmStart").offsetHeight > 0);
   await which("one");
   T.check("Just one: a list to tap, no Start", await T.until(() => picks().length > 35, 8000) && $("tmFrom").hidden && $("tmStart").hidden && !$("tmList").querySelector("[aria-pressed]"));
@@ -223,15 +222,14 @@ T.run(async () => {
   // leaving
   $("tmExit").click(); await W(500);
   T.check("Back ends it (no bar, no back button, no overlay)", !TM().active() && $("tmBar").hidden && $("tmExit").hidden && !m.overlay);
-  T.check("…at the page it was opened from, as it was left", !$("setup").hidden && !$("tmPanel").hidden && $("tabMore").contains($("tmPanel")) && $("tmWhich").querySelector(".on").dataset.v === "all" && $("tmYears").querySelector(".on").dataset.v === "1914");
+  T.check("…at the page it was opened from, as it was left", !$("setup").hidden && !$("tmPanel").hidden && $("pgLearn").contains($("tmPanel")) && $("tmPanel").offsetHeight > 0 && $("tmWhich").querySelector(".on").dataset.v === "all" && $("tmYears").querySelector(".on").dataset.v === "1914");
   await which("one"); [...$("tmList").querySelectorAll(".tmpick")].find(b => b.dataset.name === "Mongol Empire").click();
   T.check("Just one, from the menu: straight to its birth, playing", await T.until(() => TM().active() && TM().following && TM().playing, 10000) && $("setup").hidden && TM().following.name === "Mongol Empire" && TM().year < 1260);
   T.check("…and no other state was on the map first", TM().rows.every(q => TM().following.pols.has(q.p)));
-  // the phone's back button: the map, its page, More games, the menu
+  // the phone's back button: the map, its page, Learn's tiles
   document.body.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); await W(100);
   GG.testBack(); await W(500); T.check("the phone's back button: its page", !TM().active() && !$("setup").hidden && !$("tmPanel").hidden);
-  GG.testBack(); await W(300); T.check("again: More games", $("tmPanel").hidden && !$("tabMore").hidden && $("tmOpen").offsetHeight > 0);
-  GG.testBack(); await W(300); T.check("again: the menu", !$("pgMain").hidden);
+  GG.testBack(); await W(300); T.check("again: Learn's tiles", $("tmPanel").hidden && $("learnTiles").offsetHeight > 0);
   await T.start("explore", "world", "flat", "world"); await W(400);
   T.check("the Borders button is back in Learning mode", $("bordersBtn").offsetWidth > 0);
 });
