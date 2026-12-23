@@ -4,8 +4,20 @@
 T.run(async () => {
   await T.ready();
   const { $ } = T, TL = GG.Timelines;
-  const items = (await TL.index()).filter(i => i.kind === "story");
-  T.metric("stories: how many", items.length);
+  const all = (await TL.index()).filter(i => i.kind === "story");
+  // tests/run.py shares the stories among several pages (part=2/6), so that they run side by side: the longest first, each
+  // to the page with the fewest moments so far; their drawing is timed on a page of its own (timing=1), run alone, as
+  // pages running beside it would slow it. only=egypt,sudan: just those stories, everything. No query: all, in one page.
+  const Q = new URLSearchParams(location.search), only = (Q.get("only") || "").split(",").filter(Boolean);
+  const [part, parts] = (Q.get("part") || "1/1").split("/").map(Number);
+  const timing = Q.get("timing") === "1", times = !Q.get("part"), load = Array(parts).fill(0), items = [];
+  [...all].sort((a, b) => b.stops - a.stops || (a.id < b.id ? -1 : 1)).forEach(it => {
+    const k = load.indexOf(Math.min(...load)); load[k] += it.stops;
+    if (k === part - 1 && (!only.length || only.includes(it.id))) items.push(it);
+  });
+  if (part === 1 && !timing && !only.length) T.metric("stories: how many", all.length);
+  if (only.length) T.eq("the stories asked for are there", items.length, only.length);
+  T.info(`${timing ? "timings" : `part ${part} of ${parts}`}: ${items.map(i => i.id).join(", ")}`);
   if (!items.length) { T.check("no stories yet (nothing to check)", true); return; }
   $("tmOpen").click();
   await T.until(() => GG.TimeMachine.active() && GG.TimeMachine.rows.length, 20000);
@@ -16,7 +28,8 @@ T.run(async () => {
   const yr = s => Math.floor(s.y); // (a moment can fall within a year: the time machine shows the whole year)
   for (const it of items) {
     const ok = await TL.story.start(it.id, { play: false });
-    if (!T.check(`${it.id}: opens`, ok && !$("stBar").hidden && $("tmBar").hidden)) continue;
+    if (timing) { if (!ok) { T.check(`${it.id}: opens`, false); continue; } }
+    else if (!T.check(`${it.id}: opens`, ok && !$("stBar").hidden && $("tmBar").hidden)) continue;
     const t = TL.story.data;
     // the story's own layer, timed on its own at every moment (the time machine's map under it is the time machine's)
     const st = GG.TimeMachine.story, drawStory = st.draw;
@@ -37,7 +50,8 @@ T.run(async () => {
     }
     st.draw = drawStory;
     worstAll = Math.max(worstAll, worst);
-    T.check(`${it.id}: each of its ${t.stops.length} moments shows its caption and year`, shown === t.stops.length && years === t.stops.length, `${shown}, ${years}`);
+    if (!timing) T.check(`${it.id}: each of its ${t.stops.length} moments shows its caption and year`, shown === t.stops.length && years === t.stops.length, `${shown}, ${years}`);
+    if (times) {
     T.check(`${it.id}: its own layer draws in under 20 ms at every moment`, worst < 20, `${worst.toFixed(1)} ms at ${t.stops[worstAt].y}`);
     // the whole frame at its slowest moment (the time machine's map and the story): under 50 ms
     TL.story.go(worstAt);
@@ -49,6 +63,8 @@ T.run(async () => {
     frameAll = Math.max(frameAll, frame);
     T.check(`${it.id}: a whole frame at its slowest moment draws in under 50 ms`, frame < 50, `${frame.toFixed(1)} ms at ${t.stops[worstAt].y}`);
     T.info(`${it.id}: ${t.stops.length} moments, ${marks} markers and ${flags} flags shown; its layer ${worst.toFixed(1)} ms at worst, a whole frame ${frame.toFixed(1)} ms`);
+    }
+    if (timing) { $("stQuit").click(); await T.W(200); continue; }
     // a tap on a piece of the story held at the last moment: its holder's card
     const last = t.stops[t.stops.length - 1];
     TL.story.go(t.stops.length - 1);
@@ -71,12 +87,14 @@ T.run(async () => {
     $("stQuit").click(); await T.W(200);
     T.check(`${it.id}: ✕ gives the slider back`, $("stBar").hidden && !$("tmBar").hidden && !TL.story.on);
   }
-  T.info(`stories: the slowest story layer drew in ${worstAll.toFixed(1)} ms, the slowest whole frame in ${frameAll.toFixed(1)} ms`);
+  if (times) T.info(`stories: the slowest story layer drew in ${worstAll.toFixed(1)} ms, the slowest whole frame in ${frameAll.toFixed(1)} ms`);
+  if (timing) return;
   // China's story: some of its lands' holders, tapped at their moments (the card names the holder)
   if (items.some(i => i.id === "china")) {
     await TL.story.start("china", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      // (a jump: the year at once, without the slider's roll, which the loop above has tested at every moment)
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -93,7 +111,7 @@ T.run(async () => {
   if (items.some(i => i.id === "southafrica")) {
     await TL.story.start("southafrica", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -109,7 +127,7 @@ T.run(async () => {
   if (items.some(i => i.id === "pakistan")) {
     await TL.story.start("pakistan", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -132,7 +150,7 @@ T.run(async () => {
   if (items.some(i => i.id === "yugoslavia")) {
     await TL.story.start("yugoslavia", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -168,7 +186,7 @@ T.run(async () => {
   if (items.some(i => i.id === "ussr")) {
     await TL.story.start("ussr", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -208,7 +226,7 @@ T.run(async () => {
   if (items.some(i => i.id === "korea")) {
     await TL.story.start("korea", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -237,7 +255,7 @@ T.run(async () => {
   if (items.some(i => i.id === "vietnam")) {
     await TL.story.start("vietnam", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -270,7 +288,7 @@ T.run(async () => {
   if (items.some(i => i.id === "austriahungary")) {
     await TL.story.start("austriahungary", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -320,7 +338,7 @@ T.run(async () => {
   if (items.some(i => i.id === "ethiopia")) {
     await TL.story.start("ethiopia", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -359,7 +377,7 @@ T.run(async () => {
   if (items.some(i => i.id === "sudan")) {
     await TL.story.start("sudan", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -404,7 +422,7 @@ T.run(async () => {
   if (items.some(i => i.id === "yemen")) {
     await TL.story.start("yemen", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -453,7 +471,7 @@ T.run(async () => {
   if (items.some(i => i.id === "philippines")) {
     await TL.story.start("philippines", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -532,7 +550,7 @@ T.run(async () => {
   if (items.some(i => i.id === "morocco")) {
     await TL.story.start("morocco", { play: false });
     const tapAt = async (y, ll) => {
-      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y));
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
       await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
       main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
       const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
@@ -548,6 +566,7 @@ T.run(async () => {
     const SAHARA = "Spanish Sahara, a Spanish colony", TANGZ = "The Tangier International Zone";
     const WSMAR = "Western Sahara, held in part by Morocco, at war with the Polisario Front";
     T.eq("Morocco's story, 1912: Fes", await tapAt(1912.9, FES), FR);
+    T.check("a card's span within one year shows as that year", $("lcMain").textContent.includes("This land1912: The Sultanate of Morocco; 1912–1956: "), $("lcMain").textContent.slice(0, 200));
     T.eq("Morocco's story, 1912: Tétouan", await tapAt(1912.9, TETOUAN), ES);
     T.eq("Morocco's story, 1912: Tangier", await tapAt(1912.9, TANGIER), "Tangier, its status left open");
     T.eq("Morocco's story, 1912: Smara, not yet occupied", await tapAt(1912.9, SMARA), "Spain's, not yet occupied (bar a few coastal forts)");
@@ -594,6 +613,76 @@ T.run(async () => {
     const H = TL.story.data.H, ws = ["tri", "ws_mar_war", "ws_mrt_war", "ws_w_war", "ws_e_war", "ws_w", "ws_e"];
     T.check("Morocco's story: Western Sahara's holders are hatched, pale and flagless", ws.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])), ws.filter(k => !(H[k] && H[k].hatch && H[k].light)).join());
     T.check("…in two shades, west and east of the wall", H.ws_w.col !== H.ws_e.col && H.ws_w.col === H.ws_w_war.col && H.ws_e.col === H.ws_e_war.col);
+    $("stQuit").click(); await T.W(200);
+  }
+  // Egypt's story: its empire on the Nile, the Canal Zone, the Axis front of 1942, the union with Syria, Sinai's parts as
+  // Israel left them; the Gaza Strip under the dispute rules
+  if (items.some(i => i.id === "egypt")) {
+    await TL.story.start("egypt", { play: false });
+    const tapAt = async (y, ll, span = 12) => {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], span, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const c = T.card(); $("lcClose").click(); await T.W(150);
+      return c;
+    };
+    const flags = () => [...$("stCap").querySelectorAll("img.stflag")].map(i => i.src.split("/").pop()).join(" ");
+    const CAIRO = [31.0, 29.6], KORDOFAN = [30.0, 13.5], BOR = [31.5, 6.5], HARAR = [42.2, 9.4], ZONE = [32.2, 30.7], SIWA = [26.0, 29.8];
+    const GAZA = [34.35, 31.4], ALEPPO = [37.5, 35.8], PSAID = [32.25, 31.05], WESTBANK = [32.36, 30.15], EASTBANK = [32.38, 30.75];
+    const PASSES = [32.95, 30.1], ARISH = [33.6, 30.6], TABA = [34.6, 29.8], CSINAI = [33.6, 29.6];
+    const KHED = "Egypt, occupied by Britain (still Ottoman in name)", EMPIRE = "Egypt's empire: Sudan, Harar and Red Sea ports";
+    const CONDO = "Anglo-Egyptian Sudan, under joint rule", KING = "The Kingdom of Egypt", REP = "The Republic of Egypt";
+    const UAR = "The United Arab Republic (Egypt and Syria)", UAR61 = "Egypt (still named the United Arab Republic)", EG = "Egypt (the Arab Republic of Egypt)";
+    const SINAI = "Sinai, occupied by Israel", GAZAEG = "The Gaza Strip, run by Egypt", GAZAIL = "The Gaza Strip, occupied by Israel";
+    T.eq("Egypt's story, 1882: Cairo", await tapAt(1882.7, CAIRO), KHED);
+    T.eq("Egypt's story, 1882: Kordofan", await tapAt(1882.7, KORDOFAN), EMPIRE);
+    T.eq("Egypt's story, 1882: Harar", await tapAt(1882.7, HARAR), EMPIRE);
+    T.eq("Egypt's story, 1882: the khedive's flag beside the caption", flags(), "eg-1882.webp");
+    T.eq("Egypt's story, 1885: Kordofan", await tapAt(1885.07, KORDOFAN), "The Mahdist State");
+    T.eq("Egypt's story, 1885: Bor", await tapAt(1885.07, BOR), "The south of Sudan: lost by Egypt by 1889, and fought over");
+    T.eq("Egypt's story, 1899: Bor", await tapAt(1899.05, BOR), CONDO);
+    T.eq("Egypt's story, 1899: Britain's flag beside the caption", flags(), "uk.webp");
+    T.eq("Egypt's story, 1914: Cairo", await tapAt(1914.96, CAIRO), "The Sultanate of Egypt (a British protectorate)");
+    T.eq("Egypt's story, 1915: Sinai", await tapAt(1915.09, CSINAI), "Sinai, held by the Ottoman army");
+    T.eq("Egypt's story, 1915: the Ottoman flag beside the caption", flags(), "ottoman-1844.webp");
+    T.eq("Egypt's story, 1922: Sinai", await tapAt(1922.16, CSINAI), KING);
+    T.eq("Egypt's story, 1922: the kingdom's flag beside the caption", flags(), "eg-1922.webp");
+    T.eq("Egypt's story, 1936: the Canal Zone", await tapAt(1936.65, ZONE), "The Suez Canal Zone, with British troops");
+    T.eq("Egypt's story, 1936: Cairo", await tapAt(1936.65, CAIRO), KING);
+    T.eq("Egypt's story, 1942: near Siwa", await tapAt(1942.5, SIWA), "Held by the German and Italian army");
+    T.eq("Egypt's story, 1942: Cairo", await tapAt(1942.5, CAIRO), KING);
+    T.eq("Egypt's story, 1949: Gaza", await tapAt(1949.15, GAZA, 3), GAZAEG);
+    T.eq("Egypt's story, 1949: near Siwa", await tapAt(1949.15, SIWA), KING);
+    T.eq("Egypt's story, 1953: Cairo", await tapAt(1953.46, CAIRO), REP);
+    T.eq("Egypt's story, 1953: the kingdom's flag, still in use, beside the caption", flags(), "eg-1922.webp");
+    T.eq("Egypt's story, 1956: the Canal, British troops gone", await tapAt(1956.57, ZONE), REP);
+    T.eq("Egypt's story, November 1956: Port Said", await tapAt(1956.85, PSAID, 3), "Port Said, held by Britain and France");
+    T.eq("Egypt's story, November 1956: Sinai", await tapAt(1956.85, CSINAI), SINAI);
+    T.eq("Egypt's story, November 1956: Gaza", await tapAt(1956.85, GAZA, 3), GAZAIL);
+    T.eq("Egypt's story, November 1956: Israel's flag beside the caption", flags(), "il.webp");
+    T.eq("Egypt's story, 1958: near Aleppo", await tapAt(1958.14, ALEPPO), UAR);
+    T.eq("Egypt's story, 1958: Sinai, back with Egypt", await tapAt(1958.14, CSINAI), UAR);
+    T.eq("Egypt's story, 1958: Gaza", await tapAt(1958.14, GAZA, 3), GAZAEG);
+    T.eq("Egypt's story, 1958: the union's flag beside the caption", flags(), "uar.webp");
+    T.eq("Egypt's story, 1961: Cairo", await tapAt(1961.74, CAIRO), UAR61);
+    T.check("Egypt's story, 1961: Syria is no longer drawn", !TL.story.data.pieces.some(p => p.f.id === "syria" && TL.holderAt(p.f.properties.held, 1961.74)));
+    T.eq("Egypt's story, 1967: Sinai", await tapAt(1967.44, CSINAI), SINAI);
+    T.check("…its card tells the land's whole story, past this piece's own years", $("lcMain").textContent.includes("1967–1982 (given back in stages from 1974)"), $("lcMain").textContent.slice(0, 200));
+    T.eq("Egypt's story, 1967: Gaza", await tapAt(1967.44, GAZA, 3), GAZAIL);
+    T.eq("Egypt's story, 1973: east of the Canal, won back", await tapAt(1973.8, EASTBANK, 3), EG);
+    T.eq("Egypt's story, 1973: west of the Canal", await tapAt(1973.8, WESTBANK, 3), "West of the Canal, held by Israel");
+    T.eq("Egypt's story, 1973: the passes", await tapAt(1973.8, PASSES, 3), SINAI);
+    T.eq("Egypt's story, 1973: Egypt's flag of 1972 and Israel's beside the caption", flags(), "eg-1972.webp il.webp");
+    T.eq("Egypt's story, 1975: the passes", await tapAt(1975.68, PASSES, 3), EG);
+    T.eq("Egypt's story, 1975: west of the Canal", await tapAt(1975.68, WESTBANK, 3), EG);
+    T.eq("Egypt's story, 1975: near El Arish", await tapAt(1975.68, ARISH), SINAI);
+    T.eq("Egypt's story, 1980: near El Arish", await tapAt(1980.07, ARISH), EG);
+    T.eq("Egypt's story, 1980: near Taba", await tapAt(1980.07, TABA), SINAI);
+    T.eq("Egypt's story, 1982: near Taba", await tapAt(1982.0, TABA), EG);
+    T.eq("Egypt's story, 1982: Gaza", await tapAt(1982.0, GAZA, 3), GAZAIL);
+    const H = TL.story.data.H, gz = ["gaza_eg", "gaza_il"];
+    T.check("Egypt's story: the Gaza Strip's holders are hatched, pale and flagless", gz.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])));
     $("stQuit").click(); await T.W(200);
   }
   // Play: the first story moves on by itself

@@ -622,6 +622,36 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   - **Flags:** Morocco's on both protectorates ("Flag of Morocco": it stayed in use on land); the Rif's; Tangier's
     (1953); Spain's on its colonies and occupied Tangier: the monarchy's, the Republic's (1931), Franco's of 1938 and
     1945, and none from July 1936 to early 1938.
+- **Egypt, 1882–1982 (story `egypt`): Sinai, the Gaza Strip, the wars with Israel, and the British occupation.** Check
+  the wording:
+  - **Sinai under Israel** is "Sinai, occupied by Israel" (1956–1957 and 1967–1982), hatched, with Israel's flag: the
+    wording the other stories use for any army on another state's land. Its card says "Egyptian land", and that Israel
+    built 18 settlements there and left them under the peace treaty.
+  - **The Gaza Strip** follows the app's dispute rules: pale, hatched and flagless. It is "run by Egypt" (1949–1956 and
+    1957–1967) and "occupied by Israel" (1956–1957 and from 1967). The cards say that Egypt never annexed it, that
+    Israel's troops and settlers left in 2005, and that its status is part of the Israeli–Palestinian conflict. Not
+    said: that many still see it as occupied after 2005. The last caption ends "Israel stays in Gaza."
+  - **The captions on the wars:**
+    - 1949: "Egypt and other Arab states go to war with the new State of Israel (May 1948). The armistice of 24 February
+      1949 leaves Egypt running the Gaza Strip, where over 200,000 refugees have fled." The card calls them Palestinian;
+      why they fled is not discussed.
+    - 1956: "Israel invades Sinai and Gaza (29 October 1956), and British and French troops land at Port Said … Under
+      US, Soviet and UN pressure they leave by December, Israel by March." The killings in Rafah and Khan Yunis, whose
+      circumstances are disputed, are left out.
+    - 1967: "In the Six-Day War (5–10 June 1967) Israel takes Sinai and the Gaza Strip from Egypt, and land from Jordan
+      and Syria." Who began it, and why, is not said.
+    - 1973: "Egypt attacks across the Canal (6 October 1973), as Syria attacks in the Golan Heights. Israel strikes back
+      across it: at the ceasefire each army holds land on the other's bank."
+    - No death tolls are given for these wars.
+  - **Sadat:** "members of Egyptian Islamic Jihad shot him in October 1981".
+  - **Britain in Egypt:** "Egypt, occupied by Britain (still Ottoman in name)" to 1914, then a protectorate; its card
+    says about 800 Egyptians were killed in the revolution of 1919.
+  - **Sudan** is "Egypt's empire" in 1882 (its card: "Egypt conquered Sudan from 1821"), then the Mahdist State, then
+    "Anglo-Egyptian Sudan, under joint rule", worded and dated as in Sudan's own story. Hala'ib is drawn with Egypt
+    throughout, as on the world map.
+  - **Flags:** Egypt's red flag to 1922, the green one to 1958 (with the revolution's flag of 1952 as a marker), the
+    United Arab Republic's (its card says Syria used the same flag from 1980 to 2024) and that of 1972. Britain's on
+    Sudan and the Canal Zone, the Ottoman Empire's in Sinai in 1915, and Israel's. None for the Axis army of 1942.
 
 ## Decisions to check
 
@@ -1432,6 +1462,33 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   drawn by hand (Cliopatria's is misplaced): about 25 km inland of the coast from 29.1° to 29.65° N, about 1,600 km²
   (the article: 1,502 km²), with Sidi Ifni the land within about 8 km of the town. Tangier and Ifni use the 1:50m
   coast; the 1:110m one cuts Sidi Ifni away.
+- **T2 Egypt: the lines in Sinai are drawn by hand**, since no free map of them was found. They follow the sources'
+  words and distances: the strip Egypt held at the ceasefire of October 1973 (about 1,270 km²; "Yom Kippur War": 1,200)
+  and the land Israel held west of the Canal (about 1,680 km²; the article: 1,600); the line of September 1975, east of
+  the Mitla and Gidi passes and inland of the Gulf of Suez; and that of January 1980, "from east of El Arish to Ras
+  Mohammed" with Santa Katrina on Egypt's side (the peace treaty's Annex I, read at Yale's Avalon Project). The
+  pull-back of early 1974 (about 20 km) falls between two moments. *Alternative:* one line only, that of 1980, and Sinai
+  whole before it.
+- **T2 Egypt: Sudan as today's Sudan and South Sudan**, from 1882 to 1956, so that one shape changes hands; Cliopatria's
+  empire of 1882 reaches a little further, into Eritrea and Uganda. Harar with the Somali coast and Massawa are
+  Cliopatria's, for 1882 only. Suakin, which Egypt kept, is too small to draw. *Alternative:* leave Sudan out and tell
+  of it in the captions, but the loss of an empire is the story's first act.
+- **T2 Egypt: the Canal Zone is Cliopatria's shape**, on both banks (1936–1956). British troops also stayed in other
+  bases until 1947, which only the captions and the card tell. *Alternative:* no zone, just a marker.
+- **T2 Egypt: left out or only mentioned:** the oasis of Jaghbub, given up to Italian Libya in 1925 (the kingdom's
+  card); Italy's advance to Sidi Barrani in 1940 (the Axis army's card); Taba, returned in 1989 (the last caption); Port
+  Fuad, which Egypt kept in 1967; Tiran and Sanafir; the union's loose link with Yemen (1958–1961). The War of Attrition
+  has no moment of its own. *Alternative:* a stop for 1970.
+- **T2 Egypt: small changes to the app's story card** (`js/timelines.js`), for every story:
+  - a span within one year shows as that year ("1942", not "1942–1942"), which happened 80 times in 12 stories;
+  - a piece can carry its land's history in words (`land="…"`), as Sinai's pieces are cut for one moment each, and their
+    own years would mislead ("1967–1973").
+- **T2 Egypt: `OWN` land** (`tools/build_timelines.py`) now grows only out to sea, not over the neighbours' land, where
+  it left a pale band along Egypt's borders. The Philippines, the only other story that uses it, came out identical.
+- **T2: the `stories` tests run on several pages.** The suite had reached about 560 s in one page. Its stories are now
+  shared among eight pages that run side by side, and the drawing times are measured on one more page, run alone (pages
+  beside it slow the drawing, so timings there fail for no reason). `--stories egypt` runs one story. Every check is
+  kept. *Alternative:* one page, and a longer time limit.
 
 ## Waiting for data
 
@@ -2434,3 +2491,41 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   The first run had five failures, all in the new checks: two tap points (Rabat, and Cape Juby on its coast) were at
   sea on the 1:110m coast, and were moved inland. The `stories` suite now takes about 560 s with all its stories, so
   its time limit in `tests/run.py` is raised from 600 s to 900 s.
+
+### T2 resumed (2026-12-23)
+
+- **The user restarted T2 from Egypt** ("yes go ahead", to finishing the last four on this branch and stopping before
+  T3, at max effort). `main` has moved on again (v126), and `overnight6` hasn't been merged with it. The branch was
+  backed up to GitHub at `ea014c7d` on 2026-12-23; the commits after that are only on this computer.
+
+### T2 Egypt (2026-12-23)
+
+- **Story `egypt`, "Egypt, 1882–1982"** (`tools/timelines/egypt.py`, 31 KB, 20 stops), on the time machine's world map:
+  - Tel el-Kebir and the British occupation (1882), Khartoum's fall (1885), the condominium over Sudan (1899), and the
+    Taba crisis, which drew Sinai's border (1906);
+  - the protectorate (1914), the Ottoman raid on the Canal (1915), independence with British troops (1922), the Canal
+    Zone (1936) and El Alamein (1942);
+  - the armistice and the Gaza Strip (1949), the republic (1953), the Canal nationalised and the Suez war (1956), and
+    the union with Syria and its end (1958, 1961);
+  - the Six-Day War (1967), the October War (1973), and Israel's withdrawals from Sinai (1975, 1980, 1982).
+
+  How it is drawn is under Decisions; the wording is under Sensitive timelines.
+- **Flags added (6, all public domain):** Egypt's to 1922, of 1922, of the revolution of 1952 and of 1972, the United
+  Arab Republic's, and Israel's. All checked by eye. Britain's and the Ottoman Empire's were already there.
+- Facts from the English Wikipedia articles listed in the file's docstring, read 2026-12-23, in
+  `tools/downloads/eg/wiki/en/`, and the stages of the withdrawal from the peace treaty's Annex I at Yale's Avalon
+  Project.
+- **Checked** with screenshots of all 20 stops (the changed ones again, and six in dark mode), 12 taps with the cards'
+  text, the flags by eye, and areas against the sources (Sinai 60,500 km², Gaza 372). Fixes:
+  - Old state borders showed through a pale Sudan: it now has a solid colour.
+  - Gaza was too small to see in 1949: it has a closer view.
+  - A pale band ran along Egypt's land borders, and some cards misled about the years: both fixed in the shared code
+    (see Decisions).
+  - The land Israel held west of the Canal in 1973 was drawn too large, and was trimmed to near the source's figure.
+- **Tests:** `stories` 530/530, `timelines` 459/459, `smoke` 24/24, `files` 8/8. In the full stories run four drawing
+  times of other stories came out at 53–56 ms, over the 50 ms limit, while other scripts were running beside it; run
+  alone, all 42 timings passed (those four at 25–30 ms). New: 48 story checks, 47 of them Egypt's own and one in
+  Morocco's (a one-year span on a card):
+  - taps through every period, with Sinai's and Gaza's holders and Syria not drawn once the union ended (1961);
+  - the flags beside the captions of 1882, 1899, 1915, 1922, 1953, November 1956, 1958 and 1973;
+  - Sinai's history in words on its card, and Gaza hatched, pale and flagless.

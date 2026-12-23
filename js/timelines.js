@@ -620,11 +620,12 @@
     if (fl) { img.hidden = false; img.src = `data/flags/hist/${fl}.webp`; img.alt = `Flag of ${H.n} in ${fy(y)}`; } else img.hidden = true;
     $("lcName").textContent = H.n;
     $("lcSub").textContent = f ? `${f.properties.n} · ${fy(y)}` : fy(y);
-    const span = h => `${fy(h[0])}–${h[1] === null ? "today" : fy(h[1])}${h[2] && T.H[h[2]] ? ": " + T.H[h[2]].n : ""}`;
+    const span = h => { const a = fy(h[0]), b = h[1] === null ? "today" : fy(h[1]); return (a === b ? a : `${a}–${b}`) + (h[2] && T.H[h[2]] ? ": " + T.H[h[2]].n : ""); };
     const rows = [];
     if (H.years) rows.push(["Years", H.years]);
     if (H.cap) rows.push(["Capital", H.cap]);
-    if (f && f.properties.held.length) rows.push(["This land", f.properties.held.map(span).join("; ")]);
+    // (a piece cut for one moment, whose own years are only that moment's, has its land's history in words: "land")
+    if (f && f.properties.held.length) rows.push(["This land", f.properties.land || f.properties.held.map(span).join("; ")]);
     if (f && f.properties.from) rows.push(["Before", f.properties.from]);
     $("lcMain").innerHTML = rows.map(([a, b]) => `<dt>${escH(a)}</dt><dd>${escH(b)}</dd>`).join("") +
       `<p class="lcnote">${escH(H.note || T.note || "Borders are approximate.")}</p>`;

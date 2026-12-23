@@ -255,6 +255,38 @@
   "artist": "Original: Unknown author Vector: SKopp , PeepP and ‍others",
   "what": "Estonia, 1918–1940 and since 1990"
  },
+ "eg-1882": {
+  "file": "Flag of Egypt (1882–1922).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1882%E2%80%931922).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Converted to svg by Daniel78",
+  "what": "the Khedivate of Egypt under British occupation, and the Sultanate, to 1922"
+ },
+ "eg-1922": {
+  "file": "Flag of Egypt (1922-1958).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1922-1958).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Mysid",
+  "what": "the Kingdom of Egypt, 1922–1953, and the Republic until 1958: green"
+ },
+ "eg-1952": {
+  "file": "Flag of Egypt (1952–1958).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1952%E2%80%931958).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r",
+  "what": "the flag of Egypt's revolution of 1952, flown beside the green one until 1958"
+ },
+ "eg-1972": {
+  "file": "Flag of Egypt (1972–1984).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_(1972%E2%80%931984).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Current vector version by Editor at Large",
+  "what": "Egypt, in the Federation of Arab Republics, 1972–1984"
+ },
  "eic-1707": {
   "file": "Flag of the British East India Company (1707).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_British_East_India_Company_(1707).svg",
@@ -534,6 +566,14 @@
   "licence_url": "",
   "artist": "Éire",
   "what": "Ireland's tricolour: the Irish Free State from 1922, Ireland's flag in its 1937 constitution"
+ },
+ "il": {
+  "file": "Flag of Israel.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Israel.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Israel Belkind and Fanny Abramovitch (original) “The Provisional Council of State Proclamation of the Flag of the State of Israel” of 25 Tishrei 5709 (28 Octobe",
+  "what": "Israel, since 1948"
  },
  "in": {
   "file": "Flag of India.svg",
@@ -1326,6 +1366,14 @@
   "licence_url": "",
   "artist": "Government of Ukraine",
   "what": "Ukraine, since 1991 (made official in 1992)"
+ },
+ "uar": {
+  "file": "Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Republic_(1958%E2%80%931971),_Flag_of_Syria_(1980%E2%80%932024).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details. For further informations, see also: en:Syrian Arab Republic and the en:United Arab Republic .",
+  "what": "the United Arab Republic, 1958–1971: two stars, for Egypt and Syria"
  },
  "uk": {
   "file": "Flag of the United Kingdom (3-5).svg",

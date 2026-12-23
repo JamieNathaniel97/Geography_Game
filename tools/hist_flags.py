@@ -236,4 +236,13 @@ FLAGS = {
     "es-1931": ("Flag of Spain (1931–1939).svg", "the Second Spanish Republic, 1931–1939: red, yellow and purple"),
     "es-1938": ("Flag of Spain (1938–1945).svg", "Franco's Spain, 1938–1945: the eagle of Saint John"),
     "es-1945": ("Flag of Spain (1945–1977).svg", "Franco's Spain, 1945–1977"),
+    # ---- Egypt (as "Flag of Egypt" dates them)
+    "eg-1882": ("Flag of Egypt (1882–1922).svg", "the Khedivate of Egypt under British occupation, and the Sultanate, to 1922"),
+    "eg-1922": ("Flag of Egypt (1922-1958).svg", "the Kingdom of Egypt, 1922–1953, and the Republic until 1958: green"),
+    "eg-1952": ("Flag of Egypt (1952–1958).svg",
+                "the flag of Egypt's revolution of 1952, flown beside the green one until 1958"),
+    "uar": ("Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg",
+            "the United Arab Republic, 1958–1971: two stars, for Egypt and Syria"),
+    "eg-1972": ("Flag of Egypt (1972–1984).svg", "Egypt, in the Federation of Arab Republics, 1972–1984"),
+    "il": ("Flag of Israel.svg", "Israel, since 1948"),
 }

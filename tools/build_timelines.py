@@ -42,7 +42,8 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  out to, and does once you leave today (Bolivia's lost coast, the Puna, Acre and the Chaco).
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
           PIECES  (optional) tlkit.piece(...) with held [(from, to, holder)]; isl=1 for a piece of small islands (drawn
-                  with no outline, which would hide them)
+                  with no outline, which would hide them); land="..." for its card's "This land" in words, when the
+                  piece is cut for one moment only and its own years would mislead (Sinai east of a ceasefire line)
           POL     (optional) [(Cliopatria polity number, holder, from, to)]: draw that state's own shape for the holder
           STOPS   [{"y": year, "t": caption, "v": (lon, lat, span) the camera (tlkit.view fits a box above the
                   caption), "m": [(kind, lon, lat, label)] markers}]. A year may have a fraction (1945.6, August 1945)
@@ -82,10 +83,14 @@ def stop_list(m):
 
 
 def own_land(a3s):
-    """A story's OWN: these countries' 1:110m land (the time machine's), grown 0.05° (so no hairline of it shows at its
-    edge), without holes (the app cuts it out of the time machine's land with the even-odd rule), as GeoJSON."""
+    """A story's OWN: these countries' 1:110m land (the time machine's), grown 0.05° out to sea (so no hairline of it shows
+    at its edge) but not over their neighbours' land (whose states are drawn up to the border), without holes (the app
+    cuts it out of the time machine's land with the even-odd rule), as GeoJSON."""
     import shapely
+    ids = {c["iso"]: c["id"] for c in tlkit._countries()}
+    others = tlkit.union([g for i, g in tlkit._world("110m").items() if i not in {ids.get(a3, a3) for a3 in a3s}])
     g = tlkit.union([tlkit.country(a3, "110m") for a3 in a3s]).buffer(0.05)
+    g = g.difference(others) if g.intersects(others) else g
     g = tlkit.union([shapely.Polygon(p.exterior) for p in getattr(g, "geoms", [g])])
     return tlkit.rounded(tlkit.tidy(g, tol=0.02, nd=2, clip=False), 2)
 

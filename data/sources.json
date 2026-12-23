@@ -504,6 +504,30 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/eg-1882.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/eg-1922.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/eg-1952.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/eg-1972.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/eic-1707.webp": {
   "sources": [
    "commons"
@@ -709,6 +733,12 @@
   "commercial": false
  },
  "data/flags/hist/ie.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/il.webp": {
   "sources": [
    "commons"
   ],
@@ -1303,6 +1333,12 @@
   "commercial": false
  },
  "data/flags/hist/ua.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uar.webp": {
   "sources": [
    "commons"
   ],

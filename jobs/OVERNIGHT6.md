@@ -78,9 +78,9 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       Austria/Hungary, Ethiopia & Eritrea, Sudans, Yemen, UAE, Philippines, Thailand, Iran, Morocco, Egypt,
       Colombia & Panama, Peru, Paraguay). Italy, Spain and Argentina were shelved or "to discuss" in 2026-11: build
       them anyway, and flag them in the review. Commit every 5.
-      *Done so far: Canada, India, Nigeria, UK & Ireland, Italy, Spain, Poland, Greece, Turkey, Saudi Arabia, Argentina, Chile, Bolivia, China, South Africa, Pakistan & Bangladesh, Yugoslavia, the USSR, Netherlands, Switzerland, Malaysia & Singapore, Indonesia, Korea, Vietnam, Austria and Hungary, Ethiopia and Eritrea, Sudan and South Sudan, Yemen, the UAE, the Philippines, Thailand, Iran, Morocco.*
+      *Done so far: Canada, India, Nigeria, UK & Ireland, Italy, Spain, Poland, Greece, Turkey, Saudi Arabia, Argentina, Chile, Bolivia, China, South Africa, Pakistan & Bangladesh, Yugoslavia, the USSR, Netherlands, Switzerland, Malaysia & Singapore, Indonesia, Korea, Vietnam, Austria and Hungary, Ethiopia and Eritrea, Sudan and South Sudan, Yemen, the UAE, the Philippines, Thailand, Iran, Morocco, Egypt.*
       **Parked after Yemen at the user's request (2026-12-20); resumed from the UAE on 2026-12-22 (the user: "carry on
-      from the UAE").** 33 of 37 done. Left, in order: Egypt, Colombia & Panama, Peru, Paraguay.
+      from the UAE"), paused after Morocco, and resumed from Egypt on 2026-12-23 (stop before T3).** 34 of 37 done. Left, in order: Colombia & Panama, Peru, Paraguay.
 - [ ] **T3 Empire stories, the 43 existing empires** (the order in Timelines.md: Mongols first). Each gets its
       keyframes (`data/stories/<empire id>.json`), using the time machine's Cliopatria shapes where they are good
       enough and hand-drawn, simplified keyframes where they're too coarse. The story has captions at key moments,

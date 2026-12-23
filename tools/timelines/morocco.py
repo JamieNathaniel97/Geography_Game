@@ -320,15 +320,7 @@ def pieces():
 
 # the cameras: tlkit.view fits a box (w, s, e, n) above the caption
 V = tlkit.view
-
-
-def low(w, s, e, n, pad=1.15):
-    """tlkit.view for a moment whose caption carries a legend of four or five holders (the protectorates' years): the
-    band left above it is about 1.0 span tall, its middle about 0.44 span above the centre."""
-    import math
-    mid = (s + n) / 2
-    span = pad * max((e - w) * math.cos(math.radians(mid)) / 1.1, n - s)
-    return (round((w + e) / 2, 2), round(mid - 0.44 * span, 2), round(span, 1))
+low = tlkit.view_low  # (for a caption with a legend of three or more holders)
 
 
 V_MOR = low(-13.5, 26.6, -1.0, 36.0)  # Morocco, with Cape Juby and the north of Spanish Sahara
