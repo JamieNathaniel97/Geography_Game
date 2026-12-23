@@ -2991,6 +2991,16 @@
   }
   $("viewSwitch").addEventListener("change", () => { pick.view = $("viewSwitch").checked ? "globe" : "flat"; setViewSwitch(); });
   // More games: the list, then each game's own page (with its Start)
+  // the list of games, or (hidden) the game chosen in it. They share the page's scroll: a game's settings open at the
+  // top (Landmarks, far down the list, opened at its end: the user, 2026-12-23), and Back returns to the same place in the list
+  let moreTop = 0;
+  function showMoreList(on) {
+    const list = document.querySelector("#tabMore .moregames"), col = document.querySelector("#setup .mcol");
+    if (list.hidden === !on) return; // (a choice in the settings draws them again: the page stays put)
+    if (!on) moreTop = col.scrollTop;
+    list.hidden = !on;
+    col.scrollTop = on ? moreTop : 0;
+  }
   function showMorePanel(on) {
     menuPage = on ? "more" : "main";
     if (on) $("moreTitle").textContent = "More games";
@@ -3119,7 +3129,7 @@
     return A.rank.filter(inR).slice(0, AP_EASY[region] || 60);
   }
   async function showAirportPanel(on) {
-    $("apPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("apPanel").hidden = !on; showMoreList(!on);
     $("moreTitle").textContent = on ? "Airport codes" : "More games";
     if (!on) return;
     segSelect($("apGame"), ap.mode); segSelect($("apLevel"), ap.level); segSelect($("apRegion"), ap.region);
@@ -3201,7 +3211,7 @@
   async function showLakePanel(on, fam) {
     if (fam) wf.fam = fam;
     const F = FEATS[wf.fam], o = wf[wf.fam];
-    $("lkPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("lkPanel").hidden = !on; showMoreList(!on);
     $("moreTitle").textContent = on ? F.title : "More games";
     if (!on) return;
     const [bf, bn] = $("lkGame").querySelectorAll("button");
@@ -3250,7 +3260,7 @@
   const HC_YEARS = { 1914: "The summer of 1914, before the First World War.", 1938: "1938, after Austria joined Germany and before Munich.",
     1960: "The end of 1960, the year of African independence." };
   async function showHCPanel(on) {
-    $("hcPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("hcPanel").hidden = !on; showMoreList(!on);
     $("moreTitle").textContent = on ? `Countries of ${hc.year}` : "More games";
     if (!on) return;
     segSelect($("hcGame"), hc.mode); segSelect($("hcYear"), hc.year);
@@ -3375,7 +3385,7 @@
   // a grid of buttons with no empty grey cells: 4 options make a 2×2, 6 a 3×2
   const gridCols = n => (n === 4 ? 2 : n % 3 === 0 ? 3 : n <= 3 ? n : 4);
   async function showHistPanel(on) {
-    $("histPanel").hidden = !on; document.querySelector("#tabMore .moregames").hidden = on;
+    $("histPanel").hidden = !on; showMoreList(!on);
     const T = GG.History.TOPICS[hp.topic];
     $("moreTitle").innerHTML = on ? `${T.title}<span class="beta">Beta</span>` : "More games";
     if (!on) return;

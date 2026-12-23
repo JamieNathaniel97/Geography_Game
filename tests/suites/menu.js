@@ -82,4 +82,26 @@ T.run(async () => {
     T.eq(`${d}: the Learning map loads`, GG.debug.geo.kind, d);
     T.check(`${d}: the timeline is shown`, !$("timeline").hidden);
   }
+  // More games: each game's settings open at the top, however far down the list it is (the user, 2026-12-23: Landmarks opened
+  // at the end); a choice in them leaves the page where it is; Back returns to the same place in the list
+  if ($("setup").hidden) $("menuBtn").click(); await W(300);
+  if ($("tabMore").hidden) { $("setupTabs").querySelector('[data-v="game"]').click(); await W(100); $("moreBtn").click(); await W(200); }
+  { const col = document.querySelector("#setup .mcol"), rows = [...document.querySelectorAll("#tabMore .mrow")].filter(b => b.dataset.topic || /^(hc|lk|sea|st|rv|isl|rg|ap)Open$/.test(b.id));
+    const late = [], lost = [];
+    for (const b of rows) {
+      col.scrollTop = 1e5; await W(60);
+      const was = col.scrollTop, name = b.querySelector("b").firstChild.textContent;
+      if (!was) { late.push(`${name}: the list doesn't scroll`); continue; }
+      b.click(); await W(250);
+      if (col.scrollTop > 0 || !document.querySelector("#tabMore .moregames").hidden) late.push(`${name}: ${Math.round(col.scrollTop)}px`);
+      $("moreBack").click(); await W(100);
+      if (Math.abs(col.scrollTop - was) > 1) lost.push(`${name}: ${Math.round(col.scrollTop)}, was ${Math.round(was)}`);
+    }
+    T.check(`More games: all ${rows.length} games' settings open at the top`, rows.length === 12 && !late.length, late.join("; "));
+    T.check("…and Back returns to the same place in the list", !lost.length, lost.join("; "));
+    document.querySelector('#tabMore [data-topic="landmarks"]').click(); await W(300);
+    col.scrollTop = 1e5; await W(60); const at0 = col.scrollTop;
+    $("hRegion").querySelector('[data-v="europe"]').click(); await W(300);
+    T.check("…a choice further down doesn't move the page", at0 > 0 && Math.abs(col.scrollTop - at0) < 2, `${at0} -> ${col.scrollTop}`);
+    $("hRegion").querySelector('[data-v="world"]').click(); await W(200); $("moreBack").click(); await W(100); }
 });
