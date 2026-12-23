@@ -1910,15 +1910,15 @@
     const v = k => +(/-v(\d+)$/.exec(k) || [0, -1])[1];
     return caches.open(ks.sort((a, b) => v(b) - v(a))[0]);
   }
-  async function offlineStatus(name) {
+  async function offlineStatus(name, list) { // (list: other files than Earth mode's, e.g. the landmarks' photos)
     const cache = await appCache(name); if (!cache) return { have: 0, total: 0, cache: false };
-    const files = await offlineFiles(); let have = 0;
-    for (const f of files) if (await cache.match(f)) have++;
+    const files = list || await offlineFiles(), kept = new Set((await cache.keys()).map(r => r.url.split("?")[0]));
+    const have = files.filter(f => kept.has(new URL(f, location.href).href)).length;
     return { have, total: files.length, cache: true };
   }
-  async function saveOffline(progress, name) {
+  async function saveOffline(progress, name, list) {
     const cache = await appCache(name); if (!cache) throw new Error("no offline cache");
-    const files = await offlineFiles(); let done = 0, i = 0, failed = 0;
+    const files = list || await offlineFiles(); let done = 0, i = 0, failed = 0;
     const worker = async () => {
       while (i < files.length) {
         const f = files[i++];

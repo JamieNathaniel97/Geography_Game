@@ -65,4 +65,9 @@ T.run(async () => {
   $("hStart").click(); await W(1500);
   const across = Math.min(m.w, m.h) / m.pxPerDeg();
   T.check("a battle is shown with the land around it (at least 10 degrees across)", across >= 10, across.toFixed(1) + " degrees");
+  // the points (the user's curve, 2026-12-22): 100 to 25 km, 99 just past it, never rising, 0 from 12,500 km
+  const sc = GG.History.score;
+  T.eq("points by distance (0, 25, 26, 100, 1,000, 5,000, 12,500, 20,000 km)", [0, 25, 26, 100, 1000, 5000, 12500, 20000].map(sc).join(" "), "100 100 99 96 70 28 0 0");
+  let falls = true; for (let d = 10; d < 20100; d += 10) if (sc(d) > sc(d - 10) || sc(d) < 0) falls = false;
+  T.check("…never more points further away, and never below 0", falls);
 });

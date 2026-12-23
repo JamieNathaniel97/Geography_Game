@@ -36,7 +36,7 @@ TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", "battles", "wrecks", "landmarks", "airports", "lakes", "hc",
          "timemachine", "earth", "pangea"]  # the tutorial demos (js/tutorial.js, js/tutorials.js): python tests/run.py demos
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "spin", "align", "sw", "perf", "uxport"]
+QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "spin", "align", "sw", "perf", "uxport"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "spin": 90, "align": 400, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "perf": 300, "maps": 600, "quakes": 60, "uxport": 200}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -267,6 +267,8 @@ def main():
     for s in names:
         if s == "demos":  # (one page per tutorial demo: Tutorial_clips.md)
             jobs += [(f"demos:{d}", "demos", {"demo": d}) for d in DEMOS]
+        elif s == "landmarks":  # (two pages, so they run side by side: every Easy landmark and the other checks; every Hard one)
+            jobs += [("landmarks", s, {}), ("landmarks:hard", s, {"level": "hard"})]
         elif s != "maps":
             jobs.append((s, s, {}))
     if a.full or a.maps or "maps" in names:

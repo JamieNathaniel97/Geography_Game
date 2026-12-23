@@ -3400,7 +3400,7 @@
     $("hEra").innerHTML = eras.map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join("");
     $("hKind").style.gridTemplateColumns = `repeat(${gridCols(T.kinds.length)}, 1fr)`;
     $("hEra").style.gridTemplateColumns = `repeat(${gridCols(eras.length)}, 1fr)`;
-    $("hLevelField").hidden = !T.levels;
+    $("hLevelField").hidden = !T.levels; photosLabel();
     $("hLevelHint").textContent = hp.level === "easy" ? "Famous" : "Obscure";
     H_FIELDS.forEach(([id, k]) => segSelect($(id), hp[k]));
     $("hPhotoBtn").hidden = !T.photo;
@@ -3421,6 +3421,29 @@
     $("hStart").disabled = n < GG.History.MIN;
     $("hGameHint").textContent += ` (${n} to choose from)`;
   }
+  // Landmarks: save every photo for offline (the user, 2026-12-22); without it, only the photos already seen are kept
+  const PHOTOS_MB = 43; // (data/landmarks, all of it)
+  let photosBusy = false;
+  async function photosLabel() {
+    $("hOffline").hidden = hp.topic !== "landmarks";
+    if (hp.topic !== "landmarks" || photosBusy) return;
+    const sub = $("hOfflineSub"), st = await GG.History.photoFiles().then(f => GG.Earth.offlineStatus(null, f)).catch(() => null);
+    if (photosBusy) return;
+    const all = st && st.cache && st.total && st.have === st.total;
+    $("hOffline").disabled = !!all;
+    sub.textContent = all ? "Saved: every photo works offline ✓" : st && st.have ? `${st.have} of ${st.total} saved (about ${Math.max(1, Math.round(PHOTOS_MB * (1 - st.have / st.total)))} MB to go)` : `Every landmark's photo, about ${PHOTOS_MB} MB`;
+  }
+  $("hOffline").onclick = async () => {
+    if (photosBusy) return;
+    if (!navigator.onLine) { toast("Connect to the internet to download the photos.", 2600); return; }
+    const sub = $("hOfflineSub"); photosBusy = true; $("hOffline").disabled = true;
+    let failed = 0, broke = false;
+    try { failed = (await GG.Earth.saveOffline((d, n) => { sub.textContent = `Downloading… ${d} of ${n}`; }, null, await GG.History.photoFiles())).failed; } catch (e) { broke = true; }
+    photosBusy = false; $("hOffline").disabled = false;
+    if (broke) sub.textContent = "Offline saving isn't available in this browser";
+    else if (failed) sub.textContent = `${failed} photos didn't download: tap to try again`;
+    else photosLabel();
+  };
   document.querySelectorAll("#tabMore [data-topic]").forEach(b => { b.onclick = () => { hp.topic = b.dataset.topic; showHistPanel(true); }; });
   H_FIELDS.forEach(([id, key]) => $(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (!b || b.disabled) return;
@@ -3477,6 +3500,7 @@
   // (Chrome limits watchers and history entries made without a tap, so a tap also puts one in.)
   const shown = id => $(id) && !$(id).hidden;
   function backStep() {
+    if (GG.Photo && GG.Photo.close()) return true; // (a photo, full screen)
     if (shown("pangea")) { GG.Pangea.close(); return true; }
     if (shown("stats")) { closeStats(); return true; }
     if (shown("results")) { $("reviewBtn").click(); return true; }
@@ -3491,6 +3515,7 @@
       else return false; // the main page: "Press back again to exit"
       return true;
     }
+    if (S.mode === "hist" && GG.History.back()) return true; // (the review: its map, its list, the summary)
     if (shown("inset")) { closeInset(); return true; }
     if (shown("layerPanel")) { GG.Earth.closePanel(); return true; }
     if (GG.TimeMachine && GG.TimeMachine.listOpen) { GG.TimeMachine.closeList(); return true; }

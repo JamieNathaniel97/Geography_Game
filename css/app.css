@@ -492,7 +492,54 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .histcard .hcrow { display: flex; gap: 8px; } .histcard .hcrow span:first-child { color: var(--muted); min-width: 90px; }
 .histchoices { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 /* the landmarks' photo game: the picture, without its name */
+.histphotobox { align-self: center; flex: none; max-width: 100%; min-width: 150px; min-height: 110px; padding: 0; border: 0; border-radius: 10px; background: var(--panel);
+  color: var(--muted); font: inherit; font-size: 14px; display: grid; place-items: center; touch-action: none; cursor: zoom-in; box-shadow: 0 4px 16px rgba(0,0,0,.18); }
+.histphotobox[hidden] { display: none; }
+.histphotobox span { padding: 12px; } .histphotobox img:not([hidden]) + span { display: none; }
 .histphoto { display: block; max-width: 100%; max-height: 28vh; margin: 0 auto; border-radius: 10px; object-fit: contain; flex: none; }
+.histphoto[hidden] { display: none; }
+/* the photo game: the photo folds to a strip at the bottom while guessing (.fold); then the map ends above the card (.split) */
+.histbar { pointer-events: none; } .histbar > *, .histbar .row > * { pointer-events: auto; } .histbar > .row { pointer-events: none; }
+.histbar.split .hcphoto img { height: 72px; object-fit: cover; }
+.histbar.fold .histphotobox { order: 1; overflow: hidden; max-height: 28vh; place-items: start center; }
+.histbar.folded { bottom: 0; } .histbar.folded .histphotobox { max-height: 60px; min-height: 60px; border-radius: 10px 10px 0 0; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) { .histbar.fold .histphotobox { transition: max-height .22s ease-out, min-height .22s ease-out; } }
+#mapwrap:has(> .histbar:is(.split, .fold):not([hidden])) .toast { bottom: auto; top: 118px; max-width: calc(100% - 24px); } /* (it was behind the photo) */
+.histphotobox:has(img:not([hidden])) { min-width: 0; }
+.hcphoto { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; touch-action: pan-y; }
+/* a photo, full screen (js/photoview.js) */
+.photoview { position: fixed; inset: 0; z-index: 200; background: #0b0f12; touch-action: none; overflow: hidden; user-select: none; -webkit-user-select: none; }
+.photoview[hidden] { display: none; }
+.photoview img { width: 100%; height: 100%; object-fit: contain; display: block; will-change: transform; }
+.photoview p { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 24px 16px calc(14px + env(safe-area-inset-bottom, 0px)); color: #fff; font-size: 14px;
+  text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.7)); pointer-events: none; }
+.photoview p[hidden] { display: none; }
+.photoview button { position: absolute; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; width: 48px; height: 48px; border-radius: 50%; border: 1px solid rgba(255,255,255,.4);
+  background: rgba(0,0,0,.6); color: #fff; font-size: 28px; line-height: 1; cursor: pointer; }
+/* the points just scored, in the middle of the map */
+.histpop { position: absolute; left: 50%; top: 45%; z-index: 7; transform: translate(-50%, -50%); pointer-events: none; text-align: center; padding: 12px 26px 14px; border-radius: 22px;
+  background: var(--panel); border: 1px solid var(--line); box-shadow: 0 10px 34px rgba(0,0,0,.28); color: var(--muted); font-size: 16px; font-weight: 600; }
+.histpop[hidden] { display: none; }
+.histpop b { display: block; font: 700 58px/1 var(--display); color: var(--bad); }
+.histpop.good b { color: var(--good); } .histpop.fair b { color: var(--ui-flash); }
+@media (prefers-reduced-motion: no-preference) { .histpop { animation: histpop 1.7s ease-out both; } }
+@keyframes histpop { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.5); } 14% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); } 24%, 78% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -75%) scale(1); } }
+/* the review: every answer and its score, then the map with the guesses */
+.histreview { position: absolute; inset: 0; z-index: 20; display: flex; flex-direction: column; background: var(--ui-bg); color: var(--fg); }
+.histreview[hidden] { display: none; }
+.histreview header { flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+.histreview header b { flex: 1; min-width: 0; text-align: center; font-size: 17px; }
+.histreview header .btn { min-height: 44px; }
+.histreview ol { flex: 1; min-height: 0; overflow-y: auto; margin: 0; padding: 8px 12px 20px; list-style: none; width: 100%; max-width: 640px; align-self: center; }
+.histreview li { border-bottom: 1px solid var(--line); }
+.histreview li button { width: 100%; display: flex; align-items: center; gap: 12px; padding: 9px 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.histreview li img, .histreview li i { flex: none; width: 54px; height: 54px; border-radius: 8px; object-fit: cover; background: var(--line); }
+.histreview li span { flex: 1; min-width: 0; } .histreview li small { display: block; color: var(--muted); font-size: 13.5px; }
+.histreview li strong { flex: none; min-width: 44px; text-align: right; font-size: 22px; color: var(--bad); }
+.histreview li strong.good { color: var(--good); } .histreview li strong.fair { color: var(--ui-flash); }
+.histbar .histrev { justify-content: flex-start; } .histbar .histrev[hidden] { display: none; } .histbar .histrev .btn { margin-left: 0; min-height: 44px; }
+.histbar .histrev #histRevPrev { margin-left: auto; }
 .histchoices button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 8px; font: inherit; font-weight: 500; }
 .histchoices button.good { background: var(--good); color: #fff; } .histchoices button.bad { background: var(--bad); color: #fff; }
 #histInput { font: inherit; font-size: 16px; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
