@@ -145,7 +145,7 @@
       // fewer repeats (the user, 2026-12-22): the ones never met first, then the ones met longest ago
       if (T.fresh) { const at = new Map(seenIds().map((id, i) => [id, i + 1])); rounds.sort((a, b) => (at.get(a.id) || 0) - (at.get(b.id) || 0)); }
       rounds = d3.shuffle(rounds.slice(0, cfg.length === "all" ? items.length : +cfg.length));
-      round = 0; total = 0; results = []; pics = new Map(); closeReview();
+      round = 0; total = 0; results = []; pics = new Map(); got = new Set(); closeReview();
       api.main.overlay = draw; api.main.noMarkers = true;
       $("histBar").hidden = false;
       newRound();
@@ -398,44 +398,50 @@
 
   const photoOf = x => `data/landmarks/${x.id}.avif`; // (loaded a round or two ahead; the offline cache keeps the ones seen)
   const pictureOf = x => (cfg.topic === "landmarks" ? photoOf(x) : (window.GG_PORTRAITS && window.GG_PORTRAITS[x.id]) || `data/people/${x.id}.webp`); // (the preview build carries them in the page)
-  // a picture fetched and decoded before it's needed, so it shows at once: a promise, kept while the game lasts
-  let pics = new Map();
+  // a picture fetched before it's needed, so it shows at once: a promise, kept while the game lasts. It waits for the file,
+  // never for decode(): that can hang for seconds while the page draws nothing, so the photo waited for a touch (2026-12-23)
+  let pics = new Map(), got = new Set();
   function ready(x) {
     if (!x || !x.img) return Promise.resolve();
     if (!pics.has(x.id)) {
-      const im = new Image(); im.src = pictureOf(x);
-      const p = im.decode().then(() => im); // (holding im keeps the decoded picture)
+      const im = new Image();
+      const p = new Promise((ok, no) => { im.onload = () => { got.add(x.id); ok(im); }; im.onerror = no; });
+      im.fetchPriority = "high"; // (before the map's detail, which a zoom asks for by the dozen)
+      im.src = pictureOf(x); if (im.decode) im.decode().catch(() => {}); // (decoding early only makes it quicker)
       pics.set(x.id, p); p.catch(() => { if (pics.get(x.id) === p) pics.delete(x.id); }); // (failed: the next ask tries again)
     }
     return pics.get(x.id);
   }
   function hidePhoto() { $("histPhotoBox").hidden = true; $("histPhoto").hidden = true; }
 
-  // ---------- the photo game's layout (the user, 2026-12-23: the photo covered half the globe). Two to try, with a switch:
-  // "above": the map ends where the photo (or the card) starts, so nothing covers it;
-  // "fold": the map keeps the whole screen, and the photo slides down to a strip when the map is dragged ----------
-  let lay = "above", folded = false;
-  try { if (localStorage.getItem("gg.hist.photolay") === "fold") lay = "fold"; } catch (e) { /* no storage */ }
+  // ---------- the photo game's layout (the user, 2026-12-23: the photo covered half the globe) ----------
+  // While guessing (.fold), the photo slides down to a strip when the map is dragged. The map ends where that strip starts,
+  // folded or not, so it doesn't jump, and its middle is about 2/5 of the way down. Then (.split) it ends above the answer's card
+  let folded = false;
   function layout() {
-    const bar = $("histBar"), map = $("map"), photo = phase !== "idle" && cfg.game === "photo", split = photo && (lay === "above" || phase !== "where"); // (the answer's card never covers the map)
-    bar.classList.toggle("split", split); bar.classList.toggle("fold", photo && !split); bar.classList.toggle("folded", photo && !split && folded);
-    $("histFold").hidden = !(photo && !split && phase === "where");
+    const bar = $("histBar"), map = $("map"), photo = phase !== "idle" && cfg.game === "photo", guess = photo && phase === "where", split = photo && !guess;
+    bar.classList.toggle("split", split); bar.classList.toggle("fold", guess); bar.classList.toggle("folded", guess && folded);
+    $("histFold").hidden = !guess;
     $("histFold").textContent = folded ? "Show photo" : "Hide photo"; $("histFold").setAttribute("aria-expanded", String(!folded));
-    $("histPhotoBox").setAttribute("aria-label", folded && !split ? "Show the photo" : "Look at the photo full screen");
-    $("histLay").hidden = !photo || phase === "done"; $("histLay").textContent = `Test layout: ${lay === "above" ? "A" : "B"} ⇄`;
-    const h = split && !bar.hidden && bar.offsetHeight ? `${Math.max(120, bar.offsetTop - 8)}px` : "";
+    $("histPhotoBox").setAttribute("aria-label", guess && folded ? "Show the photo" : "Look at the photo full screen");
+    // (STRIP: the folded photo's height, as in the CSS; 8: the bar's gaps)
+    const foot = guess ? $("mapwrap").clientHeight - STRIP - 8 - $("histFold").offsetHeight : bar.offsetTop;
+    const h = photo && !bar.hidden && bar.offsetHeight ? `${Math.max(120, foot - 8)}px` : "";
     if (map.style.height === h) return;
     // (the same place stays in the middle, at the same scale)
     const m = api.main, c = m.centre(), ppd = m.pxPerDeg();
     map.style.height = h; m.resize();
     m.lookAt(c[0], c[1], Math.min(m.w, m.h) * 0.9 / ppd, false); m.requestDraw();
   }
-  function fold(on) { if (folded === on || lay !== "fold" || phase !== "where" || cfg.game !== "photo") return; folded = on; layout(); }
+  const STRIP = 60;
+  function fold(on) { if (folded === on || phase !== "where" || cfg.game !== "photo") return; folded = on; layout(); }
   // the photo game's picture: never the last round's while this one loads; tries twice, then a tap tries again
   function showPhoto(x, tries = 0) {
     const here = () => phase === "where" && it() === x;
+    const show = () => { $("histPhoto").src = pictureOf(x); $("histPhoto").hidden = false; };
     $("histPhotoBox").hidden = false; $("histPhoto").hidden = true; $("histPhotoNote").textContent = "Loading the photo…";
-    ready(x).then(() => { if (!here()) return; $("histPhoto").src = pictureOf(x); $("histPhoto").hidden = false; }, () => {
+    if (got.has(x.id)) { show(); return; }
+    ready(x).then(() => { if (here()) show(); }, () => {
       if (!here()) return;
       if (tries < 1) setTimeout(() => { if (here()) showPhoto(x, tries + 1); }, 1200);
       else $("histPhotoNote").textContent = "The photo didn't load. Tap to try again.";
@@ -657,8 +663,7 @@
     $("histRevAll").onclick = () => reviewMap(-1);
     $("histRevPrev").onclick = () => revStep(-1);
     $("histRevNext").onclick = () => revStep(1);
-    // the photo game's two layouts: the switch between them, and folding the photo (its button, a swipe, or dragging the map)
-    $("histLay").onclick = () => { lay = lay === "above" ? "fold" : "above"; folded = false; try { localStorage.setItem("gg.hist.photolay", lay); } catch (e) { /* no storage */ } layout(); };
+    // folding the photo game's photo: its button, a swipe, or dragging the map
     $("histFold").onclick = () => fold(!folded);
     let from = null, swiped = false;
     $("map").addEventListener("pointerdown", e => { from = [e.clientX, e.clientY]; });
@@ -666,9 +671,9 @@
     $("map").addEventListener("wheel", () => fold(true), { passive: true });
     let y0 = null;
     $("histPhotoBox").addEventListener("pointerdown", e => { y0 = e.isPrimary ? e.clientY : null; swiped = false; });
-    $("histPhotoBox").addEventListener("pointermove", e => { if (y0 !== null && e.buttons && lay === "fold" && Math.abs(e.clientY - y0) > 24) { swiped = true; fold(e.clientY > y0); y0 = null; } });
+    $("histPhotoBox").addEventListener("pointermove", e => { if (y0 !== null && e.buttons && Math.abs(e.clientY - y0) > 24) { swiped = true; fold(e.clientY > y0); y0 = null; } });
     // (folded, a tap brings it back; the tap at the end of a swipe does nothing)
-    $("histPhotoBox").addEventListener("click", e => { if (swiped || (folded && lay === "fold")) { if (!swiped) fold(false); swiped = false; e.stopImmediatePropagation(); } });
+    $("histPhotoBox").addEventListener("click", e => { if (swiped || folded) { if (!swiped) fold(false); swiped = false; e.stopImmediatePropagation(); } });
     // the bar's height changes (a hint used up, a turned phone): the map follows
     if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(() => { if (api && phase !== "idle") layout(); })).observe($("histBar"));
     window.addEventListener("resize", () => { if (api && phase !== "idle") layout(); });

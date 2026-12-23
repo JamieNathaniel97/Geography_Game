@@ -601,6 +601,13 @@ PHOTO = {  # (None: no good free one, so none)
     "Colonia del Sacramento": "Colonia del Sacramento with ferry port.JPG",
     "Palacio Salvo": "2016 contrapicado del Palacio Salvo en Montevido.jpg",
     "Kokoda Track": "Kokoda track Papua New Guinea.JPG",
+    "CN Tower": "Toronto - ON - CN Tower bei Nacht2.jpg",
+    "Petronas Towers": "The Twins SE Asia 2019 (49171985716).jpg",
+    "Taipei 101": "Taipei Skyline 20220708.jpg",
+    "Old Havana": "Cuba 2013-01-31 (8596145750).jpg",
+    "Panama Canal": "08-130 Esclusas de Miraflores - Barco cruzando el canal.jpg",
+    "Victoria Harbour": "Hong Kong Harbour Night 2019-06-11.jpg",
+    "Chaco Culture National Historical Park": "Chaco Canyon - Pueblo Bonito kiva and ruins.JPG",
 }
 
 

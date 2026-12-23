@@ -1659,7 +1659,7 @@
         const tile = T.map.get(name);
         if (!tile) {
           T.map.set(name, { loading: true });
-          fetch(d.dir + name + ".json").then(r => r.json()).then(fc => {
+          fetch(d.dir + name + ".json", { priority: "low" }).then(r => r.json()).then(fc => {
             GG.fixWinding(GG.unpack(fc));
             fc.features.forEach(f => { f.c = T.byId.get(f.id) || null; });
             const gs = fc.features.map(f => f.geometry), box = coordBox(gs), cell = d.tiles.find(t => t[0] === name);
@@ -2274,7 +2274,8 @@
     if (!load) return null;
     const mine = (e = { name });
     T.tiles.set(name, e);
-    fetch(T.dir + name + ".json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(fc => {
+    // (low: a zoom asks for dozens at once, and the landmarks' photo waited behind them; the user, 2026-12-22)
+    fetch(T.dir + name + ".json", { priority: "low" }).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(fc => {
       GG.fixWinding(GG.unpack(fc));
       (fc.disputes || []).forEach(d => GG.fixWinding({ features: [{ geometry: d.geometry }] }));
       // each shape's cap (for the globe's culling) is the tile's: everything in it is within the cell

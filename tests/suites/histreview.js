@@ -4,6 +4,7 @@ T.run(async () => {
   const { $, W } = T;
   await T.ready();
   const m = GG.debug.main;
+  HTMLImageElement.prototype.decode = () => new Promise(() => {}); // (as on a phone whose decoding hangs: the photos must still come up)
   $("menuBtn").click(); await W(300); $("moreBtn").click(); await W(300);
   document.querySelector('#tabMore [data-topic="landmarks"]').click(); await W(600);
   for (const [id, v] of [["hGame", "photo"], ["hLevel", "easy"], ["hKind", "all"], ["hRegion", "world"], ["hLength", "10"]]) { $(id).querySelector(`[data-v="${v}"]`).click(); await W(250); }
@@ -15,10 +16,12 @@ T.run(async () => {
   T.eq("...and saving keeps them", [was.have, did.failed, now.have].join(), "0,0,3"); await caches.delete("test-photos");
   $("hStart").click(); await T.until(() => GG.History.active() && !$("histBar").hidden, 15000);
   const H = GG.History, want = [];
-  let late = 0, lazy = 0, pops = 0;
+  let late = 0, lazy = 0, pops = 0, longest = 0; const slow = [];
   for (let i = 0; i < 10; i++) {
     const x = H.current(), img = $("histPhoto");
-    if (!await T.until(() => !img.hidden && img.complete && img.naturalWidth > 0 && img.src.endsWith(`/${x.id}.avif`), 4000).catch(() => false)) late++;
+    const t0 = performance.now(), up = await T.until(() => !img.hidden && img.complete && img.naturalWidth > 0 && img.src.endsWith(`/${x.id}.avif`), 4000).catch(() => false);
+    if (!up) { late++; slow.push(`round ${i + 1} ${x.id}: ${$("histPhotoNote").textContent} ${img.hidden} ${img.complete} ${img.naturalWidth} ${img.src.split("/").pop()}`); }
+    longest = Math.max(longest, performance.now() - t0);
     if (i === 0) {
       $("histPhotoBox").click(); await W(150);
       T.check("a tap opens the photo full screen", GG.Photo.isOpen());
@@ -32,20 +35,20 @@ T.run(async () => {
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape" })); await W(100);
       T.check("Escape closes it, and the game is where it was", !GG.Photo.isOpen() && H.current() === x && H.active());
     }
-    if (i === 1) { // the photo's two layouts: A, the map ends above the photo; B, the photo folds to a strip
-      const box = id => $(id).getBoundingClientRect(), c0 = m.centre(), lay = l => { if (!$("histLay").textContent.includes(l)) $("histLay").click(); };
-      lay("A"); await W(100);
-      T.check("layout A: the photo doesn't cover the map", box("map").bottom <= box("histBar").top && m.h === $("map").clientHeight, `${box("map").bottom} ${box("histBar").top}`);
-      lay("B"); await W(400);
-      T.check("layout B: the map has the whole screen, and stays where it was", Math.abs(box("map").bottom - box("mapwrap").bottom) < 1 && d3.geoDistance(c0, m.centre()) < 0.02);
+    if (i === 1) { // the photo folds to a strip, and the map stays put
+      await W(900); // (the map has stopped moving into place)
+      const box = id => $(id).getBoundingClientRect(), c0 = m.centre(), h0 = m.h, mw = box("mapwrap");
+      const mid = (box("map").top + m.h / 2 - mw.top) / mw.height;
+      T.check("the middle of the map is about 2/5 of the way down", mid > 0.37 && mid < 0.45, mid.toFixed(3));
       const ev = (t, x, y) => $("map").dispatchEvent(new PointerEvent(t, { pointerId: 5, buttons: 1, clientX: x, clientY: y, bubbles: true }));
-      ev("pointerdown", 200, 300); ev("pointermove", 230, 300); await W(400);
-      T.check("...dragging the map folds the photo to a strip", box("histPhotoBox").height <= 61 && Math.abs(box("histPhotoBox").bottom - box("mapwrap").bottom) < 1, box("histPhotoBox").height);
-      $("histPhotoBox").click(); await W(400);
+      ev("pointerdown", 200, 300); ev("pointermove", 230, 300); await T.until(() => box("histPhotoBox").height <= 61, 4000);
+      T.check("dragging the map folds the photo to a strip", box("histPhotoBox").height <= 61 && Math.abs(box("histPhotoBox").bottom - mw.bottom) < 1, box("histPhotoBox").height);
+      T.check("...which covers none of the map", box("map").bottom <= box("histBar").top, `${box("map").bottom} ${box("histBar").top}`);
+      T.check("...and the map doesn't jump", m.h === h0 && d3.geoDistance(c0, m.centre()) < 0.02);
+      $("histPhotoBox").click(); await T.until(() => box("histPhotoBox").height > 100, 4000);
       T.check("...a tap on the strip brings it back, without opening it", box("histPhotoBox").height > 100 && !GG.Photo.isOpen(), box("histPhotoBox").height);
-      $("histFold").click(); await W(400); // (this round is played folded in B, the rest in A)
+      $("histFold").click(); await T.until(() => box("histPhotoBox").height <= 61, 4000); // (this round is played folded)
     }
-    if (i === 2 && $("histLay").textContent.includes("B")) { $("histLay").click(); await W(200); }
     const off = i % 2 ? 10 : 0; // (every other guess 10 degrees north or south of the place)
     const at = [x.ll[0], x.ll[1] + (x.ll[1] > 0 ? -off : off)];
     m.lookAt(at[0], at[1], 20, false); await W(120);
@@ -53,7 +56,7 @@ T.run(async () => {
     const s = +/\u2192 (\d+) points/.exec($("target").textContent)[1];
     if (!$("histPop").hidden && $("histPop").textContent.startsWith("+" + s)) pops++;
     if ($("histCard").querySelector('img[loading="lazy"]')) lazy++;
-    if (i < 3) T.check(`the answer's card doesn't cover the map (round ${i + 1}, layout ${$("histLay").textContent.includes("B") ? "B" : "A"})`, $("map").getBoundingClientRect().bottom <= $("histBar").getBoundingClientRect().top);
+    if (i < 3) T.check(`the answer's card doesn't cover the map (round ${i + 1})`, $("map").getBoundingClientRect().bottom <= $("histBar").getBoundingClientRect().top);
     want.push({ x, s });
     if (i === 0) {
       const mw = $("mapwrap").getBoundingClientRect(), r = $("histPop").getBoundingClientRect();
@@ -62,7 +65,7 @@ T.run(async () => {
     }
     $("histNext").click(); await W(150);
   }
-  T.eq("photos that came up without a touch", 10 - late, 10);
+  T.check("every photo came up without a touch", !late, `${slow.join(" | ")} (longest wait ${Math.round(longest)} ms)`);
   T.eq("no photo on a card waits to be loaded", lazy, 0);
   T.eq("rounds whose points popped up", pops, 10);
   T.check("the summary is up", !$("histEnd").hidden && !!$("histReviewBtn"));

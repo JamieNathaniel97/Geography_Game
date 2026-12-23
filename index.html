@@ -104,7 +104,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="apbig" id="apBig" hidden><div class="apbigname" id="apBigName"></div><div class="apbigsub" id="apBigSub"></div><div class="apbighint" id="apBigHint"></div><div class="apbiginput" id="apBigInput"></div></div>
     <!-- History games (js/history.js): Hint and Next, the 4 choices or the typing box, the card; the end summary -->
     <div class="histbar" id="histBar" hidden>
-      <button class="histphotobox" id="histPhotoBox" type="button" aria-label="Look at the photo full screen" hidden><img class="histphoto" id="histPhoto" alt="The landmark to find" draggable="false" hidden><span id="histPhotoNote"></span></button>
+      <button class="histphotobox" id="histPhotoBox" type="button" aria-label="Look at the photo full screen" hidden><img class="histphoto" id="histPhoto" decoding="sync" alt="The landmark to find" draggable="false" hidden><span id="histPhotoNote"></span></button>
       <div class="histcard" id="histCard" hidden></div>
       <div class="histchoices" id="histChoices" hidden></div>
       <input id="histInput" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" hidden>
@@ -115,7 +115,6 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="histreview" id="histReview" hidden></div>
     <div class="histpop" id="histPop" aria-hidden="true" hidden></div>
     <div class="histscore" id="histScore" hidden></div>
-    <button class="chip histlay" id="histLay" type="button" hidden></button>
     <button class="backbtn" id="reviewBar" type="button" hidden>‹ Back to menu</button>
     <div class="timeline" id="timeline" hidden>
       <button class="btn tlplay" id="tlPlay" type="button" aria-label="Play the timeline">▶</button>
