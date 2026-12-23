@@ -434,7 +434,9 @@
     const lo = size - k * b, hi = -k * a;
     return lo > hi ? [(lo + hi) / 2, (lo + hi) / 2] : [lo, hi];
   }
-  const LIFT = 0.13; // (the dark theme's land under the terrain: see liftLand)
+  // the dark theme's terrain: slopes light up in this colour (see shade); GLOW_N: how strongly
+  const GLOW = [216, 205, 172], GLOW_N = 2;
+  const GLOW_A = Uint8Array.from({ length: 256 }, (_, g) => Math.round(255 * (1 - (g / 255) ** GLOW_N))); // (a grey's light: its alpha)
   const COVER_GAP = 8, REACH = 0.4, REACH_GAP = 16; // (px; of the map's width; px: see constrain and reachBox)
 
   const p_scaled = (p, k) => { const out = new Path2D(); out.addPath(p, new DOMMatrix([k, 0, 0, k, 0, 0])); return out; };
@@ -566,15 +568,37 @@
       }
       this.requestDraw();
     }
-    // In the dark theme the land (already clipped to) is made a little lighter under the terrain, and the shading put on
-    // twice (shade): it can only darken, and on land that was nearly black it hardly showed.
-    shade(put) { put(); if (this.col.dark) put(); }
-    liftLand() {
-      if (!this.col.dark) return;
+    // The terrain put on the land (already clipped to): src, a canvas, by put(canvas). Light theme: the slopes darken it
+    // (multiply). Dark theme: they light it up, in GLOW; shadows on land that's nearly black hardly showed (the user,
+    // 2026-12-23). `lit`: the canvas is that light already (js/glraster.js, globeRelief and makeUSRelief make it so).
+    shade(src, put, lit) {
       const ctx = this.ctx;
-      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = LIFT; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      ctx.save();
+      if (!this.col.dark) { ctx.globalCompositeOperation = "multiply"; put(src); }
+      else if (lit) { ctx.globalCompositeOperation = "source-over"; put(src); }
+      else { // (land × grey, then the light added: the same sum)
+        const g = this.glowOf(src);
+        for (let i = 0; i < GLOW_N; i++) { ctx.globalCompositeOperation = "multiply"; put(src); ctx.globalCompositeOperation = "lighter"; put(g); }
+      }
       ctx.restore();
+    }
+    // the dark theme's terrain is bright where it's steep, and the borders were lost on it: a dark edge under them
+    underBorders(path, k) {
+      if (!this.col.dark || !this.terrain || !this.relief) return;
+      const ctx = this.ctx;
+      ctx.save(); ctx.strokeStyle = "rgba(8,16,18,.6)"; ctx.lineWidth = 2.4 / k; ctx.lineJoin = "round"; ctx.stroke(path); ctx.restore();
+    }
+    // a grey relief canvas the other way round, in GLOW: black where it's flat (kept with it; `still`: not since redrawn)
+    glowOf(src) {
+      let g = src.glow;
+      if (g && src.still) return g;
+      if (!g) g = src.glow = document.createElement("canvas");
+      if (g.width !== src.width || g.height !== src.height) { g.width = src.width; g.height = src.height; }
+      const c = g.getContext("2d");
+      c.globalCompositeOperation = "copy"; c.drawImage(src, 0, 0);
+      c.globalCompositeOperation = "difference"; c.fillStyle = "#fff"; c.fillRect(0, 0, g.width, g.height);
+      c.globalCompositeOperation = "multiply"; c.fillStyle = `rgb(${GLOW})`; c.fillRect(0, 0, g.width, g.height);
+      return g;
     }
     // the relief re-drawn into the flat map's own shape once, row by row (Patterson is cylindrical:
     // each map row is one latitude, and longitude runs evenly across)
@@ -587,7 +611,7 @@
         const sy = Math.max(0, Math.min(r.h - 1, Math.floor((90 - ll[1]) / 180 * r.h)));
         cx.drawImage(r.img, 0, sy, r.w, 1, 0, y, TW, 1);
       }
-      this.flatRelief = cv;
+      cv.still = true; this.flatRelief = cv;
     }
     // Terrain on one copy of the flat map. Zoomed out it uses the whole-world image; zoomed in it adds
     // sharper 512 px tiles for just the area on screen (loaded as needed). Both are stacked on a
@@ -595,26 +619,20 @@
     drawFlatRelief(dx) {
       const ctx = this.ctx, t = this.t, dpr = this.dpr, ox = t.x + dx;
       if (!this.glRelief && GG.glRaster && GG.glRaster.coming(this.reliefPic())) return; // (the graphics card is getting ready: a moment)
-      this.liftLand();
       if (this.glRelief) { // (drawn on the graphics card for the whole screen: this copy's part of it)
         const W = this.canvas.width, H = this.canvas.height;
         const x0 = Math.max(0, Math.floor(ox * dpr)), x1 = Math.min(W, Math.ceil((ox + this.BW * t.k) * dpr));
         const y0 = Math.max(0, Math.floor(t.y * dpr)), y1 = Math.min(H, Math.ceil((t.y + this.BH * t.k) * dpr));
         if (x1 <= x0 || y1 <= y0) return;
-        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
-        this.shade(() => ctx.drawImage(this.glRelief, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0));
+        ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+        this.shade(this.glRelief, c => ctx.drawImage(c, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0), true);
         ctx.restore();
         return;
       }
       if (!this.flatRelief) this.buildFlatRelief();
       const toMap = c => c.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * ox, dpr * t.y);
       const lvl = this.tileLevel();
-      ctx.globalCompositeOperation = "multiply";
-      if (!lvl) {
-        toMap(ctx); this.shade(() => ctx.drawImage(this.flatRelief, 0, 0, this.BW, this.BH));
-        ctx.globalCompositeOperation = "source-over";
-        return;
-      }
+      if (!lvl) { toMap(ctx); this.shade(this.flatRelief, c => ctx.drawImage(c, 0, 0, this.BW, this.BH)); return; }
       const W = this.canvas.width, H = this.canvas.height;
       if (!this.reliefLayer || this.reliefLayer.width !== W || this.reliefLayer.height !== H) {
         this.reliefLayer = document.createElement("canvas"); this.reliefLayer.width = W; this.reliefLayer.height = H;
@@ -643,13 +661,14 @@
       }
       rc.restore();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      this.shade(() => ctx.drawImage(this.reliefLayer, 0, 0));
-      ctx.globalCompositeOperation = "source-over";
+      this.shade(this.reliefLayer, c => ctx.drawImage(c, 0, 0));
     }
     // the terrain as a picture for js/glraster.js (the whole-world image and every tile level)
     reliefPic() {
       const r = this.relief;
-      return r.pic || (r.pic = { src: r.img, ver: 1, tiles: r.tiles ? { levels: r.tiles.gl } : null });
+      if (!r.pic) r.pic = { src: r.img, ver: 1, tiles: r.tiles ? { levels: r.tiles.gl } : null };
+      r.pic.glow = this.col.dark ? [...GLOW.map(v => v / 255), GLOW_N] : null;
+      return r.pic;
     }
     // sharpest tile level needed at this zoom, or null when the whole-world image is sharp enough
     tileLevel() {
@@ -693,12 +712,11 @@
     // only rebuilt when the screen needs a much sharper one.
     drawUSRelief() {
       const want = Math.min(3072, Math.round(this.BW * this.dpr * 2.5)), u = this.usRelief;
-      if (!u || u.geo !== this.geo || u.cv.width < want * 0.6) this.buildUSRelief(want);
-      if (!u || u.geo !== this.geo) return;
-      this.liftLand();
-      this.ctx.globalCompositeOperation = "multiply";
-      this.shade(() => this.ctx.drawImage(u.cv, 0, 0, this.BW, this.BH));
-      this.ctx.globalCompositeOperation = "source-over";
+      const mine = u && u.geo === this.geo && u.dark === this.col.dark;
+      if (!mine || u.want < want * 0.6) this.buildUSRelief(want);
+      if (!mine) return;
+      const k = this.BW / u.BW; // (the map's size since it was made)
+      this.shade(u.cv, c => this.ctx.drawImage(c, u.x0 * k, u.y0 * k, (u.x1 - u.x0) * k, (u.y1 - u.y0) * k), true);
     }
     async buildUSRelief(TW) {
       if (this.usReliefBusy) return;
@@ -712,7 +730,14 @@
     async makeUSRelief(TW) {
       const geo = this.geo;
       const flat = this.flat, BW = this.BW, BH = this.BH, r = this.relief;
-      const TH = Math.round(TW * BH / BW), sc = BW / TW;
+      const want = TW, dark = this.col.dark;
+      // the map's own box (0 to BW, 0 to BH) and the land past it that can be seen: the neighbours' runs on where the screen
+      // is taller, or as the map is moved (applyMode's limits), and the terrain used to stop at the box in a straight line
+      const b = d3.geoPath(flat).bounds({ type: "FeatureCollection", features: geo.f50 }), part = (v, lo, hi) => (isFinite(v) ? Math.max(lo, Math.min(hi, v)) : lo);
+      const mx = Math.max(BW * 0.08, (this.w / Math.min(1, this.h / BH) - BW) / 2), my = Math.max(BH * 0.06, (this.h * 1.1 - BH) / 2);
+      const x0 = -part(-b[0][0], 0, mx), y0 = -part(-b[0][1], 0, my), x1 = BW + part(b[1][0] - BW, 0, mx), y1 = BH + part(b[1][1] - BH, 0, my);
+      TW = Math.round(Math.min(TW * (x1 - x0) / BW, Math.sqrt(9e6 * (x1 - x0) / (y1 - y0)))); // (9 million pixels at most)
+      const TH = Math.round(TW * (y1 - y0) / (x1 - x0)), sc = (x1 - x0) / TW;
       const pause = () => new Promise(res => setTimeout(res, 0));
       const back = (x, y) => { // lon/lat under a map point, or null off the map (checked by projecting it again)
         const ll = flat.invert([x, y]);
@@ -725,7 +750,7 @@
       const G = 8, gw = Math.ceil(TW / G) + 1, gh = Math.ceil(TH / G) + 1, grid = new Array(gw * gh);
       for (let j = 0; j < gh; j++) {
         if (j % 24 === 0) { await pause(); if (this.geo !== geo) return; }
-        for (let i = 0; i < gw; i++) grid[j * gw + i] = back(i * G * sc, j * G * sc);
+        for (let i = 0; i < gw; i++) grid[j * gw + i] = back(x0 + i * G * sc, y0 + j * G * sc);
       }
       // the relief source: the sharpest tile level if there is one, else the whole-world image
       const tl = r.tiles && r.tiles.levels[r.tiles.levels.length - 1];
@@ -759,11 +784,11 @@
         sample = (lon, lat) => g[Math.min(rh - 1, Math.floor((90 - lat) / 180 * rh)) * rw + Math.min(rw - 1, Math.floor((lon + 180) / 360 * rw))];
       }
       const cv = document.createElement("canvas"); cv.width = TW; cv.height = TH;
-      const cx = cv.getContext("2d"), img = cx.createImageData(TW, TH), d = img.data;
+      const SL = 48, cx = cv.getContext("2d"), img = cx.createImageData(TW, SL), d = img.data; // (48 rows at a time)
       for (let y = 0; y < TH; y++) {
-        if (y % 48 === 0) { await pause(); if (this.geo !== geo) return; }
+        if (y % SL === 0) { if (y) cx.putImageData(img, 0, y - SL); await pause(); if (this.geo !== geo) return; }
         const j = Math.floor(y / G), fy = y / G - j;
-        for (let x = 0, i = y * TW * 4; x < TW; x++, i += 4) {
+        for (let x = 0, i = y % SL * TW * 4; x < TW; x++, i += 4) {
           const k = Math.floor(x / G), fx = x / G - k;
           const p00 = grid[j * gw + k], p10 = grid[j * gw + k + 1], p01 = grid[(j + 1) * gw + k], p11 = grid[(j + 1) * gw + k + 1];
           let lon, lat;
@@ -771,20 +796,22 @@
             lon = (p00[0] * (1 - fx) + p10[0] * fx) * (1 - fy) + (p01[0] * (1 - fx) + p11[0] * fx) * fy;
             lat = (p00[1] * (1 - fx) + p10[1] * fx) * (1 - fy) + (p01[1] * (1 - fx) + p11[1] * fx) * fy;
           } else {
-            const ll = back((x + 0.5) * sc, (y + 0.5) * sc);
+            const ll = back(x0 + (x + 0.5) * sc, y0 + (y + 0.5) * sc);
             if (!ll) { d[i + 3] = 0; continue; }
             lon = ll[0]; lat = ll[1];
           }
-          d[i] = d[i + 1] = d[i + 2] = sample(lon, lat); d[i + 3] = 255;
+          const g = sample(lon, lat);
+          if (dark) { d[i] = GLOW[0]; d[i + 1] = GLOW[1]; d[i + 2] = GLOW[2]; d[i + 3] = GLOW_A[Math.round(g)]; }
+          else { d[i] = d[i + 1] = d[i + 2] = g; d[i + 3] = 255; }
         }
       }
-      cx.putImageData(img, 0, 0);
+      cx.putImageData(img, 0, Math.floor((TH - 1) / SL) * SL);
       // keep the shading on the states only (not on Canada or Mexico, which are drawn as sea here)
       cx.globalCompositeOperation = "destination-in";
-      cx.setTransform(1 / sc, 0, 0, 1 / sc, 0, 0);
+      cx.setTransform(1 / sc, 0, 0, 1 / sc, -x0 / sc, -y0 / sc);
       cx.beginPath(); d3.geoPath(flat, cx)({ type: "FeatureCollection", features: this.geo.f50 }); cx.fill();
       if (this.geo !== geo) return;
-      this.usRelief = { geo, cv };
+      this.usRelief = { geo, cv, dark, want, BW, x0, y0, x1, y1 };
       this.requestDraw();
     }
 
@@ -793,7 +820,7 @@
     globeRelief(step) {
       const r = this.relief, g = this.globeState(), R = g.scale;
       // the same view as last time (a tap, a colour change): the same picture, kept (it took about 20 ms to make)
-      const key = g.rotate[0] + "," + g.rotate[1] + "," + R + "," + this.w + "," + this.h + "," + step;
+      const dark = this.col.dark, key = g.rotate[0] + "," + g.rotate[1] + "," + R + "," + this.w + "," + this.h + "," + step + dark;
       if (this.reliefCv && this.reliefKey === key && this.reliefFor === r) return this.reliefCv;
       this.reliefKey = key; this.reliefFor = r;
       const cw = Math.ceil(this.w / step), ch = Math.ceil(this.h / step);
@@ -827,7 +854,8 @@
             const bot = grey[rb + ua] + (grey[rb + ub] - grey[rb + ua]) * du;
             v = top + (bot - top) * dv;
           }
-          d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+          if (dark) { d[i] = GLOW[0]; d[i + 1] = GLOW[1]; d[i + 2] = GLOW[2]; d[i + 3] = GLOW_A[Math.round(v)]; }
+          else { d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255; }
         }
       }
       this.reliefCv.getContext("2d").putImageData(this.reliefImg, 0, 0);
@@ -1474,7 +1502,8 @@
           ctx.stroke(L.D ? L.D.coast : WF ? visible(WF.map(o => o.coast)) : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast);
           if (this.borders) {
             ctx.strokeStyle = col.border; ctx.lineWidth = 0.7 / t.k;
-            ctx.stroke(this.bordersOverride ? this.overridePath(P) : L.D ? L.D.borders : WF ? visible(WF.map(o => o.borders)) : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders);
+            const bp = this.bordersOverride ? this.overridePath(P) : L.D ? L.D.borders : WF ? visible(WF.map(o => o.borders)) : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders;
+            this.underBorders(bp, t.k); ctx.stroke(bp);
           }
           ctx.restore();
         }
@@ -1563,17 +1592,15 @@
         ctx.save(); ctx.clip(land);
         ctx.imageSmoothingEnabled = true;
         const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic()), old = !gr && !(GG.glRaster && GG.glRaster.coming(this.reliefPic()));
-        if (gr || old) this.liftLand();
-        ctx.globalCompositeOperation = "multiply";
-        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); this.shade(() => ctx.drawImage(gr, 0, 0)); ctx.restore(); }
-        else if (old) { const rl = this.globeRelief(this.moving ? 2.5 : 1); this.shade(() => ctx.drawImage(rl, 0, 0, this.w, this.h)); } // 0.4 resolution while spinning
+        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); this.shade(gr, c => ctx.drawImage(c, 0, 0), true); ctx.restore(); }
+        else if (old) this.shade(this.globeRelief(this.moving ? 2.5 : 1), c => ctx.drawImage(c, 0, 0, this.w, this.h), true); // 0.4 resolution while spinning
         ctx.restore();
       }
       ctx.lineJoin = "round";
       if (L.lakes) { const lk = lines(L.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
       ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(L.coast));
       if (this.wantLand) this.landNow = { key: L.key || L.level, copies: new Map([[0, { land, lakes: L.lakes ? lines(L.lakes) : null, coast: lines(L.coast) }]]) };
-      if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(L.borders)); }
+      if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; const bl = lines(L.borders); this.underBorders(bl, 1); ctx.stroke(bl); }
       if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();
