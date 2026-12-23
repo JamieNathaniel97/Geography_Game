@@ -434,6 +434,7 @@
     const lo = size - k * b, hi = -k * a;
     return lo > hi ? [(lo + hi) / 2, (lo + hi) / 2] : [lo, hi];
   }
+  const LIFT = 0.13; // (the dark theme's land under the terrain: see liftLand)
   const COVER_GAP = 8, REACH = 0.4, REACH_GAP = 16; // (px; of the map's width; px: see constrain and reachBox)
 
   const p_scaled = (p, k) => { const out = new Path2D(); out.addPath(p, new DOMMatrix([k, 0, 0, k, 0, 0])); return out; };
@@ -484,7 +485,7 @@
       this.col = { bg: v("--bg"), sea: v("--sea"), land: v("--land"), border: v("--border"), coast: v("--coast"),
         terr: v("--terr"), terr2: d3.color(v("--terr")).darker(0.45).formatHex(), good: v("--good"), bad: v("--bad"), goodSel: v("--good-sel"), badSel: v("--bad-sel"), flash: v("--flash"), marker: v("--marker"),
         panel: v("--panel"), fg: v("--fg"), halo: v("--halo"), off: v("--off"), sel: v("--sel"), capital: v("--capital"), unformed: v("--unformed"), reserve: v("--reserve"), hist: v("--hist"),
-        lakepart: v("--lakepart") };
+        lakepart: v("--lakepart"), dark: d3.lab(v("--land")).l < 50 };
     }
 
     // ----- size and projections -----
@@ -555,9 +556,25 @@
     setTerrain(on) {
       this.terrain = on;
       if (on && !this.relief) {
-        GG.loadRelief().then(r => { this.relief = r; this.requestDraw(); }).catch(() => { this.terrain = false; });
+        // (the picture didn't load: tried again, less and less often, while Terrain is on. It used to switch itself off
+        // without a word, the button still showing it on)
+        GG.loadRelief().then(r => { this.relief = r; this.reliefWait = 0; this.requestDraw(); }).catch(() => {
+          this.reliefWait = Math.min(60000, (this.reliefWait || 1000) * 2);
+          clearTimeout(this.reliefAgain);
+          this.reliefAgain = setTimeout(() => { if (this.terrain && !this.relief) this.setTerrain(true); }, this.reliefWait);
+        });
       }
       this.requestDraw();
+    }
+    // In the dark theme the land (already clipped to) is made a little lighter under the terrain, and the shading put on
+    // twice (shade): it can only darken, and on land that was nearly black it hardly showed.
+    shade(put) { put(); if (this.col.dark) put(); }
+    liftLand() {
+      if (!this.col.dark) return;
+      const ctx = this.ctx;
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = LIFT; ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+      ctx.restore();
     }
     // the relief re-drawn into the flat map's own shape once, row by row (Patterson is cylindrical:
     // each map row is one latitude, and longitude runs evenly across)
@@ -577,14 +594,15 @@
     // screen-sized layer first, then multiplied onto the map once, so the shading never doubles up.
     drawFlatRelief(dx) {
       const ctx = this.ctx, t = this.t, dpr = this.dpr, ox = t.x + dx;
-      if (!this.glRelief && GG.glRaster && GG.glRaster.coming()) return; // (the graphics card is getting ready: a moment)
+      if (!this.glRelief && GG.glRaster && GG.glRaster.coming(this.reliefPic())) return; // (the graphics card is getting ready: a moment)
+      this.liftLand();
       if (this.glRelief) { // (drawn on the graphics card for the whole screen: this copy's part of it)
         const W = this.canvas.width, H = this.canvas.height;
         const x0 = Math.max(0, Math.floor(ox * dpr)), x1 = Math.min(W, Math.ceil((ox + this.BW * t.k) * dpr));
         const y0 = Math.max(0, Math.floor(t.y * dpr)), y1 = Math.min(H, Math.ceil((t.y + this.BH * t.k) * dpr));
         if (x1 <= x0 || y1 <= y0) return;
         ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "multiply";
-        ctx.drawImage(this.glRelief, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0);
+        this.shade(() => ctx.drawImage(this.glRelief, x0, y0, x1 - x0, y1 - y0, x0, y0, x1 - x0, y1 - y0));
         ctx.restore();
         return;
       }
@@ -593,7 +611,7 @@
       const lvl = this.tileLevel();
       ctx.globalCompositeOperation = "multiply";
       if (!lvl) {
-        toMap(ctx); ctx.drawImage(this.flatRelief, 0, 0, this.BW, this.BH);
+        toMap(ctx); this.shade(() => ctx.drawImage(this.flatRelief, 0, 0, this.BW, this.BH));
         ctx.globalCompositeOperation = "source-over";
         return;
       }
@@ -625,7 +643,7 @@
       }
       rc.restore();
       ctx.setTransform(1, 0, 0, 1, 0, 0);
-      ctx.drawImage(this.reliefLayer, 0, 0);
+      this.shade(() => ctx.drawImage(this.reliefLayer, 0, 0));
       ctx.globalCompositeOperation = "source-over";
     }
     // the terrain as a picture for js/glraster.js (the whole-world image and every tile level)
@@ -677,14 +695,19 @@
       const want = Math.min(3072, Math.round(this.BW * this.dpr * 2.5)), u = this.usRelief;
       if (!u || u.geo !== this.geo || u.cv.width < want * 0.6) this.buildUSRelief(want);
       if (!u || u.geo !== this.geo) return;
+      this.liftLand();
       this.ctx.globalCompositeOperation = "multiply";
-      this.ctx.drawImage(u.cv, 0, 0, this.BW, this.BH);
+      this.shade(() => this.ctx.drawImage(u.cv, 0, 0, this.BW, this.BH));
       this.ctx.globalCompositeOperation = "source-over";
     }
     async buildUSRelief(TW) {
       if (this.usReliefBusy) return;
       this.usReliefBusy = true;
-      try { await this.makeUSRelief(TW); } finally { this.usReliefBusy = false; }
+      const geo = this.geo;
+      try { await this.makeUSRelief(TW); } finally {
+        this.usReliefBusy = false;
+        if (this.geo !== geo) this.requestDraw(); // (another map was opened meanwhile: its own is made now, not at the next touch)
+      }
     }
     async makeUSRelief(TW) {
       const geo = this.geo;
@@ -1538,11 +1561,12 @@
       // the terrain, kept to the land as drawn (blurred or coarser than the coast, it spilled out to sea)
       if (this.terrain && this.relief) {
         ctx.save(); ctx.clip(land);
-        ctx.globalCompositeOperation = "multiply";
         ctx.imageSmoothingEnabled = true;
-        const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic());
-        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(gr, 0, 0); ctx.restore(); }
-        else if (!(GG.glRaster && GG.glRaster.coming())) ctx.drawImage(this.globeRelief(this.moving ? 2.5 : 1), 0, 0, this.w, this.h); // 0.4 resolution while spinning
+        const gr = GG.glRaster && GG.glRaster.render(this, this.reliefPic()), old = !gr && !(GG.glRaster && GG.glRaster.coming(this.reliefPic()));
+        if (gr || old) this.liftLand();
+        ctx.globalCompositeOperation = "multiply";
+        if (gr) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); this.shade(() => ctx.drawImage(gr, 0, 0)); ctx.restore(); }
+        else if (old) { const rl = this.globeRelief(this.moving ? 2.5 : 1); this.shade(() => ctx.drawImage(rl, 0, 0, this.w, this.h)); } // 0.4 resolution while spinning
         ctx.restore();
       }
       ctx.lineJoin = "round";
