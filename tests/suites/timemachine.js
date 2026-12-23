@@ -128,7 +128,9 @@ T.run(async () => {
   await TM().setYear(1000); await tapAt([32, 39.5]);
   T.eq("a card opens in 1000", T.card(), "Byzantine Empire");
   T.check("the open card is above the bar", !over());
-  $("tmPlay").click(); await yearsOn(8);
+  T.check("paused, the state whose card is open is outlined", await T.until(() => TM().marked, 3000));
+  $("tmPlay").click(); { let n = 0, on = 0; const y0 = TM().year; while (TM().year < y0 + 12 && n < 400) { await W(25); n++; if (TM().marked) on++; }
+    T.check("while time runs it isn't, not even for a moment (it flashed)", on === 0 && n > 5, `${on} of ${n} looks`); }
   T.check("the card stays open and up to date while time runs", !$("learnCard").hidden && /Area in 10[0-9][0-9]/i.test($("lcMain").textContent));
   $("lcFold").click(); await yearsOn(8);
   T.check("folded, it stays folded while time runs", $("lcWrap").classList.contains("folded") && !$("learnCard").hidden && $("lcMain").offsetHeight === 0);
@@ -138,6 +140,9 @@ T.run(async () => {
   T.check("closed, it stays closed while time runs", TM().playing && $("learnCard").hidden);
   $("tmPlay").click();
   T.check("Pause stops it", !TM().playing);
+  await TM().follow("British Empire"); TM().play(false); await TM().setYear(1800); await tapAt([-1.5, 52.5]); await W(300);
+  T.check("one empire alone isn't outlined, with its card open", !$("learnCard").hidden && TM().rows.length > 0 && !TM().marked, T.card());
+  $("lcClose").click(); await TM().unfollow(); await W(300);
   // the borders move between years: part-way, the empire drawn is between its two shapes; at the end, exactly the new one
   const clock = performance.now.bind(performance), inked = () => { const c = TM().layer, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 128) n++; return n; };
   const at = async (from, to, f) => { // the picture a fraction f of the way from one year's borders to the other's

@@ -130,7 +130,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="timeline tmbar" id="tmBar" hidden>
       <button class="btn tlplay" id="tmPlay" type="button" aria-label="Play">▶</button>
       <div class="tlbody">
-        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="1066 or 44 BC" hidden aria-label="Year"><span id="tmEra"></span></div>
+        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="BC or AD" hidden aria-label="Year"><span id="tmEra"></span></div>
         <div class="tlrow">
           <button class="btn tlstep" id="tmPrev" type="button" aria-label="Previous change">‹</button>
           <input type="range" id="tmRange" min="0" max="1000" step="1" value="880" aria-label="Year">
@@ -374,7 +374,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <p class="hint2" id="tmWhichHint" aria-live="polite"></p></div>
         <div class="field" id="tmFrom"><span class="label">Start in</span>
           <div class="tmyears" id="tmYears"></div>
-          <input class="csearch" id="tmFromYear" type="text" inputmode="text" autocomplete="off" placeholder="Or type a year: 1066 or 44 BC" aria-label="Or type a year"></div>
+          <input class="csearch" id="tmFromYear" type="text" inputmode="text" autocomplete="off" placeholder="Or type a year (BC or AD)" aria-label="Or type a year"></div>
         <div class="tmfind" id="tmFind" hidden>
           <div class="tmchosen" id="tmChosen" hidden></div>
           <input class="csearch" id="tmSearch" type="search" placeholder="Search every state and empire" autocomplete="off" spellcheck="false" aria-label="Search every state and empire">

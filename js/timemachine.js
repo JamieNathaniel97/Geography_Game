@@ -139,6 +139,7 @@
     playing = !!on; acc = 0;
     $("tmPlay").textContent = on ? "❚❚" : "▶";
     $("tmPlay").setAttribute("aria-label", on ? "Pause" : "Play");
+    if (sel && api) api.main.requestDraw(); // (its outline goes, or comes back)
     if (!on) return;
     if (year >= lastYear()) { if (focus) rows = []; setYear(firstYear(), false, !!focus); }
     run();
@@ -286,6 +287,7 @@
   // (drawn through the zoom), on the globe until the view moves.
   // The layer is then cut to the land exactly as the map drew it (main.landNow: whichever coast this zoom has, less the
   // lakes), kept as a picture of its own (`mask`) for as long as the view stays.
+  let marked = false; // (the tapped state is outlined: for the tests)
   let layer = null, layerKey = "", mask = null, maskKey = "", pick = {};
   // the map's land as last drawn, on a canvas scaled by q and shifted: every copy of the world on screen (near the date line
   // the flat map shows two)
@@ -395,7 +397,10 @@
       cut(c);
       });
     }
-    const chosen = sel && !game && !moves.has(sel.p) ? rows.filter(r => r.p === sel.p) : [];
+    // (not while time runs: it went with every move of the borders and came back after it, a flash of bold outline (the user,
+    // 2026-12-23); nor with one empire alone, where it's plain which it is)
+    const chosen = sel && !game && !playing && !(focus && focus.parts.length === 1) && !moves.has(sel.p) ? rows.filter(r => r.p === sel.p) : [];
+    marked = chosen.length > 0;
     // the chosen state: solid, under the rest, and outlined on top: its borders, and the coast as far as it holds it
     // (the shapes run on out to sea, so the coast isn't in their own outline)
     if (chosen.length && pick.key !== key + sel.p + colOf(sel.p)) {
@@ -703,7 +708,7 @@
     follow: (...names) => { const list = names.map(n => allNames().find(x => x.name === n)); return list.every(Boolean) ? follow(list) : null; }, unfollow,
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
-    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold,
+    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; },
     get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
   };
 
