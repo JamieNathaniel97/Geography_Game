@@ -13,7 +13,7 @@ WINDOW = (5.5, 53.5, 15.5, 58.5)      # Denmark and its neighbours, with room fo
 DETAIL = (8.0, 54.5, 15.3, 57.8)      # where the high-resolution shoreline was downloaded
 POP_SOURCE, POP_YEAR, TOTAL = "Statistics Denmark, 1 January 2026 (FOLK1A)", "2026", 6025603
 FLAGS = "no-flags"                    # (the downloaded "flags" are the regions' logos: none shown)
-INSETS = [dict(codes=["84"], box=(14.6, 54.95, 15.25, 55.35), to=(11.55, 57.05), part_box=True)]
+INSETS = [dict(codes=["84"], box=(14.66, 54.92, 15.2, 55.32), to=(11.56, 57.02), part_box=True, pad=0.05)]  # (between Læsø and Anholt, clear of both, 2026-12-22)
 CAP_LL = {"Hillerød": [12.300, 55.928], "Sorø": [11.561, 55.432], "Viborg": [9.402, 56.453], "Vejle": [9.533, 55.709]}
 
 R = "Region"
