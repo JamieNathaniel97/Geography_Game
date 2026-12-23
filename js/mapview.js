@@ -1401,6 +1401,7 @@
       const Wk = this.BW * t.k;
       // the terrain, drawn once for the whole screen on the graphics card (js/glraster.js), if it can be
       this.glRelief = this.terrain && this.relief && this.wrap && GG.glRaster ? GG.glRaster.render(this, this.reliefPic()) : null;
+      if (this.wantLand) this.landNow = { key: D ? null : W ? W.sig : "50m" + (cull ? "+" : ""), copies: new Map() };
       this.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < this.w).forEach(dx => { // only copies on screen
         ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
         // the part of the base map on screen for this copy
@@ -1417,7 +1418,7 @@
         for (const L of layers) {
           ctx.save(); side(L);
           const relief = this.terrain && this.relief && (this.wrap || this.style.fit);
-          const land = relief ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
+          const land = relief || this.wantLand ? new Path2D() : null; // (all the land drawn: the terrain is kept to it, and the time machine's states)
           const keep = p => { if (land) land.addPath(p); };
           L.groups.forEach((ps, c) => {
             ctx.fillStyle = c;
@@ -1436,6 +1437,8 @@
             if (this.wrap) this.drawFlatRelief(dx); else this.drawUSRelief();
             ctx.restore();
           }
+          if (this.wantLand) this.landNow.copies.set(dx, { land, lakes: P.lakes && !WF ? (cull ? visible(P.pieces.lakes) : P.lakes) : null,
+            coast: WF ? visible(WF.map(o => o.coast)) : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast });
           ctx.restore();
         }
         ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
@@ -1465,6 +1468,9 @@
         this.drawHistory(ctx, t.k);
       });
     }
+    // The land as it was last drawn, for a layer that has to end exactly at the coast on screen (the time machine's states;
+    // it sets `wantLand`): landNow = { key (which level of detail), copies: Map(the copy's offset -> { land, lakes (water on
+    // it, where the level doesn't cut them out), coast: Path2Ds, in the flat map's own units or the globe's pixels }) }
     // What the globe draws now: "full" (the 1:50m map), "mid" (geo.js, GG.midLevel) or "light" (the 1:110m map). Full
     // whenever it stands still or is zoomed in (k >= 4: only a small part is drawn); while it spins, the level picked as
     // the gesture began (spinLevel); light only while the splash covers the map (keeps it smooth) and until the middle level is
@@ -1527,7 +1533,7 @@
         const c = this.fillFor(f); if (!groups.has(c)) groups.set(c, []);
         if (cull) piecesOf(f).forEach(o => { if (inView(o)) groups.get(c).push(o); }); else groups.get(c).push(f);
       });
-      const land = this.terrain && this.relief ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
+      const land = this.wantLand || (this.terrain && this.relief) ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
       groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
       // the terrain, kept to the land as drawn (blurred or coarser than the coast, it spilled out to sea)
       if (this.terrain && this.relief) {
@@ -1542,6 +1548,7 @@
       ctx.lineJoin = "round";
       if (L.lakes) { const lk = lines(L.lakes); ctx.fillStyle = col.sea; ctx.fill(lk); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5; ctx.stroke(lk); }
       ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(L.coast));
+      if (this.wantLand) this.landNow = { key: L.key || L.level, copies: new Map([[0, { land, lakes: L.lakes ? lines(L.lakes) : null, coast: lines(L.coast) }]]) };
       if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; ctx.stroke(lines(L.borders)); }
       if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);

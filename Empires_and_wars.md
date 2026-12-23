@@ -59,6 +59,16 @@ Candidates, each checked for licence before use:
     with the first era; each era file is 12–1,100 KB raw.
   - **Later, if needed:** a coarser set of arcs for the zoomed-out world view, loaded first.
   - The prototype's 31 MB was taken out of the branch's history before merging, so it never reached main.
+- **Coasts (done 2026-12-23, v118):** Cliopatria's own coast stops short of the sea (13% of today's coast is more than
+  3 km outside it) and leaves out headlands and islands, and the app cut the states to its crudest land outline.
+  1. **The build carries every shape to the sea and a little past it** (`tools/coast.py`, whose top lists the rules):
+     neighbours share the gap, land nobody held stays empty, an island goes with the state shown on it or the nearest
+     land of its present-day country. Needs `pip install scipy`.
+  2. **The app cuts the states to the land exactly as it has drawn it**, at every zoom (`landNow` in `js/mapview.js`).
+     A tap on the sea is a tap on the sea.
+  3. **Countries of 1914 / 1938 / 1960** take the same shapes, cut to the 1:50m land that game draws.
+  - **Cost:** 1.53 MB compressed (was 1.21 MB). Small islands far out that the source leaves out (Ulleungdo,
+    Hachijojima) stay empty.
 - **Accuracy:** the card says how precise each border is ("approximate before 1500", historical-basemaps' BORDERPRECISION field). Nomadic and contested lands are drawn as fuzzy-edged areas, not hard lines.
 
 ---
