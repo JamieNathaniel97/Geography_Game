@@ -205,6 +205,26 @@ T.run(async () => {
     T.check("one taken off: two are followed", await T.until(() => TM().following && TM().following.parts.length === 2 && TM().playing, 8000) && $("tmPicker").hidden);
     TM().play(false); $("tmFollow").click(); await W(200); await which("all"); $("tmYears").querySelector('[data-v="800"]').click(); $("tmStart").click(); await W(600);
     T.check("All empires from the chooser: everything, in the year picked", !TM().following && TM().year === 800 && TM().rows.length > 30 && $("tmKey").hidden && $("tmPicker").hidden); }
+  // names keep still: the British Empire's is on Britain, with others on its lands elsewhere, and a border that changes
+  // doesn't move a name off a spot its state still holds
+  { const named = (re, c) => TM().names.filter(q => q.on && re.test(q.text) && (!c || q.cont === c)), spotOf = q => q.next || q.ll;
+    const near = (q, ll) => q && d3.geoDistance(spotOf(q), ll) < 0.06;
+    m.setMode("flat"); m.lookAt(40, 30, 150, false); await TM().setYear(1914); await W(1500);
+    T.check("1914: the British Empire is named on Britain", near(named(/^British Empire$/)[0], [-1.8, 52.8]));
+    T.check("…and in Asia and Africa", named(/^British/, "AS").length > 0 && named(/^British/, "AF").length > 0, TM().names.filter(q => q.on).map(q => q.text).join(", "));
+    T.check("the names have faded in, and the map is still again", await T.until(() => TM().names.filter(q => q.on).every(q => q.a === 1 && !q.from), 4000));
+    m.lookAt(-75, 0, 120, false); await TM().setYear(1750); await W(1000);
+    T.check("1750: the Spanish Empire has its name in the Americas too", named(/^Spanish Empire$/).some(q => /A$/.test(q.cont)));
+    m.lookAt(15, 48, 50, false); await TM().setYear(1000); await W(600);
+    let was = new Map(), moved = 0, off = 0, n = 0; const who = {};
+    for (const y of idx.changes.filter(v => v > 1000 && v <= 1400)) {
+      await TM().setYear(y); await W(60);
+      const cur = new Map(TM().names.filter(q => q.on).map(q => [q, spotOf(q)]));
+      for (const [q, ll] of cur) { n++; if (was.has(q) && d3.geoDistance(was.get(q), ll) > 0.005) { moved++; who[q.text] = (who[q.text] || 0) + 1; } if (!TM().rowsAt(ll).some(r => r.p === q.p)) off++; }
+      was = cur;
+    }
+    T.check("1000 to 1400: hardly a name moves", n > 500 && moved < n * 0.02, `${moved} moves in ${n} names shown: ${Object.entries(who).map(e => e.join(" ")).join(", ")}`);
+    T.check("…and each is on its own state's land", off === 0, `${off} off it`); }
   // the list and its search (accents and capitals don't matter), and the card's button
   $("tmFollow").click(); await W(200);
   T.check("the list has the featured empires", picks().length > 35 && picks().includes("Inca Empire") && !picks().includes("Kingdom of Benin"), picks().length);

@@ -133,7 +133,9 @@
     let done = false;
     for (const [p, m] of moves) if (now >= m.t0 + m.ms) { moves.delete(p); done = true; }
     if (moves.size || done) { drawn++; api.main.requestDraw(); }
-    if (playing || moves.size) { clock = requestAnimationFrame(tick); }
+    const fading = now < namesBusy; // (names on their way in, out or along: see "names")
+    if (fading && !moves.size && !done) api.main.requestDraw();
+    if (playing || moves.size || fading) { clock = requestAnimationFrame(tick); }
   }
   function play(on) {
     playing = !!on; acc = 0;
@@ -418,26 +420,129 @@
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
     }
-    // names: the states big enough on screen to hold one (not in a game that asks for them)
-    if (game && !game.names) return;
-    ctx.font = "600 11px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.lineJoin = "round";
-    for (const r of rows) {
-      // (its size on screen, from its area: near enough, and much quicker than measuring its outline)
-      let a = r.a * (main.pxPerDeg() / RAD / 6371) ** 2 * 1.4; if (a < 900) continue;
-      const m = moves.get(r.p); if (m && !m.F && ease(m, now) < 0.6) continue; // (a new state: named once it's there)
-      if (!r.c) r.c = d3.geoCentroid(r.g);
-      const p = pt(r.c); if (!p) continue;
-      a *= flat ? 1 / Math.cos(Math.min(75, Math.abs(r.c[1])) * RAD) / 1.4 : Math.cos(d3.geoDistance(r.c, main.centre())) / 1.4;
-      if (a < 1800) continue;
-      const name = strip(idx.polities[r.p].n);
-      if (ctx.measureText(name).width > Math.sqrt(a) * 1.6) continue;
-      ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.85)"; ctx.strokeText(name, p[0], p[1]);
-      ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
-    }
+    // names (not in a game that asks for them): see "names" below
+    if (!(game && !game.names)) drawNames(ctx, pt, main, dark, flat, now);
   }
   // how far a move has got, 0-1 (short ones evenly, so one runs into the next)
   const ease = (m, now) => { const x = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); return m.ms < 600 ? x : d3.easeCubicInOut(x); };
+
+  // ---------- names: each stays put for as long as it can ----------
+  // They used to sit at the exact middle of a state's land, so every change of a border moved them. Now a state's name has a
+  // spot well inside its largest piece of land and keeps it until the state loses that spot, or the spot becomes a mere
+  // corner of a state grown much larger. The colonial powers and a few others are named on their homeland; land on another
+  // continent far from there has the name again, on the main land there (the user, 2026-12-24: the British Empire on
+  // Britain, then in Asia, Africa...). A short way to a new spot is a slow glide, a long one a fade out and in. Two names
+  // never lie across each other: the larger state's shows, with the one already there favoured.
+  const HOMES = [[/^British|England|United Kingdom|Great Britain/, [-1.8, 52.8]], [/French|France/, [2.5, 46.8]], [/Spanish|Spain|Castile/, [-3.8, 40]],
+    [/Portug|Estado Novo/, [-8, 39.8]], [/Dutch|Netherlands|Batavian/, [5.6, 52.2]], [/Denmark/, [9.3, 56]], [/^German Empire|Nazi Germany/, [10.5, 51]],
+    [/Kingdom of Italy|Italian/, [12.7, 42.8]], [/Japan/, [138, 36]], [/^(Western )?Roman /, [12.7, 42.6]], [/Eastern Roman|Byzantine|Ottoman/, [32, 39.5]],
+    [/^Russian|Soviet/, [40, 56]], [/United States of America/, [-98, 39.5]]];
+  const FAR = 25 * RAD, GLIDE = 12 * RAD, FADE = 350; // (another continent's name is this far from home; the longest glide; ms)
+  // which continent a point is on, roughly: enough to sort an empire's lands
+  const continent = ([x, y]) => (x < -30 ? (y > (x < -77 ? 8 : 12) ? "NA" : "SA") : (x > 112 && y < -10) || (x > 131 && y < 0) || (x > 150 && y < 25) ? "OC"
+    : y < 36 && x < (y > 28 ? 33 : y > 12 ? 43 : 52) ? "AF" : y > (x > 27 ? 41 : 35) && x < 50 ? "EU" : "AS");
+  // how much room a name has at a point of a polygon: how far the border is (degrees), sideways counting half, as names are wide
+  const roomAt = (o, [x, y]) => { let d = 1e9; for (const [px, py] of o.edge) { const q = ((px - x) * o.cos / 2) ** 2 + (py - y) ** 2; if (q < d) d = q; } return Math.sqrt(d); };
+  let lands = new Map(); // a polygon, by its arcs -> { poly, box, area (km2), cont, edge, cos, spots }
+  function landOf(row, n) {
+    const key = row.keys[n]; let o = lands.get(key); if (o) return o;
+    if (lands.size > 4000) lands = new Map();
+    const poly = row.g.coordinates[n], ring = poly[0], box = boxOf(ring), mid = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+    let s = 0, cx = 0, cy = 0;
+    for (let i = 1; i < ring.length; i++) { const [x0, y0] = ring[i - 1], [x1, y1] = ring[i], q = (x0 - mid[0]) * (y1 - mid[1]) - (x1 - mid[0]) * (y0 - mid[1]); s += q; cx += q * (x0 + x1 - 2 * mid[0]); cy += q * (y0 + y1 - 2 * mid[1]); }
+    const cos = Math.cos(mid[1] * RAD), c = s ? [mid[0] + cx / s / 3, mid[1] + cy / s / 3] : mid;
+    o = { poly, box, area: Math.abs(s) / 2 * cos * 12364, cont: continent(c), c, cos, edge: poly.flatMap((g, i) => (i && g.length < 12 ? [] : sample(g, i ? 40 : 300))) };
+    lands.set(key, o); return o;
+  }
+  // the spots of a polygon a name could have, each with how good it is: its room, less a little for being off the middle
+  function spotsOf(o) {
+    if (o.spots) return o.spots;
+    const [w, s, e, n] = o.box, out = [], size = Math.hypot((e - w) * o.cos, n - s) || 1;
+    const add = ll => { if (inPoly(o.poly, ll)) { const room = roomAt(o, ll); out.push({ ll, room, v: room * (1 - 0.6 * Math.hypot((ll[0] - o.c[0]) * o.cos, ll[1] - o.c[1]) / size) }); } };
+    for (let i = 0; i < 14; i++) for (let j = 0; j < 12; j++) add([w + (e - w) * (i + 0.5) / 14, s + (n - s) * (j + 0.5) / 12]);
+    add(o.c); if (!out.length) out.push({ ll: o.c, room: 0, v: 0 });
+    return (o.spots = out.sort((a, b) => b.v - a.v));
+  }
+  const within = (o, ll) => inBox(o.box, ll) && inPoly(o.poly, ll);
+  const names = new Map(); // "polity:continent" -> { p, text, ll (its spot), from, t0 (a glide), next (its spot after a fade), a (0-1), on, gone, area, at }
+  let placed = null, placedAt = 0, namesBusy = 0;
+  const landAt = (rec, now) => { // where it is now
+    const x = (now - rec.t0) / 900; if (!rec.from || x >= 1) { rec.from = null; return rec.ll; }
+    const e = d3.easeCubicInOut(Math.max(0, x)); return [rec.from[0] + (rec.ll[0] - rec.from[0]) * e, rec.from[1] + (rec.ll[1] - rec.from[1]) * e]; };
+  function moveName(rec, ll, now) {
+    const at = rec.next ? rec.ll : landAt(rec, now); rec.next = null;
+    if (still.matches || !rec.a) { rec.ll = ll; rec.from = null; } else if (d3.geoDistance(at, ll) < GLIDE) { rec.from = at; rec.ll = ll; rec.t0 = now; } else { rec.ll = at; rec.from = null; rec.next = ll; }
+  }
+  // the names' spots, for the states on the map now
+  function placeNames(scale, now) {
+    const by = byPolity(rows), kept = new Set(), min = 600 / scale; // (smaller than any name needs)
+    for (const [p, rs] of by) {
+      const total = rs.reduce((q, r) => q + r.a, 0); if (total < min) continue;
+      const text = strip(idx.polities[p].n), all = rs.flatMap(r => r.q.map((_, n) => landOf(r, n))), parts = new Map();
+      for (const o of all) { const q = parts.get(o.cont); if (q) { q.area += o.area; if (o.area > q.main.area) q.main = o; q.list.push(o); } else parts.set(o.cont, { cont: o.cont, area: o.area, main: o, list: [o] }); }
+      const h = HOMES.find(([re]) => re.test(text)), home = h && all.find(o => within(o, h[1])), first = home ? home.cont : [...parts.values()].sort((a, b) => b.area - a.area)[0].cont;
+      const over = rows.filter(r => r.p !== p && r.a < total); // (drawn on top: a name of a group of states isn't put on one of its members)
+      const free = ll => !over.some(r => holds(r, ll));
+      let homeAt = null;
+      for (const q of [...parts.values()].sort((a, b) => (b.cont === first) - (a.cont === first))) {
+        const isHome = q.cont === first; if (!isHome && q.area < min) continue;
+        const key = p + ":" + q.cont; let rec = names.get(key), ll = null;
+        if (isHome && home) ll = h[1];
+        else {
+          const now1 = rec && (rec.next || rec.ll), here = now1 && q.list.find(o => within(o, now1)), spots = spotsOf(q.main);
+          const top = spots[0].v, open = spots.filter(s => s.v >= 0.5 * top && free(s.ll));
+          if (here && roomAt(here, now1) >= 0.3 * top && (free(now1) || (isHome && !open.length))) ll = now1;
+          else if (open.length) { // the best, or if it has to move, the nearest good one
+            const best = open[0].v, good = rec ? open.filter(s => s.v >= 0.75 * best) : open;
+            ll = rec ? good.reduce((a, b) => (d3.geoDistance(b.ll, now1) < d3.geoDistance(a.ll, now1) ? b : a)).ll : open[0].ll;
+          } else if (isHome) ll = spots[0].ll; else continue; // (its members there have their own names)
+        }
+        if (isHome) homeAt = ll; else if (d3.geoDistance(homeAt, ll) < FAR) continue;
+        if (!rec) {
+          // a state that carries on from one that ended (the Roman Republic, then the Empire) takes over its name's spot
+          const col = idx.polities[p].col, E = empireOf.get(p);
+          const old = [...names].find(([, o]) => !by.has(o.p) && !o.gone && (idx.polities[o.p].col === col || o.text === text || (E && E.pol.includes(o.p))) && q.list.some(l => within(l, o.ll)));
+          if (old) { names.delete(old[0]); rec = old[1]; rec.p = p; rec.text = text; if (!(isHome && home) && free(rec.ll)) ll = rec.next || rec.ll; } else rec = { ll, from: null, next: null, t0: 0, a: 0, on: false, at: now };
+          rec.text = text; rec.p = p; names.set(key, rec);
+        }
+        const aim = rec.next || rec.ll; if (aim[0] !== ll[0] || aim[1] !== ll[1]) moveName(rec, ll, now);
+        rec.gone = false; rec.cont = q.cont; rec.area = isHome ? total : q.area; kept.add(key);
+      }
+    }
+    for (const [key, rec] of names) if (!kept.has(key)) { if (rec.a > 0) rec.gone = true; else names.delete(key); }
+  }
+  function drawNames(ctx, pt, main, dark, flat, now) {
+    const scale = (main.pxPerDeg() / RAD / 6371) ** 2; // (px2 to a km2)
+    if (placed !== rows || Math.abs(scale / placedAt - 1) > 0.1) { placed = rows; placedAt = scale; placeNames(scale, now); }
+    ctx.save();
+    ctx.font = "600 11px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round"; ctx.lineWidth = 3;
+    const list = [];
+    for (const [key, rec] of names) {
+      const ll = landAt(rec, now), xy = pt(ll); if (!xy) { if (rec.gone) names.delete(key); continue; }
+      // (its size on screen, from its area: near enough, and much quicker than measuring its outline; one that shows stays until well under it)
+      const a = rec.area * scale * (flat ? 1 / Math.cos(Math.min(75, Math.abs(ll[1])) * RAD) : Math.cos(d3.geoDistance(ll, main.centre()))) * (rec.on ? 1.5 : 1), m = moves.get(rec.p);
+      const w = ctx.measureText(rec.text).width, want = !rec.gone && a >= 1800 && w <= Math.sqrt(a) * 1.6 && !(m && !m.F && !rec.on && ease(m, now) < 0.6); // (a new state: named once it's there)
+      list.push({ key, rec, xy, w, want, v: rec.area * (rec.on ? 4 : 1) });
+    }
+    list.sort((p, q) => q.v - p.v);
+    const taken = []; let busy = false;
+    for (const { key, rec, xy, w, want } of list) {
+      const pad = rec.on ? 0 : 4;
+      const on = want && !taken.some(q => (Math.abs(q.xy[0] - xy[0]) < (q.w + w) / 2 + pad && Math.abs(q.xy[1] - xy[1]) < 12 + pad) || (q.rec.text === rec.text && q.rec.cont === rec.cont));
+      if (on) taken.push({ xy, w, rec });
+      rec.on = on;
+      const goal = on && !rec.next ? 1 : 0, dt = Math.min(50, now - rec.at); rec.at = now;
+      rec.a = still.matches ? goal : goal > rec.a ? Math.min(1, rec.a + dt / FADE) : Math.max(goal, rec.a - dt / FADE);
+      if (!rec.a && rec.next) { rec.ll = rec.next; rec.next = null; busy = true; }
+      if (rec.a !== goal || rec.from) busy = true;
+      if (!rec.a) { if (rec.gone) names.delete(key); continue; }
+      ctx.globalAlpha = rec.a;
+      ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.85)"; ctx.strokeText(rec.text, xy[0], xy[1]);
+      ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(rec.text, xy[0], xy[1]);
+    }
+    ctx.restore();
+    if (busy) { namesBusy = now + 100; run(); }
+  }
 
   // ---------- tapping: the smallest state under the finger ----------
   function rowsAt(ll) {
@@ -606,9 +711,9 @@
     b.classList.toggle("on", on); if (choice.which === "some") b.setAttribute("aria-pressed", on); else b.removeAttribute("aria-pressed"); });
   // the list: the featured empires in date order, or every state whose name matches the search
   const plain = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  let names = null;
+  let nameList = null;
   function allNames() {
-    if (names) return names;
+    if (nameList) return nameList;
     const featured = empires ? empires.filter(E => E.pol.length).map(E => ({ name: E.n, pols: E.pol, own: E.own, top: true, years: E.years })) : [];
     const has = new Set(featured.map(o => plain(o.name)));
     const parent = new Set(idx.polities.filter(P => P.n[0] === "(").map(P => strip(P.n)));
@@ -616,7 +721,7 @@
       .filter(o => !has.has(plain(o.name)) && (o.group || !parent.has(o.name))).map(o => ({ name: o.name, pols: withParts(o.p) }));
     const list = [...featured, ...rest];
     list.forEach(o => { const ps = o.pols.map(p => idx.polities[p]); [o.from, o.to] = o.years || [d3.min(ps, p => p.from), d3.max(ps, p => p.to)]; o.key = plain(o.name + " " + (o.own || "")); });
-    if (empires) names = list; // (the featured ones not in yet: made again next time)
+    if (empires) nameList = list; // (the featured ones not in yet: made again next time)
     return list;
   }
   function fillList() {
@@ -708,7 +813,7 @@
     follow: (...names) => { const list = names.map(n => allNames().find(x => x.name === n)); return list.every(Boolean) ? follow(list) : null; }, unfollow,
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
-    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; },
+    get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; }, get names() { return [...names.values()]; },
     get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
   };
 
