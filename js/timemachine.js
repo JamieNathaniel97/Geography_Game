@@ -570,7 +570,8 @@
       const cap = (E.caps || []).filter(([y]) => y <= year).pop();
       rows2.splice(0, 0, ["Capital", cap ? cap[1] : ""]);
       rows2.push(["Government", E.gov], ["Languages", E.lang], ["Religion", E.rel]);
-      $("lcSub").textContent = [E.own !== E.n ? E.own : "", `${fmtYear(E.years[0])} – ${fmtYear(E.years[1])}`].filter(Boolean).join(" · ");
+      // (the name set apart, \u2068...\u2069: in Arabic script it turned the years after it round, "1922 – 1299")
+      $("lcSub").textContent = [E.own !== E.n ? `\u2068${E.own}\u2069` : "", `${fmtYear(E.years[0])} – ${fmtYear(E.years[1])}`].filter(Boolean).join(" · ");
     }
     $("lcMain").innerHTML = rows2.filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     const more = (E ? `<dl class="lcfacts"><dt>How it rose</dt><dd>${esc(E.rose)}</dd><dt>How it fell</dt><dd>${esc(E.fell)}</dd>` +
