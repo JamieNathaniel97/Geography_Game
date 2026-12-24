@@ -2848,10 +2848,8 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
   top bar instead (checked on the Ottoman Empire's card, 390 px wide).
 - **Checked** with screenshots of the History page, the list, fourteen stories and three timelines, in the dark and light
   themes; on the globe and the flat map; with terrain on; and with the longest names on a 360 px wide phone.
-- **Found on the live app, not fixed:** seven empires' cards show their years backwards ("1922 – 1299" on the Ottoman
-  Empire's): those whose own name is in Arabic script (the Ottoman, Mughal, Umayyad, Abbasid, Seljuk and Timurid empires,
-  and Safavid Persia). The name comes before the years on the same line, and turns the whole line right to left
-  (`js/timemachine.js`, `lcSub`). Isolating the name would cure it.
+- **Found on the live app, fixed there in v133:** five empires' cards (the Ottoman, Mughal, Seljuk and Timurid empires, and
+  Safavid Persia) showed their years backwards, turned round by a name in Arabic script.
 - **Tests:** the whole quick set on the merged version: 2,176 passed, 4 failed.
   - Two were in the stories. Ethiopia's: the tap on Mogadishu (fixed, above). The Philippines': a check that the time
     machine's coarse land spills over Tayabas Bay. It doesn't any more, so the check now says it stops at the coast.

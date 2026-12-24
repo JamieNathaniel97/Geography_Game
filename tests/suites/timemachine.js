@@ -126,6 +126,14 @@ T.run(async () => {
   const yearsOn = async n => { const y = TM().year; return T.until(() => TM().year >= y + n, 15000); };
   await TM().setYear(1000); await tapAt([32, 39.5]);
   T.eq("a card opens in 1000", T.card(), "Byzantine Empire");
+  // an empire's own name in Arabic script doesn't turn its years round: the first year is left of the last on screen
+  const yearsAt = () => { const n = $("lcSub").firstChild; return [...n.data.matchAll(/\d+/g)].map(q => { const r = document.createRange(); r.setStart(n, q.index); r.setEnd(n, q.index + q[0].length); return [q[0], r.getBoundingClientRect().left]; }); };
+  for (const [name, y, ll] of [["Ottoman Empire", 1600, [29.06, 40.18]], ["Mughal Empire", 1690, [77.2, 28.6]], ["Umayyad Caliphate", 720, [36.5, 33.5]], ["Abbasid Caliphate", 800, [44.4, 33.3]],
+    ["Great Seljuk Empire", 1080, [51.7, 32.65]], ["Timurid Empire", 1400, [66.97, 39.65]], ["Safavid Dynasty", 1600, [51.7, 32.65]]]) {
+    await TM().setYear(y); await tapAt(ll); const at = yearsAt();
+    T.check(`${name}'s card: its years in order`, T.card() === name && at.length === 2 && at[0][1] < at[1][1], `${T.card()}: ${at.map(q => q[0] + " at " + Math.round(q[1])).join(", ")}`);
+  }
+  await TM().setYear(1000); await tapAt([32, 39.5]);
   T.check("the open card is above the bar", !over());
   T.check("paused, the state whose card is open is outlined", await T.until(() => TM().marked, 3000));
   $("tmPlay").click(); { let n = 0, on = 0; const y0 = TM().year; while (TM().year < y0 + 12 && n < 400) { await W(25); n++; if (TM().marked) on++; }

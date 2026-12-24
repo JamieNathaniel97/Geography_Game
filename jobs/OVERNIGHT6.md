@@ -37,6 +37,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
    check fails on main on this machine too: count it only if it's worse than main's. Compare perf old vs new back to
    back, after a 1 s warm-up. Bump `CACHE` once, in Z, to one above main's at the
    time (main was at `gaia-quest-v131` when it was merged in, on 2026-12-24).
+   *(2026-12-24: the user chose to release T0-T2 now, as v134, and the rest in small pieces, each with its own bump.)*
 7. **Lasting code rules** (from earlier runs): map files go through `tools/geopack.py` dumps and `GG.unpack` (always
    unpack a WHOLE file); draw on the globe through `MapView.globePath`, not `d3.geoPath`; any new projection style goes
    in mapview.js `STYLES`; Wikidata: WDQS is often rate-limited, so use `wbgetentities` paced at ≥1 s, as
