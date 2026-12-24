@@ -2116,7 +2116,8 @@
         } else if (c.ring && this.visible(c.anchor)) {
           const d = ringD(c); if (!d) return;
           const [x, y] = proj(c.anchor);
-          offsets.forEach(dx => { if (onScreen(x + dx, y, d)) rings.push({ c, x: x + dx, y, d }); });
+          const bare = this.outgrown(c, d); // (no circle drawn, but the same easy tap)
+          offsets.forEach(dx => { if (onScreen(x + dx, y, d)) rings.push({ c, x: x + dx, y, d, bare }); });
         }
       });
       islands.sort((a, b) => b.r - a.r); // bigger first, so smaller ones draw on top
@@ -2130,6 +2131,7 @@
       });
       ctx.setLineDash([]);
       rings.forEach(d => {
+        if (d.bare) return;
         const st = this.opts.getState(d.c);
         ctx.beginPath(); ctx.arc(d.x, d.y, d.d / 2, 0, 2 * Math.PI);
         // a coloured circle (Italy's enclaves: Vatican City yellow, San Marino blue)
@@ -2199,6 +2201,18 @@
       const c = this.resolveTap(x, y);
       this.lastTap = [x, y];
       if (c) this.opts.onTap(c, this);
+    }
+    // Is a small part about as big on screen as a circle `d` px across, or bigger (70% as wide, by area)? Then the circle only clutters it
+    // (West Lothian, Edinburgh, Aberdeen: the user, 2026-12-24) and isn't drawn.
+    outgrown(c, d) {
+      if (c.dot || !c.feature) return false;
+      if (!c.mainPiece) {
+        const g = c.feature.geometry, of = p => ({ type: "Polygon", coordinates: p });
+        c.mainPiece = g.type === "MultiPolygon" ? of(g.coordinates.reduce((a, b) => (d3.geoArea(of(b)) > d3.geoArea(of(a)) ? b : a))) : g;
+        c.mainArea = d3.geoArea(c.mainPiece) * DEG * DEG; // (square degrees)
+      }
+      if (this.mode === "flat" && c.flatOf !== this.flat) { c.flatOf = this.flat; c.flatArea = d3.geoPath(this.flat).area(c.mainPiece); } // (px at zoom 1)
+      return (this.mode === "flat" ? c.flatArea * this.t.k ** 2 : c.mainArea * this.pxPerDeg() ** 2) > Math.PI * (0.7 * d) ** 2 / 4;
     }
     // Which country a tap means. The rules, in order:
     //  1. Land comes first: a tap on a country that's still open counts as that country. The one exception is
