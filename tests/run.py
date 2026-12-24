@@ -36,7 +36,7 @@ TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", "battles", "wrecks", "landmarks", "airports", "lakes", "hc",
          "timemachine", "earth", "pangea"]  # the tutorial demos (js/tutorial.js, js/tutorials.js): python tests/run.py demos
-QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "spin", "coast", "align", "terrain", "credits", "sw", "perf", "uxport"]
+QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "globe", "spin", "coast", "align", "terrain", "credits", "centred", "sw", "perf", "uxport"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 TIMEOUT = {"smoke": 150, "menu": 200, "learn": 150, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "spin": 90, "coast": 150, "align": 400, "terrain": 250, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "perf": 300, "maps": 600, "quakes": 60, "uxport": 200}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",

@@ -517,8 +517,8 @@
       if (keep && keep.mode === this.mode) {
         if (this.mode === "flat") this.setTransform(d3.zoomIdentity.translate(this.w / 2 - keep.k * keep.p[0], this.h / 2 - keep.k * keep.p[1]).scale(keep.k), false);
         else this.setTransform(this.globeTransform(keep.c[0], keep.c[1], keep.ppd / (this.R0 * RAD)), false);
-      } else if (this.mode === "flat" && this.style.fit && !this.crop && this.t && !this.canvas.__zooming) { // (d3: no gesture under way)
-        // a country map keeps to its limits (in the middle, if it's smaller than the screen): it was placed before the bars had
+      } else if (this.mode === "flat" && (this.style.fit || this.crop) && this.t && !this.canvas.__zooming) { // (d3: no gesture under way)
+        // a country map, or a region's, keeps to its limits (in the middle, if it's smaller than the screen): it was placed before the bars had
         // their final size, so it opened too high and jumped at the first touch
         const c = this.constrain(this.t, [[0, 0], [this.w, this.h]], this.zoom.translateExtent());
         if (c.x !== this.t.x || c.y !== this.t.y) this.setTransform(c, false);
@@ -1108,7 +1108,10 @@
         let x = p[0];
         if (this.crop && this.wrap) { const [x0, , x1] = this.cropRect(); while (x < x0) x += this.BW; while (x > x1) x -= this.BW; }
         else if (this.wrap) { const cx = this.baseCentreX(); while (x - cx > this.BW / 2) x -= this.BW; while (cx - x > this.BW / 2) x += this.BW; }
-        this.setTransform(d3.zoomIdentity.translate(this.w / 2 - k * x, this.h / 2 - k * p[1]).scale(k), animate);
+        // (kept to the map's limits from the start, as the first touch would: England's, Scotland's, Wales's and Ireland's own
+        // games opened off to one side and jumped into the middle when touched; the user, 2026-12-24)
+        const t = d3.zoomIdentity.translate(this.w / 2 - k * x, this.h / 2 - k * p[1]).scale(k);
+        this.setTransform(this.crop || this.style.fit ? this.constrain(t, [[0, 0], [this.w, this.h]], this.zoom.translateExtent()) : t, animate);
       } else {
         const k = Math.max(0.9, Math.min(MAX_K, side / (spanDeg * this.R0 * RAD)));
         const cur = this.centre()[0];
