@@ -1639,10 +1639,11 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
   the Uruguay river to Uruguaiana (1865), only on a card; Bolivia's advance in the Chaco (1932); and the Isla del
   Cerrito, Argentina's since 1876.
 - **Not new, but easy to see on Paraguay's map: "sea" where there is land.** A country map holds its neighbours' land
-  only up to a frame, and the app paints everything beyond it as sea. On a tall phone that shows as a band of sea south
-  of Paraguay, where Argentina and Uruguay are. The maps of Thailand, Peru and Saudi Arabia do it too, and Saudi
-  Arabia's even without its timeline. Left alone, as it's outside this queue. *Alternative:* draw the world map's plain
-  grey land behind every country map.
+  only up to a frame, and the app paints everything beyond it as sea. On a tall phone Paraguay gets a band of sea above
+  and below it, where Bolivia, Brazil, Argentina and Uruguay are, and Saudi Arabia's map shows sea in place of much of
+  Syria, Iraq and Ethiopia. The live app (v126) does the same on both ordinary maps, with no timeline; the timelines of
+  Thailand and Peru do it when they zoom out. Left alone, as it's outside this queue. *Alternative:* draw the world
+  map's plain grey land behind every country map.
 
 ## Waiting for data
 
