@@ -71,6 +71,14 @@ T.run(async () => {
   };
   // the piece of land there in year y (land it never held, or not yet, can't be tapped: "(none)")
   const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = GG.debug.main.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
+  // how the land there is drawn in year y, over 24 px: "hatched" (stripes: land only claimed), or "solid" (one colour)
+  const drawnAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const m = GG.debug.main, q = T.screenOf(ll), v = [];
+    const d = m.ctx.getImageData(Math.round((q[0] - 12) * m.dpr), Math.round(q[1] * m.dpr), Math.round(24 * m.dpr), 1).data;
+    for (let i = 0; i < d.length; i += 4) v.push(d[i] + d[i + 1] + d[i + 2]);
+    return Math.max(...v) - Math.min(...v) > 40 ? "hatched" : "solid";
+  };
   // the flags beside the caption
   const flagsAt = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
   // the bar shows two lines of caption and cuts the rest (a flag is as wide as its picture, once it has loaded)
@@ -173,8 +181,10 @@ T.run(async () => {
       T.eq("Saudi Arabia 1921", await label("sa", 1921), "1921 Ha'il falls; Ibn Saud, now Sultan of Nejd, ends the Rashidi emirate");
       T.eq("Saudi Arabia 1930: a tap on Medina", await cardAt(1930, [39.6, 24.5]), "Medina | Part of the Saudi state in 1930");
       T.eq("Saudi Arabia 1934: a tap on Yemen's coast", await cardAt(1934, [43.0, 15.3]), "The Tihamah coast of Yemen, to Hodeida | Occupied by the Saudi state in 1934");
+      { const ti = await rowsAt(1934, [43.0, 15.3]); T.check("Saudi Arabia 1934: its card says 1934, the one year it was held", /Occupied by the Saudi state\s*1934(?!–)/.test(ti), ti.slice(0, 120)); }
     },
-    // Chile's: Arica held from 1880 and Chile's from 1929 (a piece's "as" until "as_to"), Tacna held 1880–1929
+    // Chile's: Arica held from 1880 and Chile's from 1929 (a piece's "as" until "as_to"), Tacna held 1880–1929, and
+    // Tarata, beside it, 1880–1925
     cl: async () => {
       T.eq("Chile 1879", await label("cl", 1879), "1879 The War of the Pacific: Chile takes Bolivia's coast and Peru's Tarapacá");
       T.eq("Chile 1900: a tap on Arica", await cardAt(1900, [-69.74, -18.34]), "Arica and Parinacota | Held by Chile in 1900");
@@ -184,6 +194,10 @@ T.run(async () => {
       T.check("Chile 1950: Arica's card has both spans", /Held by Chile\s*1880–1929/.test($("lcMain").textContent) && /Part of Chile\s*1929 to today/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 120));
       $("lcClose").click();
       T.eq("Chile 1930: a tap on Tacna", await cardAt(1930, [-70.25, -17.95]), "Tacna | No longer held by Chile in 1930");
+      T.eq("Chile 1927: a tap on Tacna", await cardAt(1927, [-70.25, -17.95]), "Tacna | Held by Chile in 1927");
+      T.eq("Chile 1900: a tap on Tarata", await cardAt(1900, [-70.04, -17.53]), "Tarata | Held by Chile in 1900");
+      T.eq("Chile 1927: a tap on Tarata, given back before Tacna", await cardAt(1927, [-70.04, -17.53]), "Tarata | No longer held by Chile in 1927");
+      T.eq("Chile's legend, with nothing it only claimed", $("tlLegend").textContent, "Chile thenLost earlierToday");
       TL.bar.setYear(2024);
     },
     // Bolivia's: the land it lost lies off its own map, so the map may zoom out to it (its "box": a crop with no fade),
@@ -198,6 +212,10 @@ T.run(async () => {
       T.eq("Bolivia 1870: a tap on the coast", await cardAt(1870, [-69.6, -22.6]), "The Litoral (Bolivia's coast, around Antofagasta) | Part of Bolivia in 1870");
       T.eq("Bolivia 1880: a tap on the Puna", await cardAt(1880, [-67.6, -25.0]), "The Puna de Atacama | No longer Bolivia's in 1880");
       T.eq("Bolivia 1900: a tap on the Chaco", await cardAt(1900, [-60.5, -22.0]), "The Chaco Boreal | Claimed by Bolivia in 1900");
+      T.eq("Bolivia 1900: the Chaco, only claimed, is hatched", await drawnAt(1900, [-60.5, -22.0]), "hatched");
+      T.eq("Bolivia 1936: the Chaco, lost, isn't", await drawnAt(1936, [-60.5, -22.0]), "solid");
+      T.eq("Bolivia 1870: the coast, held, isn't", await drawnAt(1870, [-69.6, -22.6]), "solid");
+      T.eq("Bolivia's legend shows claimed land", $("tlLegend").textContent, "Bolivia thenClaimedLost earlierToday");
       T.eq("Bolivia 1910: a tap on Acre", await cardAt(1910, [-70.0, -9.6]), "Acre | No longer Bolivia's in 1910");
       TL.bar.setYear(2024);
     },
@@ -397,9 +415,9 @@ T.run(async () => {
       TL.bar.setYear(1893); await T.W(900);
       T.eq("Thailand 1893", $("tlLabel").textContent, "1893 French gunboats force their way to Bangkok: Siam gives up Laos east of the Mekong");
       T.check("Thailand 1893: leaving today zooms out to it", thm.t.k < thk0 - 0.01, `${thk0} -> ${thm.t.k}`);
-      T.check("Thailand 1893: the legend says Siam", !$("tlLegend").hidden && $("tlLegend").textContent === "Siam thenLost earlierToday", $("tlLegend").textContent);
+      T.check("Thailand 1893: the legend says Siam", !$("tlLegend").hidden && $("tlLegend").textContent === "Siam thenClaimedLost earlierToday", $("tlLegend").textContent);
       TL.bar.setYear(1950);
-      T.check("Thailand 1950: the legend says Thailand", $("tlLegend").textContent === "Thailand thenLost earlierToday", $("tlLegend").textContent);
+      T.check("Thailand 1950: the legend says Thailand", $("tlLegend").textContent === "Thailand thenClaimedLost earlierToday", $("tlLegend").textContent);
       const KORAT = [102.1, 15.0], CHIANGMAI = [98.98, 18.79], PATTANI = [101.436, 6.732], SATUN = [99.932, 6.918], TRAT = [102.555, 12.398];
       const SAINYABULI = [101.4, 19.2], BATTAMBANG = [103.2, 13.1], KEDAH = [100.6, 5.9], KENGTUNG = [99.6, 21.3];
       const INNER = "Battambang, Siem Reap and Sisophon (Inner Cambodia)", SHAN = "Kengtung and eastern Mongpan (the Shan States east of the Salween)";
@@ -413,6 +431,8 @@ T.run(async () => {
       T.eq("Thailand 1905: a tap on Trat", await cardAt(1905, TRAT), "Trat | No longer Siam's in 1905");
       T.eq("Thailand 1910: a tap on Trat", await cardAt(1910, TRAT), "Trat | Part of Siam in 1910");
       T.eq("Thailand 1880: a tap on the Sip Song Chau Tai", await cardAt(1880, [103.5, 21.6]), "The Sip Song Chau Tai (the Twelve Tai Lands) | Claimed by Siam in 1880");
+      T.eq("Thailand 1880: the Sip Song Chau Tai, only claimed, is hatched", await drawnAt(1880, [103.5, 21.6]), "hatched");
+      T.eq("Thailand 1880: Luang Prabang, a vassal state, isn't", await drawnAt(1880, [102.4, 20.2]), "solid");
       T.eq("Thailand 1880: a tap on Luang Prabang", await cardAt(1880, [102.4, 20.2]), "Luang Prabang and the north-east, east of the Mekong | A vassal state of Siam in 1880");
       T.eq("Thailand 1900: a tap on Vientiane", await cardAt(1900, [102.75, 18.45]), "Vientiane and the middle Mekong, east of the river | No longer Siam's in 1900");
       T.eq("Thailand 1900: a tap on Champasak west of the Mekong", await cardAt(1900, [105.75, 14.5]), "Champasak west of the Mekong, with Bassac | A vassal state of Siam in 1900");
@@ -503,6 +523,60 @@ T.run(async () => {
         T.eq("Iran 1935: Iran's flag of 1933", flagsAt(1935), "ir-1933.webp");
         T.eq("Iran 1938: no flag", flagsAt(1938), "");
         await fits("Iran");
+      }
+      TL.bar.setYear(2024);
+    },
+    // Peru's: the land it lost or only claimed lies off its own map (a box); what it only claimed is hatched, on the map
+    // and in the legend; Tacna comes back in two parts; and some land was held for a few months of one year (1829)
+    pe: async () => {
+      await T.start("explore", regs.pe, "flat", "pe"); await T.until(() => TL.bar.on, 8000);
+      const pem = GG.debug.main, pek0 = pem.t.k;
+      T.check("Peru: the map may zoom out to the land it lost", !!pem.crop && pem.crop.mask === false && pem.zoom.scaleExtent()[0] < pek0, `crop ${!!pem.crop}, min zoom ${pem.zoom.scaleExtent()[0]}, zoom ${pek0}`);
+      TL.bar.setYear(1879); await T.W(900);
+      T.eq("Peru 1879", $("tlLabel").textContent, "1879 The War of the Pacific: Chile takes Tarapacá, Peru's nitrate desert");
+      T.check("Peru 1879: leaving today zooms out to it", pem.t.k < pek0 - 0.01, `${pek0} -> ${pem.t.k}`);
+      T.check("Peru's legend shows claimed land", !$("tlLegend").hidden && $("tlLegend").textContent === "Peru thenClaimedLost earlierToday", $("tlLegend").textContent);
+      const CUSCO = [-72.0, -13.2], MADRE = [-70.2, -12.0], ACRE = [-70.5, -9.0], CAQUETA = [-72.0, -1.6], LETICIA = [-69.9, -3.4];
+      const TACNA = [-70.25, -17.95], TARATA = [-70.0, -17.55], ARICA = [-69.6, -18.6], IQUIQUE = [-69.6, -20.2], MACHALA = [-79.8, -3.5], LOJA = [-79.6, -4.0];
+      const PUTUMAYO = "Between the Caquetá and the Putumayo", CORRIDOR = "Leticia and its corridor to the Amazon";
+      T.eq("Peru 1821: Cusco, still Spain's, can't be tapped", pieceAt(1821, CUSCO), "(none)");
+      T.eq("Peru 1824: a tap on Cusco", await cardAt(1824, CUSCO), "Cusco | Part of Peru in 1824");
+      T.eq("Peru 1829: a tap on Loja", await cardAt(1829, LOJA), "Guayaquil and Loja | Held by Peru's forces in 1829");
+      T.eq("Peru 1830: a tap on Loja", await cardAt(1830, LOJA), "Guayaquil and Loja | No longer held by Peru's forces in 1830");
+      T.eq("Peru 1870: a tap on Acre", await cardAt(1870, ACRE), "Acre | Claimed by Peru in 1870");
+      T.eq("Peru 1910: a tap on Acre", await cardAt(1910, ACRE), "Acre | No longer claimed by Peru in 1910");
+      T.eq("Peru 1870: a tap north of the Putumayo", await cardAt(1870, CAQUETA), `${PUTUMAYO} | Claimed by Peru in 1870`);
+      T.eq("Peru 1870: a tap on Madre de Dios", await cardAt(1870, MADRE), "Madre de Dios | Claimed by Peru in 1870");
+      T.eq("Peru 1950: a tap on Madre de Dios", await cardAt(1950, MADRE), "Madre de Dios | Part of Peru in 1950");
+      T.eq("Peru 1870: a tap on Arica", await cardAt(1870, ARICA), "Arica | Part of Peru in 1870");
+      T.eq("Peru 1900: a tap on Tarapacá", await cardAt(1900, IQUIQUE), "Tarapacá (Iquique) | No longer Peru's in 1900");
+      T.eq("Peru 1900: a tap on Tarata", await cardAt(1900, TARATA), "Tarata | No longer Peru's in 1900");
+      T.eq("Peru 1927: a tap on Tarata, given back in 1925", await cardAt(1927, TARATA), "Tarata | Part of Peru in 1927");
+      T.eq("Peru 1927: a tap on Tacna", await cardAt(1927, TACNA), "Tacna | No longer Peru's in 1927");
+      T.eq("Peru 1950: a tap on Tacna, given back in 1929", await cardAt(1950, TACNA), "Tacna | Part of Peru in 1950");
+      T.eq("Peru 1931: a tap on Leticia", await cardAt(1931, LETICIA), `${CORRIDOR} | No longer held by Peru in 1931`);
+      T.eq("Peru 1932: a tap on Leticia", await cardAt(1932, LETICIA), `${CORRIDOR} | Held by Peru in 1932`);
+      T.eq("Peru 1941: a tap on El Oro", await cardAt(1941, MACHALA), "El Oro (Machala) | Held by Peru's forces in 1941");
+      T.eq("Peru 1870: Acre, only claimed, is hatched", await drawnAt(1870, ACRE), "hatched");
+      T.eq("Peru 1910: Acre, given up, isn't", await drawnAt(1910, ACRE), "solid");
+      T.eq("Peru 1870: Madre de Dios, only claimed, is hatched", await drawnAt(1870, MADRE), "hatched");
+      T.eq("Peru 1950: Madre de Dios, Peru's since 1909, isn't", await drawnAt(1950, MADRE), "solid");
+      {
+        const callao = TL.bar.data.pieces.features.find(f => f.id === "pecal");
+        T.eq("Peru: Callao's fortress was Spain's again in 1824–1825", [1821, 1823, 1824, 1825, 1826, 2024].map(y => GG.heldIn(callao, y)).join(" "), "held held lost lost held held");
+        const el = await rowsAt(1941, MACHALA);
+        T.check("Peru 1941: El Oro's card: held in 1829, and in 1941–1942", /Held by Peru's forces\s*1829, and 1941–1942/.test(el), el.slice(0, 160));
+        const le = await rowsAt(1932, LETICIA);
+        T.check("Peru 1932: Leticia's card: held to 1930, and in 1932–1933", /Held by Peru\s*1822–1930, and 1932–1933/.test(le), le.slice(0, 160));
+        const ma = await rowsAt(1950, MADRE);
+        T.check("Peru 1950: Madre de Dios's card: claimed to 1909, Peru's since", /Claimed by Peru\s*1824–1909/.test(ma) && /Part of Peru\s*1909 to today/.test(ma) && /Gained from/.test(ma), ma.slice(0, 160));
+        const ac = await rowsAt(1870, ACRE);
+        T.check("Peru 1870: Acre's card explains the claim, not what it was gained from", /The claim/.test(ac) && !/Gained from/.test(ac), ac.slice(0, 160));
+        // the flags beside the captions
+        T.eq("Peru's flags beside the captions", [1821, 1826, 1929].map(flagsAt).join(" "), "pe-1820.webp pe-1825.webp pe-1884.webp");
+        T.eq("its neighbours'", [1829, 1836, 1879, 1930, 1941].map(flagsAt).join(" "), "co-1821.webp pe-bol.webp cl.webp co.webp ec-1900.webp");
+        T.eq("Peru 1909: no flag", flagsAt(1909), "");
+        await fits("Peru");
       }
       TL.bar.setYear(2024);
     },

@@ -360,8 +360,9 @@ def label_point(g):
 
 
 def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "110" for stories: see tidy)
-    """A feature for a land timeline or story: held = [(from, to or None, holder), ...]. nd: its grid, 10^-nd degrees (3
-    for a piece as small as Hong Kong, drawn close up)."""
+    """A feature for a land timeline or story: held = [(from, to or None, holder), ...]; on a land timeline, whose years
+    are whole, (1829, 1829) is land gained and lost within 1829. nd: its grid, 10^-nd degrees (3 for a piece as small as
+    Hong Kong, drawn close up)."""
     g = tidy(geom, tol=tol, nd=nd, clip=clip)
     if g.is_empty:
         raise ValueError(f"piece {pid} ({name}) is empty")

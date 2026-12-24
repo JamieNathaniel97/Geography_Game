@@ -8,14 +8,14 @@ Shapes: the map's own regions, cut by hand along straight lines where they were 
 (south of 37.3° S, west of the Nahuelbuta range at 72.95° W), Araucanía at the Malleco (37.9° S) and the Cautín
 (38.75° S), Los Lagos at 41.3° S (Chiloé's mainland to the south), and Antofagasta at 24° S (the 1866 border). Easter
 Island is the map's inset. Tacna is Natural Earth's region of Peru south of the Sama river (drawn by hand), and Tarata
-its province of that name south of that line (geoBoundaries, CC BY 3.0 IGO). Approximate: the frontier lines in Araucanía
-moved in steps, and the north's colonial border with Bolivia was never fixed.
+its province of that name south of that line (geoBoundaries, CC BY 3.0 IGO). Approximate: the frontier lines in
+Araucanía moved in steps, and the north's colonial border with Bolivia was never fixed.
 
 Facts from "Occupation of Araucanía", "War of the Pacific", "Treaty of Ancón", "Tacna–Arica compromise", "Chiloé
 Archipelago", "Capture of Valdivia", "Fuerte Bulnes", "Magallanes Region", "Aysén Region", "Easter Island", "Boundary
 treaty of 1881 between Chile and Argentina", "Treaty of Peace and Friendship of 1904 between Chile and Bolivia" and
-"Puna de Atacama dispute" (English Wikipedia), and "Provincia de Tacna (Chile)" (Spanish Wikipedia), all read 2026-12-19;
-"Provincia de Tarata" (Spanish Wikipedia), read 2026-12-23.
+"Puna de Atacama dispute" (English Wikipedia), and "Provincia de Tacna (Chile)" (Spanish Wikipedia), all read
+2026-12-19; "Provincia de Tarata" (Spanish Wikipedia), read 2026-12-23.
 """
 import functools
 
@@ -35,8 +35,8 @@ WHO, WHOSE = "Chile", "Chile's"
 NOTE = "Approximate: drawn with today's regions, cut by hand where they were gained in parts."
 SPEED = 1100
 TWO_LINE = True
-CREDIT = ("Borders: the map's own, Natural Earth and geoBoundaries (CC BY 3.0 IGO); approximate. Flag: Wikimedia Commons "
-          "(public domain).")
+CREDIT = ("Borders: the map's own, Natural Earth and geoBoundaries (CC BY 3.0 IGO); approximate. Flag: Wikimedia "
+          "Commons (public domain).")
 HOLDERS = {}
 
 
@@ -99,9 +99,10 @@ def south_of_sama():
 
 @functools.cache
 def tarata():
-    """Tarata, the province of Peru's Tacna region that came back first, in 1925 (geoBoundaries' provinces, fitted to the
-    region as Peru's own map has it). Chile held its part south of the Sama."""
-    return tlkit.cut_subparts("pe", tlkit.ROOT / "tools/downloads/pe/geoboundaries/PER_ADM2_simplified.geojson", "shapeName",
+    """Tarata, the province of Peru's Tacna region that came back first, in 1925 (geoBoundaries' provinces, fitted to
+    the region as Peru's own map has it). Chile held its part south of the Sama."""
+    provinces = tlkit.ROOT / "tools/downloads/pe/geoboundaries/PER_ADM2_simplified.geojson"
+    return tlkit.cut_subparts("pe", provinces, "shapeName",
                               {"PE-TAC": ["Tarata", "Tacna", "Jorge Basadre", "Candarave"]})["Tarata"]
 
 
@@ -128,15 +129,17 @@ def pieces():
            for (pid, name, part, cut, y, fr), g in zip(PIECES, simple)]
     chile = tlkit.union([v for k, v in P.items() if k.startswith("CL-")])
     both = tlkit.admin1("PER", ["Tacna"]).intersection(south_of_sama()).difference(chile.buffer(0.005))
-    tacna, tar = shapely.coverage_simplify([tlkit.polygonal(both.difference(tarata())), tlkit.polygonal(both.intersection(tarata()))], 0.01)
+    tacna, tar = shapely.coverage_simplify(
+        [tlkit.polygonal(g) for g in (both.difference(tarata()), both.intersection(tarata()))], 0.01)
     out.append(tlkit.piece("tacna", "Tacna", tacna, [(1880, 1929)], clip=False, tol=0,
                            **{"as": "Held by Chile",
                               "from": "Peru: taken in May 1880, held until a vote that was never held, and returned by the "
                                       "Treaty of Lima (1929)"}))
     out.append(tlkit.piece("tarata", "Tarata", tar, [(1880, 1925)], clip=False, tol=0,
                            **{"as": "Held by Chile",
-                              "from": "Peru: taken in 1880 and held with Tacna, though Peru said the Treaty of Ancón didn't cover "
-                                      "it; returned on 1 September 1925, by a ruling of the US president, Calvin Coolidge"}))
+                              "from": "Peru: taken in 1880 and held with Tacna, though Peru said the Treaty of Ancón "
+                                      "didn't cover it; returned on 1 September 1925, by a ruling of the US president, "
+                                      "Calvin Coolidge"}))
     return out
 
 

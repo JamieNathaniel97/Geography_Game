@@ -69,7 +69,7 @@ def pieces():
     out = [tlkit.piece(pid, name, g, [(y, None)], clip=False, tol=0, base=1, **{"from": fr})
            for (part, pid, name, y, fr), g in zip(REGIONS, simple)]
     coast = P["T-YEM"].intersection(TIHAMAH)
-    out.append(tlkit.piece("tihamah", "The Tihamah coast of Yemen, to Hodeida", coast, [(1934, 1935)], clip=False, tol=0.01,
+    out.append(tlkit.piece("tihamah", "The Tihamah coast of Yemen, to Hodeida", coast, [(1934, 1934)], clip=False, tol=0.01,
                            **{"as": "Occupied by the Saudi state",
                               "from": "the Kingdom of Yemen: taken in April–May 1934, and handed back after the Treaty of Taif"}))
     return out

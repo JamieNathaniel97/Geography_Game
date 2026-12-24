@@ -34,6 +34,8 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  A piece's "as" ("Run by Greece") words its card for land run but not made part of the country,
                  until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929);
                  the card lists each span it was held under what it was then ("A vassal state of Siam: 1867–1904").
+                 An "as" that starts with "Claimed" ("Claimed by Bolivia": the Chaco) is land it never held: hatched, with
+                 "Claimed" in the legend, and "The claim" in place of "Gained from" on its card.
                  A piece with "sea" (its card's "Land from": "1852, pumped dry by steam engines") is land that was water
                  in its held years (the Haarlemmermeer and the Zuiderzee polders): drawn as the sea, with a coast, then.
                  A piece with "annexed" (a year) was annexed without most countries' recognition: hatched from then

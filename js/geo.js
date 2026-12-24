@@ -502,7 +502,8 @@
   GG.heldIn = (f, y) => {
     const pr = f.properties;
     if (pr.annexed && y >= pr.annexed && !(pr.annexed_to && y >= pr.annexed_to)) return "annexed";
-    if (pr.held.some(([a, b]) => a <= y && (b === null || y < b))) return "held";
+    // (a span ends in the year the land was lost, already not held; one that began and ended in one year covers that year)
+    if (pr.held.some(([a, b]) => a <= y && (b === null || y < Math.max(b, a + 1)))) return "held";
     return pr.held.some(([a]) => a <= y) ? "lost" : null;
   };
   // "held" land the country only claimed then (its card says "Claimed by Peru", until as_to if it was settled in its favour)

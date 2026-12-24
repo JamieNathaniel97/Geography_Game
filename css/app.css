@@ -285,7 +285,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tlplay { flex: none; width: 40px; height: 40px; padding: 0; font-size: 16px; }
 .tlbody { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .tllabel { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.lcnote { font-size: 12px; color: var(--muted, #6b7a76); margin: 6px 0 0; }
+.lcnote { font-size: 12px; color: var(--muted, #6b7a76); margin: 6px 0 0; grid-column: 1 / -1; }
 .timeline.tl2 .tllabel { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; line-height: 1.25; }
 .tllegend { display: flex; gap: 10px; font-size: 11px; color: var(--muted, #6b7a76); }
 .tllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--hist); vertical-align: -1px; margin-right: 3px; }

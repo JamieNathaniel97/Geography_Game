@@ -97,7 +97,8 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     gives one).
   - 1904: "Bolivia, in a peace treaty, cedes its coast and is left landlocked". Bolivia's claim to the sea (and the 2018
     world court ruling) isn't mentioned.
-  - Tacna and Arica are "Held by Chile" from 1880; Tacna "returns to Peru" and Arica "stays Chilean" in 1929.
+  - Tacna and Arica are "Held by Chile" from 1880; Tacna "returns to Peru" and Arica "stays Chilean" in 1929. Tarata,
+    held with Tacna, goes back in 1925: "A US ruling returns Tarata to Peru; the vote on Tacna and Arica is never held".
 - **How Bolivia lost its borderlands (timeline `bo`): the coast, and the Chaco War.** Check these:
   - 1935: "The war ends with Paraguay holding most of the Chaco: 85,000 to 130,000 killed". The range adds up
     Wikipedia's figures for each side (Bolivia 50,000–80,000, Paraguay 35,000–50,000; "Chaco War", its infobox).
@@ -105,8 +106,8 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     caused the war, and that Bolivia also wanted a river port to the Atlantic.
   - 1884: "…cutting Bolivia off from the sea"; 1904: "The peace treaty cedes the coast to Chile". Bolivia's claim to
     the sea (and the 2018 world court ruling) isn't mentioned, as in Chile's timeline.
-  - The Chaco Boreal is "Claimed by Bolivia" (not "Part of Bolivia") until 1935: Paraguay claimed it too, and held its
-    river shore. Its card says both claimed it.
+  - The Chaco Boreal is "Claimed by Bolivia" (not "Part of Bolivia") until 1935, and hatched (since Peru's timeline):
+    Paraguay claimed it too, and held its river shore. Its card says both claimed it.
   - 1899: "Brazilian rubber tappers in Acre rise against Bolivia: the Acre War". No toll is given.
 
 - **China's provinces since 1949 (timeline `cn`): Tibet, Taiwan, Hong Kong and Macau.** Check these:
@@ -544,9 +545,9 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     to whom. They never say "lost" or "took back".
   - **Vassal states:** lands that kept their own rulers and paid tribute are "A vassal state of Siam" on their cards.
     Beyond today's border: Luang Prabang, Champasak and the Malay sultanates. Inside it: Lanna until 1899 and Patani until
-    1902, and Satun is "Part of Kedah, a vassal state of Siam" until 1909. The Sip Song Chau Tai, which paid tribute to
-    China, Vietnam, Luang Prabang and Siam, is "Claimed by Siam". All of them are drawn in Siam's colour, and the note
-    says what a vassal state was.
+    1902, and Satun is "Part of Kedah, a vassal state of Siam" until 1909. All of them are drawn in Siam's colour, and
+    the note says what a vassal state was. The Sip Song Chau Tai, which paid tribute to China, Vietnam, Luang Prabang and
+    Siam, is "Claimed by Siam", and hatched (since Peru's timeline).
   - **Patani:** "Siam deposes Patani's last raja and takes over the Malay kingdom's seven provinces" (1902). The later
     conflict in the Malay Muslim south isn't mentioned.
   - **The Second World War:** "After a short war and Japan's mediation, France cedes land in Laos and Cambodia to
@@ -674,6 +675,29 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
     machine has it until 1885. It is only named in the file's notes, not in the story.
   - **Flags:** the State of Panama (1855–1886) and the Free State of 1840 have none, as the ones on Commons give no
     source. Panama's first flag is shown for November 1903 only.
+- **How Peru's borders formed (timeline `peru`): five neighbours' claims, Leticia, Tacna, and the Putumayo.** Check the
+  wording:
+  - **Ecuador's claim:** Tumbes, Cajamarca (with Jaén), Amazonas and Loreto (Maynas) are solid, "Part of Peru" from 1821
+    or 1822, because Peru governed them. Their cards say Gran Colombia, then Ecuador, claimed them, or part of them,
+    until 1942. Colombia's story draws Jaén and Maynas the other way, "claimed by both sides" and hatched, 1822–1834.
+  - **The war of 1941 and the Rio Protocol:** "War with Ecuador over the Amazon: Peru occupies El Oro, on the coast"
+    (1941); "The Rio Protocol sets the border with Ecuador, all but a last stretch; Peru leaves El Oro" (1942); "Ecuador
+    declares the Rio Protocol void; the two armies clash again in 1981" (1960). Not said: Ecuador's reason (it signed
+    while Peru's army held El Oro), who fired first in 1941 (each blames the other), or the casualties.
+  - **1995 and 1998:** "The Cenepa War with Ecuador, over 78 km of border that was never marked"; "Peace with Ecuador:
+    they agree the last stretch, in the Cóndor mountains".
+  - **Colombia's claim:** the land between the Caquetá and the Putumayo is "Claimed by Peru", hatched, 1822–1930.
+    Leticia is "Held by Peru" until August 1930, and again in 1932–1933: "Armed Peruvians seize Leticia, and war with
+    Colombia follows" (48 civilians and soldiers from Loreto; Peru's president, after some hesitation, backed them).
+  - **Bolivia's and Brazil's claims:** Acre, and Madre de Dios until 1909, are "Claimed by Peru", hatched; their cards
+    say Bolivia claimed them too. Bolivia's own timeline has Acre as Bolivia's, 1825–1903.
+  - **Chile:** the wording follows Chile's timeline: "The Treaty of Ancón cedes Tarapacá; a vote in ten years is to
+    decide Tacna and Arica", then "the vote on Tacna and Arica is never held". Not said: whose fault that was, or
+    Chile's campaign to make the two provinces Chilean. Lima's occupation is in a caption (1880).
+  - **The Putumayo's Indigenous peoples:** the card for that land says Julio César Arana's rubber company "enslaved its
+    Indigenous peoples: an estimated 32,000 to over 40,000 died" (Wikipedia, "Putumayo genocide"). It doesn't use the
+    word genocide, and there is no moment for it on the slider. *Alternative:* a stop of its own (1910–1911, when a
+    British consul and a Peruvian judge investigated it).
 
 ## Decisions to check
 
@@ -907,8 +931,9 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   year a piece's "as" wording ends).
 - **T2 Chile: Aysén is drawn from 1881,** the treaty that left it to Chile, though Chile counted it as its own before
   and it was settled only from the 1900s. *Alternative:* from 1826, with Chiloé, whose islands reached that far.
-- **T2 Chile: not drawn:** the Puna de Atacama, which Chile claimed and mostly lost to Argentina in 1899, Tarata (held
-  1885–1925 with Tacna), and the Antarctic claim. Easter Island is the map's inset. Only Chile's flag is shown (1818).
+- **T2 Chile: not drawn:** the Puna de Atacama, which Chile claimed and mostly lost to Argentina in 1899, and the
+  Antarctic claim. Easter Island is the map's inset. Only Chile's flag is shown (1818). (Tarata, left out at first, was
+  added with Peru's timeline.)
 
 - **T2 Bolivia: land held, like Chile's,** from independence (1825): the departments (Tarija from 1826), and four
   pieces lost. They are the coast (Chile's Antofagasta region north of 24° S), the Puna de Atacama (Argentina's Los Andes
@@ -1533,6 +1558,34 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
 - **T2 Colombia: the Canal Zone is drawn by hand**, 8 km each side of the canal without Panama City and Colón (about
   1,080 km²; the source gives 1,432 for the Zone, without saying when). Gatún Lake, made for the canal by 1913, shows
   faintly on the maps of 1881 and 1904, as the app's lakes are today's.
+- **T2 Peru: land only claimed is now hatched on every land timeline (engine change).** Peru claimed Acre, the land
+  north of the Putumayo and (to 1909) Madre de Dios, but governed little of them, and a solid colour would say it held
+  them. So a piece worded "Claimed by…" is pale with diagonal lines, "Claimed" is in the legend, and the card says "The
+  claim" in place of "Gained from". This also changes two finished timelines: Bolivia's Chaco (1825–1935) and Thailand's
+  Sip Song Chau Tai (to 1888). *Alternative:* solid, as those two were.
+- **T2 Peru: when each region joined.** Three dates: 1821 for the north and the coast, which declared independence
+  between October 1820 and July 1821; 1822 for the Amazon (Maynas); 1824 for the highlands and the south, held by
+  Spain's army until Junín and Ayacucho. Land that changed hands more than once has only its last date (Lima fell again
+  in 1823 and 1824), except Callao, Spain's again in 1824–1826. *Alternative:* all of Peru from 28 July 1821, as Peru
+  counts it.
+- **T2 Peru: its moments run to 1998, not 1942.** The plan ends at the Ecuador border of 1942, but Ecuador called that
+  treaty void in 1960, and the last stretch was agreed only after the war of 1995.
+- **T2 Peru: when the claims begin.** Each starts when Peru won the land it was based on: 1822 (Maynas) for the Putumayo
+  and Leticia, and 1824 for Acre and Madre de Dios. Peru pressed them only later. The treaty with Colombia was signed in
+  1922 but carried out in August 1930, so the land changes then.
+- **T2 Peru: 1829.** Guayaquil, Loja and El Oro are "Held by Peru's forces" for the whole year, as the slider goes by
+  years: Loja was held for some weeks, and Guayaquil from January to July.
+- **T2 Peru: Tarata came back four years before Tacna,** in 1925, so Tacna is drawn in two parts, with the land north of
+  the Sama river, never Chile's, as a third. Chile's timeline had Tarata with Tacna until 1929: it now has its own piece
+  and a stop in 1925.
+- **T2 Peru: land held within one year (engine change).** Its card now says "1829", not "1829–1830". Saudi Arabia's
+  timeline changes too: the Yemeni coast it held for a few weeks says "1934", not "1934–1935".
+- **T2 Peru: the grey note on a card now uses the card's full width.** It was squeezed into the left-hand column on
+  every land timeline.
+- **T2 Peru: not drawn:** the rest of its claims in Brazil and Bolivia; the land south of the Putumayo that Colombia
+  gave Peru in 1922, and Peru gave Ecuador in 1942; the parts of Loja and the Amazon that its army occupied in 1941;
+  Lima and the coast under Chile's army (1881–1883); the south under Bolivia's army (1841–1842); and the sea border with
+  Chile (2014).
 
 ## Waiting for data
 
@@ -2599,3 +2652,33 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
   second try: on the first, three were over their limits (22.1 ms of 20 and 58.2 ms of 50 at worst) while other commands
   ran on this computer. New: 42 checks of Colombia's own (taps through every period, the flags beside 10 captions, the
   Cauca's history in words on its card, and Jaén and Maynas hatched, pale and flagless).
+
+### T2 Peru (2026-12-24)
+
+- **Land timeline `peru`, "How Peru's borders formed"** (`tools/timelines/peru.py`, 43 KB, 25 stops, 1821 to today), on
+  Peru's own map, which zooms out to show the land lost or claimed. 35 pieces: the 26 regions (Tacna in three parts),
+  and seven outside today's border: Tarapacá, Arica, the land between the Caquetá and the Putumayo, Leticia, Acre,
+  Guayaquil with Loja, and El Oro.
+- Stops:
+  - independence (1821), Maynas (1822), Junín and Ayacucho (1824), and Callao (1826);
+  - the war with Gran Colombia (1829), the confederation with Bolivia (1836, 1839) and the war of 1841;
+  - the treaty with Brazil (1851) and Leticia's founding (1867);
+  - the War of the Pacific (1879, 1880, 1883), Tarata (1925) and Tacna (1929);
+  - the treaties with Brazil and Bolivia (1909) and Colombia (1922, 1930), and the Leticia war (1932, 1933);
+  - Ecuador (1941, 1942, 1960, 1995, 1998).
+- **Engine** (reasons under Decisions): claimed land is hatched, with a legend entry (`js/geo.js`, `js/mapview.js`,
+  `js/timelines.js`); land can be held within one year; a card's note uses its full width (`css/app.css`).
+- **Other timelines changed:** Chile's (Tarata, and a stop in 1925), Bolivia's and Thailand's (hatching), and Saudi
+  Arabia's (one card's year).
+- **Flags added (4, all with free licences):** Peru's of 1820–1822 and 1884–1950, the Peru–Bolivian Confederation's, and
+  Ecuador's of 1900–2009. All checked by eye.
+- **New source:** geoBoundaries' provinces of Peru (CC BY 3.0 IGO), for Tarata; named in the credits of both timelines.
+- Facts from the Wikipedia articles (English and Spanish) listed in the file's docstring, read 2026-12-23, in
+  `tools/downloads/pe/wiki/`.
+- **Checked** with screenshots of all 25 stops (four years also in dark mode) and 14 taps with the cards' text;
+  Bolivia's, Thailand's, Chile's and Saudi Arabia's again, for the changes. Fixes: "1829–1830" on land held for months;
+  the squeezed note; and Tarata, given back in 1929 instead of 1925 on Chile's timeline.
+- **Tests:** `timelines` 520/520, `stories` 579/579 (its drawing times passed first time), `smoke` 24/24, `files` 8/8.
+  New: 52 checks. They cover taps in every period of Peru's timeline, the hatching (read from the picture itself), the
+  years on its cards, its flags and captions; Tarata on Chile's timeline; the hatching on Bolivia's and Thailand's; and
+  the year on Saudi Arabia's card.

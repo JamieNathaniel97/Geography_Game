@@ -230,7 +230,7 @@
     // (a polder while it was water: when it became land)
     if (pr.sea) { api.simpleCard({ name: pr.n, sub: `Water in ${y}`, rows: [["Land from", pr.sea]], note: T.note || "" }); return; }
     const st = GG.heldIn(f, y);
-    const span = h => (h[1] === null ? `${h[0]} to today` : `${h[0]}–${h[1]}`);
+    const span = h => (h[1] === null ? `${h[0]} to today` : h[1] === h[0] ? `${h[0]}` : `${h[0]}–${h[1]}`);
     const H = T.holders || {};
     if (Object.keys(H).length > 1) { // several holders (Poland's partitions): who held it, when
       const k = holderAt(pr.held, y);
