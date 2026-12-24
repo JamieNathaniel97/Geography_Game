@@ -47,6 +47,14 @@
   "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
   "what": "the First Republic of Armenia, 1918–1920"
  },
+ "ar-1861": {
+  "file": "Flag of Argentina (1818–1819, 1820–1829, 1861–2010).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Argentina_(1818%E2%80%931819,_1820%E2%80%931829,_1861%E2%80%932010).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Manuel Belgrano",
+  "what": "Argentina, 1861–2010 (first used in 1818)"
+ },
  "at": {
   "file": "Flag of Austria (1230–1934, 1945–2000).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Austria_(1230%E2%80%931934,_1945%E2%80%932000).svg",
@@ -150,6 +158,14 @@
   "licence_url": "",
   "artist": "Zirland",
   "what": "the Protectorate of Bohemia and Moravia, 1939–1945"
+ },
+ "br-1853": {
+  "file": "Flag of Brazil (1853-1889).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1853-1889).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "This vector image includes elements that have been taken or adapted from this file:",
+  "what": "the Empire of Brazil, 1853–1889"
  },
  "bukhara-psr": {
   "file": "Flag of the Bukharan People's Soviet Republic.svg",
@@ -1135,6 +1151,22 @@
   "artist": "Tonyjeff , based on ancient national symbol.",
   "what": "the Kingdom of Portugal, 1830–1910"
  },
+ "py-1811": {
+  "file": "Flag of Paraguay 1811.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay_1811.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk )",
+  "what": "Paraguay's first flag, raised on 15 May 1811 for a month (and again, in a lighter blue, 1826–1842)"
+ },
+ "py-1813": {
+  "file": "Flag of Paraguay (1813).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay_(1813).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Guilherme Paula",
+  "what": "Paraguay's first red, white and blue flag, 1812–1842"
+ },
  "py-1842": {
   "file": "Flag of Paraguay (1842–1954).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay_(1842%E2%80%931954).svg",
@@ -1582,6 +1614,14 @@
   "licence_url": "",
   "artist": "Flag design by the U.S. Government; SVG by Gunter Küchler / Berlin",
   "what": "the United States, 49 stars (1959–1960)"
+ },
+ "uy": {
+  "file": "Flag of Uruguay.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Uruguay, since 1830"
  },
  "uz": {
   "file": "Flag of Uzbekistan.svg",

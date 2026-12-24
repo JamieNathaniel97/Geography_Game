@@ -342,6 +342,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ar-1861.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/at.webp": {
   "sources": [
    "commons"
@@ -415,6 +421,12 @@
   "commercial": false
  },
  "data/flags/hist/bohemia-moravia.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/br-1853.webp": {
   "sources": [
    "commons"
   ],
@@ -1164,6 +1176,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/py-1811.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/py-1813.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/py-1842.webp": {
   "sources": [
    "commons"
@@ -1495,6 +1519,12 @@
   "commercial": false
  },
  "data/flags/hist/us.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uy.webp": {
   "sources": [
    "commons"
   ],
