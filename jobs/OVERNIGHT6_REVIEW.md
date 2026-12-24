@@ -12,6 +12,10 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 **Checked and approved by the user (2026-12-20)** for every T2 timeline built so far (Canada to Yemen): "the sensitive
 info for me to check on t2 is all ok. i approve of it all for historical accuracy."
 
+**Changed since that approval, with Peru's timeline (2026-12-24):** Bolivia's Chaco is now hatched, Chile gives Tarata
+back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934" (not "1934–1935"). **Not checked by
+the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colombia and Panama, and Peru.
+
 - **Germany, 1815–1990 (story `germany`).** Nazi Germany's flags: black, white and red 1933–1935, the swastika flag
   from September 1935, and the swastika flag again on the hatched "Occupied by Nazi Germany" lands 1939–1944. Each card
   says "Flags shown for historical accuracy". The 1942 Holocaust moment says "In the Holocaust, Nazi Germany murders
