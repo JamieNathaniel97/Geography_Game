@@ -424,6 +424,7 @@
   const NORTH = 85, SOUTH = -60, CURVED_CENTRE = 10;
   const SEA_REACH = 12;                                            // px: how far out to sea a tap still counts for the nearest country
   const LINE_REACH = 16;                                           // px: how far from a river a tap still counts for it (the Rivers games)
+  const WATER_REACH = 24, WATER_SURE = 20;                         // px: how far from a lake or strait a tap still counts for it, and for the one asked (see waterAt)
   const RING_MAX = 36;
   const DSP_RING = 8, DSP_SEA_REACH = 16, SMALL_DSP = 10;           // px: a dispute's ring's radius; its reach over the sea; an area this small gets a ring                                              // px
   // ring diameter: 22 px when the country is a dot, growing to 36 px; the whole ring is the tap area
@@ -2205,6 +2206,7 @@
     resolveTap(x, y) {
       const open = this.opts.isOpen || (() => true);
       if (this.geo && this.geo.lines) return this.lineAt(x, y, open); // (the Rivers games: lines, not shapes)
+      if (this.geo && (this.geo.kind === "lakes" || this.geo.kind === "straits")) return this.waterAt(x, y, open);
       const near = (a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y);
       const rings = this.hits.rings.filter(r => open(r.c) && Math.hypot(r.x - x, r.y - y) <= r.d / 2 + 3).sort(near);
       const ovals = this.hits.islands.filter(s => open(s.c) && d3.polygonContains(s.pts, [x, y])).sort(near);
@@ -2240,6 +2242,28 @@
         }
       }
       return best && open(best) ? best : null;
+    }
+    // The Lakes and Straits games: small water shapes with land all round, a few pixels across on the whole world, so a finger
+    // hardly ever lands on one (the user, 2026-12-24). A tap right on one is that one; else the nearest within WATER_REACH,
+    // on land too. A tap that's on none of them, but within WATER_SURE of the one asked for, is that one: where they crowd,
+    // nobody can aim at one of two a few pixels apart. Next to one already answered, only one close by counts.
+    waterAt(x, y, open) {
+      const on = this.landAt(x, y), at = new Map(); // (each one's circle, where it has one: the nearest copy)
+      for (const r of this.hits.rings) { const d = Math.hypot(r.x - x, r.y - y); if (!at.has(r.c) || d < at.get(r.c).d) at.set(r.c, { d, r: r.d / 2 + 3 }); }
+      if (on && open(on)) { // (a speck's circle, on a bigger one: its middle is the speck)
+        const inner = [...at].filter(([c, q]) => c !== on && open(c) && q.d <= q.r * 0.6).sort((a, b) => a[1].d - b[1].d)[0];
+        return inner ? inner[0] : on;
+      }
+      const list = []; let done = on ? 0 : Infinity; // (how near the nearest answered one is)
+      for (const c of this.geo.countries) {
+        if (!c.feature || c === on) continue;
+        const q = at.get(c), gap = Math.min(this.coastGap(c.feature, x, y, WATER_REACH), q ? q.d : Infinity);
+        if (gap > WATER_REACH && !(q && q.d <= q.r)) continue;
+        if (open(c)) list.push({ c, gap }); else done = Math.min(done, gap);
+      }
+      list.sort((a, b) => a.gap - b.gap);
+      const asked = this.opts.isTarget && list.find(q => this.opts.isTarget(q.c) && q.gap <= WATER_SURE), best = asked || list[0];
+      return best && (best.gap <= done || best.gap <= WATER_REACH / 2) ? best.c : null;
     }
     // screen distance from a point to a shape's outline (segments further than `limit` away are skipped)
     coastGap(f, x, y, limit) {
