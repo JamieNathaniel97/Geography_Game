@@ -2798,4 +2798,12 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
 - The user approved the nine built since 2026-12-20 (the UAE to Paraguay) on 2026-12-24, as long as the wording is
   accurate: see "Sensitive timelines" above.
 - **T3 isn't started: the user asked to stop before it.** Item Z isn't done either: the merge with `main` (live at
-  v126), the CACHE bump and the summary.
+  v131), the CACHE bump and the summary.
+- **The branch is far behind the live app (2026-12-24).** It left `main` on 2026-12-18, at v111. `main` has had 57
+  commits since, with a new menu, game screen and time machine, and none of the timelines are in it. A trial merge (`git
+  merge-tree`, which changes nothing) clashes in 19 places in seven files: 8 in `js/timemachine.js`, 3 in `js/app.js`, 3
+  in `tests/run.py`, 2 in `sw.js`, and 1 each in `index.html`, `js/mapview.js` and `CREDITS.md`. `sw-manifest.json`
+  clashes too, but is made again by its script. T3's stories play on the time machine, so merge before starting T3.
+- **To look at after the merge:** in a story on this branch, the Back button covers the first letter of a tall card's
+  title (seen on Western Sahara's card, 1987, 390 px wide). The live app hides that button and has "‹ Menu" in its top
+  bar, so the merge should cure it.
