@@ -488,7 +488,7 @@
     readColours() {
       this.hatch = null; // (made again in the new colours)
       const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
-      this.col = { bg: v("--bg"), sea: v("--sea"), land: v("--land"), border: v("--border"), coast: v("--coast"),
+      this.col = { bg: v("--bg"), sea: v("--sea"), land: v("--land"), play: v("--play"), border: v("--border"), coast: v("--coast"),
         terr: v("--terr"), terr2: d3.color(v("--terr")).darker(0.45).formatHex(), good: v("--good"), bad: v("--bad"), goodSel: v("--good-sel"), badSel: v("--bad-sel"), flash: v("--flash"), marker: v("--marker"),
         panel: v("--panel"), fg: v("--fg"), halo: v("--halo"), off: v("--off"), sel: v("--sel"), capital: v("--capital"), unformed: v("--unformed"), reserve: v("--reserve"), hist: v("--hist"),
         lakepart: v("--lakepart"), dark: d3.lab(v("--land")).l < 50 };
@@ -1193,7 +1193,19 @@
       if (!this.active(f.c)) return this.col.off; // outside the quiz region
       const s = this.opts.getState(f.c);
       const fill = f.c.info && f.c.info.fill; // (an enclave's own colour: Lesotho, Eswatini; "lake": a lake in the lakes games)
-      return s ? this.col[s] : fill === "lake" ? this.col.lakepart : fill || this.col.land;
+      return s ? this.col[s] : fill === "lake" ? this.col.lakepart : fill || (this.geo.bright ? this.col.play : this.col.land);
+    }
+    // the Islands game's groups (js/geo.js, groupLand): a dotted line round each, in its state's colour once it has one, and
+    // then a light wash of it over the sea between its islands (`wash`: drawn first, under the land), as many are specks
+    drawGroups(ctx, k, pathOf, wash) {
+      ctx.save(); ctx.lineCap = "round";
+      this.geo.outlines.forEach(f => {
+        const s = this.active(f.c) && this.opts.getState(f.c);
+        if (wash) { if (s) { ctx.globalAlpha = 0.3; ctx.fillStyle = this.col[s]; ctx.fill(pathOf(f)); } return; }
+        ctx.globalAlpha = s ? 1 : 0.6; ctx.strokeStyle = s ? this.col[s] : this.col.fg; ctx.lineWidth = (s ? 1.8 : 1.1) / k;
+        ctx.setLineDash([0.1 / k, 3.4 / k]); ctx.stroke(pathOf(f));
+      });
+      ctx.restore();
     }
     draw() {
       // (nothing while the splash covers the map: drawing it there held up the splash's frames; the app redraws once it goes)
@@ -1464,6 +1476,7 @@
           lakes: this.geo.lakes ? new Path2D(path(this.geo.lakes) || "") : null,
           nations: this.geo.nationBorders ? new Path2D(path(this.geo.nationBorders) || "") : null,
           disputed: this.geo.disputed ? new Path2D(path(this.geo.disputed) || "") : null,
+          outlines: this.geo.outlines ? new Map(this.geo.outlines.map(f => [f, new Path2D(path(f) || "")])) : null, // (island groups)
           lines: this.geo.lines ? new Map(this.geo.lines.map(f => [f, new Path2D(path(f) || "")])) : null, // (the Rivers games)
         };
       }
@@ -1502,6 +1515,7 @@
         const on = b => b[1][0] >= x0 && b[0][0] <= x1 && b[1][1] >= y0 && b[0][1] <= y1;
         const visible = list => { const out = new Path2D(); list.forEach(o => { if (on(o.b)) out.addPath(o.p); }); return out; };
         ctx.fillStyle = col.sea; ctx.fill(P.sphere);
+        if (P.outlines) this.drawGroups(ctx, t.k, f => P.outlines.get(f), true);
         // a layer's side: the detail level's window, or what's outside it (the screen less the window)
         const side = L => {
           if (L.clip) { ctx.clip(L.clip); return; }
@@ -1557,6 +1571,7 @@
           ctx.strokeStyle = col.fg; ctx.globalAlpha = 0.7; ctx.lineWidth = 1.4 / t.k; ctx.lineCap = "round";
           ctx.setLineDash([0.1 / t.k, 3.2 / t.k]); ctx.stroke(P.disputed); ctx.setLineDash([]); ctx.lineCap = "butt"; ctx.globalAlpha = 1;
         }
+        if (P.outlines) this.drawGroups(ctx, t.k, f => P.outlines.get(f));
         if (P.lines) this.drawLineParts(ctx, t.k, f => P.lines.get(f));
         this.drawReserves(ctx, null, t.k, cull ? on : null);
         this.drawHistory(ctx, t.k);
@@ -1613,6 +1628,7 @@
       const R = proj.scale(), half = Math.hypot(this.w, this.h) / 2;
       const view = half >= R ? Math.PI / 2 : Math.asin(half / R);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.fillStyle = col.sea; ctx.fill();
+      if (this.geo.outlines) this.drawGroups(ctx, 1, f => this.globePath(f), true);
       const groups = new Map();
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
       // (the full-resolution tiles whole: their paths are made once and moved, hdPath)
@@ -1646,6 +1662,7 @@
       ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6; ctx.stroke(lines(L.coast));
       if (this.wantLand) this.landNow = { key: L.key || L.level, copies: new Map([[0, { land, lakes: L.lakes ? lines(L.lakes) : null, coast: lines(L.coast) }]]) };
       if (this.borders) { ctx.strokeStyle = col.border; ctx.lineWidth = 0.7; const bl = lines(L.borders); this.underBorders(bl, 1); ctx.stroke(bl); }
+      if (this.geo.outlines) this.drawGroups(ctx, 1, f => this.globePath(f));
       if (this.geo.lines) this.drawLineParts(ctx, 1, f => this.globePath(f));
       this.drawReserves(ctx, path, 1, null);
       ctx.beginPath(); path({ type: "Sphere" }); ctx.strokeStyle = col.halo; ctx.lineWidth = 1.5; ctx.stroke();

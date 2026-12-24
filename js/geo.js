@@ -404,6 +404,26 @@
     return D;
   })().catch(e => { delete featData[fam]; throw e; }));
   GG.lakeData = () => GG.featData("lakes");
+  // An island group's shape in the data is a loose outline round it, mostly sea: filled, it coloured the sea and the ends of
+  // the mainland too (the user, 2026-12-24: "patchy"). So what's drawn is the world map's own land inside it (each piece
+  // whose middle is within), and the outline stays for taps and as a dotted line (js/mapview.js, drawGroups).
+  // Returns the shapes to draw, in the same order, and the outlines; one that already follows its coast keeps its shape.
+  function groupLand(world, feats) {
+    if (!world.landPieces) world.landPieces = world.f50.flatMap(f => (f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates])
+      .map(p => { const g = { type: "Polygon", coordinates: p }; return { p, mid: d3.geoCentroid(g), area: d3.geoArea(g) }; }));
+    const outlines = [];
+    const drawn = feats.map(f => {
+      if (f.c.info.fk !== "Island group") return f;
+      const [[x0, y0], [x1, y1]] = f.c.bounds;
+      const own = world.landPieces.filter(({ mid: [x, y] }) => y >= y0 && y <= y1 && (x0 <= x1 ? x >= x0 && x <= x1 : x >= x0 || x <= x1) && d3.geoContains(f, [x, y]));
+      if (own.reduce((a, o) => a + o.area, 0) > 0.75 * d3.geoArea(f)) return f;
+      outlines.push(f);
+      const d = { type: "Feature", id: f.id, geometry: { type: "MultiPolygon", coordinates: own.map(o => o.p) }, c: f.c };
+      d.centroid = f.centroid; d.radius = f.radius;
+      return d;
+    });
+    return { drawn, outlines };
+  }
   GG.loadFeatures = async (world, fam, ids) => {
     const L = await GG.featData(fam), byIso = {}, want = new Set(ids);
     const shapes = new Map(L.features.map(f => [f.id, f.geometry]));
@@ -431,7 +451,9 @@
         lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
     }
     prepareParts(feats, new Set(), "", 0.7);
-    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
+    const { drawn, outlines } = fam === "islands" ? groupLand(world, feats) : { drawn: feats, outlines: null };
+    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(drawn), f110: ctx(world.f110).concat(drawn),
+      outlines, bright: !water, // (bright: on land, among the grey countries, so in a colour that stands out from them)
       borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
       lakes: water ? null : world.lakes, lakes110: water ? null : world.lakes110, // (the world map's own lakes would cover the game's)
       clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
