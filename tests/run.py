@@ -6,6 +6,7 @@
   python tests/run.py --maps at,es    just those country maps
   python tests/run.py --stories egypt just those stories (the time machine's: data/timelines/, kind "story"); "timing": the
                                       drawing times of them all
+  python tests/run.py --timelines cl  just those timelines (data/timelines/, kinds "parts" and "land")
   python tests/run.py --online        also the live earthquake feed (needs the internet)
   options: -v (show every check and note), --jobs N (pages at once, default 3), --update-baseline, --chrome PATH,
            --keep-going (a suite's fail doesn't stop the run; it never does: every suite runs, the summary lists fails)
@@ -41,6 +42,7 @@ DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", 
 QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "globe", "align", "sw", "perf"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 STORY_PAGES = 8  # the stories suite takes minutes in one page: this many pages share its stories
+TIMELINE_PAGES = 5  # (and the timelines suite's)
 TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "align": 400, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "timelines": 400, "stories": 900, "perf": 300, "maps": 600, "quakes": 60}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -238,6 +240,7 @@ def main():
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--maps")
     ap.add_argument("--stories")
+    ap.add_argument("--timelines")
     ap.add_argument("--online", action="store_true")
     ap.add_argument("--jobs", type=int, default=3)
     ap.add_argument("--update-baseline", action="store_true")
@@ -265,9 +268,11 @@ def main():
     time.sleep(1.5)
 
     jobs = []  # (label, suite, query)
-    names = a.suites or ([] if a.maps or a.stories else QUICK)
+    names = a.suites or ([] if a.maps or a.stories or a.timelines else QUICK)
     if a.stories:
         jobs.append((f"stories:{a.stories}", "stories", {"timing": "1"} if a.stories == "timing" else {"only": a.stories}))
+    if a.timelines:
+        jobs.append((f"timelines:{a.timelines}", "timelines", {"only": a.timelines}))
     alone = lambda j: j[1] in ALONE or "timing" in j[2]
     if a.online and "quakes" not in names:
         names.append("quakes")
@@ -277,6 +282,8 @@ def main():
         elif s == "stories":  # (shared among several pages, side by side; its timings on one more page, alone: see the suite)
             jobs += [(f"stories:{k}" if k > 1 else "stories", s, {"part": f"{k}/{STORY_PAGES}"}) for k in range(1, STORY_PAGES + 1)]
             jobs.append(("stories:timing", s, {"timing": "1"}))
+        elif s == "timelines":
+            jobs += [(f"timelines:{k}" if k > 1 else "timelines", s, {"part": f"{k}/{TIMELINE_PAGES}"}) for k in range(1, TIMELINE_PAGES + 1)]
         elif s != "maps":
             jobs.append((s, s, {}))
     if a.full or a.maps or "maps" in names:

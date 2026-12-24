@@ -1,19 +1,25 @@
 // The timelines (js/timelines.js, data/timelines/; Timelines.md): every file is sound (its stops in order and inside
 // its years, each part on its map, each holder and marker known), and each timeline on a country's own map works: its
 // bar shows, every stop draws (quickly) and says its year, parts not yet formed can't be tapped, ‹ › and Play move.
-// The US statehood timeline's and Russia's wording are checked word for word (they were ported from the old code).
+// Then each one's own checks (OWN): its wording word for word, and what a tap says in different years.
 T.run(async () => {
   await T.ready();
   const { $ } = T, TL = GG.Timelines;
   const items = await TL.index();
-  T.check("the index lists the timelines and stories", items.length >= 4, items.length);
-  T.metric("timelines: how many", items.length);
+  // tests/run.py shares the timelines among several pages (part=2/5), so that they run side by side; the files are checked on
+  // the first. only=cl,pe: just those timelines (their maps, or their ids), everything. No query: all, in one page.
+  const Q = new URLSearchParams(location.search), only = (Q.get("only") || "").split(",").filter(Boolean);
+  const [part, parts] = (Q.get("part") || "1/1").split("/").map(Number), asked = it => only.includes(it.id) || only.includes(it.map);
+  if (part === 1 && !only.length) {
+    T.check("the index lists the timelines and stories", items.length >= 4, items.length);
+    T.metric("timelines: how many", items.length);
+  }
   const regs = Object.fromEntries(GG.debug.datasets());
   const MARKS = new Set(["battle", "capital", "city", "whiteflag", "radiation", "treaty", "crown", "ship", "label", "flag", "star", "wall"]);
   const world = new Set(GG.debug.geo.countries.map(c => c.iso));
   const empires = new Set((await fetch("data/empires.json").then(r => r.json())).map(e => e.id));
   let kb = 0;
-  for (const it of items) {
+  for (const it of only.length ? items.filter(asked) : part === 1 ? items : []) {
     let t;
     try { t = await TL.load(it.id); } catch (e) { T.check(`${it.id}: loads`, false, e.message); continue; }
     kb += it.kb;
@@ -41,10 +47,479 @@ T.run(async () => {
     if (unknown.length) bad.push("unknown subjects " + unknown.join(", "));
     T.check(`${it.id}: a sound file (${it.kind}, ${t.stops.length} stops, ${it.kb} KB)`, !bad.length, bad.slice(0, 5).join("; "));
   }
-  T.info(`timelines and stories: ${items.length}, ${kb} KB in all`);
+  if (kb && !only.length) T.info(`timelines and stories: ${items.length}, ${kb} KB in all`);
 
-  // ---------- each timeline on its map ----------
-  for (const it of items.filter(i => i.kind !== "story")) {
+  // ---------- each timeline's own checks, by its map: its wording, legend, taps, flags ----------
+  // open it at year y: the bar's text
+  const label = async (d, y) => { await T.start("explore", regs[d], "flat", d); await T.until(() => TL.bar.on, 8000); TL.bar.setYear(y); return $("tlLabel").textContent; };
+  // a tap at [lon, lat] in year y: the card's name with its "In 1880: part of ..." note, with the line under it, and its rows
+  const noteAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+    const n = document.querySelector("#learnCard .tlnote"), out = `${T.card()} | ${n ? n.textContent : "(no note)"}`;
+    $("lcClose").click(); return out;
+  };
+  const cardAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+    const out = `${T.card()} | ${$("lcSub").textContent}`; $("lcClose").click(); return out;
+  };
+  const rowsAt = async (y, ll) => {
+    TL.bar.setYear(y); await T.W(500);
+    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
+    const t = $("lcMain").textContent; $("lcClose").click(); return t;
+  };
+  // the piece of land there in year y (land it never held, or not yet, can't be tapped: "(none)")
+  const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = GG.debug.main.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
+  // the flags beside the caption
+  const flagsAt = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
+  // the bar shows two lines of caption and cuts the rest (a flag is as wide as its picture, once it has loaded)
+  const fits = async name => {
+    const cut = [];
+    for (const s of TL.bar.data.stops) {
+      TL.bar.setYear(s.y); const el = $("tlLabel");
+      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
+      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
+    }
+    T.check(`every ${name} caption fits the bar`, !cut.length, `cut: ${cut.join(", ")}`);
+  };
+  const OWN = {
+    us: async () => {
+      T.eq("US 1787", await label("us", 1787), "1787 3 states · Delaware, Pennsylvania, New Jersey joined");
+      TL.bar.setYear(1959); T.eq("US 1959", $("tlLabel").textContent, "1959 All 50 states · Alaska, Hawaii joined");
+      T.eq("US arrows", $("tlPrev").getAttribute("aria-label"), "Previous state to join");
+    },
+    ru: async () => {
+      T.eq("Russia today", await label("ru", 2023), "Today Drag back through Russia's history");
+      TL.bar.setYear(1795);
+      T.eq("Russia 1795", $("tlLabel").textContent, "1795 Third partition of Poland: Lithuania");
+      T.check("Russia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Russia thenLost earlierToday", $("tlLegend").textContent);
+      await T.W(500);
+      const p = T.screenOf([24.0, 55.3]); T.tap(p[0], p[1]); await T.W(600);
+      T.eq("Russia 1795: a tap on Lithuania", `${T.card()} | ${$("lcSub").textContent}`, "Lithuania | Part of Russia in 1795");
+      $("lcClose").click();
+    },
+    // Mexico's: a land timeline with its states forming as well
+    mx: async () => {
+      T.eq("Mexico 1836", await label("mx", 1836), "1836 Texas wins its independence");
+      T.check("Mexico's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Mexico thenLost earlierNot yet a stateToday", $("tlLegend").textContent);
+      TL.bar.setYear(1840); await T.W(500);
+      let q = T.screenOf([-99.0, 31.0]); T.tap(q[0], q[1]); await T.W(600);
+      T.eq("Mexico 1840: a tap on Texas", `${T.card()} | ${$("lcSub").textContent}`, "Texas | No longer Mexico's in 1840");
+      $("lcClose").click();
+      TL.bar.setYear(1826); await T.W(500);
+      q = T.screenOf([-110.5, 29.5]); T.tap(q[0], q[1]); await T.W(600);
+      const note = document.querySelector("#learnCard .tlnote");
+      T.eq("Mexico 1826: a tap on Sonora", `${T.card()} | ${note ? note.textContent : "(no note)"}`, "Sonora | In 1826: part of Sonora and Sinaloa (the State of the West)");
+      $("lcClose").click();
+      TL.bar.setYear(1845); await T.W(300);
+      T.check("Mexico 1845: Yucatán (a republic then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MX-YUC"]));
+      TL.bar.setYear(2024);
+    },
+    ca: async () => {
+      T.eq("Canada 1870", await label("ca", 1870), "1870 Britain's Hudson's Bay lands join as the North-West Territories; Manitoba is a small square");
+      T.eq("Canada 1880: a tap on Alberta", await noteAt(1880, [-114.0, 54.5]), "Alberta | In 1880: part of the North-West Territories");
+      T.check("Canada 1880: Newfoundland (a British colony then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso.NL));
+      TL.bar.setYear(1999);
+    },
+    in: async () => {
+      T.eq("India 1956", await label("in", 1956), "1956 States redrawn by language: Kerala, Mysore, Andhra Pradesh and others");
+      T.eq("India 1950: a tap on Kerala", await noteAt(1950, [76.4, 10.2]), "Kerala | In 1950: part of Travancore and Cochin (Travancore–Cochin from 1949; Malabar was part of Madras)");
+      TL.bar.setYear(2020);
+    },
+    ng: async () => {
+      T.eq("Nigeria 1967", await label("ng", 1967), "1967 12 states replace the regions; the east breaks away as Biafra, and civil war follows");
+      T.eq("Nigeria 1967: a tap on Enugu", await noteAt(1967, [7.45, 6.55]), "Enugu | In 1967: part of East-Central State");
+      TL.bar.setYear(1996);
+    },
+    // Argentina's (shelved in 2026-11 and built anyway): intendancies, Artigas's league, the breakaway State of Buenos Aires
+    ar: async () => {
+      T.eq("Argentina 1852", await label("ar", 1852), "1852 Rosas, who ruled the Confederation from 1835, falls; Buenos Aires breaks away");
+      T.check("Argentina 1855: Buenos Aires (broken away then) can't be tapped", (TL.bar.setYear(1855), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["AR-B"])));
+      T.eq("Argentina 1815: a tap on Mendoza", await noteAt(1815, [-68.47, -34.75]), "Mendoza | In 1815: part of Cuyo (Mendoza, San Juan and San Luis)");
+      T.eq("Argentina 1900: a tap on Chubut", await noteAt(1900, [-68.5, -44.0]), "Chubut | In 1900: part of the national territory of Chubut");
+      TL.bar.setYear(1996);
+    },
+    // China's (its provinces since 1949): provinces merged and split, Hong Kong British until 1997, the Tibet Area
+    cn: async () => {
+      T.eq("China 1958", await label("cn", 1958), "1958 Guangxi and Ningxia become autonomous regions; Tianjin joins Hebei");
+      T.eq("China 1956: a tap on Ningxia", await noteAt(1956, [106.2, 37.3]), "Ningxia | In 1956: part of Gansu, with Ningxia");
+      T.eq("China 1950: a tap on Jiangsu", await noteAt(1950, [119.4, 33.2]), "Jiangsu | In 1950: part of Jiangsu, split into two regions along the Yangtze (Subei and Sunan)");
+      T.eq("China 1955: a tap on Tibet", await noteAt(1955, [88.0, 31.5]), "Tibet | In 1955: part of the Tibet Area, governed by the Dalai Lama's government until 1959");
+      T.check("China 1990: Hong Kong (British then) can't be tapped", (TL.bar.setYear(1990), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CN-HK"])));
+      TL.bar.setYear(1999);
+    },
+    // South Africa's (its provinces): colonies and Boer republics, the Union's four provinces, Lesotho in the Cape 1871–1884
+    za: async () => {
+      T.eq("South Africa 1910", await label("za", 1910), "1910 The four British colonies unite as the Union of South Africa, as its four provinces");
+      T.eq("South Africa 1860: a tap on the Free State", await noteAt(1860, [26.0, -28.8]), "Free State | In 1860: part of the Orange Free State, a Boer republic");
+      T.eq("South Africa 1880: a tap on Gauteng", await noteAt(1880, [28.3, -26.2]), "Gauteng | In 1880: part of the Transvaal, annexed by Britain");
+      T.eq("South Africa 1875: a tap on Lesotho", await noteAt(1875, [28.2, -29.5]), "Lesotho | In 1875: part of the Cape Colony (British from 1795; Dutch again in 1803–1806)");
+      T.check("South Africa 1950: Lesotho (Basutoland then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-LS"])));
+      T.check("South Africa 1700: the Western Cape (outside the colony then) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-WC"])));
+      TL.bar.setYear(1994);
+    },
+    // Greece's: a land timeline reaching past today's borders (Eastern Thrace, the Smyrna zone), with a zone it only ran
+    gr: async () => {
+      T.eq("Greece 1920", await label("gr", 1920), "1920 Greece gains Western and Eastern Thrace, and runs the Smyrna zone");
+      T.check("Greece's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Greece thenLost earlierToday", $("tlLegend").textContent);
+      T.eq("Greece 1921: a tap on Smyrna", await cardAt(1921, [27.3, 38.45]), "Smyrna (İzmir) and its zone | Run by Greece in 1921");
+      T.eq("Greece 1930: a tap on Smyrna", await cardAt(1930, [27.3, 38.45]), "Smyrna (İzmir) and its zone | No longer run by Greece in 1930");
+      T.eq("Greece 1930: a tap on Thessaloniki", await cardAt(1930, [22.95, 40.65]), "Macedonia | Part of Greece in 1930");
+      TL.bar.setYear(2024);
+    },
+    // Saudi Arabia's: the regions as they came under Saudi rule, and the Yemeni coast held for a few weeks in 1934
+    sa: async () => {
+      T.eq("Saudi Arabia 1921", await label("sa", 1921), "1921 Ha'il falls; Ibn Saud, now Sultan of Nejd, ends the Rashidi emirate");
+      T.eq("Saudi Arabia 1930: a tap on Medina", await cardAt(1930, [39.6, 24.5]), "Medina | Part of the Saudi state in 1930");
+      T.eq("Saudi Arabia 1934: a tap on Yemen's coast", await cardAt(1934, [43.0, 15.3]), "The Tihamah coast of Yemen, to Hodeida | Occupied by the Saudi state in 1934");
+    },
+    // Chile's: Arica held from 1880 and Chile's from 1929 (a piece's "as" until "as_to"), Tacna held 1880–1929
+    cl: async () => {
+      T.eq("Chile 1879", await label("cl", 1879), "1879 The War of the Pacific: Chile takes Bolivia's coast and Peru's Tarapacá");
+      T.eq("Chile 1900: a tap on Arica", await cardAt(1900, [-69.74, -18.34]), "Arica and Parinacota | Held by Chile in 1900");
+      TL.bar.setYear(1950); await T.W(500);
+      { const s = T.screenOf([-69.74, -18.34]); T.tap(s[0], s[1]); await T.W(600); }
+      T.eq("Chile 1950: a tap on Arica", `${T.card()} | ${$("lcSub").textContent}`, "Arica and Parinacota | Part of Chile in 1950");
+      T.check("Chile 1950: Arica's card has both spans", /Held by Chile\s*1880–1929/.test($("lcMain").textContent) && /Part of Chile\s*1929 to today/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 120));
+      $("lcClose").click();
+      T.eq("Chile 1930: a tap on Tacna", await cardAt(1930, [-70.25, -17.95]), "Tacna | No longer held by Chile in 1930");
+      TL.bar.setYear(2024);
+    },
+    // Bolivia's: the land it lost lies off its own map, so the map may zoom out to it (its "box": a crop with no fade),
+    // and does once you leave today; the Chaco was claimed, not held
+    bo: async () => {
+      await T.start("explore", regs.bo, "flat", "bo"); await T.until(() => TL.bar.on, 8000);
+      const bm = GG.debug.main, k0 = bm.t.k;
+      T.check("Bolivia: the map may zoom out to the land it lost", !!bm.crop && bm.crop.mask === false && bm.zoom.scaleExtent()[0] < k0, `crop ${!!bm.crop}, min zoom ${bm.zoom.scaleExtent()[0]}, zoom ${k0}`);
+      TL.bar.setYear(1879); await T.W(900);
+      T.eq("Bolivia 1879", $("tlLabel").textContent, "1879 Chile occupies Bolivia's coast: the War of the Pacific");
+      T.check("Bolivia 1879: leaving today zooms out to it", bm.t.k < k0 - 0.01, `${k0} -> ${bm.t.k}`);
+      T.eq("Bolivia 1870: a tap on the coast", await cardAt(1870, [-69.6, -22.6]), "The Litoral (Bolivia's coast, around Antofagasta) | Part of Bolivia in 1870");
+      T.eq("Bolivia 1880: a tap on the Puna", await cardAt(1880, [-67.6, -25.0]), "The Puna de Atacama | No longer Bolivia's in 1880");
+      T.eq("Bolivia 1900: a tap on the Chaco", await cardAt(1900, [-60.5, -22.0]), "The Chaco Boreal | Claimed by Bolivia in 1900");
+      T.eq("Bolivia 1910: a tap on Acre", await cardAt(1910, [-70.0, -9.6]), "Acre | No longer Bolivia's in 1910");
+      TL.bar.setYear(2024);
+    },
+    // the Netherlands': Belgium and the Dutch king's Luxembourg off its own map (a box), Holland one province until 1840,
+    // and the land won from the water ("sea" pieces: drawn and tapped as water only in the years they were water)
+    nl: async () => {
+      T.eq("Netherlands 1839", await label("nl", 1839), "1839 The Dutch recognise Belgium; Limburg and Luxembourg are split between them");
+      T.check("the Netherlands' legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "The Netherlands thenLost earlierWater thenToday", $("tlLegend").textContent);
+      T.eq("Netherlands 1820: a tap on Brussels", await cardAt(1820, [4.35, 50.85]), "The southern provinces (today's Belgium) | Part of the Netherlands in 1820");
+      T.eq("Netherlands 1850: a tap on Luxembourg", await cardAt(1850, [6.13, 49.75]), "Luxembourg | Ruled by the Dutch king in 1850");
+      T.eq("Netherlands 1835: a tap on Luxembourg", await cardAt(1835, [6.13, 49.75]), "Luxembourg | No longer ruled by the Dutch king in 1835");
+      T.eq("Netherlands 1955: a tap on the Selfkant", await cardAt(1955, [5.89, 51.016]), "The Selfkant (Tudderen) | Run by the Netherlands in 1955");
+      T.eq("Netherlands 1840: a tap on the Haarlemmermeer", await cardAt(1840, [4.68, 52.29]), "The Haarlemmermeer | Water in 1840");
+      T.eq("Netherlands 1950: a tap on Lelystad", await cardAt(1950, [5.47, 52.5]), "East Flevoland | Water in 1950");
+      T.eq("Netherlands 1930: a tap on the Noordoostpolder", await cardAt(1930, [5.75, 52.71]), "The Noordoostpolder | Water in 1930");
+      T.eq("Netherlands 1820: a tap on Haarlem", await noteAt(1820, [4.64, 52.38]), "North Holland | In 1820: part of Holland, one province until 1840");
+      T.eq("Netherlands 1960: a tap on Lelystad", await noteAt(1960, [5.47, 52.5]), "Flevoland | In 1960: part of the new IJsselmeer polders, run by the state (the Noordoostpolder was part of Overijssel 1962–1986)");
+      T.eq("Netherlands 1900: a tap on the Haarlemmermeer", await noteAt(1900, [4.68, 52.29]), "North Holland | (no note)");
+      T.check("Netherlands 1835: Limburg (Belgium's then) can't be tapped", (TL.bar.setYear(1835), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-LI"])));
+      T.check("Netherlands 1930: Flevoland (under water then) can't be tapped", (TL.bar.setYear(1930), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-FL"])));
+      await fits("Netherlands");
+      TL.bar.setYear(2024);
+    },
+    // Switzerland's: the cantons joining; the Helvetic Republic one state (1798–1803); France's Geneva, Jura and Valais;
+    // Bern with the Jura 1815–1979; and a parts timeline's flags (beside its caption, in the stop's own year)
+    ch: async () => {
+      T.eq("Switzerland 1353", await label("ch", 1353), "1353 Bern joins: the eight cantons");
+      T.eq("Switzerland 1800: a tap on Zurich", await noteAt(1800, [8.6, 47.4]), "Zurich | In 1800: part of the Helvetic Republic, one state in place of the cantons");
+      T.eq("Switzerland 1700: a tap on Basel-Landschaft", await noteAt(1700, [7.75, 47.46]), "Basel-Landschaft | In 1700: part of Basel, one canton until 1833");
+      T.eq("Switzerland 1900: a tap on the Jura", await noteAt(1900, [7.3, 47.36]), "Jura | In 1900: part of Bern, which held the Jura from 1815 to 1979");
+      T.check("Switzerland 1805: Geneva (France's then) can't be tapped", (TL.bar.setYear(1805), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-GE"])));
+      T.check("Switzerland 1700: Vaud (not yet a canton) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-VD"])));
+      TL.bar.setYear(1798);
+      T.check("Switzerland 1798: the Helvetic Republic's flag shows", !!$("tlLabel").querySelector('img[src$="hist/helvetic.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+      TL.bar.setYear(1799);
+      T.check("Switzerland 1799: no flag a year on", !$("tlLabel").querySelector("img"), $("tlLabel").innerHTML.slice(0, 160));
+      await fits("Switzerland");
+      TL.bar.setYear(1979);
+    },
+    // Malaysia's: a land timeline with its states forming (East Malaysia drawn in its own frame, nearer the peninsula: the
+    // taps there are the map's own points), Singapore a piece (1963–1965), and federal territories carved out later
+    my: async () => {
+      T.eq("Malaysia 1963", await label("my", 1963), "1963 Malaya joins Singapore, Sabah and Sarawak as Malaysia; Brunei stays out");
+      T.check("Malaysia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Malaysia thenLost earlierToday", $("tlLegend").textContent);
+      T.check("Malaysia 1963: Malaysia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/my.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+      T.eq("Malaysia 1964: a tap on Singapore", await cardAt(1964, [103.822, 1.36]), "Singapore | Part of Malaysia in 1964");
+      T.eq("Malaysia 1970: a tap on Singapore", await cardAt(1970, [103.822, 1.36]), "Singapore | No longer part of Malaysia in 1970");
+      T.eq("Malaysia 1950: a tap on Kuala Lumpur", await noteAt(1950, [101.691, 3.155]), "Kuala Lumpur | In 1950: part of Selangor");
+      T.eq("Malaysia 1990: a tap on Putrajaya", await noteAt(1990, [101.703, 2.937]), "Putrajaya | In 1990: part of Selangor");
+      T.eq("Malaysia 1970: a tap on Labuan", await noteAt(1970, [104.92, -1.678]), "Labuan | In 1970: part of Sabah");
+      T.eq("Malaysia 1970: a tap on Sabah", await noteAt(1970, [106.471, -1.721]), "Sabah | (no note)");
+      T.eq("Malaysia 1990: a tap on Labuan", await noteAt(1990, [104.92, -1.678]), "Labuan | (no note)");
+      T.check("Malaysia 1950: Sarawak (a British colony then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-13"])));
+      T.check("Malaysia 1950: Sabah (North Borneo then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-12"])));
+      TL.bar.setYear(1957);
+      T.check("Malaysia 1957: Malaya's flag shows", !!$("tlLabel").querySelector('img[src$="hist/malaya.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+      TL.bar.setYear(1965);
+      T.check("Malaysia 1965: Singapore's flag shows", !!$("tlLabel").querySelector('img[src$="hist/sg.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+      await fits("Malaysia");
+      TL.bar.setYear(2024);
+    },
+    // Indonesia's: a land timeline with its provinces forming (eight in 1945, 38 in 2022), West New Guinea Dutch, then
+    // the UN's, then Indonesia's; and East Timor annexed without recognition, 1976–1999 (an annexation with an end)
+    id: async () => {
+      T.eq("Indonesia 1969", await label("id", 1969), "1969 In the \"Act of Free Choice\", 1,025 Papuans chosen by the army vote for Indonesian rule");
+      T.check("Indonesia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Indonesia thenLost earlierToday", $("tlLegend").textContent);
+      {
+        const tl = TL.bar.data.pieces.features.find(f => f.id === "tl");
+        T.eq("Indonesia: East Timor annexed 1976–1999 only", [1975, 1976, 1998, 1999, 2010].map(y => GG.heldIn(tl, y) || "-").join(" "), "- annexed annexed lost lost");
+      }
+      T.eq("Indonesia 1980: a tap on East Timor", await cardAt(1980, [125.476, -8.893]), "East Timor | Annexed by Indonesia; most countries don't recognise it");
+      T.eq("Indonesia 2005: a tap on East Timor", await cardAt(2005, [125.476, -8.893]), "East Timor | No longer held by Indonesia in 2005");
+      T.eq("Indonesia 1946: a tap on Riau", await noteAt(1946, [101.803, 0.132]), "Riau | In 1946: part of Sumatra, one province until 1948");
+      T.eq("Indonesia 1950: a tap on Riau", await noteAt(1950, [101.803, 0.132]), "Riau | In 1950: part of Central Sumatra (1948–1957)");
+      T.eq("Indonesia 1957: a tap on Central Kalimantan", await noteAt(1957, [113.702, -1.781]), "Central Kalimantan | In 1957: part of South Kalimantan");
+      T.eq("Indonesia 1950: a tap on Bali", await noteAt(1950, [115.209, -8.358]), "Bali | In 1950: part of the Lesser Sunda Islands (Nusa Tenggara from 1954), one province until 1958");
+      T.eq("Indonesia 1965: a tap on Papua", await noteAt(1965, [137.928, -2.358]), "Papua | In 1965: part of West Irian, run by Indonesia until the Act of Free Choice (1969)");
+      T.eq("Indonesia 2010: a tap on Highland Papua", await noteAt(2010, [139.618, -4.285]), "Highland Papua | In 2010: part of Papua (named West Irian until 1973, then Irian Jaya until 2002)");
+      T.check("Indonesia 1950: Papua (Dutch then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
+      T.check("Indonesia 1962: Papua (the UN's then) can't be tapped", (TL.bar.setYear(1962), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
+      TL.bar.setYear(1945);
+      T.check("Indonesia 1945: Indonesia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/id.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
+      await fits("Indonesia");
+      TL.bar.setYear(2024);
+    },
+    // Ethiopia's: a parts timeline, 1992–2023: the SNNPR one region until it split (Sidama 2020, South West 2021, South
+    // and Central Ethiopia 2023), and Dire Dawa within Oromia until 1993
+    et: async () => {
+      const SNNPR = "part of the Southern Nations, Nationalities, and Peoples' Region (SNNPR), 1992–2023";
+      T.eq("Ethiopia 2020", await label("et", 2020), "2020 Sidama becomes a region, after a referendum in November 2019");
+      T.eq("Ethiopia 1992: a tap on Adama", await noteAt(1992, [39.27, 8.54]), "Oromia | In 1992: part of Oromia, which included Dire Dawa until 1993");
+      T.eq("Ethiopia 1995: a tap on Adama", await noteAt(1995, [39.27, 8.54]), "Oromia | (no note)");
+      T.eq("Ethiopia 1995: a tap on Hosaena", await noteAt(1995, [37.854, 7.55]), `Central Ethiopia | In 1995: ${SNNPR}`);
+      T.eq("Ethiopia 2019: a tap on Yirgalem", await noteAt(2019, [38.41, 6.75]), `Sidama | In 2019: ${SNNPR}`);
+      T.eq("Ethiopia 2020: a tap on Yirgalem", await noteAt(2020, [38.41, 6.75]), "Sidama | (no note)");
+      T.eq("Ethiopia 2020: a tap on Bonga", await noteAt(2020, [36.233, 7.267]), `South West Ethiopia Peoples' | In 2020: ${SNNPR}`);
+      T.eq("Ethiopia 2021: a tap on Bonga", await noteAt(2021, [36.233, 7.267]), "South West Ethiopia Peoples' | (no note)");
+      T.eq("Ethiopia 2022: a tap on Wolaita Sodo", await noteAt(2022, [37.756, 6.856]), `South Ethiopia | In 2022: ${SNNPR}`);
+      T.eq("Ethiopia 2023: a tap on Wolaita Sodo", await noteAt(2023, [37.756, 6.856]), "South Ethiopia | (no note)");
+      await fits("Ethiopia");
+      TL.bar.setYear(2023);
+    },
+    // the UAE's: a parts timeline, 1853–1972: the Trucial States, the UAE's forerunner (in the map's colour, each sheikhdom
+    // a unit), Ras Al Khaimah apart from Sharjah 1869–1900 and from 1921, Fujairah apart from 1901, six emirates in 1971
+    // (Ras Al Khaimah outside: grey, not tappable) and the seventh in 1972
+    ae: async () => {
+      T.eq("UAE 1971", await label("ae", 1971), "1971 British protection ends; on 2 December six emirates form the UAE");
+      {
+        const by = GG.debug.geo.byIso, open = id => GG.debug.main.opts.isOpen(by[id]);
+        const SIX = ["AE-AZ", "AE-DU", "AE-SH", "AE-AJ", "AE-UQ", "AE-FU"];
+        TL.bar.setYear(1960);
+        T.check("UAE 1960: every sheikhdom can be tapped", SIX.concat("AE-RK").every(open));
+        TL.bar.setYear(1971);
+        T.check("UAE 1971: Ras Al Khaimah (not yet joined) can't be tapped", !open("AE-RK"));
+        T.check("UAE 1971: the six founding emirates can", SIX.every(open), SIX.filter(id => !open(id)).join(", "));
+        // a border between two emirates is drawn in a year when they're ruled apart
+        const drawn = (y, a, b) => {
+          TL.bar.setYear(y);
+          const p = TL.bar.data.pairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)), g = p[2];
+          const first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
+          return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first);
+        };
+        T.eq("UAE: the Ras Al Khaimah–Sharjah border in 1860, 1890, 1910 and 1930",
+          [1860, 1890, 1910, 1930].map(y => (drawn(y, "AE-RK", "AE-SH") ? "yes" : "no")).join(" "), "no yes no yes");
+        T.eq("UAE: the Fujairah–Sharjah border in 1890, 1901 and 1960",
+          [1890, 1901, 1960].map(y => (drawn(y, "AE-FU", "AE-SH") ? "yes" : "no")).join(" "), "no yes yes");
+        T.check("UAE 1971: Dubai and Sharjah keep their border as emirates of the UAE", drawn(1971, "AE-DU", "AE-SH"));
+      }
+      const TS = "one of the Trucial States";
+      T.eq("UAE 1860: a tap on Ras Al Khaimah", await noteAt(1860, [55.98, 25.7]), `Ras Al Khaimah | In 1860: part of the sheikhdom of Sharjah, ${TS}`);
+      T.eq("UAE 1890: a tap on Ras Al Khaimah", await noteAt(1890, [55.98, 25.7]), `Ras Al Khaimah | In 1890: part of the sheikhdom of Ras Al Khaimah, ${TS}`);
+      T.eq("UAE 1910: a tap on Ras Al Khaimah", await noteAt(1910, [55.98, 25.7]), `Ras Al Khaimah | In 1910: part of the sheikhdom of Sharjah, ${TS}`);
+      T.eq("UAE 1890: a tap on Fujairah", await noteAt(1890, [56.3, 25.4]), `Fujairah | In 1890: part of the sheikhdom of Sharjah, ${TS}`);
+      T.eq("UAE 1950: a tap on Fujairah", await noteAt(1950, [56.3, 25.4]), "Fujairah | In 1950: part of the sheikhdom of Fujairah, free of Sharjah from 1901 (a Trucial State only from 1952)");
+      T.eq("UAE 1900: a tap on Dubai", await noteAt(1900, [55.3, 25.1]), `Dubai | In 1900: part of the sheikhdom of Dubai, ${TS}`);
+      T.eq("UAE 1971: a tap on Dubai", await noteAt(1971, [55.3, 25.1]), "Dubai | (no note)");
+      T.eq("UAE 1972: a tap on Ras Al Khaimah", await noteAt(1972, [55.98, 25.7]), "Ras Al Khaimah | (no note)");
+      for (const [y, f] of [[1892, "uk"], [1900, ""], [1968, "trucial"], [1971, "ae"]]) {
+        TL.bar.setYear(y);
+        const img = $("tlLabel").querySelector("img");
+        T.check(`UAE ${y}: ${f ? `the flag ${f}` : "no flag"} beside the caption`, f ? !!img && img.getAttribute("src").endsWith(`hist/${f}.webp`) : !img, $("tlLabel").innerHTML.slice(0, 160));
+      }
+      await fits("UAE");
+      TL.bar.setYear(1972);
+    },
+    // the Philippines': a parts timeline whose provinces (sub-parts) move between regions, 1972–2025: a border wherever
+    // two neighbouring provinces were in different regions, and a region's card saying where its provinces were
+    ph: async () => {
+      T.eq("Philippines 1987", await label("ph", 1987), "1987 The Cordillera Administrative Region is formed from Ilocos and Cagayan Valley");
+      {
+        const t = TL.bar.data;
+        T.eq("Philippines: 84 provinces in 18 regions", `${Object.keys(t.subs).length} in ${new Set(Object.values(t.subs).map(s => s.p)).size}`, "84 in 18");
+        const drawn = (y, a, b) => {
+          TL.bar.setYear(y);
+          const p = t.subpairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)); if (!p) return "no pair";
+          const g = p[2], first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
+          return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first) ? "yes" : "no";
+        };
+        T.eq("Philippines: Abra–Ilocos Sur in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Ilocos Sur")).join(" "), "no yes");
+        T.eq("Philippines: Abra–Kalinga in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Kalinga")).join(" "), "yes no");
+        T.eq("Philippines: Pangasinan–Tarlac in 1972 and 1973", [1972, 1973].map(y => drawn(y, "Pangasinan", "Tarlac")).join(" "), "no yes");
+        T.eq("Philippines: Aurora–Quezon in 2001 and 2002", [2001, 2002].map(y => drawn(y, "Aurora", "Quezon")).join(" "), "no yes");
+        T.eq("Philippines: Lanao del Norte–Lanao del Sur in 1972, 1980, 1990 and 2010",
+          [1972, 1980, 1990, 2010].map(y => drawn(y, "Lanao del Norte", "Lanao del Sur")).join(" "), "no no yes yes");
+        T.eq("Philippines: Sultan Kudarat–Cotabato in 1990, 1996 and 1999",
+          [1990, 1996, 1999].map(y => drawn(y, "Sultan Kudarat", "Cotabato")).join(" "), "no yes no");
+        T.eq("Philippines: Cotabato City–Maguindanao in 1980, 2010 and 2019",
+          [1980, 2010, 2019].map(y => drawn(y, "Cotabato City", "Maguindanao")).join(" "), "no yes no");
+        T.eq("Philippines: Negros Occidental–Negros Oriental in 2014, 2015, 2017 and 2024",
+          [2014, 2015, 2017, 2024].map(y => drawn(y, "Negros Occidental", "Negros Oriental")).join(" "), "yes no yes no");
+        TL.bar.setYear(1990);
+        // (1990: Misamis Occidental and Lanao del Norte to Region IX, South Cotabato and Sarangani to XII, Surigao del Sur to
+        // XI; drawn in today's Northern Mindanao, Soccsksargen and Caraga, so those light up; the Zamboanga Peninsula doesn't)
+        const lit = ["PH-09", "PH-10", "PH-12", "PH-13", "PH-14", "PH-01"].filter(id => TL.bar.isNew(GG.debug.geo.byIso[id]));
+        T.eq("Philippines 1990: the regions whose provinces moved light up", lit.join(" "), "PH-10 PH-12 PH-13");
+      }
+      T.eq("Philippines 1980: a tap on the Cordillera", await noteAt(1980, [120.8, 17.5]),
+        "Cordillera | In 1980: Abra, Benguet and Mountain Province were in Region I (Ilocos); Apayao, Ifugao and Kalinga in Region II (Cagayan Valley)");
+      T.eq("Philippines 1972: a tap on the Ilocos Region", await noteAt(1972, [120.4, 15.9]), "Ilocos Region | In 1972: Pangasinan was in Region III (Central Luzon)");
+      T.eq("Philippines 1990: a tap on Central Luzon", await noteAt(1990, [121.6, 15.8]), "Central Luzon | In 1990: Aurora was in Region IV (Southern Tagalog)");
+      T.eq("Philippines 1980: a tap on Calabarzon", await noteAt(1980, [121.6, 14.0]), "Calabarzon | In 1980: part of Region IV (Southern Tagalog)");
+      T.eq("Philippines 1980: a tap on Northern Mindanao", await noteAt(1980, [123.9, 8.0]), "Northern Mindanao | In 1980: Lanao del Norte was in Region XII (Central Mindanao, Soccsksargen from 2001)");
+      T.eq("Philippines 1996: a tap on Soccsksargen", await noteAt(1996, [124.85, 6.4]), "Soccsksargen | In 1996: Sultan Kudarat was in Region XI (Southern Mindanao, the Davao Region from 2001)");
+      T.eq("Philippines 2010: a tap on Soccsksargen", await noteAt(2010, [124.85, 6.4]), "Soccsksargen | (no note)");
+      T.eq("Philippines 2024: a tap on the Zamboanga Peninsula", await noteAt(2024, [121.0, 6.0]),
+        "Zamboanga Peninsula | In 2024: Sulu was in no region (out of Bangsamoro by a Supreme Court ruling in September 2024, until July 2025)");
+      await fits("Philippines");
+      TL.bar.setYear(2025);
+    },
+    // Thailand's: the land Siam gave up, off its own map (a box); the country's name by the year (Siam until 1939: "was");
+    // its vassal states, inside today's border and beyond it, with each span on a card under what the land was then (a
+    // piece's "as" until its "as_to"); and the land Thailand held in the Second World War
+    th: async () => {
+      await T.start("explore", regs.th, "flat", "th"); await T.until(() => TL.bar.on, 8000);
+      const thm = GG.debug.main, thk0 = thm.t.k;
+      T.check("Thailand: the map may zoom out to the land Siam gave up", !!thm.crop && thm.crop.mask === false && thm.zoom.scaleExtent()[0] < thk0, `crop ${!!thm.crop}, min zoom ${thm.zoom.scaleExtent()[0]}, zoom ${thk0}`);
+      TL.bar.setYear(1893); await T.W(900);
+      T.eq("Thailand 1893", $("tlLabel").textContent, "1893 French gunboats force their way to Bangkok: Siam gives up Laos east of the Mekong");
+      T.check("Thailand 1893: leaving today zooms out to it", thm.t.k < thk0 - 0.01, `${thk0} -> ${thm.t.k}`);
+      T.check("Thailand 1893: the legend says Siam", !$("tlLegend").hidden && $("tlLegend").textContent === "Siam thenLost earlierToday", $("tlLegend").textContent);
+      TL.bar.setYear(1950);
+      T.check("Thailand 1950: the legend says Thailand", $("tlLegend").textContent === "Thailand thenLost earlierToday", $("tlLegend").textContent);
+      const KORAT = [102.1, 15.0], CHIANGMAI = [98.98, 18.79], PATTANI = [101.436, 6.732], SATUN = [99.932, 6.918], TRAT = [102.555, 12.398];
+      const SAINYABULI = [101.4, 19.2], BATTAMBANG = [103.2, 13.1], KEDAH = [100.6, 5.9], KENGTUNG = [99.6, 21.3];
+      const INNER = "Battambang, Siem Reap and Sisophon (Inner Cambodia)", SHAN = "Kengtung and eastern Mongpan (the Shan States east of the Salween)";
+      T.eq("Thailand 1880: a tap on Korat", await cardAt(1880, KORAT), "Nakhon Ratchasima | Part of Siam in 1880");
+      T.eq("Thailand 1950: a tap on Korat", await cardAt(1950, KORAT), "Nakhon Ratchasima | Part of Thailand in 1950");
+      T.eq("Thailand 1880: a tap on Chiang Mai", await cardAt(1880, CHIANGMAI), "Chiang Mai | A vassal state of Siam in 1880");
+      T.eq("Thailand 1900: a tap on Chiang Mai", await cardAt(1900, CHIANGMAI), "Chiang Mai | Part of Siam in 1900");
+      T.eq("Thailand 1900: a tap on Pattani", await cardAt(1900, PATTANI), "Pattani | A vassal state of Siam in 1900");
+      T.eq("Thailand 1905: a tap on Pattani", await cardAt(1905, PATTANI), "Pattani | Part of Siam in 1905");
+      T.eq("Thailand 1900: a tap on Satun", await cardAt(1900, SATUN), "Satun | Part of Kedah, a vassal state of Siam in 1900");
+      T.eq("Thailand 1905: a tap on Trat", await cardAt(1905, TRAT), "Trat | No longer Siam's in 1905");
+      T.eq("Thailand 1910: a tap on Trat", await cardAt(1910, TRAT), "Trat | Part of Siam in 1910");
+      T.eq("Thailand 1880: a tap on the Sip Song Chau Tai", await cardAt(1880, [103.5, 21.6]), "The Sip Song Chau Tai (the Twelve Tai Lands) | Claimed by Siam in 1880");
+      T.eq("Thailand 1880: a tap on Luang Prabang", await cardAt(1880, [102.4, 20.2]), "Luang Prabang and the north-east, east of the Mekong | A vassal state of Siam in 1880");
+      T.eq("Thailand 1900: a tap on Vientiane", await cardAt(1900, [102.75, 18.45]), "Vientiane and the middle Mekong, east of the river | No longer Siam's in 1900");
+      T.eq("Thailand 1900: a tap on Champasak west of the Mekong", await cardAt(1900, [105.75, 14.5]), "Champasak west of the Mekong, with Bassac | A vassal state of Siam in 1900");
+      T.eq("Thailand 1900: a tap on Champasak east of it", await cardAt(1900, [106.3, 14.9]), "Champasak east of the Mekong | No longer a vassal state of Siam in 1900");
+      T.eq("Thailand 1905: a tap on Battambang", await cardAt(1905, BATTAMBANG), `${INNER} | Part of Siam in 1905`);
+      T.eq("Thailand 1920: a tap on Battambang", await cardAt(1920, BATTAMBANG), `${INNER} | No longer Siam's in 1920`);
+      T.eq("Thailand 1942: a tap on Battambang", await cardAt(1942, BATTAMBANG), `${INNER} | Part of Thailand in 1942`);
+      T.eq("Thailand 1950: a tap on Battambang", await cardAt(1950, BATTAMBANG), `${INNER} | No longer Thailand's in 1950`);
+      T.eq("Thailand 1920: a tap on Sainyabuli", await cardAt(1920, SAINYABULI), "Sainyabuli, west of the Mekong | No longer a vassal state of Siam in 1920");
+      T.eq("Thailand 1942: a tap on Sainyabuli", await cardAt(1942, SAINYABULI), "Sainyabuli, west of the Mekong | Part of Thailand in 1942");
+      T.eq("Thailand 1900: a tap on Kedah", await cardAt(1900, KEDAH), "Kedah and Perlis | A vassal state of Siam in 1900");
+      T.eq("Thailand 1930: a tap on Kedah", await cardAt(1930, KEDAH), "Kedah and Perlis | No longer a vassal state of Siam in 1930");
+      T.eq("Thailand 1944: a tap on Kelantan", await cardAt(1944, [102.1, 5.3]), "Kelantan | Part of Thailand in 1944");
+      T.eq("Thailand 1942: a tap on Kengtung", await cardAt(1942, KENGTUNG), `${SHAN} | Occupied by Thailand in 1942`);
+      T.eq("Thailand 1944: a tap on Kengtung", await cardAt(1944, KENGTUNG), `${SHAN} | Part of Thailand in 1944`);
+      T.eq("Thailand 1950: a tap on Kengtung", await cardAt(1950, KENGTUNG), `${SHAN} | No longer Thailand's in 1950`);
+      {
+        T.eq("Thailand 1900: Kengtung, never Siam's, can't be tapped", pieceAt(1900, KENGTUNG), "(none)");
+        const sy = await rowsAt(1942, SAINYABULI);
+        T.check("Thailand 1942: Sainyabuli's card: a vassal state 1867–1904, part of Thailand 1941–1946", /A vassal state of Siam\s*1867–1904/.test(sy) && /Part of Thailand\s*1941–1946/.test(sy), sy.slice(0, 160));
+        const cm = await rowsAt(1950, CHIANGMAI);
+        T.check("Thailand 1950: Chiang Mai's card: a vassal state to 1899, part of Siam to 1939, part of Thailand since", /A vassal state of Siam\s*1867–1899/.test(cm) && /Part of Siam\s*1899–1939/.test(cm) && /Part of Thailand\s*1939 to today/.test(cm), cm.slice(0, 160));
+        const tr = await rowsAt(1950, TRAT);
+        T.check("Thailand 1950: Trat's card: part of Siam 1867–1904 and 1907–1939", /Part of Siam\s*1867–1904, and 1907–1939/.test(tr), tr.slice(0, 160));
+        // the flags beside the captions, of each stop's changes
+        T.eq("Thailand 1867: Siam's and France's flags beside the caption", flagsAt(1867), "siam-1855.webp fr.webp");
+        T.eq("Thailand 1909: Britain's flag", flagsAt(1909), "uk.webp");
+        T.eq("Thailand 1941: Thailand's flag", flagsAt(1941), "th.webp");
+        T.eq("Thailand 1893: no flag", flagsAt(1893), "");
+        await fits("Thailand");
+      }
+      TL.bar.setYear(2024);
+    },
+    // Iran's: Persia's land beyond today's border (a box), its provinces forming from 1938 (a land timeline with parts,
+    // as Mexico's), the country's name by the year (Persia until 1935), and land others held inside today's Iran
+    ir: async () => {
+      await T.start("explore", regs.ir, "flat", "ir"); await T.until(() => TL.bar.on, 8000);
+      const irm = GG.debug.main, irk0 = irm.t.k;
+      T.check("Iran: the map may zoom out to the land Persia held", !!irm.crop && irm.crop.mask === false && irm.zoom.scaleExtent()[0] < irk0, `crop ${!!irm.crop}, min zoom ${irm.zoom.scaleExtent()[0]}, zoom ${irk0}`);
+      TL.bar.setYear(1828); await T.W(900);
+      T.eq("Iran 1828", $("tlLabel").textContent, "1828 Persia cedes Erivan, Nakhchivan and Talysh to Russia (Treaty of Turkmenchay)");
+      T.check("Iran 1828: leaving today zooms out to it", irm.t.k < irk0 - 0.01, `${irk0} -> ${irm.t.k}`);
+      T.check("Iran 1828: the legend says Persia", !$("tlLegend").hidden && $("tlLegend").textContent === "Persia thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
+      TL.bar.setYear(1950);
+      T.check("Iran 1950: the legend says Iran", $("tlLegend").textContent === "Iran thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
+      const BAGHDAD = [44.4, 33.3], TBILISI = [44.8, 41.7], GANJA = [46.36, 40.68], YEREVAN = [44.51, 40.18], LANKARAN = [48.75, 38.75];
+      const HERAT = [62.2, 34.35], BAHRAIN = [50.55, 26.05], TABRIZ = [46.6, 38.0], ZANJAN = [48.5, 36.6];
+      const GEO = "Kartli and Kakheti (eastern Georgia)";
+      T.eq("Iran 1520: a tap on Baghdad", await cardAt(1520, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1520");
+      T.eq("Iran 1600: a tap on Baghdad", await cardAt(1600, BAGHDAD), "Baghdad and central Iraq | No longer Persia's in 1600");
+      T.eq("Iran 1630: a tap on Baghdad", await cardAt(1630, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1630");
+      T.eq("Iran 1700: a tap on Tbilisi", await cardAt(1700, TBILISI), `${GEO} | A vassal of Persia in 1700`);
+      T.eq("Iran 1760: a tap on Tbilisi", await cardAt(1760, TBILISI), `${GEO} | No longer a vassal of Persia in 1760`);
+      T.eq("Iran 1800: a tap on Ganja", await cardAt(1800, GANJA), "Shirvan, Karabakh and Derbent | Part of Persia in 1800");
+      T.eq("Iran 1820: a tap on Ganja", await cardAt(1820, GANJA), "Shirvan, Karabakh and Derbent | No longer Persia's in 1820");
+      T.eq("Iran 1725: a tap on Yerevan", await cardAt(1725, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1725");
+      T.eq("Iran 1820: a tap on Yerevan", await cardAt(1820, YEREVAN), "Erivan and Nakhchivan | Part of Persia in 1820");
+      T.eq("Iran 1830: a tap on Yerevan", await cardAt(1830, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1830");
+      T.eq("Iran 1820: a tap on Lankaran", await cardAt(1820, LANKARAN), "Talysh (Lankaran) | Part of Persia in 1820");
+      T.eq("Iran 1856: a tap on Herat", await cardAt(1856, HERAT), "Herat | Part of Persia in 1856");
+      T.eq("Iran 1950: a tap on Herat", await cardAt(1950, HERAT), "Herat | No longer Iran's in 1950");
+      {
+        T.eq("Iran 1650: Bahrain is Persia's", pieceAt(1650, BAHRAIN), "Bahrain");
+        T.eq("Iran 1550: Bahrain, not Persia's yet, can't be tapped", pieceAt(1550, BAHRAIN), "(none)");
+        T.eq("Iran 1505: Herat, not Persia's yet, can't be tapped", pieceAt(1505, HERAT), "(none)");
+        const he = await rowsAt(1950, HERAT);
+        T.check("Iran 1950: Herat's card: part of Persia four times, 1510 to 1857", /Part of Persia\s*1510–1588, and 1598–1717, and 1732–1747, and 1856–1857/.test(he), he.slice(0, 160));
+        const ge = await rowsAt(1760, TBILISI);
+        T.check("Iran 1760: Kartli and Kakheti's card: a vassal three times, 1510 to 1747", /A vassal of Persia\s*1510–1590, and 1606–1724, and 1735–1747/.test(ge), ge.slice(0, 160));
+        // the provinces inside today's border: what each was part of then
+        // (a province others held then, or a governorate, can't be tapped, as Mexico's Yucatán can't be in 1845)
+        const shut = (y, id) => (TL.bar.setYear(y), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso[id]));
+        T.check("Iran 1725: Isfahan (the Hotaki Afghans' then) can't be tapped", shut(1725, "IR-04"));
+        T.check("Iran 1725: Gilan (Russia's then) can't be tapped", shut(1725, "IR-19"));
+        T.check("Iran 1595: Kermanshah (the Ottomans' then) can't be tapped", shut(1595, "IR-17"));
+        T.check("Iran 1550: Hormozgan (the Kingdom of Hormuz then) can't be tapped", shut(1550, "IR-23"));
+        T.check("Iran 1970: Zanjan (a governorate then) can't be tapped", shut(1970, "IR-11"));
+        T.check("Iran 1950: Zanjan (in the First Province then) can be tapped", !shut(1950, "IR-11"));
+        T.eq("Iran 1725: a tap on Yazd, still Persia's", await noteAt(1725, [55.0, 32.3]), "Yazd | In 1725: part of Persia");
+        T.eq("Iran 1800: a tap on East Azerbaijan", await noteAt(1800, TABRIZ), "East Azerbaijan | In 1800: part of Persia");
+        T.eq("Iran 1950: a tap on East Azerbaijan", await noteAt(1950, TABRIZ), "East Azerbaijan | In 1950: part of Azerbaijan, one province in 1946–1958");
+        T.eq("Iran 1950: a tap on Zanjan", await noteAt(1950, ZANJAN), "Zanjan | In 1950: part of the First Province (Gilan from 1960)");
+        T.eq("Iran 1990: a tap on Qom", await noteAt(1990, [50.9, 34.6]), "Qom | In 1990: part of Tehran province");
+        T.eq("Iran 2015: a tap on Tehran", await noteAt(2015, [51.5, 35.6]), "Tehran | (no note)");
+        // the flags beside the captions
+        T.eq("Iran 1501: the Safavids' first flag", flagsAt(1501), "safavid-1501.webp");
+        T.eq("Iran 1736: Nader Shah's flag", flagsAt(1736), "afsharid.webp");
+        T.eq("Iran 1935: Iran's flag of 1933", flagsAt(1935), "ir-1933.webp");
+        T.eq("Iran 1938: no flag", flagsAt(1938), "");
+        await fits("Iran");
+      }
+      TL.bar.setYear(2024);
+    },
+  };
+
+  // this page's: the longest first, each to the page with the least so far (seconds, about: a tap is just over one)
+  const secs = it => 9 + 1.2 * (String(OWN[it.map] || "").match(/await (noteAt|cardAt|rowsAt|label)\(/g) || []).length;
+  const load = Array(parts).fill(0), mine = [];
+  items.filter(i => i.kind !== "story").sort((a, b) => secs(b) - secs(a) || (a.id < b.id ? -1 : 1)).forEach(it => {
+    const k = load.indexOf(Math.min(...load)); load[k] += secs(it);
+    if (only.length ? asked(it) : k === part - 1) mine.push(it);
+  });
+  if (only.length) T.eq("the timelines asked for are there", mine.length, only.length);
+  T.info(`part ${part} of ${parts}: ${mine.map(i => i.id).join(", ")}`);
+
+  // ---------- each of this page's timelines on its map ----------
+  for (const it of mine) {
     const t = await TL.load(it.id);
     await T.start("explore", regs[it.map], "flat", it.map);
     await T.until(() => !$("timeline").hidden && TL.bar.on, 8000);
@@ -86,482 +561,11 @@ T.run(async () => {
     $("tlPlay").click(); await T.W(150);
     T.check(`${it.id}: Play moves on and pauses`, played > y1 && $("tlPlay").textContent === "▶", `${played}`);
     TL.bar.setYear(t.max);
+    if (OWN[it.map]) await OWN[it.map]();
   }
 
-  // ---------- word for word: the US statehood timeline and Russia's ----------
-  const label = async (d, y) => { await T.start("explore", regs[d], "flat", d); await T.until(() => TL.bar.on, 8000); TL.bar.setYear(y); return $("tlLabel").textContent; };
-  T.eq("US 1787", await label("us", 1787), "1787 3 states · Delaware, Pennsylvania, New Jersey joined");
-  TL.bar.setYear(1959); T.eq("US 1959", $("tlLabel").textContent, "1959 All 50 states · Alaska, Hawaii joined");
-  T.eq("US arrows", $("tlPrev").getAttribute("aria-label"), "Previous state to join");
-  T.eq("Russia today", await label("ru", 2023), "Today Drag back through Russia's history");
-  TL.bar.setYear(1795);
-  T.eq("Russia 1795", $("tlLabel").textContent, "1795 Third partition of Poland: Lithuania");
-  T.check("Russia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Russia thenLost earlierToday", $("tlLegend").textContent);
-  await T.W(500);
-  const p = T.screenOf([24.0, 55.3]); T.tap(p[0], p[1]); await T.W(600);
-  T.eq("Russia 1795: a tap on Lithuania", `${T.card()} | ${$("lcSub").textContent}`, "Lithuania | Part of Russia in 1795");
-  $("lcClose").click();
-  // Mexico's: a land timeline with its states forming as well
-  T.eq("Mexico 1836", await label("mx", 1836), "1836 Texas wins its independence");
-  T.check("Mexico's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Mexico thenLost earlierNot yet a stateToday", $("tlLegend").textContent);
-  TL.bar.setYear(1840); await T.W(500);
-  let q = T.screenOf([-99.0, 31.0]); T.tap(q[0], q[1]); await T.W(600);
-  T.eq("Mexico 1840: a tap on Texas", `${T.card()} | ${$("lcSub").textContent}`, "Texas | No longer Mexico's in 1840");
-  $("lcClose").click();
-  TL.bar.setYear(1826); await T.W(500);
-  q = T.screenOf([-110.5, 29.5]); T.tap(q[0], q[1]); await T.W(600);
-  const note = document.querySelector("#learnCard .tlnote");
-  T.eq("Mexico 1826: a tap on Sonora", `${T.card()} | ${note ? note.textContent : "(no note)"}`, "Sonora | In 1826: part of Sonora and Sinaloa (the State of the West)");
-  $("lcClose").click();
-  TL.bar.setYear(1845); await T.W(300);
-  T.check("Mexico 1845: Yucatán (a republic then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MX-YUC"]));
-  TL.bar.setYear(2024);
-  // the priority-2 parts timelines (maps with no border pairs of their own: the timeline file carries them)
-  const noteAt = async (y, ll) => {
-    TL.bar.setYear(y); await T.W(500);
-    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
-    const n = document.querySelector("#learnCard .tlnote"), out = `${T.card()} | ${n ? n.textContent : "(no note)"}`;
-    $("lcClose").click(); return out;
-  };
-  T.eq("Canada 1870", await label("ca", 1870), "1870 Britain's Hudson's Bay lands join as the North-West Territories; Manitoba is a small square");
-  T.eq("Canada 1880: a tap on Alberta", await noteAt(1880, [-114.0, 54.5]), "Alberta | In 1880: part of the North-West Territories");
-  T.check("Canada 1880: Newfoundland (a British colony then) can't be tapped", !GG.debug.main.opts.isOpen(GG.debug.geo.byIso.NL));
-  TL.bar.setYear(1999);
-  T.eq("India 1956", await label("in", 1956), "1956 States redrawn by language: Kerala, Mysore, Andhra Pradesh and others");
-  T.eq("India 1950: a tap on Kerala", await noteAt(1950, [76.4, 10.2]), "Kerala | In 1950: part of Travancore and Cochin (Travancore–Cochin from 1949; Malabar was part of Madras)");
-  TL.bar.setYear(2020);
-  T.eq("Nigeria 1967", await label("ng", 1967), "1967 12 states replace the regions; the east breaks away as Biafra, and civil war follows");
-  T.eq("Nigeria 1967: a tap on Enugu", await noteAt(1967, [7.45, 6.55]), "Enugu | In 1967: part of East-Central State");
-  TL.bar.setYear(1996);
-  // Argentina's (shelved in 2026-11 and built anyway): intendancies, Artigas's league, the breakaway State of Buenos Aires
-  T.eq("Argentina 1852", await label("ar", 1852), "1852 Rosas, who ruled the Confederation from 1835, falls; Buenos Aires breaks away");
-  T.check("Argentina 1855: Buenos Aires (broken away then) can't be tapped", (TL.bar.setYear(1855), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["AR-B"])));
-  T.eq("Argentina 1815: a tap on Mendoza", await noteAt(1815, [-68.47, -34.75]), "Mendoza | In 1815: part of Cuyo (Mendoza, San Juan and San Luis)");
-  T.eq("Argentina 1900: a tap on Chubut", await noteAt(1900, [-68.5, -44.0]), "Chubut | In 1900: part of the national territory of Chubut");
-  TL.bar.setYear(1996);
-  // China's (its provinces since 1949): provinces merged and split, Hong Kong British until 1997, the Tibet Area
-  T.eq("China 1958", await label("cn", 1958), "1958 Guangxi and Ningxia become autonomous regions; Tianjin joins Hebei");
-  T.eq("China 1956: a tap on Ningxia", await noteAt(1956, [106.2, 37.3]), "Ningxia | In 1956: part of Gansu, with Ningxia");
-  T.eq("China 1950: a tap on Jiangsu", await noteAt(1950, [119.4, 33.2]), "Jiangsu | In 1950: part of Jiangsu, split into two regions along the Yangtze (Subei and Sunan)");
-  T.eq("China 1955: a tap on Tibet", await noteAt(1955, [88.0, 31.5]), "Tibet | In 1955: part of the Tibet Area, governed by the Dalai Lama's government until 1959");
-  T.check("China 1990: Hong Kong (British then) can't be tapped", (TL.bar.setYear(1990), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CN-HK"])));
-  TL.bar.setYear(1999);
-  // South Africa's (its provinces): colonies and Boer republics, the Union's four provinces, Lesotho in the Cape 1871–1884
-  T.eq("South Africa 1910", await label("za", 1910), "1910 The four British colonies unite as the Union of South Africa, as its four provinces");
-  T.eq("South Africa 1860: a tap on the Free State", await noteAt(1860, [26.0, -28.8]), "Free State | In 1860: part of the Orange Free State, a Boer republic");
-  T.eq("South Africa 1880: a tap on Gauteng", await noteAt(1880, [28.3, -26.2]), "Gauteng | In 1880: part of the Transvaal, annexed by Britain");
-  T.eq("South Africa 1875: a tap on Lesotho", await noteAt(1875, [28.2, -29.5]), "Lesotho | In 1875: part of the Cape Colony (British from 1795; Dutch again in 1803–1806)");
-  T.check("South Africa 1950: Lesotho (Basutoland then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-LS"])));
-  T.check("South Africa 1700: the Western Cape (outside the colony then) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ZA-WC"])));
-  TL.bar.setYear(1994);
-  // Greece's: a land timeline reaching past today's borders (Eastern Thrace, the Smyrna zone), with a zone it only ran
-  T.eq("Greece 1920", await label("gr", 1920), "1920 Greece gains Western and Eastern Thrace, and runs the Smyrna zone");
-  T.check("Greece's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Greece thenLost earlierToday", $("tlLegend").textContent);
-  const cardAt = async (y, ll) => {
-    TL.bar.setYear(y); await T.W(500);
-    const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
-    const out = `${T.card()} | ${$("lcSub").textContent}`; $("lcClose").click(); return out;
-  };
-  T.eq("Greece 1921: a tap on Smyrna", await cardAt(1921, [27.3, 38.45]), "Smyrna (İzmir) and its zone | Run by Greece in 1921");
-  T.eq("Greece 1930: a tap on Smyrna", await cardAt(1930, [27.3, 38.45]), "Smyrna (İzmir) and its zone | No longer run by Greece in 1930");
-  T.eq("Greece 1930: a tap on Thessaloniki", await cardAt(1930, [22.95, 40.65]), "Macedonia | Part of Greece in 1930");
-  TL.bar.setYear(2024);
-  // Saudi Arabia's: the regions as they came under Saudi rule, and the Yemeni coast held for a few weeks in 1934
-  T.eq("Saudi Arabia 1921", await label("sa", 1921), "1921 Ha'il falls; Ibn Saud, now Sultan of Nejd, ends the Rashidi emirate");
-  T.eq("Saudi Arabia 1930: a tap on Medina", await cardAt(1930, [39.6, 24.5]), "Medina | Part of the Saudi state in 1930");
-  T.eq("Saudi Arabia 1934: a tap on Yemen's coast", await cardAt(1934, [43.0, 15.3]), "The Tihamah coast of Yemen, to Hodeida | Occupied by the Saudi state in 1934");
-  // Chile's: Arica held from 1880 and Chile's from 1929 (a piece's "as" until "as_to"), Tacna held 1880–1929
-  T.eq("Chile 1879", await label("cl", 1879), "1879 The War of the Pacific: Chile takes Bolivia's coast and Peru's Tarapacá");
-  T.eq("Chile 1900: a tap on Arica", await cardAt(1900, [-69.74, -18.34]), "Arica and Parinacota | Held by Chile in 1900");
-  TL.bar.setYear(1950); await T.W(500);
-  { const s = T.screenOf([-69.74, -18.34]); T.tap(s[0], s[1]); await T.W(600); }
-  T.eq("Chile 1950: a tap on Arica", `${T.card()} | ${$("lcSub").textContent}`, "Arica and Parinacota | Part of Chile in 1950");
-  T.check("Chile 1950: Arica's card has both spans", /Held by Chile\s*1880–1929/.test($("lcMain").textContent) && /Part of Chile\s*1929 to today/.test($("lcMain").textContent), $("lcMain").textContent.slice(0, 120));
-  $("lcClose").click();
-  T.eq("Chile 1930: a tap on Tacna", await cardAt(1930, [-70.25, -17.95]), "Tacna | No longer held by Chile in 1930");
-  TL.bar.setYear(2024);
-  // Bolivia's: the land it lost lies off its own map, so the map may zoom out to it (its "box": a crop with no fade),
-  // and does once you leave today; the Chaco was claimed, not held
-  await T.start("explore", regs.bo, "flat", "bo"); await T.until(() => TL.bar.on, 8000);
-  const bm = GG.debug.main, k0 = bm.t.k;
-  T.check("Bolivia: the map may zoom out to the land it lost", !!bm.crop && bm.crop.mask === false && bm.zoom.scaleExtent()[0] < k0, `crop ${!!bm.crop}, min zoom ${bm.zoom.scaleExtent()[0]}, zoom ${k0}`);
-  TL.bar.setYear(1879); await T.W(900);
-  T.eq("Bolivia 1879", $("tlLabel").textContent, "1879 Chile occupies Bolivia's coast: the War of the Pacific");
-  T.check("Bolivia 1879: leaving today zooms out to it", bm.t.k < k0 - 0.01, `${k0} -> ${bm.t.k}`);
-  T.eq("Bolivia 1870: a tap on the coast", await cardAt(1870, [-69.6, -22.6]), "The Litoral (Bolivia's coast, around Antofagasta) | Part of Bolivia in 1870");
-  T.eq("Bolivia 1880: a tap on the Puna", await cardAt(1880, [-67.6, -25.0]), "The Puna de Atacama | No longer Bolivia's in 1880");
-  T.eq("Bolivia 1900: a tap on the Chaco", await cardAt(1900, [-60.5, -22.0]), "The Chaco Boreal | Claimed by Bolivia in 1900");
-  T.eq("Bolivia 1910: a tap on Acre", await cardAt(1910, [-70.0, -9.6]), "Acre | No longer Bolivia's in 1910");
-  TL.bar.setYear(2024);
-  // the Netherlands': Belgium and the Dutch king's Luxembourg off its own map (a box), Holland one province until 1840,
-  // and the land won from the water ("sea" pieces: drawn and tapped as water only in the years they were water)
-  T.eq("Netherlands 1839", await label("nl", 1839), "1839 The Dutch recognise Belgium; Limburg and Luxembourg are split between them");
-  T.check("the Netherlands' legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "The Netherlands thenLost earlierWater thenToday", $("tlLegend").textContent);
-  T.eq("Netherlands 1820: a tap on Brussels", await cardAt(1820, [4.35, 50.85]), "The southern provinces (today's Belgium) | Part of the Netherlands in 1820");
-  T.eq("Netherlands 1850: a tap on Luxembourg", await cardAt(1850, [6.13, 49.75]), "Luxembourg | Ruled by the Dutch king in 1850");
-  T.eq("Netherlands 1835: a tap on Luxembourg", await cardAt(1835, [6.13, 49.75]), "Luxembourg | No longer ruled by the Dutch king in 1835");
-  T.eq("Netherlands 1955: a tap on the Selfkant", await cardAt(1955, [5.89, 51.016]), "The Selfkant (Tudderen) | Run by the Netherlands in 1955");
-  T.eq("Netherlands 1840: a tap on the Haarlemmermeer", await cardAt(1840, [4.68, 52.29]), "The Haarlemmermeer | Water in 1840");
-  T.eq("Netherlands 1950: a tap on Lelystad", await cardAt(1950, [5.47, 52.5]), "East Flevoland | Water in 1950");
-  T.eq("Netherlands 1930: a tap on the Noordoostpolder", await cardAt(1930, [5.75, 52.71]), "The Noordoostpolder | Water in 1930");
-  T.eq("Netherlands 1820: a tap on Haarlem", await noteAt(1820, [4.64, 52.38]), "North Holland | In 1820: part of Holland, one province until 1840");
-  T.eq("Netherlands 1960: a tap on Lelystad", await noteAt(1960, [5.47, 52.5]), "Flevoland | In 1960: part of the new IJsselmeer polders, run by the state (the Noordoostpolder was part of Overijssel 1962–1986)");
-  T.eq("Netherlands 1900: a tap on the Haarlemmermeer", await noteAt(1900, [4.68, 52.29]), "North Holland | (no note)");
-  T.check("Netherlands 1835: Limburg (Belgium's then) can't be tapped", (TL.bar.setYear(1835), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-LI"])));
-  T.check("Netherlands 1930: Flevoland (under water then) can't be tapped", (TL.bar.setYear(1930), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["NL-FL"])));
-  { // (the bar shows two lines of caption and cuts the rest: a flag is as wide as its picture, once it has loaded)
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Netherlands caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2024);
-  // Switzerland's: the cantons joining; the Helvetic Republic one state (1798–1803); France's Geneva, Jura and Valais;
-  // Bern with the Jura 1815–1979; and a parts timeline's flags (beside its caption, in the stop's own year)
-  T.eq("Switzerland 1353", await label("ch", 1353), "1353 Bern joins: the eight cantons");
-  T.eq("Switzerland 1800: a tap on Zurich", await noteAt(1800, [8.6, 47.4]), "Zurich | In 1800: part of the Helvetic Republic, one state in place of the cantons");
-  T.eq("Switzerland 1700: a tap on Basel-Landschaft", await noteAt(1700, [7.75, 47.46]), "Basel-Landschaft | In 1700: part of Basel, one canton until 1833");
-  T.eq("Switzerland 1900: a tap on the Jura", await noteAt(1900, [7.3, 47.36]), "Jura | In 1900: part of Bern, which held the Jura from 1815 to 1979");
-  T.check("Switzerland 1805: Geneva (France's then) can't be tapped", (TL.bar.setYear(1805), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-GE"])));
-  T.check("Switzerland 1700: Vaud (not yet a canton) can't be tapped", (TL.bar.setYear(1700), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["CH-VD"])));
-  TL.bar.setYear(1798);
-  T.check("Switzerland 1798: the Helvetic Republic's flag shows", !!$("tlLabel").querySelector('img[src$="hist/helvetic.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
-  TL.bar.setYear(1799);
-  T.check("Switzerland 1799: no flag a year on", !$("tlLabel").querySelector("img"), $("tlLabel").innerHTML.slice(0, 160));
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Switzerland caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(1979);
-  // Malaysia's: a land timeline with its states forming (East Malaysia drawn in its own frame, nearer the peninsula: the
-  // taps there are the map's own points), Singapore a piece (1963–1965), and federal territories carved out later
-  T.eq("Malaysia 1963", await label("my", 1963), "1963 Malaya joins Singapore, Sabah and Sarawak as Malaysia; Brunei stays out");
-  T.check("Malaysia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Malaysia thenLost earlierToday", $("tlLegend").textContent);
-  T.check("Malaysia 1963: Malaysia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/my.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
-  T.eq("Malaysia 1964: a tap on Singapore", await cardAt(1964, [103.822, 1.36]), "Singapore | Part of Malaysia in 1964");
-  T.eq("Malaysia 1970: a tap on Singapore", await cardAt(1970, [103.822, 1.36]), "Singapore | No longer part of Malaysia in 1970");
-  T.eq("Malaysia 1950: a tap on Kuala Lumpur", await noteAt(1950, [101.691, 3.155]), "Kuala Lumpur | In 1950: part of Selangor");
-  T.eq("Malaysia 1990: a tap on Putrajaya", await noteAt(1990, [101.703, 2.937]), "Putrajaya | In 1990: part of Selangor");
-  T.eq("Malaysia 1970: a tap on Labuan", await noteAt(1970, [104.92, -1.678]), "Labuan | In 1970: part of Sabah");
-  T.eq("Malaysia 1970: a tap on Sabah", await noteAt(1970, [106.471, -1.721]), "Sabah | (no note)");
-  T.eq("Malaysia 1990: a tap on Labuan", await noteAt(1990, [104.92, -1.678]), "Labuan | (no note)");
-  T.check("Malaysia 1950: Sarawak (a British colony then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-13"])));
-  T.check("Malaysia 1950: Sabah (North Borneo then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["MY-12"])));
-  TL.bar.setYear(1957);
-  T.check("Malaysia 1957: Malaya's flag shows", !!$("tlLabel").querySelector('img[src$="hist/malaya.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
-  TL.bar.setYear(1965);
-  T.check("Malaysia 1965: Singapore's flag shows", !!$("tlLabel").querySelector('img[src$="hist/sg.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Malaysia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2024);
-  // Indonesia's: a land timeline with its provinces forming (eight in 1945, 38 in 2022), West New Guinea Dutch, then
-  // the UN's, then Indonesia's; and East Timor annexed without recognition, 1976–1999 (an annexation with an end)
-  T.eq("Indonesia 1969", await label("id", 1969), "1969 In the \"Act of Free Choice\", 1,025 Papuans chosen by the army vote for Indonesian rule");
-  T.check("Indonesia's legend shows", !$("tlLegend").hidden && $("tlLegend").textContent === "Indonesia thenLost earlierToday", $("tlLegend").textContent);
-  {
-    const tl = TL.bar.data.pieces.features.find(f => f.id === "tl");
-    T.eq("Indonesia: East Timor annexed 1976–1999 only", [1975, 1976, 1998, 1999, 2010].map(y => GG.heldIn(tl, y) || "-").join(" "), "- annexed annexed lost lost");
-  }
-  T.eq("Indonesia 1980: a tap on East Timor", await cardAt(1980, [125.476, -8.893]), "East Timor | Annexed by Indonesia; most countries don't recognise it");
-  T.eq("Indonesia 2005: a tap on East Timor", await cardAt(2005, [125.476, -8.893]), "East Timor | No longer held by Indonesia in 2005");
-  T.eq("Indonesia 1946: a tap on Riau", await noteAt(1946, [101.803, 0.132]), "Riau | In 1946: part of Sumatra, one province until 1948");
-  T.eq("Indonesia 1950: a tap on Riau", await noteAt(1950, [101.803, 0.132]), "Riau | In 1950: part of Central Sumatra (1948–1957)");
-  T.eq("Indonesia 1957: a tap on Central Kalimantan", await noteAt(1957, [113.702, -1.781]), "Central Kalimantan | In 1957: part of South Kalimantan");
-  T.eq("Indonesia 1950: a tap on Bali", await noteAt(1950, [115.209, -8.358]), "Bali | In 1950: part of the Lesser Sunda Islands (Nusa Tenggara from 1954), one province until 1958");
-  T.eq("Indonesia 1965: a tap on Papua", await noteAt(1965, [137.928, -2.358]), "Papua | In 1965: part of West Irian, run by Indonesia until the Act of Free Choice (1969)");
-  T.eq("Indonesia 2010: a tap on Highland Papua", await noteAt(2010, [139.618, -4.285]), "Highland Papua | In 2010: part of Papua (named West Irian until 1973, then Irian Jaya until 2002)");
-  T.check("Indonesia 1950: Papua (Dutch then) can't be tapped", (TL.bar.setYear(1950), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
-  T.check("Indonesia 1962: Papua (the UN's then) can't be tapped", (TL.bar.setYear(1962), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso["ID-PA"])));
-  TL.bar.setYear(1945);
-  T.check("Indonesia 1945: Indonesia's flag shows", !!$("tlLabel").querySelector('img[src$="hist/id.webp"]'), $("tlLabel").innerHTML.slice(0, 160));
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Indonesia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2024);
-  // Ethiopia's: a parts timeline, 1992–2023: the SNNPR one region until it split (Sidama 2020, South West 2021, South
-  // and Central Ethiopia 2023), and Dire Dawa within Oromia until 1993
-  const SNNPR = "part of the Southern Nations, Nationalities, and Peoples' Region (SNNPR), 1992–2023";
-  T.eq("Ethiopia 2020", await label("et", 2020), "2020 Sidama becomes a region, after a referendum in November 2019");
-  T.eq("Ethiopia 1992: a tap on Adama", await noteAt(1992, [39.27, 8.54]), "Oromia | In 1992: part of Oromia, which included Dire Dawa until 1993");
-  T.eq("Ethiopia 1995: a tap on Adama", await noteAt(1995, [39.27, 8.54]), "Oromia | (no note)");
-  T.eq("Ethiopia 1995: a tap on Hosaena", await noteAt(1995, [37.854, 7.55]), `Central Ethiopia | In 1995: ${SNNPR}`);
-  T.eq("Ethiopia 2019: a tap on Yirgalem", await noteAt(2019, [38.41, 6.75]), `Sidama | In 2019: ${SNNPR}`);
-  T.eq("Ethiopia 2020: a tap on Yirgalem", await noteAt(2020, [38.41, 6.75]), "Sidama | (no note)");
-  T.eq("Ethiopia 2020: a tap on Bonga", await noteAt(2020, [36.233, 7.267]), `South West Ethiopia Peoples' | In 2020: ${SNNPR}`);
-  T.eq("Ethiopia 2021: a tap on Bonga", await noteAt(2021, [36.233, 7.267]), "South West Ethiopia Peoples' | (no note)");
-  T.eq("Ethiopia 2022: a tap on Wolaita Sodo", await noteAt(2022, [37.756, 6.856]), `South Ethiopia | In 2022: ${SNNPR}`);
-  T.eq("Ethiopia 2023: a tap on Wolaita Sodo", await noteAt(2023, [37.756, 6.856]), "South Ethiopia | (no note)");
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Ethiopia caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2023);
-  // the UAE's: a parts timeline, 1853–1972: the Trucial States, the UAE's forerunner (in the map's colour, each sheikhdom
-  // a unit), Ras Al Khaimah apart from Sharjah 1869–1900 and from 1921, Fujairah apart from 1901, six emirates in 1971
-  // (Ras Al Khaimah outside: grey, not tappable) and the seventh in 1972
-  T.eq("UAE 1971", await label("ae", 1971), "1971 British protection ends; on 2 December six emirates form the UAE");
-  {
-    const by = GG.debug.geo.byIso, open = id => GG.debug.main.opts.isOpen(by[id]);
-    const SIX = ["AE-AZ", "AE-DU", "AE-SH", "AE-AJ", "AE-UQ", "AE-FU"];
-    TL.bar.setYear(1960);
-    T.check("UAE 1960: every sheikhdom can be tapped", SIX.concat("AE-RK").every(open));
-    TL.bar.setYear(1971);
-    T.check("UAE 1971: Ras Al Khaimah (not yet joined) can't be tapped", !open("AE-RK"));
-    T.check("UAE 1971: the six founding emirates can", SIX.every(open), SIX.filter(id => !open(id)).join(", "));
-    // a border between two emirates is drawn in a year when they're ruled apart
-    const drawn = (y, a, b) => {
-      TL.bar.setYear(y);
-      const p = TL.bar.data.pairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)), g = p[2];
-      const first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
-      return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first);
-    };
-    T.eq("UAE: the Ras Al Khaimah–Sharjah border in 1860, 1890, 1910 and 1930",
-      [1860, 1890, 1910, 1930].map(y => (drawn(y, "AE-RK", "AE-SH") ? "yes" : "no")).join(" "), "no yes no yes");
-    T.eq("UAE: the Fujairah–Sharjah border in 1890, 1901 and 1960",
-      [1890, 1901, 1960].map(y => (drawn(y, "AE-FU", "AE-SH") ? "yes" : "no")).join(" "), "no yes yes");
-    T.check("UAE 1971: Dubai and Sharjah keep their border as emirates of the UAE", drawn(1971, "AE-DU", "AE-SH"));
-  }
-  const TS = "one of the Trucial States";
-  T.eq("UAE 1860: a tap on Ras Al Khaimah", await noteAt(1860, [55.98, 25.7]), `Ras Al Khaimah | In 1860: part of the sheikhdom of Sharjah, ${TS}`);
-  T.eq("UAE 1890: a tap on Ras Al Khaimah", await noteAt(1890, [55.98, 25.7]), `Ras Al Khaimah | In 1890: part of the sheikhdom of Ras Al Khaimah, ${TS}`);
-  T.eq("UAE 1910: a tap on Ras Al Khaimah", await noteAt(1910, [55.98, 25.7]), `Ras Al Khaimah | In 1910: part of the sheikhdom of Sharjah, ${TS}`);
-  T.eq("UAE 1890: a tap on Fujairah", await noteAt(1890, [56.3, 25.4]), `Fujairah | In 1890: part of the sheikhdom of Sharjah, ${TS}`);
-  T.eq("UAE 1950: a tap on Fujairah", await noteAt(1950, [56.3, 25.4]), "Fujairah | In 1950: part of the sheikhdom of Fujairah, free of Sharjah from 1901 (a Trucial State only from 1952)");
-  T.eq("UAE 1900: a tap on Dubai", await noteAt(1900, [55.3, 25.1]), `Dubai | In 1900: part of the sheikhdom of Dubai, ${TS}`);
-  T.eq("UAE 1971: a tap on Dubai", await noteAt(1971, [55.3, 25.1]), "Dubai | (no note)");
-  T.eq("UAE 1972: a tap on Ras Al Khaimah", await noteAt(1972, [55.98, 25.7]), "Ras Al Khaimah | (no note)");
-  for (const [y, f] of [[1892, "uk"], [1900, ""], [1968, "trucial"], [1971, "ae"]]) {
-    TL.bar.setYear(y);
-    const img = $("tlLabel").querySelector("img");
-    T.check(`UAE ${y}: ${f ? `the flag ${f}` : "no flag"} beside the caption`, f ? !!img && img.getAttribute("src").endsWith(`hist/${f}.webp`) : !img, $("tlLabel").innerHTML.slice(0, 160));
-  }
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      await Promise.all([...el.querySelectorAll("img")].map(i => i.decode().catch(() => {})));
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every UAE caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(1972);
-  // the Philippines': a parts timeline whose provinces (sub-parts) move between regions, 1972–2025: a border wherever
-  // two neighbouring provinces were in different regions, and a region's card saying where its provinces were
-  T.eq("Philippines 1987", await label("ph", 1987), "1987 The Cordillera Administrative Region is formed from Ilocos and Cagayan Valley");
-  {
-    const t = TL.bar.data;
-    T.eq("Philippines: 84 provinces in 18 regions", `${Object.keys(t.subs).length} in ${new Set(Object.values(t.subs).map(s => s.p)).size}`, "84 in 18");
-    const drawn = (y, a, b) => {
-      TL.bar.setYear(y);
-      const p = t.subpairs.find(q => (q[0] === a && q[1] === b) || (q[0] === b && q[1] === a)); if (!p) return "no pair";
-      const g = p[2], first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
-      return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first) ? "yes" : "no";
-    };
-    T.eq("Philippines: Abra–Ilocos Sur in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Ilocos Sur")).join(" "), "no yes");
-    T.eq("Philippines: Abra–Kalinga in 1980 and 1990", [1980, 1990].map(y => drawn(y, "Abra", "Kalinga")).join(" "), "yes no");
-    T.eq("Philippines: Pangasinan–Tarlac in 1972 and 1973", [1972, 1973].map(y => drawn(y, "Pangasinan", "Tarlac")).join(" "), "no yes");
-    T.eq("Philippines: Aurora–Quezon in 2001 and 2002", [2001, 2002].map(y => drawn(y, "Aurora", "Quezon")).join(" "), "no yes");
-    T.eq("Philippines: Lanao del Norte–Lanao del Sur in 1972, 1980, 1990 and 2010",
-      [1972, 1980, 1990, 2010].map(y => drawn(y, "Lanao del Norte", "Lanao del Sur")).join(" "), "no no yes yes");
-    T.eq("Philippines: Sultan Kudarat–Cotabato in 1990, 1996 and 1999",
-      [1990, 1996, 1999].map(y => drawn(y, "Sultan Kudarat", "Cotabato")).join(" "), "no yes no");
-    T.eq("Philippines: Cotabato City–Maguindanao in 1980, 2010 and 2019",
-      [1980, 2010, 2019].map(y => drawn(y, "Cotabato City", "Maguindanao")).join(" "), "no yes no");
-    T.eq("Philippines: Negros Occidental–Negros Oriental in 2014, 2015, 2017 and 2024",
-      [2014, 2015, 2017, 2024].map(y => drawn(y, "Negros Occidental", "Negros Oriental")).join(" "), "yes no yes no");
-    TL.bar.setYear(1990);
-    // (1990: Misamis Occidental and Lanao del Norte to Region IX, South Cotabato and Sarangani to XII, Surigao del Sur to
-    // XI; drawn in today's Northern Mindanao, Soccsksargen and Caraga, so those light up; the Zamboanga Peninsula doesn't)
-    const lit = ["PH-09", "PH-10", "PH-12", "PH-13", "PH-14", "PH-01"].filter(id => TL.bar.isNew(GG.debug.geo.byIso[id]));
-    T.eq("Philippines 1990: the regions whose provinces moved light up", lit.join(" "), "PH-10 PH-12 PH-13");
-  }
-  T.eq("Philippines 1980: a tap on the Cordillera", await noteAt(1980, [120.8, 17.5]),
-    "Cordillera | In 1980: Abra, Benguet and Mountain Province were in Region I (Ilocos); Apayao, Ifugao and Kalinga in Region II (Cagayan Valley)");
-  T.eq("Philippines 1972: a tap on the Ilocos Region", await noteAt(1972, [120.4, 15.9]), "Ilocos Region | In 1972: Pangasinan was in Region III (Central Luzon)");
-  T.eq("Philippines 1990: a tap on Central Luzon", await noteAt(1990, [121.6, 15.8]), "Central Luzon | In 1990: Aurora was in Region IV (Southern Tagalog)");
-  T.eq("Philippines 1980: a tap on Calabarzon", await noteAt(1980, [121.6, 14.0]), "Calabarzon | In 1980: part of Region IV (Southern Tagalog)");
-  T.eq("Philippines 1980: a tap on Northern Mindanao", await noteAt(1980, [123.9, 8.0]), "Northern Mindanao | In 1980: Lanao del Norte was in Region XII (Central Mindanao, Soccsksargen from 2001)");
-  T.eq("Philippines 1996: a tap on Soccsksargen", await noteAt(1996, [124.85, 6.4]), "Soccsksargen | In 1996: Sultan Kudarat was in Region XI (Southern Mindanao, the Davao Region from 2001)");
-  T.eq("Philippines 2010: a tap on Soccsksargen", await noteAt(2010, [124.85, 6.4]), "Soccsksargen | (no note)");
-  T.eq("Philippines 2024: a tap on the Zamboanga Peninsula", await noteAt(2024, [121.0, 6.0]),
-    "Zamboanga Peninsula | In 2024: Sulu was in no region (out of Bangsamoro by a Supreme Court ruling in September 2024, until July 2025)");
-  {
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Philippines caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2025);
-  // Thailand's: the land Siam gave up, off its own map (a box); the country's name by the year (Siam until 1939: "was");
-  // its vassal states, inside today's border and beyond it, with each span on a card under what the land was then (a
-  // piece's "as" until its "as_to"); and the land Thailand held in the Second World War
-  await T.start("explore", regs.th, "flat", "th"); await T.until(() => TL.bar.on, 8000);
-  const thm = GG.debug.main, thk0 = thm.t.k;
-  T.check("Thailand: the map may zoom out to the land Siam gave up", !!thm.crop && thm.crop.mask === false && thm.zoom.scaleExtent()[0] < thk0, `crop ${!!thm.crop}, min zoom ${thm.zoom.scaleExtent()[0]}, zoom ${thk0}`);
-  TL.bar.setYear(1893); await T.W(900);
-  T.eq("Thailand 1893", $("tlLabel").textContent, "1893 French gunboats force their way to Bangkok: Siam gives up Laos east of the Mekong");
-  T.check("Thailand 1893: leaving today zooms out to it", thm.t.k < thk0 - 0.01, `${thk0} -> ${thm.t.k}`);
-  T.check("Thailand 1893: the legend says Siam", !$("tlLegend").hidden && $("tlLegend").textContent === "Siam thenLost earlierToday", $("tlLegend").textContent);
-  TL.bar.setYear(1950);
-  T.check("Thailand 1950: the legend says Thailand", $("tlLegend").textContent === "Thailand thenLost earlierToday", $("tlLegend").textContent);
-  const KORAT = [102.1, 15.0], CHIANGMAI = [98.98, 18.79], PATTANI = [101.436, 6.732], SATUN = [99.932, 6.918], TRAT = [102.555, 12.398];
-  const SAINYABULI = [101.4, 19.2], BATTAMBANG = [103.2, 13.1], KEDAH = [100.6, 5.9], KENGTUNG = [99.6, 21.3];
-  const INNER = "Battambang, Siem Reap and Sisophon (Inner Cambodia)", SHAN = "Kengtung and eastern Mongpan (the Shan States east of the Salween)";
-  T.eq("Thailand 1880: a tap on Korat", await cardAt(1880, KORAT), "Nakhon Ratchasima | Part of Siam in 1880");
-  T.eq("Thailand 1950: a tap on Korat", await cardAt(1950, KORAT), "Nakhon Ratchasima | Part of Thailand in 1950");
-  T.eq("Thailand 1880: a tap on Chiang Mai", await cardAt(1880, CHIANGMAI), "Chiang Mai | A vassal state of Siam in 1880");
-  T.eq("Thailand 1900: a tap on Chiang Mai", await cardAt(1900, CHIANGMAI), "Chiang Mai | Part of Siam in 1900");
-  T.eq("Thailand 1900: a tap on Pattani", await cardAt(1900, PATTANI), "Pattani | A vassal state of Siam in 1900");
-  T.eq("Thailand 1905: a tap on Pattani", await cardAt(1905, PATTANI), "Pattani | Part of Siam in 1905");
-  T.eq("Thailand 1900: a tap on Satun", await cardAt(1900, SATUN), "Satun | Part of Kedah, a vassal state of Siam in 1900");
-  T.eq("Thailand 1905: a tap on Trat", await cardAt(1905, TRAT), "Trat | No longer Siam's in 1905");
-  T.eq("Thailand 1910: a tap on Trat", await cardAt(1910, TRAT), "Trat | Part of Siam in 1910");
-  T.eq("Thailand 1880: a tap on the Sip Song Chau Tai", await cardAt(1880, [103.5, 21.6]), "The Sip Song Chau Tai (the Twelve Tai Lands) | Claimed by Siam in 1880");
-  T.eq("Thailand 1880: a tap on Luang Prabang", await cardAt(1880, [102.4, 20.2]), "Luang Prabang and the north-east, east of the Mekong | A vassal state of Siam in 1880");
-  T.eq("Thailand 1900: a tap on Vientiane", await cardAt(1900, [102.75, 18.45]), "Vientiane and the middle Mekong, east of the river | No longer Siam's in 1900");
-  T.eq("Thailand 1900: a tap on Champasak west of the Mekong", await cardAt(1900, [105.75, 14.5]), "Champasak west of the Mekong, with Bassac | A vassal state of Siam in 1900");
-  T.eq("Thailand 1900: a tap on Champasak east of it", await cardAt(1900, [106.3, 14.9]), "Champasak east of the Mekong | No longer a vassal state of Siam in 1900");
-  T.eq("Thailand 1905: a tap on Battambang", await cardAt(1905, BATTAMBANG), `${INNER} | Part of Siam in 1905`);
-  T.eq("Thailand 1920: a tap on Battambang", await cardAt(1920, BATTAMBANG), `${INNER} | No longer Siam's in 1920`);
-  T.eq("Thailand 1942: a tap on Battambang", await cardAt(1942, BATTAMBANG), `${INNER} | Part of Thailand in 1942`);
-  T.eq("Thailand 1950: a tap on Battambang", await cardAt(1950, BATTAMBANG), `${INNER} | No longer Thailand's in 1950`);
-  T.eq("Thailand 1920: a tap on Sainyabuli", await cardAt(1920, SAINYABULI), "Sainyabuli, west of the Mekong | No longer a vassal state of Siam in 1920");
-  T.eq("Thailand 1942: a tap on Sainyabuli", await cardAt(1942, SAINYABULI), "Sainyabuli, west of the Mekong | Part of Thailand in 1942");
-  T.eq("Thailand 1900: a tap on Kedah", await cardAt(1900, KEDAH), "Kedah and Perlis | A vassal state of Siam in 1900");
-  T.eq("Thailand 1930: a tap on Kedah", await cardAt(1930, KEDAH), "Kedah and Perlis | No longer a vassal state of Siam in 1930");
-  T.eq("Thailand 1944: a tap on Kelantan", await cardAt(1944, [102.1, 5.3]), "Kelantan | Part of Thailand in 1944");
-  T.eq("Thailand 1942: a tap on Kengtung", await cardAt(1942, KENGTUNG), `${SHAN} | Occupied by Thailand in 1942`);
-  T.eq("Thailand 1944: a tap on Kengtung", await cardAt(1944, KENGTUNG), `${SHAN} | Part of Thailand in 1944`);
-  T.eq("Thailand 1950: a tap on Kengtung", await cardAt(1950, KENGTUNG), `${SHAN} | No longer Thailand's in 1950`);
-  {
-    const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = thm.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
-    T.eq("Thailand 1900: Kengtung, never Siam's, can't be tapped", pieceAt(1900, KENGTUNG), "(none)");
-    // (each span on the card under what the land was then)
-    const rowsAt = async (y, ll) => {
-      TL.bar.setYear(y); await T.W(500);
-      const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
-      const t = $("lcMain").textContent; $("lcClose").click(); return t;
-    };
-    const sy = await rowsAt(1942, SAINYABULI);
-    T.check("Thailand 1942: Sainyabuli's card: a vassal state 1867–1904, part of Thailand 1941–1946", /A vassal state of Siam\s*1867–1904/.test(sy) && /Part of Thailand\s*1941–1946/.test(sy), sy.slice(0, 160));
-    const cm = await rowsAt(1950, CHIANGMAI);
-    T.check("Thailand 1950: Chiang Mai's card: a vassal state to 1899, part of Siam to 1939, part of Thailand since", /A vassal state of Siam\s*1867–1899/.test(cm) && /Part of Siam\s*1899–1939/.test(cm) && /Part of Thailand\s*1939 to today/.test(cm), cm.slice(0, 160));
-    const tr = await rowsAt(1950, TRAT);
-    T.check("Thailand 1950: Trat's card: part of Siam 1867–1904 and 1907–1939", /Part of Siam\s*1867–1904, and 1907–1939/.test(tr), tr.slice(0, 160));
-    // the flags beside the captions, of each stop's changes
-    const flagsTH = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
-    T.eq("Thailand 1867: Siam's and France's flags beside the caption", flagsTH(1867), "siam-1855.webp fr.webp");
-    T.eq("Thailand 1909: Britain's flag", flagsTH(1909), "uk.webp");
-    T.eq("Thailand 1941: Thailand's flag", flagsTH(1941), "th.webp");
-    T.eq("Thailand 1893: no flag", flagsTH(1893), "");
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Thailand caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2024);
-  // Iran's: Persia's land beyond today's border (a box), its provinces forming from 1938 (a land timeline with parts,
-  // as Mexico's), the country's name by the year (Persia until 1935), and land others held inside today's Iran
-  await T.start("explore", regs.ir, "flat", "ir"); await T.until(() => TL.bar.on, 8000);
-  const irm = GG.debug.main, irk0 = irm.t.k;
-  T.check("Iran: the map may zoom out to the land Persia held", !!irm.crop && irm.crop.mask === false && irm.zoom.scaleExtent()[0] < irk0, `crop ${!!irm.crop}, min zoom ${irm.zoom.scaleExtent()[0]}, zoom ${irk0}`);
-  TL.bar.setYear(1828); await T.W(900);
-  T.eq("Iran 1828", $("tlLabel").textContent, "1828 Persia cedes Erivan, Nakhchivan and Talysh to Russia (Treaty of Turkmenchay)");
-  T.check("Iran 1828: leaving today zooms out to it", irm.t.k < irk0 - 0.01, `${irk0} -> ${irm.t.k}`);
-  T.check("Iran 1828: the legend says Persia", !$("tlLegend").hidden && $("tlLegend").textContent === "Persia thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
-  TL.bar.setYear(1950);
-  T.check("Iran 1950: the legend says Iran", $("tlLegend").textContent === "Iran thenLost earlierNot yet a provinceToday", $("tlLegend").textContent);
-  const BAGHDAD = [44.4, 33.3], TBILISI = [44.8, 41.7], GANJA = [46.36, 40.68], YEREVAN = [44.51, 40.18], LANKARAN = [48.75, 38.75];
-  const HERAT = [62.2, 34.35], BAHRAIN = [50.55, 26.05], TABRIZ = [46.6, 38.0], ZANJAN = [48.5, 36.6];
-  const GEO = "Kartli and Kakheti (eastern Georgia)";
-  T.eq("Iran 1520: a tap on Baghdad", await cardAt(1520, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1520");
-  T.eq("Iran 1600: a tap on Baghdad", await cardAt(1600, BAGHDAD), "Baghdad and central Iraq | No longer Persia's in 1600");
-  T.eq("Iran 1630: a tap on Baghdad", await cardAt(1630, BAGHDAD), "Baghdad and central Iraq | Part of Persia in 1630");
-  T.eq("Iran 1700: a tap on Tbilisi", await cardAt(1700, TBILISI), `${GEO} | A vassal of Persia in 1700`);
-  T.eq("Iran 1760: a tap on Tbilisi", await cardAt(1760, TBILISI), `${GEO} | No longer a vassal of Persia in 1760`);
-  T.eq("Iran 1800: a tap on Ganja", await cardAt(1800, GANJA), "Shirvan, Karabakh and Derbent | Part of Persia in 1800");
-  T.eq("Iran 1820: a tap on Ganja", await cardAt(1820, GANJA), "Shirvan, Karabakh and Derbent | No longer Persia's in 1820");
-  T.eq("Iran 1725: a tap on Yerevan", await cardAt(1725, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1725");
-  T.eq("Iran 1820: a tap on Yerevan", await cardAt(1820, YEREVAN), "Erivan and Nakhchivan | Part of Persia in 1820");
-  T.eq("Iran 1830: a tap on Yerevan", await cardAt(1830, YEREVAN), "Erivan and Nakhchivan | No longer Persia's in 1830");
-  T.eq("Iran 1820: a tap on Lankaran", await cardAt(1820, LANKARAN), "Talysh (Lankaran) | Part of Persia in 1820");
-  T.eq("Iran 1856: a tap on Herat", await cardAt(1856, HERAT), "Herat | Part of Persia in 1856");
-  T.eq("Iran 1950: a tap on Herat", await cardAt(1950, HERAT), "Herat | No longer Iran's in 1950");
-  {
-    const pieceAt = (y, ll) => { TL.bar.setYear(y); const p = T.screenOf(ll), f = irm.historyAt(p[0], p[1]); return f ? f.properties.n : "(none)"; };
-    T.eq("Iran 1650: Bahrain is Persia's", pieceAt(1650, BAHRAIN), "Bahrain");
-    T.eq("Iran 1550: Bahrain, not Persia's yet, can't be tapped", pieceAt(1550, BAHRAIN), "(none)");
-    T.eq("Iran 1505: Herat, not Persia's yet, can't be tapped", pieceAt(1505, HERAT), "(none)");
-    const rowsAt = async (y, ll) => {
-      TL.bar.setYear(y); await T.W(500);
-      const s = T.screenOf(ll); T.tap(s[0], s[1]); await T.W(600);
-      const t = $("lcMain").textContent; $("lcClose").click(); return t;
-    };
-    const he = await rowsAt(1950, HERAT);
-    T.check("Iran 1950: Herat's card: part of Persia four times, 1510 to 1857", /Part of Persia\s*1510–1588, and 1598–1717, and 1732–1747, and 1856–1857/.test(he), he.slice(0, 160));
-    const ge = await rowsAt(1760, TBILISI);
-    T.check("Iran 1760: Kartli and Kakheti's card: a vassal three times, 1510 to 1747", /A vassal of Persia\s*1510–1590, and 1606–1724, and 1735–1747/.test(ge), ge.slice(0, 160));
-    // the provinces inside today's border: what each was part of then
-    // (a province others held then, or a governorate, can't be tapped, as Mexico's Yucatán can't be in 1845)
-    const shut = (y, id) => (TL.bar.setYear(y), !GG.debug.main.opts.isOpen(GG.debug.geo.byIso[id]));
-    T.check("Iran 1725: Isfahan (the Hotaki Afghans' then) can't be tapped", shut(1725, "IR-04"));
-    T.check("Iran 1725: Gilan (Russia's then) can't be tapped", shut(1725, "IR-19"));
-    T.check("Iran 1595: Kermanshah (the Ottomans' then) can't be tapped", shut(1595, "IR-17"));
-    T.check("Iran 1550: Hormozgan (the Kingdom of Hormuz then) can't be tapped", shut(1550, "IR-23"));
-    T.check("Iran 1970: Zanjan (a governorate then) can't be tapped", shut(1970, "IR-11"));
-    T.check("Iran 1950: Zanjan (in the First Province then) can be tapped", !shut(1950, "IR-11"));
-    T.eq("Iran 1725: a tap on Yazd, still Persia's", await noteAt(1725, [55.0, 32.3]), "Yazd | In 1725: part of Persia");
-    T.eq("Iran 1800: a tap on East Azerbaijan", await noteAt(1800, TABRIZ), "East Azerbaijan | In 1800: part of Persia");
-    T.eq("Iran 1950: a tap on East Azerbaijan", await noteAt(1950, TABRIZ), "East Azerbaijan | In 1950: part of Azerbaijan, one province in 1946–1958");
-    T.eq("Iran 1950: a tap on Zanjan", await noteAt(1950, ZANJAN), "Zanjan | In 1950: part of the First Province (Gilan from 1960)");
-    T.eq("Iran 1990: a tap on Qom", await noteAt(1990, [50.9, 34.6]), "Qom | In 1990: part of Tehran province");
-    T.eq("Iran 2015: a tap on Tehran", await noteAt(2015, [51.5, 35.6]), "Tehran | (no note)");
-    // the flags beside the captions
-    const flagsIR = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
-    T.eq("Iran 1501: the Safavids' first flag", flagsIR(1501), "safavid-1501.webp");
-    T.eq("Iran 1736: Nader Shah's flag", flagsIR(1736), "afsharid.webp");
-    T.eq("Iran 1935: Iran's flag of 1933", flagsIR(1935), "ir-1933.webp");
-    T.eq("Iran 1938: no flag", flagsIR(1938), "");
-    const cut = [];
-    for (const s of TL.bar.data.stops) {
-      TL.bar.setYear(s.y); const el = $("tlLabel");
-      if (el.scrollHeight > el.clientHeight + 1) cut.push(s.y);
-    }
-    T.check("every Iran caption fits the bar", !cut.length, `cut: ${cut.join(", ")}`);
-  }
-  TL.bar.setYear(2024);
   // leaving Learning mode closes the bar
   await T.start("find", "world", "flat", "world");
   T.check("a game has no timeline bar", $("timeline").hidden && !TL.bar.on);
-  T.check("…nor Bolivia's crop", !GG.debug.main.crop);
+  T.check("…nor a timeline's crop (Bolivia's, Iran's)", !GG.debug.main.crop);
 });
