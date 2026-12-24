@@ -2237,6 +2237,36 @@
     });
   };
   $("lcClose").onclick = () => { hideLearnCard(); if (GG.TimeMachine) GG.TimeMachine.clearSel(); Object.keys(state).forEach(k => delete state[k]); redraw(); };
+  // ---------- credits: each shows for five seconds the first time its map opens, then folds away to the ⓘ ----------
+  // (the user, 2026-12-24: it was in the way. OpenStreetMap's guidelines ask for just this: a credit may go after five
+  // seconds, or when it's dismissed, if an ⓘ still leads to it. credits.html, linked from Help, has them all.)
+  const CREDIT_MS = 5000, creditSeen = new Set();
+  let creditLeft = 0, creditTimer = 0;
+  const credits = ["resCredit", "mapCredit", "tmCredit"].map($);
+  function foldCredit(state) { // "off", "first" (its first five seconds) or "open" (asked for: until it's tapped, or another map)
+    clearInterval(creditTimer); creditTimer = 0;
+    const w = $("mapwrap"); w.classList.toggle("creditoff", state === "off"); w.classList.toggle("creditopen", state === "open");
+    $("creditBtn").setAttribute("aria-expanded", state !== "off");
+  }
+  let creditKey = "";
+  function creditChanged() {
+    const key = credits.filter(c => !c.hidden).map(c => c.textContent).join("|");
+    if (key === creditKey) return;
+    creditKey = key;
+    if (!key || creditSeen.has(key)) { foldCredit("off"); return; }
+    foldCredit("first"); creditLeft = CREDIT_MS;
+    creditTimer = setInterval(() => { // (only the time it can be seen counts: not under the splash or the menu)
+      if (GG.splashShowing || document.hidden || !$("setup").hidden) return;
+      if ((creditLeft -= 250) <= 0) { creditSeen.add(key); foldCredit("off"); }
+    }, 250);
+  }
+  const creditWatch = new MutationObserver(creditChanged);
+  credits.forEach(c => {
+    creditWatch.observe(c, { attributes: true, attributeFilter: ["hidden"], childList: true });
+    c.onclick = e => { if (e.target.closest("a")) return; creditSeen.add(creditKey); foldCredit("off"); };
+  });
+  $("creditBtn").onclick = () => { creditSeen.add(creditKey); foldCredit($("mapwrap").classList.contains("creditoff") ? "open" : "off"); };
+  foldCredit("off");
   // ---------- Reservations layer (country Learning maps only; too heavy for the world globe) ----------
   // US: reservations and Oklahoma tribal areas (US Census). Canada: First Nations reserves, and Indigenous settlement
   // and owned lands (Natural Resources Canada). One file per country, loaded the first time it's needed.
@@ -3691,10 +3721,10 @@
     // Britain and Ireland: the sources' credit lines (required by their licences), on the map in every UK game
     const ukMap = data === "uk" || data === "ukc" || data === "ukn", mapCredit = !ukMap && NEW_MAPS[data] && NEW_MAPS[data].credit;
     $("mapCredit").hidden = !ukMap && !mapCredit;
-    if (mapCredit) $("mapCredit").textContent = mapCredit; // (a country map's own source credit, where its licence asks: NEW_MAPS `credit`)
+    if (mapCredit) $("mapCredit").innerHTML = esc(mapCredit).replace("OpenStreetMap contributors", '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'); // (a country map's own source credit, where its licence asks: NEW_MAPS `credit`)
     if (ukMap) $("mapCredit").innerHTML = (data !== "ukc"
       ? 'Counties: <a href="https://www.county-borders.co.uk" target="_blank" rel="noopener">Historic County Borders Project</a>'
-      : "Contains OS data © Crown copyright and database right 2026") +
+      : 'Contains OS data © Crown copyright and database right 2026 (<a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" target="_blank" rel="noopener">OGL</a>)') +
       '. Ireland © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors. Flags: UK Flag Registry.';
     main.disputes = mode === "explore" ? mapDisputes(data) : null; // disputed territories: Learning mode only
     showDspChip();

@@ -72,6 +72,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <button class="chip" id="magBtn" type="button" aria-pressed="false" hidden>Magnifier</button>
       <button class="chip" id="resBtn" type="button" aria-pressed="false" hidden>Reservations</button>
       <button class="chip" id="setBtn" type="button" hidden>Ceremonial counties</button>
+      <button class="creditbtn" id="creditBtn" type="button" aria-label="Map credits" aria-expanded="false"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.4v.1"/></svg></button>
       <button class="chip" id="layersBtn" type="button" aria-expanded="false" aria-controls="layerPanel" hidden>Layers</button>
     </div>
     <!-- Earth mode's layers (js/earth.js): ready-made groups, then a checkbox for every layer -->
@@ -484,6 +485,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <p>Drag to move, pinch or scroll to zoom, or use <b>+</b> and <b>−</b>. Tiny countries have a circle round them. The buttons on the right switch <b>Borders</b>, <b>Terrain</b> and globe or flat map.</p></section>
       <section><h3>Scores and Settings</h3>
         <p><b>Scores</b> shows how well you know each region, your weakest countries, your personal bests and recent games. <b>Settings</b> has a <b>timer</b>, <b>Knowledge gaps</b> (the countries you most need to practise), the light or dark <b>theme</b>, and the globe or flat map for Learning mode and Earth.</p></section>
+      <section><h3>Credits</h3>
+        <p>A map's credit shows for a few seconds, then folds into the <b>ⓘ</b> on the right: tap it to see it again. <a href="credits.html" target="_blank" rel="noopener">All the credits and licences</a></p></section>
     </div>
     <!-- (no close button: the menu is its own page. The tests and the demos still use this to put it away) -->
     <button id="setupClose" type="button" hidden>Close</button>
