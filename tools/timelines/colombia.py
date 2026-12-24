@@ -127,7 +127,7 @@ HOLDERS = {
     "usc": {"n": "The United States of Colombia", "short": "Colombia", "col": AMBER, "flags": [(MIN, "co")],
             "years": "1863–1886", "cap": "Bogotá",
             "note": "Nine states, each with its own government and laws; the president of the union served only two "
-                    "years, and there was no national army. Several civil wars were fought in it."},
+                    "years, and its army was cut to a small guard. Several civil wars were fought in it."},
     "col": {"n": "The Republic of Colombia", "short": "Colombia", "col": AMBER, "flags": [(MIN, "co")],
             "years": "since 1886", "cap": "Bogotá",
             "note": "Rafael Núñez, once a Liberal, and the Conservatives ended the federation: the states became "
@@ -387,8 +387,9 @@ STOPS = [
     S(HERRAN03, "The US wants to finish the canal. Colombia's Senate rejects a treaty that would lease it a strip "
                 "across Panama for $10 million and $250,000 a year (12 August 1903).",
       V_NG, [("treaty", *BOGOTA, "Bogotá"), ("ship", -79.7, 9.15, "the canal")]),
+    # (474 of Colombia's soldiers landed at Colón, and were kept from crossing to Panama City: "History of Panama")
     S(PAN03, "Panama declares independence (3 November 1903), backed by the US: its warships keep Colombia from "
-             "landing troops, and it recognises the new republic within days.",
+             "retaking it, and it recognises the new republic within days.",
       V_ISTHMUS, [("star", *PANAMA, "Panama City"), ("ship", -79.93, 9.6, "USS Nashville")]),
     S(ZONE04, "By a treaty signed for Panama by a Frenchman, Bunau-Varilla (18 November 1903), the US gets a canal "
               "zone 16 km wide. It opens the canal in 1914. Colombia recognises Panama in 1921, for $25 million.",

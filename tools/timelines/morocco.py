@@ -208,7 +208,9 @@ HOLDERS = {
                            "wore Mauritania down, and it gave up its claim in 1979. " + WS_CLAIM},
     "ws_w_war": {"n": "Western Sahara west of the wall, held by Morocco (at war)", "short": "West of the wall",
                  "col": GREY1, "light": True, "hatch": True, "years": "1987–1991",
-                 "note": "About four-fifths of the territory, inside Morocco's wall of about 2,700 km. " + WS_CLAIM},
+                 # (Wikipedia: 70% in "Western Sahara" and "Free Zone (region)", 80% in "Western Sahara War"; 67% as drawn)
+                 "note": "Between 70% and 80% of the territory, by different counts, inside Morocco's wall of about "
+                         "2,700 km. " + WS_CLAIM},
     "ws_e_war": {"n": "Western Sahara east of the wall, held by the Polisario Front (at war)",
                  "short": "East of the wall", "col": GREY2, "light": True, "hatch": True, "years": "1987–1991",
                  "note": "The thinly peopled strip between the wall and the borders of Mauritania and Algeria. Morocco "

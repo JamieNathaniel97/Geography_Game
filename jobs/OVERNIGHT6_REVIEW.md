@@ -12,9 +12,29 @@ The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` 
 **Checked and approved by the user (2026-12-20)** for every T2 timeline built so far (Canada to Yemen): "the sensitive
 info for me to check on t2 is all ok. i approve of it all for historical accuracy."
 
-**Changed since that approval, with Peru's timeline (2026-12-24):** Bolivia's Chaco is now hatched, Chile gives Tarata
-back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934" (not "1934–1935"). **Not checked by
-the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colombia and Panama, Peru, and Paraguay.
+**Approved by the user (2026-12-24)** for the rest of T2 (the UAE, the Philippines, Thailand, Iran, Morocco, Egypt,
+Colombia and Panama, Peru, and Paraguay), as a whole and on one condition: "the sensitive wording is fine as long as it
+is accurate."
+
+**Checked for that condition (2026-12-24):** 71 claims from these nine countries (every death toll, the wording on
+disputed land, and who did what to whom), against the saved Wikipedia articles and a few read that day. Not every
+caption and card was checked again. Three details were wrong, and are corrected:
+
+- **Western Sahara's card, 1987–1991:** Morocco's side of the wall is "between 70% and 80% of the territory, by
+  different counts", not "about four-fifths". The articles say 70% ("Western Sahara", "Free Zone (region)") or 80%
+  ("Western Sahara War"); as drawn it is 67%.
+- **Panama, 1903:** US warships "keep Colombia from retaking it", not "from landing troops": 474 of Colombia's soldiers
+  had landed at Colón, and were kept from crossing to Panama City ("History of Panama").
+- **The United States of Colombia's card:** "its army was cut to a small guard", not "there was no national army"
+  (Spanish Wikipedia, "Ejército Nacional de Colombia": the Guardia Colombiana).
+
+Left as they were, where the articles disagree: Colombia recognised Panama in 1921 (one article says 1909: see
+Decisions); New Granada began on 20 October 1831, when its convention voted for it (its founding law came on 17
+November); and "Egypt never annexed" the Gaza Strip (three articles say so, but two of them add that it was merged into
+the United Arab Republic "de jure" in 1959).
+
+**Changed since the approval of 2026-12-20, with Peru's timeline:** Bolivia's Chaco is now hatched, Chile gives Tarata
+back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934" (not "1934–1935").
 
 - **Germany, 1815–1990 (story `germany`).** Nazi Germany's flags: black, white and red 1933–1935, the swastika flag
   from September 1935, and the swastika flag again on the hatched "Occupied by Nazi Germany" lands 1939–1944. Each card
@@ -668,9 +688,9 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
     leaders' wishes." Its card: "Some there wanted to join Colombia, some Peru, and some neither."
   - **The war of 1829:** Guayaquil and Loja are "Held by Peru's army and navy", hatched, with Peru's flag.
   - **Panama's separation (1903):** "Panama declares independence (3 November 1903), backed by the US: its warships keep
-    Colombia from landing troops, and it recognises the new republic within days." The next caption says the canal
-    treaty was signed "for Panama by a Frenchman, Bunau-Varilla". Not said: how far the US planned it, or that no
-    Panamanian signed.
+    Colombia from retaking it, and it recognises the new republic within days." The next caption says the canal treaty
+    was signed "for Panama by a Frenchman, Bunau-Varilla". Not said: how far the US planned it, or that no Panamanian
+    signed.
   - **The Canal Zone** is "The Panama Canal Zone, run by the US" (1904–1979), hatched, with the US flag; its card says
     the treaty let the US "use, occupy and control it 'in perpetuity'", and that Panama has run the canal since 1999.
   - **Deaths:** 5,000–10,000 on the railway, about 22,000 on the French canal, and an estimated 100,000–180,000 in the
@@ -2775,7 +2795,7 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
 - **All 37 country timelines of T2 are done and committed on `overnight6`,** not merged into `main` or live.
 - The app now has 50 timelines and stories: 2.1 MB in all, each loaded only when it's opened. The biggest is Russia's
   (159 KB).
-- The nine built since the user's approval of 2026-12-20 (the UAE to Paraguay) still need their check: see "Sensitive
-  timelines" above.
+- The user approved the nine built since 2026-12-20 (the UAE to Paraguay) on 2026-12-24, as long as the wording is
+  accurate: see "Sensitive timelines" above.
 - **T3 isn't started: the user asked to stop before it.** Item Z isn't done either: the merge with `main` (live at
   v126), the CACHE bump and the summary.
