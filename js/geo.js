@@ -403,26 +403,51 @@
     }
     return D;
   })().catch(e => { delete featData[fam]; throw e; }));
+  let isleLand = null;
+  GG.islandLandData = () => (isleLand = isleLand || getJSON("data/islands-land.json").catch(e => { isleLand = null; throw e; }));
   GG.lakeData = () => GG.featData("lakes");
-  // An island group's shape in the data is a loose outline round it, mostly sea: filled, it coloured the sea and the ends of
-  // the mainland too (the user, 2026-12-24: "patchy"). So what's drawn is the world map's own land inside it (each piece
-  // whose middle is within), and the outline stays for taps and as a dotted line (js/mapview.js, drawGroups).
-  // Returns the shapes to draw, in the same order, and the outlines; one that already follows its coast keeps its shape.
-  function groupLand(world, feats) {
-    if (!world.landPieces) world.landPieces = world.f50.flatMap(f => (f.geometry.type === "MultiPolygon" ? f.geometry.coordinates : [f.geometry.coordinates])
-      .map(p => { const g = { type: "Polygon", coordinates: p }; return { p, mid: d3.geoCentroid(g), area: d3.geoArea(g) }; }));
-    const outlines = [];
-    const drawn = feats.map(f => {
-      if (f.c.info.fk !== "Island group") return f;
-      const [[x0, y0], [x1, y1]] = f.c.bounds;
-      const own = world.landPieces.filter(({ mid: [x, y] }) => y >= y0 && y <= y1 && (x0 <= x1 ? x >= x0 && x <= x1 : x >= x0 || x <= x1) && d3.geoContains(f, [x, y]));
-      if (own.reduce((a, o) => a + o.area, 0) > 0.75 * d3.geoArea(f)) return f;
-      outlines.push(f);
-      const d = { type: "Feature", id: f.id, geometry: { type: "MultiPolygon", coordinates: own.map(o => o.p) }, c: f.c };
+  // The Islands game's land. Its shapes in the data (Natural Earth's outlines) aren't what's drawn: a group's is a loose
+  // line round it, mostly sea, and a single island's is smoother than the map's coast, so grey showed in its inlets (the
+  // user, 2026-12-24). What's drawn is the map's own land, at whichever level of detail is on: data/islands-land.json
+  // (tools/build_island_land.py) lists each island's pieces. A group's outline stays for taps and as a dotted line
+  // (js/mapview.js, drawGroups), unless its land fills most of it.
+  const polysOf = g => (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]);
+  function islandLand(world, feats, L) {
+    // a level's polygons, each with its box (one over the date line: all round)
+    const pieces = (key, fs) => (world[key] = world[key] || fs.flatMap(f => polysOf(f.geometry).map(p => ({ p, b: d3.geoBounds({ type: "Polygon", coordinates: p }) }))));
+    const pick = (key, fs, at) => (at || []).map(ll => pieces(key, fs).find(({ p, b: [[x0, y0], [x1, y1]] }) => ll[1] >= y0 && ll[1] <= y1
+      && (x0 <= x1 ? ll[0] >= x0 && ll[0] <= x1 : ll[0] >= x0 || ll[0] <= x1) && d3.geoContains({ type: "Polygon", coordinates: p }, ll))).filter(Boolean).map(o => o.p);
+    const shapeOf = (f, ps) => {
+      const d = { type: "Feature", id: f.id, geometry: { type: "MultiPolygon", coordinates: ps }, c: f.c };
       d.centroid = f.centroid; d.radius = f.radius;
       return d;
-    });
-    return { drawn, outlines };
+    };
+    const outlines = [], f50 = [], f110 = [];
+    for (const f of feats) {
+      const ps = pick("pieces50", world.f50, L["50m"][f.id]), d = ps.length ? shapeOf(f, ps) : null;
+      const group = f.c.info.fk === "Island group" && !(d && d3.geoArea(d) > 0.75 * d3.geoArea(f));
+      if (group) outlines.push(f); else if (d) { f.c.feature = d; f.c.bounds = d3.geoBounds(d); } // (a tap on what's drawn)
+      const at50 = d || (group ? shapeOf(f, []) : f), lo = pick("pieces110", world.f110, L["110m"][f.id]);
+      f50.push(at50); f110.push(lo.length ? shapeOf(f, lo) : at50);
+    }
+    // a tile of the finer levels with the islands' pieces as shapes of their own, over the countries (kept per tile)
+    const order = new Map(feats.map((f, i) => [f.id, i])), made = new WeakMap();
+    const tile = (key, e) => {
+      const rows = (L[key][e.name] || []).filter(r => order.has(r[1]));
+      if (made.has(e)) return made.get(e);
+      const by = new Map();
+      for (const [fi, id, which] of rows) {
+        const all = polysOf(e.fc.features[fi].geometry), ps = which ? which.map(i => all[i]) : all;
+        by.set(id, (by.get(id) || []).concat(ps));
+      }
+      const like = f => ({ type: "Feature", id: f.id, geometry: f.geometry, centroid: f.centroid, radius: f.radius, bounds: f.bounds, c: null });
+      const any = e.fc.features[0];
+      const isles = [...by].sort((a, b) => order.get(a[0]) - order.get(b[0])).map(([id, ps]) => ({ ...like(any), id, geometry: { type: "MultiPolygon", coordinates: ps } }));
+      const out = { name: e.name, cell: e.cell, fc: { ...e.fc, features: e.fc.features.map(like).concat(isles) } };
+      made.set(e, out);
+      return out;
+    };
+    return { f50, f110, outlines, tile };
   }
   GG.loadFeatures = async (world, fam, ids) => {
     const L = await GG.featData(fam), byIso = {}, want = new Set(ids);
@@ -451,9 +476,10 @@
         lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
     }
     prepareParts(feats, new Set(), "", 0.7);
-    const { drawn, outlines } = fam === "islands" ? groupLand(world, feats) : { drawn: feats, outlines: null };
-    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(drawn), f110: ctx(world.f110).concat(drawn),
-      outlines, bright: !water, // (bright: on land, among the grey countries, so in a colour that stands out from them)
+    const land = fam === "islands" ? islandLand(world, feats, await GG.islandLandData()) : null;
+    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(land ? land.f50 : feats), f110: ctx(world.f110).concat(land ? land.f110 : feats),
+      outlines: land && land.outlines, tiers: !!land, tierTile: land && land.tile, // (the finer levels, as on the world map)
+      bright: !water, // (bright: on land, among the grey countries, so in a colour that stands out from them)
       borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
       lakes: water ? null : world.lakes, lakes110: water ? null : world.lakes110, // (the world map's own lakes would cover the game's)
       clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };

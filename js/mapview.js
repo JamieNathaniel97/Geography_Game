@@ -1717,7 +1717,7 @@
         // the tiles just beyond the screen, ahead of a pan (as long as they'd all be kept with those on it)
         if (i === want) { const ahead = cellsIn(T, this.viewArea(T.ahead)); if (ahead.length <= T.keep * 0.75) ahead.forEach(name => tierTile(T, name, true)); }
         if (busy) return null;
-        if (es.every(Boolean)) { this.tierLast = T.key; return (this.tierOn = this.tierSet(T, es)); }
+        if (es.every(Boolean)) { this.tierLast = T.key; return (this.tierOn = this.tierSet(T, g.tierTile ? es.map(e => g.tierTile(T.key, e)) : es)); }
       }
       return null;
     }
@@ -2341,7 +2341,9 @@
         return null;
       }
       const near = this.tierNear(ll); // (the world's finer level, when it's drawn: what's drawn)
-      if (near) { for (const f of near) if (f.c && d3.geoContains(f, ll)) return f.c; return null; }
+      if (near && this.geo.tierTile) { // (the Islands game: the smallest, drawn last, first; else a group's outline, below)
+        for (let i = near.length - 1; i >= 0; i--) if (near[i].c && d3.geoContains(near[i], ll)) return near[i].c;
+      } else if (near) { for (const f of near) if (f.c && d3.geoContains(f, ll)) return f.c; return null; }
       for (const c of this.geo.countries) {
         if (!c.feature || !inBounds(c.bounds, ll)) continue;
         if (d3.geoContains(c.feature, ll)) return c;

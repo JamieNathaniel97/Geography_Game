@@ -39,4 +39,27 @@ T.run(async () => {
   m.readColours(); m.draw();
   await open("largest"); m.setMode("flat"); await W(500);
   for (const [n, ll, want] of [["Borneo", [114, 0], m.col.play], ["Taiwan, not asked", [121, 23.8], m.col.terr], ["France", [2.5, 46.6], m.col.terr]]) { const c = await at(ll); T.check(`largest: ${n}`, c === hex(want), `${c}, not ${hex(want)}`); }
+  // no grey in an island's inlets, at any level of detail (Scotland's west coast): the data's smoother outline of it, all
+  // over the screen, is never the grey of the country behind (a few islets apart)
+  const shapes = new Map((await GG.featData("islands")).features.map(f => [f.id, f]));
+  const grey = c => {
+    m.draw(); const b = m.ctx.getImageData(0, 0, m.canvas.width, m.canvas.height), g = d3.rgb(m.col.terr), f = shapes.get(c.id); let n = 0, bad = 0;
+    for (let y = 8; y < m.h - 8; y += 9) for (let x = 8; x < m.w - 8; x += 9) {
+      const ll = m.lonLatAt(x, y); if (!ll || !d3.geoContains(f, ll)) continue;
+      const i = 4 * (Math.round(y * m.dpr) * b.width + Math.round(x * m.dpr)); n++;
+      if (b.data[i] === g.r && b.data[i + 1] === g.g && b.data[i + 2] === g.b) bad++;
+    }
+    return { n, pc: 100 * bad / n };
+  };
+  for (const mode of ["flat", "globe"]) {
+    if (m.mode !== mode) { m.setMode(mode); await W(500); }
+    for (const [name, ll, deg, level] of [["Great Britain", [-5, 57], 40, null], ["Great Britain", [-5.3, 57], 6, "10m"], ["Great Britain", [-5.5, 56.7], 1, "hd"], ["Baffin Island", [-72, 69], 10, "10m"]]) {
+      const c = GG.debug.geo.countries.find(q => q.name === name); m.lookAt(ll[0], ll[1], deg, false); m.requestDraw();
+      if (level) await T.until(() => m.tierOn && m.tierOn.key === level, 15000); await W(300);
+      const r = grey(c), on = m.tierOn ? m.tierOn.key : null;
+      T.check(`${name}, ${mode}, ${deg} degrees across: the coast is the ${level || "world map's"} one`, on === level, String(on));
+      T.check(`${name}, ${mode}, ${deg} degrees across: no grey in its inlets`, r.n > 5 && r.pc <= 1, `${r.pc.toFixed(1)}% of ${r.n} places`);
+      const p = T.screenOf(name === "Great Britain" ? [-5.0, 56.85] : [-71, 69.5]), got = m.resolveTap(p[0], p[1]); T.check(`${name}, ${mode}, ${deg} degrees across: a tap finds it`, got === c, got && got.name);
+    }
+  }
 });

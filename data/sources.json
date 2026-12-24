@@ -423,6 +423,13 @@
   ],
   "commercial": false
  },
+ "data/islands-land.json": {
+  "sources": [
+   "gshhg",
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/lakes-game.json": {
   "sources": [
    "naturalearth"
