@@ -580,6 +580,57 @@ T.run(async () => {
       }
       TL.bar.setYear(2024);
     },
+    // Paraguay's: the war of 1864-1870 and the Chaco, land it only claimed (hatched) and land its army held for a while
+    py: async () => {
+      await T.start("explore", regs.py, "flat", "py"); await T.until(() => TL.bar.on, 8000);
+      const pym = GG.debug.main, pyk0 = pym.t.k;
+      T.check("Paraguay: the map may zoom out to the land it claimed", !!pym.crop && pym.crop.mask === false && pym.zoom.scaleExtent()[0] < pyk0, `crop ${!!pym.crop}, min zoom ${pym.zoom.scaleExtent()[0]}, zoom ${pyk0}`);
+      TL.bar.setYear(1864); await T.W(900);
+      T.eq("Paraguay 1864", $("tlLabel").textContent, "1864 After Brazil invades Uruguay, Paraguay seizes a Brazilian ship, and invades Mato Grosso");
+      T.check("Paraguay 1864: leaving today zooms out to it", pym.t.k < pyk0 - 0.01, `${pyk0} -> ${pym.t.k}`);
+      T.check("Paraguay's legend shows claimed land", !$("tlLegend").hidden && $("tlLegend").textContent === "Paraguay thenClaimedLost earlierToday", $("tlLegend").textContent);
+      const CONCEPCION = [-57.2, -23.1], HAYES = [-58.6, -23.6], BOQUERON = [-61.0, -21.8], APA = [-55.2, -22.9], FORMOSA = [-60.0, -24.8];
+      const CANDELARIA = [-55.65, -27.42], MISIONES = [-54.4, -26.8], CORUMBA = [-57.4, -19.8], MIRANDA = [-56.3, -20.3], CORRIENTES = [-58.6, -28.1], PARAPETI = [-62.7, -20.8];
+      const BANK = "Candelaria, on the Paraná's left bank", RIVERS = "Between the Apa, Blanco and Ivinhema rivers";
+      T.eq("Paraguay 1811: a tap on Concepción", await cardAt(1811, CONCEPCION), "Concepción | Part of Paraguay in 1811");
+      T.eq("Paraguay 1820: a tap on Candelaria, lost in 1815", await cardAt(1820, CANDELARIA), `${BANK} | No longer held by Paraguay in 1820`);
+      T.eq("Paraguay 1825: a tap on Candelaria, taken back in 1821", await cardAt(1825, CANDELARIA), `${BANK} | Held by Paraguay in 1825`);
+      T.eq("Paraguay 1850: a tap on Presidente Hayes", await cardAt(1850, HAYES), "Presidente Hayes | Claimed by Paraguay in 1850");
+      T.eq("Paraguay 1900: a tap on Presidente Hayes", await cardAt(1900, HAYES), "Presidente Hayes | Part of Paraguay in 1900");
+      T.eq("Paraguay 1900: a tap on Boquerón", await cardAt(1900, BOQUERON), "Boquerón | Claimed by Paraguay in 1900");
+      T.eq("Paraguay 1936: a tap on Boquerón", await cardAt(1936, BOQUERON), "Boquerón | Part of Paraguay in 1936");
+      T.eq("Paraguay 1850: a tap north of the Apa", await cardAt(1850, APA), `${RIVERS} | Claimed by Paraguay in 1850`);
+      T.eq("Paraguay 1880: a tap north of the Apa", await cardAt(1880, APA), `${RIVERS} | No longer claimed by Paraguay in 1880`);
+      T.eq("Paraguay 1865: a tap on Miranda", await cardAt(1865, MIRANDA), "Miranda, Nioaque and Coxim | Held by Paraguay's army in 1865");
+      T.eq("Paraguay 1866: a tap on Corrientes", await cardAt(1866, CORRIENTES), "Corrientes, along the Paraná | No longer held by Paraguay's army in 1866");
+      T.eq("Paraguay 1936: a tap on Bolivia's Chaco", await cardAt(1936, PARAPETI), "Bolivia's Chaco, up to the Parapetí river | Held by Paraguay's army in 1936");
+      T.eq("Paraguay 1830: inland Misiones, not yet claimed, can't be tapped", pieceAt(1830, MISIONES), "(none)");
+      T.eq("Paraguay 1864: Mato Grosso away from the river, not yet invaded, can't be tapped", pieceAt(1864, MIRANDA), "(none)");
+      T.eq("Paraguay 1900: Boquerón, only claimed, is hatched", await drawnAt(1900, BOQUERON), "hatched");
+      T.eq("Paraguay 1936: Boquerón, won in the war, isn't", await drawnAt(1936, BOQUERON), "solid");
+      T.eq("Paraguay 1870: Formosa, only claimed, is hatched", await drawnAt(1870, FORMOSA), "hatched");
+      T.eq("Paraguay 1880: Formosa, given up, isn't", await drawnAt(1880, FORMOSA), "solid");
+      {
+        const held = (id, ys) => { const f = TL.bar.data.pieces.features.find(p => p.id === id); return ys.map(y => GG.heldIn(f, y) || "no").join(" "); };
+        T.eq("Paraguay: Candelaria, held three times", held("candelaria", [1811, 1815, 1821, 1832, 1834, 1864, 1865]), "held lost held lost held held lost");
+        T.eq("Paraguay: Corumbá, held in the war", held("corumba", [1863, 1864, 1867, 1868]), "no held held lost");
+        T.eq("Paraguay: Corrientes, held in 1865 only", held("corrientes", [1864, 1865, 1866]), "no held lost");
+        T.eq("Paraguay: Bolivia's Chaco, given back in 1938", held("parapeti", [1934, 1935, 1937, 1938]), "no held held lost");
+        T.eq("Paraguay 1866: Corumbá is still its army's", pieceAt(1866, CORUMBA), "Corumbá and the upper Paraguay river");
+        const ca = await rowsAt(1825, CANDELARIA);
+        T.check("Paraguay 1825: Candelaria's card: its three spans", /Held by Paraguay\s*1811–1815, and 1821–1832, and 1834–1865/.test(ca), ca.slice(0, 160));
+        const ha = await rowsAt(1900, HAYES);
+        T.check("Paraguay 1900: Presidente Hayes's card: claimed to 1879, Paraguay's since", /Claimed by Paraguay\s*1811–1879/.test(ha) && /Part of Paraguay\s*1879 to today/.test(ha) && /Gained from/.test(ha), ha.slice(0, 160));
+        const fo = await rowsAt(1850, FORMOSA);
+        T.check("Paraguay 1850: Formosa's card explains the claim, not what it was gained from", /The claim/.test(fo) && !/Gained from/.test(fo), fo.slice(0, 160));
+        // the flags beside the captions
+        T.eq("Paraguay's flags beside the captions", [1811, 1813, 1842].map(flagsAt).join(" "), "py-1811.webp py-1813.webp py-1842.webp");
+        T.eq("its neighbours'", [1864, 1865, 1932].map(flagsAt).join(" "), "br-1853.webp ar-1861.webp uy.webp bo.webp");
+        T.eq("Paraguay 1870: no flag", flagsAt(1870), "");
+        await fits("Paraguay");
+      }
+      TL.bar.setYear(2024);
+    },
   };
 
   // this page's: the longest first, each to the page with the least so far (seconds, about: a tap is just over one)

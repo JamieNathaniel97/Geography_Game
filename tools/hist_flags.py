@@ -105,7 +105,8 @@ FLAGS = {
     "bo-1826": ("Flag of Bolivia (1826-1851).svg", "Bolivia, 1826–1851"),
     "bo": ("Flag of Bolivia.svg", "Bolivia, since 1851"),
     "py-1811": ("Flag of Paraguay 1811.svg", "Paraguay's first flag, raised on 15 May 1811 for a month (and again, in a lighter blue, 1826–1842)"),
-    "py-1813": ("Flag of Paraguay (1813).svg", "Paraguay's first red, white and blue flag, 1812–1842"),
+    # (not "Flag of Paraguay (1813).svg", which has blue on top: both articles on the flag put red on top, with a wider white)
+    "py-1813": ("Flag of Paraguay (1812-1826).svg", "Paraguay's first red, white and blue flag, 1812–1842"),
     "py-1842": ("Flag of Paraguay (1842–1954).svg", "Paraguay, 1842–1954"),
     "br-1853": ("Flag of Brazil (1853-1889).svg", "the Empire of Brazil, 1853–1889"),
     "ar-1861": ("Flag of Argentina (1818–1819, 1820–1829, 1861–2010).svg", "Argentina, 1861–2010 (first used in 1818)"),

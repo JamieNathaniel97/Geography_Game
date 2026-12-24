@@ -14,7 +14,7 @@ info for me to check on t2 is all ok. i approve of it all for historical accurac
 
 **Changed since that approval, with Peru's timeline (2026-12-24):** Bolivia's Chaco is now hatched, Chile gives Tarata
 back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934" (not "1934–1935"). **Not checked by
-the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colombia and Panama, and Peru.
+the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colombia and Panama, Peru, and Paraguay.
 
 - **Germany, 1815–1990 (story `germany`).** Nazi Germany's flags: black, white and red 1933–1935, the swastika flag
   from September 1935, and the swastika flag again on the hatched "Occupied by Nazi Germany" lands 1939–1944. Each card
@@ -702,6 +702,29 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
     Indigenous peoples: an estimated 32,000 to over 40,000 died" (Wikipedia, "Putumayo genocide"). It doesn't use the
     word genocide, and there is no moment for it on the slider. *Alternative:* a stop of its own (1910–1911, when a
     British consul and a Peruvian judge investigated it).
+- **How Paraguay's borders formed (timeline `paraguay`): the war of 1864–1870 and its toll, and the claims against
+  Argentina, Brazil and Bolivia.** Check the wording:
+  - **How the war began:** "After Brazil invades Uruguay, Paraguay seizes a Brazilian ship, and invades Mato Grosso"
+    (1864); "Paraguay invades Corrientes; Argentina, Brazil and Uruguay ally against it" (1865). Not said: whose fault
+    the war was, or that the Allies' treaty, secret at first, already gave the disputed land to Argentina and Brazil.
+  - **The war's toll:** "The war ends. Paraguay has lost between 7% and 69% of its people: historians disagree" (1870),
+    the lowest and highest academic estimates (Wikipedia, "Paraguayan War casualties"). "Lost" covers people who left as
+    well as deaths. Not said: that some historians call the war a genocide. *Alternative:* add the middle ground, as one
+    historian puts it: a quarter to a half.
+  - **The occupation:** "Brazil's army takes Asunción; President López fights on in the hills" (1869), and "the Allies'
+    troops leave" (1876). Not said: that Allied soldiers looted Asunción, or that López had boys in his last army, and
+    many of his own people tortured and executed.
+  - **The Chaco and Bolivia:** Alto Paraguay and Boquerón are "Claimed by Paraguay", hatched, until 1935, the year
+    Bolivia's claim ends on its own timeline; Presidente Hayes until 1879. All three cards say Bolivia claimed the land
+    too. The captions: "Paraguay drives Bolivia out of Bahía Negra, a river port Bolivia founded in 1885" (1888); "The
+    Chaco War with Bolivia begins, over land thought to hold oil" (1932), and "The war ends with Paraguay holding most
+    of the Chaco: 85,000 to 130,000 killed" (1935), both worded as on Bolivia's timeline.
+  - **Misiones and Formosa (Argentina):** Candelaria's shore is "Held by Paraguay" in three spells between 1811 and
+    1865. Inland Misiones (1841–1865) and Formosa (1811–1876) are only "Claimed by Paraguay". Argentina's timeline has
+    all of Misiones as "fought over by Corrientes and Paraguay, which held much of it", 1821–1870.
+  - **Indigenous peoples:** the cards say most of the Chaco was Indigenous peoples' land, and Formosa's names the Qom
+    and the Pilagá. "Mennonite farmers from Canada settle in the Chaco, home to Indigenous peoples" (1927). Not said:
+    what became of them.
 
 ## Decisions to check
 
@@ -1590,6 +1613,36 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
   gave Peru in 1922, and Peru gave Ecuador in 1942; the parts of Loja and the Amazon that its army occupied in 1941;
   Lima and the coast under Chile's army (1881–1883); the south under Bolivia's army (1841–1842); and the sea border with
   Chile (2014).
+- **T2 Paraguay: the Chaco is hatched, "Claimed by Paraguay", until it was won:** Presidente Hayes until 1879 (US
+  president Hayes awarded it in November 1878, and Argentina handed it over in May 1879), and Alto Paraguay and Boquerón
+  until 1935. Paraguay had forts on the river shore; most of the rest was no state's in practice. *Alternatives:* the
+  river shore solid from 1811, or 1938, the year of the peace treaty.
+- **T2 Paraguay: land it held ends when it was taken; land it only claimed ends when it was given up.** So Candelaria's
+  shore is lost in 1865, though the treaty came in 1876, and Formosa and the land beyond the Apa end with their treaties
+  (1876 and 1872). Inland Misiones ends in 1865, with the shore.
+- **T2 Paraguay: Candelaria's dates.** Held 1811–1815, 1821–1832 and 1834–1865, from Spanish Wikipedia's history of
+  Misiones and its article on the camp at Posadas. English Wikipedia's article on Francia says 1838, not 1834.
+- **T2 Paraguay: how much Brazil gained in 1872.** The land claimed between the Apa and the Ivinhema is drawn as a
+  published map of the war has it: about 64,600 km², against the treaty's 62,325 km². Other lines tried gave 66,700 to
+  88,000 km². Paraguay's wider claims of 1811, north to the Miranda river, aren't drawn.
+- **T2 Paraguay: wartime land is drawn by hand,** round the towns the articles name, with rounded corners: Mato Grosso
+  as far as the Taquari river, and Corrientes as far as Goya. Corumbá is held through 1867, though Brazil had it back
+  for some weeks in June and July. Inland Mato Grosso is held in 1865 only, and so is Corrientes.
+- **T2 Paraguay: Bolivian land held 1935–1938.** About 23,500 km², up to the Parapetí river, from the articles and a
+  published map. Spanish Wikipedia says that Paraguay gave up 110,000 km² in 1938: not used, as it doesn't fit where the
+  armies stood at the ceasefire.
+- **T2 Paraguay: its moments run from 1811 to 2009,** not 1811–1938 as the plan says: the Itaipu dam (1973) settled the
+  quarrel over the Guairá falls, and Bolivia and Paraguay signed their last border agreement in 2009.
+- **T2 Paraguay: the flag of 1812–1842.** Wikimedia Commons has two versions. One has blue on top, but both articles on
+  the flag put red on top, with a wider white stripe, so the other is used.
+- **T2 Paraguay: not drawn:** the Allied armies in Paraguay (1869–1876), only in captions; the column that marched down
+  the Uruguay river to Uruguaiana (1865), only on a card; Bolivia's advance in the Chaco (1932); and the Isla del
+  Cerrito, Argentina's since 1876.
+- **Not new, but easy to see on Paraguay's map: "sea" where there is land.** A country map holds its neighbours' land
+  only up to a frame, and the app paints everything beyond it as sea. On a tall phone that shows as a band of sea south
+  of Paraguay, where Argentina and Uruguay are. The maps of Thailand, Peru and Saudi Arabia do it too, and Saudi
+  Arabia's even without its timeline. Left alone, as it's outside this queue. *Alternative:* draw the world map's plain
+  grey land behind every country map.
 
 ## Waiting for data
 
@@ -2686,3 +2739,42 @@ the user yet:** the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colomb
   New: 52 checks. They cover taps in every period of Peru's timeline, the hatching (read from the picture itself), the
   years on its cards, its flags and captions; Tarata on Chile's timeline; the hatching on Bolivia's and Thailand's; and
   the year on Saudi Arabia's card.
+
+### T2 Paraguay (2026-12-24), the last of T2
+
+- **Land timeline `paraguay`, "How Paraguay's borders formed"** (`tools/timelines/paraguay.py`, 28 KB, 24 stops, 1811 to
+  today), on Paraguay's own map, which zooms out to show the land lost or claimed. 27 pieces: the 17 departments and
+  Asunción, and nine outside today's border: Candelaria's shore, the shore west of Posadas, inland Misiones, Formosa,
+  the land between the Apa and the Ivinhema, and what its armies held for a time: Corumbá, Miranda with Coxim, the shore
+  of Corrientes, and Bolivia's Chaco up to the Parapetí.
+- Stops:
+  - independence (1811), the republic (1813), Candelaria lost and retaken (1815, 1821, 1832, 1834), and the formal
+    declaration (1842);
+  - the border question with Brazil put off (1856), and the Paraguayan War (1864, 1865, 1868, 1869, 1870);
+  - the treaties with Brazil (1872) and Argentina (1876), and the Hayes award (1879);
+  - the Chaco: Bahía Negra (1888), the Mennonites (1927), the first clashes (1928), the war (1932, 1935) and the peace
+    (1938);
+  - the Itaipu dam (1973) and the last agreement with Bolivia (2009).
+- **No engine changes, and no other timeline changed.**
+- **Flags added (5, all with free licences):** Paraguay's of 1811 and 1812–1842, the Empire of Brazil's, and those of
+  Argentina and Uruguay. All checked by eye.
+- Facts from the Wikipedia articles (English and Spanish) listed in the file's docstring, read 2026-12-24, in
+  `tools/downloads/py/wiki/`.
+- **Checked** with screenshots of all 24 stops (12 light, 12 dark) and eight tapped cards. Fixes: the wartime land was
+  angular and had a seam; five captions didn't quite match their sources; and the flag of 1812–1842 had its stripes the
+  wrong way up.
+- **Tests:** the whole quick set, as this ends T2: **1,709 passed, 1 failed**, the known perf timing (world flat Europe
+  2.80 ms, and 2.91 ms run alone; it was 2.95 ms before this run changed anything, so T2 hasn't slowed it). Run alone,
+  the app's start also missed its limit (1,028 ms, limit 1,016), as rule 6 says it does on `main` here; it passed in the
+  whole set. New: 34 checks of its own. They cover taps in every period, the hatching (read from the picture itself),
+  the years on its cards, land held more than once or for a year, its flags, and that every caption fits.
+
+### T2 finished (2026-12-24)
+
+- **All 37 country timelines of T2 are done and committed on `overnight6`,** not merged into `main` or live.
+- The app now has 50 timelines and stories: 2.1 MB in all, each loaded only when it's opened. The biggest is Russia's
+  (159 KB).
+- The nine built since the user's approval of 2026-12-20 (the UAE to Paraguay) still need their check: see "Sensitive
+  timelines" above.
+- **T3 isn't started: the user asked to stop before it.** Item Z isn't done either: the merge with `main` (live at
+  v126), the CACHE bump and the summary.
