@@ -82,6 +82,10 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       *Done so far: Canada, India, Nigeria, UK & Ireland, Italy, Spain, Poland, Greece, Turkey, Saudi Arabia, Argentina, Chile, Bolivia, China, South Africa, Pakistan & Bangladesh, Yugoslavia, the USSR, Netherlands, Switzerland, Malaysia & Singapore, Indonesia, Korea, Vietnam, Austria and Hungary, Ethiopia and Eritrea, Sudan and South Sudan, Yemen, the UAE, the Philippines, Thailand, Iran, Morocco, Egypt, Colombia and Panama, Peru, Paraguay.*
       **Parked after Yemen at the user's request (2026-12-20); resumed from the UAE on 2026-12-22 (the user: "carry on
       from the UAE"), paused after Morocco, and resumed from Egypt on 2026-12-23 (stop before T3).** All 37 of 37 done, on 2026-12-24.
+- [ ] **T2b The stories' coasts, before T3 (the user, 2026-12-24; wait for them to say start).** Merge `main` in first
+      (v133 or later). Then redo the shapes of the 21 stories that stop short of the coast (all but the Philippines')
+      with the `tools/coast.py` method, so no grey strips or grey islands are left (Jeju, Socotra, Saaremaa): see
+      "Stories stop short of the coast" in [OVERNIGHT6_REVIEW.md](OVERNIGHT6_REVIEW.md).
 - [ ] **T3 Empire stories, the 43 existing empires** (the order in Timelines.md: Mongols first). Each gets its
       keyframes (`data/stories/<empire id>.json`), using the time machine's Cliopatria shapes where they are good
       enough and hand-drawn, simplified keyframes where they're too coarse. The story has captions at key moments,
