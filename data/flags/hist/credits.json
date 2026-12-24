@@ -295,6 +295,14 @@
   "artist": "Milenioscuro",
   "what": "Ecuador, 1830–1835"
  },
+ "ec-1900": {
+  "file": "Flag of Ecuador (1900–2009).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador_(1900%E2%80%932009).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Unknown author Vector: Indoor-Fanatiker",
+  "what": "Ecuador, 1900–2009"
+ },
  "ee": {
   "file": "Flag of Estonia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg",
@@ -991,6 +999,14 @@
   "artist": "Tibetan Pop Rocks",
   "what": "the Papal States, 1825–1870"
  },
+ "pe-1820": {
+  "file": "Flag of Peru (1821–1822).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru_(1821%E2%80%931822).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Huhsunqu",
+  "what": "Peru, the first flag, San Martín's, October 1820 to March 1822"
+ },
  "pe-1825": {
   "file": "Flag of Peru (1825–1884).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru_(1825%E2%80%931884).svg",
@@ -998,6 +1014,22 @@
   "licence_url": "",
   "artist": "MiguelAlanCS",
   "what": "Peru, 1825–1884"
+ },
+ "pe-1884": {
+  "file": "Flag of Peru (1884–1950).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Peru_(1884%E2%80%931950).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Huhsunqu",
+  "what": "Peru, 1884–1950"
+ },
+ "pe-bol": {
+  "file": "Flag of the Peru-Bolivian Confederation.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Peru-Bolivian_Confederation.svg",
+  "licence": "CC BY-SA 2.5",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.5",
+  "artist": "No machine-readable author provided. Huhsunqu assumed (based on copyright claims).",
+  "what": "the Peru–Bolivian Confederation, 1836–1839"
  },
  "ph-1898": {
   "file": "Flag of the Philippines (1898–1901).svg",

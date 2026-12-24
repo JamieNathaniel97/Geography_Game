@@ -505,6 +505,11 @@
     if (pr.held.some(([a, b]) => a <= y && (b === null || y < b))) return "held";
     return pr.held.some(([a]) => a <= y) ? "lost" : null;
   };
+  // "held" land the country only claimed then (its card says "Claimed by Peru", until as_to if it was settled in its favour)
+  GG.claimedIn = (f, y) => {
+    const { as, as_to } = f.properties;
+    return /^Claimed/.test(as || "") && !(as_to && y >= as_to) && GG.heldIn(f, y) === "held";
+  };
   // (the North Caucasus republics have their own circles; no numbered bubble, removed 2026-11-17)
   GG.loadRU = lakes => loadShapes("data/ru-regions.json", "data/ru-parts.json", "ru", "ru/", RU_RINGS, lakes);
 

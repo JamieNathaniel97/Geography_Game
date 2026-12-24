@@ -534,6 +534,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ec-1900.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ee.webp": {
   "sources": [
    "commons"
@@ -1056,7 +1062,25 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/pe-1820.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/pe-1825.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pe-1884.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pe-bol.webp": {
   "sources": [
    "commons"
   ],

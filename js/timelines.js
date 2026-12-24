@@ -181,8 +181,10 @@
     const unf = T.unformed ? `<span><i class="unf"></i>${api.esc(T.unformed)}</span>` : "";
     // (land that was water then: the Dutch polders before they were drained)
     const sea = T.pieces && T.pieces.features.some(f => f.properties.sea) ? '<span><i class="sea"></i>Water then</span>' : "";
+    // (land it only claimed: hatched)
+    const claim = T.pieces && T.pieces.features.some(f => f.properties.held.some(([a]) => GG.claimedIn(f, a))) ? '<span><i class="claim"></i>Claimed</span>' : "";
     const who = whoIn(y) || (H[keys[0]] || {}).n || "";
-    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span><span><i class="lost"></i>Lost earlier</span>${unf}${sea}<span><i class="now"></i>Today</span>`;
+    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span>${claim}<span><i class="lost"></i>Lost earlier</span>${unf}${sea}<span><i class="now"></i>Today</span>`;
     return keys.map(k => `<span><i style="background:${H[k].col}"></i>${api.esc(H[k].n)}</span>`).join("") + '<span><i class="now"></i>Today</span>';
   }
   function close() {
@@ -253,7 +255,7 @@
       name: pr.n,
       sub: st === "held" ? `${what(y)} in ${y}` : st === "annexed" ? `Annexed by ${whoIn(y)}; most countries don't recognise it`
         : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${whoseIn(y)} in ${y}`,
-      rows: [...spans].map(([k, v]) => [k, v.join(", and ")]).concat([["Gained from", pr.from],
+      rows: [...spans].map(([k, v]) => [k, v.join(", and ")]).concat([[/^Claimed/.test(pr.as || "") && !pr.as_to ? "The claim" : "Gained from", pr.from],
         ["Annexed", pr.annexed
           ? `${pr.annexed}${pr.annexed_to ? `–${pr.annexed_to}` : ""} (not recognised by most countries)` : ""]]),
       note: T.note || "",

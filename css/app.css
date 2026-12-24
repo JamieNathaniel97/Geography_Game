@@ -290,6 +290,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tllegend { display: flex; gap: 10px; font-size: 11px; color: var(--muted, #6b7a76); }
 .tllegend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; background: var(--hist); vertical-align: -1px; margin-right: 3px; }
 .tllegend i.lost { opacity: 0.3; }
+.tllegend i.claim { background: repeating-linear-gradient(135deg, var(--hist) 0 1.5px, transparent 1.5px 3.5px); box-shadow: inset 0 0 0 1px var(--hist); }
 .tllegend i.now { background: none; border: 1.5px dashed var(--fg); }
 .tllegend i.unf { background: var(--unformed); box-shadow: inset 0 0 0 1px var(--border); }
 .tllegend i.sea { background: var(--sea); box-shadow: inset 0 0 0 1px var(--coast); }

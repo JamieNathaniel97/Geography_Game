@@ -258,4 +258,9 @@ FLAGS = {
     "ec-1830": ("Flag of Ecuador (1830–1835).svg", "Ecuador, 1830–1835"),
     "pa-1903": ("Flag of Panama (1903).svg", "Panama, the first flag, November 1903"),
     "pa": ("Flag of Panama.svg", "Panama, since December 1903"),
+    # ---- Peru and its neighbours (as "Flag of Peru" and "Bandera del Perú" date them; Ecuador's as its Commons file does)
+    "pe-1820": ("Flag of Peru (1821–1822).svg", "Peru, the first flag, San Martín's, October 1820 to March 1822"),
+    "pe-bol": ("Flag of the Peru-Bolivian Confederation.svg", "the Peru–Bolivian Confederation, 1836–1839"),
+    "pe-1884": ("Flag of Peru (1884–1950).svg", "Peru, 1884–1950"),
+    "ec-1900": ("Flag of Ecuador (1900–2009).svg", "Ecuador, 1900–2009"),
 }

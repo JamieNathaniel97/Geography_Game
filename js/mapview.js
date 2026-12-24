@@ -1659,10 +1659,10 @@
     }
     // A history layer (a "land" timeline, js/timelines.js: Russia's): `h` = { fc, year, colourOf } or null. Each piece is
     // tinted by whether it was held in that year (strong), held earlier but lost (pale), or annexed later without
-    // recognition (hatched); today's border is outlined to compare with. colourOf(f, year): a holder's own colour, when
-    // a timeline has several (null: the map's history colour). A piece with "sea" is land that was water then (the
-    // Dutch polders, before they were drained: its held years are the years it was water): drawn as the sea, with a
-    // coast, only in those years.
+    // recognition, or only claimed (hatched); today's border is outlined to compare with. colourOf(f, year): a holder's
+    // own colour, when a timeline has several (null: the map's history colour). A piece with "sea" is land that was
+    // water then (the Dutch polders, before they were drained: its held years are the years it was water): drawn as the
+    // sea, with a coast, only in those years.
     setHistory(h) { this.history = h; this.requestDraw(); }
     drawHistory(ctx, k) {
       const h = this.history; if (!h) return;
@@ -1671,7 +1671,7 @@
         this.histPaths = { flat: this.flat, fc: h.fc, today: new Path2D(p(h.fc.today) || ""),
           pieces: h.fc.features.map(f => ({ f, p: new Path2D(p(f) || "") })) };
       }
-      if (!this.hatch) { // diagonal lines, for land annexed without recognition
+      if (!this.hatch) { // diagonal lines, for land annexed without recognition, or only claimed
         const c = document.createElement("canvas"); c.width = c.height = 8;
         const x = c.getContext("2d"); x.strokeStyle = this.col.hist; x.lineWidth = 1.6;
         x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke();
@@ -1687,8 +1687,9 @@
           ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6 / k; ctx.stroke(p);
           return;
         }
-        ctx.fillStyle = (h.colourOf && h.colourOf(f, y)) || col.hist; ctx.globalAlpha = st === "held" ? 0.55 : 0.16; ctx.fill(p);
-        if (st === "annexed") {
+        const hatched = st === "annexed" || GG.claimedIn(f, y);
+        ctx.fillStyle = (h.colourOf && h.colourOf(f, y)) || col.hist; ctx.globalAlpha = st === "held" && !hatched ? 0.55 : 0.16; ctx.fill(p);
+        if (hatched) {
           ctx.globalAlpha = 0.8; ctx.save(); ctx.scale(1 / k, 1 / k); // keep the hatching a fixed size on screen
           ctx.fillStyle = this.hatch; ctx.fill(p_scaled(p, k)); ctx.restore();
         }
