@@ -23,9 +23,9 @@ FLAGS = "no-flags"
 CONT = "North America"
 FILL_A3 = False
 SHAPES = dict(file="islands.geojson", name="code", groups={k: [k] for k in ["AB", "AK", "AN", "BY", "BI", "CI", "CK", "EL", "EX", "GB", "HI", "IN", "LI", "MG", "NP", "RI", "RC", "SS", "SW"]})
-ISLES = [("SW", (-76.815, 25.52), 0.07, 0.05), ("HI", (-76.635, 25.5), 0.04), ("BI", (-79.27, 25.7), 0.12, 0.13), ("BY", (-77.8, 25.6), 0.2, 0.22),
-         ("RI", (-75.7, 22.4), 0.18, 0.3), ("RC", (-74.84, 23.67), 0.12, 0.08), ("SS", (-74.48, 24.05), 0.12, 0.12), ("CK", (-74.2, 22.75), 0.25, 0.18),
-         ("AK", (-73.95, 22.35), 0.22, 0.28), ("MG", (-73.0, 22.38), 0.2, 0.12), ("NP", (-77.38, 25.04), 0.18, 0.1)]
+# (Bimini: two shapes, the Bimini chain and Cay Sal Bank, not one triangle reaching to Cuba)
+ISLES = [("SW", "hull"), ("HI", "hull"), ("BI", "hull", None, (-79.5, 24.8, -78.9, 26.2)), ("BI", "hull", None, (-80.6, 23.3, -79.3, 24.2)), ("BY", "hull"), ("RI", "hull"), ("RC", "hull"), ("SS", "hull"), ("CK", "hull"),
+         ("AK", "hull"), ("MG", "hull"), ("NP", "hull")]
 CAP_LL = {"Marsh Harbour": [-77.067, 26.533], "Andros Town": [-77.789, 24.721], "Alice Town": [-79.298, 25.717], "Arthur's Town": [-75.728, 24.654],
           "Colonel Hill": [-74.217, 22.767], "Governor's Harbour": [-76.243, 25.195], "George Town": [-75.770, 23.505], "Freeport": [-78.660, 26.520],
           "Dunmore Town": [-76.636, 25.502], "Matthew Town": [-73.667, 20.950], "Clarence Town": [-74.983, 23.100], "Abraham's Bay": [-72.962, 22.375],

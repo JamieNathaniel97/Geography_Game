@@ -1,7 +1,8 @@
 # Overnight run 6 – review
 
 The queue is [OVERNIGHT6.md](OVERNIGHT6.md). The work is on branch `overnight6` in the worktree
-`../Geography_Game-overnight6` and isn't pushed.
+`../Geography_Game-overnight6`. The user had it pushed to GitHub on 2026-12-24, as a branch of its own, and had `main`
+(live, v131) merged into it on the same day: see "Merged with main" at the end. None of it is live yet.
 
 ## Summary
 
@@ -748,6 +749,19 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
 
 ## Decisions to check
 
+- **The merge: "Timelines and stories" is a page of its own, opened from the top of Learn › History,** above the time
+  machine's choices ([UX_PORT.md](UX_PORT.md) had planned Learn › History). *Alternative:* a fourth tile in Learn, or
+  under the page's Start button.
+- **The merge: ‹ Menu and the phone's back button go back to the list,** at the same place in it, from a story or a
+  timeline opened there. From a story opened on an empire's card, the back button goes to the time machine and ‹ Menu to
+  History; from one opened on a country's card, to that map and to Countries today. ✕ on a story from the list still
+  leaves you in the time machine.
+- **The merge: a story's sources are in the ⓘ note, not in its bar.** They show for five seconds, then fold away, as the
+  live app's credits do since 2026-12-24. A country timeline's sources, which weren't shown on its map, are there too.
+- **The merge: a story's name is in the box at the top,** where the time machine says "Time machine".
+- **The merge: no "Follow …" buttons on a card during a story.** They would end the story.
+- **The merge: the scale bar isn't drawn behind the time machine's slider** (only its edge showed), and is drawn above a
+  timeline's bar on a country's own map.
 - **T0: stories play in the time machine**, on its world map of that year (Cliopatria drawn faintly behind), not on a
   country's own map. A country's story is opened from a "▶ <story title>" button on its Learning card on the world map
   (shown only where a story exists), from the new "Stories and timelines" list at the top of More games › History, and
@@ -1688,7 +1702,8 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
 - **The time machine draws its own states on the 1:110m land, so they spill over the sea in close-ups.** In China's
   story the Pearl River Delta moments (1842, 1997, 1999) show the faint background states over the estuary and Hong
   Kong's harbours, which the 1:110m land fills in. The story's own pieces there use the 1:10m coast. Clipping the
-  background to the 1:50m land when zoomed in would fix it, but the draw is timed per frame; not done.
+  background to the 1:50m land when zoomed in would fix it, but the draw is timed per frame; not done. **(Fixed by the
+  merge: the live time machine cuts its states to the land as it's drawn.)**
 - **Cliopatria's "Communist Party of China" row for 1938–1939 takes in Xinjiang** (it was Sheng Shicai's, allied to
   the Soviet Union). China's story doesn't use that row.
 - **Fixed: the kit's 1:110m land had a band round the world at Chukotka's latitudes.** Shapely read the world maps'
@@ -1696,6 +1711,16 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
   land kept anything there (the browser's d3 was never affected). `tlkit.dateline()` makes such rings whole and cuts
   them at ±180°. Rebuilt with it, Germany's story loses Lofoten and Vesterålen from occupied Norway (the 1:110m land has
   them as sea, as for Norway's other islands); China's and Japan's change only by rounding.
+- **Stories stop short of the coast.** Only the Philippines' story follows today's coast closely. In the other 21, between
+  11% (Italy) and 82% (Austria-Hungary) of the coast lies more than 3 km outside the story's shapes (measured on the 1:10m
+  coast of the countries each story mostly covers, some of it land the story leaves out on purpose, as Sicily in
+  Germany's). Most were cut to the 1:110m land, which the time machine drew before. Zoomed in, thin grey strips show
+  along the coast, and islands stay grey: Jeju in Korea's story, Socotra in Yemen's, Saaremaa in the USSR's and Poland's.
+  It was so before the merge. It shows more now, as the live time machine's own states reach the coast exactly. The same
+  method (`tools/coast.py`: shapes run a little out to sea, then cut to the land as drawn) would fix the stories; not
+  done. The land that Egypt's, the Philippines' and Colombia's stories draw themselves (`OWN`), to keep the time
+  machine's coarse coast out of their bays, could go at the same time. T3's stories, made from the time machine's own
+  shapes, won't have any of this.
 - **Cliopatria's Finland of 1942 leaves out Petrozavodsk** (its line cuts across Lake Onega's west shore): the USSR
   story adds it by hand.
 - **The timing checks fail under load.** In one run of four suites together, China's and Germany's story frames took
@@ -2792,18 +2817,51 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
 
 ### T2 finished (2026-12-24)
 
-- **All 37 country timelines of T2 are done and committed on `overnight6`,** not merged into `main` or live.
+- **All 37 country timelines of T2 are done and committed on `overnight6`,** not live.
 - The app now has 50 timelines and stories: 2.1 MB in all, each loaded only when it's opened. The biggest is Russia's
   (159 KB).
 - The user approved the nine built since 2026-12-20 (the UAE to Paraguay) on 2026-12-24, as long as the wording is
   accurate: see "Sensitive timelines" above.
-- **T3 isn't started: the user asked to stop before it.** Item Z isn't done either: the merge with `main` (live at
-  v131), the CACHE bump and the summary.
-- **The branch is far behind the live app (2026-12-24).** It left `main` on 2026-12-18, at v111. `main` has had 57
-  commits since, with a new menu, game screen and time machine, and none of the timelines are in it. A trial merge (`git
-  merge-tree`, which changes nothing) clashes in 19 places in seven files: 8 in `js/timemachine.js`, 3 in `js/app.js`, 3
-  in `tests/run.py`, 2 in `sw.js`, and 1 each in `index.html`, `js/mapview.js` and `CREDITS.md`. `sw-manifest.json`
-  clashes too, but is made again by its script. T3's stories play on the time machine, so merge before starting T3.
-- **To look at after the merge:** in a story on this branch, the Back button covers the first letter of a tall card's
-  title (seen on Western Sahara's card, 1987, 390 px wide). The live app hides that button and has "‹ Menu" in its top
-  bar, so the merge should cure it.
+- **T3 isn't started: the user asked to stop before it.** Item Z isn't done either: the CACHE bump and the summary.
+
+### Merged with main (2026-12-24)
+
+- **The live version (`main`, v131, `b0563062`) is merged into `overnight6`,** at the user's request ("yes push them and do
+  the merge"). `main` hasn't changed, and nothing here is live. `CACHE` is still v131: item Z raises it.
+- **Where the two clashed** (19 places, in seven files):
+  - the menu, the game screen, the time machine and the lists of files kept offline are the live version's;
+  - the timelines' engine, the stories and Russia's timeline (now a timeline like the others, without its old file
+    `data/ru-history.json`) are this branch's.
+- **Made to fit the live version:**
+  - The list moved from More games to Learn › History ([UX_PORT.md](UX_PORT.md)), with its own ways back.
+  - A story plays over the new time machine: its states, names and "Follow" buttons make way for the story, and come back
+    after it. The "▶ Play its story" button is on an empire's card, beside "Follow …".
+  - A story's sources and a country timeline's are in the ⓘ note, and on `credits.html`, which now also lists the 21
+    historical flags whose licences ask for a credit. Bolivia's flag of 1825 had no author, so its uploader is credited.
+  - `tools/build_timelines.py` records each timeline's sources in `data/sources.json`, as newer builders must.
+- **Fixed on the way:** on a country's own map, a card covered the year and the first line of a two-line caption. The card,
+  the ⓘ note and the scale bar now sit above the bar, whatever its height.
+- **A tap that just misses a story's land now counts as that land** (within 8 pixels). The live time machine's states reach
+  the coast, and a story's shapes don't quite: a tap on Mogadishu in 1935 opened the time machine's "Italian Africa",
+  not the story's "Italian Somaliland".
+- **The Back button no longer covers a tall card's title** in a story, as expected: the live version has "‹ Menu" in its
+  top bar instead (checked on the Ottoman Empire's card, 390 px wide).
+- **Checked** with screenshots of the History page, the list, fourteen stories and three timelines, in the dark and light
+  themes; on the globe and the flat map; with terrain on; and with the longest names on a 360 px wide phone.
+- **Found on the live app, not fixed:** seven empires' cards show their years backwards ("1922 – 1299" on the Ottoman
+  Empire's): those whose own name is in Arabic script (the Ottoman, Mughal, Umayyad, Abbasid, Seljuk and Timurid empires,
+  and Safavid Persia). The name comes before the years on the same line, and turns the whole line right to left
+  (`js/timemachine.js`, `lcSub`). Isolating the name would cure it.
+- **Tests:** the whole quick set on the merged version: 2,176 passed, 4 failed.
+  - Two were in the stories. Ethiopia's: the tap on Mogadishu (fixed, above). The Philippines': a check that the time
+    machine's coarse land spills over Tayabas Bay. It doesn't any more, so the check now says it stops at the coast.
+  - Two were speed limits, which the live version misses too. Measured alone, the merged version misses two: start-up
+    (1,102 ms) and the globe spinning at a new view (6.27 ms). The clean live version misses both by about as much
+    (1,164 ms and 6.42 ms), and the flat map of Europe as well.
+  - A story's slowest whole frame is now 17 ms at worst (the USSR's). Before the merge, Germany's took 35 ms and China's
+    31 ms.
+  - After the last fixes: every story and timeline, the time machine and its games, the credits, Learn, the ways back, and
+    the 28 country maps with a timeline: 1,960 passed, 0 failed. Then the menu, the header, the offline files and `fixes`:
+    136 passed, 0 failed.
+  - New: the suite `storylist` (36 checks: the list, what opens from it, and every way back), and three checks of the
+    credits.

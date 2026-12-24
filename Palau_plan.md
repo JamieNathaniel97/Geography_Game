@@ -17,7 +17,7 @@ marked as such).
 
 - Shapes: Natural Earth's 16 (public domain; geoBoundaries' PLW ADM1 agrees); finer lines than the default for the narrow Babeldaob states.
 - Population: the Bureau of Budget and Planning, **the 2020 census** (via citypopulation.de); they add up to 17,413 (the census total, 17,614, also counts 173 people abroad and 28 of unknown residence). Areas: the same source.
-- **No games 5 and 6**: 15 of the 16 state flags are on Commons (Ngiwal's isn't); the 15 show on their cards.
+- **Games 5 and 6** (added 2026-12-20): all 16 state flags are on Commons. Ngiwal's, added there in 2025, is CC BY-SA 4.0 and credited on the map.
 
 ## Learning card
 

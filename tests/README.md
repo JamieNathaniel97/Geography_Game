@@ -22,10 +22,15 @@ No other packages. It exits with 0 when everything passed.
 | files (no browser) | every file in the offline cache (`sw.js`) exists, the page's scripts and styles exist, every script is cached, `sw-manifest.json` (the files' fingerprints: `python tools/make_manifest.py`) is up to date |
 | smoke | the app starts; every world game starts on the globe and the flat map; a region game, Learning mode, Earth mode; the menu, stats and themes |
 | menu | the Countries list; Belgium's and Spain's sets; a Belgium regions game; the stats tabs; Focus on Austria; South Africa's enclaves; Sweden's coats of arms; the US and Russia timelines |
+| timelines | the timelines on countries' own maps (js/timelines.js): each one's years, captions, borders, cards and legend (`--timelines pe,cl`: only those) |
+| stories | the stories on the time machine's map: every moment's year, caption, flags, markers and states; taps; Play; how fast they draw (`--stories egypt`: only that one) |
+| storylist | Learn › History › Timelines and stories: everything is in the list; what opens from it, from an empire's card and from a country's; the ways back from each |
 | fixes | a missed (red) country doesn't count as a guess; Ireland's own page and game; the Countries list is alphabetical; games use the ceremonial counties |
 | back | the phone's back button closes one thing at a time (CloseWatcher, no history entries), then "Press back again to exit" |
 | earth | Earth mode: the tab; plates and seas the right way round; taps on volcanoes, hotspots, named ridges and trenches, a boundary, the Ring of Fire, seas and plates on the globe and the flat map; the Layers panel; leaving and coming back |
 | globe | the globe's fast paths (js/mapview.js, gpWrite) against d3.geoPath itself: every shape drawn on the globe, in 60 views, and the splash's globe in 40, must give d3's path commands, each point within a millionth of a pixel; and flat maps leave out only disputed areas wholly off screen (150 random views) |
+| spin | the globe turning on a slow device: islands never vanish, a slow spell passes, and the 1:10m coastlines stay while it turns if they draw in time |
+| coast | the full-resolution coast stays while the map moves: moved paths match fresh ones, a drag with slow tiles never drops to a coarser level, a pinch about the threshold does not flip it |
 | sw | the real service worker: a first install caches the app's files and flags; a new version copies each file whose copy is right from the old cache (not downloading it), downloads one whose copy is wrong, and deletes the old cache |
 | perf | how long the app takes to start, and one draw of the map in each main view, the same view again and at a new view each time (run on its own, after the others) |
 | maps (`--full`) | each country map: every part opens its own card; names, unaccented names and capitals are accepted and no part takes another's; capital dots; flags; the tap test at the whole map and zoomed in (with the detail level) |

@@ -48,16 +48,30 @@
       if (!$("setup").hidden) $("setupClose").click();
       await W(200);
     },
-    // a tap on the main map at screen point (x, y), relative to the canvas
+    // a tap on the main map at screen point (x, y), relative to the canvas. (Chrome rounds a made-up click's clientX/Y
+    // down to whole pixels, so where the canvas starts part-way through a pixel the tap landed up to 1 px off, and a
+    // point next to a border could open the neighbour: the exact point is set on the event, so where the map sits on
+    // the page can't change a test.)
     tap(x, y) {
       const m = GG.debug.main, r = m.canvas.getBoundingClientRect();
-      m.canvas.dispatchEvent(new MouseEvent("click", { clientX: r.left + x, clientY: r.top + y, bubbles: true }));
+      const e = new MouseEvent("click", { clientX: r.left + x, clientY: r.top + y, bubbles: true });
+      Object.defineProperties(e, { clientX: { value: r.left + x }, clientY: { value: r.top + y } });
+      m.canvas.dispatchEvent(e);
     },
     // where a [lon, lat] is on screen (on a wrapping flat map: the copy that's on screen)
     screenOf(ll) {
       const m = GG.debug.main, p = m.projection()(ll);
       if (p && m.mode === "flat" && m.wrap) { const Wk = m.BW * m.t.k; while (p[0] < 0) p[0] += Wk; while (p[0] > m.w) p[0] -= Wk; }
       return p;
+    },
+    // like the user's phone: the canvas's blend modes ("multiply", "screen"...) draw nothing at all. `seen`: those asked for
+    noBlend() {
+      const P = CanvasRenderingContext2D.prototype, plain = /^((source|destination)-(over|in|out|atop)|lighter|copy|xor)$/, was = {}, seen = new Set();
+      for (const f of ["drawImage", "fill", "fillRect", "stroke", "strokeRect", "fillText", "strokeText"]) {
+        was[f] = P[f];
+        P[f] = function (...a) { const op = this.globalCompositeOperation; if (!plain.test(op)) { seen.add(op); return undefined; } return was[f].apply(this, a); };
+      }
+      return { seen, undo() { Object.assign(P, was); } };
     },
     // the card's name and the line under it, or "(no card)"
     card() { return $("learnCard").hidden ? "(no card)" : $("lcName").textContent; },

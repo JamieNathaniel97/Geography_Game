@@ -1647,79 +1647,92 @@
  },
  "data/history/-1000_-1.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/-3000_-1001.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/0_499.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1000_1299.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1300_1499.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1500_1649.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1650_1799.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1800_1869.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1870_1913.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1914_1945.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/1946_2024.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/500_999.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
  "data/history/arcs.json": {
   "sources": [
-   "cliopatria"
+   "cliopatria",
+   "naturalearth"
   ],
   "commercial": false
  },
@@ -1729,8 +1742,22 @@
   ],
   "commercial": false
  },
+ "data/history/pace.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/islands-game.json": {
   "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/islands-land.json": {
+  "sources": [
+   "gshhg",
    "naturalearth"
   ],
   "commercial": false
@@ -1770,6 +1797,359 @@
  "data/straits-game.json": {
   "sources": [
    "naturalearth"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ae.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ar.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/au.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/austriahungary.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/bo.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/br.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ca.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ch.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/china.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/cl.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/cn.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/colombia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/de.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/egypt.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/es.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/et.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ethiopia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/germany.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/gr.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/id.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/in.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/iran.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/italy.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/japan.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/korea.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/morocco.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mx.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/my.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ng.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/nl.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/pakistan.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/paraguay.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/peru.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ph.json": {
+  "sources": [
+   "geoboundaries",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/philippines.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/poland.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ru.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/sa.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/southafrica.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/spain.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/sudan.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/thailand.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/turkey.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ukireland.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/us.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ussr.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/vietnam.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/yemen.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/yugoslavia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/za.json": {
+  "sources": [
+   "own"
   ],
   "commercial": false
  },

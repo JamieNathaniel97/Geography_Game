@@ -8,7 +8,7 @@
                         (tools/ru_facts.py); populations from the 2021 census, areas from Rosreestr (via Wikipedia)
   data/flags/ru/        every subject's flag (Wikimedia Commons, 640 px wide)
 
-  data/ru-history.json  the expansion timeline: approximate pieces (today's oblasts and countries) with the years Russia
+  data/timelines/ru.json  the expansion timeline: approximate pieces (today's oblasts and countries) with the years Russia
                         held them, and a caption for each stop
 
 Run from the repo root:  python tools/build_ru.py   (or  python tools/build_ru.py history  for the timeline only)

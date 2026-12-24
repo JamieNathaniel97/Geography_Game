@@ -54,7 +54,7 @@ def info(files):
     """{file: {"url": its 500 px render, "page", "licence", "artist"}} from the Commons API."""
     out = {}
     for i in range(0, len(files), 40):
-        q = urllib.parse.urlencode({"action": "query", "prop": "imageinfo", "iiprop": "url|extmetadata", "iiurlwidth": 500,
+        q = urllib.parse.urlencode({"action": "query", "prop": "imageinfo", "iiprop": "url|user|extmetadata", "iiurlwidth": 500,
                                     "iiextmetadatafilter": "LicenseShortName|Artist|LicenseUrl", "redirects": 1, "format": "json",
                                     "titles": "|".join("File:" + f for f in files[i:i + 40])})
         d = json.loads(get("https://commons.wikimedia.org/w/api.php?" + q))["query"]
@@ -74,6 +74,8 @@ def info(files):
             artist = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", val("Artist")))).strip()
             artist = re.sub(r"(\s+i)?\s+(The source code of this SVG is valid|This [\w-]* ?vector image was created "
                             r"with)\b.*$", "", artist).strip()
+            if not artist and val("LicenseShortName") not in ("Public domain", "CC0"):  # (no author named: who uploaded it)
+                artist = f"{ii['user']} (uploader)"
             out[name] = {"url": ii.get("thumburl") or ii["url"], "page": ii["descriptionurl"], "licence": val("LicenseShortName"),
                          "licence_url": val("LicenseUrl"), "artist": artist[:160], "file": p["title"][5:]}
         time.sleep(1)

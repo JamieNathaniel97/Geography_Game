@@ -403,7 +403,52 @@
     }
     return D;
   })().catch(e => { delete featData[fam]; throw e; }));
+  let isleLand = null;
+  GG.islandLandData = () => (isleLand = isleLand || getJSON("data/islands-land.json").catch(e => { isleLand = null; throw e; }));
   GG.lakeData = () => GG.featData("lakes");
+  // The Islands game's land. Its shapes in the data (Natural Earth's outlines) aren't what's drawn: a group's is a loose
+  // line round it, mostly sea, and a single island's is smoother than the map's coast, so grey showed in its inlets (the
+  // user, 2026-12-24). What's drawn is the map's own land, at whichever level of detail is on: data/islands-land.json
+  // (tools/build_island_land.py) lists each island's pieces. A group's outline stays for taps and as a dotted line
+  // (js/mapview.js, drawGroups), unless its land fills most of it.
+  const polysOf = g => (g.type === "MultiPolygon" ? g.coordinates : [g.coordinates]);
+  function islandLand(world, feats, L) {
+    // a level's polygons, each with its box (one over the date line: all round)
+    const pieces = (key, fs) => (world[key] = world[key] || fs.flatMap(f => polysOf(f.geometry).map(p => ({ p, b: d3.geoBounds({ type: "Polygon", coordinates: p }) }))));
+    const pick = (key, fs, at) => (at || []).map(ll => pieces(key, fs).find(({ p, b: [[x0, y0], [x1, y1]] }) => ll[1] >= y0 && ll[1] <= y1
+      && (x0 <= x1 ? ll[0] >= x0 && ll[0] <= x1 : ll[0] >= x0 || ll[0] <= x1) && d3.geoContains({ type: "Polygon", coordinates: p }, ll))).filter(Boolean).map(o => o.p);
+    const shapeOf = (f, ps) => {
+      const d = { type: "Feature", id: f.id, geometry: { type: "MultiPolygon", coordinates: ps }, c: f.c };
+      d.centroid = f.centroid; d.radius = f.radius;
+      return d;
+    };
+    const outlines = [], f50 = [], f110 = [];
+    for (const f of feats) {
+      const ps = pick("pieces50", world.f50, L["50m"][f.id]), d = ps.length ? shapeOf(f, ps) : null;
+      const group = f.c.info.fk === "Island group" && !(d && d3.geoArea(d) > 0.75 * d3.geoArea(f));
+      if (group) outlines.push(f); else if (d) { f.c.feature = d; f.c.bounds = d3.geoBounds(d); } // (a tap on what's drawn)
+      const at50 = d || (group ? shapeOf(f, []) : f), lo = pick("pieces110", world.f110, L["110m"][f.id]);
+      f50.push(at50); f110.push(lo.length ? shapeOf(f, lo) : at50);
+    }
+    // a tile of the finer levels with the islands' pieces as shapes of their own, over the countries (kept per tile)
+    const order = new Map(feats.map((f, i) => [f.id, i])), made = new WeakMap();
+    const tile = (key, e) => {
+      const rows = (L[key][e.name] || []).filter(r => order.has(r[1]));
+      if (made.has(e)) return made.get(e);
+      const by = new Map();
+      for (const [fi, id, which] of rows) {
+        const all = polysOf(e.fc.features[fi].geometry), ps = which ? which.map(i => all[i]) : all;
+        by.set(id, (by.get(id) || []).concat(ps));
+      }
+      const like = f => ({ type: "Feature", id: f.id, geometry: f.geometry, centroid: f.centroid, radius: f.radius, bounds: f.bounds, c: null });
+      const any = e.fc.features[0];
+      const isles = [...by].sort((a, b) => order.get(a[0]) - order.get(b[0])).map(([id, ps]) => ({ ...like(any), id, geometry: { type: "MultiPolygon", coordinates: ps } }));
+      const out = { name: e.name, cell: e.cell, fc: { ...e.fc, features: e.fc.features.map(like).concat(isles) } };
+      made.set(e, out);
+      return out;
+    };
+    return { f50, f110, outlines, tile };
+  }
   GG.loadFeatures = async (world, fam, ids) => {
     const L = await GG.featData(fam), byIso = {}, want = new Set(ids);
     const shapes = new Map(L.features.map(f => [f.id, f.geometry]));
@@ -431,7 +476,10 @@
         lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
     }
     prepareParts(feats, new Set(), "", 0.7);
-    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
+    const land = fam === "islands" ? islandLand(world, feats, await GG.islandLandData()) : null;
+    return { kind: fam, countries: items, byIso, f50: ctx(world.f50).concat(land ? land.f50 : feats), f110: ctx(world.f110).concat(land ? land.f110 : feats),
+      outlines: land && land.outlines, tiers: !!land, tierTile: land && land.tile, // (the finer levels, as on the world map)
+      bright: !water, // (bright: on land, among the grey countries, so in a colour that stands out from them)
       borders50: world.borders50, borders110: world.borders110, coast50: world.coast50, coast110: world.coast110,
       lakes: water ? null : world.lakes, lakes110: water ? null : world.lakes110, // (the world map's own lakes would cover the game's)
       clusters: [], ringPx: DEFAULT_MIN_PX, credit: L.credit };
@@ -439,6 +487,7 @@
   GG.loadLakes = (world, ids) => GG.loadFeatures(world, "lakes", ids);
   // the Countries of 1914 / 1938 / 1960 (tools/build_hist_countries.py; Empires_and_wars.md T5f): each sovereign state of
   // that year as one part (its colonies included), over the world map's countries as a grey background
+  // (its borders are that year's, the lines the states share)
   let histCountries = null;
   GG.histCountryData = async () => (histCountries = histCountries || await getJSON("data/hist-countries.json").then(GG.unpack));
   GG.loadHistCountries = async (world, year) => {
@@ -455,7 +504,7 @@
     prepareParts(feats, new Set(), "", 1.2);
     const ctx = fs => fs.map(f => ({ ...f, c: null })); // today's countries, as background (no part of the game)
     return { kind: "hc", year, countries: items, byIso, f50: ctx(world.f50).concat(feats), f110: ctx(world.f110).concat(feats),
-      borders50: [], borders110: [], coast50: world.coast50, coast110: world.coast110,
+      borders50: D.borders, borders110: D.borders, coast50: world.coast50, coast110: world.coast110,
       lakes: world.lakes, lakes110: world.lakes110, clusters: [], ringPx: DEFAULT_MIN_PX, credit: (await GG.histCountryData()).credit };
   };
   // Argentina's 23 provinces and the City of Buenos Aires (tools/build_ar.py), with a detail level; the city gets a circle

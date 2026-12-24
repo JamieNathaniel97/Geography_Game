@@ -7,7 +7,7 @@ T.run(async () => {
   const until = async (f, ms = 8000) => { for (let t = 0; t < ms && !f(); t += 100) await W(100); return f(); };
   const start = async layers => {
     $("menuBtn").click(); await W(300);
-    $("setupTabs").querySelector('[data-v="earth"]').click(); await W(200);
+    $("setupTabs").querySelector('[data-v="learn"]').click(); await W(150); $("learnTiles").querySelector('[data-v="earth"]').click(); await W(200);
     E.state.on.clear(); layers.forEach(l => E.state.on.add(l)); E.sync();
     $("startBtn").click(); await W(500);
     if (m.mode !== "flat") { $("viewBtn").click(); await W(800); }

@@ -21,8 +21,35 @@ T.run(async () => {
   const D = await (await fetch("data/hist-countries.json")).json();
   for (const [y, lo, hi] of [[1914, 50, 65], [1938, 65, 80], [1960, 100, 125]])
     T.check(`${y} has a fair number of sovereign states (${D.years[y].states.length})`, D.years[y].states.length >= lo && D.years[y].states.length <= hi);
+  // the states run to the very coast the map draws (tools/coast.py): along it, and round the big lakes, land with no
+  // state on it is rare (islands under 1,000 km² aren't counted: a few far out, like Ulleungdo, aren't in the source)
+  {
+    const L = await GG.loadHistCountries(GG.debug.geo, 1914), boxes = [["Italy", 8, 36.6, 18.6, 45], ["Greece", 20, 36.4, 26.6, 41], ["Britain", -6, 50, 1.8, 58.6], ["the Great Lakes", -88, 41.4, -79, 46.5], ["Japan", 130, 31, 141, 41]];
+    const land = L.f50.filter(f => !f.c), states = L.f50.filter(f => f.c), geoms = g => (g.features ? g.features.map(f => f.geometry) : [g.geometry || g]);
+    const polys = g => (g.type === "Polygon" ? [g.coordinates] : g.coordinates).map(c => ({ type: "Polygon", coordinates: c }));
+    const lakes = geoms(L.lakes).flatMap(polys), pts = L.coast50.geometry.coordinates.flat().concat(lakes.flatMap(g => g.coordinates[0]));
+    for (const [name, w, s, e, n] of boxes) {
+      const close = list => list.filter(g => { const [[a, b], [c, d]] = d3.geoBounds(g); return a > c || (a <= e && c >= w && b <= n && d >= s); }); // (near the box, to be quick)
+      const cut = fs => close(fs.flatMap(f => polys(f.geometry)));
+      const A = cut(land).filter(g => d3.geoArea(g) * 6371 ** 2 > 1000), B = cut(states), wet = close(lakes), near = pts.filter(q => q[0] > w && q[0] < e && q[1] > s && q[1] < n), step = Math.max(1, Math.floor(near.length / 60));
+      let on = 0, bare = 0;
+      for (let i = 0; i < near.length; i += step) for (const [dx, dy] of [[0.05, 0], [-0.05, 0], [0, 0.05], [0, -0.05]]) {
+        const q = [near[i][0] + dx, near[i][1] + dy];
+        if (!A.some(g => d3.geoContains(g, q)) || wet.some(g => d3.geoContains(g, q))) continue;
+        on++; if (!B.some(g => [[0, 0], [0.01, 0], [-0.01, 0], [0, 0.01], [0, -0.01]].some(([x, y]) => d3.geoContains(g, [q[0] + x, q[1] + y])))) bare++; // (0.01°: the shapes' own rounding)
+      }
+      T.check(`1914: the states reach the coast round ${name}`, on > 40 && bare <= on * 0.02, `${bare} of ${on} places just inland have no state`);
+    }
+  }
+  // each year's own borders, and every shape the right way round (a reversed one is the whole world but itself)
+  for (const y of [1914, 1938, 1960]) {
+    const L = await GG.loadHistCountries(GG.debug.geo, y), bad = L.countries.filter(c => { const f = L.f50.find(q => q.id === c.id && q.c === c); return !f || d3.geoArea(f) > 3; });
+    T.check(`${y} has its borders (${L.borders50.coordinates.length} lines)`, L.borders50.coordinates.length > 200 && L.borders110 === L.borders50);
+    T.check(`${y}: every state's shape is the right way round`, !bad.length, bad.map(c => c.name).slice(0, 6).join(", "));
+  }
   // 1914: a whole Find game, a tap on each state's anchor
   await open(1914);
+  T.check("there's no Borders button here, and the borders show", $("bordersBtn").hidden && m.borders);
   T.eq("the 1914 map loads", GG.debug.geo.countries.length, D.years[1914].states.length);
   if (m.mode !== "flat") { $("viewBtn").click(); await W(800); }
   const total = GG.debug.quiz().total;
@@ -52,4 +79,14 @@ T.run(async () => {
   T.check("1960 has West Germany, East Germany and Nigeria", ["West Germany", "East Germany", "Nigeria"].every(n => names.includes(n)));
   await open(1938);
   T.check("1938 has Czechoslovakia and no Austria", GG.debug.geo.countries.some(c => c.name === "Czechoslovakia") && !GG.debug.geo.countries.some(c => c.name === "Austria"));
+  // the player's own Borders setting: off elsewhere, not here, and back as it was afterwards
+  await T.start("find", "world", "flat", "world");
+  T.check("another game has the Borders button", !$("bordersBtn").hidden && m.borders);
+  $("bordersBtn").click(); await W(200);
+  T.check("it switches the borders off", !m.borders);
+  await T.start("find", "world", "flat", "hc");
+  T.check("the borders show here with that setting off", m.borders && $("bordersBtn").hidden);
+  await T.start("find", "world", "flat", "world");
+  T.check("the setting is still off in the next game", !m.borders && !$("bordersBtn").hidden);
+  $("bordersBtn").click();
 });

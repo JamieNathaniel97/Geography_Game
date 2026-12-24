@@ -67,6 +67,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
+import sources  # noqa: E402
 import tlkit  # noqa: E402
 
 OUT = ROOT / "data" / "timelines"
@@ -194,8 +195,16 @@ def build(tid):
     OUT.mkdir(exist_ok=True)
     text = geopack.dumps(d, ensure_ascii=False, separators=(",", ":"))
     (OUT / f"{tid}.json").write_text(text, encoding="utf8")
+    sources.record(f"data/timelines/{tid}.json", source_keys(d))
     print(f"wrote data/timelines/{tid}.json: {len(text) // 1024} KB, {len(d['stops'])} stops")
     return d
+
+
+def source_keys(d):
+    """tools/sources.py's keys for a timeline: the shapes its CREDIT names, and the facts and dates, which are the app's own
+    (the flags, data/flags/hist/, are recorded by tools/fetch_hist_flags.py)"""
+    named = {"Natural Earth": "naturalearth", "world map": "naturalearth", "Cliopatria": "cliopatria", "geoBoundaries": "geoboundaries"}
+    return ["own"] + [k for w, k in named.items() if w in (d.get("credit") or "")]
 
 
 def write_index():

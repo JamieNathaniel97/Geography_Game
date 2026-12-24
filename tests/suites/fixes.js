@@ -8,23 +8,26 @@ T.run(async () => {
   if ($("setup").hidden) $("menuBtn").click(); await W(300);
   $("setupTabs").querySelector('[data-v="game"]').click(); await W(200);
   $("segData").querySelector('[data-v="countries"]').click(); await W(300);
-  for (const det of $("countryList").querySelectorAll("details")) {
-    const names = [...det.querySelectorAll("button span")].map(s => s.textContent);
+  for (let i = 0; i < 6; i++) { const h = $("countryList").querySelector(".chead:not(.open)"); if (!h) break; h.click(); await W(80); } // (they fold)
+  for (const grp of $("countryList").querySelectorAll(".cgrp")) {
+    const ct = grp.querySelector(".chead b").textContent, names = [...grp.querySelectorAll(".crow b")].map(s => s.textContent);
     const sorted = [...names].sort((a, b) => a.localeCompare(b, "en"));
-    T.check(`the Countries list is alphabetical (${det.dataset.cont})`, JSON.stringify(names) === JSON.stringify(sorted), names.join(", "));
+    T.check(`the Countries list is alphabetical (${ct})`, names.length > 0 && JSON.stringify(names) === JSON.stringify(sorted), names.join(", "));
   }
-  $("countryList").querySelector('[data-v="IRL"]').click(); await W(300);
-  T.eq("Ireland's page title", $("cpName").textContent, "Ireland");
+  // a country: its row, then Next (its Choose a game page)
+  const openCountry = async k => { $("countryList").querySelector(`.crow[data-v="${k}"]`).click(); await W(300); $("startBtn").click(); await W(300); };
+  const tile = v => $("segGame").querySelector(`[data-v="${v}"]`);
+  await openCountry("IRL");
+  T.eq("Ireland's page title", $("stepChosen").textContent, "Ireland");
   T.check("Ireland's page has no UK options", $("cpOpts").hidden);
-  T.check("Ireland's page has no flag games", $("cpGames").querySelector('[data-v="findflag"]').hidden);
-  $("cpGames").querySelector('[data-v="find"]').click(); await W(150); $("startBtn").click();
+  T.check("Ireland's page has no flag games (greyed)", tile("findflag").disabled);
+  tile("find").click(); await W(150); $("startBtn").click();
   await T.until(() => GG.debug.geo && /^uk/.test(GG.debug.geo.kind || ""), 8000); await W(1200);
   T.eq("an Ireland game uses the ceremonial counties' map", GG.debug.geo.kind, "ukc");
   T.eq("an Ireland game has its 32 counties", GG.debug.geo.countries.filter(c => m.active(c)).length, 32);
   $("menuBtn").click(); await W(300); $("segData").querySelector('[data-v="countries"]').click(); await W(300);
-  if (!$("countryPage").hidden) { $("cpBack").click(); await W(200); }
-  $("countryList").querySelector('[data-v="GBR"]').click(); await W(300);
-  T.eq("the UK page title", $("cpName").textContent, "Britain & Ireland");
+  await openCountry("GBR");
+  T.eq("the UK page title", $("stepChosen").textContent, "Britain & Ireland");
   T.check("the UK page has its options", !$("cpOpts").hidden);
   T.check("the UK page has no county-set switch (games: ceremonial only)", $("cpSetField").hidden);
   T.eq("the UK page's regions", [...$("cpRegion").querySelectorAll("button")].map(b => b.textContent).join("/"), "All/England/Scotland/Wales/Ireland");
@@ -44,9 +47,14 @@ T.run(async () => {
   await tapC(red);
   T.eq(`tapping a missed (red) country (${red.name}) counts nothing`, $("score").textContent, before);
   // Learning mode: Ireland from the Countries list opens its counties; back goes to the world map
-  $("menuBtn").click(); await W(300); $("setupTabs").querySelector('[data-v="learn"]').click(); await W(200);
-  $("segData").querySelector('[data-v="countries"]').click(); await W(300);
-  $("countryList").querySelector('[data-v="IRL"]').click();
+  $("menuBtn").click(); await W(300); $("setupTabs").querySelector('[data-v="learn"]').click(); await W(100); $("learnTiles").querySelector('[data-v="countries"]').click(); await W(200);
+  T.check("Learn: The world is ready to Discover", $("segLearnData").querySelector(".on").dataset.v === "world" && !$("startBtn").classList.contains("off"));
+  $("segLearnData").querySelector('[data-v="countries"]').click(); await W(200);
+  T.check("Learn: One country greys Discover until one is chosen", $("startBtn").classList.contains("off"));
+  $("learnSearch").value = "Ireland"; $("learnSearch").dispatchEvent(new Event("input")); await W(200);
+  $("learnList").querySelector('[data-v="IRL"]').click(); await W(200);
+  T.check("…Ireland chosen (a chip), Discover ready", !$("learnChip").hidden && $("learnChip").textContent.includes("Ireland") && !$("startBtn").classList.contains("off"), $("learnChip").textContent);
+  $("startBtn").click();
   await T.until(() => GG.debug.geo && /^uk/.test(GG.debug.geo.kind || ""), 8000); await W(1200);
   T.check("Learning mode: Ireland opens on its counties", /^ukc?$/.test(GG.debug.geo.kind), GG.debug.geo.kind);
   T.eq("Learning mode: Ireland's back button", $("worldBtn").textContent, "‹ World map");
@@ -68,18 +76,19 @@ T.run(async () => {
     T.check("…a tap on the other part answers it, and both turn green", q.state[minskCity.iso] === "good" && q.state[minskReg.iso] === "good",
       `${q.state[minskCity.iso]} / ${q.state[minskReg.iso]}`);
   }
-  // the menu opens on the country you were playing (its page, with the game chosen)
-  $("menuBtn").click(); await W(300);
-  T.check("the menu goes back to Belarus's page", !$("countryPage").hidden && $("cpName").textContent === "Belarus", $("cpName").textContent);
-  T.check("…with Find by capital chosen", !!$("cpGames").querySelector('[data-v="findcap"].on, [data-v="findcap"][aria-pressed="true"]'));
+  // the menu after a country's game: nothing chosen; Belarus first in One country's Recent (the user, 2026-12-21)
+  const recentFirst = async () => { $("menuBtn").click(); await W(300); $("segData").querySelector('[data-v="countries"]').click(); await W(300);
+    const r = $("countryList").querySelector(".crecent .crow"); if (r) { r.click(); await W(200); $("startBtn").click(); await W(300); } return r ? r.dataset.v : "no Recent"; };
+  T.eq("the menu's Recent: Belarus first", await recentFirst(), "BLR");
+  T.check("…which opens Belarus's games, none chosen", !$("pgGames").hidden && $("stepChosen").textContent === "Belarus" && $("startBtn").classList.contains("off"), $("stepChosen").textContent);
   $("setupClose").click(); await W(300);
   const ukcRegion = (GG.debug.datasets().find(d => d[0] === "ukc") || [])[1] || "ukc";
   await T.start("findcap", ukcRegion, "flat", "ukc"); await W(500);
   const twinNames = n => { const c = GG.debug.geo.countries.find(x => x.name === n); return c ? GG.debug.quiz().twins(c).map(t => t.name).sort().join(" + ") : "(none)"; };
   T.check("Britain by county town: London is one question", /City of London/.test(twinNames("Greater London")) && /Greater London/.test(twinNames("Greater London")), twinNames("Greater London"));
   T.check("…and Aberdeen", twinNames("Aberdeenshire").includes("City of Aberdeen"), twinNames("Aberdeenshire"));
-  $("menuBtn").click(); await W(300);
-  T.check("the menu goes back to the UK's page", !$("countryPage").hidden && $("cpName").textContent === "Britain & Ireland", $("cpName").textContent);
+  T.eq("…after a Britain game: Britain first", await recentFirst(), "GBR");
+  T.check("…which opens the UK's games", !$("pgGames").hidden && $("stepChosen").textContent === "Britain & Ireland", $("stepChosen").textContent);
   $("setupClose").click(); await W(300);
   // 2026-12-06: the world map's grey territories open a card in Learning mode (a disputed one its dispute card), and the
   // small disputed islands are drawn and tappable

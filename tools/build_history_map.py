@@ -3,29 +3,39 @@
                               name, Wikipedia and Wikidata ids, years, the empire it belongs to, and a colour that lasts
                               its whole life (an empire's colonies and vassals share its hue, lighter)
   data/history/<from>_<to>.json  one per era: every shape in force in those years [polity, from, to, area km², arcs]
+  data/history/pace.json      how much changes each year, for Play's speed (tools/build_history_pace.py, run at the end)
   data/history/arcs.json      every stretch of border, once (shared arcs, as TopoJSON): whole steps of 0.02°, each point
                               as the step from the one before; a shape in an era file is polygons of rings of arc numbers
                               (~i: arc i walked backwards; each number but a ring's first is the change from the one before). This cut the files from 31 MB to a fraction (2026-12-12).
-Shapes are simplified to 0.1° (about 10 km), rounded to 0.02°, and islands under about 100 km² dropped: the coasts can be
-rough because the app clips the shapes to its own land when drawing them (js/timemachine.js). A shape whose years span
-two eras is in both files (only its arc numbers); a polity's same shape in rows straight after each other is one row.
-The build checks that every ring rebuilt from its arcs is exactly the ring it started as.
+Every shape is first carried to the coast and a little past it (tools/coast.py: Cliopatria's own coast stops short of the
+sea, up to 20 km and more, and leaves out headlands and islands), and the app cuts it to the land as it has drawn it
+(js/timemachine.js). A row whose coast changes with a neighbour's is split there. Shapes are on a 0.02° grid; each arc is
+then simplified to TOL (about 7 km) once, so neighbours keep the same line between them. A shape whose years span two eras
+is in both files (only its arc numbers); a polity's same shape in rows straight after each other is one row. The build
+checks that every ring rebuilt from its arcs is exactly the ring it started as, before they're simplified.
 
 Run from the repo root:  python tools/build_history_map.py [--commercial]
-Needs tools/downloads/hist2/cliopatria.geojson (the evening run's download).
+Needs tools/downloads/hist2/cliopatria.geojson (the evening run's download), tools/downloads/ne10 (Natural Earth 1:10m) and
+scipy. The coasts take some minutes: kept in tools/downloads/hist2/coast-cache.pkl until coast.py or the source changes.
 """
 import colorsys
 import hashlib
 import json
 import pathlib
+import pickle
+import shutil
 import sys
+import tempfile
 
 import geopandas as gpd
-from shapely import set_precision, simplify, make_valid
-from shapely.geometry import MultiPolygon
-from shapely.ops import unary_union
+import numpy as np
+import shapely
+from shapely import set_precision, make_valid
+from shapely.geometry import MultiPolygon, Polygon
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_history_pace  # noqa: E402
+import coast  # noqa: E402
 import sources  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -33,7 +43,8 @@ DL = ROOT / "tools" / "downloads"
 if not (DL / "hist2").exists():
     DL = ROOT.parent / "Geography_Game" / "tools" / "downloads"
 OUT = ROOT / "data" / "history"
-TOL, PREC, MIN_PART = 0.1, 0.02, 0.01  # degrees, degrees, square degrees (about 10 km, 2 km, 100 km²)
+TOL, PREC, MIN_PART, MIN_HOLE = 0.06, 0.02, 0.01, 0.003  # degrees, degrees, square degrees (about 7 km, 2 km, 100 and 30 km²)
+SMALL_RING = 150  # grid steps, squared (about 700 km²): an outline smaller than this isn't simplified
 START = -3000  # the time machine starts in 3000 BC (decided by the user, 2026-12-11)
 ERAS = [(-3000, -1001), (-1000, -1), (0, 499), (500, 999), (1000, 1299), (1300, 1499), (1500, 1649), (1650, 1799),
         (1800, 1869), (1870, 1913), (1914, 1945), (1946, 2024)]
@@ -149,6 +160,70 @@ class Topology:
         return pts
 
 
+def simplified(topo, arcsof):
+    """Every arc simplified once, so the shapes on both sides keep the same line. Returns the arcs and the shapes' arc
+    numbers in them (arcs that became the same are one; rings that became nothing are left out)."""
+    pts_of = lambda ring, arcs: [p for i in ring for p in (arcs[i] if i >= 0 else arcs[~i][::-1])[:-1]]
+    twice = lambda pts: abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1])))  # (twice the area, in grid steps)
+    # a small state's outline, all of whose arcs are its own or a neighbour's, would be simplified to next to nothing: kept whole
+    keep = {i if i >= 0 else ~i for polys in arcsof.values() for poly in polys for ring in poly
+            for t in [twice(pts_of(ring, topo.arcs))] if t < 2 * SMALL_RING for i in ring}
+    out, key, to = [], {}, []
+    for n, a in enumerate(topo.arcs):
+        q = a if n in keep else [tuple(map(int, p)) for p in np.round(shapely.get_coordinates(shapely.simplify(shapely.LineString(a), TOL / PREC))).tolist()]
+        if a[0] == a[-1] and len(q) < 4:  # (a small ring: kept whole)
+            q = a
+        t, r = tuple(q), tuple(q[::-1])
+        if t in key:
+            to.append(key[t])
+        elif r in key and a[0] != a[-1]:
+            to.append(~key[r])
+        else:
+            key[t] = len(out)
+            to.append(len(out))
+            out.append(q)
+    res = {}
+    for k, polys in arcsof.items():  # (a ring with no area left is left out)
+        ps = []
+        for poly in polys:
+            rings = []
+            for n, ring in enumerate(poly):
+                ring = [to[i] if i >= 0 else ~to[~i] for i in ring]
+                pts = pts_of(ring, out)
+                if len(set(pts)) >= 3 and twice(pts) >= 2:
+                    rings.append(ring)
+                elif n == 0:
+                    break
+            if rings:
+                ps.append(rings)
+        if ps:
+            res[k] = ps
+    return out, res
+
+
+def on_grid(g):
+    g = set_precision(g, PREC)
+    keep = coast.polys(g)
+    keep = [x for x in keep if x.area >= MIN_PART] or sorted(keep, key=lambda x: -x.area)[:1]
+    keep = [Polygon(p.exterior, [r for r in p.interiors if Polygon(r).area >= MIN_HOLE]) for p in keep]
+    return MultiPolygon(keep) if len(keep) > 1 else keep[0] if keep else Polygon()
+
+
+def coasts(P):
+    """tools/coast.py's work, kept: [[(from, to, shape on the grid)] for each row of P]"""
+    f = DL / "hist2" / "coast-cache.pkl"
+    sig = hashlib.md5(pathlib.Path(coast.__file__).read_bytes() + str((START, len(P), (DL / "hist2" / "cliopatria.geojson").stat().st_size)).encode()).hexdigest()
+    if f.exists():
+        d = pickle.load(open(f, "rb"))
+        if d["sig"] == sig:
+            return d["rows"]
+    work = pathlib.Path(tempfile.gettempdir()) / ("gaia-coast-" + sig[:12])  # (a build that stops part-way goes on from here)
+    rows = coast.extend(list(make_valid(P.geometry.values)), list(zip(P.FromYear.astype(int), P.ToYear.astype(int))), DL, work)
+    pickle.dump({"sig": sig, "rows": rows}, open(f, "wb"))
+    shutil.rmtree(work, ignore_errors=True)
+    return rows
+
+
 def delta1(ring):
     """A ring's arc numbers, each but the first as the change from the one before (runs of arcs become 1, 1, 1)."""
     return ring[:1] + [b - a for a, b in zip(ring, ring[1:])]
@@ -184,26 +259,18 @@ def main():
                     "rel": rel, "col": colour(rel or n, member=bool(rel) and rel.strip("()") != n)})
     changes = sorted({int(y) for y in P.FromYear} | {int(y) + 1 for y in P.ToYear if y < 2024})
     OUT.mkdir(parents=True, exist_ok=True)
-    for f in OUT.glob("*.json"):
-        f.unlink()
-    # every Cliopatria row's shape, simplified once (a row whose years span two eras is in both files, as arc numbers)
-    shapes = {}
-    for r in P.itertuples():
-        g = r.geometry
-        if g is None or g.is_empty:
-            continue
-        g = set_precision(simplify(make_valid(g), TOL, preserve_topology=True), PREC)
-        if g.geom_type == "GeometryCollection":
-            polys = [x for x in g.geoms if x.geom_type in ("Polygon", "MultiPolygon")]
-            if not polys:
-                continue
-            g = unary_union(polys)
-        if g.geom_type == "MultiPolygon":  # tiny islands dropped (the app clips the shapes to its own coastline)
-            keep = [x for x in g.geoms if x.area >= MIN_PART]
-            g = MultiPolygon(keep) if keep else max(g.geoms, key=lambda x: x.area)
-        if g.is_empty or g.geom_type not in ("Polygon", "MultiPolygon"):
-            continue
-        shapes[r.Index] = quantise(g)
+    # every Cliopatria row's shape, out to the coast: one or more versions, as its neighbours there change
+    P = P[~P.geometry.isna() & ~P.geometry.is_empty]
+    shapes, spans = {}, {}
+    for idx_, versions in zip(P.index, coasts(P)):
+        for n, (f, t, g) in enumerate(versions):
+            g = on_grid(g)
+            if not g.is_empty:
+                shapes[idx_, n] = quantise(g)
+                spans.setdefault(idx_, []).append((f, t, n))
+    for f in OUT.glob("*.json"):  # (not war-sides.json: tools/build_war_sides.py's)
+        if f.name != "war-sides.json":
+            f.unlink()
     topo = Topology()
     for polys in shapes.values():
         for poly in polys:
@@ -214,20 +281,22 @@ def main():
         for poly, apoly in zip(polys, arcsof[k]):
             for ring, aring in zip(poly, apoly):
                 assert same_ring(ring, topo.rebuild(aring)), (k, ring[:4])
-    arcs_out = [delta(a) for a in topo.arcs]
+    before = sum(len(a) for a in topo.arcs)
+    arcs, arcsof = simplified(topo, arcsof)
+    arcs_out = [delta(a) for a in arcs]
     af = OUT / "arcs.json"
     af.write_text(json.dumps({"grid": PREC, "arcs": arcs_out}, separators=(",", ":")), encoding="utf8", newline="\n")
-    sources.record(af, ["cliopatria"], commercial)
+    sources.record(af, ["cliopatria", "naturalearth"], commercial)
     total = af.stat().st_size
-    print(f"{len(shapes)} shapes -> {len(topo.arcs)} arcs ({sum(len(a) for a in topo.arcs)} points), arcs.json {total // 1024} KB", flush=True)
+    print(f"{len(shapes)} shapes -> {len(arcs)} arcs ({before} points, simplified to {sum(len(a) for a in arcs)}), arcs.json {total // 1024} KB", flush=True)
     eras = []
     for a, b in ERAS:
         e = P[(P.ToYear >= a) & (P.FromYear <= b)].sort_values(["Name", "FromYear"])
         rows = []
-        for r in e.itertuples():
-            if r.Index not in arcsof:
+        for r, f, t, n in ((r, *v) for r in e.itertuples() for v in spans.get(r.Index, [])):
+            if (r.Index, n) not in arcsof or t < a or f > b:
                 continue
-            row = [pid[r.Name], int(r.FromYear), int(r.ToYear), int(r.Area), [[delta1(ring) for ring in poly] for poly in arcsof[r.Index]]]
+            row = [pid[r.Name], f, t, int(r.Area), [[delta1(ring) for ring in poly] for poly in arcsof[r.Index, n]]]
             last = rows[-1] if rows else None  # the same shape again straight after: one row with longer years
             if last and last[0] == row[0] and last[2] + 1 >= row[1] and last[4] == row[4]:
                 last[2] = max(last[2], row[2])
@@ -235,7 +304,7 @@ def main():
             rows.append(row)
         f = OUT / f"{a}_{b}.json"
         f.write_text(json.dumps({"rows": rows}, separators=(",", ":")), encoding="utf8", newline="\n")
-        sources.record(f, ["cliopatria"], commercial)
+        sources.record(f, ["cliopatria", "naturalearth"], commercial)
         size = f.stat().st_size
         total += size
         eras.append({"from": a, "to": b, "file": f.name, "rows": len(rows), "kb": size // 1024})
@@ -245,6 +314,7 @@ def main():
     (OUT / "index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf8", newline="\n")
     sources.record(OUT / "index.json", ["cliopatria"], commercial)
     print(f"{len(pol)} polities, {len(changes)} change years; arcs and eras {total // 1024} KB in all, index {(OUT / 'index.json').stat().st_size // 1024} KB")
+    build_history_pace.build()
 
 
 if __name__ == "__main__":

@@ -13,7 +13,7 @@ Almost every idea below is one of three shapes the app already has, so most of t
 | Shape | How it plays | Already used by |
 | --- | --- | --- |
 | **Find (shapes)** | a name at the top; tap the shape (a lake, a desert, an island) | game 1 (countries), the country maps |
-| **Find (points)** | a name at the top; tap where it is; scored by distance (100 within 20 km, 1 at 20,000 km), Hint halves the score | H1a, H2a, H3a (people, battles, wrecks) |
+| **Find (points)** | a name at the top; tap where it is; scored by distance (100 within 25 km, 0 from 12,500 km), Hint halves the score | H1a, H2a, H3a (people, battles, wrecks) |
 | **Name** | the feature is highlighted; type the name or pick from 4 choices | game 2, H1b, H2b, H3b |
 
 A fourth, new shape for rivers:

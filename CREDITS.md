@@ -33,6 +33,15 @@ menu or a button. Germany's §86a StGB restricts the symbols of banned organisat
 education, science, research or teaching, and for reporting on history (§86a(3) with §86(4)). This history map shows
 them only in that way. *(A note on intent, not legal advice.)*
 
+## Share-alike images
+
+- Andorra la Vella's coat of arms (Andorra's map, its card and games 5 and 6): "Emblem of Andorra la Vella" by Heralder,
+  Wikimedia Commons, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), shown as a smaller WebP. Credited
+  on the map; approved by the user on 2026-12-20.
+- Ngiwal's state flag (Palau's map, its card and games 5 and 6): "Flag of Ngiwal" by Meeepmep, Wikimedia Commons,
+  CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), drawn from the Palau government's Ngiwal page; shown as a
+  smaller WebP. Credited on the map; approved by the user on 2026-12-20 (as for Andorra).
+
 ## Others
 
 See `tools/sources.py` for the full list (Natural Earth, NOAA IBTrACS, Cliopatria, Wikidata, geoBoundaries, OpenStreetMap

@@ -18,7 +18,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "NSO, 2018 census", "2018", 17563749
 LANDLOCKED = True
 FLAGS = "no-flags"
 NE_FIX = {("MW-CT", "Chitipa"): lambda r: "KR" if r.geometry.centroid.x > 33.8 else "CT"}
-ISLES = [("LK", (34.65, -12.15), 0.16, 0.13)]   # Likoma and Chizumulu
+ISLES = [("LK", "hull")]   # Likoma and Chizumulu
 CAP_LL = {"Dowa": [33.917, -13.654], "Kasungu": [33.483, -13.033], "Rumphi": [33.857, -11.019], "Balaka": [34.959, -14.979], "Chikwawa": [34.801, -16.035],
           "Thyolo": [35.140, -16.068], "Likoma": [34.734, -12.066], "Chitipa": [33.270, -9.702], "Neno": [34.654, -15.398], "Phalombe": [35.654, -15.806], "Ntchisi": [33.913, -13.376]}
 

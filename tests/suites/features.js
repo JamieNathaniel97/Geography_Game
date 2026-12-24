@@ -47,7 +47,7 @@ T.run(async () => {
   };
   // 1. the panel: each family's own sets
   await panel("seaOpen");
-  T.eq("Seas: the panel's title", $("setupTitle").textContent, "Seas, gulfs and bays");
+  T.eq("Seas: the panel's title", $("moreTitle").textContent, "Seas, gulfs and bays");
   T.eq("Seas: its sets", [...$("lkSet").querySelectorAll("button")].map(b => b.dataset.v).join(","), "oceans,big,med,gulfs,all");
   T.check("Seas: no region choice", $("lkRegionField").hidden);
   T.eq("Seas: the game buttons", $("lkGame").textContent, "Find the seaName the seas");
@@ -96,7 +96,7 @@ T.run(async () => {
   T.eq("after the game, a tap beside the Nile opens its card", T.card(), "Nile");
   // 8. back to the lakes: their own sets again
   await panel("lkOpen");
-  T.eq("Lakes: the panel's title", $("setupTitle").textContent, "Lakes");
+  T.eq("Lakes: the panel's title", $("moreTitle").textContent, "Lakes");
   T.check("Lakes: the Great Lakes set is back", !!$("lkSet").querySelector('[data-v="great"]'));
   $("setup").hidden = true;
 });

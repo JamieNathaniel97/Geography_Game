@@ -24,12 +24,10 @@ DETAIL_LAND = "parts"
 SHAPES = dict(file="geoboundaries/MHL_ADM1.geojson", name="shapeName", groups={n: [n] for n in [
     "Kwajalein", "Kili", "Rongelap", "Likiep", "Lib", "Namu", "Ailinglaplap", "Ailuk", "Arno", "Aur", "Ebon", "Enewetak", "Jabat", "Lae", "Majuro", "Mejit",
     "Namdrik", "Ujae", "Utirik", "Wotho", "Jaluit", "Mili", "Maloelap", "Wotje"]})
-ISLES = [("Kwajalein", (167.28, 9.06), 0.52, 0.39), ("Kili", (165.55, 11.58), 0.09, 0.11), ("Rongelap", (166.87, 11.16), 0.09, 0.09), ("Likiep", (169.15, 9.93), 0.21, 0.17),
-         ("Lib", (167.38, 8.31), 0.09, 0.09), ("Namu", (168.22, 7.96), 0.10, 0.26), ("Ailinglaplap", (168.76, 7.44), 0.26, 0.21), ("Ailuk", (169.92, 10.34), 0.32, 0.38),
-         ("Arno", (171.74, 7.11), 0.24, 0.20), ("Aur", (171.16, 8.31), 0.09, 0.09), ("Ebon", (168.71, 4.61), 0.11, 0.09), ("Enewetak", (161.65, 10.72), 0.75, 1.00),
-         ("Jabat", (168.98, 7.76), 0.09, 0.09), ("Lae", (166.25, 8.94), 0.28, 0.27), ("Majuro", (171.21, 7.11), 0.23, 0.11), ("Mejit", (170.87, 10.28), 0.09, 0.09),
-         ("Namdrik", (168.11, 5.62), 0.09, 0.09), ("Ujae", (165.76, 8.93), 0.09, 0.09), ("Utirik", (169.41, 12.92), 0.50, 1.76), ("Wotho", (166.01, 10.10), 0.09, 0.13),
-         ("Jaluit", (169.57, 6.02), 0.20, 0.29), ("Mili", (171.94, 6.05), 0.28, 0.22), ("Maloelap", (171.04, 8.80), 0.25, 0.15), ("Wotje", (170.24, 9.45), 0.09, 0.09)]
+ISLES = [("Kwajalein", "hull"), ("Kili", "hull"), ("Rongelap", "hull"), ("Likiep", "hull"), ("Lib", "hull"), ("Namu", "hull"),
+         ("Ailinglaplap", "hull"), ("Ailuk", "hull"), ("Arno", "hull"), ("Aur", "hull"), ("Ebon", "hull"), ("Enewetak", "hull"), ("Jabat", "hull"),
+         ("Lae", "hull"), ("Majuro", "hull"), ("Mejit", "hull"), ("Namdrik", "hull"), ("Ujae", "hull"), ("Utirik", "hull"), ("Wotho", "hull"),
+         ("Jaluit", "hull"), ("Mili", "hull"), ("Maloelap", "hull"), ("Wotje", "hull")]
 CAP_LL = {}
 
 K = "Atoll"

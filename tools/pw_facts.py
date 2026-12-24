@@ -8,7 +8,8 @@ Shapes: Natural Earth's 16 (public domain; geoBoundaries' PLW ADM1 agrees).
 Names: English (the Palauan spellings).
 Populations: the Bureau of Budget and Planning, the 2020 census (13 April; via citypopulation.de); they add up to 17,413 (the
 census total, 17,614, also counts 173 people abroad and 28 of unknown residence). Areas: the same source.
-No games 5 and 6: 15 of the 16 state flags are on Commons (Ngiwal's isn't); the 15 show on their cards.
+Flags: all 16 from Commons. Ngiwal's (added 2026-12-20) is "Flag of Ngiwal.png" by Meeepmep, CC BY-SA 4.0, drawn from the
+Palau government's state page; credited on the map (js/app.js) and in CREDITS.md.
 """
 
 A3, A2 = "PLW", "PW"
@@ -18,7 +19,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "Bureau of Budget and Planning, 2020 census", "202
 CONT = "Oceania"
 SIMPLIFY, DECIMALS, DETAIL_TOL = 0.0003, 4, 0.0003   # (small, narrow states: finer lines)
 INSETS = [dict(codes=["050", "370"], box=(130.9, 2.75, 132.4, 5.5), scale=0.22, to=(133.65, 7.35), part_box=True, pad=0.06)]
-ISLES = [("010", (134.15, 6.905), 0.04), ("100", (134.72, 8.07), 0.05)]
+ISLES = [("010", "hull"), ("100", "hull")]
 CAP_LL = {}
 
 K = "State"

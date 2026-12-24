@@ -35,7 +35,8 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
    held by another session). Add a suite for each new feature (`tests/suites/timelines.js`, `stories.js`,
    `features2.js`). Before committing a cached-file change, run `python tools/make_manifest.py`. The perf startup
    check fails on main on this machine too: count it only if it's worse than main's. Compare perf old vs new back to
-   back, after a 1 s warm-up. Bump `CACHE` once, in Z, to one above main's (main is `gaia-quest-v111`, so `v112`).
+   back, after a 1 s warm-up. Bump `CACHE` once, in Z, to one above main's at the
+   time (main was at `gaia-quest-v131` when it was merged in, on 2026-12-24).
 7. **Lasting code rules** (from earlier runs): map files go through `tools/geopack.py` dumps and `GG.unpack` (always
    unpack a WHOLE file); draw on the globe through `MapView.globePath`, not `d3.geoPath`; any new projection style goes
    in mapview.js `STYLES`; Wikidata: WDQS is often rate-limited, so use `wbgetentities` paced at ≥1 s, as
@@ -213,7 +214,7 @@ Each game has the same scoring, Hint, review cards, stats and tests as the exist
 
 ### Last
 
-- [ ] **Z Last:** bump `CACHE` to v112, run `make_manifest.py` and the full set, and write the summary at the top of
+- [ ] **Z Last:** bump `CACHE` to one above main's, run `make_manifest.py` and the full set, and write the summary at the top of
       [OVERNIGHT6_REVIEW.md](OVERNIGHT6_REVIEW.md): what's built (each timeline, story and game, with its size), the
       sensitive timelines for the user to check, decisions to check, what's waiting for data, the fact-check totals
       (wrong / out of date / doubtful), the bug-hunt totals (found / fixed), problems, and the total size added.

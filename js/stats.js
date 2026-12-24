@@ -2,8 +2,9 @@
 //
 //  countries: { [skill]: { [iso]: { a: times asked, c: times right, t: last seen (ms) } } }
 //     skill "country" = Find countries + Name countries; skill "capital" = Find by capital + Name capitals
-//  bests:     { "<mode>|<region>": { pct, secs, date } }   best score, then fastest time at that score
-//  games:     [ { mode, region, score, total, secs, date, gaveUp } ]   the last 100 games, newest first
+//  bests:     { "<mode>|<region>": { pct, secs, date, score, total } }   best score, then fastest time at that score
+//             (a game with hints can't set one; bests from before v114 have no score or total)
+//  games:     [ { mode, region, score, total, secs, date, gaveUp, weak, hints } ]   the last 100 games, newest first
 (function () {
   const GG = (window.GG = window.GG || {});
   const KEY = "gg.stats.v1";
@@ -23,16 +24,20 @@
       e.a++; if (right) e.c++; e.t = Date.now();
       save();
     },
-    // a finished game; returns true if it's a new personal best for this game and region
-    game(mode, region, score, total, secs, gaveUp, weak) {
-      const pct = Math.round(100 * score / Math.max(1, total)), key = mode + "|" + region, best = data.bests[key];
+    // a finished game. Returns { newBest, blocked, best }:
+    //   newBest  a new personal best for this game and region ("new" only when there was one to beat)
+    //   blocked  it would have been a personal best, but hints were used, so it doesn't count
+    //   best     the personal best before this game, or null
+    game(mode, region, score, total, secs, gaveUp, weak, hints = 0) {
+      const pct = Math.round(100 * score / Math.max(1, total)), key = mode + "|" + region, best = data.bests[key] || null;
       // knowledge gaps games are a different set of questions, so they don't count for personal bests
-      const isBest = !weak && (!best || pct > best.pct || (pct === best.pct && secs < best.secs));
-      if (isBest) data.bests[key] = { pct, secs, date: Date.now() };
-      data.games.unshift({ mode, region, score, total, secs, date: Date.now(), gaveUp: !!gaveUp, weak: !!weak });
+      const beats = !weak && (!best || pct > best.pct || (pct === best.pct && secs < best.secs));
+      const isBest = beats && !hints;
+      if (isBest) data.bests[key] = { pct, secs, date: Date.now(), score, total };
+      data.games.unshift({ mode, region, score, total, secs, date: Date.now(), gaveUp: !!gaveUp, weak: !!weak, hints: hints || 0 });
       data.games.length = Math.min(data.games.length, 100);
       save();
-      return isBest && !!best; // "new best" only when there was one to beat
+      return { newBest: isBest && !!best, blocked: beats && hints > 0, best };
     },
     entry(skill, iso) { return data.countries[skill][iso] || null; },
     bests() { return data.bests; },

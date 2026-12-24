@@ -10,7 +10,7 @@ This builds on what's already there: the statehood timeline slider (US, Canada, 
 
 ### Where it lives
 
-- A **"Time machine"** entry at the top of the **History** column in More games, opening its own screen (like Rewind to Pangea): the world map with historical borders, a year slider along the bottom, and a card that opens when anything is tapped.
+- **Learn › History** in the menu (v123; until then a "Time machine" row in More games, History), opening its own screen (like Rewind to Pangea): the world map with historical borders, a year slider along the bottom, and a card that opens when anything is tapped.
 - The same slider can also be switched on in **Learning mode** on the world map (the "time slider" idea in PLAN.md).
 
 ### The slider
@@ -59,6 +59,27 @@ Candidates, each checked for licence before use:
     with the first era; each era file is 12–1,100 KB raw.
   - **Later, if needed:** a coarser set of arcs for the zoomed-out world view, loaded first.
   - The prototype's 31 MB was taken out of the branch's history before merging, so it never reached main.
+- **Coasts (done 2026-12-23, v118):** Cliopatria's own coast stops short of the sea (13% of today's coast is more than
+  3 km outside it) and leaves out headlands and islands, and the app cut the states to its crudest land outline.
+  1. **The build carries every shape to the sea and a little past it** (`tools/coast.py`, whose top lists the rules):
+     neighbours share the gap, land nobody held stays empty, an island goes with the state shown on it or the nearest
+     land of its present-day country. Needs `pip install scipy`.
+  2. **The app cuts the states to the land exactly as it has drawn it**, at every zoom (`landNow` in `js/mapview.js`).
+     A tap on the sea is a tap on the sea.
+  3. **Countries of 1914 / 1938 / 1960** take the same shapes, cut to the 1:50m land that game draws.
+  - **Cost:** 1.53 MB compressed (was 1.21 MB). Small islands far out that the source leaves out (Ulleungdo,
+    Hachijojima) stay empty.
+- **A page before the map, a pace of its own, fewer buttons (done 2026-12-23, v119; the user's asks after v117):**
+  1. **The page:** All empires (from a ready or a typed year), Just one (a tap follows it from its birth to its end) or
+     Several (up to 8, each in its own colour, with a key in the bar). The same page is the map's "Choose empires" panel
+     (`#tmPanel` moves between the two). Back returns to it. It is to become the Learn tab's History page (release 2).
+  2. **The pace:** each year lasts as long as the chosen speed gives it, or longer (2.4 s at most at 1×) by the share of
+     the land in view that changes that year; following, only the followed empires' changes count, and they count for more.
+     3× and 10× shorten the busy years less than the quiet ones. Stretches with none of them on the map take about a second.
+     Data: `data/history/pace.json` (83 KB compressed, `tools/build_history_pace.py`, which the map's builder runs too).
+  3. **No Borders or Disputed buttons** over the time machine's map or its games.
+  - **Known:** the list gives the usual dates of the 43 featured empires, but Play runs over the years their states have on this
+    map, which can be wider (Alexander's empire starts with Macedon in 675 BC) or narrower (the Spanish Empire, 1516).
 - **Accuracy:** the card says how precise each border is ("approximate before 1500", historical-basemaps' BORDERPRECISION field). Nomadic and contested lands are drawn as fuzzy-edged areas, not hard lines.
 
 ---

@@ -40,11 +40,10 @@ T.run(async () => {
       T.check(`${view}: the full-resolution level zoomed right in`, await drawn(() => m.tierOn && m.tierOn.key === "hd"), m.tierOn ? m.tierOn.key : "none");
       const p = T.screenOf([25.4, 37.0]);
       T.eq(`${view}: …a tap on Paros is Greece`, (m.landAt(p[0], p[1]) || {}).name, "Greece");
-      if (view === "globe") { // (re-projected at every frame, the full resolution is slow while it turns)
+      if (view === "globe") {
         m.moving = true;
-        T.check("globe: while it turns, the 1:10m level stands in for the full resolution", await drawn(() => m.tierOn && m.tierOn.key === "10m"), m.tierOn ? m.tierOn.key : "none");
+        T.check("globe: …and it stays while the globe turns", await drawn(() => m.tierOn && m.tierOn.key === "hd"), m.tierOn ? m.tierOn.key : "none");
         m.moving = false;
-        T.check("…and the full resolution is back once it stops", await drawn(() => m.tierOn && m.tierOn.key === "hd"));
       }
     }
   }

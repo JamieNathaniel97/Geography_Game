@@ -19,7 +19,7 @@ POP_SOURCE, POP_YEAR, TOTAL = "National Statistics Office, 2019 census", "2019",
 CONT = "Oceania"
 NE_FIX = {("SB-CH", "Western"): "WE"}
 ISLES = [("CT", (159.96, -9.44), 0.07)]   # a circle for Honiara
-INSETS = [dict(codes=["TE"], box=(165.5, -12.45, 170.1, -9.65), scale=0.55, to=(162.6, -11.6), part_box=True, pad=0.15)]
+INSETS = [dict(codes=["TE"], box=(165.6, -12.3, 169.0, -9.79), scale=0.55, to=(162.325, -11.68), part_box=True, pad=0.06, bar_at=(162.0, -11.33))]  # (clear of Makira, 2026-12-22)
 CAP_LL = {"Tulagi": [160.150, -9.091], "Taro Island": [156.455, -6.703], "Honiara": [159.975, -9.440], "Buala": [159.589, -8.149], "Kirakira": [161.920, -10.454],
           "Auki": [160.704, -8.768], "Tigoa": [160.050, -11.550], "Lata": [165.800, -10.738], "Gizo": [156.835, -8.106]}
 

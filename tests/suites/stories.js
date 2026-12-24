@@ -19,7 +19,7 @@ T.run(async () => {
   if (only.length) T.eq("the stories asked for are there", items.length, only.length);
   T.info(`${timing ? "timings" : `part ${part} of ${parts}`}: ${items.map(i => i.id).join(", ")}`);
   if (!items.length) { T.check("no stories yet (nothing to check)", true); return; }
-  $("tmOpen").click();
+  GG.tmMenu.start({ year: 1914 });
   await T.until(() => GG.TimeMachine.active() && GG.TimeMachine.rows.length, 20000);
   const main = GG.debug.main;
   // a second of busy work before a timing, so the draw is timed with the CPU at full speed (as the perf suite does)
@@ -355,7 +355,8 @@ T.run(async () => {
     T.eq("Ethiopia's story, 1900: Jijiga, conquered", await tapAt(1900.5, [42.8, 9.35]), EMP);
     T.eq("Ethiopia's story, 1900: Menelik's tricolour beside the caption", flags(), "et-1897.webp");
     T.eq("Ethiopia's story, 1908: Gambela", await tapAt(1908.0, [34.58, 8.25]), EMP);
-    T.eq("Ethiopia's story, 1935: Mogadishu", await tapAt(1935.76, [45.34, 2.04]), "Italian Somaliland");
+    T.eq("Ethiopia's story, 1935: Mogadishu, a hair off its coast", await tapAt(1935.76, [45.34, 2.04]), "Italian Somaliland");
+    T.eq("Ethiopia's story, 1935: well out at sea", await tapAt(1935.76, [48.0, 0.5]), "(no card)");
     T.eq("Ethiopia's story, 1935: the flags beside the caption", flags(), "et-1914.webp it-1861.webp");
     T.eq("Ethiopia's story, 1936: Addis Ababa", await tapAt(1936.42, ADDIS), IEA);
     T.eq("Ethiopia's story, 1936: Asmara", await tapAt(1936.42, ASMARA), IEA);
@@ -532,8 +533,8 @@ T.run(async () => {
     T.eq("the Philippines' story, 1946: Manila", await tapAt(1946.0, MANILA), "The Republic of the Philippines");
     T.eq("the Philippines' story, 1946: Jolo", await tapAt(1946.0, JOLO), "The Republic of the Philippines");
     T.eq("the Philippines' story, 1946: the Republic's flag beside the caption", flags(), "ph-1936.webp");
-    // the islands at the world map's own coast: the time machine's coarser land, with its states on it, doesn't show past
-    // it (Tayabas Bay, which the 1:110m Luzon runs over, and the time machine's state of 1946 with it)
+    // the islands at the world map's own coast: neither they nor the time machine's states run over the sea (Tayabas Bay,
+    // which the 1:110m Luzon covers; until the time machine cut its states to the land as drawn, they covered it too)
     const BAY = [121.532, 13.779];
     main.lookAt(BAY[0], BAY[1], 3, false); await T.W(600); main.draw();
     const sea = (() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = main.col.sea; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; })();
@@ -541,8 +542,8 @@ T.run(async () => {
     const isSea = v => v.slice(0, 3).every((x, i) => Math.abs(x - sea[i]) <= 3);
     const st = GG.TimeMachine.story, own = st.own, withOwn = px();
     st.own = null; main.draw(); const without = px(); st.own = own; main.draw();
-    T.check("the Philippines' story: Tayabas Bay is sea, though the time machine's coarser Luzon covers it", isSea(withOwn), withOwn.join());
-    T.check("…where the time machine's land shows without the story's own land", !isSea(without), without.join());
+    T.check("the Philippines' story: Tayabas Bay is sea, though the 1:110m Luzon covers it", isSea(withOwn), withOwn.join());
+    T.check("…and the time machine's own states stop at the coast there too", isSea(without), without.join());
     $("stQuit").click(); await T.W(200);
   }
   // Morocco's story: the French and Spanish zones, the Rif Republic, Tangier, Ifni and Cape Juby, independence, the Ifni

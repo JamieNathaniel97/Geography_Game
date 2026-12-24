@@ -17,8 +17,7 @@ DETAIL = (137.8, 0.7, 163.4, 10.2)
 POP_SOURCE, POP_YEAR, TOTAL = "FSM Division of Statistics, 2023 census", "2023", 75818
 CONT = "Oceania"
 DETAIL_LAND = "parts"
-ISLES = [("YAP", (138.13, 9.52), 0.45), ("YAP", (139.75, 9.95), 0.35), ("TRK", (151.8, 7.4), 0.6), ("TRK", (149.6, 8.6), 0.35), ("PNI", (158.22, 6.88), 0.5),
-         ("PNI", (154.78, 1.07), 0.3), ("PNI", (157.0, 3.85), 0.3), ("KSA", (162.97, 5.32), 0.4)]
+ISLES = [("YAP", "hull"), ("TRK", "hull"), ("PNI", "hull"), ("KSA", "hull")]
 CAP_LL = {"Colonia": [138.129, 9.514], "Weno": [151.860, 7.446], "Kolonia": [158.209, 6.964], "Tofol": [163.010, 5.326]}
 
 K = "State"

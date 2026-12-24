@@ -1,6 +1,6 @@
 """Gaia Quest's tests: the real app in headless Chrome, driven by the suites in tests/suites/, plus a few file checks.
 
-  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, fixes, back, earth, pangea, history, lakes, airports, hc, landmarks, timemachine, timelines, stories, globe, sw, perf
+  python tests/run.py                 the quick set (about 2 minutes): files, smoke, menu, learn, fixes, back, earth, pangea, history, lakes, airports, hc, landmarks, timemachine, timelines, stories, globe, spin, coast, align, terrain, sw, perf
   python tests/run.py --full          also every country map (tests/suites/maps.js, one page per map: about 30 minutes)
   python tests/run.py earth menu      just those suites
   python tests/run.py --maps at,es    just those country maps
@@ -39,11 +39,11 @@ TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", "battles", "wrecks", "landmarks", "airports", "lakes", "hc",
          "timemachine", "earth", "pangea"]  # the tutorial demos (js/tutorial.js, js/tutorials.js): python tests/run.py demos
-QUICK = ["smoke", "menu", "fixes", "back", "earth", "pangea", "history", "lakes", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "globe", "align", "sw", "perf"]
+QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "storylist", "globe", "spin", "coast", "align", "terrain", "credits", "centred", "circles", "evenland", "sw", "perf", "uxport"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 STORY_PAGES = 8  # the stories suite takes minutes in one page: this many pages share its stories
 TIMELINE_PAGES = 5  # (and the timelines suite's)
-TIMEOUT = {"smoke": 150, "menu": 200, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "align": 400, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "timelines": 400, "stories": 900, "perf": 300, "maps": 600, "quakes": 60}
+TIMEOUT = {"smoke": 150, "menu": 200, "learn": 150, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "spin": 90, "coast": 150, "align": 400, "terrain": 250, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "timelines": 400, "stories": 900, "storylist": 200, "perf": 300, "maps": 600, "quakes": 60, "uxport": 200}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
            r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
            "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/chromium"]
@@ -205,6 +205,11 @@ def file_checks():
         probs.append("usable(): the --commercial switch doesn't filter as it should")
     out.append(("pass" if not probs else "fail", f"tools/sources.py: {len(sources.SOURCES)} sources tagged and credited, data/sources.json consistent" +
                 (f" ({'; '.join(probs[:4])})" if probs else "")))
+    # the credits page (tools/build_credits.py) says what the sources, the maps and Earth mode say now
+    import build_credits
+    ok = (ROOT / "credits.html").exists() and (ROOT / "credits.html").read_text(encoding="utf8") == build_credits.page()
+    n_maps = len(build_credits.maps())
+    out.append(("pass" if ok and n_maps > 60 else "fail", f"credits.html is up to date ({n_maps} country maps)" + ("" if ok else ": run python tools/build_credits.py")))
     # a commercial build (--commercial) holds nothing non-commercial: checked on what's recorded as built that way
     rec = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf8")) if (ROOT / "data" / "sources.json").exists() else {}
     leaks = [f for f, r in rec.items() if r.get("commercial") and any(sources.SOURCES.get(k, ("", "", "nc"))[2] != "free" for k in r["sources"])]
@@ -284,6 +289,8 @@ def main():
             jobs.append(("stories:timing", s, {"timing": "1"}))
         elif s == "timelines":
             jobs += [(f"timelines:{k}" if k > 1 else "timelines", s, {"part": f"{k}/{TIMELINE_PAGES}"}) for k in range(1, TIMELINE_PAGES + 1)]
+        elif s == "landmarks":  # (two pages, so they run side by side: every Easy landmark and the other checks; every Hard one)
+            jobs += [("landmarks", s, {}), ("landmarks:hard", s, {"level": "hard"})]
         elif s != "maps":
             jobs.append((s, s, {}))
     if a.full or a.maps or "maps" in names:

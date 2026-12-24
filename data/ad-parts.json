@@ -24,7 +24,7 @@
 "pop": 24836,
 "popYear": "2025",
 "area": 27,
-"flag": false,
+"flag": true,
 "facts": {
 "demonym": "Andorran",
 "dialect": "Catalan (official); Spanish, French and Portuguese widely spoken",
@@ -45,7 +45,7 @@
 },
 "flagKey": "ad/AD-07",
 "anchorLL": [
-1.508,
+1.507,
 42.51
 ],
 "capLL": [
@@ -95,8 +95,8 @@
 },
 "flagKey": "ad/AD-02",
 "anchorLL": [
-1.621,
-42.594
+1.623,
+42.592
 ],
 "capLL": [
 [
@@ -148,7 +148,7 @@
 "flagKey": "ad/AD-03",
 "anchorLL": [
 1.662,
-42.538
+42.54
 ],
 "capLL": [
 [
@@ -251,8 +251,8 @@
 },
 "flagKey": "ad/AD-04",
 "anchorLL": [
-1.467,
-42.548
+1.463,
+42.554
 ],
 "capLL": [
 [
@@ -302,8 +302,8 @@
 },
 "flagKey": "ad/AD-05",
 "anchorLL": [
-1.525,
-42.606
+1.531,
+42.607
 ],
 "capLL": [
 [
@@ -356,8 +356,8 @@
 },
 "flagKey": "ad/AD-06",
 "anchorLL": [
-1.481,
-42.463
+1.467,
+42.469
 ],
 "capLL": [
 [

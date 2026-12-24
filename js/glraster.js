@@ -14,7 +14,7 @@
    GG.glRaster.render(view, R, alpha) draws picture R for the view onto a canvas the size of the map's canvas and returns
    it (draw it straight away: the canvas is shared), or null when WebGL 2 isn't available (the callers then draw it the
    old way). R is the caller's: { src: image or canvas, ver: bump when src changes, tiles: { levels: [{ ppd, deg, has(key),
-   url(key) }] } }, keys "x_y" from 180°W and 90°N. ?nogl=1 turns it off (for comparisons). */
+   url(key) }] }, ink: a colour laid on instead of the picture itself, the thicker the darker the picture is there, [r, g, b, how strongly], or null; gain: the picture made this much brighter first }, keys "x_y" from 180°W and 90°N. ?nogl=1 turns it off (for comparisons). */
 (function () {
   "use strict";
   const GG = (window.GG = window.GG || {});
@@ -30,6 +30,8 @@ uniform sampler2D uWorld, uDetail;
 uniform int uGlobe, uHasDetail, uMode, uRise;
 uniform sampler2D uLut; uniform float uCut;
 uniform vec2 uC; uniform float uR, uH, uLon0, uSp, uCp, uAlpha;
+uniform vec4 uInk; // the terrain: its colour (js/mapview.js INKS) and how strongly (0: the picture as it is)
+uniform float uGain;
 uniform vec4 uDet; // the detail picture: west longitude, north latitude, width and height in degrees
 in vec2 vUV; out vec4 o;
 const float DEG = 57.29577951308232;
@@ -67,6 +69,11 @@ void main() {
       c = dc + c * (1.0 - dc.a);
     }
   }
+  if (uInk.a > 0.0) { // (white, flat, is clear)
+    float a = c.a > 0.0 ? (1.0 - pow(clamp(dot(c.rgb, vec3(0.2126, 0.7152, 0.0722)) / c.a * uGain, 0.0, 1.0), uInk.a)) * uAlpha * edge : 0.0;
+    o = vec4(uInk.rgb * a, a);
+    return;
+  }
   o = c * (uAlpha * edge);
 }`;
   let cv = null, gl = null, prog = null, U = null, quad = null, aniso = null, maxTex = 4096, broken = false, par = null, linked = false;
@@ -103,14 +110,14 @@ void main() {
     try {
       if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(prog));
       U = {};
-      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uDet", "uScale", "uOff"]
+      ["uWorld", "uDetail", "uGlobe", "uHasDetail", "uMode", "uRise", "uLut", "uCut", "uC", "uR", "uH", "uLon0", "uSp", "uCp", "uAlpha", "uInk", "uGain", "uDet", "uScale", "uOff"]
         .forEach(n => { U[n] = gl.getUniformLocation(prog, n); });
       quad = mesh(new Float32Array([-1, -1, 0, 0, 1, -1, 0, 0, -1, 1, 0, 0, 1, 1, 0, 0]));
       aniso = gl.getExtension("EXT_texture_filter_anisotropic");
       maxTex = Math.min(4096, gl.getParameter(gl.MAX_TEXTURE_SIZE));
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
-      cv.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; live.forEach(R => { R._gl = null; }); live.clear(); flatFor = null; });
+      cv.addEventListener("webglcontextlost", e => { e.preventDefault(); gl = null; live.forEach(R => { R._gl = null; R.shown = false; R.since = 0; }); live.clear(); flatFor = null; });
       linked = true;
       return true;
     } catch (e) {
@@ -133,13 +140,14 @@ void main() {
       if (typeof createImageBitmap !== "function") u.strips = "img";
       else fetch(im.src).then(r => r.blob())
         .then(b => Promise.all([0, 1, 2, 3].map(i => createImageBitmap(b, 0, i * h, W, Math.min(h, H - i * h), opts))))
-        .then(bs => { if (s.up === u) { u.strips = bs; view.requestDraw(); } })
-        .catch(() => { if (s.up === u) { u.strips = "img"; view.requestDraw(); } });
+        .then(bs => { if (s.up === u && !u.strips && !u.done) { u.strips = bs; view.requestDraw(); } else bs.forEach(b => b.close && b.close()); })
+        .catch(() => { if (s.up === u && !u.strips) { u.strips = "img"; view.requestDraw(); } });
       if (u.strips !== "img") return null;
     }
     if (u.done) return u.tex;
+    if (!u.strips && late(R)) u.strips = "img"; // (they never came: the <img> itself, in one go)
     if (!u.strips) return null;
-    if (u.strips === "img") { u.tex = texture(im, gl.REPEAT); u.done = true; return u.tex; }
+    if (u.strips === "img") { u.tex = texture(im, gl.REPEAT); u.done = u.whole = true; return u.tex; }
     const W = im.naturalWidth, H = im.naturalHeight;
     if (!u.tex) {
       u.tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, u.tex);
@@ -180,7 +188,7 @@ void main() {
   function drop(R) {
     const s = R._gl; if (!s) return;
     if (gl) { if (s.tex) gl.deleteTexture(s.tex); if (s.lut) gl.deleteTexture(s.lut); s.dets.forEach(d => { if (d.tex) gl.deleteTexture(d.tex); }); }
-    R._gl = null; live.delete(R);
+    R._gl = null; R.shown = false; R.since = 0; live.delete(R);
   }
 
   // the flat map's strips: one per 0.1° of latitude between the map's top and bottom, in its zoom-1 coordinates
@@ -305,10 +313,47 @@ void main() {
     clearTimeout(later); later = setTimeout(() => view.requestDraw(), Math.max(50, left + 20));
     return true;
   }
+  // The card is given PATIENCE ms to draw a picture for the first time. Some never do and never say so (the shaders "still
+  // compiling" for ever, a picture that's never decoded, one that comes out empty): the terrain was then missing for good,
+  // as the callers left it out while they waited. After that they draw it the old way (coming() is false) until the card
+  // is ready, if it ever is.
+  const PATIENCE = 2500, GIVE_UP = 30000;
+  const late = R => !!R.since && performance.now() - R.since > PATIENCE;
   function render(view, R, alpha = 1) {
-    if (!R || !R.src || waitSplash(view) || !init()) return null;
-    if (!ready()) { setTimeout(() => view.requestDraw(), 30); return null; }
+    if (!R || !R.src || waitSplash(view)) return null;
     if (view.mode === "flat" && !view.wrap) return null;
+    if (broken || off) return null;
+    if (!R.shown && !R.since) { R.since = performance.now(); setTimeout(() => view.requestDraw(), PATIENCE + 20); }
+    if (R.shown) return draw(view, R, alpha, R.ink);
+    const out = draw(view, R, alpha, null); // (as it is, the first time: `blank` looks at it)
+    if (out) {
+      if (isImg(R.src) && blank(view)) { // (the card drew nothing)
+        if (R._gl.up && !R._gl.up.whole) { R._gl.up.done = false; R._gl.up.strips = "img"; setTimeout(() => view.requestDraw(), 0); } // (once more, with the <img> itself)
+        else { broken = true; setTimeout(() => view.requestDraw(), 0); }
+        return null;
+      }
+      R.shown = true; R.since = 0;
+      return R.ink ? draw(view, R, alpha, R.ink) : out;
+    }
+    return out;
+  }
+  // whether the terrain as just drawn is empty: a line of pixels across the middle of the map, all clear or all black (the
+  // terrain is mostly white, with no gaps). Looked at once for each picture, as reading it back holds up the card.
+  function blank(view) {
+    const W = cv.width, H = cv.height, t = view.t, dpr = view.dpr;
+    const y0 = view.mode === "flat" ? Math.max(0, t.y) : 0, y1 = view.mode === "flat" ? Math.min(view.h, t.y + view.BH * t.k) : view.h;
+    if (y1 - y0 < 4 || W < 1 || gl.isContextLost()) return false;
+    const px = new Uint8Array(W * 4);
+    gl.readPixels(0, Math.max(0, Math.min(H - 1, Math.round(H - (y0 + y1) / 2 * dpr))), W, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    for (let i = 0; i < px.length; i += 4) if (px[i] > 8 && px[i + 3] > 8) return false;
+    return !gl.isContextLost(); // (lost just now: started again at the next draw)
+  }
+  function draw(view, R, alpha, ink) {
+    if (!init()) return null;
+    if (!ready()) {
+      if (performance.now() - R.since > GIVE_UP) { broken = true; gl = null; return null; }
+      setTimeout(() => view.requestDraw(), late(R) ? 1000 : 30); return null;
+    }
     const W = view.canvas.width, H = view.canvas.height;
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     let s = R._gl;
@@ -343,7 +388,7 @@ void main() {
     gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, det ? det.tex : s.tex); gl.uniform1i(U.uDetail, 1);
     gl.uniform1i(U.uHasDetail, det ? 1 : 0);
     if (det) gl.uniform4f(U.uDet, det.w, det.n, det.dl, det.dh);
-    gl.uniform1f(U.uAlpha, alpha); gl.uniform1f(U.uH, H);
+    gl.uniform1f(U.uAlpha, alpha); gl.uniform4fv(U.uInk, ink || [0, 0, 0, 0]); gl.uniform1f(U.uGain, R.gain || 1); gl.uniform1f(U.uH, H);
     const level = R.kind === "level";
     gl.uniform1i(U.uMode, level ? 1 : 0);
     if (level) { // (the sea level's colours: a 256 x 1 picture, sent again when they change)
@@ -384,8 +429,8 @@ void main() {
     live.forEach(o => { if (o !== R && now - o._gl.used > 20000) drop(o); });
     return cv;
   }
-  // whether the graphics-card drawing is expected to work here (it may still be starting): the callers then skip a picture
-  // for those few frames rather than draw it the old way
-  const coming = () => !off && !broken && (!!gl || typeof WebGL2RenderingContext !== "undefined");
+  // whether the graphics-card drawing of picture R is expected any moment (it may still be starting): the callers then skip
+  // the picture for those few frames rather than draw it the old way (not for longer: see PATIENCE)
+  const coming = R => !off && !broken && (!!gl || typeof WebGL2RenderingContext !== "undefined") && !(R && late(R));
   GG.glRaster = { render, drop, ok: () => init(), coming };
 })();

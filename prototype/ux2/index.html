@@ -5,13 +5,14 @@
   textarea { width: calc(100% - 32px); margin: 8px 16px; height: 110px; font: 12px monospace; } .pad p, .pad li { margin: 6px 0; } </style></head>
 <body><div class="app" style="padding-bottom:40px">
 <div class="top"><h1>Gaia Quest examples, round 2</h1></div>
-<p class="lead">Four examples to try on a phone, built from the deeper research (UX_findings_round2.md). This time the map
+<p class="lead">Four examples (and M+, a mix-and-match version of M) to try on a phone, built from the deeper research (UX_findings_round2.md). This time the map
 is <b>real</b>: the app's own country shapes, so finding Rwanda is as hard as in the app. Only the menus, the game screen
 and the end screen differ between examples. (Round 1's skeletons are still <a href="../ux/index.html">here</a>.)</p>
 <div class="opts ver">
   <a class="opt" href="r.html" style="text-decoration:none;color:inherit"><b>R. Recommended: tab bar</b><small>"Who's playing?" the first time; Play, Learn, Explore and Me always at the bottom; "Play now" starts straight away</small></a>
   <a class="opt" href="h.html" style="text-decoration:none;color:inherit"><b>H. Home hub</b><small>One home screen with everything on it; every page leads back home. No tab bar</small></a>
   <a class="opt" href="m.html" style="text-decoration:none;color:inherit"><b>M. Small changes to today's app</b><small>Today's "New game" menu with the audit's fixes only. Would small fixes be enough?</small></a>
+  <a class="opt" href="mix.html" style="text-decoration:none;color:inherit"><b>M+. Mix and match</b><small>M, with a <b>Variants</b> tab (orange, on the right edge): change each part on its own (look, menu, game screen, end screen…), ♥ the ones you like, and copy your picks</small></a>
   <a class="opt" href="k.html" style="text-decoration:none;color:inherit"><b>K. Kids mode</b><small>Choose an age (6–8 or 9–12); big cards, read-aloud, no clock; grown-up settings behind a gate</small></a>
 </div>
 <div class="sectionlabel">Also try, in each example's Settings</div>
@@ -34,6 +35,7 @@ more per answer: UX_findings_round2.md, part 2.)<br><b>Colours:</b> "Colour-blin
 </div>
 <div class="sectionlabel" id="results">Results on this phone</div>
 <div id="res"></div>
+<div id="picks"></div>
 <p class="lead">To send the results: copy the text below (every task, tap and answer) and paste it into a message.</p>
 <textarea id="dump" readonly></textarea>
 <button type="button" class="go ghost" id="copy">Copy the results</button>
@@ -44,7 +46,7 @@ more per answer: UX_findings_round2.md, part 2.)<br><b>Colours:</b> "Colour-blin
   const SM = ["", "Awful", "Not very good", "Good", "Really good", "Brilliant"];
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
   const all = {}; let html = "";
-  for (const v of ["R", "H", "M", "K"]) {
+  for (const v of ["R", "H", "M", "MX", "K"]) {
     let d; try { d = JSON.parse(localStorage.getItem("gqux2." + v)); } catch (e) { d = null; }
     if (!d) continue;
     all[v] = d;
@@ -53,9 +55,11 @@ more per answer: UX_findings_round2.md, part 2.)<br><b>Colours:</b> "Colour-blin
     const q = d.q || {};
     const extra = v === "K" ? `Smileys: before <b>${SM[q.before] || "–"}</b>, after <b>${SM[q.after] || "–"}</b>; again? <b>${esc(q.again || "–")}</b>`
       : `Usability score (SUS): <b>${q.susScore != null ? q.susScore + " / 100" : "not finished"}</b>${q.open && (q.open.confusing || q.open.liked) ? `<br>Most confusing: <i>${esc(q.open.confusing || "–")}</i><br>Liked most: <i>${esc(q.open.liked || "–")}</i>` : ""}`;
-    html += `<div class="sectionlabel">Example ${v}</div>` + (rows ? `<table><tr><th>Task</th><th></th><th>Time</th><th>Taps</th><th>First tap</th></tr>${rows}</table>` : `<p class="lead">No tasks finished yet.</p>`) + `<p class="lead">${extra}</p>`;
+    html += `<div class="sectionlabel">Example ${v === "MX" ? "M+" : v}</div>` + (rows ? `<table><tr><th>Task</th><th></th><th>Time</th><th>Taps</th><th>First tap</th></tr>${rows}</table>` : `<p class="lead">No tasks finished yet.</p>`) + `<p class="lead">${extra}</p>`;
   }
-  document.getElementById("res").innerHTML = html || `<p class="lead">Nothing yet: try an example.</p>`;
+  const picks = localStorage.getItem("gqux2.mix.summary");
+  if (picks) { all["M+ picks"] = picks; document.getElementById("picks").innerHTML = `<div class="sectionlabel">Your M+ picks</div><pre class="pad" style="white-space:pre-wrap;font:13px/1.5 var(--body);margin:0">${esc(picks)}</pre>`; }
+  document.getElementById("res").innerHTML = html || (picks ? "" : `<p class="lead">Nothing yet: try an example.</p>`);
   document.getElementById("dump").value = JSON.stringify(all);
   document.getElementById("copy").onclick = async () => { const t = document.getElementById("dump"); t.select(); try { await navigator.clipboard.writeText(t.value); } catch (e) { document.execCommand("copy"); } document.getElementById("copy").textContent = "Copied"; };
 </script>

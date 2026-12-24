@@ -367,6 +367,11 @@
       cv.getContext("2d").putImageData(new ImageData(px.data, W, H), 0, 0);
       E.data.depth = depth;
       E.data.drain = { W, H, rgba: px.data, world: cv, flat: null, flatFor: null, globe: null, globeKey: "",
+        ink: [0, 0, 0, 1], gain: DRAIN_GAIN, paint() { // (drawn without the graphics card: turned into that shade here, once)
+          if (this.shade) return;
+          this.shade = document.createElement("canvas"); this.shade.width = W; this.shade.height = H;
+          this.shade.getContext("2d").putImageData(new ImageData(shadeOf(this.rgba), W, H), 0, 0);
+        },
         tiles: ix ? { set: new Set(ix.tiles), size: ix.size, deg: ix.deg, img: new Map() } : null };
       if (E.view) E.view.requestDraw();
       return E.data.drain;
@@ -589,11 +594,24 @@
     ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
     b.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); step(); } });
   });
-  // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude)
+  // The drained ocean's picture is laid over the sand as a shade: black, clear where the picture (in grey, brightened by
+  // DRAIN_GAIN) is white, and thicker the darker it is. The same sum as multiplying by it, without the canvas's blend
+  // modes, which draw nothing on some phones (js/mapview.js, INKS).
+  const DRAIN_GAIN = 1.8;
+  function shadeOf(d) { // (pixels, changed where they are)
+    for (let i = 0; i < d.length; i += 4) {
+      d[i + 3] = 255 - Math.min(255, DRAIN_GAIN * (0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]));
+      d[i] = d[i + 1] = d[i + 2] = 0;
+    }
+    return d;
+  }
+  // the finer tiles on screen, drawn into the layer in the flat map's shape (a strip per degree of latitude), each in place
+  // of what's there and on whole pixels, so no lines show between the strips
   function drawDrainTiles(view, ctx, S) {
     const T = S.tiles, t = view.t, dpr = view.dpr, Wk = view.BW * t.k;
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     view.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < view.w).forEach(dx => {
-      ctx.setTransform(dpr * t.k, 0, 0, dpr * t.k, dpr * (t.x + dx), dpr * t.y);
+      const X = x => Math.round(dpr * (t.x + dx + x * t.k)), Y = y => Math.round(dpr * (t.y + y * t.k));
       for (const key of T.set) {
         const [tx, ty] = key.split("_").map(Number), lon0 = -180 + tx * T.deg, latT = 90 - ty * T.deg;
         const a = view.flat([lon0, latT]), b = view.flat([lon0 + T.deg, Math.max(-89.9, latT - T.deg)]);
@@ -601,13 +619,22 @@
         const sx0 = t.x + dx + a[0] * t.k, sx1 = t.x + dx + b[0] * t.k, sy0 = t.y + a[1] * t.k, sy1 = t.y + b[1] * t.k;
         if (sx1 < 0 || sx0 > view.w || sy1 < 0 || sy0 > view.h) continue;
         let im = T.img.get(key);
-        if (!im) { im = new Image(); im.onload = () => view.requestDraw(); im.src = `data/earth/drain/1/${key}.jpg`; T.img.set(key, im); }
-        if (!im.complete || !im.naturalWidth) continue;
+        if (!im) {
+          im = { cv: null }; T.img.set(key, im);
+          loadImg(`data/earth/drain/1/${key}.jpg`).then(img => {
+            const c = document.createElement("canvas"), cx = c.getContext("2d"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+            cx.drawImage(img, 0, 0);
+            const p = cx.getImageData(0, 0, c.width, c.height); shadeOf(p.data); cx.putImageData(p, 0, 0);
+            im.cv = c; view.requestDraw();
+          }).catch(() => {});
+        }
+        if (!im.cv) continue;
         const per = T.size / T.deg;
         for (let s = 0; s < T.deg; s++) {
           const lat = latT - s; if (lat - 1 < -85) break;
           const y0 = view.flat([lon0, lat])[1], y1 = view.flat([lon0, lat - 1])[1];
-          ctx.drawImage(im, 0, s * per, T.size, per, a[0], y0, b[0] - a[0], y1 - y0 + 0.02);
+          const l = X(a[0]), top = Y(y0), w = X(b[0]) - l, h = Y(y1) - top;
+          if (w > 0 && h > 0) { ctx.clearRect(l, top, w, h); ctx.drawImage(im.cv, 0, s * per, T.size, per, l, top, w, h); }
         }
       }
     });
@@ -636,7 +663,7 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "source-over"; ctx.clearRect(0, 0, W0, H0);
     ctx.save(); ctx.imageSmoothingEnabled = true;
     // on the graphics card if it can be (js/glraster.js: smooth at any zoom, sharper tiles where there are some)
-    if (!S.pic) S.pic = { src: null, ver: 0, tiles: S.tiles ? { levels: [{ ppd: S.tiles.size / S.tiles.deg, deg: S.tiles.deg, has: k => S.tiles.set.has(k), url: k => `data/earth/drain/1/${k}.jpg` }] } : null };
+    if (!S.pic) S.pic = { src: null, ver: 0, ink: S.ink, gain: S.gain, tiles: S.tiles ? { levels: [{ ppd: S.tiles.size / S.tiles.deg, deg: S.tiles.deg, has: k => S.tiles.set.has(k), url: k => `data/earth/drain/1/${k}.jpg` }] } : null };
     if (S.pic.kind !== "level" && (S.pic.src !== S.world || S.pic.ver !== S.ver)) { S.pic.src = S.world; S.pic.ver = S.ver; }
     const glc = GG.glRaster && GG.glRaster.render(view, S.pic);
     if (!glc && S.paint) { S.paint(); RGBA = S.rgba; } // (the sea level the old way: coloured now)
@@ -649,7 +676,7 @@
           const ll = view.flat.invert([view.BW / 2, (y + 0.5) * view.BH / TH]); if (!ll) continue;
           const sy = Math.max(0, Math.min(S.H - 1, Math.floor((90 - ll[1]) / 180 * S.H)));
           const x0 = view.flat([-180, ll[1]])[0], x1 = view.flat([180, ll[1]])[0];
-          cx.drawImage(S.world, 0, sy, S.W, 1, x0 / view.BW * TW, y, (x1 - x0) / view.BW * TW, 1);
+          cx.drawImage(S.shade || S.world, 0, sy, S.W, 1, x0 / view.BW * TW, y, (x1 - x0) / view.BW * TW, 1);
         }
         S.flat = cv; S.flatFor = view.flat;
       }
@@ -697,8 +724,6 @@
     if (how && how.mask) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(how.mask, 0, 0); }
     ctx.globalCompositeOperation = "source-over";
     main.save(); main.setTransform(1, 0, 0, 1, 0, 0); main.globalAlpha = alpha;
-    if (how && how.blend) main.globalCompositeOperation = how.blend;
-    if (how && how.filter) main.filter = how.filter;
     main.drawImage(S.layer, 0, 0); main.restore();
   }
   const groupOf = kind => (/ridge|rift/i.test(kind) ? "divergent" : /transform/i.test(kind) ? "transform" : "convergent");
@@ -845,9 +870,9 @@
     if (on("sealevel")) {
       levelWorld(D.sealevel, E.level);
       if (E.level !== 0) drawRaster(view, D.sealevel, drained ? 1 : 0.85, E.level > 0 ? "land" : "sea");
-      // (the drained ocean's picture, in grey, multiplied over the sand: the ridges, plains and trenches of the dry sea
+      // (the drained ocean's picture, as a shade over the sand (shadeOf): the ridges, plains and trenches of the dry sea
       // floor, cut to where it's dry; the water that's left stays the map's own sea)
-      if (drained && D.drain) drawRaster(view, D.drain, 0.8, "sea", { mask: D.sealevel.layer, blend: "multiply", filter: "grayscale(1) brightness(1.8)" });
+      if (drained && D.drain) drawRaster(view, D.drain, 0.8, "sea", { mask: D.sealevel.layer });
     }
     if (on("climate")) {
       drawRaster(view, D.climate, 0.7, "land");
@@ -1910,15 +1935,15 @@
     const v = k => +(/-v(\d+)$/.exec(k) || [0, -1])[1];
     return caches.open(ks.sort((a, b) => v(b) - v(a))[0]);
   }
-  async function offlineStatus(name) {
+  async function offlineStatus(name, list) { // (list: other files than Earth mode's, e.g. the landmarks' photos)
     const cache = await appCache(name); if (!cache) return { have: 0, total: 0, cache: false };
-    const files = await offlineFiles(); let have = 0;
-    for (const f of files) if (await cache.match(f)) have++;
+    const files = list || await offlineFiles(), kept = new Set((await cache.keys()).map(r => r.url.split("?")[0]));
+    const have = files.filter(f => kept.has(new URL(f, location.href).href)).length;
     return { have, total: files.length, cache: true };
   }
-  async function saveOffline(progress, name) {
+  async function saveOffline(progress, name, list) {
     const cache = await appCache(name); if (!cache) throw new Error("no offline cache");
-    const files = await offlineFiles(); let done = 0, i = 0, failed = 0;
+    const files = list || await offlineFiles(); let done = 0, i = 0, failed = 0;
     const worker = async () => {
       while (i < files.length) {
         const f = files[i++];

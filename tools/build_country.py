@@ -45,7 +45,8 @@ The config module has:
   NE_FIX            {(Natural Earth ISO code, name): code} where Natural Earth reuses a code (Colombia: Bogotá is "CO-CUN");
                     the code may be a function of the row, where two rows share code and name (Croatia's HR-12)
   INSETS            [dict(codes, box, scale, to, frame, pad, part_box, tap, context)]: (part_box: only the part's piece inside
-                    the box moves; tap=False: a plain drawn frame, no square tap area (several parts: Malaysia's East
+                    the box moves; bar_at=(lon, lat): where its scale bars start;
+                    tap=False: a plain drawn frame, no square tap area (several parts: Malaysia's East
                     Malaysia); context: the neighbours' land in the box moves too (Brunei, the Kalimantan coast); bar="top": its scale bar
                     in the frame's top left instead of the bottom left)
                     parts moved (and scaled) so their box's centre lands on `to`;
@@ -143,10 +144,14 @@ def inset_scale_bars(cfg, parts=None, prefix=None):
         x0, step = fw + (fe - fw) * 0.06, (fn - fs) * 0.07
         if parts and not ins.get("part_box"):  # start no further left than the islands themselves (the frame's edge can run off the screen)
             x0 = max(x0, min(parts[f"{prefix}-{c}"].bounds[0] for c in ins["codes"] if f"{prefix}-{c}" in parts))
+        if ins.get("bar_at"):  # (where the km bar starts, in the box's empty part: Temotu's lay on Vanikoro)
+            x0 = ins["bar_at"][0]
         for i, (unit, per_km) in enumerate((("km", 1), ("mi", 1 / 1.609344))):
             d = nice(target * per_km)
             length = d / per_km / km_per_deg * k
             y = (fn - (fn - fs) * 0.1 - i * step) if ins.get("bar") == "top" else (fs + (fn - fs) * 0.08 + (1 - i) * step)  # bar="top": above the land
+            if ins.get("bar_at"):
+                y = ins["bar_at"][1] - i * step
             out.append({"from": [round(x0, 4), round(y, 4)], "to": [round(x0 + length, 4), round(y, 4)], "label": f"{d:g} {unit}"})
     return out
 
@@ -288,7 +293,14 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
             # (also when the centre is near an edge or a hole: the app's spherical centre can fall just outside, e.g. Gyeonggi's in Seoul)
             # (and when far islands pull the whole part's centre off its mainland: Ho Chi Minh City's Côn Đảo, 2025)
             if not main.contains(main.centroid) or main.boundary.distance(main.centroid) < 0.05 or not main.buffer(-0.02).contains(g.centroid):
-                p = shapely.maximum_inscribed_circle(main, min(0.01, math.sqrt(main.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
+                # (inside the full-detail shape too: the light shape can smooth over a bay the detail level keeps, so the
+                # anchor would be in the sea there: Muharraq's, 2026-12-20)
+                full = areas[k] if k in areas else main
+                if lp_detail is not None and not lp_detail.is_empty and full.intersects(lp_detail):
+                    full = full.intersection(lp_detail)
+                both = polygonal(main.intersection(full))
+                both = max(getattr(both, "geoms", [both]), key=lambda p: p.area) if not both.is_empty else main
+                p = shapely.maximum_inscribed_circle(both, min(0.01, math.sqrt(both.area) / 50)).coords[0]  # (tolerance: a 50 m building's is metres)
                 extra[k]["anchorLL"] = [round(p[0], ND), round(p[1], ND)]
     return out, extra
 

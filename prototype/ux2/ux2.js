@@ -12,6 +12,10 @@
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
   const UX = (window.UX = {});
   const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+  // hooks for a page that restyles the shared screens (mix.html): UX.on("ask" | "answer" | "end", f). Unused by R, H, M, K
+  const hooks = {};
+  UX.on = (ev, f) => (hooks[ev] = hooks[ev] || []).push(f);
+  const emit = (ev, d) => (hooks[ev] || []).forEach(f => { try { f(d); } catch (e) { console.error(e); } });
   let VERSION = "?", stack = [], sheetOpen = false, ignorePop = false;
 
   // ---------- settings (per example, kept on the phone) ----------
@@ -42,6 +46,7 @@
     if (ignorePop) { ignorePop = false; return; }
     const sh = $(".sheet"); if (sh) { sh.remove(); sheetOpen = false; log("back", "close card"); return; }
     if (closeLoupe()) { history.pushState({ id: UX.current() }, ""); return; } // (back closes the magnifier first)
+    if (UX.backGuard && UX.backGuard()) { history.pushState({ id: UX.current() }, ""); return; } // (a page can keep back for itself: mix.html's game pauses)
     if (stack.length > 1) stack.pop();
     const id = stack[stack.length - 1];
     if (id) { show(id); log("back", id); }
@@ -71,7 +76,7 @@
   UX.log = log;
   document.addEventListener("click", e => {
     const el = e.target.closest("button, a, summary, [data-log], .land, .ring");
-    if (!el || el.closest(".uxpanel, .uxtasks")) return;
+    if (!el || el.closest(".uxpanel, .uxtasks, .mxpanel, .mxtab")) return; // (the test helpers' own buttons aren't the app's)
     log("tap", el.dataset.log || (el.classList.contains("land") || el.classList.contains("ring") ? "map: " + (el.dataset.iso || "?") : (el.innerText || el.textContent || "").replace(/\s+/g, " ").trim()) || el.className);
   }, true);
 
@@ -165,14 +170,68 @@
     list.forEach(c => { if (!c.feature && c.ll) { c.feature = { type: "Feature", id: c.id, geometry: { type: "Point", coordinates: [c.ll[1], c.ll[0]] }, c }; } });
     return { feats, list, byIso: Object.fromEntries(list.map(c => [c.iso, c])) };
   })());
+  // one country's own map (mix.html's country games): the app's state files, on the country's own projection
+  let USA = null;
+  UX.usa = () => USA || (USA = (async () => {
+    const [topo, list] = await Promise.all([fetch("../../data/us-states.json").then(r => r.json()), fetch("../../data/states.json").then(r => r.json())]);
+    const byId = {}; list.forEach(c => { byId[c.id] = c; c.flagSrc = `../../data/flags/us/${c.iso}.webp`; c.info = Object.assign({}, c.info, { area: c.info && c.info.areaSqMi ? Math.round(c.info.areaSqMi * 2.59) : 0 }); });
+    const feats = topo.objects.states.geometries.map(g => ({ type: "Feature", id: g.id, geometry: topojson.feature(topo, g).geometry, c: byId[g.id] || null }));
+    feats.forEach(f => { if (f.c) f.c.feature = f; });
+    return { feats, list, byIso: Object.fromEntries(list.map(c => [c.iso, c])) };
+  })());
+  // any other country's own map (region "c:fr"): the app's packed files (js/geo.js GG.unpack: whole numbers in steps of
+  // 10^-s degrees, each point the step from the one before; shared borders as arcs), drawn on an equal-area view centred on it
+  const P10 = [1, 10, 100, 1000, 10000, 100000, 1000000];
+  const unLine = (a, d) => { const o = []; for (let i = 0, x = 0, y = 0; i < a.length; i += 2) { x += a[i]; y += a[i + 1]; o.push([x / d, y / d]); } return o; };
+  function unpackFile(o) {
+    const A = o.arcs && Array.isArray(o.arcs.q) ? o.arcs : null, ad = A ? P10[A.s === undefined ? 3 : A.s] : 1;
+    const arcs = A ? A.q.map(a => unLine(a, 1)) : [];
+    const join = refs => { const out = []; refs.forEach((r, i) => { const a = arcs[r < 0 ? ~r : r], pts = r < 0 ? a.slice().reverse() : a; (i ? pts.slice(1) : pts).forEach(p => out.push([p[0] / ad, p[1] / ad])); }); return out; };
+    const geom = g => {
+      if (g.a) return { type: g.type, coordinates: g.type === "MultiPolygon" ? g.a.map(p => p.map(join)) : g.type === "LineString" ? join(g.a) : g.a.map(join) };
+      const d = P10[g.s === undefined ? 3 : g.s], q = g.q;
+      return { type: g.type, coordinates: g.type === "Point" ? [q[0] / d, q[1] / d] : g.type === "MultiPolygon" ? q.map(p => p.map(r => unLine(r, d))) : g.type === "LineString" || g.type === "MultiPoint" ? unLine(q, d) : q.map(r => unLine(r, d)) };
+    };
+    return o.features.map(f => ({ type: "Feature", id: f.id, geometry: geom(f.geometry) }));
+  }
+  // d3 wants each polygon's outer ring clockwise: a ring that covers more than half the globe is the wrong way round
+  const fixWinding = f => {
+    const fix = rings => (d3.geoArea({ type: "Polygon", coordinates: rings }) > 2 * Math.PI ? rings.map(r => r.slice().reverse()) : rings);
+    const g = f.geometry; if (g.type === "Polygon") g.coordinates = fix(g.coordinates); else if (g.type === "MultiPolygon") g.coordinates = g.coordinates.map(fix);
+    return f;
+  };
+  let MAPS = null;
+  UX.maps = () => MAPS || (MAPS = fetch("maps.json").then(r => r.json()).then(list => { const by = {}; list.forEach(m => { by[m.r] = m; }); return { list, by }; }));
+  const COUNTRY = {};
+  UX.countryMap = a2 => COUNTRY[a2] || (COUNTRY[a2] = (async () => {
+    const M = (await UX.maps()).by["c:" + a2];
+    UX.setNoun("c:" + a2, M.noun);
+    const [fc, list] = await Promise.all([fetch(`../../data/${M.shapes}`).then(r => r.json()), fetch(`../../data/${a2}-parts.json`).then(r => r.json())]);
+    const byId = {}; list.forEach(c => { byId[c.id] = c; c.info = c.info || {}; if (c.info.flag) c.flagSrc = `../../data/flags/${c.flagKey || a2 + "/" + c.iso}.webp`; });
+    const feats = unpackFile(fc).map(f => Object.assign(fixWinding(f), { c: byId[f.id] || null }));
+    feats.forEach(f => { if (f.c) f.c.feature = f; });
+    const ctr = d3.geoCentroid({ type: "FeatureCollection", features: feats.filter(f => f.c) });
+    return { feats, list: list.filter(c => c.feature), byIso: Object.fromEntries(list.map(c => [c.iso, c])), rot: [-ctr[0], -ctr[1]], meta: M };
+  })());
+  // a region that's a country's own map: how to load it, project it and name its parts
+  const LOCAL = { usa: { load: () => UX.usa(), proj: () => d3.geoAlbersUsa(), noun: "state", label: "Map of the United States" } };
+  const localOf = r => LOCAL[r] || (typeof r === "string" && r.startsWith("c:") ? (LOCAL[r] = { load: () => UX.countryMap(r.slice(2)), proj: W => d3.geoAzimuthalEqualArea().rotate(W.rot),
+    noun: "region", label: "Map" }) : null);
+  UX.LOCAL = LOCAL; UX.localOf = localOf;
+  UX.dataFor = region => (localOf(region) ? localOf(region).load() : UX.world());
+  UX.setNoun = (region, noun) => { const l = localOf(region); if (l) l.noun = noun; };
+  UX.noun = region => (localOf(region) ? localOf(region).noun : "country");
+  UX.flagSrc = c => c.flagSrc || `../../data/flags/${c.iso}.webp`;
   const BOX = { europe: [[-26, 33], [50, 72]], asia: [[24, -12], [150, 62]], africa: [[-27, -37], [60, 38]], namerica: [[-170, 5], [-50, 75]],
     samerica: [[-93, -57], [-33, 14]], oceania: [[110, -50], [-148, 22]] };
   const CONT = { europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
+  UX.BOX = BOX; UX.CONT = CONT;
   UX.NAMES = { world: "the world", europe: "Europe", asia: "Asia", africa: "Africa", namerica: "North America", samerica: "South America", oceania: "Oceania" };
-  UX.inRegion = (c, region) => !region || region === "world" || (c.cont || []).includes(CONT[region]);
+  UX.inRegion = (c, region) => !region || region === "world" || !!localOf(region) || (c.cont || []).includes(CONT[region]);
   const R = 12; // a tiny country's circle, in screen px
   const SMALL_KM2 = 25000; // countries smaller than this (micro-states, small islands, Luxembourg, Cyprus...) get a circle
-  const ringOn = (d, k) => d.ring && (d.pt || d.size * k < 24); // ...while they're under 24 px on screen
+  const ringOn = (d, k) => d.ring && (d.simple ? d.pt : d.pt || d.size * k < 24 || d.eq * k < 6); // (or its land is tiny: scattered atolls)
+  // (o.simple, mix.html's game: a small plain circle only for a place with no shape on the map, no numbered groups, no magnifier) // ...while they're under 24 px on screen
   const FINGER = 10; // px: about 1.5 mm, how far from its aim a fingertip lands at best (Bi, Li and Zhai 2013)
   const CLUSTER_PX = 16; // circles closer than this on screen merge into one numbered circle: tap it to zoom in (map-app clustering)
 
@@ -183,25 +242,30 @@
       this.el = el; this.o = o || {}; this.t = d3.zoomIdentity;
       el.classList.add("mapwrap");
       el.innerHTML = `<div class="maploading">Loading the map…</div>`;
-      this.ready = UX.world().then(W => { this.W = W; this.build(); return this; });
+      this.ready = UX.dataFor(this.o.region).then(W => { this.W = W; this.build(); return this; });
     }
     build() {
       const el = this.el, o = this.o, W = this.W;
       el.innerHTML = "";
       const w = this.w = Math.max(280, el.clientWidth), h = this.h = Math.max(300, el.clientHeight);
-      const proj = this.proj = d3.geoPatterson();
+      const loc = localOf(o.region);
+      const proj = this.proj = loc ? loc.proj(W) : d3.geoPatterson();
       const box = BOX[o.region];
+      // room kept clear at the top and bottom, for a question and buttons floating over the map (mix.html; 0 elsewhere)
+      const ins = this.ins = Object.assign({ t: 0, b: 0 }, UX.mapInset ? UX.mapInset(el) : {});
       if (o.region === "oceania") proj.rotate([-160, 0]);
-      if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
-        proj.fitExtent([[6, 6], [w - 6, h - 6]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
-      else proj.fitExtent([[4, 4], [w - 4, h - 4]], { type: "Sphere" });
+      if (loc) proj.fitExtent([[10, 10 + ins.t], [w - 10, h - 10 - ins.b]], { type: "FeatureCollection", features: W.feats.filter(f => f.c) }); // (the country's own parts: its neighbours are grey context)
+      else if (box) { const [[x0, y0], [x1, y1]] = box, mx = (x0 + x1) / 2 + (x1 < x0 ? 180 : 0);
+        proj.fitExtent([[6, 6 + ins.t], [w - 6, h - 6 - ins.b]], { type: "MultiPoint", coordinates: [[x0, y0], [x1, y0], [x1, y1], [x0, y1], [mx, y0], [mx, y1]] }); }
+      else proj.fitExtent([[4, 4 + ins.t], [w - 4, h - 4 - ins.b]], { type: "Sphere" });
       const path = this.path = d3.geoPath(proj);
       // zoom in until a degree of the earth is 40 px (16x for a continent; much more for the whole world, where at 16x
       // Rwanda is still only 35 px across)
       this.kmax = Math.max(16, Math.round(40 / (proj.scale() * Math.PI / 180)));
-      const svg = this.svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", "World map");
+      const svg = this.svg = d3.select(el).append("svg").attr("viewBox", `0 0 ${w} ${h}`).attr("role", "img").attr("aria-label", loc ? loc.label : "World map");
       const g = this.g = svg.append("g");
-      g.append("path").attr("d", path({ type: "Sphere" })).attr("fill", "var(--sea)");
+      if (loc) g.append("rect").attr("x", -w).attr("y", -h).attr("width", 3 * w).attr("height", 3 * h).attr("fill", "var(--sea)");
+      else g.append("path").attr("d", path({ type: "Sphere" })).attr("fill", "var(--sea)");
       const inPool = c => !!c && (!o.pool || o.pool.has(c.iso));
       this.inPool = inPool;
       const polys = W.feats.filter(f => f.geometry.type !== "Point");
@@ -218,10 +282,10 @@
         const xy = pt ? proj(c.feature.geometry.coordinates) : path.centroid(c.feature);
         if (!xy || !isFinite(xy[0])) continue;
         this.info.set(c, { xy, b, size, pt, eq });
-        if (inPool(c) && (pt || size < 24 * 16) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, pt, ring: pt || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
+        if (inPool(c) && (pt || size < 24 * 16 || eq < 6) && !UX.kids) this.small.push({ c, x: xy[0], y: xy[1], size, eq, pt, simple: !!o.simple, ring: pt || size < 6 || !!(c.info && c.info.area && c.info.area < SMALL_KM2) });
       }
       this.rings = g.selectAll("circle.ring").data(this.small).join("circle").attr("class", "ring")
-        .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", R).attr("data-iso", d => d.c.iso).style("display", d => (ringOn(d, 1) ? null : "none"));
+        .attr("cx", d => d.x).attr("cy", d => d.y).attr("r", o.simple ? 6 : R).attr("data-iso", d => d.c.iso).style("display", d => (ringOn(d, 1) ? null : "none"));
       this.clusterG = g.append("g");
       this.markG = g.append("g");
       this.recluster(1);
@@ -239,7 +303,7 @@
     onZoom(t) {
       this.t = t; this.g.attr("transform", t);
       const k = t.k;
-      this.rings.attr("r", R / k);
+      this.rings.attr("r", (this.o.simple ? 6 : R) / k);
       this.recluster(k);
       this.markG.selectAll("text").style("font-size", 13 / k + "px").style("stroke-width", 3 / k + "px");
     }
@@ -247,7 +311,7 @@
     // than CLUSTER_PX); a country that's been answered or hinted always keeps its own circle
     recluster(k) {
       let cl = this.small.filter(d => ringOn(d, k) && !this.cls(d.c)).map(d => ({ m: [d], x: d.x, y: d.y }));
-      if (k < this.kmax) for (;;) {
+      if (k < this.kmax && !this.o.simple) for (;;) {
         let best = null, bd = CLUSTER_PX / k;
         for (let i = 0; i < cl.length; i++) for (let j = i + 1; j < cl.length; j++) {
           const dd = Math.hypot(cl[i].x - cl[j].x, cl[i].y - cl[j].y);
@@ -272,10 +336,11 @@
       const x0 = d3.min(cl.m, d => d.x), x1 = d3.max(cl.m, d => d.x), y0 = d3.min(cl.m, d => d.y), y1 = d3.max(cl.m, d => d.y), pad = 70;
       let k = Math.min((this.w - 2 * pad) / Math.max(x1 - x0, 1e-6), (this.h - 2 * pad) / Math.max(y1 - y0, 1e-6));
       k = Math.min(this.kmax, Math.max(this.t.k * 2, k));
-      const t = d3.zoomIdentity.translate(this.w / 2 - (x0 + x1) / 2 * k, this.h / 2 - (y0 + y1) / 2 * k).scale(k);
+      const t = d3.zoomIdentity.translate(this.w / 2 - (x0 + x1) / 2 * k, this.cy() - (y0 + y1) / 2 * k).scale(k);
       this.svg.transition().duration(500).call(this.zoom.transform, t);
     }
     setRegion(region) { if (this.o.region === region) return; this.o.region = region; this.t = d3.zoomIdentity; this.state = {}; this.build(); }
+    cy() { return (this.h + this.ins.t - this.ins.b) / 2; } // (the middle of the part of the map not under a floating question)
     zoomBy(f) { this.svg.transition().duration(300).call(this.zoom.scaleBy, f); }
     // the screen position of a map point
     scr(xy) { return [xy[0] * this.t.k + this.t.x, xy[1] * this.t.k + this.t.y]; }
@@ -285,7 +350,7 @@
       const hit = e.target.dataset && e.target.dataset.iso ? this.W.byIso[e.target.dataset.iso] : null;
       const direct = hit && this.inPool(hit) ? hit : null;
       const pick = c => this.o.onPick && this.o.onPick(c);
-      const k = this.t.k, magnify = prefs.small === "magnify" && !(this.o.plain && this.o.plain());
+      const k = this.t.k, magnify = prefs.small === "magnify" && !this.o.simple && !(this.o.plain && this.o.plain());
       const dist = d => { const p = this.scr([d.x, d.y]); return Math.hypot(p[0] - sx, p[1] - sy); };
       if (hit && !direct) { if (this.o.onOff) this.o.onOff(hit); return; } // a greyed-out country, not in this game
       // children: the country under the finger, or a bright one just off it (their misses land close to the target:
@@ -384,7 +449,7 @@
       if (inf.b && inf.size > 0) { const [[x0, y0], [x1, y1]] = inf.b; k = Math.max(1, 0.5 / Math.max((x1 - x0) * pad / this.w, (y1 - y0) * pad / this.h)); }
       else k = this.kmax / 2;
       k = Math.min(k, Math.max(10, this.kmax * 0.6));
-      const t = d3.zoomIdentity.translate(this.w / 2 - inf.xy[0] * k, this.h / 2 - inf.xy[1] * k).scale(k);
+      const t = d3.zoomIdentity.translate(this.w / 2 - inf.xy[0] * k, this.cy() - inf.xy[1] * k).scale(k);
       this.svg.transition().duration(700).call(this.zoom.transform, t);
     }
     home() { this.svg.transition().duration(500).call(this.zoom.transform, d3.zoomIdentity); }
@@ -402,12 +467,14 @@
   const PEOPLE = [["Napoleon", "FRA"], ["Cleopatra", "EGY"], ["Mahatma Gandhi", "IND"], ["William Shakespeare", "GBR"], ["Frida Kahlo", "MEX"],
     ["Nelson Mandela", "ZAF"], ["Marie Curie", "POL"], ["Albert Einstein", "DEU"], ["Confucius", "CHN"], ["Simón Bolívar", "VEN"]];
   const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z]/g, "");
+  UX.norm = norm;
   UX.last = null;
   let G = null; // the game being played
   UX.play = async (cfg, replace) => {
     UX.last = cfg;
     const sec = $('section[data-screen="game"]');
-    const W = await UX.world();
+    const W = await UX.dataFor(cfg.mode === "continent" || cfg.mode === "history" ? "world" : cfg.region);
+    const noun = UX.noun(cfg.region), typed = ["name", "namecap", "nameflag"].includes(cfg.mode), shows = cfg.mode === "name" || cfg.mode === "namecap"; // (shows: the one to name is lit on the map)
     const kids = !!cfg.kids, n = cfg.n || (kids ? 3 : 5);
     let pool, asks;
     if (cfg.mode === "continent") {
@@ -418,7 +485,9 @@
       asks = PEOPLE.slice().sort(() => Math.random() - 0.5).slice(0, n).map(([who, iso]) => ({ kind: "history", who, c: W.byIso[iso], name: W.byIso[iso].name }));
       pool = new Set(W.list.map(c => c.iso));
     } else {
-      let cands = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!cfg.only || cfg.only.includes(c.iso)));
+      const needCap = cfg.mode === "capital" || cfg.mode === "namecap", needFlag = cfg.mode === "flag" || cfg.mode === "nameflag";
+      let cands = W.list.filter(c => c.feature && UX.inRegion(c, cfg.region) && (!cfg.only || cfg.only.includes(c.iso))
+        && (!needCap || (c.capitals && c.capitals[0])) && (!needFlag || !localOf(cfg.region) || c.flagSrc));
       if (cfg.big) cands = cands.filter(c => c.info && c.info.areaRank && c.info.areaRank <= cfg.big);
       pool = new Set((kids && cfg.big ? cands : W.list.filter(c => UX.inRegion(c, cfg.region))).map(c => c.iso)); // (kids: only the game's countries are bright)
       const order = cands.slice().sort(() => Math.random() - 0.5);
@@ -435,7 +504,7 @@
         <div class="ask"></div><div class="dots">${asks.map(() => "<i></i>").join("")}</div></div>
       <div class="mapzone"><div class="gm"></div><div class="coach" hidden></div></div>
       <div class="gamebtns"><button type="button" class="tbtn" data-hint>💡 Hint</button><button type="button" class="tbtn" data-skip>Skip ›</button></div>
-      ${cfg.mode === "name" ? `<div class="pad" style="margin-top:8px;display:flex;gap:8px"><input class="nameinput" placeholder="Type the country's name" style="flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:var(--panel);color:var(--fg)" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="tbtn" data-ok>OK</button></div>` : ""}`;
+      ${typed ? `<div class="pad" style="margin-top:8px;display:flex;gap:8px"><input class="nameinput" placeholder="${cfg.mode === "namecap" ? "Type the capital" : `Type the ${noun}'s name`}" style="flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);padding:0 12px;font:inherit;background:var(--panel);color:var(--fg)" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="button" class="tbtn" data-ok>OK</button></div>` : ""}`;
     const gm = sec.querySelector(".gm");
     if (replace) { UX.closeSheet(true); UX.go("game", true); } else UX.go("game");
     const map = new Map2(gm, { region: cfg.mode === "continent" || cfg.mode === "history" ? "world" : cfg.region, pool, onPick: c => answer(c), plain: () => G && G.first && G.q === 0, // (the teaching question: no close-up yet)
@@ -445,8 +514,9 @@
     const ask = sec.querySelector(".ask"), coach = sec.querySelector(".coach"), dots = [...sec.querySelectorAll(".dots i")];
     coach.onclick = () => { coach.hidden = true; }; // (a tap puts the tip away)
     let nudge = null, clock = null;
-    const sayAsk = a => a.kind === "capital" ? `Tap the country whose capital is ${a.c.capitals[0]}` : a.kind === "flag" ? "Tap the country with this flag"
-      : a.kind === "history" ? `Where was ${a.who} born? Tap the country` : a.kind === "continent" ? `Tap ${a.cont}` : a.kind === "name" ? "What is this country called? Type it below" : `Tap ${a.name} on the map`;
+    const sayAsk = a => a.kind === "capital" ? `Tap the ${noun} whose capital is ${a.c.capitals[0]}` : a.kind === "flag" ? `Tap the ${noun} with this flag`
+      : a.kind === "history" ? `Where was ${a.who} born? Tap the country` : a.kind === "continent" ? `Tap ${a.cont}` : a.kind === "name" ? `What is this ${noun} called? Type it below`
+      : a.kind === "namecap" ? `What is the capital of ${a.name}?` : a.kind === "nameflag" ? `Whose flag is this? Type the ${noun}` : `Tap ${a.name} on the map`;
     function say(t) { if (t && kids && prefs.sound) UX.speak(t); }
     function miss(icon, t) { if (G.busy) return; coach.hidden = false; coach.innerHTML = `<span>${icon}</span><span>${esc(t)}</span>`; say(t); }
     const kidsAsk = a => !kids ? sayAsk(a) : a.kind === "find" ? `Where is ${a.name}?` : a.kind === "flag" ? "Which country has this flag? Tap it!" : sayAsk(a);
@@ -457,12 +527,13 @@
     function setAsk() {
       const a = asks[G.q];
       if (perCont) { map.setRegion(regionOf(a.c)); sec.querySelector(".what span").textContent = "In " + UX.NAMES[regionOf(a.c)]; }
-      ask.className = "ask"; ask.innerHTML = (a.kind === "flag" ? `<img class="flagq" src="../../data/flags/${a.c.iso}.webp" alt="A flag">` : "") + esc(kidsAsk(a));
+      ask.className = "ask"; ask.innerHTML = (a.kind === "flag" || a.kind === "nameflag" ? `<img class="flagq" src="${UX.flagSrc(a.c)}" alt="A flag">` : "") + esc(kidsAsk(a));
       dots.forEach((d, i) => d.classList.toggle("now", i === G.q));
       coach.hidden = true;
-      if (a.kind === "name") { map.set(a.c, "sel"); map.flyTo(a.c, 4); const inp = sec.querySelector(".nameinput"); inp.value = ""; }
-      if (G.first && G.q === 0) { coach.hidden = false; coach.innerHTML = `<span>👆</span><span>${kids ? "Tap the right place on the map!" : a.kind === "name" ? "The yellow country is the one to name. Type its name and press OK." : "<b>Tap the country on the map.</b> Tiny countries have a circle. Tap a circle with a number to zoom in."}</span>`; }
+      if (typed) { if (shows) { map.set(a.c, "sel"); map.flyTo(a.c, 4); } const inp = sec.querySelector(".nameinput"); inp.value = ""; }
+      if (G.first && G.q === 0) { coach.hidden = false; coach.innerHTML = `<span>👆</span><span>${kids ? "Tap the right place on the map!" : a.kind === "name" ? `The yellow ${noun} is the one to name. Type its name and press OK.` : a.kind === "namecap" ? `The yellow ${noun} is the one. Type its capital and press OK.` : a.kind === "nameflag" ? `Type the ${noun} this flag belongs to, then press OK.` : `<b>Tap the ${noun} on the map.</b> Tiny ${noun === "country" ? "countries" : noun + "s"} have a circle. Tap a circle with a number to zoom in.`}</span>`; }
       say(kids ? kidsAsk(a) : "");
+      emit("ask", { a, q: G.q, n: asks.length, ask, sec });
       clearTimeout(nudge);
       nudge = setTimeout(() => { if (asks[G.q] !== a) return; const sub = a.c && a.c.info && a.c.info.sub; const where = !sub ? "" : a.kind === "find" ? `${a.name} is in ${sub}. ` : `It's in ${sub}. `;
         coach.hidden = false; coach.innerHTML = `<span>💡</span><span>${esc(kids ? `Look carefully! ${a.kind === "continent" ? "" : where}` : where)}${kids ? "" : "Pinch or tap <b>+</b> to zoom in, or tap <b>Hint</b>."}</span>`; say(kids ? "Look carefully!" : ""); }, 7000);
@@ -470,9 +541,9 @@
     if (prefs.timer && !kids) { const ck = sec.querySelector(".clock"); clock = setInterval(() => { if (G && G.map === map) { const s = Math.round((Date.now() - G.t0) / 1000); ck.textContent = `⏱ ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; } else clearInterval(clock); }, 500); }
     function next() { G.q++; if (G.q < asks.length) setAsk(); else finish(); }
     function finish() { clearTimeout(nudge); clearInterval(clock); localStorage.setItem("gqux2.played." + VERSION, "1"); UX.end(G); }
-    function answer(c, typed) {
+    function answer(c, good) {
       const a = asks[G.q]; if (!a || G.busy) return;
-      const ok = a.kind === "continent" ? (c.cont || []).includes(a.cont) : a.kind === "name" ? !!typed : c === a.c;
+      const ok = a.kind === "continent" ? (c.cont || []).includes(a.cont) : typed ? !!good : c === a.c;
       G.results.push({ a, got: c, ok, hinted: G.hinted }); G.hinted = false;
       dots[G.q].classList.add(ok ? "ok" : "no"); dots[G.q].textContent = ok ? "✓" : "✗";
       G.busy = true;
@@ -481,25 +552,29 @@
         if (!ok) map.set(c, "bad");
       } else {
         const target = a.c;
-        if (ok) { map.set(target, "good"); map.mark(target, "good", kids ? "✓ " + target.name : "✓"); }
+        if (ok) { map.set(target, "good"); map.mark(target, "good", kids || a.kind === "nameflag" ? "✓ " + target.name : "✓"); if (a.kind === "nameflag") map.flyTo(target); }
         else {
-          if (a.kind !== "name") { map.set(c, "bad"); map.mark(c, "bad", "✗"); }
-          setTimeout(() => { map.set(target, "good"); map.mark(target, "good", "✓ " + target.name); map.pulse(target); if (a.kind !== "name") map.flyTo(target); }, 500);
+          if (!typed) { map.set(c, "bad"); map.mark(c, "bad", "✗"); }
+          setTimeout(() => { map.set(target, "good"); map.mark(target, "good", "✓ " + target.name); map.pulse(target); if (!shows) map.flyTo(target); }, 500);
         }
       }
       ask.className = "ask " + (ok ? "ok" : "no");
-      ask.textContent = ok ? (kids ? "✓ Great job! ⭐" : `✓ Right: ${a.kind === "continent" ? a.cont : a.name}`) : a.kind === "name" ? `✗ It's ${a.name}` : (kids ? `✗ Good try! That was ${c.name}. ${a.name} is the ✓ one.` : `✗ That was ${c.name}. ${a.name} is marked ✓`);
+      const capOf = a.kind === "namecap" ? `${a.c.capitals[0]}, the capital of ${a.name}` : a.name;
+      ask.textContent = ok ? (kids ? "✓ Great job! ⭐" : `✓ Right: ${a.kind === "continent" ? a.cont : capOf}`) : typed ? `✗ It's ${capOf}` : (kids ? `✗ Good try! That was ${c.name}. ${a.name} is the ✓ one.` : `✗ That was ${c.name}. ${a.name} is marked ✓`);
       say(ask.textContent.replace(/[✓✗]/g, ""));
-      setTimeout(() => { G.busy = false; if (a.kind === "continent") map.clear(); if (a.kind !== "name") map.home(); next(); }, ok ? 1100 : 2600);
+      emit("answer", { ok, a, got: c, ask, sec, wait: ok ? 1100 : 2600 });
+      setTimeout(() => { G.busy = false; if (a.kind === "continent") map.clear(); if (!shows) map.home(); next(); }, ok ? 1100 : 2600);
     }
     G.answer = answer;
     sec.querySelector("[data-hint]").onclick = () => { const a = asks[G.q]; if (!a || !a.c) return; G.hinted = true; map.flyTo(a.c, 9); coach.hidden = false; coach.innerHTML = `<span>💡</span><span>It's somewhere here${a.c.info && a.c.info.sub ? ", in " + esc(a.c.info.sub) : ""}.</span>`; };
     sec.querySelector("[data-skip]").onclick = () => { const a = asks[G.q]; if (!a || G.busy) return; G.results.push({ a, got: null, ok: false, skipped: true }); dots[G.q].classList.add("no"); dots[G.q].textContent = "–";
       if (a.c) { map.set(a.c, "good"); map.mark(a.c, "good", "✓ " + a.name); map.pulse(a.c); map.flyTo(a.c); }
-      ask.className = "ask no"; ask.textContent = `Skipped: ${a.name}${a.c ? " is marked ✓" : ""}`; G.busy = true; setTimeout(() => { G.busy = false; map.home(); next(); }, 1800); };
+      ask.className = "ask no"; ask.textContent = `Skipped: ${a.name}${a.c ? " is marked ✓" : ""}`;
+      emit("answer", { ok: false, skipped: true, a, got: null, ask, sec, wait: 1800 });
+      G.busy = true; setTimeout(() => { G.busy = false; map.home(); next(); }, 1800); };
     const ok = sec.querySelector("[data-ok]");
     if (ok) { const inp = sec.querySelector(".nameinput");
-      const check = () => { const a = asks[G.q]; if (!a || !inp.value.trim()) return; const good = [a.c.name, ...(a.c.names || [])].some(x => norm(x) === norm(inp.value)); answer(good ? a.c : null, good); };
+      const check = () => { const a = asks[G.q]; if (!a || !inp.value.trim()) return; const good = (a.kind === "namecap" ? a.c.capitals || [] : [a.c.name, ...(a.c.names || [])]).some(x => norm(x) === norm(inp.value)); answer(good ? a.c : null, good); };
       ok.onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); }; }
     setAsk();
   };
@@ -510,9 +585,9 @@
   // ---------- the end of a game, review ----------
   UX.end = g => {
     const res = g.results, n = res.filter(r => r.ok).length, missed = res.filter(r => !r.ok && r.a.c);
-    const key = "gqux2.best." + VERSION + "." + (g.cfg.label || "") + "." + (g.cfg.region || ""), best = +localStorage.getItem(key) || 0, isBest = n > best;
+    const key = "gqux2.best." + VERSION + "." + (g.cfg.label || "") + "." + (g.cfg.region || ""), best = +localStorage.getItem(key) || 0, isBest = !g.demo && n > best;
     if (isBest) localStorage.setItem(key, n);
-    const plays = JSON.parse(localStorage.getItem("gqux2.plays." + VERSION) || "[]"); plays.push({ label: g.cfg.label, region: g.cfg.region, n, of: res.length, t: Date.now() }); localStorage.setItem("gqux2.plays." + VERSION, JSON.stringify(plays.slice(-50)));
+    if (!g.demo) { const plays = JSON.parse(localStorage.getItem("gqux2.plays." + VERSION) || "[]"); plays.push({ label: g.cfg.label, region: g.cfg.region, n, of: res.length, t: Date.now() }); localStorage.setItem("gqux2.plays." + VERSION, JSON.stringify(plays.slice(-50))); }
     const sec = $('section[data-screen="results"]');
     const praise = g.kids ? (n === res.length ? "Amazing! ⭐⭐⭐" : n ? "Well done! ⭐" : "Good try! Let's play again!")
       : n === res.length ? "Perfect!" + (isBest ? " New best 🎉" : "") : n ? `You found ${n}, and now you know where ${res.length - n} more ${res.length - n === 1 ? "is" : "are"}.${isBest ? " New best 🎉" : ""}` : "Now you know where they are: try them again.";
@@ -525,6 +600,7 @@
     prac.onclick = () => UX.play({ ...g.cfg, only: missed.map(r => r.a.c.iso), label: (g.cfg.label || "") + ": practice" });
     sec.querySelectorAll(".answers li").forEach(li => li.onclick = () => UX.review(g, +li.dataset.i));
     UX.go("results", true);
+    emit("end", { g, n, of: res.length, praise, isBest, missed, sec });
   };
   UX.review = async (g, i) => {
     const sec = $('section[data-screen="review"]'), box = sec.querySelector(".rvmap");
@@ -542,7 +618,7 @@
   const fmt = n => n >= 1e9 ? (n / 1e9).toFixed(1) + " billion" : n >= 1e6 ? (n / 1e6).toFixed(1) + " million" : n >= 1e3 ? Math.round(n / 1e3) + " thousand" : String(n);
   UX.card = (c, kids) => {
     const i = c.info || {};
-    const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2><img src="../../data/flags/${c.iso}.webp" alt="" style="height:26px;vertical-align:-4px;border-radius:3px;margin-right:6px">${esc(c.name)}</h2>
+    const s = UX.sheet(`<button type="button" class="x" data-x aria-label="Close">✕</button><h2><img src="${UX.flagSrc(c)}" alt="" style="height:26px;vertical-align:-4px;border-radius:3px;margin-right:6px">${esc(c.name)}</h2>
       <p style="margin:6px 0">${esc((c.cont || []).join(" and "))}${i.sub && !(c.cont || []).includes(i.sub) ? " · " + esc(i.sub) : ""}</p>
       <p style="margin:6px 0">Capital: <b>${esc(c.capitals[0] || "–")}</b>${i.pop ? ` · ${fmt(i.pop)} people` : ""}</p>
       ${kids ? `<button type="button" class="go ghost" data-say>🔊 Hear about ${esc(c.name)}</button>` : `<details class="adv" style="margin:0"><summary>More facts</summary><p>Area: ${i.area ? i.area.toLocaleString("en-GB") + " km²" : "–"}<br>Languages: ${esc((i.langs || []).join(", ") || "–")}<br>Currency: ${esc(i.currency || "–")}</p></details>`}`);
