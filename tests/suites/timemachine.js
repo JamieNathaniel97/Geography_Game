@@ -251,7 +251,7 @@ T.run(async () => {
   await TM().setYear(1900); await tapAt([78, 22]);
   const offers = [...$("lcFollow").children].map(b => b.textContent);
   T.check("India's card in 1900 offers the British Empire and the Raj", offers.includes("Follow British Empire") && offers.includes("Follow British Raj"), offers.join(", "));
-  $("lcFollow").children[1].click();
+  [...$("lcFollow").children].find(b => b.textContent === "Follow British Raj").click(); // (by name: the empire's story has a button here too)
   T.check("the card's button follows it", await T.until(() => TM().following && TM().following.name === "British Raj" && TM().playing, 8000) && TM().rows.every(q => TM().index.polities[q.p].n === "British Raj"));
   // leaving
   $("tmExit").click(); await W(500);

@@ -1800,14 +1800,54 @@
   ],
   "commercial": false
  },
+ "data/timelines/abbasid.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/achaemenid.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ae.json": {
   "sources": [
    "own"
   ],
   "commercial": false
  },
+ "data/timelines/akkadianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/alexander.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ar.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/assyrianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -1819,6 +1859,22 @@
   "commercial": false
  },
  "data/timelines/austriahungary.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/aztecempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/beninempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -1839,8 +1895,32 @@
   ],
   "commercial": false
  },
+ "data/timelines/britishempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/byzantium.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ca.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/carolingian.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -1883,6 +1963,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/comancheria.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/de.json": {
   "sources": [
    "own"
@@ -1917,7 +2005,31 @@
   ],
   "commercial": false
  },
+ "data/timelines/ethiopianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/frenchempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/germany.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ghanaempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -1932,6 +2044,30 @@
   ],
   "commercial": false
  },
+ "data/timelines/guptaempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/hanempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/holyromanempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/id.json": {
   "sources": [
    "naturalearth",
@@ -1941,6 +2077,14 @@
  },
  "data/timelines/in.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/incaempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -1967,6 +2111,30 @@
   ],
   "commercial": false
  },
+ "data/timelines/japaneseempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/khmerempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/kongoempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/korea.json": {
   "sources": [
    "naturalearth",
@@ -1974,7 +2142,55 @@
   ],
   "commercial": false
  },
+ "data/timelines/kushanempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/maliempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mauryaempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mingempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mongolempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/morocco.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mughalempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -1996,6 +2212,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/newkingdomegypt.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ng.json": {
   "sources": [
    "own"
@@ -2004,6 +2228,14 @@
  },
  "data/timelines/nl.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ottomanempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2018,6 +2250,14 @@
  },
  "data/timelines/paraguay.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/parthianempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2054,14 +2294,78 @@
   ],
   "commercial": false
  },
+ "data/timelines/portugueseempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/qingempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/romanempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ru.json": {
   "sources": [
    "own"
   ],
   "commercial": false
  },
+ "data/timelines/russianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/sa.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/safavidempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/sasanianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/seljukempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/songhaiempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -2081,6 +2385,22 @@
   ],
   "commercial": false
  },
+ "data/timelines/spanishempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/srivijaya.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/sudan.json": {
   "sources": [
    "naturalearth",
@@ -2088,8 +2408,24 @@
   ],
   "commercial": false
  },
+ "data/timelines/tangempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/thailand.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/timuridempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2105,6 +2441,14 @@
  },
  "data/timelines/ukireland.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/umayyad.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],

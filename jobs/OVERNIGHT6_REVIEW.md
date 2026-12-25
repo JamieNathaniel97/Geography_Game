@@ -747,8 +747,40 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
     and the Pilagá. "Mennonite farmers from Canada settle in the Chaco, home to Indigenous peoples" (1927). Not said:
     what became of them.
 
+**T3, the 43 empire stories (2026-12-25): not yet seen by the user.** The user's rule from T2 applies ("the sensitive
+wording is fine as long as it is accurate"). The captions' claims were checked against saved Wikipedia articles, in
+batches, by searching the articles for each fact; not every word on every holder's card. The ones to look at:
+
+- **Mass killing and persecution:** the Armenian genocide, "600,000 to 1.5 million" (Ottomans, 1915); the Dzungars (Qing);
+  Verden (Carolingians); the massacres at Isfahan, 1387 (Timurids: "tens of thousands"; sources give 70,000 to 200,000)
+  and Delhi, 1739 (Mughals); Nanjing, "at least tens of thousands, perhaps over 200,000", and women forced into army
+  brothels (Japan); Aztec sacrifice; the forced conversion of Persia to Shia Islam (Safavids).
+- **Colonial rule:** slavery in the British, French, Spanish, Portuguese, Kongo and Benin stories; the conquest of Algeria
+  ("hundreds of thousands") and its war of independence ("torture and terror"); forced labour in Portuguese Africa; Partition;
+  Italy's poison gas (Ethiopia, 1936).
+- **Land still argued over:** Western Sahara (Spain), Tibet (Qing), East Timor (Portugal), Eritrea (Ethiopia), Judah and Israel
+  (Assyria, 722 and 701 BC).
+- **Religion:** Karbala and the Sunni–Shia split (Umayyads); Kimpa Vita, burnt in 1706 for teaching that Jesus came from Kongo.
+- **Benin, 1897:** "a British party sets out though the oba has not agreed to a visit. Nearly all are killed or captured", then
+  "The palace is burnt, thousands of artworks are taken, and the oba is sent into exile".
+- **The Comanche:** both sides' violence is told: raids into Mexico (over 2,600 killed), the Council House Fight (about 35
+  Comanche killed), the bison slaughter, Palo Duro.
+
 ## Decisions to check
 
+- **T3, the empire stories: Cliopatria's shapes, corrected where they were plainly wrong.** Each story's file in
+  `tools/timelines/` says at the top what was changed and why. The larger changes: Bengal isn't Mughal until 1576; the Holy Roman
+  Empire from 1500 is put together from today's provinces (Cliopatria leaves out the big members' lands); New France's
+  claims are drawn by hand, and hatched; Egypt leaves Assyria by 645 BC, not 616; Persia holds Iraq from 1623 to 1638.
+- **T3: three empires have hand-drawn shapes,** as no dataset has them: Benin, Comanchería, and parts of Kongo and Akkad. Their
+  notes say "a guess". *Alternative:* no shape, only markers.
+- **T3: an empire's story shows neighbours only where the story needs them** (the Hittites at Kadesh, Palmyra and Gaul in Rome's).
+  Elsewhere the rest of the map is plain. *Alternative:* the whole time machine's map around it, which was hard to read.
+- **T3: some stories go on after the empire's end** where its people or its things are still in the news: the Benin Bronzes (2022) and
+  the Comanche Nation today.
+- **T3: the queue's file path, `data/stories/<empire id>.json`, isn't used.** They're in `data/timelines/` like all the other stories.
+- **T3: Portugal's 5.8 million** (enslaved people carried by Portuguese and Brazilian ships) is from slavevoyages.org's estimates
+  (5,848,266 of 12.5 million), as Wikipedia's article has no such total.
 - **The merge: "Timelines and stories" is a page of its own, opened from the top of Learn › History,** above the time
   machine's choices ([UX_PORT.md](UX_PORT.md) had planned Learn › History). *Alternative:* a fourth tile in Learn, or
   under the page's Start button.
@@ -2940,3 +2972,21 @@ like Peru's.
     or undecided, before); Thasos in the war was Bulgaria's zone, which the story doesn't draw.
   - **States with no land before (Czechoslovakia in 1918) fade in** rather than spread from a point, which looked like
     bubbles.
+
+### T3 The 43 empire stories (2026-12-25)
+
+Every empire on the time machine has a story now, opened from its card or from "Timelines and stories": 460 moments in all,
+7 (Ghana, Srivijaya) to 17 (Britain, the Ottomans) each, so about 35 to 90 seconds. Together they're 1.4 MB; the largest,
+Britain's, is 279 KB (the limit was 300).
+
+- **How they're made:** `tools/empirestory.py` lays an empire's shapes for all its moments over each other and cuts them into
+  the fewest pieces, so land changes hands and borders move, as in the countries' stories. Each story is a file in
+  `tools/timelines/`, which says what its shapes and facts come from.
+- **Checked:** the captions against Wikipedia articles read for this, and a figure or two elsewhere. Put right on the way, among others:
+  the French empire's size (11.5 million km², not 13.5) and the deaths at Isfahan in 1387.
+- **Tests:** the stories' own suite plays them all. `battle()` refuses a battle the app doesn't have. New in `tests/run.py`'s
+  file checks: every empire has exactly one story.
+- **Not done:** none has been seen on a phone, and the offline cache's version isn't bumped (that belongs to a release).
+- **Test results (the everyday set, all suites):** everything passes but one limit that was failing already: perf's startup, 1.02 to
+  1.09 s against a baseline of 0.78. The live version (v134) takes 1.15 to 1.19 on the same evening, so the baseline is out of date.
+- **One commit, not one every ten:** the lists, credits and manifest cover all 43 together.

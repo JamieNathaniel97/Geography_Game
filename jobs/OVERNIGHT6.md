@@ -88,11 +88,12 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       (v133 or later). Then redo the shapes of the 21 stories that stop short of the coast (all but the Philippines')
       with the `tools/coast.py` method, so no grey strips or grey islands are left (Jeju, Socotra, Saaremaa): see
       "Stories stop short of the coast" in [OVERNIGHT6_REVIEW.md](OVERNIGHT6_REVIEW.md).
-- [ ] **T3 Empire stories, the 43 existing empires** (the order in Timelines.md: Mongols first). Each gets its
+- [x] **T3 Empire stories, the 43 existing empires** (the order in Timelines.md: Mongols first). Each gets its
       keyframes (`data/stories/<empire id>.json`), using the time machine's Cliopatria shapes where they are good
       enough and hand-drawn, simplified keyframes where they're too coarse. The story has captions at key moments,
       H2 battles flashing where they happened, the capital moving, its peak, and its fall. It lasts 30–90 s. Tests:
       each story plays to the end with no errors, and every battle or person it links exists. Commit every 10.
+      *All 43 done on 2026-12-25 (the user: "start T3"). Not live, and not yet seen by the user: see "T3" in the review.*
 - [ ] **T4 World stories 1–24** (Timelines.md list). Commit every 5.
 - [ ] **T5 New empires (~70)**: a card in `tools/empires_facts.py`, with the same fields as the existing 43 (checked,
       rule 5), a Cliopatria link where one exists, and a story. Commit every 10.

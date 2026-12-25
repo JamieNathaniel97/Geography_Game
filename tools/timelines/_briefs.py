@@ -3,6 +3,552 @@ the map can be seen whole: what changed, in at most about 45 characters. One lin
 tools/build_timelines.py stops if a story's count doesn't match."""
 
 _T = {
+    "britishempire": """
+England claims Newfoundland
+Jamestown, the first lasting colony
+Sugar, tobacco and slavery
+Canada won from France
+The East India Company takes Bengal
+The United States breaks away
+Convicts sent to Australia
+Britain rules the seas
+Slavery abolished
+Rebellion in India; the Raj begins
+The Scramble for Africa
+The largest empire in history
+The dominions make their own laws
+India and Pakistan independent
+Suez, and Ghana's independence
+Most of Africa is free
+Hong Kong returned to China
+""",
+    "spanishempire": """
+Columbus reaches the Americas
+Spain and Portugal divide the world
+The Aztec Empire destroyed
+Silver at Potosí
+The Philippines colonised
+Portugal joined to Spain
+Epidemics empty the Americas
+The empire at its largest
+Spanish America rises up
+Most of the Americas independent
+Cuba and the Philippines lost
+Only land in Africa left
+Spain leaves the Sahara
+""",
+    "mughalempire": """
+Babur wins at Panipat
+Driven out by Sher Shah Suri
+Akbar, emperor at 13
+Akbar conquers the north
+Akbar's tolerance
+The Taj Mahal
+Near its largest under Aurangzeb
+Aurangzeb dies; governors break away
+Nadir Shah sacks Delhi
+The Marathas take over
+The British take Delhi
+The rebellion of 1857
+The last emperor sent away
+""",
+    "achaemenid": """
+Cyrus beats the Medes
+Lydia conquered
+Babylon taken
+Cambyses conquers Egypt
+Darius organises the empire
+Beaten at Marathon
+Xerxes invades Greece
+Egypt breaks away
+Egypt won back
+Alexander invades
+The empire falls
+""",
+    "hanempire": """
+Liu Bang founds the Han
+Emperor Wu's conquests
+Along the Silk Road
+A census: 57.7 million people
+Wang Mang takes the throne
+The Han restored
+The west again; paper
+The Yellow Turban rebellion
+Cao Cao stopped at Red Cliffs
+The Three Kingdoms
+""",
+    "tangempire": """
+The Tang take over
+Emperor Taizong
+The Eastern Turks beaten
+Far into Central Asia
+Goguryeo conquered
+Wu Zetian, emperor
+A golden age
+Beaten at Talas
+An Lushan's rebellion
+Huang Chao takes Chang'an
+The Tang fall
+""",
+    "mingempire": """
+The Mongols driven out
+Zheng He's fleets
+Beijing, the new capital
+The emperor captured at Tumu
+The Great Wall
+Silver for silk
+War in Korea
+The Manchus rise
+Rebels take Beijing
+The Qing take over
+The last Ming prince
+""",
+    "umayyad": """
+Muawiya rules from Damascus
+Husayn killed at Karbala
+The Dome of the Rock
+Into Spain and Sindh
+Constantinople holds out
+At its largest
+Beaten at Tours
+The Berbers rebel
+The Abbasids take over
+A prince escapes to Spain
+""",
+    "abbasid": """
+The Abbasids take power
+Tang China beaten at Talas
+Baghdad founded
+Harun al-Rashid
+A centre of learning
+Soldiers kill caliphs
+A rival caliphate
+The Buyids take Baghdad
+The Seljuks take over
+A small state again
+The Mongols destroy Baghdad
+""",
+    "byzantium": """
+The east on its own
+Justinian wins back the west
+At its largest; plague
+War with Persia
+Syria and Egypt lost
+Constantinople holds out
+Strong again under Basil II
+Beaten at Manzikert
+The First Crusade
+Crusaders sack Constantinople
+Constantinople won back
+Surrounded by the Ottomans
+Constantinople falls
+""",
+    "holyromanempire": """
+Otto I crowned emperor
+Canossa: emperor against pope
+Barbarossa beaten at Legnano
+No accepted king
+Seven electors
+Luther at Worms
+The Thirty Years' War
+The Peace of Westphalia
+Austria against Prussia
+The west bank lost to France
+The empire ends
+""",
+    "carolingian": """
+Charles Martel wins at Tours
+Pepin becomes king
+Italy conquered
+War on the Saxons
+Charlemagne crowned emperor
+Charlemagne dies
+Divided in three at Verdun
+One empire again; Vikings
+The empire breaks up
+""",
+    "ghanaempire": """
+The land of gold
+Gold for salt
+The Almoravids take a trading town
+A king dressed in gold
+Conquered, or not?
+The Sosso take over
+Part of Mali
+""",
+    "maliempire": """
+Sundiata founds Mali
+Gold and salt
+Mansa Musa's gold
+Timbuktu, a centre of learning
+Ibn Battuta's visit
+On a map in Majorca
+Timbuktu lost
+Songhai rises
+The capital looted
+Defeat at Djenné
+The empire breaks up
+""",
+    "songhaiempire": """
+Sunni Ali, king at Gao
+Timbuktu taken
+Djenné falls
+Askia Muhammad takes the throne
+A pilgrimage to Mecca
+Schools, books and trade
+At its height
+Moroccan guns win at Tondibi
+The empire falls apart
+""",
+    "mauryaempire": """
+Chandragupta takes power
+Land for 500 elephants
+Far to the south
+Ashoka conquers Kalinga
+Messages on rocks and pillars
+Buddhism spreads
+The empire shrinks
+The last Maurya king killed
+""",
+    "guptaempire": """
+A new power on the Ganges
+Samudragupta's conquests
+The time of Kalidasa
+To the west coast
+The Hunas driven back
+Aryabhata: the Earth spins
+The north-west lost
+The end; numbers that last
+""",
+    "kushanempire": """
+The Kushans unite the Yuezhi
+Into northern India
+King Kanishka
+Buddhism reaches China
+An art of many styles
+The west lost to Persia
+A small kingdom
+The Kushans gone
+""",
+    "parthianempire": """
+Arsaces takes Parthia
+Persia and Babylonia
+On the Silk Road
+The Romans crushed at Carrhae
+Through Syria to Jerusalem
+Peace with Augustus
+Trajan takes Ctesiphon
+Ctesiphon looted; plague
+The Sasanians take over
+""",
+    "sasanianempire": """
+Ardashir takes over
+A Roman emperor captured
+Julian killed
+Beaten by the Hephthalites
+Khosrow I, the reformer
+Yemen taken
+Jerusalem and Egypt taken
+All given back
+Beaten by the Arabs
+The last king murdered
+""",
+    "seljukempire": """
+Victory at Dandanaqan
+Tughril, sultan in Baghdad
+Victory at Manzikert
+At its largest
+Divided; Jerusalem lost
+Beaten at Qatwan
+Sanjar captured
+The end in Persia
+""",
+    "timuridempire": """
+Timur takes power
+Isfahan destroyed
+Delhi looted
+Victory at Ankara
+Timur dies
+Herat, and an observatory
+Ulugh Beg killed
+Herat's poets and painters
+The Uzbeks take over
+Babur founds a new empire
+""",
+    "safavidempire": """
+Ismail, shah at 14
+All of Persia, made Shia
+Beaten at Chaldiran
+Peace with the Ottomans
+Abbas I gives up land
+Isfahan, the new capital
+Hormuz and Baghdad taken
+A border that lasts
+Isfahan starved out
+Nader takes the throne
+""",
+    "khmerempire": """
+Jayavarman II, king of kings
+Angkor and its reservoirs
+To the west
+Angkor Wat
+Jayavarman VII
+A giant city
+A visitor from China
+Thai kingdoms rise
+Angkor falls
+""",
+    "srivijaya": """
+A monk's stop on the way
+Ruling the Strait of Malacca
+Borobudur
+Rich from trade
+The Cholas raid its ports
+Power moves to Jambi
+The end at Palembang
+""",
+    "portugueseempire": """
+Ceuta taken
+Round Africa to India
+Goa and Malacca
+Brazil, Japan and Macau
+Under Spain's king; sugar
+The Dutch attack
+Gold in Brazil
+The court sails to Rio
+Brazil independent
+Conquest inland in Africa
+Goa lost; wars in Africa
+Africa free
+Macau handed over
+""",
+    "frenchempire": """
+Québec founded
+Claims, and Saint-Domingue
+Canada lost
+Haiti free
+Algeria invaded
+French Indochina
+Across West Africa
+At its largest
+Defeat at Dien Bien Phu
+The Year of Africa
+Algeria independent
+Djibouti independent
+""",
+    "japaneseempire": """
+The emperor back in power
+Hokkaidō and Okinawa
+Taiwan taken
+Russia beaten
+Korea annexed
+Manchukuo, a puppet state
+War on China
+At its largest; Midway
+Suffering under its rule
+The atomic bombs
+Japan surrenders
+The empire ends
+""",
+    "ethiopianempire": """
+A new dynasty
+Amda Seyon's conquests
+Adal's great invasion
+Ahmad defeated
+Gondar, the new capital
+The Era of the Princes
+Tewodros II at Magdala
+Victory at Adwa
+The borders fixed
+Italy invades
+Haile Selassie returns
+Eritrea annexed
+The last emperor removed
+""",
+    "kongoempire": """
+Kongo begins
+The Portuguese arrive
+A Christian king
+Afonso protests to Portugal
+The Jaga, and Luanda
+Defeat at Mbwila
+Civil wars
+Kimpa Vita is burnt
+Divided by Europe
+The last king loses his title
+""",
+    "beninempire": """
+A city in the rainforest
+Ewuare the Great
+Trade with Portugal
+The Benin Bronzes
+At its height
+Civil war and slave trade
+A British party is attacked
+The British take the city
+A new oba
+Some bronzes come home
+""",
+    "akkadianempire": """
+Sargon becomes king
+He rules all of Sumer
+Up the Euphrates
+Enheduanna, the first known author
+Naram-Sin: at its largest
+Break-up and drought
+The Gutians take over
+Ur rises
+""",
+    "newkingdomegypt": """
+The Hyksos rule the north
+Ahmose joins Egypt together
+Hatshepsut, and the ships to Punt
+Thutmose III: at its largest
+Akhenaten and the Aten
+Ramesses II at Kadesh
+Peace with the Hittites
+The Sea Peoples
+The first strike on record
+Egypt splits in two
+""",
+    "assyrianempire": """
+A small kingdom on the Tigris
+A new capital, Kalhu
+A full-time army
+Damascus and Babylon fall
+The end of Israel
+Sennacherib in Judah
+Egypt conquered: at its largest
+A library in Nineveh
+Nineveh is destroyed
+The end, at Harran
+""",
+    "comancheria": """
+Horses, and a move south
+They drive out the Apache
+Peace with New Mexico
+Raids into Mexico
+The Council House Fight
+Smallpox and cholera
+A treaty and a reservation
+Palo Duro Canyon
+The last bands surrender
+The Comanche Nation today
+""",
+    "russianempire": """
+Peter the Great becomes emperor
+Catherine the Great annexes Crimea
+Poland divided up
+Napoleon invades
+Defeat in the Crimean War
+The serfs freed; a Pacific coast
+Alaska sold
+Central Asia conquered
+Japan wins; revolution at home
+The First World War
+The tsar falls
+""",
+    "alexander": """
+Alexander becomes king at 20
+Into Asia: victory at the Granicus
+Darius beaten at Issus
+The siege of Tyre
+Alexandria founded in Egypt
+Gaugamela: Persia's army broken
+Persepolis burned
+War in Central Asia
+India, then the army turns back
+Alexander dies in Babylon
+Split into rival kingdoms
+""",
+    "incaempire": """
+Pachacuti takes power in Cusco
+An empire around Cusco
+Topa Inca conquers Chimor
+From Quito to central Chile
+Disease and civil war
+Pizarro captures Atahualpa
+The Spanish take Cusco
+A last Inca state at Vilcabamba
+The last Inca ruler is executed
+""",
+    "aztecempire": """
+Three cities form an alliance
+South towards Oaxaca
+To the Gulf coast
+Tlaxcala and the Purépecha resist
+The Great Temple is enlarged
+As far as Soconusco
+Cortés enters Tenochtitlan
+Revolt, then smallpox
+Tenochtitlan falls
+""",
+    "ottomanempire": """
+Osman's small state
+Bursa, the first capital
+Victory at Kosovo
+Timur's victory at Ankara
+Constantinople falls
+Syria, Egypt and the holy cities
+Suleiman in Hungary
+From Hungary to Yemen
+The fleet destroyed at Lepanto
+Defeat at Vienna
+Hungary lost at Karlowitz
+Greece independent, Algiers invaded
+The Congress of Berlin
+Almost all of Europe lost
+War, and the Armenian genocide
+Defeat: the Arab lands lost
+The sultanate abolished
+""",
+    "qingempire": """
+The Qing take Beijing
+Conquest of the rest of China
+Taiwan comes under Qing rule
+Mongolia and Tibet under Qing rule
+Xinjiang conquered: the largest extent
+Britain takes Hong Kong Island
+The Taiping take Nanjing
+Russia takes land in the north-east
+Xinjiang won back
+Japan takes Taiwan
+The Boxers
+The last emperor abdicates
+""",
+    "mongolempire": """
+Genghis Khan unites the Mongols
+The Jin capital falls
+Khwarazm and its cities destroyed
+Genghis Khan dies
+The Jin dynasty ends
+Kyiv sacked
+Victories in Poland and Hungary
+Baghdad falls
+The Mamluks win at Ain Jalut
+Four khanates
+Kublai conquers Song China
+The Ilkhanate falls apart
+The Ming drive the Yuan out
+""",
+    "romanempire": """
+Augustus, the first emperor
+Three legions lost in Germany
+Claudius invades Britain
+Jerusalem taken
+The empire at its largest
+Hadrian secures the borders
+Citizenship for the freeborn
+The empire splits in three
+Aurelian reunites it
+A new capital: Constantinople
+Goths win at Adrianople
+Divided into west and east
+Visigoths sack Rome
+Vandals take Carthage
+Attila stopped in Gaul
+The last western emperor falls
+""",
     "austriahungary": """
 Austria and Hungary become a dual monarchy
 Occupies Bosnia and Herzegovina

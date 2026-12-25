@@ -210,6 +210,11 @@ def file_checks():
     ok = (ROOT / "credits.html").exists() and (ROOT / "credits.html").read_text(encoding="utf8") == build_credits.page()
     n_maps = len(build_credits.maps())
     out.append(("pass" if ok and n_maps > 60 else "fail", f"credits.html is up to date ({n_maps} country maps)" + ("" if ok else ": run python tools/build_credits.py")))
+    # every empire has its own story (OVERNIGHT6.md, T3), and every story marked "empire" belongs to one
+    empires = {e["id"] for e in json.loads((ROOT / "data" / "empires.json").read_text(encoding="utf8"))}
+    told = [x for t in json.loads((ROOT / "data" / "timelines" / "index.json").read_text(encoding="utf8"))["items"] if t["group"] == "empire" for x in t["subjects"]]
+    bad = sorted((empires - set(told)) | (set(told) - empires) | {x for x in told if told.count(x) > 1})
+    out.append(("pass" if not bad else "fail", f"data/timelines: each of the {len(empires)} empires has one story" + (f" (not: {', '.join(bad)})" if bad else "")))
     # a commercial build (--commercial) holds nothing non-commercial: checked on what's recorded as built that way
     rec = json.loads((ROOT / "data" / "sources.json").read_text(encoding="utf8")) if (ROOT / "data" / "sources.json").exists() else {}
     leaks = [f for f, r in rec.items() if r.get("commercial") and any(sources.SOURCES.get(k, ("", "", "nc"))[2] != "free" for k in r["sources"])]
