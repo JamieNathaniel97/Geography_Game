@@ -1,0 +1,154 @@
+"""Helpers for the world stories (Timelines.md, "C. World stories"; jobs/OVERNIGHT6.md T4).
+
+    route(points, at, ...)      a line that a ship or a people travels, for a story's ROUTES
+    whole(holder, codes, a, b)  today's countries as one holder, for a story's ISO table
+    merge(a, b, ...)            several ISO tables as one, each country's spans in order
+"""
+import functools
+import heapq
+import math
+
+import numpy as np
+import shapely
+
+import tlkit
+from empirestory import battle, cells, states, stop  # noqa: F401  (the stories take them from here)
+
+WORLD = "Borders: the app's world map (Natural Earth)."
+
+
+def _arc(a, b, step):
+    """Points along the shortest way between two places on the globe, `step` degrees apart (b included, a not)"""
+    r = math.radians
+    va, vb = [(math.cos(r(y)) * math.cos(r(x)), math.cos(r(y)) * math.sin(r(x)), math.sin(r(y))) for x, y in (a, b)]
+    w = math.acos(max(-1, min(1, sum(p * q for p, q in zip(va, vb)))))
+    n = max(1, math.ceil(math.degrees(w) / step))
+    out = []
+    for i in range(1, n + 1):
+        t = i / n
+        k0, k1 = (math.sin((1 - t) * w) / math.sin(w), math.sin(t * w) / math.sin(w)) if w > 1e-9 else (0, 1)
+        x, y, z = (k0 * p + k1 * q for p, q in zip(va, vb))
+        out.append((round(math.degrees(math.atan2(y, x)), 2), round(math.degrees(math.asin(max(-1, min(1, z)))), 2)))
+    return out
+
+
+@functools.cache
+def _land():
+    """The time machine's land (1:110m), 0.12 degrees smaller, so that a harbour isn't inland, and again 360 degrees to each side"""
+    g = tlkit.land110().buffer(-0.12)
+    return shapely.union_all([g, shapely.transform(g, lambda c: c + [360, 0]), shapely.transform(g, lambda c: c - [360, 0])])
+
+
+@functools.cache
+def _by_sea(a, b):
+    """The way from a to b (b included, a not) round the land: the cheapest over a grid of sea, where land costs 40 times as much (so a strait
+    the map doesn't show can still be passed), then without the grid's needless corners. Straight there if nothing's in the way."""
+    bx = b[0] + 360 * round((a[0] - b[0]) / 360)
+    land = shapely.clip_by_rect(_land(), min(a[0], bx) - 13, min(a[1], b[1]) - 13, max(a[0], bx) + 13, max(a[1], b[1]) + 13)
+    clear = lambda p, q: shapely.LineString([p, q]).intersection(land).length < 0.02
+    if clear(a, (bx, b[1])):
+        return [b]
+    big = max(abs(a[0] - bx), abs(a[1] - b[1]))
+    g = 0.25 if big < 25 else 0.5
+    m = 5 if big < 12 else 12
+    x0, x1, y0, y1 = min(a[0], bx) - m, max(a[0], bx) + m, max(-78, min(a[1], b[1]) - m), min(80, max(a[1], b[1]) + m)
+    nx, ny = int((x1 - x0) / g) + 1, int((y1 - y0) / g) + 1
+    X, Y = np.meshgrid(x0 + g * np.arange(nx), y0 + g * np.arange(ny))
+    near = land.buffer(0.35)
+    cost = np.where(shapely.contains_xy(land, X, Y), 40.0, np.where(shapely.contains_xy(near, X, Y), 2.0, 1.0))
+    at = lambda p: (round((p[1] - y0) / g), round((p[0] - x0) / g))
+    s, t = at(a), at((bx, b[1]))
+    kx = np.cos(np.radians(Y[:, 0]))
+    best, came, heap = {s: 0.0}, {}, [(0.0, s)]
+    while heap:
+        d, u = heapq.heappop(heap)
+        if u == t:
+            break
+        if d > best[u] + 1e-9:
+            continue
+        for i, j in ((0, 1), (1, 0), (0, -1), (-1, 0), (1, 1), (1, -1), (-1, 1), (-1, -1)):
+            v = (u[0] + i, u[1] + j)
+            if 0 <= v[0] < ny and 0 <= v[1] < nx:
+                e = d + math.hypot(i, j * kx[u[0]]) * (cost[u] + cost[v]) / 2
+                if e < best.get(v, 1e18):
+                    best[v], came[v] = e, u
+                    heapq.heappush(heap, (e, v))
+    way = [t]
+    while way[-1] != s:
+        way.append(came[way[-1]])
+    way = [a] + [(float(X[p]), float(Y[p])) for p in reversed(way[1:-1])] + [(bx, b[1])]
+    out, i = [], 0
+    while i < len(way) - 1:
+        j = next((k for k in range(min(len(way) - 1, i + 60), i + 1, -1) if clear(way[i], way[k])), i + 1)
+        out.append(way[j])
+        i = j
+    return [(round((x + 180) % 360 - 180, 2), round(y, 2)) for x, y in out[:-1]] + [b]
+
+
+def _rounded(way):
+    """The way (its legs, each a list of points) with its corners on the open sea rounded off: a corner within a degree of land stays"""
+    flat = [(i, p) for i, leg in enumerate(way) for p in leg]
+    land, out = _land(), [list(way[0])] + [[] for _ in way[1:]]
+    for (_, a), (i, p), (j, b) in zip(flat, flat[1:], flat[2:]):
+        ax, bx = (q[0] + 360 * round((p[0] - q[0]) / 360) for q in (a, b))
+        la, lb = math.hypot(ax - p[0], a[1] - p[1]), math.hypot(bx - p[0], b[1] - p[1])
+        r = min(7, la * 0.4, lb * 0.4)
+        if r < 0.5 or abs(p[1]) > 60 or land.distance(shapely.Point(p)) < 1:
+            out[i].append(p)
+            continue
+        u, v = (p[0] + (ax - p[0]) * r / la, p[1] + (a[1] - p[1]) * r / la), (p[0] + (bx - p[0]) * r / lb, p[1] + (b[1] - p[1]) * r / lb)
+        curve = [tuple((1 - t) ** 2 * u[k] + 2 * t * (1 - t) * p[k] + t * t * v[k] for k in (0, 1)) for t in (0, 0.2, 0.4, 0.6, 0.8, 1)]
+        if shapely.LineString(curve).intersects(land):
+            out[i].append(p)
+            continue
+        curve = [(round((x + 180) % 360 - 180, 2), round(y, 2)) for x, y in curve]
+        out[i] += curve[:4]
+        out[j] += curve[4:]
+    out[flat[-1][0]].append(flat[-1][1])
+    return out
+
+
+def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, step=2.5):
+    """points: [(lon, lat), ...] or [(lon, lat, year), ...], the places on the way. at: when it's travelled, [(year, how many of the
+    points it has reached by then), ...] (or just a year: all of it then). kind: "ship", "arrow" or "line" (what goes ahead of it). to: the
+    year it goes. name: its entry in the key. A ship finds its own way round the land between two points."""
+    pts, reach, d = [tuple(points[0][:2])], [0.0], 0.0
+    way = [[p[:2] for p in points[:1]]] + [_by_sea(a[:2], b[:2]) if kind == "ship" else [b[:2]] for a, b in zip(points, points[1:])]
+    if kind == "ship":
+        way = _rounded(way)
+    for before, leg in zip(way, way[1:]):
+        legs = before[-1:] + leg
+        for q in [q for p, r in zip(legs, legs[1:]) for q in _arc(p, r, step)]:
+            x0, y0, x1, y1 = map(math.radians, (*pts[-1], *q))
+            d += math.acos(max(-1, min(1, math.sin(y0) * math.sin(y1) + math.cos(y0) * math.cos(y1) * math.cos(x1 - x0))))
+            pts.append(q)
+        reach.append(d)
+    at = [(at, len(points))] if isinstance(at, (int, float)) else at
+    r = {"col": col, "kind": kind, "pts": [list(p) for p in pts], "at": [[y, round(reach[n - 1] / d, 4)] for y, n in at]}
+    if any(n < 1 or n > len(points) for _, n in at):
+        raise ValueError(f"route {name}: it has {len(points)} points, not {at}")
+    r.update({k: v for k, v in (("n", name), ("w", w), ("dash", dash), ("to", to)) if v})
+    return r
+
+
+def whole(holder, codes, a, b=None):
+    return {c: [(a, b, holder)] for c in (codes.split() if isinstance(codes, str) else codes)}
+
+
+def merge(*tables):
+    out = {}
+    for t in tables:
+        for c, held in t.items():
+            out.setdefault(c, []).extend(held)
+    for c, held in out.items():
+        held.sort(key=lambda h: h[0])
+        for (a, b, h), (a2, _, h2) in zip(held, held[1:]):
+            if b is None or b > a2:
+                raise ValueError(f"{c}: {h} until {b} and {h2} from {a2} overlap")
+    return out
+
+
+def discs(places, r=0.35):
+    """Small round spots, for places too small to have a shape of their own on the map"""
+    import shapely
+    return tlkit.union(*[shapely.Point(p).buffer(r, quad_segs=6) for p in places])

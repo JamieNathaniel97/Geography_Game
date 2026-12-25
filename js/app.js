@@ -1045,7 +1045,7 @@
     } else if (mode === "explore" && GG.tmOn) { // the time machine (js/timemachine.js)
       $("eyebrow").textContent = "History";
       t.textContent = GG.Timelines.story.on ? GG.Timelines.story.data.title : "Time machine"; // (a story: its name)
-      $("score").textContent = "Tap a state or empire to learn about it.";
+      $("score").textContent = GG.Timelines.story.on && !GG.Timelines.story.data.pieces.length ? "Press Play, or use the arrows." : "Tap a state or empire to learn about it."; // (a story of routes only has nothing to tap)
     } else if (mode === "explore") {
       $("eyebrow").textContent = "Learning mode" + where;
       t.textContent = title("tapAny", `Tap any ${noun()}`);

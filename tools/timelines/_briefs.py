@@ -435,6 +435,80 @@ Palo Duro Canyon
 The last bands surrender
 The Comanche Nation today
 """,
+    "scramble": """
+Africa rules itself, mostly
+Tunisia and Egypt taken
+The Berlin Conference
+Borders drawn from far away
+Ethiopia beats Italy at Adwa
+A race that meets at Fashoda
+The Boer War
+Genocide in South West Africa
+The horror of Leopold's Congo
+Libya and Morocco
+Only two independent countries
+""",
+    "decolonisation": """
+Empires at the end of the war
+India and Pakistan
+Indonesia, Burma, the Philippines
+Indochina, and Bandung
+Ghana leads the way
+The Year of Africa
+Algeria
+Britain's African colonies
+The Gulf, and many islands
+Portugal's colonies
+Zimbabwe
+Namibia
+Hong Kong, Macau, and what's left
+""",
+    "exploration": """
+Zheng He sails west
+Seven voyages, as far as Africa
+Dias rounds Africa
+Columbus reaches the Americas
+Cabot reaches Newfoundland
+Da Gama reaches India
+Magellan finds a strait
+Across the Pacific
+Round the world
+Tasman in New Zealand
+Cook maps the South Pacific
+Cook in the far south
+Cook in the north
+One map, at a cost
+""",
+    "endofussr": """
+Communist rule in 1989
+Two million people hold hands
+The Berlin Wall opens
+Romania's revolution
+Lithuania goes, Germany unites
+Slovenia and Croatia leave
+A coup fails in Moscow
+The end of the Soviet Union
+War in Bosnia
+Czechoslovakia splits in peace
+Srebrenica and Dayton
+War in Kosovo
+Montenegro and Kosovo
+""",
+    "coldwar": """
+Two sides after the war
+The Berlin airlift
+NATO
+China and Korea
+The Warsaw Pact
+The Berlin Wall
+Neither side
+Thirteen days in Cuba
+Tanks in Prague
+Vietnam
+Afghanistan
+The wall opens
+The end of the Cold War
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

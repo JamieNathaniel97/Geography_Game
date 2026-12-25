@@ -106,6 +106,41 @@ T.run(async () => {
   }
   if (times) T.info(`stories: the slowest story layer drew in ${worstAll.toFixed(1)} ms, the slowest whole frame in ${frameAll.toFixed(1)} ms`);
   if (timing) return;
+  // the world stories (Timelines.md, C): who has a place at a moment, by a tap on it
+  const WORLD = {
+    scramble: [[1880, [4.5, 13.0], "African states"], [1896.2, [38.7, 9.0], "Ethiopia"], [1914, [15.3, -4.6], "Congo Free State, then Belgian Congo"], [1914, [39.0, -6.0], "Germany"]],
+    decolonisation: [[1947.62, [77.0, 28.0], "Independent since 1945"], [1947.62, [106.9, -6.6], "Ruled by the Netherlands"], [1960.92, [3.0, 34.0], "Ruled by France"], [1962.6, [3.0, 34.0], "Independent since 1945"]],
+    endofussr: [[1989.65, [24.0, 56.8], "Soviet Union"], [1991.99, [24.0, 56.8], "Newly independent countries"], [1989.65, [13.0, 51.5], "Other communist states of eastern Europe"], [1990.76, [13.0, 51.5], "Germany"]],
+    coldwar: [[1955.4, [10.0, 50.0], "NATO (from 1949)"], [1955.4, [13.0, 51.5], "Soviet Union and its allies (the Warsaw Pact, 1955–1991)"], [1961.7, [78.0, 22.0], "Non-Aligned Movement (from 1961)"]],
+  };
+  for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
+    await TL.story.start(id, { play: false });
+    for (const [y, ll, n] of WORLD[id]) {
+      TL.story.go(TL.story.data.stops.findIndex(s => s.y === y), "jump");
+      await T.until(() => GG.TimeMachine.year === Math.floor(y), 5000); await T.W(300);
+      main.lookAt(ll[0], ll[1], 20, false); await T.W(400);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      T.eq(`${id}, ${y}: ${ll}`, T.card(), n); $("lcClose").click(); await T.W(150);
+    }
+    TL.story.stop(); await T.W(200);
+  }
+  // the ships' routes: as far as they've come at a moment, drawn, sailed when it's stepped to, and named in the key
+  if (items.some(i => i.id === "exploration")) {
+    await TL.story.start("exploration", { play: false });
+    const S = TL.story, at = y => S.data.stops.findIndex(s => s.y === y), key = () => [...$("stLegend").querySelectorAll(".stchip")].map(e => e.textContent).join("|");
+    S.go(at(1407), "jump"); await T.until(() => GG.TimeMachine.year === 1407, 5000); await T.W(300);
+    T.check("routes: Zheng He's first voyage is done in 1407, and Columbus hasn't left", S.sailed("zheng1") === 1 && S.sailed("columbus") === 0);
+    T.eq("routes: …only its name is in the key", key(), "Zheng He, 1405–1433");
+    S.go(at(1521.32), "jump"); await T.until(() => GG.TimeMachine.year === 1521, 5000); await T.W(300);
+    T.eq("routes: with many voyages past, the key has the one under way", key(), "Magellan and Elcano, 1519–1522");
+    const orange = () => { const c = document.createElement("canvas"); c.width = main.canvas.width; c.height = main.canvas.height; const x = c.getContext("2d"); x.drawImage(main.canvas, 0, 0); const d = x.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] > 190 && d[i + 1] > 90 && d[i + 1] < 150 && d[i + 2] < 90) n++; return n; };
+    if (main.canvas) { const n = orange(); T.check("routes: …and its line is on the map", n > 200, n); }
+    S.go(at(1522.7), "step");
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) T.info("routes: no movement (reduced motion)");
+    else T.check("routes: stepping on, the ship sails", await T.until(() => S.sailing, 6000));
+    T.check("routes: …and arrives", (await T.until(() => !S.sailing && S.shown === at(1522.7), 9000)) && S.sailed("elcano") === 1);
+    S.stop(); await T.W(200);
+  }
   // China's story: some of its lands' holders, tapped at their moments (the card names the holder)
   if (items.some(i => i.id === "china")) {
     await TL.story.start("china", { play: false });

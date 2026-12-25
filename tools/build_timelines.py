@@ -51,6 +51,10 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                   caption), "m": [(kind, lon, lat, label)] markers}]. A year may have a fraction (1945.6, August 1945)
                   so that two moments in one year can differ: the time machine shows the whole year, and the story's
                   states and flags follow the fraction (holders' "from"/"to" and flag years may have fractions too)
+          ISO     (optional) {ISO3 or "T-...": [(from, to, holder), ...]}: today's countries, whole, from the one file every such story
+                  shares (data/story-world.json, tools/build_story_world.py)
+          ROUTES  (optional) {key: route(...)} (tools/worldstory.py): lines that ships or people travel, moment by moment
+          a holder with "soft": True is an area with no real border (a faith, a plague): it thins out at its edge
           CONTEXT False to leave the world's other states out (default: drawn faint behind)
           ISLANDS (optional) {(lon, lat) or (west, south, east, north): piece id, a list, or None}: whose an island is that
                   wasn't with the nearest coast; STRIPS True to clear strips of others' coasts (tools/storycoast.py, which
@@ -76,6 +80,10 @@ from timelines._briefs import BRIEFS  # noqa: E402
 OUT = ROOT / "data" / "timelines"
 MODS = ROOT / "tools" / "timelines"
 MARKERS = {"battle", "capital", "city", "whiteflag", "radiation", "treaty", "crown", "ship", "label", "flag", "star", "wall"}
+
+
+def world_ids():
+    return {f["id"] for f in geopack.load(ROOT / "data" / "story-world.json")["features"]}
 
 
 def stop_list(m):
@@ -134,6 +142,17 @@ def check(m, d):
             for h in f["properties"]["held"]:
                 if len(h) > 2 and h[2] not in H:
                     errs.append(f"piece {f['id']}: unknown holder {h[2]}")
+        for a3, held in d.get("iso", {}).items():
+            if a3 not in world_ids():
+                errs.append(f"no country {a3} in data/story-world.json")
+            for h in held:
+                if h[2] not in H:
+                    errs.append(f"{a3}: unknown holder {h[2]}")
+            if [h[0] for h in held] != sorted(h[0] for h in held):
+                errs.append(f"{a3}: years out of order")
+        for k, r in d.get("routes", {}).items():
+            if not any(any(s["y"] >= a for s in d["stops"]) for a, _ in r["at"]):
+                errs.append(f"route {k} is never travelled")
         for p in d.get("pol", []):
             if p[1] not in H:
                 errs.append(f"polity {p[0]}: unknown holder {p[1]}")
@@ -170,11 +189,15 @@ def build(tid):
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
         if m.KIND == "story":
-            pieces = storycoast.reach(pieces, getattr(m, "ISLANDS", None), getattr(m, "STRIPS", False))[0]
+            pieces = storycoast.reach(pieces, getattr(m, "ISLANDS", None), getattr(m, "STRIPS", False))[0] if pieces else []
             for s, b in zip(d["stops"], BRIEFS.get(tid, []), strict=True):
                 s["b"] = b
         if pieces:
             d["pieces"] = {"type": "FeatureCollection", "features": pieces}
+        if hasattr(m, "ISO"):
+            d["iso"] = {k: [list(h) for h in v] for k, v in m.ISO.items()}
+        if hasattr(m, "ROUTES"):
+            d["routes"] = m.ROUTES
         if hasattr(m, "POL"):
             d["pol"] = [list(p) for p in m.POL]
         if hasattr(m, "today"):

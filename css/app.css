@@ -365,6 +365,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .stlegend:empty { display: none; }
 .stchip { display: inline-flex; align-items: center; gap: 4px; }
 .stchip i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; }
+.stchip i.stline { width: 14px; height: 4px; border-radius: 2px; }
 .stchip img { height: 11px; width: auto; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .stcap .stflag, .tllabel .stflag { height: 15px; width: auto; vertical-align: -2px; margin-right: 6px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); }
 .flagcredit { font-size: 11px; color: var(--muted); margin: 6px 0 0; }

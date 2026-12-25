@@ -1794,6 +1794,12 @@
   ],
   "commercial": false
  },
+ "data/story-world.json": {
+  "sources": [
+   "naturalearth"
+  ],
+  "commercial": false
+ },
  "data/straits-game.json": {
   "sources": [
    "naturalearth"
@@ -1955,6 +1961,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/coldwar.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/colombia.json": {
   "sources": [
    "cliopatria",
@@ -1977,9 +1990,23 @@
   ],
   "commercial": false
  },
+ "data/timelines/decolonisation.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/egypt.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/endofussr.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],
@@ -2008,6 +2035,13 @@
  "data/timelines/ethiopianempire.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/exploration.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],
@@ -2347,6 +2381,14 @@
   "commercial": false
  },
  "data/timelines/sasanianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/scramble.json": {
   "sources": [
    "cliopatria",
    "naturalearth",

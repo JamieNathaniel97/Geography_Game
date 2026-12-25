@@ -2990,3 +2990,19 @@ Britain's, is 279 KB (the limit was 300).
 - **Test results (the everyday set, all suites):** everything passes but one limit that was failing already: perf's startup, 1.02 to
   1.09 s against a baseline of 0.78. The live version (v134) takes 1.15 to 1.19 on the same evening, so the baseline is out of date.
 - **One commit, not one every ten:** the lists, credits and manifest cover all 43 together.
+
+### T4 World stories (2026-12-25 on)
+
+- **New in the player** (`js/timelines.js`): routes that ships or peoples travel, drawn as they go, with their names in the key; soft-edged areas for
+  spreads with no sharp border; today's countries from one shared file (`data/story-world.json`, 242 KB), so a story of many countries
+  is only 10 to 20 KB. `tools/worldstory.py` makes them, and finds a ship's way round the land by itself. A very wide view now shows the
+  globe as big as fits, for every story.
+- **Stories 1 to 5:** the Scramble for Africa; Decolonisation; the end of the USSR and Yugoslavia; the Cold War; the Age of Exploration.
+  All their checks pass, with taps on 15 places and the ships' movement among them.
+- **Decisions to check:**
+  - **The Scramble's 1880 map leaves much of Africa blank**, with a note that smaller states and peoples lived there. The alternative is one colour for all
+    African land.
+  - **Decolonisation draws colonies as today's countries**, and starts in 1945. A country is green from its independence day.
+  - **The Cold War gives a country one colour.** Cuba and Vietnam are Non-Aligned from the year they joined, though they were close to
+    the Soviet Union. The alternative is striping them.
+  - **A Soviet republic turns green when it declared independence**, except the Baltic states: when they were recognised (September 1991).
