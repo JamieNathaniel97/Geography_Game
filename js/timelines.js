@@ -910,7 +910,7 @@
     S.T = prep(t); S.i = S.at = 0; S.names = null; S.onExit = opts.onExit || null; S.from = opts.from || ""; // (from: "list" or "card", js/app.js; an empire's own chip gives none)
     TM.setStory({ key, paint, draw, tap, muted: t.context !== false });
     // (its name goes in the box at the top, and its sources in the time machine's credit, which folds away to the ⓘ)
-    S.before = [["target", t.title], ["tmCredit", t.credit]].filter(([, x]) => x).map(([id, x]) => { const was = $(id).textContent; $(id).textContent = x; return [id, was]; });
+    S.before = [["target", t.title], ["score", S.T.pieces.length ? "" : "Press Play, or use the arrows."], ["tmCredit", t.credit]].filter(([, x]) => x).map(([id, x]) => { const was = $(id).textContent; $(id).textContent = x; return [id, was]; });
     $("stRange").max = t.stops.length - 1;
     $("stBar").hidden = false;
     $("mapwrap").classList.add("hasst");

@@ -3021,3 +3021,10 @@ Britain's, is 279 KB (the limit was 300).
   - **Patagonia, and most of North America beyond the colonies, is left blank:** Native peoples still held it.
   - **The Crusades are only those to the eastern Mediterranean.** The alternative is adding Spain, the Baltic and the Cathars.
   - **Europe 1919 puts the winners who gained land in one colour.** Britain and Albania, which hardly changed, have none.
+- **Stories 16 to 20:** the partition of India; the settling of the Pacific; the Bantu expansion; the European Union; NATO.
+- **Decisions to check (16 to 20):**
+  - **Partition: of 565 princely states only Kashmir, Hyderabad and Junagadh are drawn apart.** Kashmir is shown as each side administers it, hatched, and the
+    caption says that both countries claim it. The deaths are given as a range, 200,000 to 2 million.
+  - **The Bantu expansion's areas are drawn by hand and very approximate.** When and how it happened is still debated, and the note says so.
+  - **The EU draws West Germany's join in 1958, and the east's in 1990.** French Algeria, inside the Community until 1962, is left out.
+  - **NATO gives both sides' reasons for its growth:** the new members say it keeps them safe, Russia says it threatens it. The alternative is dates only.

@@ -1888,6 +1888,12 @@
   ],
   "commercial": false
  },
+ "data/timelines/bantu.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/beninempire.json": {
   "sources": [
    "cliopatria",
@@ -2072,6 +2078,13 @@
  "data/timelines/europe1919.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/europeanunion.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],
@@ -2283,6 +2296,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/nato.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/newkingdomegypt.json": {
   "sources": [
    "cliopatria",
@@ -2334,6 +2354,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/partitionofindia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/peru.json": {
   "sources": [
    "geoboundaries",
@@ -2361,6 +2389,12 @@
   "sources": [
    "cliopatria",
    "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/polynesia.json": {
+  "sources": [
    "own"
   ],
   "commercial": false

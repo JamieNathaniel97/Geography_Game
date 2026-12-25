@@ -628,6 +628,62 @@ Freedom from Russia
 Turkey's new treaty
 A new map, and new anger
 """,
+    "partitionofindia": """
+Britain will leave
+A plan, and ten weeks
+Two new countries
+A border through homes
+A terrible autumn
+Kashmir at war
+Gandhi is killed
+Hyderabad, and a ceasefire
+Bangladesh
+""",
+    "polynesia": """
+From Taiwan
+To New Guinea
+The Lapita people
+A long pause
+East again
+Hawaii and Rapa Nui
+New Zealand, the last big land
+Sweet potatoes, and the Chathams
+Hōkūleʻa shows how
+""",
+    "bantu": """
+The homeland
+Into the rainforest
+Angola and the Great Lakes
+Millet, cattle and iron
+South Africa
+Swahili towns, Great Zimbabwe
+350 million speakers
+""",
+    "europeanunion": """
+Coal, steel and peace
+The Treaty of Rome
+Britain, Ireland and Denmark
+Greece, Spain and Portugal
+The European Union
+Borders without passports
+The euro
+Ten at once
+28 members
+Brexit
+27 members
+""",
+    "nato": """
+Twelve countries
+Greece and Turkey
+Two alliances
+Spain
+The Warsaw Pact ends
+Three from the other side
+11 September
+Seven more
+The Balkans
+Finland and Sweden
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

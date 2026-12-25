@@ -121,6 +121,10 @@ T.run(async () => {
     vikings: [[793.5, [9.5, 56.0], "The Vikings' homelands"], [930, [-19.0, 65.0], "Settled or ruled by Norse people"]],
     crusades: [[1187.85, [31.0, 28.0], "Ayyubid Sultanate"], [1250.5, [31.0, 28.0], "Mamluk Sultanate"]],
     europe1919: [[1914.5, [19.0, 47.5], "Austria-Hungary"], [1919.75, [14.4, 49.8], "New countries"], [1920.65, [44.0, 33.0], "Mandates: ruled by Britain and France for the League of Nations"]],
+    partitionofindia: [[1946.65, [79.0, 23.0], "British India"], [1947.63, [78.3, 17.4], "Princely states that hadn't chosen in August 1947"], [1947.63, [90.0, 24.3], "Pakistan"], [1971.97, [90.0, 24.3], "Bangladesh"]],
+    bantu: [[2015, [28.0, -5.0], "Where Bantu languages were spoken, very roughly"]],
+    europeanunion: [[1973.1, [-1.5, 52.5], "Members of the European Communities, then the EU"], [2020.1, [-1.5, 52.5], "Left"]],
+    nato: [[1955.4, [19.5, 52.0], "Warsaw Pact"], [1999.3, [19.5, 52.0], "Joined since 1990"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });
@@ -136,6 +140,7 @@ T.run(async () => {
   // the ships' routes: as far as they've come at a moment, drawn, sailed when it's stepped to, and named in the key
   if (items.some(i => i.id === "exploration")) {
     await TL.story.start("exploration", { play: false });
+    T.eq("a story of routes only: the line under its name says what to press", $("score").textContent, "Press Play, or use the arrows.");
     const S = TL.story, at = y => S.data.stops.findIndex(s => s.y === y), key = () => [...$("stLegend").querySelectorAll(".stchip")].map(e => e.textContent).join("|");
     S.go(at(1407), "jump"); await T.until(() => GG.TimeMachine.year === 1407, 5000); await T.W(300);
     T.check("routes: Zheng He's first voyage is done in 1407, and Columbus hasn't left", S.sailed("zheng1") === 1 && S.sailed("columbus") === 0);
