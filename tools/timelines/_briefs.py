@@ -567,6 +567,67 @@ Against the law, but going on
 12.5 million people
 Slavery ends at last
 """,
+    "americas": """
+Kings across the ocean
+The United States
+Haiti
+Uprisings from Mexico to Argentina
+San Martín frees Chile
+Bolívar frees Colombia
+1821: Mexico to Peru
+Brazil has an emperor
+Ayacucho, and Bolivia
+New countries, old wrongs
+Cuba, Spain and the USA
+Cuba is independent
+""",
+    "westernrome": """
+The Goths at the Danube
+A Roman army destroyed
+One empire becomes two
+Across the Rhine
+The sack of Rome
+To Gaul and to Africa
+Carthage is lost
+Attila the Hun
+Rome is robbed again
+The last emperor in the west
+""",
+    "vikings": """
+Lindisfarne
+Dublin and Paris
+East along the rivers
+The Danelaw
+Kyiv and Constantinople
+Iceland and Normandy
+Greenland
+North America
+Cnut's three kingdoms
+1066
+""",
+    "crusades": """
+The pope's call
+Murder in the Rhineland
+Jerusalem taken
+The Second Crusade fails
+Saladin takes Jerusalem
+Richard and Saladin
+Constantinople looted
+Jerusalem by treaty
+A king taken prisoner
+The fall of Acre
+""",
+    "europe1919": """
+Empires in 1914
+The war ends
+The Treaty of Versailles
+Austria-Hungary is gone
+Trianon
+The Ottomans' Arab lands
+Freedom from Russia
+Turkey's new treaty
+A new map, and new anger
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

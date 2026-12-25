@@ -3015,3 +3015,9 @@ Britain's, is 279 KB (the limit was 300).
   - **The Black Death leaves out Asia**, where its path is disputed.
   - **The slave trade's lines are as wide as the numbers were large, roughly.** The figures are the Trans-Atlantic Slave Trade Database's, by way of
     Wikipedia, PBS and Emory University, as its own table couldn't be read by a script.
+- **Stories 11 to 15:** the independence of the Americas; the fall of Rome in the west; the Vikings; the Crusades; Europe in 1914 and 1919.
+- **Decisions to check (11 to 15):**
+  - **A country in the Americas turns green when it was free in fact** (Peru in 1824), not when it declared it (1821). The captions give both.
+  - **Patagonia, and most of North America beyond the colonies, is left blank:** Native peoples still held it.
+  - **The Crusades are only those to the eastern Mediterranean.** The alternative is adding Spain, the Baltic and the Cathars.
+  - **Europe 1919 puts the winners who gained land in one colour.** Britain and Albania, which hardly changed, have none.

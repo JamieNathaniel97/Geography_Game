@@ -1844,6 +1844,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/americas.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ar.json": {
   "sources": [
    "own"
@@ -1998,6 +2006,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/crusades.json": {
+  "sources": [
+   "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/de.json": {
   "sources": [
    "own"
@@ -2047,6 +2062,14 @@
   "commercial": false
  },
  "data/timelines/ethiopianempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/europe1919.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2547,6 +2570,20 @@
  "data/timelines/vietnam.json": {
   "sources": [
    "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/vikings.json": {
+  "sources": [
+   "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/westernrome.json": {
+  "sources": [
+   "cliopatria",
    "own"
   ],
   "commercial": false

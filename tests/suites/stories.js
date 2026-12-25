@@ -116,6 +116,11 @@ T.run(async () => {
     christianitybuddhism: [[-240, [78.0, 22.0], "Buddhism, roughly"], [2020, [20.0, 0.0], "Christianity, roughly"]],
     blackdeath: [[1348.5, [11.5, 43.5], "Reached by the plague, roughly"]],
     silkroads: [[100, [2.0, 47.0], "Rome, later Byzantium"], [1275.5, [100.0, 45.0], "Mongol empires"]],
+    americas: [[1775.3, [-76.0, 41.0], "Ruled by Britain"], [1804, [-72.3, 19.0], "Independent countries"], [1822.7, [-50.0, -12.0], "Independent countries"], [1898.97, [-78.5, 21.6], "Under the United States"]],
+    westernrome: [[376.5, [2.5, 47.0], "Western Roman Empire"], [452.6, [20.5, 47.0], "Huns, and the peoples they ruled"], [476.7, [11.5, 43.5], "Italy under Odoacer"]],
+    vikings: [[793.5, [9.5, 56.0], "The Vikings' homelands"], [930, [-19.0, 65.0], "Settled or ruled by Norse people"]],
+    crusades: [[1187.85, [31.0, 28.0], "Ayyubid Sultanate"], [1250.5, [31.0, 28.0], "Mamluk Sultanate"]],
+    europe1919: [[1914.5, [19.0, 47.5], "Austria-Hungary"], [1919.75, [14.4, 49.8], "New countries"], [1920.65, [44.0, 33.0], "Mandates: ruled by Britain and France for the League of Nations"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });
