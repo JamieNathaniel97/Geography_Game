@@ -1888,6 +1888,12 @@
   ],
   "commercial": false
  },
+ "data/timelines/blackdeath.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/bo.json": {
   "sources": [
    "naturalearth",
@@ -1939,6 +1945,14 @@
   "commercial": false
  },
  "data/timelines/china.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/christianitybuddhism.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2404,6 +2418,19 @@
   ],
   "commercial": false
  },
+ "data/timelines/silkroads.json": {
+  "sources": [
+   "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/slavetrade.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/songhaiempire.json": {
   "sources": [
    "cliopatria",
@@ -2431,6 +2458,13 @@
   "sources": [
    "cliopatria",
    "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/spreadofislam.json": {
+  "sources": [
+   "cliopatria",
    "own"
   ],
   "commercial": false

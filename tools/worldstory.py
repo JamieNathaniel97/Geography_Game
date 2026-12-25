@@ -108,13 +108,15 @@ def _rounded(way):
     return out
 
 
-def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, step=2.5):
+def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, step=2.5, sea=None):
     """points: [(lon, lat), ...] or [(lon, lat, year), ...], the places on the way. at: when it's travelled, [(year, how many of the
     points it has reached by then), ...] (or just a year: all of it then). kind: "ship", "arrow" or "line" (what goes ahead of it). to: the
-    year it goes. name: its entry in the key. A ship finds its own way round the land between two points."""
+    year it goes. name: its entry in the key. sea: it finds
+    its own way round the land between two points (as every ship does)."""
+    sea = kind == "ship" if sea is None else sea
     pts, reach, d = [tuple(points[0][:2])], [0.0], 0.0
-    way = [[p[:2] for p in points[:1]]] + [_by_sea(a[:2], b[:2]) if kind == "ship" else [b[:2]] for a, b in zip(points, points[1:])]
-    if kind == "ship":
+    way = [[p[:2] for p in points[:1]]] + [_by_sea(a[:2], b[:2]) if sea else [b[:2]] for a, b in zip(points, points[1:])]
+    if sea:
         way = _rounded(way)
     for before, leg in zip(way, way[1:]):
         legs = before[-1:] + leg

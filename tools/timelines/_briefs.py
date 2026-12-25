@@ -509,6 +509,64 @@ Afghanistan
 The wall opens
 The end of the Cold War
 """,
+    "spreadofislam": """
+From Mecca to Medina
+Arabia united
+Syria, Egypt and Iraq
+The end of old Persia
+From Spain to the Indus
+Talas, far to the east
+Slowly, most people convert
+Mansa Musa goes to Mecca
+Across the Indian Ocean
+""",
+    "christianitybuddhism": """
+The Buddha
+Ashoka spreads Buddhism
+The first Christians
+Buddhism reaches China
+Rome accepts Christianity
+Christians far from Rome
+Buddhism reaches Japan
+Tibet and Java
+Kyiv and the Norse
+Changes where they began
+Across the oceans
+Today
+""",
+    "blackdeath": """
+By the Black Sea
+Ships bring it to Europe
+Italy, France, Egypt
+England
+Blamed for the plague
+Germany and the north
+Moscow, and 50 million dead
+After the plague
+""",
+    "silkroads": """
+The incense road
+Zhang Qian goes west
+Silk to Rome
+Ships on the monsoon
+The secret of silk
+Sogdians and sailors
+Mongol peace, Marco Polo
+Ibn Battuta, and the plague
+A new way by sea
+""",
+    "slavetrade": """
+The first ships
+Sugar in Brazil
+Sugar in the Caribbean
+The Middle Passage
+The Zong
+Haiti wins its freedom
+Britain and the USA ban the trade
+Against the law, but going on
+12.5 million people
+Slavery ends at last
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

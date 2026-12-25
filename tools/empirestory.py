@@ -41,10 +41,11 @@ def _faces(shapes):
     return [p for p in polygonize(lines) if p.area > 1e-9]
 
 
-def cells(moments, holders, tol=0.03, tiny=0.06, clip="110"):
+def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
     """The story's pieces (see above). holders: the story's HOLDERS (for the words on a piece's card); tol: how far a border may
     be simplified (degrees); tiny: a bit of land smaller than this (square degrees) beside a bigger one gets that one's
-    history, unless it's an island or an enclave of its own at every moment."""
+    history, unless it's an island or an enclave of its own at every moment. coast False (for soft areas, which blur at the edge
+    and which the map cuts to its land itself): the shapes go a little out to sea, without the coast's detail, so they paint fast."""
     ground = tlkit.land110() if clip == "110" else tlkit.land()
     ms = []
     for y, H in moments:
@@ -94,6 +95,8 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110"):
     out = []
     ys = [y for y, _ in ms]
     for n, (h, g) in enumerate(zip(keys, shapes)):
+        if not coast:
+            g = tlkit.polygonal(shapely.union_all([p for p in getattr(g, "geoms", [g]) if p.area > 0.1]).buffer(0.25, quad_segs=2).simplify(0.2))
         g = tlkit.polygonal(shapely.set_precision(g, 0.01))  # (as piece() will: what's too thin for its grid goes here)
         g = shapely.MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.area > 5e-4])
         if g.is_empty or tlkit.tidy(g, tol=0, clip=False).is_empty:  # (a scrap thinner than a piece's grid; never more than that)

@@ -112,6 +112,10 @@ T.run(async () => {
     decolonisation: [[1947.62, [77.0, 28.0], "Independent since 1945"], [1947.62, [106.9, -6.6], "Ruled by the Netherlands"], [1960.92, [3.0, 34.0], "Ruled by France"], [1962.6, [3.0, 34.0], "Independent since 1945"]],
     endofussr: [[1989.65, [24.0, 56.8], "Soviet Union"], [1991.99, [24.0, 56.8], "Newly independent countries"], [1989.65, [13.0, 51.5], "Other communist states of eastern Europe"], [1990.76, [13.0, 51.5], "Germany"]],
     coldwar: [[1955.4, [10.0, 50.0], "NATO (from 1949)"], [1955.4, [13.0, 51.5], "Soviet Union and its allies (the Warsaw Pact, 1955–1991)"], [1961.7, [78.0, 22.0], "Non-Aligned Movement (from 1961)"]],
+    spreadofislam: [[632.45, [45.0, 24.0], "Land ruled by Muslims, to 750"], [1500, [102.0, -0.5], "Where most people became Muslims later, roughly"]],
+    christianitybuddhism: [[-240, [78.0, 22.0], "Buddhism, roughly"], [2020, [20.0, 0.0], "Christianity, roughly"]],
+    blackdeath: [[1348.5, [11.5, 43.5], "Reached by the plague, roughly"]],
+    silkroads: [[100, [2.0, 47.0], "Rome, later Byzantium"], [1275.5, [100.0, 45.0], "Mongol empires"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

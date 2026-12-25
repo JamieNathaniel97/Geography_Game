@@ -3006,3 +3006,12 @@ Britain's, is 279 KB (the limit was 300).
   - **The Cold War gives a country one colour.** Cuba and Vietnam are Non-Aligned from the year they joined, though they were close to
     the Soviet Union. The alternative is striping them.
   - **A Soviet republic turns green when it declared independence**, except the Baltic states: when they were recognised (September 1991).
+- **Stories 6 to 10:** the spread of Islam; Christianity and Buddhism; the Black Death; the Silk Roads and spice routes; the Atlantic slave trade.
+- **Decisions to check (6 to 10):**
+  - **The spread of Islam goes on to 1500**, not 750 as listed: the Umayyads' story already shows 661 to 750, and most conversion came later. It
+    says that rule came first and faith slowly. The alternative is to stop at 750.
+  - **Soft areas are drawn by hand and very approximate**, and say so on the map. Christianity and Buddhism share one story, as listed; the last moment shows the countries where
+    most people belong to one of them.
+  - **The Black Death leaves out Asia**, where its path is disputed.
+  - **The slave trade's lines are as wide as the numbers were large, roughly.** The figures are the Trans-Atlantic Slave Trade Database's, by way of
+    Wikipedia, PBS and Emory University, as its own table couldn't be read by a script.

@@ -677,7 +677,7 @@
     const holder = (h, ps) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
       const H = T.H[h]; if (!H) return;
       if (H.soft) { // (an area with no real border, a faith or a sickness spreading: it thins out at the edge, and other land goes over it)
-        const x = sheet(SOFT); x.fillStyle = x.strokeStyle = H.col;
+        const x = sheet(SOFT); x.fillStyle = x.strokeStyle = H.col; x.lineJoin = "round"; // (a pointed corner on so wide a line is a long spike)
         [[26, 0.16], [17, 0.22], [9, 0.3]].forEach(([w, al]) => { x.globalAlpha = al; x.lineWidth = w / k; ps.forEach(q => x.stroke(q.p)); });
         x.globalAlpha = 1; x.lineWidth = 2 / k; ps.forEach(q => { x.fill(q.p); x.stroke(q.p); });
         return;
