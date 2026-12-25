@@ -124,6 +124,10 @@ T.run(async () => {
     partitionofindia: [[1946.65, [79.0, 23.0], "British India"], [1947.63, [78.3, 17.4], "Princely states that hadn't chosen in August 1947"], [1947.63, [90.0, 24.3], "Pakistan"], [1971.97, [90.0, 24.3], "Bangladesh"]],
     bantu: [[2015, [28.0, -5.0], "Where Bantu languages were spoken, very roughly"]],
     europeanunion: [[1973.1, [-1.5, 52.5], "Members of the European Communities, then the EU"], [2020.1, [-1.5, 52.5], "Left"]],
+    iberia: [[718, [-4.5, 39.0], "Al-Andalus: land ruled by Muslims"], [1147.8, [-8.2, 40.5], "Portugal"], [1492, [-3.6, 37.4], "Asturias, then León and Castile"]],
+    napoleon: [[1799.86, [2.5, 47.0], "France"], [1808.4, [-4.0, 40.0], "Spain and Portugal, at war with France"], [1812.3, [14.5, 53.2], "Prussia"], [1812.3, [35.8, 55.0], "Russian Empire"]],
+    womensvote: [[1893.75, [170.5, -44.5], "Women could vote, by law, as men could"], [1902.5, [134.0, -25.0], "Only some women could vote"], [1971.2, [8.2, 46.8], "Women could vote, by law, as men could"]],
+    independencedays: [[1949.9, [78.0, 22.0], "Independent 1945–1959"], [1975.95, [17.5, -12.5], "Independent 1960–1979"], [2024.5, [37.5, 0.5], "Independent 1960–1979"]],
     nato: [[1955.4, [19.5, 52.0], "Warsaw Pact"], [1999.3, [19.5, 52.0], "Joined since 1990"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {

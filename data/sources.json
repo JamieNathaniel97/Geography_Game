@@ -2152,6 +2152,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/iberia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/id.json": {
   "sources": [
    "naturalearth",
@@ -2168,6 +2176,13 @@
  "data/timelines/incaempire.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/independencedays.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],
@@ -2291,6 +2306,14 @@
  },
  "data/timelines/my.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/napoleon.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2618,6 +2641,13 @@
  "data/timelines/westernrome.json": {
   "sources": [
    "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/womensvote.json": {
+  "sources": [
+   "naturalearth",
    "own"
   ],
   "commercial": false

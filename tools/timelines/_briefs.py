@@ -684,6 +684,67 @@ Seven more
 The Balkans
 Finland and Sweden
 """,
+    "iberia": """
+The Visigoths' kingdom
+Tariq crosses from Morocco
+Al-Andalus
+Covadonga and Asturias
+Córdoba's own state
+The Franks take Barcelona
+The caliphate of Córdoba
+Many small kingdoms
+Castile takes Toledo
+The Almohads, and Lisbon
+Las Navas de Tolosa
+Only Granada is left
+The last war
+Granada surrenders
+""",
+    "napoleon": """
+Napoleon takes power
+Peace, and slavery again
+Emperor
+Trafalgar
+He beats Austria and Prussia
+Peace with Russia at Tilsit
+War in Spain
+The empire at its largest
+To Moscow
+The retreat
+Leipzig
+Paris falls; Elba
+Waterloo
+The new map of Vienna
+""",
+    "womensvote": """
+New Zealand is first
+Australia
+Finland and Norway
+Russia, Germany and Britain
+The United States
+Turkey, Brazil, Sri Lanka
+France, Italy and Japan
+India
+New countries of Africa and Asia
+Switzerland
+South Africa
+Kuwait and Saudi Arabia
+Today
+""",
+    "independencedays": """
+The United States
+Haiti
+Latin America
+Belgium, the Balkans, Canada
+After the First World War
+India, Korea, Indonesia
+The Year of Africa
+Angola and Mozambique
+The Soviet Union ends
+Namibia, Eritrea, East Timor
+South Sudan and Kosovo
+Every country's year
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

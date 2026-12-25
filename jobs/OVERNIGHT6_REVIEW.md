@@ -766,6 +766,15 @@ batches, by searching the articles for each fact; not every word on every holder
 - **The Comanche:** both sides' violence is told: raids into Mexico (over 2,600 killed), the Council House Fight (about 35
   Comanche killed), the bison slaughter, Palo Duro.
 
+**T4, the 24 world stories (2026-12-25): not yet seen by the user.** The same rule applies ("as long as it is accurate"). The ones to look at:
+
+- **Mass killing and persecution:** the Herero and Nama genocide and the Congo Free State (the Scramble); Srebrenica, "more than 8,000" (the end of Yugoslavia); the murder of Jews blamed
+  for the plague (the Black Death); the massacres of the Crusades; the Atlantic slave trade throughout; Partition, "between 200,000 and 2 million die, and tens of thousands of women are kidnapped".
+- **Land still argued over:** Kashmir (shown as each side runs it), Palestine and Western Sahara (Decolonisation), Kosovo and Palestine ("not recognised by all", Independence days), Taiwan left grey there.
+- **Religion:** the spread of Islam, and of Christianity and Buddhism; the Crusades; Muslim and Christian Spain, which ends with Jews made to convert or leave in 1492, and Muslims later. Its
+  note says that "Reconquista" is a modern word.
+- **Living politics:** NATO's growth, with both sides' reasons; Brexit; women's right to vote in Saudi Arabia and Afghanistan; Black Americans and Aboriginal Australians kept from voting until 1965 and 1962.
+
 ## Decisions to check
 
 - **T3, the empire stories: Cliopatria's shapes, corrected where they were plainly wrong.** Each story's file in
@@ -3028,3 +3037,12 @@ Britain's, is 279 KB (the limit was 300).
   - **The Bantu expansion's areas are drawn by hand and very approximate.** When and how it happened is still debated, and the note says so.
   - **The EU draws West Germany's join in 1958, and the east's in 1990.** French Algeria, inside the Community until 1962, is left out.
   - **NATO gives both sides' reasons for its growth:** the new members say it keeps them safe, Russia says it threatens it. The alternative is dates only.
+- **Stories 21 to 24:** Muslim and Christian Spain (al-Andalus and the Reconquista); Napoleon's Europe; women's right to vote; independence days.
+- **Decisions to check (21 to 24):**
+  - **Muslim-ruled Spain has one colour under all its dynasties**, and each Christian kingdom one with those it grew from. The Balearic Islands are blank until 902.
+  - **Napoleon's Europe:** France's allies and the states it set up share one colour. Spain and Portugal are striped, "fought over", from 1808 to 1813. Prussia keeps its own colour in 1807 to
+    1813, though the source counts it as France's.
+  - **Women's right to vote follows Wikipedia's table**, by the law for national elections, and says that this isn't the same as a free election. "Only some women" is hatched: the United States is so until 1965, Australia until 1962
+    and South Africa until 1994. The alternative for the United States is 1920.
+  - **Independence days take their years from the app's own country cards**, so the two can't disagree. 29 countries have none ("older, or no such day"), China, Russia and Turkey among them. Estonia, Latvia and
+    Lithuania are blank from 1940 to 1990 or 1991. Kosovo and Palestine have a colour of their own.
