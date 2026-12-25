@@ -213,7 +213,7 @@ HOLDERS = {
                 "note": "Italian before the war, occupied by Germany from 1943. From June 1945 it was split along the Morgan Line "
                         "between British and US and Yugoslav military government, until the 1947 peace treaty."},
     # ---- socialist Yugoslavia
-    "fpry": {"n": "Federal People's Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE,
+    "fpry": {"inner": True, "n": "Federal People's Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE,
              "flags": [(MIN, "yu-1943"), (STAR_FLAG, "yu-1946")], "years": "1945–1963", "cap": "Belgrade",
              "note": "A communist federation of six republics (Slovenia, Croatia, Bosnia and Herzegovina, Serbia, Montenegro and "
                      "Macedonia), with two autonomous parts in Serbia, Vojvodina and Kosovo. Led by Tito."},
@@ -225,7 +225,7 @@ HOLDERS = {
              "years": "1947–1954",
              "note": "North-western Istria (515.5 km², 71,000 people), run by Yugoslavia's army. Given to Yugoslavia in 1954: "
                      "Koper to Slovenia, Buje to Croatia."},
-    "sfry": {"n": "Socialist Federal Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE, "flags": [(MIN, "yu-1946")],
+    "sfry": {"inner": True, "n": "Socialist Federal Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE, "flags": [(MIN, "yu-1946")],
              "years": "1963–1992", "cap": "Belgrade",
              "note": "The Federal People's Republic, renamed in 1963. Non-aligned in the Cold War, and more open than the Soviet "
                      "bloc: from 1963 Yugoslavs could go abroad to work. It broke up in 1991–1992."},
@@ -241,7 +241,7 @@ HOLDERS = {
     "croatia": {"n": "Croatia", "col": RED, "flags": [(MIN, "hr")], "years": "since 1991", "cap": "Zagreb",
                 "note": "Croatia retook most of the Serb-held land in 1995; the last of it, in eastern Slavonia, was handed back "
                         "peacefully by 1998. In the European Union since 2013."},
-    "bosnia": {"n": "Bosnia and Herzegovina", "short": "Bosnia", "col": TEAL, "flags": [(BA_FLAG, "ba-1992"), (BA_FLAG98, "ba")],
+    "bosnia": {"inner": True, "n": "Bosnia and Herzegovina", "short": "Bosnia", "col": TEAL, "flags": [(BA_FLAG, "ba-1992"), (BA_FLAG98, "ba")],
                "years": "since 1992", "cap": "Sarajevo",
                "note": "Independent since 1992. Since the Dayton Agreement (1995), one state in two entities, the Federation of "
                        "Bosnia and Herzegovina and Republika Srpska, with the Brčko District held by both.",
@@ -250,14 +250,14 @@ HOLDERS = {
                   "flags": [(BA_FLAG, "ba-1992")], "years": "1992–1995", "cap": "Sarajevo (besieged 1992–1996)",
                   "note": "War from April 1992 between the government, the Bosnian Serbs and, for a time, the Bosnian Croats. "
                           "Bosnian Serb forces, backed by Serbia, took about 70% of the country in 1992."},
-    "fry": {"n": "Federal Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE, "flags": [(MIN, "fry")], "years": "1992–2003",
+    "fry": {"inner": True, "n": "Federal Republic of Yugoslavia", "short": "Yugoslavia", "col": BLUE, "flags": [(MIN, "fry")], "years": "1992–2003",
             "cap": "Belgrade",
             "note": "Serbia and Montenegro, which stayed together when the other republics left. Under sanctions during the "
                     "wars; dominated by Slobodan Milošević until 2000."},
-    "scg": {"n": "Serbia and Montenegro", "col": BLUE, "flags": [(MIN, "fry")], "years": "2003–2006", "cap": "Belgrade",
+    "scg": {"inner": True, "n": "Serbia and Montenegro", "col": BLUE, "flags": [(MIN, "fry")], "years": "2003–2006", "cap": "Belgrade",
             "note": "The Federal Republic of Yugoslavia, loosened into a state union in February 2003. It ended when Montenegro "
                     "left in June 2006."},
-    "serbia": {"n": "Serbia", "col": BLUE, "flags": [(MIN, "rs")], "years": "since 2006", "cap": "Belgrade",
+    "serbia": {"inner": True, "n": "Serbia", "col": BLUE, "flags": [(MIN, "rs")], "years": "since 2006", "cap": "Belgrade",
                "note": "Independent on its own since 5 June 2006, as the successor of Serbia and Montenegro. Vojvodina remains "
                        "an autonomous province. Serbia does not recognise Kosovo's independence."},
     "montenegro": {"n": "Montenegro", "col": PURPLE, "flags": [(MIN, "me")], "years": "since 2006", "cap": "Podgorica",

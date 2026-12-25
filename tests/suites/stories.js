@@ -37,7 +37,8 @@ T.run(async () => {
     // (its land is painted once a moment, and kept; its names and markers are drawn every time)
     const st = GG.TimeMachine.story, drawStory = st.draw, paintStory = st.paint;
     let own = 0, land = 0;
-    st.paint = (...a) => { const q = performance.now(); paintStory(...a); land = performance.now() - q; };
+    // (the browser puts drawing off till it must: reading a pixel makes it finish, before the clock starts and before it stops)
+    st.paint = (c, ...a) => { c.getImageData(0, 0, 1, 1); const q = performance.now(); paintStory(c, ...a); c.getImageData(0, 0, 1, 1); land = performance.now() - q; };
     st.draw = (...a) => { const q = performance.now(); drawStory(...a); own = land + performance.now() - q; };
     let shown = 0, worst = 0, worstAt = 0, marks = 0, years = 0, flags = 0;
     for (let i = 0; i < t.stops.length; i++) {
@@ -56,7 +57,7 @@ T.run(async () => {
     worstAll = Math.max(worstAll, worst);
     if (!timing) T.check(`${it.id}: each of its ${t.stops.length} moments shows its caption and year`, shown === t.stops.length && years === t.stops.length, `${shown}, ${years}`);
     if (times) {
-    T.check(`${it.id}: its own layer draws in under 20 ms at every moment`, worst < 20, `${worst.toFixed(1)} ms at ${t.stops[worstAt].y}`);
+    T.check(`${it.id}: its own layer, painted once a moment, takes under 75 ms`, worst < 75, `${worst.toFixed(1)} ms at ${t.stops[worstAt].y}`);
     // the whole frame at its slowest moment (the time machine's map and the story): under 50 ms
     TL.story.go(worstAt);
     await T.until(() => GG.TimeMachine.year === yr(t.stops[worstAt]), 5000);
@@ -783,6 +784,44 @@ T.run(async () => {
       T.check(`…and a tap on it opens its holder's card${who ? ` (${who})` : ""}`, k.includes(T.card()) && (!who || T.card().includes(who)), `${T.card()} (${k})`);
       $("lcClose").click();
     }
+    TL.story.stop(); await T.W(200);
+  }
+  // (the user, 2026-12-25: "a border line stretching out in the sea": Morocco, 1921) while land changes hands the sea stays the sea
+  if (items.some(i => i.id === "morocco")) {
+    await TL.story.start("morocco", { play: false }); TL.story.go(0); await T.until(() => !TL.story.moving && TL.story.shown === 0, 8000); await T.W(500);
+    const spots = cv => { const c = cv.getContext("2d", { willReadFrequently: true }).getImageData(0, 0, cv.width, cv.height), o = []; for (let y = 160; y < cv.height * 0.7; y += 5) for (let x = 4; x < cv.width; x += 5) { const i = 4 * (y * cv.width + x); o.push([c.data[i], c.data[i + 1], c.data[i + 2]]); } return o; };
+    TL.story.go(1, "step"); await T.until(() => main.mo, 6000);
+    const mo = main.mo, sea = d3.rgb(main.col.sea), is = c => Math.abs(c[0] - sea.r) + Math.abs(c[1] - sea.g) + Math.abs(c[2] - sea.b) < 6;
+    const blank = c => c[0] + c[1] + c[2] === 0, N = [mo.n0, mo.n1].map(spots); // (not under the names, which fade)
+    const A = spots(mo.old), B = spots(mo.now), at = A.map((c, i) => (is(c) && is(B[i]) && N.every(n => blank(n[i])) ? i : -1)).filter(i => i >= 0); let most = 0;
+    for (const x of [0.15, 0.3, 0.45, 0.6, 0.75, 0.9]) { if (main.mo !== mo) break; mo.t0 = performance.now() - x * mo.ms; main.moStep(); const C = spots(main.canvas); most = Math.max(most, at.filter(i => !is(C[i])).length); }
+    T.check("Morocco, 1921: no line runs out over the sea as the border moves", at.length > 500 && most <= at.length * 0.002, `${most} of ${at.length} spots`);
+    TL.story.stop(); await T.W(200);
+  }
+  // land too small to see: a ring on it as it changes hands
+  if (items.some(i => i.id === "japan")) {
+    const rings = () => document.querySelectorAll("#tlPulses i").length, D = async i => { await T.until(() => !TL.story.moving, 8000); TL.story.go(i - 1); await T.until(() => !TL.story.moving && TL.story.shown === i - 1, 8000); await T.W(300); TL.story.go(i, "step"); await T.until(() => rings() || main.mo, 8000); await T.W(100); };
+    await TL.story.start("japan", { play: false }); await T.W(500);
+    const kurils = TL.story.data.stops.findIndex(s => /Kuril/.test(s.t)), manchuria = TL.story.data.stops.findIndex(s => /Manchukuo/.test(s.t));
+    await D(kurils); T.check("Japan: the Kurils, too small to see, get rings", rings() >= 2, rings());
+    await T.W(3000); T.eq("…which go by themselves", rings(), 0);
+    await D(kurils); document.getElementById("map").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); T.eq("…and at once when the map is touched", rings(), 0);
+    await D(manchuria); T.eq("Manchukuo is one land: no rings on Tianjin or Qingdao", rings(), 0);
+    TL.story.stop(); await T.W(200);
+  }
+  // Germany: the states meet, no bits missing between them (the user, 2026-12-25: "little triangle shapes in the middle")
+  if (items.some(i => i.id === "germany")) {
+    await TL.story.start("germany", { play: false }); const st = GG.TimeMachine.story, de = GG.debug.main.geo.countries.find(c => c.iso === "DEU").feature, out = [];
+    for (const y of [1815, 1866, 1870, 1871, 1914, 1990]) {
+      const i = TL.story.data.stops.findIndex(s => Math.floor(s.y) === y); if (i < 0) continue;
+      TL.story.go(i); await T.until(() => !TL.story.moving && TL.story.shown === i, 8000); main.lookAt(10.5, 51.2, 10, false); await T.W(700);
+      const px = () => { main.draw(); return main.ctx.getImageData(0, 0, main.canvas.width, main.canvas.height); };
+      const at = []; for (let y1 = 100; y1 < main.h * 0.7; y1 += 5) for (let x = 5; x < main.w; x += 5) { const ll = main.lonLatAt(x, y1); if (ll && ll[1] < 53.4 && d3.geoContains(de, ll) && main.coastGap(de, x, y1, 12) > 10) at.push(4 * (Math.round(y1 * main.dpr) * main.canvas.width + Math.round(x * main.dpr))); }
+      const { key, paint, draw } = st; st.draw = () => {}; const on = px(); st.key = () => "bare" + i; st.paint = () => {}; const off = px(); Object.assign(st, { key, paint, draw }); main.draw();
+      const n = at.filter(k => [0, 1, 2].every(j => Math.abs(on.data[k + j] - off.data[k + j]) < 6) && Math.abs(on.data[k] - d3.rgb(main.col.sea).r) > 6).length;
+      /* (a few spots on the faint inner lines look bare; with the gaps there were 20 in 1815, 143 in 1870) */ T.info(`Germany ${y}: ${n} of ${at.length} spots bare`); if (at.length < 200 || n > at.length * 0.008) out.push(`${y}: ${n} of ${at.length} spots bare`);
+    }
+    T.check("Germany's states meet: nothing bare between them", !out.length, out.join("; "));
     TL.story.stop(); await T.W(200);
   }
   // one moment turns into the next: no colour on the map that is in neither, and every moment stays as long

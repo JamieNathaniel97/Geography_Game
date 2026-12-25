@@ -1245,8 +1245,9 @@
     //           land before; land that's nobody's now, and its old holder's land after
     //   names: draws the names and markers on a canvas of their own (they fade; the front would cut them in two); with it,
     //           the map's own drawing leaves them out while `bare` is set
+    //   land: a canvas with the land as drawn (js/timemachine.js, mask), for shapes that run on out to sea: the front's line stays on it
     // Moving the map ends it at once. Resolves when it's over.
-    async morph({ ms = 1000, apply, shapes, names }) {
+    async morph({ ms = 1000, apply, shapes, names, land }) {
       this.endMorph();
       const key = () => [this.mode, this.w, this.h, this.t.x, this.t.y, this.t.k].join();
       const copy = () => { const c = document.createElement("canvas"); c.width = this.canvas.width; c.height = this.canvas.height; c.getContext("2d").drawImage(this.canvas, 0, 0); return c; };
@@ -1262,7 +1263,7 @@
       if (key() !== k0) { this.requestDraw(); return; }
       now();
       const n1 = words(), mo = this.morphPlan(shapes);
-      Object.assign(mo, { key, k0, ms, n0, n1, now: names ? shot() : copy(), old, rest: copy(), a: blank(), b: blank(), m: blank() });
+      Object.assign(mo, { key, k0, ms, n0, n1, land: land && land(), now: names ? shot() : copy(), old, rest: copy(), a: blank(), b: blank(), m: blank() });
       // (the old picture without the land that changed: what fades)
       const g = mo.rest.getContext("2d"); g.drawImage(old, 0, 0); g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.globalCompositeOperation = "destination-out"; g.fill(mo.all);
       mo.t0 = performance.now();
@@ -1312,6 +1313,7 @@
         mo.gain.forEach(s => { c.save(); c.clip(s.to);
           c.globalCompositeOperation = "source-atop"; c.fillStyle = c.strokeStyle = this.col.dark ? "#0b1417" : "#ffffff"; reach(c, s, e, 0.8);
           c.globalCompositeOperation = "destination-out"; reach(c, s, e); c.restore(); });
+        if (mo.land) { c.globalCompositeOperation = "destination-in"; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(mo.land, 0, 0); }
         ctx.drawImage(mo.a, 0, 0);
       }
       if (mo.loss.length) { // (the other way: what's left of the old land shrinks back)
@@ -1592,22 +1594,26 @@
       // zoomed in on the world map: its finer level (1:10m, then full resolution), once the tiles on screen are in
       this.tierOn = null;
       const W = D ? null : this.tierReady(), WF = W && this.tierFlat(W);
+      const SM = D || W ? null : this.smallFlat(); // (the small lakes and islands the 1:50m map leaves out)
       // the land in layers: one, or (zoomed in across the edge of what a country map's detail tiles cover) the light map
       // beyond that edge and the detail level within it, each clipped to its side
       const groupsOf = list => { const gs = new Map(); list.forEach(o => { const c = this.fillFor(o.f); if (!gs.has(c)) gs.set(c, []); gs.get(c).push(o); }); return gs; };
       const layers = (D && D.window ? [{ D: null, out: true }, { D, clip: D.window }] : [{ D }])
-        .map(L => ({ ...L, groups: groupsOf(L.D ? L.D.feats : WF ? WF.flatMap(o => o.feats) : P.features) }));
+        .map(L => ({ ...L, groups: groupsOf(L.D ? L.D.feats : WF ? WF.feats : SM ? P.features.concat(SM.feats) : P.features) }));
       const lo = t.k < 1.6 && P.coastLo && this.geo.coast110 !== this.geo.coast50;
       const Wk = this.BW * t.k;
       // the terrain, drawn once for the whole screen on the graphics card (js/glraster.js), if it can be
       this.glRelief = this.terrain && this.relief && this.wrap && GG.glRaster ? GG.glRaster.render(this, this.reliefPic()) : null;
-      if (this.wantLand) this.landNow = { key: D ? null : W ? W.sig : "50m" + (cull ? "+" : ""), copies: new Map() };
+      if (this.wantLand) this.landNow = { key: D ? null : W ? W.sig : "50m" + (cull ? "+" : "") + (SM ? SM.n : ""), copies: new Map() };
       this.copies().filter(dx => t.x + dx + Wk > 0 && t.x + dx < this.w).forEach(dx => { // only copies on screen
         ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
         // the part of the base map on screen for this copy
         const x0 = (-t.x - dx) / t.k, x1 = (this.w - t.x - dx) / t.k, y0 = -t.y / t.k, y1 = (this.h - t.y) / t.k;
         const on = b => b[1][0] >= x0 && b[0][0] <= x1 && b[1][1] >= y0 && b[0][1] <= y1;
-        const visible = list => { const out = new Path2D(); list.forEach(o => { if (on(o.b)) out.addPath(o.p); }); return out; };
+        const visible = (list, out = new Path2D()) => { list.forEach(o => { if (on(o.b)) out.addPath(o.p); }); return out; };
+        const plus = (p, more) => (SM ? visible(SM[more], new Path2D(p)) : p); // (with the small ones)
+        const lakesNow = () => (WF ? (WF.lakes.length ? visible(WF.lakes) : null) : P.lakes ? plus(cull ? visible(P.pieces.lakes) : P.lakes, "lakes") : null);
+        const coastNow = () => (WF ? visible(WF.coast) : plus(cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast, "isles"));
         ctx.fillStyle = col.sea; ctx.fill(P.sphere);
         if (P.outlines) this.drawGroups(ctx, t.k, f => P.outlines.get(f), true);
         // a layer's side: the detail level's window, or what's outside it (the screen less the window)
@@ -1628,7 +1634,7 @@
             const seams = c === col.unformed || !!L.D;
             if (seams) { ctx.strokeStyle = c; ctx.lineWidth = (L.D ? 0.6 : 1) / t.k; }
             if (L.D) ps.forEach(({ p }) => { ctx.fill(p); ctx.stroke(p); keep(p); });
-            else if (WF || cull) { const v = visible(WF ? ps : ps.flatMap(({ f }) => P.pieces.features.get(f))); ctx.fill(v); if (seams) ctx.stroke(v); keep(v); }
+            else if (WF || cull) { const v = visible(WF ? ps : ps.flatMap(o => o.b ? o : P.pieces.features.get(o.f))); ctx.fill(v); if (seams) ctx.stroke(v); keep(v); }
             else ps.forEach(({ p }) => { ctx.fill(p); if (seams) ctx.stroke(p); keep(p); });
           });
           // the terrain, kept to the land as drawn: its shading comes from ETOPO's 1 km heights, and blurred or coarser than
@@ -1638,21 +1644,21 @@
             if (this.wrap) this.drawFlatRelief(dx); else this.drawUSRelief();
             ctx.restore();
           }
-          if (this.wantLand) this.landNow.copies.set(dx, { land, lakes: P.lakes && !WF ? (cull ? visible(P.pieces.lakes) : P.lakes) : null,
-            coast: WF ? visible(WF.map(o => o.coast)) : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast });
+          if (this.wantLand) this.landNow.copies.set(dx, { land, lakes: lakesNow(), coast: coastNow() });
           ctx.restore();
         }
         ctx.setTransform(this.dpr * t.k, 0, 0, this.dpr * t.k, this.dpr * (t.x + dx), this.dpr * t.y);
         ctx.lineJoin = "round";
-        // (the finer levels have the lakes cut out of the land already)
-        if (P.lakes && !WF) { const lakes = cull ? visible(P.pieces.lakes) : P.lakes; ctx.fillStyle = col.sea; ctx.fill(lakes); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5 / t.k; ctx.stroke(lakes); }
+        // (the finer levels have most lakes cut out of the land already)
+        const lakes = lakesNow();
+        if (lakes) { ctx.fillStyle = col.sea; ctx.fill(lakes); ctx.strokeStyle = col.coast; ctx.lineWidth = 0.5 / t.k; ctx.stroke(lakes); }
         for (const L of layers) {
           ctx.save(); side(L);
           ctx.strokeStyle = col.coast; ctx.lineWidth = 0.6 / t.k;
-          ctx.stroke(L.D ? L.D.coast : WF ? visible(WF.map(o => o.coast)) : cull ? visible(P.pieces.coast) : lo ? P.coastLo : P.coast);
+          ctx.stroke(L.D ? L.D.coast : coastNow());
           if (this.borders) {
             ctx.strokeStyle = col.border; ctx.lineWidth = 0.7 / t.k;
-            const bp = this.bordersOverride ? this.overridePath(P) : L.D ? L.D.borders : WF ? visible(WF.map(o => o.borders)) : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders;
+            const bp = this.bordersOverride ? this.overridePath(P) : L.D ? L.D.borders : WF ? visible(WF.borders) : cull ? visible(P.pieces.borders) : lo ? P.bordersLo : P.borders;
             this.underBorders(bp, t.k); ctx.stroke(bp);
           }
           ctx.restore();
@@ -1692,11 +1698,11 @@
       this.tierOn = null;
       if (level === "full") {
         const W = this.tierReady();
-        if (W) return { level, key: W.sig, feats: W.feats, coast: W.coast, borders: W.borders, lakes: null, tier: W };
+        if (W) return { level, key: W.sig, feats: W.feats, coast: W.coast, borders: W.borders, lakes: W.lakes, tier: W };
       }
       if (level === "light") return { level, feats: g.f110, coast: g.coast110, borders: g.borders110, lakes: g.lakes ? g.lakes110 : null };
       const M = GG.midLevel;
-      if (level === "full" || !M) return { level: "full", feats: g.f50, coast: g.coast50, borders: g.borders50, lakes: g.lakes };
+      if (level === "full" || !M) return this.withSmall({ level: "full", feats: g.f50, coast: g.coast50, borders: g.borders50, lakes: g.lakes });
       if (!this.midSet || this.midSet.geo !== g || this.midSet.f50 !== g.f50 || this.midSet.M !== M) {
         const feats = g.f50.map(f => {
           const m = M.geom.get(f.id);
@@ -1709,9 +1715,48 @@
         this.midSet = { geo: g, f50: g.f50, M, feats };
       }
       const swap = (mine, theirs, mid) => (mine && mine === theirs ? mid : mine);
-      return { level, feats: this.midSet.feats, coast: swap(g.coast50, M.src.coast, M.coast), borders: swap(g.borders50, M.src.borders, M.borders),
-        lakes: g.lakes ? swap(g.lakes, M.src.lakes, M.lakes) : null };
+      return this.withSmall({ level, feats: this.midSet.feats, coast: swap(g.coast50, M.src.coast, M.coast), borders: swap(g.borders50, M.src.borders, M.borders),
+        lakes: g.lakes ? swap(g.lakes, M.src.lakes, M.lakes) : null });
     }
+    // The small lakes and islands the 1:50m map (and the middle level) leaves out, but the finer levels have (GG.worldSmall):
+    // those about a pixel across or more at this zoom, the same ones moving and still, so nothing comes and goes but by size.
+    // { n: how many bands of them, feats, isles, lakes: [shapes] }, or null. In the Islands game the lakes only (its own land).
+    smallNow() {
+      const g = this.geo, S = GG.worldSmall;
+      if (!S || !g || !g.tiers || (this.mode === "flat" && !this.wrap)) return null;
+      const ppd = this.pxPerDeg();
+      const n = smallBands(S.map(b => b.size), ppd);
+      if (!n) return null;
+      const K = this.smallKept && this.smallKept.geo === g ? this.smallKept : (this.smallKept = { geo: g, sets: [], byId: new Map(g.countries.map(c => [c.id, c])) });
+      if (!K.bands) K.bands = S.map(b => ({
+        feats: g.tierTile ? [] : b.isles.map(f => { const o = capOf({ type: "Polygon", coordinates: piecesOf(f)[0].coordinates });
+          return { type: "Feature", id: f.id, geometry: f.geometry, c: K.byId.get(f.id) || null, centroid: o.centroid, radius: Math.max(...piecesOf(f).map(q => d3.geoDistance(o.centroid, q.centroid) + q.radius)) }; }),
+        lakes: g.lakes ? { type: "GeometryCollection", geometries: b.lakes.map(f => f.geometry) } : null }));
+      return K.sets[n] || (K.sets[n] = (() => {
+        const bs = K.bands.slice(0, n), feats = bs.flatMap(b => b.feats);
+        return { n, feats, lakes: bs.map(b => b.lakes).filter(Boolean), isles: feats.length ? [{ type: "GeometryCollection", geometries: feats.map(f => f.geometry) }] : [], with: new Map() };
+      })());
+    }
+    // a level's shapes (landSet) with those: lists, each made once
+    withSmall(L) {
+      const s = this.smallNow();
+      if (!s) return L;
+      const plus = (base, more) => { if (!base || !more.length) return base; if (!s.with.has(base)) s.with.set(base, [].concat(base, more)); return s.with.get(base); };
+      return { ...L, key: L.level + "+" + s.n, feats: plus(L.feats, s.feats), coast: plus(L.coast, s.isles), lakes: plus(L.lakes, s.lakes) };
+    }
+    // the flat map's paths for them: { n, feats: [{ f, p, b }], lakes, isles: [{ p, b }] }
+    smallFlat() {
+      const s = this.smallNow();
+      if (!s) return null;
+      if (!s.flat || s.flat.of !== this.flat) {
+        const path = d3.geoPath(this.flat), one = g => ({ p: new Path2D(path(g) || ""), b: path.bounds(g) });
+        const feats = s.feats.map(f => ({ f, ...one(f.geometry) }));
+        s.flat = { of: this.flat, n: s.n, feats, isles: feats, lakes: s.lakes.flatMap(piecesOf).map(one) };
+      }
+      return s.flat;
+    }
+    // the 1:50m map's shapes, for taps, with the small islands drawn
+    lightFeats() { const s = this.smallNow(); return s && s.feats.length ? this.withSmall({ level: "full", feats: this.geo.f50 }).feats : this.geo.f50; }
     drawGlobe() {
       const ctx = this.ctx, col = this.col, proj = this.projection();
       const path = d3.geoPath(proj, ctx);
@@ -1816,36 +1861,45 @@
       return null;
     }
     tierSet(T, es) {
-      const g = this.geo, sig = T.key + ":" + es.map(e => e.name).join(",");
+      // (its small lakes and islands, those big enough to see at this zoom: tools/even_levels.py)
+      const g = this.geo, n = smallBands(TIER_SMALL, this.pxPerDeg()), sig = T.key + n + ":" + es.map(e => e.name).join(",");
       const old = this.tierSetKept;
       if (old && old.sig === sig && old.geo === g && old.es.every((e, i) => e === es[i])) return old;
       if (!this.tierById || this.tierById.geo !== g) this.tierById = { geo: g, map: new Map(g.countries.map(c => [c.id, c])) };
-      const byId = this.tierById.map, feats = [], coast = [], borders = [], disputes = [];
+      const byId = this.tierById.map, feats = [], coast = [], borders = [], disputes = [], lakes = [];
+      const mine = f => { if (f._geo !== g) { f._geo = g; f.c = byId.get(f.id) || null; } feats.push(f); };
       for (const e of es) {
-        for (const f of e.fc.features) { if (f._geo !== g) { f._geo = g; f.c = byId.get(f.id) || null; } feats.push(f); }
+        e.fc.features.forEach(mine);
         coast.push(e.fc.coast); borders.push(e.fc.borders);
+        for (const b of (e.fc.bands || []).slice(0, n)) { b.feats.forEach(mine); if (b.isles) coast.push(b.isles); if (b.lakes && g.lakes) lakes.push(b.lakes); }
         (e.fc.disputes || []).forEach(d => disputes.push(d));
       }
-      return (this.tierSetKept = { key: T.key, deg: T.index.deg, sig, geo: g, es, feats, coast, borders, disputes });
+      return (this.tierSetKept = { key: T.key, deg: T.index.deg, sig, geo: g, es, n, feats, coast, borders, disputes, lakes: lakes.length ? lakes : null });
     }
-    // the tiles' paths on the flat map (made once per tile and map size): [{ b: box, feats: [{f, p}], coast, borders }]
+    // the tiles' paths on the flat map (made once per tile and map size): { feats: [{f, p, b: box}], coast, borders, lakes: [{p, b}] }
     tierFlat(W) {
       const path = this.tierPath && this.tierPath.flat === this.flat ? this.tierPath.path : (this.tierPath = { flat: this.flat, path: d3.geoPath(this.flat) }).path;
-      return W.es.map(e => {
+      const bs = W.es.map(e => {
         if (!e.flat || e.flat.flat !== this.flat) {
           const b = path.bounds(e.fc);
           e.flat = { flat: this.flat, b, feats: e.fc.features.map(f => ({ f, p: new Path2D(path(f) || ""), b })),
-            coast: { p: new Path2D(path(e.fc.coast) || ""), b }, borders: { p: new Path2D(path(e.fc.borders) || ""), b } };
+            coast: { p: new Path2D(path(e.fc.coast) || ""), b }, borders: { p: new Path2D(path(e.fc.borders) || ""), b }, bands: [] };
         }
-        return e.flat;
-      });
+        const F = e.flat, one = g => ({ p: new Path2D(path(g) || ""), b: path.bounds(g) });
+        for (let i = F.bands.length; i < Math.min(W.n, (e.fc.bands || []).length); i++) {
+          const B = e.fc.bands[i];
+          F.bands.push({ feats: B.feats.map(f => ({ f, ...one(f) })), coast: B.isles && one(B.isles), lakes: B.lakes && one(B.lakes) });
+        }
+        return [F, ...F.bands.slice(0, W.n)];
+      }).flat(), all = k => bs.map(o => o[k]).filter(Boolean);
+      return { feats: bs.flatMap(o => o.feats), coast: all("coast"), borders: all("borders"), lakes: this.geo.lakes ? all("lakes") : [] };
     }
     // the tier's features near a point (the tiles round it), for taps
     tierNear(ll, m = 0) {
       const W = this.tierOn;
       if (!W || !ll) return null;
       return W.es.filter(e => { const [, w, s, ee, n] = e.cell; return ll[1] >= s - m && ll[1] <= n + m && [ll[0], ll[0] + 360, ll[0] - 360].some(l => l >= w - m && l <= ee + m); })
-        .flatMap(e => e.fc.features);
+        .flatMap(e => [...e.fc.features, ...(e.fc.bands || []).slice(0, W.n).flatMap(b => b.feats)]);
     }
 
     // ----- the detail level (PLAN.md, "High-resolution coasts"; tools/detail.py): tiles of the country map fitted to a
@@ -2373,7 +2427,7 @@
         // every shape on the map counts, including grey non-quiz land (Greenland, territories): a tap on or
         // nearest to those picks nothing
         const m = (SEA_REACH + 4) / ppd;
-        for (const f of this.tierNear(ll, m) || this.geo.f50) {
+        for (const f of this.tierNear(ll, m) || this.lightFeats()) {
           if (f.c && f.c.shape) continue; // island ovals are handled above
           const b = f.bounds || (f.bounds = d3.geoBounds(f));
           if (!inBounds([[b[0][0] - m, b[0][1] - m], [b[1][0] + m, b[1][1] + m]], ll)) continue;
@@ -2437,7 +2491,7 @@
       if (this.landAt(x, y)) return null;
       const ll = this.lonLatAt(x, y);
       if (!ll || !this.geo.f50) return null;
-      return (this.tierNear(ll) || this.geo.f50).find(f => !f.c && d3.geoContains(f, ll)) || null;
+      return (this.tierNear(ll) || this.lightFeats()).find(f => !f.c && d3.geoContains(f, ll)) || null;
     }
     landAt(x, y) {
       const ll = this.lonLatAt(x, y);
@@ -2455,7 +2509,8 @@
         if (!c.feature || !inBounds(c.bounds, ll)) continue;
         if (d3.geoContains(c.feature, ll)) return c;
       }
-      return null;
+      const s = this.smallNow(), f = s && s.feats.find(o => o.c && d3.geoContains(o, ll)); // (a small island)
+      return f ? f.c : null;
     }
     lonLatAt(x, y) {
       if (this.mode === "flat") {
@@ -2518,6 +2573,10 @@
   const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360, ahead: 1 }, { key: "10m", dir: "data/world-10m/", ppd: 18, keep: 240, ahead: 0.3 }];
   const TIER_HOLD = 0.85; // (a level stays on screen down to this much of its `ppd`)
   const HD_ERR = 0.5, HD_ERR_MOVING = 1.5, HD_ZOOM = 8; // (MapView.hdView: px, px, and how far zoomed from the anchor)
+  // the small lakes and islands (smallNow, tierSet): drawn from this many pixels across, in bands of size (degrees); the 1:10m
+  // tiles' bands, and how many of a list's bands show at a zoom
+  const SMALL_PX = 1.3, TIER_SMALL = [0.07, 0.05, 0.035, 0.025, 0.018, 0.012];
+  const smallBands = (sizes, ppd) => { let n = 0; while (n < sizes.length && sizes[n] * ppd >= SMALL_PX) n++; return n; };
   TIERS.forEach(T => { T.index = null; T.cells = null; T.tiles = new Map(); T.views = new Set(); });
   const tierRedraw = T => T.views.forEach(v => v.requestDraw());
   // (a file that didn't come (offline, and never seen) is asked for again only after this long, not at every frame)
@@ -2547,6 +2606,16 @@
       // each shape's cap (for the globe's culling) is the tile's: everything in it is within the cell
       const cell = T.cells.get(name), cap = cellCap(cell);
       fc.features.forEach(f => { f.centroid = cap.c; f.radius = cap.r; f.bounds = [[cell[1], cell[2]], [cell[3], cell[4]]]; });
+      if (fc.small) { // (its small lakes and islands, by size)
+        GG.fixWinding(fc.small);
+        const of = gs => (gs.length ? { type: "GeometryCollection", geometries: gs.map(f => f.geometry) } : null);
+        fc.bands = TIER_SMALL.map((size, i) => {
+          const fs = fc.small.features.filter(f => f.properties.s >= size && !(i && f.properties.s >= TIER_SMALL[i - 1])), isles = fs.filter(f => f.properties.k === "isle");
+          isles.forEach(f => { const o = capOf(piecesOf(f)[0]); f.centroid = o.centroid; f.radius = o.radius; });
+          return { feats: isles, isles: of(isles), lakes: of(fs.filter(f => f.properties.k === "lake")) };
+        });
+        delete fc.small;
+      }
       e.fc = fc; e.cell = cell;
       tierRedraw(T);
     }).catch(() => { mine.failed = Date.now(); });

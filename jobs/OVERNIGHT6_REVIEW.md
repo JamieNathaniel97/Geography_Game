@@ -2891,7 +2891,29 @@ like Peru's.
   has the land it occupied in the war); Austria before 1859 had Tuscany and lacked Hungary; the war years had
   strips of coast in Italy, Norway and Russia, and Europe's lakes. In Japan's: "French Indochina" had New Caledonia,
   Kerguelen and French India in it, and occupied China had strips along Japan's own coast.
+- **After the user tried it on the phone (2026-12-25), four more:**
+  - **Lines out at sea while borders move** (Morocco, 1921): the moving front is now cut to the land as drawn.
+  - **Germany's little triangles:** Cliopatria's borders and today's coast and borders ran a few km apart, which left slivers
+    between states. Where a border runs beside a national border it now takes that border's own line, and narrow gaps go to
+    the state they touch most (`tools/borderfit.py`). A holder's pieces are drawn as one shape; the lines inside it show,
+    faintly, only where they mean something (`inner` in the story: the states of the Confederation, Soviet republics...).
+    Also wrong and fixed: holes in 1867–1870 (Upper Hesse, Hamburg, Waldeck, Brunswick); Hohenzollern is Prussian from 1850.
+  - **Rings on land too small to see** (`pulse` in `js/timelines.js`): under 9 px, in the new holder's colour, twice, as it
+    changes hands; not where bigger land beside it changes too; 12 at most. In countries' own timelines too.
+  - **Lakes and islands that came and went with the zoom:** see jobs/align_disputes.md, "The same lakes and islands".
+    GSHHG's Aral Sea and Lake Chad were their size of the 1960s, so the old Aral Sea came up close in (live too).
+  - The rings showed up wrong land in Japan's and China's stories, fixed: Manchukuo had Qingdao, Tianjin and Langfang (Japan's
+    garrisons, in Cliopatria's shape since before 1931; now occupied from the war on), and occupied China had scraps of Kyushu,
+    Honshu, Korea and Russia.
 - **Decisions to check:**
+  - **A story's land takes longer to paint** (each holder as one shape): about 30–40 ms on this PC without a graphics card, 16–27
+    before. It's painted once a moment, before the movement, not every frame (a frame takes 2–13 ms), so the test's limit
+    for it, 20 ms, which didn't count drawing the browser had put off, is now 75 ms with all of it counted. The alternative:
+    each piece on its own again, with the seams between them.
+  - **Historic borders that run beside today's national borders take today's line** (Germany's story). The alternative is
+    Cliopatria's own line, a few km off, with the slivers.
+  - **Wide rivers GSHHG draws as water** (the Ganges, the Yangtze below Wuhan, the Pechora) come in with the 1:10m tiles, not on the far map, where
+    they'd be cut-off bits of blue. The alternative is no rivers until full resolution, where they'd appear at once.
   - **Time for each moment:** 5.2 s with the pane open, 3.8 s with it short. A caption of 200 characters takes
     longer than 5.2 s to read; the alternative is a time that grows with the caption, which is what felt uneven.
   - **The row of continents is hidden in the time machine and its stories only.** The other maps keep it.

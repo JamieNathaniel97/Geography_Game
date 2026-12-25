@@ -19,6 +19,8 @@ economy 1986–1991 (the Nikkei at half its peak by August 1990). Kwantung: 3,50
 """
 import functools
 
+import shapely
+
 import tlkit
 
 P = functools.partial(tlkit.piece, clip="110")  # (continental land: the time machine's 1:110m land is enough)
@@ -114,12 +116,21 @@ def formal():
 
 @functools.cache
 def manchukuo():
-    return tlkit.polity(391, 1933).intersection(tlkit.country("CHN")).difference(formal())
+    """Its one land. (Cliopatria's shape has Japan's garrisons in Tianjin, Langfang and Qingdao too, from before 1931: never
+    Manchukuo's; they're part of what Japan occupied from 1937.)"""
+    g = tlkit.polity(391, 1933).intersection(tlkit.country("CHN")).difference(formal())
+    return max(g.geoms, key=lambda p: p.area) if hasattr(g, "geoms") else g
 
 
 def occupied(year, less=None):
-    g = tlkit.polity(391, year).difference(formal()).difference(manchukuo().buffer(0.02))
-    return g.difference(less.buffer(0.02)) if less is not None else g
+    """What Japan held beyond its own lands and Manchukuo (less: and this). Not the scraps left along the coasts and borders of
+    those, where Cliopatria's lines and ours don't quite meet."""
+    near = tlkit.union(*(tlkit.country(c) for c in ("JPN", "KOR", "PRK", "RUS", "MNG"))).buffer(0.02)
+    mk = manchukuo()
+    g = tlkit.polity(391, year).difference(formal()).difference(mk.buffer(0.02)).difference(near)
+    g = g.difference(less.buffer(0.02)) if less is not None else g
+    beside = mk.buffer(0.1)
+    return shapely.union_all([p for p in getattr(g, "geoms", [g]) if p.area > 0.05 or not p.intersects(beside)])
 
 
 def pieces():

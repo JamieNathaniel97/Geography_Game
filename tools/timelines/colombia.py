@@ -122,7 +122,7 @@ HOLDERS = {
            "flags": [(MIN, "co-1831"), (FLAG34, "co-1834"), (FLAG61, "co")], "years": "1831–1858", "cap": "Bogotá",
            "note": "Today's Colombia and Panama, first led by Santander. It became the Granadine Confederation in "
                    "1858, and the United States of Colombia during the civil war that followed."},
-    "usc": {"n": "The United States of Colombia", "short": "Colombia", "col": AMBER, "flags": [(MIN, "co")],
+    "usc": {"inner": True, "n": "The United States of Colombia", "short": "Colombia", "col": AMBER, "flags": [(MIN, "co")],
             "years": "1863–1886", "cap": "Bogotá",
             "note": "Nine states, each with its own government and laws; the president of the union served only two "
                     "years, and its army was cut to a small guard. Several civil wars were fought in it."},

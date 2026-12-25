@@ -10,7 +10,7 @@ const SHELL = [
   "media/Learning_mode_clip_light.webm", "media/Learning_mode_clip_light.mp4", "media/Learning_mode_clip_light.jpg",
   "vendor/d3.min.js", "vendor/topojson-client.min.js", "vendor/d3-geo-projection.min.js",
   "data/world-50m.json", "data/world-110m.json", "data/countries.json", "data/relief.jpg",
-  "data/us-states.json", "data/states.json", "data/lakes.json", "data/tribal-us.json",
+  "data/us-states.json", "data/states.json", "data/lakes.json", "data/world-small.json", "data/tribal-us.json",
   // the timelines of the maps above (js/timelines.js); the stories and the other timelines are kept as they're viewed
   "data/timelines/index.json", "data/timelines/us.json", "data/timelines/au.json", "data/timelines/br.json", "data/timelines/ru.json",
   "data/ca-provinces.json", "data/provinces.json", "data/tribal-ca.json",

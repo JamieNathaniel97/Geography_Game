@@ -9,10 +9,11 @@ T.run(async () => {
     $("lkStart").click(); await T.until(() => GG.debug.geo && GG.debug.geo.kind === "islands" && $("setup").hidden, 15000); await W(600);
   };
   const hex = c => d3.color(c).formatHex();
-  // the colour drawn at a place, looked at from close by
+  // the colour drawn at a place, looked at from close by (most of a little square there: a small lake's edge can be at the point)
   const at = async ll => {
-    m.lookAt(ll[0], ll[1], 12, false); m.draw(); const p = T.screenOf(ll), d = m.ctx.getImageData(Math.round(p[0] * m.dpr), Math.round(p[1] * m.dpr), 1, 1).data;
-    return d3.rgb(d[0], d[1], d[2]).formatHex();
+    m.lookAt(ll[0], ll[1], 12, false); m.draw(); const p = T.screenOf(ll), d = m.ctx.getImageData(Math.round(p[0] * m.dpr) - 7, Math.round(p[1] * m.dpr) - 7, 15, 15).data, n = new Map();
+    for (let i = 0; i < d.length; i += 4) { const c = d3.rgb(d[i], d[i + 1], d[i + 2]).formatHex(); n.set(c, (n.get(c) || 0) + 1); }
+    return [...n].sort((a, b) => b[1] - a[1])[0][0];
   };
   const GREY = { France: [2.5, 46.6], Quebec: [-72, 53], Nunavik: [-75.5, 60.5], Malaya: [102.3, 4], Australia: [134, -25] };
   const SEA = { "the Java Sea": [111, -5], "the Irish Sea": [-5.2, 53.8], "Foxe Basin": [-79, 67.5], "by the Bahamas": [-75.5, 25] };

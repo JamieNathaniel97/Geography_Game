@@ -31,7 +31,7 @@ NOTE = "Borders are approximate."
 
 RED, BLUE, ORANGE, PURPLE, GREEN = "#c0423a", "#4c7cc2", "#e07b39", "#7b52ab", "#3e9c5f"
 HOLDERS = {
-    "england": {"n": "Kingdom of England", "col": RED, "flags": [(1536, "england")], "years": "to 1707", "cap": "London",
+    "england": {"inner": True, "n": "Kingdom of England", "col": RED, "flags": [(1536, "england")], "years": "to 1707", "cap": "London",
                 "note": "With Wales, joined to England by the Laws in Wales Acts (passed in 1536 and 1543)."},
     "scotland": {"n": "Kingdom of Scotland", "col": BLUE, "flags": [(1536, "scotland")], "years": "to 1707", "cap": "Edinburgh",
                  "note": "From 1603 it shared its king with England and Ireland, but kept its own parliament and laws."},
@@ -39,12 +39,12 @@ HOLDERS = {
                  "note": "Claimed by England's kings, who held little beyond the Pale around Dublin; Gaelic lords ruled most of the island."},
     "kingdomIE": {"n": "Kingdom of Ireland", "col": ORANGE, "years": "1542–1800", "cap": "Dublin",
                   "note": "Ruled by England's king (Britain's from 1707), with its own parliament in Dublin. The Tudor conquest of the whole island was completed in 1603."},
-    "gb": {"n": "Kingdom of Great Britain", "col": PURPLE, "flags": [(1707, "gb-1707")], "years": "1707–1800", "cap": "London",
+    "gb": {"inner": True, "n": "Kingdom of Great Britain", "col": PURPLE, "flags": [(1707, "gb-1707")], "years": "1707–1800", "cap": "London",
            "note": "England (with Wales) and Scotland, joined by the Acts of Union: one parliament at Westminster."},
-    "uk1": {"n": "United Kingdom of Great Britain and Ireland", "short": "United Kingdom", "col": PURPLE, "flags": [(1801, "uk")],
+    "uk1": {"inner": ["england", "wales", "scotland"], "n": "United Kingdom of Great Britain and Ireland", "short": "United Kingdom", "col": PURPLE, "flags": [(1801, "uk")],
             "years": "1801–1922", "cap": "London",
             "note": "Great Britain and Ireland, joined by the Acts of Union 1800; Ireland's parliament was closed."},
-    "uk2": {"n": "United Kingdom", "col": PURPLE, "flags": [(1801, "uk")], "years": "from 1922", "cap": "London",
+    "uk2": {"inner": True, "n": "United Kingdom", "col": PURPLE, "flags": [(1801, "uk")], "years": "from 1922", "cap": "London",
             "note": "The United Kingdom of Great Britain and Northern Ireland (its name from 1927)."},
     "ifs": {"n": "Irish Free State", "col": GREEN, "flags": [(1922, "ie")], "years": "1922–1937", "cap": "Dublin",
             "note": "A dominion of the British Commonwealth, after the war of independence (1919–1921) and the Anglo-Irish Treaty; a civil war followed (1922–1923)."},

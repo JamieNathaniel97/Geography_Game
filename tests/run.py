@@ -39,7 +39,7 @@ TESTS = ROOT / "tests"
 BASELINE = TESTS / "baseline.json"
 DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", "battles", "wrecks", "landmarks", "airports", "lakes", "hc",
          "timemachine", "earth", "pangea"]  # the tutorial demos (js/tutorial.js, js/tutorials.js): python tests/run.py demos
-QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "storylist", "globe", "spin", "coast", "align", "terrain", "credits", "centred", "circles", "evenland", "sw", "perf", "uxport"]
+QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "storylist", "globe", "spin", "coast", "align", "terrain", "credits", "centred", "circles", "evenland", "levels", "sw", "perf", "uxport"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 STORY_PAGES = 8  # the stories suite takes minutes in one page: this many pages share its stories
 TIMELINE_PAGES = 5  # (and the timelines suite's)

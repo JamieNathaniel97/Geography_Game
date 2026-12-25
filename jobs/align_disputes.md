@@ -34,6 +34,10 @@ in a disputed area shows only that area and its own card.
     with cards. Lakes are cut out of the land. Tiles load as they come near the screen (a ring of them ahead of a pan)
     and are cached as they're viewed (not part of the install); until the ones on screen are in, the level below
     shows. Taps (`landAt`, `greyAt`, the sea snap) use what's drawn. Earth mode's land and sea masks too.
+  - **The same lakes and islands at every level** (2026-12-25, `tools/even_levels.py`): the 1:50m map lacked over 1,800 lakes and
+    nearly 400 islands of 0.07° or more that the tiles have (`data/world-small.json`, drawn with it), and the 1:10m tiles
+    those only the full resolution had (each tile's `small` list). Each is drawn once it's 1.3 px across (`smallNow`,
+    `tierSet`), so nothing appears at a change of level. The Aral Sea and Lake Chad in `data/world-hd` are today's.
     A tile or index that doesn't come (offline, never viewed) is asked for again only after 20 s, not at every frame;
     a screen needing more tiles than a level keeps skips that level (they'd push each other out).
   - **Speed** (a laptop): the flat map keeps each tile's paths, so a frame at full resolution is about 10 ms even over
@@ -85,4 +89,7 @@ python tools/build_disputes.py          data/disputes.json (needs tools/download
 python tools/fit_disputes.py [maps]     data/disputes/<map>.json, after any country map is rebuilt
 python tools/build_world_detail.py 10m  data/world-10m (a few minutes)
 python tools/build_world_detail.py hd   data/world-hd (GSHHG full resolution in tools/downloads/gshhg; about an hour)
+python tools/even_levels.py today       after either: today's Aral Sea and Lake Chad in data/world-hd
+python tools/even_levels.py tiles       ...then the small lakes and islands in data/world-10m
+python tools/even_levels.py far         ...then data/world-small.json (a minute and a half for all three)
 ```

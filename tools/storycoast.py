@@ -8,6 +8,9 @@ drawn (js/timemachine.js), as it does the time machine's states, so here each pi
     present-day country, up to FAR km off, unless the story says otherwise: ISLANDS = {(lon, lat) or a box (west, south,
     east, north) with the islands' middles in it: piece id, a list of them, or None}.
 
+"dots" on a piece are its places too small to see from afar (islands, and enclaves on a mainland), [[lon, lat, size, how
+far the piece's nearest bigger land is]] in degrees, the ones close together as one: the app draws a ring there when they change hands.
+
 With STRIPS, a story's strips along coasts far from a piece's own land (what's left where one map's shape of a state was
 taken from another's) go. A piece's inland borders don't change, and nor do the years it's held.
 """
@@ -47,6 +50,44 @@ def strips(g, shore):
     thin = [p.area < 0.05 * max(q.area for q in ps) and 2 * p.area / p.length < 0.12 and p.distance(shore) < 0.05 for p in ps]
     rest = shapely.union_all([p for p, x in zip(ps, thin) if not x])
     return [p for p, x in zip(ps, thin) if x and p.distance(rest) > 0.15]
+
+
+def dots(g, near=0.35, big=1.2, most=40):
+    """A piece's small places: groups of land within `near` degrees of each other with nothing `big` in them: [[lon, lat, size,
+    how far the piece's nearest bigger land is (9: far)]], all in degrees. Not a scrap along a border: a bit of a bigger land,
+    when the piece holds far more elsewhere."""
+    P10, _ = ne10()
+    shapely.prepare(g)
+    land, whole = [], set()
+    for k in shapely.STRtree(P10).query(g, predicate="intersects"):
+        p = P10[int(k)]
+        if shapely.intersection(p, g).area > 0.9 * p.area:
+            land.append(p)
+            whole.add(id(p))
+        else:  # (part of a bigger land: an enclave, not a sliver along a border)
+            land += [q for q in polys(shapely.intersection(p, shapely.clip_by_rect(g, *p.bounds))) if 4 * math.pi * q.area > 0.2 * q.length ** 2]
+    size = lambda p: math.sqrt(max(km2(p), 0)) / KM
+    land = sorted((p for p in land if km2(p) > 0.5), key=size, reverse=True)
+    if not land:
+        return []
+    a, b = shapely.STRtree(land).query(land, predicate="dwithin", distance=near)
+    of = list(range(len(land)))
+
+    def root(n):
+        while of[n] != n:
+            of[n] = of[of[n]]
+            n = of[n]
+        return n
+    for x, y in zip(a, b):
+        r, s = sorted((root(int(x)), root(int(y))))
+        of[s] = r  # (the biggest is each group's root)
+    out, top = [], size(land[0])
+    for n, p in enumerate(land):
+        if of[n] == n and size(p) < big and not (id(p) not in whole and size(p) < 0.3 and top > 5 * size(p)):
+            c = p.representative_point()
+            far = min((p.distance(q) for q in land[:n] if size(q) > 2 * size(p)), default=9)
+            out.append([round(c.x, 2), round(c.y, 2), max(0.01, round(size(p), 2)), min(9, round(far, 2))])
+    return out[:most]
 
 
 def reach(feats, islands=None, tidy=False):
@@ -157,6 +198,9 @@ def reach(feats, islands=None, tidy=False):
             out.append({**f, "properties": pr}); continue
         G1 = tlkit.polygonal(shapely.set_precision(shapely.intersection(G1, shapely.box(-180, -90, 180, 90)), 0.01))
         G1 = shapely.MultiPolygon([p for p in polys(G1) if p.area > 2e-4])
+        small = dots(G1)
+        if small:
+            pr["dots"] = small
         out.append({**f, "properties": pr, "geometry": tlkit.rounded(shapely.orient_polygons(G1, exterior_cw=True), 2)})
     U = shapely.union_all(G)
     return out, sorted(((round(km2(P10[k])), tuple(round(v, 1) for v in P10[k].centroid.coords[0]), sorted(ids[n] for n in v), round(float(shapely.distance(U, P10[k])), 1))

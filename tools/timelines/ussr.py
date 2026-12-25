@@ -166,12 +166,12 @@ SAGE, ROSE, SLATE, GRAY = "#8fa77a", "#d77a8f", "#7f93b5", "#8c8c8c"
 
 AXIS_NOTE = "Flag shown for historical accuracy."
 HOLDERS = {
-    "ussr": {"n": "Soviet Union", "col": RED, "flags": [(FLAG23, "su-1924"), (CONST36, "su-1936"), (FLAG55, "su")],
+    "ussr": {"inner": True, "n": "Soviet Union", "col": RED, "flags": [(FLAG23, "su-1924"), (CONST36, "su-1936"), (FLAG55, "su")],
              "years": "1922–1991", "cap": "Moscow",
              "note": "The Union of Soviet Socialist Republics: a one-party communist state, a federation of union republics "
                      "(4 in 1922, 11 from 1936, 16 in 1940–1956, then 15), whose borders show as white lines. Russia was by far the largest.",
              "flagNote": "The Soviet flag's hammer, sickle and star were redrawn in 1936 and 1955."},
-    "declared": {"n": "Independence declared", "col": RED, "hatch": True, "years": "1990–1991",
+    "declared": {"inner": True, "n": "Independence declared", "col": RED, "hatch": True, "years": "1990–1991",
                  "note": "A Soviet republic that had declared independence. Moscow didn't accept the declarations: the republics "
                          "stayed in the Soviet Union until it broke up in December 1991 (the Baltic states until September)."},
     "bukhara": {"n": "Bukharan People's Soviet Republic", "short": "Bukhara", "col": TAN, "flags": [(MIN, "bukhara-psr")],

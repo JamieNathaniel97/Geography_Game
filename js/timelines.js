@@ -35,6 +35,66 @@
     fmtYear,
   });
 
+  // ---------- land too small to see: a ring in its new holder's colour spreads from it as it changes hands ----------
+  // a shape's small places, [[lon, lat, size, how far its nearest bigger land is (degrees)]]: from the file ("dots": stories, whose shapes run on out to sea;
+  // tools/storycoast.py), or its own small polygons that aren't beside a big one
+  function specks(f) {
+    if (f.properties && f.properties.dots) return f.properties.dots;
+    if (f._specks) return f._specks;
+    const g = f.geometry || f, ps = (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []).map(c => {
+      const b = d3.geoBounds({ type: "Polygon", coordinates: c }), w = b[1][0] - b[0][0] + (b[1][0] < b[0][0] ? 360 : 0), lat = (b[0][1] + b[1][1]) / 2;
+      return { ring: c[0], ll: [b[0][0] + w / 2, lat], s: Math.max(w * Math.cos(lat * Math.PI / 180), b[1][1] - b[0][1]) };
+    });
+    const big = ps.filter(p => p.s >= 1), beside = p => big.some(q => q.ring.some(v => Math.abs(v[1] - p.ll[1]) < 0.35 && Math.abs(v[0] - p.ll[0]) * Math.cos(p.ll[1] * Math.PI / 180) < 0.35));
+    const gap = p => { let d = 9; const k = Math.cos(p.ll[1] * Math.PI / 180); for (const q of ps) if (q.s > 2 * p.s) for (const v of q.ring) d = Math.min(d, Math.hypot((v[0] - p.ll[0]) * k, v[1] - p.ll[1])); return d; };
+    return (f._specks = ps.filter(p => p.s < 1 && !beside(p)).map(p => [...p.ll, p.s, gap(p)]));
+  }
+  // (px: smaller than this gets a ring, unless bigger land that changes with it is this near; at most so many at once, the
+  // biggest places first)
+  const SPECK = 9, BESIDE = 34, RINGS = 12;
+  // list: [{ f, col, skip(ll) }]: the land that changes, its colour; skip: a place whose holder doesn't change
+  // land: the land as drawn (js/timemachine.js, mask), for shapes that run on out to sea
+  function pulse(main, list, land) {
+    unpulse();
+    // whether plenty of the land round a place changes too, so there's no missing it
+    let bits = null; const Q = 4;
+    const obvious = (x, y) => {
+      if (land && !bits) { // (the picture of it, made small: quick to read)
+        const c = document.createElement("canvas"); c.width = Math.ceil(main.w / Q); c.height = Math.ceil(main.h / Q);
+        const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(land, 0, 0, c.width, c.height); bits = { w: c.width, h: c.height, d: g.getImageData(0, 0, c.width, c.height).data };
+      }
+      let n = 0;
+      for (let k = 0; k < 16 && n < 4; k++) {
+        const r = k < 8 ? 15 : 28, a = (k + (k < 8 ? 0 : 0.5)) * Math.PI / 4, u = x + r * Math.cos(a), v = y + r * Math.sin(a), i = Math.floor(u / Q), j = Math.floor(v / Q);
+        if (bits && (i < 0 || j < 0 || i >= bits.w || j >= bits.h || bits.d[4 * (j * bits.w + i) + 3] < 128)) continue;
+        const ll = main.lonLatAt(u, v);
+        if (ll && list.some(({ f }) => { const b = f._box || (f._box = d3.geoBounds(f)); return ll[1] >= b[0][1] && ll[1] <= b[1][1] && (b[0][0] > b[1][0] || (ll[0] >= b[0][0] && ll[0] <= b[1][0])) && d3.geoContains(f, ll); })) n++;
+      }
+      return n >= 4;
+    };
+    const ppd = main.pxPerDeg(), P = main.projection(), bars = ["timeline", "stBar"].map(i => $(i)).filter(e => e && e.offsetHeight), cv = main.canvas.getBoundingClientRect();
+    const foot = Math.min(main.h, ...bars.map(e => e.getBoundingClientRect().top - cv.top)), got = [];
+    const all = list.flatMap(({ f, col, skip }) => specks(f).filter(d => d[2] * ppd < SPECK && !(d[3] * ppd < BESIDE)).map(d => ({ d, col, skip }))).sort((a, b) => b.d[2] - a.d[2]);
+    for (const { d, col, skip } of all) {
+      if (got.length >= RINGS) break;
+      const ll = [d[0], d[1]]; if (main.mode !== "flat" && !main.visible(ll)) continue;
+      const p = P(ll); if (!p) continue;
+      const dx = main.copies().find(q => p[0] + q > 0 && p[0] + q < main.w); if (dx === undefined || p[1] < 0 || p[1] > foot) continue;
+      const x = p[0] + dx, y = p[1];
+      if (got.some(q => Math.hypot(q[0] - x, q[1] - y) < 20) || (skip && skip(ll)) || obvious(x, y)) continue;
+      got.push([x, y, col]);
+    }
+    if (!got.length) return 0;
+    const box = document.createElement("div"); box.id = "tlPulses"; box.setAttribute("aria-hidden", "true");
+    got.forEach(([x, y, col]) => { const i = document.createElement("i"); i.style.left = `${x}px`; i.style.top = `${y}px`; if (col) i.style.setProperty("--c", col); box.appendChild(i); });
+    main.canvas.after(box);
+    box.timer = setTimeout(() => box.remove(), 2700);
+    return got.length;
+  }
+  function unpulse() { const b = $("tlPulses"); if (b) { clearTimeout(b.timer); b.remove(); } }
+  // (the map moved by hand: they'd stay behind)
+  ["pointerdown", "wheel"].forEach(e => $("map").addEventListener(e, unpulse, { passive: true }));
+
   // a part's unit in year y: [[year, unit], ...] in order; null before the first (not yet formed)
   function unitAt(changes, y) {
     let u = null;
@@ -86,7 +146,7 @@
     return [...new Set(Object.values(T.parts).flatMap(ch => ch.map(c => c[0])))].sort((a, b) => a - b);
   }
   function stopTimer() {
-    clearTimeout(timer); timer = null; stepSeq++;
+    clearTimeout(timer); timer = null; stepSeq++; unpulse();
     $("tlPlay").textContent = "▶"; $("tlPlay").setAttribute("aria-label", "Play the timeline");
   }
   // the borders that existed in year y: between parts in different units (or a unit and land not yet formed), and the
@@ -188,7 +248,9 @@
     return { gain, loss };
   }
   async function moveTo(y) {
-    const mine = T, seq = ++stepSeq, shapes = changesTo(y);
+    const mine = T, seq = ++stepSeq, y0 = year, shapes = changesTo(y);
+    const rings = (list, at) => list.flatMap(g => g.to.filter(f => f.properties && f.properties.held).map(f => ({ f, col: histColour(f, at) }))); // (land only: a map's parts are big enough)
+    pulse(api.main, T.kind === "land" ? [...rings(shapes.gain, y), ...rings(shapes.loss, y0)] : []);
     await api.main.morph({ ms: MOVE, shapes, apply: () => { if (T === mine && stepSeq === seq) setYear(y); } });
     return T === mine && stepSeq === seq;
   }
@@ -492,7 +554,7 @@
   }
   async function go(i, how = "step") {
     const T = S.T; if (!T) return;
-    const TM = GG.TimeMachine, seq = ++S.seq; clearTimeout(S.timer); main().endMorph();
+    const TM = GG.TimeMachine, seq = ++S.seq; clearTimeout(S.timer); unpulse(); main().endMorph();
     i = Math.max(0, Math.min(T.stops.length - 1, i));
     const s = T.stops[i], y = Math.floor(s.y), mine = () => S.T === T && S.seq === seq && !!TM.api;
     S.i = i; S.since = performance.now(); caption(i);
@@ -510,8 +572,12 @@
     if (move) { main().lookAt(V.c[0], V.c[1], V.span, true, CAMERA); await wait(CAMERA + 40); }
     await ready; if (!mine()) return;
     await atRest(seq); if (!mine()) return;
-    const was = T.stops[S.at].y;
-    await main().morph({ ms: CHANGE, shapes: changesBetween(was, s.y), names: TM.drawNames, apply: async () => { S.at = i; S.names = null; await TM.setYear(y).catch(() => {}); } });
+    const was = T.stops[S.at].y, shapes = changesBetween(was, s.y);
+    // (rings where the land is too small to see; not for a place that had this holder already, in another piece)
+    const holder = (yy, ll) => { const p = T.pieces.find(p => holderAt(p.f.properties.held, yy) && d3.geoContains(p.f, ll)); return p ? holderAt(p.f.properties.held, yy) : null; };
+    const rings = (list, yy) => list.flatMap(({ to }) => to.map(f => { const k = holderAt(f.properties.held, yy); return { f, col: T.H[k] && T.H[k].col, skip: ll => holder(yy === was ? s.y : was, ll) === k }; }));
+    pulse(main(), [...rings(shapes.gain, s.y), ...rings(shapes.loss, was)], TM.mask);
+    await main().morph({ ms: CHANGE, shapes, names: TM.drawNames, land: () => TM.mask, apply: async () => { S.at = i; S.names = null; await TM.setYear(y).catch(() => {}); } });
     if (!mine()) return;
     S.moving = false;
     if (S.playing) next(seq);
@@ -542,18 +608,45 @@
   function paint(c, P, k, dark) {
     const T = S.T; if (!T) return;
     const y = storyY(), TM = GG.TimeMachine;
-    const fillAs = (h, p, isl) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
-      const H = T.H[h]; if (!H) return;
-      c.globalAlpha = H.light ? (dark ? 0.4 : 0.45) : dark ? 0.78 : 0.82;
-      c.fillStyle = H.col; c.fill(p);
-      if (H.hatch) {
-        if (!S.hatch) { const q = document.createElement("canvas"); q.width = q.height = 8; const x = q.getContext("2d"); x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); S.hatch = c.createPattern(q, "repeat"); }
-        S.hatch.setTransform(new DOMMatrix([1 / k, 0, 0, 1 / k, 0, 0])); c.globalAlpha = 0.9; c.fillStyle = S.hatch; c.fill(p); // (the hatching keeps its size on screen)
-      }
-      if (!isl) { c.globalAlpha = 0.95; c.lineWidth = 0.8 / k; c.strokeStyle = dark ? "#0b1417" : "#ffffff"; c.stroke(p); }
+    const edge = dark ? "#0b1417" : "#ffffff";
+    const hatch = p => {
+      if (!S.hatch) { const q = document.createElement("canvas"); q.width = q.height = 8; const x = q.getContext("2d"); x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); S.hatch = c.createPattern(q, "repeat"); }
+      S.hatch.setTransform(new DOMMatrix([1 / k, 0, 0, 1 / k, 0, 0])); c.globalAlpha = 0.9; c.fillStyle = S.hatch; c.fill(p); // (the hatching keeps its size on screen)
     };
-    if (T.polMap.size) TM.rows.forEach(r => { const h = T.polMap.get(r.p), q = h && holderAt(h, y); if (q) fillAs(q, P(r.g)); });
-    T.pieces.forEach(p => { const h = holderAt(p.f.properties.held, y); if (h) fillAs(h, P(p.f), p.f.properties.isl); });
+    // Each holder's pieces are one shape: its land with a hairline of its colour round it (SEAM px: it closes the slivers between
+    // them), and an outline round the lot; then faint lines between the pieces if they were states or provinces of their own (a
+    // holder's `inner`: true, or a list of pieces). All the holders go on the same few canvases, each laid down once: laid down
+    // holder by holder they took three times as long (the Soviet Union, 1991).
+    const SEAM = 1.2, W = c.canvas.width, h0 = c.canvas.height, tr = c.getTransform(), sheets = [];
+    const sheet = n => {
+      if (sheets[n]) return sheets[n];
+      const cv = (S.sheets = S.sheets || [])[n] || (S.sheets[n] = document.createElement("canvas")); if (cv.width !== W || cv.height !== h0) { cv.width = W; cv.height = h0; }
+      const x = cv.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, W, h0); x.setTransform(tr); return (sheets[n] = x);
+    };
+    const lay = (n, al) => { if (!sheets[n]) return; c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = al; c.drawImage(sheets[n].canvas, 0, 0); c.restore(); };
+    const SOLID = 0, LIGHT = 1, EDGE = 2;
+    const landOf = (x, ps) => { ps.forEach(q => x.fill(q.p)); if (ps.length > 1) { x.lineWidth = SEAM / k; ps.forEach(q => { if (!q.isl) x.stroke(q.p); }); } };
+    const holder = (h, ps) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
+      const H = T.H[h]; if (!H) return;
+      const a = sheet(H.light ? LIGHT : SOLID), other = sheets[H.light ? SOLID : LIGHT], b = sheet(EDGE);
+      const less = x => { x.globalCompositeOperation = "destination-out"; landOf(x, ps); x.globalCompositeOperation = "source-over"; };
+      a.fillStyle = a.strokeStyle = H.col; landOf(a, ps); if (other) less(other);
+      // (outlines on a sheet of their own: on the land's they were doubled where a light holder meets another)
+      b.strokeStyle = edge; b.lineWidth = (ps.length > 1 ? SEAM + 1.6 : 1.6) / k; ps.forEach(q => { if (!q.isl) b.stroke(q.p); }); less(b);
+    };
+    const over = (h, ps) => { // (on the land, once it's down)
+      const H = T.H[h]; if (!H) return;
+      if (H.hatch) ps.forEach(q => hatch(q.p));
+      if (H.inner && ps.length > 1) { c.globalAlpha = dark ? 0.32 : 0.45; c.lineWidth = 0.5 / k; c.strokeStyle = edge; ps.forEach(q => { if (!q.isl && (H.inner === true || H.inner.includes(q.id))) c.stroke(q.p); }); }
+    };
+    // each holder's land is one shape, whatever pieces it's in: with their own outlines, the seams between them looked like borders
+    const all = new Map(), add = (h, p, id, isl) => { if (!all.has(h)) all.set(h, []); all.get(h).push({ p, id, isl }); };
+    if (T.polMap.size) TM.rows.forEach(r => { const h = T.polMap.get(r.p), q = h && holderAt(h, y); if (q) add(q, P(r.g)); });
+    T.pieces.forEach(p => { const h = holderAt(p.f.properties.held, y); if (h) add(h, P(p.f), p.f.id, p.f.properties.isl); });
+    all.forEach((ps, h) => holder(h, ps));
+    lay(SOLID, dark ? 0.78 : 0.82); lay(LIGHT, dark ? 0.4 : 0.45);
+    all.forEach((ps, h) => over(h, ps));
+    lay(EDGE, 0.95);
     c.globalAlpha = 1;
   }
   function draw(ctx, pt, proj, path, dark) {
@@ -735,7 +828,7 @@
   // end the story (from ‹ Menu, the back button, or the time machine closing): back to the time machine's own slider
   function stop(callExit = true) {
     if (!S.T) return;
-    clearTimeout(S.timer); S.seq++;
+    clearTimeout(S.timer); S.seq++; unpulse();
     if (GG.TimeMachine && GG.TimeMachine.api) main().endMorph();
     S.T = null; S.playing = S.moving = false;
     $("stBar").hidden = true;

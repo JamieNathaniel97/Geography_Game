@@ -719,7 +719,7 @@
       ctx.globalCompositeOperation = keep === "land" ? "destination-in" : "destination-out";
       paint(view, "mask:" + (L.key || L.level), L.feats, { fill: "#000" }, ctx);
       ctx.globalCompositeOperation = "destination-out"; // (the lakes are never either layer's)
-      if (L.lakes) paint(view, "masklk:" + L.level, [L.lakes], { fill: "#000" }, ctx);
+      if (L.lakes) paint(view, "masklk:" + (L.key || L.level), [].concat(L.lakes), { fill: "#000" }, ctx);
     }
     if (how && how.mask) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = "destination-in"; ctx.drawImage(how.mask, 0, 0); }
     ctx.globalCompositeOperation = "source-over";
