@@ -63,6 +63,10 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["CHN"]
+KINMEN = tlkit.box(118.0, 24.2, 118.6, 24.7)  # (islands off Fujian that stayed the Republic of China's; never ceded to Japan)
+# Zhoushan fell to the People's Republic only in May 1950 (tools/storycoast.py would go by the nearest coast)
+ISLANDS = {(121.8, 29.5, 123.3, 31.0): ["ming44", "proper", "qing53", "occ38", "roc48", "roc49"], (118.0, 24.2, 118.6, 24.7): "kinmen",
+           (119.8, 25.9, 120.6, 26.5): "kinmen"}
 MIN, MAX = 1644, 1999
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."
@@ -183,7 +187,7 @@ def lands():
     tibet = tlkit.union(tibet, rest.intersection(box(78.0, 26.0, 100.0, 37.0)))
     return {
         "proper": proper, "manchuria": manchuria, "kwantung": kwantung, "innermongolia": adm("Inner Mongol").difference(manchuria),
-        "hainan": adm("Hainan"), "taiwan": tlkit.country("TWN"), "tibet": tibet, "qinghai": adm("Qinghai"),
+        "hainan": adm("Hainan"), "taiwan": tlkit.country("TWN").difference(KINMEN), "kinmen": tlkit.country("TWN").intersection(KINMEN), "tibet": tibet, "qinghai": adm("Qinghai"),
         "xinjiang": xj.difference(ili.buffer(0.005)), "ili": ili, "mongolia": tlkit.country("MNG"), "tuva": tuva,
         "amur": outer.difference(ussuri.buffer(0.005)), "ussuri": ussuri, "balkhash": balkhash,
         "hk-island": island, "kowloon": kowloon, "newterr": hk.difference(tlkit.union(island, kowloon).buffer(0.002)),
@@ -304,6 +308,9 @@ def pieces():
             [(ZEELANDIA, PENGHU, "tungning"), (PENGHU, SHIMONOSEKI, "qing"), (SHIMONOSEKI, TAIWAN45, "jcolony"), (TAIWAN45, TAIWAN49, "roc"),
              (TAIWAN49, None, "taiwan")], tol=0.015,
             from_="Dutch and, for a time, Spanish trading forts on the coast, and the lands of Taiwan's indigenous peoples."),
+        PX("kinmen", "Kinmen (Quemoy) and Matsu", L["kinmen"],
+           [(MIN, CONQUEST, "ming"), (CONQUEST, REPUBLIC, "qing"), (REPUBLIC, 1937.82, "roc"), (1937.82, SURRENDER, "jocc"), (SURRENDER, TAIWAN49, "roc"),
+            (TAIWAN49, None, "taiwan")]),
         PX("hk-island", "Hong Kong Island", L["hk-island"], south(NANKING) + [(NANKING, HK_JP, "britain")] + hk_after),
         PX("kowloon", "Kowloon", L["kowloon"], south(KOWLOON) + [(KOWLOON, HK_JP, "britain")] + hk_after),
         PX("newterr", "The New Territories", L["newterr"], south(NEW_TERRITORIES) + [(NEW_TERRITORIES, HK_JP, "britain")] + hk_after),

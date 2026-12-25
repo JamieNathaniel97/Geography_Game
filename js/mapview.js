@@ -1211,6 +1211,7 @@
     draw() {
       // (nothing while the splash covers the map: drawing it there held up the splash's frames; the app redraws once it goes)
       if (GG.splashShowing && this.canvas.id === "map") return;
+      if (this.mo && this.moStep()) return;
       const ctx = this.ctx, dpr = this.dpr;
       // (timed: how long the globe takes to draw on this device decides what it draws while spinning; spinLevel)
       const t0 = performance.now(), gpc0 = this.gpc, level = this.mode === "globe" && this.canvas.id === "map" ? this.drawLevel() : null;
@@ -1234,6 +1235,98 @@
         const what = this.t.k < 4 ? level : this.tierOn && this.tierOn.key === "10m" && this.pxPerDeg() < NEAR_PPD ? "near" : null;
         if (what) spinSample(what, performance.now() - t0);
       }
+    }
+    // ----- land changing hands (js/timelines.js): one picture of the map turns into another -----
+    // The map as it was and as it is now are each drawn once, at rest, and kept as pictures. In between, land that changed is
+    // still the old picture's, cut back by a front that spreads from its new holder's land, and everything else (land whose new
+    // holder had none beside it, too) fades from the one to the other. Nothing is drawn half-way, so no colour shows that is in neither.
+    //   apply: makes the change (may be async, if what it waits for is loaded already)
+    //   shapes: { gain: [{ to, from }], loss: [{ to, from }] }, lists of GeoJSON shapes: land gained, and its new holder's
+    //           land before; land that's nobody's now, and its old holder's land after
+    //   names: draws the names and markers on a canvas of their own (they fade; the front would cut them in two); with it,
+    //           the map's own drawing leaves them out while `bare` is set
+    // Moving the map ends it at once. Resolves when it's over.
+    async morph({ ms = 1000, apply, shapes, names }) {
+      this.endMorph();
+      const key = () => [this.mode, this.w, this.h, this.t.x, this.t.y, this.t.k].join();
+      const copy = () => { const c = document.createElement("canvas"); c.width = this.canvas.width; c.height = this.canvas.height; c.getContext("2d").drawImage(this.canvas, 0, 0); return c; };
+      const now = () => { if (this.frame) { cancelAnimationFrame(this.frame); this.frame = null; } this.draw(); };
+      const quick = !shapes || document.hidden || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+      if (quick) { await apply(); this.requestDraw(); return; }
+      const blank = () => { const c = document.createElement("canvas"); c.width = this.canvas.width; c.height = this.canvas.height; return c; };
+      const words = () => { if (!names) return null; const c = blank(), x = c.getContext("2d"); x.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); names(x); return c; };
+      const shot = () => { this.bare = !!names; now(); this.bare = false; return copy(); };
+      if (this.frame) now();
+      const k0 = key(), n0 = words(), old = names ? shot() : copy();
+      await apply();
+      if (key() !== k0) { this.requestDraw(); return; }
+      now();
+      const n1 = words(), mo = this.morphPlan(shapes);
+      Object.assign(mo, { key, k0, ms, n0, n1, now: names ? shot() : copy(), old, rest: copy(), a: blank(), b: blank(), m: blank() });
+      // (the old picture without the land that changed: what fades)
+      const g = mo.rest.getContext("2d"); g.drawImage(old, 0, 0); g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); g.globalCompositeOperation = "destination-out"; g.fill(mo.all);
+      mo.t0 = performance.now();
+      this.mo = mo;
+      const over = new Promise(r => { mo.done = r; });
+      this.moStep();
+      return over;
+    }
+    endMorph() { const m = this.mo; if (!m) return; this.mo = null; this.requestDraw(); m.done(); }
+    // the shapes as paths on screen, and how far each front has to go (px)
+    morphPlan({ gain = [], loss = [] }) {
+      const P = this.projection(), flat = this.mode === "flat", path = d3.geoPath(P), dxs = this.copies(), all = new Path2D();
+      const at = ll => (flat || this.visible(ll) ? P(ll) : null), far = Math.hypot(this.w, this.h);
+      const polys = gs => gs.flatMap(g => { const q = g.geometry || g; return q.type === "Polygon" ? [q.coordinates] : q.type === "MultiPolygon" ? q.coordinates : []; });
+      const every = (list, n) => (list.length <= n ? list : Array.from({ length: n }, (_, i) => list[Math.floor(i * list.length / n)]));
+      const wide = p => { const q = new Path2D(p), out = new Path2D(); dxs.forEach(dx => out.addPath(q, new DOMMatrix([1, 0, 0, 1, dx, 0]))); return out; };
+      const plan = ({ to, from }) => {
+        if (!from.length) return null;
+        const f = every(polys(from).flatMap(p => every(p[0], 160)), 900).map(at).filter(Boolean);
+        if (!f.length) return null;
+        let w = 0;
+        const tp = polys(to).filter(p => {
+          const q = every(p[0], 50).map(at).filter(Boolean); if (!q.length) return false;
+          let near = 1e9, most = 0;
+          for (const a of q) { let b = 1e9; for (const c of f) { const e = (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2; if (e < b) b = e; } near = Math.min(near, b); most = Math.max(most, b); }
+          if (Math.sqrt(near) >= 14) return false;
+          w = Math.max(w, Math.min(far, Math.sqrt(most) * 1.15)); return true;
+        });
+        const d = tp.length && path({ type: "MultiPolygon", coordinates: tp }); if (!d) return null;
+        const o = { to: wide(d), from: wide(from.map(g => path(g) || "").join("")), w };
+        all.addPath(o.to); return o;
+      };
+      return { gain: gain.map(plan).filter(Boolean), loss: loss.map(plan).filter(Boolean), all, dxs };
+    }
+    moStep() {
+      const mo = this.mo, x = (performance.now() - mo.t0) / mo.ms;
+      if (x >= 1 || mo.key() !== mo.k0) { this.mo = null; mo.done(); return false; } // (the map is drawn as it is now)
+      const e = x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, dpr = this.dpr, W = mo.old.width, H = mo.old.height;
+      const start = (cv, img) => { const c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.globalCompositeOperation = "source-over"; c.clearRect(0, 0, W, H); if (img) c.drawImage(img, 0, 0); c.setTransform(dpr, 0, 0, dpr, 0, 0); c.lineJoin = "round"; return c; };
+      // a shape's front, so far out: its holder's land and a band round it
+      const reach = (c, s, k, more = 0) => { c.fill(s.from); const w = 2 * (s.w * k + more); if (w > 0) { c.lineWidth = w; c.stroke(s.from); } };
+      const ctx = this.ctx; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.drawImage(mo.now, 0, 0);
+      ctx.globalAlpha = 1 - e; ctx.drawImage(mo.rest, 0, 0); ctx.globalAlpha = 1;
+      if (mo.gain.length) {
+        const c = start(mo.a, mo.old), keep = new Path2D(); mo.gain.forEach(s => keep.addPath(s.to));
+        c.globalCompositeOperation = "destination-in"; c.fill(keep);
+        mo.gain.forEach(s => { c.save(); c.clip(s.to);
+          c.globalCompositeOperation = "source-atop"; c.fillStyle = c.strokeStyle = this.col.dark ? "#0b1417" : "#ffffff"; reach(c, s, e, 0.8);
+          c.globalCompositeOperation = "destination-out"; reach(c, s, e); c.restore(); });
+        ctx.drawImage(mo.a, 0, 0);
+      }
+      if (mo.loss.length) { // (the other way: what's left of the old land shrinks back)
+        const m = start(mo.m); mo.loss.forEach(s => { m.save(); m.clip(s.to); reach(m, s, 1 - e); m.restore(); });
+        const c = start(mo.b, mo.old); c.globalCompositeOperation = "destination-in"; c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(mo.m, 0, 0);
+        ctx.drawImage(mo.b, 0, 0);
+      }
+      if (mo.n0) { // (the old names go, then the new ones come)
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.globalAlpha = Math.max(0, 1 - 2.5 * x); ctx.drawImage(mo.n0, 0, 0);
+        ctx.globalAlpha = Math.max(0, 2.5 * x - 1.5); ctx.drawImage(mo.n1, 0, 0); ctx.globalAlpha = 1;
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.requestDraw();
+      return true;
     }
     // The world's disputed territories (data/disputes.json; Learning mode only, set by the app as `disputes`): a dotted
     // outline round each area, and a dotted ring round each speck (Dokdo, Rockall) and each area too small to see (under

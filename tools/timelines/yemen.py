@@ -59,6 +59,11 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["YEM"]
+# islands whose holder wasn't the nearest coast's (tools/storycoast.py)
+ISLANDS = {(54.0, 12.5): ["prot", "east", "south", "yemen"],  # Socotra: the Mahra sultanate's, in the protectorate
+           (43.42, 12.66): ["aden", "south", "yemen"],  # Perim: part of Aden colony
+           (42.6, 15.4): "yemen",  # Kamaran: British-run 1915-1967, South Yemen's to 1972, then North Yemen's
+           (42.8, 14.0): "yemen"}  # Zuqar and Hanish: left undecided in 1923, awarded to Yemen in 1998
 MIN, MAX = 1918, 1990
 CREDIT = "Borders: Cliopatria (CC BY 4.0), Natural Earth and the app's world map; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."
@@ -199,8 +204,8 @@ V = tlkit.view
 def lifted(w, s, e, n, down):
     """tlkit.view, with the camera `down` degrees further south (the map higher), for close views whose captions carry
     legends of four holders."""
-    lon, lat, span = V(w, s, e, n)
-    return (lon, round(lat - down, 2), span)
+    lon, lat, span, *box = V(w, s, e, n)
+    return (lon, round(lat - down, 2), span, *box)
 
 
 V_ALL = V(42.0, 11.8, 55.0, 19.2)  # all Yemen

@@ -41,7 +41,8 @@ T.run(async () => {
       (t.pieces ? t.pieces.features : []).forEach(f => f.properties.held.forEach(h => { if (h[2] !== undefined && !H[h[2]]) bad.push(`${f.id}: no holder ${h[2]}`); }));
       (t.pol || []).forEach(p => { if (!H[p[1]]) bad.push(`polity ${p[0]}: no holder ${p[1]}`); });
       t.stops.forEach(s => (s.m || []).forEach(m => { if (!MARKS.has(m[0])) bad.push(`${s.y}: marker ${m[0]}`); if (m[0] !== "label" && m[0] !== "flag" && (Math.abs(m[1]) > 180 || Math.abs(m[2]) > 90)) bad.push(`${s.y}: marker off the map`); }));
-      t.stops.forEach(s => { if (s.v && (s.v.length !== 3 || !(s.v[2] > 0))) bad.push(`${s.y}: a bad view`); });
+      // (a view: lon, lat, span, and the box it shows: west, south, east, north)
+      t.stops.forEach(s => { if (s.v && (![3, 7].includes(s.v.length) || !(s.v[2] > 0) || (s.v.length === 7 && !(s.v[5] > s.v[3] && s.v[6] > s.v[4] && s.v[4] >= -90 && s.v[6] <= 90)))) bad.push(`${s.y}: a bad view`); });
     }
     const unknown = (t.subjects || []).filter(x => !world.has(x) && !empires.has(x) && !/^[a-z0-9-]+$/.test(x));
     if (unknown.length) bad.push("unknown subjects " + unknown.join(", "));
@@ -681,7 +682,7 @@ T.run(async () => {
     const y1 = +$("tlRange").value;
     $("tlPrev").click(); await T.W(150);
     T.check(`${it.id}: › and ‹ step to the next and back`, y1 > t.min && +$("tlRange").value === t.min, `${y1}, ${$("tlRange").value}`);
-    $("tlPlay").click(); await T.W((t.speed || 700) * 2 + 400);
+    $("tlPlay").click(); await T.until(() => +$("tlRange").value > y1, 12000);
     const played = +$("tlRange").value;
     $("tlPlay").click(); await T.W(150);
     T.check(`${it.id}: Play moves on and pauses`, played > y1 && $("tlPlay").textContent === "▶", `${played}`);

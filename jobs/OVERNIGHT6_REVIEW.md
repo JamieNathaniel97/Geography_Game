@@ -1720,7 +1720,7 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
   method (`tools/coast.py`: shapes run a little out to sea, then cut to the land as drawn) would fix the stories; not
   done. The land that Egypt's, the Philippines' and Colombia's stories draw themselves (`OWN`), to keep the time
   machine's coarse coast out of their bays, could go at the same time. T3's stories, made from the time machine's own
-  shapes, won't have any of this.
+  shapes, won't have any of this. **(Done on 2026-12-24, with `tools/storycoast.py`; `OWN` is gone. See "T2b".)**
 - **Cliopatria's Finland of 1942 leaves out Petrozavodsk** (its line cuts across Lake Onega's west shore): the USSR
   story adds it by hand.
 - **The timing checks fail under load.** In one run of four suites together, China's and Germany's story frames took
@@ -2863,3 +2863,39 @@ back in 1925 (not 1929), and the card for Saudi Arabia's Yemeni coast says "1934
     136 passed, 0 failed.
   - New: the suite `storylist` (36 checks: the list, what opens from it, and every way back), and three checks of the
     credits.
+
+### T2b The stories' coasts, playback and panes (2026-12-24)
+The user tried the merged version and asked for: the coasts; panes that fold, as they often cover the map; no row of
+continents under the map; borders that move, as the time machine's do; no jitter or flashes when a story plays; the same
+time for every moment. Later: Colombia's pane is good open, it was Austria's that felt cluttered; perhaps Austria's could be
+like Peru's.
+
+- **Coasts** (`tools/storycoast.py`, run by the builder on every story). Each piece is carried out to sea, up to where
+  another land's coast is nearer, and the app cuts the story's land to the land as drawn, as it does the time machine's
+  states. Islands the coarse land left out go with the nearest coast of the same present-day country. Where history says
+  otherwise the story has `ISLANDS`: Jeju was never taken by North Korea; Socotra was the Aden Protectorate's; the
+  Dodecanese were Italy's from May 1912 and Germany's only from September 1943; the Channel Islands were occupied from
+  1940; the Kurils were Japan's to 1945; Zhoushan fell only in May 1950; Kinmen and Matsu were never ceded to Japan.
+- **Playback** (`js/timelines.js`, and `morph` in `js/mapview.js`). A story used to step through every year between two moments
+  while the camera moved, showing half-made maps: the flashes. Its timer also started before the map was ready: the uneven
+  timing. Now the camera moves first; then the land that changes hands spreads from its new holder's, or shrinks back, and
+  everything else fades across; then a rest. Countries' own timelines move the same way.
+- **Panes.** Two sizes, and an arrow between them: open; or short (year, a few words, one line of the key, the slider, like
+  Peru's). The words for all 433 moments are in `tools/timelines/_briefs.py`. Every story starts open (the user, shown
+  pictures of three layouts: "start on A collapse to B"). The story's title isn't in the pane any more: it's in the box at
+  the top. No ✕ either (the user): ‹ Menu leaves a story, and the phone's back button goes back to where it was opened.
+- **Cards** (the user). No "More facts" where it opened nothing, only a Wikipedia article's name (states with no facts of their
+  own) or only a flag's credit (story cards: every flag that needs a credit has it in credits.html). "Follow ..." is
+  in the ‹ Menu button's colour: blue in light mode, green in dark.
+- **Found on the way and fixed, all in Germany's story:** Prussia of 1866–1871 had Bohemia in it (Cliopatria's shape
+  has the land it occupied in the war); Austria before 1859 had Tuscany and lacked Hungary; the war years had
+  strips of coast in Italy, Norway and Russia, and Europe's lakes. In Japan's: "French Indochina" had New Caledonia,
+  Kerguelen and French India in it, and occupied China had strips along Japan's own coast.
+- **Decisions to check:**
+  - **Time for each moment:** 5.2 s with the pane open, 3.8 s with it short. A caption of 200 characters takes
+    longer than 5.2 s to read; the alternative is a time that grows with the caption, which is what felt uneven.
+  - **The row of continents is hidden in the time machine and its stories only.** The other maps keep it.
+  - **Small islands left out on purpose:** Kamaran, Zuqar and Hanish are coloured in Yemen's story only from 1990 (British-run,
+    or undecided, before); Thasos in the war was Bulgaria's zone, which the story doesn't draw.
+  - **States with no land before (Czechoslovakia in 1918) fade in** rather than spread from a point, which looked like
+    bubbles.

@@ -15,9 +15,9 @@
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
-  // a story playing on the map (js/timelines.js): { draw(ctx, pt, proj, path, dark, toLand) its own layer (toLand(c): clips c to
-  // the land as drawn), tap(ll, hits, at(dx, dy)) -> handled, muted: the world's states drawn faintly behind it, nameless; own: land the
-  // story draws itself at a finer coast (a GeoJSON geometry, without holes), where no state is drawn }
+  // a story playing on the map (js/timelines.js): { key() what its land looks like now, paint(c, P, k, dark) its land (P(shape): a
+  // path; k: the paths' own scale), cut to the land as drawn, as the states are; draw(ctx, pt, proj, path, dark) its names and
+  // markers; tap(ll, hits, land) -> handled (land: the tap is on land); muted: the world's states drawn faintly behind it, nameless }
   let story = null, stories = new Map(); // (stories: a featured empire's id -> the first story about it, for its card)
   // one empire alone, or several (from a card, or the chooser): { name, parts: [{ name, pols, col }], pols: Set of all their
   // polity numbers, cols: Map polity -> colour (several only), from, to (the years they have shapes), changes: the years
@@ -343,10 +343,11 @@
     row.q.forEach((poly, n) => { const key = row.keys[n]; let p = polyPaths.get(key); if (!p) polyPaths.set(key, (p = make(poly, n))); if (all) all.addPath(p); else one = p; });
     row.pv = view; return (row.path = all || one);
   }
-  let ownP = null; // (a story's own land as a path: { view, g, p })
-  function ownPath(view, main) {
-    if (!ownP || ownP.view !== view || ownP.g !== story.own) ownP = { view, g: story.own, p: main.mode === "flat" ? new Path2D(d3.geoPath(main.flat)(story.own)) : main.globePath(story.own) };
-    return ownP.p;
+  let taleP = new Map(), taleView = null, taleLayer = null, taleKey = "", named = null; // (a story's shapes as paths, for this view, and its land as drawn)
+  function talePath(g, view, main) {
+    if (taleView !== view) { taleP = new Map(); taleView = view; }
+    let p = taleP.get(g); if (!p) taleP.set(g, (p = main.mode === "flat" ? new Path2D(d3.geoPath(main.flat)(g) || "") : main.globePath(g)));
+    return p;
   }
   function draw(ctx, pt, proj) {
     if (!rows.length && !moves.size && !story) return;
@@ -395,8 +396,7 @@
     const fresh = (cv, fn) => { if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
       const c = cv.getContext("2d"); c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, W, H); c.save(); c.setTransform(tr); place(c); c.lineJoin = "round"; fn(c); c.restore(); };
     if (at !== maskKey) { maskKey = at; fresh(mask, c => paintLand(c, main.dpr)); }
-    const cut = c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "destination-in"; c.drawImage(mask, 0, 0); c.restore();
-      if (story && story.own) { c.save(); c.globalCompositeOperation = "destination-out"; c.fill(ownPath(view, main)); c.restore(); } }; // (the land a story draws itself)
+    const cut = c => { c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = "destination-in"; c.drawImage(mask, 0, 0); c.restore(); };
     if (game || key !== layerKey) { // (a still map keeps its picture; a game's colours change at any time)
       layerKey = key;
       const now2 = byPolity(rows);
@@ -426,7 +426,14 @@
     if (chosen.length) lay(pick.fill, 1);
     lay(layer, game && game.fill ? 0.92 : muted ? (dark ? 0.5 : 0.6) : dark ? 0.72 : 0.84);
     if (chosen.length) lay(pick.line, 1);
-    if (story) story.draw(ctx, pt, proj, path, dark, c => { const m = c.getTransform(); place(c); c.clip(L.land); c.setTransform(m); });
+    if (story) {
+      const sk = [at, tr.e, dark, story.key()].join();
+      if (!taleLayer) taleLayer = document.createElement("canvas");
+      if (sk !== taleKey) { taleKey = sk; fresh(taleLayer, c => { story.paint(c, g => talePath(g, view, main), k, dark); cut(c); }); }
+      lay(taleLayer, 1);
+      named = c => story && story.draw(c, pt, proj, path, dark);
+      if (!main.bare) named(ctx);
+    }
     if (ghost && api.geo().borders110) { // today's borders, faint, on top
       ctx.beginPath(); path(api.geo().borders110); ctx.globalAlpha = 0.6; ctx.lineWidth = 0.8; ctx.setLineDash([3, 3]);
       ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
@@ -586,18 +593,19 @@
     }
     $("lcMain").innerHTML = rows2.filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
     const more = (E ? `<dl class="lcfacts"><dt>How it rose</dt><dd>${esc(E.rose)}</dd><dt>How it fell</dt><dd>${esc(E.fell)}</dd>` +
-      (E.after && E.after.length ? `<dt>After it</dt><dd>${esc(E.after.join(", "))}</dd>` : "") + "</dl>" : "") +
-      (P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "");
+      (E.after && E.after.length ? `<dt>After it</dt><dd>${esc(E.after.join(", "))}</dd>` : "") + "</dl>" +
+      (P.wp ? `<p class="dspnote">Wikipedia: ${esc(P.wp.replace(/_/g, " "))}</p>` : "") : ""); // (no More facts for the others: there was only an article's name)
     if (!fresh) delete $("lcMore").dataset.tm;
     setHTML($("lcMore"), more);
+    $("lcMoreBtn").hidden = !more;
     // "Play its story" and "Follow the Roman Empire": rebuilt only when the choices change, so a tap isn't lost while time runs
     const opts = story ? [] : followable(r.p), tale = !story && E && stories.get(E.id), sig = (tale ? `▶${tale.id}|` : "") + opts.map(o => o.name).join("|"), box = $("lcFollow");
     if (box.dataset.sig !== sig) {
       box.dataset.sig = sig; box.textContent = "";
       if (tale) { const b = document.createElement("button"); b.type = "button"; b.className = "chip on stplaybtn"; b.textContent = "▶ Play its story"; b.onclick = () => GG.Timelines.story.start(tale.id); box.appendChild(b); }
-      opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = `Follow ${o.name}`; b.onclick = () => follow([o]); box.appendChild(b); });
+      opts.forEach(o => { const b = document.createElement("button"); b.type = "button"; b.className = "chip on"; b.textContent = `Follow ${o.name}`; b.onclick = () => follow([o]); box.appendChild(b); });
     }
-    if (!fresh) api.cardShown();
+    if (!fresh) api.cardShown(!!more);
   }
 
   // ---------- following one empire ----------
@@ -794,7 +802,7 @@
     leave() {
       if (!api) return;
       if (story && GG.Timelines) GG.Timelines.story.stop(false); // (it ends with the time machine)
-      story = null; ownP = null;
+      story = null; taleP = new Map(); taleLayer = null; taleKey = "";
       play(false); closeList(); placePanel(false); $("tmPanel").hidden = true; unfollow(false); moves.clear(); rows = [];
       cancelAnimationFrame(clock); clock = 0;
       if (game && game.leave) game.leave();
@@ -807,16 +815,16 @@
     },
     onPoint(view, x, y) {
       const ll = view.lonLatAt(x, y); if (!ll) return true;
-      const hits = onLand(x, y) ? rowsAt(ll) : [];
+      const land = onLand(x, y), hits = land ? rowsAt(ll) : [];
       if (game) { if (game.tap) game.tap(ll, hits); return true; }
-      if (story && story.tap(ll, hits, (dx, dy) => view.lonLatAt(x + dx, y + dy))) { sel = null; api.main.requestDraw(); return true; }
+      if (story && story.tap(ll, hits, land)) { sel = null; api.main.requestDraw(); return true; }
       const r = hits[0] || null;
       sel = r; closeList();
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
       return true;
     },
-    setYear: (y, fromSlider, smooth) => setYear(y, fromSlider, smooth), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
+    setYear: (y, fromSlider, smooth) => setYear(y, fromSlider, smooth), preload: y => loadEra(eraFor(y)), drawNames: c => named && named(c), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
     get index() { return idx; }, get api() { return api; },
     // a game takes over the map (null gives it back): the slider is hidden while it plays
     setGame(g) {
@@ -828,7 +836,7 @@
     get game() { return game; },
     // a story takes over the map, and its bar the slider's place (null gives them back)
     setStory(st) {
-      story = st; ownP = null; sel = null; play(false); closeList(); moves.clear(); drawn++;
+      story = st; taleP = new Map(); taleKey = ""; sel = null; play(false); closeList(); moves.clear(); drawn++;
       if (focus) unfollow(!st);
       $("tmBar").hidden = !!st || !!game;
       if (api) { api.hideCard(); api.main.requestDraw(); }
@@ -839,7 +847,7 @@
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
     get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; }, get names() { return [...names.values()]; },
-    get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
+    featured: p => empireOf.has(p), get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
   };
 
   // ---------- the bar's controls ----------

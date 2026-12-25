@@ -54,7 +54,7 @@
   let api = null, T = null, year = 0, timer = null, openSeq = 0, histFC = null;
   // a land timeline's wider view (its "box": Bolivia's lost coast, Acre and the Chaco lie off Bolivia's own map): the
   // crop it set on the map (so the map can zoom out that far), and whether it has zoomed out to it yet
-  let boxCrop = null, boxFitted = false;
+  let boxCrop = null, boxFitted = false, stepSeq = 0;
   const borderCache = new Map();
   const changesOf = c => (T && T.parts && c ? T.parts[c.id] || T.parts[c.iso] : undefined);
   // a part made of sub-parts that moved between units on their own (the Philippines' regions, whose provinces moved
@@ -86,7 +86,7 @@
     return [...new Set(Object.values(T.parts).flatMap(ch => ch.map(c => c[0])))].sort((a, b) => a - b);
   }
   function stopTimer() {
-    clearInterval(timer); timer = null;
+    clearTimeout(timer); timer = null; stepSeq++;
     $("tlPlay").textContent = "▶"; $("tlPlay").setAttribute("aria-label", "Play the timeline");
   }
   // the borders that existed in year y: between parts in different units (or a unit and land not yet formed), and the
@@ -166,6 +166,31 @@
       main.setBordersOverride(borderCache.get(y));
     }
     api.redraw();
+  }
+  // ---------- moving on (Play and ‹ ›): the land that changes spreads or shrinks from the year shown to the next ----------
+  const MOVE = 1000, PAUSE = 1500, PAUSE_COUNT = 700; // ms (PAUSE_COUNT: a timeline with no captions to read, the US states')
+  function changesTo(y1) {
+    const y0 = year, main = api.main, done = y => y >= T.max;
+    const gain = [], loss = [];
+    if (T.kind === "land" && done(y0) !== done(y1)) return { gain, loss }; // (to or from today's plain map: it fades)
+    if (T.kind === "land") {
+      const st = (f, y) => { const s = GG.heldIn(f, y); return s === "held" ? histColour(f, y) || "own" : f.properties.sea ? null : s === "annexed" ? s : null; };
+      const F = histFC.features.filter(f => !f.properties.sea), by = new Map();
+      F.forEach(f => { const a = st(f, y0), b = st(f, y1); if (a === b) return; const k = b ? "g" + b : "l" + a; if (!by.has(k)) by.set(k, []); by.get(k).push(f); });
+      by.forEach((to, k) => { const own = k.slice(1); if (k[0] === "g") gain.push({ to, from: F.filter(f => st(f, y0) === own) }); else loss.push({ to, from: F.filter(f => st(f, y1) === own) }); });
+    }
+    if (T.parts) {
+      const A = main.geo.f50.filter(f => f.c && changesOf(f.c)), on = y => A.filter(f => done(y) || stateOf(f.c, y) === "formed");
+      const was = on(y0), is = on(y1), born = is.filter(f => !was.includes(f)), gone = was.filter(f => !is.includes(f));
+      if (born.length && born.length < A.length) gain.push({ to: born, from: was });
+      if (gone.length && !done(y0)) loss.push({ to: gone, from: is });
+    }
+    return { gain, loss };
+  }
+  async function moveTo(y) {
+    const mine = T, seq = ++stepSeq, shapes = changesTo(y);
+    await api.main.morph({ ms: MOVE, shapes, apply: () => { if (T === mine && stepSeq === seq) setYear(y); } });
+    return T === mine && stepSeq === seq;
   }
   // a land timeline with several holders: each piece in its holder's colour (one holder: the map's own history colour)
   function histColour(f, y) {
@@ -308,23 +333,27 @@
     return `<p class="lcnote tlnote">In ${year}: ${esc(unitWhat(u, never))}</p>`;
   }
   $("tlRange").addEventListener("input", e => { if (!T) return; stopTimer(); setYear(+e.target.value); });
-  $("tlPrev").onclick = () => { if (!T) return; stopTimer(); const y = stepYears().filter(v => v < year).pop(); setYear(y || T.min); };
-  $("tlNext").onclick = () => { if (!T) return; stopTimer(); const y = stepYears().find(v => v > year); setYear(y || T.max); };
+  const stepBy = y => { stopTimer(); api.main.endMorph(); moveTo(y); };
+  $("tlPrev").onclick = () => { if (T) stepBy(stepYears().filter(v => v < year).pop() || T.min); };
+  $("tlNext").onclick = () => { if (T) stepBy(stepYears().find(v => v > year) || T.max); };
   $("tlPlay").onclick = () => {
     if (!T) return;
     if (timer) { stopTimer(); return; }
-    const years = stepYears();
+    stopTimer(); api.main.endMorph();
+    const years = stepYears(), rest = T.stops && T.stops.length ? PAUSE : PAUSE_COUNT;
     let i = year >= T.max ? 0 : years.findIndex(v => v > year);
     if (i < 0) i = 0;
-    setYear(years[i]);
+    // (each year's rest starts once the map has got there, so they're all as long)
+    const step = async () => {
+      if (!(await moveTo(years[i])) || !timer) return;
+      if (++i >= years.length) { stopTimer(); return; }
+      timer = setTimeout(step, rest);
+    };
     $("tlPlay").textContent = "❚❚"; $("tlPlay").setAttribute("aria-label", "Pause the timeline");
-    timer = setInterval(() => {
-      i++;
-      if (i >= years.length || !T) { stopTimer(); return; }
-      setYear(years[i]);
-      if (i === years.length - 1) stopTimer();
-    }, T.speed || 700);
+    timer = setTimeout(step, 0);
   };
+  // folded: the year and its caption alone, without the key and the slider
+  $("tlFold").onclick = () => { const on = $("timeline").classList.toggle("folded"); $("tlFold").setAttribute("aria-expanded", String(!on)); $("tlFold").setAttribute("aria-label", on ? "Show the key and the slider" : "Fold the key and the slider away"); };
 
   // the card, the map's credit (css/app.css, --tlh) and its scale bar go above the bar, whatever its height
   if (window.ResizeObserver) new ResizeObserver(() => {
@@ -356,12 +385,11 @@
   // ====================================================================================================================
   // Stories, on the time machine's world map
   // ====================================================================================================================
-  const S = { T: null, i: 0, timer: null, roll: null, playing: false, shownAt: 0, raf: 0, onExit: null, from: "", before: [], hatch: null };
-  // the year the map shows (the time machine's)
-  const tmYear = () => (GG.TimeMachine ? GG.TimeMachine.year : 0);
+  // i: the moment asked for (its caption shows at once); at: the one the map shows (it gets there by moving the camera, then the borders)
+  const S = { T: null, i: 0, at: 0, seq: 0, since: 0, timer: null, playing: false, moving: false, onExit: null, from: "", before: [], hatch: null, names: null };
   // the moment's own time, which the story's states and flags follow: a moment can fall within a year (1945.6 for August
   // 1945), so that two moments in one year can differ; the time machine shows the whole year (Math.floor)
-  const storyY = () => { const y = tmYear(), s = S.T && S.T.stops[S.i]; return s && Math.floor(s.y) === y ? s.y : y; };
+  const storyY = () => (S.T ? S.T.stops[S.at].y : 0);
   function prep(t) {
     const H = t.holders || {};
     if (t.pieces && GG.fixWinding) GG.fixWinding(t.pieces);
@@ -374,25 +402,21 @@
       g.coordinates.forEach(c => { const p = { type: "Polygon", coordinates: c }, a = d3.geoArea(p); if (a > ba) { ba = a; best = p; } });
       return d3.geoCentroid(best);
     };
-    const pieces = (t.pieces ? t.pieces.features : []).map(f => ({ f, b: d3.geoBounds(f), c: labelAt(f), a: d3.geoArea(f) }));
+    // (points well inside each piece, by its biggest polygon: whose land it was, and is)
+    const inside = (f, c) => { const g = f.geometry, ps = g.type === "Polygon" ? [g.coordinates] : g.coordinates, r = ps.reduce((a, b) => (b[0].length > a[0].length ? b : a))[0];
+      const out = [0, 1, 2, 3, 4, 5, 6].map(i => r[Math.floor(i * (r.length - 1) / 7)]).map(q => [q[0] * 0.6 + c[0] * 0.4, q[1] * 0.6 + c[1] * 0.4]).filter(ll => d3.geoContains(f, ll)); return out.concat([c]); };
+    const pieces = (t.pieces ? t.pieces.features : []).map(f => { const c = labelAt(f); return { f, b: d3.geoBounds(f), c, a: d3.geoArea(f), in: inside(f, c) }; });
     const pol = new Map();
     (t.pol || []).forEach(([p, k, a, b]) => { if (!pol.has(p)) pol.set(p, []); pol.get(p).push([a, b === undefined ? null : b, k]); });
     return { ...t, H, pieces, polMap: pol };
   }
   const flagOf = (H, y) => { const fl = (H.flags || []).filter(([a]) => a <= y).pop(); return fl ? fl[1] : null; };
   // the holders on the map in year y, in the order the file lists them
-  function activeHolders(y) {
-    const on = new Set();
-    S.T.pieces.forEach(p => { const k = holderAt(p.f.properties.held, y); if (k) on.add(k); });
-    if (S.T.polMap.size && GG.TimeMachine) GG.TimeMachine.rows.forEach(r => { const h = S.T.polMap.get(r.p); if (h) { const k = holderAt(h, y); if (k) on.add(k); } });
-    return Object.keys(S.T.H).filter(k => on.has(k));
-  }
-  function legend() {
-    if (!S.T) return; // (the story ended while the year loaded)
-    const y = storyY();
+  const activeHolders = y => { const on = holdersIn(y); return Object.keys(S.T.H).filter(k => on.has(k)); };
+  function legend(y) {
     const html = activeHolders(y).map(k => {
       const H = S.T.H[k], fl = flagOf(H, y);
-      return `<span class="stchip"><i style="background:${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.n)}</span>`;
+      return `<span class="stchip"><i style="background:${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.short || H.n)}</span>`;
     }).join("");
     if ($("stLegend").innerHTML !== html) $("stLegend").innerHTML = html;
   }
@@ -418,92 +442,126 @@
   function caption(i) {
     const s = S.T.stops[i];
     const flags = freshFlags(i).map(([fl, n]) => `<img class="stflag" src="data/flags/hist/${escH(fl)}.webp" alt="Flag of ${escH(n)}" title="Flag of ${escH(n)}">`).join("");
-    $("stCap").innerHTML = `<b>${fmtYear(Math.floor(s.y))}</b> ${flags}${escH(s.t)}`;
+    $("stYear").textContent = fmtYear(Math.floor(s.y));
+    $("stCap").innerHTML = flags + escH(s.t);
+    $("stBrief").textContent = s.b || s.t;
+    legend(s.y);
     $("stRange").value = i;
     $("stPrev").disabled = i === 0; $("stNext").disabled = i === S.T.stops.length - 1;
   }
-  // how long a moment stays: long enough to read its caption
-  const dwell = s => s.d || Math.max(3000, Math.min(7500, 2600 + 55 * s.t.length));
-  function rollTo(y, ms) {
-    clearInterval(S.roll); S.roll = null;
-    const TM = GG.TimeMachine, y0 = tmYear();
-    if (!ms || y0 === y) { TM.setYear(y).catch(() => {}).then(legend); $("stYear").textContent = fmtYear(y); return; }
-    const t0 = performance.now();
-    S.roll = setInterval(() => {
-      const k = Math.min(1, (performance.now() - t0) / ms), e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
-      const yy = Math.round(y0 + (y - y0) * e);
-      if (yy !== tmYear()) TM.setYear(yy).catch(() => {}).then(legend);
-      $("stYear").textContent = fmtYear(yy);
-      if (k >= 1) { clearInterval(S.roll); S.roll = null; }
-    }, 90);
+  // ---------- the pane: open (the caption, the whole key, the slider) or short (a few words, one line of the key, the slider,
+  // as the country timelines have it). Every story starts open; the arrow switches between the two ----------
+  const isShort = () => $("stBar").classList.contains("slim");
+  function pane(short) {
+    $("stBar").classList.toggle("slim", short);
+    $("stFold").setAttribute("aria-expanded", String(!short)); $("stFold").setAttribute("aria-label", short ? "Show the whole story text" : "Shorten the story text");
   }
-  function go(i, how = "step") {
+  // ---------- moving on: the camera first, then the borders, then a rest that's the same for every moment ----------
+  // ms: the camera's move, the borders' change, and each moment in all while playing, whether or not the camera has to move (EACH_SHORT:
+  // with only a few words to read); at least REST of it once the map has stopped, on a slow device too
+  const CAMERA = 800, CHANGE = 1100, EACH = 5200, EACH_SHORT = 3800, REST = 1500;
+  const main = () => GG.TimeMachine.api.main;
+  // where the camera goes for a moment: its box, in the part of the map the pane leaves free; or as the file has it
+  function viewOf(s) {
+    const m = main(), v = s.v; if (!v) return null;
+    if (v.length < 7) return { c: [v[0], v[1]], span: v[2] };
+    const [, , , w, so, e, n] = v, mid = (so + n) / 2, cos = Math.cos(mid * Math.PI / 180), f = m.mode === "flat" ? 1 / cos : 1;
+    const bar = $("stBar").offsetHeight + 14, H = m.h - bar - 12, ppd = Math.min(0.9 * m.w / ((e - w) * cos * f), 0.92 * H / ((n - so) * f));
+    return { c: [(w + e) / 2, mid - (bar - 12) / 2 / (ppd * f)], span: Math.min(m.w, m.h) * 0.9 / ppd, box: [w, so, e, n], ppd };
+  }
+  // is a moment's box in sight already, at about the right size? (then the camera stays: small nudges only distract)
+  function inSight(V) {
+    const m = main(); if (!V.box) { const c = m.centre(), k = m.pxPerDeg() * V.span / (Math.min(m.w, m.h) * 0.9); return Math.abs(k - 1) < 0.08 && d3.geoDistance(c, V.c) * 180 / Math.PI < 0.05 * V.span; }
+    const P = m.projection(), [w, s, e, n] = V.box, r = m.pxPerDeg() / V.ppd, bottom = m.h - $("stBar").offsetHeight - 8;
+    return r > 0.75 && r < 1.12 && [[w, s], [w, n], [e, s], [e, n], [(w + e) / 2, n], [(w + e) / 2, s]].every(ll => { const q = P(ll); return q && (m.mode === "flat" || m.visible(ll)) && q[0] > -6 && q[0] < m.w + 6 && q[1] > -6 && q[1] < bottom; });
+  }
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  async function atRest(seq) { for (let n = 0; n < 60 && S.seq === seq && main().moving; n++) await wait(30); }
+  // the pieces of land that change hands from one moment to another, for the map's movement (js/mapview.js, morph)
+  function changesBetween(y0, y1) {
+    const own = (y, k) => S.T.pieces.filter(p => holderAt(p.f.properties.held, y) === k).map(p => p.f), gain = new Map(), loss = new Map();
+    const at = (y, ll) => { const p = S.T.pieces.find(p => holderAt(p.f.properties.held, y) && d3.geoContains(p.f, ll)); return p ? holderAt(p.f.properties.held, y) : null; };
+    const add = (m, k, f) => { if (!m.has(k)) m.set(k, []); m.get(k).push(f); };
+    for (const p of S.T.pieces) {
+      const a = holderAt(p.f.properties.held, y0), b = holderAt(p.f.properties.held, y1); if (a === b) continue;
+      // (a piece may only be cut differently now, with the same holder before and after: nothing moves there)
+      if (b && !p.in.every(ll => at(y0, ll) === b)) add(gain, b, p.f);
+      if (a && !p.in.some(ll => at(y1, ll))) add(loss, a, p.f);
+    }
+    return { gain: [...gain].map(([k, to]) => ({ to, from: own(y0, k) })), loss: [...loss].map(([k, to]) => ({ to, from: own(y1, k) })) };
+  }
+  async function go(i, how = "step") {
     const T = S.T; if (!T) return;
+    const TM = GG.TimeMachine, seq = ++S.seq; clearTimeout(S.timer); main().endMorph();
     i = Math.max(0, Math.min(T.stops.length - 1, i));
-    const s = T.stops[i], prevY = tmYear(), ty = Math.floor(s.y);
-    S.i = i; caption(i);
-    const main = GG.TimeMachine.api.main;
-    if (s.v) main.lookAt(s.v[0], s.v[1], s.v[2], true, how === "jump" ? 0 : 1400);
-    const dy = Math.abs(ty - prevY);
-    rollTo(ty, how === "jump" || how === "drag" ? 0 : Math.max(500, Math.min(1800, 300 + 25 * dy)));
-    S.shownAt = performance.now(); pulse();
+    const s = T.stops[i], y = Math.floor(s.y), mine = () => S.T === T && S.seq === seq && !!TM.api;
+    S.i = i; S.since = performance.now(); caption(i);
+    const V = viewOf(s), move = V && !(how === "step" && inSight(V));
+    S.moving = false; // (a change this one breaks off doesn't get to its own end)
+    if (how !== "step") {
+      S.at = i; S.names = null;
+      if (move) main().lookAt(V.c[0], V.c[1], V.span, how === "drag", how === "drag" ? 300 : 0);
+      TM.setYear(y).catch(() => {});
+      if (S.playing) next(seq);
+      return;
+    }
+    S.moving = true;
+    const ready = TM.preload(y).catch(() => {}); // (the world of that year: fetched before anything on the map changes)
+    if (move) { main().lookAt(V.c[0], V.c[1], V.span, true, CAMERA); await wait(CAMERA + 40); }
+    await ready; if (!mine()) return;
+    await atRest(seq); if (!mine()) return;
+    const was = T.stops[S.at].y;
+    await main().morph({ ms: CHANGE, shapes: changesBetween(was, s.y), names: TM.drawNames, apply: async () => { S.at = i; S.names = null; await TM.setYear(y).catch(() => {}); } });
+    if (!mine()) return;
+    S.moving = false;
+    if (S.playing) next(seq);
+  }
+  // the wait for the next moment
+  function next(seq) {
     clearTimeout(S.timer);
-    if (S.playing) S.timer = setTimeout(() => { if (S.i < T.stops.length - 1) go(S.i + 1); else play(false); }, dwell(s));
+    const n = S.T.stops[S.i + 1]; if (n) GG.TimeMachine.preload(Math.floor(n.y)).catch(() => {});
+    S.timer = setTimeout(() => { if (S.seq !== seq || !S.T) return; if (n) go(S.i + 1); else play(false); }, n ? Math.max(REST, S.since + (isShort() ? EACH_SHORT : EACH) - performance.now()) : 400);
   }
   function play(on) {
     S.playing = on; clearTimeout(S.timer);
     $("stPlay").textContent = on ? "❚❚" : "▶";
     $("stPlay").setAttribute("aria-label", on ? "Pause the story" : "Play the story");
-    if (on) {
-      if (S.i >= S.T.stops.length - 1) go(0); // (at the end: from the start again)
-      else S.timer = setTimeout(() => go(S.i + 1), Math.max(800, dwell(S.T.stops[S.i]) - (performance.now() - S.shownAt)));
-    }
-  }
-  // the markers' first moments: a short pulse (the map is redrawn each frame until it ends)
-  function pulse() {
-    cancelAnimationFrame(S.raf);
-    const tick = () => {
-      if (!S.T || !GG.TimeMachine.api) return;
-      GG.TimeMachine.api.main.requestDraw();
-      if (performance.now() - S.shownAt < 900) S.raf = requestAnimationFrame(tick);
-    };
-    S.raf = requestAnimationFrame(tick);
+    if (!on) return;
+    if (S.i >= S.T.stops.length - 1) go(0, "jump"); // (at the end: from the start again)
+    else if (!S.moving) { const seq = S.seq; S.timer = setTimeout(() => { if (S.seq === seq && S.T) go(S.i + 1); }, 700); }
   }
   // the markers shown now: this moment's, and the ones earlier moments keep (a 5th item, true)
   function markersNow() {
     const T = S.T, out = [];
-    T.stops.forEach((s, n) => (s.m || []).forEach(m => { if (n === S.i || (n < S.i && m[4])) out.push([m, n === S.i]); }));
+    T.stops.forEach((s, n) => (s.m || []).forEach(m => { if (n === S.at || (n < S.at && m[4])) out.push([m, n === S.at]); }));
     return out;
   }
 
   // ---------- drawing (the time machine calls it after the world's states) ----------
-  function draw(ctx, pt, proj, path, dark, toLand) {
+  const key = () => (S.T ? `${S.T.id}|${S.at}` : "");
+  function paint(c, P, k, dark) {
     const T = S.T; if (!T) return;
     const y = storyY(), TM = GG.TimeMachine;
-    ctx.save();
-    const fillAs = (k, draw, isl) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
-      const H = T.H[k]; if (!H) return;
-      ctx.beginPath(); draw();
-      ctx.globalAlpha = H.light ? (dark ? 0.4 : 0.45) : dark ? 0.78 : 0.82;
-      ctx.fillStyle = H.col; ctx.fill();
+    const fillAs = (h, p, isl) => { // (isl: a piece of small islands, drawn with no outline, which would hide them)
+      const H = T.H[h]; if (!H) return;
+      c.globalAlpha = H.light ? (dark ? 0.4 : 0.45) : dark ? 0.78 : 0.82;
+      c.fillStyle = H.col; c.fill(p);
       if (H.hatch) {
-        if (!S.hatch) { const c = document.createElement("canvas"); c.width = c.height = 8; const x = c.getContext("2d"); x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); S.hatch = ctx.createPattern(c, "repeat"); }
-        ctx.globalAlpha = 0.9; ctx.fillStyle = S.hatch; ctx.fill();
+        if (!S.hatch) { const q = document.createElement("canvas"); q.width = q.height = 8; const x = q.getContext("2d"); x.strokeStyle = "rgba(0,0,0,.45)"; x.lineWidth = 1.4; x.beginPath(); x.moveTo(-2, 10); x.lineTo(10, -2); x.moveTo(-2, 2); x.lineTo(2, -2); x.moveTo(6, 10); x.lineTo(10, 6); x.stroke(); S.hatch = c.createPattern(q, "repeat"); }
+        S.hatch.setTransform(new DOMMatrix([1 / k, 0, 0, 1 / k, 0, 0])); c.globalAlpha = 0.9; c.fillStyle = S.hatch; c.fill(p); // (the hatching keeps its size on screen)
       }
-      if (!isl) { ctx.globalAlpha = 0.95; ctx.lineWidth = 0.8; ctx.strokeStyle = dark ? "#0b1417" : "#ffffff"; ctx.stroke(); }
+      if (!isl) { c.globalAlpha = 0.95; c.lineWidth = 0.8 / k; c.strokeStyle = dark ? "#0b1417" : "#ffffff"; c.stroke(p); }
     };
-    // the states drawn as Cliopatria has them (`pol`: they run on out to sea, so they're cut to the land as the map draws
-    // it), then the story's own pieces on top (cut to the coast by the builder)
-    const polRows = T.polMap.size ? TM.rows.filter(r => { const h = T.polMap.get(r.p); return h && holderAt(h, y); }) : [];
-    if (polRows.length) {
-      ctx.save(); toLand(ctx);
-      polRows.forEach(r => fillAs(holderAt(T.polMap.get(r.p), y), () => path(r.g)));
-      ctx.restore();
-    }
+    if (T.polMap.size) TM.rows.forEach(r => { const h = T.polMap.get(r.p), q = h && holderAt(h, y); if (q) fillAs(q, P(r.g)); });
+    T.pieces.forEach(p => { const h = holderAt(p.f.properties.held, y); if (h) fillAs(h, P(p.f), p.f.properties.isl); });
+    c.globalAlpha = 1;
+  }
+  function draw(ctx, pt, proj, path, dark) {
+    const T = S.T; if (!T) return;
+    const y = storyY(), TM = GG.TimeMachine;
     const big = new Map(); // holder -> its biggest piece (on the globe: each area is worked out once), for its name
     T.pieces.forEach(p => {
       const k = holderAt(p.f.properties.held, y); if (!k) return;
-      fillAs(k, () => path(p.f), p.f.properties.isl);
       if (!big.has(k) || big.get(k).ga < p.a) big.set(k, { ga: p.a, c: p.c, g: p.f });
     });
     if (T.polMap.size) TM.rows.forEach(r => {
@@ -511,7 +569,6 @@
       if (r.ga === undefined) { r.ga = d3.geoArea(r.g); r.c = d3.geoCentroid(r.g); }
       if (!big.has(k) || big.get(k).ga < r.ga) big.set(k, { ga: r.ga, c: r.c, g: r.g });
     });
-    ctx.restore(); ctx.globalAlpha = 1;
     // the moment's markers and their labels come first (where they are matters); then each holder's name once, on its
     // biggest piece, biggest first, if there's room and it doesn't cover a label already placed
     ctx.font = "600 12px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
@@ -520,16 +577,18 @@
     const cv = ctx.canvas, CW = cv.clientWidth || cv.width, bar = $("stBar");
     const CH = bar && !bar.hidden ? Math.min(cv.clientHeight || cv.height, bar.getBoundingClientRect().top - cv.getBoundingClientRect().top - 8) : cv.clientHeight || cv.height;
     const inView = b => b[0] >= 2 && b[2] <= CW - 2 && b[1] >= 2 && b[3] <= CH;
-    const age = performance.now() - S.shownAt;
-    const marks = markersNow().map(([m, fresh]) => {
+    const marks = markersNow().map(([m]) => {
       const p = pt([m[1], m[2]]); if (!p) return null;
-      const s = fresh && age < 900 ? 1 + 0.6 * Math.sin(Math.PI * age / 900) : 1;
       const lw = m[3] && m[0] !== "flag" ? ctx.measureText(m[3]).width : 0;
       // (an icon's label goes to its right, or to its left if it would run off the map)
       const left = m[0] !== "label" && lw && p[0] + ICON + 6 + lw > CW - 2;
       boxes.push(m[0] === "label" ? [p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9] : left ? [p[0] - ICON - 6 - lw, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2] : [p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 6 + lw, p[1] + ICON + 2]);
-      return [m, p, s, left];
+      return [m, p, 1, left];
     }).filter(Boolean);
+    const write = (name, p) => { ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]); ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]); };
+    // (while the map moves, the names go along with it, each on its spot; where they fit best is worked out when it stops)
+    if (S.names && main().moving) S.names.forEach(([name, ll]) => { const p = pt(ll); if (p) write(name, p); });
+    else { S.names = [];
     [...big.entries()].map(([k, b]) => { b.a = path.area(b.g); return [k, b]; }).sort((x, y) => y[1].a - x[1].a).forEach(([k, b]) => {
       if (b.a < 900) return;
       const p0 = pt(b.c); if (!p0) return;
@@ -542,12 +601,11 @@
         if (hits(box) || !inView(box)) continue;
         const ll = dx || dy ? proj.invert && proj.invert(p) : b.c; // (the middle too: a state's can be off it)
         if (!ll || !d3.geoContains(b.g, ll)) continue;
-        boxes.push(box);
-        ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]);
-        ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]);
+        boxes.push(box); S.names.push([name, ll]); write(name, p);
         break;
       }
     });
+    }
     marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
   }
   const ICON = 9; // half an icon's size, px
@@ -610,19 +668,17 @@
   }
 
   // ---------- taps: a piece of the story (its holder's card); anything else goes to the time machine's own card ----------
-  // (states: the time machine's there, smallest first; none out at sea. at(dx, dy): the place that many pixels from the tap)
-  function tap(ll, states, at) {
-    const T = S.T; if (!T) return false;
+  // (states: the time machine's there, smallest first; land: the tap is on land, or within a finger's reach of it: the pieces run on out to sea)
+  function tap(ll, states, land) {
+    const T = S.T; if (!T || !land) return false;
     const y = storyY();
     const inBox = (b, [x, yy]) => (b[0][0] <= b[1][0] ? x >= b[0][0] && x <= b[1][0] : x >= b[0][0] || x <= b[1][0]) && yy >= b[0][1] && yy <= b[1][1];
     const pieceAt = q => T.pieces.filter(p => holderAt(p.f.properties.held, y) && inBox(p.b, q) && d3.geoContains(p.f, q)).sort((a, b) => a.a - b.a)[0];
-    let hit = pieceAt(ll);
+    const hit = pieceAt(ll);
     if (!hit && T.polMap.size) {
       const r = states.find(r => { const h = T.polMap.get(r.p); return h && holderAt(h, y); });
       if (r) { holderCard(holderAt(T.polMap.get(r.p), y), y, null); return true; }
     }
-    // (a tap that just misses is on the nearest piece: their coast is coarser than the map's, and Mogadishu is a hair off it)
-    for (let r = 4; at && !hit && r <= 8; r += 4) for (let i = 0; !hit && i < 8; i++) { const q = at(r * Math.cos(i * Math.PI / 4), r * Math.sin(i * Math.PI / 4)); if (q) hit = pieceAt(q); }
     if (hit) pieceCard(hit.f, y);
     return !!hit;
   }
@@ -643,13 +699,15 @@
     if (f && f.properties.from) rows.push(["Before", f.properties.from]);
     $("lcMain").innerHTML = rows.map(([a, b]) => `<dt>${escH(a)}</dt><dd>${escH(b)}</dd>`).join("") +
       `<p class="lcnote">${escH(H.note || T.note || "Borders are approximate.")}</p>`;
+    // (More facts: about the flag, with its author and licence from Wikimedia Commons; only if there's something to say. Every
+    // flag whose licence asks for a credit has it in credits.html)
     $("lcMore").innerHTML = H.flagNote ? `<p class="dspnote">${escH(H.flagNote)}</p>` : "";
     const box = $("lcFollow"); box.textContent = ""; box.dataset.sig = ""; // (the time machine's "Follow ...", from another card)
-    if (fl) flagCredits().then(c => { // (the flag's author and licence, from Wikimedia Commons)
+    if (fl && H.flagNote) flagCredits().then(c => {
       const x = c[fl];
       if (x && $("lcName").textContent === H.n) $("lcMore").insertAdjacentHTML("beforeend", `<p class="flagcredit">Flag: ${escH([x.artist && x.artist.length < 80 ? x.artist : "", x.licence].filter(Boolean).join(" · "))} (<a href="${escH(x.page)}" target="_blank" rel="noopener">Wikimedia Commons</a>)</p>`);
     });
-    GG.TimeMachine.api.cardShown();
+    GG.TimeMachine.api.cardShown(!!H.flagNote);
   }
   let creditsP = null;
   const flagCredits = () => creditsP || (creditsP = getJSON("data/flags/hist/credits.json").catch(() => { creditsP = null; return {}; }));
@@ -660,24 +718,26 @@
     let t;
     try { t = await TL.load(id); } catch (e) { TM.api.toast("This story isn't ready yet", 2600); return false; }
     stop(false);
-    S.T = prep(t); S.i = 0; S.onExit = opts.onExit || null; S.from = opts.from || ""; // (from: "list" or "card", js/app.js; an empire's own chip gives none)
-    TM.setStory({ draw, tap, muted: t.context !== false, own: t.own || null });
-    $("stTitle").textContent = t.title;
+    S.T = prep(t); S.i = S.at = 0; S.names = null; S.onExit = opts.onExit || null; S.from = opts.from || ""; // (from: "list" or "card", js/app.js; an empire's own chip gives none)
+    TM.setStory({ key, paint, draw, tap, muted: t.context !== false });
     // (its name goes in the box at the top, and its sources in the time machine's credit, which folds away to the ⓘ)
     S.before = [["target", t.title], ["tmCredit", t.credit]].filter(([, x]) => x).map(([id, x]) => { const was = $(id).textContent; $(id).textContent = x; return [id, was]; });
     $("stRange").max = t.stops.length - 1;
     $("stBar").hidden = false;
     $("mapwrap").classList.add("hasst");
     TM.api.hideCard();
+    pane(false);
     go(0, "jump");
-    play(opts.play !== false);
+    t.stops.reduce((p, s) => p.then(() => (S.T && S.T.id === t.id ? TM.preload(Math.floor(s.y)) : null)).catch(() => {}), Promise.resolve()); // (the story's years, one after another)
+    if (opts.play !== false) { S.playing = true; play(true); clearTimeout(S.timer); next(S.seq); } else play(false);
     return true;
   }
-  // end the story (from its ✕, or the time machine closing): back to the time machine's own slider
+  // end the story (from ‹ Menu, the back button, or the time machine closing): back to the time machine's own slider
   function stop(callExit = true) {
     if (!S.T) return;
-    clearTimeout(S.timer); clearInterval(S.roll); cancelAnimationFrame(S.raf);
-    S.T = null; S.playing = false;
+    clearTimeout(S.timer); S.seq++;
+    if (GG.TimeMachine && GG.TimeMachine.api) main().endMorph();
+    S.T = null; S.playing = S.moving = false;
     $("stBar").hidden = true;
     $("mapwrap").classList.remove("hasst");
     S.before.forEach(([id, was]) => { $(id).textContent = was; });
@@ -691,11 +751,13 @@
   $("stPrev").onclick = () => { if (!S.T) return; play(false); go(S.i - 1); };
   $("stNext").onclick = () => { if (!S.T) return; play(false); go(S.i + 1); };
   $("stRange").addEventListener("input", e => { if (!S.T) return; play(false); go(+e.target.value, "drag"); });
-  $("stQuit").onclick = () => stop(true);
+  $("stFold").onclick = () => S.T && pane(!isShort());
+  $("stBrief").onclick = () => S.T && pane(false);
 
   TL.story = {
     start, stop,
     get on() { return !!S.T; }, get from() { return S.T ? S.from : ""; }, get data() { return S.T; }, get index() { return S.i; }, get playing() { return S.playing; },
-    go: i => go(i, "jump"), play, markersNow: () => (S.T ? markersNow() : []), activeHolders: () => (S.T ? activeHolders(storyY()) : []),
+    get shown() { return S.at; }, get moving() { return S.moving; }, get pane() { return isShort() ? "short" : "open"; }, setPane: k => pane(k === "short"), changesBetween,
+    go: (i, how) => go(i, how || "jump"), play, markersNow: () => (S.T ? markersNow() : []), activeHolders: () => (S.T ? activeHolders(S.T.stops[S.i].y) : []),
   };
 })();

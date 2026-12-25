@@ -95,6 +95,9 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["RUS", "UKR", "BLR", "MDA", "EST", "LVA", "LTU", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"]
+# (the Kurils were Japan's until 1945: tools/storycoast.py)
+ISLANDS = {(145.3, 43.3, 149.3, 45.75): "the-southern-kuril-islands-iturup-kunashir-shikotan-and-the-habomai-islands-1",
+           (149.3, 45.5, 156.6, 51.0): "the-kuril-islands-1"}
 MIN, MAX = 1922, 1992  # (the story ends at the end of 1991: a moment can't pass MAX)
 CREDIT = ("Borders: Natural Earth, the app's world map and Cliopatria (Bennett et al. 2025, CC BY 4.0); approximate. "
           "Flags: Wikimedia Commons.")

@@ -23,7 +23,7 @@ No other packages. It exits with 0 when everything passed.
 | smoke | the app starts; every world game starts on the globe and the flat map; a region game, Learning mode, Earth mode; the menu, stats and themes |
 | menu | the Countries list; Belgium's and Spain's sets; a Belgium regions game; the stats tabs; Focus on Austria; South Africa's enclaves; Sweden's coats of arms; the US and Russia timelines |
 | timelines | the timelines on countries' own maps (js/timelines.js): each one's years, captions, borders, cards and legend (`--timelines pe,cl`: only those) |
-| stories | the stories on the time machine's map: every moment's year, caption, flags, markers and states; taps; Play; how fast they draw (`--stories egypt`: only that one) |
+| stories | the stories on the time machine's map: every moment's year, caption, short text, flags, markers and states; the pane, open and short; islands; taps; Play (equal times, no stray colours, interruptions); how fast they draw (`--stories egypt,japan`: only those, a page each) |
 | storylist | Learn › History › Timelines and stories: everything is in the list; what opens from it, from an empire's card and from a country's; the ways back from each |
 | fixes | a missed (red) country doesn't count as a guess; Ireland's own page and game; the Countries list is alphabetical; games use the ceremonial counties |
 | back | the phone's back button closes one thing at a time (CloseWatcher, no history entries), then "Press back again to exit" |

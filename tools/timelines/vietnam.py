@@ -57,6 +57,7 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["VNM"]
+ISLANDS = {(106.4, 8.5, 106.8, 8.9): ["east62", "vn", "south45", "south54"]}  # Côn Đảo, ceded with the eastern provinces
 MIN, MAX = 1858, 1976
 CREDIT = "Borders: Natural Earth and the app's world map; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."

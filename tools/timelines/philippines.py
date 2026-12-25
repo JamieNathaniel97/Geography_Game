@@ -11,10 +11,7 @@ Republic and the war with the US (1899–1902); the Commonwealth (1935); Japan's
 
 Shapes: Natural Earth's provinces (1:10m admin 1, public domain), grouped into the lands of the story, at their own
 1:10m coast, which is the world map's at every zoom of the story (it draws Natural Earth's 1:10m land from 18 px a
-degree), without its lakes (Laguna de Bay and Taal). The time machine draws its states on 1:110m land, which lacks most
-of the islands (Bohol, Masbate, Catanduanes, Basilan, the Sulu islands...) and runs out into the sea in places, so
-pieces cut to it would leave the world map's islands and shores showing; OWN keeps the time machine's states off the
-Philippines' 1:110m land, whose coast would otherwise show past the pieces' close up. Each land's islands of under about
+degree), without its lakes (Laguna de Bay and Taal). Each land's islands of under about
 120 km² are a piece of their own, drawn without an outline (as in the Japan story), which would hide them; those under
 about 12 km², and Batanes, aren't drawn.
 Spain's rule spreads over Luzon and the Visayas as Cliopatria's shapes do (CC BY 4.0, the time machine's own): each
@@ -111,7 +108,6 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["PHL"]
-OWN = ["PHL"]  # (the pieces cover all of the islands, at a finer coast than the time machine's: see above)
 MIN, MAX = 1565, 1946
 CREDIT = "Borders: Natural Earth, Cliopatria (CC BY 4.0) and the app's world map; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."

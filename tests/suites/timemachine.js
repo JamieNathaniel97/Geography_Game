@@ -56,6 +56,12 @@ T.run(async () => {
   const p = m.projection()([12.5, 41.9]); T.tap(p[0], p[1]); await W(400);
   T.eq("a tap on Rome in AD 117 opens the Roman Empire's card", T.card(), "Roman Empire");
   T.check("the card has the featured empire's facts (capital Rome, how it rose)", /Rome/.test($("lcMain").textContent) && /How it rose/.test($("lcMore").textContent));
+  T.check("…More facts, and Follow in the menu button's colour", !$("lcMoreBtn").hidden && [...$("lcFollow").children].some(b => /^Follow/.test(b.textContent) && getComputedStyle(b).backgroundColor === getComputedStyle($("menuBtn")).backgroundColor));
+  const plain = TM().rows.filter(q => !GG.TimeMachine.featured(q.p)).sort((a, b) => b.a - a.a)[0], at0 = plain && d3.geoCentroid(plain.g);
+  if (plain && TM().rowAt(at0) === plain) {
+    m.lookAt(at0[0], at0[1], 30, false); await W(600); const q = m.projection()(at0); T.tap(q[0], q[1]); await W(400);
+    T.check("a state with no facts of its own has no More facts", !$("learnCard").hidden && $("lcMoreBtn").hidden && $("lcLess").hidden && !$("lcMore").textContent, T.card());
+  }
   $("lcClose").click();
   // the coasts (tools/coast.py): held land runs all the way to the sea as drawn, at every zoom, on the headlands and islands
   // too; land nobody held stays empty, and no state's shape crosses a strait

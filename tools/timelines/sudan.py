@@ -221,8 +221,8 @@ V = tlkit.view
 def lifted(w, s, e, n, down):
     """tlkit.view, with the camera `down` degrees further south (the map higher): this story's captions carry legends
     of up to four holders, two lines each, which cover more of the map than tlkit.view allows for."""
-    lon, lat, span = V(w, s, e, n)
-    return (lon, round(lat - down, 2), span)
+    lon, lat, span, *box = V(w, s, e, n)
+    return (lon, round(lat - down, 2), span, *box)
 
 
 V_ALL = lifted(21.0, 3.0, 39.5, 22.6, 3.8)  # Sudan and South Sudan

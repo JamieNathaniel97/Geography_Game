@@ -332,10 +332,11 @@ def view(w, s, e, n, pad=1.2):
     caption doesn't cover. The time machine centres (lon, lat) on its canvas, with `span` degrees across 90% of its
     width; on a 390 px phone the caption covers all but about 0.28 span below the centre, and the buttons the top, so the
     band left is about 1.05 span tall and 1.1 span wide, its middle about 0.25 span above the centre. (Approximate
-    beyond a span of about 60, where the globe curves away.)"""
+    beyond a span of about 60, where the globe curves away.) The box itself comes after them: the app fits it to the room
+    its pane really leaves (js/timelines.js, viewOf)."""
     mid = (s + n) / 2
     span = pad * max((e - w) * math.cos(math.radians(mid)) / 1.1, (n - s) / 1.05)
-    return (round((w + e) / 2, 2), round(mid - 0.25 * span, 2), round(span, 1))
+    return (round((w + e) / 2, 2), round(mid - 0.25 * span, 2), round(span, 1), w, s, e, n)
 
 
 def view_low(w, s, e, n, pad=1.15):
@@ -343,7 +344,7 @@ def view_low(w, s, e, n, pad=1.15):
     span tall, its middle about 0.44 span above the centre."""
     mid = (s + n) / 2
     span = pad * max((e - w) * math.cos(math.radians(mid)) / 1.1, n - s)
-    return (round((w + e) / 2, 2), round(mid - 0.44 * span, 2), round(span, 1))
+    return (round((w + e) / 2, 2), round(mid - 0.44 * span, 2), round(span, 1), w, s, e, n)
 
 
 def label_point(g):

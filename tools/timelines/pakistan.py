@@ -54,6 +54,8 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["PAK", "BGD"]
+# (the Andaman and Nicobar Islands, too far out for tools/storycoast.py to give them to a coast)
+ISLANDS = {(92.0, 6.5, 94.5, 14.5): ["british", "india"]}
 MIN, MAX = 1947, 2018
 CREDIT = "Borders: Natural Earth and the app's world map; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."

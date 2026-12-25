@@ -121,7 +121,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="timeline" id="timeline" hidden>
       <button class="btn tlplay" id="tlPlay" type="button" aria-label="Play the timeline">▶</button>
       <div class="tlbody">
-        <div class="tllabel" id="tlLabel"></div>
+        <div class="tltop"><div class="tllabel" id="tlLabel"></div><button class="foldbtn" id="tlFold" type="button" aria-expanded="true" aria-label="Fold the key and the slider away"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         <div class="tllegend" id="tlLegend" hidden><span><i></i>Russia then</span><span><i class="lost"></i>Lost earlier</span><span><i class="now"></i>Today</span></div>
         <div class="tlrow">
           <button class="btn tlstep" id="tlPrev" type="button" aria-label="Previous state to join">‹</button>
@@ -154,7 +154,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="timeline stbar" id="stBar" hidden>
       <button class="btn tlplay" id="stPlay" type="button" aria-label="Pause the story">❚❚</button>
       <div class="tlbody">
-        <div class="sthead"><span class="styear" id="stYear"></span><span class="sttitle" id="stTitle"></span><button class="linkbtn" id="stQuit" type="button" aria-label="Close the story">✕</button></div>
+        <div class="sthead"><span class="styear" id="stYear"></span><span class="stbrief" id="stBrief"></span><button class="foldbtn" id="stFold" type="button" aria-expanded="true" aria-label="Shorten the story text"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
         <div class="stcap" id="stCap" aria-live="polite"></div>
         <div class="stlegend" id="stLegend"></div>
         <div class="tlrow">

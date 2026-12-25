@@ -30,6 +30,13 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["JPN"]
+# islands (tools/storycoast.py would go by the nearest coast, or leave them): Kinmen, occupied in 1937; the Andamans and
+# Nicobars, held to the end; Guam, New Georgia and the Gilberts, retaken before the "occ1945" lands
+_OCC = ["occ1942", "occ1945"]
+ISLANDS = {(118.0, 24.2, 118.6, 24.7): ["occ1938", "occ1941", *_OCC], (119.8, 25.9, 120.6, 26.5): ["occ1938", "occ1941", *_OCC],
+           (92.0, 6.5, 94.5, 14.5): _OCC, (144.5, 13.2, 145.0, 13.7): "occ1942", (156.4, -9.0, 158.4, -7.6): "occ1942",
+           (166.8, -0.6, 167.0, -0.4): _OCC, (128.1, 1.9, 128.8, 2.8): "occ1942", (172.5, 0.5, 173.6, 3.4): "occ1942"}
+STRIPS = True  # (Cliopatria's occupied lands leave strips of coast: tools/storycoast.py)
 MIN, MAX = 1868, 1990
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate."
@@ -90,7 +97,7 @@ def lands():
         "kurils_s": RUS.intersection(box(145.2, 43.2, 149.3, 45.75)),  # Kunashir, Iturup, Shikotan, the Habomai islands
         "kurils_n": RUS.intersection(box(149.3, 45.75, 156.55, 50.95)),  # Urup to Shumshu (not Kamchatka's tip)
         "karafuto": RUS.intersection(box(141.5, 45.8, 144.8, 50.0)),  # Sakhalin south of the 50th parallel
-        "taiwan": tlkit.country("TWN"),
+        "taiwan": tlkit.country("TWN").difference(box(118.0, 24.2, 118.6, 24.7)),  # (not Kinmen, which stayed China's)
         "korea": tlkit.union(tlkit.country("PRK"), tlkit.country("KOR")),
         "kwantung": kwantung,
         "mandate": mandate,
@@ -117,7 +124,7 @@ def occupied(year, less=None):
 
 def pieces():
     L = lands()
-    indochina = tlkit.polity(451, 1941)
+    indochina = tlkit.polity(451, 1941).intersection(tlkit.box(99.0, 7.0, 112.0, 25.0))  # (not France's other lands, in the same shape)
     out = [
         P50("home", "Honshu, Shikoku and Kyushu", L["home"], japan_then(MEIJI), tol=0.015),
         P50("hokkaido", "Hokkaidō", L["hokkaido"], japan_then(HOKKAIDO), tol=0.015),

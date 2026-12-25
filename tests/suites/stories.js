@@ -1,6 +1,6 @@
 // The stories (js/timelines.js on the time machine's map; data/timelines/, kind "story"): each one opens, every moment
 // shows its year and caption, moves the time machine to that year, draws its markers and its states (quickly), and a
-// tap on one of its states opens that state's card; ‹ › and Play move through it, ✕ gives the slider back.
+// tap on one of its states opens that state's card; ‹ › and Play move through it, leaving it gives the slider back.
 T.run(async () => {
   await T.ready();
   const { $ } = T, TL = GG.Timelines;
@@ -25,16 +25,20 @@ T.run(async () => {
   // a second of busy work before a timing, so the draw is timed with the CPU at full speed (as the perf suite does)
   const busy = ms => { const end = performance.now() + ms; let x = 0; while (performance.now() < end) x += Math.sqrt(x + 1); return x; };
   let worstAll = 0, frameAll = 0;
+  const starts = {}; // (the pane each story opens with)
   const yr = s => Math.floor(s.y); // (a moment can fall within a year: the time machine shows the whole year)
   for (const it of items) {
     const ok = await TL.story.start(it.id, { play: false });
     if (timing) { if (!ok) { T.check(`${it.id}: opens`, false); continue; } }
     else if (!T.check(`${it.id}: opens`, ok && !$("stBar").hidden && $("tmBar").hidden)) continue;
     const t = TL.story.data;
+    starts[it.id] = TL.story.pane;
     // the story's own layer, timed on its own at every moment (the time machine's map under it is the time machine's)
-    const st = GG.TimeMachine.story, drawStory = st.draw;
-    let own = 0;
-    st.draw = (...a) => { const q = performance.now(); drawStory(...a); own = performance.now() - q; };
+    // (its land is painted once a moment, and kept; its names and markers are drawn every time)
+    const st = GG.TimeMachine.story, drawStory = st.draw, paintStory = st.paint;
+    let own = 0, land = 0;
+    st.paint = (...a) => { const q = performance.now(); paintStory(...a); land = performance.now() - q; };
+    st.draw = (...a) => { const q = performance.now(); drawStory(...a); own = land + performance.now() - q; };
     let shown = 0, worst = 0, worstAt = 0, marks = 0, years = 0, flags = 0;
     for (let i = 0; i < t.stops.length; i++) {
       const s = t.stops[i];
@@ -48,7 +52,7 @@ T.run(async () => {
       main.draw();
       if (own > worst) { worst = own; worstAt = i; }
     }
-    st.draw = drawStory;
+    st.draw = drawStory; st.paint = paintStory;
     worstAll = Math.max(worstAll, worst);
     if (!timing) T.check(`${it.id}: each of its ${t.stops.length} moments shows its caption and year`, shown === t.stops.length && years === t.stops.length, `${shown}, ${years}`);
     if (times) {
@@ -64,7 +68,7 @@ T.run(async () => {
     T.check(`${it.id}: a whole frame at its slowest moment draws in under 50 ms`, frame < 50, `${frame.toFixed(1)} ms at ${t.stops[worstAt].y}`);
     T.info(`${it.id}: ${t.stops.length} moments, ${marks} markers and ${flags} flags shown; its layer ${worst.toFixed(1)} ms at worst, a whole frame ${frame.toFixed(1)} ms`);
     }
-    if (timing) { $("stQuit").click(); await T.W(200); continue; }
+    if (timing) { TL.story.stop(); await T.W(200); continue; }
     // a tap on a piece of the story held at the last moment: its holder's card
     const last = t.stops[t.stops.length - 1];
     TL.story.go(t.stops.length - 1);
@@ -80,12 +84,24 @@ T.run(async () => {
         $("lcClose").click();
       }
     }
-    // ‹ ›, then ✕
+    // the short pane: a few words for every moment, which don't cover the map; and the arrow between the two
+    if (!timing) {
+      T.eq(`${it.id}: starts with its pane open`, starts[it.id], "open");
+      const brief = t.stops.filter(s => s.b && s.b.length <= 50).length;
+      T.check(`${it.id}: each moment has a few words for the short pane`, brief === t.stops.length, `${brief} of ${t.stops.length}`);
+      $("stFold").click();
+      const hs = Math.max(...t.stops.map((s, i) => { TL.story.go(i); return $("stBar").offsetHeight; }));
+      T.check(`${it.id}: the short pane is at most 115 px high`, TL.story.pane === "short" && hs <= 115, hs);
+      T.check(`${it.id}: …with the year, those words and the slider`, $("stBrief").offsetHeight > 0 && $("stBrief").textContent === last.b && !$("stCap").offsetHeight && $("stRange").offsetHeight > 0 && $("stYear").offsetHeight > 0);
+      $("stFold").click();
+      T.check(`${it.id}: the arrow opens it again`, TL.story.pane === "open" && $("stCap").offsetHeight > 0 && !$("stBrief").offsetHeight);
+    }
+    // ‹ ›, then out
     TL.story.go(0); await T.W(100);
     $("stNext").click(); await T.W(100);
     T.check(`${it.id}: › moves on`, TL.story.index === Math.min(1, t.stops.length - 1));
-    $("stQuit").click(); await T.W(200);
-    T.check(`${it.id}: ✕ gives the slider back`, $("stBar").hidden && !$("tmBar").hidden && !TL.story.on);
+    TL.story.stop(); await T.W(200);
+    T.check(`${it.id}: leaving it gives the slider back`, $("stBar").hidden && !$("tmBar").hidden && !TL.story.on);
   }
   if (times) T.info(`stories: the slowest story layer drew in ${worstAll.toFixed(1)} ms, the slowest whole frame in ${frameAll.toFixed(1)} ms`);
   if (timing) return;
@@ -105,7 +121,7 @@ T.run(async () => {
     T.eq("China's story, 1937: Taiwan", await tapAt(1937.95, [121.0, 23.8]), "Japan's colonies");
     T.eq("China's story, 1949: Chongqing", await tapAt(1949.75, [106.5, 29.6]), "Republic of China");
     T.eq("China's story, 1999: Taiwan", await tapAt(1999, [121.0, 23.8]), "Taiwan (the Republic of China)");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // South Africa's story: the Boer republics, the British Transvaal, the Nieuwe Republiek and South West Africa
   if (items.some(i => i.id === "southafrica")) {
@@ -122,7 +138,7 @@ T.run(async () => {
     T.eq("South Africa's story, 1879: Pretoria", await tapAt(1879.7, [28.2, -25.7]), "British colonies");
     T.eq("South Africa's story, 1884: Vryheid", await tapAt(1884.62, [30.8, -27.75]), "Nieuwe Republiek");
     T.eq("South Africa's story, 1960: Windhoek", await tapAt(1960.22, [17.1, -22.6]), "South West Africa, ruled by South Africa");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   if (items.some(i => i.id === "pakistan")) {
     await TL.story.start("pakistan", { play: false });
@@ -143,7 +159,7 @@ T.run(async () => {
     T.eq("Pakistan's story, 1984: Siachen", await tapAt(1984.28, [77.05, 35.45]), "Siachen Glacier, held mostly by India");
     T.eq("Pakistan's story, 2015: Waziristan", await tapAt(2015.58, [70.0, 32.6]), "Tribal areas (FATA)");
     T.eq("Pakistan's story, 2018: Waziristan", await tapAt(2018.0, [70.0, 32.6]), "Pakistan");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Yugoslavia's story: 1918, Rapallo, the Axis partition (by Cliopatria, with the hand-drawn Province of Ljubljana, Split and
   // the island rule), the Trieste zones, the wars, UN-run Kosovo and the successor states
@@ -179,7 +195,7 @@ T.run(async () => {
     T.eq("Yugoslavia's story, 2003: Podgorica", await tapAt(2003.09, [19.26, 42.44]), "Serbia and Montenegro");
     T.eq("Yugoslavia's story, 2008: Pristina", await tapAt(2008.13, [21.17, 42.66]), "Kosovo");
     T.eq("Yugoslavia's story, 2019: Skopje", await tapAt(2019.0, [21.43, 42.0]), "North Macedonia");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // the Soviet Union's story: the republics and their neighbours of 1922, 1939–1940, the war's four moments (Cliopatria,
   // with hand-drawn fronts, Leningrad, Sevastopol and Petrozavodsk), the Kurils, and the declarations of 1990–1991
@@ -219,7 +235,7 @@ T.run(async () => {
     T.eq("The Soviet Union's story, 1991: Almaty", await tapAt(1991.99, [76.95, 43.24]), "Kazakhstan");
     T.eq("The Soviet Union's story, 1991: Transnistria", await tapAt(1991.99, [29.27, 47.27]), "Fought over");
     T.eq("The Soviet Union's story, 1991: Iturup", await tapAt(1991.99, [147.86, 45.1]), "Southern Kurils, held by Russia");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Korea's story: the empire, Japanese rule, the two zones at the 38th parallel, the two states, and the war's fronts
   // (hand-drawn: the Pusan Perimeter, the UN's furthest advance, Line D; then the armistice line)
@@ -248,7 +264,7 @@ T.run(async () => {
     T.eq("Korea's story, 1951: Kaesong", await tapAt(1951.52, [126.55, 37.97]), NORTH);
     T.eq("Korea's story, 1953: Seoul", await tapAt(1953.0, SEOUL), "South Korea (the Republic of Korea)");
     T.eq("Korea's story, 1953: Pyongyang", await tapAt(1953.0, PYONGYANG), "North Korea (the Democratic People's Republic of Korea)");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Vietnam's story: Đại Nam taken province by province, the protectorates and French Indochina, Japan's control, the
   // Democratic Republic north of the 16th parallel (1945), the war, the 17th parallel (1954) and reunification (1976)
@@ -281,7 +297,7 @@ T.run(async () => {
     T.eq("Vietnam's story, 1955: Saigon", await tapAt(1955.82, SAIGON), "The Republic of Vietnam (South Vietnam)");
     T.eq("Vietnam's story, 1975: Saigon", await tapAt(1975.33, SAIGON), "The Republic of South Vietnam");
     T.eq("Vietnam's story, 1976: Saigon", await tapAt(1976.0, SAIGON), "The Socialist Republic of Vietnam");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Austria and Hungary's story: the dual monarchy's halves and Bosnia, the lands lost in 1918–1920, Burgenland, the
   // Anschluss, Hungary's gains of 1938–1941, Austria's occupation zones (Upper Austria cut at the Danube) and 1955
@@ -331,7 +347,7 @@ T.run(async () => {
     T.eq("Austria and Hungary's story, 1945: Vienna", await tapAt(1945.52, VIENNA), "Vienna, divided among the four powers");
     T.eq("Austria and Hungary's story, 1949: Budapest", await tapAt(1949.63, BUDAPEST), "The Hungarian People's Republic");
     T.eq("Austria and Hungary's story, 1955: Vienna", await tapAt(1955.0, VIENNA), "Austria (the Second Republic)");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Ethiopia and Eritrea's story: the empire growing (Cliopatria's shapes), Eritrea Italian, Italian East Africa, British,
   // federated, annexed, held by the Derg, run by the EPLF and independent; Italian Somaliland only in 1935–1941
@@ -371,7 +387,7 @@ T.run(async () => {
     T.eq("Ethiopia's story, 1991: Asmara", await tapAt(1991.4, ASMARA), "Eritrea, run by the EPLF (independent in all but name)");
     T.eq("Ethiopia's story, 1991: the flags beside the caption", flags(), "et-1991.webp eplf.webp");
     T.eq("Ethiopia's story, 1993: Keren", await tapAt(1993.0, [38.45, 15.78]), "Eritrea");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Sudan and South Sudan's story: the Mahdist State, the condominium, the Lado Enclave (to 1910) and Darfur (to 1916)
   // joining it, the Southern Policy, independence, the south's wars and self-rule, Darfur at war, Abyei and South Sudan
@@ -416,7 +432,7 @@ T.run(async () => {
     T.eq("Sudan's story, 2005: Southern Sudan's flag beside the caption", flags(), "ss-2005.webp");
     T.eq("Sudan's story, 2011: Juba", await tapAt(2011.0, JUBA), "South Sudan");
     T.eq("Sudan's story, 2011: Abyei", await tapAt(2011.0, ABYEI), "Abyei: claimed by Sudan and South Sudan, run jointly (with UN peacekeepers)");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Yemen's story: the kingdom's independence and Hodeidah (British, Idrisid, the Imam's, Saudi), Aden a Crown colony,
   // the protectorate split in two, the north's revolution, the federation and the Aden Emergency, South Yemen, unification
@@ -464,7 +480,7 @@ T.run(async () => {
     T.eq("Yemen's story, 1990: Sanaa", await tapAt(1990.0, SANAA), "The Republic of Yemen");
     T.eq("Yemen's story, 1990: Aden", await tapAt(1990.0, ADEN), "The Republic of Yemen");
     T.eq("Yemen's story, 1990: the Republic of Yemen's flag beside the caption", flags(), "ye.webp");
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // the Philippines' story: Spanish Cebu and Manila, the Moro sultanates and the peoples outside Spanish rule, Britain in
   // Manila, Spain's push south (Cotabato, Sulu, Lanao), the revolution, the US, the Commonwealth, Japan's occupation and
@@ -540,11 +556,8 @@ T.run(async () => {
     const sea = (() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = main.col.sea; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; })();
     const px = () => { const q = T.screenOf(BAY); return [...main.ctx.getImageData(Math.round(q[0] * main.dpr), Math.round(q[1] * main.dpr), 1, 1).data]; };
     const isSea = v => v.slice(0, 3).every((x, i) => Math.abs(x - sea[i]) <= 3);
-    const st = GG.TimeMachine.story, own = st.own, withOwn = px();
-    st.own = null; main.draw(); const without = px(); st.own = own; main.draw();
-    T.check("the Philippines' story: Tayabas Bay is sea, though the 1:110m Luzon covers it", isSea(withOwn), withOwn.join());
-    T.check("…and the time machine's own states stop at the coast there too", isSea(without), without.join());
-    $("stQuit").click(); await T.W(200);
+    T.check("the Philippines' story: Tayabas Bay is sea, though the 1:110m Luzon covers it", isSea(px()), px().join());
+    TL.story.stop(); await T.W(200);
   }
   // Morocco's story: the French and Spanish zones, the Rif Republic, Tangier, Ifni and Cape Juby, independence, the Ifni
   // War, Western Sahara divided, Mauritania's withdrawal, the wall; Western Sahara under the dispute rules
@@ -614,7 +627,7 @@ T.run(async () => {
     const H = TL.story.data.H, ws = ["tri", "ws_mar_war", "ws_mrt_war", "ws_w_war", "ws_e_war", "ws_w", "ws_e"];
     T.check("Morocco's story: Western Sahara's holders are hatched, pale and flagless", ws.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])), ws.filter(k => !(H[k] && H[k].hatch && H[k].light)).join());
     T.check("…in two shades, west and east of the wall", H.ws_w.col !== H.ws_e.col && H.ws_w.col === H.ws_w_war.col && H.ws_e.col === H.ws_e_war.col);
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   // Egypt's story: its empire on the Nile, the Canal Zone, the Axis front of 1942, the union with Syria, Sinai's parts as
   // Israel left them; the Gaza Strip under the dispute rules
@@ -684,7 +697,7 @@ T.run(async () => {
     T.eq("Egypt's story, 1982: Gaza", await tapAt(1982.0, GAZA, 3), GAZAIL);
     const H = TL.story.data.H, gz = ["gaza_eg", "gaza_il"];
     T.check("Egypt's story: the Gaza Strip's holders are hatched, pale and flagless", gz.every(k => H[k] && H[k].hatch && H[k].light && !(H[k].flags || []).some(f => f[1])));
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
   }
   if (items.some(i => i.id === "colombia")) {
     await TL.story.start("colombia", { play: false });
@@ -744,7 +757,82 @@ T.run(async () => {
     T.eq("Colombia's story, 1904: today's flag of Panama and the United States' beside the caption", flags(), "pa.webp us-1896.webp");
     const M = TL.story.data.H.maynas;
     T.check("Colombia's story: Jaén and Maynas are hatched, pale and flagless", M && M.hatch && M.light && !(M.flags || []).some(f => f[1]));
-    $("stQuit").click(); await T.W(200);
+    TL.story.stop(); await T.W(200);
+  }
+  // land the coarse coasts left out, islands above all: in its holder's colour, and tapped as its holder's (tools/storycoast.py)
+  const ISLES = {
+    korea: [[1953.57, [126.55, 33.38], "South Korea"], [1950.65, [126.55, 33.38], "South Korea"]], // Jeju, never taken by the North
+    yemen: [[1948.13, [53.9, 12.5]], [1990.39, [53.9, 12.5]]], // Socotra
+    ussr: [[1940.6, [22.5, 58.4]], [1949.7, [155.7, 50.4]]], // Saaremaa; Paramushir, in the Kurils
+    turkey: [[1913.7, [27.95, 36.2], "Italy"], [1913.7, [25.5, 37.05], "Greece"]], // Rhodes; Naxos
+    germany: [[1941, [-2.58, 49.45]], [1900, [146.9, -2.1]]], // Guernsey; Manus
+    japan: [[1942.45, [92.8, 12.6]]], // the Andamans
+  };
+  for (const id of Object.keys(ISLES).filter(id => items.some(i => i.id === id))) {
+    await TL.story.start(id, { play: false }); TL.story.setPane("short");
+    for (const [y, ll, who] of ISLES[id]) {
+      const at = TL.story.data.stops.map((s, i) => [Math.abs(s.y - y), i]).sort((a, b) => a[0] - b[0])[0][1];
+      TL.story.go(at); await T.until(() => GG.TimeMachine.year === yr(TL.story.data.stops[at]), 5000);
+      main.lookAt(ll[0], ll[1], 3, false); await T.W(700);
+      const col = () => { main.draw(); const q = T.screenOf(ll); return [...main.ctx.getImageData(Math.round(q[0] * main.dpr), Math.round(q[1] * main.dpr), 1, 1).data].slice(0, 3); };
+      const st = GG.TimeMachine.story, { key, paint, draw } = st;
+      st.draw = () => {}; const on = col(); st.key = () => "bare"; st.paint = () => {}; const off = col(); Object.assign(st, { key, paint, draw }); main.draw();
+      T.check(`${id}, ${TL.story.data.stops[at].y}: the island at ${ll.join(", ")} is in the story's colours`, on.some((v, i) => Math.abs(v - off[i]) > 12), `${on} against ${off}`);
+      const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(500);
+      const k = TL.story.data.pieces.filter(q => TL.holderAt(q.f.properties.held, TL.story.data.stops[at].y) && d3.geoContains(q.f, ll)).map(q => TL.story.data.H[TL.holderAt(q.f.properties.held, TL.story.data.stops[at].y)].n);
+      T.check(`…and a tap on it opens its holder's card${who ? ` (${who})` : ""}`, k.includes(T.card()) && (!who || T.card().includes(who)), `${T.card()} (${k})`);
+      $("lcClose").click();
+    }
+    TL.story.stop(); await T.W(200);
+  }
+  // one moment turns into the next: no colour on the map that is in neither, and every moment stays as long
+  if (items.some(i => i.id === "austriahungary")) {
+    await TL.story.start("austriahungary", { play: false });
+    TL.story.setPane("short"); await TL.story.start("austriahungary", { play: false });
+    T.eq("a story starts open, whatever the last one was left on", TL.story.pane, "open");
+    T.check("no ✕ on its pane: ‹ Menu and the back button leave it", !$("stQuit") && !/✕/.test($("stBar").textContent));
+    T.check("no row of continents under the time machine's map", !document.querySelector(".jumpbar") || !document.querySelector(".jumpbar").offsetHeight);
+    TL.story.go(3); await T.until(() => GG.TimeMachine.year === 1914, 5000); await T.W(1200);
+    const grid = cv => { const c = cv.getContext("2d", { willReadFrequently: true }), o = []; for (let y = 200; y < cv.height * 0.75; y += 23) for (let x = 11; x < cv.width; x += 23) o.push(c.getImageData(x, y, 1, 1).data.slice(0, 3)); return o; };
+    TL.story.go(4, "step");
+    await T.until(() => main.mo, 6000);
+    const mo = main.mo, A = grid(mo.old), B = grid(mo.now); let worst = 0, frames = 0, mid = 0;
+    while (main.mo === mo) {
+      const C = grid(main.canvas), out = C.filter((c, i) => c.some((v, k) => v < Math.min(A[i][k], B[i][k]) - 14 || v > Math.max(A[i][k], B[i][k]) + 14)).length;
+      worst = Math.max(worst, out / C.length); frames++;
+      if (C.some((c, i) => c.some((v, k) => Math.abs(v - A[i][k]) > 20 && Math.abs(v - B[i][k]) > 20))) mid++;
+      await new Promise(r => requestAnimationFrame(r));
+    }
+    T.check("a change of borders is a movement: several frames, some of them between the two", frames > 3 && mid > 0, `${frames} frames, ${mid} between`);
+    T.check("…and no frame shows colours that are in neither map (but for a few spots under names and the front's line)", worst < 0.03, `${(100 * worst).toFixed(1)}% of the spots at worst`);
+    T.check("…it ends on the new map", TL.story.shown === 4);
+    TL.story.go(0); await T.W(300);
+    const at = []; let was = TL.story.index; TL.story.play(true);
+    await T.until(() => { if (TL.story.index !== was) { was = TL.story.index; at.push(performance.now()); } return at.length >= 5; }, 30000);
+    TL.story.play(false);
+    const each = at.slice(1).map((v, i) => Math.round(v - at[i]));
+    T.check("Play gives every moment the same time", each.length === 4 && Math.max(...each) - Math.min(...each) < 700, each.join(", "));
+    // a drag, a tap on ›, and leaving, in the middle of a change
+    TL.story.go(4, "step"); await T.until(() => main.mo, 6000); TL.story.go(5, "step"); await T.until(() => !TL.story.moving, 8000);
+    T.check("› in the middle of a change goes on to the next", TL.story.index === 5 && TL.story.shown === 5 && !main.mo);
+    TL.story.go(6, "step"); await T.until(() => main.mo, 6000); TL.story.stop(); await T.W(300);
+    T.check("leaving in the middle of a change", !TL.story.on && !main.mo);
+  }
+  // More facts: about the flag, where there's something to say; otherwise no button
+  if (items.some(i => i.id === "austriahungary")) {
+    let odd = 0, withNote = 0, without = 0;
+    await TL.story.start("austriahungary", { play: false });
+    for (let i = 0; i < TL.story.data.stops.length; i++) {
+      TL.story.go(i); await T.until(() => GG.TimeMachine.year === yr(TL.story.data.stops[i]), 5000); await T.W(150);
+      for (const ll of [[16.4, 48.2], [19, 47.5], [14.4, 50.1], [18.4, 43.9], [21, 52.2]]) {
+        $("lcClose").click(); const p = T.screenOf(ll); T.tap(p[0], p[1]); await T.W(420);
+        if ($("learnCard").hidden) continue;
+        const text = $("lcMore").textContent.trim(), btn = !$("lcMoreBtn").hidden; if (btn) withNote++; else without++;
+        if (btn !== !!text || (btn && /^(Wikipedia|Flag):/.test(text)) || (!btn && !$("lcLess").hidden)) odd++;
+      }
+    }
+    T.check("a story's card has More facts only when there are some", !odd && without > 0, `${odd} wrong; ${withNote} with, ${without} without`);
+    TL.story.stop(); await T.W(200);
   }
   // Play: the first story moves on by itself
   await TL.story.start(items[0].id);
@@ -763,7 +851,7 @@ T.run(async () => {
     await T.W(200);
     T.check("Play reaches the last moment and stops", TL.story.index === d.stops.length - 1 && !TL.story.playing && $("stPlay").textContent === "▶", `${TL.story.index} of ${d.stops.length - 1}`);
   }
-  $("stQuit").click();
+  TL.story.stop();
   // the time machine's own ‹ Back leaves; a story ends with it
   await TL.story.start(items[0].id, { play: false });
   $("tmExit").click(); await T.W(300);

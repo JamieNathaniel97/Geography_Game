@@ -12,8 +12,7 @@ Canal Zone (1904).
 Shapes: the states are Cliopatria's (CC BY 4.0): Gran Colombia's parts are its New Granada, Venezuela and Ecuador of
 1834–1840, and New Granada's south-eastern border moves in 1853, as Cliopatria has it. In the Amazon all of these were
 claims, over land that hardly anyone from Bogotá, Quito or Lima had seen; they were settled much later. Panama is the
-app's world map (its 1:50m coast, for the close views of the isthmus: OWN keeps the time machine's coarser land from
-showing past it), with today's borders. The parts within a state are today's provinces (Natural Earth, public domain),
+app's world map (its 1:50m coast, for the close views of the isthmus), with today's borders. The parts within a state are today's provinces (Natural Earth, public domain),
 which only roughly follow the old ones:
 - 1819, as Spain held it until 1820–1822: New Granada's coast (Bolívar, Atlántico, Magdalena, La Guajira, Cesar, Sucre
   and Córdoba), Popayán (Cauca) and Pasto (Nariño and Putumayo), and Venezuela but for the patriots' Guayana, Apure and
@@ -64,7 +63,6 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["COL", "PAN"]
 MIN, MAX = 1819, 1904
-OWN = ["PAN"]  # (the pieces cover all of Panama, at a finer coast than the time machine's: see above)
 CREDIT = ("Borders: Cliopatria (CC BY 4.0), Natural Earth and the app's world map; approximate. Flags: Wikimedia "
           "Commons.")
 NOTE = "Borders are approximate; in the Amazon they were claims, settled only later."
@@ -314,7 +312,7 @@ def pieces():
 V = tlkit.view
 low = tlkit.view_low  # (for a caption with a legend of three or more holders)
 # (the map's buttons cover the top right: Gran Colombia, which would reach under them, sits lower)
-down = lambda v, d: (v[0], round(v[1] + d, 2), v[2])
+down = lambda v, d: (v[0], round(v[1] + d, 2), *v[2:])
 UNION = (-83.0, -5.2, -59.9, 12.5)
 V_UNION, V_UNION2 = down(low(*UNION), 4.6), down(V(*UNION), 1.0)  # Gran Colombia
 V_SPLIT = down(low(*UNION), 3.4)

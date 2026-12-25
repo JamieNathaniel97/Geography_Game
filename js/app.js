@@ -1340,11 +1340,11 @@
   }
   function showLearnCard0(c) {
     const i = c.info || {};
+    $("lcMoreBtn").hidden = false; // (a timeline's card or the time machine's hides it)
     if (i.kind === "Lake") { showLakeCard(c, i); return; }
     if (i.kind === "Feature") { showFeatCard(c, i); return; }
     if (isHC() && i.year) { showHCCard(c, i); return; }
     if (main && (main.selDispute || main.selGrey)) { main.selDispute = null; main.selGrey = null; main.requestDraw(); } // (a disputed territory's or grey territory's highlight goes)
-    $("lcMoreBtn").hidden = false; // (a timeline card hides it)
     $("lcFlag").hidden = false; // (a county with no flag hides it)
     // the map it's a part of (none: a country of the world map), and that map's card
     const d = Object.keys(geos).find(k => geos[k].byIso[c.iso] === c);
@@ -3377,7 +3377,7 @@
     tmMore = true; setFold(false);
     setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
     const ok = await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
-      cardShown: () => { setLearnMore(tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } }, choice);
+      cardShown: more => { $("lcMoreBtn").hidden = !more; setLearnMore(more && tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } }, choice);
     if (!ok) { GG.tmOn = false; $("mapwrap").classList.remove("tmmode"); setBorders(prefs.borders !== false); } // (offline before its files were kept: the plain map)
   }
   // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
@@ -3555,7 +3555,7 @@
     if (shown("layerPanel")) { GG.Earth.closePanel(); return true; }
     if (GG.TimeMachine && GG.TimeMachine.listOpen) { GG.TimeMachine.closeList(); return true; }
     if (shown("learnCard")) { $("lcClose").click(); return true; }
-    if (shown("stBar")) { $(GG.Timelines.story.from === "list" ? "tmExit" : "stQuit").click(); return true; } // a story: back to where it was opened
+    if (shown("stBar")) { if (GG.Timelines.story.from === "list") $("tmExit").click(); else GG.Timelines.story.stop(); return true; } // a story: back to where it was opened
     if (GG.TimeMachine && GG.TimeMachine.active()) { $("tmExit").click(); return true; } // the time machine: its page in the menu
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world

@@ -1,5 +1,5 @@
 // The list of timelines and stories (Learn › History; js/app.js, "stories") and the ways in and out of what it opens:
-// ‹ Menu and the phone's back button go back to the same place in the list, a story's ✕ to the time machine; an empire's
+// ‹ Menu and the phone's back button go back to the same place in the list, the end of a story to the time machine; an empire's
 // own chip and a country's card open its story too. What a story or a timeline shows: the stories and timelines suites.
 T.run(async () => {
   const { $, W } = T;
@@ -46,8 +46,8 @@ T.run(async () => {
   T.check("…then goes back to the list, at the same place", inList() && !TL.story.on && Math.abs(col.scrollTop - at) < 2, `${title()}, ${col.scrollTop} of ${at}`);
   at = await story("vietnam"); $("menuBtn").click(); await W(500);
   T.check("so does ‹ Menu", inList() && !TL.story.on && Math.abs(col.scrollTop - at) < 2, `${title()}, ${col.scrollTop} of ${at}`);
-  await story("italy"); $("stQuit").click(); await W(500);
-  T.check("✕: the time machine, with its slider, its name and its credit", TM.active() && !TL.story.on && seen("tmBar") && $("target").textContent === "Time machine" && $("tmCredit").textContent.includes("Cliopatria, Seshat"), $("tmCredit").textContent);
+  await story("italy"); TL.story.stop(); await W(500);
+  T.check("a story over: the time machine, with its slider, its name and its credit", TM.active() && !TL.story.on && seen("tmBar") && $("target").textContent === "Time machine" && $("tmCredit").textContent.includes("Cliopatria, Seshat"), $("tmCredit").textContent);
   $("menuBtn").click(); await W(500); T.check("‹ Menu from there: History", inHistory());
 
   // a timeline on a country's own map
@@ -79,10 +79,10 @@ T.run(async () => {
   }
   T.check("the scale bar is back", !main.opts.noScaleBar);
 
-  // a country's card in Learning mode: its story, and ✕ or the back button comes back to where you were
+  // a country's card in Learning mode: its story, and the back button comes back to where you were
   $("learnBack").click(); await W(200); $("learnTiles").querySelector('[data-v="countries"]').click(); await W(200); $("startBtn").click();
   await T.until(() => $("setup").hidden && seen("map"), 8000); await W(900);
-  for (const [how, out] of [["✕", () => $("stQuit").click()], ["the back button", press]]) {
+  for (const [how, out] of [["the story over", () => TL.story.stop()], ["the back button", press]]) {
     main.lookAt(35, 39, 40, false); await W(500);
     T.tap(...T.screenOf([33, 39])); await T.until(() => !$("storyBtn").hidden, 4000);
     if (!T.check(`Türkiye's card offers its story (${how})`, T.card() === "Türkiye" && seen("storyBtn"), T.card())) break;
@@ -95,10 +95,10 @@ T.run(async () => {
   $("storyBtn").click(); await T.until(() => TL.story.on, 15000); await W(400); $("menuBtn").click(); await W(500);
   T.check("‹ Menu in it: Learn's page for the map it came from", !TM.active() && title() === "Countries today" && seen("learnPanel"), title());
 
-  // a country's timeline from the list, then the story on its map, and ✕: ‹ Menu still knows the list
+  // a country's timeline from the list, then the story on its map, and back: ‹ Menu still knows the list
   $("learnBack").click(); await W(200); $("learnTiles").querySelector('[data-v="history"]').click(); await W(300); $("storyOpen").click(); await W(400);
   await open("ph"); await T.until(() => $("setup").hidden && seen("timeline") && seen("storyBtn"), 15000); await W(400);
   $("storyBtn").click(); T.check("the Philippines' map has its story too", await T.until(() => TL.story.on && TL.story.data.id === "philippines", 15000)); await W(300);
-  $("stQuit").click(); await T.until(() => !TM.active() && seen("timeline"), 10000); await W(500);
+  TL.story.stop(); await T.until(() => !TM.active() && seen("timeline"), 10000); await W(500);
   $("menuBtn").click(); await W(500); T.check("…and after both, ‹ Menu goes to the list", inList(), title());
 });

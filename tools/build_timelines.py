@@ -52,13 +52,14 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                   so that two moments in one year can differ: the time machine shows the whole year, and the story's
                   states and flags follow the fraction (holders' "from"/"to" and flag years may have fractions too)
           CONTEXT False to leave the world's other states out (default: drawn faint behind)
-          OWN     (optional) [ISO3]: countries whose land the story's pieces cover, cut at a finer coast than the time
-                  machine's 1:110m land (the Philippines' islands, at the 1:10m coast the world map shows close up): the
-                  time machine draws none of the world's states on their land, so its coarser coast doesn't show
-                  past the pieces' (written as "own", their 1:110m land a little grown)
+          ISLANDS (optional) {(lon, lat) or (west, south, east, north): piece id, a list, or None}: whose an island is that
+                  wasn't with the nearest coast; STRIPS True to clear strips of others' coasts (tools/storycoast.py, which
+                  runs every story's pieces out past the coast: the app cuts them to the land it has drawn)
+          Each moment's few words for the folded caption are in tools/timelines/_briefs.py.
 
 Run: python tools/build_timelines.py [id ...]      (no ids: all)
 """
+import concurrent.futures
 import importlib
 import json
 import pathlib
@@ -68,7 +69,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
 import sources  # noqa: E402
+import storycoast  # noqa: E402
 import tlkit  # noqa: E402
+from timelines._briefs import BRIEFS  # noqa: E402
 
 OUT = ROOT / "data" / "timelines"
 MODS = ROOT / "tools" / "timelines"
@@ -83,19 +86,6 @@ def stop_list(m):
         else:
             out.append({"y": s[0], "t": s[1], **(s[2] if len(s) > 2 else {})})
     return out
-
-
-def own_land(a3s):
-    """A story's OWN: these countries' 1:110m land (the time machine's), grown 0.05° out to sea (so no hairline of it shows
-    at its edge) but not over their neighbours' land (whose states are drawn up to the border), without holes (the app
-    cuts it out of the time machine's land with the even-odd rule), as GeoJSON."""
-    import shapely
-    ids = {c["iso"]: c["id"] for c in tlkit._countries()}
-    others = tlkit.union([g for i, g in tlkit._world("110m").items() if i not in {ids.get(a3, a3) for a3 in a3s}])
-    g = tlkit.union([tlkit.country(a3, "110m") for a3 in a3s]).buffer(0.05)
-    g = g.difference(others) if g.intersects(others) else g
-    g = tlkit.union([shapely.Polygon(p.exterior) for p in getattr(g, "geoms", [g])])
-    return tlkit.rounded(tlkit.tidy(g, tol=0.02, nd=2, clip=False), 2)
 
 
 def check(m, d):
@@ -179,6 +169,10 @@ def build(tid):
     if m.KIND != "parts":
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
+        if m.KIND == "story":
+            pieces = storycoast.reach(pieces, getattr(m, "ISLANDS", None), getattr(m, "STRIPS", False))[0]
+            for s, b in zip(d["stops"], BRIEFS.get(tid, []), strict=True):
+                s["b"] = b
         if pieces:
             d["pieces"] = {"type": "FeatureCollection", "features": pieces}
         if hasattr(m, "POL"):
@@ -189,15 +183,17 @@ def build(tid):
             d["legend"] = m.LEGEND
         if getattr(m, "CONTEXT", True) is False:
             d["context"] = False
-        if getattr(m, "OWN", None):
-            d["own"] = own_land(m.OWN)
     check(m, d)
+    return d
+
+
+def write(d):
     OUT.mkdir(exist_ok=True)
+    tid = d["id"]
     text = geopack.dumps(d, ensure_ascii=False, separators=(",", ":"))
     (OUT / f"{tid}.json").write_text(text, encoding="utf8")
     sources.record(f"data/timelines/{tid}.json", source_keys(d))
-    print(f"wrote data/timelines/{tid}.json: {len(text) // 1024} KB, {len(d['stops'])} stops")
-    return d
+    print(f"wrote data/timelines/{tid}.json: {len(text) // 1024} KB, {len(d['stops'])} stops", flush=True)
 
 
 def source_keys(d):
@@ -225,8 +221,10 @@ def write_index():
 def main(ids):
     if not ids:
         ids = sorted(p.stem for p in MODS.glob("*.py") if not p.stem.startswith("_"))
-    for tid in ids:
-        build(tid)
+    ids = sorted(ids, key=lambda i: -(OUT / f"{i}.json").stat().st_size if (OUT / f"{i}.json").exists() else 0)  # (the slowest first)
+    with concurrent.futures.ProcessPoolExecutor(min(6, len(ids))) as pool:  # (a story takes up to a minute)
+        for d in pool.map(build, ids):
+            write(d)
     write_index()
 
 

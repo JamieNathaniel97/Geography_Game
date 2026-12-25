@@ -30,6 +30,16 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["TUR", "ottoman"]
+# islands (tools/storycoast.py would go by the nearest coast): Italy took the Dodecanese in May 1912; the Cyclades, the
+# Sporades and the Ionian islands were Greek long before 1912; Lesbos, Chios, Samos, Lemnos, Thasos and Samothrace from late 1912;
+# Imbros and Tenedos were occupied from 1912 and Turkey's from 1923; Britain took Kamaran in 1915
+_OLD, _NEW, _IMB = "gr1913", ["o1912", "gr1913"], ["o1912", "ethrace1920", "tr1923", "tr1939"]
+ISLANDS = {(26.75, 36.98, 27.02, 37.5): "dodec1912", (26.2, 35.2, 28.5, 36.99): "dodec1912", (25.75, 36.7, 26.1, 37.0): _OLD,
+           (24.2, 36.2, 25.75, 38.05): _OLD, (23.0, 38.0, 24.75, 39.45): _OLD, (22.8, 35.7, 23.6, 38.0): _OLD, (19.3, 37.5, 21.2, 40.0): _OLD,
+           (25.6, 40.0, 26.0, 40.3): _IMB, (26.0, 39.75, 26.1, 39.9): _IMB,
+           (24.4, 40.35, 25.75, 40.85): _NEW, (25.0, 39.7, 25.5, 40.1): _NEW, (25.9, 37.5, 27.1, 39.5): _NEW,
+           (27.4, 40.45, 27.75, 40.75): ["o1912", "o1913", "o1915", "o1917", "o1918", "o1919", "straits1920", "ank1922b", "tr1923", "tr1939"],
+           (42.5, 15.2, 42.7, 15.5): ["o1912", "o1913"], (42.6, 13.6, 42.9, 14.2): ["o1912", "o1913"]}
 MIN, MAX = 1912, 1939
 CREDIT = "Borders: Cliopatria (Seshat, CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate; the 1920 zones are the Treaty of Sèvres's plan, never carried out."
@@ -136,6 +146,8 @@ def pieces():
     P("o1912", "Ottoman Empire", clio(1030, 1911), 1912.3, "ottoman")
     P("libya1912", "Libya, taken by Italy", clio(594, 1912).intersection(box(9.0, 19.0, 25.5, 34.0)), 1912.3, "italy",
       from_="Ottoman until the Italo-Turkish War (1911–1912).")
+    out.append(tlkit.piece("dodec1912", "The Dodecanese, taken by Italy", tlkit.country("GRC").intersection(box(26.2, 35.2, 28.5, 37.5)), [(1912.3, 1914.83, "italy")], clip=False, tol=TOL, isl=1,
+                           from_="Ottoman until the Italo-Turkish War (1911–1912)."))
     P("o1913", "Ottoman Empire", clio(1030, 1913), 1913.7, "ottoman", until=1915.3)
     for pid, name, no, k in (("gr1913", "Greece", 733, "greece"), ("bg1913", "Bulgaria", 702, "bulgaria"),
                              ("rs1913", "Serbia", 806, "serbia"), ("me1913", "Montenegro", 773, "montenegro"),

@@ -275,7 +275,7 @@ def main():
     jobs = []  # (label, suite, query)
     names = a.suites or ([] if a.maps or a.stories or a.timelines else QUICK)
     if a.stories:
-        jobs.append((f"stories:{a.stories}", "stories", {"timing": "1"} if a.stories == "timing" else {"only": a.stories}))
+        jobs += [(f"stories:{s}", "stories", {"timing": "1"} if s == "timing" else {"only": s}) for s in a.stories.split(",")]  # (a page each)
     if a.timelines:
         jobs.append((f"timelines:{a.timelines}", "timelines", {"only": a.timelines}))
     alone = lambda j: j[1] in ALONE or "timing" in j[2]

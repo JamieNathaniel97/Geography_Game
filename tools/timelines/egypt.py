@@ -8,8 +8,7 @@ El Alamein (1942); the armistice of 1949 and the Gaza Strip; the coup of 1952 an
 troops gone and the Canal nationalised, then the Suez war (1956); the United Arab Republic with Syria (1958–1961); the
 Six-Day War (1967); the October War (1973); Israel's withdrawals from Sinai in 1974–1975, 1979–1980 and 1982.
 
-Shapes: Egypt, Sinai and the Gaza Strip are the app's world map (its 1:50m coast, for the close views of the Canal: OWN
-keeps the time machine's coarser land from showing past it); Sudan (with South Sudan) and Syria are the world map's
+Shapes: Egypt, Sinai and the Gaza Strip are the app's world map (its 1:50m coast, for the close views of the Canal); Sudan (with South Sudan) and Syria are the world map's
 1:110m land, as the time machine draws it; Egypt's lands around Harar, Zeila and Berbera and at Massawa (in 1882) and
 the Canal Zone of 1936–1956 are Cliopatria's (CC BY 4.0). Drawn by hand: the line of the Suez Canal, which parts Sinai
 from the rest; the land behind the Axis line at El Alamein in 1942 (from the coast to the Qattara Depression, about 64
@@ -75,7 +74,6 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["EGY"]
 MIN, MAX = 1882, 1982
-OWN = ["EGY"]  # (the pieces cover all of Egypt, at a finer coast than the time machine's: see above)
 CREDIT = ("Borders: Cliopatria (CC BY 4.0), Natural Earth and the app's world map; approximate. Flags: Wikimedia "
           "Commons.")
 NOTE = "Borders and front lines are approximate."
