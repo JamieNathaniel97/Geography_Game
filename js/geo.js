@@ -691,12 +691,13 @@
       lakes: lakes && GG.simplify(lakes, MID_TOL / 2, true), src: { coast: coast50, borders: borders50, lakes }, took,
     };
     midDone(GG.midLevel);
+    if (GG.loadLevels) GG.loadLevels();
   }
 
   // The small lakes and islands the 1:50m map leaves out but the finer levels have (tools/even_levels.py): loaded a moment after
   // the map, and drawn with it from the zoom where they can be seen (js/mapview.js, smallNow), so none pops in with a finer
   // level. GG.worldSmall: [{ size (the smallest in this band, degrees across), lakes, isles: the shapes }], biggest first.
-  const SMALL_BANDS = [0.6, 0.4, 0.28, 0.2, 0.14, 0.1, 0.07];
+  const SMALL_BANDS = [0.6, 0.4, 0.28, 0.2, 0.14, 0.112, 0.07];
   GG.worldSmall = null;
   let smallDone; GG.smallReady = new Promise(r => { smallDone = r; });
   async function loadSmall() {

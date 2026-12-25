@@ -36,10 +36,15 @@ in a disputed area shows only that area and its own card.
     shows. Taps (`landAt`, `greyAt`, the sea snap) use what's drawn. Earth mode's land and sea masks too.
   - **The same lakes and islands at every level** (2026-12-25, `tools/even_levels.py`): the 1:50m map lacked over 1,800 lakes and
     nearly 400 islands of 0.07° or more that the tiles have (`data/world-small.json`, drawn with it), and the 1:10m tiles
-    those only the full resolution had (each tile's `small` list). Each is drawn once it's 1.3 px across (`smallNow`,
+    those only the full resolution had (each tile's `small` list). Each is drawn once it's 2 px across (`smallNow`,
     `tierSet`), so nothing appears at a change of level. The Aral Sea and Lake Chad in `data/world-hd` are today's.
     A tile or index that doesn't come (offline, never viewed) is asked for again only after 20 s, not at every frame;
     a screen needing more tiles than a level keeps skips that level (they'd push each other out).
+  - **Lighter outlines, and a level for the middle zooms** (2026-12-25, `tools/thin_levels.py`). The levels now: the 1:50m map
+    thinned (`GG.midLevel`) below 18 px a degree; `data/world-mid.json` (the 1:10m tiles at 0.014°, all in one file, so none can be
+    missing) from 18; the 1:10m tiles, thinned to 0.003°, from 42; full resolution, thinned to 0.0015°, from 220. The Islands game
+    skips the middle one. The level goes by the zoom alone, never by whether the map moves. Each stretch of
+    coast or border is thinned once for everything that uses it, so neighbours still meet; no polygon goes or changes place.
   - **Speed** (a laptop): the flat map keeps each tile's paths, so a frame at full resolution is about 10 ms even over
     the Finnish archipelago. The globe projects every point anew at each new view: 85 ms a frame there at full
     resolution against 7 at 1:10m, so while it turns the 1:10m level stands in, and the full resolution is drawn once
@@ -92,4 +97,7 @@ python tools/build_world_detail.py hd   data/world-hd (GSHHG full resolution in 
 python tools/even_levels.py today       after either: today's Aral Sea and Lake Chad in data/world-hd
 python tools/even_levels.py tiles       ...then the small lakes and islands in data/world-10m
 python tools/even_levels.py far         ...then data/world-small.json (a minute and a half for all three)
+python tools/thin_levels.py thin        ...then lighter outlines in data/world-10m and data/world-hd (once: index.json says it's done)
+python tools/thin_levels.py mid         ...then data/world-mid.json
+python tools/build_island_land.py       ...then the Islands game's pieces
 ```

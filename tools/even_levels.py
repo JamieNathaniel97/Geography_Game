@@ -9,7 +9,7 @@ so whole groups of them popped in at one step of the zoom, some of them 10 px ac
           level takes over), are put in, as a list of their own ("small": k lake or isle, s its size in degrees, whole ones, in every tile they
           touch). The app draws each once it's big enough to see. The tile's own land stays as it is: the Islands game picks
           its islands' pieces by their place in it (tools/build_island_land.py)
-  far     data/world-small.json: the lakes and islands of those tiles that the far map leaves out, from SMALL_50 across (1.3
+  far     data/world-small.json: the lakes and islands of those tiles that the far map leaves out, from SMALL_50 across (2
           pixels where the tiles take over), biggest first: the app draws each once it's that big (js/mapview.js, smallNow).
           Not the wide stretches of rivers GSHHG has as water (the Ganges, the Pechora): cut-off bits of river, that far out
 

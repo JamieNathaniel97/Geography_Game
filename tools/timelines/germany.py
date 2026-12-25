@@ -27,12 +27,13 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["DEU"]
 # Greece's islands in the war (tools/storycoast.py would go by the nearest coast): the Dodecanese were Italy's until Germany
-# took them in September 1943, as it did Italy's zone of Greece: the Cyclades and the Ionian islands. Thasos was in
-# Bulgaria's zone. The Channel Islands, by France, were occupied from 1940
+# took them in September 1943, as it did Italy's zone of Greece: the Cyclades and the Ionian islands. Thasos and
+# Samothrace were in Bulgaria's zone; Ischia, Capri and Ponza were the Allies' from September 1943. The Channel Islands, by France, were occupied from 1940
 _IT = ["occ1941", "occ1944"]
 ISLANDS = {(25.9, 35.2, 28.5, 37.5): "occ1944", (19.3, 37.5, 21.2, 40.0): _IT, (24.2, 36.2, 25.9, 38.05): _IT, (25.75, 36.7, 26.1, 37.0): _IT,
            (22.8, 35.7, 23.6, 36.5): _IT, (23.0, 38.0, 24.6, 39.4): _IT,
-           (24.5, 40.5, 24.9, 40.85): None, (-2.8, 49.1, -1.95, 49.8): [f"occ{y}" for y in range(1940, 1945)]}
+           (24.5, 40.5, 24.9, 40.85): None, (25.4, 40.3, 25.8, 40.6): None, (12.8, 40.4, 14.4, 41.0): None,
+           (-2.8, 49.1, -1.95, 49.8): [f"occ{y}" for y in range(1940, 1945)]}
 STRIPS = True  # (Cliopatria's occupied lands leave strips of coast: tools/storycoast.py)
 MIN, MAX = 1815, 1990
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."

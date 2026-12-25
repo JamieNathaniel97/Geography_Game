@@ -521,7 +521,8 @@
   // ---------- moving on: the camera first, then the borders, then a rest that's the same for every moment ----------
   // ms: the camera's move, the borders' change, and each moment in all while playing, whether or not the camera has to move (EACH_SHORT:
   // with only a few words to read); at least REST of it once the map has stopped, on a slow device too
-  const CAMERA = 800, CHANGE = 1100, EACH = 5200, EACH_SHORT = 3800, REST = 1500;
+  // (FIRST: the first moment, when a story starts by itself: at the full time it looked as if it wasn't playing; the user, 2026-12-25)
+  const CAMERA = 800, CHANGE = 1100, EACH = 5200, EACH_SHORT = 3800, REST = 1500, FIRST = 2200;
   const main = () => GG.TimeMachine.api.main;
   // where the camera goes for a moment: its box, in the part of the map the pane leaves free; or as the file has it
   function viewOf(s) {
@@ -583,10 +584,10 @@
     if (S.playing) next(seq);
   }
   // the wait for the next moment
-  function next(seq) {
+  function next(seq, each = isShort() ? EACH_SHORT : EACH) {
     clearTimeout(S.timer);
     const n = S.T.stops[S.i + 1]; if (n) GG.TimeMachine.preload(Math.floor(n.y)).catch(() => {});
-    S.timer = setTimeout(() => { if (S.seq !== seq || !S.T) return; if (n) go(S.i + 1); else play(false); }, n ? Math.max(REST, S.since + (isShort() ? EACH_SHORT : EACH) - performance.now()) : 400);
+    S.timer = setTimeout(() => { if (S.seq !== seq || !S.T) return; if (n) go(S.i + 1); else play(false); }, n ? Math.max(REST, S.since + each - performance.now()) : 400);
   }
   function play(on) {
     S.playing = on; clearTimeout(S.timer);
@@ -822,7 +823,7 @@
     pane(false);
     go(0, "jump");
     t.stops.reduce((p, s) => p.then(() => (S.T && S.T.id === t.id ? TM.preload(Math.floor(s.y)) : null)).catch(() => {}), Promise.resolve()); // (the story's years, one after another)
-    if (opts.play !== false) { S.playing = true; play(true); clearTimeout(S.timer); next(S.seq); } else play(false);
+    if (opts.play !== false) { S.playing = true; play(true); clearTimeout(S.timer); next(S.seq, FIRST); } else play(false);
     return true;
   }
   // end the story (from ‹ Menu, the back button, or the time machine closing): back to the time machine's own slider

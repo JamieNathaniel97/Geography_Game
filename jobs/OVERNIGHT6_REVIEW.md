@@ -2905,7 +2905,26 @@ like Peru's.
   - The rings showed up wrong land in Japan's and China's stories, fixed: Manchukuo had Qingdao, Tianjin and Langfang (Japan's
     garrisons, in Cliopatria's shape since before 1931; now occupied from the war on), and occupied China had scraps of Kyushu,
     Honshu, Korea and Russia.
+- **After the second try on the phone (2026-12-25): "jittery", "too detailed", "flickering", "does not play automatically":**
+  - **Speed.** Outlines are thinned to a pixel or less where they're drawn, and the middle zooms have a light level of their own
+    (`tools/thin_levels.py`; `TIERS` in `js/mapview.js`). The time machine worked every state's shape out afresh at every
+    frame of a move; it keeps them now. Dragging the globe under a story, on this laptop slowed four times: 130-180 ms a
+    frame before, 60-65 after; Germany's own camera moves, 152 before, 37 after (medians, nothing else running).
+  - **Flicker.** The world map's level goes by the zoom alone, the same moving and still, on any device. It changed as the
+    globe started and stopped, and with every tile that wasn't in yet. Moving onto such tiles, it now drops one level at
+    most, and comes back when the map stops.
+  - **Playing at once.** Stories did start by themselves, but the first moment stayed 5.2 s plus the loading (8 s on a slow
+    device) with nothing moving, so it looked stuck. The first moves on after 2.2 s (`FIRST` in `js/timelines.js`).
+  - **Small islands left grey** in a story's own land (Kume, off Okinawa): `tools/storycoast.py` didn't know the islands
+    added by `tools/even_levels.py`. It does now. An island no other rule gives to anyone goes with the nearest bigger land of
+    its own country, if one piece holds most of that; Samothrace, Ischia, Capri and Ponza are left out of Germany's by name.
+  - **Rings:** those added islets joined islands into chains with one ring between them (Rhodes lost its own). They don't join
+    groups now, and a long chain gets more than one ring.
 - **Decisions to check:**
+  - **Tiny lakes and islands come in at 2 px across**, not 1.3: less clutter along Norway and Finland. `SMALL_PX` in
+    `js/mapview.js` is the one number to change.
+  - **The first moment of a story is shorter than the rest** (2.2 s). Its caption can be read again with ‹. The alternative is
+    the full time, with something moving on the play button meanwhile.
   - **A story's land takes longer to paint** (each holder as one shape): about 30–40 ms on this PC without a graphics card, 16–27
     before. It's painted once a moment, before the movement, not every frame (a frame takes 2–13 ms), so the test's limit
     for it, 20 ms, which didn't count drawing the browser had put off, is now 75 ms with all of it counted. The alternative:

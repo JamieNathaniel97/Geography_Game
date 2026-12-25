@@ -24,6 +24,8 @@ T.run(async () => {
   const hd = await fetch("data/world-hd/index.json").then(r => (r.ok ? r.json() : null)).catch(() => null);
   T.check("the full-resolution level's index", !!hd && hd.deg === 3 && hd.tiles.length > 1000 && Array.isArray(hd.sea), hd ? `${hd.tiles.length} tiles` : "missing");
 
+  // the level for this zoom is drawn (not one standing in while its tiles come)
+  const fine = () => { const p = m.pxPerDeg(); return !!m.tierOn && m.tierOn.key === (p >= 220 ? "hd" : p >= 42 ? "10m" : "mid"); };
   // 2. drawn and tapped zoomed in: the Cyclades (most of their islands aren't in the 1:50m map), flat and globe
   for (const view of ["flat", "globe"]) {
     await T.start("explore", "world", view, "world"); await W(500);
@@ -57,7 +59,7 @@ T.run(async () => {
     const first = asks;
     for (let i = 0; i < 20; i++) { m.draw(); await W(40); }
     T.check(`a tile that doesn't come isn't asked for at every frame (${first} asked, then ${asks - first} more in 20 frames)`, first > 0 && asks === first);
-    T.check("…and the 1:50m map stands in", !m.tierOn);
+    T.check("…and the level for the middle zooms stands in", !!m.tierOn && m.tierOn.key === "mid", m.tierOn ? m.tierOn.key : "none");
   } finally { window.fetch = realFetch; }
 
   // 3. the terrain shades the land only: every pixel that's sea with Terrain off is the same with it on (Norway's fjords,
@@ -65,7 +67,7 @@ T.run(async () => {
   const sea = () => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = m.col.sea; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; };
   for (const [view, span] of [["flat", 2.5], ["globe", 2.5], ["flat", 40]]) {
     await T.start("explore", "world", view, "world"); await W(400);
-    m.lookAt(6.3, 61.0, span, false); await drawn(() => span > 20 || !!m.tierOn, 8000);
+    m.lookAt(6.3, 61.0, span, false); await drawn(() => span > 20 || fine(), 8000);
     m.setTerrain(false); m.draw();
     const off = m.ctx.getImageData(0, 0, m.canvas.width, m.canvas.height).data;
     m.setTerrain(true); await T.until(() => !!m.relief, 15000); await W(2500); m.draw(); await W(300); m.draw();
@@ -84,7 +86,7 @@ T.run(async () => {
   // zoomed-in globe dropped it as out of view)
   await T.start("explore", "world", "globe", "world"); await W(400);
   for (const span of [50, 12]) {
-    m.lookAt(60, -70, span, false); await W(600); await drawn(() => span > 20 || !!m.tierOn, 8000);
+    m.lookAt(60, -70, span, false); await W(600); await drawn(() => span > 20 || fine(), 8000);
     const p = T.screenOf([60, -70.5]); T.tap(p[0], p[1]); await W(400); m.draw();
     T.eq(`zoomed to ${span}°: a tap on Antarctica opens its card`, T.card(), "Antarctica");
     const sel = (() => { const c = document.createElement("canvas").getContext("2d"); c.fillStyle = m.col.sel; c.fillRect(0, 0, 1, 1); return [...c.getImageData(0, 0, 1, 1).data]; })();
@@ -100,7 +102,7 @@ T.run(async () => {
   await T.start("explore", "world", "flat", "world"); await W(800);
   T.check("the Disputed chip shows in Learning mode", !$("dspBtn").hidden);
   T.check("…off at first on the world map", !m.showDisputes && $("dspBtn").getAttribute("aria-pressed") === "false");
-  m.lookAt(76, 34.5, 9, false); await W(500); await drawn(() => !!m.tierOn, 8000);
+  m.lookAt(76, 34.5, 9, false); await W(500); await drawn(() => fine(), 8000);
   let p = T.screenOf([77.5, 34.2]); T.tap(p[0], p[1]); await W(500);
   T.eq("off, a tap on Kashmir still opens its own card", T.card(), "Jammu and Kashmir");
   T.eq("…as a disputed territory", $("lcSub").textContent, "Disputed territory");
@@ -122,7 +124,7 @@ T.run(async () => {
     let ok = 0, n = 0; const bad = [];
     for (const d of ds) {
       const c = d3.geoCentroid(d.s50);
-      if (span) { m.lookAt(c[0], c[1], span, false); await drawn(() => !!m.tierOn, 6000); } else { m.world(false); m.draw(); }
+      if (span) { m.lookAt(c[0], c[1], span, false); await drawn(() => fine(), 6000); } else { m.world(false); m.draw(); }
       const S = m.disputeShapes(d); if (!S) continue;
       // a point inside the shape as drawn: its centre if that's in it, else a point of it
       let ll = d3.geoContains(S.fill, c) ? c : null;
@@ -139,7 +141,7 @@ T.run(async () => {
     let ok = 0, n = 0; const bad = [];
     for (const d of m.disputes) {
       const at = d.ring || (d.s50 && d3.geoCentroid(d.s50)); if (!at) continue;
-      m.lookAt(at[0], at[1], span, false); await drawn(() => span > 20 || !!m.tierOn, 6000);
+      m.lookAt(at[0], at[1], span, false); await drawn(() => span > 20 || fine(), 6000);
       const r0 = m.disputeRings().get(d); if (!r0) continue;
       const r = r0.slice(), Wk = m.BW * m.t.k; while (r[0] < 0) r[0] += Wk; while (r[0] > m.w) r[0] -= Wk; // (the copy of the world on screen)
       // a ring a finger can't tell from another (Ceuta and Gibraltar at the whole world): only the taps nearer this one

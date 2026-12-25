@@ -850,6 +850,10 @@ T.run(async () => {
     await T.until(() => { if (TL.story.index !== was) { was = TL.story.index; at.push(performance.now()); } return at.length >= 5; }, 30000);
     TL.story.play(false);
     const each = at.slice(1).map((v, i) => Math.round(v - at[i]));
+    // a story picked from the list is seen to play at once (the user, 2026-12-25: it looked as if it had to be paused and played)
+    const id0 = TL.story.data.id, p0 = performance.now(); let first = 0; await TL.story.start("germany"); await T.until(() => TL.story.index > 0 && (first = performance.now() - p0), 8000, 20);
+    T.check("a story started by itself moves on within 3.5 s, playing", first > 1500 && first < 3500 && TL.story.playing, `${first.toFixed(0)} ms`);
+    await TL.story.start(id0, { play: false });
     T.check("Play gives every moment the same time", each.length === 4 && Math.max(...each) - Math.min(...each) < 700, each.join(", "));
     // a drag, a tap on ›, and leaving, in the middle of a change
     TL.story.go(4, "step"); await T.until(() => main.mo, 6000); TL.story.go(5, "step"); await T.until(() => !TL.story.moving, 8000);

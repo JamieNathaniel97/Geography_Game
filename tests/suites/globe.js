@@ -179,16 +179,14 @@ T.run(async () => {
   T.check("drawn from its own points, not the full shape's cached ones", L.feats.every((f, i) => f === m.geo.f50[i] || !f._gp || f._gp !== m.geo.f50[i]._gp)
     && L.feats.some((f, i) => f !== m.geo.f50[i] && f._gp));
   T.check("its coastlines and borders too", L.coast === M.coast && L.borders === M.borders);
-  m.spinLevel = "full"; T.eq("on a fast device: the full map", m.landSet().feats, m.geo.f50);
-  // a slow device, or a slow spell: never the 1:110m map, which leaves out most islands (it used to stick there for good)
-  m.spinLevel = "light"; T.eq("never less than the middle level", m.drawLevel(), "mid");
-  m.spinLevel = "mid"; m.t = d3.zoomIdentity.scale(5);
-  T.eq("zoomed in (only a part drawn): always the full map", m.drawLevel(), "full");
-  m.moving = false; m.t = was.t;
-  T.eq("standing still: the full map", m.drawLevel(), "full");
+  // the world map's own level goes by the zoom alone: not by how fast the device is, nor by whether it moves
+  for (const lv of ["full", "light", "mid"]) { m.spinLevel = lv; T.eq(`the same on any device (${lv})`, m.drawLevel(), "mid"); }
+  m.moving = false; T.eq("standing still: the same level", m.drawLevel(), "mid");
+  m.t = d3.zoomIdentity.scale(18 / m.pxPerDeg() * m.t.k * 1.05); T.eq("zoomed in: the tiled levels", m.drawLevel(), "full");
+  m.t = was.t;
   m.t = d3.zoomIdentity; m.draw(); // (zoomed out: only those draws count, mapview.js draw)
-  const n0 = GG.spinTimes().full.length;
+  const n0 = GG.spinTimes().mid.length;
   m.t = d3.zoomIdentity.translate(m.t.x + 5, m.t.y).scale(m.t.k); m.draw();
-  T.check("a draw at a new view is timed (to pick the next spin's level)", GG.spinTimes().full.length === Math.min(9, n0 + 1));
+  T.check("a draw at a new view is timed (to pick the next spin's level)", GG.spinTimes().mid.length === Math.min(9, n0 + 1));
   m.moving = was.moving; m.spinLevel = was.level;
 });

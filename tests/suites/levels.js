@@ -9,7 +9,7 @@ T.run(async () => {
   // at so many pixels a degree, once the level for it is drawn
   const go = async (ll, ppd) => {
     let span = 390 / ppd; for (let i = 0; i < 3; i++) { m.lookAt(ll[0], ll[1], span, false); span *= m.pxPerDeg() / ppd; } // (lookAt takes a span)
-    const at = m.pxPerDeg(), want = at >= 220 ? "hd" : at >= 18 ? "10m" : null;
+    const at = m.pxPerDeg(), want = at >= 220 ? "hd" : at >= 42 ? "10m" : at >= 18 ? "mid" : null;
     m.requestDraw(); await T.until(() => { m.draw(); return (m.tierOn ? m.tierOn.key : null) === want; }, 15000, 100); return (m.tierOn ? m.tierOn.key : null) === want;
   };
   // a point well inside each, the lakes none of the 1:50m map's own; and how far it is across
@@ -18,8 +18,8 @@ T.run(async () => {
   for (const mode of ["globe", "flat"]) {
     if (m.mode !== mode) { m.setMode(mode); await W(500); }
     const gone = [], late = [], wet = [];
-    for (const n in LAKES) for (const ppd of [16, 17.5, 19, 40, 150, 230]) { const [x, y] = LAKES[n]; if (!await go([x, y], ppd)) late.push(`${n} ${ppd}`); else if (!water([x, y])) gone.push(`${n} at ${ppd}`); }
-    for (const n in LAND) for (const ppd of [16, 19, 150, 230]) { if (!await go(LAND[n], ppd)) late.push(`${n} ${ppd}`); else if (water(LAND[n])) wet.push(`${n} at ${ppd}`); }
+    for (const n in LAKES) for (const ppd of [14, 17.5, 19, 40, 55, 150, 230]) { const [x, y] = LAKES[n]; if (!await go([x, y], ppd)) late.push(`${n} ${ppd}`); else if (!water([x, y])) gone.push(`${n} at ${ppd}`); }
+    for (const n in LAND) for (const ppd of [16, 19, 60, 230]) { if (!await go(LAND[n], ppd)) late.push(`${n} ${ppd}`); else if (water(LAND[n])) wet.push(`${n} at ${ppd}`); }
     T.check(`${mode}: each level loads`, !late.length, late.join("; "));
     T.check(`${mode}: a lake that's there far out is there at every level`, !gone.length, gone.join("; "));
     T.check(`${mode}: today's Aral Sea and Lake Chad at every level`, !wet.length, wet.join("; "));
@@ -27,7 +27,7 @@ T.run(async () => {
     const n = []; for (const ppd of [4, 8, 12, 15, 17.8, 18.8, 27, 40, 80, 120]) { await go([27, 62], ppd); n.push(m.tierOn ? m.tierOn.n : (m.smallNow() || { n: 0 }).n); }
     const far = n.slice(0, 5), near = n.slice(5);
     T.check(`${mode}: more of the small ones come in as you zoom in, never fewer`, [far, near].every(a => a.every((v, i) => !i || v >= a[i - 1])) && far[4] > far[0] && near[4] > near[0], n.join(", "));
-    T.eq(`${mode}: where the 1:10m tiles take over, only those the far map had`, near[0], 1);
+    T.check(`${mode}: where the tiled levels take over, only those about 2 px across`, near[0] >= 1 && near[0] <= 2, near[0]);
     // the same ones moving as still
     await go([27, 62], 12); const still = m.landSet(), was = [m.moving, m.spinLevel]; m.moving = true; m.spinLevel = "mid"; const turning = m.landSet(); [m.moving, m.spinLevel] = was;
     T.check(`${mode}: the same ones moving as still`, still.lakes.length > 1 && still.lakes.length === turning.lakes.length && still.coast.length === turning.coast.length, `${still.lakes.length}, ${turning.lakes.length}`);

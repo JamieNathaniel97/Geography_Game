@@ -16,15 +16,20 @@ taken from another's) go. A piece's inland borders don't change, and nor do the 
 """
 import functools
 import math
+import os
+import pathlib
 
 import numpy as np
 import shapely
 from shapely.geometry import shape
 
+import geopack
 import tlkit
 
-OUT, STEP, ISLE, FAR = 0.6, 0.08, 5, 350  # degrees, degrees, km2, km
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+OUT, STEP, ISLE, FAR, BESIDE = 0.6, 0.08, 5, 350, 1.2  # degrees, degrees, km2, km, degrees
 KM = 111.2
+ADDED = set()  # (id()s of the small islands ne10() adds; it keeps them)
 polys = lambda g: [g] if g.geom_type == "Polygon" else [p for x in getattr(g, "geoms", []) for p in polys(x)]
 km2 = lambda g: g.area * KM * KM * math.cos(math.radians(g.centroid.y))
 
@@ -35,6 +40,24 @@ def ne10():
     import geopandas as gpd
     g = gpd.read_file(tlkit.NE10 / "ne_10m_admin_0_countries.geojson").geometry.values
     ps = [(p, i) for i, x in enumerate(g) for p in polys(shapely.make_valid(x))]
+    # (and the small islands the app draws besides, from the full-resolution coast: tools/even_levels.py. Kume, off Okinawa, stayed grey)
+    tree, seen, land, more = shapely.STRtree([p for p, _ in ps]), set(), {}, []
+    for f in sorted((ROOT / "data" / "world-10m").glob("*_*.json")):
+        t = geopack.load(f)
+        for q in t["features"]:
+            big = max(polys(shapely.make_valid(shape(q["geometry"]))), key=lambda p: p.area)
+            if big.area > land.get(q["id"], (0, None))[0]:
+                land[q["id"]] = (big.area, big.representative_point())
+        for q in t.get("small", {"features": []})["features"]:
+            p = max(polys(shapely.make_valid(shape(q["geometry"]))), key=lambda x: x.area)
+            key = tuple(round(v, 3) for v in p.bounds)  # (whole, in each tile it touches)
+            if q["properties"]["k"] == "isle" and key not in seen and km2(p) >= ISLE:
+                seen.add(key)
+                more.append((p, q["id"]))
+    whose = {i: ps[int(tree.nearest(at))][1] for i, (_, at) in land.items()}
+    more = [(p, whose[i]) for p, i in more if i in whose and not len(tree.query(p, predicate="intersects"))]
+    ADDED.update(id(p) for p, _ in more)
+    ps += more
     return [p for p, _ in ps], np.array([i for _, i in ps])
 
 
@@ -78,12 +101,26 @@ def dots(g, near=0.35, big=1.2, most=40):
             of[n] = of[of[n]]
             n = of[n]
         return n
-    for x, y in zip(a, b):
-        r, s = sorted((root(int(x)), root(int(y))))
-        of[s] = r  # (the biggest is each group's root)
-    out, top = [], size(land[0])
+    added, by = [id(p) in ADDED for p in land], {}
+    for x, y in zip(a.tolist(), b.tolist()):
+        if added[x]:
+            by.setdefault(x, []).append(y)
+        elif not added[y]:
+            r, s = sorted((root(x), root(y)))
+            of[s] = r  # (the biggest is each group's root)
+    # (an added islet goes with land near it, but doesn't join two groups: stepping stones made one of Rhodes and the coast)
+    for x in sorted(by):
+        beside = [y for y in by[x] if y != x and (y < x or not added[y])]
+        if beside:
+            of[x] = root(min(beside, key=lambda y: (added[y], land[y].distance(land[x]))))
+    # (a long chain of small islands gets more than one: a place well away from its group's others, the Kurils' Shiashkotan)
+    out, top, told = [], size(land[0]), {}
     for n, p in enumerate(land):
-        if of[n] == n and size(p) < big and not (id(p) not in whole and size(p) < 0.3 and top > 5 * size(p)):
+        r = root(n)
+        if r != n and (size(land[r]) >= big or added[n] or any(p.distance(q) < 1.5 * near for q in told.get(r, [land[r]]))):
+            continue
+        told.setdefault(r, []).append(p)
+        if size(p) < big and not (id(p) not in whole and size(p) < 0.3 and top > 5 * size(p)):
             c = p.representative_point()
             far = min((p.distance(q) for q in land[:n] if size(q) > 2 * size(p)), default=9)
             out.append([round(c.x, 2), round(c.y, 2), max(0.01, round(size(p), 2)), min(9, round(far, 2))])
@@ -122,7 +159,7 @@ def reach(feats, islands=None, tidy=False):
     gtree = shapely.STRtree(G)
     spans = [[(h[0], 9999 if h[1] is None else h[1]) for h in f["properties"]["held"]] for f in feats]
     together = lambda n, m: any(a0 < b1 and b0 < a1 for a0, a1 in spans[n] for b0, b1 in spans[m])
-    go = {}  # island -> the pieces it goes with
+    go, told = {}, set()  # island -> the pieces it goes with; those the story itself gives
     for k in left:
         mid = P10[k].centroid
         forced = [v for w, v in islands.items() if (w[0] <= mid.x <= w[2] and w[1] <= mid.y <= w[3] if len(w) == 4 else shapely.distance(P10[k], shapely.Point(w)) < 0.05)]
@@ -131,6 +168,7 @@ def reach(feats, islands=None, tidy=False):
             bad = [x for x in v if x is not None and x not in ids]
             assert not bad, f"ISLANDS: no piece {bad}"
             go[k] = {ids.index(x) for x in v if x is not None}
+            told.add(k)
             continue
         go[k] = {int(n) for n in gtree.query(P10[k]) if shapely.intersection(G[n], P10[k]).area > 0.3 * P10[k].area}  # (has it already, at a finer coast)
         same = np.flatnonzero(whose == C10[k])
@@ -144,6 +182,19 @@ def reach(feats, islands=None, tidy=False):
                 for dn, n in by:  # (where two pieces of one time meet there, the one it's on the side of)
                     if dn <= 0.03 and not any(together(n, m) for m in go[k]):
                         go[k].add(n)
+    # (an island still left goes with the nearest bigger land of the same country, if a piece holds most of that: Kume with Okinawa.
+    # The nearest piece won't do: a story's land may only touch that country, as occupied Greece's did Turkey, and Marmara
+    # Island turned German; ISLANDS=1 in the environment lists what this gives, to be checked)
+    for k in [k for k in go if not go[k] and k not in told]:
+        big = [(shapely.distance(P10[j], P10[k]), int(j)) for j in tree.query(P10[k], predicate="dwithin", distance=BESIDE) if C10[j] == C10[k] and P10[j].area > 2 * P10[k].area]
+        if not big:
+            continue
+        land = P10[min(big)[1]]
+        for n in sorted(map(int, gtree.query(land)), key=lambda n: -shapely.intersection(G[n], land).area):
+            if shapely.intersection(G[n], land).area > 0.5 * land.area and not any(together(n, m) for m in go[k]):
+                go[k].add(n)
+        if go[k] and os.environ.get("ISLANDS"):
+            print("  island", ids[0], [round(v, 1) for v in P10[k].centroid.coords[0]], round(km2(P10[k])), "km2:", [ids[n] for n in go[k]])
     grown = []
     # each spot of coast: of the pieces there that are on the map together, the one with the most land around it (a strip or a
     # sliver beside another piece's coast doesn't take its sea)

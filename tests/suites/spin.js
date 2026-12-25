@@ -1,6 +1,5 @@
 // The globe's detail while it turns, on a slow device (jobs/globe_detail.md, 2026-12-22): real gestures (the zoom
-// behaviour's own events) with the draws made slow, then quick again. A slow spell must not take the islands away, nor
-// leave the detail low once it has passed.
+// behaviour's own events) with the draws made slow. The coast must not change as it starts or stops.
 T.run(async () => {
   const { W } = T;
   await T.ready();
@@ -14,24 +13,25 @@ T.run(async () => {
     for (let i = 0; i < 12; i++) { m.lookAt(lon + (i % 2 ? 0.2 : -0.2) * span / 10, lat, span, false); await W(200); }
     delete m.drawGlobe; return [...used].join(", ");
   };
-  const s1 = await turn(-68, 18, 120, 60);
-  T.check("a slow spell, zoomed out: every island stays while it turns", s1 && !s1.includes("light"), s1);
-  T.eq("and the next spin draws the middle level", GG.spinTimes().level, "mid");
-  m.lookAt(-68, 18, 12, false); await T.until(() => { m.draw(); return m.tierOn && m.tierOn.key === "10m"; });
-  T.check("zoomed in a little (18 to 40 px a degree)", m.pxPerDeg() > 18 && m.pxPerDeg() < 40, m.pxPerDeg().toFixed(1));
-  await turn(-68, 18, 12, 60);
-  T.eq("zoomed in a little, a slow spell: the 1:10m tiles rest while it turns", GG.spinTimes().nearOn, false);
-  await turn(-68, 18, 12, 0);
-  m.moving = true; m.spinNear = true; const W1 = m.tierReady();
-  T.check("quick enough: the 1:10m coastlines stay while it turns", W1 && W1.key === "10m");
-  m.spinNear = false; T.eq("too slow: the 1:50m map until it stops", m.tierReady(), null);
-  m.moving = false; T.check("and the 1:10m ones once it has", (m.tierReady() || {}).key === "10m");
-  T.info("near times after the slow spell: " + GG.spinTimes().near.map(v => v.toFixed(0)).join(", "));
-  T.check("a slow spell passes: timed again each time it stops", GG.spinTimes().nearOn === true);
-  // the full map, zoomed out, the same way: timed as the globe stops after a turn with the middle level
-  await turn(-68, 18, 120, 60);
-  const f0 = GG.spinTimes().full;
-  await turn(-68, 18, 120, 0);
-  const f1 = GG.spinTimes().full;
-  T.check("zoomed out, the full map is timed again as it stops", Math.min(...f0) > 50 && Math.max(...f1) < 50, [f0, f1].map(a => a.map(v => v.toFixed(0)).join(" ")).join(" | "));
+  // the world map draws the same level turning as still, at every zoom, however slow the device (it changed as the globe
+  // started and stopped, and the coast flickered; the user, 2026-12-25)
+  const now = () => m.drawLevel() + (m.tierOn ? "/" + m.tierOn.key : "");
+  for (const [span, want] of [[120, "mid"], [40, "mid"], [16, "full/mid"], [13, "full/mid"], [4, "full/10m"]]) {
+    m.lookAt(-68, 18, span, false); await T.until(() => { m.draw(); return now() === want; }, 15000);
+    const still = now(), ppd = m.pxPerDeg().toFixed(0), used = await turn(-68, 18, span, 60); m.draw();
+    T.check(`${ppd} px a degree, a slow device: the same coast turning, still, and after`, still === want && used === want && now() === want, `${still} | ${used} | ${now()}`);
+  }
+  // tiles that take their time: the level may drop once as the map moves onto them, never come and go, and is back once it stops
+  const real = window.fetch; window.fetch = (u, ...a) => (/world-10m\/(?!index)/.test(String(u)) ? W(400).then(() => real(u, ...a)) : real(u, ...a));
+  try {
+    for (const mode of ["globe", "flat"]) {
+      if (m.mode !== mode) { m.setMode(mode); await W(400); }
+      const at = () => (m.tierOn ? m.tierOn.key : "none"), y = mode === "globe" ? 47 : -8; m.lookAt(20, y, 5, false); await T.until(() => { m.draw(); return at() === "10m"; }, 15000);
+      const seen = [], t0 = m.t; m.moving = true;
+      for (let i = 1; i <= 50; i++) { m.sel.call(m.zoom.transform, d3.zoomIdentity.translate(t0.x - m.w * 5 * i / 50, t0.y).scale(t0.k)); m.moving = true; m.draw(); seen.push(at()); await W(40); }
+      const turns = seen.filter((k, i) => i && k !== seen[i - 1]).length;
+      T.check(`${mode}: a long drag onto tiles still to come changes the coast once at most`, turns <= 1 && !seen.includes("none"), seen.filter((k, i) => !i || k !== seen[i - 1]).join(" > "));
+      m.moving = false; T.check(`${mode}: …and the finer one is back once it stops`, await T.until(() => { m.draw(); return at() === "10m"; }, 15000));
+    }
+  } finally { window.fetch = real; m.moving = false; }
 });

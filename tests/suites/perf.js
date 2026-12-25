@@ -45,7 +45,6 @@ T.run(async () => {
   // the levels a spin can draw (jobs/globe_detail.md): the middle level, and the full map (a fast device's choice)
   await GG.midReady;
   await turning("world globe spinning, middle level", () => T.start("find", "world", "globe", "world"), true, "mid");
-  await turning("world globe spinning, full map", () => T.start("find", "world", "globe", "world"), true, "full");
   await turning("world globe, Learning mode", () => T.start("explore", "world", "globe", "world"));
   await turning("Earth mode, globe, every layer", async () => { await T.start("earth", "world", "globe", "world"); E.state.on = new Set(all); await Promise.all(all.map(id => E.need(id))); });
   m.moving = false;

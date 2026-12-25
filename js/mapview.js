@@ -465,7 +465,7 @@
         .constrain((t, extent, te) => this.constrain(t, extent, te))
         // only switch to the lighter outlines once the view really moves, so a plain tap
         // (which also starts a zoom gesture) never drops the detail
-        .on("start", () => { clearTimeout(this.settle); if (!this.moving) { this.spinLevel = spinLevel(); this.spinNear = spinNear(); } })
+        .on("start", () => { clearTimeout(this.settle); if (!this.moving) { this.spinLevel = spinLevel(); } })
         .on("zoom", e => {
           const a = this.t, b = e.transform;
           if (a.x !== b.x || a.y !== b.y || a.k !== b.k) this.moving = true;
@@ -995,14 +995,15 @@
     // A shape's path on the globe for the current view, as a Path2D, kept until the view changes: a redraw with the globe
     // standing still (a tap, a colour change, a card) reuses them. `tag` keeps different uses of one shape apart.
     // `key` is the shape, unless `parts` gives the shapes (a list, or a function making one) and key names them; `fill`:
-    // the path will only be filled (its rings are then left open, which is quicker: gpWrite).
+    // the path will only be filled (its rings are then left open, which is quicker: gpWrite). The tag "tier" leaves out what's off screen.
     globePath(key, tag = "", parts = null, fill = false) {
       const c = this.gpCache(), t = fill ? tag + "|fill" : tag;
       let m = c.paths.get(t); if (!m) c.paths.set(t, (m = new Map()));
       let p = m.get(key);
       if (!p) {
         p = new Path2D();
-        for (const g of typeof parts === "function" ? parts() : parts || [key]) gpWrite(c.V, g, p, fill);
+        const cut = tag === "tier" ? Math.asin(Math.min(1, (Math.hypot(this.w, this.h) / 2 + 4) / c.V.k)) + 1e-4 : 0;
+        for (const g of typeof parts === "function" ? parts() : parts || [key]) gpWrite(c.V, g, p, fill, cut);
         m.set(key, p);
       }
       return p;
@@ -1226,14 +1227,12 @@
       this.drawOverlays();
       this.drawScaleBar();
       // only a draw at a new view counts (one at the same view reuses its paths: a tap, a colour change)
-      // (zoomed out, where the level is chosen; and zoomed in a little, the 1:10m tiles: `near`. Closer in, only a small
-      // part is drawn, which says nothing of either)
+      // (zoomed out, where the level is chosen: closer in, only a small part is drawn, which says nothing of it)
       // (and the draw as the globe stops, at the same view but in more detail than the turn's: none of its paths were made.
       // It's how a device that turned with less finds out it could do more)
       const drew = level && level + (this.tierOn ? this.tierOn.key : ""), finer = drew !== this.drew; this.drew = drew;
       if (level && (this.gpc !== gpc0 || this.moving || finer) && !document.hidden) {
-        const what = this.t.k < 4 ? level : this.tierOn && this.tierOn.key === "10m" && this.pxPerDeg() < NEAR_PPD ? "near" : null;
-        if (what) spinSample(what, performance.now() - t0);
+        if (this.t.k < 4 && !this.tierOn) spinSample(level, performance.now() - t0);
       }
     }
     // ----- land changing hands (js/timelines.js): one picture of the map turns into another -----
@@ -1406,12 +1405,12 @@
     disputeRings() {
       const vk = this.mode + "," + this.t.x + "," + this.t.y + "," + this.t.k + "," + this.w + "," + this.h + "," + (this.tierOn && this.tierOn.sig) + "," + this.detailOn;
       if (this.dspRings && this.dspRings.key === vk && this.dspRings.ds === this.disputes) return this.dspRings.map;
-      const P = this.projection(), path = d3.geoPath(P), map = new Map();
+      const P = this.projection(), path = d3.geoPath(P), map = new Map(), V = this.mode === "globe" ? this.gpCache().V : null;
       for (const d of this.disputes || []) {
         if (d.ring) { if (this.visible(d.ring)) { const p = P(d.ring); if (p) map.set(d, p); } continue; }
         const S = this.disputeShapes(d);
         if (!S) continue;
-        const [[x0, y0], [x1, y1]] = path.bounds(S.fill);
+        const [[x0, y0], [x1, y1]] = (V && gpBounds(V, S.fill)) || path.bounds(S.fill); // (d3's took a third of a frame on the globe)
         if (isFinite(x0) && x1 - x0 < SMALL_DSP && y1 - y0 < SMALL_DSP) map.set(d, [(x0 + x1) / 2, (y0 + y1) / 2]);
       }
       this.dspRings = { key: vk, ds: this.disputes, map };
@@ -1555,21 +1554,23 @@
     }
     drawFlat() {
       const ctx = this.ctx, t = this.t, col = this.col;
-      if (!this.flatPaths) {
-        const path = d3.geoPath(this.flat);
+      // (the world map zoomed out: the middle level, as on the globe, once it's built)
+      const mid = this.wrap && this.geo.tiers && !this.geo.tierTile && GG.midLevel ? this.midShapes() : null;
+      if (!this.flatPaths || this.flatPaths.mid !== !!mid) {
+        const path = d3.geoPath(this.flat), S = mid || { feats: this.geo.f50, coast: this.geo.coast50, borders: this.geo.borders50, lakes: this.geo.lakes };
         const sphere = new Path2D();
         if (this.wrap) sphere.rect(0, 0, this.BW, this.BH);
         else if (this.style.fit) sphere.rect(-this.BW, -this.BH, this.BW * 3, this.BH * 3); // sea all round the US
         else sphere.addPath(new Path2D(path({ type: "Sphere" })));
         this.flatPaths = {
-          sphere, path,
-          features: this.geo.f50.map(f => ({ f, p: new Path2D(path(f) || "") })),
-          borders: new Path2D(path(this.geo.borders50) || ""),
-          coast: new Path2D(path(this.geo.coast50) || ""),
+          sphere, path, S, mid: !!mid,
+          features: S.feats.map(f => ({ f, p: new Path2D(path(f) || "") })),
+          borders: new Path2D(path(S.borders) || ""),
+          coast: new Path2D(path(S.coast) || ""),
           // zoomed right out, the 1:50m detail is finer than a pixel and slow to stroke: lighter lines then
           coastLo: this.geo.coast110 ? new Path2D(path(this.geo.coast110) || "") : null,
           bordersLo: this.geo.borders110 ? new Path2D(path(this.geo.borders110) || "") : null,
-          lakes: this.geo.lakes ? new Path2D(path(this.geo.lakes) || "") : null,
+          lakes: S.lakes ? new Path2D(path(S.lakes) || "") : null,
           nations: this.geo.nationBorders ? new Path2D(path(this.geo.nationBorders) || "") : null,
           disputed: this.geo.disputed ? new Path2D(path(this.geo.disputed) || "") : null,
           outlines: this.geo.outlines ? new Map(this.geo.outlines.map(f => [f, new Path2D(path(f) || "")])) : null, // (island groups)
@@ -1584,7 +1585,7 @@
         const linePieces = g => g ? piecesOf(g).map(piece).filter(Boolean) : [];
         P.pieces = {
           features: new Map(P.features.map(({ f }) => [f, piecesOf(f).map(piece).filter(Boolean)])),
-          coast: linePieces(this.geo.coast50), borders: linePieces(this.geo.borders50), lakes: linePieces(this.geo.lakes),
+          coast: linePieces(P.S.coast), borders: linePieces(P.S.borders), lakes: linePieces(P.S.lakes),
         };
       }
       // zoomed in on a country map with a detail level: its tiles replace the light shapes and lines (once all the
@@ -1600,7 +1601,7 @@
       const groupsOf = list => { const gs = new Map(); list.forEach(o => { const c = this.fillFor(o.f); if (!gs.has(c)) gs.set(c, []); gs.get(c).push(o); }); return gs; };
       const layers = (D && D.window ? [{ D: null, out: true }, { D, clip: D.window }] : [{ D }])
         .map(L => ({ ...L, groups: groupsOf(L.D ? L.D.feats : WF ? WF.feats : SM ? P.features.concat(SM.feats) : P.features) }));
-      const lo = t.k < 1.6 && P.coastLo && this.geo.coast110 !== this.geo.coast50;
+      const lo = t.k < 1.6 && !P.mid && P.coastLo && this.geo.coast110 !== this.geo.coast50;
       const Wk = this.BW * t.k;
       // the terrain, drawn once for the whole screen on the graphics card (js/glraster.js), if it can be
       this.glRelief = this.terrain && this.relief && this.wrap && GG.glRaster ? GG.glRaster.render(this, this.reliefPic()) : null;
@@ -1684,8 +1685,12 @@
     // whenever it stands still or is zoomed in (k >= 4: only a small part is drawn); while it spins, the level picked as
     // the gesture began (spinLevel); light only while the splash covers the map (keeps it smooth) and until the middle level is
     // built, a moment after the start: it leaves out most small islands.
+    // The world map itself goes by the zoom alone, moving or still, on any device: the middle level zoomed out, then "full",
+    // which there means its tiled levels (TIERS). It used to change as the globe started and stopped, and the coast flickered
+    // (the user, 2026-12-25).
     drawLevel() {
       if (GG.splashShowing) return "light";
+      if (this.geo.tiers && !this.geo.tierTile) return GG.midLevel && this.pxPerDeg() < MID_PPD * (this.tierLast === "mid" ? TIER_HOLD : 1) ? "mid" : "full";
       if (!this.moving || this.t.k >= 4 || this.geo.f50 === this.geo.f110) return "full";
       return this.spinLevel === "full" ? "full" : GG.midLevel ? "mid" : "light";
     }
@@ -1703,6 +1708,11 @@
       if (level === "light") return { level, feats: g.f110, coast: g.coast110, borders: g.borders110, lakes: g.lakes ? g.lakes110 : null };
       const M = GG.midLevel;
       if (level === "full" || !M) return this.withSmall({ level: "full", feats: g.f50, coast: g.coast50, borders: g.borders50, lakes: g.lakes });
+      return this.withSmall({ level, ...this.midShapes() });
+    }
+    // the middle level's shapes for this map: { feats, coast, borders, lakes }
+    midShapes() {
+      const g = this.geo, M = GG.midLevel;
       if (!this.midSet || this.midSet.geo !== g || this.midSet.f50 !== g.f50 || this.midSet.M !== M) {
         const feats = g.f50.map(f => {
           const m = M.geom.get(f.id);
@@ -1715,11 +1725,11 @@
         this.midSet = { geo: g, f50: g.f50, M, feats };
       }
       const swap = (mine, theirs, mid) => (mine && mine === theirs ? mid : mine);
-      return this.withSmall({ level, feats: this.midSet.feats, coast: swap(g.coast50, M.src.coast, M.coast), borders: swap(g.borders50, M.src.borders, M.borders),
-        lakes: g.lakes ? swap(g.lakes, M.src.lakes, M.lakes) : null });
+      return { feats: this.midSet.feats, coast: swap(g.coast50, M.src.coast, M.coast), borders: swap(g.borders50, M.src.borders, M.borders),
+        lakes: g.lakes ? swap(g.lakes, M.src.lakes, M.lakes) : null };
     }
     // The small lakes and islands the 1:50m map (and the middle level) leaves out, but the finer levels have (GG.worldSmall):
-    // those about a pixel across or more at this zoom, the same ones moving and still, so nothing comes and goes but by size.
+    // those about two pixels across or more at this zoom, the same ones moving and still, so nothing comes and goes but by size.
     // { n: how many bands of them, feats, isles, lakes: [shapes] }, or null. In the Islands game the lakes only (its own land).
     smallNow() {
       const g = this.geo, S = GG.worldSmall;
@@ -1772,12 +1782,14 @@
       // zoomed in (much less than a hemisphere on screen): draw only the pieces in view
       // (the full-resolution tiles whole: their paths are made once and moved, hdPath)
       const hd = !!(L.tier && L.tier.key === "hd");
-      const cull = !hd && L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
+      // (the other tiled levels' tiles whole too, and the middle level, less the pieces off screen: globePath, "tier")
+      const tier = (!!L.tier && !hd) || L.level === "mid", cull = !L.tier && L.level === "full" && view < 1.2, inView = o => d3.geoDistance(o.centroid, centre) <= view + o.radius;
       // the shapes' paths come from globePath: made fast, and kept while the globe stands still
       // (a finer level's lines are a list, one per tile)
       const lines = g => {
         const list = Array.isArray(g) ? g : null;
         if (hd) return this.hdPath(g, list || [g]);
+        if (tier) return this.globePath(g, "tier", list);
         return cull ? this.globePath(g, "cull", () => (list || [g]).flatMap(piecesOf).filter(inView)) : this.globePath(g, "", list);
       };
       feats.forEach(f => {
@@ -1786,7 +1798,7 @@
         if (cull) piecesOf(f).forEach(o => { if (inView(o)) groups.get(c).push(o); }); else groups.get(c).push(f);
       });
       const land = this.wantLand || (this.terrain && this.relief) ? new Path2D() : null; // (all the land drawn: the terrain is kept to it)
-      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(hd ? this.hdPath(f, [f], true) : this.globePath(f, "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
+      groups.forEach((fs, c) => { const p = new Path2D(); fs.forEach(f => p.addPath(hd ? this.hdPath(f, [f], true) : this.globePath(f, tier ? "tier" : "", null, true))); ctx.fillStyle = c; ctx.fill(p); if (land) land.addPath(p); });
       // the terrain, kept to the land as drawn (blurred or coarser than the coast, it spilled out to sea)
       if (this.terrain && this.relief) {
         ctx.save(); ctx.clip(land);
@@ -1835,17 +1847,19 @@
     tierReady() {
       const g = this.geo;
       this.tierOn = null;
-      if (!g || !g.tiers || (this.mode === "flat" ? !this.wrap : this.drawLevel() !== "full")) return null;
+      if (g && g.tiers && !g.tierTile && !GG.splashShowing) tierIndex(MIDT); // (loaded before it's needed: it's one file)
+      if (!g || !g.tiers || (this.mode === "flat" ? !this.wrap : this.drawLevel() !== "full")) { this.tierLast = null; return null; }
       // (a level on screen stays until a little below where it comes in, so a pinch about that point doesn't flip it)
-      const ppd = this.pxPerDeg(), last = this.tierLast, want = TIERS.findIndex(T => ppd >= T.ppd * (T.key === last ? TIER_HOLD : 1));
+      const ppd = this.pxPerDeg(), last = this.tierLast, want = TIERS.findIndex(T => ppd >= tierFrom(T, g) * (T.key === last ? TIER_HOLD : 1));
       this.tierLast = null;
       if (want < 0) return null;
-      // (the globe turning, not far in: many tiles, up to twice the 1:50m map's work, so on a device too slow for them
-      // (spinNear) that until it stops; the tiles still load)
-      const busy = this.mode === "globe" && this.moving && ppd < NEAR_PPD && this.spinNear === false;
+      // (moving on to tiles that aren't here yet, the level below shows, and then stays until the map stops: the finer one
+      // came and went with every tile, and the coast flickered; the user, 2026-12-25)
+      if (!this.moving) this.tierDrop = 0;
       let A = null;
       for (let i = want; i < TIERS.length; i++) {
         const T = TIERS[i];
+        if (T.file && g.tierTile) continue; // (the Islands game picks its islands from the other two)
         T.views.add(this);
         if (!tierIndex(T)) continue;
         A = A || this.viewArea(0.04); // (a little over: lines' widths, the globe's horizon)
@@ -1855,8 +1869,8 @@
         const es = need.map(name => tierTile(T, name, i <= want + 1));
         // the tiles just beyond the screen, ahead of a pan (as long as they'd all be kept with those on it)
         if (i === want) { const ahead = cellsIn(T, this.viewArea(T.ahead)); if (ahead.length <= T.keep * 0.75) ahead.forEach(name => tierTile(T, name, true)); }
-        if (busy) return null;
-        if (es.every(Boolean)) { this.tierLast = T.key; return (this.tierOn = this.tierSet(T, g.tierTile ? es.map(e => g.tierTile(T.key, e)) : es)); }
+        if (i < this.tierDrop) continue;
+        if (!es.every(Boolean)) { if (this.moving) this.tierDrop = i + 1; } else { this.tierLast = T.key; return (this.tierOn = this.tierSet(T, g.tierTile ? es.map(e => g.tierTile(T.key, e)) : es)); }
       }
       return null;
     }
@@ -2545,11 +2559,11 @@
   // ----- how fast this device draws the globe (jobs/globe_detail.md): the last few draw times at a new view, for each
   // level. A spin draws the full map if its draws take under FULL_MS, else the middle level, never less: a slow device
   // used to drop to the 1:110m map, so islands vanished, and for good (the middle level was timed only while it was
-  // drawn, and the slow time was kept between visits; 2026-12-22). Zoomed in a little (18 to NEAR_PPD px a degree) the
-  // 1:10m tiles stay while it turns if they take under NEAR_MS. The full map and the tiles are timed whenever the globe
-  // stops too, so a slow spell passes. Kept between visits (localStorage), so a phone knows from its first spin.
-  const FULL_MS = 14, NEAR_MS = 28, NEAR_PPD = 40, SPIN_KEY = "gq-spin"; // (ms of drawing: about 60 and 30 frames a second, with time to spare)
-  const SPIN = { full: [], mid: [], light: [], near: [] };
+  // drawn, and the slow time was kept between visits; 2026-12-22). The full map is timed whenever the globe stops too, so a
+  // slow spell passes. Kept between visits (localStorage), so a phone knows from its first spin. (Only for games whose
+  // map has no tiled levels: the world map's own goes by the zoom alone; drawLevel.)
+  const FULL_MS = 14, SPIN_KEY = "gq-spin"; // (ms of drawing: about 60 frames a second, with time to spare)
+  const SPIN = { full: [], mid: [], light: [] };
   try { const v = JSON.parse(localStorage.getItem(SPIN_KEY) || "null"); if (v) ["full", "mid"].forEach(k => { if (v[k] > 0) SPIN[k].push(v[k], v[k], v[k]); }); } catch (e) { /* (private mode) */ }
   const median = a => { const b = a.slice().sort((p, q) => p - q); return b[b.length >> 1]; };
   function spinSample(level, ms) {
@@ -2558,24 +2572,30 @@
   function spinLevel() {
     return SPIN.full.length >= 3 && median(SPIN.full) <= FULL_MS ? "full" : "mid";
   }
-  const spinNear = () => SPIN.near.length < 3 || median(SPIN.near) <= NEAR_MS; // (not timed yet: tried)
   function spinSave() {
     const v = {}; ["full", "mid"].forEach(k => { if (SPIN[k].length >= 3) v[k] = +median(SPIN[k]).toFixed(1); });
     try { localStorage.setItem(SPIN_KEY, JSON.stringify(v)); } catch (e) { /* (private mode) */ }
   }
-  GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), near: SPIN.near.slice(), level: spinLevel(), nearOn: spinNear() });
+  GG.spinTimes = () => ({ full: SPIN.full.slice(), mid: SPIN.mid.slice(), light: SPIN.light.slice(), level: spinLevel() });
 
   // ----- the world map's finer levels (jobs/align_disputes.md, 2026-12-14): Natural Earth's 1:10m map from 18 px a degree
   // (data/world-10m, 10° tiles), and that map fitted to GSHHG's full-resolution shoreline from 220 (data/world-hd, 3°
   // tiles; both by tools/build_world_detail.py, with the 1:50m map's ids, so colours, cards and taps work as before).
+  // Before them, from MID_PPD, a level made from the 1:10m map for these zooms, one light file with every tile in it
+  // (data/world-mid.json, tools/thin_levels.py: on a phone the 1:10m tiles took too long to draw in motion; 2026-12-25). The
+  // Islands game does without it: its 1:10m tiles come in from TEN_ISLES.
   // A tile loads when it comes near the screen and is kept for every map of the world (the least recently used go
   // beyond `keep`). Until all the tiles on screen are in, the level below shows (and, below 1:10m, the 1:50m map).
-  const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360, ahead: 1 }, { key: "10m", dir: "data/world-10m/", ppd: 18, keep: 240, ahead: 0.3 }];
+  const MID_PPD = 18, TEN_ISLES = 18;
+  const MIDT = { key: "mid", file: "data/world-mid.json", ppd: MID_PPD, keep: Infinity, ahead: 0 };
+  const TIERS = [{ key: "hd", dir: "data/world-hd/", ppd: 220, keep: 360, ahead: 1 }, { key: "10m", dir: "data/world-10m/", ppd: 42, keep: 240, ahead: 0.5 }, MIDT];
+  const tierFrom = (T, g) => (T.key === "10m" && g.tierTile ? TEN_ISLES : T.ppd);
   const TIER_HOLD = 0.85; // (a level stays on screen down to this much of its `ppd`)
   const HD_ERR = 0.5, HD_ERR_MOVING = 1.5, HD_ZOOM = 8; // (MapView.hdView: px, px, and how far zoomed from the anchor)
-  // the small lakes and islands (smallNow, tierSet): drawn from this many pixels across, in bands of size (degrees); the 1:10m
-  // tiles' bands, and how many of a list's bands show at a zoom
-  const SMALL_PX = 1.3, TIER_SMALL = [0.07, 0.05, 0.035, 0.025, 0.018, 0.012];
+  // the small lakes and islands (smallNow, tierSet): drawn from this many pixels across, in bands of size (degrees); the tiles'
+  // bands, and how many of a list's bands show at a zoom
+  const SMALL_PX = 2, TIER_SMALL = [0.14, 0.112, 0.09, 0.07, 0.055, 0.045, 0.035, 0.025, 0.018, 0.012];
+  // (the first band shows wherever a tiled level does, so none of the far map's is lost as one takes over)
   const smallBands = (sizes, ppd) => { let n = 0; while (n < sizes.length && sizes[n] * ppd >= SMALL_PX) n++; return n; };
   TIERS.forEach(T => { T.index = null; T.cells = null; T.tiles = new Map(); T.views = new Set(); });
   const tierRedraw = T => T.views.forEach(v => v.requestDraw());
@@ -2586,6 +2606,17 @@
     if (T.cells) return T.index;
     if (T.index && !(T.index.failed && Date.now() - T.index.failed > TIER_RETRY)) return null;
     T.index = { loading: true };
+    if (T.file) { // (all its tiles at once, made ready a few at a time so the app stays responsive)
+      fetch(T.file).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(async ix => {
+        const cells = new Map(ix.tiles.map(c => [c[0], c])); let t0 = performance.now();
+        for (const [name, cell] of cells) {
+          T.tiles.set(name, { name, cell, fc: tileOf(ix.fc[name], cell) });
+          if (performance.now() - t0 > 6) { await new Promise(r => setTimeout(r, 4)); t0 = performance.now(); }
+        }
+        delete ix.fc; T.cells = cells; T.index = ix; tierRedraw(T);
+      }).catch(() => { T.index = { failed: Date.now() }; });
+      return null;
+    }
     fetch(T.dir + "index.json").then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(ix => {
       T.cells = new Map(ix.tiles.map(c => [c[0], c])); T.index = ix; tierRedraw(T);
     }).catch(() => { T.index = { failed: Date.now() }; });
@@ -2601,26 +2632,34 @@
     T.tiles.set(name, e);
     // (low: a zoom asks for dozens at once, and the landmarks' photo waited behind them; the user, 2026-12-22)
     fetch(T.dir + name + ".json", { priority: "low" }).then(r => (r.ok ? r.json() : Promise.reject(new Error(r.status)))).then(fc => {
-      GG.fixWinding(GG.unpack(fc));
-      (fc.disputes || []).forEach(d => GG.fixWinding({ features: [{ geometry: d.geometry }] }));
-      // each shape's cap (for the globe's culling) is the tile's: everything in it is within the cell
-      const cell = T.cells.get(name), cap = cellCap(cell);
-      fc.features.forEach(f => { f.centroid = cap.c; f.radius = cap.r; f.bounds = [[cell[1], cell[2]], [cell[3], cell[4]]]; });
-      if (fc.small) { // (its small lakes and islands, by size)
-        GG.fixWinding(fc.small);
-        const of = gs => (gs.length ? { type: "GeometryCollection", geometries: gs.map(f => f.geometry) } : null);
-        fc.bands = TIER_SMALL.map((size, i) => {
-          const fs = fc.small.features.filter(f => f.properties.s >= size && !(i && f.properties.s >= TIER_SMALL[i - 1])), isles = fs.filter(f => f.properties.k === "isle");
-          isles.forEach(f => { const o = capOf(piecesOf(f)[0]); f.centroid = o.centroid; f.radius = o.radius; });
-          return { feats: isles, isles: of(isles), lakes: of(fs.filter(f => f.properties.k === "lake")) };
-        });
-        delete fc.small;
-      }
-      e.fc = fc; e.cell = cell;
+      const cell = T.cells.get(name);
+      e.fc = tileOf(fc, cell); e.cell = cell;
       tierRedraw(T);
     }).catch(() => { mine.failed = Date.now(); });
     while (T.tiles.size > T.keep) T.tiles.delete(T.tiles.keys().next().value);
     return null;
+  }
+  // a tile's file made ready to draw: its shapes, and its small lakes and islands in bands by size
+  function tileOf(fc, cell) {
+    GG.fixWinding(GG.unpack(fc));
+    (fc.disputes || []).forEach(d => GG.fixWinding({ features: [{ geometry: d.geometry }] }));
+    // each shape's cap (for the globe's culling) is the tile's: everything in it is within the cell
+    const cap = cellCap(cell);
+    fc.features.forEach(f => { f.centroid = cap.c; f.radius = cap.r; f.bounds = [[cell[1], cell[2]], [cell[3], cell[4]]]; });
+    if (fc.small) { // (its small lakes and islands, by size)
+      GG.fixWinding(fc.small);
+      const of = gs => (gs.length ? { type: "GeometryCollection", geometries: gs.map(f => f.geometry) } : null);
+      const sizes = TIER_SMALL;
+      fc.bands = sizes.map((size, i) => {
+        const fs = fc.small.features.filter(f => f.properties.s >= size && !(i && f.properties.s >= sizes[i - 1])), isles = fs.filter(f => f.properties.k === "isle"), by = new Map();
+        // (a country's in one shape: hundreds of little ones took longer to draw)
+        isles.forEach(f => { if (!by.has(f.id)) by.set(f.id, []); by.get(f.id).push(...piecesOf(f).map(q => q.coordinates)); });
+        const feats = [...by].map(([id, coordinates]) => ({ type: "Feature", id, geometry: { type: "MultiPolygon", coordinates }, centroid: cap.c, radius: cap.r }));
+        return { feats, isles: of(isles), lakes: of(fs.filter(f => f.properties.k === "lake")) };
+      });
+      delete fc.small;
+    }
+    return fc;
   }
   // a cell's centre and angular radius (radians), kept on it
   function cellCap(cell) {
@@ -2630,6 +2669,7 @@
     for (const p of [[w, s], [w, n], [e, s], [e, n], [c[0], s], [c[0], n]]) r = Math.max(r, d3.geoDistance(c, p));
     return (cell.cap = { c, r: r + 1e-4 });
   }
+  GG.loadLevels = () => tierIndex(MIDT); // (js/geo.js: once the map is up)
   // the names of a tier's tiles in a view area (MapView.viewArea): the cells its boxes touch (and its cap, on the globe)
   function cellsIn(T, A) {
     const deg = T.index.deg, n = Math.round(360 / deg), out = [], seen = new Set();
@@ -2729,18 +2769,18 @@
   // a piece's centre and angular radius (every point is within `radius` of `centre`). All of a polygon's rings: the 1:50m
   // Antarctica is a ring round the pole with its coast as a hole, so its outer ring alone is a small cap at the pole
   // and the piece was dropped as out of view when zoomed in (only part of it was highlighted).
+  // (d3's own distances, point by point, took a second as a story opened on a slow phone)
   function capOf(geom) {
-    const pts = geom.type === "Polygon" ? [].concat(...geom.coordinates) : geom.coordinates;
+    const us = (geom.type === "Polygon" ? [].concat(...geom.coordinates) : geom.coordinates).map(unitVec);
     let x = 0, y = 0, z = 0;
-    for (const [lo, la] of pts) {
-      const l = lo * Math.PI / 180, p = la * Math.PI / 180, cp = Math.cos(p);
-      x += cp * Math.cos(l); y += cp * Math.sin(l); z += Math.sin(p);
-    }
+    for (const u of us) { x += u[0]; y += u[1]; z += u[2]; }
     const n = Math.hypot(x, y, z);
-    geom.centroid = n < 1e-9 ? [0, 0] : [Math.atan2(y, x) * 180 / Math.PI, Math.asin(z / n) * 180 / Math.PI];
-    let r = 0;
-    for (const pt of pts) r = Math.max(r, d3.geoDistance(geom.centroid, pt));
-    geom.radius = n < 1e-9 ? Math.PI : r + 0.002;
+    if (n < 1e-9) { geom.centroid = [0, 0]; geom.radius = Math.PI; return geom; }
+    x /= n; y /= n; z /= n;
+    let lo = 1;
+    for (const u of us) lo = Math.min(lo, u[0] * x + u[1] * y + u[2] * z);
+    geom.centroid = [Math.atan2(y, x) * DEG, gpAsin(z) * DEG];
+    geom.radius = gpAcos(lo) + 0.002;
     return geom;
   }
   // shortest distance from a point to a closed outline
@@ -2815,8 +2855,15 @@
     const L = Math.hypot(sx, sy, sz), c = L > 1e-9 ? [sx / L, sy / L, sz / L] : [1, 0, 0];
     let lo = 1;
     for (const r of rs) for (let i = 0; i < r.n; i++) lo = Math.min(lo, r.v[3 * i] * c[0] + r.v[3 * i + 1] * c[1] + r.v[3 * i + 2] * c[2]);
-    return { closed, rings: rs, c, radius: L > 1e-9 ? gpAcos(lo) : Math.PI,
-      small: !closed || d3.geoArea({ type, coordinates }) <= TAU, geom: { type, coordinates } };
+    // (a polygon within 45° of its middle is under a hemisphere, unless it's wound the other way: the rest of the world. Its
+    // area seen from above that point says which, and is far quicker than d3's)
+    let small = !closed;
+    if (closed && lo > 0.71 && L > 1e-9) {
+      const { v, n } = rs[0]; let a = 0;
+      for (let i = 0, j = n - 1; i < n; j = i++) a += c[0] * (v[3 * j + 1] * v[3 * i + 2] - v[3 * j + 2] * v[3 * i + 1]) + c[1] * (v[3 * j + 2] * v[3 * i] - v[3 * j] * v[3 * i + 2]) + c[2] * (v[3 * j] * v[3 * i + 1] - v[3 * j + 1] * v[3 * i]);
+      small = a < -1e-12 || d3.geoArea({ type, coordinates }) <= TAU; // (d3's way round: clockwise)
+    } else if (closed) small = d3.geoArea({ type, coordinates }) <= TAU;
+    return { closed, rings: rs, c, radius: L > 1e-9 ? gpAcos(lo) : Math.PI, small, geom: { type, coordinates } };
   }
   // a full-resolution tile's shape, its pieces in groups about HD_GROUP degrees across, each with a cap (hdPath skips those
   // off screen). A long piece is a group's own, so it doesn't widen the others' cap
@@ -2849,11 +2896,13 @@
   }
   // draw a shape's pieces into `out` (a canvas context or a Path2D) for the view V (gpViewOf). `fill`: the path is only
   // filled, so its rings needn't be closed (a fill closes them anyway: the same pixels)
-  function gpWrite(V, g, out, fill = false) { if (g) for (const P of gpPieces(g)) gpDraw(V, P, out, fill); }
-  function gpDraw(V, P, out, fill) {
+  // `cut`: pieces wholly further than this from the middle of the view (radians) are left out, 0 for none
+  function gpWrite(V, g, out, fill = false, cut = 0) { if (g) for (const P of gpPieces(g)) gpDraw(V, P, out, fill, cut); }
+  function gpDraw(V, P, out, fill, cut = 0) {
     if (P.other) { gpD3(V, P.other, out); return; }
     const M = V.M, c = P.c, d = gpAcos(M[0] * c[0] + M[1] * c[1] + M[2] * c[2]); // the cap's centre from the view's
-    if (P.small && d + P.radius < V.radius - GP_MARGIN) { for (const r of P.rings) gpFront(V, r, P.closed, out, fill); return; }
+    if (cut && d - P.radius > cut) return;
+    if (P.small && d + P.radius < V.radius - GP_MARGIN) { for (const r of P.rings) (cut ? gpQuick : gpFront)(V, r, P.closed, out, fill); return; }
     if (P.small && d - P.radius > V.radius + GP_MARGIN) return; // behind the globe
     // across the horizon
     if (!P.small) { gpD3(V, P.geom, out); return; }
@@ -2901,6 +2950,23 @@
     let p = V.d3.get(out); if (!p) V.d3.set(out, (p = d3.geoPath(V.proj, out)));
     p(g);
   }
+  // a shape's box on screen, [[x0, y0], [x1, y1]] as d3's path.bounds gives it, from its points' unit vectors; null if any of
+  // it is at the horizon, or not a plain line or polygon (d3 works those out). All of it behind the globe: d3's empty box
+  function gpBounds(V, g) {
+    const M = V.M; let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    for (const P of gpPieces(g)) {
+      if (P.other || !P.small) return null;
+      const c = P.c, d = gpAcos(M[0] * c[0] + M[1] * c[1] + M[2] * c[2]);
+      if (d - P.radius > V.radius + GP_MARGIN) continue;
+      if (d + P.radius > V.radius - GP_MARGIN) return null;
+      const { v, n } = P.rings[0];
+      for (let i = 0; i < 3 * n; i += 3) {
+        const x = V.tx + V.k * (M[3] * v[i] + M[4] * v[i + 1] + M[5] * v[i + 2]), y = V.ty - V.k * (M[6] * v[i] + M[7] * v[i + 1] + M[8] * v[i + 2]);
+        if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      }
+    }
+    return [[x0, y0], [x1, y1]];
+  }
   let gpScratch = new Float64Array(3 * 4096);
   // a ring or line wholly in front of the horizon
   function gpFront(V, r, closed, out, fill) {
@@ -2934,6 +3000,25 @@
       if (shut) { o.closePath(); gpDone(out, o); }
     }
   }
+  // the same in one go, for the world map's own levels (`cut`), which are drawn afresh at every frame of a turn: d3's points,
+  // but for its leaving out one that's the same place as the last (the same picture)
+  function gpQuick(V, r, closed, out, fill) {
+    const [m0, m1, m2, m3, m4, m5, m6, m7, m8] = V.M, v = r.v, n = r.n, k = V.k, tx = V.tx, ty = V.ty, most = Math.sqrt(0.1 * V.d2) * 7.9 / k;
+    if (!n) return;
+    const o = closed && !fill ? gpOwn(out) : out, end = closed ? 3 * n + 3 : 3 * n;
+    let a0 = 0, b0 = 0, c0 = 0, x0 = 0, y0 = 0;
+    for (let i = 0; i < end; i += 3) {
+      const j = i === 3 * n ? 0 : i, X = v[j], Y = v[j + 1], Z = v[j + 2];
+      const a = m0 * X + m1 * Y + m2 * Z, b = m3 * X + m4 * Y + m5 * Z, c = m6 * X + m7 * Y + m8 * Z, x = tx + k * b, y = ty - k * c;
+      if (i) {
+        const da = a - a0, db = b - b0, dc = c - c0;
+        if (da * da + db * db + dc * dc > most) gpResample(V, o, x0, y0, NaN, a0, b0, c0, x, y, NaN, a, b, c, 16);
+        if (i < 3 * n) o.lineTo(x, y);
+      } else o.moveTo(x, y);
+      a0 = a; b0 = b; c0 = c; x0 = x; y0 = y;
+    }
+    if (o !== out) { o.closePath(); gpDone(out, o); } else if (closed && !fill) o.closePath();
+  }
   // d3's same-point test, on turned coordinates (longitude and latitude, each within 1e-6 radians)
   function gpSame(a0, b0, c0, a1, b1, c1) {
     return Math.abs(Math.atan2(b0, a0) - Math.atan2(b1, a1)) < GP_EPS && Math.abs(gpAsin(c0) - gpAsin(c1)) < GP_EPS;
@@ -2944,6 +3029,10 @@
   function gpResample(V, out, x0, y0, l0, a0, b0, c0, x1, y1, l1, a1, b1, c1, depth) {
     const dx = x1 - x0, dy = y1 - y0, d2 = dx * dx + dy * dy;
     if (d2 > 4 * V.d2 && depth--) {
+      // (an edge bows by its length squared / 8 radii: well under the precision, nothing to add, which is nearly every edge;
+      // not at the very top and bottom of the globe, where d3 puts the midpoint a little off)
+      const bow = V.k * ((a1 - a0) ** 2 + (b1 - b0) ** 2 + (c1 - c0) ** 2) / 7.9;
+      if (bow * bow < 0.1 * V.d2 && Math.abs(c0) < 0.99) return;
       let a = a0 + a1, b = b0 + b1, c = c0 + c1;
       const m = Math.sqrt(a * a + b * b + c * c);
       a /= m; b /= m; c /= m;

@@ -51,6 +51,9 @@ app didn't help.
   (`spinNear`); before, never. Too slow: the 1:50m map until it stops, as before.
 - The draw as the globe stops is timed too, so a slow spell passes. Close-ups (k >= 4) no longer count as the full map's time.
 
+**Superseded for the world map (2026-12-25):** its level goes by the zoom alone, moving or still, on any device (`drawLevel`);
+`spinNear` is gone. What's above holds only for games whose map has no tiled levels.
+
 **Not changed:** from 220 px a degree, the 1:10m level still stands in for the full-resolution coast while it turns.
 
 **Tests:** tests/suites/spin.js. On a phone: `GG.spinTimes()`.

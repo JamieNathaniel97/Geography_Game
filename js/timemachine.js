@@ -320,14 +320,20 @@
   }
   // Paths are kept by polygon, so a state that changed only makes the polygons that are new. Flat map: joined from the
   // border arcs, each projected once (straight between points, as the points are close); globe: js/mapview.js's globePath.
-  let polyPaths = new Map(), polyView = null, arcXY = [];
+  // (globePath keeps what it worked out about a shape on the shape itself, so each polygon's is kept: made anew at every
+  // frame, that was a good part of the time a moving globe took; 2026-12-25)
+  let polyPaths = new Map(), polyView = null, arcXY = [], polyShapes = new Map();
   function pathOf(row, view, main) {
     if (row.pv === view) return row.path;
     const flat = main.mode === "flat";
     if (polyView !== view || polyPaths.size > 8000) { polyPaths = new Map(); if (flat && polyView !== view) arcXY = []; polyView = view; }
     const xy = i => { let a = arcXY[i]; if (!a) { a = arcXY[i] = new Float32Array(row.arcs[i].length * 2); row.arcs[i].forEach((ll, k) => { const p = main.flat(ll); a[2 * k] = p[0]; a[2 * k + 1] = p[1]; }); } return a; };
     const make = (poly, n) => {
-      if (!flat) return main.globePath({ type: "Polygon", coordinates: row.g.coordinates[n] });
+      if (!flat) {
+        const key = row.keys[n]; let g = polyShapes.get(key);
+        if (!g) { if (polyShapes.size > 6000) polyShapes = new Map(); polyShapes.set(key, (g = { type: "Polygon", coordinates: row.g.coordinates[n] })); }
+        return main.globePath(g, "tier");
+      }
       const p = new Path2D();
       for (const ring of poly) {
         let i = 0, begun = false;
@@ -346,7 +352,7 @@
   let taleP = new Map(), taleView = null, taleLayer = null, taleKey = "", named = null; // (a story's shapes as paths, for this view, and its land as drawn)
   function talePath(g, view, main) {
     if (taleView !== view) { taleP = new Map(); taleView = view; }
-    let p = taleP.get(g); if (!p) taleP.set(g, (p = main.mode === "flat" ? new Path2D(d3.geoPath(main.flat)(g) || "") : main.globePath(g)));
+    let p = taleP.get(g); if (!p) taleP.set(g, (p = main.mode === "flat" ? new Path2D(d3.geoPath(main.flat)(g) || "") : main.globePath(g, "tier")));
     return p;
   }
   function draw(ctx, pt, proj) {
