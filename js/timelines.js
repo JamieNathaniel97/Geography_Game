@@ -350,12 +350,18 @@
     const what = t => asAt(t) || `Part of ${whoIn(t)}`, asNow = asAt(y);
     const cuts = [pr.as && pr.as_from, pr.as && pr.as_to, T.was && T.was[0]].filter(Boolean), spans = new Map();
     pr.held.forEach(h => cuts.reduce((hs, c) => hs.flatMap(([a, b]) => (a < c && (b === null || b > c) ? [[a, c], [c, b]] : [[a, b]])), [h])
-      .forEach(s => spans.set(what(s[0]), (spans.get(what(s[0])) || []).concat(span(s)))));
+      .forEach(([a, b]) => { // (two spans that meet under one name are one: a name change in the middle of an "as")
+        const k = what(a), v = spans.get(k) || [], last = v[v.length - 1];
+        if (last && last[1] === a) last[1] = b; else v.push([a, b]);
+        spans.set(k, v);
+      }));
+    // (land it only ever claimed, not land it claimed first and held later)
+    const claimed = /^Claimed/.test(pr.as || "") && (!pr.as_to || pr.held.every(h => h[1] !== null && h[1] <= pr.as_to));
     api.simpleCard({
       name: pr.n,
       sub: st === "held" ? `${what(y)} in ${y}` : st === "annexed" ? `Annexed by ${whoIn(y)}; most countries don't recognise it`
         : asNow ? `No longer ${asNow[0].toLowerCase() + asNow.slice(1)} in ${y}` : `No longer ${whoseIn(y)} in ${y}`,
-      rows: [...spans].map(([k, v]) => [k, v.join(", and ")]).concat([[/^Claimed/.test(pr.as || "") && !pr.as_to ? "The claim" : "Gained from", pr.from],
+      rows: [...spans].map(([k, v]) => [k, v.map(span).join(", and ")]).concat([[claimed ? "The claim" : "Gained from", pr.from],
         ["Annexed", pr.annexed
           ? `${pr.annexed}${pr.annexed_to ? `–${pr.annexed_to}` : ""} (not recognised by most countries)` : ""]]),
       note: T.note || "",

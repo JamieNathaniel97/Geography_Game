@@ -22,7 +22,7 @@ UA = {"User-Agent": "map-data-fetcher/1.0"}  # (a plain name: nothing about who 
 SETS = {
     "FIN": ("fi", ["ADM1"]), "LVA": ("lv", ["ADM1", "ADM2"]), "UKR": ("ua", ["ADM1", "ADM2"]), "VNM": ("vn", ["ADM1"]),
     "PHL": ("ph", ["ADM1", "ADM2"]), "IDN": ("id", ["ADM1", "ADM2"]), "MAR": ("ma", ["ADM1"]), "KEN": ("ke", ["ADM1"]),
-    "ETH": ("et", ["ADM1", "ADM2", "ADM3"]), "NOR": ("no", ["ADM1", "ADM2"]), "HUN": ("hu", ["ADM1"]), "PAK": ("pk", ["ADM1"]), "TUR": ("tr", ["ADM1"]),
+    "ETH": ("et", ["ADM1", "ADM2", "ADM3"]), "NOR": ("no", ["ADM1", "ADM2"]), "HUN": ("hu", ["ADM1"]), "PAK": ("pk", ["ADM1", "ADM2"]), "TUR": ("tr", ["ADM1"]),
     # overnight_v9..v12 (2026-11-28): cross-checks and the out-of-date Natural Earth lists
     "SVN": ("si", ["ADM1", "ADM2"]), "SRB": ("rs", ["ADM1", "ADM2"]), "CUB": ("cu", ["ADM1"]), "VEN": ("ve", ["ADM1"]),
     "BGD": ("bd", ["ADM1", "ADM2"]), "LKA": ("lk", ["ADM1", "ADM2"]), "NPL": ("np", ["ADM1"]), "KAZ": ("kz", ["ADM1", "ADM2"]),
@@ -32,10 +32,10 @@ SETS = {
     "GEO": ("ge", ["ADM1"]), "ARM": ("am", ["ADM1"]), "AZE": ("az", ["ADM1", "ADM2"]), "IRQ": ("iq", ["ADM1"]), "JOR": ("jo", ["ADM1"]),
     "ARE": ("ae", ["ADM1"]), "OMN": ("om", ["ADM1"]),
     "GTM": ("gt", ["ADM1"]), "HND": ("hn", ["ADM1"]), "CRI": ("cr", ["ADM1"]), "PAN": ("pa", ["ADM1"]), "DOM": ("do", ["ADM1"]),
-    "UGA": ("ug", ["ADM1", "ADM2"]), "MOZ": ("mz", ["ADM1"]), "CIV": ("ci", ["ADM1", "ADM2"]), "MMR": ("mm", ["ADM1"]), "MNG": ("mn", ["ADM1"]),
+    "UGA": ("ug", ["ADM1", "ADM2"]), "MOZ": ("mz", ["ADM1"]), "CIV": ("ci", ["ADM1", "ADM2"]), "MMR": ("mm", ["ADM1", "ADM3"]), "MNG": ("mn", ["ADM1"]),
     # overnight_v17..v20 (2026-12-04)
     "AGO": ("ao", ["ADM1"]), "MDG": ("mg", ["ADM1", "ADM2"]), "ZMB": ("zm", ["ADM1"]), "CMR": ("cm", ["ADM1"]), "SEN": ("sn", ["ADM1", "ADM2"]),
-    "AFG": ("af", ["ADM1"]), "KHM": ("kh", ["ADM1", "ADM2"]), "LAO": ("la", ["ADM1"]), "TWN": ("tw", ["ADM1", "ADM2"]), "KGZ": ("kg", ["ADM1"]),
+    "AFG": ("af", ["ADM1", "ADM2"]), "KHM": ("kh", ["ADM1", "ADM2"]), "LAO": ("la", ["ADM1"]), "TWN": ("tw", ["ADM1", "ADM2"]), "KGZ": ("kg", ["ADM1"]),
     "PRY": ("py", ["ADM1"]), "NIC": ("ni", ["ADM1"]), "SLV": ("sv", ["ADM1", "ADM2"]), "HTI": ("ht", ["ADM1", "ADM2"]), "PNG": ("pg", ["ADM1"]),
     "ZWE": ("zw", ["ADM1", "ADM2"]), "SDN": ("sd", ["ADM1"]), "MLI": ("ml", ["ADM1"]), "RWA": ("rw", ["ADM1", "ADM2"]), "NAM": ("na", ["ADM1"]),
     # overnight_v21..v33 (2026-12-05): both levels for every country (a level geoBoundaries doesn't have is skipped)

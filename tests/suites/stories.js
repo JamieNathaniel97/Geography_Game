@@ -198,6 +198,9 @@ T.run(async () => {
     tanzania: [[1891.64, [35.7, -7.77], "Claimed by Germany, not yet ruled by it"], [1916.78, [32.81, -5.02], "Held by Belgian troops from the Congo"], [1920.04, [39.2, -6.85], "Tanganyika, run by Britain"], [1964.85, [39.3, -6.1], "Tanzania"]],
     cameroon: [[1911.95, [16.05, 1.62], "New Cameroon, French until 1911"], [1961.13, [13.27, 10.27], "The British Cameroons"], [1961.76, [13.27, 10.27], "Nigeria"], [1961.76, [10.16, 5.96], "West Cameroon, one of Cameroon's two states"]],
     somalia: [[1913.65, [48.42, 9.15], "Held by the Dervishes"], [1960.49, [44.06, 9.56], "The State of Somaliland"], [1977.72, [43.5, 7.0], "The Ogaden, held by Somalia"], [1991.4, [44.06, 9.56], "Somaliland: it says it's independent; most countries count it as part of Somalia"]],
+    libya: [[1918.92, [13.5, 31.9], "The Tripolitanian Republic"], [1931.72, [21.7, 32.2], "Led by the Senussi"], [1943.1, [13.92, 25.92], "Held by France"], [1951.98, [20.22, 30.76], "Libya"]],
+    algeriatunisia: [[1838.5, [0.14, 35.3], "Abdelkader's state"], [1881.9, [10.1, 35.67], "Tunisia, under French rule"], [1943.0, [10.1, 35.67], "Held by Germany and Italy"], [1962.52, [5.52, 22.79], "Algeria"]],
+    drcongo: [[1887.2, [26.6, -4.45], "Ruled by Tippu Tip and other traders from Zanzibar"], [1961.05, [27.48, -11.66], "The State of Katanga"], [1964.62, [25.2, 0.45], "Held by the Simba and Kwilu rebels"], [2000.95, [29.1, -1.6], "Held by rebels backed by Rwanda, and Rwanda's army"], [2019.07, [15.45, -4.45], "The Congo"]],
     belgiumluxembourg: [[1830.4, [4.5, 50.8], "The Netherlands"], [1915, [4.9, 50.5], "Held by Germany in the First World War"], [1920.7, [6.15, 50.35], "Eupen and Malmedy, taken from Germany"], [1925.5, [6.15, 50.35], "Belgium"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {

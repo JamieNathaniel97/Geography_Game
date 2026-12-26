@@ -1,4 +1,12 @@
 {
+ "abdelkader": {
+  "file": "Flag of the Emirate of Mascara.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Emirate_of_Mascara.svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Hierakares",
+  "what": "Abdelkader's state in Algeria, 1832–1847 (from a museum's copy)"
+ },
  "aden": {
   "file": "Flag of Aden (1937–1963).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Aden_(1937%E2%80%931963).svg",
@@ -14,6 +22,46 @@
   "licence_url": "",
   "artist": "Abdulla Mohammed Al Maainah",
   "what": "the United Arab Emirates, since 2 December 1971"
+ },
+ "af-1919": {
+  "file": "Flag of Afghanistan (1909–1926).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(1909%E2%80%931926).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "F l a n k e r .",
+  "what": "Afghanistan under King Amanullah, from 1919"
+ },
+ "af-1931": {
+  "file": "Flag of Afghanistan (1931–1973).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(1931%E2%80%931973).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at en.wikipedia.",
+  "what": "the Kingdom of Afghanistan, 1931–1973"
+ },
+ "af-1978": {
+  "file": "Flag of Afghanistan (1978–1980).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(1978%E2%80%931980).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday ( talk )",
+  "what": "communist Afghanistan, 1978–1980"
+ },
+ "af-1987": {
+  "file": "Flag of Afghanistan (1987–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(1987%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday .",
+  "what": "the Republic of Afghanistan, 1987–1992"
+ },
+ "af-2013": {
+  "file": "Flag of Afghanistan (2013–2021).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_(2013%E2%80%932021).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown author Unknown author",
+  "what": "the republic of 2004–2021 (this drawing since 2013), still flown at the United Nations"
  },
  "afsharid": {
   "file": "Afsharid Imperial Standard (3 Stripes).svg",
@@ -182,6 +230,46 @@
   "licence_url": "",
   "artist": "BetacommandBot",
   "what": "Belarus, 1918 and 1991–1995"
+ },
+ "cd": {
+  "file": "Flag of the Democratic Republic of the Congo.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Nightstallion",
+  "what": "the Democratic Republic of the Congo, since 2006"
+ },
+ "cd-1960": {
+  "file": "Flag of the Republic of the Congo (Léopoldville) (1960–1963).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo_(L%C3%A9opoldville)_(1960%E2%80%931963).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See file history below for details.",
+  "what": "the Republic of the Congo (today's DR Congo), 1960–1963: a star for each of the six provinces"
+ },
+ "cd-1963": {
+  "file": "Flag of the Republic of the Congo (Léopoldville) (1963–1966).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo_(L%C3%A9opoldville)_(1963%E2%80%931966).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "the Republic of the Congo (today's DR Congo), 1963–1966"
+ },
+ "cd-1966": {
+  "file": "Flag of the Democratic Republic of the Congo (1966–1971).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo_(1966%E2%80%931971).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See file history below for details.",
+  "what": "the Democratic Republic of the Congo, 1966–1971"
+ },
+ "cd-1997": {
+  "file": "Flag of the Democratic Republic of the Congo (1997–2006).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo_(1997%E2%80%932006).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "the Democratic Republic of the Congo, 1997–2006: like the first flag, of 1960"
  },
  "cfs": {
   "file": "Flag of the Congo Free State.svg",
@@ -767,6 +855,14 @@
   "artist": "FDRMRZUSA",
   "what": "the rising-sun war flag of the Imperial Japanese Army, 1870–1945"
  },
+ "katanga": {
+  "file": "Flag of Katanga.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Katanga.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Vectorized by Lexicon (2006-10-02) and User:Froztbyte (2010-01-25)",
+  "what": "the breakaway State of Katanga, 1960–1963"
+ },
  "korea-1899": {
   "file": "Flag of Korea (1899).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Korea_(1899).svg",
@@ -902,6 +998,54 @@
   "licence_url": "",
   "artist": "Mysid",
   "what": "the Republic of Macedonia, 1992–1995"
+ },
+ "mm": {
+  "file": "Flag of Myanmar.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown author Unknown author",
+  "what": "Myanmar, since 2010"
+ },
+ "mm-1939": {
+  "file": "Flag of Burma (1939–1941, 1945–1948).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Burma_(1939%E2%80%931941,_1945%E2%80%931948).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Beao (original)",
+  "what": "British Burma, 1939–1941 and 1945–1948"
+ },
+ "mm-1943": {
+  "file": "Flag of the State of Burma (1943–1945).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Burma_(1943%E2%80%931945).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Flag of Burma 1943.svg : * Flag of Burma 1943.gif : Jaume Ollé derivative work: Rannpháirtí anaithnid Flag of Burma 1943.gif : Jaume Ollé Flag of the Alaungpaya",
+  "what": "the State of Burma, under Japan, 1943–1945"
+ },
+ "mm-1948": {
+  "file": "Flag of Burma (1948–1974).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Burma_(1948%E2%80%931974).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Burma, 1948–1974"
+ },
+ "mm-1974": {
+  "file": "Flag of Myanmar (1974–2010).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar_(1974%E2%80%932010).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Burma (Myanmar from 1989), 1974–2010"
+ },
+ "mm-konbaung": {
+  "file": "Flag of the Alaungpaya Dynasty of Myanmar.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Alaungpaya_Dynasty_of_Myanmar.svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Flag_of_Burma_(Alaungpaya_Dynasty)_2.png : Gryffindor Presidential_Flag_of_Burma.svg : * Presidential_flag_Burma.PNG : Gryffindor Peacock_symbol_Burma.svg : * P",
+  "what": "Burma's kings until 1885, it is thought: a green peacock on white"
  },
  "mn-1911": {
   "file": "Flag of Mongolia (1911—1921).svg",
@@ -1543,6 +1687,14 @@
   "artist": "see upload history",
   "what": "Somalia, since 1954"
  },
+ "south-kasai": {
+  "file": "Flag of South Kasai.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Kasai.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "breakaway South Kasai, 1960–1962"
+ },
  "ss-2005": {
   "file": "Flag of South Sudan (2011–2023, upright star).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan_(2011%E2%80%932023,_upright_star).svg",
@@ -1574,6 +1726,14 @@
   "licence_url": "",
   "artist": "created by rotemliss from Image:Flag of the Soviet Union.svg .",
   "what": "the Soviet Union, 1936–1955"
+ },
+ "taliban": {
+  "file": "Flag of the Taliban.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Taliban Vector: Lexicon",
+  "what": "the Taliban's Islamic Emirate, 1997–2001 and since 2021"
  },
  "tanganyika": {
   "file": "Flag of Tanganyika (1961–1964).svg",
@@ -1966,6 +2126,14 @@
   "licence_url": "",
   "artist": "Parliament of South Africa (Vector graphics image by Denelson83 )",
   "what": "South Africa, 1928–1994 (the apartheid years from 1948)"
+ },
+ "zaire": {
+  "file": "Flag of Zaire (1971–1997).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Zaire_(1971%E2%80%931997).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:Moyogo",
+  "what": "Zaire (DR Congo), 1971–1997"
  },
  "zanzibar": {
   "file": "Flag of Muscat.svg",

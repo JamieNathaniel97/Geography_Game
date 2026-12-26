@@ -800,13 +800,24 @@ batches, by searching the articles for each fact; not every word on every holder
 - **Serbia:** the German shootings of 1941, and Kosovo ("Serbia doesn't accept it"), hatched as claimed from 2008.
 - **Czechoslovakia:** the murder of the Czech and Slovak Jews (Slovakia's own government deported 58,000 in 1942), Lidice, and the expulsion of 3 million Germans with "15,000 to 30,000" deaths, the figure of Czech and German historians together.
 - **Belgium:** over 6,000 civilians killed by German soldiers in 1914, and the vote at Eupen and Malmedy in 1920, where people could only object by signing a public list.
-- **Ireland:** the Famine ("about a million die, and a million or more leave", and food still leaving Irish ports), the sixteen men executed after the Rising of 1916, the partition, and the Troubles (over 3,500 dead). The live story of the UK and
+- **Ireland:** the Famine ("By 1852 about a million people have died, and a million more have left. Ships still take food to Britain"), the 16 leaders executed after the Rising of 1916, the partition, and the Troubles (over 3,500 dead). The live story of the UK and
   Ireland covers part of the same years.
-- **Kenya:** the camps of the 1950s and the numbers dead in the Mau Mau war; the killings after the election of 2007.
+- **Kenya:** two short lines only: the war in the north-east until 1967 ("rebels there wanted to join Somalia") and "A disputed election leads to killings" (2008).
 - **Tanzania:** the Maji Maji war ("75,000 to 300,000 people die", as sources differ), the famine of 1917–1919, and the killing of Arabs and South Asians on Zanzibar in 1964 ("hundreds, or up to 20,000, as nobody knows").
 - **Cameroon:** the hanging of Rudolf Duala Manga Bell; the war against the UPC, which France fought too ("tens of thousands"); and one line on the fighting in the English-speaking west since 2017.
 - **Somalia:** Somaliland is hatched from 1991, in the borders it claims, with "it says it's independent; most countries count it as part of Somalia". The killing of the Isaaq ("50,000 to 200,000 civilians… A UN inquiry later calls it genocide").
   Israel recognised Somaliland on 26 December 2025, the only UN member to do so; that is in the file's notes but not in the story, as no story goes past 2024.
+- **Libya:** "In Tripoli its soldiers kill thousands of civilians" (Italy, 1911); and the camps of 1930–1933: "Italy drives 100,000 people, half of the east, into camps in the desert. About 40,000 die… Some historians call it genocide" (sources
+  give 40,000 to 70,000 dead in the camps).
+- **Algeria and Tunisia:** the conquest ("war, hunger and disease have killed 500,000 to a million of about 3 million people"), the people smoked out of caves in 1844–1845, Sétif in 1945 ("Algerians kill 102 Europeans. French soldiers and settlers
+  then kill 3,000 to 30,000 people": France's figure was 1,020, Algeria's is 45,000), the war of independence ("400,000 to 1.5 million Algerians"), torture, and the killing of the harkis ("tens of thousands").
+- **DR Congo:** Leopold's rule ("Disease, hunger and killing have cut the number of people, by between 1.2 and 10 million"; whether to call it genocide is disputed, and the story doesn't say); hands cut off the dead; Msiri's head on a pole;
+  Lumumba "shot in Katanga, with Belgians there"; the refugees killed in 1996–1997 ("tens of thousands"; some say up to 200,000); the war of 1998–2003 ("860,000 to 5.4 million lives, most by disease and hunger"), with Rwanda's and Uganda's
+  armies named as invaders; and Mobutu, who "grows very rich".
+- **Myanmar:** the protests of 1988 ("350 to 10,000 people die": the army's figure and the highest), and 2017: "The army drives out 700,000 Rohingya; a UN court later rules it genocide". That is the International Court of Justice's
+  judgment of 19 November 2026, by nine votes to six, checked against UN News and Human Rights Watch. It is the one place where a caption looks past 2024, because without it the line would be out of date.
+- **Afghanistan:** the Hazaras in 1892 ("by some estimates, half die or are driven out": there was no census, and some say more); Kafiristan's people made to become Muslims (1896); "one to three million Afghans have died" (1979–1989);
+  and the Durand Line, in neutral words: "It rejects the Durand Line; Pakistan, its new neighbour, holds to it" (1949). For 2021 both flags are shown: the Taliban's, and the republic's, still used at the United Nations.
 
 ## Decisions to check
 
@@ -3175,7 +3186,7 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **Ukraine in 1917 is the nine provinces it claimed.** It never held all of them at once.
   - **Belgium and Luxembourg, 1830 to 1839:** Maastricht and Luxembourg's fortress, which the Dutch king kept, are small circles.
 - **New district borders** from geoBoundaries: Ukraine and the Czech Republic (public domain) and Belgium (CC BY 4.0), all credited. Slovakia's and Poland's come under a licence with stricter terms, so they aren't used.
-- **11 to 15:** Ireland (1541–1998), Tanzania (1884–1964), Cameroon (1884–1972) and Somalia (1884–2012) as stories on the time machine's map, and Kenya's counties on its own map (1963–2013).
+- **11 to 15:** Ireland (1801–1998), Tanzania (1884–1964), Cameroon (1884–1972) and Somalia (1884–2012) as stories on the time machine's map, and Kenya's counties on its own map (1963–2013).
 - **Decisions to check, 11 to 15:**
   - **Ireland ends in 1998**, with the Good Friday Agreement, not in 1949 as listed: the story of the border isn't finished without it.
   - **Kenya has one change to show**, eight provinces becoming 47 counties in 2013, as its districts' borders changed too often to draw. The rest is in the captions.
@@ -3184,5 +3195,20 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **Somalia starts in 1884 and ends in 2012** (listed: 1960–1991): the five Somali lands and Somaliland's borders make no sense without the treaties of the 1880s.
   - **Drawn by hand, roughly:** the land in Carl Peters's treaties, what each army held in East Africa in October 1916 and in Cameroon in 1915, the Dervishes' land, and the Haud.
   - **Zanzibar's flag:** its plain red one. Wikimedia's striped "Sultanate of Zanzibar" flag is a later one.
+- **16 to 20:** Libya (1911–1951), Algeria and Tunisia (1830–1962) and DR Congo (1885–2019) as stories on the time machine's map; DR Congo's provinces on its own map (1919–2015); and Myanmar and Afghanistan, each on its own map, "How X's
+  borders changed".
+- **Decisions to check, 16 to 20:**
+  - **DR Congo has two:** a story, and its provinces on its own map, which changed six times. The provinces are drawn with today's borders, and Kinshasa apart from 1963.
+  - **DR Congo ends in 2019** (listed: 2015), with its first peaceful change of president. The M23 rebels' war since 2022 isn't in it: the last line says that over 100 armed groups still fight.
+  - **Drawn by hand, roughly:** what Italy held in Libya from 1911 to 1931; France's rule in Algeria until about 1903; in the Congo the lands of Tippu Tip and Msiri, South Kasai, and what each side held in 1961, 1964, 1996 and 2000.
+  - **France's zone in Libya (1943–1951)** is Fezzan with Ghat and Ghadames. Sources differ on the oases round Hun, so they are left in Britain's.
+  - **No flag for the Regency of Algiers and Tunis,** as its flags aren't certain, and Abdelkader's is from a museum's copy.
+  - **Myanmar's far north** was claimed by Burma's kings and left alone by Britain until 1914, so it goes blank between 1886 and 1914. The hills went to Britain one by one: the Karenni states (1892), the Chin hills (1896), the Wa hills
+    (1941). *Alternative:* everything Britain's from 1886, as most school maps have it.
+  - **Myanmar until 1989 is "Burma"** in the key and on the cards, the name it had then.
+  - **Afghanistan goes on to 2021** (listed: 1747–1919), as the other countries' timelines go on to today.
+  - **Afghanistan's hill country is hatched, "Claimed":** Hazarajat until 1892, and the hills now in Pakistan until 1893, since the kings claimed them but tribes and chiefs ruled themselves.
+  - **Rival princes in violet:** Herat (1801–1863) and Kandahar (1818–1855) were states of their own, under other branches of the kings' families. One article says 1856 for Kandahar, not 1855.
+- **Fixed in the player on the way** (`js/timelines.js`): a card split one period in two at a country's change of name ("1801–1826, and 1826–1863"). It now says "1801–1863".
 - **Two of the game's own files corrected on the way:** Kenya's map drew a stray line along a county border near the coast, and Jubaland's southern tip, by the Kenyan border, was Italian instead of British from 1908 to 1925 in the colonial stories.
 - **Privacy:** two download scripts named the project to the sites they ask. They now use a plain name. (About 15 older ones still do; they weren't run.)

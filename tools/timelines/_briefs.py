@@ -1884,6 +1884,66 @@ Somalia falls apart
 War and famine
 A government again
 """,
+    "libya": """
+Italy wants the Ottomans' last African land
+Italy attacks, and holds the ports
+The Ottomans give Libya up
+Italy's soldiers reach the desert oases
+Italy is thrown back to a few ports
+A republic in the west
+Idris, Emir of the east
+The Fascists send armies
+One old teacher fights on
+The camps, and al-Mukhtar's death
+One colony, named Libya
+Tobruk holds out
+Italy is driven out
+Three parts, or one country?
+Independence, with a king
+""",
+    "algeriatunisia": """
+A blow with a fly-whisk
+France takes Algiers, and stays
+Abdelkader builds a state
+Burnt villages and caves
+Part of France, without a vote
+Kabylia falls
+A third of the people rise
+France takes Tunisia
+Into the Sahara
+The Second World War arrives
+Killings at Sétif
+The Algerian War begins
+Tunisia is independent
+Bombs, torture and camps
+De Gaulle changes course
+The fight for Bizerte
+Algeria is independent
+The settlers leave
+""",
+    "drcongo": """
+King Leopold gets the Congo
+Tippu Tip rules the east
+Msiri killed; Katanga taken
+War on the eastern traders
+The rubber terror
+The world finds out
+A Belgian colony
+The First World War: Tabora
+Simon Kimbangu jailed for life
+Copper and uranium
+Independence
+Katanga and South Kasai break away
+Lumumba murdered
+The UN ends Katanga's breakaway
+The Simba rebellion
+Mobutu's Zaire
+Rwanda invades; the First Congo War
+Kabila takes Kinshasa
+Split in three: the Second Congo War
+Peace, on paper
+A peaceful handover
+""",
     "belgiumluxembourg": """
 One kingdom, under a Dutch king
 Belgium breaks away

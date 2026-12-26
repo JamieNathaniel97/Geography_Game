@@ -306,6 +306,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/abdelkader.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/aden.webp": {
   "sources": [
    "commons"
@@ -313,6 +319,36 @@
   "commercial": false
  },
  "data/flags/hist/ae.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/af-1919.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/af-1931.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/af-1978.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/af-1987.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/af-2013.webp": {
   "sources": [
    "commons"
   ],
@@ -439,6 +475,36 @@
   "commercial": false
  },
  "data/flags/hist/by-1991.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cd-1960.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cd-1963.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cd-1966.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cd-1997.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cd.webp": {
   "sources": [
    "commons"
   ],
@@ -888,6 +954,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/katanga.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/korea-1899.webp": {
   "sources": [
    "commons"
@@ -985,6 +1057,42 @@
   "commercial": false
  },
  "data/flags/hist/mk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm-1939.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm-1943.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm-1948.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm-1974.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm-konbaung.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mm.webp": {
   "sources": [
    "commons"
   ],
@@ -1470,6 +1578,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/south-kasai.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ss-2005.webp": {
   "sources": [
    "commons"
@@ -1489,6 +1603,12 @@
   "commercial": false
  },
  "data/flags/hist/su.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/taliban.webp": {
   "sources": [
    "commons"
   ],
@@ -1788,6 +1908,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/zaire.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/zanzibar-1963.webp": {
   "sources": [
    "commons"
@@ -2002,6 +2128,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/af.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/akkadianempire.json": {
   "sources": [
    "cliopatria",
@@ -2019,6 +2153,14 @@
   "commercial": false
  },
  "data/timelines/alexander.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/algeriatunisia.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2254,6 +2396,12 @@
   ],
   "commercial": false
  },
+ "data/timelines/cd.json": {
+  "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ch.json": {
   "sources": [
    "naturalearth",
@@ -2370,6 +2518,14 @@
  "data/timelines/dk.json": {
   "sources": [
    "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/drcongo.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2761,6 +2917,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/libya.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/macedonkingdom.json": {
   "sources": [
    "cliopatria",
@@ -2820,6 +2984,14 @@
  "data/timelines/mingempire.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mm.json": {
+  "sources": [
+   "geoboundaries",
    "naturalearth",
    "own"
   ],

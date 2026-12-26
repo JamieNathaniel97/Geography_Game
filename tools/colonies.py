@@ -382,7 +382,7 @@ suriname = lambda: C("SUR")
 makassar = lambda: tlkit.polygonal(A("IDN", "Sulawesi_Selatan").intersection(tlkit.box(119, -6, 120.6, -4.4)))
 kupang = lambda: tlkit.polygonal(C("IDN").intersection(tlkit.box(123.3, -11.2, 125.3, -9)))
 north_bali = lambda: tlkit.polygonal(A("IDN", "Bali").intersection(tlkit.box(114, -8.32, 116, -8)))
-fezzan = lambda: A("LBY", "Sabha+Murzuq+Ghat+Wadi_al_Hayaa+Ash_Shati'+Ghadamis")
+fezzan = lambda: tlkit.polygonal(A("LBY", "Sabha+Murzuq+Ghat+Wadi_al_Hayaa+Ash_Shati'+Ghadamis").difference(tlkit.box(9, 31.05, 12.3, 34)))  # (Nalut, in the north of today's Ghadamis, was Tripolitania's)
 
 
 @functools.cache
