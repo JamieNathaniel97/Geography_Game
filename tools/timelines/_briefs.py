@@ -1130,6 +1130,110 @@ The first slices
 A constitution, crushed
 Off the map
 """,
+    "swedishempire": """
+A king aged 16
+Into Germany
+Ports in Germany
+An army on the ice
+Three against one
+Poltava
+Russia takes its place
+""",
+    "dutchempire": """
+A company for spices
+Nutmeg and killing in Banda
+Sugar and slavery in Brazil
+The only Europeans in Japan
+New York for Suriname
+The company goes bankrupt
+What Britain kept
+Forced to grow coffee
+The long war in Aceh
+Japan takes the islands
+Indonesia wins its freedom
+Six islands are left
+""",
+    "marathaempire": """
+Shivaji is crowned
+A Mughal emperor worn out
+At the gates of Delhi
+As far as the Indus
+Disaster at Panipat
+Masters of the emperor
+Britain wins at Assaye
+The last Peshwa
+""",
+    "durraniempire": """
+A new king at Kandahar
+Delhi is robbed
+Victory at Panipat
+Too many sons
+The Punjab is lost
+Brothers at war
+A new family in Kabul
+""",
+    "sikhempire": """
+A maharaja aged 18
+The Golden Temple
+Kashmir is taken
+Peshawar
+The death of Ranjit Singh
+Kashmir is sold
+A boy signs it all away
+""",
+    "asanteempire": """
+The Golden Stool
+Gold and good roads
+Gold, guns and slaves
+Five wars with Britain
+Kumasi is burnt
+Yaa Asantewaa's war
+They never got the stool
+""",
+    "oyoempire": """
+A prince of Ife
+Beaten by horsemen
+An empire on horseback
+Dahomey has to pay
+The council that could end a king
+Ilorin rebels
+The city is abandoned
+""",
+    "sokotocaliphate": """
+A teacher against the kings
+The Hausa kingdoms fall
+Nana Asma'u, poet and teacher
+More than 30 emirates
+A million slaves
+Britain takes Sokoto
+""",
+    "zulukingdom": """
+Shaka's short spears
+One kingdom
+Shaka is killed
+Blood River
+Isandlwana
+Under Britain
+""",
+    "joseonkingdom": """
+General Yi takes the throne
+King Sejong's alphabet
+Admiral Yi saves Korea
+The hermit kingdom
+Scholars and slaves
+Japan opens the ports
+An empire, for 13 years
+Japan takes Korea
+""",
+    "hawaiiankingdom": """
+Kamehameha's cannon
+One king for all the islands
+Missionaries, and disease
+Taken, and given back
+A constitution at gunpoint
+The queen is overthrown
+The United States takes over
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

@@ -1890,6 +1890,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/asanteempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/assyrianempire.json": {
   "sources": [
    "cliopatria",
@@ -2128,6 +2136,22 @@
   ],
   "commercial": false
  },
+ "data/timelines/durraniempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/dutchempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/egypt.json": {
   "sources": [
    "cliopatria",
@@ -2271,6 +2295,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/hawaiiankingdom.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/hittiteempire.json": {
   "sources": [
    "cliopatria",
@@ -2369,6 +2400,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/joseonkingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/kanembornu.json": {
   "sources": [
    "cliopatria",
@@ -2457,6 +2496,14 @@
   "commercial": false
  },
  "data/timelines/mamluksultanate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/marathaempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2571,6 +2618,14 @@
   "commercial": false
  },
  "data/timelines/ottomanempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/oyoempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2769,6 +2824,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/sikhempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/silkroads.json": {
   "sources": [
    "cliopatria",
@@ -2778,6 +2841,14 @@
  },
  "data/timelines/slavetrade.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/sokotocaliphate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -2838,6 +2909,14 @@
  },
  "data/timelines/sudan.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/swedishempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2989,6 +3068,14 @@
  },
  "data/timelines/za.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/zulukingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false

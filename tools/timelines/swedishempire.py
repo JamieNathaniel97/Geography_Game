@@ -1,0 +1,64 @@
+"""The Swedish Empire, 1611–1721 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
+
+Shapes: Cliopatria's Swedish Empire and Kingdom of Sweden (states 1407, 814), Denmark-Norway, Tsardom of Russia and Polish-Lithuanian Commonwealth;
+New Sweden, in America, as a dot.
+
+Facts: English Wikipedia, in my own words: "Swedish Empire" (1611–1721; New Sweden, 1638–1655), "Gustavus Adolphus" (landed in Germany in 1630, killed
+in 1632), "Treaty of Roskilde" (1658), "Battle of Poltava" (8 July 1709), "Treaty of Nystad" (1721).
+"""
+import functools
+
+import shapely
+
+import tlkit
+from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+
+TITLE = "The Swedish Empire, 1611–1721"
+KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["sweden-empire"]
+MIN, MAX = 1611, 1722
+CREDIT = _CREDIT
+NOTE = "Borders are approximate."
+
+HOLDERS = {
+    "sweden": {"n": "Swedish Empire", "short": "Sweden", "col": colour(1407), "years": "1611–1721", "cap": "Stockholm"},
+    "denmark": {"n": "Denmark–Norway", "short": "Denmark–Norway", "col": colour(277), "cap": "Copenhagen"},
+    "russia": {"n": "Russia", "short": "Russia", "col": "#7fae6a", "cap": "Moscow, then St Petersburg"},
+    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw"},
+}
+
+
+@functools.cache
+def pieces():
+    s = lambda y, *nos: states(*[(n, y) for n in nos])
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    NS = shapely.Point(-75.5, 39.7).buffer(0.35)
+    return cells([
+        (1611, {"sweden": s(1614, 1407), "denmark": s(1614, 277), "poland": cut(s(1614, 1070), s(1614, 1407)), "russia": cut(s(1614, 1475), s(1614, 1407), s(1614, 1070))}),
+        (1632, {"sweden": s(1633, 1407), "denmark": s(1633, 277), "poland": cut(s(1633, 1070), s(1633, 1407)), "russia": cut(s(1633, 1475), s(1633, 1407), s(1633, 1070))}),
+        (1648, {"sweden": tlkit.union(s(1650, 1407), NS), "denmark": s(1650, 277), "poland": cut(s(1654, 1070), s(1654, 1407), tlkit.box(-90, 0, 0, 40)), "russia": cut(s(1650, 1475), s(1650, 1407), s(1654, 1070))}),
+        (1658, {"sweden": s(1660, 1407), "denmark": s(1660, 277), "poland": cut(s(1675, 1070), s(1660, 1407)), "russia": cut(s(1675, 1475), s(1660, 1407), s(1675, 1070))}),
+        (1700, {"sweden": s(1700, 1407), "denmark": s(1700, 277), "poland": cut(s(1700, 1070), s(1700, 1407)), "russia": cut(s(1700, 1475), s(1700, 1407), s(1700, 1070))}),
+        (1709, {"sweden": s(1714, 1407), "denmark": s(1714, 277), "poland": cut(s(1714, 1070), s(1714, 1407)), "russia": cut(s(1714, 1475), s(1714, 1407), s(1714, 1070))}),
+        (1721, {"sweden": s(1725, 814), "denmark": s(1750, 277), "poland": cut(s(1725, 1070), s(1725, 814)), "russia": cut(s(1725, 1260), s(1725, 814), s(1725, 1070))}),
+    ], HOLDERS)
+
+
+V = tlkit.view
+V_ALL = V(4, 50, 38, 70)
+V_S = V(4, 48, 36, 62)
+STOPS = [
+    stop(1611, "Gustavus Adolphus is king at 16, in 1611, with three wars to fight. Copper and iron pay for a new kind of army.", V_ALL,
+         [("capital", 18.07, 59.33, "Stockholm")]),
+    stop(1632, "In 1630 he lands in Germany, to help the Protestants in the Thirty Years' War. He wins fame, and is killed at Lützen in 1632.", V_S,
+         [("battle", 12.14, 51.26, "Lützen")]),
+    stop(1648, "The peace of 1648 gives Sweden ports in Germany. It even has a colony in America, by the Delaware river, from 1638 to 1655.", V_S,
+         [("city", 13.4, 54.09, "Pomerania"), ("city", 8.8, 53.2, "Bremen")]),
+    stop(1658, "In the icy winter of 1658 Karl X's army walks over the frozen sea to attack Copenhagen. Denmark gives up a third of its land.", V_S,
+         [("star", 10.9, 55.2, "Great Belt")]),
+    stop(1700, "Denmark, Poland and Russia attack together in 1700. Karl XII, just 18, beats a far bigger Russian army at Narva.", V_ALL,
+         [("battle", 28.19, 59.38, "Narva")]),
+    stop(1709, "He marches deep into Russia, in the coldest winter for centuries. At Poltava, in 1709, Peter the Great destroys his army.", V_ALL,
+         [battle("Battle of Poltava", "Poltava")]),
+    stop(1721, "By 1721 it has lost Estonia, Livonia and most of its German land. Russia is the great power of the Baltic now.", V_ALL,
+         [("star", 21.41, 60.8, "Nystad"), ("city", 30.32, 59.94, "St Petersburg")]),
+]

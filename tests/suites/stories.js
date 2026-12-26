@@ -169,6 +169,17 @@ T.run(async () => {
     vijayanagaraempire: [[1450, [77.5, 13.5], "Vijayanagara Empire"], [1450, [77, 18.2], "Bahmani Sultanate, then the Deccan sultanates"]],
     ayutthayakingdom: [[1569, [100.5, 15.5], "Burma"], [1686, [100.5, 15.5], "Ayutthaya"]],
     polandlithuania: [[1618, [27, 52.5], "Poland–Lithuania"], [1795, [27, 52.5], "Russia"]],
+    swedishempire: [[1611, [15.0, 60.5], "Swedish Empire"], [1721, [25.5, 58.8], "Russia"]],
+    dutchempire: [[1640, [-36.0, -7.5], "Dutch Empire"], [1914, [113.5, -1.0], "Dutch Empire"], [1942, [113.5, -1.0], "Occupied by Japan"], [1975, [113.5, -1.0], "Indonesia"]],
+    marathaempire: [[1674, [73.8, 17.8], "Maratha Empire"], [1758, [77.0, 23.0], "Maratha Empire"], [1818, [77.0, 23.0], "British East India Company"]],
+    durraniempire: [[1747, [66.0, 32.0], "Durrani Empire"], [1819, [74.0, 32.5], "Sikh Empire"], [1826, [66.0, 32.0], "Emirate of Afghanistan"]],
+    sikhempire: [[1799, [74.0, 31.8], "Sikh Empire"], [1849, [74.0, 31.8], "British East India Company"]],
+    asanteempire: [[1745, [-1.6, 7.0], "Asante Empire"], [1745, [-0.8, 9.6], "Lands that paid Asante"], [1902, [-1.6, 7.0], "British Gold Coast"]],
+    oyoempire: [[1300, [4.3, 8.9], "Oyo Empire"], [1730, [2.8, 7.5], "Oyo Empire"]],
+    sokotocaliphate: [[1836, [8.0, 11.0], "Sokoto Caliphate"], [1903, [8.0, 11.0], "Britain, France and Germany"]],
+    zulukingdom: [[1825, [31.3, -28.0], "Zulu Kingdom"], [1887, [31.3, -28.0], "British lands"]],
+    joseonkingdom: [[1446, [127.5, 37.0], "Joseon, then the Korean Empire"], [1910, [127.5, 37.0], "Japan"]],
+    hawaiiankingdom: [[1795, [-155.5, 19.6], "Hawaiian Kingdom"], [1795, [-159.5, 22.05], "Kaua‘i and Ni‘ihau"], [1898, [-155.5, 19.6], "United States"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

@@ -2873,5 +2873,383 @@ null,
 1070,
 34
 ]
+},
+{
+"id": "sweden-empire",
+"n": "Swedish Empire",
+"own": "Stormaktstiden",
+"years": [
+1611,
+1721
+],
+"caps": [
+[
+1611,
+"Stockholm"
+]
+],
+"gov": "Monarchy",
+"lang": "Swedish, Finnish, German, Estonian, Latvian",
+"rel": "Christianity (Lutheran)",
+"rose": "Gustavus Adolphus's army won land round the Baltic and in Germany.",
+"fell": "Karl XII lost to Russia at Poltava (1709); the peace of 1721 gave the Baltic coast to Russia.",
+"after": [
+"Kingdom of Sweden",
+"Russian Empire"
+],
+"peak": [
+990000,
+1700
+],
+"pol": [
+1407
+]
+},
+{
+"id": "netherlands-empire",
+"n": "Dutch Empire",
+"own": "Nederlandse koloniale rijk",
+"years": [
+1602,
+1975
+],
+"caps": [
+[
+1602,
+"Amsterdam, The Hague"
+]
+],
+"gov": "Republic with trading companies, then kingdom (1815)",
+"lang": "Dutch, Malay",
+"rel": "Christianity (Protestant); most subjects Muslim",
+"rose": "Dutch ships took the spice trade from Portugal after 1600.",
+"fell": "Indonesia won its independence in 1949; Suriname became independent in 1975.",
+"after": [
+"Indonesia",
+"Suriname",
+"Dutch Caribbean islands"
+],
+"peak": [
+2100000,
+1938
+],
+"pol": [
+338,
+339,
+989,
+336,
+337,
+340
+]
+},
+{
+"id": "maratha",
+"n": "Maratha Empire",
+"own": "मराठा साम्राज्य",
+"years": [
+1674,
+1818
+],
+"caps": [
+[
+1674,
+"Raigad"
+],
+[
+1698,
+"Satara"
+],
+[
+1728,
+"Pune"
+]
+],
+"gov": "Monarchy (chhatrapati); from the 1720s led by a chief minister, the Peshwa",
+"lang": "Marathi",
+"rel": "Hinduism",
+"rose": "Shivaji built a kingdom from hill forts and was crowned in 1674.",
+"fell": "Defeat at Panipat (1761), quarrels between its families, then three wars with Britain (to 1818).",
+"after": [
+"British India",
+"princely states such as Gwalior and Indore"
+],
+"peak": [
+2500000,
+1760
+],
+"pol": [
+913
+]
+},
+{
+"id": "durrani",
+"n": "Durrani Empire",
+"own": "د درانیانو واکمني",
+"years": [
+1747,
+1826
+],
+"caps": [
+[
+1747,
+"Kandahar"
+],
+[
+1776,
+"Kabul"
+]
+],
+"gov": "Monarchy (shah)",
+"lang": "Persian, Pashto",
+"rel": "Islam (Sunni)",
+"rose": "Ahmad Shah, one of Nader Shah's officers, was chosen king in 1747.",
+"fell": "His grandsons fought for the throne and the Sikhs took the Punjab, Kashmir and Peshawar.",
+"after": [
+"Emirate of Afghanistan",
+"Sikh Empire"
+],
+"peak": [
+null,
+1765
+],
+"pol": [
+335
+]
+},
+{
+"id": "sikh",
+"n": "Sikh Empire",
+"own": "ਸਰਕਾਰ-ਏ-ਖ਼ਾਲਸਾ",
+"years": [
+1799,
+1849
+],
+"caps": [
+[
+1799,
+"Lahore"
+]
+],
+"gov": "Monarchy (maharaja)",
+"lang": "Punjabi, Persian",
+"rel": "Sikhism; most subjects Muslim or Hindu",
+"rose": "Ranjit Singh took Lahore in 1799 and united the Sikh armies.",
+"fell": "Murders at court after his death in 1839, then two wars with Britain; annexed in 1849.",
+"after": [
+"British India",
+"Jammu and Kashmir"
+],
+"peak": [
+520000,
+1841
+],
+"pol": [
+1325
+]
+},
+{
+"id": "ashanti",
+"n": "Asante Empire",
+"own": "Asanteman",
+"years": [
+1701,
+1902
+],
+"caps": [
+[
+1701,
+"Kumasi"
+]
+],
+"gov": "Monarchy (Asantehene) with a council of chiefs",
+"lang": "Twi",
+"rel": "Akan religion",
+"rose": "Osei Tutu united the Asante towns and beat Denkyira in 1701.",
+"fell": "Five wars with Britain, which annexed it in 1902.",
+"after": [
+"British Gold Coast",
+"Ghana"
+],
+"peak": [
+250000,
+1820
+],
+"pol": [
+81
+],
+"check": true
+},
+{
+"id": "oyo",
+"n": "Oyo Empire",
+"own": "Ọ̀yọ́",
+"years": [
+1300,
+1835
+],
+"caps": [
+[
+1300,
+"Old Oyo (Oyo-Ile)"
+]
+],
+"gov": "Monarchy (alaafin), kept in check by a council",
+"lang": "Yoruba",
+"rel": "Yoruba religion (the orishas)",
+"rose": "Its cavalry won the savanna of today's western Nigeria and Benin in the 1600s.",
+"fell": "Fights between kings and council, a revolt at Ilorin and Fulani attacks; Old Oyo was left in about 1835.",
+"after": [
+"Ibadan",
+"Ilorin (Sokoto)",
+"Dahomey"
+],
+"peak": [
+150000,
+1780
+],
+"pol": [
+1032
+],
+"check": true
+},
+{
+"id": "sokoto",
+"n": "Sokoto Caliphate",
+"own": "Daular Usmaniyya",
+"years": [
+1804,
+1903
+],
+"caps": [
+[
+1809,
+"Sokoto"
+]
+],
+"gov": "Caliphate of more than 30 emirates",
+"lang": "Hausa, Fulfulde, Arabic",
+"rel": "Islam (Sunni)",
+"rose": "Usman dan Fodio's holy war overthrew the Hausa kings (1804–1808).",
+"fell": "Conquered by Britain in 1903; France and Germany took its edges.",
+"after": [
+"Northern Nigeria",
+"German Cameroon"
+],
+"peak": [
+400000,
+1837
+],
+"pol": [
+1338
+]
+},
+{
+"id": "zulu",
+"n": "Zulu Kingdom",
+"own": "KwaZulu",
+"years": [
+1816,
+1887
+],
+"caps": [
+[
+1816,
+"kwaBulawayo"
+],
+[
+1829,
+"uMgungundlovu"
+],
+[
+1873,
+"Ulundi"
+]
+],
+"gov": "Monarchy",
+"lang": "Zulu",
+"rel": "Zulu religion (honouring the ancestors)",
+"rose": "Shaka trained a new kind of army and united many peoples from 1816.",
+"fell": "Britain won the war of 1879 and annexed the kingdom in 1887.",
+"after": [
+"British Zululand",
+"Natal"
+],
+"peak": [
+null,
+1825
+],
+"pol": [
+1589
+],
+"check": true
+},
+{
+"id": "joseon",
+"n": "Joseon",
+"own": "조선 / 朝鮮",
+"years": [
+1392,
+1910
+],
+"caps": [
+[
+1392,
+"Kaesong"
+],
+[
+1394,
+"Hanyang (Seoul)"
+]
+],
+"gov": "Monarchy, run by scholar officials",
+"lang": "Korean, Classical Chinese",
+"rel": "Confucianism; Buddhism, shamanism",
+"rose": "General Yi Seong-gye overthrew the Goryeo dynasty in 1392.",
+"fell": "Opened by force in 1876; annexed by Japan in 1910.",
+"after": [
+"Korea under Japan"
+],
+"peak": [
+null,
+1445
+],
+"pol": [
+629,
+836
+]
+},
+{
+"id": "hawaii",
+"n": "Hawaiian Kingdom",
+"own": "Aupuni Mōʻī o Hawaiʻi",
+"years": [
+1795,
+1893
+],
+"caps": [
+[
+1795,
+"Lahaina"
+],
+[
+1845,
+"Honolulu"
+]
+],
+"gov": "Monarchy, with a constitution from 1840",
+"lang": "Hawaiian, English",
+"rel": "Hawaiian religion, then Christianity (from the 1820s)",
+"rose": "Kamehameha I conquered the islands with Western guns; Kaua‘i joined in 1810.",
+"fell": "Businessmen backed by US marines overthrew Queen Lili‘uokalani in 1893; annexed in 1898.",
+"after": [
+"Republic of Hawaii",
+"United States"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"noMap": true
 }
 ]
