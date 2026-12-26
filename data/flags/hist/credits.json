@@ -719,6 +719,30 @@
   "artist": "Original: Unknown Vector: SKopp",
   "what": "France"
  },
+ "fr-1789": {
+  "file": "Royal Standard of the King of France.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Royal_Standard_of_the_King_of_France.svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Sodacan",
+  "what": "the Kingdom of France, until 1790"
+ },
+ "fr-1790": {
+  "file": "Flag of France (1790–1794).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France_(1790%E2%80%931794).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Own work .",
+  "what": "France, 1790–1794"
+ },
+ "fr-1814": {
+  "file": "Flag of France (1814–1830).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_France_(1814%E2%80%931830).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "-Strogoff-",
+  "what": "the Kingdom of France, 1814–1830"
+ },
  "fry": {
   "file": "Flag of Serbia and Montenegro (1992–2006).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_(1992%E2%80%932006).svg",

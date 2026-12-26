@@ -860,6 +860,36 @@ T.run(async () => {
       T.eq("Serbia's flags beside the captions", [1882, 1918, 1945, 2006].map(flagsAt).join(" "), "rs-civil.webp yu-1918.webp yu-1946.webp rs.webp");
       await fits("Serbia"); TL.bar.setYear(2024);
     },
+    // France's: Napoleon's gains, Alsace lost twice, the occupation of 1940-1944 and the Saar in colours of their own
+    fr: async () => {
+      T.eq("France 1812", await label("fr", 1812), "1812 The empire at its widest: 130 departments, and Catalonia on paper"); await T.W(600);
+      const STRAS = [7.55, 48.5], AVIGNON = [5.1, 43.95], BARCA = [2.0, 41.7], SAVOY = [6.0, 45.55], TENDE = [7.59, 44.09], SAAR = [6.95, 49.35], GRENOBLE = [5.8, 45.1], LYON = [4.7, 45.7], LILLE = [3.1, 50.5];
+      const AM = "Alsace and Moselle", BLL = "Belgium, Liège and Luxembourg", TB = "Tende, La Brigue and the upper valleys", DP = "Dauphiné and Provence";
+      T.eq("France's legend shows its colours, and claimed land", $("tlLegend").textContent, "France thenOccupied, 1940–1944Run by FranceClaimedLost earlierToday");
+      T.eq("France 1800: a tap on Brussels's land", await cardAt(1800, [4.4, 50.8]), `${BLL} | Part of France in 1800`);
+      T.eq("France 1820: a tap on Brussels's land", await cardAt(1820, [4.4, 50.8]), `${BLL} | No longer France's in 1820`);
+      T.eq("France 1812: a tap on Hamburg's land", await cardAt(1812, [9.8, 53.4]), "The North Sea coast | Part of France in 1812");
+      T.eq("France 1812: a tap on Catalonia", await cardAt(1812, BARCA), "Catalonia | Claimed by France in 1812");
+      T.eq("France 1812: Catalonia is hatched", await drawnAt(1812, BARCA), "hatched");
+      T.eq("France 1795: a tap on Corsica, under Britain's king", await cardAt(1795, [9.0, 42.1]), "Corsica | No longer France's in 1795");
+      T.eq("France 1880: a tap on Alsace", await cardAt(1880, STRAS), `${AM} | No longer France's in 1880`);
+      T.eq("France 1920: a tap on Alsace", await cardAt(1920, STRAS), `${AM} | Part of France in 1920`);
+      T.eq("France 1942: a tap on Alsace", await cardAt(1942, STRAS), `${AM} | No longer France's in 1942`);
+      T.eq("France 1950: a tap on Alsace", await cardAt(1950, STRAS), `${AM} | Part of France in 1950`);
+      T.eq("France 1941: a tap on the north", await cardAt(1941, LILLE), "Northern and western France | Occupied by Germany in 1941");
+      T.eq("France 1941: a tap on Lyon's land, run from Vichy", await cardAt(1941, LYON), "Central and southern France | Part of France in 1941");
+      T.eq("France 1942: a tap on Grenoble's land", await cardAt(1942, GRENOBLE), `${DP} | Occupied by Italy, then Germany in 1942`);
+      T.eq("France 1950: a tap on Grenoble's land", await cardAt(1950, GRENOBLE), `${DP} | Part of France in 1950`);
+      T.eq("France 1830: a tap on Savoy", await cardAt(1830, SAVOY), "Western Savoy | No longer France's in 1830");
+      T.eq("France 1870: a tap on Savoy", await cardAt(1870, SAVOY), "Western Savoy | Part of France in 1870");
+      T.eq("France 1946: a tap on Tende, still Italy's", await cardAt(1946, TENDE), `${TB} | No longer France's in 1946`);
+      T.eq("France 1947: a tap on Tende", await cardAt(1947, TENDE), `${TB} | Part of France in 1947`);
+      T.eq("France 1950: a tap on the Saar", await cardAt(1950, SAAR), "Saarbrücken | Under French protection in 1950");
+      T.eq("France 1960: a tap on the Saar", await cardAt(1960, SAAR), "Saarbrücken | No longer under French protection in 1960");
+      T.eq("France: Avignon from 1791", [1790, 1791].map(y => pieceAt(y, AVIGNON)).join(" / "), "(none) / Avignon and the Comtat Venaissin");
+      T.eq("France's flags beside the captions", [1789, 1791, 1794, 1814, 1830].map(flagsAt).join(" "), "fr-1789.webp fr-1790.webp fr.webp fr-1814.webp fr.webp");
+      await fits("France"); TL.bar.setYear(2024);
+    },
     // Kenya's seven regions of 1963, which became provinces, and the 47 counties of 2013
     ke: async () => {
       T.eq("Kenya 1964", await label("ke", 1964), "1964 A republic. The regions soon lose their powers, and become provinces");

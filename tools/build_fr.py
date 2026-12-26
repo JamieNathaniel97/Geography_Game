@@ -27,6 +27,9 @@ from detail import build_detail, polygonal, lines_only  # noqa: E402
 
 SIMPLIFY = 0.005
 WINDOW = (-7.5, 40.0, 12.0, 53.5)       # metropolitan France and Corsica with their neighbours
+WIDE = (-13.0, 34.0, 20.0, 60.5)        # the grey land round them, plainer: for its timeline (Napoleon's empire, to Rome and Lübeck: tools/timelines/fr.py), and so
+                                        # that a tall phone never shows where the neighbours were cut off
+FAR, FAR_ISLE = 0.035, 0.012            # (beyond WINDOW, as tools/build_country.py does it: degrees, and the smallest island in square degrees)
 DETAIL = (-5.5, 41.2, 10.0, 51.2)       # where the high-resolution shoreline is used
 # code: (English name, capital, other names)
 REGIONS = {
@@ -94,6 +97,17 @@ def shapes():
     geo = shapely.coverage_clean([areas[k] for k in keys], gap_width=0.002, snapping_distance=0.0001)
     geo = shapely.coverage_simplify([polygonal(g) for g in geo], SIMPLIFY)
     geo = {k: polygonal(shapely.set_precision(polygonal(g), 0.001)) for k, g in zip(keys, geo)}
+    wide = box(*WIDE)
+    around = {"T-" + r["ADM0_A3"]: r for _, r in a0[a0.intersects(wide)].iterrows() if r["ADM0_A3"] != "FRA"}
+    plain = shapely.coverage_clean([polygonal(polygonal(r.geometry).intersection(wide)) for r in around.values()], gap_width=0.002, snapping_distance=0.0001)
+    plain = shapely.coverage_simplify([polygonal(g) for g in plain], FAR)
+    for (k, r), g in zip(around.items(), plain):  # (the two meet on WINDOW's straight edges)
+        g = polygonal(polygonal(g).difference(win))
+        g = [q for q in getattr(g, "geoms", [g]) if q.area > FAR_ISLE or (q.area > 0 and k in geo and q.distance(win) < 1e-6)]
+        if g:
+            geo[k] = polygonal(shapely.set_precision(polygonal(unary_union(([geo[k]] if k in geo else []) + g)), 0.001))
+            names[k] = r["NAME"]
+    keys = list(geo)
     borders = []
     for i, a in enumerate(keys):
         for b in keys[i + 1:]:
@@ -102,7 +116,7 @@ def shapes():
                 continue
             borders += lines_only(geo[a].boundary.intersection(geo[b].boundary))
     bu = unary_union(borders)
-    coast = lines_only(unary_union([g.boundary for g in geo.values()]).difference(bu.buffer(1e-7)).difference(win.exterior.buffer(0.01)))
+    coast = lines_only(unary_union([g.boundary for g in geo.values()]).difference(bu.buffer(1e-7)).difference(wide.exterior.buffer(0.01)))
     merged = lambda ls: linemerge(ls) if ls else MultiLineString([])
     detail = build_detail(areas, "fr", DETAIL)
     out = {"type": "FeatureCollection",

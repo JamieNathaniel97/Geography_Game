@@ -846,6 +846,24 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/fr-1789.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fr-1790.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/fr-1814.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/fr.webp": {
   "sources": [
    "commons"
@@ -2930,6 +2948,23 @@
  },
  "data/timelines/fi.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/fr.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/france.json": {
+  "sources": [
+   "cliopatria",
+   "geoboundaries",
    "naturalearth",
    "own"
   ],

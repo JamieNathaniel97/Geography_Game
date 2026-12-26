@@ -26,6 +26,9 @@ FLAGS = {
     # ---- the Allies
     "uk": ("Flag of the United Kingdom.svg", "the United Kingdom (the Union Flag)"),
     "fr": ("Flag of France.svg", "France"),
+    "fr-1789": ("Royal Standard of the King of France.svg", "the Kingdom of France, until 1790"),
+    "fr-1790": ("Flag of France (1790–1794).svg", "France, 1790–1794"),
+    "fr-1814": ("Flag of France (1814–1830).svg", "the Kingdom of France, 1814–1830"),
     "su-1936": ("Flag of the Soviet Union (1936 – 1955).svg", "the Soviet Union, 1936–1955"),
     "su": ("Flag of the Soviet Union.svg", "the Soviet Union, 1955–1991"),
     "us-1777": ("Flag of the United States (1777–1795).svg", "the United States, 13 stars (1777–1795)"),

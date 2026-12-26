@@ -2030,6 +2030,26 @@ Two halves, with a buffer zone between
 The north declares itself a state
 A vote to join up fails; Cyprus in the EU
 """,
+    "france": """
+The Bastille falls
+Avignon joins France
+A republic; the king is executed
+The Terror, and war in the west
+France reaches the Rhine
+Napoleon crowns himself emperor
+The empire at its height
+Waterloo; the kings return
+All men vote; a new Napoleon
+Savoy and Nice join
+Sedan; Alsace is lost
+The Paris Commune
+The Marne, and the trenches
+Alsace and Lorraine come back
+Defeat, and rule from Vichy
+Jews deported; the south occupied
+The Allies land; Paris is free
+Tende, and today's borders
+""",
     "belgiumluxembourg": """
 One kingdom, under a Dutch king
 Belgium breaks away

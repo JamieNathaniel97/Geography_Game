@@ -857,6 +857,16 @@ batches, by searching the articles for each fact; not every word on every holder
 - **Brazil:** the captaincies of 1534 are "on paper", and its cards say that "much of the land was still its Indigenous peoples'". Slavery is in two captions (1850, 1889).
 - **Australia:** "Britain claims the east as New South Wales" (1788); the key says "Not yet claimed by Britain"; and its cards, New Guinea's too, end: "These borders were drawn on paper, without asking the peoples who already lived there."
 - **Venezuela:** its claim to Guyana's Essequibo isn't in the timeline, which only follows its own states. The game's dispute layer shows it, as before.
+- **France: shelved in November, so built last and flagged, as Timelines.md asks.** It has two: a story, and its borders on its own map. To read before release:
+  - **The deportation of the Jews.** The story says: "From 1942 some 76,000 Jews are sent to death camps, many arrested by French police. Very few live." The map says: "of 76,000 Jews deported by 1944, few survive". Sources give 75,000 or 76,000, of whom about
+    73,500 were murdered. Not told, for want of room: about three in four of the Jews in France survived.
+  - **Pétain's government** "works with Hitler". Its half of France is orange in the story, "Run from Vichy"; on the map it stays France's until November 1942.
+  - **Alsace and Moselle in 1940–1944 are shown as Germany's,** not as occupied. Germany took them over without a treaty, so France and the Allies never accepted it.
+  - **The votes of 1860:** "Both vote to join, but in Savoy few places offer a 'no' paper."
+  - **The Terror** ("over 16,000 people" sentenced to death by courts; an estimated 10,000 to 20,000 more were killed without a trial or died in prison), **the Vendée** ("more than 100,000, on both sides"; the range is 117,000 to 450,000, and whether it was genocide is argued over: the story doesn't say) and
+    **the Commune** ("an estimated 10,000 to 15,000"; one estimate from 1876, never confirmed, says 20,000).
+  - **Algeria and the colonies aren't on either map.** A note on both says that France ran Algeria as part of itself. Its war is in the story of Algeria and Tunisia.
+  - **Corsica** "breaks away for two years, under Britain's king" (1794–1796).
 
 ## Decisions to check
 
@@ -3284,3 +3294,12 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **Venezuela's states come back in 1899,** after the "eight large states" of 1881. The smallest federal territories (Colón, Goajira and others) aren't drawn.
   - **Australia:** New South Wales once had two thirds of the map, and the other colonies were cut out of it. New Guinea's south-east (1902) and north-east (1914) are shown until 1975, as "Run by Australia". North Australia, a colony planned in 1846, is shown for that year only.
     *Alternative:* the old one, each state filling in as it was founded.
+- **31, the last:** France, as a story on the time machine's map (1789–1947) and as "How France's borders changed" on its own map (1789 to today).
+- **Decisions to check, France:**
+  - **It starts in 1789,** with the Revolution, not with the medieval kingdom. Today's outline is nearly that of 1789, plus Savoy, Nice, Avignon and a few small lands.
+  - **France's map now fills a tall phone.** Its neighbours used to be cut off in straight lines at the edges. France itself hasn't moved. The wider view brings in two disputes, Olivenza and Ceuta. This changes a map that's already live.
+  - **Napoleon's empire runs off the first view** at Rome and Hamburg; the map zooms out to it once, on the first step. The Illyrian Provinces (today's Slovenia and Croatia's coast) count as France's.
+  - **Catalonia is hatched, "Claimed by France", in 1812–1814:** it was cut into French departments on paper, but never fully joined.
+  - **The Saar of 1947–1957 has a colour of its own,** "Run by France", as it was never part of France.
+  - **Drawn by hand, roughly:** the borders of 1814, the Pope's land and the small lords' lands (from today's communes), the rebel west of 1793, what Germany still held in October 1944, and the land Italy gave up in 1947 (549 km² here, 560 km² in the sources).
+  - **The First World War's front is only in the story.** On its own map a piece of land can have one occupation, and the Second World War's is the one shown.
