@@ -96,8 +96,9 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       *All 43 done on 2026-12-25 (the user: "start T3"). Not live, and not yet seen by the user: see "T3" in the review.*
 - [x] **T4 World stories 1–24** (Timelines.md list). Commit every 5.
       *All 24 done on 2026-12-25 (the user: "start T4"). Not live, and not yet seen by the user: see "T4" in the review.*
-- [ ] **T5 New empires (~70)**: a card in `tools/empires_facts.py`, with the same fields as the existing 43 (checked,
+- [x] **T5 New empires (~70)**: a card in `tools/empires_facts.py`, with the same fields as the existing 43 (checked,
       rule 5), a Cliopatria link where one exists, and a story. Commit every 10.
+      *All 65 done on 2026-12-26 (the user: "start t5"). Not live, and not yet seen by the user: see "T5" in the review.*
 - [ ] **T6 Priority 3 country timelines**, plus the extensions to the existing US, Brazil and Australia ones. Commit
       every 5.
 - [ ] **T7 War stories with moving front lines** (Empires_and_wars.md T3, "Featured war stories", about 30 wars across

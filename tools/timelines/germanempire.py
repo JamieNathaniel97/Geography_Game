@@ -1,0 +1,89 @@
+"""Prussia and the German Empire, 1701–1918 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
+
+Shapes: Cliopatria's Kingdom of Prussia, North German Confederation, German Empire and German Africa (states 797, 1005, 472, 469), Habsburg Monarchy,
+Austria and Austria-Hungary, Poland-Lithuania and the Russian Empire; Prussia in 1807 and 1815 as in the stories of Napoleon and of Germany.
+
+Facts: English Wikipedia, in my own words: "Kingdom of Prussia", "Prussia" (abolished in 1947), "German Empire" (18 January 1871), "German colonial
+empire" (third largest; the Herero and Nama genocide, 1904–1908; Maji Maji), "Herero and Nama genocide" (deaths: 40,000 to 80,000 Herero and 10,000
+Nama; Germany called it genocide in 2021).
+"""
+import functools
+
+import shapely
+
+import tlkit
+from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+
+TITLE = "Prussia and the German Empire, 1701–1918"
+KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["german-empire"]
+MIN, MAX = 1701, 1919
+CREDIT = _CREDIT
+NOTE = "Borders are approximate."
+
+HOLDERS = {
+    "prussia": {"n": "Prussia", "short": "Prussia", "col": "#7d6bb0", "years": "1701–1871", "cap": "Berlin"},
+    "germany": {"n": "German Empire", "short": "German Empire", "col": "#7d6bb0", "years": "1871–1918", "cap": "Berlin",
+        "note": "Led by Prussia: its king was the German emperor."},
+    "north": {"n": "North German Confederation", "short": "North Germany", "col": "#7d6bb0", "years": "1867–1871", "cap": "Berlin",
+        "note": "German states joined under Prussia."},
+    "austria": {"n": "Austria", "short": "Austria", "col": "#d9b13a", "cap": "Vienna",
+        "note": "The Habsburgs' lands; Austria-Hungary from 1867."},
+    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw"},
+    "russia": {"n": "Russian Empire", "short": "Russia", "col": "#4f9a6a", "cap": "St Petersburg"},
+}
+
+
+@functools.cache
+def pieces():
+    s = lambda y, *nos: states(*[(n, y) for n in nos])
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
+    import importlib
+    from shapely.geometry import shape
+    holds = lambda f, y: next((h[2] for h in f["properties"]["held"] if h[0] <= y and (h[1] is None or y < h[1])), None)
+    old = lambda y: tlkit.union(*[tlkit.polygonal(shape(f["geometry"]).buffer(0)) for f in importlib.import_module("timelines.napoleon").pieces() if holds(f, y) == "prussia"])
+    P07, P15 = old(1808), old(1815.9)
+    eur = lambda y, no: within(s(y, no), 10, 40, 45, 70)
+    LATE = within(s(1913, 472), 5, 46, 24, 56)
+    return cells([
+        (1701, {"prussia": s(1703, 797), "austria": s(1703, 524), "poland": cut(s(1703, 1070), s(1703, 797))}),
+        (1740, {"prussia": s(1746, 797), "austria": cut(s(1746, 524), s(1746, 797)), "poland": cut(s(1746, 1070), s(1746, 797))}),
+        (1795, {"prussia": s(1796, 797), "austria": cut(s(1796, 524), s(1796, 797)), "russia": cut(eur(1796, 1260), s(1796, 797))}),
+        (1807, {"prussia": P07, "austria": cut(s(1808, 90), P07), "russia": cut(eur(1807, 1260), P07)}),
+        (1815, {"prussia": P15, "austria": cut(s(1816, 90), P15), "russia": cut(eur(1816, 1260), P15)}),
+        (1866, {"north": s(1868, 1005), "austria": cut(s(1868, 89), s(1868, 1005)), "russia": cut(eur(1868, 1260), s(1868, 1005))}),
+        (1871, {"germany": s(1873, 472), "austria": cut(s(1873, 89), s(1873, 472)), "russia": cut(eur(1873, 1260), s(1873, 472))}),
+        (1884, {"germany": tlkit.union(s(1895, 472), s(1895, 469)), "austria": cut(s(1895, 89), s(1895, 472)), "russia": cut(eur(1895, 1260), s(1895, 472))}),
+        (1904, {"germany": tlkit.union(s(1905, 472), s(1905, 469)), "austria": cut(s(1905, 89), s(1905, 472)), "russia": cut(eur(1905, 1260), s(1905, 472))}),
+        (1914, {"germany": tlkit.union(s(1913, 472), s(1913, 469)), "austria": cut(s(1913, 89), s(1913, 472)), "russia": cut(eur(1913, 1260), s(1913, 472))}),
+        (1918.86, {"germany": LATE}),
+    ], HOLDERS)
+
+
+V = tlkit.view
+V_ALL = V(3, 44, 27, 58)
+V_AF = V(-22, -32, 54, 58)
+STOPS = [
+    stop(1701, "In 1701 the ruler of Brandenburg crowns himself king at Königsberg. His kingdom, Prussia, is a string of scattered lands.", V_ALL,
+         [("star", 20.51, 54.71, "Königsberg"), ("capital", 13.4, 52.52, "Berlin")]),
+    stop(1740, "In 1740 Frederick the Great, king for a few months, takes rich Silesia from Austria. Prussia is a great power now.", V_ALL,
+         [("battle", 17.03, 51.11, "Silesia")]),
+    stop(1795, "Prussia, Russia and Austria share out all of Poland between them, in 1772, 1793 and 1795.", V_ALL,
+         [("city", 21.01, 52.23, "Warsaw")]),
+    stop(1807, "Napoleon beats Prussia in 1806, and takes half of it in 1807. It frees its peasants, and makes a new army.", V_ALL,
+         [battle("Battle of Jena–Auerstedt", "Jena")]),
+    stop(1815, "At the peace of 1815 it gets land on the Rhine. Soon it has coal, steel and railways there.", V_ALL,
+         [("city", 6.96, 50.94, "Cologne")]),
+    stop(1866, "Its minister Bismarck wants a Germany led by Prussia. In 1866 it beats Austria in seven weeks, and joins the north together.", V_ALL,
+         [("battle", 15.75, 50.25, "Königgrätz")]),
+    stop(1871, "Then it beats France. In January 1871, in the palace of Versailles, King Wilhelm becomes German emperor.", V_ALL,
+         [battle("Battle of Sedan", "Sedan"), ("capital", 13.4, 52.52, "Berlin")]),
+    stop(1884, "From 1884 Germany takes colonies in Africa and the Pacific. It soon has the third-largest colonial empire.", V_AF,
+         [("city", 11.5, 3.87, "Yaoundé"), ("city", 17.08, -22.57, "Windhoek"), ("city", 39.28, -6.82, "Dar es Salaam")]),
+    stop(1904, "The Herero rise up in South West Africa in 1904. German troops drive them into the desert, and kill most of them. In 2021 Germany called it genocide.", V_AF,
+         [("battle", 17.25, -20.5, "Waterberg")]),
+    stop(1914, "In 1914 it backs Austria-Hungary against Serbia, and invades Belgium and France. The First World War has begun.", V_ALL,
+         [("battle", 4.35, 50.85, "Brussels")]),
+    stop(1918.86, "Two million German soldiers die. In November 1918 sailors and workers rebel, the emperor flees, and Germany is a republic.", V_ALL,
+         [("capital", 13.4, 52.52, "Berlin")]),
+]

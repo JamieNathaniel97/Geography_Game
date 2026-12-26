@@ -13,7 +13,7 @@ import tlkit
 from worldstory import cells, route, states, stop
 
 TITLE = "Napoleon's Europe, 1799–1815"
-KIND, MAP, GROUP, SUBJECTS = "story", "world", "world", []
+KIND, MAP, GROUP, SUBJECTS = "story", "world", "world", ["napoleon"]
 MIN, MAX = 1799, 1816
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and the app's world map; approximate."
 NOTE = "Borders are approximate."

@@ -1,7 +1,7 @@
 // Games on the time machine's map (Empires_and_wars.md, T5): Find the empire (T5d), Who's at war? (T5a) and Pick the
 // sides (T5b). Each runs inside the time machine (js/timemachine.js, setGame): it sets the year, colours the states it
 // asks about, hides the names and takes the taps; the slider is hidden while it plays. The wars' sides as the map's own
-// states come from data/history/war-sides.json (tools/build_war_sides.py); the empires from data/empires.json (the 43
+// states come from data/history/war-sides.json (tools/build_war_sides.py); the empires from data/empires.json (the 108
 // featured ones) and the map's biggest states.
 (function () {
   const GG = (window.GG = window.GG || {});

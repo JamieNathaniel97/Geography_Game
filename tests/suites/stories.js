@@ -180,6 +180,17 @@ T.run(async () => {
     zulukingdom: [[1825, [31.3, -28.0], "Zulu Kingdom"], [1887, [31.3, -28.0], "British lands"]],
     joseonkingdom: [[1446, [127.5, 37.0], "Joseon, then the Korean Empire"], [1910, [127.5, 37.0], "Japan"]],
     hawaiiankingdom: [[1795, [-155.5, 19.6], "Hawaiian Kingdom"], [1795, [-159.5, 22.05], "Kaua‘i and Ni‘ihau"], [1898, [-155.5, 19.6], "United States"]],
+    germanempire: [[1701, [13.4, 52.6], "Prussia"], [1871, [11.5, 48.5], "German Empire"], [1904, [17.0, -23.0], "German Empire"]],
+    italianempire: [[1896, [38.7, 9.5], "Ethiopia"], [1936, [38.7, 9.5], "Italy and its colonies"], [1930, [15.0, 29.0], "Italy and its colonies"]],
+    belgianempire: [[1895, [23.0, -2.0], "Congo Free State, King Leopold's own"], [1945, [23.0, -2.0], "Belgium and its colonies"]],
+    grancolombia: [[1828, [-73.5, 5.5], "Gran Colombia"], [1830.5, [-66.0, 8.5], "Venezuela"]],
+    brazilempire: [[1808, [-48.0, -14.0], "Portuguese Brazil"], [1831, [-48.0, -14.0], "Empire of Brazil"], [1831, [-56.0, -33.0], "Uruguay"]],
+    nazigermany: [[1933.1, [10.5, 51.0], "Nazi Germany"], [1942.7, [21.5, 52.0], "Occupied by Nazi Germany"], [1945.36, [10.5, 51.0], "Occupied by the Allies"]],
+    mayacities: [[700, [-89.6, 17.2], "Maya cities"], [1697, [-89.0, 20.0], "Spanish Empire"]],
+    tiwanakuempire: [[800, [-68.6, -16.5], "Tiwanaku"]],
+    wariempire: [[850, [-74.2, -13.0], "Wari Empire"]],
+    toltecempire: [[950, [-99.2, 20.1], "Toltec lands"], [1500, [-99.0, 19.3], "Aztec Empire"]],
+    haudenosaunee: [[1450, [-76.2, 42.9], "Haudenosaunee Confederacy"], [1794, [-75.5, 41.5], "United States"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

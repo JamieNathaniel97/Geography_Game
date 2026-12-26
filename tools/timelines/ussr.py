@@ -94,7 +94,7 @@ TITLE = "The Soviet Union, 1922–1991"
 KIND = "story"
 MAP = "world"
 GROUP = "country"
-SUBJECTS = ["RUS", "UKR", "BLR", "MDA", "EST", "LVA", "LTU", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK"]
+SUBJECTS = ["RUS", "UKR", "BLR", "MDA", "EST", "LVA", "LTU", "GEO", "ARM", "AZE", "KAZ", "UZB", "TKM", "KGZ", "TJK", "soviet"]  # (the last one: the empire's card)
 # (the Kurils were Japan's until 1945: tools/storycoast.py)
 ISLANDS = {(145.3, 43.3, 149.3, 45.75): "the-southern-kuril-islands-iturup-kunashir-shikotan-and-the-habomai-islands-1",
            (149.3, 45.5, 156.6, 51.0): "the-kuril-islands-1"}
@@ -348,7 +348,7 @@ def _cut(whole, parts):
 @functools.cache
 def regions():
     """{(country, region): shape}: the countries cut along the borders that changed."""
-    C = {a3: tlkit.country(a3) for a3 in SUBJECTS + ["POL"]}
+    C = {a3: tlkit.country(a3) for a3 in [x for x in SUBJECTS if x.isupper()] + ["POL"]}
     a1 = tlkit.admin1
     fin39, fin40, fin42 = (tlkit.polity(1194, y) for y in (1939, 1940, 1942))
     pol38 = tlkit.polity(1301, 1938)

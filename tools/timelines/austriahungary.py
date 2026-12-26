@@ -66,7 +66,7 @@ TITLE = "Austria and Hungary, 1867–1955"
 KIND = "story"
 MAP = "world"
 GROUP = "country"
-SUBJECTS = ["AUT", "HUN"]
+SUBJECTS = ["AUT", "HUN", "austria-hungary"]  # (the last one: the empire's card)
 # (Krk and Rab were Austria's, as part of Istria and Dalmatia, though Hungary's coast is as near: tools/storycoast.py)
 ISLANDS = {(14.4, 44.93, 14.85, 45.27): ["cis", "lost_scs"], (14.6, 44.68, 14.88, 44.87): ["cis", "lost_scs"]}
 MIN, MAX = 1867, 1955

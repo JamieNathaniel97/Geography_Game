@@ -1234,6 +1234,114 @@ A constitution at gunpoint
 The queen is overthrown
 The United States takes over
 """,
+    "germanempire": """
+A king crowns himself
+Frederick takes Silesia
+Poland is shared out
+Napoleon takes half
+Land on the Rhine
+Austria beaten in seven weeks
+An emperor at Versailles
+Colonies in Africa
+Genocide of the Herero and Nama
+Into the First World War
+The emperor flees
+""",
+    "italianempire": """
+One small port
+A treaty in two languages
+Ethiopia wins at Adwa
+The first bombs from planes
+Camps in the desert
+Poison gas in Ethiopia
+Into the war with Hitler
+The empire is lost
+Ten more years in Somalia
+Somalia is free
+""",
+    "belgianempire": """
+A colony for one man
+Rubber and terror
+The king has to give it up
+Rwanda and Burundi
+Uranium for the first bombs
+Lumumba
+A king's regrets
+""",
+    "grancolombia": """
+Over the icy Andes
+Victory at Carabobo
+A battle on a volcano
+A country named after him
+The liberator as dictator
+Bolívar dies
+One flag, three countries
+""",
+    "brazilempire": """
+A king comes to Rio
+A prince declares freedom
+An emperor aged five
+Coffee and slavery
+War with Paraguay
+Slavery ends at last
+The emperor is sent away
+""",
+    "nazigermany": """
+The end of democracy
+Laws against Jewish people
+Synagogues burn
+The invasion of Poland
+France falls
+Murder in the east
+The Holocaust
+Stalingrad
+D-Day
+Defeat, and a trial
+""",
+    "mayacities": """
+Pyramids in the forest
+Writing, and a zero
+Two great rivals
+Millions of people
+The cities empty
+A snake made of light
+A city behind a wall
+Only four books are left
+The last free city
+Six million Maya today
+""",
+    "tiwanakuempire": """
+A holy city in the sky
+Fields that beat the frost
+The Gate of the Sun
+The city empties
+Where the world began
+""",
+    "wariempire": """
+A city in the mountains
+Terraces and planned towns
+Roads and knotted strings
+A last feast at the brewery
+What the Inca learned
+""",
+    "toltecempire": """
+After Teotihuacan
+The stone warriors
+Twins, 1,100 km apart
+The palace burns
+Heroes of the Aztecs
+""",
+    "haudenosaunee": """
+The Peacemaker
+Clan mothers choose the chiefs
+The beaver wars
+As far as Illinois
+The Great Peace of Montreal
+Six nations
+Washington burns 40 towns
+A treaty that still holds
+Still a nation
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

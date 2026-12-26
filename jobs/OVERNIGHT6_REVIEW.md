@@ -775,6 +775,18 @@ batches, by searching the articles for each fact; not every word on every holder
   note says that "Reconquista" is a modern word.
 - **Living politics:** NATO's growth, with both sides' reasons; Brexit; women's right to vote in Saudi Arabia and Afghanistan; Black Americans and Aboriginal Australians kept from voting until 1965 and 1962.
 
+**T5, the 62 new empire stories (2026-12-26): not yet seen by the user.** The same rule applies ("as long as it is accurate"). The ones to look at:
+
+- **Mass killing and persecution:** the Holocaust and three million Soviet prisoners of war (Nazi Germany); the Herero and Nama genocide (German Empire: "Germany called it genocide" in 2021);
+  Leopold's Congo ("falls by between one and ten million", as the estimates run from 1.2 to 10 million); the camps of Cyrenaica and the poison gas in Ethiopia (Italy); the Banda Islands, 1621
+  (Dutch); the burning of 40 Haudenosaunee towns, 1779; the Mongols' and Timur's massacres.
+- **Slavery:** the Dutch, Asante, Oyo, Sokoto, Kanem–Bornu and Brazilian stories, and Joseon Korea.
+- **Land still argued over:** Kashmir (Sikh Empire: "India and Pakistan both claim Kashmir today"), Tibet, Kosovo (Serbian Empire), Eritrea (Italy).
+- **Whose history it is:** Kyivan Rus' (its spelling, and that Ukraine, Russia and Belarus all look back to it); Great Zimbabwe (white Rhodesia's denial that Africans built it); the first
+  caliphs and the Sunni–Shia split; how far Shaka caused the wars of his time ("is debated").
+- **Taken by force or trick:** Hawaii ("businessmen overthrow her, with US marines on shore"); the Asante gold in London museums; the Koh-i-Noor; Queen Min of Korea; Lumumba "murdered, with Belgian help".
+- **The swastika flag** is on Nazi Germany's card with its dates and a note, as Timelines.md asks.
+
 ## Decisions to check
 
 - **T3, the empire stories: Cliopatria's shapes, corrected where they were plainly wrong.** Each story's file in
@@ -3049,3 +3061,25 @@ Britain's, is 279 KB (the limit was 300).
 - **Test results (the everyday set, all suites, 2026-12-25/26):** 3,287 passed, 6 failed. One was real: markers in the Pacific story past 180 degrees, put right, and the whole `timelines` suite then
   passes (637). The other five were speed limits missed while several pages ran at once: `pangea`, `perf` and `timing` (every story's drawing times) each pass run alone.
 - **Not done:** none has been seen on a phone, and the offline cache's version isn't bumped (that belongs to a release).
+
+### T5 New empires (2026-12-26)
+
+- **65 new cards, 108 empires in all, and 62 new stories,** in six commits. On the branch `overnight6` only: not pushed, not live, not yet seen by the user.
+  1. Hittites, Old and Neo-Babylonian, Kush, Carthage, Macedon, Seleucids, Ptolemies, Xiongnu, Qin
+  2. Rashidun, Göktürks, Tibet, Aksum, Bulgaria, Kyivan Rus', Fatimids, Ayyubids, Mamluks, Almoravids
+  3. Almohads, Delhi, Chola, Song, Liao, Jin (Jurchen), Yuan, Golden Horde, Ilkhanate, Chagatai
+  4. Serbia, Angevins, Cnut's North Sea Empire, Venice, Majapahit, Kanem–Bornu, Great Zimbabwe and Mutapa, Vijayanagara, Ayutthaya, Poland–Lithuania
+  5. Sweden, the Dutch, Marathas, Durrani, Sikhs, Asante, Oyo, Sokoto, Zulu, Joseon, Hawaii
+  6. Prussia and the German Empire, Italy, Belgium, Gran Colombia, Brazil, Nazi Germany, the Maya cities, Tiwanaku, Wari, Toltecs, Haudenosaunee; cards only for Napoleon, Austria-Hungary and the Soviet Union
+- **The time machine picks the card that fits the date** when one state belongs to two empires (js/timemachine.js, `empireAt`).
+- **Decisions to check:**
+  - **Napoleon, Austria-Hungary and the Soviet Union have a new card but no new story:** the cards open the stories already made ("Napoleon's Europe", "Austria and Hungary", "The Soviet Union"). The
+    alternative is an empire story of each, much the same as those. The file check in tests/run.py now counts them.
+  - **Prussia and the German Empire share one card and one story.** The alternative is two.
+  - **Not on the time machine's map** (Cliopatria has no shape): Great Zimbabwe and Mutapa, Hawaii, Tiwanaku and Wari. Their stories use areas drawn roughly by hand, or the app's own islands.
+  - **Other parts drawn by hand, roughly:** old Kanem, the Jurchen homeland, Shivaji's hills, the first Durrani lands, the lands that paid Asante, the Maya highlands after 869, Tula's surroundings, and the free
+    parts of Gran Colombia in 1819–1821.
+  - **Nazi Germany's own colour is its land of 1939.** All it took later is a lighter, striped shade, also what it annexed, such as western Poland and Alsace. Its allies share one colour.
+  - **Names:** "Asante", not "Ashanti"; "Haudenosaunee", with "Iroquois" in the note; "Kyivan Rus'"; "Joseon, then the Korean Empire".
+  - **The Maya, Haudenosaunee and Hawaiian stories go on after the state ended,** to say that the people are still here.
+- **Known limits:** the captions' main claims were checked against saved English Wikipedia articles, by searching them; not every word on every card. Peak sizes come from "List of largest empires", and are left out where it has none.

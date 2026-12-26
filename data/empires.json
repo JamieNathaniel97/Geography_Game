@@ -3251,5 +3251,462 @@ null
 ],
 "pol": [],
 "noMap": true
+},
+{
+"id": "german-empire",
+"n": "Prussia and the German Empire",
+"own": "Königreich Preußen / Deutsches Reich",
+"years": [
+1701,
+1918
+],
+"caps": [
+[
+1701,
+"Berlin"
+]
+],
+"gov": "Monarchy; from 1871 an empire with an elected parliament",
+"lang": "German, Polish",
+"rel": "Christianity (Protestant, Catholic)",
+"rose": "Prussia's army made it a great power; Bismarck's wars joined Germany under it by 1871.",
+"fell": "Defeat in the First World War and revolution in November 1918.",
+"after": [
+"Weimar Republic",
+"Poland",
+"British, French, Belgian and Japanese mandates"
+],
+"peak": [
+3500000,
+1912
+],
+"pol": [
+797,
+1005,
+472,
+469
+]
+},
+{
+"id": "italy-empire",
+"n": "Italian colonial empire",
+"own": "Impero coloniale italiano",
+"years": [
+1882,
+1960
+],
+"caps": [
+[
+1882,
+"Rome"
+]
+],
+"gov": "Colonies of a kingdom; a dictatorship under Mussolini (1922–1943)",
+"lang": "Italian, Arabic, Amharic, Tigrinya, Somali",
+"rel": "Christianity (Catholic); most subjects Muslim or Ethiopian Orthodox",
+"rose": "Italy took Eritrea and Somalia by 1890, Libya in 1911 and Ethiopia in 1936.",
+"fell": "Lost in the Second World War (1941–1943); Somalia was a UN trust territory until 1960.",
+"after": [
+"Ethiopia",
+"Libya",
+"Somalia"
+],
+"peak": [
+3800000,
+1938
+],
+"pol": [
+594
+]
+},
+{
+"id": "belgium-empire",
+"n": "Belgian colonial empire",
+"own": "Belgische koloniale rijk / Empire colonial belge",
+"years": [
+1885,
+1962
+],
+"caps": [
+[
+1885,
+"Brussels"
+]
+],
+"gov": "First the king's own property (1885–1908), then colonies of Belgium",
+"lang": "French, Dutch; Lingala, Swahili, Kikongo, Tshiluba",
+"rel": "Christianity (Catholic); African religions",
+"rose": "King Leopold II got the Congo at the Berlin conference of 1884–1885.",
+"fell": "The Congo became independent in 1960, Rwanda and Burundi in 1962.",
+"after": [
+"DR Congo",
+"Rwanda",
+"Burundi"
+],
+"peak": [
+2470000,
+1925
+],
+"pol": [
+112
+]
+},
+{
+"id": "gran-colombia",
+"n": "Gran Colombia",
+"own": "República de Colombia",
+"years": [
+1819,
+1831
+],
+"caps": [
+[
+1819,
+"Bogotá"
+]
+],
+"gov": "Republic",
+"lang": "Spanish",
+"rel": "Christianity (Catholic)",
+"rose": "Simón Bolívar's armies freed the north of South America from Spain (1819–1822).",
+"fell": "Its regions pulled apart; Venezuela and Ecuador left in 1830.",
+"after": [
+"Colombia (with Panama)",
+"Venezuela",
+"Ecuador"
+],
+"peak": [
+2500000,
+1826
+],
+"pol": [
+491
+],
+"check": true
+},
+{
+"id": "brazil-empire",
+"n": "Empire of Brazil",
+"own": "Império do Brasil",
+"years": [
+1822,
+1889
+],
+"caps": [
+[
+1822,
+"Rio de Janeiro"
+]
+],
+"gov": "Monarchy with an elected parliament",
+"lang": "Portuguese",
+"rel": "Christianity (Catholic)",
+"rose": "Prince Pedro of Portugal declared Brazil independent in 1822.",
+"fell": "The army overthrew Pedro II in 1889, a year after slavery ended.",
+"after": [
+"Republic of Brazil"
+],
+"peak": [
+8337218,
+1889
+],
+"pol": [
+388
+]
+},
+{
+"id": "nazi-germany",
+"n": "Nazi Germany",
+"own": "Deutsches Reich",
+"years": [
+1933,
+1945
+],
+"caps": [
+[
+1933,
+"Berlin"
+]
+],
+"gov": "Dictatorship of Adolf Hitler and the Nazi Party",
+"lang": "German",
+"rel": "Christianity (Protestant, Catholic)",
+"rose": "Hitler was made head of government in 1933, ended democracy, and invaded most of Europe from 1939.",
+"fell": "Beaten by the Allies; it surrendered on 8 May 1945. It had murdered six million Jews and millions of others.",
+"after": [
+"Occupied Germany",
+"Austria",
+"Poland"
+],
+"peak": [
+null,
+1942
+],
+"pol": [
+975
+]
+},
+{
+"id": "maya",
+"n": "Maya city-states",
+"own": "Maayab'",
+"years": [
+-300,
+1697
+],
+"caps": [
+[
+292,
+"Many: Tikal, Calakmul, Chichén Itzá, Mayapán…"
+]
+],
+"gov": "Many cities, each with its own king (ajaw)",
+"lang": "Maya languages",
+"rel": "Maya religion",
+"rose": "Villages grew into cities with pyramids, writing and kings from about 300 BC.",
+"fell": "Many southern cities were left in the 800s; Spain took the last free one in 1697. The Maya people live on.",
+"after": [
+"Spanish Empire",
+"Mexico, Guatemala, Belize and Honduras"
+],
+"peak": [
+null,
+700
+],
+"pol": [
+925,
+855,
+598
+],
+"check": true
+},
+{
+"id": "tiwanaku",
+"n": "Tiwanaku",
+"own": "Tiwanaku",
+"years": [
+500,
+1000
+],
+"caps": [
+[
+500,
+"Tiwanaku"
+]
+],
+"gov": "Unknown: perhaps a state, perhaps a holy city with allies",
+"lang": "Unknown (perhaps Puquina or Aymara)",
+"rel": "Andean religion (the Staff God)",
+"rose": "A holy town by Lake Titicaca grew rich from raised fields and llama caravans.",
+"fell": "The city was left in about 1000; a long drought is one explanation.",
+"after": [
+"Aymara kingdoms",
+"Inca Empire"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"check": true,
+"noMap": true
+},
+{
+"id": "wari",
+"n": "Wari Empire",
+"own": "Huari",
+"years": [
+600,
+1100
+],
+"caps": [
+[
+600,
+"Wari, near Ayacucho"
+]
+],
+"gov": "Unknown: probably lords who ruled through planned towns",
+"lang": "Unknown (perhaps Quechua or Aymara)",
+"rel": "Andean religion (the Staff God)",
+"rose": "From about 600 the city of Wari spread its terraces, roads and planned towns over Peru's highlands.",
+"fell": "It broke up by about 1100, for reasons that aren't known.",
+"after": [
+"Chimú",
+"Chanka",
+"Inca Empire"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"check": true,
+"noMap": true
+},
+{
+"id": "toltec",
+"n": "Toltecs",
+"own": "Tōltēkah",
+"years": [
+900,
+1150
+],
+"caps": [
+[
+900,
+"Tula (Tollan)"
+]
+],
+"gov": "Kings (much of what is told of them is legend)",
+"lang": "Nahuatl, probably Otomi",
+"rel": "Mesoamerican religion (Quetzalcoatl)",
+"rose": "Tula grew after the fall of Teotihuacan, on trade in obsidian.",
+"fell": "Famine, quarrels and newcomers; the city burnt in about 1150.",
+"after": [
+"Aztec Empire"
+],
+"peak": [
+null,
+1050
+],
+"pol": [
+1469
+],
+"check": true
+},
+{
+"id": "haudenosaunee",
+"n": "Haudenosaunee Confederacy",
+"own": "Haudenosaunee",
+"years": [
+1450,
+1784
+],
+"caps": [
+[
+1450,
+"Onondaga (the council fire)"
+]
+],
+"gov": "League of five, later six, nations; a council of 50 chiefs chosen by clan mothers",
+"lang": "Mohawk, Oneida, Onondaga, Cayuga, Seneca, Tuscarora",
+"rel": "Haudenosaunee religion (the Longhouse)",
+"rose": "Five nations made peace under the Great Law, perhaps in about 1450.",
+"fell": "The American Revolution split it and it lost most of its land in 1784. The council still meets.",
+"after": [
+"United States",
+"British Canada"
+],
+"peak": [
+null,
+1690
+],
+"pol": [
+535
+],
+"check": true
+},
+{
+"id": "napoleon",
+"n": "Napoleon's empire",
+"own": "Empire français",
+"years": [
+1804,
+1815
+],
+"caps": [
+[
+1804,
+"Paris"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "French, Dutch, Italian, German",
+"rel": "Christianity (Catholic)",
+"rose": "Napoleon, a general, took power in 1799, crowned himself in 1804 and beat Austria, Prussia and Russia.",
+"fell": "His army was destroyed in Russia in 1812; beaten at Leipzig (1813) and Waterloo (1815).",
+"after": [
+"Kingdom of France",
+"the Netherlands",
+"German and Italian states"
+],
+"peak": [
+2100000,
+1812
+],
+"pol": [
+416
+]
+},
+{
+"id": "austria-hungary",
+"n": "Austria-Hungary",
+"own": "Österreich-Ungarn / Osztrák–Magyar Monarchia",
+"years": [
+1804,
+1918
+],
+"caps": [
+[
+1804,
+"Vienna"
+],
+[
+1867,
+"Vienna, Budapest"
+]
+],
+"gov": "Monarchy; from 1867 two states with one emperor",
+"lang": "German, Hungarian, Czech, Polish, Ukrainian, Romanian, Croatian and more",
+"rel": "Christianity (Catholic, Orthodox, Protestant), Judaism, Islam",
+"rose": "The Habsburgs' lands became an empire in 1804 and were shared with Hungary in 1867.",
+"fell": "It lost the First World War, and its peoples made states of their own in 1918.",
+"after": [
+"Austria",
+"Hungary",
+"Czechoslovakia",
+"Yugoslavia",
+"Poland"
+],
+"peak": [
+676615,
+1910
+],
+"pol": [
+90,
+89
+]
+},
+{
+"id": "soviet",
+"n": "Soviet Union",
+"own": "Союз Советских Социалистических Республик",
+"years": [
+1922,
+1991
+],
+"caps": [
+[
+1922,
+"Moscow"
+]
+],
+"gov": "Communist one-party state of (in the end) 15 republics",
+"lang": "Russian, Ukrainian and over 100 others",
+"rel": "Officially none; Christianity (Orthodox), Islam",
+"rose": "The Bolsheviks won the civil war that followed the Russian Revolution of 1917.",
+"fell": "Its economy failed, its republics left, and it was dissolved in December 1991.",
+"after": [
+"Russia",
+"Ukraine",
+"13 other states"
+],
+"peak": [
+22402200,
+1970
+],
+"pol": [
+1494
+]
 }
 ]

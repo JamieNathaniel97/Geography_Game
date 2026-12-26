@@ -210,9 +210,12 @@ def file_checks():
     ok = (ROOT / "credits.html").exists() and (ROOT / "credits.html").read_text(encoding="utf8") == build_credits.page()
     n_maps = len(build_credits.maps())
     out.append(("pass" if ok and n_maps > 60 else "fail", f"credits.html is up to date ({n_maps} country maps)" + ("" if ok else ": run python tools/build_credits.py")))
-    # every empire has its own story (OVERNIGHT6.md, T3), and every story marked "empire" belongs to one
+    # every empire has one story (OVERNIGHT6.md, T3 and T5; Napoleon's, Austria-Hungary's and the Soviet Union's are listed with
+    # the world's and the countries' stories), and every story marked "empire" belongs to one
     empires = {e["id"] for e in json.loads((ROOT / "data" / "empires.json").read_text(encoding="utf8"))}
-    told = [x for t in json.loads((ROOT / "data" / "timelines" / "index.json").read_text(encoding="utf8"))["items"] if t["group"] == "empire" for x in t["subjects"]]
+    items = [t for t in json.loads((ROOT / "data" / "timelines" / "index.json").read_text(encoding="utf8"))["items"] if t["kind"] == "story"]
+    told = [x for t in items if t["group"] == "empire" for x in t["subjects"]]
+    told += [x for t in items if t["group"] != "empire" for x in t["subjects"] if x in empires and x not in told]
     bad = sorted((empires - set(told)) | (set(told) - empires) | {x for x in told if told.count(x) > 1})
     out.append(("pass" if not bad else "fail", f"data/timelines: each of the {len(empires)} empires has one story" + (f" (not: {', '.join(bad)})" if bad else "")))
     # a commercial build (--commercial) holds nothing non-commercial: checked on what's recorded as built that way
