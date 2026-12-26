@@ -3046,3 +3046,6 @@ Britain's, is 279 KB (the limit was 300).
     and South Africa until 1994. The alternative for the United States is 1920.
   - **Independence days take their years from the app's own country cards**, so the two can't disagree. 29 countries have none ("older, or no such day"), China, Russia and Turkey among them. Estonia, Latvia and
     Lithuania are blank from 1940 to 1990 or 1991. Kosovo and Palestine have a colour of their own.
+- **Test results (the everyday set, all suites, 2026-12-25/26):** 3,287 passed, 6 failed. One was real: markers in the Pacific story past 180 degrees, put right, and the whole `timelines` suite then
+  passes (637). The other five were speed limits missed while several pages ran at once: `pangea`, `perf` and `timing` (every story's drawing times) each pass run alone.
+- **Not done:** none has been seen on a phone, and the offline cache's version isn't bumped (that belongs to a release).
