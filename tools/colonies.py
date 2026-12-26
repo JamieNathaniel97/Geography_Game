@@ -64,7 +64,7 @@ def somalia():
 dodecanese = lambda: tlkit.polygonal(C("GRC").intersection(tlkit.box(26.2, 35.3, 28.4, 37.5)))
 somaliland = lambda: tlkit.polygonal(C("SOM").difference(somalia()))
 # (west of the river Juba: British until 1925, then Italian)
-jubaland = lambda: _in("SOM", (40.8, -2), (42.62, -0.45), (42.72, 0.3), (42.75, 1.0), (42.55, 1.7), (42.28, 2.34), (42.2, 3.1), (42.55, 3.8), (42.07, 4.17), (40.8, 4.6))
+jubaland = lambda: _in("SOM", (40.8, -2.3), (42.0, -2.3), (42.85, -0.7), (42.6, -0.24), (42.72, 0.3), (42.75, 1.0), (42.55, 1.7), (42.28, 2.34), (42.2, 3.1), (42.55, 3.8), (42.07, 4.17), (40.8, 4.6))
 # (German Togo's west: Ho, Hohoe, Kpandu, Kete Krachi, Bimbilla and Yendi were in it; Salaga, Tamale and Bawku weren't)
 btogo = lambda: _in("GHA", (0.85, 6.15), (0.40, 6.32), (0.18, 6.70), (0.0, 7.3), (-0.2, 7.8), (-0.25, 8.6), (-0.35, 9.0), (-0.25, 9.6), (-0.15, 10.2), (-0.05, 10.55), (0.2, 10.65), (1.5, 10.65), (1.5, 6.15))
 # (German Cameroon's edge in today's Nigeria: Mubi, Ganye, Gembu, Bama and Dikwa were in it; Yola, Jalingo and Maiduguri weren't)

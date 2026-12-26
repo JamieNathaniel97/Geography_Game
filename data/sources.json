@@ -462,6 +462,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/cm-1957.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cm-1961.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/co-1819.webp": {
   "sources": [
    "commons"
@@ -499,6 +511,12 @@
   "commercial": false
  },
  "data/flags/hist/crete-1898.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cyrenaica.webp": {
   "sources": [
    "commons"
   ],
@@ -546,7 +564,19 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/dj.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/dk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/dz.webp": {
   "sources": [
    "commons"
   ],
@@ -900,6 +930,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ly.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ma-1666.webp": {
   "sources": [
    "commons"
@@ -1045,6 +1081,12 @@
   "commercial": false
  },
  "data/flags/hist/new-spain.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ng.webp": {
   "sources": [
    "commons"
   ],
@@ -1422,6 +1464,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/so.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ss-2005.webp": {
   "sources": [
    "commons"
@@ -1441,6 +1489,12 @@
   "commercial": false
  },
  "data/flags/hist/su.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tanganyika.webp": {
   "sources": [
    "commons"
   ],
@@ -1488,6 +1542,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/tn.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/tr.webp": {
   "sources": [
    "commons"
@@ -1501,6 +1561,12 @@
   "commercial": false
  },
  "data/flags/hist/two-sicilies-1816.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tz.webp": {
   "sources": [
    "commons"
   ],
@@ -1717,6 +1783,24 @@
   "commercial": false
  },
  "data/flags/hist/za.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/zanzibar-1963.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/zanzibar-1964.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/zanzibar.webp": {
   "sources": [
    "commons"
   ],
@@ -2142,6 +2226,14 @@
  },
  "data/timelines/ca.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/cameroon.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -3099,6 +3191,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/somalia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/songdynasty.json": {
   "sources": [
    "cliopatria",
@@ -3171,6 +3271,13 @@
  "data/timelines/tangempire.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/tanzania.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],

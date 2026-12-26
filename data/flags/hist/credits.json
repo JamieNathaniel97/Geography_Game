@@ -207,6 +207,22 @@
   "artist": "See file history below for details.",
   "what": "Chile (adopted in 1817)"
  },
+ "cm-1957": {
+  "file": "Flag of Cameroon (1957–1961).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon_(1957%E2%80%931961).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "(of code) cs:User:-xfi-",
+  "what": "French Cameroon under its own government, and independent Cameroon, 1957–1961"
+ },
+ "cm-1961": {
+  "file": "Flag of Cameroon (1961–1975).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon_(1961%E2%80%931975).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Himasaram",
+  "what": "Cameroon, 1961–1975: a star for each of the two states that joined"
+ },
  "co": {
   "file": "Flag of Colombia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg",
@@ -254,6 +270,14 @@
   "licence_url": "",
   "artist": "Vectorization: Froztbyte",
   "what": "the Cretan State, 1898–1913"
+ },
+ "cyrenaica": {
+  "file": "Flag of Cyrenaica.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyrenaica.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "An Encore Performance From The Boys In The Band",
+  "what": "the Emirate of Cyrenaica, 1949–1951"
  },
  "cz": {
   "file": "Flag of the Czech Republic.svg",
@@ -311,6 +335,14 @@
   "artist": "Original: Adolf Soetbeer , Otto von Bismarck Vector: B1mbo , Madden",
   "what": "black, white and red: the North German Confederation and the German Empire (1867–1918), and again 1933–1935"
  },
+ "dj": {
+  "file": "Flag of Djibouti.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown author Unknown author",
+  "what": "Djibouti, since 1977"
+ },
  "dk": {
   "file": "Flag of Denmark.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg",
@@ -318,6 +350,14 @@
   "licence_url": "",
   "artist": "Madden and others",
   "what": "Denmark: the Dannebrog, used since the Middle Ages"
+ },
+ "dz": {
+  "file": "Flag of Algeria.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: National Liberation Front of Algeria Vector: SKopp",
+  "what": "Algeria, since 1962"
  },
  "ec-1830": {
   "file": "Flag of Ecuador (1830–1835).svg",
@@ -783,6 +823,14 @@
   "artist": "Original: Ansis Cīrulis Vector: SKopp",
   "what": "Latvia, 1918–1940 and since 1990"
  },
+ "ly": {
+  "file": "Flag of Libya.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Various The SVG code is valid .",
+  "what": "Libya, 1951–1969 and since 2011"
+ },
  "ma": {
   "file": "Flag of Morocco.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg",
@@ -982,6 +1030,14 @@
   "licence_url": "",
   "artist": "Ningyou .",
   "what": "Spain's Cross of Burgundy, flown in New Spain"
+ },
+ "ng": {
+  "file": "Flag of Nigeria.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jon Harald Søby .",
+  "what": "Nigeria, since 1960"
  },
  "nieuwe": {
   "file": "Flag of Nieuwe Republiek.svg",
@@ -1479,6 +1535,14 @@
   "artist": "DarkEvil , PhiLiP",
   "what": "the Slovak Republic, 1939–1945"
  },
+ "so": {
+  "file": "Flag of Somalia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Somalia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "see upload history",
+  "what": "Somalia, since 1954"
+ },
  "ss-2005": {
   "file": "Flag of South Sudan (2011–2023, upright star).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan_(2011%E2%80%932023,_upright_star).svg",
@@ -1510,6 +1574,14 @@
   "licence_url": "",
   "artist": "created by rotemliss from Image:Flag of the Soviet Union.svg .",
   "what": "the Soviet Union, 1936–1955"
+ },
+ "tanganyika": {
+  "file": "Flag of Tanganyika (1961–1964).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanganyika_(1961%E2%80%931964).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+  "artist": "Mysid",
+  "what": "Tanganyika, 1961–1964"
  },
  "tangier": {
   "file": "Flag of the Tangier International Zone.svg",
@@ -1567,6 +1639,14 @@
   "artist": "See File history , below, for details.",
   "what": "East Timor (Timor-Leste), independent since 20 May 2002"
  },
+ "tn": {
+  "file": "Flag of Tunisia (1959–1999).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia_(1959%E2%80%931999).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orange Tuesday at en.wikipedia",
+  "what": "Tunisia, as drawn until 1999 (first used about 1831)"
+ },
  "tr": {
   "file": "Flag of Turkey.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg",
@@ -1590,6 +1670,14 @@
   "licence_url": "",
   "artist": "F l a n k e r Eagle of the Tyrol taken from Image:Tyrol Arms.svg by Ipankonin Lions and castels taken from Image:Escudo de Castilla y León.svg by Rastrojo &amp;",
   "what": "the Kingdom of the Two Sicilies, 1816–1860"
+ },
+ "tz": {
+  "file": "Flag of Tanzania.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "Tanzania, since 1964: a mix of Tanganyika's flag and Zanzibar's"
  },
  "ua": {
   "file": "Flag of Ukraine.svg",
@@ -1878,6 +1966,30 @@
   "licence_url": "",
   "artist": "Parliament of South Africa (Vector graphics image by Denelson83 )",
   "what": "South Africa, 1928–1994 (the apartheid years from 1948)"
+ },
+ "zanzibar": {
+  "file": "Flag of Muscat.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Muscat.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "the Sultanate of Zanzibar: plain red, as Oman's was, until December 1963"
+ },
+ "zanzibar-1963": {
+  "file": "Flag of the Sultanate of Zanzibar (1963).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Sultanate_of_Zanzibar_(1963).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Orange Tuesday",
+  "what": "independent Zanzibar under its sultan, 10 December 1963 to 12 January 1964"
+ },
+ "zanzibar-1964": {
+  "file": "Flag of Zanzibar (January-April 1964).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Zanzibar_(January-April_1964).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SuperManu",
+  "what": "the People's Republic of Zanzibar, 29 January to 26 April 1964"
  },
  "zar": {
   "file": "Flag of Transvaal.svg",

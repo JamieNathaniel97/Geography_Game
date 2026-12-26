@@ -800,6 +800,13 @@ batches, by searching the articles for each fact; not every word on every holder
 - **Serbia:** the German shootings of 1941, and Kosovo ("Serbia doesn't accept it"), hatched as claimed from 2008.
 - **Czechoslovakia:** the murder of the Czech and Slovak Jews (Slovakia's own government deported 58,000 in 1942), Lidice, and the expulsion of 3 million Germans with "15,000 to 30,000" deaths, the figure of Czech and German historians together.
 - **Belgium:** over 6,000 civilians killed by German soldiers in 1914, and the vote at Eupen and Malmedy in 1920, where people could only object by signing a public list.
+- **Ireland:** the Famine ("about a million die, and a million or more leave", and food still leaving Irish ports), the sixteen men executed after the Rising of 1916, the partition, and the Troubles (over 3,500 dead). The live story of the UK and
+  Ireland covers part of the same years.
+- **Kenya:** the camps of the 1950s and the numbers dead in the Mau Mau war; the killings after the election of 2007.
+- **Tanzania:** the Maji Maji war ("75,000 to 300,000 people die", as sources differ), the famine of 1917–1919, and the killing of Arabs and South Asians on Zanzibar in 1964 ("hundreds, or up to 20,000, as nobody knows").
+- **Cameroon:** the hanging of Rudolf Duala Manga Bell; the war against the UPC, which France fought too ("tens of thousands"); and one line on the fighting in the English-speaking west since 2017.
+- **Somalia:** Somaliland is hatched from 1991, in the borders it claims, with "it says it's independent; most countries count it as part of Somalia". The killing of the Isaaq ("50,000 to 200,000 civilians… A UN inquiry later calls it genocide").
+  Israel recognised Somaliland on 26 December 2025, the only UN member to do so; that is in the file's notes but not in the story, as no story goes past 2024.
 
 ## Decisions to check
 
@@ -3168,4 +3175,14 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **Ukraine in 1917 is the nine provinces it claimed.** It never held all of them at once.
   - **Belgium and Luxembourg, 1830 to 1839:** Maastricht and Luxembourg's fortress, which the Dutch king kept, are small circles.
 - **New district borders** from geoBoundaries: Ukraine and the Czech Republic (public domain) and Belgium (CC BY 4.0), all credited. Slovakia's and Poland's come under a licence with stricter terms, so they aren't used.
+- **11 to 15:** Ireland (1541–1998), Tanzania (1884–1964), Cameroon (1884–1972) and Somalia (1884–2012) as stories on the time machine's map, and Kenya's counties on its own map (1963–2013).
+- **Decisions to check, 11 to 15:**
+  - **Ireland ends in 1998**, with the Good Friday Agreement, not in 1949 as listed: the story of the border isn't finished without it.
+  - **Kenya has one change to show**, eight provinces becoming 47 counties in 2013, as its districts' borders changed too often to draw. The rest is in the captions.
+  - **Tanzania and Cameroon start in 1884**, before their borders were drawn, so the borders' making is part of the story. What Germany claimed but didn't yet rule is hatched, region by region, with approximate dates.
+  - **Cameroon ends in 1972**, when its two states became one (listed: 1961).
+  - **Somalia starts in 1884 and ends in 2012** (listed: 1960–1991): the five Somali lands and Somaliland's borders make no sense without the treaties of the 1880s.
+  - **Drawn by hand, roughly:** the land in Carl Peters's treaties, what each army held in East Africa in October 1916 and in Cameroon in 1915, the Dervishes' land, and the Haud.
+  - **Zanzibar's flag:** its plain red one. Wikimedia's striped "Sultanate of Zanzibar" flag is a later one.
+- **Two of the game's own files corrected on the way:** Kenya's map drew a stray line along a county border near the coast, and Jubaland's southern tip, by the Kenyan border, was Italian instead of British from 1908 to 1925 in the colonial stories.
 - **Privacy:** two download scripts named the project to the sites they ask. They now use a plain name. (About 15 older ones still do; they weren't run.)

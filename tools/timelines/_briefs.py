@@ -1826,6 +1826,64 @@ Neutral in the war; Belfast bombed
 A republic
 Peace in Northern Ireland
 """,
+    "tanzania": """
+Carl Peters's treaties
+A German protectorate
+A line drawn on the map
+The coast rises up
+Britain and Germany make a deal
+Mkwawa and the Hehe fight on
+The shortest war on record
+The Maji Maji revolt
+The battle of the bees
+The First World War, and its porters
+The last Germans give up
+Tanganyika, Ruanda-Urundi and Kionga
+The great peanut failure
+Nyerere's party wins
+Tanganyika becomes independent
+Zanzibar becomes independent
+A revolution in Zanzibar
+Two countries become Tanzania
+""",
+    "cameroon": """
+A German treaty with Duala kings
+Borders drawn as far as Lake Chad
+Forced labour and massacres
+New Cameroon, in return for Morocco
+A king who fought with petitions
+The First World War
+France and Britain divide it
+Two parts, two languages
+Cameroon joins de Gaulle
+A war for independence
+The French part is independent
+The British part votes
+Two states, two stars
+The federation ends
+""",
+    "somalia": """
+Clans, camels and British treaties
+Italy arrives
+Land given away without asking
+A poet starts a holy war
+The Dervishes at their strongest
+Planes against stone forts
+Italy takes the east
+Italian East Africa
+Nearly all Somalis under one rule
+Ten years until independence
+Five days of the State of Somaliland
+North and south unite
+A bad start for the union
+Siad Barre takes power
+Somalia invades the Ogaden
+The war is lost
+The killing of the Isaaq
+Somalia falls apart
+War and famine
+A government again
+""",
     "belgiumluxembourg": """
 One kingdom, under a Dutch king
 Belgium breaks away

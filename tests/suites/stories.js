@@ -195,6 +195,9 @@ T.run(async () => {
     ukraine: [[1918.34, [31.0, 49.0], "The Ukrainian State, kept in power by Germany and Austria-Hungary"], [1933.3, [34.5, 49.6], "Soviet Ukraine"], [1941.93, [32.5, 49.5], "Ukraine, occupied by Nazi Germany"],
       [2014.72, [34.2, 45.3], "Held by Russia; most countries recognise it as Ukraine's"], [2022.9, [35.4, 46.8], "Held by Russia; most countries recognise it as Ukraine's"], [2024.95, [31.0, 49.0], "Ukraine"]],
     ireland: [[1912.74, [-7.7, 54.95], "Ulster, Ireland's northern province"], [1921.36, [-6.9, 54.6], "Northern Ireland, part of the United Kingdom"], [1949.3, [-8, 53.2], "Ireland"]],
+    tanzania: [[1891.64, [35.7, -7.77], "Claimed by Germany, not yet ruled by it"], [1916.78, [32.81, -5.02], "Held by Belgian troops from the Congo"], [1920.04, [39.2, -6.85], "Tanganyika, run by Britain"], [1964.85, [39.3, -6.1], "Tanzania"]],
+    cameroon: [[1911.95, [16.05, 1.62], "New Cameroon, French until 1911"], [1961.13, [13.27, 10.27], "The British Cameroons"], [1961.76, [13.27, 10.27], "Nigeria"], [1961.76, [10.16, 5.96], "West Cameroon, one of Cameroon's two states"]],
+    somalia: [[1913.65, [48.42, 9.15], "Held by the Dervishes"], [1960.49, [44.06, 9.56], "The State of Somaliland"], [1977.72, [43.5, 7.0], "The Ogaden, held by Somalia"], [1991.4, [44.06, 9.56], "Somaliland: it says it's independent; most countries count it as part of Somalia"]],
     belgiumluxembourg: [[1830.4, [4.5, 50.8], "The Netherlands"], [1915, [4.9, 50.5], "Held by Germany in the First World War"], [1920.7, [6.15, 50.35], "Eupen and Malmedy, taken from Germany"], [1925.5, [6.15, 50.35], "Belgium"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
