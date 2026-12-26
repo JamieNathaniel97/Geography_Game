@@ -1888,6 +1888,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/babylonempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/bantu.json": {
   "sources": [
    "own"
@@ -1944,6 +1952,14 @@
   "commercial": false
  },
  "data/timelines/carolingian.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/carthageempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2144,6 +2160,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/hittiteempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/holyromanempire.json": {
   "sources": [
    "cliopatria",
@@ -2249,6 +2273,22 @@
   ],
   "commercial": false
  },
+ "data/timelines/kushempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/macedonkingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/maliempire.json": {
   "sources": [
    "cliopatria",
@@ -2321,6 +2361,14 @@
  },
  "data/timelines/nato.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/neobabylonempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2430,6 +2478,22 @@
   ],
   "commercial": false
  },
+ "data/timelines/ptolemaickingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/qinempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/qingempire.json": {
   "sources": [
    "cliopatria",
@@ -2483,6 +2547,14 @@
   "commercial": false
  },
  "data/timelines/scramble.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/seleucidempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2647,6 +2719,14 @@
  },
  "data/timelines/womensvote.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/xiongnuempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],

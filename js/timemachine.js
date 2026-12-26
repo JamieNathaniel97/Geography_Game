@@ -11,7 +11,7 @@
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
   let api = null, idx = null, year = 1914, rows = [], eraCache = new Map(), playing = null, speed = 1, ghost = false, sel = null;
-  let empires = null, empireOf = new Map(); // the featured empires' facts (data/empires.json), by polity number
+  let empires = null, empiresOf = new Map(); // the featured empires' facts (data/empires.json), by polity number: a list, as one state can be part of two (Macedon: Philip's kingdom, then Alexander's empire)
   // a game on the time machine's map (js/tmgames.js): { fill(p) -> a colour or undefined (the state's own), names: false
   // hides the names, tap(ll, hits) gets the taps (hits: every state under the finger, smallest first) }
   let game = null;
@@ -93,7 +93,7 @@
     drawn++;
     const i = idx.eras.indexOf(e); if (idx.eras[i + 1]) loadEra(idx.eras[i + 1]).catch(() => {}); // (the next era, ready for Play)
     if (sel) { // the same state's row this year, or the next part of the same featured empire (the Roman Republic, then the Empire)
-      const E = empireOf.get(sel.p);
+      const E = empireAt(sel.p);
       sel = rows.find(r => r.p === sel.p) || (E && rows.find(r => E.pol.includes(r.p))) || null;
     }
     if (focus) focus.ended = year > focus.to;
@@ -266,7 +266,7 @@
     // colour) starts from its land, so the empire doesn't vanish and grow again
     const used = new Set();
     for (const p of born) {
-      const rs = B.get(p), col = idx.polities[p].col, E = empireOf.get(p), pts = inside(rs.flatMap(r => r.g.coordinates));
+      const rs = B.get(p), col = idx.polities[p].col, E = empireAt(p), pts = inside(rs.flatMap(r => r.g.coordinates));
       const from = gone.find(q => (idx.polities[q].col === col || (E && E.pol.includes(q)) || (focus && focus.cols && focus.cols.get(q) === focus.cols.get(p))) && pts.filter(ll => A.get(q).some(r => holds(r, ll))).length >= pts.length * 0.3);
       if (from !== undefined) used.add(from);
       changed.push([p, from === undefined ? [] : A.get(from), rs]);
@@ -524,7 +524,7 @@
         if (isHome) homeAt = ll; else if (d3.geoDistance(homeAt, ll) < FAR) continue;
         if (!rec) {
           // a state that carries on from one that ended (the Roman Republic, then the Empire) takes over its name's spot
-          const col = idx.polities[p].col, E = empireOf.get(p);
+          const col = idx.polities[p].col, E = empireAt(p);
           const old = [...names].find(([, o]) => !by.has(o.p) && !o.gone && (idx.polities[o.p].col === col || o.text === text || (E && E.pol.includes(o.p))) && q.list.some(l => within(l, o.ll)));
           if (old) { names.delete(old[0]); rec = old[1]; rec.p = p; rec.text = text; if (!(isHome && home) && free(rec.ll)) ll = rec.next || rec.ll; } else rec = { ll, from: null, next: null, t0: 0, a: 0, on: false, at: now };
           rec.text = text; rec.p = p; names.set(key, rec);
@@ -589,7 +589,7 @@
       ["At its largest", `${areaText(P.peak)} (${fmtYear(P.peakYear)})`],
       ["Part of", P.rel ? strip(P.rel) : ""],
     ].filter(x => x[1]);
-    const E = empireOf.get(r.p);
+    const E = empireAt(r.p);
     if (E) { // a featured empire: its own facts
       const cap = (E.caps || []).filter(([y]) => y <= year).pop();
       rows2.splice(0, 0, ["Capital", cap ? cap[1] : ""]);
@@ -614,11 +614,19 @@
     if (!fresh) api.cardShown(!!more);
   }
 
+  // the featured empire a state is part of this year: of two, the one whose years these are, and then the one it's more of
+  // (the Golden Horde's own card, not the Mongol Empire's); out of both's years, the first
+  function empireAt(p) {
+    const L = empiresOf.get(p); if (!L) return undefined;
+    const now = L.filter(e => year >= e.years[0] && year <= e.years[1]);
+    return now.length ? now.reduce((a, b) => (b.pol.length < a.pol.length ? b : a)) : L[0];
+  }
+
   // ---------- following one empire ----------
   const withParts = p => [p, ...idx.polities.flatMap((q, i) => (i !== p && q.rel === idx.polities[p].n ? [i] : []))];
   // what a tapped state can be followed as: the featured empire it belongs to, the state itself, or the group it's part of
   function followable(p) {
-    const P = idx.polities[p], E = empireOf.get(p), out = [];
+    const P = idx.polities[p], E = empireAt(p), out = [];
     if (E) out.push({ name: E.n, pols: E.pol });
     if (!E || (E.pol.length > 1 && !(strip(P.n) === E.n))) out.push({ name: strip(P.n), pols: withParts(p) });
     if (!E && P.rel) { const i = idx.polities.findIndex(q => q.n === P.rel); if (i >= 0 && strip(P.rel) !== strip(P.n)) out.push({ name: strip(P.rel), pols: withParts(i) }); }
@@ -779,7 +787,7 @@
   // the states, the featured empires' facts, and how much changes each year (Play manages without the last two)
   async function loadIndex() {
     idx = idx || await getJSON("data/history/index.json");
-    if (!empires) getJSON("data/empires.json").then(list => { empires = list; list.forEach(e => e.pol.forEach(p => { if (!empireOf.has(p)) empireOf.set(p, e); })); if (!$("tmPanel").hidden) fillList(); }).catch(() => {});
+    if (!empires) getJSON("data/empires.json").then(list => { empires = list; list.forEach(e => e.pol.forEach(p => { if (empiresOf.has(p)) empiresOf.get(p).push(e); else empiresOf.set(p, [e]); })); if (!$("tmPanel").hidden) fillList(); }).catch(() => {});
     if (!paceData) getJSON("data/history/pace.json").then(d => { paceData = d; kept.clear(); seen.key = ""; }).catch(() => {});
     if (!stories.size && GG.Timelines) GG.Timelines.index().then(list => list.forEach(s => { if (s.kind === "story") s.subjects.forEach(k => { if (!stories.has(k)) stories.set(k, s); }); }));
   }
@@ -853,7 +861,7 @@
     closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
     // (for the tests)
     get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; }, get names() { return [...names.values()]; },
-    featured: p => empireOf.has(p), get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
+    featured: p => empiresOf.has(p), get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
   };
 
   // ---------- the bar's controls ----------

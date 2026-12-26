@@ -129,6 +129,16 @@ T.run(async () => {
     womensvote: [[1893.75, [170.5, -44.5], "Women could vote, by law, as men could"], [1902.5, [134.0, -25.0], "Only some women could vote"], [1971.2, [8.2, 46.8], "Women could vote, by law, as men could"]],
     independencedays: [[1949.9, [78.0, 22.0], "Independent 1945–1959"], [1975.95, [17.5, -12.5], "Independent 1960–1979"], [2024.5, [37.5, 0.5], "Independent 1960–1979"]],
     nato: [[1955.4, [19.5, 52.0], "Warsaw Pact"], [1999.3, [19.5, 52.0], "Joined since 1990"]],
+    hittiteempire: [[-1595, [36.3, 38.5], "Hittite Empire"], [-1180, [38.0, 37.5], "Neo-Hittite kingdoms"]],
+    babylonempire: [[-1763, [45.5, 31.6], "Babylon"], [-1500, [45.0, 32.0], "Babylonia under the Kassites"]],
+    neobabylonempire: [[-626, [42.5, 36.0], "Neo-Assyrian Empire"], [-587, [38.5, 35.8], "Neo-Babylonian Empire"], [-539, [44.0, 33.5], "Achaemenid Persian Empire"]],
+    kushempire: [[-730, [31.0, 27.5], "Kingdom of Kush"], [-24, [30.0, 26.5], "Roman Empire"]],
+    carthageempire: [[-218, [-4.0, 37.6], "Carthage"], [-146, [9.8, 36.3], "Roman Republic"]],
+    macedonkingdom: [[-338, [22.0, 40.7], "Kingdom of Macedon"], [-323, [52.0, 32.0], "Alexander's empire"]],
+    seleucidempire: [[-281, [52.0, 32.0], "Seleucid Empire"], [-141, [52.0, 32.0], "Parthian Empire"]],
+    ptolemaickingdom: [[-246, [30.5, 28.0], "Ptolemaic Egypt"], [-30, [30.5, 28.0], "Rome"]],
+    xiongnuempire: [[-176, [103.0, 47.0], "Xiongnu"], [-119, [113.0, 33.0], "Han dynasty"]],
+    qinempire: [[-260, [115.0, 34.0], "The other Warring States"], [-214, [115.0, 34.0], "Qin"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

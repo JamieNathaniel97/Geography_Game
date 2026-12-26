@@ -1490,5 +1490,330 @@ null
 "pol": [],
 "check": true,
 "noMap": true
+},
+{
+"id": "hittite",
+"n": "Hittite Empire",
+"own": "Ḫatti",
+"years": [
+-1650,
+-1180
+],
+"caps": [
+[
+-1650,
+"Hattusa"
+]
+],
+"gov": "Monarchy",
+"lang": "Hittite, Luwian, Akkadian",
+"rel": "Hittite religion",
+"rose": "Kings at Hattusa united central Anatolia, then took northern Syria from Mitanni.",
+"fell": "Famine, invasions and lost trade in the Late Bronze Age collapse; Hattusa was abandoned.",
+"after": [
+"Neo-Hittite kingdoms",
+"Phrygia"
+],
+"peak": [
+450000,
+-1250
+],
+"pol": [
+540
+]
+},
+{
+"id": "babylon",
+"n": "Old Babylonian Empire",
+"own": "𒆍𒀭𒊏𒆠",
+"years": [
+-1894,
+-1595
+],
+"caps": [
+[
+-1894,
+"Babylon"
+]
+],
+"gov": "Monarchy",
+"lang": "Akkadian (Babylonian)",
+"rel": "Mesopotamian religion",
+"rose": "Hammurabi (1792–1750 BC) turned a small city-state into the ruler of Mesopotamia.",
+"fell": "Revolts in the south after his death; the Hittites sacked Babylon in about 1595 BC.",
+"after": [
+"Kassite Babylonia"
+],
+"peak": [
+250000,
+-1690
+],
+"pol": [
+97
+]
+},
+{
+"id": "neo-babylon",
+"n": "Neo-Babylonian Empire",
+"own": "māt Bābil",
+"years": [
+-626,
+-539
+],
+"caps": [
+[
+-626,
+"Babylon"
+]
+],
+"gov": "Monarchy",
+"lang": "Akkadian, Aramaic",
+"rel": "Mesopotamian religion",
+"rose": "Nabopolassar rebelled against Assyria and, with the Medes, destroyed it.",
+"fell": "Conquered by Cyrus the Great of Persia in 539 BC.",
+"after": [
+"Achaemenid Persian Empire"
+],
+"peak": [
+500000,
+-562
+],
+"pol": [
+979
+]
+},
+{
+"id": "kush",
+"n": "Kingdom of Kush",
+"own": "Qes",
+"years": [
+-1000,
+350
+],
+"caps": [
+[
+-1000,
+"Napata"
+],
+[
+-590,
+"Meroë"
+]
+],
+"gov": "Monarchy; some rulers were queens",
+"lang": "Meroitic, Egyptian",
+"rel": "Kushite and Egyptian gods (Amun, Apedemak)",
+"rose": "Kings at Napata grew strong after Egypt left Nubia, then conquered Egypt (about 730 BC).",
+"fell": "Lost trade and wars with its neighbours; Aksum took Meroë in about 350.",
+"after": [
+"Nobatia, Makuria and Alodia"
+],
+"peak": [
+500000,
+-715
+],
+"pol": [
+759
+],
+"check": true
+},
+{
+"id": "carthage",
+"n": "Carthage",
+"own": "𐤒𐤓𐤕𐤇𐤃𐤔𐤕",
+"years": [
+-814,
+-146
+],
+"caps": [
+[
+-814,
+"Carthage"
+]
+],
+"gov": "Republic (two yearly judges, a senate and an assembly)",
+"lang": "Punic",
+"rel": "Punic religion (Baal Hammon, Tanit)",
+"rose": "A Phoenician trading town that became the greatest sea power of the western Mediterranean.",
+"fell": "Three wars with Rome; the city was destroyed in 146 BC.",
+"after": [
+"Roman Africa",
+"Numidia"
+],
+"peak": [
+300000,
+-220
+],
+"pol": [
+166
+],
+"check": true
+},
+{
+"id": "macedonia",
+"n": "Kingdom of Macedon",
+"own": "Μακεδονία",
+"years": [
+-808,
+-168
+],
+"caps": [
+[
+-808,
+"Aigai"
+],
+[
+-399,
+"Pella"
+]
+],
+"gov": "Monarchy",
+"lang": "Greek",
+"rel": "Greek religion",
+"rose": "Philip II (359–336 BC) built a new army and made himself leader of Greece.",
+"fell": "Three wars with Rome; the last king was beaten at Pydna in 168 BC.",
+"after": [
+"Roman Macedonia"
+],
+"peak": [
+null,
+-337
+],
+"pol": [
+888,
+29,
+68,
+69
+]
+},
+{
+"id": "seleucid",
+"n": "Seleucid Empire",
+"own": "Βασιλεία τῶν Σελευκιδῶν",
+"years": [
+-312,
+-64
+],
+"caps": [
+[
+-312,
+"Seleucia on the Tigris"
+],
+[
+-240,
+"Antioch"
+]
+],
+"gov": "Monarchy",
+"lang": "Greek, Aramaic, Persian",
+"rel": "Greek religion; every religion among its subjects",
+"rose": "Seleucus, one of Alexander's generals, took Babylon and then most of Asia.",
+"fell": "Lost the east to Parthia and the west to Rome, with endless fights for the throne; Pompey ended it in 64 BC.",
+"after": [
+"Parthian Empire",
+"Roman Syria",
+"Hasmonean Judea"
+],
+"peak": [
+3900000,
+-301
+],
+"pol": [
+1305
+]
+},
+{
+"id": "ptolemaic",
+"n": "Ptolemaic Egypt",
+"own": "Πτολεμαϊκὴ βασιλεία",
+"years": [
+-305,
+-30
+],
+"caps": [
+[
+-305,
+"Alexandria"
+]
+],
+"gov": "Monarchy (pharaoh)",
+"lang": "Greek, Egyptian",
+"rel": "Greek and Egyptian religions; the cult of Serapis",
+"rose": "Ptolemy, one of Alexander's generals, took Egypt after Alexander's death.",
+"fell": "Family feuds and Rome's growing power; Octavian took Egypt in 30 BC, after Cleopatra's defeat.",
+"after": [
+"Roman Egypt"
+],
+"peak": [
+1000000,
+-301
+],
+"pol": [
+1139
+]
+},
+{
+"id": "xiongnu",
+"n": "Xiongnu Empire",
+"own": "匈奴",
+"years": [
+-209,
+91
+],
+"caps": [
+[
+-209,
+"Longcheng (summer court)"
+]
+],
+"gov": "Confederation led by a chanyu",
+"lang": "unknown",
+"rel": "Sky worship and shamanism",
+"rose": "Modu Chanyu united the herders of the eastern steppe in 209 BC.",
+"fell": "Long wars with Han China and splits among themselves; the north was beaten in AD 89–91.",
+"after": [
+"Xianbei state",
+"Han dynasty"
+],
+"peak": [
+9000000,
+-176
+],
+"pol": [
+1555,
+1354
+],
+"check": true
+},
+{
+"id": "qin",
+"n": "Qin dynasty",
+"own": "秦朝",
+"years": [
+-221,
+-206
+],
+"caps": [
+[
+-221,
+"Xianyang"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Old Chinese",
+"rel": "Chinese folk religion; Legalist ideas in government",
+"rose": "The kingdom of Qin conquered the other Warring States by 221 BC.",
+"fell": "Harsh rule and heavy taxes; revolts broke out a year after the First Emperor died.",
+"after": [
+"Han dynasty"
+],
+"peak": [
+2300000,
+-220
+],
+"pol": [
+1154,
+1153
+]
 }
 ]

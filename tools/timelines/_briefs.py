@@ -745,6 +745,105 @@ Namibia, Eritrea, East Timor
 South Sudan and Kosovo
 Every country's year
 """,
+    "hittiteempire": """
+Hattusa becomes the capital
+The raid on Babylon
+Rivals: Mitanni and Egypt
+Suppiluliuma takes Syria
+The battle of Kadesh
+Peace with Egypt
+Assyria grows
+Hattusa is burnt
+Small kingdoms live on
+""",
+    "babylonempire": """
+Hammurabi becomes king
+He takes the south
+He turns on Mari
+The laws of Hammurabi
+The empire shrinks
+The Hittites sack Babylon
+The Kassite kings
+""",
+    "neobabylonempire": """
+Babylon rebels
+Nineveh is destroyed
+Nebuchadnezzar wins Syria
+Jerusalem is burnt
+Babylon rebuilt
+A king in the desert
+Cyrus takes Babylon
+""",
+    "kushempire": """
+Kings rise at Napata
+Piye conquers Egypt
+Taharqa's temples
+Assyria drives them out
+The move to Meroë
+The pyramids of Meroë
+A queen fights Rome
+Aksum takes Meroë
+""",
+    "carthageempire": """
+Founded from Tyre
+A sea of traders
+War with Rome over Sicily
+A new empire in Spain
+Hannibal crosses the Alps
+Cannae
+Beaten at Zama
+Carthage is destroyed
+""",
+    "macedonkingdom": """
+Philip becomes king
+Long pikes and gold
+Philip rules Greece
+Philip is murdered
+Alexander's empire
+The Antigonid kings
+Rome beats Macedon
+The last king
+A Roman province
+""",
+    "seleucidempire": """
+Seleucus takes Babylon
+An empire for elephants
+Almost all of Asia
+The east breaks away
+Antiochus the Great
+Rome beats Antiochus
+The Maccabees rebel
+Parthia takes Babylonia
+Rome takes Syria
+""",
+    "ptolemaickingdom": """
+Ptolemy takes Egypt
+Alexandria's library
+At its strongest
+The Rosetta Stone
+Rome steps in
+Cleopatra
+Actium
+Egypt falls to Rome
+""",
+    "xiongnuempire": """
+Modu takes over
+China's emperor is trapped
+Masters of the steppe
+China strikes back
+Huhanye bows to China
+North and south
+The north is beaten
+""",
+    "qinempire": """
+Shang Yang's harsh laws
+Rich land in Sichuan
+The slaughter at Changping
+The First Emperor
+One script, one coin, one wall
+The Terracotta Army
+Qin falls to rebels
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea
