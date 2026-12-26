@@ -1852,6 +1852,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/almohadcaliphate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/almoravidempire.json": {
   "sources": [
    "cliopatria",
@@ -2006,7 +2014,23 @@
   ],
   "commercial": false
  },
+ "data/timelines/chagataikhanate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/china.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/cholaempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2075,6 +2099,14 @@
  },
  "data/timelines/decolonisation.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/delhisultanate.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2185,6 +2217,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/goldenhorde.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/gr.json": {
   "sources": [
    "naturalearth",
@@ -2234,6 +2274,14 @@
  },
  "data/timelines/id.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ilkhanate.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
@@ -2290,6 +2338,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/jindynasty.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/khmerempire.json": {
   "sources": [
    "cliopatria",
@@ -2330,6 +2386,14 @@
   "commercial": false
  },
  "data/timelines/kushempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/liaodynasty.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2655,6 +2719,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/songdynasty.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/songhaiempire.json": {
   "sources": [
    "cliopatria",
@@ -2813,6 +2885,14 @@
   "commercial": false
  },
  "data/timelines/yemen.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/yuandynasty.json": {
   "sources": [
    "cliopatria",
    "naturalearth",

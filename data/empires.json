@@ -2163,5 +2163,383 @@ null,
 "pol": [
 60
 ]
+},
+{
+"id": "almohad",
+"n": "Almohad Caliphate",
+"own": "الموحدون",
+"years": [
+1121,
+1269
+],
+"caps": [
+[
+1124,
+"Tinmel"
+],
+[
+1147,
+"Marrakesh"
+]
+],
+"gov": "Caliphate",
+"lang": "Berber, Arabic",
+"rel": "Islam (a strict movement of its own)",
+"rose": "Ibn Tumart's movement in the Atlas overthrew the Almoravids (1147).",
+"fell": "Beaten in Spain in 1212, then split; the Marinids took Marrakesh in 1269.",
+"after": [
+"Marinid Sultanate",
+"Hafsid Tunis",
+"Emirate of Granada"
+],
+"peak": [
+2300000,
+1200
+],
+"pol": [
+59
+]
+},
+{
+"id": "delhi",
+"n": "Delhi Sultanate",
+"own": "سلطنت دهلی",
+"years": [
+1206,
+1526
+],
+"caps": [
+[
+1206,
+"Lahore"
+],
+[
+1211,
+"Delhi"
+],
+[
+1327,
+"Daulatabad"
+],
+[
+1335,
+"Delhi"
+],
+[
+1506,
+"Agra"
+]
+],
+"gov": "Monarchy (sultan)",
+"lang": "Persian, Hindavi",
+"rel": "Islam (Sunni); most subjects Hindu",
+"rose": "Aibak, a former slave, broke away from the Ghurid empire in 1206.",
+"fell": "The provinces broke away, Timur sacked Delhi (1398) and Babur won at Panipat (1526).",
+"after": [
+"Mughal Empire",
+"Bengal Sultanate",
+"Bahmani Sultanate",
+"Vijayanagara Empire"
+],
+"peak": [
+3200000,
+1330
+],
+"pol": [
+9,
+911,
+663,
+1476,
+1290,
+877
+]
+},
+{
+"id": "chola",
+"n": "Chola Empire",
+"own": "சோழர்",
+"years": [
+850,
+1279
+],
+"caps": [
+[
+850,
+"Thanjavur"
+],
+[
+1025,
+"Gangaikonda Cholapuram"
+]
+],
+"gov": "Monarchy, with strong village councils",
+"lang": "Tamil, Sanskrit",
+"rel": "Hinduism (mostly Shaiva)",
+"rose": "Vijayalaya took Thanjavur in about 850; Rajaraja I and Rajendra I built a navy and an empire.",
+"fell": "Beaten by the Pandyas and Hoysalas in the 1200s.",
+"after": [
+"Pandya Empire",
+"Hoysala Empire"
+],
+"peak": [
+700000,
+1030
+],
+"pol": [
+191
+],
+"check": true
+},
+{
+"id": "song",
+"n": "Song dynasty",
+"own": "宋朝",
+"years": [
+960,
+1279
+],
+"caps": [
+[
+960,
+"Kaifeng"
+],
+[
+1138,
+"Hangzhou"
+]
+],
+"gov": "Monarchy (emperor), run by officials chosen by exam",
+"lang": "Chinese",
+"rel": "Confucianism, Buddhism, Taoism",
+"rose": "A general, Zhao Kuangyin, took the throne in 960 and reunited most of China.",
+"fell": "Lost the north to the Jin in 1127, and the rest to the Mongols by 1279.",
+"after": [
+"Yuan dynasty"
+],
+"peak": [
+3100000,
+980
+],
+"pol": [
+1012,
+1351
+]
+},
+{
+"id": "liao",
+"n": "Liao dynasty",
+"own": "大遼",
+"years": [
+907,
+1125
+],
+"caps": [
+[
+918,
+"Shangjing"
+]
+],
+"gov": "Monarchy (emperor), with separate systems for herders and farmers",
+"lang": "Khitan, Chinese",
+"rel": "Buddhism, shamanism",
+"rose": "Abaoji united the Khitans in 907, as China's Tang dynasty fell apart.",
+"fell": "Destroyed by its own subjects, the Jurchens, in 1125.",
+"after": [
+"Jin dynasty",
+"Western Liao (Kara-Khitai)"
+],
+"peak": [
+2600000,
+947
+],
+"pol": [
+869
+],
+"check": true
+},
+{
+"id": "jin-jurchen",
+"n": "Jin dynasty (Jurchen)",
+"own": "大金",
+"years": [
+1115,
+1234
+],
+"caps": [
+[
+1115,
+"Shangjing"
+],
+[
+1153,
+"Beijing (Zhongdu)"
+],
+[
+1214,
+"Kaifeng"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Jurchen, Chinese",
+"rel": "Buddhism, Taoism, shamanism",
+"rose": "Aguda led the Jurchens against the Liao in 1115; by 1127 they held northern China.",
+"fell": "Conquered by the Mongols, with Song help, by 1234.",
+"after": [
+"Mongol Empire",
+"Yuan dynasty"
+],
+"peak": [
+2300000,
+1142
+],
+"pol": [
+503
+]
+},
+{
+"id": "yuan",
+"n": "Yuan dynasty",
+"own": "大元",
+"years": [
+1271,
+1368
+],
+"caps": [
+[
+1271,
+"Dadu (Beijing)"
+]
+],
+"gov": "Monarchy (emperor and great khan)",
+"lang": "Mongolian, Chinese",
+"rel": "Buddhism, Confucianism, Taoism, Islam",
+"rose": "Kublai Khan took a Chinese dynasty's name in 1271 and conquered the south by 1279.",
+"fell": "Floods, plague and revolts; the Ming drove the Mongols out in 1368.",
+"after": [
+"Ming dynasty",
+"Northern Yuan"
+],
+"peak": [
+11000000,
+1310
+],
+"pol": [
+1567
+]
+},
+{
+"id": "golden-horde",
+"n": "Golden Horde",
+"own": "Ulug Ulus",
+"years": [
+1242,
+1502
+],
+"caps": [
+[
+1242,
+"Sarai"
+],
+[
+1332,
+"New Sarai"
+]
+],
+"gov": "Khanate",
+"lang": "Kipchak Turkic, Mongolian",
+"rel": "Tengrism, then Islam (from 1313)",
+"rose": "Batu Khan's Mongols conquered the western steppe and Rus' (1236–1242).",
+"fell": "Plague, civil wars and Timur; it broke up into khanates in the 1400s.",
+"after": [
+"Crimean Khanate",
+"Khanate of Kazan",
+"Khanate of Astrakhan",
+"Tsardom of Russia"
+],
+"peak": [
+6000000,
+1310
+],
+"pol": [
+486
+]
+},
+{
+"id": "ilkhanate",
+"n": "Ilkhanate",
+"own": "ایلخانان",
+"years": [
+1256,
+1335
+],
+"caps": [
+[
+1256,
+"Maragheh"
+],
+[
+1265,
+"Tabriz"
+],
+[
+1306,
+"Soltaniyeh"
+]
+],
+"gov": "Khanate",
+"lang": "Persian, Mongolian",
+"rel": "Buddhism and shamanism, then Islam (from 1295)",
+"rose": "Hulegu, a grandson of Genghis Khan, conquered Persia and took Baghdad (1258).",
+"fell": "The last ilkhan died without an heir in 1335 and the generals divided the land.",
+"after": [
+"Jalayirid Sultanate",
+"Chobanids",
+"Timurid Empire"
+],
+"peak": [
+3750000,
+1310
+],
+"pol": [
+576
+]
+},
+{
+"id": "chagatai",
+"n": "Chagatai Khanate",
+"own": "Чагатайн улс",
+"years": [
+1227,
+1680
+],
+"caps": [
+[
+1227,
+"Almaliq"
+],
+[
+1514,
+"Yarkand"
+]
+],
+"gov": "Khanate",
+"lang": "Mongolian, Chagatai Turkic, Persian",
+"rel": "Tengrism, then Islam",
+"rose": "Genghis Khan left Central Asia to his second son, Chagatai (1227).",
+"fell": "Split in the 1340s; Timur took the west (1370) and the Dzungars the last eastern towns (1680).",
+"after": [
+"Timurid Empire",
+"Dzungar Khanate"
+],
+"peak": [
+3500000,
+1310
+],
+"pol": [
+175,
+941,
+1538,
+361
+]
 }
 ]

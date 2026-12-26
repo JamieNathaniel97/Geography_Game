@@ -944,6 +944,101 @@ From Sahara to Spain
 A rival in the mountains
 The Almohads take over
 """,
+    "almohadcaliphate": """
+A preacher in the mountains
+Marrakesh is taken
+All of the Maghreb
+Averroes and the Giralda
+Beaten in Spain
+Córdoba and Seville are lost
+The Marinids take over
+""",
+    "delhisultanate": """
+A slave becomes sultan
+Razia, a woman on the throne
+The Mongols are kept out
+Raids on the south
+A new capital that failed
+The south breaks away
+Timur sacks Delhi
+The Lodi sultans
+Babur wins at Panipat
+""",
+    "cholaempire": """
+A town by the Kaveri
+Madurai is taken
+A war fleet
+The Great Temple
+A raid across the ocean
+Merchants and bronzes
+The Pandyas strike back
+The last Chola king
+""",
+    "songdynasty": """
+A general becomes emperor
+China together again
+Peace, for a price
+Printing, money, gunpowder
+The north is lost
+Forty years against the Mongols
+The last boy emperor
+""",
+    "liaodynasty": """
+Abaoji unites the Khitans
+Balhae is conquered
+The land around Beijing
+Two ways to rule
+Peace with the Song
+The Jurchens rebel
+The last emperor is caught
+A new start in the west
+""",
+    "jindynasty": """
+The Jurchens rebel
+The Liao are beaten
+They turn on China
+Beijing becomes the capital
+Genghis Khan burns Beijing
+The end of the Jin
+""",
+    "yuandynasty": """
+Kublai founds a dynasty
+All of China conquered
+Japan holds out
+Marco Polo in China
+Who comes first
+The Red Turbans
+The Ming drive them out
+""",
+    "goldenhorde": """
+Batu settles by the Volga
+War with their cousins
+Öz Beg and Islam
+Plague and murder
+Moscow fights back
+Timur burns Sarai
+The Horde breaks up
+The stand on the Ugra
+Crimea ends the Horde
+""",
+    "ilkhanate": """
+Hulegu comes west
+Baghdad is destroyed
+Stopped at Ain Jalut
+Stargazers at Maragheh
+Ghazan becomes a Muslim
+The dome of Soltaniyeh
+No heir
+""",
+    "chagataikhanate": """
+Chagatai's share
+War between cousins
+West and east
+Timur takes the west
+Moghulistan
+Khans of the oases
+The last towns fall
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

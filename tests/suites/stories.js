@@ -149,6 +149,16 @@ T.run(async () => {
     ayyubidsultanate: [[1187, [29, 27], "Ayyubid Sultanate"], [1250, [37.5, 34.5], "Ayyubid Sultanate"], [1250, [29, 27], "Mamluk Sultanate"]],
     mamluksultanate: [[1291, [29, 27], "Mamluk Sultanate"], [1517, [29, 27], "Ottoman Empire"]],
     almoravidempire: [[1086, [-9, 24], "Almoravid Empire"], [1086, [-5, 37.5], "Muslim taifas of Spain"]],
+    almohadcaliphate: [[1160, [2, 35.5], "Almohad Caliphate"], [1269, [-5, 33.5], "Marinids"]],
+    delhisultanate: [[1327, [78, 24], "Delhi Sultanate"], [1352, [77, 18], "Bahmani Sultanate"], [1526, [77, 29.5], "Mughal Empire"]],
+    cholaempire: [[1025, [78.5, 11.5], "Chola Empire"], [1279, [78, 10.5], "Pandya Empire"]],
+    songdynasty: [[1050, [113, 30], "Song dynasty"], [1127, [113, 36], "Jin dynasty"]],
+    liaodynasty: [[938, [114, 43], "Liao dynasty"], [1132, [85, 43], "Western Liao"]],
+    jindynasty: [[1127, [116, 36], "Jin dynasty"], [1234, [116, 36], "Mongol Empire"]],
+    yuandynasty: [[1271, [113, 27], "Southern Song"], [1279, [113, 27], "Yuan dynasty"], [1368, [113, 27], "Ming dynasty"]],
+    goldenhorde: [[1313, [60, 50], "Golden Horde"], [1450, [34, 45.3], "Khanates of Crimea and Kazan, and the Nogai"]],
+    ilkhanate: [[1256, [44, 32.8], "Abbasid Caliphate"], [1258, [44, 32.8], "Ilkhanate"]],
+    chagataikhanate: [[1370, [78, 44], "Chagatai Khanate"], [1370, [67, 38.5], "Timur's empire"], [1347, [67, 38.5], "The western half"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });
