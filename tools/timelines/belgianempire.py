@@ -57,6 +57,6 @@ STOPS = [
          [("city", 26.55, -11.05, "Shinkolobwe"), ("capital", 15.31, -4.32, "Léopoldville")]),
     stop(1960.5, "The Congo is independent on 30 June 1960. Within seven months its first prime minister, Patrice Lumumba, is murdered, with Belgian help.", V_CON,
          [("star", 15.31, -4.32, "Léopoldville")]),
-    stop(1962.5, "Rwanda and Burundi are free in 1962. In 2020 Belgium's king told the Congo of his deepest regrets.", V_ALL,
+    stop(1962.5, "Rwanda and Burundi are free in 1962. In 2020 Belgium's king told the Congo of his deepest regrets.", V_CON,
          [("star", 30.06, -1.94, "Kigali"), ("star", 29.36, -3.38, "Usumbura")]),
 ]

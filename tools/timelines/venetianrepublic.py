@@ -45,12 +45,12 @@ V_ALL = V(8, 33.5, 35.5, 47.5)
 V_A = V(8.5, 39, 21.5, 47.5)
 STOPS = [
     stop(697, "People flee from war to the islands of a lagoon. By tradition, they choose their first leader, or doge, in 697.", V_A,
-         [("capital", 12.34, 45.44, "Venice")]),
+         [("city", 12.34, 45.44, "The lagoon")]),
     stop(1000, "In about 1000 a Venetian fleet wins the coast of Dalmatia. Its ships bring silk and spices from Constantinople.", V_A,
          [("capital", 12.34, 45.44, "Venice"), ("city", 15.23, 44.12, "Zara (Zadar)")]),
     stop(1204, "Crusaders can't pay for the ships Venice built them. In 1204 they sack Christian Constantinople with it, and Venice takes Crete and other islands.", V_ALL,
          [("battle", 28.98, 41.01, "Constantinople"), ("city", 25.13, 35.34, "Candia")]),
-    stop(1380, "In 1380 it beats its great rival, Genoa. Its shipyard, the Arsenal, can fit out a galley in a day.", V_ALL,
+    stop(1380, "In 1380 it beats its great rival, Genoa. By the early 1500s its shipyard, the Arsenal, can finish almost a ship a day.", V_ALL,
          [("battle", 12.28, 45.22, "Chioggia")]),
     stop(1489, "It rules rich land in Italy too, and Cyprus from 1489. But soon Portugal finds its own way to India's spices.", V_ALL,
          [("city", 33.36, 35.17, "Nicosia"), ("capital", 12.34, 45.44, "Venice")]),

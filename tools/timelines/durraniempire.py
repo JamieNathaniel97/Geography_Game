@@ -1,4 +1,4 @@
-"""The Durrani Empire, 1747–1826 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
+"""The Durrani Empire, 1747–1823 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Durrani Empire (state 335; a part of its shape of 1757 stands for the first years), Mughal Empire, Maratha Empire, Sikh Empire
 and Emirate of Afghanistan.
@@ -13,16 +13,16 @@ import shapely
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
-TITLE = "The Durrani Empire, 1747–1826"
+TITLE = "The Durrani Empire, 1747–1823"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["durrani"]
 MIN, MAX = 1747, 1830
 CREDIT = _CREDIT
 NOTE = "Borders are approximate."
 
 HOLDERS = {
-    "durrani": {"n": "Durrani Empire", "short": "Durrani Empire", "col": colour(335), "years": "1747–1826", "cap": "Kandahar, then Kabul",
+    "durrani": {"n": "Durrani Empire", "short": "Durrani Empire", "col": colour(335), "years": "1747–1823", "cap": "Kandahar, then Kabul",
         "note": "The start of today's Afghanistan. Ahmad Shah called himself \"pearl of pearls\": durr-i durran."},
-    "mughal": {"n": "Mughal Empire", "short": "Mughals", "col": colour(951), "years": "1526–1857", "cap": "Delhi"},
+    "mughal": {"n": "Mughal Empire", "short": "Mughals", "col": "#c0504a", "years": "1526–1857", "cap": "Delhi"},
     "maratha": {"n": "Maratha Empire", "short": "Marathas", "col": colour(913), "years": "1674–1818", "cap": "Pune"},
     "sikh": {"n": "Sikh Empire", "short": "Sikhs", "col": colour(1325), "years": "1799–1849", "cap": "Lahore"},
     "emirate": {"n": "Emirate of Afghanistan", "short": "Afghan emirate", "col": colour(335), "light": True, "years": "from 1826", "cap": "Kabul",
@@ -54,7 +54,7 @@ STOPS = [
          [("capital", 65.71, 31.61, "Kandahar")]),
     stop(1757, "He invades India again and again for its wealth. In 1757 his army robs Delhi, and kills thousands in the towns near it.", V_ALL,
          [("battle", 77.21, 28.61, "Delhi")]),
-    stop(1761, "At Panipat, in 1761, he beats the Marathas in the biggest battle of the century, then goes home.", V_ALL,
+    stop(1761, "At Panipat, in 1761, he beats the Marathas in one of the biggest battles of the century, then goes home.", V_ALL,
          [battle("Third Battle of Panipat", "Panipat")]),
     stop(1772, "Ahmad Shah dies in 1772. His son Timur moves the capital to Kabul, and leaves more than 20 sons, who fight for the throne.", V_ALL,
          [("capital", 69.17, 34.53, "Kabul")]),
@@ -62,6 +62,6 @@ STOPS = [
          [("battle", 74.34, 31.55, "Lahore")]),
     stop(1819, "Brothers blind and depose each other. The Sikhs take Kashmir in 1819, and the great diamond Koh-i-Noor before that.", V_ALL,
          [("battle", 74.8, 34.08, "Srinagar")]),
-    stop(1826, "In 1826 Dost Mohammad, of a rival family, takes Kabul. Afghanistan has roughly its modern shape after two wars with Britain.", V_ALL,
+    stop(1826, "Kabul's last Durrani king falls in 1823. In 1826 Dost Mohammad, of a rival family, takes the city. Roughly today's borders come after two wars with Britain.", V_ALL,
          [("capital", 69.17, 34.53, "Kabul")]),
 ]

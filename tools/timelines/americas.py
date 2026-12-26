@@ -89,7 +89,7 @@ STOPS = [
     stop(1810.75, "In 1808 Napoleon seizes Spain's king, and Spanish America asks whom it should obey. Buenos Aires, Caracas and the priest Miguel Hidalgo's Mexico rise up.", V_ALL,
          [("star", -100.93, 21.16, "Dolores"), ("star", -66.9, 10.5, "Caracas"), ("star", -58.38, -34.6, "Buenos Aires")]),
     stop(1818.15, "José de San Martín leads an army over the Andes in 1817, and frees Chile.", V_S, [("star", -70.65, -33.45, "Santiago")]),
-    stop(1819.7, "Simón Bolívar crosses the Andes farther north in 1819, and frees New Granada, now Colombia.", V_S, [("battle", -73.4, 5.45, "Boyacá"), ("star", -74.08, 4.6, "Bogotá")]),
+    stop(1819.7, "Simón Bolívar crosses the Andes farther north in 1819, and frees New Granada, now Colombia.", V_S, [("battle", -73.4, 5.45, "Boyacá")]),
     stop(1821.95, "In 1821 Venezuela, Mexico and Central America are free, and San Martín declares Peru independent.", V_ALL,
          [("battle", -68.2, 10.0, "Carabobo"), ("star", -99.13, 19.43, "Mexico City"), ("star", -77.04, -12.05, "Lima")]),
     stop(1822.7, "Brazil's ruler Pedro, son of Portugal's king, declares it independent on 7 September 1822 and becomes its emperor.", V_S, [("star", -46.6, -23.6, "Ipiranga")]),

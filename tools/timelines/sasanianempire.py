@@ -50,10 +50,10 @@ STOPS = [
          [("capital", *CTES, "Ctesiphon"), ("city", 48.52, 32.28, "Gundeshapur")]),
     stop(575, "In the 570s a Persian force takes Yemen, on the sea route to India.", V_ALL, [("city", 44.2, 15.35, "Sanaa")]),
     stop(619, "Khosrow II conquers Syria, Jerusalem (614) and Egypt (by about 620). Persia's western border is nearly that of Darius.", V_ALL,
-         [("battle", 35.23, 31.78, "Jerusalem"), ("battle", 29.9, 31.2, "Alexandria")]),
+         [("battle", 35.23, 31.78, "Jerusalem")]),
     stop(628.3, "The Byzantines strike back deep into Persia. In 628 Khosrow is killed on his own son's orders, and everything is given back.", V_ALL,
          [("battle", 43.15, 36.36, "Nineveh"), ("capital", *CTES, "Ctesiphon")]),
-    stop(636.9, "The new Muslim Arab armies win at al-Qadisiyyah in about 636, and take Ctesiphon.", V_ALL, [battle("Battle of al-Qadisiyyah", "al-Qadisiyyah"), ("battle", *CTES, "Ctesiphon")]),
+    stop(636.9, "The new Muslim Arab armies win at al-Qadisiyyah in about 636, and take Ctesiphon.", V_ALL, [battle("Battle of al-Qadisiyyah", "al-Qadisiyyah")]),
     stop(651.5, "The last king, Yazdegerd III, flees east, and is murdered near Merv in 651. Persia slowly turns to Islam, but keeps its language.", V_ALL,
          [("city", 62.19, 37.66, "Merv")]),
 ]

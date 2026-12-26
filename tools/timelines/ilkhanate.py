@@ -33,10 +33,9 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
     return cells([
         (1256, {"caliph": s(1250, 43), "ilkhan": cut(s(1296, 576), s(1250, 43)), "horde": cut(s(1296, 486), s(1296, 576))}),
-        (1258, {"ilkhan": s(1296, 576), "mamluk": within(s(1262, 912), 19, 20, 35, 32), "horde": cut(s(1296, 486), s(1296, 576))}),
+        (1258, {"ilkhan": s(1296, 576), "mamluk": tlkit.inside(s(1262, 912), "EGY", "LBY", "SDN"), "horde": cut(s(1296, 486), s(1296, 576))}),
         (1260, {"ilkhan": s(1296, 576), "mamluk": s(1262, 912), "horde": cut(s(1296, 486), s(1296, 576))}),
         (1307, {"ilkhan": s(1307, 576), "mamluk": s(1307, 912), "horde": cut(s(1307, 486), s(1307, 576))}),
         (1335, {"heirs": s(1338, 576), "mamluk": s(1338, 912), "horde": cut(s(1338, 486), s(1338, 576))}),
@@ -53,7 +52,7 @@ STOPS = [
          [battle("Siege of Baghdad", "Baghdad")]),
     stop(1260, "He takes Aleppo and Damascus. But the Mamluks of Egypt beat the army he leaves behind, at Ain Jalut.", V_W,
          [battle("Battle of Ain Jalut", "Ain Jalut")]),
-    stop(1275, "At Maragheh he has a great observatory built. Chinese and Persian astronomers and doctors share what they know.", V_ALL,
+    stop(1262, "At Maragheh he has a great observatory built, from 1259. Persian and Chinese astronomers share what they know.", V_ALL,
          [("star", 46.21, 37.4, "Maragheh")]),
     stop(1295, "Khan Ghazan becomes a Muslim in 1295, and most Mongols here follow. He makes taxes fairer, and has a history of the whole known world written.", V_ALL,
          [("capital", 46.29, 38.08, "Tabriz")]),

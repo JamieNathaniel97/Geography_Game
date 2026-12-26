@@ -44,7 +44,7 @@ STOPS = [
     stop(1390, "Two peoples south of the Congo River are joined by a marriage. In about 1390 Kongo begins, with its capital at Mbanza Kongo.", V_ALL,
          [("capital", *MBA, "Mbanza Kongo")]),
     stop(1483.5, "Portuguese ships reach the mouth of the Congo in 1483. They find a strong kingdom, with a capital as large as a Portuguese town.", V_ALL,
-         [("ship", 12.3, -6.05, "Portuguese ships"), ("capital", *MBA, "Mbanza Kongo")]),
+         [("ship", 10.9, -6.2, "Portuguese ships"), ("capital", *MBA, "Mbanza Kongo")]),
     stop(1491.5, "The king is baptised in 1491, and takes a Portuguese name, João. Under his son Afonso, Kongo becomes a Christian kingdom.", V_ALL,
          [("crown", *MBA, "Mbanza Kongo")]),
     stop(1526.5, "Kongo sells captives to the Portuguese. But in 1526 King Afonso writes to Portugal that traders are seizing even free people.", V_ALL,

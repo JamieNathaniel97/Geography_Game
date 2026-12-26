@@ -20,7 +20,7 @@ NOTE = "Settlements and routes are approximate."
 HOLDERS = {
     "home": {"n": "The Vikings' homelands", "short": "Homelands", "col": "#4d6fc4", "note": "Today's Denmark, Norway and Sweden, in many small kingdoms at first. Most people were farmers."},
     "norse": {"n": "Settled or ruled by Norse people", "short": "Norse settlements", "col": "#5fb3d9"},
-    "rus": {"n": "Kievan Rus'", "short": "Rus'", "col": "#c07a3a", "cap": "Kyiv", "note": "A state of mostly Slavic people. Its first rulers were probably Norse."},
+    "rus": {"n": "Kyivan Rus'", "short": "Rus'", "col": "#c07a3a", "cap": "Kyiv", "note": "A state of mostly Slavic people. Its first rulers were probably Norse."},
 }
 
 
@@ -41,7 +41,11 @@ def _cut(g, *q):
 @functools.cache
 def pieces():
     land = tlkit.land110()
-    home = tlkit.union(_c("DNK"), tlkit.polygonal(_c("SWE").intersection(tlkit.box(10, 55, 20, 61.5))), tlkit.polygonal(_c("NOR").intersection(tlkit.union(tlkit.box(4, 57.5, 12.5, 64.5), tlkit.box(9, 64, 17, 69)))))
+    # Denmark, Sweden without its far north and Norway without its own (the Sámi's land), along today's counties
+    a1 = lambda c, *less: tlkit.admin1(c, [n for n in tlkit.admin1_names(c) if n not in less])
+    home = tlkit.union(_c("DNK"), a1("SWE", "Norrbotten", "Västerbotten", "Jämtland", "Västernorrland"), a1("NOR", "Finnmark", "Troms", "Svalbard", "Bouvet Island"))
+    A = tlkit._admin1()
+    england = tlkit.polygonal(tlkit.union(*A[A["geonunit"] == "England"].geometry).buffer(0.06))
     isles = tlkit.polygonal(tlkit.union(tlkit.box(-3.6, 58.7, -0.5, 61), tlkit.box(-7.8, 56.7, -6.0, 58.6), tlkit.box(-7.5, 61.2, -6, 62.6)).intersection(tlkit.land()))
     dublin = discs([(-6.4, 53.4)], 0.5)
     danelaw, normandy = _s(890, 265), _s(925, 316)
@@ -55,7 +59,7 @@ def pieces():
         (793, {"home": home}), (841, {"home": home, "norse": dublin}), (862, {"home": home, "norse": I(dublin, discs([(31.3, 58.5), (32.3, 60.0)], 1.2))}),
         (878, {"home": home, "norse": I(dublin, danelaw, iceland), "rus": rus(884)}), (911.8, {"home": home, "norse": I(dublin, danelaw, iceland, normandy), "rus": rus(915)}),
         (955, {"home": home, "norse": I(dublin, iceland, normandy), "rus": rus(960)}), (986, {"home": home, "norse": I(dublin, iceland, normandy, green), "rus": rus(990)}),
-        (1021, {"home": home, "norse": I(dublin, iceland, normandy, green, vinland, _c("GBR").intersection(tlkit.box(-3.2, 50.4, 2, 55.6))), "rus": rus(1025)}),
+        (1021, {"home": home, "norse": I(dublin, iceland, normandy, green, vinland, england), "rus": rus(1025)}),
         (1042.5, {"home": home, "norse": I(dublin, iceland, normandy, green), "rus": rus(1050)}),
     ], HOLDERS, tol=0.05, tiny=0.3)
     return main + [tlkit.piece("isles", "Shetland, Orkney, the Hebrides and the Faroes", isles, [(800, None, "norse")], clip="50", tol=0.01)]

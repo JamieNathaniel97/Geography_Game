@@ -57,7 +57,7 @@ STOPS = [
     stop(1700, "A long civil war weakens the obas in the late 1600s. In the 1700s, Benin sells more and more captives to European slave ships.", V_ALL,
          [("capital", *BEN, "Benin City"), ("ship", 4.4, 5.6, "Slave ships")]),
     stop(1897.05, "Britain wants to control the trade. In January 1897 a British party sets out though the oba has not agreed to a visit. Nearly all are killed or captured.", V_ALL,
-         [("battle", 5.45, 6.1, "January 1897"), ("capital", *BEN, "Benin City")]),
+         [("battle", 5.45, 6.1, "January 1897")]),
     stop(1897.15, "In February British troops capture the city. The palace is burnt, thousands of artworks are taken, and the oba is sent into exile.", V_ALL,
          [("battle", *BEN, "18 February 1897")]),
     stop(1914.6, "His son, Eweka II, becomes oba in 1914, under British rule. There is still an oba in Benin City today.", V_ALL, [("crown", *BEN, "Benin City")]),

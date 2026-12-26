@@ -20,6 +20,12 @@ def main():
     commercial = sources.commercial_flag()
     idx = json.loads((ROOT / "data" / "history" / "index.json").read_text(encoding="utf8"))
     num = {p["n"]: i for i, p in enumerate(idx["polities"])}
+
+    def area(p, year):
+        era = next(x for x in idx["eras"] if x["from"] <= year <= x["to"])
+        rows = json.loads((ROOT / "data" / "history" / era["file"]).read_text(encoding="utf8"))["rows"]
+        return next(r[3] for r in rows if r[0] == p and r[1] <= year <= r[2])
+
     out, missing = [], []
     for k, e in F.EMPIRES.items():
         pols = []
@@ -30,6 +36,9 @@ def main():
                 missing.append(f"{k}: {n}")
         rec = {"id": k, **{x: e[x] for x in ("n", "own", "years", "caps", "gov", "lang", "rel", "rose", "fell", "after")},
                "peak": list(e["peak"]), "pol": pols}
+        big = {num[n]: [area(num[n], F.AT_LARGEST[n]), F.AT_LARGEST[n]] for n in e["pol"] if n in F.AT_LARGEST}
+        if big:
+            rec["big"] = big  # (the state's size and year for "At its largest", where the map's own largest isn't right)
         if e.get("story"):
             rec["story"] = True
         if e.get("check"):

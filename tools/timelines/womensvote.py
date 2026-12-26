@@ -67,7 +67,7 @@ STOPS = [
     stop(1945.9, "As the Second World War ends, women win the vote in France (1944), Italy and Japan (1945), and much of eastern Europe.", V_ALL),
     stop(1950.1, "In 1950 India's constitution gives every adult the vote: men and women, rich and poor, whatever their caste or faith.", V_AS, [("capital", 77.21, 28.61, "New Delhi")]),
     stop(1964.9, "As new countries become independent, in Africa and Asia, most let women and men vote from the start.", V(-19, -36, 53, 38)),
-    stop(1971.2, "In Switzerland only men can decide it. They say no in 1959, and yes in 1971. One canton holds out until a court orders it in 1990.", V(4.5, 44, 12, 49.5), [("city", 9.41, 47.33, "Appenzell")]),
+    stop(1971.2, "In Switzerland only men can decide it. They say no in 1959, and yes in 1971. One canton holds out until a court orders it in 1990.", V(-10, 36, 20, 55), [("city", 9.41, 47.33, "Appenzell")]),
     stop(1994.4, "In April 1994 South Africans of every race vote together for the first time. Black women and men can vote at last.", V(10, -36, 42, -8), [("capital", 28.19, -25.75, "Pretoria")]),
     stop(2015.96, "Women can vote in Kuwait from 2005 and in Saudi Arabia, for town councils, from December 2015.", V_ME, [("capital", 46.7, 24.7, "Riyadh")]),
     stop(2024.5, "Today, almost everywhere that people vote, women can. Afghanistan has held no elections since the Taliban took power in 2021.", V_ALL),

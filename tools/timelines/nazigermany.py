@@ -39,7 +39,9 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    eur = lambda y, no: within(s(y, no), 19, 36, 60, 71)
+    EUR = (19, 36, 60, 85)
+    ASIA = cut(s(1940, 1494), tlkit.box(*EUR), tlkit.country("IRN"))  # (the rest of the Soviet Union, the same all through)
+    eur = lambda y, no: tlkit.union(cut(within(s(y, no), *EUR), tlkit.country("IRN")), ASIA)  # (without the north of Iran, which its army held from 1941 to 1946)
     frame = lambda g: within(g, -9, 34, 60, 71.5)
     core = lambda y: within(s(y, 975), 5.5, 45.5, 23.5, 56)
     occ = lambda y: cut(frame(s(y, 975)), core(1939))
@@ -58,7 +60,8 @@ def pieces():
         (1942.7, {"nazi": core(1939), "occupied": occ(1942), "axis": cut(ax(1942, 746, 799, 741, 702, 581, 1194, 1518), s(1942, 975)), "soviet": cut(eur(1942, 1494), s(1942, 975)), "britain": UK}),
         (1943.1, {"nazi": core(1939), "occupied": occ(1943), "axis": cut(ax(1943, 746, 799, 741, 702, 581, 1194), s(1943, 975)), "soviet": cut(eur(1943, 1494), s(1943, 975)), "britain": UK}),
         (1944.5, {"nazi": core(1939), "occupied": occ(1944), "axis": cut(ax(1944, 799, 741, 702, 581, 1194), s(1944, 975)), "soviet": cut(eur(1944, 1494), s(1944, 975)), "britain": UK}),
-        (1945.36, {"allies": END, "soviet": cut(eur(1947, 1494), END), "britain": UK}),
+        # (its borders of 1945, from 1953's shape: the source counts Poland, held by its army, as its own until then)
+        (1945.36, {"allies": END, "soviet": cut(eur(1953, 1494), END), "britain": UK}),
     ], HOLDERS)
 
 

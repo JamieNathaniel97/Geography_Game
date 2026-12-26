@@ -52,7 +52,7 @@ STOPS = [
          [("capital", -74.2, -13.06, "Wari")]),
     stop(750, "It cuts terraces into dry hillsides, and brings water to them. It builds towns to one plan, with high walls.", V_C,
          [("capital", -74.2, -13.06, "Wari"), ("city", -71.71, -13.62, "Pikillacta")]),
-    stop(850, "Now it reaches 1,300 km along the Andes, joined by roads. Its officials record things with knotted strings, called quipu.", V_ALL,
+    stop(850, "Now it reaches more than 1,000 km along the Andes, joined by roads. Its officials record things with knotted strings, called quipu.", V_ALL,
          [("city", -79.65, -6.75, "Cerro Pátapo"), ("city", -78.15, -10.07, "Huarmey"), ("capital", -74.2, -13.06, "Wari")]),
     stop(1000, "At Moquegua Wari and Tiwanaku live side by side for centuries. When Wari leaves its hilltop there, it holds a feast, and burns the brewery.", V_ALL,
          [("star", -70.87, -17.07, "Cerro Baúl"), ("city", -68.67, -16.55, "Tiwanaku")]),

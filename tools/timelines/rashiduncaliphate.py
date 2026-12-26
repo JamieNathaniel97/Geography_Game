@@ -21,7 +21,7 @@ HOLDERS = {
     "caliph": {"n": "Rashidun Caliphate", "short": "Caliphate", "col": colour(1159), "years": "632–661", "cap": "Medina, then Kufa",
         "note": "\"Rashidun\" means \"rightly guided\": what Sunni Muslims call the first four caliphs."},
     "persia": {"n": "Sasanian Persian Empire", "short": "Persia", "col": colour(1286), "years": "224–651", "cap": "Ctesiphon"},
-    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": colour(154), "cap": "Constantinople"},
+    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": "#b07ac8", "cap": "Constantinople"},
     "umayyad": {"n": "Umayyads", "short": "Umayyads", "col": colour(1491), "years": "caliphs 661–750", "cap": "Damascus",
         "note": "Muawiya's family. He ruled Syria first, then the whole empire."},
 }

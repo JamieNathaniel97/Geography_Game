@@ -31,7 +31,7 @@ def pieces():
     return cells([
         (-312, {"seleucid": s(-318, 1305), "ptolemy": s(-307, 1139)}),
         (-303, {"seleucid": s(-301, 1305), "ptolemy": s(-301, 1139)}),
-        (-281, {"seleucid": s(-281, 1305), "ptolemy": s(-281, 1139)}),
+        (-281, {"seleucid": s(-281, 1305), "ptolemy": s(-285, 1139)}),  # (in 281 the source gives Egypt's king Macedon too, which his half-brother took)
         (-240, {"seleucid": s(-239, 1305), "ptolemy": s(-239, 1139), "parthia": s(-230, 1048)}),
         (-198, {"seleucid": s(-197, 1305), "ptolemy": s(-197, 1139), "parthia": s(-190, 1048)}),
         (-188, {"seleucid": s(-188, 1305), "ptolemy": s(-188, 1139), "parthia": s(-190, 1048)}),

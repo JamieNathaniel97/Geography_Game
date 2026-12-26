@@ -63,7 +63,7 @@ def pieces():
     inside = tlkit.polygonal(discs([(26.5, 42.6)], 1.3))
     y411 = at(411)
     y411["west"] = _cut(y411["west"], britain)
-    end = at(477, odoacer=tlkit.union(_c("ITA"), tlkit.box(12.5, 45, 16.5, 46.8).intersection(_c("SVN", "HRV", "AUT"))))
+    end = at(477, odoacer=tlkit.union(_c("ITA", "SVN"), tlkit.admin1("HRV", ["Istarska"]), tlkit.admin1("AUT", ["Kärnten", "Tirol"])))  # (Dalmatia only from 480)
     end.pop("west", None)
     end["goths"] = _cut(end["goths"], _c("ITA"))
     return cells([(376, first), (378.5, {**first, "goths": tlkit.union(first["goths"], inside)}), (395, {"west": a["west"], "east": east, "huns": tlkit.union(huns, a["huns"])}), (406.99, {**at(407)}), (410.6, y411), (429.5, at(430)), (439.8, at(441)), (451.4, at(452)), (455.4, at(457)), (476.6, end)],

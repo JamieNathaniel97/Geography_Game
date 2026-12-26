@@ -24,7 +24,7 @@ HOLDERS = {
     "war": {"n": "Spain and Portugal, at war with France", "short": "Fought over", "col": "#c79a4a", "hatch": True, "years": "1808–1813", "note": "Napoleon's brother Joseph was king in Madrid, but much of Spain never obeyed him."},
     "britain": {"n": "Britain", "short": "Britain", "col": "#c8506e", "cap": "London", "note": "Great Britain until the end of 1800; then the United Kingdom, with Ireland."},
     "austria": {"n": "Austria", "short": "Austria", "col": "#d9b13a", "cap": "Vienna", "note": "The Habsburgs' lands; the Austrian Empire from 1804."},
-    "prussia": {"n": "Prussia", "short": "Prussia", "col": "#7d6bb0", "cap": "Berlin"},
+    "prussia": {"n": "Prussia", "short": "Prussia", "col": "#9a7a5a", "cap": "Berlin"},
     "russia": {"n": "Russian Empire", "short": "Russia", "col": "#4f9a6a", "cap": "St Petersburg"},
 }
 
@@ -36,6 +36,8 @@ def pieces():
     frame = tlkit.box(-12, 34, 60, 71)
     s = lambda y, *nos: tlkit.polygonal(states(*[(n, y) for n in nos]).intersection(frame))
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    ASIA = cut(states((1260, 1806)), frame)  # (the rest of Russia, the same all through)
+    ru = lambda y: tlkit.union(s(y, 1260), ASIA)
     def german(y):
         got = [n for n in (211, 331, 493, 494, 495, 498, 500, 311, 315, 317, 693, 803, 823, 824, 1111, 1112, 1288) if not tlkit.polity(n, y).is_empty]
         return s(y, *got)
@@ -45,19 +47,19 @@ def pieces():
     prussia07 = cut(s(1806, 797), s(1812, 331), s(1810, 823), s(1802, 370), s(1812, 416).intersection(tlkit.box(5, 51, 10.8, 54.5)))
     britain = {"britain": s(1806, 1499)}
     italy = s(1806, 747)
-    russia12 = s(1811, 1260)  # (its 1812 shape leaves out the road to Moscow, which the source gives France)
+    russia12 = ru(1811)  # (its 1812 shape leaves out the road to Moscow, which the source gives France)
     f12 = cut(s(1812, 416), prussia07, tlkit.box(-10, 35, 5, 42.4), s(1812, 331), russia12)
     iberia = tlkit.polygonal(tlkit.union(s(1802, 812), s(1802, 793)).intersection(tlkit.box(-10, 35, 5, 44)))  # (without Etruria, in Italy, which the source counts as Spain's)
     west = lambda y: s(y, 135)
     return cells([
-        (1799, {**britain, "france": s(1799, 446), "client": s(1799, 110, 537, 196, 872, 1248, 812), "austria": s(1799, 524), "prussia": s(1799, 797), "russia": s(1799, 1260)}),
-        (1802.3, {**britain, "france": s(1802, 445), "client": tlkit.union(s(1802, 110, 537, 812), italy), "austria": cut(s(1802, 524), italy), "prussia": s(1802, 797), "russia": s(1802, 1260)}),
-        (1806.6, {**britain, "france": s(1806, 416), "client": tlkit.union(s(1806, 110, 537, 747, 778, 812, 723), german(1806)), "austria": s(1806, 90), "prussia": s(1806, 797), "russia": s(1806, 1260)}),
-        (1807.55, {**britain, "prussia": prussia07, "france": s(1806, 416), "client": tlkit.union(s(1808, 110, 537, 747, 778, 812), german(1810), s(1810, 823, 331), s(1806, 723)), "austria": s(1808, 90), "russia": s(1807, 1260)}),
-        (1808.4, {**britain, "prussia": prussia07, "war": iberia, "france": s(1806, 416), "client": tlkit.union(s(1808, 110, 537, 747, 778), german(1810), s(1810, 823, 331), s(1806, 723)), "austria": s(1808, 90), "russia": s(1807, 1260)}),
+        (1799, {**britain, "france": s(1799, 446), "client": s(1799, 110, 537, 196, 872, 1248, 812), "austria": s(1799, 524), "prussia": s(1799, 797), "russia": ru(1799)}),
+        (1802.3, {**britain, "france": s(1802, 445), "client": tlkit.union(s(1802, 110, 537, 812), italy), "austria": cut(s(1802, 524), italy), "prussia": s(1802, 797), "russia": ru(1802)}),
+        (1806.6, {**britain, "france": s(1806, 416), "client": tlkit.union(s(1806, 110, 537, 747, 778, 812, 723), german(1806)), "austria": s(1806, 90), "prussia": s(1806, 797), "russia": ru(1806)}),
+        (1807.55, {**britain, "prussia": prussia07, "france": s(1806, 416), "client": tlkit.union(s(1808, 110, 537, 747, 778, 812), german(1810), s(1810, 823, 331), s(1806, 723)), "austria": s(1808, 90), "russia": ru(1807)}),
+        (1808.4, {**britain, "prussia": prussia07, "war": iberia, "france": s(1806, 416), "client": tlkit.union(s(1808, 110, 537, 747, 778), german(1810), s(1810, 823, 331), s(1806, 723)), "austria": s(1808, 90), "russia": ru(1807)}),
         (1812.3, {**britain, "prussia": prussia07, "war": iberia, "client": tlkit.union(s(1812, 537, 747, 778, 331), german(1812)), "austria": s(1812, 90), "france": f12, "russia": russia12}),
-        (1814.2, {**britain, "france": s(1816, 135), "prussia": prussia07, "austria": s(1814, 90), "russia": cut(s(1814, 1260), prussia07)}),
-        (1815.44, {**britain, "france": s(1816, 135), "prussia": prussia15, "austria": s(1816, 90), "russia": cut(s(1816, 1260), prussia15)}),
+        (1814.2, {**britain, "france": s(1816, 135), "prussia": prussia07, "austria": s(1814, 90), "russia": cut(ru(1814), prussia07)}),
+        (1815.44, {**britain, "france": s(1816, 135), "prussia": prussia15, "austria": s(1816, 90), "russia": cut(ru(1816), prussia15)}),
     ], HOLDERS)
 
 

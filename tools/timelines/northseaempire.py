@@ -43,7 +43,7 @@ V_S = V(-9, 49, 17, 61)
 STOPS = [
     stop(1013, "After years of raids King Sweyn of Denmark conquers England in 1013. Five weeks later he's dead.", V_S,
          [("city", -0.77, 53.4, "Gainsborough")]),
-    stop(1016, "His son Cnut, about 20, wins England in 1016. He pays off his army, and marries the last king's widow, Emma.", V_S,
+    stop(1016, "His son Cnut, about 20, wins England in 1016. He pays off his army, and marries Emma, the widow of an earlier king.", V_S,
          [("battle", 0.7, 51.6, "Assandun")]),
     stop(1028, "He is king of Denmark from 1018, and takes Norway in 1028. The North Sea joins his kingdoms like a road.", V_ALL,
          [("city", 10.4, 63.43, "Nidaros"), ("capital", -1.31, 51.06, "Winchester")]),
@@ -53,6 +53,6 @@ STOPS = [
          [("capital", -1.31, 51.06, "Winchester")]),
     stop(1040, "One son, Harthacnut, joins Denmark and England again for two years.", V_S,
          [("capital", -1.31, 51.06, "Winchester")]),
-    stop(1042, "He dies at a wedding feast in 1042. England goes back to its old family, and the last Viking king to try for it dies in 1066.", V_ALL,
+    stop(1042, "He dies at a wedding feast in 1042. England goes back to its old family. A king of Norway tries to win it in 1066, and is killed.", V_ALL,
          [("star", -0.12, 51.49, "Lambeth")]),
 ]

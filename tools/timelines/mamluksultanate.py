@@ -33,13 +33,14 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
+    EGYPT, SYRIA = ("EGY", "LBY", "SDN"), ("SYR", "LBN", "ISR", "PSE", "JOR", "TUR", "IRQ")
     return cells([
-        (1250, {"mamluk": within(s(1252, 912), 19, 20, 34.95, 33), "ayyubid": within(s(1252, 912), 34.95, 29.3, 46, 39), "crusader": s(1252, 749, 1082)}),
+        (1250, {"mamluk": tlkit.inside(s(1252, 912), *EGYPT), "ayyubid": tlkit.inside(s(1252, 912), *SYRIA), "crusader": s(1252, 749, 1082)}),
         (1260, {"mamluk": s(1262, 912), "mongol": s(1296, 576), "crusader": s(1262, 749, 1082)}),
         (1268, {"mamluk": s(1274, 912), "mongol": s(1296, 576), "crusader": s(1274, 749)}),
         (1291, {"mamluk": s(1296, 912), "mongol": s(1296, 576)}),
-        (1347, {"mamluk": s(1347, 912), "ottoman": s(1347, 1030)}),
-        (1400, {"mamluk": s(1403, 912), "timur": cut(s(1403, 1466), s(1403, 912)), "ottoman": s(1403, 1030)}),
+        (1347, {"mamluk": s(1347, 912), "ottoman": within(s(1347, 1030), 25, 38, 32.6, 43)}),  # (the source counts the Eretnids' land, in the middle of Anatolia, as Ottoman)
+        (1400, {"mamluk": s(1401, 912), "timur": cut(s(1401, 1466), s(1401, 912)), "ottoman": s(1401, 1030)}),  # (he raided Syria, but didn't keep it)
         (1500, {"mamluk": s(1500, 912), "ottoman": s(1500, 1030)}),
         (1517, {"ottoman": s(1519, 1030)}),
     ], HOLDERS)
@@ -58,7 +59,7 @@ STOPS = [
     stop(1291, "Acre, the crusaders' last big city, falls in 1291. The crusades in the Holy Land are over.", V_J,
          [("battle", 35.08, 32.93, "Acre")]),
     stop(1320, "Pepper and spices from India pass through Egypt to Venice. Cairo is one of the largest cities in the world.", V_ALL,
-         [("capital", 31.25, 30.05, "Cairo"), ("city", 29.92, 31.2, "Alexandria")]),
+         [("capital", 31.25, 30.05, "Cairo")]),
     stop(1348, "The Black Death comes in 1347. It kills perhaps a third of the people or more, and comes back again and again.", V_ALL,
          [("capital", 31.25, 30.05, "Cairo")]),
     stop(1400, "Timur burns Aleppo and Damascus in 1400 and 1401, then turns back.", V_J,

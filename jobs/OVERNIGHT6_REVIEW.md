@@ -3082,9 +3082,37 @@ Britain's, is 279 KB (the limit was 300).
   - **Nazi Germany's own colour is its land of 1939.** All it took later is a lighter, striped shade, also what it annexed, such as western Poland and Alsace. Its allies share one colour.
   - **Names:** "Asante", not "Ashanti"; "Haudenosaunee", with "Iroquois" in the note; "Kyivan Rus'"; "Joseon, then the Korean Empire".
   - **The Maya, Haudenosaunee and Hawaiian stories go on after the state ended,** to say that the people are still here.
-- **Known limits:** the captions' main claims were checked against saved English Wikipedia articles, by searching them; not every word on every card. Peak sizes come from "List of largest empires", and are left out where it has none.
+- **Known limits:** the captions' main claims were checked against saved English Wikipedia articles, by searching them; not every word on every card. (The peak sizes: see the second look, below.)
 - **Test results (all suites but the country maps and the live earthquake feed, 2026-12-26):** everything passes but one speed check, startup: about 1,040 ms against a stored 781 ms. The version from
   before T5 gives 1,060 to 1,120 ms on the same laptop, so T5 didn't cause it: the stored number is out of date. Other speed limits were missed in the first long run, when the laptop was about twice as
   slow as usual, and pass run alone.
 - **The stories' drawing times now run on four pages, one after the other** (tests/run.py): with 129 more stories, one page no longer fitted its 15 minutes. The checks and limits are the same.
 - **Not done:** none has been seen on a phone, and the offline cache's version isn't bumped (that belongs to a release).
+
+### T4 and T5, a second look (2026-12-26)
+
+The user moved the session to max effort and asked for T4 and T5 to be gone over again. Every one of their 86 stories was re-read against saved Wikipedia
+articles, and every moment's map was measured and looked at; the 65 older stories had the same map checks. 73 stories changed.
+
+- **Captions put right** (what they say now): the Soviet republics' first multi-candidate vote (March 1989); Cuba's missiles and Vietnam's end; Cook at Botany Bay and his later voyages; the Maji Maji and Congo
+  dates in the Scramble; West Germany's NATO years (1955 to 1991); the Ayyubids' years (1171–1260) and Nur ad-Din's part in them; Frederick II's treaty of 1229; Kush "by about 1000 BC"; Qin's river works, not
+  dams; the Fatimids at Raqqada, and the 1160s; the Almoravids' 1050s; the Jin capturing over 14,000 people, and the Liao's years (907–1125); the Ilkhanate's 1262 war and its observatory (from 1259); how long the Chagatai
+  khans took to split; Emma, the widow of an earlier king, in Cnut's story; Venice's Arsenal in the early 1500s; Ngazargamu (1472); the Durrani years (1747–1823), Panipat as "one of the biggest" battles of its century; Sikh Peshawar
+  and the Khyber; over half of Native Hawaiian adults signing against annexation; almost five million enslaved Africans to Brazil; the Maya books burned in 1562; Wari's 1,000 km.
+- **Cards put right:** the Seleucids', Aksum's, Bulgaria's, the Ayyubids', the Fatimids', Kanem–Bornu's, Oyo's and Hawaii's capitals; the Hittites' languages; the peak years of the Ayyubids, Almohads, Delhi, the Chola and Oyo; how
+  the Chagatai, Angevin, North Sea, Kanem, Swedish, Durrani, Maya and Wari states named themselves.
+- **Maps put right:** Persia holds Syria and Egypt in AD 622; communist rule in eastern Europe starts country by country (1946 to 1948), not all in 1945; the Soviet Union's border of 1945 no longer takes in half of Poland; Odoacer has Italy only
+  in 476; Kyivan Rus' has no tail to Bulgaria in 965; Majapahit has Java only until its conquests; Qin has the Wei valley from the start; whole empires no longer stop at a ruler-straight line (Rome, Russia, the Mongols, Macedon,
+  the United States); Iberia's first years, the Mamluks', Fatimids', Ayyubids' and Ilkhanate's edges follow real borders.
+- **Names on the map:** a state's name keeps clear of other names, the markers, the buttons and the credit line, and isn't written beside a marked city of the same name (js/timelines.js `draw`; js/app.js `foldCredit`). Of the 735 moments in T4 and
+  T5, 40 had names touching something; now none has.
+- **Colours:** some 45 states that touched a neighbour of nearly the same colour have a new one.
+- **Decisions to check:**
+  - **"At its largest" on a card is the size of the app's own map of it**, in the year the source draws it largest, not the figure in Wikipedia's "List of largest empires": the two differ by up to a third, and the card opens onto that map. Five cards use another year
+    than the map's largest, because that one counts land it only occupied or a relative's kingdom: the Ptolemies (285 BC), Gran Colombia (1825), the Austrian Empire (1853), Austria-Hungary (1908) and the Soviet Union (1960). The alternative is Wikipedia's figures.
+  - **Cuts are along today's borders, or provinces, where the source has a straight line or none.** The alternative is a hand-drawn line, which would look more exact than it is.
+  - **Ten T3 stories lost a marker or two** where names were on top of each other (Bukhara in 1221, Nagasaki in 1557, Beijing in 1449, Borodino in 1812 and others): the place is still in the caption.
+  - **Poland's note in the Swedish and German stories** says that for most of 1697 to 1763 its king ruled Saxony too.
+  - **Left alone:** 19 moments of older stories where small icons touch (Morocco, the Soviet Union, Turkey, the Umayyads, Byzantium): live or slow to rebuild, and harmless.
+- **Test results:** the 73 stories pass (1,408 checks), and so do the other suites (1,777), `pangea` and `timing`; the one miss is `perf`'s startup time, as before. Side by side, twelve
+  starts each, this version takes 762 ms and the one before it 755, so nothing here slowed it: the stored number was taken when the laptop was quicker.

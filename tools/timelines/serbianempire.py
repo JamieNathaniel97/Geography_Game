@@ -21,7 +21,7 @@ HOLDERS = {
     "serbia": {"n": "Serbia", "short": "Serbia", "col": colour(806), "years": "kingdom from 1217, empire 1346–1371", "cap": "Skopje"},
     "lords": {"n": "Serbian lords and princes", "short": "Serbian lords", "col": colour(806), "light": True, "years": "after 1371", "cap": "Kruševac, later Belgrade and Smederevo",
         "note": "Local rulers, who one by one had to accept the sultan."},
-    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": colour(154), "cap": "Constantinople"},
+    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": "#b07ac8", "cap": "Constantinople"},
     "bulgaria": {"n": "Bulgaria", "short": "Bulgaria", "col": colour(1295), "years": "1185–1396", "cap": "Tarnovo"},
     "ottoman": {"n": "Ottoman Empire", "short": "Ottomans", "col": colour(1030), "years": "1299–1922", "cap": "Bursa, then Edirne"},
 }

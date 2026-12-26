@@ -53,5 +53,5 @@ STOPS = [
     stop(1150, "Hunger and quarrels drive people away. In about 1150 the palace burns, and the city is left.", V_C,
          [("battle", -99.34, 20.06, "Tula")]),
     stop(1500, "The Aztecs admire the Toltecs. Their kings say they descend from them, and their word for artist is \"Toltec\".", V_ALL,
-         [("capital", -99.13, 19.43, "Tenochtitlan"), ("star", -99.34, 20.06, "Tula")]),
+         [("capital", -99.13, 19.43, "Tenochtitlan")]),
 ]

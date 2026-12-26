@@ -45,7 +45,7 @@ V = tlkit.view
 V_ALL = V(-18, 15, 6, 44)
 V_N = V(-13, 28, 5, 44)
 STOPS = [
-    stop(1054, "In the Sahara a strict preacher, Ibn Yasin, joins with Berber camel herders. By 1054 they hold both ends of a desert gold road.", V_ALL,
+    stop(1054, "In the Sahara a strict preacher, Ibn Yasin, joins with Berber camel herders. In the 1050s they take both ends of a desert gold road.", V_ALL,
          [("city", -4.28, 31.28, "Sijilmasa"), ("city", -10.4, 17.43, "Awdaghust")]),
     stop(1070, "They cross the Atlas mountains, and in about 1070 found Marrakesh. The name Morocco comes from it.", V_ALL,
          [("capital", -7.99, 31.63, "Marrakesh")]),

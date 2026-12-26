@@ -24,7 +24,7 @@ HOLDERS = {
     "assyria": {"n": "Neo-Assyrian Empire", "short": "Assyria", "col": colour(978), "years": "911–609 BC", "cap": "Nineveh"},
     "media": {"n": "Medes", "short": "Medes", "col": "#5f9e8f", "cap": "Ecbatana",
         "note": "An Iranian people. How much land they really ruled is debated."},
-    "egypt": {"n": "Egypt", "short": "Egypt", "col": "#d9c24a", "years": "664–525 BC", "cap": "Sais"},
+    "egypt": {"n": "Egypt", "short": "Egypt", "col": "#7fa8e8", "years": "664–525 BC", "cap": "Sais"},
     "persia": {"n": "Achaemenid Persian Empire", "short": "Persia", "col": colour(46), "years": "550–330 BC", "cap": "Pasargadae"},
 }
 

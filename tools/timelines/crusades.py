@@ -20,10 +20,10 @@ HOLDERS = {
     "crusader": {"n": "Crusader states", "short": "Crusader states", "col": "#d8c04a", "years": "1098–1291", "note": "Edessa, Antioch, Tripoli and Jerusalem, and Cyprus from 1192. Most of their people were local Muslims, Christians and Jews."},
     "latin": {"n": "Latin Empire of Constantinople", "short": "Latin Empire", "col": "#a8883a", "years": "1204–1261"},
     "byzantine": {"n": "Byzantine Empire", "short": "Byzantines", "col": "#8e62b8", "cap": "Constantinople (Nicaea, 1204–1261)"},
-    "seljuk": {"n": "Seljuk Turks", "short": "Seljuks", "col": "#4c9a8b", "note": "The Great Seljuks, and the Sultanate of Rum in Anatolia."},
+    "seljuk": {"n": "Seljuk Turks", "short": "Seljuks", "col": "#5b8def", "note": "The Great Seljuks, and the Sultanate of Rum in Anatolia."},
     "fatimid": {"n": "Fatimid Caliphate", "short": "Fatimids", "col": "#4c9a5b", "years": "to 1171", "cap": "Cairo"},
     "zengid": {"n": "Zengid emirs", "short": "Zengids", "col": "#b5713a", "years": "from 1127", "cap": "Mosul and Aleppo"},
-    "ayyubid": {"n": "Ayyubid Sultanate", "short": "Ayyubids", "col": "#c0504a", "years": "1171–1250", "cap": "Cairo", "note": "Founded by Saladin, a Kurd from Tikrit."},
+    "ayyubid": {"n": "Ayyubid Sultanate", "short": "Ayyubids", "col": "#c0504a", "years": "1171–1260", "cap": "Cairo", "note": "Founded by Saladin, a Kurd from Tikrit."},
     "mamluk": {"n": "Mamluk Sultanate", "short": "Mamluks", "col": "#9a4a6a", "years": "from 1250", "cap": "Cairo"},
 }
 
@@ -44,10 +44,10 @@ def _cut(g, *q):
 
 @functools.cache
 def pieces():
-    box = tlkit.box(10, 14, 62, 50)
+    box = tlkit.box(10, 12, 90, 50)
     def at(y):
         H = {}
-        for h, nos in (("crusader", (227, 246, 749, 1082, 710)), ("latin", (863,)), ("ayyubid", (94,)), ("mamluk", (911, 912)), ("zengid", (1579,)), ("fatimid", (404,)), ("byzantine", (154, 995)), ("seljuk", (1394, 507, 1306))):
+        for h, nos in (("crusader", (227, 246, 749, 1082, 710)), ("latin", (863,)), ("ayyubid", (94,)), ("mamluk", (912,)), ("zengid", (1579,)), ("fatimid", (404,)), ("byzantine", (154, 995)), ("seljuk", (1394, 507, 1306))):
             g = tlkit.union(*[tlkit.polity(n, y) for n in nos])
             if not g.is_empty:
                 H[h] = tlkit.polygonal(g.intersection(box))
@@ -76,7 +76,7 @@ STOPS = [
     stop(1148.7, "In 1144 the emir Zengi takes Edessa. Two kings lead a second crusade. It fails outside Damascus.", V_LEV, [("battle", 38.79, 37.16, "Edessa"), ("battle", 36.3, 33.51, "Damascus")]),
     stop(1187.85, "Saladin unites Egypt and Syria. In 1187 he destroys the crusaders' army at Hattin and takes Jerusalem, without a massacre this time.", V_LEV,
          [("battle", 35.44, 32.8, "Hattin"), ("city", 35.24, 31.78, "Jerusalem")]),
-    stop(1192.75, "Richard of England takes back Acre and the coast, not Jerusalem. He and Saladin agree that pilgrims may visit it.", V_ALL, [("battle", 35.07, 32.92, "Acre"), ("treaty", 34.75, 32.05, "Jaffa")]),
+    stop(1192.75, "Richard of England takes back Acre and the coast, not Jerusalem. He and Saladin agree that pilgrims may visit it.", V_LEV, [("battle", 35.07, 32.92, "Acre"), ("treaty", 34.75, 32.05, "Jaffa")]),
     stop(1204.35, "The Fourth Crusade never gets to the Holy Land. In 1204 it loots Constantinople, the greatest Christian city, and splits up the Byzantine Empire.", V_ALL,
          [("battle", 28.95, 41.01, "Constantinople")]),
     stop(1229.3, "In 1229 the emperor Frederick II gets Jerusalem back by talking, not fighting. It's lost again in 1244.", V_LEV, [("treaty", 35.24, 31.78, "Jerusalem")]),

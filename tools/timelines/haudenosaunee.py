@@ -22,7 +22,7 @@ NOTE = "Areas are approximate. Today's reserves are drawn larger than they are."
 HOLDERS = {
     "haud": {"n": "Haudenosaunee Confederacy", "short": "Haudenosaunee", "col": "#8f7bd0", "soft": True, "cap": "Onondaga, where the council fire burns",
         "note": "Mohawk, Oneida, Onondaga, Cayuga and Seneca; from 1722 also Tuscarora. Others called them the Iroquois."},
-    "france": {"n": "New France", "short": "France", "col": "#5f8fd8", "years": "1534–1763", "cap": "Quebec"},
+    "france": {"n": "New France", "short": "France", "col": "#4fb8c0", "years": "1534–1763", "cap": "Quebec"},
     "britain": {"n": "English, then British, colonies", "short": "Britain", "col": "#d08aa0"},
     "usa": {"n": "United States", "short": "United States", "col": "#7fae6a", "years": "from 1776", "cap": "Philadelphia, then Washington"},
 }
@@ -33,7 +33,8 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    near = lambda y, no: within(s(y, no), -95, 36, -60, 52)
+    near = lambda y, no: within(s(y, no), -95, 24, -60, 52)
+    US = s(1790, 1503)
     # today's largest reserves and reservations, drawn larger than they are
     SMALL = tlkit.union(*[shapely.Point(x, y).buffer(0.2) for x, y in ((-80.1, 43.05), (-76.15, 42.93), (-74.65, 45.0), (-73.68, 45.4), (-78.9, 42.55), (-79.0, 42.05), (-77.1, 44.2), (-78.95, 43.17))])
     return cells([
@@ -43,8 +44,8 @@ def pieces():
         (1680, {"haud": s(1684, 535), "france": cut(near(1684, 985), s(1684, 535)), "britain": cut(near(1684, 395), s(1684, 535))}),
         (1701, {"haud": s(1705, 535), "france": cut(near(1705, 985), s(1705, 535)), "britain": cut(near(1705, 395), s(1705, 535))}),
         (1722, {"haud": s(1725, 535), "france": cut(near(1725, 985), s(1725, 535)), "britain": cut(near(1725, 142), s(1725, 535))}),
-        (1779, {"haud": s(1765, 535), "britain": cut(near(1790, 142), s(1765, 535)), "usa": cut(near(1790, 1503), s(1765, 535), near(1790, 142))}),
-        (1794, {"haud": SMALL, "britain": cut(near(1790, 142), SMALL), "usa": cut(near(1790, 1503), SMALL, near(1790, 142))}),
+        (1779, {"haud": s(1765, 535), "britain": cut(near(1790, 142), s(1765, 535)), "usa": cut(US, s(1765, 535), near(1790, 142))}),
+        (1794, {"haud": SMALL, "britain": cut(near(1790, 142), SMALL), "usa": cut(US, SMALL, near(1790, 142))}),
         (2024, {"haud": SMALL}),
     ], HOLDERS, tiny=0.02)
 
@@ -64,7 +65,7 @@ STOPS = [
     stop(1701, "In 1701 some 1,300 people from about 40 nations make peace at Montreal. The League stays neutral between France and England.", V_ALL,
          [("treaty", -73.55, 45.51, "Montreal")]),
     stop(1722, "The Tuscarora, driven from Carolina, join in 1722. Now they're the Six Nations.", V_NY,
-         [("capital", -76.15, 42.95, "Onondaga"), ("city", -75.9, 43.0, "Tuscarora")]),
+         [("city", -75.9, 43.0, "Tuscarora")]),
     stop(1779, "The American Revolution splits them. In 1779 George Washington's army burns 40 of their towns, and their crops.", V_NY,
          [("battle", -77.02, 42.88, "Seneca towns")]),
     stop(1794, "They lose almost all their land. Many move to the Grand River, in Canada. A treaty of 1794 promises the rest peace, and still holds.", V_NY,

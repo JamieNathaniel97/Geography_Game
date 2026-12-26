@@ -50,7 +50,7 @@ V_ALL = V(56, 28, 102, 51)
 STOPS = [
     stop(1227, "When Genghis Khan dies, in 1227, his son Chagatai has the middle of Asia: grassland, deserts and Silk Road cities.", V_ALL,
          [("capital", 80.7, 44.1, "Almaliq")]),
-    stop(1300, "For 40 years they fight their cousin Kublai and his heirs, and raid India. In 1304 the Mongol khans make peace, and trade picks up.", V_ALL,
+    stop(1300, "For over 30 years they fight their cousin Kublai and his heir, and raid India. In 1304 the Mongol khans make peace, and trade picks up.", V_ALL,
          [("capital", 80.7, 44.1, "Almaliq")]),
     stop(1347, "In the 1340s it splits. The west has towns and farms, and is Muslim. In the east, herders keep to Mongol ways.", V_ALL,
          [("city", 66.98, 39.65, "Samarkand"), ("capital", 80.7, 44.1, "Almaliq")]),

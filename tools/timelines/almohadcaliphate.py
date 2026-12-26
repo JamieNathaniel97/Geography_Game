@@ -60,7 +60,7 @@ STOPS = [
     stop(1212, "Castile, Aragon and Navarre fight side by side for once. At Las Navas de Tolosa, in 1212, they crush the Almohads.", V_M,
          [battle("Battle of Las Navas de Tolosa", "Las Navas de Tolosa")]),
     stop(1238, "Córdoba falls to Castile in 1236, and Seville in 1248. Tunisia goes its own way, under the Hafsids.", V_ALL,
-         [("battle", -4.78, 37.89, "Córdoba"), ("battle", -5.99, 37.39, "Seville")]),
+         [("battle", -4.78, 37.89, "Córdoba"), ("capital", 10.17, 36.8, "Tunis")]),
     stop(1269, "The Marinids, another Berber family, take Morocco piece by piece. In 1269 they take Marrakesh, and it's over.", V_ALL,
          [("battle", -7.99, 31.63, "Marrakesh")]),
 ]

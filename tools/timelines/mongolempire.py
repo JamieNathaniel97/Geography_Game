@@ -79,7 +79,7 @@ STOPS = [
     stop(1215.4, "His horse archers break into northern China, ruled by the Jin dynasty, and take its capital Zhongdu, today's "
                  "Beijing, in 1215.", V_EAST, [("battle", *BEIJING, "Zhongdu")]),
     stop(1221, "War with Khwarazm (1219–1221): Bukhara, Samarkand and other great cities fall, and huge numbers of people are "
-               "killed.", V_ASIA, [("battle", 66.97, 39.65, "Samarkand"), ("battle", 64.42, 39.77, "Bukhara")]),
+               "killed.", V_ASIA, [("battle", 66.97, 39.65, "Samarkand")]),
     stop(1227.6, "Genghis Khan dies in August 1227. His empire already reaches from the Pacific to the Caspian Sea.",
          V_ASIA, [("capital", 110.0, 48.0, "")]),
     stop(1234, "His son Ögedei destroys the Jin dynasty in 1234, and in 1235 makes Karakorum the capital.",

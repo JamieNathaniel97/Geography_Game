@@ -584,12 +584,12 @@
     $("lcFlag").hidden = true;
     $("lcName").textContent = strip(P.n);
     $("lcSub").textContent = `${fmtYear(P.from)} – ${P.to >= 2024 ? "today" : fmtYear(P.to)}`;
+    const E = empireAt(r.p), big = (E && E.big && E.big[r.p]) || [P.peak, P.peakYear];
     const rows2 = [
       [`Area in ${fmtYear(year)}`, areaText(r.a)],
-      ["At its largest", `${areaText(P.peak)} (${fmtYear(P.peakYear)})`],
+      ["At its largest", `${areaText(big[0])} (${fmtYear(big[1])})`],
       ["Part of", P.rel ? strip(P.rel) : ""],
     ].filter(x => x[1]);
-    const E = empireAt(r.p);
     if (E) { // a featured empire: its own facts
       const cap = (E.caps || []).filter(([y]) => y <= year).pop();
       rows2.splice(0, 0, ["Capital", cap ? cap[1] : ""]);

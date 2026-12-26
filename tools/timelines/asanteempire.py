@@ -54,7 +54,7 @@ STOPS = [
     stop(1745, "Gold makes it rich, and it makes the kingdoms to the north pay it every year. Orders travel fast, along good roads.", V_ALL,
          [("capital", -1.62, 6.69, "Kumasi"), ("city", -0.98, 9.44, "Yendi")]),
     stop(1807, "It sells gold, and prisoners of war as slaves, to Europeans on the coast for guns. In 1807 Britain bans its own slave trade.", V_ALL,
-         [("city", -1.24, 5.1, "Cape Coast"), ("city", -1.35, 5.08, "Elmina")]),
+         [("city", -1.24, 5.1, "Cape Coast")]),
     stop(1824, "In 1824 the Asante beat a British force, and kill the governor. It's the first of five wars.", V_ALL,
          [("battle", -2.3, 5.6, "Nsamankow")]),
     stop(1874, "In 1874 a British army burns Kumasi, and blows up the palace. Its gold still lies in London museums. In 2024 some came back, on loan.", V_ALL,

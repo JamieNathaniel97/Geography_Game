@@ -140,6 +140,12 @@ def country(a3, scale="50m"):
     return W[ids[a3]]
 
 
+def inside(g, *a3):
+    """The part of a shape that's in those countries of today. A cut along their borders looks like a border; one along a line
+    of longitude looks like a ruler's edge."""
+    return polygonal(g.intersection(union(*map(country, a3)).buffer(0.05)))
+
+
 @functools.cache
 def land():
     return union(list(_world().values()))
@@ -419,6 +425,66 @@ def cut_subparts(m, path, field, groups):
             if extra[n]:
                 pieces[n] = polygonal(unary_union([pieces[n]] + extra[n]))
         out.update(pieces)
+    return out
+
+
+@functools.cache
+def units(code, level):
+    """{name: shape} of a country's districts (geoBoundaries: tools/fetch_boundaries.py saves them in
+    tools/downloads/<code>/geoboundaries/), simplified together, so that neighbours keep one border; those that share a
+    name are joined."""
+    path = next((ROOT / "tools" / "downloads" / code / "geoboundaries").glob(f"*_{level}.geojson"))
+    fc = json.loads(path.read_text(encoding="utf8"))
+    geoms = shapely.coverage_simplify([polygonal(shape(f["geometry"]).buffer(0)) for f in fc["features"]], 0.001)
+    out = {}
+    for f, g in zip(fc["features"], geoms):
+        n = f["properties"]["shapeName"].strip()
+        out[n] = union(out[n], polygonal(g.buffer(0))) if n in out else polygonal(g.buffer(0))
+    return out
+
+
+def districts(code, level, names):
+    """These districts of a country, joined (names: a list, or one string with commas). Old provinces are cut along them."""
+    U = units(code, level)
+    names = [n.strip() for n in names.split(",")] if isinstance(names, str) else names
+    missing = [n for n in names if n not in U]
+    if missing:
+        raise KeyError(f"{code} {level}: no {missing}")
+    return union(*[U[n] for n in names])
+
+
+def split(whole, groups, reach=0.05):
+    """{key: shape} of `whole` cut along `groups` (shapes that roughly cover parts of it, in order: each takes only what the
+    ones before it left, so no two overlap), and under None what's left. The slivers between them (whole's coast is
+    simpler than theirs) go to the group they lie closest to: a bit is a sliver if it's under 0.05 square degrees and all of
+    it is within `reach` of a group."""
+    import numpy as np
+    out, taken, keys = {}, shapely.Polygon(), list(groups)
+    area = whole.buffer(reach)
+    for k, g in groups.items():
+        out[k] = polygonal(whole.intersection(g).difference(taken))
+        taken = union(taken, g)
+    left = polygonal(whole.difference(taken))
+    bits = [b for b in getattr(left, "geoms", [left]) if not b.is_empty and b.area >= 1e-7]
+    small = [b for b in bits if b.area < 0.05]
+    rest = [b for b in bits if b.area >= 0.05]
+    if small:
+        edge = [shapely.get_coordinates(shapely.segmentize(groups[k].boundary.intersection(area), reach / 3)) for k in keys]
+        whose = np.repeat(np.arange(len(keys)), [len(e) for e in edge])
+        tree = shapely.STRtree(shapely.points(np.concatenate(edge)))
+        at, of = shapely.get_coordinates(small, return_index=True)
+        (ask, hit), far = tree.query_nearest(shapely.points(at), return_distance=True, all_matches=False)
+        more = {k: [] for k in keys}
+        for n, b in enumerate(small):
+            mine = of[ask] == n
+            if far[mine].max() <= reach:
+                more[keys[np.bincount(whose[hit[mine]]).argmax()]].append(b)
+            else:
+                rest.append(b)
+        for k in keys:
+            if more[k]:
+                out[k] = polygonal(union(out[k], *more[k]))
+    out[None] = polygonal(union(*rest)) if rest else shapely.Polygon()
     return out
 
 

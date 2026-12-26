@@ -2303,6 +2303,7 @@
     clearInterval(creditTimer); creditTimer = 0;
     const w = $("mapwrap"); w.classList.toggle("creditoff", state === "off"); w.classList.toggle("creditopen", state === "open");
     $("creditBtn").setAttribute("aria-expanded", state !== "off");
+    if (GG.Timelines.story.on) main.requestDraw(); // (a story's names keep clear of it: js/timelines.js, draw)
   }
   let creditKey = "";
   function creditChanged() {

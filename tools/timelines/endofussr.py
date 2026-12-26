@@ -27,7 +27,7 @@ HOLDERS = {
     "yugoslavia": {"n": "Yugoslavia", "short": "Yugoslavia", "col": "#8e62b8", "years": "until 1992, then Serbia and Montenegro until 2006", "cap": "Belgrade"},
     "changed": {"n": "No longer one-party states", "short": "Communist rule ended", "col": "#7fb7de"},
     "new": {"n": "Newly independent countries", "short": "New countries", "col": "#4caf6a"},
-    "russia": {"n": "Russia", "short": "Russia", "col": "#7d93a8", "years": "since December 1991", "cap": "Moscow"},
+    "russia": {"n": "Russia", "short": "Russia", "col": "#9a7a5a", "years": "since December 1991", "cap": "Moscow"},
     "serbia": {"n": "Serbia", "short": "Serbia", "col": "#b79ad6", "years": "on its own since 2006", "cap": "Belgrade"},
     "germany": {"n": "Germany", "short": "Germany", "col": "#d9b53a", "years": "two states until 3 October 1990"},
 }
@@ -65,7 +65,7 @@ V_E = V(9, 38, 42, 61)
 V_ALL = V(9, 35, 88, 62)
 V_Y = V(12.5, 40.5, 24, 47.2)
 STOPS = [
-    stop(1989.3, "In 1989 communist parties rule the Soviet Union and eastern Europe, as they have since the 1940s. Mikhail Gorbachev is loosening Moscow's grip.", V_ALL,
+    stop(1989.3, "Communists have ruled the Soviet Union since 1917, and eastern Europe since the 1940s. In 1989 Mikhail Gorbachev is loosening Moscow's grip.", V_ALL,
          [("capital", 37.62, 55.75, "Moscow")]),
     stop(1989.65, "Poland votes a non-communist government in. On 23 August about two million people link hands across the three Baltic republics.", V_E,
          [("city", 24.75, 59.44, "Tallinn"), ("city", 24.11, 56.95, "Riga"), ("city", 25.28, 54.69, "Vilnius")]),

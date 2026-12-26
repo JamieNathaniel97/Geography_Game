@@ -38,7 +38,7 @@ V_ALL = V(26, 22, 78, 46)
 ISF = (51.67, 32.66)
 STOPS = [
     stop(1040.4, "The brothers Tughril and Chaghri lead Turkish nomads into Persia. In 1040 they beat its rulers, the Ghaznavids, at Dandanaqan.", V_ALL,
-         [("battle", 61.2, 37.1, "Dandanaqan"), ("city", 58.8, 36.21, "Nishapur")]),
+         [("battle", 61.2, 37.1, "Dandanaqan")]),
     stop(1055.9, "Tughril enters Baghdad in 1055. The caliph gives him the title of sultan.", V_ALL, [("city", 44.37, 33.31, "Baghdad")]),
     stop(1071.7, "Alp Arslan beats the Byzantines at Manzikert in 1071, and captures their emperor. Turks move into Anatolia, today's Turkey.", V_ALL,
          [battle("Battle of Manzikert", "Manzikert")]),

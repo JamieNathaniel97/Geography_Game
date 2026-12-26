@@ -722,26 +722,43 @@
     ctx.font = "600 12px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
     const boxes = [], hits = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
     // the part of the map a name can go: on the canvas, and above the story's bar
-    const cv = ctx.canvas, CW = cv.clientWidth || cv.width, bar = $("stBar");
+    // (the map's own canvas: the names are also drawn on one off the page, while one moment turns into the next)
+    const cv = main().canvas, CW = cv.clientWidth || cv.width, bar = $("stBar");
     const CH = bar && !bar.hidden ? Math.min(cv.clientHeight || cv.height, bar.getBoundingClientRect().top - cv.getBoundingClientRect().top - 8) : cv.clientHeight || cv.height;
     const inView = b => b[0] >= 2 && b[2] <= CW - 2 && b[1] >= 2 && b[3] <= CH;
-    const marks = markersNow().map(([m]) => {
-      const p = pt([m[1], m[2]]); if (!p) return null;
+    // (the map's buttons are over it, and its credit until that folds away: nothing is written under them. Looked up once a
+    // moment, and when the map's size changes or the credit folds)
+    const bk = [S.at, CW, CH, $("mapwrap").classList.contains("creditoff")].join();
+    if (S.btnKey !== bk) {
+      const o = cv.getBoundingClientRect(); S.btnKey = bk;
+      S.btns = [...document.querySelectorAll("#mapwrap .mapctl > button, #mapwrap .zoomctl, #mapwrap > .credit")].filter(b => b.offsetParent).map(b => { const r = b.getBoundingClientRect(); return [r.left - o.left - 2, r.top - o.top - 2, r.right - o.left + 2, r.bottom - o.top + 2]; });
+    }
+    boxes.push(...S.btns);
+    const spots = markersNow().map(([m]) => [m, pt([m[1], m[2]])]).filter(q => q[1]);
+    spots.forEach(([m, p]) => { if (m[0] !== "label") boxes.push([p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2]); });
+    // (an icon's label goes to its right; to its left if on the right it would run off the map, or into another icon, label or
+    // button, and on the left it wouldn't. While the map moves it stays on its side)
+    const sides = main().moving && S.sides || new Map(); S.sides = sides;
+    const marks = spots.map(([m, p]) => {
       const lw = m[3] && m[0] !== "flag" ? ctx.measureText(m[3]).width : 0;
-      // (an icon's label goes to its right, or to its left if it would run off the map)
-      const left = m[0] !== "label" && lw && p[0] + ICON + 6 + lw > CW - 2;
-      boxes.push(m[0] === "label" ? [p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9] : left ? [p[0] - ICON - 6 - lw, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2] : [p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 6 + lw, p[1] + ICON + 2]);
-      return [m, p, 1, left];
-    }).filter(Boolean);
+      if (m[0] === "label") { boxes.push([p[0] - lw / 2 - 3, p[1] - 9, p[0] + lw / 2 + 3, p[1] + 9]); return [m, p, 1, false]; }
+      if (!lw) return [m, p, 1, false];
+      const right = [p[0] + ICON + 2, p[1] - 8, p[0] + ICON + 6 + lw, p[1] + 8], left = [p[0] - ICON - 6 - lw, p[1] - 8, p[0] - ICON - 2, p[1] + 8];
+      const bad = b => (b[0] < 2 || b[2] > CW - 2 ? 2 : 0) + (hits(b) ? 1 : 0);
+      if (!sides.has(m)) sides.set(m, bad(left) < bad(right));
+      boxes.push(sides.get(m) ? left : right);
+      return [m, p, 1, sides.get(m)];
+    });
     const write = (name, p) => { ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.9)"; ctx.strokeText(name, p[0], p[1]); ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(name, p[0], p[1]); };
     // (while the map moves, the names go along with it, each on its spot; where they fit best is worked out when it stops)
     if (S.names && main().moving) S.names.forEach(([name, ll]) => { const p = pt(ll); if (p) write(name, p); });
     else { S.names = [];
+    const said = new Set(spots.map(([m]) => m[0] === "flag" ? "" : m[3])); // (a state named after its city, which is marked: once is enough)
     [...big.entries()].map(([k, b]) => { b.a = path.area(b.g); return [k, b]; }).sort((x, y) => y[1].a - x[1].a).forEach(([k, b]) => {
       if (b.a < 900) return;
       const p0 = pt(b.c); if (!p0) return;
       const name = T.H[k].short || T.H[k].n, w = ctx.measureText(name).width;
-      if (w > Math.sqrt(b.a) * 2.2) return;
+      if (said.has(name) || w > Math.sqrt(b.a) * 2.2) return;
       // its middle, or, if a label is there already, a spot nearby that's still on the piece
       const s = w * 0.6;
       for (const [dx, dy] of [[0, 0], [0, 22], [0, -22], [0, 44], [0, -44], [s, 0], [-s, 0], [s, 30], [-s, 30], [s, -30], [-s, -30]]) {

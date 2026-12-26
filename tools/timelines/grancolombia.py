@@ -24,7 +24,7 @@ HOLDERS = {
     "gc": {"n": "Gran Colombia", "short": "Gran Colombia", "col": "#d9b13a", "years": "1819–1831", "cap": "Bogotá",
         "note": "At the time it was just called Colombia."},
     "spain": {"n": "Held by Spain", "short": "Spain", "col": "#c8506e"},
-    "peru": {"n": "Peru", "short": "Peru", "col": "#c98aa8", "years": "from 1821", "cap": "Lima"},
+    "peru": {"n": "Peru", "short": "Peru", "col": "#4fb8c0", "years": "from 1821", "cap": "Lima"},
     "bolivia": {"n": "Bolivia", "short": "Bolivia", "col": "#7fae6a", "years": "from 1825", "cap": "Sucre"},
     "venezuela": {"n": "Venezuela", "short": "Venezuela", "col": "#6f9fd8", "years": "from 1830", "cap": "Caracas"},
     "ecuador": {"n": "Ecuador", "short": "Ecuador", "col": "#b98ad0", "years": "from 1830", "cap": "Quito"},
@@ -40,7 +40,7 @@ def pieces():
     # won by August 1819, roughly: the highlands round Bogotá and the plains, and the Orinoco with Angostura
     IN = tlkit.polygonal(CO.intersection(shapely.Polygon([(-76, 2.5), (-76.2, 6), (-75.6, 7.5), (-73.6, 7.9), (-72, 7.4), (-66, 7), (-66, 0), (-71, -1), (-75, 1)])))
     EAST = tlkit.polygonal(VE.intersection(shapely.Polygon([(-72.5, 6.8), (-69, 8.1), (-66, 8.3), (-63.5, 8.8), (-61, 9.3), (-59, 8), (-59, 0), (-68, 0), (-68, 6)])))
-    PASTO = shapely.Polygon([(-80, 2), (-77, 2), (-76, 1), (-76, -1), (-80, -1)])
+    PASTO = tlkit.admin1("COL", ["Nariño", "Putumayo"])  # (the king's until 1822)
     return cells([
         (1819.6, {"gc": tlkit.union(IN, EAST), "spain": cut(tlkit.union(CO, VE, EC, PA, PE, BO), IN, EAST)}),
         (1821.5, {"gc": tlkit.union(cut(CO, PASTO), VE), "spain": tlkit.union(EC, PA, tlkit.polygonal(CO.intersection(PASTO)), PE, BO)}),
@@ -57,7 +57,7 @@ V_ALL = V(-84, -20, -58, 13)
 V_N = V(-84, -6, -58, 13)
 STOPS = [
     stop(1819.6, "Simón Bolívar leads an army over the icy Andes in 1819, and beats Spain at Boyacá. He wants one great free country.", V_N,
-         [battle("Battle of Boyacá", "Boyacá"), ("capital", -74.07, 4.71, "Bogotá"), ("city", -63.55, 8.12, "Angostura")]),
+         [battle("Battle of Boyacá", "Boyacá"), ("city", -63.55, 8.12, "Angostura")]),
     stop(1821.5, "Victory at Carabobo frees Venezuela in 1821. The new country says that children of slaves are born free.", V_N,
          [battle("Battle of Carabobo", "Carabobo")]),
     stop(1822.4, "Panama joins by itself. In May 1822 his general Sucre wins high above Quito, and today's Ecuador joins too.", V_N,

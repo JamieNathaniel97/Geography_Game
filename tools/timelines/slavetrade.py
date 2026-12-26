@@ -58,7 +58,7 @@ STOPS = [
     stop(1690, "English, French and Dutch traders join in. On islands such as Barbados and Jamaica, sugar is grown by enslaved people, who often die young.", V_CAR,
          [("city", -59.6, 13.1, "Barbados"), ("city", -76.8, 17.97, "Jamaica")]),
     stop(1720, "People are chained below deck for weeks: the 'Middle Passage'. About one in seven dies on the way. Many resist, and some take over their ships.", V_ALL,
-         [("city", 2.1, 6.35, "Ouidah"), ("city", -1.24, 5.1, "Cape Coast")]),
+         [("city", 2.1, 6.35, "Ouidah")]),
     stop(1781.95, "In 1781 the crew of the British ship Zong throw more than 130 people into the sea, then claim insurance for them.", V_CAR, [("ship", -72.5, 17.2, "The Zong")]),
     stop(1804, "In the 1780s and 1790s the trade is at its height. In Saint-Domingue enslaved people rise up, win, and found Haiti in 1804.", V_CAR, [("star", -72.7, 19.45, "Haiti")]),
     stop(1807.3, "After years of campaigning, by formerly enslaved people such as Olaudah Equiano too, Britain bans the trade in 1807. The USA's ban starts in 1808.", V_ALL,

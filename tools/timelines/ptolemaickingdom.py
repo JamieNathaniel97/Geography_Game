@@ -30,12 +30,12 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     return cells([
         (-323, {"ptolemy": s(-307, 1139)}),
-        (-281, {"ptolemy": s(-281, 1139), "seleucid": s(-281, 1305)}),
+        (-281, {"ptolemy": s(-285, 1139), "seleucid": s(-281, 1305)}),  # (in 281 the source gives Egypt's king Macedon too, which his half-brother took)
         (-246, {"ptolemy": s(-247, 1139), "seleucid": s(-247, 1305)}),
         (-196, {"ptolemy": s(-197, 1139), "seleucid": s(-197, 1305)}),
         (-168, {"ptolemy": s(-188, 1139), "seleucid": s(-188, 1305)}),
         (-50, {"ptolemy": s(-50, 1139), "rome": s(-50, 1256)}),
-        (-30, {"rome": s(-20, 1254)}),
+        (-30, {"rome": s(-10, 1254)}),  # (in the years before, the source counts the road of a Roman army that marched to Yemen and back)
     ], HOLDERS)
 
 

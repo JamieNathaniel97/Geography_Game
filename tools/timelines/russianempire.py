@@ -52,7 +52,7 @@ STOPS = [
     stop(1783.3, "Catherine the Great wins the Black Sea's northern shore from the Ottomans, and annexes Crimea in 1783.", V_WEST, [("city", 33.52, 44.6, "Sevastopol")]),
     stop(1795.8, "Russia, Prussia and Austria divide up Poland in 1772, 1793 and 1795, until nothing is left of it.", V_WEST, [("city", 21.01, 52.23, "Warsaw")]),
     stop(1812.7, "Napoleon invades in 1812 and reaches Moscow, but finds it empty and burning. Hunger, cold and Russian attacks destroy his army.", V_WEST,
-         [battle("Battle of Borodino", "Borodino"), ("battle", *MOSCOW, "Moscow")]),
+         [("battle", *MOSCOW, "Moscow")]),
     stop(1856.2, "Britain, France and the Ottomans defeat Russia in the Crimean War (1853–1856).", V_WEST, [battle("Battle of Balaclava", "Balaclava")]),
     stop(1861.2, "Tsar Alexander II frees about 23 million serfs, peasants who had belonged to landowners (1861). In the east Russia has taken China's Pacific coast.", V_FAR,
          [("city", 131.9, 43.12, "Vladivostok")]),

@@ -41,7 +41,7 @@ V_MOR = V(-19, 6, 6, 36)
 TIM, NIANI = (-3.01, 16.77), (-8.39, 11.38)
 STOPS = [
     stop(1235, "Prince Sundiata Keita beats the king of the Sosso at Kirina in about 1235, and founds the Mali Empire.", V_NEAR,
-         [("battle", -8.0, 12.2, "Kirina"), ("capital", *NIANI, "Niani")]),
+         [("battle", -8.0, 12.2, "Kirina")]),
     stop(1280, "Its wealth comes from gold and from trade across the Sahara: gold and enslaved people go north, salt and cloth come south.", V_MOR,
          [("city", -4.98, 23.6, "Taghaza salt"), ("city", *TIM, "Timbuktu")]),
     stop(1324.5, "Mansa Musa, among the richest people ever, sets out for Mecca. He gives away so much gold in Cairo in 1324 that its price falls.", V_ALL,

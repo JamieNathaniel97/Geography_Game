@@ -24,7 +24,7 @@ HOLDERS = {
     "princes": {"n": "Principalities of Rus'", "short": "Princes of Rus'", "col": colour(680), "light": True, "years": "from about 1132",
         "note": "Members of one family, who ruled their own lands and fought over Kyiv."},
     "khazars": {"n": "Khazaria", "short": "Khazars", "col": colour(672), "years": "about 650–969", "cap": "Atil"},
-    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": colour(154), "cap": "Constantinople"},
+    "byzantium": {"n": "Byzantine Empire", "short": "Byzantium", "col": "#b07ac8", "cap": "Constantinople"},
     "mongol": {"n": "Mongol Empire", "short": "Mongols", "col": colour(943), "years": "1206–1368", "cap": "Karakorum"},
 }
 
@@ -35,7 +35,7 @@ def pieces():
     return cells([
         (862, {"khazars": s(862, 672), "byzantium": s(862, 154)}),
         (882, {"rus": s(883, 680), "khazars": s(883, 672), "byzantium": s(883, 154)}),
-        (965, {"rus": s(972, 680), "byzantium": s(972, 154)}),
+        (965, {"rus": s(966, 680), "byzantium": s(966, 154)}),
         (988, {"rus": s(992, 680), "byzantium": s(992, 154)}),
         (1037, {"rus": s(1037, 680), "byzantium": s(1037, 154)}),
         (1132, {"princes": s(1160, 1130, 1086, 1113, 1095, 1117, 1108, 1114, 1017, 1090, 1101, 1128, 1087), "byzantium": s(1160, 154)}),

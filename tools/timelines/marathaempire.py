@@ -22,8 +22,8 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "maratha": {"n": "Maratha Empire", "short": "Marathas", "col": colour(913), "years": "1674–1818", "cap": "Raigad, Satara, then Pune",
         "note": "Later a union of great families, such as Scindia and Holkar, led by a chief minister, the Peshwa."},
-    "mughal": {"n": "Mughal Empire", "short": "Mughals", "col": colour(951), "years": "1526–1857", "cap": "Delhi"},
-    "durrani": {"n": "Durrani Empire", "short": "Afghans", "col": colour(335), "years": "1747–1826", "cap": "Kandahar, then Kabul"},
+    "mughal": {"n": "Mughal Empire", "short": "Mughals", "col": "#c0504a", "years": "1526–1857", "cap": "Delhi"},
+    "durrani": {"n": "Durrani Empire", "short": "Afghans", "col": colour(335), "years": "1747–1823", "cap": "Kandahar, then Kabul"},
     "company": {"n": "British East India Company", "short": "Britain's company", "col": colour(143), "years": "1757–1858", "cap": "Calcutta"},
     "nizam": {"n": "Hyderabad", "short": "Hyderabad", "col": "#b9a27a", "years": "1724–1948", "cap": "Hyderabad",
         "note": "Ruled by the Nizam, once a Mughal governor."},
@@ -35,7 +35,7 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     # Shivaji's own country, the hills and coast round Raigad and Satara, which Cliopatria leaves to the Mughals: drawn by hand, roughly
-    SHIVAJI = shapely.Polygon([(72.5, 20.3), (73.4, 20.4), (74.1, 19.9), (74.2, 19.1), (74.7, 18.4), (74.8, 17.4), (74.6, 16.5), (74.6, 15.7), (74.1, 15.7), (73.6, 15.8), (72.5, 17)])
+    SHIVAJI = shapely.Polygon([(72.5, 20.3), (73.4, 20.4), (74.1, 19.9), (74.2, 19.1), (74.7, 18.4), (74.8, 17.4), (74.55, 16.7), (74.7, 16.2), (74.45, 15.65), (74.1, 15.75), (73.6, 15.8), (72.5, 17)])
     return cells([
         (1674, {"maratha": tlkit.union(s(1680, 913), SHIVAJI), "mughal": cut(s(1680, 951), s(1680, 913), SHIVAJI)}),
         (1707, {"maratha": tlkit.union(s(1719, 913), SHIVAJI), "mughal": cut(s(1707, 951), s(1719, 913), SHIVAJI)}),

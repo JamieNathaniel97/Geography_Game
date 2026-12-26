@@ -63,7 +63,7 @@ V_ALL = V(61, 7, 97, 37)
 V_N = V(64, 21, 93, 37)
 V_K = V(70, 28, 82, 37.4)
 STOPS = [
-    stop(1946.65, "Britain, worn out by war, agrees to leave India. Its Muslim leaders fear Hindu rule. In August 1946 thousands die in fighting in Calcutta.", V_ALL,
+    stop(1946.65, "Britain, worn out by war, agrees to leave India. The Muslim League fears Hindu rule, and wants its own country. In August 1946 thousands die in riots in Calcutta.", V_ALL,
          [("capital", 77.21, 28.61, "New Delhi"), ("battle", 88.36, 22.57, "Calcutta")]),
     stop(1947.43, "On 3 June 1947 the last viceroy, Lord Mountbatten, announces a plan: two countries, India and Pakistan, in August. That's ten weeks away.", V_ALL, [("capital", 77.21, 28.61, "New Delhi")]),
     stop(1947.63, "Pakistan is born on 14 August, India on 15 August. Pakistan's two halves are about 1,600 km apart.", V_ALL, [("star", 67.01, 24.86, "Karachi"), ("star", 77.21, 28.61, "New Delhi")]),

@@ -23,7 +23,8 @@ HOLDERS = {
     "sweden": {"n": "Swedish Empire", "short": "Sweden", "col": colour(1407), "years": "1611–1721", "cap": "Stockholm"},
     "denmark": {"n": "Denmark–Norway", "short": "Denmark–Norway", "col": colour(277), "cap": "Copenhagen"},
     "russia": {"n": "Russia", "short": "Russia", "col": "#7fae6a", "cap": "Moscow, then St Petersburg"},
-    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw"},
+    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw",
+        "note": "For most of the years from 1697 to 1763 its king ruled Saxony, in Germany, too."},
 }
 
 

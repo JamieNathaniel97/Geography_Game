@@ -28,10 +28,10 @@ HOLDERS = {
 def pieces():
     arabia = tlkit.union(*map(tlkit.country, ("SAU", "KWT", "QAT", "ARE", "BHR", "OMN"))).buffer(0.1)
     p = lambda y: tlkit.polygonal(states((1048, y)).difference(arabia))
-    r = lambda y: tlkit.polygonal(states((1254, y)).intersection(tlkit.box(25, 20, 60, 48)))
+    r = lambda y: states((1254, y))
     return cells([
-        (-247, {"parthia": p(-200)}), (-141, {"parthia": p(-130)}), (-100, {"parthia": p(-100)}), (-53, {"parthia": p(-50)}), (-39, {"parthia": tlkit.union(p(-39), tlkit.polygonal(r(-20).intersection(tlkit.box(34.4, 31, 41, 37.2))))}),
-        (-20, {"parthia": p(-20), "rome": r(-20)}), (116, {"rome": r(117), "parthia": p(115)}), (118, {"parthia": p(130), "rome": r(130)}),
+        (-247, {"parthia": p(-200)}), (-141, {"parthia": p(-130)}), (-100, {"parthia": p(-100)}), (-53, {"parthia": p(-50)}), (-40, {"parthia": tlkit.union(p(-39), tlkit.inside(r(-10), "SYR", "LBN", "ISR", "PSE", "JOR"))}),
+        (-20, {"parthia": p(-20), "rome": r(-10)}), (116, {"rome": r(117), "parthia": p(115)}), (118, {"parthia": p(130), "rome": r(130)}),
         (224.5, {"sasanian": tlkit.polygonal(states((1286, 250)).difference(arabia)), "rome": r(222)}),
     ], HOLDERS, tol=0.05)
 

@@ -21,7 +21,7 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "union": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1386–1795", "cap": "Kraków and Vilnius, then Warsaw",
         "note": "Two countries under one king from 1386, and one state from 1569. Its lands are now in Poland, Lithuania, Belarus, Ukraine and Latvia."},
-    "order": {"n": "Teutonic Order", "short": "Teutonic Order", "col": colour(1452), "years": "to 1525", "cap": "Marienburg",
+    "order": {"n": "Teutonic Order", "short": "Teutonic Order", "col": "#d9c24a", "years": "to 1525", "cap": "Marienburg",
         "note": "German knights, who had conquered the Baltic coast."},
     "sweden": {"n": "Sweden", "short": "Sweden", "col": colour(1407), "cap": "Stockholm"},
     "russia": {"n": "Russia", "short": "Russia", "col": "#7fae6a", "cap": "Moscow, then St Petersburg"},

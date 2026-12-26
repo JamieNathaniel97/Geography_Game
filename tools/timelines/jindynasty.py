@@ -22,7 +22,7 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "jin": {"n": "Jin dynasty", "short": "Jin", "col": colour(503), "years": "1115–1234", "cap": "Shangjing, Beijing, Kaifeng",
         "note": "Ruled by the Jurchens of Manchuria, whose descendants, the Manchus, ruled China again from 1644. There were other dynasties called Jin."},
-    "liao": {"n": "Liao dynasty", "short": "Liao", "col": colour(869), "years": "916–1125", "cap": "Shangjing"},
+    "liao": {"n": "Liao dynasty", "short": "Liao", "col": colour(869), "years": "907–1125", "cap": "Shangjing"},
     "song": {"n": "Song dynasty", "short": "Song China", "col": colour(1012), "years": "960–1279", "cap": "Kaifeng, then Hangzhou"},
     "xia": {"n": "Western Xia", "short": "Western Xia", "col": colour(1543), "years": "1038–1227", "cap": "Yinchuan"},
     "mongol": {"n": "Mongol Empire", "short": "Mongols", "col": colour(943), "years": "1206–1368", "cap": "Karakorum"},
@@ -50,7 +50,7 @@ STOPS = [
          [("capital", 126.99, 45.48, "Shangjing")]),
     stop(1125, "In ten years they conquer the whole Liao empire, with China's Song dynasty as their ally.", V_ALL,
          [("battle", 116.4, 39.9, "Beijing")]),
-    stop(1127, "Then they turn on their ally. In 1127 they sack Kaifeng, and take the Song emperor and 3,000 of his court north as prisoners.", V_ALL,
+    stop(1127, "Then they turn on their ally. In 1127 they sack Kaifeng, and take over 14,000 people north as prisoners, the Song emperor among them.", V_ALL,
          [("battle", 114.35, 34.8, "Kaifeng")]),
     stop(1153, "In 1153 their capital moves to today's Beijing. It's the first time that the city is the main capital of an empire.", V_ALL,
          [("capital", 116.4, 39.9, "Beijing")]),

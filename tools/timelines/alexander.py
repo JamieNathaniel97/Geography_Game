@@ -50,12 +50,16 @@ def pieces():
     babylon = by("IRQ", "KWT", "SYR", "LBN", "TUR", "JOR")
     iran = by("IRN", "ARM", "AZE", "GEO")
     east = by("TKM", "AFG", "UZB", "TJK", "KGZ")
-    left = tlkit.polygonal(persia.difference(tlkit.box(20, 20, 38, 36.5)))
+    # by 332 BC: the coast from Cilicia to Egypt, along today's borders and Syria's western provinces (the rest is Persian until 331)
+    syria = tlkit.admin1("SYR", ["Aleppo", "Idlib", "Lattakia", "Tartus", "Hamah", "Damascus", "Rif Dimashq", "Quneitra", "Dar`a", "UNDOF"])
+    coast = tlkit.union(west, tlkit.inside(egypt, "EGY", "LBY", "SDN", "LBN", "ISR", "PSE", "TUR"), tlkit.polygonal(egypt.intersection(syria)))
+    left = tlkit.polygonal(persia.difference(tlkit.union(coast, *map(tlkit.country, ("EGY", "LBN", "ISR", "PSE")))))
+    left2 = tlkit.polygonal(left.difference(tlkit.union(levant, tlkit.country("SAU")).buffer(0.1)))
     at = lambda g, p=persia: {"alex": g, "persia": p}
     return cells([
         (-336, at(mac)),         (-332.2, at(tlkit.polygonal(west.difference(levant.buffer(0.1))))),
-        (-331.6, at(tlkit.union(west, cut(egypt, 24, 20, 37, 38)), left)), (-330.3, at(tlkit.union(egypt, babylon), left)),
-        (-329.6, at(tlkit.union(egypt, babylon, iran), left)), (-328.5, {"alex": tlkit.union(egypt, babylon, iran, east)}), (-325.6, {"alex": full}),
+        (-331.6, at(coast, left)), (-330.3, at(tlkit.union(egypt, babylon), left2)),
+        (-329.6, at(tlkit.union(egypt, babylon, iran), left2)), (-328.5, {"alex": tlkit.union(egypt, babylon, iran, east)}), (-325.6, {"alex": full}),
         (-300.5, {"cassander": cut(states((888, -300)), 10, 30, 28, 50), "lysimachus": states((768, -300)), "seleucid": states((1305, -300)),
                   "ptolemy": tlkit.polygonal(states((1139, -300)).difference(tlkit.box(25, 36, 40, 42)))}),
     ], HOLDERS, tol=0.04)

@@ -62,6 +62,6 @@ STOPS = [
          [("star", -157.86, 21.31, "Honolulu")]),
     stop(1893, "Queen Lili‘uokalani wants to win the power back. In January 1893 businessmen overthrow her, with US marines on shore.", V_ALL,
          [("star", -157.86, 21.31, "‘Iolani Palace")]),
-    stop(1898, "The United States takes the islands in 1898, though most Hawaiians sign petitions against it. In 1993 Congress said sorry.", V_ALL,
+    stop(1898, "The United States takes the islands in 1898, though over half of the Native Hawaiian adults had signed against it. In 1993 Congress said sorry.", V_ALL,
          [("star", -157.86, 21.31, "Honolulu")]),
 ]

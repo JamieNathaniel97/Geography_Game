@@ -22,7 +22,7 @@ NOTE = "Who ruled is approximate; where people became Muslims, very approximate.
 HOLDERS = {
     "caliphate": {"n": "Land ruled by Muslims, to 750", "short": "Ruled by the caliphs", "col": "#3f9e63", "years": "622–750",
                   "note": "Muhammad's Arabia, then the caliphate. For a long time most people in it were Christians, Zoroastrians, Jews and others."},
-    "faith": {"n": "Where most people became Muslims later, roughly", "short": "Later, by trade and teaching", "col": "#8ccf7e", "soft": True, "years": "750–1500",
+    "faith": {"n": "Where most people became Muslims later, roughly", "short": "Later, by trade and teaching", "col": "#e0c04a", "soft": True, "years": "750–1500",
               "note": "By merchants, teachers and Sufis, and in some places by conquest. Very approximate."},
     "byzantine": {"n": "Byzantine Empire", "short": "Byzantines", "col": "#8e62b8", "cap": "Constantinople"},
     "sasanian": {"n": "Sasanian Persia", "short": "Persia", "col": "#c07a3a", "years": "until 651", "cap": "Ctesiphon"},
@@ -43,6 +43,7 @@ def _near(*spots):
 def pieces():
     u = lambda y: tlkit.polygonal(states((1491, y)).difference(tlkit.union(tlkit.box(22, 35.8, 35, 42), tlkit.box(-2, 43.6, 9, 50))))
     byz = lambda y: tlkit.polygonal(states((154, y)).difference(tlkit.box(-20, 30, 0, 50)))
+    before = lambda y: tlkit.polygonal(states((362, y)).difference(tlkit.box(-20, 30, 0, 50)))  # (the source's Eastern Roman Empire, until 632)
     arabia = tlkit.polygonal(_c("SAU", "YEM", "OMN", "ARE", "QAT", "BHR", "KWT"))
     first = states((1159, 634))
     r = lambda y: tlkit.polygonal(tlkit.union(arabia, states((1159, y))))
@@ -52,7 +53,7 @@ def pieces():
     y1300 = tlkit.union(y1000, more(tlkit.union(_c("TUR"), _near((-4, 14.5, 5), (8, 13, 4), (14, 13, 3.5), (40.5, -3.5, 1.8), (39.8, -9, 1.5), (74, 31, 4.5), (48, 48, 4), (60, 46, 6), (75, 38.8, 3), (96, 5, 1.2), (33, 17, 3)))))
     y1500 = tlkit.union(y1300, more(_near((90, 23.8, 2.6), (101.5, 4, 2.2), (99, 2.5, 2.6), (103, -1, 2.4), (110.5, -7, 3.2), (82, 42, 4), (35, 14, 3), (114, 4.5, 1.2), (20, 42.5, 1.2), (69, 47, 6))))
     return cells([
-        (622.7, {"caliphate": discs([(39.6, 24.5)], 1.2), "byzantine": byz(633), "sasanian": states((1286, 630))}),
+        (622.7, {"caliphate": discs([(39.6, 24.5)], 1.2), "byzantine": before(623), "sasanian": states((1286, 623))}),  # (Persia held Syria and Egypt then, until 629; the source has Egypt from 623, historians from 621)
         (632.4, {"caliphate": arabia, "byzantine": byz(633), "sasanian": states((1286, 633))}),
         (642, {"caliphate": r(642), "byzantine": byz(645), "sasanian": tlkit.polygonal(_c("IRN", "TKM").difference(r(642)))}),
         (656, {"caliphate": tlkit.union(r(655), _c("IRN")), "byzantine": byz(656)}),
@@ -74,7 +75,7 @@ STOPS = [
     stop(632.45, "When he dies in 632, most of Arabia follows him. To the north, two empires, Byzantium and Persia, are worn out by war with each other.", V_ARA,
          [("star", 39.61, 24.47, "Medina")]),
     stop(642.8, "The caliphs, who lead the Muslims after him, send armies out. They take Syria, Jerusalem and Egypt from Byzantium, and Iraq from Persia.", V_ARA,
-         [battle("Battle of Yarmouk", "Yarmouk"), ("city", 35.24, 31.78, "Jerusalem"), ("city", 31.25, 30.03, "Fustat (Cairo)")]),
+         [battle("Battle of Yarmouk", "Yarmouk"), ("city", 31.25, 30.03, "Fustat (Cairo)")]),
     stop(656, "Persia's last Sasanian king is killed in 651. Christians, Jews and Zoroastrians may keep their faith, and pay a special tax.", V_ALL),
     stop(712.5, "Armies reach Spain and Sindh in 711. But rule comes first, faith slowly: most people in these lands are still not Muslims.", V_ALL,
          [("battle", -5.35, 36.14, "Gibraltar"), ("battle", 67.52, 24.75, "Debal")]),

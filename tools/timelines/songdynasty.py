@@ -18,13 +18,13 @@ NOTE = "Borders are approximate."
 
 HOLDERS = {
     "song": {"n": "Song dynasty", "short": "Song China", "col": colour(1012), "years": "960–1279", "cap": "Kaifeng, then Hangzhou"},
-    "liao": {"n": "Liao dynasty", "short": "Liao", "col": colour(869), "years": "916–1125", "cap": "Shangjing",
+    "liao": {"n": "Liao dynasty", "short": "Liao", "col": colour(869), "years": "907–1125", "cap": "Shangjing",
         "note": "Ruled by the Khitans, a people of the northern steppe."},
     "xia": {"n": "Western Xia", "short": "Western Xia", "col": colour(1543), "years": "1038–1227", "cap": "Yinchuan",
         "note": "A kingdom of the Tangut people."},
     "jin": {"n": "Jin dynasty", "short": "Jin", "col": colour(503), "years": "1115–1234", "cap": "Shangjing, then Beijing",
         "note": "Ruled by the Jurchens of Manchuria, ancestors of the Manchus."},
-    "dali": {"n": "Kingdom of Dali", "short": "Dali", "col": colour(711), "years": "937–1253", "cap": "Dali"},
+    "dali": {"n": "Kingdom of Dali", "short": "Dali", "col": "#5b8def", "years": "937–1253", "cap": "Dali"},
     "mongol": {"n": "Mongols", "short": "Mongols", "col": colour(943), "years": "1206–1368", "cap": "Karakorum, then Beijing"},
 }
 

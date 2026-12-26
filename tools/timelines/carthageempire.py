@@ -21,7 +21,7 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "carthage": {"n": "Carthage", "short": "Carthage", "col": colour(166), "years": "814–146 BC", "cap": "Carthage",
         "note": "Founded by Phoenicians, from today's Lebanon. \"Punic\" is the Romans' word for them."},
-    "rome": {"n": "Roman Republic", "short": "Rome", "col": colour(1256), "years": "509–27 BC", "cap": "Rome"},
+    "rome": {"n": "Roman Republic", "short": "Rome", "col": "#c0504a", "years": "509–27 BC", "cap": "Rome"},
     "numidia": {"n": "Numidia", "short": "Numidia", "col": "#c9a14a", "years": "202–46 BC", "cap": "Cirta",
         "note": "A Berber kingdom, Rome's ally after 206 BC."},
 }
@@ -35,7 +35,7 @@ def pieces():
         (-500, {"carthage": s(-500, 166), "rome": s(-500, 1256)}),
         (-264, {"carthage": s(-264, 166), "rome": s(-264, 1256)}),
         (-238, {"carthage": s(-230, 166), "rome": s(-230, 1256)}),
-        (-218, {"carthage": s(-218, 166), "rome": s(-218, 1256)}),
+        (-218, {"carthage": tlkit.polygonal(s(-218, 166).difference(tlkit.box(2, 43, 7, 47))), "rome": s(-218, 1256)}),
         (-201, {"carthage": s(-197, 166), "rome": s(-197, 1256), "numidia": s(-197, 784)}),
         (-146, {"rome": s(-140, 1256), "numidia": s(-140, 784)}),
     ], HOLDERS)

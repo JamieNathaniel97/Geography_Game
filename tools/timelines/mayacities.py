@@ -65,7 +65,7 @@ STOPS = [
          [("capital", -88.57, 20.68, "Chichén Itzá")]),
     stop(1250, "Then Mayapán leads the north, behind a wall, until about 1450. Maya traders paddle big canoes round the coast.", V_ALL,
          [("capital", -89.46, 20.63, "Mayapán")]),
-    stop(1542, "Spain needs 20 years to take the north, and founds Mérida in 1542. A bishop burns the Maya books. Only four are left.", V_ALL,
+    stop(1542, "Spain needs 20 years to take the north, and founds Mérida in 1542. In 1562 a friar burns the Maya books he finds. Only four are left today.", V_ALL,
          [("battle", -89.62, 20.97, "Mérida")]),
     stop(1697, "The last free Maya city, Nojpetén, stands on an island in a lake. Spain takes it in 1697.", V_ALL,
          [("battle", -89.89, 16.93, "Nojpetén")]),

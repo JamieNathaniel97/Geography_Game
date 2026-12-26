@@ -29,12 +29,13 @@ HOLDERS = {
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
+    # the north of Sri Lanka, which they ruled from Polonnaruwa: along today's districts (the kingdom in the south held out)
+    LANKA = tlkit.admin1("LKA", ["Yāpanaya", "Kilinŏchchi", "Mannārama", "Mulativ", "Vavuniyāva", "Anurādhapura", "Pŏḷŏnnaruva", "Trikuṇāmalaya", "Puttalama", "Maḍakalapuva"])
     return cells([
         (850, {"chola": s(850, 191)}),
         (907, {"chola": s(925, 191)}),
-        (993, {"chola": tlkit.union(s(1003, 191), within(s(1030, 191), 79.4, 7.4, 82, 10)), "chalukya": s(1003, 1531), "srivijaya": s(1003, 1360)}),
-        (1010, {"chola": tlkit.union(s(1012, 191), within(s(1030, 191), 79.4, 7.4, 82, 10)), "chalukya": s(1012, 1531), "srivijaya": s(1012, 1360)}),
+        (993, {"chola": tlkit.union(s(1003, 191), LANKA), "chalukya": s(1003, 1531), "srivijaya": s(1003, 1360)}),
+        (1010, {"chola": tlkit.union(s(1012, 191), LANKA), "chalukya": s(1012, 1531), "srivijaya": s(1012, 1360)}),
         (1025, {"chola": s(1030, 191), "chalukya": s(1030, 1531), "srivijaya": s(1030, 1360)}),
         (1100, {"chola": s(1100, 191), "chalukya": s(1100, 1531), "srivijaya": s(1141, 1360)}),
         (1216, {"chola": s(1218, 191), "pandya": s(1218, 1041)}),

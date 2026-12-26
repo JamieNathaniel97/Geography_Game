@@ -22,22 +22,20 @@ HOLDERS = {
         "note": "A kingdom of the Nile in today's Sudan, south of Egypt. Its own writing can be read aloud, but isn't yet understood."},
     "assyria": {"n": "Assyria, and Egypt under it", "short": "Assyria", "col": colour(978), "years": "671–about 655 BC", "cap": "Nineveh"},
     "rome": {"n": "Roman Empire", "short": "Rome", "col": colour(1254), "cap": "Rome"},
-    "aksum": {"n": "Kingdom of Aksum", "short": "Aksum", "col": colour(691), "cap": "Aksum"},
+    "aksum": {"n": "Kingdom of Aksum", "short": "Aksum", "col": "#d9c24a", "cap": "Aksum"},
 }
 
 
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
     return cells([
         (-1000, {"kush": s(-1000, 759)}),
         (-730, {"kush": s(-700, 759)}),
         (-671, {"kush": s(-675, 759), "assyria": tlkit.union(s(-650, 978), s(-650, 84))}),
         (-590, {"kush": s(-600, 759)}),
-        (-25, {"kush": s(-25, 759), "rome": within(s(-20, 1254), 24, 20, 40, 34)}),
+        (-25, {"kush": s(-25, 759), "rome": s(-10, 1254)}),
         (350, {"kush": s(300, 759), "aksum": s(350, 691)}),
-        (355, {"aksum": s(350, 691)}),
     ], HOLDERS)
 
 
@@ -45,7 +43,7 @@ V = tlkit.view
 V_K = V(27, 14, 40, 25)
 V_ALL = V(24, 14, 42, 33)
 STOPS = [
-    stop(-1000, "After about 1000 BC Egypt no longer rules Nubia, to its south. Kings rise at Napata, below a mountain sacred to the god Amun.", V_K,
+    stop(-1000, "By about 1000 BC Egypt no longer rules Nubia, to its south. Kings rise at Napata, below a mountain sacred to the god Amun.", V_K,
          [("capital", 31.83, 18.53, "Napata")]),
     stop(-730, "In about 730 BC King Piye sails down the Nile and conquers Egypt. For some 70 years kings of Kush are its pharaohs.", V_ALL,
          [("capital", 31.83, 18.53, "Napata"), ("battle", 31.25, 29.85, "Memphis")]),

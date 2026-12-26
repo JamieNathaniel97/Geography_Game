@@ -55,7 +55,7 @@ STOPS = [
     stop(1502, "His armies reach the Pacific and far-off Soconusco, near today's Guatemala. In 1502 Moctezuma II takes the throne.", V_ALL,
          [("capital", *TEN, "Tenochtitlan"), ("city", -92.6, 15.0, "Soconusco")]),
     stop(1519.86, "Hernán Cortés lands with a few hundred Spaniards. Tlaxcala joins him, and on 8 November 1519 he enters Tenochtitlan.", V_ALL,
-         [("ship", -96.13, 19.4, "Veracruz"), ("city", *TLAX, "Tlaxcala"), ("capital", *TEN, "")]),
+         [("ship", -96.13, 19.4, "Veracruz"), ("capital", *TEN, "")]),
     stop(1520.5, "The city rises and drives the Spanish out (30 June 1520). Moctezuma dies. Then smallpox, new to the Americas, kills huge numbers of "
                  "people.", V_VALLEY, [("battle", *TEN, "Tenochtitlan")]),
     stop(1521.62, "Cortés returns with an army made up mostly of Tlaxcalans. After a siege Tenochtitlan falls on 13 August 1521.", V_ALL,

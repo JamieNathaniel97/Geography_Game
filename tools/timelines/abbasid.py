@@ -35,11 +35,10 @@ def pieces():
     a = lambda y: tlkit.polygonal(states((43, y)).difference(tlkit.box(22, 35.8, 35, 42)))
     s = lambda no, y: states((no, y))
     gulf = tlkit.union(*map(tlkit.country, ("SAU", "KWT", "QAT", "ARE", "BHR", "OMN", "SYR", "LBN", "ISR", "PSE", "JOR")))
-    west = tlkit.box(20, 10, 75, 50)
     return cells([
         (750, {"abbasid": a(760)}), (762.6, {"abbasid": a(790)}), (825, {"abbasid": a(820)}), (870, {"abbasid": a(870)}), (909, {"fatimid": s(404, 920), "abbasid": a(920)}),
         (945.9, {"fatimid": s(404, 945), "buyid": s(152, 946)}), (1055.9, {"fatimid": s(404, 1060), "seljuk": s(507, 1060)}),
-        (1200, {"abbasid": a(1240)}), (1258.1, {"mongol": tlkit.polygonal(s(943, 1260).difference(gulf).intersection(west))}),
+        (1200, {"abbasid": a(1240)}), (1258.1, {"mongol": tlkit.polygonal(s(943, 1260).difference(gulf))}),
     ], HOLDERS, tol=0.05)
 
 

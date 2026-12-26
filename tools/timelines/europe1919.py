@@ -19,7 +19,7 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "germany": {"n": "Germany", "short": "Germany", "col": "#6b6f78", "cap": "Berlin"},
     "austriahungary": {"n": "Austria-Hungary", "short": "Austria-Hungary", "col": "#d9a53a", "years": "to 1918", "cap": "Vienna and Budapest"},
-    "ottoman": {"n": "Ottoman Empire, then Turkey", "short": "Ottomans, then Turkey", "col": "#4c9a5b", "years": "Turkey from 1923"},
+    "ottoman": {"n": "Ottoman Empire, then Turkey", "short": "Ottomans, then Turkey", "col": "#9a7a5a", "years": "Turkey from 1923"},
     "russia": {"n": "Russian Empire, then Soviet Russia", "short": "Russia", "col": "#b5544a", "cap": "Petrograd, then Moscow"},
     "bulgaria": {"n": "Bulgaria", "short": "Bulgaria", "col": "#a87fb8", "cap": "Sofia"},
     "austria": {"n": "Austria", "short": "Austria", "col": "#e8c674", "years": "a republic from 1918", "cap": "Vienna"},
@@ -48,13 +48,14 @@ def _cut(g, *q):
 def pieces():
     box = tlkit.box(-12, 28, 62, 72)
     s = lambda y, *n: tlkit.polygonal(_s(y, *n).intersection(box))
+    ASIA = tlkit.polygonal(_s(1914, 1260).difference(box))  # (the rest of Russia, the same all through)
     levant = _c("SYR", "LBN", "IRQ", "JOR", "ISR", "PSE")
     turkey = _c("TUR")
     gain14 = s(1914, 455, 746, 799, 733, 694, 275)
-    y1914 = {"germany": s(1914, 472), "austriahungary": s(1914, 89), "ottoman": tlkit.union(turkey, levant), "russia": s(1914, 1260), "bulgaria": s(1914, 702), "gained": tlkit.union(gain14, s(1914, 806, 773))}
+    y1914 = {"germany": s(1914, 472), "austriahungary": s(1914, 89), "ottoman": tlkit.union(turkey, levant), "russia": tlkit.union(s(1914, 1260), ASIA), "bulgaria": s(1914, 702), "gained": tlkit.union(gain14, s(1914, 806, 773))}
     new = lambda y: tlkit.union(s(y, 1301, 262, 826, 1194, 399, 1207, 1209, 433))
     gain20 = lambda y: _cut(s(y, 455, 746, 799, 733, 694, 275), turkey)
-    base = lambda y, ru: {"new": new(y), "gained": gain20(y), "germany": s(y, 1529), "austria": s(y, 1168), "hungary": s(y, 741), "bulgaria": s(y, 702), "russia": ru, "ottoman": turkey}
+    base = lambda y, ru: {"new": new(y), "gained": gain20(y), "germany": s(y, 1529), "austria": s(y, 1168), "hungary": s(y, 741), "bulgaria": s(y, 702), "russia": tlkit.union(ru, ASIA), "ottoman": turkey}
     ru20 = _cut(s(1920, 1247), turkey, new(1923))
     y1919 = base(1920, ru20)
     y1919["ottoman"] = tlkit.union(turkey, levant)
@@ -74,14 +75,14 @@ STOPS = [
     stop(1914.5, "Summer 1914: empires rule central and eastern Europe. Poles, Czechs, Irish and many other peoples have no country of their own.", V_ALL,
          [("capital", 13.4, 52.52, "Berlin"), ("capital", 16.37, 48.21, "Vienna"), ("capital", 30.32, 59.94, "St Petersburg"), ("battle", 18.41, 43.86, "Sarajevo")]),
     stop(1918.87, "After four years of war and 15 to 22 million deaths, the fighting stops on 11 November 1918. Four empires have fallen or are falling.", V_ALL, [("treaty", 2.9, 49.43, "Compiègne")]),
-    stop(1919.5, "The winners meet near Paris. By the Treaty of Versailles Germany gives Alsace-Lorraine to France, and land to Poland, and must pay for the war.", V_MID,
+    stop(1919.5, "The winners meet near Paris. By the Treaty of Versailles Germany gives Alsace-Lorraine to France, and land to Poland, and must pay for the war.", V(-3, 42, 30, 57),
          [("treaty", 2.12, 48.8, "Versailles"), ("city", 7.75, 48.58, "Strasbourg"), ("city", 18.65, 54.35, "Danzig")]),
     stop(1919.75, "Austria-Hungary is gone. Czechoslovakia and Yugoslavia are new, and Austria is a small country, forbidden to join Germany.", V_MID,
          [("capital", 14.42, 50.09, "Prague"), ("capital", 20.46, 44.8, "Belgrade"), ("capital", 16.37, 48.21, "Vienna")]),
-    stop(1920.5, "By the Treaty of Trianon in 1920, Hungary loses over two thirds of its land. Over three million Hungarians now live in other countries.", V_MID, [("treaty", 19.04, 47.5, "Budapest")]),
+    stop(1920.5, "By the Treaty of Trianon in 1920, Hungary loses over two thirds of its land. Over three million Hungarians now live in other countries.", V_MID, [("capital", 19.04, 47.5, "Budapest")]),
     stop(1920.65, "Britain and France take over the Ottomans' Arab lands, though many Arabs had been promised independence.", V_ME, [("city", 36.3, 33.51, "Damascus"), ("city", 44.4, 33.3, "Baghdad"), ("city", 35.24, 31.78, "Jerusalem")]),
     stop(1921.3, "Finland, the Baltic states and Poland win their freedom from Russia, some by war. In 1921 Poland and Soviet Russia agree a border.", V(8, 47, 42, 68),
          [("capital", 21.01, 52.23, "Warsaw"), ("treaty", 24.11, 56.95, "Riga"), ("capital", 24.94, 60.17, "Helsinki")]),
-    stop(1923.6, "Turkey wins a new treaty in 1923, with borders much like today's. Over a million people, Greeks and Turks, are made to move.", V_ME, [("treaty", 32.85, 39.93, "Ankara")]),
+    stop(1923.6, "Turkey wins a new treaty in 1923, with borders much like today's. Over a million people, Greeks and Turks, are made to move.", V_ME, [("capital", 32.85, 39.93, "Ankara")]),
     stop(1923.95, "Compare the map with 1914. Millions are now citizens of countries they didn't choose, and many Germans and Hungarians want the old borders back.", V_ALL),
 ]

@@ -38,10 +38,12 @@ def _nam(y, codes):
 _USSR = "RUS UKR BLR EST LVA LTU MDA GEO ARM AZE KAZ UZB TKM KGZ TJK"
 ISO = merge(
     whole("nato", "USA CAN GBR FRA BEL NLD LUX DNK T-304 NOR ISL ITA PRT", 1949.26), whole("nato", "GRC TUR", 1952.13), whole("nato", "ESP", 1982.41),
-    whole("warsaw", _USSR, 1945, 1991.98), whole("warsaw", "POL HUN CZE SVK ROU BGR", 1949, 1991.5),
-    {"ALB": [(1949, 1968.7, "warsaw"), (1968.7, 1991.25, "communist")]},
+    whole("warsaw", _USSR, 1945, 1991.98), # (each from when communists alone ruled it: Bulgaria's republic of September 1946, Poland's rigged election of January 1947, Hungary in October
+    # and Romania in December 1947, Czechoslovakia's coup of February 1948; Yugoslavia was Stalin's ally until they split in June 1948)
+    whole("warsaw", "BGR", 1946.7, 1991.5), whole("warsaw", "POL", 1947.05, 1991.5), whole("warsaw", "HUN", 1947.8, 1991.5), whole("warsaw", "ROU", 1947.99, 1991.5), whole("warsaw", "CZE SVK", 1948.15, 1991.5),
+    {"ALB": [(1946.03, 1968.7, "warsaw"), (1968.7, 1991.25, "communist")]},
     whole("communist", "CHN", 1949.75), whole("communist", "MNG", 1945), whole("communist", "PRK", 1948.69, 1975.65), _nam(1975.65, "PRK"),
-    whole("communist", "SRB HRV SVN BIH MKD MNE XKX", 1945.9, _61), whole("nam", "SRB BIH MKD MNE XKX", _61), whole("nam", "HRV SVN", _61, 1991.48),
+    whole("warsaw", "SRB HRV SVN BIH MKD MNE XKX", 1945.9, 1948.49), whole("communist", "SRB HRV SVN BIH MKD MNE XKX", 1948.49, _61), whole("nam", "SRB BIH MKD MNE XKX", _61), whole("nam", "HRV SVN", _61, 1991.48),
     _nam(_61, "AFG DZA MMR KHM LKA COD CUB CYP EGY ETH ERI GHA GIN IND IDN IRQ LBN MLI MAR NPL SAU SOM SDN SSD SYR TUN"),
     _nam(_64, "BEN BDI CMR CAF TCD LBR LBY KEN MWI MRT NGA COG SEN SLE TZA TGO UGA ZMB JOR KWT LAO"),
     _nam(_70, "BWA GNQ SWZ GAB LSO RWA MYS SGP GUY JAM TTO"), _nam(1971.7, "CHL"), _nam(1971.92, "ARE"),
@@ -88,10 +90,10 @@ STOPS = [
     stop(1961.63, "So many people leave East Germany that it builds a wall through Berlin in August 1961. At least 140 people will die there.", V_EU, [("wall", 13.4, 52.5, "Berlin")]),
     stop(1961.7, "In September 1961, 25 countries that want to join neither side meet in Belgrade: the Non-Aligned Movement. Many have just become independent.", V_ALL,
          [("treaty", 20.46, 44.8, "Belgrade")]),
-    stop(1962.81, "In October 1962 the Soviet Union puts nuclear missiles in Cuba. For 13 days the world is close to nuclear war. Then both sides step back.", V(-125, 5, -50, 52),
+    stop(1962.81, "In October 1962 the United States finds Soviet nuclear missiles in Cuba. For 13 days the world is close to nuclear war. Then both sides step back.", V(-125, 5, -50, 52),
          [("radiation", -82.8, 22.7, "Cuba"), ("capital", -77.04, 38.9, "Washington")]),
     stop(1968.75, "In August 1968 Warsaw Pact armies crush reforms in Czechoslovakia, the 'Prague Spring'. Albania leaves the pact.", V_EU, [("battle", 14.42, 50.09, "Prague")]),
-    stop(1975.4, "The superpowers fight through other people's wars. In Vietnam millions die before the communist North wins in 1975.", V(75, -10, 145, 45), [("battle", 106.7, 10.78, "Saigon")]),
+    stop(1975.4, "The superpowers fight through other people's wars. In Vietnam between one and three million people die before the communist North wins in 1975.", V(75, -10, 145, 45), [("battle", 106.7, 10.78, "Saigon")]),
     stop(1979.99, "In December 1979 the Soviet army enters Afghanistan. It stays for nine years. One to three million Afghans die.", V(35, 5, 95, 58), [("battle", 69.17, 34.53, "Kabul")]),
     stop(1989.9, "Mikhail Gorbachev, Soviet leader from 1985, reforms his country and lets eastern Europe go. In November 1989 the Berlin Wall opens.", V_EU, [("star", 13.4, 52.5, "Berlin")]),
     stop(1991.99, "The Warsaw Pact ends in July 1991, and the Soviet Union in December. The Cold War is over.", V_ALL, [("capital", 37.62, 55.75, "Moscow")]),

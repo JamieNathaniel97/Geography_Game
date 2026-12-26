@@ -19,7 +19,7 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "aksum": {"n": "Kingdom of Aksum", "short": "Aksum", "col": colour(691), "years": "about 100–960", "cap": "Aksum",
         "note": "A kingdom of today's Eritrea and northern Ethiopia, rich from the Red Sea trade."},
-    "himyar": {"n": "Himyar", "short": "Himyar", "col": colour(539), "years": "about 110 BC to AD 525", "cap": "Zafar",
+    "himyar": {"n": "Himyar", "short": "Himyar", "col": "#d9c24a", "years": "about 110 BC to AD 525", "cap": "Zafar",
         "note": "A kingdom in today's Yemen. Its kings became Jews in the 380s or so."},
     "persia": {"n": "Sasanian Persian Empire", "short": "Persia", "col": colour(1286), "years": "224–651", "cap": "Ctesiphon"},
     "caliph": {"n": "The caliphs' empire", "short": "Caliphate", "col": colour(1491), "cap": "Damascus, then Baghdad"},

@@ -23,7 +23,7 @@ HOLDERS = {
     "khmer": {"n": "Khmer Empire", "short": "Khmer", "col": colour(674), "years": "802–1431", "cap": "Angkor"},
     "sukhothai": {"n": "Sukhothai", "short": "Sukhothai", "col": colour(1369), "years": "1238–1438", "cap": "Sukhothai",
         "note": "An older Thai kingdom."},
-    "burma": {"n": "Burma", "short": "Burma", "col": colour(1471), "cap": "Bago, later Ava and others"},
+    "burma": {"n": "Burma", "short": "Burma", "col": "#d9c24a", "cap": "Bago, later Ava and others"},
     "thonburi": {"n": "Thonburi Kingdom", "short": "Thonburi", "col": colour(93), "light": True, "years": "1767–1782", "cap": "Thonburi",
         "note": "Taksin's kingdom, across the river from today's Bangkok."},
 }

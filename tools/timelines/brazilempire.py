@@ -22,7 +22,7 @@ HOLDERS = {
     "brazil": {"n": "Empire of Brazil", "short": "Brazil", "col": "#3fa36a", "years": "1822–1889", "cap": "Rio de Janeiro"},
     "paraguay": {"n": "Paraguay", "short": "Paraguay", "col": "#c8606e", "years": "from 1811", "cap": "Asunción"},
     "argentina": {"n": "Argentina", "short": "Argentina", "col": "#7fb2dd", "cap": "Buenos Aires"},
-    "uruguay": {"n": "Uruguay", "short": "Uruguay", "col": "#d9b45a", "years": "from 1828", "cap": "Montevideo"},
+    "uruguay": {"n": "Uruguay", "short": "Uruguay", "col": "#a579c4", "years": "from 1828", "cap": "Montevideo"},
     "republic": {"n": "Republic of Brazil", "short": "Brazil", "col": "#d9a441", "years": "from 1889", "cap": "Rio de Janeiro"},
 }
 
@@ -53,7 +53,7 @@ STOPS = [
          [("star", -46.61, -23.59, "Ipiranga"), ("capital", -43.2, -22.9, "Rio de Janeiro")]),
     stop(1831, "Uruguay breaks away in 1828. In 1831 Pedro I leaves for Europe. His son, Pedro II, is five.", V_ALL,
          [("city", -56.19, -34.9, "Montevideo")]),
-    stop(1850, "Coffee, grown by slaves, makes the empire rich. In all, over five million Africans are brought to Brazil, until the trade is stopped in 1850.", V_ALL,
+    stop(1850, "Coffee, grown by slaves, makes the empire rich. In all, almost five million Africans are brought to Brazil, until the trade is stopped in 1850.", V_ALL,
          [("city", -43.2, -22.9, "Rio de Janeiro"), ("city", -38.5, -12.97, "Salvador")]),
     stop(1865, "Paraguay fights Brazil, Argentina and Uruguay from 1864 to 1870. It loses much of its land, and most of its men.", V_S,
          [("capital", -57.58, -25.26, "Asunción")]),

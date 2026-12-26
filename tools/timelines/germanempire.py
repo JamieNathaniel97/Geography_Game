@@ -28,7 +28,8 @@ HOLDERS = {
         "note": "German states joined under Prussia."},
     "austria": {"n": "Austria", "short": "Austria", "col": "#d9b13a", "cap": "Vienna",
         "note": "The Habsburgs' lands; Austria-Hungary from 1867."},
-    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw"},
+    "poland": {"n": "Poland–Lithuania", "short": "Poland–Lithuania", "col": colour(1070), "years": "1569–1795", "cap": "Warsaw",
+        "note": "For most of the years from 1697 to 1763 its king ruled Saxony, in Germany, too."},
     "russia": {"n": "Russian Empire", "short": "Russia", "col": "#4f9a6a", "cap": "St Petersburg"},
 }
 
@@ -43,19 +44,18 @@ def pieces():
     holds = lambda f, y: next((h[2] for h in f["properties"]["held"] if h[0] <= y and (h[1] is None or y < h[1])), None)
     old = lambda y: tlkit.union(*[tlkit.polygonal(shape(f["geometry"]).buffer(0)) for f in importlib.import_module("timelines.napoleon").pieces() if holds(f, y) == "prussia"])
     P07, P15 = old(1808), old(1815.9)
-    eur = lambda y, no: within(s(y, no), 10, 40, 45, 70)
     LATE = within(s(1913, 472), 5, 46, 24, 56)
     return cells([
         (1701, {"prussia": s(1703, 797), "austria": s(1703, 524), "poland": cut(s(1703, 1070), s(1703, 797))}),
         (1740, {"prussia": s(1746, 797), "austria": cut(s(1746, 524), s(1746, 797)), "poland": cut(s(1746, 1070), s(1746, 797))}),
-        (1795, {"prussia": s(1796, 797), "austria": cut(s(1796, 524), s(1796, 797)), "russia": cut(eur(1796, 1260), s(1796, 797))}),
-        (1807, {"prussia": P07, "austria": cut(s(1808, 90), P07), "russia": cut(eur(1807, 1260), P07)}),
-        (1815, {"prussia": P15, "austria": cut(s(1816, 90), P15), "russia": cut(eur(1816, 1260), P15)}),
-        (1866, {"north": s(1868, 1005), "austria": cut(s(1868, 89), s(1868, 1005)), "russia": cut(eur(1868, 1260), s(1868, 1005))}),
-        (1871, {"germany": s(1873, 472), "austria": cut(s(1873, 89), s(1873, 472)), "russia": cut(eur(1873, 1260), s(1873, 472))}),
-        (1884, {"germany": tlkit.union(s(1895, 472), s(1895, 469)), "austria": cut(s(1895, 89), s(1895, 472)), "russia": cut(eur(1895, 1260), s(1895, 472))}),
-        (1904, {"germany": tlkit.union(s(1905, 472), s(1905, 469)), "austria": cut(s(1905, 89), s(1905, 472)), "russia": cut(eur(1905, 1260), s(1905, 472))}),
-        (1914, {"germany": tlkit.union(s(1913, 472), s(1913, 469)), "austria": cut(s(1913, 89), s(1913, 472)), "russia": cut(eur(1913, 1260), s(1913, 472))}),
+        (1795, {"prussia": s(1796, 797), "austria": cut(s(1796, 524), s(1796, 797)), "russia": cut(s(1796, 1260), s(1796, 797))}),
+        (1807, {"prussia": P07, "austria": cut(s(1808, 90), P07), "russia": cut(s(1807, 1260), P07)}),
+        (1815, {"prussia": P15, "austria": cut(s(1816, 90), P15), "russia": cut(s(1816, 1260), P15)}),
+        (1866, {"north": s(1868, 1005), "austria": cut(s(1868, 89), s(1868, 1005)), "russia": cut(s(1868, 1260), s(1868, 1005))}),
+        (1871, {"germany": s(1873, 472), "austria": cut(s(1873, 89), s(1873, 472)), "russia": cut(s(1873, 1260), s(1873, 472))}),
+        (1884, {"germany": tlkit.union(s(1895, 472), s(1895, 469)), "austria": cut(s(1895, 89), s(1895, 472)), "russia": cut(s(1895, 1260), s(1895, 472))}),
+        (1904, {"germany": tlkit.union(s(1905, 472), s(1905, 469)), "austria": cut(s(1905, 89), s(1905, 472)), "russia": cut(s(1905, 1260), s(1905, 472))}),
+        (1914, {"germany": tlkit.union(s(1913, 472), s(1913, 469)), "austria": cut(s(1913, 89), s(1913, 472)), "russia": cut(s(1913, 1260), s(1913, 472))}),
         (1918.86, {"germany": LATE}),
     ], HOLDERS)
 
@@ -79,7 +79,7 @@ STOPS = [
     stop(1871, "Then it beats France. In January 1871, in the palace of Versailles, King Wilhelm becomes German emperor.", V_ALL,
          [battle("Battle of Sedan", "Sedan"), ("capital", 13.4, 52.52, "Berlin")]),
     stop(1884, "From 1884 Germany takes colonies in Africa and the Pacific. It soon has the third-largest colonial empire.", V_AF,
-         [("city", 11.5, 3.87, "Yaoundé"), ("city", 17.08, -22.57, "Windhoek"), ("city", 39.28, -6.82, "Dar es Salaam")]),
+         [("city", 9.7, 4.05, "Douala"), ("city", 15.16, -26.65, "Lüderitz"), ("city", 39.28, -6.82, "Dar es Salaam")]),
     stop(1904, "The Herero rise up in South West Africa in 1904. German troops drive them into the desert, and kill most of them. In 2021 Germany called it genocide.", V_AF,
          [("battle", 17.25, -20.5, "Waterberg")]),
     stop(1914, "In 1914 it backs Austria-Hungary against Serbia, and invades Belgium and France. The First World War has begun.", V_ALL,

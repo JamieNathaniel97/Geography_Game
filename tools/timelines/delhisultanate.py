@@ -20,9 +20,9 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "delhi": {"n": "Delhi Sultanate", "short": "Delhi", "col": colour(9), "years": "1206–1526", "cap": "Delhi",
         "note": "Five dynasties, one after another: Mamluk, Khalji, Tughlaq, Sayyid and Lodi. Most of the people they ruled were Hindus."},
-    "south": {"n": "Bahmani Sultanate", "short": "Bahmanis", "col": colour(100), "years": "1347–1527", "cap": "Gulbarga, then Bidar"},
+    "south": {"n": "Bahmani Sultanate", "short": "Bahmanis", "col": "#5b8def", "years": "1347–1527", "cap": "Gulbarga, then Bidar"},
     "bengal": {"n": "Bengal Sultanate", "short": "Bengal", "col": colour(1375), "years": "1352–1576", "cap": "Gaur and others"},
-    "vijaya": {"n": "Vijayanagara Empire", "short": "Vijayanagara", "col": colour(1519), "years": "1336–1646", "cap": "Vijayanagara",
+    "vijaya": {"n": "Vijayanagara Empire", "short": "Vijayanagara", "col": "#d9743a", "years": "1336–1646", "cap": "Vijayanagara",
         "note": "A Hindu empire in the south."},
     "timur": {"n": "Timur's empire", "short": "Timur", "col": colour(1466), "years": "1370–1507", "cap": "Samarkand"},
     "mughal": {"n": "Mughal Empire", "short": "Mughals", "col": colour(951), "years": "1526–1857", "cap": "Agra"},

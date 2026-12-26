@@ -30,9 +30,10 @@ HOLDERS = {
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    # Java alone at first: the source gives it Sumatra from the start, but the vow of 1336 names Palembang among the places still to win, and Bali was taken in 1343
+    JAVA = tlkit.polygonal(s(1296, 900).intersection(tlkit.box(107, -9.5, 116, -5.4)))
     return cells([
-        (1293, {"majapahit": s(1296, 900)}),
-        (1336, {"majapahit": s(1346, 900)}),
+        (1293, {"majapahit": JAVA}),
         (1365, {"majapahit": s(1365, 900)}),
         (1405, {"majapahit": s(1410, 900)}),
         (1470, {"majapahit": s(1478, 900), "malacca": s(1478, 1388), "demak": s(1478, 271)}),

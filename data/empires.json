@@ -1506,7 +1506,7 @@ null
 ]
 ],
 "gov": "Monarchy",
-"lang": "Hittite, Luwian, Akkadian",
+"lang": "Hittite, Luwian, Hurrian",
 "rel": "Hittite religion",
 "rose": "Kings at Hattusa united central Anatolia, then took northern Syria from Mitanni.",
 "fell": "Famine, invasions and lost trade in the Late Bronze Age collapse; Hattusa was abandoned.",
@@ -1697,6 +1697,10 @@ null,
 "caps": [
 [
 -312,
+"Babylon"
+],
+[
+-305,
 "Seleucia on the Tigris"
 ],
 [
@@ -1750,7 +1754,13 @@ null,
 ],
 "pol": [
 1139
+],
+"big": {
+"1139": [
+849466,
+-285
 ]
+}
 },
 {
 "id": "xiongnu",
@@ -1931,6 +1941,10 @@ null,
 [
 100,
 "Aksum"
+],
+[
+800,
+"Kubar"
 ]
 ],
 "gov": "Monarchy (negus)",
@@ -1969,7 +1983,11 @@ null,
 "Preslav"
 ],
 [
-991,
+972,
+"Skopje"
+],
+[
+992,
 "Ohrid"
 ],
 [
@@ -2045,6 +2063,10 @@ null,
 "Mahdia"
 ],
 [
+948,
+"al-Mansuriya"
+],
+[
 973,
 "Cairo"
 ]
@@ -2086,6 +2108,10 @@ null,
 [
 1218,
 "Cairo"
+],
+[
+1250,
+"Aleppo"
 ]
 ],
 "gov": "Monarchy (sultan), shared among princes of one family",
@@ -2098,7 +2124,7 @@ null,
 ],
 "peak": [
 2000000,
-1200
+1190
 ],
 "pol": [
 94
@@ -2193,7 +2219,7 @@ null,
 "Emirate of Granada"
 ],
 "peak": [
-2300000,
+2000000,
 1200
 ],
 "pol": [
@@ -2243,7 +2269,7 @@ null,
 ],
 "peak": [
 3200000,
-1330
+1312
 ],
 "pol": [
 9,
@@ -2282,7 +2308,7 @@ null,
 "Hoysala Empire"
 ],
 "peak": [
-700000,
+null,
 1030
 ],
 "pol": [
@@ -2507,7 +2533,7 @@ null,
 {
 "id": "chagatai",
 "n": "Chagatai Khanate",
-"own": "Чагатайн улс",
+"own": "Chagatai Khanate",
 "years": [
 1227,
 1680
@@ -2576,7 +2602,7 @@ null,
 {
 "id": "angevin",
 "n": "Angevin Empire",
-"own": "",
+"own": "Angevin Empire",
 "years": [
 1154,
 1214
@@ -2602,7 +2628,7 @@ null,
 {
 "id": "north-sea",
 "n": "North Sea Empire",
-"own": "",
+"own": "North Sea Empire",
 "years": [
 1016,
 1042
@@ -2636,6 +2662,14 @@ null,
 1797
 ],
 "caps": [
+[
+697,
+"Eraclea"
+],
+[
+742,
+"Malamocco"
+],
 [
 810,
 "Venice (Rialto)"
@@ -2691,7 +2725,7 @@ null,
 {
 "id": "kanem-bornu",
 "n": "Kanem–Bornu",
-"own": "",
+"own": "Kanem–Bornu",
 "years": [
 800,
 1893
@@ -2702,7 +2736,7 @@ null,
 "Njimi"
 ],
 [
-1484,
+1472,
 "Ngazargamu"
 ],
 [
@@ -2877,7 +2911,7 @@ null,
 {
 "id": "sweden-empire",
 "n": "Swedish Empire",
-"own": "Stormaktstiden",
+"own": "Konungariket Sverige",
 "years": [
 1611,
 1721
@@ -2984,10 +3018,10 @@ null,
 {
 "id": "durrani",
 "n": "Durrani Empire",
-"own": "د درانیانو واکمني",
+"own": "د درانيانو ټولواکمني",
 "years": [
 1747,
-1826
+1823
 ],
 "caps": [
 [
@@ -3041,7 +3075,7 @@ null,
 ],
 "peak": [
 520000,
-1841
+1839
 ],
 "pol": [
 1325
@@ -3091,6 +3125,14 @@ null,
 [
 1300,
 "Old Oyo (Oyo-Ile)"
+],
+[
+1550,
+"Igboho"
+],
+[
+1615,
+"Old Oyo (Oyo-Ile)"
 ]
 ],
 "gov": "Monarchy (alaafin), kept in check by a council",
@@ -3105,7 +3147,7 @@ null,
 ],
 "peak": [
 150000,
-1780
+1680
 ],
 "pol": [
 1032
@@ -3229,6 +3271,10 @@ null,
 "caps": [
 [
 1795,
+"Waikīkī, then Kailua-Kona"
+],
+[
+1820,
 "Lahaina"
 ],
 [
@@ -3376,12 +3422,18 @@ null
 "Ecuador"
 ],
 "peak": [
-2500000,
+2400000,
 1826
 ],
 "pol": [
 491
 ],
+"big": {
+"491": [
+2846522,
+1825
+]
+},
 "check": true
 },
 {
@@ -3449,7 +3501,7 @@ null,
 {
 "id": "maya",
 "n": "Maya city-states",
-"own": "Maayab'",
+"own": "Maya city-states",
 "years": [
 -300,
 1697
@@ -3514,7 +3566,7 @@ null
 {
 "id": "wari",
 "n": "Wari Empire",
-"own": "Huari",
+"own": "Wari Empire",
 "years": [
 600,
 1100
@@ -3675,7 +3727,17 @@ null,
 "pol": [
 90,
 89
+],
+"big": {
+"90": [
+694057,
+1853
+],
+"89": [
+677694,
+1908
 ]
+}
 },
 {
 "id": "soviet",
@@ -3707,6 +3769,12 @@ null,
 ],
 "pol": [
 1494
+],
+"big": {
+"1494": [
+21979784,
+1960
 ]
+}
 }
 ]
