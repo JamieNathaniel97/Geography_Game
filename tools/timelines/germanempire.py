@@ -48,7 +48,7 @@ def pieces():
     old = lambda y: tlkit.union(*[tlkit.polygonal(shape(f["geometry"]).buffer(0)) for f in importlib.import_module("timelines.napoleon").pieces() if holds(f, y) == "prussia"])
     P07, P15 = old(1808), old(1815.9)
     LATE = within(s(1913, 472), 5, 46, 24, 56)
-    east = lambda y: within(russia(y), 15, 35, 66, 72)
+    east = russia
     silesian = tlkit.union(cut(s(1746, 797), tlkit.country("CZE")))
     colonies = lambda y: held("germany", y)
     return cells([

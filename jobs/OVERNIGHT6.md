@@ -99,8 +99,10 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
 - [x] **T5 New empires (~70)**: a card in `tools/empires_facts.py`, with the same fields as the existing 43 (checked,
       rule 5), a Cliopatria link where one exists, and a story. Commit every 10.
       *All 65 done on 2026-12-26 (the user: "start t5"). Not live, and not yet seen by the user: see "T5" in the review.*
-- [ ] **T6 Priority 3 country timelines**, plus the extensions to the existing US, Brazil and Australia ones. Commit
+- [x] **T6 Priority 3 country timelines**, plus the extensions to the existing US, Brazil and Australia ones. Commit
       every 5.
+      *All 31 done on 2026-12-26 (the user: "t6"): 34 timelines, as France, DR Congo, and Sweden and Norway have two each.
+      Not live, and not yet seen by the user: see "T6" in the review.*
 - [ ] **T7 War stories with moving front lines** (Empires_and_wars.md T3, "Featured war stories", about 30 wars across
       its era table). Hand-drawn front-line keyframes go in `tools/war_fronts.geojson` (one feature per war per date;
       month by month for the world wars, Korea and the American Civil War, year by year elsewhere). Show the armies as

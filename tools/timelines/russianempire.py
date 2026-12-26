@@ -37,7 +37,7 @@ def pieces():
     alaska = tlkit.polygonal(usa.intersection(tlkit.union(tlkit.box(-180, 50, -129, 73), tlkit.box(170, 50, 180, 56))))
     r = lambda y: {"russia": tlkit.polygonal(russia(y).difference(alaska.buffer(0.2)))}
     ra = lambda y: {**r(y), "alaska": alaska}
-    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1801.7, ra(1803)), (1812.4, ra(1811)), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, r(1870)), (1885, r(1886)),
+    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1801.7, ra(1803)), (1812.4, {**ra(1811), "russia": tlkit.polygonal(ra(1811)["russia"].difference(tlkit.country("ROU")))}), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, r(1870)), (1885, r(1886)),
                   (1905.7, r(1907)), (1914.6, r(1914)), (1917.2, r(1916))], HOLDERS, tol=0.05)
 
 

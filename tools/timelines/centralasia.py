@@ -92,6 +92,7 @@ def lands():
     out["orenburg"] = tlkit.polygonal(tlkit.admin1("RUS", ["Orenburg"]).intersection(c("RUS")))
     out["tur"] = cut(tlkit.union(out["kz_south"], five["KGZ"], five["UZB"], five["TKM"], five["TJK"]), out["khiva"], out["bukhara"])
     out["su23"], out["su45"], out["ru"] = cut(M["su23"], out["all"]), cut(M["su45"], out["all"]), M["ru"]
+    out["su43"] = cut(M["su44"], out["all"], M["tuva"])  # (before Tuva, Königsberg, southern Sakhalin and the Kurils)
     out["r16"] = cut(tlkit.union(olderlands.russia(1911), out["all"]), out["khiva"], out["bukhara"], M["mn"], M["tuva"], M["china"])
     return out
 
@@ -118,7 +119,8 @@ def pieces():
         (1925.26, {"kar": kar, "uzb": U(uz24, sug), "taj0": tj, "tkm": tm, "kgz0": kg, "kir": kz, "su": r()}),
         (1929.93, {"kar": kar, "uzb": uz24, "tjk": tj, "tkm": tm, "kgz0": kg, "kir": kz, "su": r()}),
         (1936.93, {"kar": kar, "uzb": uz24, "tjk": tj, "tkm": tm, "kgz": kg, "kaz": kz, "su": r()}),
-        (1943.59, {**late, "su": L["su45"]}),
+        (1943.59, {**late, "su": L["su43"]}),
+        (1945.67, {**late, "su": L["su45"]}),
         (1991.96, {"kar": L["kk"], "kaz2": kz, "uzb2": cut(uz, L["kk"]), "tkm2": tm, "kgz2": kg, "tjk2": tj, "rf": L["ru"]}),
     ], HOLDERS, tol=0.03, tiny=0.02, clip="50")
 

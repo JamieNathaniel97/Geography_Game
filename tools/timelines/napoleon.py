@@ -52,7 +52,7 @@ def pieces():
     prussia07 = cut(s(1806, 797), s(1812, 331), s(1810, 823), s(1802, 370), s(1812, 416).intersection(tlkit.box(5, 51, 10.8, 54.5)))
     britain = {"britain": s(1806, 1499)}
     italy = s(1806, 747)
-    russia12 = ru(1811)  # (its 1812 shape leaves out the road to Moscow, which the source gives France)
+    russia12 = cut(ru(1811), tlkit.country("ROU"))  # (its 1812 shape leaves out the road to Moscow, which the source gives France)
     f12 = cut(s(1812, 416), prussia07, tlkit.box(-10, 35, 5, 42.4), s(1812, 331), russia12, north_sava, tyrol())
     bavaria10 = tlkit.union(tyrol(), tlkit.admin1("AUT", ["Salzburg"]))  # (and Salzburg, from 1810)
     iberia = tlkit.polygonal(tlkit.union(s(1802, 812), s(1802, 793)).intersection(tlkit.box(-10, 35, 5, 44)))  # (without Etruria, in Italy, which the source counts as Spain's)

@@ -96,7 +96,7 @@ def pieces():
     CN = tlkit.country("CHN")
     mk = tlkit.polygonal(U(mk.buffer(0.05), ba).intersection(CN))  # (up to the border, and with all of Barga)
     occ = lambda y: tlkit.polygonal(U(mk, japan.occupied(y).buffer(0.05)).intersection(CN))
-    o38, o44 = occ(1938), occ(1944)
+    o38, o39, o44 = occ(1938), occ(1942), occ(1944)  # (o39: Wuhan, Guangzhou and Hainan, all taken by March 1939; the front hardly moved until 1942)
     island = U(L["taiwan"], L["kinmen"])
     # (Tuva's Red Army: its capital taken in December 1920, all of it by March 1921)
     return cells([
@@ -115,6 +115,7 @@ def pieces():
         (1921.62, {"mon": mn, "tuva": tv, "su": L["su23"], "tibet": ti, "china": ch, "jp": jp}),
         (1931.9, {"mon": mn, "tuva": tv, "su": L["su23"], "tibet": ti, "jp": jp, "jocc": mk, "china": ch}),
         (1937.95, {"mon": mn, "tuva": tv, "su": L["su23"], "tibet": ti, "jp": jp, "jocc": o38, "china": U(ch, L["kinmen"])}),
+        (1939.2, {"mon": mn, "tuva": tv, "su": L["su23"], "tibet": ti, "jp": jp, "jocc": o39, "china": U(ch, L["kinmen"])}),
         (1944.78, {"mon": mn, "su": U(L["su44"], tv), "tibet": ti, "jp": jp, "jocc": o44, "china": U(ch, L["kinmen"])}),
         (1945.67, {"mon": mn, "su": L["su45"], "tibet": ti, "suocc": U(L["manchuria"], L["kwantung"]), "china": U(ch, island)}),
         (1949.95, {"mon": mn, "su": L["su45"], "taiwan": island, "prc": U(ch, ti, L["kwantung"])}),

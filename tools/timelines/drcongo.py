@@ -97,14 +97,13 @@ def lands():
 def pieces():
     L = lands()
     U, c = tlkit.union, tlkit.country
-    box = tlkit.box(4, -23, 41, 13)
     both = lambda g, h: tlkit.polygonal(g.intersection(h))
     cut = lambda g, *q: tlkit.polygonal(g.difference(U(*q)))
     cd = L["cd"]
 
     def around(y, *own):
         mine = U(cd, *own)
-        o = {k: both(cut(colonies.held(who, y).buffer(0), mine), box) for k, who in (("of", "france"), ("ob", "britain"), ("op", "portugal"), ("og", "germany"))}
+        o = {k: tlkit.near(cut(colonies.held(who, y).buffer(0), mine), 6, -18.5, 40, 9.5) for k, who in (("of", "france"), ("ob", "britain"), ("op", "portugal"), ("og", "germany"))}
         return {k: g for k, g in o.items() if not g.is_empty}
 
     war = {"rwa": c("RWA"), "uga": c("UGA")}

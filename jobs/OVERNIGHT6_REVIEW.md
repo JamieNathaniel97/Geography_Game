@@ -3303,3 +3303,13 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **The Saar of 1947–1957 has a colour of its own,** "Run by France", as it was never part of France.
   - **Drawn by hand, roughly:** the borders of 1814, the Pope's land and the small lords' lands (from today's communes), the rebel west of 1793, what Germany still held in October 1944, and the land Italy gave up in 1947 (549 km² here, 560 km² in the sources).
   - **The First World War's front is only in the story.** On its own map a piece of land can have one occupation, and the Second World War's is the one shown.
+- **A last look at all of T6 (2026-12-26):**
+  - **All 210 timelines rebuilt from their sources,** as two of the shared files had been corrected on the way (Jubaland, Fezzan, the United States' lands). 67 came out the same to the letter; the rest differ by scraps too small to see, but for a dozen that now have the
+    corrected borders (the Americas set free, Decolonisation, Britain's, Italy's and Ethiopia's empires, the Scramble, the Haudenosaunee, Tanzania...).
+  - **The check town by town, for T6's 17 stories too,** and this time over the whole map, for anyone who zooms out. Seven far-off mistakes put right: Königsberg and southern Sakhalin were Russia's before 1945 (Ukraine, Central Asia); Wuhan and Guangzhou weren't yet
+    Japan's in 1939 (Mongolia); Taiyuan wasn't in 1937 (Japan, China); Goa was British, then India's, before 1961 (Pakistan); Iași was still Russia's late in 1812 (Napoleon, Russia); and Estonia and Latvia were Soviet in July 1943 (Ukraine).
+  - **Neighbours cut off in a dead-straight line.** In six stories (Tanzania, Cameroon, DR Congo, Libya, Algeria and Tunisia, Germany's empire) and four moments of Ukraine's, the land around ended at the edge of a box, which showed once you zoomed out. It now ends at real
+    borders. A scan of all the stories finds no others: the straight lines left are real borders, the source's own lines (Siberia in the 1600s, Spanish Louisiana), or the soft-edged areas of the religions story.
+  - **Test results, on the finished state:** all the suites (1,086 checks), all 168 stories (2,766), all 42 timelines on countries' own maps (1,019) and all 200 country maps (4,574) pass, and so does `pangea`. Two notes. Three stories first
+    drew over the 75 ms limit, but only because the laptop's processor slows down while a page waits: the same drawing took 46 ms or 87. The check now takes such a reading again at full speed, with the limit unchanged, and all 168 pass. And `perf`'s
+    start-up time misses its stored number, as before: started eight times each in turn, this version took 1.29 seconds and the live one 1.26 (medians), closer than the check can tell apart.

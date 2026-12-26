@@ -66,9 +66,11 @@ KURSK = P([(33.8, 52.45), (34.3, 51.9), (34.9, 51.75), (35.5, 51.4), (36.2, 51.1
 MINSK1920 = P([(26.6, 55.7), (28.8, 55.45), (28.7, 54.9), (28.55, 54.25), (29.25, 53.15), (30.4, 52.35), (30.8, 51.95), (30.4, 51.2), (23.0, 51.2), (23.0, 54.5)])  # (west of the same front, in Belarus: the Berezina)
 KYIV1920 = P([(26.0, 51.9), (30.55, 51.6), (30.6, 51.2), (30.5, 50.8), (30.75, 50.45), (30.6, 50.1), (30.1, 49.75), (29.5, 49.4), (28.9, 49.1), (28.7, 48.6), (28.3, 48.1), (26.0, 48.3)])  # (west of the front of May 1920)
 JULY43 = P([(38.5, 46.9), (38.85, 47.3), (38.85, 47.8), (38.75, 48.15), (38.6, 48.6), (38.25, 48.92), (37.7, 49.0), (37.2, 49.2), (36.85, 49.5), (36.75, 49.85), (36.95, 50.1), (36.95, 50.4), (36.7, 50.75), (36.2, 50.95),
-            (35.3, 50.95), (34.9, 51.05), (34.75, 51.35), (34.75, 51.7), (34.9, 52.0), (35.2, 52.3), (36.3, 52.5), (36.9, 53.3), (35.0, 54.2), (32.5, 54.8), (32.0, 56.0), (20.0, 56.0), (20.0, 43.5), (36.6, 43.5), (37.8, 45.2), (36.8, 46.2)])
+            (35.3, 50.95), (34.9, 51.05), (34.75, 51.35), (34.75, 51.7), (34.9, 52.0), (35.2, 52.3), (36.3, 52.5), (36.9, 53.3), (35.0, 54.2), (32.5, 54.8), (32.0, 56.0), (30.8, 56.4), (30.8, 57.3), (31.5, 57.95), (31.3, 58.6), (31.7, 59.3), (30.9, 59.65), (30.2, 59.75), (29.0, 59.95), (28.0, 60.3),
+            (28.0, 72.0), (-12.0, 72.0), (-12.0, 34.0), (36.6, 34.0), (37.8, 45.2), (36.8, 46.2)])
 MAY44 = P([(24.7, 51.95), (25.0, 51.5), (25.0, 51.0), (24.85, 50.7), (25.0, 50.4), (25.3, 50.1), (25.35, 49.7), (25.2, 49.2), (24.95, 48.9), (24.85, 48.6), (24.8, 48.2), (24.8, 47.75), (25.6, 47.5), (26.6, 47.4), (27.5, 47.25), (28.3, 47.3),
-           (29.05, 47.35), (29.2, 47.1), (29.55, 46.85), (29.75, 46.6), (30.2, 46.35), (30.5, 46.05), (30.9, 45.0), (15.0, 44.0), (15.0, 55.5), (27.0, 55.5), (30.0, 54.5), (30.9, 53.6), (29.9, 52.6), (28.6, 52.0), (26.5, 52.1)])
+           (29.05, 47.35), (29.2, 47.1), (29.55, 46.85), (29.75, 46.6), (30.2, 46.35), (30.5, 46.05), (30.9, 45.0), (30.9, 34.0), (-12.0, 34.0), (-12.0, 72.0), (28.0, 72.0), (28.0, 60.3), (28.15, 59.4), (27.5, 59.0), (27.4, 58.4), (28.4, 57.9), (28.7, 57.2),
+           (29.5, 56.6), (29.7, 56.0), (30.4, 55.5), (30.9, 55.0), (30.7, 54.4), (30.9, 53.6), (29.9, 52.6), (28.6, 52.0), (26.5, 52.1)])
 
 # the districts Russia held (those of 2020), from the towns taken
 LUHANSK = "Antratsyt, Dovzhansk, Sorokyne, Stanytsia-Luhanska, Lutuhyne, Perevalsk, Slovianoserbsk, Novoaidar, Svatove, Troitske, Starobilsk, Bilovodsk, Bilokurakyne, Novopskov, Markivka, Milove"
@@ -126,7 +128,6 @@ def pieces():
     war17 = cut(tlkit.union(s(1917, 472), s(1917, KUK), gal, ruth, tlkit.polygonal(L["volhynia"].intersection(STOKHID)), tlkit.polygonal(buk.intersection(s(1912, KUK)))), cut(rest, STOKHID), cut(L["volhynia"], STOKHID))
     strips = tlkit.union(tlkit.polygonal(by.intersection(POLESIA)), tlkit.polygonal(ru.intersection(KURSK)))
     hetman = tlkit.union(nine, strips)
-    russia = tlkit.union(ru, by)
     kaz = tlkit.union(*[c(k) for k in "KAZ UZB TKM KGZ TJK".split()])
     lviv = tlkit.box(22.5, 49.65, 24.2, 49.97)  # (Lviv and its railway to Przemyśl: Polish from 21 November 1918)
     pol19, pol21 = interwar.poland(1919), interwar.poland(1921)
@@ -138,7 +139,8 @@ def pieces():
     baltic = tlkit.union(*[c(k) for k in ("EST", "LVA", "LTU")])
     all_su = tlkit.union(*[c(k) for k in USSR], baltic)
     kal = tlkit.admin1("RUS", ["Kaliningrad"])
-    far = tlkit.union(tlkit.admin1("RUS", ["Tuva"]), tlkit.polygonal(ru.intersection(tlkit.box(140, 45, 146, 50))), ruth)
+    far = tlkit.union(tlkit.admin1("RUS", ["Tuva"]), tlkit.polygonal(ru.intersection(tlkit.union(tlkit.box(140, 45, 146, 50), tlkit.box(145, 43, 156.6, 51)))), ruth)
+    russia = cut(tlkit.union(ru, by), far, kal)
     su = lambda *q: cut(all_su, ua, trans, far, kal, *q)
     su21, su23 = su(baltic, pol21, rom, s(1939, FIN)), su(baltic, interwar.poland(), rom, s(1939, FIN))
     uk23 = tlkit.union(rest, trans)
@@ -158,7 +160,7 @@ def pieces():
         """The picture of the war with the land z in German and Romanian hands, and the part free of Ukraine in the Red Army's."""
         mine = cut(ua, free)
         or_ = cut(occ_r, free)
-        ger = cut(tlkit.union(home, tlkit.polygonal(z.intersection(tlkit.box(5, 40, 60, 61)))), ua, hun, rom42)
+        ger = cut(tlkit.union(home, cut(tlkit.polygonal(z.intersection(tlkit.box(-12, 34, 60, 72))), tlkit.box(-12, 30, 11.6, 37.5))), ua, hun, rom42)
         return {"hun": hun, "occ_r": or_, "occ": cut(mine, or_, ruth), "sov": cut(ua, mine, crimea, ruth), "rom": tlkit.polygonal(rom42.intersection(tlkit.union(z, cut(rom42, md, ua)))), "ger": ger,
                 "su": cut(tlkit.union(all_su, crimea), z, fin, far, kal, sov40)}
 
@@ -172,7 +174,7 @@ def pieces():
     return cells([
         (1917.88, {"cp": war17, "upr": nine, "rom": cut(c("ROU"), war17), "russia": cut(tlkit.union(s(1917, 1262), md), war17)}),
         (1918.33, {"hetman": hetman, "rom": tlkit.union(s(1930, ROM).intersection(c("ROU")).buffer(0), cut(md, trans), bud), "cp": thin(tlkit.union(s(1918, 472), s(1918, KUK), gal, buk, ruth, crimea)), "russia": russia}),
-        (1918.95, {"pol": tlkit.union(tlkit.polygonal(gal.intersection(lviv)), tlkit.polygonal(pol19.intersection(tlkit.box(10, 45, 23.0, 56)))), "west": gal, "upr": nine, "rom": rom, "cs": cs, "russia": cut(russia, pol19)}),
+        (1918.95, {"pol": tlkit.union(tlkit.polygonal(gal.intersection(lviv)), cut(tlkit.polygonal(pol19.intersection(c("POL"))), tlkit.admin1("POL", ["Podlachian"]))), "west": gal, "upr": nine, "rom": rom, "cs": cs, "russia": cut(russia, pol19)}),
         (1919.55, {"pol": pol19b, "rom": rom, "cs": cs, "fought": tlkit.union(nine, crimea), "russia": russia}),
         (1920.32, {"pol": pol20, "rom": rom, "cs": cs, "upr": tlkit.polygonal(nine.intersection(KYIV1920)), "sov": tlkit.union(rest, trans), "russia": tlkit.union(russia, crimea)}),
         (1921.21, {"pol": tlkit.union(west, pol21), "rom": rom, "cs": cs, "sov": uk23, "russia": tlkit.union(su21, crimea)}),

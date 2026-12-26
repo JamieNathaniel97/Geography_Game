@@ -177,6 +177,8 @@ def lands():
                      "fata": a1("F.A.T.A."), "ajk": a1("Azad Kashmir"), "gb": a1("Northern Areas")})
     k = _split(ind, {"jk": tlkit.admin1("IND", ["Jammu and Kashmir", "Ladakh"]), "india": tlkit.admin1("IND", [n for n in tlkit.admin1_names("IND") if n not in ("Jammu and Kashmir", "Ladakh")])})
     L.update(k)
+    L["goa"] = tlkit.polygonal(tlkit.admin1("IND", ["Goa"]).intersection(L["india"]))  # (Portugal's until December 1961)
+    L["india"] = tlkit.polygonal(L["india"].difference(L["goa"]))
     L["gwadar"] = Polygon(GWADAR_POLY).intersection(L["baloch"])
     L["baloch47"] = L["baloch"].difference(L["gwadar"].buffer(0.003))
     L["siachen"] = tlkit.country("T-Siachen Glacier")
@@ -200,6 +202,7 @@ def pieces():
         P("kashmirstate", "Jammu and Kashmir (the princely state)", L["kashmirstate"], [(1846.2, ACCESSION, "kashmir")], tol=0.02),
         P("india", "India", L["india"], [(PARTITION, None, "india")], tol=0.02,
           from_="British India, and most of its princely states, which joined India in 1947–1949."),
+        P("goa", "Goa", L["goa"], [(1961.97, None, "india")], tol=0.02, from_="Portugal's from 1510, taken by India in December 1961."),
         # Pakistan's west wing: its provinces with the princely states inside them, then One Unit, then the provinces again
         P("punjab47", "West Punjab, and the princely state of Bahawalpur", L["punjab"], pk47, tol=0.02,
           from_="The western part of British India's Punjab province, split in 1947, and Bahawalpur, which joined Pakistan in October 1947."),

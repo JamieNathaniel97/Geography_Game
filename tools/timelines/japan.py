@@ -127,7 +127,10 @@ def occupied(year, less=None):
     those, where Cliopatria's lines and ours don't quite meet."""
     near = tlkit.union(*(tlkit.country(c) for c in ("JPN", "KOR", "PRK", "RUS", "MNG"))).buffer(0.02)
     mk = manchukuo()
-    g = tlkit.polity(391, year).difference(formal()).difference(mk.buffer(0.02)).difference(near)
+    g = tlkit.polity(391, year)
+    if year == 1938:  # (Taiyuan fell in November 1937: the source's line of 1938 stops just short of it)
+        g = tlkit.union(g, tlkit.polygonal(tlkit.polity(391, 1942).intersection(tlkit.box(111.9, 37.3, 115, 38.7))))
+    g = g.difference(formal()).difference(mk.buffer(0.02)).difference(near)
     g = g.difference(less.buffer(0.02)) if less is not None else g
     beside = mk.buffer(0.1)
     return shapely.union_all([p for p in getattr(g, "geoms", [g]) if p.area > 0.05 or not p.intersects(beside)])

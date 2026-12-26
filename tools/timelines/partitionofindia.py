@@ -36,7 +36,7 @@ def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     hyd = tlkit.polygonal(states((569, 1947)).intersection(L["india"]))
     jun = tlkit.polygonal(discs([(70.6, 21.3)], 0.6).intersection(L["india"]))
-    goa = tlkit.polygonal(tlkit.admin1("IND", ["Goa"]).intersection(L["india"]))  # (Portugal's until December 1961)
+    goa = L["goa"]  # (Portugal's until December 1961)
     ind, day = cut(L["india"], hyd, jun, goa, L["kashmirstate"]), 1947.62
     west = cut(tlkit.union(L["punjab"], L["sindh"], L["nwfp"], L["baloch47"], L["fata"]), L["kashmirstate"])
     P = lambda i, n, g, held: tlkit.piece(i, n, g, held, clip="110", tol=0.03)

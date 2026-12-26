@@ -75,12 +75,12 @@ def lands():
 def pieces():
     L = lands()
     U, cut = tlkit.union, lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    box = tlkit.box(2, 12, 38, 39)
+    box = (2, 15.5, 38, 39)
     both = lambda g, h: tlkit.polygonal(g.intersection(h))
 
     def around(y, *own):
         ly = U(L["ly"], *own)
-        o = {"egy": both(tlkit.country("EGY"), box), "ob": both(cut(tlkit.country("SDN"), ly), box), "of": both(cut(colonies.held("france", y).buffer(0), ly), box)}
+        o = {"egy": tlkit.country("EGY"), "ob": cut(tlkit.country("SDN"), ly), "of": tlkit.near(cut(colonies.held("france", y).buffer(0), ly), *box)}
         if y < 1934.55:
             o["ob"] = U(o["ob"], L["sarra"])
         return {k: g for k, g in o.items() if not g.is_empty}

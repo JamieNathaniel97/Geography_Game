@@ -158,6 +158,16 @@ def land():
 
 
 @functools.cache
+def _reaching(w, s, e, n):
+    return union([g for g in _world().values() if g.intersects(box(w, s, e, n))])
+
+
+def near(g, w, s, e, n):
+    """g, in today's countries that reach into the box: so a neighbour's land ends at a border, not in a straight cut."""
+    return polygonal(g.intersection(_reaching(w, s, e, n)))
+
+
+@functools.cache
 def land110():
     """The world map's 1:110m land: the time machine clips every story to it, so a story's pieces need no finer coast."""
     import geopandas as gpd
