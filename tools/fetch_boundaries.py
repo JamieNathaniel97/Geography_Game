@@ -57,6 +57,7 @@ SETS = {
     "MHL": ("mh", ["ADM1", "ADM2"]), "FSM": ("fm", ["ADM1", "ADM2"]), "NRU": ("nr", ["ADM1", "ADM2"]), "PLW": ("pw", ["ADM1", "ADM2"]), "TUV": ("tv", ["ADM1", "ADM2"]),
     # the priority 3 country timelines (jobs/OVERNIGHT6.md T6): old provinces cut along today's municipalities and districts
     "SWE": ("se", ["ADM2"]), "DNK": ("dk", ["ADM2"]), "BGR": ("bg", ["ADM2"]), "ROU": ("ro", ["ADM2"]),
+    "CZE": ("cz", ["ADM2"]), "BEL": ("be", ["ADM3", "ADM4"]),
 }
 
 

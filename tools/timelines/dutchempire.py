@@ -1,7 +1,8 @@
 """The Dutch Empire, 1602–1975 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: the Netherlands, Suriname, Curaçao, Aruba and western New Guinea from the world map; Cliopatria's Dutch East India Company, Dutch East Indies,
-New Netherland (with Dutch Brazil), Dutch Cape Colony, Ceylon and Gold Coast (states 338, 339, 989, 336, 337, 340).
+Shapes: from 1816 today's countries and Indonesia's provinces, in the years when the Dutch took them (tools/colonies.py: Cliopatria's Dutch East Indies, 339, leaves out West
+Sumatra). Before, Cliopatria's Dutch East India Company, New Netherland (with Dutch Brazil), Dutch Cape Colony and Gold Coast (states 338, 989, 336, 340), with
+the company's ports as dots, the western plain of Taiwan, and Ceylon without the kingdom of Kandy, which stayed free.
 
 Facts: English Wikipedia, in my own words: "Dutch colonial empire", "Dutch East India Company" (1602–1799), "Dutch conquest of the Banda Islands"
 (1621: 2,800 killed and 1,700 enslaved in the massacre), "Dutch West India Company". Slave ships: about 550,000 people, by the estimates of
@@ -12,6 +13,7 @@ import functools
 import shapely
 
 import tlkit
+from colonies import held, land
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
 TITLE = "The Dutch Empire, 1602–1975"
@@ -34,25 +36,32 @@ def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
     C = tlkit.country
-    dots = lambda *p: tlkit.union(*[shapely.Point(x, y).buffer(0.4) for x, y in p])
-    HOME, SUR = C("NLD"), C("SUR")
-    ANT = dots((-68.9, 12.2), (-70.0, 12.5), (-68.3, 12.2), (-63.1, 18.0), (-63.0, 17.5))
-    NNG = within(C("IDN"), 130.8, -9.5, 141.1, 0.3)
-    asia = lambda y, no: within(s(y, no), 90, -13, 142, 8)
+    dots = lambda *p, r=0.4: tlkit.union(*[shapely.Point(x, y).buffer(r) for x, y in p])
+    HOME, IDN = C("NLD"), C("IDN")
+    ANT = land("T-533 T-531 T-534 T-Caribbean_Netherlands")
+    NNG = land("IDN:Papua+Papua_Barat")
+    BATAVIA, AMBON, BANDA, TERNATE, PULICAT, MALACCA, DEJIMA, GALLE, ELMINA = (106.8, -6.3), (128.2, -3.65), (129.9, -4.5), (127.5, 0.8), (80.2, 13.4), (102.25, 2.2), (129.9, 32.75), (80.3, 6.3), (-1.35, 5.2)
+    spice = tlkit.union(dots(BATAVIA, AMBON, BANDA, TERNATE), dots(PULICAT, r=0.25))
+    formosa = tlkit.polygonal(C("TWN").intersection(shapely.Polygon([(119.8, 22.3), (120.7, 22.3), (120.75, 23.6), (121.05, 24.6), (121.7, 25.0), (121.5, 25.4), (119.8, 24)])))
+    ceylon = land("LKA -@kandy")
+    guiana, surinam = within(s(1643, 989), -61, 4, -56, 9), within(C("SUR"), -58, 4.8, -53, 7)
+    america = lambda y: within(s(y, 989), -80, 38, -70, 44)  # (New Netherland)
+    brazil = tlkit.union(within(s(1643, 989), -45, -12, -34, 0))
+    java = lambda y: within(s(y, 338), 90, -13, 142, 8)
     return cells([
         (1602, {"dutch": tlkit.union(HOME, dots((106.2, -6.0)))}),
-        (1621, {"dutch": tlkit.union(HOME, s(1628, 338), s(1628, 989), dots((129.9, -4.5)))}),
-        (1640, {"dutch": tlkit.union(HOME, s(1641, 338), s(1643, 989), ANT, dots((-1.4, 5.3)))}),
-        (1652, {"dutch": tlkit.union(HOME, s(1654, 338), s(1650, 989), s(1654, 336), s(1654, 340), ANT, dots((129.9, 32.75), (102.25, 2.2)))}),
-        (1667, {"dutch": tlkit.union(HOME, s(1675, 338), s(1675, 336), s(1675, 337), s(1675, 340), ANT, SUR, dots((129.9, 32.75), (102.25, 2.2)))}),
-        (1780, {"dutch": tlkit.union(HOME, s(1789, 338), s(1789, 336), s(1789, 337), s(1789, 340), ANT, SUR, dots((129.9, 32.75), (102.25, 2.2)))}),
-        (1816, {"dutch": tlkit.union(HOME, asia(1826, 339), s(1826, 340), ANT, SUR)}),
-        (1860, {"dutch": tlkit.union(HOME, asia(1861, 339), s(1861, 340), ANT, SUR)}),
-        (1914, {"dutch": tlkit.union(HOME, asia(1914, 339), ANT, SUR)}),
-        (1942, {"dutch": tlkit.union(ANT, SUR), "japan": asia(1914, 339)}),
-        (1949, {"dutch": tlkit.union(HOME, ANT, SUR, NNG), "indonesia": cut(asia(1914, 339), NNG)}),
-        (1962, {"dutch": tlkit.union(HOME, ANT, SUR), "indonesia": asia(1914, 339)}),
-        (1975, {"dutch": tlkit.union(HOME, ANT), "indonesia": asia(1914, 339)}),
+        (1621, {"dutch": tlkit.union(HOME, spice, dots((-58.5, 6.7)))}),
+        (1640, {"dutch": tlkit.union(HOME, spice, brazil, america(1643), guiana, dots(ELMINA, (120.2, 23.0), GALLE), C("MUS"), ANT)}),
+        (1652, {"dutch": tlkit.union(HOME, spice, america(1650), guiana, dots(ELMINA, DEJIMA, MALACCA, GALLE, (-35.1, -8.1), (-35.1, -7.1), (-35.4, -5.8)), dots((79.85, 7.25), r=0.2), formosa, C("MUS"), ANT, s(1654, 336))}),
+        (1667, {"dutch": tlkit.union(HOME, spice, java(1675), guiana, surinam, dots(ELMINA, DEJIMA, MALACCA, (100.4, -0.9), (124.9, 1.4), (76.3, 10.0)), land("@makassar"), ceylon, C("MUS"), ANT, s(1675, 336))}),
+        (1780, {"dutch": tlkit.union(HOME, spice, java(1789), guiana, surinam, dots(ELMINA, DEJIMA, MALACCA, (100.4, -0.9), (124.9, 1.4), (76.3, 10.0), (123.7, -10.2)), land("@makassar"), ceylon, ANT, s(1789, 336))}),
+        (1816, {"dutch": tlkit.union(HOME, held("netherlands", 1816.7), s(1826, 340))}),
+        (1860, {"dutch": tlkit.union(HOME, held("netherlands", 1860.5), s(1861, 340))}),
+        (1914, {"dutch": tlkit.union(HOME, held("netherlands", 1914.5))}),
+        (1942, {"dutch": tlkit.union(ANT, C("SUR")), "japan": IDN}),
+        (1949, {"dutch": tlkit.union(HOME, ANT, C("SUR"), NNG), "indonesia": cut(IDN, NNG)}),
+        (1962, {"dutch": tlkit.union(HOME, ANT, C("SUR")), "indonesia": IDN}),
+        (1975, {"dutch": tlkit.union(HOME, ANT), "indonesia": IDN}),
     ], HOLDERS, tol=0.05, tiny=0.02, clip="50")
 
 

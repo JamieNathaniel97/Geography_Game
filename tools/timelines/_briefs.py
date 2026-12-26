@@ -1807,6 +1807,84 @@ The Baltic Way
 Free again, but not accepted
 Independence recognised
 """,
+    "ireland": """
+One United Kingdom, with one parliament
+Catholics let into Parliament
+The Great Famine
+Home Rule refused, twice
+Ulster's Protestants say no to Home Rule
+The Easter Rising
+Independence declared in Dublin
+The war of independence
+The island divided
+A treaty with Britain
+Civil war over the treaty
+The Irish Free State begins
+The border stays where it is
+A new constitution, and the ports back
+Neutral in the war; Belfast bombed
+A republic
+Peace in Northern Ireland
+""",
+    "belgiumluxembourg": """
+One kingdom, under a Dutch king
+Belgium breaks away
+A king for Belgium, and a Dutch invasion
+A French army takes Antwerp's citadel
+Luxembourg and Limburg split in two
+Luxembourg, nearly sold to France
+Luxembourg gets its own grand duke
+Germany invades both
+Occupied, all but one corner
+Luxembourg votes to stay independent
+Eupen and Malmedy handed over
+Two economies made one
+Belgium's borders today
+""",
+    "ukraine": """
+A Ukrainian republic is proclaimed
+Germany backs a new ruler, the hetman
+The republic returns; a second in the west
+Five armies fight over Ukraine
+With Poland's help, Kyiv is won and lost
+Divided at Riga
+Soviet Ukraine joins the Soviet Union
+The Holodomor
+The west joins Soviet Ukraine
+Occupied by Germany; the Holocaust
+Mass killings in Volhynia
+The Crimean Tatars deported
+The war's end, and a seat at the UN
+Crimea moved from Russia to Ukraine
+The Chernobyl disaster
+Independence
+Nuclear weapons given up
+Two revolutions in Kyiv
+Russia takes Crimea; war in the Donbas
+Russia invades
+Land won back; four regions claimed
+The war goes on
+""",
+    "czechoslovakia": """
+Czechs under Austria, Slovaks under Hungary
+The Legion holds a railway across Siberia
+Czechoslovakia proclaimed
+Borders settled, with Masaryk as president
+Hitler demands the Sudetenland
+Munich: the Sudetenland given away
+Southern Slovakia given to Hungary
+Broken up by Hitler
+The Holocaust
+The village of Lidice destroyed
+A rising in Slovakia
+Freed, but without Subcarpathia
+Most Germans driven out
+The Communists take power
+The Prague Spring
+Soviet-led armies invade
+The Velvet Revolution
+A peaceful split
+""",
     "sudan": """
 The Mahdist army beaten at Omdurman
 Britain and Egypt share Sudan

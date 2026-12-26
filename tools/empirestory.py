@@ -46,7 +46,7 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
     be simplified (degrees); tiny: a bit of land smaller than this (square degrees) beside a bigger one gets that one's
     history, unless it's an island or an enclave of its own at every moment. coast False (for soft areas, which blur at the edge
     and which the map cuts to its land itself): the shapes go a little out to sea, without the coast's detail, so they paint fast."""
-    ground = tlkit.land110() if clip == "110" else tlkit.land()
+    ground = {"110": tlkit.land110, "110+": tlkit.land110_isles}.get(clip, tlkit.land)()  # ("110+": with the small islands of the 1:50m map)
     ms = []
     for y, H in moments:
         taken, out = None, {}

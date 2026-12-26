@@ -1,17 +1,20 @@
 """The Scramble for Africa, 1880–1914 (Timelines.md, "C. World stories", 1): a story on the time machine's map.
 
-Shapes: Cliopatria's states to 1905, then today's countries, whose borders mostly date from then (Cameroon with the strip Britain later joined to Nigeria,
-Togo with the part now in Ghana). Changed: Sudan is the Mahdists' from 1885 to 1898, not Britain's.
+Shapes: the colonies are today's countries and provinces, in the years when Europeans took them (tools/colonies.py; Cliopatria leaves out Natal and Nigeria's middle, and gives Britain a
+third of Libya). African states are Cliopatria's (Morocco, Sokoto, Bornu, Asante, Wadai, Madagascar, Zanzibar, the Zulu, the Somali sultanates), with others that it doesn't have by the
+provinces their land is in today: the Tukulor empire, Samori's, Futa Jallon, the Mossi kingdoms, Dahomey, Benin, Buganda and its neighbours, Rwanda, Burundi, the Ndebele, Gaza, the
+Swazi, and the Mahdists' Sudan (1885–1898). Approximate. Ethiopia is Cliopatria's until 1905.
 
 Facts: English Wikipedia, in my own words: "Scramble for Africa" (about 10% of Africa in European hands in the 1870s), "Berlin Conference" (14 countries; no African rulers),
 "Battle of Adwa", "Samori Ture", "Fashoda Incident", "Second Boer War", "Herero and Nama genocide" (40,000 to 80,000 Herero, 10,000 Nama), "Congo Free
-State", "Italo-Turkish War", "Agadir Crisis".
+State", "Italo-Turkish War", "Agadir Crisis"; and for the African states' last years "Tukulor Empire", "Kénédougou Kingdom", "Kong Empire", "Mossi Kingdoms", "Imamate of Futa Jallon",
+"Dahomey", "Wadai War", "Rabih az-Zubayr", "Gaza Empire", "First Matabele War", "Kingdom of Rwanda", "Kingdom of Burundi".
 """
 import functools
 
-import shapely
-
 import tlkit
+from colonies import held, land
+from empirestory import states
 from worldstory import battle, cells, stop
 
 TITLE = "The Scramble for Africa, 1880–1914"
@@ -22,11 +25,11 @@ NOTE = "Borders are approximate."
 
 HOLDERS = {
     "african": {"n": "African states", "short": "African states", "col": "#c08a3e", "years": "until they were conquered",
-                "note": "The larger ones: Morocco, Sokoto, Bornu, Asante, Wadai, the Mahdists' Sudan, Zanzibar, Madagascar, the Zulu and others. Land with no colour had smaller states and peoples of its own: nobody's map of 1880 shows them all."},
+                "note": "The larger ones: Morocco, Sokoto, Bornu, Asante, Wadai, the Tukulor and Samori's empires, Kong, the Mossi, Dahomey, the Mahdists' Sudan, Buganda, Madagascar, the Zulu and others. Land with no colour had smaller states and peoples of its own: nobody's map of 1880 shows them all."},
     "ethiopia": {"n": "Ethiopia", "short": "Ethiopia", "col": "#4f8a4c", "years": "independent throughout", "cap": "Addis Ababa, from 1886"},
     "liberia": {"n": "Liberia", "short": "Liberia", "col": "#6fa86c", "years": "independent since 1847", "cap": "Monrovia"},
     "boers": {"n": "Boer republics", "short": "Boers", "col": "#8d6b52", "years": "until 1902", "note": "The South African Republic (the Transvaal) and the Orange Free State, ruled by white settlers of mostly Dutch descent."},
-    "ottoman": {"n": "Ottoman Empire, with Egypt", "short": "Ottomans", "col": "#b8c24a", "years": "Egypt in name to 1914, Libya to 1912"},
+    "ottoman": {"n": "Ottoman Empire, with Egypt", "short": "Ottomans", "col": "#b8c24a", "years": "Tunisia in name to 1881, Egypt to 1914; Libya to 1912"},
     "britain": {"n": "Britain", "short": "Britain", "col": "#c8506e"},
     "france": {"n": "France", "short": "France", "col": "#4d6fc4"},
     "portugal": {"n": "Portugal", "short": "Portugal", "col": "#3d8a7a"},
@@ -35,7 +38,18 @@ HOLDERS = {
     "italy": {"n": "Italy", "short": "Italy", "col": "#7ccbe0"},
     "spain": {"n": "Spain", "short": "Spain", "col": "#c58fd6"},
 }
-_LAND = tlkit.box(-19, -36, 52, 37.6)
+AFRICA = ("DZA AGO BEN BWA BFA BDI CMR CPV CAF TCD COM COG COD CIV DJI EGY GNQ ERI ETH GAB GMB GHA GIN GNB KEN LSO LBR LBY MDG MWI MLI MRT MUS MAR MOZ NAM NER NGA RWA STP SEN SYC SLE SOM ZAF SSD "
+          "SDN SWZ TZA TGO TUN UGA ZMB ZWE T-732")
+POWERS = ("belgium", "britain", "france", "germany", "italy", "portugal", "spain")
+# African states: Cliopatria's (its number), or the provinces their land is in today, and the years when Europeans took them
+STATES = [(81, 1896.05), (133, 1894), (901, 1889), (928, 1895.75), (1316, 1912.25), (1338, 1903.2), (1382, 1889), (1401, 1889), (1524, 1909.45), (1589, 1887.4), (767, 1891.4),
+          ("MLI:Ségou", 1890.3), ("@nioro", 1891), ("MLI:Mopti", 1893.35),  # the Tukulor empire, at Ségou, Nioro and Bandiagara
+          ("MLI:Sikasso CIV:Denguélé", 1898.35), ("CIV:Savanes+Zanzan", 1898.75),  # Kénédougou and Kabadougou, Kong and Gyaman
+          ("GIN:Kankan+Kérouané+Beyla+Mandiana+Kouroussa+Siguiri+Kissidougou", 1891.3),  # Samori's empire; then further east:
+          ("BFA:Kadiogo+Oubritenga+Kourwéogo+Passoré+Sanmatenga+Bam+Yatenga+Loroum+Zondoma+Bazéga+Zoundwéogo+Kouritenga+Ganzourgou+Boulkiemdé+Namentenga", 1896.7),  # the Mossi kingdoms
+          ("GIN:Labé+Mamou+Dalaba+Pita+Koubia+Lélouma+Mali+Tougué+Dabola", 1896.9), ("BEN:Zou+Atlantique+Kouffo", 1894), ("NGA:Edo", 1897.1),  # Futa Jallon, Dahomey, Benin
+          ("RWA BDI", 1899), ("ZWE:Matabeleland_North+Matabeleland_South+Bulawayo+Midlands", 1893.9), ("MOZ:Gaza", 1895.96), ("SWZ", 1894.9),  # the Ndebele, Gaza, the Swazi
+          ("NGA:Borno+Yobe", 1900.3)]  # (Bornu, from 1893 under Rabih)
 
 
 @functools.cache
@@ -45,56 +59,36 @@ def _c(*a3):
 
 @functools.cache
 def _at(y):
-    """Africa in year y: Cliopatria's states by holder"""
-    def g(*nos):
-        out = [tlkit.polity(n, y) for n in nos]
-        out = [x for x in out if not x.is_empty]
-        return tlkit.polygonal(tlkit.union(*out).intersection(_LAND)) if out else shapely.Polygon()
-    sudan = _c("SDN", "SSD")
-    europe = _c("ESP", "PRT", "ITA", "FRA", "GRC", "TUR", "SYR", "LBN", "ISR", "PSE", "JOR", "SAU", "YEM", "IRQ")
-    cut = lambda x: tlkit.polygonal(x.difference(europe))
-    H = {"ethiopia": g(402), "liberia": g(1208), "boers": g(440, 1344, 996), "belgium": g(112)}
-    if 1885 <= y < 1898:
-        H["african"] = tlkit.union(sudan, g(81, 133, 901, 928, 1316, 1338, 1382, 1401, 1406, 1524, 1589, 767))
-    else:
-        H["african"] = g(81, 133, 901, 928, 1316, 1338, 1382, 1401, 1406, 1524, 1589, 767)
-    H.update(ottoman=cut(g(1030, 1031, 673)), germany=cut(g(469)), portugal=cut(g(35, 1078)), spain=cut(g(38, 812)), italy=cut(g(594)), britain=cut(g(4, 139, 144)), france=cut(g(442, 20)))
+    """Africa at y (a decimal), by holder"""
+    africa = land(AFRICA)
+    of = lambda *nos: tlkit.union(*[g for g in (tlkit.polity(n, int(y)) for n in nos) if not g.is_empty])
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    H = {k: tlkit.polygonal(held(k, y).intersection(africa)) for k in POWERS}
+    H["ethiopia"] = _c("ETH") if y >= 1908 else of(402)
+    H["liberia"] = _c("LBR")
+    if y < 1900:
+        H["boers"] = land("sa:ofs+conquered" + ("" if y < 1881.6 else "+zar" if y < 1884.6 else "+zar+nieuwe") + (" SWZ" if y >= 1894.9 else ""))
+    if y < 1912.8:
+        sudan = tlkit.polygonal(states((673, 1880)).difference(_c("EGY")).intersection(africa)) if y < 1885 else None
+        H["ottoman"] = tlkit.union(_c("LBY"), *([sudan] if sudan else []), *([_c("EGY")] if y < 1882.7 else []), *([_c("TUN")] if y < 1881.36 else []))
+    taken = [H[k] for k in H]
+    states_ = [land(x) if isinstance(x, str) else tlkit.polity(x, min(int(y), int(end - 0.01))) for x, end in STATES if y < end]
+    if 1893 <= y < 1898.75:  # (Samori, in the north of Ivory Coast)
+        states_.append(land("CIV:Denguélé+Savanes+Vallée_du_Bandama+Worodougou+Zanzan"))
+    if y < 1894.5:  # (Buganda, Bunyoro and their neighbours)
+        states_.append(tlkit.polygonal(_c("UGA").intersection(tlkit.box(29, -2, 33.7, 2.2))))
+    if 1885 <= y < 1898.7:  # (the Mahdists)
+        states_.append(_c("SDN", "SSD"))
+    states_ = [g for g in states_ if not g.is_empty]
+    if states_:
+        H["african"] = cut(tlkit.polygonal(tlkit.union(*states_).intersection(africa)), *taken)
     return {k: v for k, v in H.items() if not v.is_empty}
 
 
 @functools.cache
-def _1914():
-    c = _c
-    spain = tlkit.union(c("GNQ", "T-732"), tlkit.polygonal(c("MAR").intersection(tlkit.box(-6.5, 34.75, -2.0, 36.0))), tlkit.polygonal(c("MAR").intersection(tlkit.box(-13.5, 27.0, -10.5, 28.75))))
-    kam = tlkit.union(c("CMR"), tlkit.box(9.2, 5.0, 14.8, 11.6).intersection(tlkit.admin1("NGA", ["Adamawa", "Taraba"], 0)))
-    togo = tlkit.union(c("TGO"), tlkit.box(-0.2, 6.0, 1.0, 9.0).intersection(tlkit.admin1("GHA", ["Volta"], 0)))
-    return {"ethiopia": c("ETH"), "liberia": c("LBR"), "spain": spain, "germany": tlkit.union(kam, togo, c("NAM", "TZA", "RWA", "BDI")), "belgium": c("COD"),
-            "italy": tlkit.union(c("LBY", "ERI"), tlkit.polygonal(c("SOM").difference(_somaliland()))),
-            "portugal": c("AGO", "MOZ", "GNB", "CPV", "STP"),
-            "britain": tlkit.union(c("EGY", "SDN", "SSD", "KEN", "UGA", "ZMB", "ZWE", "MWI", "BWA", "ZAF", "LSO", "SWZ", "NGA", "GHA", "SLE", "GMB", "MUS", "SYC"), _somaliland()),
-            "france": c("DZA", "TUN", "MAR", "MRT", "MLI", "SEN", "GIN", "CIV", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "MDG", "DJI", "COM")}
-
-
-@functools.cache
-def _somaliland():
-    return tlkit.polygonal(tlkit.country("SOM").intersection(tlkit.box(42.0, 7.9, 49.1, 12.0)))
-
-
-@functools.cache
 def pieces():
-    first = _at(1880)
-    m1884 = {**_at(1885)}
-    y1890, y1896, y1900, y1905 = _at(1890), _at(1896), _at(1901), _at(1905)
-    if "african" in y1896:  # (Madagascar fell to France in 1895)
-        y1896 = {**y1896, "african": tlkit.polygonal(y1896["african"].difference(_c("MDG")))}
-    fr = lambda H: {**H, "france": tlkit.union(H["france"], _c("MDG"))}
-    end = _1914()
-    before = {k: v for k, v in end.items() if k not in ("italy", "spain", "france")}
-    before.update(italy=tlkit.polygonal(end["italy"].difference(_c("LBY"))), ottoman=_c("LBY"), france=tlkit.polygonal(end["france"].difference(_c("MAR"))),
-                  african=_c("MAR"), spain=_c("GNQ", "T-732"))
-    return cells([(1880, first), (1882.7, {**first, "france": tlkit.union(first["france"], _c("TUN")), "britain": tlkit.union(first["britain"], _c("EGY")),
-                                          "ottoman": tlkit.polygonal(first["ottoman"].difference(_c("EGY")).difference(_c("TUN")))}),
-                  (1885, m1884), (1890, y1890), (1896, fr(y1896)), (1898.7, fr(y1900)), (1905, fr(y1905)), (1908, before), (1912.8, end)], HOLDERS, tol=0.06, tiny=0.4)
+    moments = [(1880, 1880.5), (1882.7, 1882.75), (1885, 1885.2), (1890, 1890.9), (1896, 1896.2), (1898.7, 1898.76), (1905, 1905.2), (1908, 1908.9), (1912.8, 1912.9), (1914, 1914.5)]
+    return cells([(y, _at(at)) for y, at in moments], HOLDERS, tol=0.06, tiny=0.1)
 
 
 V = tlkit.view
@@ -106,7 +100,7 @@ STOPS = [
          [("battle", 31.8, 30.55, "Suez Canal"), ("battle", 10.18, 36.8, "Tunis")]),
     stop(1885.15, "In Berlin, 14 countries agree on rules for claiming Africa. No African rulers are invited. Leopold II of Belgium gets the Congo as his own.", V_ALL,
          [("label", 23.5, -2.5, "Congo")]),
-    stop(1890.5, "Europeans draw borders between their claims, often across land they have never seen, and send armies with machine guns.", V_ALL),
+    stop(1890.9, "Europeans draw borders between their claims, often across land they have never seen, and send armies with machine guns.", V_ALL),
     stop(1896.2, "Ethiopia beats an Italian army at Adwa in 1896, and stays independent. In West Africa, Samori Ture fights the French until 1898.", V_ALL,
          [battle("Battle of Adwa", "Adwa"), ("battle", -9.0, 9.6, "Samori Ture")]),
     stop(1898.75, "Britain wants land from Cairo to the Cape, France from west to east. In 1898 they nearly go to war where the two cross, at Fashoda.", V_ALL,

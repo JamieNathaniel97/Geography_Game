@@ -676,6 +676,56 @@ T.run(async () => {
       T.eq("Romania's flags beside the captions", [1881, 1989, 2007].map(flagsAt).join(" "), "ro.webp ro-1965.webp ro.webp");
       await fits("Romania"); TL.bar.setYear(2024);
     },
+    // Bulgaria's: San Stefano's promise (hatched, for 1878 only), Eastern Rumelia, the lands won and lost, and those only held in war
+    bg: async () => {
+      T.eq("Bulgaria 1885", await label("bg", 1885), "1885 Eastern Rumelia joins; Serbia attacks, and is beaten"); await T.W(600);
+      const PLOVDIV = [24.7, 42.15], DOBRUJA = [27.3, 43.7], SKOPJE = [21.4, 41.6], SD = "Southern Dobruja", VM = "Vardar Macedonia: Skopje, Bitola and Ohrid";
+      T.eq("Bulgaria's legend", $("tlLegend").textContent, "Bulgaria thenPromised in March 1878Held in warLost earlierToday");
+      T.eq("Bulgaria 1878: a tap on Plovdiv", await cardAt(1878, PLOVDIV), "The Bulgaria promised at San Stefano | Promised to Bulgaria in 1878");
+      T.eq("Bulgaria 1878: San Stefano's land is hatched", await drawnAt(1878, PLOVDIV), "hatched");
+      T.eq("Bulgaria 1880: Plovdiv isn't Bulgaria's land", pieceAt(1880, PLOVDIV), "(none)");
+      T.eq("Bulgaria 1890: a tap on Plovdiv", await cardAt(1890, PLOVDIV), "Eastern Rumelia | Part of Bulgaria in 1890");
+      T.eq("Bulgaria 1900: a tap on Southern Dobruja", await cardAt(1900, DOBRUJA), `${SD} | Part of Bulgaria in 1900`);
+      T.eq("Bulgaria 1914: a tap on Southern Dobruja", await cardAt(1914, DOBRUJA), `${SD} | No longer Bulgaria's in 1914`);
+      T.eq("Bulgaria 1917: a tap on Southern Dobruja", await cardAt(1917, DOBRUJA), `${SD} | Held in war in 1917`);
+      T.eq("Bulgaria 1950: a tap on Southern Dobruja", await cardAt(1950, DOBRUJA), `${SD} | Part of Bulgaria in 1950`);
+      T.eq("Bulgaria 1942: a tap on Skopje", await cardAt(1942, SKOPJE), `${VM} | Held in war in 1942`);
+      T.eq("Bulgaria 1950: a tap on Skopje", await cardAt(1950, SKOPJE), `${VM} | No longer held in war in 1950`);
+      T.eq("Bulgaria 1925: a tap on Western Thrace", await cardAt(1925, [25.4, 41.1]), "Western Thrace | No longer Bulgaria's in 1925");
+      T.eq("Bulgaria 1912: a tap on Pirin Macedonia", await cardAt(1912, [23.1, 41.9]), "Pirin Macedonia (Blagoevgrad) | Part of Bulgaria in 1912");
+      T.eq("Bulgaria's flags beside the captions", [1879, 2007].map(flagsAt).join(" "), "bg-1879.webp bg-1879.webp");
+      await fits("Bulgaria"); TL.bar.setYear(2024);
+    },
+    // Serbia's: the uprisings, the years in Yugoslavia (a second colour), and Kosovo, claimed (hatched) from 2008
+    rs: async () => {
+      T.eq("Serbia 1815", await label("rs", 1815), "1815 A second uprising, under Miloš Obrenović, wins self-rule under the sultan"); await T.W(600);
+      const BELGRADE = [20.9, 44.1], PRIZREN = [21.2, 42.6], PEJA = [20.3, 42.65], BACKA = [20.0, 45.5], PB = "The Pashalik of Belgrade";
+      T.eq("Serbia's legend", $("tlLegend").textContent, "Serbia thenIn YugoslaviaClaimedLost earlierToday");
+      T.eq("Serbia 1805: a tap on Belgrade's land", await cardAt(1805, BELGRADE), `${PB} | Part of Serbia in 1805`);
+      T.eq("Serbia 1814: a tap on Belgrade's land", await cardAt(1814, BELGRADE), `${PB} | No longer Serbia's in 1814`);
+      T.eq("Serbia 1950: a tap on Belgrade's land", await cardAt(1950, BELGRADE), `${PB} | In Yugoslavia in 1950`);
+      T.eq("Serbia 2010: a tap on Belgrade's land", await cardAt(2010, BELGRADE), `${PB} | Part of Serbia in 2010`);
+      T.eq("Serbia 1890: a tap on Niš", await cardAt(1890, [21.9, 43.3]), "Niš, Pirot, Leskovac and Vranje | Part of Serbia in 1890");
+      T.eq("Serbia 1870: Niš, still Ottoman, isn't Serbia's land", pieceAt(1870, [21.9, 43.3]), "(none)");
+      T.eq("Serbia 1914: a tap on eastern Kosovo", await cardAt(1914, PRIZREN), "Eastern Kosovo, with Prizren | Part of Serbia in 1914");
+      T.eq("Serbia 2000: a tap on eastern Kosovo", await cardAt(2000, PRIZREN), "Eastern Kosovo, with Prizren | In Yugoslavia in 2000");
+      T.eq("Serbia 2010: a tap on Kosovo", await cardAt(2010, PRIZREN), "Kosovo | Claimed by Serbia in 2010");
+      T.eq("Serbia 2010: Kosovo is hatched", await drawnAt(2010, PRIZREN), "hatched");
+      T.eq("Serbia 1914: Peja was Montenegro's", pieceAt(1914, PEJA), "(none)");
+      T.eq("Serbia 1950: Skopje is no longer Serbia's", await cardAt(1950, [21.5, 41.6]), "Vardar Macedonia: Skopje, Bitola and Ohrid | No longer Serbia's in 1950");
+      T.eq("Serbia: Vojvodina from 1918", [1914, 1925].map(y => pieceAt(y, BACKA)).join(" / "), "(none) / Vojvodina: Bačka, the Banat and Syrmia");
+      T.eq("Serbia's flags beside the captions", [1882, 1918, 1945, 2006].map(flagsAt).join(" "), "rs-civil.webp yu-1918.webp yu-1946.webp rs.webp");
+      await fits("Serbia"); TL.bar.setYear(2024);
+    },
+    // Kenya's seven regions of 1963, which became provinces, and the 47 counties of 2013
+    ke: async () => {
+      T.eq("Kenya 1964", await label("ke", 1964), "1964 A republic. The regions soon lose their powers, and become provinces");
+      T.eq("Kenya: Garissa in 1963", await noteAt(1963, [39.65, -0.45]), "Garissa | In 1963: part of North Eastern Province (one of the seven regions of 1963)");
+      T.eq("Kenya: Eldoret's county in 2008", await noteAt(2008, [35.27, 0.52]), "Uasin Gishu | In 2008: part of Rift Valley Province (one of the seven regions of 1963)");
+      T.eq("Kenya: Garissa in 2013", await noteAt(2013, [39.65, -0.45]), "Garissa | (no note)");
+      T.eq("Kenya: Nairobi in 1963", await noteAt(1963, [36.82, -1.29]), "Nairobi | (no note)");
+      await fits("Kenya"); TL.bar.setYear(2013);
+    },
     // Paraguay's: the war of 1864-1870 and the Chaco, land it only claimed (hatched) and land its army held for a while
     py: async () => {
       await T.start("explore", regs.py, "flat", "py"); await T.until(() => TL.bar.on, 8000);

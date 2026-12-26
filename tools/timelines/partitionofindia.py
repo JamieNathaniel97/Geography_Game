@@ -36,7 +36,8 @@ def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     hyd = tlkit.polygonal(states((569, 1947)).intersection(L["india"]))
     jun = tlkit.polygonal(discs([(70.6, 21.3)], 0.6).intersection(L["india"]))
-    ind, day = cut(L["india"], hyd, jun, L["kashmirstate"]), 1947.62
+    goa = tlkit.polygonal(tlkit.admin1("IND", ["Goa"]).intersection(L["india"]))  # (Portugal's until December 1961)
+    ind, day = cut(L["india"], hyd, jun, goa, L["kashmirstate"]), 1947.62
     west = cut(tlkit.union(L["punjab"], L["sindh"], L["nwfp"], L["baloch47"], L["fata"]), L["kashmirstate"])
     P = lambda i, n, g, held: tlkit.piece(i, n, g, held, clip="110", tol=0.03)
     return [P("india", "India", ind, [(1946, day, "british"), (day, None, "india")]),
@@ -44,6 +45,7 @@ def pieces():
             P("east", "East Bengal, later East Pakistan and Bangladesh", L["bgd"], [(1946, day, "british"), (day, 1971.96, "pakistan"), (1971.96, None, "bangladesh")]),
             P("hyderabad", "Hyderabad", hyd, [(1946, 1948.72, "princely"), (1948.72, None, "india")]),
             P("junagadh", "Junagadh", jun, [(1946, 1947.86, "princely"), (1947.86, None, "india")]),
+            P("goa", "Goa", goa, [(1961.97, None, "india")]),
             P("jk", "Jammu, the Kashmir valley and Ladakh", tlkit.union(L["jk"], L["siachen"]), [(1946, 1947.82, "princely"), (1947.82, None, "indadm")]),
             P("ajk", "Azad Kashmir and Gilgit-Baltistan", tlkit.union(L["ajk"], L["gb"]), [(1946, 1947.82, "princely"), (1947.82, None, "pakadm")])]
 

@@ -1,7 +1,9 @@
 """Poland–Lithuania, 1386–1795 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Kingdom of Poland, Grand Duchy of Lithuania and Polish-Lithuanian Commonwealth (states 790, 497, 1070; its shape of 1653 is used
-without its small colonies), Teutonic Order, Swedish Empire, Tsardom of Russia, Russian Empire, Prussia and Habsburg Monarchy.
+without its small colonies), Teutonic Order, Swedish Empire, Tsardom of Russia, Russian Empire, Prussia and Habsburg Monarchy; Russia and the
+commonwealth put right by tools/olderlands.py (Courland, Ukraine east of the Dnieper). In 1569 Livonia is split as in "Livonian War": the north-west
+with Reval (Tallinn) to Sweden, Dorpat and Narva to Russia, the rest to Poland-Lithuania.
 
 Facts: English Wikipedia, in my own words: "Polish–Lithuanian Commonwealth" (1569–1795; about 12 million people in 1618), "Union of Lublin", "Deluge
 (history)" (about a third of the people lost), "Battle of Vienna" (12 September 1683), "Partitions of Poland" (1772, 1793, 1795), "Constitution of 3
@@ -11,6 +13,7 @@ import functools
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from olderlands import poland, russia
 
 TITLE = "Poland–Lithuania, 1386–1795"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["poland-lithuania"]
@@ -34,16 +37,21 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    A = tlkit.admin1
+    reval = A("EST", ["Harju", "Rapla", "Lääne", "Järva", "Hiiu"])
+    livonia = tlkit.union(tlkit.country("LVA"), A("EST", ["Pärnu"]))
+    pl69 = cut(tlkit.union(s(1580, 1070), livonia), reval)
+    sw69 = tlkit.union(cut(s(1616, 1407), tlkit.country("EST"), tlkit.country("RUS")), reval)
     return cells([
         (1386, {"union": s(1387, 790, 497), "order": s(1387, 1452)}),
         (1410, {"union": s(1420, 790, 497), "order": s(1420, 1452)}),
-        (1569, {"union": s(1580, 1070), "russia": s(1580, 1475), "sweden": s(1616, 1407)}),
+        (1569, {"union": pl69, "sweden": sw69, "russia": cut(s(1580, 1475), pl69, sw69)}),
         (1618, {"union": s(1618, 1070), "russia": cut(s(1618, 1475), s(1618, 1070)), "sweden": cut(s(1618, 1407), s(1618, 1070))}),
         (1655, {"union": s(1660, 1070), "sweden": cut(s(1660, 1407), s(1660, 1070)), "russia": cut(s(1660, 1475), s(1660, 1070))}),
-        (1667, {"union": s(1675, 1070), "sweden": cut(s(1675, 1407), s(1675, 1070)), "russia": cut(s(1675, 1475), s(1675, 1070))}),
-        (1772, {"union": s(1775, 1070), "prussia": s(1775, 797), "russia": cut(s(1775, 1260), s(1775, 1070)), "austria": cut(s(1775, 524), s(1775, 1070))}),
-        (1793, {"union": s(1793, 1070), "prussia": s(1794, 797), "russia": cut(s(1794, 1260), s(1793, 1070)), "austria": cut(s(1794, 524), s(1793, 1070))}),
-        (1795, {"prussia": s(1797, 797), "russia": cut(s(1797, 1260), s(1797, 797)), "austria": s(1797, 524)}),
+        (1667, {"union": poland(1675), "sweden": cut(s(1675, 1407), poland(1675)), "russia": cut(russia(1675), poland(1675))}),
+        (1772, {"union": poland(1775), "prussia": s(1775, 797), "russia": cut(russia(1775), poland(1775)), "austria": cut(s(1775, 524), poland(1775))}),
+        (1793, {"union": poland(1793), "prussia": s(1794, 797), "russia": cut(russia(1794), poland(1793)), "austria": cut(s(1794, 524), poland(1793))}),
+        (1795, {"prussia": s(1797, 797), "russia": cut(russia(1797), s(1797, 797)), "austria": s(1797, 524)}),
     ], HOLDERS)
 
 

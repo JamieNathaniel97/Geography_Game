@@ -278,4 +278,12 @@ FLAGS = {
     "se-1844": ("Swedish civil ensign (1844–1905).svg", "Sweden, 1844–1905: with the mark of the union with Norway in its corner"),
     "se": ("Flag of Sweden.svg", "Sweden (this shade since 1906)"),
     "ro-1965": ("Flag of Romania (1965–1989).svg", "Romania, 1965–1989: the tricolour with the communist state's emblem"),
+    # ---- Czechoslovakia (as "Flag of the Czech Republic" and "Flag of Slovakia" date them) and Ukraine ("Flag of Ukraine", "Flag of the Ukrainian SSR")
+    "cz": ("Flag of the Czech Republic.svg", "Czechoslovakia, 1920–1992, and the Czech Republic since"),
+    "sk": ("Flag of Slovakia.svg", "Slovakia, since 1992"),
+    "sk-1939": ("Flag of Slovakia (1939–1945).svg", "the Slovak Republic, 1939–1945"),
+    "ua-1917": ("Flag of Ukraine (1917–1921).svg", "the Ukrainian republics of 1917–1921"),
+    "uassr-1919": ("Flag of the Ukrainian Soviet Socialist Republic (1919–1929).svg", "Soviet Ukraine, 1919–1929"),
+    "uassr-1937": ("Flag of the Ukrainian Soviet Socialist Republic (1937–1949).svg", "Soviet Ukraine, 1937–1949"),
+    "uassr-1949": ("Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg", "Soviet Ukraine, 1949–1991"),
 }

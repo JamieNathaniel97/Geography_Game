@@ -1,8 +1,10 @@
 """The French colonial empire, 1608–1977 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: France (with its overseas departments) from the world map. New France: Cliopatria's (state 985) is only a scatter of forts, so the St Lawrence valley and Acadia
-are drawn from today's provinces, and the huge claims round the Great Lakes and the Mississippi by hand, hatched. From 1830 Cliopatria's French Africa (442), Algeria (443) and
-Indochina (451), with today's countries for the mandates and for 1920 to 1962. Napoleon's empire in Europe isn't part of this story.
+are drawn from today's provinces, and the huge claims round the Great Lakes and the Mississippi by hand, hatched. From 1830 today's countries and provinces, with the dates they
+were French (tools/colonies.py), and Cliopatria's Algeria (443, 442) until 1902: its French Africa and Indochina have Spain's Sahara and northern Morocco in them, and leave out
+Hanoi. France itself is Cliopatria's until 1848 (Alsace, Franche-Comté and others came later than 1608;
+in 1804 it had Belgium, the Rhine's left bank and Piedmont). Alsace and part of Lorraine were Germany's in 1871–1918.
 
 Facts: English Wikipedia, in my own words: "French colonial empire", "List of largest empires" (11.5 million km² in 1920), "New France", "Haitian Revolution", "French conquest of
 Algeria", "First Indochina War", "Battle of Dien Bien Phu", "Algerian War", "Year of Africa" (17 countries in 1960, 14 of them French).
@@ -12,13 +14,14 @@ import functools
 import shapely
 
 import tlkit
-from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from colonies import held, land
+from empirestory import CREDIT as _CREDIT, battle, cells, colour, stop
 
 TITLE = "The French colonial empire, 1608–1977"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["france"]
 MIN, MAX = 1608, 1978
 CREDIT = _CREDIT
-NOTE = "Borders are approximate. Much of the land was claimed long before it was controlled."
+NOTE = "Borders are approximate, and small ports are drawn larger than they were. Much of the land was claimed long before it was controlled."
 
 HOLDERS = {
     "france": {"n": "France and its colonies", "short": "France", "col": colour(20), "years": "1608–1977", "cap": "Paris",
@@ -34,25 +37,27 @@ HOLDERS = {
 def pieces():
     C = lambda *a: tlkit.union(*map(tlkit.country, a))
     A = tlkit.admin1
+    dot = lambda x, y, r=0.35: shapely.Point(x, y).buffer(r)
     less = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    home = C("FRA")
+    FRA = C("FRA")
+    home71 = less(FRA, A("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"]))  # (without Alsace and the part of Lorraine that Germany took in 1871)
     quebec = tlkit.polygonal(tlkit.union(A("CAN", ["Québec"]), A("CAN", ["New Brunswick"])).intersection(tlkit.box(-75.5, 44.5, -64, 49.6)))
     # (roughly the land round the Great Lakes and the Mississippi that France claimed)
     claim = shapely.Polygon([(-64, 50.4), (-72, 51), (-78, 50.5), (-85, 50), (-92, 49.5), (-98, 48.5), (-104, 47), (-105, 43), (-103, 38), (-99, 34), (-94, 32), (-93.8, 28.5),
                              (-88.6, 28.5), (-88.2, 33.5), (-85, 36), (-81, 39.5), (-79, 42), (-76, 44), (-74, 45), (-71, 45.3), (-69, 47.3), (-64, 47)]).buffer(1).buffer(-2).buffer(1)
-    isles = C("HTI")
-    af = lambda y: states((442, y))
-    africa = C("DZA", "TUN", "MAR", "MRT", "SEN", "MLI", "GIN", "CIV", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "CMR", "TGO", "MDG", "DJI", "COM")
-    freed60 = C("MRT", "SEN", "MLI", "CIV", "BFA", "BEN", "NER", "TCD", "CAF", "COG", "GAB", "CMR", "TGO", "MDG", "GIN", "MAR", "TUN")
-    indo = tlkit.polygonal(states((451, 1941)).intersection(tlkit.box(99, 7, 112, 25)))
-    mand = C("SYR", "LBN")
+    over = tlkit.country("T-France overseas")  # (Guiana, Martinique, Guadeloupe and Réunion)
+    isles = less(over, tlkit.box(-56, 0, -50, 7))
+    posts = tlkit.union(isles, dot(-52.4, 4.9, 0.5), land("o-16.3,16.1,0.3 o-17.2,14.8,0.25 o79.75,11.95,0.25"))  # (Cayenne, Saint-Louis and Gorée, Pondichéry)
+    # (France in Europe as Cliopatria has it: without Alsace and Franche-Comté in 1608, with Belgium, the Rhine's left bank and Piedmont in 1804, without Savoy and Nice until 1860)
+    fr = lambda no, y: tlkit.polygonal(tlkit.polity(no, y).intersection(tlkit.box(-6, 41, 12, 54)))
+    LCA = C("LCA")  # (St Lucia, French until 1803)
+    f = lambda y, *g: {"france": tlkit.union(*g, held("france", y))}
     return cells([
-        (1608, {"france": home, "claim": quebec}), (1697, {"france": tlkit.union(home, quebec, isles), "claim": less(claim, quebec)}),
-        (1763.1, {"france": tlkit.union(home, isles)}), (1804, {"france": home, "haiti": C("HTI")}),
-        (1848, {"france": tlkit.union(home, states((443, 1847)))}), (1887, {"france": tlkit.union(home, af(1890), indo)}), (1900, {"france": tlkit.union(home, af(1902), indo)}),
-        (1920, {"france": tlkit.union(home, africa, indo, mand)}), (1954.4, {"france": tlkit.union(home, africa, indo)}),
-        (1960.9, {"france": tlkit.union(home, less(africa, freed60.buffer(0.02)))}), (1962.6, {"france": tlkit.union(home, C("DJI", "COM"))}), (1977.5, {"france": home}),
-    ], HOLDERS, tol=0.05, tiny=0.05)
+        (1608, {"france": fr(725, 1608), "claim": quebec}), (1697, {"france": tlkit.union(fr(725, 1700), quebec, C("HTI", "GRD"), posts), "claim": less(claim, quebec)}),
+        (1763.1, {"france": tlkit.union(fr(725, 1763), C("HTI", "MUS"), LCA, posts, tlkit.country("T-666"))}), (1804, {"france": tlkit.union(fr(445, 1804), C("MUS"), posts, tlkit.country("T-666")), "haiti": C("HTI")}),
+        (1815.9, {"france": tlkit.union(fr(135, 1816), posts, tlkit.country("T-666")), "haiti": C("HTI")}),
+        (1848, f(1848.5, fr(454, 1848))), (1887.6, f(1887.8, home71)), (1900, f(1900.9, home71)), (1920, f(1921, FRA)), (1954.4, f(1954.4, FRA)), (1960.9, f(1960.92, FRA)), (1962.6, f(1962.6, FRA)), (1977.5, f(1977.5, FRA)),
+    ], HOLDERS, tol=0.05, tiny=0.05, clip="110+")
 
 
 V = tlkit.view

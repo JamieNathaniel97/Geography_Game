@@ -177,7 +177,7 @@ T.run(async () => {
     asanteempire: [[1745, [-1.6, 7.0], "Asante Empire"], [1745, [-0.8, 9.6], "Lands that paid Asante"], [1902, [-1.6, 7.0], "British Gold Coast"]],
     oyoempire: [[1300, [4.3, 8.9], "Oyo Empire"], [1730, [2.8, 7.5], "Oyo Empire"]],
     sokotocaliphate: [[1836, [8.0, 11.0], "Sokoto Caliphate"], [1903, [8.0, 11.0], "Britain, France and Germany"]],
-    zulukingdom: [[1825, [31.3, -28.0], "Zulu Kingdom"], [1887, [31.3, -28.0], "British lands"]],
+    zulukingdom: [[1825, [31.3, -28.0], "Zulu Kingdom"], [1887, [31.42, -28.3], "British lands"], [1887, [30.8, -27.75], "Boer republics"]],
     joseonkingdom: [[1446, [127.5, 37.0], "Joseon, then the Korean Empire"], [1910, [127.5, 37.0], "Japan"]],
     hawaiiankingdom: [[1795, [-155.5, 19.6], "Hawaiian Kingdom"], [1795, [-159.5, 22.05], "Kaua‘i and Ni‘ihau"], [1898, [-155.5, 19.6], "United States"]],
     germanempire: [[1701, [13.4, 52.6], "Prussia"], [1871, [11.5, 48.5], "German Empire"], [1904, [17.0, -23.0], "German Empire"]],
@@ -185,12 +185,17 @@ T.run(async () => {
     belgianempire: [[1895, [23.0, -2.0], "Congo Free State, King Leopold's own"], [1945, [23.0, -2.0], "Belgium and its colonies"]],
     grancolombia: [[1828, [-73.5, 5.5], "Gran Colombia"], [1830.5, [-66.0, 8.5], "Venezuela"]],
     brazilempire: [[1808, [-48.0, -14.0], "Portuguese Brazil"], [1831, [-48.0, -14.0], "Empire of Brazil"], [1831, [-56.0, -33.0], "Uruguay"]],
-    nazigermany: [[1933.1, [10.5, 51.0], "Nazi Germany"], [1942.7, [21.5, 52.0], "Occupied by Nazi Germany"], [1945.36, [10.5, 51.0], "Occupied by the Allies"]],
+    nazigermany: [[1933.1, [10.5, 51.0], "Nazi Germany"], [1942.88, [21.5, 52.0], "Occupied by Nazi Germany"], [1941.92, [37.0, 55.0], "Occupied by Nazi Germany"], [1945.36, [10.5, 51.0], "Occupied by the Allies"]],
     mayacities: [[700, [-89.6, 17.2], "Maya cities"], [1697, [-89.0, 20.0], "Spanish Empire"]],
     tiwanakuempire: [[800, [-68.6, -16.5], "Tiwanaku"]],
     wariempire: [[850, [-74.2, -13.0], "Wari Empire"]],
     toltecempire: [[950, [-99.2, 20.1], "Toltec lands"], [1500, [-99.0, 19.3], "Aztec Empire"]],
     haudenosaunee: [[1450, [-76.2, 42.9], "Haudenosaunee Confederacy"], [1794, [-75.5, 41.5], "United States"]],
+    czechoslovakia: [[1938.85, [18.2, 48.0], "Taken by Hungary"], [1942.2, [15.5, 49.7], "The Protectorate of Bohemia and Moravia, occupied by Germany"], [1993.05, [19.5, 48.8], "Slovakia"]],
+    ukraine: [[1918.34, [31.0, 49.0], "The Ukrainian State, kept in power by Germany and Austria-Hungary"], [1933.3, [34.5, 49.6], "Soviet Ukraine"], [1941.93, [32.5, 49.5], "Ukraine, occupied by Nazi Germany"],
+      [2014.72, [34.2, 45.3], "Held by Russia; most countries recognise it as Ukraine's"], [2022.9, [35.4, 46.8], "Held by Russia; most countries recognise it as Ukraine's"], [2024.95, [31.0, 49.0], "Ukraine"]],
+    ireland: [[1912.74, [-7.7, 54.95], "Ulster, Ireland's northern province"], [1921.36, [-6.9, 54.6], "Northern Ireland, part of the United Kingdom"], [1949.3, [-8, 53.2], "Ireland"]],
+    belgiumluxembourg: [[1830.4, [4.5, 50.8], "The Netherlands"], [1915, [4.9, 50.5], "Held by Germany in the First World War"], [1920.7, [6.15, 50.35], "Eupen and Malmedy, taken from Germany"], [1925.5, [6.15, 50.35], "Belgium"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

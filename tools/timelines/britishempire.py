@@ -1,7 +1,9 @@
 """The British Empire, 1583–1997 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's British Empire (state 4) with England, Great Britain and Ireland from its own states and the world map. Its Canada (1870 on) is only
-the south, so the world map's countries are used for the dominions, and for the mandates of 1920. India is its East India Company (143) and Raj (147).
+Shapes: from 1859 today's countries and provinces, with the dates they were British (tools/colonies.py: Cliopatria's British Empire, state 4, has a third of Libya, Goa,
+Cologne and Constantinople in 1920, and leaves out Natal and Nigeria's middle). Before, Cliopatria's colonies in North America, the Caribbean, Guiana and Africa, and its East
+India Company (143), put right where the towns in them say so. Land Britain only claimed is hatched: Rupert's Land (drawn round the rivers that run to Hudson Bay; in 1858 all of
+Canada's mainland beyond its colonies), the land between the Appalachians and the Mississippi (1763–1783), and Australia beyond its settlers' reach.
 From 1931 the self-governing dominions are a lighter shade; from 1947 only what was still ruled from London is coloured.
 
 Flags (Wikimedia Commons, already in the app): England's, Great Britain's of 1707, the Union Flag of 1801.
@@ -17,21 +19,23 @@ import functools
 import shapely
 
 import tlkit
+from colonies import held, land
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
-from timelines import ethiopia
 
 TITLE = "The British Empire, 1583–1997"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["britain"]
 MIN, MAX = 1583, 1997.5
 CREDIT = _CREDIT + " Flags: Wikimedia Commons."
-NOTE = "Borders are approximate. Many colonies controlled far less land than they claimed."
+NOTE = "Borders are approximate, and small ports are drawn larger than they were."
 
 _F = [(1583, "england"), (1707.33, "gb-1707"), (1801, "uk")]
 HOLDERS = {
     "britain": {"n": "British Empire", "short": "British Empire", "col": colour(4), "flags": _F, "years": "1583–1997", "cap": "London",
                 "note": "England's, and from 1707 Britain's, colonies and protectorates. Local people were seldom asked, and many fought back."},
-    "company": {"n": "Ruled by the East India Company", "short": "East India Company", "col": colour(4), "light": True, "hatch": True, "years": "1757–1858", "cap": "Calcutta",
+    "company": {"n": "Ruled by the East India Company", "short": "East India Company", "col": colour(4), "light": True, "years": "1757–1858", "cap": "Calcutta",
                 "note": "A trading company with its own army. It ruled much of India, partly through Indian princes, until the British government took over."},
+    "claim": {"n": "Claimed by Britain", "short": "Claimed by Britain", "col": colour(4), "light": True, "hatch": True, "years": "until its settlers and soldiers took it",
+              "note": "Home to First Nations, Aboriginal and other Native peoples. The British had only a few posts here."},
     "dominion": {"n": "Self-governing dominion", "short": "Dominions", "col": colour(4), "light": True, "flags": [(1931, "uk")], "years": "fully self-governing from 1931",
                  "note": "Canada, Australia, New Zealand, South Africa, Newfoundland and the Irish Free State. They shared Britain's king, but made their own laws. "
                          "After 1947 they aren't coloured here."},
@@ -41,32 +45,47 @@ HOLDERS = {
 @functools.cache
 def pieces():
     C = lambda *a: tlkit.union(*map(tlkit.country, a))
-    dot = lambda x, y, r=0.5: shapely.Point(x, y).buffer(r)
-    home = C("GBR", "IRL")
+    dot = lambda x, y, r=0.35: shapely.Point(x, y).buffer(r)
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
+    home, IRL = C("GBR", "IRL"), tlkit.country("IRL")
     eng = states((721, 1600))
-    free_state = tlkit.polygonal(tlkit.country("IRL"))
-    raj = C("IND", "PAK", "BGD", "MMR")
+    # England's (1700: all of Ireland too), before the union with Scotland
+    eng1700 = tlkit.union(eng, IRL, *[p for p in tlkit.country("GBR").geoms if p.intersects(shapely.Point(-7, 54.7))])
+    ports = tlkit.union(dot(-1.25, 5.15), dot(-16.4, 13.4, 0.3), dot(72.95, 19.1, 0.3), dot(80.15, 12.95, 0.4))  # (Cape Coast, the Gambia, Bombay and Madras)
+    america = lambda y: within(states((4, y)), -170, 0, -30, 75)  # (Cliopatria's, without Suriname, the Netherlands' again from 1816)
+    ISLES = land("KNA ATG BRB JAM BHS T-660 T-500 T-092 T-136 T-796 T-060")
+    WIN = tlkit.union(ISLES, C("GRD", "VCT", "DMA"))  # (from 1763)
+    old = lambda y: cut(america(y), tlkit.country("LCA"))  # (St Lucia was France's until 1803)
+    main = max(tlkit.country("CAN").geoms, key=lambda g: g.area)  # (Canada without its islands)
+    west_africa = land("o-13.1,8.4,0.3 o-1.25,5.15,0.3 o-0.2,5.6,0.3 o-16.6,13.45,0.25")
     india = lambda y: states((143, y))
-    e = lambda y: tlkit.union(home, states((4, y)))
-    less = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q).buffer(0.05)))
-    italian = tlkit.admin1("SOM", ethiopia.SOMALIA)  # (Italy's trust territory until 1960)
-    dom = C("CAN", "AUS", "NZL", "ZAF", "NAM")
-    one = lambda g: {"britain": g}
-    mandates = C("IRQ", "PSE", "ISR", "JOR", "TZA")
+    delhi = tlkit.union(tlkit.admin1("IND", ["Delhi", "Haryana", "Uttarakhand"]), within(tlkit.admin1("IND", ["Punjab"]), 73.8, 29, 77, 30.95))
+    RUPERT = cut(land("@ruperts_land"), states((142, 1816)))
+    AUS = tlkit.country("AUS")
+    east = within(AUS, 135, -44, 154, -10)  # (the claim of 1788: New South Wales, as far as 135° east)
+    tasmania = tlkit.admin1("AUS", ["Tasmania"])
+    settled = {y: tlkit.union(*[g for g in (within(states((4, y)), 112, -45, 155, -9),) if not g.is_empty]) for y in (1834, 1860)}
+    swan = tlkit.union(dot(116.0, -32.0, 0.7), dot(117.9, -34.9, 0.4))  # (Perth and Albany)
+    cape = held("britain", 1816.7)
+    dominions = C("CAN", "AUS", "NZL", "ZAF", "NAM", "PNG", "WSM", "IRL")
+    one = lambda *g: {"britain": tlkit.union(*g)}
     return cells([
-        (1583, one(eng)), (1607.4, one(tlkit.union(eng, dot(-76.8, 37.2)))), (1700, one(tlkit.union(eng, tlkit.polygonal(states((4, 1710)).intersection(tlkit.box(-100, 5, -30, 60))), C("JAM")))),
-        (1763.1, {"company": india(1766), "britain": e(1765)}), (1783.7, {"company": india(1785), "britain": less(e(1785), india(1785))}),
-        (1788.1, {"company": india(1789), "britain": tlkit.union(less(e(1789), india(1789)), dot(151.2, -33.8, 0.8))}),
-        (1815.5, {"company": less(india(1816), tlkit.country("LKA")), "britain": less(e(1816), less(india(1816), tlkit.country("LKA")))}),
-        (1858.9, one(tlkit.union(e(1860), states((147, 1870))))),
-        (1902.4, one(tlkit.union(e(1904), dom.difference(tlkit.country("NAM")), states((147, 1900))))),
-        (1920, one(tlkit.union(e(1921), dom, raj, mandates))),
-        (1931.95, {"dominion": tlkit.union(dom, free_state), "britain": tlkit.union(tlkit.country("GBR"), less(tlkit.union(states((4, 1930)), raj, mandates), dom, tlkit.country("EGY"), free_state))}),
-        (1947.62, one(less(tlkit.union(tlkit.country("GBR"), states((4, 1948))), raj, dom, free_state))),
-        (1957.2, one(less(tlkit.union(tlkit.country("GBR"), states((4, 1958))), raj, dom, free_state, C("GHA", "SDN"), italian))),
-        (1965, one(less(tlkit.union(tlkit.country("GBR"), states((4, 1965))), raj, dom, free_state, C("ZMB", "MWI", "MLT", "JAM", "TTO")))),
-        (1997.5, one(less(tlkit.union(tlkit.country("GBR"), states((4, 1998))), free_state))),
-    ], HOLDERS, tol=0.05, tiny=0.03)
+        (1583, one(eng)), (1607.4, one(eng, dot(-76.8, 37.2, 0.5))),
+        (1700, one(eng1700, old(1710), ISLES, ports, tlkit.country("T-654"))),
+        (1763.1, {"company": tlkit.union(india(1763), ports), "britain": tlkit.union(home, old(1765), WIN, ports, tlkit.country("T-654")), "claim": tlkit.union(RUPERT, land("@indian_reserve"))}),
+        (1783.7, {"company": tlkit.union(india(1785), ports), "britain": tlkit.union(home, old(1785), WIN, ports, tlkit.country("T-654")), "claim": RUPERT}),
+        (1788.1, {"company": tlkit.union(india(1789), ports), "britain": tlkit.union(home, old(1789), WIN, west_africa, dot(151.0, -33.8, 0.6), tlkit.country("T-654")), "claim": tlkit.union(RUPERT, east)}),
+        (1815.5, {"company": tlkit.union(cut(india(1816), tlkit.country("LKA")), delhi, ports), "claim": tlkit.union(cut(RUPERT, america(1816)), cut(east, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))),
+                  "britain": tlkit.union(home, cut(america(1816), tlkit.country("SUR")), cape, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))}),
+        (1834.6, {"company": tlkit.union(cut(india(1834), tlkit.country("LKA")), delhi, ports, land("SGP MYS:Melaka+Pulau_Pinang")),
+                  "britain": tlkit.union(home, cut(america(1834), tlkit.country("SUR")), held("britain", 1834.6), settled[1834], tasmania, swan), "claim": tlkit.union(cut(RUPERT, america(1834)), AUS)}),
+        (1858.9, {"britain": tlkit.union(home, cut(america(1860), tlkit.country("SUR")), cut(held("britain", 1858.9), AUS), settled[1860], tasmania, swan, dot(-123.0, 49.1, 0.5), dot(-123.6, 48.6, 0.35)), "claim": tlkit.union(cut(main, america(1860)), AUS)}),
+        (1902.4, one(home, held("britain", 1902.4))), (1920, one(home, held("britain", 1920))),
+        (1931.95, {"dominion": dominions, "britain": tlkit.union(tlkit.country("GBR"), held("britain", 1931.95))}),
+        (1947.62, one(tlkit.country("GBR"), held("britain", 1947.62))), (1957.2, one(tlkit.country("GBR"), held("britain", 1957.2))),
+        (1965, one(tlkit.country("GBR"), held("britain", 1965))), (1997.5, one(tlkit.country("GBR"), held("britain", 1997.5))),
+    ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 
 
 V = tlkit.view

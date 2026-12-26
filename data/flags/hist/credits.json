@@ -255,6 +255,14 @@
   "artist": "Vectorization: Froztbyte",
   "what": "the Cretan State, 1898–1913"
  },
+ "cz": {
+  "file": "Flag of the Czech Republic.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jaroslav Kursa",
+  "what": "Czechoslovakia, 1920–1992, and the Czech Republic since"
+ },
  "danzig": {
   "file": "Flag of the Free City of Danzig.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Free_City_of_Danzig.svg",
@@ -1455,6 +1463,22 @@
   "artist": "Xiengyod & Sodacan",
   "what": "Siam, 1855–1916: the white elephant on red"
  },
+ "sk": {
+  "file": "Flag of Slovakia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Ladislav Čisárik and Ladislav Vrtel Vector: SKopp",
+  "what": "Slovakia, since 1992"
+ },
+ "sk-1939": {
+  "file": "Flag of Slovakia (1939–1945).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia_(1939%E2%80%931945).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "DarkEvil , PhiLiP",
+  "what": "the Slovak Republic, 1939–1945"
+ },
  "ss-2005": {
   "file": "Flag of South Sudan (2011–2023, upright star).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan_(2011%E2%80%932023,_upright_star).svg",
@@ -1575,6 +1599,14 @@
   "artist": "Government of Ukraine",
   "what": "Ukraine, since 1991 (made official in 1992)"
  },
+ "ua-1917": {
+  "file": "Flag of Ukraine (1917–1921).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ukraine_(1917%E2%80%931921).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Unknown author Vector: Ιγκόρ",
+  "what": "the Ukrainian republics of 1917–1921"
+ },
  "uar": {
   "file": "Flag of the United Arab Republic (1958–1971), Flag of Syria (1980–2024).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Republic_(1958%E2%80%931971),_Flag_of_Syria_(1980%E2%80%932024).svg",
@@ -1582,6 +1614,30 @@
   "licence_url": "",
   "artist": "See File history below for details. For further informations, see also: en:Syrian Arab Republic and the en:United Arab Republic .",
   "what": "the United Arab Republic, 1958–1971: two stars, for Egypt and Syria"
+ },
+ "uassr-1919": {
+  "file": "Flag of the Ukrainian Soviet Socialist Republic (1919–1929).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1919%E2%80%931929).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Alex:D",
+  "what": "Soviet Ukraine, 1919–1929"
+ },
+ "uassr-1937": {
+  "file": "Flag of the Ukrainian Soviet Socialist Republic (1937–1949).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1937%E2%80%931949).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SeNeKa",
+  "what": "Soviet Ukraine, 1937–1949"
+ },
+ "uassr-1949": {
+  "file": "Flag of the Ukrainian Soviet Socialist Republic (1949–1991).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_(1949%E2%80%931991).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Zscout370 and others. All authors are listed in the \"File versions\" section below.",
+  "what": "Soviet Ukraine, 1949–1991"
  },
  "uk": {
   "file": "Flag of the United Kingdom (3-5).svg",

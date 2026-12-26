@@ -1,7 +1,7 @@
 """Nazi Germany, 1933–1945 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Nazi Germany (state 975; its shape of 1936 stands for 1933; the land of 1939, with Bohemia and Moravia, is kept as Germany's own,
-and everything it took later is shown as occupied, also the parts it annexed), Italy, Croatia, Romania, Bulgaria, Hungary, Finland and Vichy France as
+Shapes: Germany in 1933–1939 from today's borders (tools/interwar.py; the land of March 1939, with Bohemia and Moravia, is kept as Germany's own); then
+Cliopatria's Nazi Germany (state 975: everything it took later is shown as occupied, also the parts it annexed), Italy, Croatia, Romania, Bulgaria, Hungary, Finland and Vichy France as
 its allies, the Soviet Union and the United Kingdom; Germany and Austria from the world map for the end of 1945.
 
 Facts: English Wikipedia, in my own words: "Nazi Germany" (1933–1945), "The Holocaust" (about six million Jews murdered, two thirds of those in
@@ -10,8 +10,10 @@ hundreds of thousands of Roma and about 275,000 to 300,000 disabled people.
 """
 import functools
 
+import interwar
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, states, stop
+from timelines.ussr import CAUCASUS42, LENINGRAD, SEVASTOPOL
 
 TITLE = "Nazi Germany, 1933–1945"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["nazi-germany"]
@@ -43,23 +45,29 @@ def pieces():
     ASIA = cut(s(1940, 1494), tlkit.box(*EUR), tlkit.country("IRN"))  # (the rest of the Soviet Union, the same all through)
     eur = lambda y, no: tlkit.union(cut(within(s(y, no), *EUR), tlkit.country("IRN")), ASIA)  # (without the north of Iran, which its army held from 1941 to 1946)
     frame = lambda g: within(g, -9, 34, 60, 71.5)
-    core = lambda y: within(s(y, 975), 5.5, 45.5, 23.5, 56)
-    occ = lambda y: cut(frame(s(y, 975)), core(1939))
+    HOME = interwar.germany39()
+    thin = lambda g: tlkit.polygonal(g.buffer(-0.04).buffer(0.04).intersection(g))  # (without the slivers where the two sources' borders differ)
+    # (the source's rows show how things stood early in the year: 1941's is from before the invasion of the Soviet Union. So for December 1941 its row of 1942, and for November 1942 its row of
+    # 1943 with the Caucasus and the Don bend, as in the Soviet Union's story)
+    HELD = {1941: cut(s(1942, 975), LENINGRAD, SEVASTOPOL), 1942: cut(tlkit.union(s(1943, 975), tlkit.polygonal(CAUCASUS42.intersection(tlkit.union(tlkit.country("RUS"), tlkit.country("UKR"))))), LENINGRAD)}
+    held = lambda y: HELD.get(y) or s(y, 975)
+    occ = lambda y: thin(cut(frame(held(y)), HOME))
+    FRIENDS = (746, 799, 741, 702, 581, 1194, 1518)
     ax = lambda y, *nos: frame(tlkit.union(*[s(y, n) for n in nos if not tlkit.polity(n, y).is_empty]))
-    POL = cut(within(s(1940, 975), 14.5, 48.5, 25, 55), core(1939))
+    POL = thin(cut(within(s(1940, 975), 14.5, 48.5, 25, 55), HOME))
     UK = s(1940, 1499)
-    SU39 = tlkit.union(eur(1939, 1494), tlkit.polygonal(eur(1940, 1494).intersection(s(1938, 1301))))  # (with the east of Poland, but not yet the Baltic states)
+    SU39 = tlkit.union(eur(1939, 1494), tlkit.polygonal(eur(1940, 1494).intersection(interwar.poland())))  # (with the east of Poland, but not yet the Baltic states)
     END = tlkit.union(tlkit.country("DEU"), tlkit.country("AUT"))
     return cells([
-        (1933.1, {"nazi": core(1936)}),
-        (1935.7, {"nazi": core(1936)}),
-        (1938.85, {"nazi": core(1938)}),
-        (1939.75, {"nazi": core(1939), "occupied": POL, "soviet": SU39, "britain": UK}),
-        (1940.5, {"nazi": core(1939), "occupied": occ(1940), "axis": cut(ax(1940, 746), s(1940, 975)), "soviet": cut(eur(1940, 1494), s(1940, 975)), "britain": UK}),
-        (1941.75, {"nazi": core(1939), "occupied": occ(1941), "axis": cut(ax(1941, 746, 799, 741, 702, 581, 1194, 1518), s(1941, 975)), "soviet": cut(eur(1941, 1494), s(1941, 975)), "britain": UK}),
-        (1942.7, {"nazi": core(1939), "occupied": occ(1942), "axis": cut(ax(1942, 746, 799, 741, 702, 581, 1194, 1518), s(1942, 975)), "soviet": cut(eur(1942, 1494), s(1942, 975)), "britain": UK}),
-        (1943.1, {"nazi": core(1939), "occupied": occ(1943), "axis": cut(ax(1943, 746, 799, 741, 702, 581, 1194), s(1943, 975)), "soviet": cut(eur(1943, 1494), s(1943, 975)), "britain": UK}),
-        (1944.5, {"nazi": core(1939), "occupied": occ(1944), "axis": cut(ax(1944, 799, 741, 702, 581, 1194), s(1944, 975)), "soviet": cut(eur(1944, 1494), s(1944, 975)), "britain": UK}),
+        (1933.1, {"nazi": cut(interwar.germany(), tlkit.admin1("DEU", ["Saarland"]))}),  # (the Saar came back in March 1935)
+        (1935.7, {"nazi": interwar.germany()}),
+        (1938.85, {"nazi": interwar.germany38()}),
+        (1939.75, {"nazi": HOME, "occupied": POL, "soviet": SU39, "britain": UK}),
+        (1940.5, {"nazi": HOME, "occupied": occ(1940), "axis": cut(ax(1940, 746), s(1940, 975)), "soviet": cut(eur(1940, 1494), s(1940, 975)), "britain": UK}),
+        (1941.92, {"nazi": HOME, "occupied": occ(1941), "axis": cut(ax(1942, *FRIENDS), held(1941)), "soviet": cut(eur(1941, 1494), held(1941), ax(1942, *FRIENDS)), "britain": UK}),
+        (1942.88, {"nazi": HOME, "occupied": occ(1942), "axis": cut(ax(1942, *FRIENDS), held(1942)), "soviet": cut(eur(1941, 1494), held(1942), ax(1942, *FRIENDS)), "britain": UK}),
+        (1943.1, {"nazi": HOME, "occupied": occ(1943), "axis": cut(ax(1943, 746, 799, 741, 702, 581, 1194), s(1943, 975)), "soviet": cut(eur(1943, 1494), s(1943, 975)), "britain": UK}),
+        (1944.5, {"nazi": HOME, "occupied": occ(1944), "axis": cut(ax(1944, 799, 741, 702, 581, 1194), s(1944, 975)), "soviet": cut(eur(1944, 1494), s(1944, 975)), "britain": UK}),
         # (its borders of 1945, from 1953's shape: the source counts Poland, held by its army, as its own until then)
         (1945.36, {"allies": END, "soviet": cut(eur(1953, 1494), END), "britain": UK}),
     ], HOLDERS)
@@ -79,9 +87,9 @@ STOPS = [
          [("battle", 21.01, 52.23, "Warsaw")]),
     stop(1940.5, "In the spring of 1940 it conquers Denmark, Norway, the Netherlands, Belgium and France. Britain fights on.", V_ALL,
          [("battle", 2.35, 48.86, "Paris"), battle("Battle of Dunkirk", "Dunkirk")]),
-    stop(1941.75, "In June 1941 it invades the Soviet Union. Squads shoot more than a million Jews. Around three million captured Soviet soldiers die.", V_ALL,
+    stop(1941.92, "In June 1941 it invades the Soviet Union. Squads shoot more than a million Jews. Around three million captured Soviet soldiers die.", V_ALL,
          [("city", 30.45, 50.47, "Babi Yar"), ("battle", 37.62, 55.75, "Moscow")]),
-    stop(1942.7, "At its largest, it sends people by train to camps built for murder. By 1945 six million Jews are dead: the Holocaust. Roma and others are killed too.", V_ALL,
+    stop(1942.88, "At its largest, it sends people by train to camps built for murder. By 1945 six million Jews are dead: the Holocaust. Roma and others are killed too.", V_ALL,
          [("city", 19.18, 50.03, "Auschwitz"), ("city", 22.05, 52.63, "Treblinka")]),
     stop(1943.1, "At Stalingrad, in February 1943, a whole German army gives up. From now on it retreats.", V_ALL,
          [battle("Battle of Stalingrad", "Stalingrad")]),

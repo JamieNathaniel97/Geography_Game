@@ -1,7 +1,7 @@
 """The Zulu Kingdom, 1816–1897 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Zululand (state 1589; its first shape, of 1820, stands from then on, and a smaller part of it for 1816), Natalia Republic, Colony
-of Natal and South African Republic.
+Shapes: Cliopatria's Zululand (state 1589; its first shape, of 1820, stands from then on, and a smaller part of it for 1816) and Natalia Republic;
+for 1879 and 1887 the British and Boer lands of South Africa's own story (tools/colonies.py).
 
 Facts: English Wikipedia, in my own words: "Zulu Kingdom" (Shaka king from about 1816; Blood River, 16 December 1838; annexed in 1887), "Shaka"
 (killed on 24 September 1828), "Mfecane" (how many died, and why, is debated), "Battle of Isandlwana" (22 January 1879), "Anglo-Zulu War".
@@ -11,6 +11,7 @@ import functools
 import shapely
 
 import tlkit
+from colonies import held, land
 from empirestory import CREDIT as _CREDIT, battle, cells, states, stop
 
 TITLE = "The Zulu Kingdom, 1816–1897"
@@ -32,13 +33,14 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    near = lambda g: tlkit.polygonal(g.intersection(tlkit.box(15, -36, 36, -21)))
     SMALL = tlkit.polygonal(s(1828, 1589).intersection(shapely.Point(31.3, -28.4).buffer(0.4)))
     return cells([
         (1816, {"zulu": SMALL}),
         (1825, {"zulu": s(1828, 1589)}),
         (1838, {"zulu": s(1842, 1589), "boers": cut(s(1842, 970), s(1842, 1589))}),
-        (1879, {"zulu": s(1879, 1589), "britain": cut(tlkit.union(s(1879, 200), s(1870, 1344)), s(1879, 1589)), "boers": cut(s(1879, 440), s(1879, 200))}),
-        (1887, {"britain": tlkit.union(s(1879, 200), s(1890, 1589)), "boers": cut(tlkit.union(s(1870, 1344), s(1892, 440)), s(1892, 1589), s(1879, 200))}),
+        (1879, {"zulu": s(1879, 1589), "britain": cut(near(held("britain", 1879.5)), s(1879, 1589)), "boers": land("sa:ofs+conquered")}),
+        (1887, {"britain": near(held("britain", 1887.5)), "boers": land("sa:ofs+conquered+zar+nieuwe")}),
     ], HOLDERS)
 
 

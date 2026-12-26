@@ -33,8 +33,8 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["JPN"]
 # islands (tools/storycoast.py would go by the nearest coast, or leave them): Kinmen, occupied in 1937; the Andamans and
-# Nicobars, held to the end; Guam, New Georgia and the Gilberts, retaken before the "occ1945" lands
-_OCC = ["occ1942", "occ1945"]
+# Nicobars, held to the end; Guam, New Georgia and the Gilberts, retaken before the "occ1944" lands
+_OCC = ["occ1942", "occ1944", "occ1945"]
 ISLANDS = {(118.0, 24.2, 118.6, 24.7): ["occ1938", "occ1941", *_OCC], (119.8, 25.9, 120.6, 26.5): ["occ1938", "occ1941", *_OCC],
            (92.0, 6.5, 94.5, 14.5): _OCC, (144.5, 13.2, 145.0, 13.7): "occ1942", (156.4, -9.0, 158.4, -7.6): "occ1942",
            (166.8, -0.6, 167.0, -0.4): _OCC, (128.1, 1.9, 128.8, 2.8): "occ1942", (172.5, 0.5, 173.6, 3.4): "occ1942"}
@@ -154,11 +154,12 @@ def pieces():
         P("manchukuo", "Manchuria", manchukuo(), [(MANCHUKUO, SOVIET45, "manchukuo")], tol=0.03),
         P("occ1938", "Occupied China", occupied(1938), [(1937.5, 1941, "occupied")], tol=0.03),
         P("occ1941", "Occupied China", occupied(1941, indochina), [(1941, 1942, "occupied")], tol=0.03),
-        P("indochina", "French Indochina", indochina, [(1941, 1944.5, "occupied")], tol=0.03),
+        P("indochina", "French Indochina", indochina, [(1941, 1945.1, "occupied")], tol=0.03),
         # (the wartime pieces on the 1:110m land, as the time machine draws: they're shown zoomed out, and the 1:50m
         # islands of the Indies made them three times the size and slow to draw)
         P("occ1942", "Occupied lands", occupied(1943, indochina), [(1942, 1944.5, "occupied")], tol=0.03),
-        P("occ1945", "Occupied lands", occupied(1945), [(1944.5, SURRENDER, "occupied")], tol=0.03),
+        P("occ1944", "Occupied lands", occupied(1944, indochina), [(1944.5, 1945.1, "occupied")], tol=0.03),  # (Burma and the Philippines still: retaken from early 1945)
+        P("occ1945", "Occupied lands", occupied(1945), [(1945.1, SURRENDER, "occupied")], tol=0.03),
     ]
     return out
 

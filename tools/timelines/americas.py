@@ -1,7 +1,8 @@
 """Independence of the Americas, 1775–1902 (Timelines.md, "C. World stories", 11): a story on the time machine's map.
 
-Shapes: today's countries (data/story-world.json), with the United States of 1783, New Spain's north, Argentina and Chile from Cliopatria (Patagonia belonged to its own peoples until the 1870s
-and 1880s). A country turns green when it was free of its old ruler in fact, not when it first declared it: Mexico in 1821, not 1810; Peru in 1824.
+Shapes: today's countries (data/story-world.json), with the land that became the United States in the pieces it came in (tools/usalands.py): the United States of 1783, Louisiana, Florida, and New
+Spain's north, from Texas to California; Canada's colonies of 1775 by its provinces of today; and Argentina and Chile without Patagonia, which belonged to its own peoples until the 1880s, from
+Cliopatria. Canada is a lighter shade from 1867, when it began to govern itself. A country turns green when it was free of its old ruler in fact, not when it first declared it: Mexico in 1821, not 1810; Peru in 1824.
 
 Facts: English Wikipedia, in my own words: "American Revolutionary War", "Treaty of Paris (1783)", "Haitian Revolution", "Spanish American wars of independence", "Simón Bolívar", "José de San Martín",
 "Mexican War of Independence", "Independence of Brazil", "Gran Colombia", "Federal Republic of Central America", "Cuban War of Independence",
@@ -9,7 +10,10 @@ Facts: English Wikipedia, in my own words: "American Revolutionary War", "Treaty
 """
 import functools
 
+import shapely
+
 import tlkit
+from usalands import canada_south, lands
 from worldstory import merge, route, states, stop, whole
 
 TITLE = "Independence of the Americas"
@@ -24,7 +28,9 @@ HOLDERS = {
     "britain": {"n": "Ruled by Britain", "short": "Britain", "col": "#c8506e"},
     "france": {"n": "Ruled by France", "short": "France", "col": "#4d6fc4"},
     "free": {"n": "Independent countries", "short": "Independent", "col": "#4caf6a"},
+    "dutch": {"n": "Ruled by the Netherlands", "short": "Netherlands", "col": "#b9a04a"},
     "usa": {"n": "Under the United States", "short": "Under the USA", "col": "#7d5fb2"},
+    "dominion": {"n": "Canada: governing itself, under Britain's crown", "short": "Canada, self-governing", "col": "#c8506e", "light": True, "years": "from 1867"},
 }
 
 
@@ -35,9 +41,12 @@ def _until(holder, **when):
 ISO = merge(
     _until("spain", MEX=1821.74, GTM=1821.71, HND=1821.71, SLV=1821.71, NIC=1821.71, CRI=1821.71, PAN=1821.9, COL=1819.6, VEN=1821.48, ECU=1822.4, PER=1824.94, BOL=1825.6, PRY=1811.37),
     _until("portugal", BRA=1822.68), _until("france", HTI=1804.0),
-    {"DOM": [(1775, 1821.9, "spain"), (1821.9, None, "free")], "URY": [(1775, 1817, "spain"), (1817, 1822.68, "portugal"), (1822.68, None, "free")],
+    {"DOM": [(1775, 1795.55, "spain"), (1795.55, 1809.52, "france"), (1809.52, 1821.92, "spain"), (1821.92, 1861.2, "free"), (1861.2, 1865.52, "spain"), (1865.52, None, "free")], "URY": [(1775, 1817, "spain"), (1817, 1822.68, "portugal"), (1822.68, None, "free")],
      "CUB": [(1775, 1898.95, "spain"), (1898.95, 1902.38, "usa"), (1902.38, None, "free")], "T-630": [(1775, 1898.95, "spain"), (1898.95, None, "usa")]},
-    whole("britain", "JAM BHS BRB BLZ GRD VCT DMA ATG KNA", 1775), whole("britain", "GUY TTO LCA", 1803),
+    {"GUY": [(1775, 1803, "dutch"), (1803, None, "britain")], "SUR": [(1775, 1799.6, "dutch"), (1799.6, 1816.15, "britain"), (1816.15, None, "dutch")],
+     "TTO": [(1775, 1797.13, "spain"), (1797.13, None, "britain")], "LCA": [(1775, 1803, "france"), (1803, None, "britain")]},
+    whole("britain", "JAM BHS BRB BLZ GRD VCT DMA ATG KNA T-660 T-500 T-092 T-136 T-796 T-060", 1775), whole("britain", "T-238", 1833),
+    whole("dutch", "T-533 T-531 T-534", 1775),
 )
 
 
@@ -57,14 +66,31 @@ def _cut(g, *q):
 
 @functools.cache
 def pieces():
-    usa = _s(1784, 1503)
-    north = tlkit.polygonal(_cut(_s(1822, 419), _c("MEX", "GTM", "HND", "SLV", "NIC", "CRI", "PAN", "BLZ"), usa))
+    L = lands(0.06)
     P = lambda i, n, g, held: tlkit.piece(i, n, g, held, clip="110", tol=0.05)
-    return [P("usa", "The United States of 1783", usa, [(1775, 1783.67, "britain"), (1783.67, None, "free")]),
-            P("canada", "Britain's colonies in Canada in 1775", tlkit.polygonal(_cut(_s(1775, 142), usa).intersection(tlkit.box(-100, 40, -50, 62))), [(1775, None, "britain")]),
-            P("north", "The north of New Spain, then of Mexico", north, [(1775, 1821.74, "spain"), (1821.74, None, "free")]),
-            P("argentina", "Argentina, without Patagonia", tlkit.polygonal(_s(1826, 1268).intersection(_c("ARG"))), [(1775, 1816.52, "spain"), (1816.52, None, "free")]),
-            P("chile", "Chile, without Patagonia", tlkit.polygonal(_s(1826, 1180).intersection(_c("CHL"))), [(1775, 1818.12, "spain"), (1818.12, None, "free")])]
+    CAN = tlkit.country("CAN")
+    old = canada_south()
+    # (Newfoundland, with Labrador, stayed a colony of its own until 1949)
+    newfoundland = tlkit.polygonal(tlkit.admin1("CAN", ["Newfoundland and Labrador"]))
+    island = tlkit.polygonal(newfoundland.intersection(shapely.Polygon([(-60, 46.3), (-60, 47.9), (-57.2, 51.3), (-56.4, 51.62), (-55, 51.9), (-52, 50.5), (-52, 46.3)])))
+    argentina, chile = tlkit.polygonal(_s(1826, 1268).intersection(_c("ARG"))), tlkit.polygonal(_s(1826, 1180).intersection(_c("CHL")))
+    return [P("usa", "The United States of 1783", L["orig"], [(1775, 1783.67, "britain"), (1783.67, None, "free")]),
+            P("louisiana", "Louisiana", L["louisiana"], [(1775, 1803.9, "spain"), (1803.9, None, "free")]),
+            P("florida", "Florida", tlkit.union(L["florida"], L["wflorida"]), [(1775, 1783.67, "britain"), (1783.67, 1821.54, "spain"), (1821.54, None, "free")]),
+            P("north", "The north of New Spain, then of Mexico", tlkit.union(L["texas"], L["cession"], L["gadsden"]), [(1775, 1821.74, "spain"), (1821.74, None, "free")]),
+            P("northwest", "The north-west of the United States", L["oregon"], [(1846.46, None, "free")]),
+            P("redriver", "The Red River's basin", L["redriver"], [(1818.8, None, "free")]),
+            P("alaska", "Alaska", L["alaska"], [(1867.8, None, "free")]),
+            P("canada", "Britain's colonies in Canada in 1775", old, [(1775, 1867.5, "britain"), (1867.5, None, "dominion")]),
+            P("canada2", "The rest of Canada", _cut(CAN, old, newfoundland), [(1870.54, None, "dominion")]),
+            P("newfoundland", "Newfoundland", island, [(1775, None, "britain")]),
+            P("labrador", "Labrador", _cut(newfoundland, island), [(1870.54, None, "britain")]),
+            P("argentina", "Argentina, without Patagonia", argentina, [(1775, 1816.52, "spain"), (1816.52, None, "free")]),
+            P("chile", "Chile, without Patagonia", chile, [(1775, 1818.12, "spain"), (1818.12, None, "free")]),
+            # (the desert that Chile won from Peru and Bolivia in 1879–1883)
+            P("atacama", "The desert in the north of today's Chile", _cut(tlkit.admin1("CHL", ["Arica y Parinacota", "Tarapacá", "Antofagasta"]), chile), [(1775, 1824.94, "spain"), (1824.94, None, "free")]),
+            P("patagonia", "Patagonia and the Chaco", _cut(_c("ARG", "CHL"), argentina, chile, tlkit.admin1("CHL", ["Arica y Parinacota", "Tarapacá", "Antofagasta"])), [(1885, None, "free")]),
+            P("antilles", "French Guiana, Guadeloupe and Martinique", tlkit.polygonal(_c("T-France overseas").intersection(tlkit.box(-65, 0, -50, 19))), [(1775, None, "france")])]
 
 
 ROUTES = {

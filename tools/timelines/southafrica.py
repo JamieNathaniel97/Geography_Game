@@ -16,7 +16,10 @@ Province, and from 1847) and the Transkei beyond the Kei (taken over in stages, 
 of it had been). The Great Kei is Natural Earth's (1:10m rivers); the Fish and Keiskamma are hand-drawn. The northern
 Karoo (around Colesberg) is the colony's from 1824 and Namaqualand and Bushmanland from 1847, when the Orange River
 became the northern border (approximate dates); the north-east frontier (Albert, Aliwal North, Queenstown) from 1847.
-Griqualand West is the difference between Cliopatria's Cape of 1871 and of 1856; British Bechuanaland (1885) is the rest
+The Orange Free State is today's Free State, whose borders were the republic's (Cliopatria's shape reached too far west, over
+Kimberley, and left out the land by the Vaal), without the Conquered Territory west of the Caledon until 1869 (its edge is
+Cliopatria's of 1856). Griqualand West is the difference between Cliopatria's Cape of 1871 and of 1856, with the land east of it
+to the Free State's border: Kimberley and the diamond fields. British Bechuanaland (1885) is the rest
 of today's Northern Cape and North West north of the Orange and Vaal. Lesotho, Eswatini and Namibia are today's
 borders. Walvis Bay is a hand-drawn outline of the old enclave. Not drawn: the homelands (captions only, as
 Timelines.md asks), the Griqua states, Stellaland and Goshen, and the African kingdoms that Cliopatria has no shapes for
@@ -30,7 +33,7 @@ are dated and shown in context only, as the user decided (2026-12-18).
 
 Facts from "Dutch Cape Colony", "Cape Colony", "History of South Africa", "Xhosa Wars", "British Kaffraria", "Great
 Trek", "Battle of Blood River", "Natalia Republic", "Colony of Natal", "Orange River Sovereignty", "Orange Free State",
-"South African Republic", "Vierkleur", "Griqualand West", "Basutoland", "Moshoeshoe I", "Zulu Kingdom", "Anglo-Zulu
+"Free State–Basotho Wars", "South African Republic", "Vierkleur", "Griqualand West", "Basutoland", "Moshoeshoe I", "Zulu Kingdom", "Anglo-Zulu
 War", "First Boer War", "Nieuwe Republiek", "Witwatersrand Gold Rush", "Swaziland Protectorate", "Second Boer War",
 "Union of South Africa", "Natives Land Act, 1913", "South West Africa", "Walvis Bay", "Apartheid", "Sharpeville
 massacre", "1960 South African republic referendum", "Soweto uprising", "Bantustan", "Transkei", "Negotiations to end
@@ -77,6 +80,7 @@ SOVEREIGNTY = 1848.09  # the Orange River Sovereignty, 3 February 1848
 SAND_RIVER = 1852.05  # the Sand River Convention, 17 January 1852
 OFS = 1854.15  # the Orange Free State, 23 February 1854
 BASUTO = 1868.19  # Basutoland British, 12 March 1868
+CONQUERED = 1869.12  # the land west of the Caledon given to the Orange Free State (the Convention of Aliwal North), 12 February 1869
 GRIQUALAND = 1871.82  # Griqualand West British, 27 October 1871
 TRANSVAAL_BR = 1877.28  # Britain annexes the Transvaal, 12 April 1877
 ZULU_SPLIT = 1879.67  # Zululand split into 13 chiefdoms after Ulundi (4 July 1879)
@@ -206,12 +210,18 @@ def lands():
     L["karoo"] = rest.intersection(tlkit.box(21.80, -33.0, 26.20, -29.0))  # the northern Karoo, around Colesberg
     L["namaqua"] = rest.difference(L["karoo"])  # Namaqualand and Bushmanland
     # north of the Orange and Vaal
-    L["griqualand"] = tlkit.polity(140, 1871).difference(tlkit.polity(140, 1856)).intersection(za)
     nieuwe = Polygon(NIEUWE_POLY).intersection(za)
-    L["zar"] = tlkit.polity(1344, 1856).intersection(za).difference(tlkit.union(sz, ls, nieuwe))
-    L["ofs"] = tlkit.polity(440, 1856).intersection(za).difference(tlkit.union(ls, L["zar"], L["griqualand"]))
-    north = tlkit.union(nc, prov("North West"))
-    L["bechuanaland"] = north.difference(tlkit.union(south, L["griqualand"], L["zar"], L["ofs"]))
+    fs, old = prov("Free State").intersection(za), tlkit.polity(440, 1856)
+    L["conquered"] = tlkit.polygonal(fs.difference(old).intersection(tlkit.box(26.85, -30.75, 27.95, -28.85)))
+    L["ofs"] = fs.difference(L["conquered"])
+    L["zar"] = tlkit.union(tlkit.polity(1344, 1856), tlkit.polygonal(old.difference(fs)).intersection(tlkit.box(26, -28, 30.5, -26))).intersection(za).difference(tlkit.union(sz, ls, nieuwe, fs, nc))
+    # (between Cliopatria's Griqualand West and the Free State: Kimberley; south of the Orange, by Petrusville, it's the Cape's)
+    east = tlkit.polygonal(nc.intersection(tlkit.box(24.0, -31.2, 26, -27.6)).difference(tlkit.union(south, fs)))
+    orange = Polygon(tlkit.river10("Orange", 23.6, -31.2, 26.0, -29.0) + [(26.5, -30.5), (26.5, -32), (23.6, -32)]).buffer(0)
+    L["karoo"] = tlkit.union(L["karoo"], tlkit.polygonal(east.intersection(orange)))
+    L["griqualand"] = tlkit.union(tlkit.polity(140, 1871).difference(tlkit.polity(140, 1856)).intersection(za), east.difference(orange)).difference(tlkit.union(fs, L["zar"], L["karoo"]))
+    north = tlkit.union(nc, prov("North West")).intersection(za)
+    L["bechuanaland"] = north.difference(tlkit.union(south, L["griqualand"], L["zar"], fs, L["karoo"]))
     # Natal and Zululand
     L["natal"] = tlkit.union(tlkit.polity(970, 1840), tlkit.polity(200, 1846)).intersection(za).difference(tlkit.union(ls, L["zar"], L["ofs"]))
     L["nieuwe"] = nieuwe.difference(tlkit.union(L["zar"], L["natal"], sz))
@@ -220,6 +230,12 @@ def lands():
     L["zululand"] = zulu.intersection(za).difference(tlkit.union(L["natal"], L["nieuwe"], L["zar"], sz))
     kzn = prov("KwaZulu-Natal")
     L["kznrest"] = kzn.difference(tlkit.union(L["natal"], L["nieuwe"], L["zululand"], L["zar"], L["ofs"], L["transkei"], ls, sz))
+    # (what the sources' different borders leave uncovered goes with the unit it touches most: the Lebombo's foot to the Transvaal, the Orange's south bank to the Cape)
+    left = tlkit.polygonal(za.difference(tlkit.union(ls, sz, *L.values())))
+    for bit in getattr(left, "geoms", [left]):
+        if bit.area > 1e-5 and bit.bounds[0] < 34:  # (not Prince Edward Island)
+            k = max(L, key=lambda k: L[k].intersection(bit.buffer(0.03)).area)
+            L[k] = L[k].union(bit)
     # the neighbours
     L["lesotho"], L["swaziland"] = ls, sz
     wb = Polygon(WALVIS_POLY).intersection(tlkit.country("NAM"))
@@ -229,7 +245,7 @@ def lands():
     # touches most
     groups = {"capeprov": ["cape", "cape1734", "cape1769", "cape1788", "ceded", "kaffraria", "transkei", "ne", "karoo", "namaqua",
                            "griqualand", "bechuanaland"],
-              "natalprov": ["natal", "nieuwe", "zululand", "kznrest"], "transvaalprov": ["zar"], "ofsprov": ["ofs"]}
+              "natalprov": ["natal", "nieuwe", "zululand", "kznrest"], "transvaalprov": ["zar"], "ofsprov": ["ofs", "conquered"]}
     prv = {k: tlkit.union(*(L[i] for i in ids)) for k, ids in groups.items()}
     left = za.difference(tlkit.union(*prv.values())).difference(tlkit.union(ls, sz))
     for bit in getattr(left, "geoms", [left]):
@@ -274,6 +290,8 @@ def pieces():
         P("ofs", "The Orange Free State", L["ofs"],
           [(SOVEREIGNTY, OFS, "britain"), (OFS, ORC, "ofs"), (ORC, UNION, "britain")], tol=0.02,
           from_="Transorangia: Griqua, Sotho and Tswana lands, settled by Boers from the 1820s and 1830s."),
+        P("conquered", "The Conquered Territory (west of the Caledon)", L["conquered"], [(1822.0, CONQUERED, "basotho"), (CONQUERED, ORC, "ofs"), (ORC, UNION, "britain")], tol=0.02,
+          from_="Land of the Basotho, given up to the Orange Free State after the wars of 1865–1868."),
         P("zar", "The Transvaal", L["zar"],
           [(SAND_RIVER, TRANSVAAL_BR, "zar"), (TRANSVAAL_BR, PRETORIA_CONV, "britain"), (PRETORIA_CONV, TVC, "zar"), (TVC, UNION, "britain")], tol=0.02,
           from_="Pedi, Venda, Tswana, Ndebele and other lands; Voortrekker settlements from 1838."),

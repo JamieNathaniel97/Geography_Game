@@ -1,7 +1,8 @@
 """The Swedish Empire, 1611–1721 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Swedish Empire and Kingdom of Sweden (states 1407, 814), Denmark-Norway, Tsardom of Russia and Polish-Lithuanian Commonwealth;
-New Sweden, in America, as a dot.
+Shapes: Cliopatria's Swedish Empire and Kingdom of Sweden (states 1407, 814), Denmark-Norway, Russia and Poland-Lithuania, the last two put right by
+tools/olderlands.py; for 1709 its shape of 1700, less Ingria, Narva and Dorpat (Russia took those in 1703-1704, and Riga and Reval only in 1710). New Sweden, in
+America, as a dot.
 
 Facts: English Wikipedia, in my own words: "Swedish Empire" (1611–1721; New Sweden, 1638–1655), "Gustavus Adolphus" (landed in Germany in 1630, killed
 in 1632), "Treaty of Roskilde" (1658), "Battle of Poltava" (8 July 1709), "Treaty of Nystad" (1721).
@@ -12,6 +13,7 @@ import shapely
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from olderlands import poland, russia
 
 TITLE = "The Swedish Empire, 1611–1721"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["sweden-empire"]
@@ -33,14 +35,17 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     NS = shapely.Point(-75.5, 39.7).buffer(0.35)
+    ingria = tlkit.union(tlkit.admin1("RUS", ["Leningrad", "City of St. Petersburg"]).intersection(s(1700, 1407)), tlkit.admin1("EST", ["Ida-Viru", "Tartu"]))
+    sw09 = cut(s(1700, 1407), ingria)
     return cells([
         (1611, {"sweden": s(1614, 1407), "denmark": s(1614, 277), "poland": cut(s(1614, 1070), s(1614, 1407)), "russia": cut(s(1614, 1475), s(1614, 1407), s(1614, 1070))}),
         (1632, {"sweden": s(1633, 1407), "denmark": s(1633, 277), "poland": cut(s(1633, 1070), s(1633, 1407)), "russia": cut(s(1633, 1475), s(1633, 1407), s(1633, 1070))}),
         (1648, {"sweden": tlkit.union(s(1650, 1407), NS), "denmark": s(1650, 277), "poland": cut(s(1654, 1070), s(1654, 1407), tlkit.box(-90, 0, 0, 40)), "russia": cut(s(1650, 1475), s(1650, 1407), s(1654, 1070))}),
-        (1658, {"sweden": s(1660, 1407), "denmark": s(1660, 277), "poland": cut(s(1675, 1070), s(1660, 1407)), "russia": cut(s(1675, 1475), s(1660, 1407), s(1675, 1070))}),
-        (1700, {"sweden": s(1700, 1407), "denmark": s(1700, 277), "poland": cut(s(1700, 1070), s(1700, 1407)), "russia": cut(s(1700, 1475), s(1700, 1407), s(1700, 1070))}),
-        (1709, {"sweden": s(1714, 1407), "denmark": s(1714, 277), "poland": cut(s(1714, 1070), s(1714, 1407)), "russia": cut(s(1714, 1475), s(1714, 1407), s(1714, 1070))}),
-        (1721, {"sweden": s(1725, 814), "denmark": s(1750, 277), "poland": cut(s(1725, 1070), s(1725, 814)), "russia": cut(s(1725, 1260), s(1725, 814), s(1725, 1070))}),
+        # (with Kexholm, Narva and Tartu, which Cliopatria leaves out in 1659–1661)
+        (1658, {"sweden": tlkit.union(s(1660, 1407), tlkit.polygonal(s(1665, 1407).intersection(tlkit.box(20.5, 56.3, 36, 64)))), "denmark": s(1660, 277), "poland": cut(poland(1675), s(1660, 1407)), "russia": cut(russia(1675), s(1660, 1407), poland(1675))}),
+        (1700, {"sweden": s(1700, 1407), "denmark": s(1700, 277), "poland": cut(poland(1700), s(1700, 1407)), "russia": cut(russia(1700), s(1700, 1407), poland(1700))}),
+        (1709, {"sweden": sw09, "denmark": s(1700, 277), "poland": cut(poland(1700), sw09), "russia": cut(tlkit.union(russia(1714), ingria), sw09, poland(1700))}),
+        (1721, {"sweden": s(1725, 814), "denmark": s(1750, 277), "poland": cut(poland(1725), s(1725, 814)), "russia": cut(russia(1725), s(1725, 814), poland(1725))}),
     ], HOLDERS)
 
 

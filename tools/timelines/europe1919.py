@@ -1,12 +1,13 @@
 """Europe in 1914 and after the First World War (Timelines.md, "C. World stories", 15): a story on the time machine's map.
 
-Shapes: Cliopatria in 1914, 1920 and 1923; the mandates in the Middle East from today's countries.
+Shapes: Cliopatria in 1914, 1920 and 1923, but Germany and Poland after 1918 from tools/interwar.py (the Saar, under the League of Nations, is left in Germany); the mandates in the Middle East from today's countries.
 
 Facts: English Wikipedia, in my own words: "World War I" (15 to 22 million deaths), "Treaty of Brest-Litovsk", "Treaty of Versailles", "Treaty of Saint-Germain-en-Laye (1919)", "Treaty of
 Trianon", "Treaty of Sèvres", "Treaty of Lausanne", "Paris Peace Conference (1919–1920)", "Second Polish Republic", "First Czechoslovak Republic", "Kingdom of Yugoslavia".
 """
 import functools
 
+import interwar
 import tlkit
 from worldstory import cells, states, stop
 
@@ -53,13 +54,14 @@ def pieces():
     turkey = _c("TUR")
     gain14 = s(1914, 455, 746, 799, 733, 694, 275)
     y1914 = {"germany": s(1914, 472), "austriahungary": s(1914, 89), "ottoman": tlkit.union(turkey, levant), "russia": tlkit.union(s(1914, 1260), ASIA), "bulgaria": s(1914, 702), "gained": tlkit.union(gain14, s(1914, 806, 773))}
-    new = lambda y: tlkit.union(s(y, 1301, 262, 826, 1194, 399, 1207, 1209, 433))
-    gain20 = lambda y: _cut(s(y, 455, 746, 799, 733, 694, 275), turkey)
-    base = lambda y, ru: {"new": new(y), "gained": gain20(y), "germany": s(y, 1529), "austria": s(y, 1168), "hungary": s(y, 741), "bulgaria": s(y, 702), "russia": tlkit.union(ru, ASIA), "ottoman": turkey}
+    de = interwar.germany
+    new = lambda y: tlkit.union(interwar.poland(y), _cut(s(y, 262, 826, 1194, 399, 1207, 1209, 433), de(y)))
+    gain20 = lambda y: _cut(s(y, 455, 746, 799, 733, 694, 275), turkey, de(y))
+    base = lambda y, ru: {"new": new(y), "gained": gain20(y), "germany": de(y), "austria": s(y, 1168), "hungary": s(y, 741), "bulgaria": s(y, 702), "russia": tlkit.union(ru, ASIA), "ottoman": turkey}
     ru20 = _cut(s(1920, 1247), turkey, new(1923))
     y1919 = base(1920, ru20)
     y1919["ottoman"] = tlkit.union(turkey, levant)
-    y1918 = {**y1919, "germany": tlkit.polygonal(s(1914, 472).difference(tlkit.union(s(1920, 1301), _c("FRA")))), "gained": gain20(1920)}
+    y1918 = {**y1919, "germany": _cut(s(1914, 472), interwar.poland(1920), _c("FRA")), "gained": gain20(1920)}
     y1920 = {**y1919, "ottoman": turkey, "mandate": levant}
     ireland = _c("IRL")
     y1923 = base(1923, _cut(s(1923, 1494), turkey))

@@ -5,8 +5,8 @@ Lublin (1569); the Commonwealth at its largest (1619); the three partitions (177
 borders moved west (1945).
 
 Shapes: Cliopatria's (Seshat Global History Databank, CC BY 4.0) for each moment's year: the Kingdom of Poland, its
-duchies, Lithuania, the Teutonic Order, the Duchy of Prussia, the Commonwealth, the Duchy of Warsaw, Kraków, Danzig and
-the Second Republic. From 1772 the Commonwealth's land of 1771 is split among that year's holders, again from
+duchies, Lithuania, the Teutonic Order, the Duchy of Prussia, the Commonwealth, the Duchy of Warsaw, Kraków and Danzig;
+the Second Republic from tools/interwar.py. From 1772 the Commonwealth's land of 1771 is split among that year's holders, again from
 Cliopatria's shapes of Russia, Prussia and Austria (so each partition shows who took what). Cliopatria's rows: the
 Commonwealth's 1772 and 1792 rows are after the first and second partitions, the Duchy of Warsaw's 1809–1810 row is
 its 1807 extent, and Royal Prussia is the Order's land of 1458 less its land of 1470. 1939: the Second Republic split
@@ -19,6 +19,7 @@ Facts from "History of Poland", "Partitions of Poland", "Duchy of Warsaw", "Cong
 """
 import functools
 
+import interwar
 import tlkit
 from timelines import germany
 
@@ -157,14 +158,18 @@ def pieces():
         for k, g in split(old, parts):
             out.append(P(f"m{int(m)}{k}", names[k], g, m, k))
     # ---- 1918–1945
-    out.append(P("r1919", "Republic of Poland", clio(1301, 1919), 1918.86, "republic"))
-    r22 = clio(1301, 1925)
+    # (November 1918: the former Congress Kingdom, Białystok and western Galicia; Poznań and Lwów were won later)
+    pl, de14 = tlkit.country("POL"), clio(472, 1914).buffer(0.02)
+    r18 = tlkit.polygonal(pl.difference(tlkit.union(de14, interwar.german_east(), interwar.danzig())).buffer(-0.03).buffer(0.03))
+    r18 = max(getattr(r18, "geoms", [r18]), key=lambda g: g.area)
+    out.append(P("r1919", "Republic of Poland", r18, 1918.86, "republic"))
+    r22 = interwar.poland()
     dz = clio(433, 1925)
     out += [P("r1922", "Republic of Poland", r22.difference(dz), 1922.5, "republic"),
             P("dz1922", "Free City of Danzig", dz, 1922.5, "danzig")]
-    pl38 = tlkit.union(clio(1301, 1937), dz)
+    pl38 = tlkit.union(interwar.poland(), dz)
     mask = germany.reich_mask()
-    vilnius = tlkit.admin1("LTU", ["Vilniaus"], grow=0).intersection(pl38)
+    vilnius = interwar.vilnius().intersection(interwar.VILNA39)  # (what Lithuania got in October 1939)
     soviet = clio(1494, 1940).intersection(pl38).difference(vilnius)
     annexed = pl38.intersection(mask).difference(soviet)
     gg = pl38.difference(annexed).difference(soviet).difference(vilnius)
@@ -172,7 +177,6 @@ def pieces():
             P("gg1939", "The General Government", gg, 1939.78, "naziocc", hatch=1),
             P("soviet1939", "Annexed by the Soviet Union", soviet, 1939.78, "ussr"),
             P("vilnius1939", "The Vilnius region", vilnius, 1939.78, "lithuania2")]
-    pl = tlkit.country("POL")
     out += [P("pl1945", "Poland", pl.intersection(pl38.buffer(0.02)), 1945, "poland45"),
             P("west1945", "German land given to Poland in 1945", pl.difference(pl38.buffer(0.02)), 1945, "poland45",
               from_="German until 1945. Its Germans fled or were expelled, and Poles from the lost east were resettled here."),

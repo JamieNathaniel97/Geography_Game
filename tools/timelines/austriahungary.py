@@ -58,6 +58,7 @@ import functools
 
 from shapely.geometry import Polygon
 
+import interwar
 import tlkit
 
 P = functools.partial(tlkit.piece, clip="110")  # (the time machine's 1:110m land)
@@ -271,10 +272,12 @@ def lands():
         "vie": a1("Wien")})
     # Hungary's gains (Cliopatria's Hungary less today's): 1938, then what 1939 added; Cliopatria's 1940 shape is from
     # before the award of 30 August, so 1940 and 1941 are cut from its 1941 shape: the part in today's Romania, and the rest
-    k = {y: tlkit.polity(741, y) for y in (1938, 1939, 1941)}
-    later = k[1941].difference(hun).difference(k[1939].buffer(0.03))
-    gains = {38: _opened(k[1938].difference(hun), 0.03),  # (0.03: Cliopatria's and Natural Earth's borders differ in slivers)
-             39: _opened(k[1939].difference(hun).difference(k[1938].buffer(0.03)), 0.03),
+    # (what it took from Czechoslovakia is from tools/interwar.py: Cliopatria's award of 1938 is half as large again as it was)
+    a38 = tlkit.union(*interwar.award())
+    a39 = tlkit.union(interwar.ruthenia().difference(a38), interwar.strip())
+    k = {y: tlkit.polity(741, y) for y in (1939, 1941)}
+    later = k[1941].difference(hun).difference(tlkit.union(k[1939], a38, a39).buffer(0.03))
+    gains = {38: tlkit.polygonal(a38), 39: tlkit.polygonal(a39),  # (0.03: Cliopatria's and Natural Earth's borders differ in slivers)
              40: _opened(later.intersection(tlkit.country("ROU").buffer(0.05)), 0.03)}
     gains[41] = _opened(later.difference(gains[40].buffer(0.03)), 0.03)
     return {"halves": halves, "lost": {k: after[k] for k in ("cs", "pl", "ro", "it", "scs")}, "at1918": base["at"],

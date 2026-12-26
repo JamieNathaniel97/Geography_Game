@@ -1,7 +1,8 @@
 """The Portuguese Empire, 1415–1999 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Portugal from the world map; Cliopatria's Portuguese Empire (state 35, with 1077 and 1076) for the rest, with Ceuta, Macau, Goa and the other small
-ports as dots; Angola, Mozambique, Guinea-Bissau and East Timor from the world map from 1905.
+Shapes: Portugal from the world map; Cliopatria's Portuguese Empire (state 35) for the coasts of Brazil and Angola, with today's Brazilian states for what was settled by 1750 and
+1808 (the rest hatched: Portugal's by treaty) and today's Sri Lankan districts for its lowlands there (Cliopatria has nearly all of the island, whose kingdom of Kandy was
+never Portugal's); the ports as dots; from 1905 today's countries (tools/colonies.py).
 
 Facts: English Wikipedia, in my own words: "Portuguese Empire", "Vasco da Gama", "Capture of Malacca (1511)", "Independence of Brazil", "Portuguese Colonial War",
 "Carnation Revolution", "Atlantic slave trade"; Portugal's and Brazil's ships carried the most people, about 5.8 million, by the
@@ -12,6 +13,7 @@ import functools
 import shapely
 
 import tlkit
+from colonies import A, held, land
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
 TITLE = "The Portuguese Empire, 1415–1999"
@@ -30,27 +32,55 @@ HOLDERS = {
 }
 
 
+def _dots(*a):
+    return tlkit.union(*[shapely.Point(x, y).buffer(r) for x, y, r in a])
+
+
+CEUTA, GOA, MACAU, MALACCA, HORMUZ = (-5.3, 35.7, 0.4), (74.0, 15.4, 0.45), (113.55, 22.4, 0.4), (102.4, 2.4, 0.4), (56.4, 27.2, 0.35)
+ELMINA, MOZAMBIQUE, SOFALA, COCHIN, DIU, BASSEIN, MUSCAT = (-1.35, 5.2, 0.3), (40.6, -15.0, 0.5), (34.9, -19.8, 0.4), (76.3, 10.0, 0.35), (71.0, 20.8, 0.3), (72.9, 19.5, 0.35), (58.4, 23.5, 0.35)
+MOMBASA, CACHEU, LIFAU, DAMAN = (39.6, -4.0, 0.35), (-16.0, 12.2, 0.35), (124.3, -9.2, 0.35), (72.9, 20.4, 0.25)
+
+
+@functools.cache
+def coast(y):
+    """Brazil's coast (Cliopatria's; not what it has further inland)"""
+    return tlkit.polygonal(states((35, y)).intersection(tlkit.country("BRA")))
+
+
+@functools.cache
+def under_spain():
+    """Portugal and its empire about 1590–1600, when Spain's king ruled it"""
+    west_africa = tlkit.polygonal(states((35, 1590)).intersection(tlkit.box(-20, -20, 20, 20)))
+    ceylon = A("LKA", "Kŏḷamba+Gampaha+Kaḷutara+Gālla+Mātara+Puttalama")  # (the lowlands of Kotte)
+    return tlkit.union(tlkit.country("PRT"), coast(1590), coast(1660), west_africa, ceylon, land("@zambezi CPV STP"),
+                       _dots(CEUTA, GOA, MACAU, MALACCA, HORMUZ, ELMINA, MOZAMBIQUE, SOFALA, COCHIN, DIU, DAMAN, BASSEIN, MUSCAT, MOMBASA, CACHEU, LIFAU))
+
+
 @functools.cache
 def pieces():
     C = tlkit.country
-    dots = lambda *a: tlkit.union(*[shapely.Point(x, y).buffer(r) for x, y, r in a])
-    home = C("PRT")
-    ceuta, goa, macau, malacca, hormuz = (-5.3, 35.7, 0.4), (74.0, 15.4, 0.45), (113.55, 22.4, 0.4), (102.4, 2.4, 0.4), (56.4, 27.2, 0.35)
-    forts = dots(goa, malacca, (40.6, -15.0, 0.5), (76.3, 10.0, 0.35), (34.9, -19.8, 0.4))
-    p = lambda y: states((35, y))
-    # (Brazil, with French Guiana, which Portugal held from 1809 to 1817; Cliopatria's goes on into Peru in 1815)
-    brazil = lambda y: tlkit.polygonal(p(y).intersection(tlkit.union(C("BRA"), tlkit.box(-54.6, 2, -51.6, 5.9))))
-    inland = tlkit.polygonal(p(1815).intersection(C("BRA")))
-    late = tlkit.union(home, C("AGO"), C("MOZ"), C("GNB"), C("CPV"), C("STP"), C("TLS"), dots(macau))
+    dots = _dots
+    home, isles, BRA = C("PRT"), tlkit.union(C("CPV"), C("STP")), C("BRA")
+    africa = lambda y: tlkit.polygonal(states((35, y)).intersection(tlkit.box(-20, -20, 20, 20)))
+    # (lived in and ruled by 1750: the coast and the gold fields of Minas Gerais, Goiás and Cuiabá; by 1808 the south and the lower Amazon too)
+    settled = tlkit.union(coast(1660), A("BRA", "Minas_Gerais+Bahia+São_Paulo+Rio_de_Janeiro+Espírito_Santo+Pernambuco+Paraíba+Rio_Grande_do_Norte+Ceará+Alagoas+Sergipe"),
+                          dots((-48.0, -1.5, 0.8), (-44.3, -2.8, 0.7), (-50.1, -15.9, 0.8), (-56.1, -15.6, 0.8), (-60.0, -3.1, 0.5)), tlkit.polygonal(BRA.intersection(tlkit.box(-52.6, -32.6, -48, -24.8)).difference(tlkit.box(-53, -29, -50, -24))))
+    later = tlkit.union(settled, A("BRA", "Goiás+Distrito_Federal+Rio_Grande_do_Sul+Santa_Catarina+Paraná+Maranhão+Piauí"), tlkit.polygonal(BRA.intersection(tlkit.box(-56, -3.2, -46, 0.3))))
+    acre = A("BRA", "Acre")  # (Bolivia's until 1903)
+    goa = land("@goa")
     one = lambda *g: {"portugal": tlkit.union(*g)}
     return cells([
-        (1415.6, one(home, dots(ceuta))), (1498.4, one(home, dots(ceuta), C("CPV"), C("STP"))),
-        (1511.6, one(home, dots(ceuta, hormuz), forts, C("CPV"), C("STP"))), (1557, one(home, p(1560), dots(ceuta, hormuz, macau), forts, C("CPV"), C("STP"))),
-        (1580.7, {"spain": tlkit.union(home, p(1590), brazil(1660), dots(ceuta, hormuz, macau), forts, C("CPV"), C("STP"))}),
-        (1661, one(home, p(1660), dots(goa, macau, (40.6, -15.0, 0.5)), C("CPV"), C("STP"))), (1750, {"portugal": tlkit.union(home, tlkit.polygonal(p(1750).difference(inland)), brazil(1660), dots(goa, macau), C("CPV"), C("STP")), "claim": inland}),
-        (1808, one(home, tlkit.polygonal(p(1815).difference(tlkit.box(-85, -40, -30, 15))), brazil(1815), dots(goa, macau), C("CPV"), C("STP"))), (1822.7, one(home, p(1830), dots(goa, macau), C("CPV"), C("STP"))), (1905, one(late, dots(goa))),
-        (1961.97, one(late)), (1975.95, one(home, dots(macau))), (1999.97, one(home)),
-    ], HOLDERS, tol=0.05, tiny=0.02)
+        (1415.6, one(home, dots(CEUTA))), (1498.4, one(home, dots(CEUTA, ELMINA), isles)),
+        (1511.6, one(home, dots(CEUTA, HORMUZ, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA), isles)),
+        (1557, one(home, coast(1560), africa(1560), dots(CEUTA, HORMUZ, MACAU, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA, DIU, BASSEIN, MUSCAT, (79.95, 6.9, 0.3), (-38.5, -12.9, 0.5), (-46.4, -23.9, 0.4), (-35.0, -8.1, 0.5)), isles)),
+        (1580.7, {"spain": under_spain()}),
+        (1661, one(home, coast(1660), africa(1660), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, BASSEIN, COCHIN, MOMBASA, CACHEU, LIFAU), isles)),
+        (1750, {"portugal": tlkit.union(home, settled, africa(1750), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, CACHEU), C("TLS"), isles), "claim": tlkit.polygonal(BRA.difference(acre))}),
+        (1808, {"portugal": tlkit.union(home, later, africa(1815), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, CACHEU), C("TLS"), isles), "claim": tlkit.polygonal(BRA.difference(acre))}),
+        (1822.7, one(home, africa(1830), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, CACHEU), C("TLS"), isles)),
+        (1905, one(home, held("portugal", 1905), dots(GOA, MACAU, DIU, DAMAN))), (1961.97, one(home, held("portugal", 1961.98), dots(MACAU))),
+        (1975.95, one(home, dots(MACAU))), (1999.97, one(home)),
+    ], HOLDERS, tol=0.05, tiny=0.02, clip="110+")
 
 
 V = tlkit.view

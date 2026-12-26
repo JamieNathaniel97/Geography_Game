@@ -12,6 +12,7 @@ import shapely
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, states, stop
+from usalands import canada_south, lands
 
 TITLE = "The Haudenosaunee Confederacy, 1450 to today"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["haudenosaunee"]
@@ -35,17 +36,19 @@ def pieces():
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
     near = lambda y, no: within(s(y, no), -95, 24, -60, 52)
     US = s(1790, 1503)
+    US94, CANADA = lands()["orig"], canada_south()
     # today's largest reserves and reservations, drawn larger than they are
-    SMALL = tlkit.union(*[shapely.Point(x, y).buffer(0.2) for x, y in ((-80.1, 43.05), (-76.15, 42.93), (-74.65, 45.0), (-73.68, 45.4), (-78.9, 42.55), (-79.0, 42.05), (-77.1, 44.2), (-78.95, 43.17))])
+    MONTREAL = tlkit.union(shapely.Point(-73.55, 45.5).buffer(0.25), shapely.Point(-72.55, 46.35).buffer(0.25))  # (and Trois-Rivières)
+    SMALL = tlkit.union(*[shapely.Point(x, y).buffer(0.13 if x == -73.68 else 0.2) for x, y in ((-80.1, 43.05), (-76.15, 42.93), (-74.65, 45.0), (-73.68, 45.4), (-78.9, 42.55), (-79.0, 42.05), (-77.1, 44.2), (-78.95, 43.17))])
     return cells([
         (1450, {"haud": s(1500, 535)}),
         (1609, {"haud": s(1600, 535), "france": shapely.Point(-71.2, 46.8).buffer(0.5)}),
-        (1650, {"haud": s(1655, 535), "france": cut(near(1655, 985), s(1655, 535)), "britain": cut(near(1655, 395), s(1655, 535))}),
+        (1650, {"haud": s(1655, 535), "france": cut(tlkit.union(near(1655, 985), MONTREAL), s(1655, 535)), "britain": cut(near(1655, 395), s(1655, 535))}),
         (1680, {"haud": s(1684, 535), "france": cut(near(1684, 985), s(1684, 535)), "britain": cut(near(1684, 395), s(1684, 535))}),
         (1701, {"haud": s(1705, 535), "france": cut(near(1705, 985), s(1705, 535)), "britain": cut(near(1705, 395), s(1705, 535))}),
         (1722, {"haud": s(1725, 535), "france": cut(near(1725, 985), s(1725, 535)), "britain": cut(near(1725, 142), s(1725, 535))}),
         (1779, {"haud": s(1765, 535), "britain": cut(near(1790, 142), s(1765, 535)), "usa": cut(US, s(1765, 535), near(1790, 142))}),
-        (1794, {"haud": SMALL, "britain": cut(near(1790, 142), SMALL), "usa": cut(US, SMALL, near(1790, 142))}),
+        (1794, {"haud": SMALL, "britain": cut(CANADA, SMALL), "usa": cut(US94, SMALL, CANADA)}),
         (2024, {"haud": SMALL}),
     ], HOLDERS, tiny=0.02)
 

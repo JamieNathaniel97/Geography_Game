@@ -165,6 +165,14 @@ def land110():
     return union([polygonal(dateline(g)) for g in w.geometry.values])
 
 
+@functools.cache
+def land110_isles():
+    """land110(), with the 1:50m map's islands that it leaves out (Mauritius, Malta, Barbados)."""
+    L = land110()
+    shapely.prepare(L)
+    return union(L, *[p for g in _world().values() for p in getattr(g, "geoms", [g]) if not L.intersects(p)])
+
+
 # ----- Natural Earth's provinces -----
 
 @functools.cache

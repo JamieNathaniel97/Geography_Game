@@ -1,7 +1,7 @@
 """The Italian colonial empire, 1882–1960 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Italy from Cliopatria (state 746), and its Italian Africa (state 594; a small dot at Assab for 1882); Somalia from the world map for
-1950–1960.
+Shapes: Italy from Cliopatria (state 746) to 1943, and from the world map after 1947 (without Trieste until 1954); its colonies are today's countries and provinces, in the
+years when it held them (tools/colonies.py); Ethiopia is Cliopatria's (402) until 1935. Eritrea was under Britain in 1941–1952, then joined to Ethiopia.
 
 Facts: English Wikipedia, in my own words: "Italian colonial empire" (Assab, 1882; Libya, 1911; 1947; Somalia to 1960), "Battle of Adwa" (1 March
 1896), "Italian Libya" and "Libyan genocide (1929–1934)" (a quarter of Cyrenaica's 225,000 people died), "Second Italo-Ethiopian War" (mustard gas),
@@ -9,9 +9,8 @@ Facts: English Wikipedia, in my own words: "Italian colonial empire" (Assab, 188
 """
 import functools
 
-import shapely
-
 import tlkit
+from colonies import held
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
 TITLE = "The Italian colonial empire, 1882–1960"
@@ -28,24 +27,21 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    home = lambda y: within(s(y, 746), 6, 35, 19, 47.5)
-    SOM = cut(tlkit.country("SOM"), tlkit.box(42, 8, 49, 12))
-    ETH = tlkit.country("ETH")
+    home = lambda y: tlkit.polygonal(states((746, int(y))).intersection(tlkit.box(6, 35, 19, 47.5)))
+    ITA, ETH, ERI = tlkit.country("ITA"), tlkit.country("ETH"), tlkit.country("ERI")
+
+    def at(y, *g):
+        it = tlkit.union(home(y), held("italy", y))
+        return {"italy": it, **({"ethiopia": cut(states((402, int(y))), it)} if y < 1936 else {})}
     return cells([
-        (1882, {"italy": tlkit.union(home(1886), shapely.Point(42.6, 13.1).buffer(0.45))}),
-        (1890, {"italy": tlkit.union(home(1892), s(1892, 594)), "ethiopia": cut(s(1892, 402), s(1892, 594))}),
-        (1896, {"italy": tlkit.union(home(1897), s(1897, 594)), "ethiopia": cut(s(1897, 402), s(1897, 594))}),
-        (1911.8, {"italy": tlkit.union(home(1913), s(1913, 594)), "ethiopia": cut(s(1913, 402), s(1913, 594))}),
-        (1930, {"italy": tlkit.union(home(1931), s(1931, 594)), "ethiopia": cut(s(1931, 402), s(1931, 594))}),
-        (1936, {"italy": tlkit.union(home(1937), s(1937, 594))}),
-        (1940, {"italy": tlkit.union(home(1940), s(1940, 594), tlkit.country("ALB"))}),
-        (1943, {"italy": home(1937), "ethiopia": ETH}),
-        (1950, {"italy": tlkit.union(home(1937), SOM), "ethiopia": tlkit.union(ETH, tlkit.country("ERI"))}),
-        (1960, {"italy": home(1937), "ethiopia": tlkit.union(ETH, tlkit.country("ERI"))}),
-    ], HOLDERS)
+        (1882, {"italy": tlkit.union(home(1886), held("italy", 1883))}), (1890, at(1890.9)), (1896, at(1896.2)), (1911.8, at(1911.8)), (1912.8, at(1913.5)), (1925.5, at(1925.6)), (1931, at(1931.5)),
+        (1936, {"italy": tlkit.union(home(1937), held("italy", 1936.4))}), (1939.3, {"italy": tlkit.union(home(1940), held("italy", 1939.3))}), (1940.6, {"italy": tlkit.union(home(1940), held("italy", 1940.65))}),
+        (1943, {"italy": tlkit.union(home(1937), held("italy", 1943.2)), "ethiopia": ETH}),
+        (1950, {"italy": tlkit.union(cut(ITA, tlkit.admin1("ITA", ["Trieste"])), held("italy", 1950.5)), "ethiopia": ETH}),
+        (1954.8, {"italy": tlkit.union(ITA, held("italy", 1955)), "ethiopia": tlkit.union(ETH, ERI)}),
+        (1960, {"italy": ITA, "ethiopia": tlkit.union(ETH, ERI)}),
+    ], HOLDERS, clip="110+")
 
 
 V = tlkit.view

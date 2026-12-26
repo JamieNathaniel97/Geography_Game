@@ -2,8 +2,8 @@
 the Zollverein; Prussia's wars of 1864, 1866 and 1870; the German Empire; then zoomed out for Versailles, Nazi Germany's
 expansion and collapse; the four zones; West Germany (blue) and East Germany (red), the Wall, and reunification.
 
-Shapes: the states of 1815–1870 from Cliopatria (one reference year each); the German Empire, the Weimar Republic and
-Nazi Germany to 1938 as Cliopatria draws them each year; 1939–1944 Cliopatria's Nazi Germany split into the land the
+Shapes: the states of 1815–1870 from Cliopatria (one reference year each); the German Empire as Cliopatria draws it; the
+Weimar Republic and Nazi Germany to 1938 from today's borders (tools/interwar.py); 1939–1944 Cliopatria's Nazi Germany split into the land the
 Reich annexed (a hand-made mask from today's borders) and the land it occupied; 1945–1990 today's Länder (Natural Earth),
 with Baden-Württemberg and Berlin cut by hand-placed lines (tools/timelines/_de.py). All approximate.
 
@@ -16,8 +16,9 @@ import functools
 import shapely
 
 import borderfit
+import interwar
 import tlkit
-from timelines import _de
+from timelines import _de, ussr
 
 P = functools.partial(tlkit.piece, clip="110")  # (the time machine clips stories to its 1:110m land as it draws)
 
@@ -134,11 +135,12 @@ def held_member(zoll, then):
 def reich_mask():
     pol = lambda names: tlkit.admin1("POL", names, grow=0.02)
     return tlkit.union(
-        state(1529, 1935).buffer(0.03),  # Germany in 1937
+        interwar.germany().buffer(0.03),  # Germany in 1937
         tlkit.country("AUT"), tlkit.country("CZE"),  # Austria; the Sudetenland, then the Protectorate of Bohemia and Moravia
         pol(["Pomeranian", "Kuyavian-Pomeranian", "Greater Poland", "Łódź", "Silesian"]),  # Danzig-West Prussia, Wartheland, East Upper Silesia
         pol(["Masovian"]).intersection(tlkit.box(19.2, 52.72, 21.75, 53.5)),  # Zichenau
         pol(["Lesser Poland"]).intersection(tlkit.box(19.1, 49.8, 19.6, 50.3)),  # Chrzanów and Oświęcim
+        pol(["Podlachian"]).intersection(tlkit.box(22.5, 53.87, 23.6, 54.5)),  # Suwałki
         tlkit.admin1("LTU", ["Klaipedos"], grow=0.02),  # Memel
         tlkit.country("LUX"),
         tlkit.admin1("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"], grow=0.02),  # Alsace-Moselle, annexed in all but name (Natural Earth spells it "Haute-Rhin")
@@ -165,8 +167,14 @@ def state(no, y):
 
 
 def nazi(y):
-    """Cliopatria's Nazi Germany, without the lakes elsewhere in Europe that its shape has as well (Onega, Ladoga ...)"""
-    g = tlkit.polity(975, y)
+    """Cliopatria's Nazi Germany, without the lakes elsewhere in Europe that its shape has as well (Onega, Ladoga ...). Its rows for 1941 to 1943 show how things stood
+    early in the year: 1941's is from before the invasion of the Soviet Union, so 1941 shows the front of that December, and 1942 the front of that November, with the
+    Caucasus and the Don bend (the Soviet Union's story has the same lines)"""
+    g = tlkit.polity(975, {1941: 1942, 1942: 1943}.get(y, y))
+    if y == 1941:
+        g = g.difference(tlkit.union(ussr.LENINGRAD, ussr.SEVASTOPOL))
+    if y == 1942:
+        g = tlkit.union(g, tlkit.polygonal(ussr.CAUCASUS42.intersection(tlkit.country("RUS").union(tlkit.country("UKR"))))).difference(ussr.LENINGRAD)
     if y < 1940:  # (nor the specks it has in Norway, Italy and Russia before the war reached them)
         g = g.intersection(tlkit.box(5.5, 45.5, 24.5, 56.0))
     lakes = tlkit.union(tlkit.lakes10(-10, 34, 45, 72)).buffer(0.03)
@@ -223,15 +231,15 @@ def pieces():
     de14 = state(472, 1914).buffer(0.02)
     lost = tlkit.union(
         tlkit.admin1("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"], grow=0.02),  # Alsace-Lorraine, to France
-        state(1301, 1925).intersection(de14),  # Posen, West Prussia and East Upper Silesia, to Poland
+        interwar.poland().intersection(de14),  # Posen, West Prussia, Soldau and East Upper Silesia, to Poland
         tlkit.admin1("DNK", ["Syddanmark"]).intersection(tlkit.box(8.0, 54.7, 10.1, 55.47)).difference(tlkit.box(9.72, 55.05, 11.0, 56.0)),  # North Schleswig, to Denmark (1920)
         tlkit.admin1("LTU", ["Klaipedos"], grow=0.02),  # Memel, to the Allies, then Lithuania (1923)
         tlkit.admin1("BEL", ["Liege"], grow=0.02).intersection(tlkit.box(5.93, 50.15, 6.5, 50.8)),  # Eupen-Malmedy, to Belgium
     ).difference(state(433, 1925).buffer(0.01))
     out.append(Q("lost1919", "Lost in 1919–1922", lost, [(1919, 1922, "lost")], tol=0.02))
-    out.append(Q("weimar1919", "Germany after the Treaty of Versailles", state(1529, 1920).difference(lost.buffer(0.005)), [(1919, 1920, "weimar")], tol=0.02))
-    out.append(Q("weimar", "Germany", state(1529, 1928).difference(saar.buffer(0.005)), [(1920, 1933, "weimar"), (1933, 1938, "nazi")], tol=0.02))
-    out.append(Q("nazi1938", "Germany, with Austria and the Sudetenland", nazi(1938).difference(saar.buffer(0.005)), [(1938, 1939, "nazi")], tol=0.02))
+    out.append(Q("weimar1919", "Germany after the Treaty of Versailles", interwar.germany().difference(lost.buffer(0.005)), [(1919, 1920, "weimar")], tol=0.02))
+    out.append(Q("weimar", "Germany", interwar.germany().difference(saar.buffer(0.005)), [(1920, 1933, "weimar"), (1933, 1938, "nazi")], tol=0.02))
+    out.append(Q("nazi1938", "Germany, with Austria and the Sudetenland", interwar.germany38().difference(saar.buffer(0.005)), [(1938, 1939, "nazi")], tol=0.02))
     out.append(Q("saar", "The Saar", saar, [(1920, 1935, "saar"), (1935, 1939, "nazi"), (1945, 1947, "zone-fr"), (1947, 1957, "saar2"), (1957, 1990, "frg"), (1990, None, "de")], tol=0.01))
     # 1939–1944: Cliopatria's Nazi Germany, cut into the Reich and the land it occupied
     mask = reich_mask()
@@ -254,7 +262,7 @@ def pieces():
     out.append(Q("z-su", "Mecklenburg, Brandenburg, Saxony-Anhalt, Saxony and Thuringia", de(["Mecklenburg-Vorpommern", "Brandenburg", "Sachsen-Anhalt", "Sachsen", "Thüringen"]).difference(de(["Berlin"]).buffer(0.003)), later("zone-su", "gdr"), tol=0.01, clip="50"))  # (its coast is on screen when 1961 shows Berlin close up)
     out.append(Q("wberlin", "West Berlin", be["W"], [(1945, 1949, "berlin4"), (1949, 1990, "wberlin"), (1990, None, "de")], tol=0.003))
     out.append(Q("eberlin", "East Berlin", be["E"], [(1945, 1949, "berlin4"), (1949, 1990, "gdr"), (1990, None, "de")], tol=0.003))
-    east = state(1529, 1935).difference(tlkit.country("DEU").buffer(0.05)).intersection(tlkit.box(13.0, 49.5, 24.0, 56.0))
+    east = tlkit.union(interwar.german_east(), interwar.kaliningrad())
     out.append(Q("lost1945", "East Prussia, Pomerania, Silesia and East Brandenburg", east, [(1945, 1947, "lost45")], tol=0.02))
     for y in (1815, 1845, 1855, 1864, 1866, 1867, 1872, 1920, 1921, 1936, 1938, *range(1939, 1945), 1946, 1950):
         now = {n: a[2] for n, (a, k) in enumerate(out) if any(h[0] <= y and (h[1] is None or y < h[1]) for h in a[3])}

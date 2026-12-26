@@ -1,7 +1,7 @@
 """The Asante Empire, 1701–1902 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Ashanti Empire (state 81; its first shape, of 1702, stands for 1701) and, from 1874, the coast of today's Ghana south of it for
-the British colony.
+Shapes: Cliopatria's Ashanti Empire (state 81; its first shape, of 1702, stands for 1701) and, from 1874, Britain's
+colonies by the provinces they are in today (tools/colonies.py), with Kumasi from January 1896, when its soldiers moved in.
 
 Facts: English Wikipedia, in my own words: "Asante Empire" (1701–1902), "Osei Tutu", "Anglo-Ashanti wars" (Sir Charles MacCarthy killed in 1824;
 Kumasi burnt in 1874), "War of the Golden Stool" (Yaa Asantewaa, 1900). Also spelt Ashanti.
@@ -11,6 +11,7 @@ import functools
 import shapely
 
 import tlkit
+from colonies import held
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
 TITLE = "The Asante Empire, 1701–1902"
@@ -34,15 +35,15 @@ def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     GHA = tlkit.country("GHA")
     NORTH = shapely.Polygon([(-2.7, 7.6), (-2.7, 9.0), (-2.0, 9.9), (-0.9, 10.3), (0.2, 10.0), (0.4, 8.9), (0.2, 7.8)])
-    COAST = tlkit.polygonal(GHA.intersection(shapely.Polygon([(-3.4, 4.5), (-3.4, 5.9), (-2, 5.75), (-0.8, 6.0), (0, 6.3), (1.4, 6.3), (1.4, 4.5)])))
-    GOLD = tlkit.union(COAST, tlkit.polygonal(s(1895, 81).intersection(GHA)))
+    near = lambda y: tlkit.polygonal(held("britain", y).intersection(tlkit.box(-9, 3, 12, 14)))
     return cells([
         (1701, {"asante": s(1705, 81)}),
         (1745, {"asante": s(1746, 81), "north": cut(NORTH, s(1746, 81))}),
         (1807, {"asante": s(1807, 81), "north": cut(NORTH, s(1807, 81))}),
         (1824, {"asante": s(1824, 81), "north": cut(NORTH, s(1824, 81))}),
-        (1874, {"asante": cut(s(1895, 81), COAST), "britain": COAST}),
-        (1902, {"britain": GOLD}),
+        (1874, {"asante": cut(s(1895, 81), near(1874.7)), "britain": near(1874.7)}),
+        (1896.05, {"britain": near(1896.5)}),
+        (1898, {"britain": near(1898.5)}),
     ], HOLDERS)
 
 

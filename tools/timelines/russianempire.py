@@ -1,6 +1,7 @@
 """The Russian Empire, 1721–1917 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's Russian Empire. Alaska, which it draws only as posts on the coast, is the world map's, hatched as a claim.
+Shapes: Cliopatria's Russian Empire, put right where it goes wrong (tools/olderlands.py: Ukraine east of the Dnieper, Courland, Azerbaijan, Central Asia in 1867); its shape of 1811
+for 1812, with Finland, Georgia and Bessarabia. Alaska, which it draws only as posts on the coast, is the world map's, hatched as a claim.
 
 Flags (Wikimedia Commons, already in the app): the black, yellow and white flag of 1858 and the white, blue and red one, the only national flag from 1896.
 
@@ -12,7 +13,8 @@ conquest of Central Asia" (Tashkent, Khiva 1873, the Turkmens 1881, Merv 1884), 
 import functools
 
 import tlkit
-from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from empirestory import CREDIT as _CREDIT, battle, cells, colour, stop
+from olderlands import russia
 
 TITLE = "The Russian Empire, 1721–1917"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["russia"]
@@ -33,9 +35,9 @@ HOLDERS = {
 def pieces():
     usa = tlkit.country("USA")
     alaska = tlkit.polygonal(usa.intersection(tlkit.union(tlkit.box(-180, 50, -129, 73), tlkit.box(170, 50, 180, 56))))
-    r = lambda y: {"russia": tlkit.polygonal(states((1260, y)).difference(alaska.buffer(0.2)))}
+    r = lambda y: {"russia": tlkit.polygonal(russia(y).difference(alaska.buffer(0.2)))}
     ra = lambda y: {**r(y), "alaska": alaska}
-    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, r(1870)), (1885, r(1886)),
+    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1801.7, ra(1803)), (1812.4, ra(1811)), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, r(1870)), (1885, r(1886)),
                   (1905.7, r(1907)), (1914.6, r(1914)), (1917.2, r(1916))], HOLDERS, tol=0.05)
 
 

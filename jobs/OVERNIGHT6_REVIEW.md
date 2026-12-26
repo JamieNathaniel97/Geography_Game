@@ -793,6 +793,13 @@ batches, by searching the articles for each fact; not every word on every holder
   Western countries never accept".
 - **Romania:** "280,000 to 380,000 Jews are killed in the lands Romania holds, by 1944" (its own Wiesel Commission's figures), and the card of Transnistria, where it deported Jews and Roma.
 - **Finland, 1941–1944:** "Beside Germany, Finland retakes Karelia and occupies land beyond it". It says "beside", as whether they were allies is argued over.
+- **Ukraine:** the longest list. The pogroms of 1918–1920 ("soldiers of all sides murder 35,000 to 250,000 Jews"); the Holodomor ("3.5 to 5 million Ukrainians starve… Over 30 countries call it genocide; historians differ"); Babyn Yar; the
+  killing of up to 100,000 Poles in Volhynia and Galicia, and of thousands of Ukrainians in return; the Crimean Tatars; and the land Russia holds since 2014 and 2022, by the app's dispute rules: hatched, "Held by Russia; most countries
+  recognise it as Ukraine's". The last moment is the end of 2024 and says the war hasn't ended (still true on 26 December 2026).
+- **Bulgaria, 1943:** "It hands over 11,343 Jews of the occupied lands; protests save its own 48,000".
+- **Serbia:** the German shootings of 1941, and Kosovo ("Serbia doesn't accept it"), hatched as claimed from 2008.
+- **Czechoslovakia:** the murder of the Czech and Slovak Jews (Slovakia's own government deported 58,000 in 1942), Lidice, and the expulsion of 3 million Germans with "15,000 to 30,000" deaths, the figure of Czech and German historians together.
+- **Belgium:** over 6,000 civilians killed by German soldiers in 1914, and the vote at Eupen and Malmedy in 1920, where people could only object by signing a public list.
 
 ## Decisions to check
 
@@ -3124,6 +3131,22 @@ articles, and every moment's map was measured and looked at; the 65 older storie
 - **Test results:** the 73 stories pass (1,408 checks), and so do the other suites (1,777), `pangea` and `timing`; the one miss is `perf`'s startup time, as before. Side by side, twelve
   starts each, this version takes 762 ms and the one before it 755, so nothing here slowed it: the stored number was taken when the laptop was quicker.
 
+### T3 to T5, a check town by town (2026-12-26)
+
+A second list of checks asked, for over 300 towns, who held each one at every moment of every colonial and empire story. The source the maps come from (Cliopatria) turned out to be wrong or coarse in many places after 1700, so
+**34 stories have corrected maps**. Four small tools now hold the right borders, checked against treaties and 186 Wikipedia fact boxes, and later stories use them too:
+
+- `tools/colonies.py`: who held each colony, 1763 to 2002. Used by the British, French, Spanish, Portuguese, Dutch, German, Italian and Belgian empires, the Scramble, Decolonisation and the African kingdoms they took.
+- `tools/interwar.py`: Poland, Germany, Danzig, Memel, the Sudetenland and Hungary's gains, 1919 to 1939.
+- `tools/olderlands.py`: Russia, Poland and Austria in the 1700s and 1800s.
+- `tools/usalands.py`: each piece of land the United States gained. "The Americas set free" is redrawn with it.
+
+What was wrong, in the main: whole colonies missing or years early or late; Poland between the wars with today's borders; the front of 1941 left out, and that of 1942 stopping far short of the Volga; the Ottoman Empire's vassals drawn as its own land (now a lighter shade).
+
+- **Six of these stories are live now with the old maps:** Germany (1919 to 1942), Poland, the Soviet Union, Austria and Hungary, South Africa and Japan (1944). The laptop version puts them right, so they wait for the next release.
+- **The time machine's own map, year by year, comes from the same source and has the same errors.** That is outside this job. Changing it would mean correcting the source's borders for each year: a job of its own, worth doing if you want the two to agree.
+- **Two old checks were changed with the maps:** Nazi Germany's stop moved from mid-1942 to November 1942, when its front was farthest east, and the Zulu check now looks at Ulundi (the Boers' New Republic held the old spot in 1887).
+
 ### T6 Priority 3 country timelines (2026-12-26 on)
 
 - **1 to 5:** Denmark, Sweden, Norway and Finland (each on its own map, "How X's borders changed"), Romania the same way, and a story of Estonia, Latvia and Lithuania, 1918–1991.
@@ -3136,4 +3159,13 @@ articles, and every moment's map was measured and looked at; the 65 older storie
   - **Drawn by hand, roughly:** Finland's old eastern borders, the 1940 line through Transylvania (checked against 19 towns, and to 4% of its area), the 1864 border in Schleswig, and Livonia's and Ingria's edges.
   - **Inner Finnmark is Norway's from 1751 and Sør-Varanger from 1826**, the years of the border treaties; before that Sámi lived there, and the kingdoms' claims overlapped.
   - **Vilnius is Lithuania's in 1918 and the summer of 1920**, when it was fought over, then "Central Lithuania, under Polish control". The alternative is to leave it blank until 1939.
+- **6 to 10:** Bulgaria and Serbia (each on its own map), and three stories on the time machine's map: Czechoslovakia (1918–1993), Ukraine (1917–2024), Belgium and Luxembourg (1830–1925).
+- **Decisions to check, 6 to 10:**
+  - **Bulgaria starts in 1878**, with the large country promised at San Stefano drawn hatched for that year only. Its line is by hand, from the towns the treaty names.
+  - **Serbia, 1918 to 2006, is in a second colour, "In Yugoslavia"**, as it wasn't a separate country. Kosovo is hatched from 2008. The occupations of 1915 and 1941 are in the captions only.
+  - **Czechoslovakia's lines of 1938 and 1939** (the Sudetenland, the Protectorate, Hungary's gains) are by hand, from the towns on either side.
+  - **Ukraine's front lines in 2022 and 2024 are whole districts**, chosen from the towns taken. They come to 26%, 17% and 18% of the country; the sources give 27%, 18% and "almost 20%". Lines drawn village by village would look more exact than any source allows.
+  - **Ukraine in 1917 is the nine provinces it claimed.** It never held all of them at once.
+  - **Belgium and Luxembourg, 1830 to 1839:** Maastricht and Luxembourg's fortress, which the Dutch king kept, are small circles.
+- **New district borders** from geoBoundaries: Ukraine and the Czech Republic (public domain) and Belgium (CC BY 4.0), all credited. Slovakia's and Poland's come under a licence with stricter terms, so they aren't used.
 - **Privacy:** two download scripts named the project to the sites they ask. They now use a plain name. (About 15 older ones still do; they weren't run.)

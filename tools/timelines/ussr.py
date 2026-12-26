@@ -24,8 +24,8 @@ over a stretch of time, so the republics' borders show as the white lines betwee
     approximating the six districts of 1922), its 1924 gains (Vitebsk and the rest of Mogilev) and 1926 gains (the rest
     of Gomel); the Bukharan and Khorezm republics (Bukhara, Navoi, Kashkadarya, Surkhandarya; Dushanbe, Khatlon and
     the districts round them; Chardzhou; Khorezm, Karakalpakstan, Tashauz). All approximate.
-  - Cliopatria (Bennett et al. 2025, CC BY 4.0, the time machine's map): interwar Poland's eastern border (in Belarus
-    and Lithuania), Finland's 1939, 1940 and 1942 extent (the 1940 cession, Petsamo, and the land Finland held in
+  - Interwar Poland's eastern border (in Belarus and Lithuania), by hand: tools/interwar.py.
+  - Cliopatria (Bennett et al. 2025, CC BY 4.0, the time machine's map): Finland's 1939, 1940 and 1942 extent (the 1940 cession, Petsamo, and the land Finland held in
     1941–1944, with Petrozavodsk and Lake Onega's west shore, which it leaves out, added by hand), Poland in 1940 (the
     1939–1941 Soviet zone), and Nazi Germany's and Romania's extent in its 1942 and 1943 rows, for the war's first two
     moments (below).
@@ -88,7 +88,9 @@ import shapely
 from shapely.geometry import Polygon
 
 import geopack
+import interwar
 import tlkit
+from interwar import MEMEL
 
 TITLE = "The Soviet Union, 1922–1991"
 KIND = "story"
@@ -300,8 +302,6 @@ BUDJAK_CUT = Polygon([(28.0, 45.0), (28.0, 46.75), (29.7, 46.75), (30.05, 46.45)
 PECHORY = Polygon([(27.3, 57.96), (28.0, 57.96), (28.08, 57.7), (27.85, 57.55), (27.3, 57.55)])  # Pechorsky district
 NARVA = Polygon([(27.95, 59.55), (28.35, 59.55), (28.45, 59.3), (28.25, 59.05), (27.7, 58.9)])  # east of the Narva river
 ABRENE = Polygon([(27.6, 57.35), (28.15, 57.35), (28.25, 57.05), (28.05, 56.85), (27.6, 56.85)])  # Pytalovsky district
-MEMEL = Polygon([(20.9, 55.79), (21.3, 55.79), (21.45, 55.55), (21.7, 55.45), (22.1, 55.28), (22.65, 55.1), (22.65, 54.9),
-                 (20.9, 54.9)])  # the Klaipėda Region (Tauragė outside it)
 COURLAND = Polygon([(20.5, 58.0), (23.45, 58.0), (23.45, 57.2), (23.2, 56.75), (22.6, 56.42), (22.6, 55.6), (20.5, 55.6)])
 SAKHALIN_BOX = (141.0, 45.8, 145.0, 54.5)
 KURIL_BOX = (145.3, 43.3, 157.0, 51.0)
@@ -351,7 +351,6 @@ def regions():
     C = {a3: tlkit.country(a3) for a3 in [x for x in SUBJECTS if x.isupper()] + ["POL"]}
     a1 = tlkit.admin1
     fin39, fin40, fin42 = (tlkit.polity(1194, y) for y in (1939, 1940, 1942))
-    pol38 = tlkit.polity(1301, 1938)
     D = _disputes()
     kn, ks = _kurils()
     sakh = _within(C["RUS"], SAKHALIN_BOX)
@@ -366,11 +365,11 @@ def regions():
                 ("west39", a1("UKR", ["L'viv", "Ivano-Frankivs'k", "Ternopil'", "Volyn", "Rivne"])),
                 ("bukovina", a1("UKR", ["Chernivtsi"])), ("budjak", a1("UKR", ["Odessa"]).intersection(BUDJAK_CUT)),
                 ("ruthenia", a1("UKR", ["Transcarpathia"]))],
-        "BLR": [("west39", pol38),
+        "BLR": [("west39", interwar.riga()),
                 ("by22", tlkit.union(a1("BLR", ["Minsk", "City of Minsk"]), a1("BLR", ["Mogilev", "Gomel"]).intersection(tlkit.box(23, 50, 29.6, 57)))),
                 ("by26", a1("BLR", ["Gomel"]))],  # (the rest: the 1924 gains, Vitebsk and eastern Mogilev)
         "MDA": [("transn", D["Transnistria"].buffer(0.01))],
-        "LTU": [("vilnius", pol38), ("klaipeda", MEMEL)],
+        "LTU": [("vilnius", interwar.vilnius()), ("klaipeda", MEMEL)],
         "POL": [("pol_n", tlkit.polity(1494, 1940).intersection(tlkit.box(14, 51.5, 25, 56))), ("pol_s", tlkit.polity(1494, 1940))],
         "GEO": [("ossetia", D["South Ossetia"])],
         "AZE": [("karabakh", D["Nagorno-Karabakh"])],

@@ -1,7 +1,7 @@
 """The Kingdom of Kongo, about 1390–1914 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: Cliopatria's Kongo (state 757: one outline for 1440 to 1669); its middle, around the capital, for 1390, and Luanda's strip, are drawn by hand.
-From 1885 it's cut along today's borders of Angola and the two Congos.
+From 1885 Portugal's, France's and Leopold's colonies are whole (tools/colonies.py).
 
 Facts: English Wikipedia, in my own words: "Kingdom of Kongo", "Afonso I of Kongo" (the letters of 1526), "Battle of Mbwila" (29 October 1665), "Beatriz Kimpa Vita".
 """
@@ -10,6 +10,7 @@ import functools
 import shapely
 
 import tlkit
+from colonies import held
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
 TITLE = "The Kingdom of Kongo, about 1390–1914"
@@ -32,9 +33,8 @@ def pieces():
     k = states((757, 1550))
     core = tlkit.polygonal(k.intersection(shapely.Point(14.3, -6.2).buffer(1.1)))
     luanda = tlkit.polygonal(shapely.LineString([(13.2, -9.0), (14.6, -9.4)]).buffer(0.4).intersection(tlkit.country("AGO")).difference(k))
-    parts = {h: tlkit.polygonal(k.intersection(tlkit.country(c))) for h, c in (("portugal", "AGO"), ("belgium", "COD"), ("france", "COG"))}
-    parts["portugal"] = tlkit.union(parts["portugal"], luanda)
-    return cells([(1390, {"kongo": core}), (1483, {"kongo": k}), (1576, {"kongo": k, "portugal": luanda}), (1885, parts)], HOLDERS, tol=0.03)
+    parts = lambda y: {h: tlkit.polygonal(held(h, y).intersection(tlkit.union(*map(tlkit.country, c)))) for h, c in (("portugal", ("AGO",)), ("belgium", ("COD",)), ("france", ("COG", "GAB")))}
+    return cells([(1390, {"kongo": core}), (1483, {"kongo": k}), (1576, {"kongo": k, "portugal": luanda}), (1885.15, parts(1885.2)), (1891.4, parts(1905)), (1911.9, parts(1914.5))], HOLDERS, tol=0.03)
 
 
 V = tlkit.view

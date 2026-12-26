@@ -8,6 +8,7 @@ Facts: English Wikipedia, in my own words: "Ethiopian Empire", "Menelik II", "Se
 import functools
 
 import tlkit
+from colonies import held
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 from timelines import ethiopia as _eth
 
@@ -34,7 +35,7 @@ def pieces():
     som = tlkit.admin1("SOM", _eth.SOMALIA)
     inner = lambda y: {"ethiopia": tlkit.polygonal(states((402, y)).intersection(eth)), "italy": eri}
     return cells([
-        (1270, e(1280)), (1330, e(1340)), (1531.5, e(1545)), (1543, e(1600)), (1769, e(1800)), (1868, e(1885)), (1896.2, inner(1896)), (1908, {"ethiopia": eth, "italy": eri}),
+        (1270, e(1280)), (1330, e(1340)), (1531.5, e(1545)), (1543, e(1600)), (1769, e(1800)), (1868, e(1885)), (1896.2, {**inner(1896), "italy": held("italy", 1896.2)}), (1908, {"ethiopia": eth, "italy": held("italy", 1908.9)}),
         (1936.4, {"italy": tlkit.union(eth, eri, som)}), (1941.4, {"ethiopia": eth}), (1952.7, {"ethiopia": eth, "eritrea": eri}),
     ], HOLDERS, tol=0.03)
 

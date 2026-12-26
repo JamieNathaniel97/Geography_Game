@@ -504,6 +504,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/cz.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/danzig.webp": {
   "sources": [
    "commons"
@@ -1404,6 +1410,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/sk-1939.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/sk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ss-2005.webp": {
   "sources": [
    "commons"
@@ -1488,6 +1506,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ua-1917.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ua.webp": {
   "sources": [
    "commons"
@@ -1495,6 +1519,24 @@
   "commercial": false
  },
  "data/flags/hist/uar.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uassr-1919.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uassr-1937.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uassr-1949.webp": {
   "sources": [
    "commons"
   ],
@@ -2022,9 +2064,26 @@
   ],
   "commercial": false
  },
+ "data/timelines/belgiumluxembourg.json": {
+  "sources": [
+   "cliopatria",
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/beninempire.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/bg.json": {
+  "sources": [
+   "geoboundaries",
    "naturalearth",
    "own"
   ],
@@ -2183,6 +2242,14 @@
  "data/timelines/crusades.json": {
   "sources": [
    "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/czechoslovakia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -2479,6 +2546,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/ireland.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/italianempire.json": {
   "sources": [
    "cliopatria",
@@ -2530,6 +2604,12 @@
   "sources": [
    "cliopatria",
    "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ke.json": {
+  "sources": [
    "own"
   ],
   "commercial": false
@@ -2906,6 +2986,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/rs.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ru.json": {
   "sources": [
    "own"
@@ -3136,6 +3224,15 @@
  },
  "data/timelines/ukireland.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ukraine.json": {
+  "sources": [
+   "cliopatria",
+   "geoboundaries",
    "naturalearth",
    "own"
   ],

@@ -1,24 +1,24 @@
 """Decolonisation, 1945–2002 (Timelines.md, "C. World stories", 2): a story on the time machine's map.
 
 Shapes: today's countries (data/story-world.json), each in one colour until its independence day; so a colony later split or joined is drawn as today's
-countries (British India as India, Pakistan and Bangladesh). South Yemen has a shape of its own. Not shown: Korea and Taiwan (Japan's until 1945), Goa, and
-Germany's and Japan's occupation zones. Western Sahara goes grey in 1976: its status is disputed.
+countries (British India as India, Pakistan and Bangladesh). Countries that came out of two empires, or in two steps, are in parts (tools/colonies.py): South Yemen, Morocco with
+Spain's zone in the north, Cape Juby and Ifni, India with Goa, Indonesia with western New Guinea, Malaysia with Sarawak and North Borneo, Somalia, Libya with the Fezzan, Cameroon.
+Not shown: Korea and Taiwan (Japan's until 1945), and Germany's and Japan's occupation zones. Western Sahara goes grey in 1976: its status is disputed.
 
 Dates: each country's independence day, checked against the app's own country cards. Facts: English Wikipedia, in my own words: "Decolonization", "Indonesian National Revolution", "Year of
 Africa", "Algerian War", "Portuguese Colonial War", "Rhodesian Bush War", "United Nations trust territories".
 """
 import functools
 
-import shapely
-
 import tlkit
+from colonies import land
 from worldstory import WORLD, battle, merge, stop, whole
 
 TITLE = "Decolonisation, 1945–2002"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "world", []
 MIN, MAX = 1945, 2003
 CREDIT = WORLD
-NOTE = "Colonies are drawn as today's countries, in the colour of the country that ruled them."
+NOTE = "Most colonies are drawn as today's countries, in the colour of the country that ruled them."
 
 HOLDERS = {
     "free": {"n": "Independent since 1945", "short": "Newly independent", "col": "#4caf6a"},
@@ -29,7 +29,7 @@ HOLDERS = {
     "belgium": {"n": "Ruled by Belgium", "short": "Belgium", "col": "#d9b53a"},
     "spain": {"n": "Ruled by Spain", "short": "Spain", "col": "#a8703a"},
     "usa": {"n": "Ruled by the United States", "short": "USA", "col": "#7d5fb2"},
-    "others": {"n": "Ruled by Australia, New Zealand, South Africa or Denmark", "short": "Other rulers", "col": "#8a8f98"},
+    "others": {"n": "Ruled by another country", "short": "Other rulers", "col": "#8a8f98", "note": "Australia, New Zealand, South Africa, Italy or Denmark. Tangier was run by several countries together."},
 }
 
 
@@ -39,21 +39,20 @@ def _until(holder, **when):
 
 
 ISO = merge(
-    _until("britain", JOR=1946.4, IND=1947.62, PAK=1947.62, BGD=1947.62, MMR=1948.01, LKA=1948.09, ISR=1948.37, SDN=1956.0, SSD=1956.0, GHA=1957.18, MYS=1957.66, CYP=1960.62,
-           NGA=1960.75, SOM=1960.5, SLE=1961.32, KWT=1961.46, TZA=1961.94, JAM=1962.6, TTO=1962.66, UGA=1962.77, SGP=1963.71, KEN=1963.95, MWI=1964.51, MLT=1964.72,
+    _until("britain", JOR=1946.4, PAK=1947.62, BGD=1947.62, MMR=1948.01, LKA=1948.09, ISR=1948.37, SDN=1956.0, SSD=1956.0, GHA=1957.18, CYP=1960.62,
+           NGA=1960.75, SLE=1961.32, KWT=1961.46, TZA=1961.94, JAM=1962.6, TTO=1962.66, UGA=1962.77, SGP=1963.71, KEN=1963.95, MWI=1964.51, MLT=1964.72,
            ZMB=1964.81, GMB=1965.13, MDV=1965.57, GUY=1966.4, BWA=1966.75, LSO=1966.76, BRB=1966.92, MUS=1968.19, SWZ=1968.68, TON=1970.42, FJI=1970.77, BHR=1971.62,
            QAT=1971.67, ARE=1971.92, BHS=1973.52, GRD=1974.1, SYC=1976.49, SLB=1978.52, TUV=1978.75, DMA=1978.84, LCA=1979.14, KIR=1979.53, VCT=1979.82, ZWE=1980.29,
            VUT=1980.58, BLZ=1981.72, ATG=1981.83, KNA=1983.72, BRN=1984.0),
-    _until("france", SYR=1946.29, LAO=1953.81, KHM=1953.86, VNM=1954.55, MAR=1956.17, TUN=1956.22, GIN=1958.75, CMR=1960.0, TGO=1960.32, MLI=1960.47, SEN=1960.47, MDG=1960.48,
+    _until("france", SYR=1946.29, LAO=1953.81, KHM=1953.86, VNM=1954.55, TUN=1956.22, GIN=1958.75, TGO=1960.32, MLI=1960.47, SEN=1960.47, MDG=1960.48,
            BEN=1960.58, NER=1960.59, BFA=1960.6, CIV=1960.6, TCD=1960.61, CAF=1960.62, COG=1960.62, GAB=1960.63, MRT=1960.91, DZA=1962.51, COM=1975.51, DJI=1977.49),
-    _until("netherlands", IDN=1949.99, SUR=1975.9),
+    _until("netherlands", SUR=1975.9),
     _until("belgium", COD=1960.5, RWA=1962.5, BDI=1962.5),
     _until("portugal", GNB=1974.69, MOZ=1975.48, CPV=1975.51, STP=1975.53, AGO=1975.86),
     _until("spain", GNQ=1968.78),
     _until("usa", PHL=1946.51, MHL=1986.81, FSM=1986.84, PLW=1994.75),
     _until("others", WSM=1962.0, NRU=1968.08, PNG=1975.71, NAM=1990.22),
-    {"LBY": [(1945, 1951.98, "britain"), (1951.98, None, "free")], "ERI": [(1945, 1952.7, "britain")], "PSE": [(1945, 1948.37, "britain")],
-     "T-732": [(1945, 1976.15, "spain")], "TLS": [(1945, 1975.93, "portugal"), (2002.38, None, "free")], "T-446": [(1945, 1999.97, "portugal")], "T-344": [(1945, 1997.5, "britain")]},
+    {"ERI": [(1945, 1952.7, "britain")], "PSE": [(1945, 1948.37, "britain")], "TLS": [(1945, 1975.93, "portugal"), (2002.38, None, "free")], "T-446": [(1945, 1999.97, "portugal")], "T-344": [(1945, 1997.5, "britain")]},
     whole("britain", "T-238 T-654 T-060 T-136 T-092 T-796 T-660 T-500 T-612", 1945),
     whole("france", ["T-France overseas", "T-540", "T-258", "T-666", "T-663", "T-652", "T-876"], 1945),
     whole("netherlands", "T-533 T-531 T-534", 1945),
@@ -64,14 +63,22 @@ ISO = merge(
 
 @functools.cache
 def pieces():
-    south = tlkit.polygonal(tlkit.country("YEM").intersection(tlkit.union(*[g for n, g in _yemen().items()])))
-    return [tlkit.piece("southyemen", "South Yemen", south, [(1945, 1967.92, "britain"), (1967.92, None, "free")], clip="110", tol=0.04)]
-
-
-def _yemen():
-    import importlib
-    from shapely.geometry import shape
-    return {f["id"]: tlkit.polygonal(shape(f["geometry"]).buffer(0)) for f in importlib.import_module("timelines.yemen").pieces() if f["id"] == "south"}
+    P = lambda pid, name, spec, *spans: tlkit.piece(pid, name, land(spec), [(1945 if n == 0 else spans[n - 1][1], y, who) for n, (who, y) in enumerate(spans)], clip="50", tol=0.03)
+    until = lambda who, y: ((who, y), ("free", None))
+    return [
+        P("southyemen", "South Yemen", "@south_yemen", *until("britain", 1967.92)),
+        P("morocco", "Morocco, under French protection", "@french_morocco", *until("france", 1956.17)),
+        P("rif", "Northern Morocco, under Spanish protection", "@spanish_north", *until("spain", 1956.27)),
+        P("tangier", "Tangier, run by several countries together", "@tangier", *until("others", 1956.82)),
+        P("juby", "Cape Juby", "@cape_juby", *until("spain", 1958.3)), P("ifni", "Ifni", "@ifni", *until("spain", 1969.5)),
+        P("sahara", "Spanish Sahara", "@sahara", ("spain", 1976.15)),
+        P("india", "India", "IND -@goa", *until("britain", 1947.62)), P("goa", "Goa", "@goa", *until("portugal", 1961.97)),
+        P("indonesia", "Indonesia", "IDN -IDN:Papua+Papua_Barat", *until("netherlands", 1949.99)), P("papua", "Western New Guinea", "IDN:Papua+Papua_Barat", *until("netherlands", 1962.75)),
+        P("malaya", "Malaya", "MYS -MYS:Sarawak+Sabah+Labuan", *until("britain", 1957.66)), P("borneo", "Sarawak and North Borneo", "MYS:Sarawak+Sabah+Labuan", *until("britain", 1963.71)),
+        P("somaliland", "British Somaliland", "@somaliland", *until("britain", 1960.49)), P("somalia", "Italian Somaliland", "@somalia", ("britain", 1950.25), ("others", 1960.5), ("free", None)),
+        P("libya", "Libya", "LBY -@fezzan", *until("britain", 1951.98)), P("fezzan", "The Fezzan", "@fezzan", *until("france", 1951.98)),
+        P("cameroon", "French Cameroon", "CMR -CMR:Nord-Ouest+Sud-Ouest", *until("france", 1960.0)), P("cameroons", "British Cameroon", "CMR:Nord-Ouest+Sud-Ouest", *until("britain", 1961.75)),
+    ]
 
 
 V = tlkit.view

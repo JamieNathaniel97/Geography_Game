@@ -35,7 +35,8 @@ def pieces():
         (1819, {"sikh": s(1822, 1325), "afghan": cut(s(1822, 335), s(1822, 1325)), "company": cut(s(1822, 143), s(1822, 1325), s(1822, 335))}),
         (1834, {"sikh": s(1835, 1325), "afghan": cut(s(1835, 376), s(1835, 1325)), "company": cut(s(1835, 143), s(1835, 1325), s(1835, 376))}),
         (1839, {"sikh": s(1842, 1325), "afghan": cut(s(1842, 334), s(1842, 1325)), "company": cut(s(1842, 143), s(1842, 1325), s(1842, 334))}),
-        (1846, {"sikh": s(1847, 1325), "afghan": cut(s(1847, 376), s(1847, 1325)), "company": cut(s(1847, 143), s(1847, 1325), s(1847, 376))}),
+        # (Britain's: the land between the Beas and the Sutlej, and over Kashmir's new prince, which Cliopatria leaves blank)
+        (1846, {"sikh": s(1847, 1325), "afghan": cut(s(1847, 376), s(1847, 1325)), "company": cut(tlkit.union(s(1847, 143), s(1842, 1325)), s(1847, 1325), s(1847, 376))}),
         (1849, {"company": cut(s(1850, 143), s(1850, 376)), "afghan": s(1850, 376)}),
     ], HOLDERS)
 

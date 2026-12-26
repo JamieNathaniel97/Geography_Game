@@ -1,6 +1,7 @@
 """The Belgian colonial empire, 1885–1962 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Belgian Congo (state 112); Belgium, the Democratic Republic of the Congo, Rwanda and Burundi from the world map.
+Shapes: Cliopatria's Congo Free State (state 112) for 1885, when Leopold's men had not reached Katanga; then Belgium, the Democratic Republic of the Congo, Rwanda and Burundi from
+the world map.
 
 Facts: English Wikipedia, in my own words: "Belgian colonial empire", "Congo Free State" (1885–1908, the property of King Leopold II), "Atrocities in
 the Congo Free State" (modern estimates of the fall in population: 1.2 to 10 million people), "Belgian Congo" (uranium for the bombs of 1945;
@@ -27,16 +28,13 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    s = lambda y, *nos: states(*[(n, y) for n in nos])
-    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     BEL, COD, RU = tlkit.country("BEL"), tlkit.country("COD"), tlkit.union(tlkit.country("RWA"), tlkit.country("BDI"))
     return cells([
-        (1885, {"belgium": BEL, "leopold": s(1892, 112)}),
-        (1895, {"belgium": BEL, "leopold": s(1896, 112)}),
-        (1908, {"belgium": tlkit.union(BEL, s(1912, 112))}),
-        (1922, {"belgium": tlkit.union(BEL, s(1925, 112), RU)}),
-        (1945, {"belgium": tlkit.union(BEL, s(1945, 112), RU)}),
-        (1960.5, {"belgium": tlkit.union(BEL, RU), "free": cut(COD, RU)}),
+        (1885, {"belgium": BEL, "leopold": tlkit.polygonal(states((112, 1892)).intersection(COD))}),
+        (1895, {"belgium": BEL, "leopold": COD}),
+        (1908, {"belgium": tlkit.union(BEL, COD)}),
+        (1922, {"belgium": tlkit.union(BEL, COD, RU)}),
+        (1960.5, {"belgium": tlkit.union(BEL, RU), "free": COD}),
         (1962.5, {"belgium": BEL, "free": tlkit.union(COD, RU)}),
     ], HOLDERS)
 

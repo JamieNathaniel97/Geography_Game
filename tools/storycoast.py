@@ -67,6 +67,14 @@ def coarse():
     return tlkit.polygonal(shapely.intersection(tlkit.land110(), tlkit.land()))
 
 
+def join(gs):
+    """Shapes as one. (Where two almost touch, GEOS can fail on their raw points: then on a fine grid)"""
+    try:
+        return shapely.union_all(gs)
+    except shapely.errors.GEOSException:
+        return shapely.union_all([tlkit.polygonal(shapely.make_valid(g)) for g in gs if not g.is_empty], grid_size=1e-4)
+
+
 def strips(g, shore):
     """The parts of a piece that are only strips of coast, away from the rest of it."""
     ps = polys(g)
@@ -160,6 +168,7 @@ def reach(feats, islands=None, tidy=False):
     spans = [[(h[0], 9999 if h[1] is None else h[1]) for h in f["properties"]["held"]] for f in feats]
     together = lambda n, m: any(a0 < b1 and b0 < a1 for a0, a1 in spans[n] for b0, b1 in spans[m])
     go, told = {}, set()  # island -> the pieces it goes with; those the story itself gives
+    shared = functools.cache(lambda n, j: shapely.intersection(G[n], P10[j]).area)  # (once for each: a country's mainland has hundreds of islands)
     for k in left:
         mid = P10[k].centroid
         forced = [v for w, v in islands.items() if (w[0] <= mid.x <= w[2] and w[1] <= mid.y <= w[3] if len(w) == 4 else shapely.distance(P10[k], shapely.Point(w)) < 0.05)]
@@ -190,8 +199,8 @@ def reach(feats, islands=None, tidy=False):
         if not big:
             continue
         land = P10[min(big)[1]]
-        for n in sorted(map(int, gtree.query(land)), key=lambda n: -shapely.intersection(G[n], land).area):
-            if shapely.intersection(G[n], land).area > 0.5 * land.area and not any(together(n, m) for m in go[k]):
+        for n in sorted(map(int, gtree.query(land)), key=lambda n: -shared(n, min(big)[1])):
+            if shared(n, min(big)[1]) > 0.5 * land.area and not any(together(n, m) for m in go[k]):
                 go[k].add(n)
         if go[k] and os.environ.get("ISLANDS"):
             print("  island", ids[0], [round(v, 1) for v in P10[k].centroid.coords[0]], round(km2(P10[k])), "km2:", [ids[n] for n in go[k]])
@@ -231,14 +240,14 @@ def reach(feats, islands=None, tidy=False):
         box = shapely.buffer(g, OUT, quad_segs=2)
         # (land that isn't its own: the rest of the coarse land, and pieces beside it, less the slivers between two versions of one border)
         beside = [G[m] for m in gtree.query(box) if m != n and shapely.intersection(G[m], g).area < 0.02 * min(G[m].area, g.area)]
-        other = shapely.difference(shapely.union_all([shapely.clip_by_rect(L, *box.bounds), *beside]), shapely.buffer(g, 0.03, quad_segs=1))
+        other = shapely.difference(join([shapely.clip_by_rect(L, *box.bounds), *beside]), shapely.buffer(g, 0.03, quad_segs=1))
         other = shapely.buffer(shapely.buffer(tlkit.polygonal(other), -0.02, quad_segs=1), 0.02, quad_segs=1)
         theirs = [shapely.buffer(P10[k], 0.04, quad_segs=1) for k in go if k not in ours and shapely.intersects(P10[k], box)]
-        zone = shapely.simplify(tlkit.polygonal(shapely.intersection(shapely.union_all(cells[mine]), box)), 0.03) if mine.any() else shapely.Polygon()
-        zone = shapely.simplify(tlkit.polygonal(shapely.difference(zone, shapely.union_all([other, *theirs]))), 0.02)
-        zone = shapely.difference(zone, shapely.union_all(beside)) if beside else zone
+        zone = shapely.simplify(tlkit.polygonal(shapely.intersection(join(list(cells[mine])), box)), 0.03) if mine.any() else shapely.Polygon()
+        zone = shapely.simplify(tlkit.polygonal(shapely.difference(zone, join([other, *theirs]))), 0.02)
+        zone = shapely.difference(zone, join(beside)) if beside else zone
         isles = [shapely.simplify(shapely.buffer(P10[k], 0.06, quad_segs=1), 0.03) for k in ours]
-        grown.append(tlkit.polygonal(shapely.union_all([g, zone, *isles])))
+        grown.append(tlkit.polygonal(join([g, zone, *isles])))
     out = []
     for f, g, G1 in zip(feats, G, grown):
         pr = dict(f["properties"])

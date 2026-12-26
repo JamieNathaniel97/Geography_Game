@@ -1,8 +1,9 @@
 """The Spanish Empire, 1492–1976 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's Spanish Empire (state 38) with Spain itself from the world map, and its Portuguese Empire (35) for 1580–1640. Spain's huge claims in
+Shapes: Cliopatria's Spanish Empire (state 38) with Spain itself from the world map (without Navarre until 1512), and the Portuguese story's empire for 1580–1640. In 1545
+Cliopatria has the lands of Charles V's brother too (Austria, Bohemia, Hungary) and not the Netherlands, so Europe is its Spain of 1575 then. Spain's huge claims in
 North America, most of them held by Native peoples in fact, are today's US states west of the Mississippi up to the 42nd parallel and Louisiana, in a lighter
-shade: approximate.
+shade: approximate, with its towns and missions there (St Louis, New Mexico, Texas, California's coast) as its own. Its last colonies are from tools/colonies.py.
 
 Flags (Wikimedia Commons, already in the app): Spain's of 1785 and of 1945.
 
@@ -15,7 +16,9 @@ import functools
 import shapely
 
 import tlkit
+from colonies import A, held
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from timelines.portugueseempire import under_spain
 
 TITLE = "The Spanish Empire, 1492–1976"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["spain"]
@@ -37,21 +40,32 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    home = tlkit.country("ESP")
-    s = lambda y: tlkit.union(home, states((38, y)))
-    por = tlkit.union(tlkit.country("PRT"), states((35, 1590)))
+    ESP = tlkit.country("ESP")
+    dot = lambda x, y, r=0.35: shapely.Point(x, y).buffer(r)
+    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    s = lambda y: tlkit.union(ESP, states((38, y)))
+    # (Navarre was a kingdom of its own until 1512; Sicily and Sardinia were the King of Aragon's)
+    first = tlkit.union(cut(ESP, tlkit.admin1("ESP", ["Navarra"])), within(tlkit.country("ITA"), 7.9, 38.7, 10, 41.4), within(tlkit.country("ITA"), 12.3, 36.5, 15.65, 38.31))
+    europe = lambda y: within(states((38, y)), -20, 34, 20, 60)
+    yucatan, florida, plata = A("MEX", "Yucatán+Campeche"), dot(-81.4, 29.85, 0.4), tlkit.union(dot(-58.7, -34.6, 0.8), dot(-60.7, -31.8, 0.7), dot(-64.2, -31.4, 0.8))
+    por = under_spain()
     west = tlkit.polygonal(tlkit.admin1("USA", ["Texas", "New Mexico", "Arizona", "California", "Nevada", "Utah", "Colorado", "Oklahoma", "Kansas", "Nebraska", "Louisiana", "Arkansas",
                                                "Missouri", "Iowa", "South Dakota", "Wyoming"], grow=0).difference(tlkit.box(-125, 42, -111, 50)))
     west2 = tlkit.admin1("USA", ["Texas", "New Mexico", "Arizona", "California", "Nevada", "Utah"], grow=0)
-    one = lambda g: {"spain": g}
-    africa = tlkit.union(tlkit.polygonal(states((38, 1930)).intersection(tlkit.box(-18, 20, -8, 28))), tlkit.country("GNQ"))
-    north = tlkit.polygonal(tlkit.country("MAR").intersection(tlkit.box(-6.2, 34.75, -2.9, 36)))
+    # (the missions along California's coast, from San Diego to San Francisco; and New Mexico's valley)
+    missions = tlkit.polygonal(tlkit.country("USA").intersection(shapely.Polygon([(-117.5, 32.3), (-116.7, 32.5), (-117.2, 33.9), (-118.4, 34.6), (-120.2, 35.0), (-121.2, 36.6), (-121.9, 37.9), (-123, 38), (-122, 35.5), (-120.5, 33.8)])))
+    towns = tlkit.union(missions, dot(-106.0, 35.6, 0.7), dot(-106.5, 34.4, 0.6), dot(-98.5, 29.45, 0.6), dot(-94.65, 31.6, 0.4))
+    DOM = tlkit.country("DOM")
+    one = lambda *g: {"spain": tlkit.union(*g)}
     return cells([
-        (1492, one(home)), (1493.5, one(tlkit.union(home, shapely.Point(-70.7, 19.3).buffer(0.8)))), (1521.7, one(s(1522))), (1545, one(s(1545))), (1571.5, one(s(1575))),
-        (1580.7, {"spain": tlkit.polygonal(s(1590).difference(por)), "portugal": por}), (1650, one(s(1650))), (1790, {"spain": s(1790), "claim": west}),
-        (1810.7, {"spain": s(1805), "claim": west2}), (1814, {"spain": s(1812), "claim": west2}), (1826, one(s(1830))), (1898.95, one(tlkit.union(home, africa))),
-        (1912.9, one(tlkit.union(home, africa, north))), (1976.2, one(home)),
-    ], HOLDERS, tol=0.05, tiny=0.03)
+        (1492, one(first)), (1493.5, one(first, dot(-70.7, 19.3, 0.8))), (1521.7, one(s(1522))),
+        (1545, one(ESP, europe(1575), within(s(1545), -125, -60, -30, 35), yucatan)), (1571.5, one(s(1575), yucatan, florida)),
+        (1580.7, {"portugal": por, "spain": cut(tlkit.union(s(1590), yucatan, florida, plata), por)}), (1650, one(s(1650), yucatan, florida, plata)),
+        (1790, {"spain": tlkit.union(s(1790), towns, dot(-90.45, 38.65, 0.5), florida), "claim": west}), (1810.7, {"spain": tlkit.union(s(1805), DOM, towns, florida), "claim": west2}),
+        (1814, {"spain": tlkit.union(s(1812), DOM, towns, florida), "claim": west2}), (1826, one(s(1830))),
+        (1898.95, one(ESP, held("spain", 1898.96))), (1912.9, one(ESP, held("spain", 1913))), (1976.2, one(ESP)),
+    ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 
 
 V = tlkit.view

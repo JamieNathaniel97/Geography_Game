@@ -11,6 +11,7 @@ import functools
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from olderlands import austria, tyrol
 
 TITLE = "The Holy Roman Empire, 962–1806"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["hre"]
@@ -21,7 +22,7 @@ NOTE = "Borders are approximate; those after 1500 are drawn from today's provinc
 HOLDERS = {
     "hre": {"n": "Holy Roman Empire", "short": "Holy Roman Empire", "col": colour(542), "years": "962–1806", "cap": "No fixed capital",
             "note": "Hundreds of kingdoms, duchies, bishops' lands and free cities under an elected emperor. Most of its people spoke German."},
-    "rhine": {"n": "Confederation of the Rhine", "short": "Napoleon's allies", "col": "#4f8a4c", "years": "1806–1813",
+    "rhine": {"n": "Confederation of the Rhine", "short": "Napoleon's allies", "col": "#c98f3f", "years": "1806–1813",
               "note": "German states allied to Napoleon's France. Drawn from today's German states, roughly as in July 1806."},
     "austria": {"n": "Austrian Empire", "short": "Austrian Empire", "col": colour(90), "years": "1804–1867", "cap": "Vienna",
                 "note": "Emperor Francis II had also made himself emperor of Austria in 1804."},
@@ -46,7 +47,7 @@ def pieces():
     return cells([
         (962, one(states((542, 962)))), (1077, one(states((542, 1050)))), (1176, one(states((542, 1155)))), (1250, one(states((542, 1250)))), (1356, one(old(1356))),
         (1521, one(early)), (1648.8, one(tlkit.union(core, low, lorraine, comte, savoy))), (1756, one(tlkit.union(core, low, lorraine, savoy))),
-        (1801, one(less(core, rhine))), (1806.6, {"rhine": less(A("DEU", ["Bayern", "Baden-Württemberg", "Hessen", "Nordrhein-Westfalen"]), rhine), "austria": states((90, 1806))}),
+        (1801, one(less(core, rhine))), (1806.6, {"rhine": tlkit.union(less(A("DEU", ["Bayern", "Baden-Württemberg", "Hessen", "Nordrhein-Westfalen"]), rhine), tyrol()), "austria": austria(1806)}),
     ], HOLDERS, tol=0.03)
 
 
