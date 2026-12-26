@@ -57,7 +57,7 @@ STOPS = [
          [("capital", -89.62, 17.22, "Tikal")]),
     stop(562, "Two cities, Tikal and Calakmul, fight for hundreds of years. In 562 Tikal is beaten, by Calakmul's side.", V_ALL,
          [("battle", -89.62, 17.22, "Tikal"), ("capital", -89.81, 18.11, "Calakmul")]),
-    stop(700, "In the 700s millions of people live here, in more than 40 cities. Astronomers follow Venus for years on end.", V_ALL,
+    stop(700, "In the 700s millions of people live here, in dozens of cities. Astronomers follow Venus for years on end.", V_ALL,
          [("city", -92.05, 17.48, "Palenque"), ("city", -89.14, 14.84, "Copán"), ("capital", -89.62, 17.22, "Tikal")]),
     stop(869, "One southern city after another is left empty. Tikal's last date is from 869. Long droughts and wars both played a part.", V_ALL,
          [("star", -89.62, 17.22, "Tikal")]),

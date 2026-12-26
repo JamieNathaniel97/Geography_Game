@@ -3083,3 +3083,8 @@ Britain's, is 279 KB (the limit was 300).
   - **Names:** "Asante", not "Ashanti"; "Haudenosaunee", with "Iroquois" in the note; "Kyivan Rus'"; "Joseon, then the Korean Empire".
   - **The Maya, Haudenosaunee and Hawaiian stories go on after the state ended,** to say that the people are still here.
 - **Known limits:** the captions' main claims were checked against saved English Wikipedia articles, by searching them; not every word on every card. Peak sizes come from "List of largest empires", and are left out where it has none.
+- **Test results (all suites but the country maps and the live earthquake feed, 2026-12-26):** everything passes but one speed check, startup: about 1,040 ms against a stored 781 ms. The version from
+  before T5 gives 1,060 to 1,120 ms on the same laptop, so T5 didn't cause it: the stored number is out of date. Other speed limits were missed in the first long run, when the laptop was about twice as
+  slow as usual, and pass run alone.
+- **The stories' drawing times now run on four pages, one after the other** (tests/run.py): with 129 more stories, one page no longer fitted its 15 minutes. The checks and limits are the same.
+- **Not done:** none has been seen on a phone, and the offline cache's version isn't bumped (that belongs to a release).

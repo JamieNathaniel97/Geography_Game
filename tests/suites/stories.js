@@ -6,11 +6,11 @@ T.run(async () => {
   const { $ } = T, TL = GG.Timelines;
   const all = (await TL.index()).filter(i => i.kind === "story");
   // tests/run.py shares the stories among several pages (part=2/6), so that they run side by side: the longest first, each
-  // to the page with the fewest moments so far; their drawing is timed on a page of its own (timing=1), run alone, as
+  // to the page with the fewest moments so far; their drawing is timed on pages of its own (timing=1), each run alone, as
   // pages running beside it would slow it. only=egypt,sudan: just those stories, everything. No query: all, in one page.
   const Q = new URLSearchParams(location.search), only = (Q.get("only") || "").split(",").filter(Boolean);
   const [part, parts] = (Q.get("part") || "1/1").split("/").map(Number);
-  const timing = Q.get("timing") === "1", times = !Q.get("part"), load = Array(parts).fill(0), items = [];
+  const timing = Q.get("timing") === "1", times = timing || !Q.get("part"), load = Array(parts).fill(0), items = [];
   [...all].sort((a, b) => b.stops - a.stops || (a.id < b.id ? -1 : 1)).forEach(it => {
     const k = load.indexOf(Math.min(...load)); load[k] += it.stops;
     if (k === part - 1 && (!only.length || only.includes(it.id))) items.push(it);

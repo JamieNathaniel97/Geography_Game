@@ -42,6 +42,8 @@ DEMOS = ["learning", "find", "name", "capitals", "flags", "us", "uk", "people", 
 QUICK = ["smoke", "menu", "learn", "fixes", "back", "earth", "pangea", "history", "histreview", "lakes", "wfeat_taps", "features", "earthmore", "airports", "hc", "landmarks", "timemachine", "tmgames", "timelines", "stories", "storylist", "globe", "spin", "coast", "align", "terrain", "credits", "centred", "circles", "evenland", "levels", "sw", "perf", "uxport"]
 ALONE = {"perf"}  # suites run on their own after the others (timings)
 STORY_PAGES = 8  # the stories suite takes minutes in one page: this many pages share its stories
+TIMING_PAGES = 4  # and this many their timings, one after the other (each has the suite's time limit)
+TIMINGS = [(f"stories:timing{k if k > 1 else ''}", "stories", {"timing": "1", "part": f"{k}/{TIMING_PAGES}"}) for k in range(1, TIMING_PAGES + 1)]
 TIMELINE_PAGES = 5  # (and the timelines suite's)
 TIMEOUT = {"smoke": 150, "menu": 200, "learn": 150, "fixes": 200, "back": 150, "earth": 300, "pangea": 150, "globe": 300, "spin": 90, "coast": 150, "align": 400, "terrain": 250, "sw": 200, "history": 150, "lakes": 300, "features": 300, "earthmore": 150, "airports": 150, "hc": 300, "landmarks": 300, "demos": 200, "timemachine": 200, "tmgames": 200, "timelines": 400, "stories": 900, "storylist": 200, "perf": 300, "maps": 600, "quakes": 60, "uxport": 200}
 CHROMES = [os.environ.get("CHROME", ""), r"C:\Program Files\Google\Chrome\Application\chrome.exe",
@@ -283,7 +285,8 @@ def main():
     jobs = []  # (label, suite, query)
     names = a.suites or ([] if a.maps or a.stories or a.timelines else QUICK)
     if a.stories:
-        jobs += [(f"stories:{s}", "stories", {"timing": "1"} if s == "timing" else {"only": s}) for s in a.stories.split(",")]  # (a page each)
+        for s in a.stories.split(","):  # (a page each)
+            jobs += TIMINGS if s == "timing" else [(f"stories:{s}", "stories", {"only": s})]
     if a.timelines:
         jobs.append((f"timelines:{a.timelines}", "timelines", {"only": a.timelines}))
     alone = lambda j: j[1] in ALONE or "timing" in j[2]
@@ -292,9 +295,9 @@ def main():
     for s in names:
         if s == "demos":  # (one page per tutorial demo: Tutorial_clips.md)
             jobs += [(f"demos:{d}", "demos", {"demo": d}) for d in DEMOS]
-        elif s == "stories":  # (shared among several pages, side by side; its timings on one more page, alone: see the suite)
+        elif s == "stories":  # (shared among several pages, side by side; its timings on more pages, each alone: see the suite)
             jobs += [(f"stories:{k}" if k > 1 else "stories", s, {"part": f"{k}/{STORY_PAGES}"}) for k in range(1, STORY_PAGES + 1)]
-            jobs.append(("stories:timing", s, {"timing": "1"}))
+            jobs += TIMINGS
         elif s == "timelines":
             jobs += [(f"timelines:{k}" if k > 1 else "timelines", s, {"part": f"{k}/{TIMELINE_PAGES}"}) for k in range(1, TIMELINE_PAGES + 1)]
         elif s == "landmarks":  # (two pages, so they run side by side: every Easy landmark and the other checks; every Hard one)

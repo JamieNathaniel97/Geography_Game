@@ -46,7 +46,7 @@ V_C = V(-101, 18.4, -97, 21.4)
 STOPS = [
     stop(700, "The great city of Teotihuacan has fallen. From about 700 a new town, Tula, grows up to the north, near rock for sharp glassy blades.", V_C,
          [("city", -98.84, 19.69, "Teotihuacan"), ("capital", -99.34, 20.06, "Tula")]),
-    stop(950, "By about 950 Tula is the biggest city in Mexico. Four stone warriors, four and a half metres tall, once held up a temple roof.", V_C,
+    stop(950, "By about 950 Tula is one of the biggest cities in Mexico. Four stone warriors, four metres tall, once held up a temple roof.", V_C,
          [("capital", -99.34, 20.06, "Tula")]),
     stop(1050, "Perhaps 60,000 people live there. Far away in Chichén Itzá the buildings look much the same. Nobody knows quite why.", V_ALL,
          [("capital", -99.34, 20.06, "Tula"), ("city", -88.57, 20.68, "Chichén Itzá")]),
