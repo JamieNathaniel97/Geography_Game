@@ -844,6 +844,106 @@ One script, one coin, one wall
 The Terracotta Army
 Qin falls to rebels
 """,
+    "rashiduncaliphate": """
+The first caliph
+Victory at the Yarmouk
+Persia loses its capital
+Egypt is taken
+The end of old Persia
+Uthman is killed
+War among Muslims
+The Umayyads take over
+""",
+    "gokturkkhaganate": """
+Blacksmiths rebel
+West to Central Asia
+Envoys to Constantinople
+East and west
+China beats the east
+China beats the west
+Free again
+The Orkhon stones
+The Uyghurs take over
+""",
+    "tibetanempire": """
+One king for Tibet
+Lhasa becomes the capital
+Fighting for the Silk Roads
+Tibetans in China's capital
+Tibet's first monastery
+Peace, carved in stone
+The empire falls apart
+""",
+    "aksumkingdom": """
+A port on the Red Sea
+One of four great powers
+King Ezana's new religion
+The great stones
+Both sides of the sea
+Persia takes Yemen
+A home for refugees
+Trade moves away
+The end of Aksum
+""",
+    "bulgarianempire": """
+A state on the Danube
+Krum kills an emperor
+A new faith and alphabet
+Simeon, the first tsar
+The blinded army
+Under Byzantium
+Two brothers rebel
+The second empire's best years
+A divided land
+The Ottomans take Bulgaria
+""",
+    "kievanrus": """
+Rurik comes to Novgorod
+Oleg takes Kyiv
+The Khazars are beaten
+Kyiv is baptised
+Yaroslav the Wise
+A dozen rival princes
+The Mongols destroy Kyiv
+""",
+    "fatimidcaliphate": """
+A rival caliph
+Cairo is founded
+Rich and learned Cairo
+The church in Jerusalem
+Seven years of famine
+Crusaders take Jerusalem
+Child caliphs
+Saladin ends it
+""",
+    "ayyubidsultanate": """
+Saladin takes Egypt
+Egypt and Syria together
+Jerusalem is taken
+Peace with Richard
+Jerusalem given away
+The Mamluks take over
+The Mongols in Syria
+""",
+    "mamluksultanate": """
+Slave soldiers take power
+The Mongols are stopped
+Baybars takes Antioch
+The crusaders are gone
+The spice trade
+The Black Death
+Timur in Syria
+Portugal takes the trade
+The Ottomans take Egypt
+""",
+    "almoravidempire": """
+Herders and a preacher
+Marrakesh is founded
+Called to Spain
+From Sahara to Spain
+A rival in the mountains
+The Almohads take over
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

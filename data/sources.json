@@ -1836,7 +1836,23 @@
   ],
   "commercial": false
  },
+ "data/timelines/aksumkingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/alexander.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/almoravidempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -1873,6 +1889,14 @@
   "commercial": false
  },
  "data/timelines/austriahungary.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ayyubidsultanate.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -1930,6 +1954,14 @@
   "commercial": false
  },
  "data/timelines/britishempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/bulgarianempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2113,6 +2145,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/fatimidcaliphate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/frenchempire.json": {
   "sources": [
    "cliopatria",
@@ -2130,6 +2170,14 @@
   "commercial": false
  },
  "data/timelines/ghanaempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/gokturkkhaganate.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2250,6 +2298,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/kievanrus.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/kongoempire.json": {
   "sources": [
    "cliopatria",
@@ -2290,6 +2346,14 @@
   "commercial": false
  },
  "data/timelines/maliempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mamluksultanate.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2502,6 +2566,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/rashiduncaliphate.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/romanempire.json": {
   "sources": [
    "cliopatria",
@@ -2646,6 +2718,14 @@
  },
  "data/timelines/thailand.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/tibetanempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],

@@ -139,6 +139,16 @@ T.run(async () => {
     ptolemaickingdom: [[-246, [30.5, 28.0], "Ptolemaic Egypt"], [-30, [30.5, 28.0], "Rome"]],
     xiongnuempire: [[-176, [103.0, 47.0], "Xiongnu"], [-119, [113.0, 33.0], "Han dynasty"]],
     qinempire: [[-260, [115.0, 34.0], "The other Warring States"], [-214, [115.0, 34.0], "Qin"]],
+    rashiduncaliphate: [[651, [52, 32], "Rashidun Caliphate"], [661, [52, 32], "Umayyads"]],
+    gokturkkhaganate: [[560, [100, 47], "Göktürk Khaganate"], [581, [66, 44], "Western Göktürks"], [744, [104, 47], "Uyghur Khaganate"]],
+    tibetanempire: [[763, [88, 32], "Tibetan Empire"], [842, [88, 32], "Tibetan lands under local rulers"]],
+    aksumkingdom: [[525, [39, 14], "Kingdom of Aksum"], [575, [47, 15.5], "Sasanian Persian Empire"]],
+    bulgarianempire: [[917, [25, 43], "Bulgarian Empire"], [1018, [25, 43], "Byzantine Empire"], [1396, [25, 42.5], "Ottoman Empire"]],
+    kievanrus: [[988, [32, 54], "Kyivan Rus'"], [1132, [32, 54], "Principalities of Rus'"], [1240, [32, 54], "Mongol Empire"]],
+    fatimidcaliphate: [[969, [29, 27], "Fatimid Caliphate"], [1171, [29, 27], "Saladin's lands"]],
+    ayyubidsultanate: [[1187, [29, 27], "Ayyubid Sultanate"], [1250, [37.5, 34.5], "Ayyubid Sultanate"], [1250, [29, 27], "Mamluk Sultanate"]],
+    mamluksultanate: [[1291, [29, 27], "Mamluk Sultanate"], [1517, [29, 27], "Ottoman Empire"]],
+    almoravidempire: [[1086, [-9, 24], "Almoravid Empire"], [1086, [-5, 37.5], "Muslim taifas of Spain"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });
