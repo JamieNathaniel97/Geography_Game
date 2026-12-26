@@ -256,10 +256,15 @@
     await api.main.morph({ ms: MOVE, shapes, apply: () => { if (T === mine && stepSeq === seq) setYear(y); } });
     return T === mine && stepSeq === seq;
   }
-  // a land timeline with several holders: each piece in its holder's colour (one holder: the map's own history colour)
+  // whether a piece was what its "as" says in year y ("In union with Sweden"): from "as_from" (Trøndelag, 1814), until "as_to"
+  const asHolds = (pr, y) => !!pr.as && !(pr.as_from && y < pr.as_from) && !(pr.as_to && y >= pr.as_to);
+  // a land timeline with several holders: each piece in its holder's colour (one holder: the map's own history colour); land
+  // that wasn't the country's own ("tint": Norway, also ruled by Denmark's king) in a second colour, while its "as" holds
   function histColour(f, y) {
-    const k = holderAt(f.properties.held, y), H = T && T.holders && T.holders[k];
-    return H && H.col ? H.col : null;
+    const pr = f.properties, k = holderAt(pr.held, y), H = T && T.holders && T.holders[k];
+    if (H && H.col) return H.col;
+    const t = pr.tint && T && T.tints && asHolds(pr, y) ? T.tints[pr.tint] : null;
+    return t ? t.col : null;
   }
   // a land timeline's country by its name in year y: its old name before the year it changed (Siam, which took the
   // name Thailand in 1939: the timeline's "was")
@@ -272,9 +277,10 @@
     const sea = T.pieces && T.pieces.features.some(f => f.properties.sea) ? '<span><i class="sea"></i>Water then</span>' : "";
     // (land it only claimed: hatched)
     const claim = T.pieces && T.pieces.features.some(f => f.properties.held.some(([a]) => GG.claimedIn(f, a))) ? '<span><i class="claim"></i>Claimed</span>' : "";
-    const who = whoIn(y) || (H[keys[0]] || {}).n || "";
-    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span>${claim}<span><i class="lost"></i>Lost earlier</span>${unf}${sea}<span><i class="now"></i>Today</span>`;
-    return keys.map(k => `<span><i style="background:${H[k].col}"></i>${api.esc(H[k].n)}</span>`).join("") + '<span><i class="now"></i>Today</span>';
+    const who = whoIn(y) || (H[keys[0]] || {}).n || "", lost = '<span><i class="lost"></i>Lost earlier</span>';
+    const key = h => `<span><i style="background:${h.col}"></i>${api.esc(h.n)}</span>`, tints = Object.values(T.tints || {}).map(key).join("");
+    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span>${tints}${claim}${lost}${unf}${sea}<span><i class="now"></i>Today</span>`;
+    return keys.map(k => key(H[k])).join("") + claim + (T.pieces.features.some(f => f.properties.held.every(h => h[1] !== null)) ? lost : "") + '<span><i class="now"></i>Today</span>';
   }
   function close() {
     stopTimer();
@@ -340,9 +346,9 @@
     // when it became part of the country later: Arica, held by Chile from 1880 and Chile's from 1929. Each span it was
     // held goes under what it was then, cut at as_to and at the country's change of name: "A vassal state of Siam:
     // 1867–1904" and "Part of Thailand: 1941–1946")
-    const asAt = t => (pr.as && !(pr.as_to && t >= pr.as_to) ? pr.as : "");
+    const asAt = t => (asHolds(pr, t) ? pr.as : "");
     const what = t => asAt(t) || `Part of ${whoIn(t)}`, asNow = asAt(y);
-    const cuts = [pr.as && pr.as_to, T.was && T.was[0]].filter(Boolean), spans = new Map();
+    const cuts = [pr.as && pr.as_from, pr.as && pr.as_to, T.was && T.was[0]].filter(Boolean), spans = new Map();
     pr.held.forEach(h => cuts.reduce((hs, c) => hs.flatMap(([a, b]) => (a < c && (b === null || b > c) ? [[a, c], [c, b]] : [[a, b]])), [h])
       .forEach(s => spans.set(what(s[0]), (spans.get(what(s[0])) || []).concat(span(s)))));
     api.simpleCard({

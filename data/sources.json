@@ -540,6 +540,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/dk.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ec-1830.webp": {
   "sources": [
    "commons"
@@ -816,6 +822,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/is.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/it-1861.webp": {
   "sources": [
    "commons"
@@ -1044,6 +1056,24 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/no-1814.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/no-1844.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/no.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ofs.webp": {
   "sources": [
    "commons"
@@ -1218,6 +1248,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ro-1965.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ro.webp": {
   "sources": [
    "commons"
@@ -1333,6 +1369,18 @@
   "commercial": false
  },
  "data/flags/hist/sd.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/se-1844.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/se.webp": {
   "sources": [
    "commons"
   ],
@@ -1952,6 +2000,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/balticstates.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/bantu.json": {
   "sources": [
    "own"
@@ -2152,6 +2208,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/dk.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/durraniempire.json": {
   "sources": [
    "cliopatria",
@@ -2236,6 +2300,13 @@
  "data/timelines/fatimidcaliphate.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/fi.json": {
+  "sources": [
    "naturalearth",
    "own"
   ],
@@ -2672,6 +2743,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/no.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/northseaempire.json": {
   "sources": [
    "cliopatria",
@@ -2811,6 +2890,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/ro.json": {
+  "sources": [
+   "geoboundaries",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/romanempire.json": {
   "sources": [
    "cliopatria",
@@ -2858,6 +2945,14 @@
  "data/timelines/scramble.json": {
   "sources": [
    "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/se.json": {
+  "sources": [
+   "geoboundaries",
    "naturalearth",
    "own"
   ],

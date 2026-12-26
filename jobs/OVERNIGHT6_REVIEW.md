@@ -787,6 +787,13 @@ batches, by searching the articles for each fact; not every word on every holder
 - **Taken by force or trick:** Hawaii ("businessmen overthrow her, with US marines on shore"); the Asante gold in London museums; the Koh-i-Noor; Queen Min of Korea; Lumumba "murdered, with Belgian help".
 - **The swastika flag** is on Nazi Germany's card with its dates and a note, as Timelines.md asks.
 
+**T6, the priority 3 country timelines (2026-12-26 on): not yet seen by the user.** The same rule applies ("as long as it is accurate"). The ones to look at:
+
+- **The Baltic states:** the Holocaust ("the Nazis and local helpers murder about 190,000 Jews in Lithuania, 70,000 in Latvia and 1,000 in Estonia"); the Soviet deportations of 1941 and 1949; the annexation of 1940, hatched, which "most
+  Western countries never accept".
+- **Romania:** "280,000 to 380,000 Jews are killed in the lands Romania holds, by 1944" (its own Wiesel Commission's figures), and the card of Transnistria, where it deported Jews and Roma.
+- **Finland, 1941–1944:** "Beside Germany, Finland retakes Karelia and occupies land beyond it". It says "beside", as whether they were allies is argued over.
+
 ## Decisions to check
 
 - **T3, the empire stories: Cliopatria's shapes, corrected where they were plainly wrong.** Each story's file in
@@ -3116,3 +3123,17 @@ articles, and every moment's map was measured and looked at; the 65 older storie
   - **Left alone:** 19 moments of older stories where small icons touch (Morocco, the Soviet Union, Turkey, the Umayyads, Byzantium): live or slow to rebuild, and harmless.
 - **Test results:** the 73 stories pass (1,408 checks), and so do the other suites (1,777), `pangea` and `timing`; the one miss is `perf`'s startup time, as before. Side by side, twelve
   starts each, this version takes 762 ms and the one before it 755, so nothing here slowed it: the stored number was taken when the laptop was quicker.
+
+### T6 Priority 3 country timelines (2026-12-26 on)
+
+- **1 to 5:** Denmark, Sweden, Norway and Finland (each on its own map, "How X's borders changed"), Romania the same way, and a story of Estonia, Latvia and Lithuania, 1918–1991.
+- **New in the player** (`js/timelines.js`, `js/mapview.js`): a second colour on a country's own map, for land that was never quite its own: Norway and Iceland under Denmark's king, Norway in union with Sweden, land held only in war (Finland's and
+  Romania's, 1941–1944). The sea now fills the whole view when a map zooms far out.
+- **Denmark's map reaches further** (`WIDE` in `tools/dk_facts.py`): the grey land round it now runs from Iceland to Norway's North Cape, so its file is 80 KB, not 31. The game's own view of Denmark is the same.
+- **Decisions to check:**
+  - **Where each one starts:** Denmark 1640, Sweden 1611, Norway 1640, Finland 1809 and Romania 1859. Before that, borders in the north and east weren't drawn on any map.
+  - **The dukes of Gottorp's shares of Schleswig and Holstein are drawn as the king's too** (until 1720 and 1773), as the two were mixed village by village. The captions say when he took them.
+  - **Drawn by hand, roughly:** Finland's old eastern borders, the 1940 line through Transylvania (checked against 19 towns, and to 4% of its area), the 1864 border in Schleswig, and Livonia's and Ingria's edges.
+  - **Inner Finnmark is Norway's from 1751 and Sør-Varanger from 1826**, the years of the border treaties; before that Sámi lived there, and the kingdoms' claims overlapped.
+  - **Vilnius is Lithuania's in 1918 and the summer of 1920**, when it was fought over, then "Central Lithuania, under Polish control". The alternative is to leave it blank until 1939.
+- **Privacy:** two download scripts named the project to the sites they ask. They now use a plain name. (About 15 older ones still do; they weren't run.)

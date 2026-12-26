@@ -1560,7 +1560,7 @@
         const path = d3.geoPath(this.flat), S = mid || { feats: this.geo.f50, coast: this.geo.coast50, borders: this.geo.borders50, lakes: this.geo.lakes };
         const sphere = new Path2D();
         if (this.wrap) sphere.rect(0, 0, this.BW, this.BH);
-        else if (this.style.fit) sphere.rect(-this.BW, -this.BH, this.BW * 3, this.BH * 3); // sea all round the US
+        else if (this.style.fit) sphere.rect(-this.BW * 20, -this.BH * 20, this.BW * 41, this.BH * 41); // sea all round the US (and out to a timeline's far lands: from Denmark to Iceland)
         else sphere.addPath(new Path2D(path({ type: "Sphere" })));
         this.flatPaths = {
           sphere, path, S, mid: !!mid,

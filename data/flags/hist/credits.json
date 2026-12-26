@@ -303,6 +303,14 @@
   "artist": "Original: Adolf Soetbeer , Otto von Bismarck Vector: B1mbo , Madden",
   "what": "black, white and red: the North German Confederation and the German Empire (1867–1918), and again 1933–1935"
  },
+ "dk": {
+  "file": "Flag of Denmark.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Madden and others",
+  "what": "Denmark: the Dannebrog, used since the Middle Ages"
+ },
  "ec-1830": {
   "file": "Flag of Ecuador (1830–1835).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Ecuador_(1830%E2%80%931835).svg",
@@ -671,6 +679,14 @@
   "artist": "Orange Tuesday ( talk )",
   "what": "Iran's state flag, 1933–1964: green, white and red, with the lion and sun"
  },
+ "is": {
+  "file": "Flag of Iceland.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Iceland.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Matthías Þórðarson Vector: Árni Dagur and Magasjukur2",
+  "what": "Iceland, since 1944 (its flag of 1915–1944 was a paler blue)"
+ },
  "it": {
   "file": "Flag of Italy.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Italy.svg",
@@ -975,6 +991,30 @@
   "artist": "Zscout370",
   "what": "the Netherlands (red, white and blue, the kingdom's flag from 1815)"
  },
+ "no": {
+  "file": "Flag of Norway.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Fredrik Meltzer Vector: Gutten på Hemsen",
+  "what": "Norway, first used in 1821 (without the union mark since 1899)"
+ },
+ "no-1814": {
+  "file": "Flag of Norway (1814–1821).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Norway_(1814%E2%80%931821).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Ssolbergj + authors of source files",
+  "what": "Norway, 1814–1821: Denmark's flag with Norway's lion"
+ },
+ "no-1844": {
+  "file": "Norge-Unionsflagg-1844.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Norge-Unionsflagg-1844.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "-xfi-",
+  "what": "Norway, 1844–1899: with the mark of the union with Sweden in its corner"
+ },
  "ofs": {
   "file": "Flag of the Orange Free State.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Orange_Free_State.svg",
@@ -1215,6 +1255,14 @@
   "artist": "AdiJapan",
   "what": "Romania: the tricolour of the kingdom (1867–1947) and of today's republic"
  },
+ "ro-1965": {
+  "file": "Flag of Romania (1965–1989).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Romania_(1965%E2%80%931989).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Various, see File History below for details.",
+  "what": "Romania, 1965–1989: the tricolour with the communist state's emblem"
+ },
  "roc": {
   "file": "Flag of the Republic of China.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg",
@@ -1366,6 +1414,22 @@
   "licence_url": "",
   "artist": "Mysid",
   "what": "Sudan, 1956–1970: blue, yellow and green"
+ },
+ "se": {
+  "file": "Flag of Sweden.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jon Harald Søby and others.",
+  "what": "Sweden (this shade since 1906)"
+ },
+ "se-1844": {
+  "file": "Swedish civil ensign (1844–1905).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Swedish_civil_ensign_(1844%E2%80%931905).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jeltz",
+  "what": "Sweden, 1844–1905: with the mark of the union with Norway in its corner"
  },
  "sg": {
   "file": "Flag of Singapore.svg",

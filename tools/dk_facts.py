@@ -10,6 +10,7 @@ No games 5 and 6: the regions have logos, not flags or arms.
 
 A3, A2 = "DNK", "DK"
 WINDOW = (5.5, 53.5, 15.5, 58.5)      # Denmark and its neighbours, with room for a tall phone screen
+WIDE = (-25.5, 52.6, 33.0, 72.0)      # (Norway and Iceland, for its timeline: tools/timelines/dk.py)
 DETAIL = (8.0, 54.5, 15.3, 57.8)      # where the high-resolution shoreline was downloaded
 POP_SOURCE, POP_YEAR, TOTAL = "Statistics Denmark, 1 January 2026 (FOLK1A)", "2026", 6025603
 FLAGS = "no-flags"                    # (the downloaded "flags" are the regions' logos: none shown)

@@ -13,6 +13,8 @@ groups and part table; it gets its own files (data/<set code>-states.json, -part
 The config module has:
   A3, A2            Natural Earth's adm0_a3 and the ISO alpha-2 code (for the capitals search)
   WINDOW            lon/lat box of the light map, wide enough for a tall phone screen (grey to the edges)
+  WIDE              (optional) a wider box, for the lands its timeline shows far off the map (Denmark's Norway and Iceland): the grey
+                    countries go out to it, their coasts beyond WINDOW drawn plainer and without small islands, to keep the file small
   DETAIL            where the high-resolution shoreline was downloaded (tools/fetch_country_data.py)
   POP_SOURCE, POP_YEAR, TOTAL   where the populations come from, and the national total they must add up to
                     (TOTAL_TOL: a published gap allowed, e.g. South Africa's census rounding)
@@ -97,6 +99,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 from detail import build_detail, polygonal, lines_only, land, fit_to_land  # noqa: E402
 
 SIMPLIFY = 0.002   # these countries are small: half Germany's tolerance
+FAR, FAR_ISLE = 0.035, 0.012  # (the lands beyond WINDOW, for a WIDE map: degrees, and the smallest island in square degrees)
 PART_GEOM = {}     # each part's final shape (for the island hulls)
 ND = 3             # decimals kept in the light map (a config's DECIMALS: 4 for Monaco and the Vatican)
 
@@ -202,7 +205,8 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     skip = {cfg.A3} | set(getattr(cfg, "ALSO_A3", [])) | {e["a3"] for e in getattr(cfg, "ENCLAVES", {}).values()} | set(getattr(cfg, "EXTRA_A3", {}).values())
     country = unary_union(list(areas.values()) + list(grey_dsp.values()))
     fr = unary_union(frames(cfg)) if frames(cfg) else None
-    names, win = {}, box(*cfg.WINDOW)
+    names, win0 = {}, box(*cfg.WINDOW)
+    win = box(*cfg.WIDE) if getattr(cfg, "WIDE", None) else win0
     ctx_boxes = [box(*i["box"]) for i in getattr(cfg, "INSETS", []) if i.get("context")]
     near = a0.intersects(win) if not ctx_boxes else (a0.intersects(win) | a0.intersects(unary_union(ctx_boxes)))
     for _, r in a0[near].iterrows():
@@ -230,6 +234,10 @@ def build_set(cfg, parts, dl_code, out_code, enclaves=None, prefix=None):
     keys = [k for k in areas if not areas[k].is_empty]
     geo = shapely.coverage_clean([areas[k] for k in keys], gap_width=0.002, snapping_distance=0.0001)
     geo = shapely.coverage_simplify([polygonal(g) for g in geo], SIMPLIFY)
+    if win is not win0:  # (beyond WINDOW: plainer; the two meet on its straight edges)
+        plain = shapely.coverage_simplify(list(geo), FAR)
+        geo = [polygonal(unary_union([polygonal(g.intersection(win0))] + [q for q in getattr(polygonal(p.difference(win0)), "geoms", [polygonal(p.difference(win0))])
+                                                                          if q.area > FAR_ISLE or q.distance(win0) < 1e-6])) for g, p in zip(geo, plain)]
     geo = {k: polygonal(shapely.set_precision(polygonal(g), 10 ** -ND)) for k, g in zip(keys, geo)}
     borders = []
     for i, a in enumerate(keys):

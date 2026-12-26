@@ -27,7 +27,7 @@ import sources  # noqa: E402
 
 OUT = ROOT / "data" / "flags" / "hist"
 CREDITS = OUT / "credits.json"
-UA = {"User-Agent": "GaiaQuestBuild/1.0 (map quiz data build)"}
+UA = {"User-Agent": "map-data-fetcher/1.0"}  # (a plain name: nothing about who runs it)
 FREE = re.compile(r"^(public domain|pd\b|cc0|cc[ -]by(-sa)?[ -]?\d|cc[ -]by(-sa)?$|attribution$|attribution[ -]only|copyrighted free use)", re.I)
 WIDTH = 320
 

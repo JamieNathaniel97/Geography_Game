@@ -16,13 +16,13 @@ import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DL = ROOT / "tools" / "downloads"
-UA = {"User-Agent": "GaiaQuestBuild/1.0 (map quiz data build)"}
+UA = {"User-Agent": "map-data-fetcher/1.0"}  # (a plain name: nothing about who runs it)
 
 # ISO3: (our code, [levels]); ADM1 is the first level, ADM2 the second (the Philippines' provinces)
 SETS = {
-    "FIN": ("fi", ["ADM1"]), "LVA": ("lv", ["ADM1"]), "UKR": ("ua", ["ADM1"]), "VNM": ("vn", ["ADM1"]),
+    "FIN": ("fi", ["ADM1"]), "LVA": ("lv", ["ADM1", "ADM2"]), "UKR": ("ua", ["ADM1", "ADM2"]), "VNM": ("vn", ["ADM1"]),
     "PHL": ("ph", ["ADM1", "ADM2"]), "IDN": ("id", ["ADM1", "ADM2"]), "MAR": ("ma", ["ADM1"]), "KEN": ("ke", ["ADM1"]),
-    "ETH": ("et", ["ADM1", "ADM2", "ADM3"]), "NOR": ("no", ["ADM1"]), "HUN": ("hu", ["ADM1"]), "PAK": ("pk", ["ADM1"]), "TUR": ("tr", ["ADM1"]),
+    "ETH": ("et", ["ADM1", "ADM2", "ADM3"]), "NOR": ("no", ["ADM1", "ADM2"]), "HUN": ("hu", ["ADM1"]), "PAK": ("pk", ["ADM1"]), "TUR": ("tr", ["ADM1"]),
     # overnight_v9..v12 (2026-11-28): cross-checks and the out-of-date Natural Earth lists
     "SVN": ("si", ["ADM1", "ADM2"]), "SRB": ("rs", ["ADM1", "ADM2"]), "CUB": ("cu", ["ADM1"]), "VEN": ("ve", ["ADM1"]),
     "BGD": ("bd", ["ADM1", "ADM2"]), "LKA": ("lk", ["ADM1", "ADM2"]), "NPL": ("np", ["ADM1"]), "KAZ": ("kz", ["ADM1", "ADM2"]),
@@ -55,6 +55,8 @@ SETS = {
     "GRD": ("gd", ["ADM1", "ADM2"]), "KNA": ("kn", ["ADM1", "ADM2"]), "LCA": ("lc", ["ADM1", "ADM2"]), "VCT": ("vc", ["ADM1", "ADM2"]), "FJI": ("fj", ["ADM1", "ADM2"]),
     "SLB": ("sb", ["ADM1", "ADM2"]), "VUT": ("vu", ["ADM1", "ADM2"]), "WSM": ("ws", ["ADM1", "ADM2"]), "TON": ("to", ["ADM1", "ADM2"]), "KIR": ("ki", ["ADM1", "ADM2"]),
     "MHL": ("mh", ["ADM1", "ADM2"]), "FSM": ("fm", ["ADM1", "ADM2"]), "NRU": ("nr", ["ADM1", "ADM2"]), "PLW": ("pw", ["ADM1", "ADM2"]), "TUV": ("tv", ["ADM1", "ADM2"]),
+    # the priority 3 country timelines (jobs/OVERNIGHT6.md T6): old provinces cut along today's municipalities and districts
+    "SWE": ("se", ["ADM2"]), "DNK": ("dk", ["ADM2"]), "BGR": ("bg", ["ADM2"]), "ROU": ("ro", ["ADM2"]),
 }
 
 

@@ -35,11 +35,14 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929);
                  the card lists each span it was held under what it was then ("A vassal state of Siam: 1867–1904").
                  An "as" that starts with "Claimed" ("Claimed by Bolivia": the Chaco) is land it never held: hatched, with
-                 "Claimed" in the legend, and "The claim" in place of "Gained from" on its card.
+                 "Claimed" in the legend, and "The claim" in place of "Gained from" on its card. "as_from": the "as" holds only from
+                 that year (Trøndelag: Sweden's 1658–1660, in union with it 1814–1905).
                  A piece with "sea" (its card's "Land from": "1852, pumped dry by steam engines") is land that was water
                  in its held years (the Haarlemmermeer and the Zuiderzee polders): drawn as the sea, with a coast, then.
                  A piece with "annexed" (a year) was annexed without most countries' recognition: hatched from then
                  (Crimea, 2014), until its "annexed_to" year if the annexation ended (East Timor, 1976–1999).
+                 TINTS {key: (its words in the legend, colour)}: a second colour for pieces with "tint": key, land that wasn't
+                 the country's own ("Also ruled by its king": Norway on Denmark's timeline), until the piece's "as_to" year.
                  BOX ((west, south), (east, north)): for land beyond the country's own map, the view the map may zoom
                  out to, and does once you leave today (Bolivia's lost coast, the Puna, Acre and the Chaco).
   story:  HOLDERS {key: {"n": name, "col": "#hex", "flags": [(year, file)], "base": key, "light": True}}
@@ -142,6 +145,8 @@ def check(m, d):
             for h in f["properties"]["held"]:
                 if len(h) > 2 and h[2] not in H:
                     errs.append(f"piece {f['id']}: unknown holder {h[2]}")
+            if "tint" in f["properties"] and not (f["properties"]["tint"] in d.get("tints", {}) and f["properties"].get("as")):
+                errs.append(f"piece {f['id']}: a tint needs an entry in TINTS, and an 'as' for its card")
         for a3, held in d.get("iso", {}).items():
             if a3 not in world_ids():
                 errs.append(f"no country {a3} in data/story-world.json")
@@ -172,6 +177,8 @@ def build(tid):
     for k in ("INTRO", "WHO", "WHOSE", "WAS", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX"):
         if hasattr(m, k):
             d[k.lower()] = getattr(m, k)
+    if hasattr(m, "TINTS"):
+        d["tints"] = {k: {"n": n, "col": c} for k, (n, c) in m.TINTS.items()}
     if m.KIND == "parts" or hasattr(m, "PARTS"):  # (a land timeline can show its map's parts forming too: Mexico's)
         d["parts"] = {k: [list(c) for c in v] for k, v in m.PARTS.items()}
         d["units"] = getattr(m, "UNITS", {})

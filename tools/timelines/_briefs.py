@@ -1787,6 +1787,26 @@ Castile and Aragon ruled together
 Granada, the last Muslim kingdom, falls
 Navarre conquered
 """,
+    "balticstates": """
+Independence declared, under German rule
+Germany beaten; Latvia declares too
+The Red Army invades
+Peace treaties with Soviet Russia
+Polish troops take Vilnius
+Lithuania takes over Klaipėda
+Three dictatorships
+Germany takes Klaipėda back
+Soviet bases; Vilnius returned
+Annexed by the Soviet Union
+Mass deportations
+German occupation and the Holocaust
+The Red Army returns
+Land moved into Russia
+Deportations again; partisans fight on
+The Baltic Way
+Free again, but not accepted
+Independence recognised
+""",
     "sudan": """
 The Mahdist army beaten at Omdurman
 Britain and Egypt share Sudan

@@ -581,6 +581,101 @@ T.run(async () => {
       }
       TL.bar.setYear(2024);
     },
+    // Denmark's: the lands that had the same king in a second colour (Norway, Iceland, the duchies), as far off as Iceland
+    dk: async () => {
+      await T.start("explore", regs.dk, "flat", "dk"); await T.until(() => TL.bar.on, 8000);
+      const dkm = GG.debug.main, k0 = dkm.t.k, NORWAY = [9.0, 61.0], ICELAND = [-18.5, 64.9], TONDER = [9.2, 55.0], BORNHOLM = [11.57, 57.0], GREENLAND = [-22.6, 70.8];
+      TL.bar.setYear(1700); await T.W(900);
+      T.check("Denmark 1700: leaving today zooms out to Norway and Iceland", dkm.t.k < k0 / 3, `${k0} -> ${dkm.t.k}`);
+      const px = ll => { const p = T.screenOf(ll); return [...dkm.ctx.getImageData(Math.round(p[0] * dkm.dpr), Math.round(p[1] * dkm.dpr), 1, 1).data].slice(0, 3).join(); };
+      T.eq("Denmark 1700: the sea is one colour, near Denmark and off Iceland", px([-10.0, 66.0]), px([4.5, 56.5]));
+      T.eq("Denmark's legend shows both colours", $("tlLegend").textContent, "Denmark thenAlso ruled by its kingLost earlierToday");
+      T.check("Denmark 1700: Norway is in the second colour, Denmark isn't", px(NORWAY) !== px([9.0, 56.2]), px(NORWAY));
+      T.eq("Denmark 1700: a tap on Norway", await cardAt(1700, NORWAY), "Norway | In union with Denmark in 1700");
+      T.eq("Denmark 1850: a tap on Norway", await cardAt(1850, NORWAY), "Norway | No longer in union with Denmark in 1850");
+      T.eq("Denmark 1659: a tap on Bornholm", await cardAt(1659, BORNHOLM), "Bornholm | No longer Denmark's in 1659");
+      T.eq("Denmark 1700: a tap on Bornholm", await cardAt(1700, BORNHOLM), "Bornholm | Part of Denmark in 1700");
+      T.eq("Denmark 1700: a tap on Skåne", await cardAt(1700, [13.5, 55.8]), "Skåne and Blekinge | No longer Denmark's in 1700");
+      T.eq("Denmark 1700: a tap on North Schleswig", await cardAt(1700, TONDER), "North Schleswig (Sønderjylland) | A duchy under Denmark's king in 1700");
+      T.eq("Denmark 1900: a tap on North Schleswig", await cardAt(1900, TONDER), "North Schleswig (Sønderjylland) | No longer a duchy under Denmark's king in 1900");
+      T.eq("Denmark 1930: a tap on North Schleswig", await cardAt(1930, TONDER), "North Schleswig (Sønderjylland) | Part of Denmark in 1930");
+      T.eq("Denmark 1950: a tap on Iceland", await cardAt(1950, ICELAND), "Iceland | No longer ruled by Denmark's king in 1950");
+      const gr = await rowsAt(1960, GREENLAND);
+      T.check("Denmark 1960: Greenland's card: a colony to 1953, part of Denmark since", /A Danish colony\s*1721–1953/.test(gr) && /Part of Denmark\s*1953 to today/.test(gr), gr.slice(0, 160));
+      T.eq("Denmark 1700: Greenland, not yet a colony, can't be tapped", pieceAt(1700, GREENLAND), "(none)");
+      T.eq("Denmark's flags beside the captions", [1640, 1918, 1940, 1944].map(flagsAt).join(" "), "dk.webp is.webp de-1935.webp is.webp");
+      await fits("Denmark"); TL.bar.setYear(2024);
+    },
+    // Sweden's: its Baltic empire, and Norway in union with it (a second colour)
+    se: async () => {
+      T.eq("Sweden 1658", await label("se", 1658), "1658 Sweden at its largest, after Denmark–Norway cedes Skåne, Bohuslän and more"); await T.W(600);
+      const TROND = [11.5, 63.8], JAMTLAND = [14.5, 63.2], STETTIN = [14.5, 53.6], LIVONIA = "Livonia, with Riga", TNR = "Trøndelag, Nordmøre and Romsdal";
+      T.eq("Sweden's legend shows both colours", $("tlLegend").textContent, "Sweden thenIn union with SwedenLost earlierToday");
+      T.eq("Sweden 1700: a tap on Riga's land", await cardAt(1700, [25.5, 57.3]), `${LIVONIA} | Part of Sweden in 1700`);
+      T.eq("Sweden 1730: a tap on Riga's land", await cardAt(1730, [25.5, 57.3]), `${LIVONIA} | No longer Sweden's in 1730`);
+      T.eq("Sweden 1650: a tap on Finland", await cardAt(1650, [25.5, 62.5]), "Finland and Åland | Part of Sweden in 1650");
+      T.eq("Sweden 1659: a tap on Trøndelag", await cardAt(1659, TROND), `${TNR} | Part of Sweden in 1659`);
+      T.eq("Sweden 1700: a tap on Trøndelag", await cardAt(1700, TROND), `${TNR} | No longer Sweden's in 1700`);
+      T.eq("Sweden 1850: a tap on Trøndelag", await cardAt(1850, TROND), `${TNR} | In union with Sweden in 1850`);
+      T.eq("Sweden 1920: a tap on Norway", await cardAt(1920, [9.0, 61.0]), "Norway | No longer in union with Sweden in 1920");
+      T.eq("Sweden 1750: a tap on Stettin", await cardAt(1750, STETTIN), "Stettin (Szczecin), Usedom and Wolin | No longer Sweden's in 1750");
+      T.eq("Sweden 1630: Jämtland, Norway's then, isn't Sweden's land", pieceAt(1630, JAMTLAND), "(none)");
+      T.eq("Sweden 1650: Jämtland is", pieceAt(1650, JAMTLAND), "Jämtland and Härjedalen");
+      T.eq("Sweden's flags beside the captions", [1814, 1844, 1905].map(flagsAt).join(" "), "no-1814.webp se-1844.webp no-1844.webp se.webp no.webp");
+      await fits("Sweden"); TL.bar.setYear(2024);
+    },
+    no: async () => {
+      T.eq("Norway 1658", await label("no", 1658), "1658 Sweden takes Bohuslän and Trøndelag too, and cuts Norway in two"); await T.W(600);
+      const TROND = [11.5, 63.8], TNR = "Trøndelag, Nordmøre and Romsdal", KAUTOKEINO = [23.3, 69.0], KIRKENES = [29.7, 69.6], JANMAYEN = [-8.5, 71.0];
+      T.eq("Norway's legend", $("tlLegend").textContent, "Norway thenLost earlierToday");
+      T.eq("Norway 1659: a tap on Trøndelag", await cardAt(1659, TROND), `${TNR} | No longer Norway's in 1659`);
+      T.eq("Norway 1700: a tap on Trøndelag", await cardAt(1700, TROND), `${TNR} | Part of Norway in 1700`);
+      T.eq("Norway 1650: a tap on Bohuslän", await cardAt(1650, [11.7, 58.4]), "Bohuslän | Part of Norway in 1650");
+      T.eq("Norway 1700: a tap on Jämtland", await cardAt(1700, [14.5, 63.2]), "Jämtland and Härjedalen | No longer Norway's in 1700");
+      T.eq("Norway 1950: a tap near Oslo", await cardAt(1950, [10.7, 60.3]), "The old Kingdom of Norway | Part of Norway in 1950");
+      T.eq("Norway: inner Finnmark from 1751", [1750, 1751].map(y => pieceAt(y, KAUTOKEINO)).join(" / "), "(none) / Inner Finnmark: Kautokeino and Karasjok");
+      T.eq("Norway: Sør-Varanger from 1826", [1825, 1826].map(y => pieceAt(y, KIRKENES)).join(" / "), "(none) / Sør-Varanger");
+      T.eq("Norway: Jan Mayen from 1930", [1929, 1930].map(y => pieceAt(y, JANMAYEN)).join(" / "), "(none) / Jan Mayen");
+      T.eq("Norway's flags beside the captions", [1814, 1844, 1905, 1940].map(flagsAt).join(" "), "no-1814.webp no-1844.webp no.webp de-1935.webp");
+      await fits("Norway"); TL.bar.setYear(2024);
+    },
+    // Finland's: Karelia lost, retaken and lost again; land its army held in war in a second colour
+    fi: async () => {
+      T.eq("Finland 1941", await label("fi", 1941), "1941 Beside Germany, Finland retakes Karelia and occupies land beyond it"); await T.W(600);
+      const VYBORG = [28.9, 60.75], REPOLA = [31.0, 63.3], EAST = [33.5, 62.5], PORKKALA = [24.4, 60.1], KARELIA = "Finnish Karelia, with Vyborg (Viipuri)";
+      T.eq("Finland's legend shows both colours", $("tlLegend").textContent, "Finland thenHeld in war, not annexedLost earlierToday");
+      T.eq("Finland 1900: a tap on Vyborg", await cardAt(1900, VYBORG), `${KARELIA} | Part of Finland in 1900`);
+      T.eq("Finland 1940: a tap on Vyborg", await cardAt(1940, VYBORG), `${KARELIA} | No longer Finland's in 1940`);
+      T.eq("Finland 1942: a tap on Vyborg", await cardAt(1942, VYBORG), `${KARELIA} | Part of Finland in 1942`);
+      T.eq("Finland 1950: a tap on Vyborg", await cardAt(1950, VYBORG), `${KARELIA} | No longer Finland's in 1950`);
+      T.eq("Finland 1810: Vyborg, still Russia's own, can't be tapped", pieceAt(1810, VYBORG), "(none)");
+      T.eq("Finland 1919: a tap on Repola", await cardAt(1919, REPOLA), "Repola and Porajärvi | Held by Finland in 1919");
+      T.eq("Finland 1942: a tap on East Karelia", await cardAt(1942, EAST), "East Karelia | Occupied by Finland in 1942");
+      T.eq("Finland 1950: a tap on East Karelia", await cardAt(1950, EAST), "East Karelia | No longer occupied by Finland in 1950");
+      T.eq("Finland 1950: a tap on Porkkala, a Soviet base", await cardAt(1950, PORKKALA), "Porkkala | No longer Finland's in 1950");
+      T.eq("Finland 1960: a tap on Porkkala", await cardAt(1960, PORKKALA), "Porkkala | Part of Finland in 1960");
+      T.eq("Finland 1930: a tap on Petsamo", await cardAt(1930, [30.5, 69.2]), "Petsamo (Pechenga) | Part of Finland in 1930");
+      T.eq("Finland's flags beside the captions", [1918, 1939].map(flagsAt).join(" "), "fi.webp fi.webp su-1936.webp");
+      await fits("Finland"); TL.bar.setYear(2024);
+    },
+    // Romania's: gained in 1918, lost to three neighbours in 1940; Transnistria, held in war, in a second colour
+    ro: async () => {
+      T.eq("Romania 1940", await label("ro", 1940), "1940 In one summer Romania loses a third of its land, to three neighbours"); await T.W(600);
+      const CLUJ = [23.6, 46.8], IZMAIL = [28.9, 45.6], TRANS = [29.9, 47.5], NT = "Northern Transylvania", SB = "Southern Bessarabia";
+      T.eq("Romania's legend shows both colours", $("tlLegend").textContent, "Romania thenHeld in war, not annexedLost earlierToday");
+      T.eq("Romania 1930: a tap on Cluj", await cardAt(1930, CLUJ), `${NT} | Part of Romania in 1930`);
+      T.eq("Romania 1942: a tap on Cluj", await cardAt(1942, CLUJ), `${NT} | No longer Romania's in 1942`);
+      T.eq("Romania 1950: a tap on Cluj", await cardAt(1950, CLUJ), `${NT} | Part of Romania in 1950`);
+      T.eq("Romania 1900: Cluj, Hungary's then, isn't Romania's land", pieceAt(1900, CLUJ), "(none)");
+      T.eq("Romania 1870: a tap on southern Bessarabia", await cardAt(1870, IZMAIL), `${SB} | Part of Romania in 1870`);
+      T.eq("Romania 1900: a tap on southern Bessarabia", await cardAt(1900, IZMAIL), `${SB} | No longer Romania's in 1900`);
+      T.eq("Romania 1942: a tap on Chișinău's land", await cardAt(1942, [28.6, 47.2]), "Bessarabia | Part of Romania in 1942");
+      T.eq("Romania 1942: a tap on Transnistria", await cardAt(1942, TRANS), "Transnistria | Occupied by Romania in 1942");
+      T.eq("Romania 1950: a tap on Southern Dobruja", await cardAt(1950, [27.7, 43.7]), "Southern Dobruja | No longer Romania's in 1950");
+      T.eq("Romania: Northern Dobruja from 1878", [1877, 1878].map(y => pieceAt(y, [28.3, 44.4])).join(" / "), "(none) / Northern Dobruja");
+      T.eq("Romania's flags beside the captions", [1881, 1989, 2007].map(flagsAt).join(" "), "ro.webp ro-1965.webp ro.webp");
+      await fits("Romania"); TL.bar.setYear(2024);
+    },
     // Paraguay's: the war of 1864-1870 and the Chaco, land it only claimed (hatched) and land its army held for a while
     py: async () => {
       await T.start("explore", regs.py, "flat", "py"); await T.until(() => TL.bar.on, 8000);

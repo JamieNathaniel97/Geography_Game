@@ -112,6 +112,12 @@ def union(*gs):
 
 # ----- the world map's countries (ISO3 -> the world map's numeric id) -----
 
+def filled(g):
+    """A shape without its holes (the lakes that a district's own file leaves out)."""
+    g = polygonal(g)
+    return union(*[shapely.Polygon(p.exterior) for p in getattr(g, "geoms", [g])])
+
+
 @functools.cache
 def _countries():
     return json.loads((ROOT / "data" / "countries.json").read_text(encoding="utf8"))
@@ -202,6 +208,21 @@ def lakes10(w, s, e, n):
 
 
 # ----- the app's own country maps -----
+
+@functools.cache
+def _rivers10():
+    fc = json.loads((ROOT / "tools" / "downloads" / "earth4" / "hydro" / "ne_10m_rivers_lake_centerlines.geojson").read_text(encoding="utf8"))
+    return [(f["properties"].get("name_en") or f["properties"].get("name"), shape(f["geometry"])) for f in fc["features"] if f["geometry"]]
+
+
+def river10(name, w, s, e, n, tol=0.01):
+    """A river's points within a box, from its end nearest the box's north-west corner to the other (Natural Earth 1:10m,
+    its English name): for borders that followed one."""
+    line = shapely.line_merge(unary_union([g for k, g in _rivers10() if k == name])).intersection(box(w, s, e, n))
+    line = max(getattr(shapely.line_merge(line) if line.geom_type == "MultiLineString" else line, "geoms", [line]), key=lambda g: g.length)
+    pts = [(round(x, 3), round(y, 3)) for x, y in line.simplify(tol).coords]
+    return pts if math.dist(pts[0], (w, n)) <= math.dist(pts[-1], (w, n)) else pts[::-1]
+
 
 def _map_file(m):
     for pat in (f"{m}-states.json", f"{m}-provinces.json", f"{m}-regions.json", f"{m}-counties.json"):
@@ -315,6 +336,13 @@ def rounded(geom, nd=2):
         return [round(c[0], nd), round(c[1], nd)] if isinstance(c[0], (int, float)) else [r(x) for x in c]
     m = mapping(geom)
     return {"type": m["type"], "coordinates": r(json.loads(json.dumps(m["coordinates"])))}
+
+
+def outline(g, gap=0.12, tol=0.015, least=0.05):
+    """A country's outline to draw dashed: fjords and the water between islands narrower than about twice `gap` (degrees) are
+    closed first, so that a coast of a thousand islands is one line; pieces under `least` (square degrees) are left out."""
+    g = polygonal(g).buffer(gap).buffer(-gap).simplify(tol)
+    return rounded(shapely.MultiLineString([list(p.exterior.coords) for p in getattr(g, "geoms", [g]) if p.area > least]))
 
 
 def tidy(g, tol=0.02, nd=2, clip=True):

@@ -269,4 +269,13 @@ FLAGS = {
     "pe-bol": ("Flag of the Peru-Bolivian Confederation.svg", "the Peru–Bolivian Confederation, 1836–1839"),
     "pe-1884": ("Flag of Peru (1884–1950).svg", "Peru, 1884–1950"),
     "ec-1900": ("Flag of Ecuador (1900–2009).svg", "Ecuador, 1900–2009"),
+    # ---- the Nordic countries (as "Flag of Norway", "Flag of Sweden" and "Union mark of Norway and Sweden" date them), and Romania
+    "dk": ("Flag of Denmark.svg", "Denmark: the Dannebrog, used since the Middle Ages"),
+    "is": ("Flag of Iceland.svg", "Iceland, since 1944 (its flag of 1915–1944 was a paler blue)"),
+    "no-1814": ("Flag of Norway (1814–1821).svg", "Norway, 1814–1821: Denmark's flag with Norway's lion"),
+    "no-1844": ("Norge-Unionsflagg-1844.svg", "Norway, 1844–1899: with the mark of the union with Sweden in its corner"),
+    "no": ("Flag of Norway.svg", "Norway, first used in 1821 (without the union mark since 1899)"),
+    "se-1844": ("Swedish civil ensign (1844–1905).svg", "Sweden, 1844–1905: with the mark of the union with Norway in its corner"),
+    "se": ("Flag of Sweden.svg", "Sweden (this shade since 1906)"),
+    "ro-1965": ("Flag of Romania (1965–1989).svg", "Romania, 1965–1989: the tricolour with the communist state's emblem"),
 }
