@@ -1876,6 +1876,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/angevinempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ar.json": {
   "sources": [
    "own"
@@ -1897,6 +1905,14 @@
   "commercial": false
  },
  "data/timelines/austriahungary.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ayutthayakingdom.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2232,6 +2248,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/greatzimbabwe.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/guptaempire.json": {
   "sources": [
    "cliopatria",
@@ -2346,6 +2369,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/kanembornu.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/khmerempire.json": {
   "sources": [
    "cliopatria",
@@ -2402,6 +2433,14 @@
   "commercial": false
  },
  "data/timelines/macedonkingdom.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/majapahitempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2523,6 +2562,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/northseaempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ottomanempire.json": {
   "sources": [
    "cliopatria",
@@ -2585,6 +2632,14 @@
   "commercial": false
  },
  "data/timelines/poland.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/polandlithuania.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2699,6 +2754,14 @@
   "commercial": false
  },
  "data/timelines/seljukempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/serbianempire.json": {
   "sources": [
    "cliopatria",
    "naturalearth",
@@ -2848,8 +2911,24 @@
   ],
   "commercial": false
  },
+ "data/timelines/venetianrepublic.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/vietnam.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/vijayanagaraempire.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],

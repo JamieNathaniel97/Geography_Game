@@ -1039,6 +1039,97 @@ Moghulistan
 Khans of the oases
 The last towns fall
 """,
+    "serbianempire": """
+Dušan takes the throne
+Emperor of Serbs and Greeks
+Dušan's Code
+The empire falls apart
+The Battle of Kosovo
+Fifty more years
+The Ottomans take Serbia
+""",
+    "angevinempire": """
+One man, many lands
+Becket, and Ireland
+Richard the Lionheart
+Normandy is lost
+Bouvines and Magna Carta
+""",
+    "northseaempire": """
+Sweyn takes England
+Cnut, king of England
+Three kingdoms, one king
+The king and the tide
+The empire splits
+Two years more
+The end at a feast
+""",
+    "venetianrepublic": """
+A city in the water
+The coast of Dalmatia
+The Fourth Crusade
+Genoa is beaten
+Venice at its height
+Cyprus lost, Lepanto won
+Crete is lost
+Napoleon ends the republic
+""",
+    "majapahitempire": """
+A trick on the Mongols
+Gajah Mada's oath
+A poem about an empire
+War between princes
+The ports become Muslim
+Demak takes over
+""",
+    "kanembornu": """
+A kingdom by Lake Chad
+Kanem becomes Muslim
+A new start in the west
+A walled capital
+Idris Alooma's muskets
+Saved by a scholar
+Rabih the warlord
+Europe shares it out
+""",
+    "greatzimbabwe": """
+Houses of stone
+Walls without mortar
+A new kingdom in the north
+Gold on the Zambezi
+Portugal picks the king
+The Portuguese driven out
+A country named after ruins
+""",
+    "vijayanagaraempire": """
+Two brothers
+The far south is won
+A city like no other
+Krishnadevaraya
+The city is destroyed
+The last kings
+""",
+    "ayutthayakingdom": """
+A city on an island
+Sukhothai has to obey
+Angkor is sacked
+Under Burma
+The duel on elephants
+Envoys to the Sun King
+Burma burns Ayutthaya
+Taksin starts again
+""",
+    "polandlithuania": """
+A royal wedding
+Beating the knights
+One state, elected kings
+A country of many peoples
+The Deluge
+Sobieski saves Vienna
+The first slices
+A constitution, crushed
+Off the map
+""",
     "russianempire": """
 Peter the Great becomes emperor
 Catherine the Great annexes Crimea

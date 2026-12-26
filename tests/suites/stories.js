@@ -159,6 +159,16 @@ T.run(async () => {
     goldenhorde: [[1313, [60, 50], "Golden Horde"], [1450, [34, 45.3], "Khanates of Crimea and Kazan, and the Nogai"]],
     ilkhanate: [[1256, [44, 32.8], "Abbasid Caliphate"], [1258, [44, 32.8], "Ilkhanate"]],
     chagataikhanate: [[1370, [78, 44], "Chagatai Khanate"], [1370, [67, 38.5], "Timur's empire"], [1347, [67, 38.5], "The western half"]],
+    serbianempire: [[1346, [21.5, 40.5], "Serbia"], [1459, [21, 43.5], "Ottoman Empire"]],
+    angevinempire: [[1189, [0.5, 47.8], "Angevin Empire"], [1204, [0.5, 47.8], "Kingdom of France"]],
+    northseaempire: [[1028, [-1, 52.5], "Denmark, and Cnut's empire"], [1035, [-1, 52.5], "England"]],
+    venetianrepublic: [[1669, [24.8, 35.2], "Ottoman Empire"], [1489, [12, 45.6], "Republic of Venice"]],
+    majapahitempire: [[1365, [103, -1], "Majapahit"], [1527, [110.8, -7.3], "Sultanate of Demak"]],
+    kanembornu: [[1580, [13, 13], "Bornu"], [1893, [13, 13.6], "Rabih's lands"]],
+    greatzimbabwe: [[1300, [30.2, -20.8], "Great Zimbabwe"], [1550, [33.5, -18], "Kingdom of Mutapa"]],
+    vijayanagaraempire: [[1450, [77.5, 13.5], "Vijayanagara Empire"], [1450, [77, 18.2], "Bahmani Sultanate, then the Deccan sultanates"]],
+    ayutthayakingdom: [[1569, [100.5, 15.5], "Burma"], [1686, [100.5, 15.5], "Ayutthaya"]],
+    polandlithuania: [[1618, [27, 52.5], "Poland–Lithuania"], [1795, [27, 52.5], "Russia"]],
   };
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

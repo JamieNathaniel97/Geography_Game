@@ -2541,5 +2541,337 @@ null,
 1538,
 361
 ]
+},
+{
+"id": "serbian-empire",
+"n": "Serbian Empire",
+"own": "Српско царство",
+"years": [
+1346,
+1371
+],
+"caps": [
+[
+1346,
+"Skopje"
+]
+],
+"gov": "Monarchy (emperor)",
+"lang": "Serbian, Greek",
+"rel": "Christianity (Orthodox)",
+"rose": "King Stefan Dušan conquered half of Byzantium's land and was crowned emperor in 1346.",
+"fell": "Broke up under his son; the Ottomans won at the Maritsa (1371) and Kosovo (1389).",
+"after": [
+"Moravian Serbia",
+"Serbian Despotate"
+],
+"peak": [
+null,
+1355
+],
+"pol": [
+1311
+]
+},
+{
+"id": "angevin",
+"n": "Angevin Empire",
+"own": "",
+"years": [
+1154,
+1214
+],
+"caps": [],
+"gov": "Several lands under one king",
+"lang": "French, English, Occitan, Latin",
+"rel": "Christianity (Catholic)",
+"rose": "Henry II inherited Normandy and Anjou, married Eleanor of Aquitaine and became king of England in 1154.",
+"fell": "King John lost Normandy and Anjou to France by 1204, and his allies lost at Bouvines in 1214.",
+"after": [
+"Kingdom of England",
+"Kingdom of France"
+],
+"peak": [
+null,
+1190
+],
+"pol": [
+63
+]
+},
+{
+"id": "north-sea",
+"n": "North Sea Empire",
+"own": "",
+"years": [
+1016,
+1042
+],
+"caps": [],
+"gov": "Three kingdoms under one king",
+"lang": "Old Norse, Old English",
+"rel": "Christianity (Catholic)",
+"rose": "Cnut of Denmark won England in 1016 and Norway in 1028.",
+"fell": "His sons divided it in 1035; the last of them died in 1042.",
+"after": [
+"Kingdom of England",
+"Kingdom of Denmark",
+"Kingdom of Norway"
+],
+"peak": [
+null,
+1030
+],
+"pol": [
+1006,
+276
+]
+},
+{
+"id": "venice",
+"n": "Republic of Venice",
+"own": "Serenìsima Repùblega de Venèsia",
+"years": [
+697,
+1797
+],
+"caps": [
+[
+810,
+"Venice (Rialto)"
+]
+],
+"gov": "Republic (a doge chosen for life, and councils of noble families)",
+"lang": "Venetian, Italian, Latin",
+"rel": "Christianity (Catholic)",
+"rose": "A city in a lagoon grew rich on salt and trade with Constantinople.",
+"fell": "Lost its islands to the Ottomans and its trade to Atlantic ports; Napoleon ended it in 1797.",
+"after": [
+"Habsburg Venetian Province"
+],
+"peak": [
+null,
+1495
+],
+"pol": [
+1238
+]
+},
+{
+"id": "majapahit",
+"n": "Majapahit",
+"own": "ꦩꦗꦥꦲꦶꦠ꧀",
+"years": [
+1293,
+1527
+],
+"caps": [
+[
+1293,
+"Majapahit (Trowulan)"
+]
+],
+"gov": "Monarchy",
+"lang": "Old Javanese, Sanskrit",
+"rel": "Hinduism, Buddhism",
+"rose": "Prince Wijaya tricked a Mongol army into beating his rival, then drove it out (1293).",
+"fell": "Wars over the throne and the rise of Muslim ports; Demak took over in about 1527.",
+"after": [
+"Demak Sultanate"
+],
+"peak": [
+null,
+1365
+],
+"pol": [
+900
+],
+"check": true
+},
+{
+"id": "kanem-bornu",
+"n": "Kanem–Bornu",
+"own": "",
+"years": [
+800,
+1893
+],
+"caps": [
+[
+800,
+"Njimi"
+],
+[
+1484,
+"Ngazargamu"
+],
+[
+1814,
+"Kukawa"
+]
+],
+"gov": "Monarchy (mai, later shehu)",
+"lang": "Kanembu, Kanuri",
+"rel": "Local gods, then Islam (from about 1085)",
+"rose": "Horsemen by Lake Chad grew rich on trade across the Sahara.",
+"fell": "The Fulani wars of 1808, then the warlord Rabih in 1893; Britain, France and Germany divided it.",
+"after": [
+"Northern Nigeria",
+"French Chad",
+"German Cameroon"
+],
+"peak": [
+null,
+1585
+],
+"pol": [
+392,
+133
+],
+"check": true
+},
+{
+"id": "zimbabwe-mutapa",
+"n": "Great Zimbabwe and Mutapa",
+"own": "Dzimba dza mabwe",
+"years": [
+1100,
+1760
+],
+"caps": [
+[
+1100,
+"Great Zimbabwe"
+],
+[
+1430,
+"near the Zambezi"
+]
+],
+"gov": "Monarchy",
+"lang": "Shona",
+"rel": "Shona religion (Mwari and the ancestors)",
+"rose": "Cattle farmers grew rich on gold and ivory, traded to the coast.",
+"fell": "Great Zimbabwe was left after 1450; Mutapa fell under Portugal, then broke up from about 1760.",
+"after": [
+"Kingdom of Butua",
+"Rozvi Empire"
+],
+"peak": [
+null,
+null
+],
+"pol": [],
+"check": true,
+"noMap": true
+},
+{
+"id": "vijayanagara",
+"n": "Vijayanagara Empire",
+"own": "ವಿಜಯನಗರ ಸಾಮ್ರಾಜ್ಯ",
+"years": [
+1336,
+1646
+],
+"caps": [
+[
+1336,
+"Vijayanagara (Hampi)"
+],
+[
+1565,
+"Penukonda"
+],
+[
+1592,
+"Chandragiri, Vellore"
+]
+],
+"gov": "Monarchy",
+"lang": "Kannada, Telugu, Tamil, Sanskrit",
+"rel": "Hinduism",
+"rose": "Harihara and Bukka founded it in 1336, after Delhi's raids broke the southern kingdoms.",
+"fell": "The Deccan sultans won at Talikota in 1565; its governors became kings and it ended in 1646.",
+"after": [
+"Kingdom of Mysore",
+"Nayaks of Madurai",
+"Bijapur",
+"Golconda"
+],
+"peak": [
+null,
+1452
+],
+"pol": [
+1519
+]
+},
+{
+"id": "ayutthaya",
+"n": "Ayutthaya Kingdom",
+"own": "อยุธยา",
+"years": [
+1351,
+1767
+],
+"caps": [
+[
+1351,
+"Ayutthaya"
+]
+],
+"gov": "Monarchy",
+"lang": "Thai, Khmer",
+"rel": "Buddhism (Theravada)",
+"rose": "U Thong founded a city where three rivers meet (1351); it took over Sukhothai and Angkor's lands.",
+"fell": "Burma burnt the city in 1767.",
+"after": [
+"Thonburi Kingdom",
+"Rattanakosin Kingdom (Siam)"
+],
+"peak": [
+null,
+1605
+],
+"pol": [
+93
+]
+},
+{
+"id": "poland-lithuania",
+"n": "Poland–Lithuania",
+"own": "Rzeczpospolita",
+"years": [
+1386,
+1795
+],
+"caps": [
+[
+1386,
+"Kraków and Vilnius"
+],
+[
+1596,
+"Warsaw"
+]
+],
+"gov": "Two countries under one king; from 1569 one state with an elected king",
+"lang": "Polish, Ruthenian, Lithuanian, Latin, German, Yiddish",
+"rel": "Christianity (Catholic, Orthodox, Protestant), Judaism",
+"rose": "Queen Jadwiga of Poland married Duke Jogaila of Lithuania in 1386; the two became one state in 1569.",
+"fell": "Wars and a parliament that anyone could block; Russia, Prussia and Austria divided it by 1795.",
+"after": [
+"Russian Empire",
+"Kingdom of Prussia",
+"Habsburg Austria"
+],
+"peak": [
+1000000,
+1620
+],
+"pol": [
+1070,
+34
+]
 }
 ]
