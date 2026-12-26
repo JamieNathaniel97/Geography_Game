@@ -127,6 +127,22 @@
   "artist": "SpinnerLaserzthe2nd",
   "what": "Austria's red-white-red: the republic from 1918, and again from 1945"
  },
+ "au": {
+  "file": "Flag of Australia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Ivor Evans, Leslie John Hawkins, Egbert John Nuttall, Annie Dorrington and William Stevens Vector: Ian Fieggen",
+  "what": "Australia, since 1908"
+ },
+ "au-1901": {
+  "file": "Flag of Australia (1901–1903).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Australia_(1901%E2%80%931903).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Roke (original)",
+  "what": "Australia's first flag, 1901–1903, with six points on its big star: one for each state"
+ },
  "az": {
   "file": "Flag of Azerbaijan.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg",
@@ -239,6 +255,14 @@
   "artist": "Zirland",
   "what": "the Protectorate of Bohemia and Moravia, 1939–1945"
  },
+ "br-1822": {
+  "file": "Flag of Brazil (1822–1853).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1822%E2%80%931853).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "This vector image includes elements that have been taken or adapted from this file:",
+  "what": "the Empire of Brazil, 1822–1853"
+ },
  "br-1853": {
   "file": "Flag of Brazil (1853-1889).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1853-1889).svg",
@@ -246,6 +270,14 @@
   "licence_url": "",
   "artist": "This vector image includes elements that have been taken or adapted from this file:",
   "what": "the Empire of Brazil, 1853–1889"
+ },
+ "br-1889": {
+  "file": "Flag of Brazil (1889–1960).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Brazil_(1889%E2%80%931960).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Raimundo Teixeira Mendes",
+  "what": "the Republic of Brazil, 1889–1960"
  },
  "bukhara": {
   "file": "Flag of Emirate of Bukhara-Buxoro Amirligi Bayrog'i.svg",
@@ -1567,6 +1599,22 @@
   "artist": "Original: Columbano Bordalo Pinheiro (1910; generic design) Vector: Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources)",
   "what": "the Portuguese Republic, since 1911"
  },
+ "pt-1521": {
+  "file": "Flag of Portugal (1521).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1521).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Guilherme Paula",
+  "what": "the Kingdom of Portugal, 1521–1578"
+ },
+ "pt-1815": {
+  "file": "Flag of the United Kingdom of Portugal, Brazil, and the Algarves.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_of_Portugal,_Brazil,_and_the_Algarves.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Tonyjeff , based on ancient national symbol.",
+  "what": "the United Kingdom of Portugal, Brazil and the Algarves, 1815–1822"
+ },
  "pt-1830": {
   "file": "Flag of Portugal (1830–1910).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_(1830%E2%80%931910).svg",
@@ -1630,6 +1678,14 @@
   "licence_url": "",
   "artist": "Mysid",
   "what": "the Republic of the Rif, 1921–1926"
+ },
+ "riograndense": {
+  "file": "Flag of Piratini Republic.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Piratini_Republic.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Original: Tito Livio Zambeccari Vector: LipeFontoura",
+  "what": "the Riograndense Republic, 1836–1845"
  },
  "ro": {
   "file": "Flag of Romania.svg",
@@ -2151,6 +2207,38 @@
   "artist": "Uploaded by Dbenbenn ; edited by users such as Zscout370 , Jacobolus , Indolences , and Technion .",
   "what": "the United States, 50 stars (since 1960)"
  },
+ "us-1777": {
+  "file": "Flag of the United States (1777–1795).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1777%E2%80%931795).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jacobolus (SVG file)",
+  "what": "the United States, 13 stars (1777–1795)"
+ },
+ "us-1795": {
+  "file": "Flag of the United States (1795-1818).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1795-1818).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Created by jacobolus .",
+  "what": "the United States, 15 stars (1795–1818)"
+ },
+ "us-1818": {
+  "file": "Flag of the United States (1818–1819).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1818%E2%80%931819).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+  "what": "the United States, 20 stars (1818–1819)"
+ },
+ "us-1822": {
+  "file": "Flag of the United States (1822–1836).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1822%E2%80%931836).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
+  "what": "the United States, 24 stars (1822–1836)"
+ },
  "us-1837": {
   "file": "Flag of the United States (1837–1845).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1837%E2%80%931845).svg",
@@ -2198,6 +2286,22 @@
   "licence_url": "",
   "artist": "No machine-readable author provided. Jacobolus assumed (based on copyright claims).",
   "what": "the United States, 31 stars (1851–1858)"
+ },
+ "us-1861": {
+  "file": "Flag of the United States (1861–1863).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1861%E2%80%931863).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jacobolus (SVG)",
+  "what": "the United States, 34 stars (1861–1863)"
+ },
+ "us-1867": {
+  "file": "Flag of the United States (1867–1877).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_(1867%E2%80%931877).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Jacobolus",
+  "what": "the United States, 37 stars (1867–1877)"
  },
  "us-1896": {
   "file": "Flag of the United States (1896–1908).svg",
@@ -2294,6 +2398,14 @@
   "licence_url": "",
   "artist": "Himasaram",
   "what": "the Dutch East India Company (VOC), which ran the Cape 1652–1795"
+ },
+ "wic": {
+  "file": "Flag of the Dutch West India Company.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Dutch_West_India_Company.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Flag_of_the_Dutch_West_India_Company.png : * Flag_of_the_Netherlands.svg : Zscout370 derivative work: Fentener van Vlissingen ( talk ) derivative work: Mnmazur ",
+  "what": "the Dutch West India Company, which ran New Holland in Brazil 1630–1654"
  },
  "xk": {
   "file": "Flag of Kosovo.svg",

@@ -26,11 +26,18 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                  (keys of UNITS; "@" = its part's own unit), with PARTS = {}. Then SELF {part id: unit key}: the unit a part
                  is in today (its card has no note while all its sub-parts are in it), and sub_shapes(): {sub id: shape},
                  cut to the map's parts (tlkit.cut_subparts), for the borders between sub-parts (tlkit.near_borders)
+          LIT    True to colour the sub-parts on their own (New Zealand's, Brazil's): only those that change in a year are lit,
+                 not the whole part, and a part can be the country's in part (Mato Grosso's side of a captaincy's line). A tap on
+                 land that wasn't the country's then, or not yet a state, says what it was (js/timelines.js, groundCard); with
+                 GAINS {key: how land was gained} and that key as a sub-part's fourth value (the US's purchases), also how it
+                 was gained, and with BECAME ("A state from") the year it became one
   land:   PIECES  from tlkit.piece(...) (base=1: the country's own land, whose taps go to the map's part under it),
                  today() (a line: today's border), WHO / WHOSE ("Russia", "Russia's"), INTRO; and optionally PARTS, UNITS,
-                 PAIRS as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
+                 PAIRS (or SUBS, SELF, LIT) as for parts, to show the map's parts forming as well (Mexico's states), with UNFORMED the legend's
                  name for a part not yet formed ("Not yet a state"); WAS (year, name, its possessive) for a country
-                 that changed its name: the old one, before that year, in the cards and the legend (Siam until 1939).
+                 that changed its name: the old one, before that year, in the cards and the legend (Siam until 1939);
+                 OTHERS for a country that never held land beyond its map (the US): the legend's name for land not its own then
+                 RINGS {part: year} for small parts that weren't a place of their own before then (Canberra): no ring until it
                  A piece's "as" ("Run by Greece") words its card for land run but not made part of the country,
                  until its "as_to" year if it became part of the country later (Arica: held by Chile 1880, Chile's 1929);
                  the card lists each span it was held under what it was then ("A vassal state of Siam: 1867–1904").
@@ -174,7 +181,7 @@ def build(tid):
     d = {"id": tid, "title": m.TITLE, "kind": m.KIND, "map": m.MAP, "group": getattr(m, "GROUP", "country"),
          "subjects": list(getattr(m, "SUBJECTS", [])), "min": m.MIN, "max": m.MAX, "stops": stop_list(m),
          "credit": getattr(m, "CREDIT", "")}
-    for k in ("INTRO", "WHO", "WHOSE", "WAS", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX"):
+    for k in ("INTRO", "WHO", "WHOSE", "WAS", "NOTE", "SPEED", "TWO_LINE", "PREV", "NEXT", "UNFORMED", "BOX", "OTHERS", "GAINS", "BECAME", "RINGS"):
         if hasattr(m, k):
             d[k.lower()] = getattr(m, k)
     if hasattr(m, "TINTS"):
@@ -189,9 +196,12 @@ def build(tid):
         if hasattr(m, "LINES"):
             d["lines"] = [[a, b, g] for a, b, g in (m.LINES() if callable(m.LINES) else m.LINES)]
         if hasattr(m, "SUBS"):
-            d["subs"] = {sid: {"p": p, "n": n, "ch": [list(c) for c in ch]} for sid, (p, n, ch) in m.SUBS.items()}
+            d["subs"] = {sid: {"p": p, "n": n, "ch": [list(c) for c in ch], **({"g": g[0]} if g else {})} for sid, (p, n, ch, *g) in m.SUBS.items()}
             d["self"] = dict(m.SELF)
-            d["subpairs"] = tlkit.near_borders(m.sub_shapes())
+            S, near = m.sub_shapes(), {k: v for k, v in tlkit.map_parts(m.MAP).items() if k.startswith("T-")}
+            d["subpairs"] = tlkit.near_borders({**S, **near})  # (with the countries next door: their borders stay on)
+            if getattr(m, "LIT", False):
+                d["subshapes"] = tlkit.past_coast(S, near.values())
     if m.KIND != "parts":
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
@@ -229,7 +239,7 @@ def write(d):
 def source_keys(d):
     """tools/sources.py's keys for a timeline: the shapes its CREDIT names, and the facts and dates, which are the app's own
     (the flags, data/flags/hist/, are recorded by tools/fetch_hist_flags.py)"""
-    named = {"Natural Earth": "naturalearth", "world map": "naturalearth", "Cliopatria": "cliopatria", "geoBoundaries": "geoboundaries"}
+    named = {"Natural Earth": "naturalearth", "world map": "naturalearth", "Cliopatria": "cliopatria", "geoBoundaries": "geoboundaries", "LINZ": "linz"}
     return ["own"] + [k for w, k in named.items() if w in (d.get("credit") or "")]
 
 

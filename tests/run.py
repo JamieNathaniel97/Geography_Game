@@ -288,7 +288,7 @@ def main():
         for s in a.stories.split(","):  # (a page each)
             jobs += TIMINGS if s == "timing" else [(f"stories:{s}", "stories", {"only": s})]
     if a.timelines:
-        jobs.append((f"timelines:{a.timelines}", "timelines", {"only": a.timelines}))
+        jobs += [(f"timelines:{i}", "timelines", {"only": i}) for i in a.timelines.split(",")]  # (a page each)
     alone = lambda j: j[1] in ALONE or "timing" in j[2]
     if a.online and "quakes" not in names:
         names.append("quakes")

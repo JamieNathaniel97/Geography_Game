@@ -549,6 +549,18 @@ def near_borders(parts, eps=1e-5, tol=0.002, nd=3):
     return out
 
 
+def past_coast(parts, others=(), reach=0.1, nd=3):
+    """{id: geometry} of shapes that tile a map's land, each run a little out to sea (js/mapview.js, draw, cuts them to the coast it
+    has drawn, which is finer or coarser with the zoom) but not into another, or into `others` (the countries next door)"""
+    out = {}
+    for k, g in parts.items():
+        near = [h for h in [*(h for n, h in parts.items() if n != k), *others] if h.intersects(g.buffer(reach * 1.5))]
+        big = polygonal(union(g.buffer(reach, quad_segs=2).simplify(reach / 4), g).difference(union(*near)) if near else union(g.buffer(reach, quad_segs=2).simplify(reach / 4), g))
+        bits = [p for p in getattr(big, "geoms", [big]) if p.area > 1e-4]
+        out[k] = rounded(shapely.orient_polygons(shapely.MultiPolygon(bits) if len(bits) > 1 else bits[0], exterior_cw=True), nd)  # (d3's winding)
+    return out
+
+
 def shared_borders(parts, nd=3):
     """[[a, b, lines]] for every pair of parts that share a border (for a parts timeline on a map with no border pairs of
     its own: only the borders between parts in different units are drawn)."""

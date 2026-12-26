@@ -402,6 +402,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/au-1901.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/au.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/az-1918.webp": {
   "sources": [
    "commons"
@@ -486,7 +498,19 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/br-1822.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/br-1853.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/br-1889.webp": {
   "sources": [
    "commons"
   ],
@@ -1482,6 +1506,18 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/pt-1521.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/pt-1815.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/pt-1830.webp": {
   "sources": [
    "commons"
@@ -1531,6 +1567,12 @@
   "commercial": false
  },
  "data/flags/hist/rif.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/riograndense.webp": {
   "sources": [
    "commons"
   ],
@@ -1920,6 +1962,30 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/us-1777.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1795.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1818.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1822.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/us-1837.webp": {
   "sources": [
    "commons"
@@ -1951,6 +2017,18 @@
   "commercial": false
  },
  "data/flags/hist/us-1851.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1861.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/us-1867.webp": {
   "sources": [
    "commons"
   ],
@@ -2029,6 +2107,12 @@
   "commercial": false
  },
  "data/flags/hist/voc.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/wic.webp": {
   "sources": [
    "commons"
   ],
@@ -2528,6 +2612,8 @@
  },
  "data/timelines/br.json": {
   "sources": [
+   "geoboundaries",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -3341,6 +3427,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/nz.json": {
+  "sources": [
+   "linz",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ottomanempire.json": {
   "sources": [
    "cliopatria",
@@ -3765,6 +3859,7 @@
  },
  "data/timelines/us.json": {
   "sources": [
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -3773,6 +3868,12 @@
   "sources": [
    "cliopatria",
    "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ve.json": {
+  "sources": [
    "own"
   ],
   "commercial": false

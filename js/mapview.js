@@ -426,6 +426,7 @@
   const LINE_REACH = 16;                                           // px: how far from a river a tap still counts for it (the Rivers games)
   const WATER_REACH = 24, WATER_SURE = 20;                         // px: how far from a lake or strait a tap still counts for it, and for the one asked (see waterAt)
   const RING_MAX = 36;
+  const SPECK = 12;                                                 // px: a timeline's change smaller than this gets a ring
   const DSP_RING = 8, DSP_SEA_REACH = 16, SMALL_DSP = 10;           // px: a dispute's ring's radius; its reach over the sea; an area this small gets a ring                                              // px
   // ring diameter: 22 px when the country is a dot, growing to 36 px; the whole ring is the tap area
   const ringSize = px => Math.min(RING_MAX, Math.max(22, px * 1.5 + 18));
@@ -1164,8 +1165,9 @@
       this.frame = requestAnimationFrame(() => { this.frame = null; this.draw(); });
     }
     active(c) { return !this.opts.isActive || this.opts.isActive(c); }
-    // an airport's dot, when Location dots are off: only once it's been answered (or shown by the hint)
-    dotShown(c) { return !c.dot || !this.opts.dotShown || this.opts.dotShown(c); }
+    // an airport's dot, when Location dots are off: only once it's been answered (or shown by the hint); a small part's ring
+    // on a timeline: only once it was a place of its own
+    dotShown(c) { return !this.opts.dotShown || this.opts.dotShown(c); }
     // the Rivers games: the parts are lines, stroked in their state's colour (a water blue while open), not filled
     drawLineParts(ctx, k, pathOf) {
       const groups = new Map();
@@ -1509,6 +1511,9 @@
       const nice = v => { const p = Math.pow(10, Math.floor(Math.log10(v))); const m = v / p; return (m >= 5 ? 5 : m >= 2 ? 2 : 1) * p; };
       const kmPerPx = d3.geoDistance(a, b) * 6371 / want;
       if (!(kmPerPx > 0)) return;
+      // (across the edge of an inset, the US map's Alaska or Hawaii, the distance means nothing: the two halves differ, no bar)
+      const m = this.lonLatAt(x0 + want / 2, y), h1 = m ? d3.geoDistance(a, m) : 0, h2 = m ? d3.geoDistance(m, b) : 0;
+      const whole = Math.max(h1, h2) < 1.5 * Math.min(h1, h2);
       const km = nice(want * kmPerPx), mi = nice(want * kmPerPx / 1.609344);
       const wKm = km / kmPerPx, wMi = mi * 1.609344 / kmPerPx;
       const fmt = v => (v >= 1 ? v.toLocaleString("en-GB") : String(v));
@@ -1521,8 +1526,7 @@
         ctx.lineWidth = 3; ctx.strokeStyle = this.col.halo; ctx.strokeText(label, x0 + w + 5, yy - 1);
         ctx.fillStyle = this.col.fg; ctx.fillText(label, x0 + w + 5, yy - 1);
       };
-      bar(wKm, y - 13, `${fmt(km)} km`);
-      bar(wMi, y, `${fmt(mi)} mi`);
+      if (whole) { bar(wKm, y - 13, `${fmt(km)} km`); bar(wMi, y, `${fmt(mi)} mi`); }
       // each inset's own scale bar (fixed in map coordinates, so it zooms with the inset and stays right)
       const P = this.projection();
       let kmBar = null; // each inset's km bar, then its miles bar 12 px below it (in map units they crowd when zoomed out)
@@ -1626,7 +1630,7 @@
         for (const L of layers) {
           ctx.save(); side(L);
           const relief = this.terrain && this.relief && (this.wrap || this.style.fit);
-          const land = relief || this.wantLand ? new Path2D() : null; // (all the land drawn: the terrain is kept to it, and the time machine's states)
+          const land = relief || this.wantLand || this.marks ? new Path2D() : null; // (all the land drawn: the terrain is kept to it, and the time machine's states)
           const keep = p => { if (land) land.addPath(p); };
           L.groups.forEach((ps, c) => {
             ctx.fillStyle = c;
@@ -1638,6 +1642,12 @@
             else if (WF || cull) { const v = visible(WF ? ps : ps.flatMap(o => o.b ? o : P.pieces.features.get(o.f))); ctx.fill(v); if (seams) ctx.stroke(v); keep(v); }
             else ps.forEach(({ p }) => { ctx.fill(p); if (seams) ctx.stroke(p); keep(p); });
           });
+          if (this.marks) {
+            ctx.save(); ctx.clip(land);
+            // (land that wasn't its part's kind then, stroked too in its own colour: the part's would show along its edge)
+            this.marks.forEach(m => { const p = this.markPath(m); ctx.fillStyle = col[m.col]; ctx.fill(p); if (m.col !== "sel") { ctx.strokeStyle = col[m.col]; ctx.lineWidth = 1 / t.k; ctx.stroke(p); } });
+            ctx.restore();
+          }
           // the terrain, kept to the land as drawn: its shading comes from ETOPO's 1 km heights, and blurred or coarser than
           // the coast it spilled out to sea (jobs/align_disputes.md)
           if (relief) {
@@ -2003,6 +2013,23 @@
       this.dwin = { flat: this.flat, key, p };
       return p;
     }
+    // Pieces of a map's parts that a timeline colours on their own (js/timelines.js, marksAt: New Zealand's regions, cut along
+    // its old provinces; Brazil's states, cut along its first captaincies), rather than with the whole part. They reach out
+    // to sea, and draw() keeps them to the land it has drawn. `ms` = [{ col: a colour key, gs: geometries }, ...] or null.
+    setMarks(ms) { this.marks = ms && ms.length ? ms : null; this.requestDraw(); }
+    // what a timeline lights in a year, when all of it is too small to see (the Torres Strait Islands, joining Queensland): ringed
+    ringSpecks(ctx, proj) {
+      const m = this.marks && this.marks.find(q => q.specks); if (!m) return;
+      if (!m.box) m.box = m.gs.map(g => d3.geoBounds(g));
+      const at = m.box.map(([[w, s], [e, n]]) => { const a = proj([w, n]), b = proj([e, s]); return [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1]))]; });
+      if (at.some(q => q[2] >= SPECK)) return;
+      ctx.lineWidth = 2.5; ctx.strokeStyle = this.col.sel;
+      at.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 11, 0, 2 * Math.PI); ctx.stroke(); });
+    }
+    markPath(m) {
+      if (m.flat !== this.flat) { m.flat = this.flat; m.p = new Path2D(d3.geoPath(this.flat)({ type: "GeometryCollection", geometries: m.gs }) || ""); }
+      return m.p;
+    }
     // A history layer (a "land" timeline, js/timelines.js: Russia's): `h` = { fc, year, colourOf } or null. Each piece is
     // tinted by whether it was held in that year (strong), held earlier but lost (pale), or annexed later without
     // recognition, or only claimed (hatched); today's border is outlined to compare with. colourOf(f, year): a holder's
@@ -2332,6 +2359,7 @@
         if (d.c.dot) { ctx.globalAlpha = st ? 0.9 : 0.55; ctx.fillStyle = st ? col[st] : col.marker; ctx.fill(); ctx.globalAlpha = 1; } // an airport
         ctx.lineWidth = st ? 2.5 : 1.5; ctx.strokeStyle = st ? col[st] : col.marker; ctx.stroke();
       });
+      this.ringSpecks(ctx, proj);
       bubbles.forEach(b => {
         const sts = b.cl.members.map(c => this.opts.getState(c));
         const allGood = sts.every(s => s === "good");

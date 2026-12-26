@@ -40,6 +40,8 @@ SOURCES = {
                   "https://datacatalog.worldbank.org/public-licenses", "countries.json info"),
     "geoboundaries": ("geoBoundaries", "CC BY 4.0 / CC BY 3.0 IGO / ODbL (per country)", "free",
                       "Boundaries: geoBoundaries (per-map credit line)", "https://www.geoboundaries.org", "country maps"),
+    "linz": ("New Zealand Gazetteer (Toitū Te Whenua Land Information New Zealand)", "CC BY 4.0", "free",
+             "Old provincial borders' landmarks: New Zealand Gazetteer, LINZ (CC BY 4.0)", "https://gazetteer.linz.govt.nz", "New Zealand's timeline"),
     "osm": ("OpenStreetMap", "ODbL 1.0", "free", "© OpenStreetMap contributors (ODbL)",
             "https://www.openstreetmap.org/copyright", "several country maps, Ireland's counties"),
     "hcbp": ("Historic County Borders Project", "free with credit", "free",

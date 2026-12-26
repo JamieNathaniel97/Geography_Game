@@ -57,8 +57,10 @@ SETS = {
     "MHL": ("mh", ["ADM1", "ADM2"]), "FSM": ("fm", ["ADM1", "ADM2"]), "NRU": ("nr", ["ADM1", "ADM2"]), "PLW": ("pw", ["ADM1", "ADM2"]), "TUV": ("tv", ["ADM1", "ADM2"]),
     # the priority 3 country timelines (jobs/OVERNIGHT6.md T6): old provinces cut along today's municipalities and districts
     "SWE": ("se", ["ADM2"]), "DNK": ("dk", ["ADM2"]), "BGR": ("bg", ["ADM2"]), "ROU": ("ro", ["ADM2"]),
-    "CZE": ("cz", ["ADM2"]), "BEL": ("be", ["ADM3", "ADM4"]),
+    "CZE": ("cz", ["ADM2"]), "BEL": ("be", ["ADM3", "ADM4"]), "BRA": ("br", ["ADM2"]),
+    "FRA": ("fr", ["ADM5"]),  # (its communes; ADM4 is OpenStreetMap's, ODbL)
 }
+BIG = 40_000_000  # (larger than this: the simplified file)
 
 
 def get(url, tries=4):
@@ -69,6 +71,15 @@ def get(url, tries=4):
             print("   retry", str(e)[:80])
             time.sleep(10 * (a + 1))
     raise SystemExit("gave up: " + url)
+
+
+def size(url):
+    """a file's size in bytes, by its header (0: it doesn't say)"""
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA, method="HEAD"), timeout=60) as r:
+            return int(r.headers.get("Content-Length") or 0)
+    except Exception:
+        return 0
 
 
 def main(isos):
@@ -85,9 +96,10 @@ def main(isos):
             except SystemExit:
                 print(f"{iso} {adm}: not on geoBoundaries"); continue
             mj.write_text(json.dumps(meta, indent=1), encoding="utf8")
-            data = get(meta["gjDownloadURL"])
-            if len(data) > 40_000_000 and meta.get("simplifiedGeometryGeoJSON"):  # very large: the simplified file
-                data = get(meta["simplifiedGeometryGeoJSON"])
+            plain = meta.get("simplifiedGeometryGeoJSON")
+            data = b"" if plain and size(meta["gjDownloadURL"]) > BIG else get(meta["gjDownloadURL"])
+            if plain and (not data or len(data) > BIG):
+                data = get(plain)
             gj.write_bytes(data)
             n = len(json.loads(data)["features"])
             print(f"{iso} {adm}: {n} units, {len(data) // 1024} KB, year {meta.get('boundaryYearRepresented')}, "

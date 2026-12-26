@@ -80,6 +80,22 @@ T.run(async () => {
     for (let i = 0; i < d.length; i += 4) v.push(d[i] + d[i + 1] + d[i + 2]);
     return Math.max(...v) - Math.min(...v) > 40 ? "hatched" : "solid";
   };
+  // the pieces of parts that light up in year y (col: "sel"), or that aren't what the rest of their part is ("terr": not the
+  // country's; "unformed"), where a timeline gives them shapes of their own
+  const litAt = (y, col = "sel") => {
+    TL.bar.setYear(y);
+    const m = (GG.debug.main.marks || []).find(q => q.col === col), sh = TL.bar.data.subshapes;
+    return m ? Object.keys(sh).filter(s => m.gs.includes(sh[s])).sort().join(" ") : "";
+  };
+  // whether there's a border in year y between two such pieces (or a piece and the country next door, "T-PRY")
+  const borderAt = (y, a, b) => {
+    TL.bar.setYear(y);
+    const q = TL.bar.data.subpairs.find(r => (r[0] === a && r[1] === b) || (r[0] === b && r[1] === a)); if (!q) return "no pair";
+    const g = q[2], first = JSON.stringify(g.type === "LineString" ? g.coordinates : g.coordinates[0]);
+    return JSON.stringify(GG.debug.main.bordersOverride.coordinates).includes(first) ? "yes" : "no";
+  };
+  // the small parts with a ring round them in year y
+  const ringsAt = async y => { TL.bar.setYear(y); await T.W(300); return GG.debug.main.hits.rings.map(r => r.c.id).sort().join(" "); };
   // the flags beside the caption
   const flagsAt = y => (TL.bar.setYear(y), [...$("tlLabel").querySelectorAll("img")].map(i => i.getAttribute("src").split("/").pop()).join(" "));
   // the bar shows two lines of caption and cuts the rest (a flag is as wide as its picture, once it has loaded)
@@ -93,10 +109,137 @@ T.run(async () => {
     T.check(`every ${name} caption fits the bar`, !cut.length, `cut: ${cut.join(", ")}`);
   };
   const OWN = {
+    // the US's: its states, its land that wasn't one yet and the land that wasn't its own (two kinds, named in the key), by the
+    // treaties and purchases; land that another country claimed too, and the Confederate States, hatched
     us: async () => {
-      T.eq("US 1787", await label("us", 1787), "1787 3 states · Delaware, Pennsylvania, New Jersey joined");
-      TL.bar.setYear(1959); T.eq("US 1959", $("tlLabel").textContent, "1959 All 50 states · Alaska, Hawaii joined");
-      T.eq("US arrows", $("tlPrev").getAttribute("aria-label"), "Previous state to join");
+      T.eq("US 1803", await label("us", 1803), "1803 France sells Louisiana, doubling the US in size. Ohio is the 17th state"); await T.W(600);
+      T.eq("the US's legend", $("tlLegend").textContent, "ClaimedNot yet a stateNot yet US land");
+      const lit = litAt(1803).split(" ");
+      T.eq("US 1803: Louisiana and Ohio light up, not the rest of Colorado or Texas", ["AR", "CO", "CO-T", "CO-W", "IN", "MN", "MN-W", "OH", "TX"].filter(s => lit.includes(s)).join(" "), "AR CO MN-W OH");
+      T.eq("US 1848: the land from Mexico lights up, and Wisconsin", litAt(1848), "AZ CA CO-T CO-W KS-T NM NM-E NV OK-T UT WI WY-S WY-T");
+      T.eq("US 1800: a tap on Maine", await noteAt(1800, [-69, 45]), "Maine | In 1800: part of Massachusetts");
+      T.eq("US 1862: a tap on West Virginia", await noteAt(1862, [-80.5, 38.7]), "West Virginia | In 1862: part of Virginia");
+      T.eq("US 1800: a tap on Missouri, Spain's then", await cardAt(1800, [-92.5, 38.5]), "Missouri | Not part of the US in 1800");
+      T.eq("US 1849: a tap on Denver's land", await cardAt(1849, [-105, 39.8]), "Colorado | Not yet a state in 1849");
+      T.eq("US 1830: a tap on Missouri's north-west corner", await cardAt(1830, [-94.8, 40]), "Missouri | Not yet part of Missouri in 1830");
+      const co = await rowsAt(1849, [-105, 39.8]);
+      T.check("US 1849: its card says how it was gained, and the year it became a state", /Gained\s*from France, in 1803/.test(co) && /A state from\s*1876/.test(co), co.slice(0, 200));
+      T.eq("US 1820: a tap on Oregon", await cardAt(1820, [-120.5, 44]), "The Oregon Country | Claimed by Britain too in 1820");
+      T.eq("US 1820: Oregon, shared, is hatched", await drawnAt(1820, [-120.5, 44]), "hatched");
+      T.eq("US 1862: a tap on Georgia", await cardAt(1862, [-84, 33]), "The Confederate States | Claimed by the Confederacy in 1862");
+      T.eq("US: a border between Virginia and West Virginia in 1862 and 1863", [1862, 1863].map(y => borderAt(y, "VA", "WV")).join(" "), "no yes");
+      T.eq("the US's flags beside the captions", [1783, 1803, 1836, 1861, 1959].map(y => flagsAt(y) || "none").join(" "), "us-1777.webp none texas-1836.webp us-1861.webp us-1959.webp");
+      await fits("US");
+      TL.bar.setYear(2024); T.eq("US today", $("tlLabel").textContent, "Today Drag back through US history");
+      // (zoomed in, the foot of the map can run from the mainland into the Alaska or Hawaii inset, and a scale bar across that edge
+      // said 5,000 km)
+      {
+        const m = GG.debug.main, said = [], put = m.ctx.fillText;
+        m.fitBox([[-114, 37], [-109, 42]]); await T.W(1200);
+        m.ctx.fillText = function (s) { said.push(s); return put.apply(this, arguments); };
+        m.draw(); delete m.ctx.fillText;
+        const km = said.filter(s => / km$/.test(s)).map(s => +s.replace(/[^\d.]/g, ""));
+        T.check("US, zoomed in on Utah: no scale bar measured across an inset's edge", km.every(v => v <= 1000), said.join(", "));
+        m.fitBox([[-86, 31], [-81, 35]]); await T.W(1200); // (zoomed in, so that no state's border is within the strip looked at)
+        T.eq("US 1862 and 1866: Georgia is hatched, then not", `${await drawnAt(1862, [-83.4, 32.7])} ${await drawnAt(1866, [-83.4, 32.7])}`, "hatched solid");
+      }
+    },
+    // Brazil's: the captaincies of 1534, by Spain's line; its states cut along them, lit and greyed piece by piece; land that
+    // two countries claimed, and a rebel republic, hatched; Uruguay and French Guiana, held for a while
+    br: async () => {
+      T.eq("Brazil 1534", await label("br", 1534), "1534 On paper, Portugal grants 12 nobles strips of land, up to Spain's line"); await T.W(600);
+      T.eq("Brazil's legend in 1534 and 1850", [1534, 1850].map(y => (TL.bar.setYear(y), $("tlLegend").textContent)).join(" / "),
+        "Portuguese Brazil thenClaimedLost earlierNot yet a stateToday / Brazil thenClaimedLost earlierNot yet a stateToday");
+      const AMAZON = [-60, -3.1], PALMAS = [-52.5, -26.5], PAMPA = [-54, -30], AMAPA = [-51.5, 2], URUGUAY = [-56, -33];
+      T.eq("Brazil 1700: a tap on Amazonas", await cardAt(1700, AMAZON), "Amazonas | Not part of Portuguese Brazil in 1700");
+      const am = await rowsAt(1700, AMAZON);
+      T.check("Brazil 1700: its card says whose it was on paper, and how it was gained", /In 1700\s*land left to Spain by the Treaty of Tordesillas/.test(am) && /Gained\s*Portuguese settlers/.test(am), am.slice(0, 220));
+      T.eq("Brazil 1950: a tap on Roraima", await cardAt(1950, [-61, 2]), "Roraima | Not yet a state in 1950");
+      T.eq("Brazil 1550: a tap on Ceará", await noteAt(1550, [-38.5, -5]),
+        "Ceará | In 1550: the far west (Viçosa do Ceará) was in Fernando Álvares de Andrade's captaincy; the east (Aracati) in Rio Grande do Norte; the south (Crato) in Itamaracá");
+      T.eq("Brazil 1900: a tap on Tocantins", await noteAt(1900, [-48, -10]), "Tocantins | In 1900: part of Goiás");
+      T.check("Brazil 1534: the west of a state that the line cuts is grey", litAt(1534, "terr").split(" ").length > 3, litAt(1534, "terr"));
+      TL.bar.setYear(1943);
+      T.eq("Brazil 1943: Amapá, Roraima and Rondônia aren't states any more", ["BR-AP", "BR-RR", "BR-RO", "BR-AM"].filter(id => TL.bar.hides(GG.debug.geo.byIso[id])).join(" "), "BR-AP BR-RR BR-RO");
+      T.eq("Brazil 1890: a tap on Palmas", await cardAt(1890, PALMAS), "Palmas and Chapecó | Claimed by Argentina too in 1890");
+      T.eq("Brazil 1840: a tap on Rio Grande do Sul", await cardAt(1840, PAMPA), "Rio Grande do Sul | Claimed by rebels in 1840");
+      T.eq("Brazil 1840 and 1850: the rebels' republic is hatched, then not", `${await drawnAt(1840, PAMPA)} ${await drawnAt(1850, PAMPA)}`, "hatched solid");
+      T.eq("Brazil 1841: a tap on northern Amapá", await cardAt(1841, AMAPA), "Between the Oyapock and Araguari rivers | Claimed by Brazil in 1841");
+      T.eq("Brazil 1825: a tap on Uruguay", await cardAt(1825, URUGUAY), "Uruguay (the Cisplatina province) | Part of Brazil in 1825");
+      T.eq("Brazil 1850: a tap on Uruguay", await cardAt(1850, URUGUAY), "Uruguay (the Cisplatina province) | No longer Brazil's in 1850");
+      T.eq("Brazil 1812: a tap on French Guiana", await cardAt(1812, [-52.5, 4]), "French Guiana | Occupied in 1812");
+      T.eq("Brazil's flags beside the captions", [1534, 1630, 1815, 1822, 1836, 1889].map(flagsAt).join(" "), "pt-1521.webp wic.webp pt-1815.webp br-1822.webp riograndense.webp br-1889.webp");
+      await fits("Brazil"); TL.bar.setYear(2024);
+    },
+    // Australia's: New South Wales and the colonies cut out of it, the territories, and New Guinea, run until 1975
+    au: async () => {
+      T.eq("Australia 1863", await label("au", 1863), "1863 The far north goes to South Australia, as its Northern Territory"); await T.W(600);
+      T.eq("Australia's legend: no border of today's to compare with", $("tlLegend").textContent, "Australia thenLost earlierNot yet claimed by Britain");
+      T.eq("Australia 1788: New South Wales, up to 135° east", litAt(1788), "ACT JBT NSW NT-E NT-SE QLD QLD-N QLD-W SA TAS VIC");
+      T.eq("Australia 1825: 129° to 135° east, and Tasmania", litAt(1825), "NT NT-S SA-M SA-W TAS");
+      T.eq("Australia 1846, 1861, 1862 and 1863", [1846, 1861, 1862, 1863].map(y => litAt(y)).join(" / "), "NT NT-E NT-S NT-SE QLD-N QLD-W / SA-W / QLD-W / NT NT-E NT-S NT-SE");
+      T.eq("Australia: a border along 20° south in 1926, 1928 and 1932", [1926, 1928, 1932].map(y => borderAt(y, "NT", "NT-S")).join(" "), "no yes no");
+      T.eq("Australia: a border along 26° south in 1862, 1900 and 1911", [1862, 1900, 1911].map(y => borderAt(y, "NT-SE", "SA")).join(" "), "yes no yes");
+      const DARWIN = [133, -14], CANBERRA = [149.13, -35.3], PAPUA = [144, -7.3], GUINEA = [143, -4.5];
+      T.eq("Australia 1800: a tap on Western Australia", await cardAt(1800, [121, -25]), "Western Australia | Not yet claimed by Britain in 1800");
+      T.eq("Australia 1846: a tap on the Northern Territory", await noteAt(1846, DARWIN), "Northern Territory | In 1846: part of North Australia, a colony planned for convicts and soon cancelled");
+      T.eq("Australia 1870: a tap on the Northern Territory", await noteAt(1870, DARWIN), "Northern Territory | In 1870: part of the Province of South Australia");
+      T.eq("Australia 1950: a tap on the Northern Territory", await noteAt(1950, DARWIN), "Northern Territory | In 1950: the Northern Territory, run by the federal government");
+      T.eq("Australia 1990: a tap on the Northern Territory", await noteAt(1990, DARWIN), "Northern Territory | (no note)");
+      T.eq("Australia 1850: a tap on South Australia", await noteAt(1850, [130.5, -29]),
+        "South Australia | In 1850: the east (Adelaide) and the middle (Coober Pedy) were in the Province of South Australia; the far west in the Colony of New South Wales");
+      T.eq("Australia 1880: a tap on Victoria", await noteAt(1880, [145, -37]), "Victoria | In 1880: the Colony of Victoria");
+      T.eq("Australia: the small territories' rings in 1900, 1911, 1915 and today", [await ringsAt(1900), await ringsAt(1911), await ringsAt(1915), await ringsAt(2024)].join(" / "), " / AU-ACT / AU-ACT AU-JBT / AU-ACT AU-JBT");
+      T.eq("Australia 1920: a tap on Canberra", await noteAt(1920, CANBERRA), "Australian Capital Territory | In 1920: the Federal Capital Territory (the Australian Capital Territory from 1938)");
+      T.eq("Australia 1950: a tap on Papua", await cardAt(1950, PAPUA), "The Territory of Papua | Run by Australia in 1950");
+      T.eq("Australia 1980: a tap on Papua", await cardAt(1980, PAPUA), "The Territory of Papua | No longer run by Australia in 1980");
+      T.eq("Australia: northern New Guinea in 1913 and 1914", [1913, 1914].map(y => pieceAt(y, GUINEA)).join(" / "), "(none) / The Territory of New Guinea");
+      {
+        // (the Torres Strait Islands, too small to see on a phone: ringed in the years they join Queensland)
+        const m = GG.debug.main, want = d3.color(m.col.sel).rgb();
+        const ring = async y => {
+          TL.bar.setYear(y); await T.W(400);
+          const k = m.marks && m.marks.find(q => q.specks); if (!k) return "none";
+          const [[w, s], [e, n]] = d3.geoBounds(k.gs[0]), a = T.screenOf([w, n]), b = T.screenOf([e, s]), x = (a[0] + b[0]) / 2, z = (a[1] + b[1]) / 2;
+          if (Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])) >= 12) return "big enough to see"; // (on a wide screen)
+          const on = [...Array(16).keys()].filter(i => { const t = i * Math.PI / 8, d = m.ctx.getImageData(Math.round((x + 11 * Math.cos(t)) * m.dpr), Math.round((z + 11 * Math.sin(t)) * m.dpr), 1, 1).data; return Math.abs(d[0] - want.r) + Math.abs(d[1] - want.g) + Math.abs(d[2] - want.b) < 60; });
+          return on.length >= 12 ? "ringed" : `${on.length} of 16`;
+        };
+        const got = [await ring(1862), await ring(1872), await ring(1879), await ring(1880)];
+        T.check("Australia: the Torres Strait Islands are ringed in 1872 and 1879", got[0] !== "ringed" && got[3] === "none" && [got[1], got[2]].every(r => r === "ringed" || r === "big enough to see"), got.join(", "));
+      }
+      T.eq("Australia's flags beside the captions", [1788, 1825, 1901, 1911].map(flagsAt).join(" "), "gb-1707.webp uk.webp au-1901.webp au.webp");
+      await fits("Australia"); TL.bar.setYear(2024);
+    },
+    // New Zealand's: the provinces of 1853–1876, whose borders cut across today's regions
+    nz: async () => {
+      T.eq("New Zealand 1858", await label("nz", 1858), "1858 Hawke's Bay splits from Wellington"); await T.W(400);
+      T.eq("New Zealand 1858: only the old province lights up, not whole regions", litAt(1858), "HKB HKB-S MWT-HB");
+      T.eq("New Zealand 1861: the first Southland", litAt(1861), "STL");
+      T.eq("New Zealand: Canterbury and the West Coast in 1860 and 1868", [1860, 1868].map(y => borderAt(y, "CAN", "WTC")).join(" "), "no yes");
+      T.eq("New Zealand 1840: a tap on Auckland", await noteAt(1840, [174.8, -36.9]), "Auckland | In 1840: part of New South Wales, as all of New Zealand was at first");
+      T.eq("New Zealand 1858: a tap on Hawke's Bay", await noteAt(1858, [176.8, -39.6]),
+        "Hawke's Bay | In 1858: the middle (Napier) and the south were in Hawke's Bay Province; the north (Wairoa) in Auckland Province; the north-west hills in Wellington Province");
+      T.eq("New Zealand 1870: a tap on the West Coast", await noteAt(1870, [171.1, -42.8]),
+        "West Coast | In 1870: the south (Hokitika) was in the County of Westland; the north (Westport) in Nelson Province; the far south-west corner in Otago Province");
+      T.eq("New Zealand 1990: a tap on Marlborough", await noteAt(1990, [173.8, -41.6]), "Marlborough | In 1990: part of the Nelson-Marlborough Region");
+      {
+        const chat = GG.debug.geo.byIso["NZ-CIT"], open = y => { TL.bar.setYear(y); return [TL.bar.hides(chat) ? "not yet" : "in", TL.bar.isNew(chat) ? "lit" : ""].join(" ").trim(); };
+        T.eq("New Zealand: the Chatham Islands in 1841, 1842 and 1843", [1841, 1842, 1843].map(open).join(" / "), "not yet / in lit / in");
+      }
+      T.eq("New Zealand 1870: a tap on the Chathams", await noteAt(1870, [-176.5, -44]), "Chatham Islands | In 1870: no province");
+      await fits("New Zealand"); TL.bar.setYear(1992);
+    },
+    // Venezuela's: 11 provinces, 20 states, eight large ones, and the 20 again
+    ve: async () => {
+      T.eq("Venezuela 1881", await label("ve", 1881), "1881 The 20 states are merged into nine large ones, soon eight"); await T.W(400);
+      T.eq("Venezuela 1840: a tap on Amazonas", await noteAt(1840, [-66, 4]), "Amazonas | In 1840: part of Guayana Province");
+      T.eq("Venezuela 1863: a tap on Barinas", await noteAt(1863, [-70.2, 8.3]), "Barinas | In 1863: part of Zamora Province");
+      T.eq("Venezuela 1885: a tap on Mérida", await noteAt(1885, [-71.1, 8.5]), "Mérida | In 1885: part of Los Andes State");
+      T.eq("Venezuela 1895: a tap on the Orinoco delta", await noteAt(1895, [-61.5, 8.8]), "Delta Amacuro | In 1895: part of Bolívar State");
+      T.eq("Venezuela 1950: a tap on the coast by Caracas", await noteAt(1950, [-66.9, 10.58]), "La Guaira | In 1950: part of the Federal District");
+      T.eq("Venezuela 1998: a tap there", await noteAt(1998, [-66.9, 10.58]), "La Guaira | (no note)");
+      await fits("Venezuela"); TL.bar.setYear(1998);
     },
     ru: async () => {
       T.eq("Russia today", await label("ru", 2023), "Today Drag back through Russia's history");
@@ -816,7 +959,9 @@ T.run(async () => {
       // (as many as its data has not formed, or in another country, at the start: none in Nigeria's, all of whose
       // states began in its north or south)
       const unitAt = (ch, y) => { let u = null; for (const [a, v] of ch) { if (a <= y) u = v; else break; } return u; };
-      const expect = Object.values(t.parts).filter(ch => { const u = unitAt(ch, t.min); return u === null || u === "#sea" || u[0] === "~"; }).length;
+      const not = ch => { const u = unitAt(ch, t.min); return u === null || u === "#sea" || u[0] === "~"; }, subs = Object.values(t.subs || {});
+      const cut = [...new Set(subs.map(s => s.p))]; // (parts in pieces: not formed while none of their pieces is)
+      const expect = Object.values(t.parts).filter(not).length + cut.filter(p => subs.every(s => s.p !== p || not(s.ch))).length;
       T.check(`${it.id}: at ${t.min} the parts not formed yet can't be tapped`, notYet.length === expect && notYet.every(c => !GG.debug.main.opts.isOpen(c)), `${notYet.length} hidden, ${expect} expected`);
       TL.bar.setYear(t.max);
       T.check(`${it.id}: at ${t.max} every part is open again`, geo.countries.every(c => !TL.bar.hides(c)));

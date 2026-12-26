@@ -2675,6 +2675,8 @@
       // (the country's own land, on a timeline that shows its parts forming: the part's own card, with its state then)
       if (f && !(f.properties.base && TLB.partsOn())) { TLB.historyCard(f); return true; }
     }
+    // land that wasn't the country's yet, or not yet a state, in the year a timeline shows: what it was then
+    if (view === main && TLB.on && TLB.groundCard(main.lonLatAt(x, y))) return true;
     if (!S.magnify || view !== main) return false;
     const ll = main.lonLatAt(x, y);
     setMag(false);
@@ -3751,7 +3753,7 @@
         redraw(); return true;
       },
       isTarget: c => c === target, isActive: inRegion, isOpen, showCapital, tlFill: c => TLB.fill(c),
-      dotShown: c => S.apDots || finished || !!state[c.iso] || apShown.has(c) });
+      dotShown: c => (c.dot ? S.apDots || finished || !!state[c.iso] || apShown.has(c) : !TLB.ringless(c)) });
     main.lookAt(15, 25, 120, false);
     TLB.init({ main, geo: () => geo, mapKey: () => S.data, redraw, hideCard: hideLearnCard, esc, simpleCard });
     GG.Earth.init({ card: earthCard, cardMore: text => earthCardMore(text), hideCard: hideLearnCard, toast, setBorders });

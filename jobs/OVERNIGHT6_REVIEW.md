@@ -850,6 +850,13 @@ batches, by searching the articles for each fact; not every word on every holder
   - **Not told, for want of room:** the promise Britain also made to Arab leaders (it's on a card), the killings at Deir Yassin and of the Hadassah convoy (1948), Rafah and Khan Yunis (1956), the Munich attack (1972), Sabra and Shatila (1982), Hebron (1994), and Rabin's murder (1995).
 - **Cyprus:** both sides' dead in 1963–1964 ("364 Turkish and 174 Greek Cypriots are killed"); 1974 ("On 20 July Turkey invades: to protect the Turkish Cypriots, it says"; "About 150,000 Greek Cypriots flee to the south or are driven out"). The north is hatched:
   "held by Turkey's army; claimed by Cyprus" until 1983, then "The Turkish Republic of Northern Cyprus (recognised only by Turkey); claimed by Cyprus". It has no flag of its own here.
+- **New Zealand:** "Māori chiefs sign a treaty with Britain at Waitangi; its two texts differ" (1840), and "After a war in the Waikato, the government seizes vast areas of Māori land" (1865).
+- **The United States:** "A law to move Native peoples beyond the Mississippi: thousands die on the way" (1830); "Civil War: 11 southern states leave, to keep slavery" (1861), with those states hatched, "Claimed by the Confederacy";
+  "The US annexes Hawaii, five years after helping to overthrow its queen" (1898); "Oklahoma, much of it once promised to Native peoples" (1907). Every card of land that wasn't yet a state ends: "Whatever the treaties said, much of the
+  land was still its Native peoples'."
+- **Brazil:** the captaincies of 1534 are "on paper", and its cards say that "much of the land was still its Indigenous peoples'". Slavery is in two captions (1850, 1889).
+- **Australia:** "Britain claims the east as New South Wales" (1788); the key says "Not yet claimed by Britain"; and its cards, New Guinea's too, end: "These borders were drawn on paper, without asking the peoples who already lived there."
+- **Venezuela:** its claim to Guyana's Essequibo isn't in the timeline, which only follows its own states. The game's dispute layer shows it, as before.
 
 ## Decisions to check
 
@@ -3257,3 +3264,23 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **The coast tool** (`tools/storycoast.py`) took the Gaza Strip for an island and widened it over its neighbours, so its hatching ran some 5 km into Egypt and Israel. The live Egypt story has this too; it's fixed on this branch.
   - **Natural Earth's maps** leave East Jerusalem out of the West Bank, and draw Shusha's district over the town of Lachin. Both are put right in the stories. The game's own dispute map still has the town of Shusha inside Karabakh's land of 2020–2023.
   - A story's card no longer says the same name twice running ("Israel, by 1948; Israel, by 1949").
+- **26 to 30:** New Zealand's regions (1840–1992) and Venezuela's states (1830–1998), both new, and the three that were there already, made much fuller: Brazil, the United States and Australia, each on its own map.
+- **New in the player, for these** (`js/timelines.js`, `js/mapview.js`, `js/app.js`):
+  - **Part of a state can change on its own.** Old borders cut across today's states, so a state can be half in one colony and half in another, half grey, or lit up in one corner only. Its card says which end was where.
+  - **Land that wasn't a state yet can be tapped:** its card says whose it was, how it was gained, and the year it became a state.
+  - **Changes too small to see on a phone get a ring** (the Torres Strait Islands), and a small territory has none before it existed (Canberra).
+  - **The key names only what's on the map.** For the US that's "Claimed", "Not yet a state" and "Not yet US land".
+- **A fault on the live map, fixed here:** zoomed in on the US, the scale bar could say "5,000 km", because it was measured across the edge of the Alaska or Hawaii box.
+- **Decisions to check, 26 to 30:**
+  - **The US starts in 1783**, not 1787, so that the treaties and purchases can be seen: Louisiana 1803, Florida 1821, Texas 1845, Oregon 1846, Mexico's north 1848, Gadsden 1853, Alaska 1867, Hawaii 1898. The first 13 count as states from 1783, and light up again in
+    the year each accepted the constitution. The old caption "3 states · Delaware, Pennsylvania, New Jersey joined" is gone. *Alternative:* the old one, states only, from 1787.
+  - **Texas's claims of 1845–1848 are hatched**, as Mexico held most of that land. Many maps give Texas all of it at once.
+  - **Purchases are dated by the year they were signed** (Gadsden: 30 December 1853), as Mexico's timeline already does. My areas are within 4% of the official ones, except Gadsden's (I follow Mexico's line, which gives it more).
+  - **The US's territories (Dakota, Utah...) and its islands overseas aren't drawn.** The caption of 1836 calls Arkansas the 25th state, and so on, so the count is still there.
+  - **Brazil starts in 1534**, with the captaincies as a historian redrew them in 2013 (J. P. Cintra), which differ from the ones in most schoolbooks: the northern strips run north to south.
+  - **Brazil's rebel republic of 1836–1845 is hatched, not lost,** as it never held Porto Alegre or the port of Rio Grande.
+  - **Brazil, dates that sources give differently:** Santa Catarina's captaincy 1738 (its card says 1821, when it became a province), and Porto Velho in Amazonas until 1943.
+  - **New Zealand's provinces** follow the borders in the government's own gazettes of 1848 to 1861. They're within 6% of the official areas, but for Taranaki (14% more than the old book gives, as its inland border had hardly been surveyed).
+  - **Venezuela's states come back in 1899,** after the "eight large states" of 1881. The smallest federal territories (Colón, Goajira and others) aren't drawn.
+  - **Australia:** New South Wales once had two thirds of the map, and the other colonies were cut out of it. New Guinea's south-east (1902) and north-east (1914) are shown until 1975, as "Run by Australia". North Australia, a colony planned in 1846, is shown for that year only.
+    *Alternative:* the old one, each state filling in as it was founded.

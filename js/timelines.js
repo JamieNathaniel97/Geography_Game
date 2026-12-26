@@ -117,7 +117,7 @@
   // a land timeline's wider view (its "box": Bolivia's lost coast, Acre and the Chaco lie off Bolivia's own map): the
   // crop it set on the map (so the map can zoom out that far), and whether it has zoomed out to it yet
   let boxCrop = null, boxFitted = false, stepSeq = 0;
-  const borderCache = new Map();
+  const borderCache = new Map(), markCache = new Map();
   const changesOf = c => (T && T.parts && c ? T.parts[c.id] || T.parts[c.iso] : undefined);
   // a part made of sub-parts that moved between units on their own (the Philippines' regions, whose provinces moved
   // between regions): its sub-parts' ids, or null. T.subs = {id: {p: part id, n: name, ch: [[year, unit], ...]}}
@@ -161,6 +161,7 @@
     let base;
     if (T.subpairs) { // (sub-parts: the borders between sub-parts in different units, which include the parts' own)
       const uk = id => {
+        if (/^T-/.test(id)) return id; // (a country next door: its borders stay)
         const s = T.subs[id]; if (!s) return unitKey(geo.byIso[id], y);
         const u = unitAt(s.ch, y); return u === "@" ? "@" + s.p : u;
       };
@@ -171,6 +172,27 @@
       base = { type: "MultiLineString", coordinates: T.pairs.filter(([a, b]) => test(by(a), by(b))).flatMap(([, , g]) => lineCoords(g)) };
     } else return null;
     return extra.length ? { type: "MultiLineString", coordinates: lineCoords(base).concat(extra) } : base;
+  }
+  // the sub-parts coloured on their own in year y, where a timeline gives their shapes (New Zealand's regions, Brazil's
+  // states): those that weren't what the rest of their part was (Mato Grosso's side of a captaincy's line, in 1534:
+  // "other", and the state is "formed"), then, lit, those that joined a unit that year, or became the country's though not yet
+  // a state (the Louisiana Purchase, in 1803). For main.setMarks
+  const GROUND = { other: "terr", unformed: "unformed", sea: "sea" };
+  // whether a sub-part became the country's in year y, but not yet a state of its own (or part of one)
+  const gained = (s, y) => { const ch = T.subs[s].ch, i = ch.findIndex(([a]) => a === y); return i > 0 && kindOf(ch[i][1]) === "unformed" && kindOf(ch[i - 1][1]) === "other"; };
+  function marksAt(y) {
+    if (!T.subshapes || y >= T.max) return null;
+    if (!markCache.has(y)) {
+      const by = {}, put = (col, s) => (by[col] = by[col] || []).push(T.subshapes[s]), of = p => kindOf(unitAt(T.subs[p].ch, y));
+      const lit = []; // (the pieces of parts that change on their own: the map rings them when they're all too small to see)
+      Object.values(T.subsBy).forEach(subs => {
+        const all = subs.map(of), part = all.includes("formed") ? "formed" : all[0];
+        subs.forEach((s, i) => { if (all[i] !== part) put(GROUND[all[i]], s); });
+        subs.forEach((s, i) => { if (all[i] === "formed" ? T.subs[s].ch.some(([a]) => a === y) : gained(s, y)) { put("sel", s); lit.push(subs.length > 1); } });
+      });
+      markCache.set(y, Object.keys(by).sort((a, b) => (a === "sel") - (b === "sel")).map(col => ({ col, gs: by[col], specks: col === "sel" && lit.every(Boolean) })));
+    }
+    return markCache.get(y);
   }
   // a stop's flags, dated and in context: the flags of that year's changes (in its own year only)
   const flagsOf = (stop, y) => (stop && stop.y === y && stop.f ? stop.f.map(([k, n]) => `<img class="stflag" src="data/flags/hist/${api.esc(k)}.webp" alt="Flag of ${api.esc(n)}" title="Flag of ${api.esc(n)}">`).join("") : "");
@@ -215,6 +237,7 @@
       if (T.parts) { // its parts forming, as a parts timeline shows them
         if (today) main.setBordersOverride(null);
         else { if (!borderCache.has(y)) borderCache.set(y, bordersAt(y)); main.setBordersOverride(borderCache.get(y)); }
+        main.setMarks(marksAt(y));
         api.redraw();
       }
       if (!today) api.hideCard();
@@ -227,6 +250,7 @@
       if (!borderCache.has(y)) borderCache.set(y, bordersAt(y));
       main.setBordersOverride(borderCache.get(y));
     }
+    main.setMarks(marksAt(y));
     api.redraw();
   }
   // ---------- moving on (Play and ‹ ›): the land that changes spreads or shrinks from the year shown to the next ----------
@@ -241,11 +265,18 @@
       F.forEach(f => { const a = st(f, y0), b = st(f, y1); if (a === b) return; const k = b ? "g" + b : "l" + a; if (!by.has(k)) by.set(k, []); by.get(k).push(f); });
       by.forEach((to, k) => { const own = k.slice(1); if (k[0] === "g") gain.push({ to, from: F.filter(f => st(f, y0) === own) }); else loss.push({ to, from: F.filter(f => st(f, y1) === own) }); });
     }
-    if (T.parts) {
-      const A = main.geo.f50.filter(f => f.c && changesOf(f.c)), on = y => A.filter(f => done(y) || stateOf(f.c, y) === "formed");
+    if (T.parts) { // (sub-parts by their own shapes, where the timeline has them)
+      const A = T.subshapes ? Object.keys(T.subs) : main.geo.f50.filter(f => f.c && changesOf(f.c)), kind = (a, y) => (T.subshapes ? kindOf(unitAt(T.subs[a].ch, y)) : stateOf(a.c, y));
+      const on = y => A.filter(a => done(y) || kind(a, y) === "formed"), shapes = as => (T.subshapes ? as.map(a => T.subshapes[a]) : as);
       const was = on(y0), is = on(y1), born = is.filter(f => !was.includes(f)), gone = was.filter(f => !is.includes(f));
-      if (born.length && born.length < A.length) gain.push({ to: born, from: was });
-      if (gone.length && !done(y0)) loss.push({ to: gone, from: is });
+      if (born.length && born.length < A.length) gain.push({ to: shapes(born), from: shapes(was) });
+      if (gone.length && !done(y0)) loss.push({ to: shapes(gone), from: shapes(is) });
+      if (T.subshapes && !done(y0) && !done(y1)) { // (land that became the country's, but not yet a state: from all that was its own)
+        const own = (a, y) => ["formed", "unformed"].includes(kind(a, y)), joins = (a, b) => A.filter(s => kind(s, a) === "other" && kind(s, b) === "unformed");
+        const got = joins(y0, y1), left = joins(y1, y0);
+        if (got.length) gain.push({ to: shapes(got), from: shapes(A.filter(a => own(a, y0))) });
+        if (left.length) loss.push({ to: shapes(left), from: shapes(A.filter(a => own(a, y1))) });
+      }
     }
     return { gain, loss };
   }
@@ -278,19 +309,23 @@
     // (land it only claimed: hatched)
     const claim = T.pieces && T.pieces.features.some(f => f.properties.held.some(([a]) => GG.claimedIn(f, a))) ? '<span><i class="claim"></i>Claimed</span>' : "";
     const who = whoIn(y) || (H[keys[0]] || {}).n || "", lost = '<span><i class="lost"></i>Lost earlier</span>';
+    const now = T.today ? '<span><i class="now"></i>Today</span>' : ""; // (its border, dashed: not for Australia, all of an island)
     const key = h => `<span><i style="background:${h.col}"></i>${api.esc(h.n)}</span>`, tints = Object.values(T.tints || {}).map(key).join("");
-    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span>${tints}${claim}${lost}${unf}${sea}<span><i class="now"></i>Today</span>`;
-    return keys.map(k => key(H[k])).join("") + claim + (T.pieces.features.some(f => f.properties.held.every(h => h[1] !== null)) ? lost : "") + '<span><i class="now"></i>Today</span>';
+    // (a country that never held land beyond today's borders, the US on its own map: nothing in the history colour, no old
+    // border to compare; the land that wasn't its own yet is named instead, T.others)
+    if (T.others) return `${claim}${unf}<span><i class="oth"></i>${api.esc(T.others)}</span>${sea}`;
+    if (keys.length <= 1) return `<span><i></i>${api.esc(who.charAt(0).toUpperCase() + who.slice(1))} then</span>${tints}${claim}${lost}${unf}${sea}${now}`;
+    return keys.map(k => key(H[k])).join("") + claim + (T.pieces.features.some(f => f.properties.held.every(h => h[1] !== null)) ? lost : "") + now;
   }
   function close() {
     stopTimer();
     $("timeline").hidden = true;
     $("tlLegend").hidden = true;
     $("mapwrap").classList.remove("hastl");
-    if (api && T) { api.main.setBordersOverride(null); api.main.setHistory(null); }
+    if (api && T) { api.main.setBordersOverride(null); api.main.setHistory(null); api.main.setMarks(null); }
     if (api && boxCrop && api.main.crop === boxCrop) api.main.setCrop(null); // (unless a game has set its own since)
     boxCrop = null; boxFitted = false;
-    T = null; histFC = null; year = 0; borderCache.clear();
+    T = null; histFC = null; year = 0; borderCache.clear(); markCache.clear();
   }
   async function openFor(map) {
     const seq = ++openSeq;
@@ -367,6 +402,24 @@
       note: T.note || "",
     });
   }
+  // a tap on land that wasn't the country's in the year shown, or wasn't a state yet, on a timeline that colours its sub-parts
+  // on their own: what it was then, and how it was gained (T.gains, for the sub-parts that name one: the US's purchases)
+  function groundCard(ll) {
+    if (!partsOn() || !T.subshapes || !ll) return false;
+    const y = year, id = Object.keys(T.subs).find(s => kindOf(unitAt(T.subs[s].ch, y)) !== "formed" && d3.geoContains(T.subshapes[s], ll));
+    if (!id) return false;
+    const s = T.subs[id], u = unitAt(s.ch, y), c = api.geo().byIso[s.p] || { name: s.n }, [last] = s.ch[s.ch.length - 1], all = T.subsBy[s.p];
+    // (a corner added to a state that was there already: Missouri's north-west)
+    const joins = all.some(k => { const ch = T.subs[k].ch; return ch[ch.length - 1][0] < last; }), there = stateOf(c, y) === "formed";
+    api.simpleCard({
+      name: c.name,
+      sub: kindOf(u) === "other" ? `Not part of ${whoIn(y) || "the country"} in ${y}` : there ? `Not yet part of ${c.name} in ${y}` : `${T.unformed || "Not yet formed"} in ${y}`,
+      rows: [["Here", all.length < 2 ? "" : s.n], [`In ${y}`, kindOf(u) === "other" ? unitName(u) : ""], ["Gained", (T.gains || {})[s.g] || ""],
+        [joins ? `Part of ${c.name} from` : T.became || "", T.became && last > y ? `${last}` : ""]],
+      note: T.note || "",
+    });
+    return true;
+  }
   // the unformed text, for a card's note: it keeps its capitals after the first letter ("outside the colonies and Boer
   // republics")
   const unformedText = () => { const unf = T.unformed || "Not yet formed"; return unf[0].toLowerCase() + unf.slice(1); };
@@ -389,7 +442,11 @@
     }
     if (!groups.size) return "";
     const [[k0, n0]] = groups;
-    if (groups.size === 1 && n0.length === subs.length) return unitWhat(k0, false);
+    if (groups.size === 1 && n0.length === subs.length) {
+      // (all of it, and nothing else: an older form of its own, as Canberra's Federal Capital Territory was; not "part of" it)
+      const p = T.subs[subs[0]].p, unit = s => { const u = unitAt(s.ch, year); return u === "@" ? (T.self || {})[s.p] : u; };
+      return kindOf(k0) === "formed" && !Object.values(T.subs).some(s => s.p !== p && unit(s) === k0) ? unitName(k0) : unitWhat(k0, false);
+    }
     return [...groups].map(([k, ns], i) => {
       ns.sort((a, b) => a.localeCompare(b));
       const where = k === null ? unformedText() : k === "#sea" ? "under the sea" : `in ${unitName(k)}`;
@@ -445,17 +502,22 @@
     partsOn,
     // a part not yet formed (or another country's, or under the sea) in the year shown: not part of the game's region
     hides: c => partsOn() && stateOf(c) !== "formed",
+    // a small part before it was a place of its own (Canberra, in New South Wales until 1911): no ring round it yet
+    ringless: c => partsOn() && !!T.rings && year < (T.rings[c.id] || 0),
     // a part that changed in the year shown (highlighted), and is a part of the country in it (not one that left it, or
     // became a territory: Mexico's)
     isNew: c => {
       if (!partsOn()) return false;
       const subs = subsOf(c);
-      if (subs) return subs.some(s => T.subs[s].ch.some(([a]) => a === year)) && stateOf(c) === "formed";
+      if (subs) { // (with shapes of their own, setYear lights the sub-parts: the whole part only when all of them change)
+        const now = s => T.subs[s].ch.some(([a]) => a === year);
+        return (T.subshapes ? subs.every(now) : subs.some(now)) && stateOf(c) === "formed";
+      }
       const ch = changesOf(c); return !!ch && ch.some(([a]) => a === year) && stateOf(c) === "formed";
     },
     // the colour key a part is drawn in, or null for its usual one
     fill: c => { if (!partsOn()) return null; const s = stateOf(c); return s === "unformed" ? "unformed" : s === "other" ? "terr" : s === "sea" ? "sea" : null; },
-    historyCard, cardNote, setYear: y => T && setYear(y), stepYears: () => (T ? stepYears() : []),
+    historyCard, groundCard, cardNote, setYear: y => T && setYear(y), stepYears: () => (T ? stepYears() : []),
   };
 
   // ====================================================================================================================
