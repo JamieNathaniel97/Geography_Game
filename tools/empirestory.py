@@ -112,7 +112,8 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
             if x:
                 held.append([ys[i], None, x])
                 name = holders[x].get("short") or holders[x]["n"]
-                words.append(f"{name}, {'from' if i == 0 else 'by'} {year_text(ys[i])}")
+                if name != (was and (holders[was].get("short") or holders[was]["n"])):  # (not "Israel, by 1948; Israel, by 1949")
+                    words.append(f"{name}, {'from' if i == 0 else 'by'} {year_text(ys[i])}")
             else:
                 words.append(f"lost by {year_text(ys[i])}")
             was = x

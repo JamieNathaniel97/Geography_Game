@@ -79,6 +79,14 @@
   "artist": "F l a n k e r",
   "what": "Albania under Italian rule, 1939–1943"
  },
+ "alash": {
+  "file": "Flag of Alash Autonomy.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Alash_Autonomy.svg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "People's council of Alash-Orda",
+  "what": "the Kazakhs' Alash Autonomy, 1917–1920"
+ },
  "am": {
   "file": "Flag of Armenia.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg",
@@ -94,6 +102,14 @@
   "licence_url": "",
   "artist": "Original: Stepan Malkhasyants Vector: Aivazovsky",
   "what": "the First Republic of Armenia, 1918–1920"
+ },
+ "am-1952": {
+  "file": "Flag of the Armenian Soviet Socialist Republic (1952–1990).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Armenian_Soviet_Socialist_Republic_(1952%E2%80%931990).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Aivazovsky and others",
+  "what": "Soviet Armenia, 1952–1990"
  },
  "ar-1861": {
   "file": "Flag of Argentina (1818–1819, 1820–1829, 1861–2010).svg",
@@ -118,6 +134,22 @@
   "licence_url": "",
   "artist": "SKopp and others",
   "what": "Azerbaijan, since 1991 (1918–1920, and the Azerbaijani SSR's last year)"
+ },
+ "az-1918": {
+  "file": "Flag of the Democratic Republic of Azerbaijan (1918).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_Azerbaijan_(1918).svg",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Zscout370",
+  "what": "Azerbaijan, June to November 1918"
+ },
+ "az-1952": {
+  "file": "Flag of the Azerbaijan Soviet Socialist Republic (1952–1991).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Azerbaijan_Soviet_Socialist_Republic_(1952%E2%80%931991).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "Soviet Azerbaijan, 1952–1991"
  },
  "ba": {
   "file": "Flag of Bosnia and Herzegovina.svg",
@@ -214,6 +246,14 @@
   "licence_url": "",
   "artist": "This vector image includes elements that have been taken or adapted from this file:",
   "what": "the Empire of Brazil, 1853–1889"
+ },
+ "bukhara": {
+  "file": "Flag of Emirate of Bukhara-Buxoro Amirligi Bayrog'i.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Emirate_of_Bukhara-Buxoro_Amirligi_Bayrog%27i.svg",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "CentralAsianEditor , Fish bowl",
+  "what": "the Emirate of Bukhara, until 1920 (from a book of 1929)"
  },
  "bukhara-psr": {
   "file": "Flag of the Bukharan People's Soviet Republic.svg",
@@ -358,6 +398,22 @@
   "licence_url": "",
   "artist": "Vectorization: Froztbyte",
   "what": "the Cretan State, 1898–1913"
+ },
+ "cy-1922": {
+  "file": "Flag of Cyprus (1922–1960).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus_(1922%E2%80%931960).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Shandris",
+  "what": "the British colony of Cyprus, 1922–1960"
+ },
+ "cy-1960": {
+  "file": "Flag of Cyprus (1960–2006).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus_(1960%E2%80%932006).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "User:Vzb83",
+  "what": "the Republic of Cyprus, 1960–2006 (today's is the same design, a little redrawn)"
  },
  "cyrenaica": {
   "file": "Flag of Cyrenaica.svg",
@@ -663,6 +719,22 @@
   "artist": "Deutsche Demokratische Republik Flaggenentwurf: Fritz Behrendt",
   "what": "East Germany, 1959–1990: hammer, compass and wreath"
  },
+ "ge": {
+  "file": "Flag of Georgia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Last update by MapGrid SKopp",
+  "what": "Georgia, since 2004"
+ },
+ "ge-1951": {
+  "file": "Flag of the Georgian Soviet Socialist Republic (1951–1990).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Georgian_Soviet_Socialist_Republic_(1951%E2%80%931990).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Dbenbenn , Nokka",
+  "what": "Soviet Georgia, 1951–1990"
+ },
  "ge-1990": {
   "file": "Flag of Georgia (1990–2004).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Georgia_(1990%E2%80%932004).svg",
@@ -839,6 +911,14 @@
   "artist": "F l a n k e r",
   "what": "the Kingdom of Sardinia from 1851, then the Kingdom of Italy, 1861–1946"
  },
+ "jo": {
+  "file": "Flag of Jordan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Jordan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown",
+  "what": "Jordan (Transjordan until 1949), since 1928"
+ },
  "jp-1870": {
   "file": "Flag of Japan (1870–1999).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Japan_(1870%E2%80%931999).svg",
@@ -863,6 +943,54 @@
   "artist": "Vectorized by Lexicon (2006-10-02) and User:Froztbyte (2010-01-25)",
   "what": "the breakaway State of Katanga, 1960–1963"
  },
+ "kg-1936": {
+  "file": "Flag of the Kirghiz Soviet Socialist Republic (1936–1940).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1936%E2%80%931940).svg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Phil Chekhov",
+  "what": "Soviet Kyrgyzstan, 1936–1940"
+ },
+ "kg-1952": {
+  "file": "Flag of the Kirghiz Soviet Socialist Republic (1952–1991); Flag of Kyrgyzstan (1991–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kirghiz_Soviet_Socialist_Republic_(1952%E2%80%931991);_Flag_of_Kyrgyzstan_(1991%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "Kyrgyzstan, 1952–1992"
+ },
+ "kg-1992": {
+  "file": "Flag of Kyrgyzstan (1992–2023).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan_(1992%E2%80%932023).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Э. Айдарбеков, Б. Жайчыбеков, С. Иптаров, Ж. Матаев, М. Сыдыков",
+  "what": "Kyrgyzstan, 1992–2023"
+ },
+ "khiva": {
+  "file": "Flag of the Khanate of Khiva.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Khanate_of_Khiva.svg",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "artist": "Samhanin",
+  "what": "the Khanate of Khiva, until 1920 (from a flag in Khiva's museum)"
+ },
+ "khorezm-psr": {
+  "file": "Flag of Khiva 1920-1923.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Khiva_1920-1923.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Aivazovsky~commonswiki",
+  "what": "the Khorezm People's Soviet Republic, 1922–1923"
+ },
+ "kokand-1917": {
+  "file": "Flag of the Turkestan (Kokand) Autonomy.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkestan_(Kokand)_Autonomy.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Turkestan Autonomy",
+  "what": "the Turkestan Autonomy, based in Kokand, 1917–1918"
+ },
  "korea-1899": {
   "file": "Flag of Korea (1899).svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Korea_(1899).svg",
@@ -886,6 +1014,38 @@
   "licence_url": "",
   "artist": "Xfigpower",
   "what": "South Korea, 1949–1984 (the Taegukgi as standardised in October 1949)"
+ },
+ "kz": {
+  "file": "Flag of Kazakhstan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kazakhstan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Shaken Niyazbekop",
+  "what": "Kazakhstan, since 1992"
+ },
+ "kz-1920": {
+  "file": "Flag of The Kazakh Autonomous Socialist Soviet Republic (1920-36).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_The_Kazakh_Autonomous_Socialist_Soviet_Republic_(1920-36).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Tohaomg",
+  "what": "the Kazakhs' republic inside Soviet Russia, 1920–1936"
+ },
+ "kz-1937": {
+  "file": "Flag of the Kazakh Soviet Socialist Republic (1937–1940).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kazakh_Soviet_Socialist_Republic_(1937%E2%80%931940).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Wassily assumed (based on copyright claims).",
+  "what": "Soviet Kazakhstan, 1937–1940"
+ },
+ "kz-1953": {
+  "file": "Flag of the Kazakh Soviet Socialist Republic (1953–1991); Flag of Kazakhstan (1991–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Kazakh_Soviet_Socialist_Republic_(1953%E2%80%931991);_Flag_of_Kazakhstan_(1991%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "No machine-readable author provided. Urmas assumed (based on copyright claims).",
+  "what": "Kazakhstan, 1953–1992"
  },
  "lt": {
   "file": "Flag of Lithuania.svg",
@@ -1046,6 +1206,14 @@
   "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
   "artist": "Flag_of_Burma_(Alaungpaya_Dynasty)_2.png : Gryffindor Presidential_Flag_of_Burma.svg : * Presidential_flag_Burma.PNG : Gryffindor Peacock_symbol_Burma.svg : * P",
   "what": "Burma's kings until 1885, it is thought: a green peacock on white"
+ },
+ "mn": {
+  "file": "Flag of Mongolia.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Mongolia, since 1992: without the communist star"
  },
  "mn-1911": {
   "file": "Flag of Mongolia (1911—1921).svg",
@@ -1382,6 +1550,14 @@
   "licence_url": "",
   "artist": "Drawing created by David Liuzzo",
   "what": "the Kingdom of Prussia, 1803–1892"
+ },
+ "ps": {
+  "file": "Flag of Palestine.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Orionist , previous versions by Makaristos , Mysid , etc.",
+  "what": "the Palestinian flag: the PLO's since 1964, the State of Palestine's since 1988, and the Palestinian Authority's"
  },
  "pt": {
   "file": "Flag of Portugal.svg",
@@ -1751,6 +1927,14 @@
   "artist": "Samhanin",
   "what": "the Tangier International Zone, 1953–1957"
  },
+ "tdfr": {
+  "file": "Flag of Transcaucasian Federation.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Transcaucasian_Federation.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "the Transcaucasian Democratic Federative Republic, April to May 1918"
+ },
  "teutonic": {
   "file": "Flag of the Teutonic Order.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Teutonic_Order.svg",
@@ -1791,6 +1975,30 @@
   "artist": "Unknown author Unknown author",
   "what": "the snow lion flag adopted in 1916 by the 13th Dalai Lama's government (in its modern drawing)"
  },
+ "tj": {
+  "file": "Flag of Tajikistan.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown author Unknown author",
+  "what": "Tajikistan, since November 1992"
+ },
+ "tj-1929": {
+  "file": "Flag of the Tajik Autonomous Soviet Socialist Republic (1929–1931).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Tajik_Autonomous_Soviet_Socialist_Republic_(1929%E2%80%931931).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Transoxsiana",
+  "what": "Soviet Tajikistan, 1929–1931"
+ },
+ "tj-1953": {
+  "file": "Flag of the Tajik Soviet Socialist Republic (1953–1991), Flag of Tajikistan (1991–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Tajik_Soviet_Socialist_Republic_(1953%E2%80%931991),_Flag_of_Tajikistan_(1991%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SVG by Pianist",
+  "what": "Tajikistan, 1953–1992"
+ },
  "tl": {
   "file": "Flag of East Timor.svg",
   "page": "https://commons.wikimedia.org/wiki/File:Flag_of_East_Timor.svg",
@@ -1798,6 +2006,30 @@
   "licence_url": "",
   "artist": "See File history , below, for details.",
   "what": "East Timor (Timor-Leste), independent since 20 May 2002"
+ },
+ "tm-1926": {
+  "file": "Flag of the Turkmen Soviet Socialist Republic (1926–1937).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1926%E2%80%931937).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Arvin",
+  "what": "Soviet Turkmenistan, 1926–1937"
+ },
+ "tm-1974": {
+  "file": "Flag of the Turkmen Soviet Socialist Republic (1974–1991), Flag of Turkmenistan (1991–1992).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkmen_Soviet_Socialist_Republic_(1974%E2%80%931991),_Flag_of_Turkmenistan_(1991%E2%80%931992).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Denelson83 , Urmas , Nokka",
+  "what": "Turkmenistan, 1974–1992"
+ },
+ "tm-1992": {
+  "file": "Flag of Turkmenistan (1992–1997).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Turkmenistan_(1992%E2%80%931997).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Flag_of_Turkmenistan.svg : User:Vzb83 derivative work: Orange Tuesday ( talk )",
+  "what": "Turkmenistan, 1992–1997"
  },
  "tn": {
   "file": "Flag of Tunisia (1959–1999).svg",
@@ -1822,6 +2054,22 @@
   "licence_url": "",
   "artist": "Svyatoslav",
   "what": "the Trucial States Council, 1968–1971"
+ },
+ "turkestan-assr": {
+  "file": "Turkestan Autonomous SSR Flag.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Turkestan_Autonomous_SSR_Flag.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "ЦИК ТССР",
+  "what": "the Turkestan republic inside Soviet Russia, 1919–1920"
+ },
+ "tuva-1921": {
+  "file": "Flag of Tannu Tuva (1921-1926).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Tannu_Tuva_(1921-1926).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Unknown Unknown , vectorization by Orange Tuesday",
+  "what": "the Tuvan People's Republic, 1921–1926"
  },
  "two-sicilies-1816": {
   "file": "Flag of the Kingdom of the Two Sicilies (1816).svg",
@@ -1998,6 +2246,22 @@
   "licence_url": "",
   "artist": "Farhod Yoʻldoshev",
   "what": "Uzbekistan, since November 1991"
+ },
+ "uz-1925": {
+  "file": "Flag of the Uzbek Soviet Socialist Republic (1925–1927).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1925%E2%80%931927).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Oppashi",
+  "what": "Soviet Uzbekistan, 1925–1926"
+ },
+ "uz-1952": {
+  "file": "Flag of the Uzbek Soviet Socialist Republic (1952–1991).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_the_Uzbek_Soviet_Socialist_Republic_(1952%E2%80%931991).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "Denelson83 , Urmas , Nokka",
+  "what": "Uzbekistan, 1952–1991"
  },
  "ve-1830": {
   "file": "Flag of Venezuela (1830-1836).svg",

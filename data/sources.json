@@ -366,7 +366,19 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/alash.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/am-1918.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/am-1952.webp": {
   "sources": [
    "commons"
   ],
@@ -385,6 +397,18 @@
   "commercial": false
  },
  "data/flags/hist/at.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/az-1918.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/az-1952.webp": {
   "sources": [
    "commons"
   ],
@@ -469,6 +493,12 @@
   "commercial": false
  },
  "data/flags/hist/bukhara-psr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/bukhara.webp": {
   "sources": [
    "commons"
   ],
@@ -577,6 +607,18 @@
   "commercial": false
  },
  "data/flags/hist/crete-1898.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cy-1922.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/cy-1960.webp": {
   "sources": [
    "commons"
   ],
@@ -810,7 +852,19 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/ge-1951.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/ge-1990.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ge.webp": {
   "sources": [
    "commons"
   ],
@@ -942,6 +996,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/jo.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/jp-1870.webp": {
   "sources": [
    "commons"
@@ -960,6 +1020,42 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/kg-1936.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kg-1952.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kg-1992.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/khiva.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/khorezm-psr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kokand-1917.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/korea-1899.webp": {
   "sources": [
    "commons"
@@ -973,6 +1069,30 @@
   "commercial": false
  },
  "data/flags/hist/kr-1949.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kz-1920.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kz-1937.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kz-1953.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/kz.webp": {
   "sources": [
    "commons"
   ],
@@ -1111,6 +1231,12 @@
   "commercial": false
  },
  "data/flags/hist/mn-1945.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/mn.webp": {
   "sources": [
    "commons"
   ],
@@ -1345,6 +1471,12 @@
   "commercial": false
  },
  "data/flags/hist/prussia-1803.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/ps.webp": {
   "sources": [
    "commons"
   ],
@@ -1626,6 +1758,12 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/tdfr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/teutonic.webp": {
   "sources": [
    "commons"
@@ -1656,7 +1794,43 @@
   ],
   "commercial": false
  },
+ "data/flags/hist/tj-1929.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tj-1953.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tj.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
  "data/flags/hist/tl.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tm-1926.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tm-1974.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tm-1992.webp": {
   "sources": [
    "commons"
   ],
@@ -1675,6 +1849,18 @@
   "commercial": false
  },
  "data/flags/hist/trucial.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/turkestan-assr.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/tuva-1921.webp": {
   "sources": [
    "commons"
   ],
@@ -1801,6 +1987,18 @@
   "commercial": false
  },
  "data/flags/hist/uy.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uz-1925.webp": {
+  "sources": [
+   "commons"
+  ],
+  "commercial": false
+ },
+ "data/flags/hist/uz-1952.webp": {
   "sources": [
    "commons"
   ],
@@ -2396,8 +2594,24 @@
   ],
   "commercial": false
  },
+ "data/timelines/caucasus.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/cd.json": {
   "sources": [
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/centralasia.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -2482,6 +2696,14 @@
  "data/timelines/crusades.json": {
   "sources": [
    "cliopatria",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/cyprus.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
    "own"
   ],
   "commercial": false
@@ -2801,6 +3023,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/israelpalestine.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/italianempire.json": {
   "sources": [
    "cliopatria",
@@ -2998,6 +3228,14 @@
   "commercial": false
  },
  "data/timelines/mongolempire.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/mongolia.json": {
   "sources": [
    "cliopatria",
    "naturalearth",

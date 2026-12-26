@@ -247,6 +247,9 @@ def reach(feats, islands=None, tidy=False):
         zone = shapely.simplify(tlkit.polygonal(shapely.difference(zone, join([other, *theirs]))), 0.02)
         zone = shapely.difference(zone, join(beside)) if beside else zone
         isles = [shapely.simplify(shapely.buffer(P10[k], 0.06, quad_segs=1), 0.03) for k in ours]
+        now = [G[m] for m in gtree.query(box) if m != n and together(n, m) and shapely.intersection(G[m], g).area < 0.02 * min(G[m].area, g.area)] if isles else []
+        if now:  # (never over a neighbour's land: the Gaza Strip, no island, counts as one the coarse land left out, and its hatching ran over the border)
+            isles = [shapely.difference(join(isles), join(now))]
         grown.append(tlkit.polygonal(join([g, zone, *isles])))
     out = []
     for f, g, G1 in zip(feats, G, grown):

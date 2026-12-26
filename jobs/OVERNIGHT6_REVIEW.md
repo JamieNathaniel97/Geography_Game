@@ -818,6 +818,38 @@ batches, by searching the articles for each fact; not every word on every holder
   judgment of 19 November 2026, by nine votes to six, checked against UN News and Human Rights Watch. It is the one place where a caption looks past 2024, because without it the line would be out of date.
 - **Afghanistan:** the Hazaras in 1892 ("by some estimates, half die or are driven out": there was no census, and some say more); Kafiristan's people made to become Muslims (1896); "one to three million Afghans have died" (1979–1989);
   and the Durand Line, in neutral words: "It rejects the Durand Line; Pakistan, its new neighbour, holds to it" (1949). For 2021 both flags are shown: the Taliban's, and the republic's, still used at the United Nations.
+- **Mongolia:** Baron Ungern's men "murder dozens of the city's Jews" (1921; sources give 43 to 50); the purges ("20,000 to 35,000 people shot… About 18,000 are monks. Over 700 monasteries are destroyed"); Tuva joining the Soviet Union ("its people
+  don't get a vote"); Mongolia's own vote of 1945 ("the official count is 100%"). Tibet is "ruled by the Dalai Lamas" until 1951, and Taiwan is "Taiwan (the Republic of China)", as elsewhere in the game.
+- **Central Asia:** the rising of 1916 ("100,000 to 500,000 die, and many flee"), Kokand in 1918 ("Thousands die"; one article says over 10,000), the Kazakh famine ("kills about 4 in every 10 Kazakhs"; whether it was genocide is debated, and the
+  story doesn't say), the peoples Stalin sent into exile, and Tajikistan's civil war (20,000 to 150,000 dead).
+- **The Caucasus: disputed land, by the game's rules.** Abkhazia and South Ossetia are "self-declared, backed by Russia, claimed by Georgia"; Karabakh is "part of Azerbaijan, held by its own self-declared Armenian republic"; the districts round it are "other
+  parts of Azerbaijan held by Armenian forces". All are hatched, and have no flag. Both sides' killings in Baku in 1918 are told, with who did them. The caption of 1918 names the Armenian genocide, and the one of 1988 says "officially, 32 people die" for Sumgait.
+  Left out for want of room: Khojaly (1992) and Shusha (1920). Say if you want them in.
+- **Israel and Palestine: PLEASE READ BEFORE RELEASE** (Timelines.md asks for this). It gives both peoples' losses and takes no side; each number is from the article named in the story's file. All 17 captions, word for word:
+    - 1917: "After 400 years as Ottoman land, Palestine is mostly Arab; 1 in 10 people is Jewish. In 1917 Britain moves in. It backs a 'national home' there for Jews, if the others keep their rights."
+    - 1922: "In 1922 the League of Nations gives Britain Palestine to run, with that promise written in. East of the river Jordan, Britain sets up Transjordan, a land apart, under an Arab emir."
+    - 1939: "Jews flee here from Nazi Germany and the rest of Europe. In 1936 Arabs rise up against British rule and Jewish immigration. By 1939 over 5,000 Arabs, 400 Jews and 200 British are dead."
+    - 1946: "Nazi Germany has murdered six million Jews. Britain still lets few survivors into Palestine, and Jewish armed groups attack its rule. In 1947 it hands the question to the UN."
+    - 1947: "In November 1947 the UN votes to split Palestine in two. Jewish leaders accept. Arab leaders refuse any split: Arabs, two thirds of the people, would get 43% of the land."
+    - 1948: "Civil war follows. On 14 May 1948, as Britain leaves, Jewish leaders declare the State of Israel. The next day the armies of Egypt, Transjordan, Syria and Iraq move in."
+    - 1949: "The ceasefire lines of 1949 leave Israel with 78% of the land, Jordan with the West Bank and Egypt with the Gaza Strip. Over 700,000 Palestinians have fled or been driven out."
+    - 1951: "Palestinians call it the Nakba, the catastrophe; Israel doesn't let them return. In three years its Jews double in number, as Holocaust survivors come, and Jews who leave or flee Arab lands."
+    - 1956: "In 1956 Egypt takes over the Suez Canal, and Israel, Britain and France attack it. Israel holds Sinai and the Gaza Strip for four months, then leaves under American and Soviet pressure."
+    - 1967: "In June 1967, with Egypt's army on its border, Israel strikes first. In six days it takes the West Bank, Gaza, Sinai and the Golan. About 300,000 Palestinians flee or are driven out."
+    - 1978: "Israel starts to settle its own people on the land it has taken. Most countries call that illegal; Israel disagrees. By 2004 over 400,000 live in the West Bank and East Jerusalem."
+    - 1982: "Egypt and Syria attack in 1973 to regain their land. In 1979 Egypt makes peace, and by 1982 it has Sinai back. In 1981 Israel annexes the Golan, which most countries don't accept."
+    - 1982: "In June 1982 Israel invades Lebanon and drives out the PLO, the main Palestinian movement, which fights it from there. Thousands die. Israel holds a strip in the south until 2000."
+    - 1988: "In December 1987 Palestinians in Gaza and the West Bank rise up. In six years of this First Intifada Israel's army kills over 1,000 Palestinians, and 160 Israelis are killed."
+    - 1995: "In 1993 Israel and the PLO recognise each other. A new Palestinian Authority runs most of Gaza from 1994, and towns in the West Bank by the end of 1995. A full peace is to follow by 1999."
+    - 2002: "The talks fail. A second uprising brings suicide bombings and army raids: by 2005 about 3,000 Palestinians and 1,000 Israelis are dead. Israel builds a barrier, mostly in the West Bank."
+    - 2005: "In 2005 Israel takes its army and 8,000 settlers out of the Gaza Strip. It still controls the Strip's air, coast and most crossings, and stays in the West Bank. The conflict goes on."
+  - **On the map:** Israel is blue. The West Bank, East Jerusalem, the Gaza Strip, Sinai and the Golan Heights are hatched blue from 1967, each with its own card in the game's own words for that dispute ("occupied by Israel", or "held by Israel; claimed by
+    Syria"). The Palestinian Authority's land is green, with the Palestinian flag, from the moment of 1995. Jerusalem has a capital's sign only while Britain rules from there; after that it's a plain dot. Israel's card says "Jerusalem, says Israel (most embassies
+    are in Tel Aviv)", and East Jerusalem's says that Palestinians want it as their capital.
+  - **It stops in 2005,** as listed. The war since October 2023 isn't in it. A closing moment could be added, if you want one.
+  - **Not told, for want of room:** the promise Britain also made to Arab leaders (it's on a card), the killings at Deir Yassin and of the Hadassah convoy (1948), Rafah and Khan Yunis (1956), the Munich attack (1972), Sabra and Shatila (1982), Hebron (1994), and Rabin's murder (1995).
+- **Cyprus:** both sides' dead in 1963–1964 ("364 Turkish and 174 Greek Cypriots are killed"); 1974 ("On 20 July Turkey invades: to protect the Turkish Cypriots, it says"; "About 150,000 Greek Cypriots flee to the south or are driven out"). The north is hatched:
+  "held by Turkey's army; claimed by Cyprus" until 1983, then "The Turkish Republic of Northern Cyprus (recognised only by Turkey); claimed by Cyprus". It has no flag of its own here.
 
 ## Decisions to check
 
@@ -3212,3 +3244,16 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
 - **Fixed in the player on the way** (`js/timelines.js`): a card split one period in two at a country's change of name ("1801–1826, and 1826–1863"). It now says "1801–1863".
 - **Two of the game's own files corrected on the way:** Kenya's map drew a stray line along a county border near the coast, and Jubaland's southern tip, by the Kenyan border, was Italian instead of British from 1908 to 1925 in the colonial stories.
 - **Privacy:** two download scripts named the project to the sites they ask. They now use a plain name. (About 15 older ones still do; they weren't run.)
+- **21 to 25:** Mongolia (1911–1992), Central Asia (1916–1992), the Caucasus (1917–2023), Israel and Palestine (1917–2005) and Cyprus (1878–2004), all as stories on the time machine's map.
+- **Decisions to check, 21 to 25:**
+  - **Longer than listed:** Mongolia (listed 1911–1945) goes on to the United Nations and the free elections; Central Asia (1924–1936) starts with the rising of 1916 and ends with the five countries' own flags; Cyprus (1878–1974) goes on to the north's
+    declaration of 1983 and the vote of 2004. The Caucasus starts in 1917, not 1918.
+  - **Drawn by hand, roughly:** the lands of Khiva and Bukhara, and the lines of 1924; Barga; the front lines of 1918–1921 in the Caucasus, and Karabakh's lines in 1994 and 2020 (Soviet Karabakh comes to about 4,480 km², against 4,388); the UN's plan of 1947,
+    drawn village by village from the resolution's own text (43% and 56% of the land, as published); the front of December 1917 north of Jerusalem; what Israel's army held in Lebanon; the Turkish Cypriots' enclaves.
+  - **The Palestinian towns** of 1995 are circles of 3 km round Jericho and six others. The villages whose running is shared (Area B) aren't drawn.
+  - **Mongolia under Ungern (1921)** is one colour, though other White officers held the west. Tuva's flag of 1921 is the one in Wikipedia's table; another article says its first official flag dates from 1926.
+  - **No flags for three Soviet republics in 1936–1952** (Uzbekistan, Turkmenistan, Tajikistan), as I couldn't find sure ones.
+- **Found and fixed on the way:**
+  - **The coast tool** (`tools/storycoast.py`) took the Gaza Strip for an island and widened it over its neighbours, so its hatching ran some 5 km into Egypt and Israel. The live Egypt story has this too; it's fixed on this branch.
+  - **Natural Earth's maps** leave East Jerusalem out of the West Bank, and draw Shusha's district over the town of Lachin. Both are put right in the stories. The game's own dispute map still has the town of Shusha inside Karabakh's land of 2020–2023.
+  - A story's card no longer says the same name twice running ("Israel, by 1948; Israel, by 1949").

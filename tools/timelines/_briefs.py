@@ -1944,6 +1944,92 @@ Split in three: the Second Congo War
 Peace, on paper
 A peaceful handover
 """,
+    "mongolia": """
+The Qing Empire's north
+Independence under the Bogd Khan
+Khovd taken; Barga breaks away
+A ride into Inner Mongolia
+Self-rule, but part of China
+China's army takes over
+Baron Ungern takes Urga
+The Red Army and the revolution
+Tuva, a republic of its own
+The Mongolian People's Republic
+A rising against the state
+The purges
+The battle of Khalkhin Gol
+Tuva joins the Soviet Union
+A vote for independence
+Into the United Nations
+Democracy
+""",
+    "centralasia": """
+The great revolt of 1916
+Kokand's Muslim government falls
+Khiva and Bukhara fall
+The Basmachi fight on
+Moscow draws new republics
+The Kazakhs get their name back
+Tajikistan, a full republic
+Famine on the Kazakh steppe
+Five full republics
+A place of exile
+Atom bombs and a spaceport
+The Aral Sea dries up
+Five independent countries
+New flags, and war in Tajikistan
+""",
+    "caucasus": """
+Russia's revolution; its army goes home
+One shared country, for five weeks
+Three republics: Georgia, Armenia, Azerbaijan
+Baku taken; massacres in March and September
+The Ottomans go; the neighbours fight
+The Red Army takes Baku and its oil
+Turkey takes Kars; Armenia turns Soviet
+Georgia turns Soviet; the border with Turkey
+One Soviet republic; Karabakh in Azerbaijan
+Three Soviet republics, and Stalin's terror
+Karabakh votes to leave; Sumgait
+Independence, and two wars
+War in Abkhazia; Georgians driven out
+A ceasefire in the war over Karabakh
+Russia and Georgia at war for five days
+Azerbaijan wins back land in 44 days
+Azerbaijan takes Karabakh; Armenians flee
+""",
+    "israelpalestine": """
+Britain takes Palestine, and makes a promise
+Britain rules Palestine for the League
+Jews flee to Palestine; Arabs rise up
+After the Holocaust; Britain hands over
+The UN's plan for two states, not carried out
+Israel declared; Arab armies move in
+The ceasefire lines, and 700,000 refugees
+The Nakba; and Israel's population doubles
+Israel in Sinai and Gaza for four months
+The Six-Day War
+Israeli settlements on occupied land
+Peace with Egypt; Sinai handed back
+Israel invades Lebanon
+The First Intifada, a Palestinian uprising
+The Oslo Accords; the Palestinian Authority
+The Second Intifada, and a barrier
+Israel leaves the Gaza Strip
+""",
+    "cyprus": """
+The sultan lets Britain run Cyprus
+Britain annexes the island
+A colony; the revolt for union with Greece
+EOKA's fight against British rule
+Independence, with power to be shared
+Fighting, enclaves and UN peacekeepers
+A coup, then Turkey's invasion
+Turkey's army takes over a third
+Two halves, with a buffer zone between
+The north declares itself a state
+A vote to join up fails; Cyprus in the EU
+""",
     "belgiumluxembourg": """
 One kingdom, under a Dutch king
 Belgium breaks away
