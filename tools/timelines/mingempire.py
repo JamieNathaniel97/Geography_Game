@@ -2,12 +2,14 @@
 
 Shapes: Cliopatria's Ming (state 937; it starts in 1375, so its shape of 1380 without the far north and north-west stands for 1368), Later Jin
 (852), Qing (1155) and Southern Ming (1349). Cliopatria's Ming in 1425 reaches the Pacific through a loose hold on Manchuria's tribes.
+What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Ming dynasty", "Hongwu Emperor" (a poor peasant's son), "Yongle Emperor", "Zheng He" (seven voyages,
 1405–1433), "Tumu Crisis" (1449), "Great Wall of China", "Transition from Ming to Qing" (1644; the last claimant killed in 1662).
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,16 +29,19 @@ HOLDERS = {
 }
 
 
+# Taipa and Coloane, off Macau, go with the mainland (the source has them only until 1571)
+ISLANDS = {(113.5, 22.05, 113.65, 22.18): (113.3, 22.5)}
+
+
 @functools.cache
 def pieces():
-    m = lambda y: states((937, y))
+    m = lambda y: tlkit.polygonal(chinalands.ming(y).difference(tlkit.box(113.5, 22.05, 113.65, 22.17)))  # (Macau's own islands: ISLANDS)
     one = lambda y: {"ming": m(y)}
-    far = tlkit.admin1("CHN", ["Gansu", "Qinghai", "Inner Mongol", "Liaoning", "Jilin", "Heilongjiang", "Xinjiang", "Yunnan", "Ningxia", "Xizang"], grow=0.1)
-    far = tlkit.union(far, tlkit.country("MNG"), tlkit.country("RUS"), tlkit.country("PRK"))
+    rebels = tlkit.union(states((1320, 1644)), tlkit.admin1("CHN", ["Shanxi", "Shaanxi"]), tlkit.polygonal(m(1643).intersection(tlkit.admin1("CHN", ["Hebei", "Beijing", "Tianjin"]))))  # (Shanxi fell on their way to Beijing)
     return cells([
-        (1368, {"ming": tlkit.polygonal(m(1380).difference(far))}), (1405, one(1410)), (1421, one(1425)), (1449.8, one(1450)),
-        (1500, one(1500)), (1571, one(1600)), (1592.6, one(1600)), (1621.6, {"manchu": states((852, 1622)), "ming": m(1625)}),
-        (1644.3, {"manchu": states((852, 1643)), "shun": tlkit.union(states((1320, 1644)), tlkit.polygonal(m(1643).intersection(tlkit.admin1("CHN", ["Hebei", "Beijing", "Tianjin"])))), "ming": m(1643)}),
+        (1368, one(1368)), (1405, one(1405)), (1421, one(1425)), (1449.8, one(1450)),
+        (1500, one(1500)), (1571, one(1600)), (1592.6, one(1600)), (1621.6, {"manchu": tlkit.union(chinalands.manchu(1622), chinalands.liaodong()), "ming": m(1625)}),
+        (1644.3, {"manchu": chinalands.manchu(1643), "shun": rebels, "ming": m(1643)}),
         (1645.6, {"manchu": states((1155, 1646)), "ming": states((1349, 1650))}), (1662.4, {"manchu": states((1155, 1665))}),
     ], HOLDERS, tol=0.05)
 

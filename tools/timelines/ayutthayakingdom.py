@@ -13,7 +13,7 @@ from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
 TITLE = "The Ayutthaya Kingdom, 1351–1767"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["ayutthaya"]
-MIN, MAX = 1351, 1770
+MIN, MAX = 1351, 1771
 CREDIT = _CREDIT
 NOTE = "Borders are approximate."
 
@@ -33,15 +33,20 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    CHN = tlkit.country("CHN")
+    # (the plain down to the sea was Ayutthaya's from the start; the peninsula had slipped from Sukhothai by about 1320)
+    PLAIN = tlkit.polygonal(tlkit.country("THA").intersection(tlkit.box(99.6, 12.9, 101.2, 14.9)))
     return cells([
-        (1351, {"siam": s(1353, 93), "khmer": s(1353, 674), "sukhothai": s(1353, 1369)}),
-        (1378, {"siam": s(1378, 93), "khmer": s(1378, 674), "sukhothai": s(1378, 1369)}),
+        (1351, {"siam": tlkit.union(s(1353, 93), PLAIN), "khmer": s(1353, 674), "sukhothai": cut(s(1353, 1369), tlkit.box(96, 4, 105, 14.9))}),
+        (1378, {"siam": tlkit.union(s(1378, 93), PLAIN), "khmer": s(1378, 674), "sukhothai": s(1378, 1369)}),
         (1438, {"siam": s(1455, 93)}),
-        (1569, {"burma": s(1583, 1471)}),
+        (1569, {"burma": tlkit.union(cut(s(1583, 1471), CHN), s(1583, 1471).intersection(CHN).intersection(tlkit.box(99.5, 21, 102, 22.7)))}),  # (of today's China only Sipsongpanna, round Jinghong)
         (1593, {"siam": s(1600, 93), "burma": cut(s(1600, 1471), s(1600, 93))}),
         (1686, {"siam": s(1688, 93), "burma": cut(s(1688, 1471), s(1688, 93))}),
         (1767, {"burma": s(1767, 835)}),
-        (1768, {"thonburi": s(1770, 1460), "burma": cut(s(1767, 835), s(1770, 1460))}),
+        # (first the plain; Phimai in the north-east in 1768, the south in October 1769 and the north in August 1770: "Thonburi Kingdom")
+        (1767.9, {"thonburi": tlkit.polygonal(s(1770, 1460).intersection(tlkit.box(98, 11.5, 103.0, 16.2))), "burma": cut(s(1767, 835), s(1770, 1460))}),
+        (1770.65, {"thonburi": s(1770, 1460), "burma": cut(s(1767, 835), s(1770, 1460))}),
     ], HOLDERS)
 
 
@@ -63,6 +68,6 @@ STOPS = [
          [("capital", 100.57, 14.35, "Ayutthaya")]),
     stop(1767, "After a siege of 14 months, Burma burns the city in April 1767. Most of its books and records are lost.", V_ALL,
          [("battle", 100.57, 14.35, "Ayutthaya")]),
-    stop(1768, "A general, Taksin, drives the Burmese out within a year. His capital, Thonburi, is now part of Bangkok.", V_S,
+    stop(1770.7, "A general, Taksin, drives the Burmese out within a year, and has the country back by 1770. His capital, Thonburi, is now part of Bangkok.", V_S,
          [("capital", 100.49, 13.72, "Thonburi")]),
 ]

@@ -40,4 +40,16 @@ T.run(async () => {
     if (!c || c.id !== f.id) bad.push(`${at.map(v => v.toFixed(1))}: ${c && c.name}`); else if (water(at)) bad.push(`${at.map(v => v.toFixed(1))}: not drawn`);
   }
   T.check("small islands are drawn on the far map, and a tap on one is its country", isle.length > 5 && !bad.length, bad.join("; "));
+  // and close up each is its own country's (the closer levels had thousands of them as some other country's, Canada's and Norway's as
+  // Russia's: tools/even_levels.py, step ids)
+  const OWN = { "off Baffin Island": [-62.18, 65.88, "Canada"], Moneron: [141.22, 46.25, "Russia"], "in a lake in Karelia": [30.06, 61.83, "Finland"], "Værøy": [12.64, 67.66, "Norway"], Hinnøya: [15.5, 68.6, "Norway"], Koster: [11.02, 58.89, "Sweden"],
+    // (and a few the map source itself had under a neighbour's flag, or the closest level only; the smallest come in only close up)
+    Agathonisi: [26.968, 37.46, "Greece"], Corisco: [9.321, 0.91, "Equatorial Guinea"], "St Martin's Island": [92.327, 20.615, "Bangladesh", 230], Boreumdo: [126.18, 37.676, "South Korea", 230], "Christie Island": [97.974, 9.62, "Myanmar", 230],
+    "Pulau Ubin": [103.965, 1.419, "Singapore", 230], "Singapore's north shore": [103.795, 1.46, "Singapore", 230], "Saint-Louis": [-16.505, 16.03, "Senegal", 1500], Farmakonisi: [27.09, 37.288, "Greece", 230] };
+  const wrong = [];
+  for (const n in OWN) for (const ppd of OWN[n][3] ? [OWN[n][3]] : [60, 230]) {
+    const [x, y, name] = OWN[n], there = await go([x, y], ppd), p = T.screenOf([x, y]), c = m.landAt(p[0], p[1]);
+    if (!there || !c || c.name !== name) wrong.push(`${n} at ${ppd}: ${c ? c.name : there ? "nothing" : "not loaded"}`);
+  }
+  T.check("islands close up are their own country's", !wrong.length, wrong.join("; "));
 });

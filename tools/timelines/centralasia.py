@@ -4,6 +4,7 @@
 Shapes: today's five countries (the app's world map) and their provinces (Natural Earth), put together into the units of the time; Russia's Orenburg region for the Kazakh republic's first capital; the rest of Russia and the Soviet Union as in Mongolia's story. By hand, approximate: the Amu Darya as the border between Khiva
 and Russia's land from 1873, Khiva's west (the edge of the Ustyurt plateau), the desert north of Bukhara (about 41° north), and the line between Bukhara's western Pamirs and Russia's east. The Turkestan republic is the five provinces of the old governor-generalship (Transcaspia, Samarkand, Semirechye, Syr Darya, Fergana),
 by today's provinces. The Kyzylkum desert round Tamdy was the Karakalpaks' until 2 August 1943. Not shown: the north shore of the Kara-Bogaz-Gol (Kazakh until 1932), Bostanliq near Tashkent (Kazakh until 1956), the Hungry Steppe (lent to and fro in 1956–1971), and the many small trades in the Fergana Valley.
+What the source gets wrong is put right in tools/olderlands.py and tools/wartime.py.
 
 Facts from Wikipedia, in my own words, read 2026-12-26: "Central Asian revolt of 1916" (100,000 to 500,000 dead, directly and indirectly; hundreds of thousands fled to China), "Turkestan Autonomy" (27 November 1917 to 22 February 1918; over 10,000 killed when Kokand fell), "Alash Autonomy", "Khorezm People's Soviet Republic" (February 1920),
 "Bukharan People's Soviet Republic" (September 1920), "Turkestan Autonomous Soviet Socialist Republic" (30 April 1918 to 27 October 1924; the Russian article for its provinces), "Basmachi movement" (Enver Pasha killed on 4 August 1922), "National delimitation in the Soviet Union", "Kazakh Autonomous Socialist Soviet Republic" (26 August
@@ -17,6 +18,7 @@ import shapely
 
 import olderlands
 import tlkit
+import wartime
 from timelines import mongolia
 from worldstory import cells, route, stop
 
@@ -92,7 +94,7 @@ def lands():
     out["orenburg"] = tlkit.polygonal(tlkit.admin1("RUS", ["Orenburg"]).intersection(c("RUS")))
     out["tur"] = cut(tlkit.union(out["kz_south"], five["KGZ"], five["UZB"], five["TKM"], five["TJK"]), out["khiva"], out["bukhara"])
     out["su23"], out["su45"], out["ru"] = cut(M["su23"], out["all"]), cut(M["su45"], out["all"]), M["ru"]
-    out["su43"] = cut(M["su44"], out["all"], M["tuva"])  # (before Tuva, Königsberg, southern Sakhalin and the Kurils)
+    out["su43"], out["su44"] = (cut(wartime.soviet(y), out["all"], M["tuva"]) for y in (1943, 1944))  # (without the land the Germans held, nor yet Tuva, Königsberg, southern Sakhalin and the Kurils)
     out["r16"] = cut(tlkit.union(olderlands.russia(1911), out["all"]), out["khiva"], out["bukhara"], M["mn"], M["tuva"], M["china"])
     return out
 
@@ -120,6 +122,7 @@ def pieces():
         (1929.93, {"kar": kar, "uzb": uz24, "tjk": tj, "tkm": tm, "kgz0": kg, "kir": kz, "su": r()}),
         (1936.93, {"kar": kar, "uzb": uz24, "tjk": tj, "tkm": tm, "kgz": kg, "kaz": kz, "su": r()}),
         (1943.59, {**late, "su": L["su43"]}),
+        (1944.4, {**late, "su": L["su44"]}),
         (1945.67, {**late, "su": L["su45"]}),
         (1991.96, {"kar": L["kk"], "kaz2": kz, "uzb2": cut(uz, L["kk"]), "tkm2": tm, "kgz2": kg, "tjk2": tj, "rf": L["ru"]}),
     ], HOLDERS, tol=0.03, tiny=0.02, clip="50")

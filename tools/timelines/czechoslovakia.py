@@ -7,7 +7,7 @@ the split (1993).
 Shapes: today's Czech Republic, Slovakia and Transcarpathia (the app's world map); Germany and Poland, and the lines of 1938 and 1939 (the Protectorate's
 border, the land Poland took near Teschen, the First Vienna Award and the strip of eastern Slovakia), from tools/interwar.py, by hand from the towns on either
 side; the lands Germany occupied, and Hungary's gains in Romania and Yugoslavia, from Cliopatria. Not shown: 226 km² of northern Slovakia (Polish from 1938 to 1939), Petržalka and Devín (German from 1938 to 1945), and the three villages south of the Danube that
-Slovakia got in 1947.
+Slovakia got in 1947. What the source gets wrong is put right in tools/wartime.py.
 
 Facts from English Wikipedia, in my own words: "Origins of Czechoslovakia", "Czechoslovak Legion" (over 100,000 in all; by the start of September 1918 it held
 the whole length of the Trans-Siberian Railway, which "impressed Allied statesmen"), "Martin Declaration" (30 October 1918), "First Czechoslovak Republic" (the only
@@ -24,6 +24,7 @@ import functools
 
 import interwar
 import tlkit
+import wartime
 from timelines import austriahungary
 from timelines.balticstates import USSR
 from timelines.coldwar import _of
@@ -68,6 +69,10 @@ def lands():
             "sud": interwar.sudetenland(), "south": south, "ru_s": ru_s, "east": interwar.strip()}
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian kurils", "germany": "ger", "ussr": [("su", None, 1989.9)]}
+
+
 @functools.cache
 def pieces():
     L = lands()
@@ -78,13 +83,9 @@ def pieces():
     pol = cut(interwar.poland(), whole)
     hun = cut(tlkit.country("HUN"), whole)
     ger38 = cut(interwar.germany38(), whole)
-    # (Cliopatria's Germany has stray bits in it, as the Baltic story says)
-    GER = 975
-    stray = [tlkit.box(29.5, 59.5, 36.6, 63.6), tlkit.box(18.2, 58.8, 19.4, 59.8)]
-    clean = lambda g: tlkit.union(*[p for p in g.geoms if not any(b.contains(p) for b in stray)])
     gains = austriahungary.lands()["gains"]
     hun41 = cut(tlkit.union(hun, gains[40], gains[41]), whole)
-    ger42, ger44 = (cut(tlkit.union(clean(s(y, GER)), cut(interwar.germany39(), whole)), hun41) for y in (1942, 1944))
+    ger42, ger44 = (cut(wartime.nazi(y), whole, hun41) for y in (1941, 1944.7))  # (December 1941 and mid-September 1944)
     ussr = tlkit.union(*[tlkit.country(k) for k in USSR], *[tlkit.country(k) for k in ("EST", "LVA", "LTU")])
     su = tlkit.polygonal(ussr.difference(tlkit.union(cz, sk)))
     first = {"cz_a": cz, "sk_h": tlkit.union(sk, ru), "ah": cut(tlkit.polity(89, 1912).intersection(tlkit.box(5, 40, 30, 52)), whole)}

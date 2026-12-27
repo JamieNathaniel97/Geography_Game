@@ -70,8 +70,7 @@ def lands():
     swahili = both(cd, soft(P([(24.35, 0.95), (25.0, 1.55), (26.3, 1.95), (27.6, 1.8), (28.9, 1.2), (29.1, 0.2), (28.6, -1.0), (28.6, -2.0), (28.95, -2.6), (29.6, -3.3), (30.2, -5.0), (30.0, -6.0), (28.7, -6.45), (27.0, -6.55), (26.0, -6.3), (25.6, -5.5), (24.9, -4.7), (24.6, -3.5), (24.9, -2.4), (24.6, -1.2), (24.1, -0.2)]), 0.25))
     yeke = both(cd, soft(P([(25.0, -8.7), (26.6, -8.2), (28.2, -8.4), (29.2, -8.9), (29.2, -11.6), (30.0, -12.2), (30.0, -13.8), (27.5, -13.0), (25.8, -12.3), (24.7, -11.6), (24.3, -10.3)]), 0.25))
     west91 = both(cd, soft(P([(11.5, -6.4), (11.5, -3.9), (15.0, -3.0), (16.0, 1.0), (17.5, 6.0), (26.9, 6.0), (27.2, 3.9), (26.5, 2.4), (24.8, 1.9), (24.1, 0.9), (23.9, -0.5), (24.5, -2.0), (24.2, -3.3), (24.3, -4.6), (24.9, -5.3), (24.2, -6.6), (22.6, -7.2), (20.6, -6.9), (19.2, -6.0), (17.5, -5.7), (16.5, -6.3)]), 0.25))
-    nile = tlkit.river10("Mountain Nile", 29, 3.5, 33, 5.5) + tlkit.river10("Albert Nile", 29, 2.3, 33, 3.7)
-    lado = both(tlkit.union(c("SSD"), c("UGA")), P([(26.5, 5.5), *nile, (31.3, 2.15), (30.9, 2.0), (26.5, 3.0)]).buffer(0))
+    lado = colonies.land("@lado")
     # 1916: as in tools/timelines/tanzania.py
     A = lambda *n: tlkit.polygonal(tlkit.admin1("TZA", list(n)).intersection(c("TZA")))
     kings = tlkit.union(c("RWA"), c("BDI"))
@@ -91,6 +90,10 @@ def lands():
     uganda = both(rebel, soft(P([(15.5, 0), (22.9, -0.75), (23.9, -0.35), (24.45, 0.35), (24.75, 1.0), (25.7, 1.25), (26.9, 0.75), (27.9, 0.15), (28.8, -0.55), (29.3, -0.75), (30.5, -0.55), (32, 0), (32, 7), (15.5, 7)]), 0.15))
     return {"cd": cd, "river": river, "swa": swahili, "yeke": yeke, "west91": west91, "lado": lado, "kings": kings, "tz16": tz16, "katanga": katanga, "kasai": kasai, "sta": tlkit.union(prov("Orientale", "Maniema", "Nord-Kivu", "Sud-Kivu"), sankuru, manono),
             "sim": tlkit.union(simba, kwilu), "strip": strip, "rw": cut(rebel, uganda), "ug": uganda}
+
+
+# (Zanzibar and Pemba: Britain's from 1890)
+ISLES = {"sets": "zanzibar", "britain": "ob"}
 
 
 @functools.cache

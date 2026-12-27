@@ -1,7 +1,7 @@
 """The Han dynasty, 202 BC – AD 220 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: Cliopatria's Han (state 531), Xin (1554), Cao Wei and Shu Han; Eastern Wu has the rest of the Han's land (Cliopatria leaves
-most of its south out).
+most of its south out). What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Han dynasty" (the census of AD 2: 57.7 million people; paper, AD 105), "Emperor Gaozu of Han" (born a
 peasant), "Emperor Wu of Han" (141–87 BC), "Han conquest of Gojoseon" (108 BC), "Protectorate of the Western Regions" (60 BC), "Xin dynasty"
@@ -9,6 +9,7 @@ peasant), "Emperor Wu of Han" (141–87 BC), "Han conquest of Gojoseon" (108 BC)
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -30,10 +31,15 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    h = lambda y: {"han": states((531, y))}
+    h = lambda y: {"han": chinalands.han(y)}
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    # (Sichuan was another emperor's, Gongsun Shu, until 36, and the west and north their own warlords': "Emperor Guangwu of Han")
+    WARLORDS = tlkit.admin1("CHN", ["Sichuan", "Chongqing", "Guizhou", "Yunnan", "Gansu", "Ningxia", "Inner Mongol"], grow=0.05)
+    # (Wei sent an officer back to the west only in 222, and to Turfan, not the towns of the Tarim)
+    WEI = cut(states((161, 230)), chinalands.tarim())
     return cells([
-        (-202, h(-195)), (-108, h(-108)), (-60, h(-60)), (2, h(2)), (9, {"xin": states((1554, 15))}), (25.6, h(30)), (100, h(100)), (184, h(184)), (208, h(184)),
-        (220.9, {"wei": states((161, 230)), "shu": states((1319, 230)), "wu": tlkit.polygonal(states((531, 184)).difference(states((161, 230), (1319, 230))))}),
+        (-202, h(-195)), (-121, h(-121)), (-108, h(-91)), (-60, h(-50)), (2, h(2)), (9, {"xin": chinalands.xin()}), (25.6, {"han": cut(chinalands.han(40), WARLORDS)}), (36.98, h(40)), (94, h(100)), (184, h(184)), (208, h(184)),
+        (220.9, {"wei": WEI, "shu": states((1319, 230)), "wu": tlkit.polygonal(states((531, 184)).difference(states((161, 230), (1319, 230))))}),
     ], HOLDERS, tol=0.04)
 
 
@@ -51,7 +57,7 @@ STOPS = [
     stop(2, "A census counts 57.7 million people in AD 2, one of the oldest whose results survive.", V_ALL, [("capital", *CHANGAN, "Chang'an")]),
     stop(9.5, "Wang Mang, a minister, makes himself emperor in AD 9. Floods, famine and rebellions bring him down in 23.", V_CH,
          [("capital", *CHANGAN, "Chang'an")]),
-    stop(25.6, "A Han prince, Liu Xiu, wins the civil war and restores the dynasty in AD 25. He rules from Luoyang.", V_CH, [("capital", *LUOYANG, "Luoyang")]),
+    stop(25.6, "A Han prince, Liu Xiu, makes himself emperor in AD 25, at Luoyang. By 36 he has won back all of China.", V_CH, [("capital", *LUOYANG, "Luoyang")]),
     stop(100, "General Ban Chao wins the west back. In 105 a court official, Cai Lun, presents a better way to make paper.", V_ALL,
          [("city", 75.99, 39.47, "Kashgar"), ("capital", *LUOYANG, "Luoyang")]),
     stop(184.5, "Hungry farmers led by the Yellow Turbans, a religious movement, rebel in 184. The generals who crush them become warlords.", V_CH,

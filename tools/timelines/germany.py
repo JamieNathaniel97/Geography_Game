@@ -3,7 +3,7 @@ the Zollverein; Prussia's wars of 1864, 1866 and 1870; the German Empire; then z
 expansion and collapse; the four zones; West Germany (blue) and East Germany (red), the Wall, and reunification.
 
 Shapes: the states of 1815–1870 from Cliopatria (one reference year each); the German Empire as Cliopatria draws it; the
-Weimar Republic and Nazi Germany to 1938 from today's borders (tools/interwar.py); 1939–1944 Cliopatria's Nazi Germany split into the land the
+Weimar Republic and Nazi Germany to 1938 from today's borders (tools/interwar.py); 1939–1944 what it held (tools/wartime.py) split into the land the
 Reich annexed (a hand-made mask from today's borders) and the land it occupied; 1945–1990 today's Länder (Natural Earth),
 with Baden-Württemberg and Berlin cut by hand-placed lines (tools/timelines/_de.py). All approximate.
 
@@ -17,8 +17,10 @@ import shapely
 
 import borderfit
 import interwar
+import isles
 import tlkit
-from timelines import _de, ussr
+import wartime
+from timelines import _de
 
 P = functools.partial(tlkit.piece, clip="110")  # (the time machine clips stories to its 1:110m land as it draws)
 
@@ -28,11 +30,11 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["DEU"]
 # Greece's islands in the war (tools/storycoast.py would go by the nearest coast): the Dodecanese were Italy's until Germany
-# took them in September 1943, as it did Italy's zone of Greece: the Cyclades and the Ionian islands. Thasos and
-# Samothrace were in Bulgaria's zone; Ischia, Capri and Ponza were the Allies' from September 1943. The Channel Islands, by France, were occupied from 1940
-_IT = ["occ1941", "occ1944"]
+# took them in September 1943, as it did Italy's zone of Greece: the Cyclades and the Ionian islands. Lesbos, Chios and Lemnos were
+# Germany's from 1941. Thasos and Samothrace were in Bulgaria's zone; Ischia, Capri and Ponza were the Allies' from September 1943. The Channel Islands, by France, were occupied from 1940
+_IT = "occ1944"
 ISLANDS = {(25.9, 35.2, 28.5, 37.5): "occ1944", (19.3, 37.5, 21.2, 40.0): _IT, (24.2, 36.2, 25.9, 38.05): _IT, (25.75, 36.7, 26.1, 37.0): _IT,
-           (22.8, 35.7, 23.6, 36.5): _IT, (23.0, 38.0, 24.6, 39.4): _IT,
+           (22.8, 35.7, 23.6, 36.5): _IT, (23.0, 38.0, 24.7, 39.4): _IT, **{b: [f"occ{y}" for y in range(1941, 1945)] for k in ("lesbos", "chios", "limnos") for b in isles.WHERE[k][2]},
            (24.5, 40.5, 24.9, 40.85): None, (25.4, 40.3, 25.8, 40.6): None, (12.8, 40.4, 14.4, 41.0): None,
            (-2.8, 49.1, -1.95, 49.8): [f"occ{y}" for y in range(1940, 1945)]}
 STRIPS = True  # (Cliopatria's occupied lands leave strips of coast: tools/storycoast.py)
@@ -141,7 +143,7 @@ def reich_mask():
         pol(["Masovian"]).intersection(tlkit.box(19.2, 52.72, 21.75, 53.5)),  # Zichenau
         pol(["Lesser Poland"]).intersection(tlkit.box(19.1, 49.8, 19.6, 50.3)),  # Chrzanów and Oświęcim
         pol(["Podlachian"]).intersection(tlkit.box(22.5, 53.87, 23.6, 54.5)),  # Suwałki
-        tlkit.admin1("LTU", ["Klaipedos"], grow=0.02),  # Memel
+        interwar.memel().buffer(0.02),  # Memel
         tlkit.country("LUX"),
         tlkit.admin1("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"], grow=0.02),  # Alsace-Moselle, annexed in all but name (Natural Earth spells it "Haute-Rhin")
         tlkit.admin1("BEL", ["Liege"], grow=0.02).intersection(tlkit.box(5.93, 50.15, 6.5, 50.8)),  # Eupen-Malmedy
@@ -155,8 +157,8 @@ def reich_mask():
 def cells():
     al = ("Bas-Rhin", "Haute-Rhin", "Moselle")
     fra = tuple(n for n in tlkit.admin1_names("FRA") if n not in al)
-    ltu = tuple(n for n in tlkit.admin1_names("LTU") if n != "Klaipedos")
-    return [borderfit.admin("DEU"), borderfit.admin("FRA", al), borderfit.admin("FRA", fra), borderfit.admin("LTU", ("Klaipedos",)), borderfit.admin("LTU", ltu), borderfit.admin("RUS", ("Kaliningrad",)),
+    lt = borderfit.admin("LTU")  # (Memel's old border, not today's county's: Palanga and Kretinga were never Prussian)
+    return [borderfit.admin("DEU"), borderfit.admin("FRA", al), borderfit.admin("FRA", fra), *[tlkit.polygonal(g) for g in (lt.intersection(interwar.MEMEL), lt.difference(interwar.MEMEL))], borderfit.admin("RUS", ("Kaliningrad",)),
             *[borderfit.admin(c) for c in ("NLD", "BEL", "LUX", "DNK", "CHE", "AUT", "CZE", "SVK", "POL", "HUN", "SVN", "HRV", "ITA", "NOR", "SWE", "BLR", "UKR", "LVA", "EST",
                                            "ROU", "SRB", "BIH", "MNE", "ALB", "GRC", "MKD", "BGR", "ESP")]]
 
@@ -167,26 +169,23 @@ def state(no, y):
 
 
 def nazi(y):
-    """Cliopatria's Nazi Germany, without the lakes elsewhere in Europe that its shape has as well (Onega, Ladoga ...). Its rows for 1941 to 1943 show how things stood
-    early in the year: 1941's is from before the invasion of the Soviet Union, so 1941 shows the front of that December, and 1942 the front of that November, with the
-    Caucasus and the Don bend (the Soviet Union's story has the same lines)"""
-    g = tlkit.polity(975, {1941: 1942, 1942: 1943}.get(y, y))
-    if y == 1941:
-        g = g.difference(tlkit.union(ussr.LENINGRAD, ussr.SEVASTOPOL))
-    if y == 1942:
-        g = tlkit.union(g, tlkit.polygonal(ussr.CAUCASUS42.intersection(tlkit.country("RUS").union(tlkit.country("UKR"))))).difference(ussr.LENINGRAD)
-    if y < 1940:  # (nor the specks it has in Norway, Italy and Russia before the war reached them)
-        g = g.intersection(tlkit.box(5.5, 45.5, 24.5, 56.0))
-    lakes = tlkit.union(tlkit.lakes10(-10, 34, 45, 72)).buffer(0.03)
-    return borderfit.snap(tlkit.union([p for p in getattr(g, "geoms", [g]) if p.intersection(lakes).area < 0.6 * p.area]), cells())
+    """What Nazi Germany held in October 1939, July 1940, December 1941, November 1942, February 1943 and on 1 July 1944: tools/wartime.py"""
+    return borderfit.snap(wartime.nazi(y), cells())
 
 
 def pieces():
     out = []
     Q = lambda *a, **k: [list(a), k]  # (pieces are made at the end, when the gaps between them are filled)
     shapes = {}
+    bremen = tlkit.polygonal(tlkit.admin1("DEU", ["Bremen"], grow=0))  # (Cliopatria's Bremen lies beside the city)
+    # (and its Frankfurt lies at Mainz, which was Hesse-Darmstadt's, like the Rhine's left bank up to Bingen)
+    frankfurt = tlkit.box(8.58, 50.04, 8.77, 50.18)
+    mainz = shapely.Polygon([(7.87, 49.97), (8.0, 49.985), (8.1, 50.02), (8.2, 50.035), (8.26, 50.02), (8.297, 49.994), (8.37, 50.005), (8.44, 50.02), (8.52, 50.06), (8.58, 50.09), (8.58, 49.9), (8.3, 49.82), (7.87, 49.82)])
+    right = {434: lambda g: frankfurt, 495: lambda g: tlkit.union(g, mainz).difference(frankfurt), 371: lambda g: g.difference(frankfurt),
+             315: lambda g: tlkit.union(g, state(434, 1860)).difference(tlkit.union(mainz, frankfurt))}
     for no, ref, name, zoll, then in MEMBERS:
-        g = state(no, ref)
+        g = bremen if no == 432 else state(no, ref) if no != 736 else tlkit.polygonal(state(no, ref).difference(bremen.buffer(0.001)))
+        g = tlkit.polygonal(right[no](g)) if no in right else g
         shapes[no] = g
         h = held_member(zoll, then)
         before, after = [x for x in h if x[0] < 1866], [x for x in h if x[0] >= 1866]
@@ -206,11 +205,12 @@ def pieces():
     ngc_states = tlkit.union([shapes[n] for n, _, _, _, then in MEMBERS if then in ("ngc", "south", "prussian1850")]).buffer(0.005)
     # (Cliopatria's Prussia of 1866 has Bohemia, which it only occupied in the war; its Austria of 1850 has Tuscany, a grand duchy
     # of its own, and not Hungary, which was in the empire throughout)
+    memel = interwar.memel().buffer(0.02).difference(tlkit.country("LTU").difference(interwar.memel()))  # (Cliopatria leaves the town out)
     austria = state(90, 1862)
     austria50 = tlkit.union(state(90, 1850).difference(tlkit.box(9.0, 42.0, 12.5, 44.46)), austria)
-    out.append(Q("prussia1850", "Kingdom of Prussia", state(470, 1850).difference(states), [(1815, 1864, "prussia")], tol=0.01))
-    out.append(Q("prussia1864", "Kingdom of Prussia, with Schleswig", state(470, 1864).difference(states), [(1864, 1866, "prussia")], tol=0.01))
-    out.append(Q("prussia1866", "Kingdom of Prussia, with its annexations of 1866", tlkit.union(state(470, 1866), state(1005, 1868)).difference(ngc_states).difference(austria.buffer(0.005)),
+    out.append(Q("prussia1850", "Kingdom of Prussia", state(470, 1850).union(memel).difference(states), [(1815, 1864, "prussia")], tol=0.01))
+    out.append(Q("prussia1864", "Kingdom of Prussia, with Schleswig", state(470, 1864).union(memel).difference(states), [(1864, 1866, "prussia")], tol=0.01))
+    out.append(Q("prussia1866", "Kingdom of Prussia, with its annexations of 1866", tlkit.union(state(470, 1866), state(1005, 1868), memel).difference(ngc_states).difference(austria.buffer(0.005)),
                            [(1866, 1867, "prussia"), (1867, 1871, "ngc")], tol=0.01))
     sh = tlkit.admin1("DEU", ["Schleswig-Holstein"])
     holstein = sh.intersection(tlkit.box(8.0, 53.2, 11.6, 54.33)).difference(tlkit.union([shapes[n] for n in (435, 437, 317, 311)]).buffer(0.005))
@@ -219,11 +219,14 @@ def pieces():
                            from_="Ruled by the King of Denmark as Duke of Holstein, but a member of the German Confederation"))
     # Austria (1850 and 1862 shapes: Lombardy lost in 1859), the German Empire (its borders in Europe hardly changed
     # 1871–1914), the Weimar Republic, Nazi Germany before the war, and Danzig, each from one Cliopatria year
-    out.append(Q("austria1850", "Austrian Empire", austria50, [(1815, 1859, "austria")], tol=0.02))
+    krakow = tlkit.polygonal(tlkit.union(state(436, 1830), shapely.Point(19.94, 50.06).buffer(0.05)).intersection(austria50))  # (the Free City of Kraków, Austrian from November 1846)
+    out.append(Q("austria1850", "Austrian Empire", tlkit.polygonal(austria50.difference(krakow)), [(1815, 1859, "austria")], tol=0.02))
+    out.append(Q("krakow", "Kraków", krakow, [(1846.88, 1859, "austria")], tol=0.01))
     out.append(Q("austria1862", "Austrian Empire", austria, [(1859, 1867, "austria")], tol=0.02))
-    out.append(Q("reich1900", "German Empire", state(472, 1900), [(1871, 1914, "reich")], tol=0.02))
-    out.append(Q("reich1914", "German Empire", state(472, 1914), [(1914, 1919, "reich")], tol=0.02))
-    out.append(Q("danzig", "Free City of Danzig", state(433, 1925), [(1920, 1939, "danzig")], tol=0.01))
+    reich = lambda y: tlkit.union(tlkit.polygonal(state(472, y).intersection(tlkit.box(5, 47, 23.5, 56))), memel)  # (without Tianjin, Qingdao and New Guinea)
+    out.append(Q("reich1900", "German Empire", reich(1900), [(1871, 1914, "reich")], tol=0.02))
+    out.append(Q("reich1914", "German Empire", reich(1914), [(1914, 1919, "reich")], tol=0.02))
+    out.append(Q("danzig", "Free City of Danzig", state(433, 1925), [(1919, 1920, "lost"), (1920, 1939, "danzig")], tol=0.01))
     out.append(Q("lux", "Luxembourg", tlkit.country("LUX"), [(1815, 1842, "confed"), (1842, 1867, "zoll")], tol=0.01,
                            from_="Ruled by the King of the Netherlands as Grand Duke"))
     # Versailles: the land lost (shown 1919–1921), the Saar and, from 1945, the zones and the two states
@@ -233,7 +236,7 @@ def pieces():
         tlkit.admin1("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"], grow=0.02),  # Alsace-Lorraine, to France
         interwar.poland().intersection(de14),  # Posen, West Prussia, Soldau and East Upper Silesia, to Poland
         tlkit.admin1("DNK", ["Syddanmark"]).intersection(tlkit.box(8.0, 54.7, 10.1, 55.47)).difference(tlkit.box(9.72, 55.05, 11.0, 56.0)),  # North Schleswig, to Denmark (1920)
-        tlkit.admin1("LTU", ["Klaipedos"], grow=0.02),  # Memel, to the Allies, then Lithuania (1923)
+        interwar.memel().buffer(0.02),  # Memel, to the Allies, then Lithuania (1923)
         tlkit.admin1("BEL", ["Liege"], grow=0.02).intersection(tlkit.box(5.93, 50.15, 6.5, 50.8)),  # Eupen-Malmedy, to Belgium
     ).difference(state(433, 1925).buffer(0.01))
     out.append(Q("lost1919", "Lost in 1919–1922", lost, [(1919, 1922, "lost")], tol=0.02))
@@ -241,7 +244,7 @@ def pieces():
     out.append(Q("weimar", "Germany", interwar.germany().difference(saar.buffer(0.005)), [(1920, 1933, "weimar"), (1933, 1938, "nazi")], tol=0.02))
     out.append(Q("nazi1938", "Germany, with Austria and the Sudetenland", interwar.germany38().difference(saar.buffer(0.005)), [(1938, 1939, "nazi")], tol=0.02))
     out.append(Q("saar", "The Saar", saar, [(1920, 1935, "saar"), (1935, 1939, "nazi"), (1945, 1947, "zone-fr"), (1947, 1957, "saar2"), (1957, 1990, "frg"), (1990, None, "de")], tol=0.01))
-    # 1939–1944: Cliopatria's Nazi Germany, cut into the Reich and the land it occupied
+    # 1939–1944: what Nazi Germany held, cut into the Reich and the land it occupied
     mask = reich_mask()
     mask = tlkit.union([shapely.Polygon(p.exterior) for p in borderfit.polys(shapely.buffer(shapely.buffer(mask, 0.12), -0.12))])  # (no slivers between its parts)
     for y in range(1939, 1945):
@@ -256,17 +259,19 @@ def pieces():
     bw = _de.bw_three()
     be = _de.berlin_two()
     later = lambda z, state: [(1945, 1949, z), (1949, 1990, state), (1990, None, "de")]
-    out.append(Q("z-uk", "Schleswig-Holstein, Hamburg, Lower Saxony and North Rhine-Westphalia", de(["Schleswig-Holstein", "Hamburg", "Niedersachsen", "Nordrhein-Westfalen"]), later("zone-uk", "frg"), tol=0.01))
+    out.append(Q("z-uk", "Schleswig-Holstein, Hamburg, Lower Saxony and North Rhine-Westphalia", de(["Schleswig-Holstein", "Hamburg", "Niedersachsen", "Nordrhein-Westfalen"]).difference(tlkit.box(8.455, 55.055, 8.75, 55.32)), later("zone-uk", "frg"), tol=0.01))
     out.append(Q("z-us", "Bavaria, Hesse, Bremen and Württemberg-Baden", tlkit.union(de(["Bayern", "Hessen", "Bremen"]), bw["WB"]), later("zone-us", "frg"), tol=0.01))
     out.append(Q("z-fr", "Rhineland-Palatinate, Baden and Württemberg-Hohenzollern", tlkit.union(de(["Rheinland-Pfalz"]), bw["SB"], bw["WH"]).difference(saar.buffer(0.005)), later("zone-fr", "frg"), tol=0.01))
-    out.append(Q("z-su", "Mecklenburg, Brandenburg, Saxony-Anhalt, Saxony and Thuringia", de(["Mecklenburg-Vorpommern", "Brandenburg", "Sachsen-Anhalt", "Sachsen", "Thüringen"]).difference(de(["Berlin"]).buffer(0.003)), later("zone-su", "gdr"), tol=0.01, clip="50"))  # (its coast is on screen when 1961 shows Berlin close up)
+    out.append(Q("z-su", "Mecklenburg, Brandenburg, Saxony-Anhalt, Saxony and Thuringia", de(["Mecklenburg-Vorpommern", "Brandenburg", "Sachsen-Anhalt", "Sachsen", "Thüringen"]).difference(tlkit.union(de(["Berlin"]).buffer(0.003), tlkit.admin1("POL", ["West Pomeranian"], grow=0.01))), later("zone-su", "gdr"), tol=0.01, clip="50"))  # (its coast is on screen when 1961 shows Berlin close up)
     out.append(Q("wberlin", "West Berlin", be["W"], [(1945, 1949, "berlin4"), (1949, 1990, "wberlin"), (1990, None, "de")], tol=0.003))
     out.append(Q("eberlin", "East Berlin", be["E"], [(1945, 1949, "berlin4"), (1949, 1990, "gdr"), (1990, None, "de")], tol=0.003))
     east = tlkit.union(interwar.german_east(), interwar.kaliningrad())
     out.append(Q("lost1945", "East Prussia, Pomerania, Silesia and East Brandenburg", east, [(1945, 1947, "lost45")], tol=0.02))
     for y in (1815, 1845, 1855, 1864, 1866, 1867, 1872, 1920, 1921, 1936, 1938, *range(1939, 1945), 1946, 1950):
         now = {n: a[2] for n, (a, k) in enumerate(out) if any(h[0] <= y and (h[1] is None or y < h[1]) for h in a[3])}
-        for n, g in borderfit.fill(now).items():
+        # (after 1945 only between the zones, and those and the lost lands: Świnoujście, Poland's end of Usedom, turned East German in 1947)
+        inside = None if y < 1945 else tlkit.country("DEU").buffer(0.02).difference(tlkit.admin1("POL", ["West Pomeranian"], grow=0.01)) if y > 1946 else tlkit.union(tlkit.country("DEU"), east).buffer(0.02)
+        for n, g in borderfit.fill(now, within=inside).items():
             out[n][0][2] = g
     out = [P(*a, **k) for a, k in out]
     for f in out:  # ("from_" is "from" on the card: who it was taken from)

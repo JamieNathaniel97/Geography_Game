@@ -7,6 +7,7 @@ Mongolica", "Marco Polo", "Ibn Battuta" (about 117,000 km), "Black Death", "Vasc
 """
 import functools
 
+import chinalands
 import tlkit
 from worldstory import cells, route, states, stop
 
@@ -29,11 +30,11 @@ HOLDERS = {
 @functools.cache
 def pieces():
     return cells([
-        (-130, {"china": states((531, -110))}),
+        (-130, {"china": states((531, -126))}),
         (100, {"china": states((531, 100)), "rome": states((1254, 100)), "persia": states((1048, 100)), "kushan": states((840, 110))}),
         (552, {"rome": states((362, 552))}),
-        (750, {"china": states((1444, 745)), "caliphate": tlkit.polygonal(states((43, 760)).intersection(tlkit.box(5, 8, 80, 47))), "rome": states((154, 750))}),
-        (1275, {"mongol": states((943, 1280))}),
+        (750, {"china": chinalands.tang(745), "caliphate": tlkit.polygonal(states((43, 760)).intersection(tlkit.box(5, 8, 80, 47))), "rome": states((154, 750))}),
+        (1275, {"mongol": chinalands.mongol(1275)}),
         (1346, {}),
     ], HOLDERS, tol=0.08, tiny=0.6)
 

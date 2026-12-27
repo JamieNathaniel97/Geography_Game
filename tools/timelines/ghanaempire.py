@@ -29,7 +29,8 @@ HOLDERS = {
 @functools.cache
 def pieces():
     g = {"ghana": states((475, 1000))}
-    return cells([(800, g), (1055, {**g, "almoravid": states((60, 1080))}), (1203, {"sosso": states((1342, 1210))}), (1240, {"mali": states((907, 1300))})],
+    a = lambda y: {**g, "almoravid": states((60, y))}
+    return cells([(800, g), (1055, a(1058)), (1070, a(1070)), (1076, a(1080)), (1086, a(1090)), (1147.3, g), (1203, {"sosso": states((1342, 1210))}), (1240, {"mali": states((907, 1300))})],
                  HOLDERS, tol=0.05)
 
 

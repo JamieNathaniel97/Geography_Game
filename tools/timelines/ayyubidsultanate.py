@@ -1,13 +1,13 @@
 """The Ayyubid Sultanate, 1171–1260 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Ayyubid Sultanate (state 94; its shape of 1177, cut to Egypt, stands for 1171), Zengid Dynasty, the crusader states, Byzantine
-Empire, Sultanate of Rum, Mamluk Sultanate and Ilkhanate.
+Shapes: tools/medieval.py, from Cliopatria's Ayyubid Sultanate (state 94), Zengid Dynasty, crusader states and Mamluk Sultanate; and its Ilkhanate.
 
 Facts: English Wikipedia, in my own words: "Saladin" (Egypt, 1169–1171; Damascus, 1174; Hattin and Jerusalem, 1187; the truce of 1192), "Ayyubid
 dynasty" (Jerusalem given to Frederick II in 1229; the last sultan of Egypt killed in 1250), "Battle of Hattin".
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -30,17 +30,9 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    s = lambda y, *nos: states(*[(n, y) for n in nos])
-    SYRIA = ("SYR", "LBN", "ISR", "PSE", "JOR", "TUR", "IRQ")
-    return cells([
-        (1171, {"ayyubid": tlkit.inside(s(1177, 94), "EGY"), "zengid": tlkit.inside(s(1172, 1579), *SYRIA), "crusader": s(1172, 749, 1082, 246)}),
-        (1174, {"ayyubid": s(1178, 94), "zengid": s(1178, 1579), "crusader": s(1178, 749, 1082, 246)}),
-        (1187, {"ayyubid": s(1190, 94), "zengid": s(1190, 1579), "crusader": s(1190, 749, 1082, 246)}),
-        (1192, {"ayyubid": s(1194, 94), "zengid": s(1204, 1579), "crusader": s(1194, 749, 1082, 246)}),
-        (1229, {"ayyubid": s(1238, 94), "crusader": s(1232, 749, 1082)}),
-        (1250, {"mamluk": tlkit.inside(s(1252, 912), "EGY", "LBY", "SDN"), "ayyubid": tlkit.inside(s(1252, 912), *SYRIA), "crusader": s(1252, 749, 1082)}),
-        (1260, {"mamluk": s(1262, 912), "mongol": s(1296, 576), "crusader": s(1262, 749, 1082)}),
-    ], HOLDERS)
+    now = lambda y: {"crusader": medieval.crusader(y), "mamluk": medieval.mamluk(y), "ayyubid": medieval.ayyubid(y), "zengid": medieval.zengid(y)}
+    return cells([(1171, now(1171.8)), (1174, now(1174.9)), (1183.5, now(1183.5)), (1187, now(1187.85)), (1189.3, now(1189.3)), (1192, now(1192.75)), (1197.8, now(1197.8)),
+                  (1229, now(1229.3)), (1244.7, now(1244.7)), (1250, now(1250.5)), (1260, {**now(1260.8), "mongol": states((576, 1296))})], HOLDERS, tiny=0.02)
 
 
 V = tlkit.view

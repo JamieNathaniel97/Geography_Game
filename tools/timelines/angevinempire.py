@@ -1,9 +1,9 @@
 """The Angevin Empire, 1154–1214 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Angevin Empire and Kingdom of England (states 63, 721), and its Kingdom of France as a whole (26) without them: the French king's
+Shapes: Cliopatria's Angevin Empire and Kingdom of England (states 63, 721), with its Duchy of Brittany (294), which Henry II held from 1166, and its Kingdom of France as a whole (26) without them: the French king's
 own land was only a part of it.
 
-Facts: English Wikipedia, in my own words: "Angevin Empire" (a name from 1887; Normandy lost in 1204), "Henry II of England" (Becket, 1170; Ireland),
+Facts: English Wikipedia, in my own words: "Angevin Empire" (a name from 1887; Normandy lost in 1204), "Henry II of England" (Becket, 1170; Ireland), "Duchy of Brittany" (1166),
 "Battle of Bouvines" (27 July 1214), "John, King of England" (Magna Carta, 1215).
 """
 import functools
@@ -29,12 +29,15 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    ci = tlkit.union(tlkit.country("T-831"), tlkit.country("T-832"))  # (Guernsey and Jersey: part of Normandy, and John's still when he lost the rest of it)
+    henry = tlkit.union(cut(s(1172, 63), tlkit.box(-11, 51.3, -5.4, 56)), ci)  # (Ireland came in 1171)
     return cells([
-        (1154, {"angevin": cut(s(1172, 63), tlkit.box(-11, 51.3, -5.4, 56)), "france": cut(s(1160, 26), s(1172, 63))}),
-        (1171, {"angevin": s(1180, 63), "france": cut(s(1180, 26), s(1180, 63))}),
-        (1189, {"angevin": s(1190, 63), "france": cut(s(1190, 26), s(1190, 63))}),
-        (1204, {"angevin": s(1207, 63), "france": cut(s(1207, 26), s(1207, 63))}),
-        (1214, {"angevin": s(1212, 721), "france": cut(s(1212, 26), s(1212, 721))}),
+        (1154, {"angevin": henry, "france": cut(s(1160, 26), s(1172, 63))}),
+        (1166.6, {"angevin": tlkit.union(henry, s(1172, 294)), "france": cut(s(1172, 26), henry, s(1172, 294))}),
+        (1171, {"angevin": tlkit.union(s(1180, 63, 294), ci), "france": cut(s(1180, 26), s(1180, 63, 294))}),
+        (1189, {"angevin": tlkit.union(s(1190, 63), ci), "france": cut(s(1190, 26), s(1190, 63))}),
+        (1204, {"angevin": tlkit.union(s(1207, 63), ci), "france": cut(s(1207, 26), s(1207, 63))}),
+        (1214, {"angevin": tlkit.union(s(1212, 721), ci), "france": cut(s(1212, 26), s(1212, 721))}),
     ], HOLDERS)
 
 

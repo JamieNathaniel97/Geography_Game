@@ -1,6 +1,6 @@
 """Safavid Persia, 1501–1736 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's Safavid Dynasty (state 1271), with its Iraq of 1513 added for 1623 to 1638, when Abbas and his heir held Baghdad; Afsharid Iran (51) for 1736.
+Shapes: Cliopatria's Safavid Dynasty (state 1271), with its Iraq of 1513 added for 1623 to 1638, when Abbas and his heir held Baghdad (and left out in 1603), and Kandahar, which they held from 1622 to 1638; Afsharid Iran (51) for 1736.
 
 Facts: English Wikipedia, in my own words: "Safavid Iran", "Ismail I" (shah at 14, 1501), "Safavid conversion of Iran to Shia Islam", "Battle of Chaldiran"
 (1514), "Abbas the Great" (1588–1629; Isfahan 1598; Hormuz 1622), "Siege of Isfahan" (1722). The Treaty of Zuhab: 1639.
@@ -23,11 +23,18 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "hormuz", "persia": [("safavid", None, 1722.9), ("afshar", 1736.1, None)]}  # (Portugal's until 1622)
+
+
 @functools.cache
 def pieces():
     s = lambda y: {"safavid": states((1271, y))}
-    iraq = tlkit.polygonal(states((1271, 1513)).intersection(tlkit.country("IRQ")))
-    return cells([(1501, s(1504)), (1510, s(1513)), (1514.7, s(1530)), (1555, s(1558)), (1590, s(1590)), (1603, s(1610)), (1623, {"safavid": tlkit.union(states((1271, 1625)), iraq)}), (1639, s(1645)),
+    # (Basra was its own lords' and then the Ottomans', and Kandahar the Mughals' until 1558)
+    iraq = tlkit.polygonal(states((1271, 1513)).intersection(tlkit.country("IRQ")).difference(tlkit.admin1("IRQ", ["Al-Basrah"])))
+    y1603 = {"safavid": tlkit.polygonal(states((1271, 1610)).difference(tlkit.union(tlkit.country("IRQ"), tlkit.country("KWT"))))}
+    kandahar = tlkit.admin1("AFG", ["Kandahar", "Hilmand", "Uruzgan", "Zabul"])
+    return cells([(1501, s(1504)), (1510, s(1513)), (1514.7, s(1530)), (1555, {"safavid": tlkit.polygonal(states((1271, 1558)).difference(kandahar))}), (1558.5, s(1558)), (1590, s(1590)), (1603, y1603), (1623, {"safavid": tlkit.union(tlkit.polygonal(states((1271, 1625)).difference(tlkit.union(tlkit.admin1("IRQ", ["Al-Basrah"]), tlkit.country("KWT")))), iraq, kandahar)}), (1639, s(1645)),
                   (1722.8, s(1725)), (1736, {"afshar": states((51, 1736))})], HOLDERS, tol=0.04)
 
 

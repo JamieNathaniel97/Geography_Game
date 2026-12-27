@@ -9,7 +9,7 @@ southern self-rule again (2005); South Sudan's independence (2011).
 Shapes: today's Sudan and South Sudan (the app's world map); Darfur is Natural Earth's five Darfur states. Cliopatria's
 Mahdist State covers the whole south, and it has no Lado Enclave, so neither is used. The Lado Enclave (only the part in
 today's South Sudan) is drawn by hand: west of the Nile (Bahr el Jebel), from the Ugandan border to 5° 30′ N, its
-northern limit under the Franco-Congolese treaty of 1894; its western edge, the Congo–Nile watershed, is the border.
+northern limit under the Franco-Congolese treaty of 1894, and west to 30° E, by the Anglo-Congolese one of that year.
 Abyei is the app's disputes map's (data/disputes.json, D-02), drawn from 2005; before that it is left in the north.
 Disputed land otherwise follows the app's world map: Hala'ib with Egypt; Bir Tawil, Kafia Kingi and Heglig within
 Sudan's outline; the Ilemi Triangle with Kenya.
@@ -170,10 +170,10 @@ HOLDERS = {
 }
 
 DARFUR = ["Central Darfur", "Eastern Darfur", "North Darfur", "Southern Darfur", "Western Darfur"]
-# the Lado Enclave's South Sudanese part: west of the Nile (Nimule, Rejaf, Lado, Mongalla) up to 5° 30′ N; the far
-# corners only reach beyond the Congolese and Ugandan borders, and are cut away by today's South Sudan
-LADO = [(27.0, 5.5), (31.76, 5.5), (31.77, 5.2), (31.71, 5.03), (31.63, 4.75), (31.6, 4.6), (31.68, 4.4), (31.8, 4.1),
-        (31.95, 3.8), (32.06, 3.58), (32.06, 3.0), (27.0, 3.0)]
+# the Lado Enclave's South Sudanese part: west of the Nile (Nimule, Rejaf, Lado, Mongalla) up to 5° 30′ N, and
+# east of 30° E; the southern corners reach beyond the Congolese and Ugandan borders, and are cut away by today's South Sudan
+LADO = [(30.0, 5.5), (31.76, 5.5), (31.77, 5.2), (31.71, 5.03), (31.63, 4.75), (31.6, 4.6), (31.68, 4.4), (31.8, 4.1),
+        (31.95, 3.8), (32.06, 3.58), (32.06, 3.0), (30.0, 3.0)]
 
 
 @functools.cache

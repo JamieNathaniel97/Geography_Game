@@ -12,6 +12,7 @@ June 323 BC, aged 32), "Siege of Tyre (332 BC)" (seven months, a causeway, 30,00
 """
 import functools
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -37,29 +38,42 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+# (the Greek islands of the League of Corinth, which followed him; Persia's fleet had Lesbos, Chios and Rhodes until 332 BC. In 301 BC most of them were nobody's here)
+ISLES = {"sets": "aegean ionian", "own": {
+    "lesbos": [(-332.4, -301, "alex"), (-301, None, "lysimachus")], "limnos": [(-337, -301, "alex"), (-301, None, "lysimachus")], "chios": [(-332.4, -301, "alex")],
+    "rhodes": [(-340, -332.4, "persia"), (-332.4, -301, "alex")], "euboea": [(-337, -301, "alex"), (-301, None, "cassander")],
+    **isles.all_of("samos thasos sporades tinos cyclades cephalonia zakynthos", (-337, -301, "alex"))}}
+
+
 @functools.cache
 def pieces():
     mac = states((888, -337))
     full = tlkit.union(states((1139, -325)), mac)
     cut = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    persia = states((46, -337))
+    persia = tlkit.polygonal(states((46, -337)).difference(tlkit.box(15, 29.5, 24.5, 34)))  # (without a strip of Cyrenaica's shore)
     levant = tlkit.union(*[tlkit.country(c) for c in ("SYR", "LBN", "ISR", "PSE", "JOR")])
     west = states((888, -332))
     egypt = tlkit.union(mac, states((1139, -330)))
     by = lambda *cs: tlkit.polygonal(full.intersection(tlkit.union(*map(tlkit.country, cs)).buffer(0.05)))
     babylon = by("IRQ", "KWT", "SYR", "LBN", "TUR", "JOR")
-    iran = by("IRN", "ARM", "AZE", "GEO")
+    iran = tlkit.union(by("IRN", "ARM", "AZE", "GEO"), tlkit.polygonal(full.intersection(tlkit.box(48.6, 25.5, 57, 30.6))))  # (with the Gulf's coast as the coarse land has it)
     east = by("TKM", "AFG", "UZB", "TJK", "KGZ")
     # by 332 BC: the coast from Cilicia to Egypt, along today's borders and Syria's western provinces (the rest is Persian until 331)
-    syria = tlkit.admin1("SYR", ["Aleppo", "Idlib", "Lattakia", "Tartus", "Hamah", "Damascus", "Rif Dimashq", "Quneitra", "Dar`a", "UNDOF"])
+    syria = tlkit.admin1("SYR", ["Aleppo", "Idlib", "Lattakia", "Tartus", "Hamah", "Homs (Hims)", "Damascus", "Rif Dimashq", "Quneitra", "Dar`a", "UNDOF"])
     coast = tlkit.union(west, tlkit.inside(egypt, "EGY", "LBY", "SDN", "LBN", "ISR", "PSE", "TUR"), tlkit.polygonal(egypt.intersection(syria)))
-    left = tlkit.polygonal(persia.difference(tlkit.union(coast, *map(tlkit.country, ("EGY", "LBN", "ISR", "PSE")))))
+    cyprus = tlkit.country("CYP")  # (its kings joined him, with their ships, at the siege of Tyre)
+    coast = tlkit.union(coast, cyprus)
+    left = tlkit.polygonal(persia.difference(tlkit.union(coast, *map(tlkit.country, ("EGY", "LBY", "LBN", "ISR", "PSE")))))  # (Cyrene sent him gifts and made peace)
+    # (Gaza held out until the autumn of 332 BC: Egypt and the land before it are Persia's until then)
+    south = tlkit.union(*[tlkit.country(c) for c in ("EGY", "LBY", "SDN", "ISR", "PSE")])
+    tyre = tlkit.polygonal(coast.difference(south.buffer(0.1)))
     left2 = tlkit.polygonal(left.difference(tlkit.union(levant, tlkit.country("SAU")).buffer(0.1)))
     at = lambda g, p=persia: {"alex": g, "persia": p}
     return cells([
         (-336, at(mac)),         (-332.2, at(tlkit.polygonal(west.difference(levant.buffer(0.1))))),
-        (-331.6, at(coast, left)), (-330.3, at(tlkit.union(egypt, babylon), left2)),
-        (-329.6, at(tlkit.union(egypt, babylon, iran), left2)), (-328.5, {"alex": tlkit.union(egypt, babylon, iran, east)}), (-325.6, {"alex": full}),
+        (-331.6, at(tyre, tlkit.union(left, tlkit.polygonal(persia.intersection(south.buffer(0.1)).difference(tyre))))), (-331.3, at(coast, left)), (-330.3, at(tlkit.union(egypt, babylon, cyprus), left2)),
+        (-329.6, at(tlkit.union(egypt, babylon, iran, cyprus), left2)), (-328.5, {"alex": tlkit.union(egypt, babylon, iran, east, cyprus)}), (-325.6, {"alex": tlkit.union(full, cyprus)}),
         (-300.5, {"cassander": cut(states((888, -300)), 10, 30, 28, 50), "lysimachus": states((768, -300)), "seleucid": states((1305, -300)),
                   "ptolemy": tlkit.polygonal(states((1139, -300)).difference(tlkit.box(25, 36, 40, 42)))}),
     ], HOLDERS, tol=0.04)

@@ -28,13 +28,18 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "balearics adriatic", "own": {"mallorca": [(799, 843, "frank")], "ibiza": [(799, 843, "frank")]}}  # (they asked for Charlemagne's protection in 799: "Balearic Islands")
+
+
 @functools.cache
 def pieces():
-    f = lambda y: {"frank": states((6, y))}
+    s = lambda *a: tlkit.polygonal(states(*a).intersection(tlkit.box(-12, 35, 32, 60)))  # (Cliopatria has a scrap of Iceland in it)
+    f = lambda y: {"frank": s((6, y))}
     return cells([
         (732, f(740)), (751, f(752)), (774, {"frank": tlkit.union(states((6, 774)), tlkit.polygonal(states((6, 780)).intersection(tlkit.box(6, 41, 15, 47))))}),
         (785, f(790)), (800, f(800)), (814, f(814)), (843.6, {"west": states((1530, 850)), "middle": states((881, 850)), "east": states((353, 850))}),
-        (885.9, f(885)), (888.1, {"west": states((1530, 888), (73, 888)), "east": states((353, 888)), "italy": states((834, 888)), "burgundy": states((1505, 888), (882, 888))}),
+        (885.9, f(885)), (888.1, {"west": s((1530, 888), (73, 888)), "east": s((353, 888)), "italy": states((834, 888)), "burgundy": states((1505, 888), (882, 888))}),
     ], HOLDERS, tol=0.03)
 
 

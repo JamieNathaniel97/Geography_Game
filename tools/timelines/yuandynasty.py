@@ -1,7 +1,7 @@
 """The Yuan dynasty, 1271–1368 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Yuan Dynasty (state 1567; its first shape, of 1294, stands for the years from 1271, less the Song's land), Southern Song, Goryeo,
-Ming Dynasty and Northern Yuan.
+Ming Dynasty and Northern Yuan. What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Yuan dynasty" (1271–1368), "Kublai Khan" (Dadu, now Beijing; Xanadu), "Mongol invasions of Japan" (1274
 and 1281; how much the storms did is debated), "Red Turban Rebellions" (1351–1368). Whether Marco Polo really reached China was once doubted; most
@@ -9,6 +9,7 @@ historians now think he did.
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -26,7 +27,7 @@ HOLDERS = {
         "note": "Korea, whose kings had to obey the Mongols."},
     "ming": {"n": "Ming dynasty", "short": "Ming China", "col": colour(937), "years": "1368–1644", "cap": "Nanjing"},
     "north": {"n": "Northern Yuan", "short": "Northern Yuan", "col": colour(1567), "light": True, "years": "from 1368", "cap": "Karakorum and others",
-        "note": "The Mongol khans, back on the steppe."},
+        "note": "The Mongol khans, back on the steppe. Their generals held the north-west until 1369, and a prince held Yunnan until 1382."},
 }
 
 
@@ -34,11 +35,12 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    WEST = tlkit.polygonal(s(1365, 1567).intersection(tlkit.admin1("CHN", ["Shaanxi", "Ningxia", "Gansu", "Yunnan"])))  # (held by Yuan generals until 1369, and Yunnan by a Yuan prince until 1382)
     return cells([
         (1271, {"yuan": cut(s(1296, 1567), s(1262, 1351)), "song": s(1262, 1351)}),
         (1279, {"yuan": s(1296, 1567)}),
         (1360, {"yuan": s(1365, 1567), "goryeo": s(1365, 488)}),
-        (1368, {"ming": s(1378, 937), "north": cut(s(1378, 1015), s(1378, 937)), "goryeo": s(1378, 488)}),
+        (1368, {"ming": chinalands.ming(1368), "north": cut(tlkit.union(s(1378, 1015), WEST), chinalands.ming(1368)), "goryeo": s(1378, 488)}),
     ], HOLDERS)
 
 

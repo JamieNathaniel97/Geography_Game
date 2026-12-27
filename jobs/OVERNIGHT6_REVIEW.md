@@ -3313,3 +3313,84 @@ What was wrong, in the main: whole colonies missing or years early or late; Pola
   - **Test results, on the finished state:** all the suites (1,086 checks), all 168 stories (2,766), all 42 timelines on countries' own maps (1,019) and all 200 country maps (4,574) pass, and so does `pangea`. Two notes. Three stories first
     drew over the 75 ms limit, but only because the laptop's processor slows down while a page waits: the same drawing took 46 ms or 87. The check now takes such a reading again at full speed, with the limit unchanged, and all 168 pass. And `perf`'s
     start-up time misses its stored number, as before: started eight times each in turn, this version took 1.29 seconds and the live one 1.26 (medians), closer than the check can tell apart.
+
+### The maps gone over once more (2026-12-27)
+
+Opening this version over home Wi-Fi, to try it on the phone, showed rings on land that hadn't changed hands and some wrong colours. So all 168 stories were checked again: 1,261 towns and 3,683 islands at every moment, the strips of coast, the borders
+with today's neighbours, and every ring the app draws. In 130 of the 168 stories a town or an island changed colour at some moment (a town in 108, an island in 127). Most were mistakes; the rest are choices, listed under "Decisions" below.
+
+- **Rings** (`tools/storycoast.py` `apart`, `js/timelines.js`): a ring now marks a small island, or a small part of a bigger land that stands apart from what's round it as it changes hands (Hong Kong, Danzig, Gaza). It used to mark scraps too, left where a
+  whole province's old and new borders don't quite meet. The build lists the places, moment by moment, and the app no longer guesses. The stories had 1,898 rings; now 1,156, and each is on land that did change hands. On the 26 countries' own maps ten rings
+  were false in the same way, and are gone too. `tests/suites/stories.js` now checks nine moments: four that must ring, and five that mustn't.
+- **Islands:** one that the coarse land leaves out goes with the nearest coast of its own present-day country, if the story holds land there. `tools/isles.py` has the ones with a history of their own, with dates: the Aegean, Ionian, Baltic, Adriatic, Balearic and
+  Scottish islands, the Kurils, Okinawa and others, in 52 stories. Countries that are islands (Malta, Bahrain, the Isle of Man, Åland) used to drop out of the older stories altogether; the source has them, so they're drawn from it now.
+- **Ceuta and Melilla** are in `tools/isles.py` too, with their own dates. They used to follow Morocco, or vanish.
+- **Shores:** a strip of shore goes, moment by moment, with whoever holds most of the land behind it, not with a nearer coast across a strait or a border. The Asian side of the Dardanelles used to follow Gallipoli, and the Polish end of the island of Usedom
+  stayed German. A thin strip that the source gives to nobody for some years takes the history of the land behind it (`tools/empirestory.py` `_shore`), but only when the source gives it to no other state. 82 timelines had 1,704
+  such strips left blank, many round the Caspian; now 18 have 31, nearly all a few kilometres wide.
+- **Borders with today's neighbours** (`tools/tlkit.py` `admin1`): shapes made from provinces are grown a little, so that they reach the sea, and used to run 6 to 8 km over the neighbouring country as well. In the Cold War stories Strasbourg and Salzburg were in
+  West Germany. They now stop at the border. Stories' land running over today's borders came to 159.5 square degrees, and now to 142.6. What's left is mostly borders that really ran elsewhere then.
+- **The source's borders put right in shared tools,** which later stories can use: `tools/chinalands.py` (China, the steppe, Tibet, Manchuria, the Mongols and the Rus' princes who paid them), `tools/medieval.py` (Iberia, North Africa, Syria, Anatolia,
+  the Balkans, the Caucasus, India), `tools/wartime.py` (Europe's fronts, 1939 to 1945) and `tools/isles.py`. `tools/colonies.py`, `tools/olderlands.py` and `tools/usalands.py` have more dates. Each says at its top what it changes and the articles it follows.
+- **Smaller places now have their own dates:** Stettin Swedish until 1720; Schleswig not German before 1864, and its north Danish from June 1920; St Barthélemy Swedish in 1784–1878; Mayotte French from 1841; the southern Kurils Japan's from 1855; the Commander
+  Islands Russia's; Hatay in French Syria until 1939; Hudson Bay and Newfoundland in Britain's empire; Malta in 395–535; Dalmatia's islands; Matabeleland, which had Botswana's history in "The Scramble for Africa"; and the Philippines in 1600, where only Luzon and
+  the Visayas count as Christian.
+
+**Moments that moved, or say something new:** the Han in AD 25 (the warlords' lands blank), the Tang in 790 (what was left in the west), Siam in 1770 (Taksin's rivals beaten), Delhi's in December 1398 (Timur), the Almoravids in 1147, Constantinople in 1453, and Serbia's from 1402 to 1403
+(Thessaloniki).
+
+**The live map has wrong owners for some land.** In the two closer levels of the world map (`data/world-10m`, `data/world-hd`), 341 and 5,627 pieces of coast and islands were tagged with the wrong country, for two reasons. The tool that cuts the map into tiles gave each piece to the nearest
+country in a coarser map; the largest is Hinnøya in Norway. And Natural Earth itself has a few small islands under a neighbour's name: Agathonisi, Corisco, St Martin's Island, Singapore's north shore, Saint-Louis in Senegal. A tap or a colour there went to the
+neighbour. The closer levels also drew a border line across islands and fjords in 309 places where there's no border (Norway, Greenland, Canada). `tools/even_levels.py ids` puts all this right, with a table (`OWNERS`, `SPOTS`) for what Natural Earth has wrong. I
+compared the small islands near borders with Wikidata and with geoBoundaries' world map (checks only: nothing of theirs is in the game). It's fixed here, **but the live app has it until the next release.** So does the live story of Japan's empire, which marks thin
+strips of Japan's own shore as "occupied" from 1937 to 1945.
+
+**Small mistakes known and left** (too small to see without zooming in): Macau follows China in Mongolia's story; Tangier is blank in Spain's empire in 1580, when it was Portugal's under the Spanish king; Car Nicobar is nobody's, and St Martin's Island and Saint-Louis are their neighbour's, on the stories' map of today's countries; strips
+of coast a few kilometres wide are blank at Karwar in 1646, Latakia in 745–722 BC, Visakhapatnam in 1100 and Narva Bay in June 1940.
+
+**Decisions to check, on whose island it is.** Each has the way the game already draws the same dispute, or a court's ruling, behind it.
+
+- **Matsu, Dadan and Erdan** are Taiwan's, like Kinmen, which it runs. **Al Qaffay** is the Emirates' (their treaty of 1974 with Saudi Arabia). **Mbanié** is Equatorial Guinea's (World Court, 2025), and **Janan** is Qatar's (World Court, 2001).
+- **24 islands in the Mekong** are Laos's, by the convention of 1926 with Siam, and six in the Amur and Ussuri are Russia's. **Mbamou** is the Republic of the Congo's. **Lundo Island**, off Mbamba Bay in Lake Nyasa, is Tanzania's, as the shore there is; Malawi claims the whole lake.
+- **Left as Natural Earth has them:** Tiran and Sanafir (Egypt's here; it agreed in 2017 to hand them to Saudi Arabia), and islands in the Amazon, Congo, Senegal, Paraná, Uruguay, Shatt al-Arab, Ganges and Brahmaputra, where the river itself moves.
+
+**Decisions to check, from this last round.** Each follows the articles named at the top of the file it's in.
+
+- **Left blank rather than guessed:** the warlords' lands in China in AD 25; Damascus in 1148 and Tripoli (Libya) from 1048, under lords of their own; Kayseri, Cilicia and Malatya before the First Crusade; the Inca south in 1537–38, 1541 and 1553, when no one held it; the steppe
+  north of the Black Sea in 1132 (the Cumans had no state); the south of Mindanao and Sulu, their sultans' until the 1800s; Georgia, Armenia and Azerbaijan in 1918–20, in the story of Europe in 1914 and 1919; and Memel in 1919–1923, when the Allies held it. *Alternative:* a grey "others" colour for them all.
+- **China and the steppe:** the Tang keep the Tarim's towns until about 790, though cut off; Tibet's advance is shown piece by piece; Wei has no Tarim towns; the Hohhot plain is the Liao's, then the Jin's, and the Mongols' from 1211; Western Xia is whole until 1227; the
+  Northern Han are blank until 979; the north-west and Yunnan stay with the Northern Yuan in 1368; the Ming hold the coast road to 1642, Shanhaiguan to 1644 and Xining to 1645; Hami is the Qing's from 1696.
+- **Japan in China, 1937–1945,** by date: the coast, the railways, and the front as it moved. Matsu counts as occupied from September 1937. Macau never was. Tianjin's foreign garrisons of 1900 to 1937 are left out. Nauru is Japan's from August 1942.
+- **Russia's edges:** Chukotka from 1778, Kamchatka from 1700, the Irtysh forts from 1720, Batumi from 1878. The northern Kurils are Russia's until 1875, and Japan's until 1945. Tanfilyev and Anuchin are marked Russian, like the other Habomai islets that Japan claims.
+- **The Mongols and Russia:** the Rus' princes who paid the Golden Horde are in a lighter colour, "paid tribute". Novgorod, Pskov, Polotsk, Minsk, Smolensk and Lithuania were never Mongol land. *Alternative:* one colour for all, as most school maps have it.
+- **Timur:** the lands he only raided aren't drawn as his, but the Punjab is from December 1398, since he left a governor there.
+- **India:** Vijayanagara holds only the land round Hampi in 1336, and Kerala only in the 1400s; Bengal is free in 1287–1324; Odisha's coast is blank in 1509; the Punjab is Maratha in 1758; Peshawar is Afghan until 1834; Kashmir's prince counts under the Company from 1846.
+- **The Seljuks** hold only Khurasan in 1040. The source gives them all of Persia then.
+- **North Africa and Spain:** the Arab conquest goes step by step; the Balearics are Frankish in 799–843, when they asked for protection; Granada is Almoravid until 1155; Almería is Castile's in 1147–57; the Almohads have only the Atlas in 1140, and keep the south until 1269.
+- **The crusaders and after:** Kerak and Montreal until 1189, and Syria Ayyubid until 1260. Trebizond, Epirus and Thessaly count as Byzantium's heirs after 1261, and the Morea is the despots' until 1460. Thessaloniki is Ottoman in 1387–1403. Ottoman Anatolia grows beylik by beylik.
+- **Georgia:** only the east, round Tbilisi, is the caliphate's, from 736.
+- **Greek islands** go with the League of Corinth, and so with Alexander; Lesbos, Chios and Samos later turn Ottoman, Genoese or Greek by their own dates. The Ionian Islands are France's in 1797–99 and from 1807, and Britain's from 1809 (Corfu from 1814) to 1864.
+- **Egypt is Persia's until late 332 BC,** when Gaza had fallen, and not from the siege of Tyre.
+- **Germany's own story shows Germany in Europe only.** The source also gave it New Guinea, Qingdao and Tianjin, but none of the African colonies. They're all in the story of its empire. *Alternative:* add every colony to both.
+- **Germany:** Rügen stays in the Holy Roman Empire under Sweden's kings. From 1815 the source draws Frankfurt where Mainz is, so both have been put right.
+- **Napoleon:** Hanover under France in 1803–05; Bavaria blank from October 1813, when it changed sides; the hatched holder of 1799 is for the land France lost that year. Malta is France's in 1799 and Britain's from 1800.
+- **The First World War's end:** Danzig counts as "lost" from 1919, though it became a free city only in 1920.
+- **The Second World War:** Slovakia is an ally of Germany's; so is Vichy France in December 1941. The Channel Islands are occupied from 1940 to May 1945.
+- **Britain:** all Ireland is England's in 1607; Menorca is Britain's in 1763; the Isle of Man and the Channel Islands belong to its empire's story, but are blank in the story of the United Kingdom, as they've never been in it. Pondicherry and Karaikal stay French.
+- **The Americas:** Acadia (Nova Scotia) is France's in 1650–1701; Tobago is Britain's in 1763–1781, then France's, and Britain's again from 1793; Spain keeps the treaty line of 1777 in Brazil. St Croix and its neighbours, Denmark's until 1917, stay blank.
+- **Africa:** the Lado Enclave ends at 30° E, and goes to Sudan in June 1910. Bahrain is Portugal's in 1521–1602, through the king of Hormuz.
+- **Svalbard and Jan Mayen** are nobody's under Denmark–Norway. *Alternative:* Denmark's, as its kings claimed.
+- **Gibraltar is blank** in the stories drawn from today's countries, and Ceuta and Melilla on the world map keep the card that says they're disputed.
+
+**Sources, this round.** The Wikipedia articles are named at the top of each tool file, or beside the date they give. From the web:
+
+- *Japan on China's coast:* Ningbo, April 1941 ([Hansard](https://api.parliament.uk/historic-hansard/commons/1941/may/07/china-food-supplies-shanghai), [Waikato Times](https://dynamic-rsnz.natlib.govt.nz/newspapers/WAITA19410421.2.72), [Manawatu Times](https://paperspast.natlib.govt.nz/newspapers/MT19410422.2.63)); Fuzhou, April to September 1941 and
+  October 1944 to May 1945 ([ifeng](https://news.ifeng.com/c/7fqOPyoGTnh), [a forum quoting The Times](https://community.battlefront.com/topic/84134-foochow/), [Evening Post](https://paperspast.natlib.govt.nz/newspapers/EP19450521.2.65), [Auckland Star](https://paperspast.natlib.govt.nz/newspapers/AS19450521.2.59)); Wenzhou, April 1941 and
+  July 1942 ([Manawatu Times](https://paperspast.natlib.govt.nz/newspapers/MT19410424.2.52), [Evening Post](https://paperspast.natlib.govt.nz/newspapers/EP19420720.2.43.1)). Its third loss, in September 1944, is from Wikipedia only.
+- *Whose island:* the Saudi–Yemeni line at sea ([al-bab](https://al-bab.com/treaty-jeddah-2000), [Wikipedia](https://en.wikipedia.org/wiki/Treaty_of_Jeddah_(2000))); Al Qaffay ([Wikipedia](https://www.wikipedia.org/wiki/Treaty_of_Jeddah_(1974)), [the treaty](https://treaties.un.org/doc/publication/unts/volume%201733/i-30250.pdf), [EJIL: Talk!](https://www.ejiltalk.org/the-al-yasat-marine-protected-area-dispute/));
+  Boreumdo ([Wikivoyage](https://en.wikivoyage.org/wiki/Ganghwa_Island), [Wikipedia](https://www.wikipedia.org/wiki/Ganghwa-gun)); Mbamou ([Wikipedia](https://en.wikipedia.org/wiki/Mbamu), [Pool Malebo](https://en.wikipedia.org/wiki/Pool_Malebo), [Vikidia](https://fr.vikidia.org/wiki/M%27Bamou)); Lundo Island ([Daily News](https://dailynews.co.tz/?p=105632),
+  [Club of Mozambique](https://clubofmozambique.com/news/tanzania-mulls-creation-of-wildlife-sanctuaries-on-lake-nyasas-islands/)). Small islands were compared with [Wikidata](https://www.wikidata.org) and [geoBoundaries](https://www.geoboundaries.org).
+
+**Test results, on the finished state:** all 168 stories (2,441 checks, and 304 timings), all 42 timelines on countries' own maps (1,009), all 200 country maps (4,574) and every other suite (1,125) pass. Two checks held old answers and were changed: Smolensk in 1240, which the Mongols never took, and
+Manus, now only in the story of Germany's empire. Two stories' drawing times went over the 75 ms limit with eight pages running at once (DR Congo 76 ms, Christianity and Buddhism 145 ms); alone they take 70 and 61 ms. Start-up takes 1.08 seconds, over its old stored number (0.78), as the
+live version does too (1.26 on 26 December).

@@ -1,13 +1,15 @@
 """The Abbasid Caliphate, 750–1258 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: Cliopatria's Abbasid Caliphate (state 43; it has none from 970 to about 1200, when other rulers held Baghdad), Fatimids (404), Buyids (152),
-Seljuks (507) and Mongols (943, without the Arabian coast).
+Seljuks (507) and Mongols (943, without the Arabian coast). What the source gets wrong is put right in tools/chinalands.py and tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Abbasid Caliphate", "Battle of Talas" (751), "Harun al-Rashid" (786–809), "House of Wisdom", "Anarchy at
 Samarra" (861–870: four caliphs killed), "Zanj Rebellion", "Buyid dynasty" (Baghdad, 945), "Siege of Baghdad" (1258).
 """
 import functools
 
+import chinalands
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -34,10 +36,12 @@ HOLDERS = {
 def pieces():
     a = lambda y: tlkit.polygonal(states((43, y)).difference(tlkit.box(22, 35.8, 35, 42)))
     s = lambda no, y: states((no, y))
-    gulf = tlkit.union(*map(tlkit.country, ("SAU", "KWT", "QAT", "ARE", "BHR", "OMN", "SYR", "LBN", "ISR", "PSE", "JOR")))
+    # (not Syria yet: the Mongols crossed the Euphrates in 1259–60)
+    levant = tlkit.polygonal(tlkit.union(*map(tlkit.country, ("SYR", "LBN", "ISR", "PSE", "JOR"))).buffer(0.15).difference(tlkit.union(tlkit.country("IRQ"), tlkit.country("TUR"))))
+    gulf = tlkit.union(chinalands._arabia(), levant)
     return cells([
         (750, {"abbasid": a(760)}), (762.6, {"abbasid": a(790)}), (825, {"abbasid": a(820)}), (870, {"abbasid": a(870)}), (909, {"fatimid": s(404, 920), "abbasid": a(920)}),
-        (945.9, {"fatimid": s(404, 945), "buyid": s(152, 946)}), (1055.9, {"fatimid": s(404, 1060), "seljuk": s(507, 1060)}),
+        (945.9, {"fatimid": s(404, 950), "buyid": s(152, 946)}), (1055.9, {"fatimid": medieval.fatimid(1055.9), "seljuk": s(507, 1060)}),
         (1200, {"abbasid": a(1240)}), (1258.1, {"mongol": tlkit.polygonal(s(943, 1260).difference(gulf))}),
     ], HOLDERS, tol=0.05)
 

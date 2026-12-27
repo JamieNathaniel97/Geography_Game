@@ -1,12 +1,13 @@
 """The Timurid Empire, 1370–1526 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's Timurid Empire (state 1466), Shaybanids (1317) and Mughal Empire (951, its shape of 1529).
+Shapes: Cliopatria's Timurid Empire (state 1466; in Timur's own time as tools/medieval.py has it, without the arms drawn along his raids), Shaybanids (1317) and Mughal Empire (951, its shape of 1529).
 
 Facts: English Wikipedia, in my own words: "Timurid Empire", "Timur" (Balkh 1370; Isfahan 1387: 100,000 or more killed, it says; other accounts have 70,000; Delhi 1398; Ankara 1402; died February
 1405), "Shah Rukh" (Herat), "Ulugh Beg" (the observatory; killed 1449), "Babur".
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -26,8 +27,8 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    t = lambda y: {"timurid": states((1466, y))}
-    return cells([(1370, t(1380)), (1387.9, t(1390)), (1398.9, t(1400)), (1402.6, t(1404)), (1420, t(1430)), (1469, t(1490)),
+    t = lambda y: {"timurid": medieval.timur(y)}
+    return cells([(1370, t(1380)), (1387.9, t(1390)), (1398.9, t(1398.9)), (1402.6, t(1402.6)), (1420, t(1430)), (1469, t(1490)),
                   (1507.4, {"uzbek": tlkit.union(states((1317, 1508)), tlkit.polygonal(states((1466, 1505)).difference(states((1466, 1510))).intersection(tlkit.box(60, 33, 72, 45)))),
                             "timurid": states((1466, 1510))}), (1526.3, {"mughal": states((951, 1529))})], HOLDERS, tol=0.05)
 

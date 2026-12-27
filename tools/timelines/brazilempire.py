@@ -32,14 +32,17 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     URY = tlkit.country('URY')
+    # (today's borders, without Acre, which was Bolivia's until 1903; Cliopatria leaves out Corumbá and the south of Mato Grosso)
+    BRA = cut(tlkit.country('BRA'), tlkit.admin1('BRA', ['Acre']))
+    war = s(1866, 1046)
     return cells([
-        (1808, {"portugal": cut(s(1823, 388), URY)}),
-        (1822.7, {"brazil": s(1823, 388)}),
-        (1831, {"brazil": cut(s(1832, 388), URY), "uruguay": URY}),
-        (1850, {"brazil": cut(s(1856, 388), URY), "uruguay": URY}),
-        (1865, {"brazil": cut(s(1866, 388), URY, s(1866, 1046)), "uruguay": URY, "paraguay": s(1866, 1046), "argentina": cut(s(1866, 77), URY, s(1866, 1046))}),
-        (1888.4, {"brazil": cut(s(1888, 388), URY), "uruguay": URY}),
-        (1889.9, {"republic": cut(s(1888, 388), URY), "uruguay": URY}),
+        (1808, {"portugal": BRA}),
+        (1822.7, {"brazil": tlkit.union(BRA, URY)}),
+        (1831, {"brazil": BRA, "uruguay": URY}),
+        (1850, {"brazil": BRA, "uruguay": URY}),
+        (1865, {"brazil": cut(BRA, war), "uruguay": URY, "paraguay": war, "argentina": cut(s(1866, 77), URY, war)}),
+        (1888.4, {"brazil": BRA, "uruguay": URY}),
+        (1889.9, {"republic": BRA, "uruguay": URY}),
     ], HOLDERS)
 
 

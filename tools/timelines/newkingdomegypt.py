@@ -38,7 +38,7 @@ def pieces():
                   (-1457, {"egypt": e, "mitanni": states((940, -1450)), "hittite": states((540, -1450))}),
                   (-1345, {**late(-1350), "mitanni": states((940, -1350)), "hittite": states((540, -1350))}),
                   (-1274, {**late(-1200), "hittite": states((540, -1250))}), (-1178, late(-1200)), (-1150, late(-1100)),
-                  (-1069, {"egypt": cut(24.0, 28.8, 34.8, 32.0), "priests": cut(24.0, 24.0, 36.0, 28.8)})], HOLDERS, tol=0.04)
+                  (-1069, {"egypt": cut(24.0, 28.8, 34.25, 32.0), "priests": cut(24.0, 24.0, 36.0, 28.8)})], HOLDERS, tol=0.04)
 
 
 V = tlkit.view

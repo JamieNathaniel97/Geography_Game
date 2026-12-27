@@ -23,6 +23,7 @@ import shapely
 from shapely.geometry import shape
 
 import tlkit
+from olderlands import SCHLESWIG
 from worldstory import cells, route, stop
 
 TITLE = "France, 1789–1947"
@@ -97,6 +98,7 @@ def pieces():
     fr04 = plug(tlkit.union(fr98, own("piedmont", "elba")))
     fr12 = plug(tlkit.union(fr04, *[g.buffer(0.005 if k == "illyria" else 0.02) for k, g in L.items() if k in ("genoa", "parma", "tuscany", "rome", "illyria", "valais", "holland", "northsea")]))
     fr12 = cut(fr12, shapely.Point(15.97, 45.83).buffer(0.08))  # (Zagreb, on the Sava's north bank, stayed Austria's)
+    sardinia = both(c("ITA"), tlkit.box(7.9, 38.7, 10, 41.4))  # (all its king had left while France held Piedmont)
     ally = plug(cut(taken("napoleon", 1812.3, "client"), fr12))
     spain = both(c("ESP"), taken("napoleon", 1812.3, "war").buffer(0.05))
     today = cut(france, P["tende"])
@@ -105,12 +107,15 @@ def pieces():
     fr71 = cut(today, alsace)
     # --- the neighbours ---
     ger = c("DEU")
+    ger0 = cut(ger, SCHLESWIG)  # (Denmark's until 1864)
     west = own("rhine", "saar", "saarbrucken", "queich", "landau", "saarlouis").buffer(0.02)
     confed, reich, weimar, nazi = taken("germany", 1816, "prussia", "confed"), taken("germany", 1890, "reich"), taken("germany", 1919.6, "weimar"), taken("nazigermany", 1940.5, "nazi")
     sard15, sard60, ital71, ital19 = taken("italy", 1816, "sardinia"), taken("italy", 1860.4, "sardinia"), taken("italy", 1871, "italy"), taken("italy", 1930, "italy")
     mc = own("monaco").buffer(0.004)  # (its own prince's, under France's protection to 1793 and Sardinia's from 1815)
     kings, sard15 = cut(tlkit.union(sard15, savoy, nice), L["genoa"].buffer(0.02), mc), cut(tlkit.union(sard15, savoy, nice), mc)
-    gb, isles = c("GBR"), tlkit.union(c("GBR"), c("IRL"))
+    ci = tlkit.union(c("T-831"), c("T-832"))  # (Guernsey and Jersey, the British Crown's; Germany held them from June 1940 to May 1945)
+    gb41 = tlkit.union(c("GBR"), c("T-833"))
+    gb, isles = tlkit.union(gb41, ci), tlkit.union(gb41, ci, c("IRL"))
     # --- the two wars ---
     front = shapely.Polygon(importlib.import_module("timelines.belgiumluxembourg").FRONT + [(9.0, 47.5), (9.0, 52.5), (2.72, 52.5)])
     occ14 = tlkit.union(both(c("BEL"), front), c("LUX"), both(fr71, front))
@@ -121,22 +126,22 @@ def pieces():
     home = tlkit.union(nazi, alsace)
     held44 = tlkit.union(both(fr71, FRONT44), both(fr71, tlkit.union(*[shapely.Point(x, y).buffer(r) for x, y, r in PORTS44])), c("NLD"))
     return cells([
-        (1789.0, {"other": P["other"], "fr": old, "bel": belgium, "it": kings, "ger": ger, "uk": gb}),
-        (1791.7, {"other": bits, "fr": fr91, "bel": belgium, "it": kings, "ger": ger, "uk": gb}),
-        (1793.06, {"other": bits, "fr": fr92, "bel": belgium, "it": cut(kings, savoy, nice), "ger": ger, "uk": gb}),
-        (1793.4, {"reb": both(fr93, VENDEE), "other": cut(bits, fr93), "fr": fr93, "bel": belgium, "it": cut(kings, savoy, nice), "ger": cut(ger, own("queich").buffer(0.02)), "uk": gb}),
-        (1798.3, {"fr": fr98, "it": cut(kings, savoy, nice), "ger": cut(ger, west), "uk": gb}),
-        (1804.9, {"fr": fr04, "ger": cut(ger, west), "uk": isles}),
-        (1812.2, {"fr": fr12, "war": spain, "ally": ally, "uk": isles}),
+        (1789.0, {"other": P["other"], "fr": old, "bel": belgium, "it": kings, "ger": ger0, "uk": gb}),
+        (1791.7, {"other": bits, "fr": fr91, "bel": belgium, "it": kings, "ger": ger0, "uk": gb}),
+        (1793.06, {"other": bits, "fr": fr92, "bel": belgium, "it": cut(kings, savoy, nice), "ger": ger0, "uk": gb}),
+        (1793.4, {"reb": both(fr93, VENDEE), "other": cut(bits, fr93), "fr": fr93, "bel": belgium, "it": cut(kings, savoy, nice), "ger": cut(ger0, own("queich").buffer(0.02)), "uk": gb}),
+        (1798.3, {"fr": fr98, "it": cut(kings, savoy, nice), "ger": cut(ger0, west), "uk": gb}),
+        (1804.9, {"fr": fr04, "it": sardinia, "ger": cut(ger0, west), "uk": isles}),
+        (1812.2, {"fr": fr12, "war": spain, "it": sardinia, "ally": ally, "uk": isles}),
         (1815.9, {"fr": fr15, "it": sard15, "ger": confed, "uk": isles}),
         (1848.9, {"fr": fr15, "it": sard15, "ger": confed, "uk": isles}),
         (1860.45, {"fr": today, "it": tlkit.union(sard60, P["tende"]), "ger": confed, "uk": isles}),
         (1871.16, {"fr": fr71, "ita": tlkit.union(ital71, P["tende"]), "de": tlkit.union(reich, alsace), "uk": isles}),
         (1914.9, {"occ": occ14, "fr": fr71, "ita": tlkit.union(ital71, P["tende"]), "de": tlkit.union(reich, alsace), "uk": isles}),
         (1918.87, {"fr": today, "ita": tlkit.union(ital19, P["tende"]), "de": cut(weimar, today), "uk": isles}),
-        (1940.55, {"vichy": vichy, "occ": tlkit.union(north, low), "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb}),
-        (1942.88, {"iocc": italian, "occ": tlkit.union(cut(fr71, italian), low), "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb}),
-        (1944.75, {"occ": held44, "fr": fr71, "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb}),
+        (1940.55, {"vichy": vichy, "occ": tlkit.union(north, low, ci), "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb41}),
+        (1942.88, {"iocc": italian, "occ": tlkit.union(cut(fr71, italian), low, ci), "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb41}),
+        (1944.75, {"occ": tlkit.union(held44, ci), "fr": fr71, "de": home, "ita": tlkit.union(ital19, P["tende"]), "uk": gb41}),
         (1947.73, {"fr": france, "saar": both(ger, tlkit.admin1("DEU", ["Saarland"])), "de": cut(ger, tlkit.admin1("DEU", ["Saarland"])), "ita": c("ITA"), "uk": gb}),
     ], HOLDERS, tol=0.012, tiny=0.002, clip="50")
 

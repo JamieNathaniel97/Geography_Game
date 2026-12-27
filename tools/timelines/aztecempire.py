@@ -24,7 +24,7 @@ HOLDERS = {
               "note": "An alliance of three cities, Tenochtitlan, Texcoco and Tlacopan, led by the Mexica of Tenochtitlan."},
     "tlaxcala": {"n": "Tlaxcala", "short": "Tlaxcala", "col": "#3e6fb0", "years": "until 1521 (then Spain's ally)", "cap": "Tlaxcala",
                  "note": "The Aztecs' great enemy, surrounded by their empire but never conquered. It joined the Spanish in 1519."},
-    "spain": {"n": "Spain and its allies", "short": "Spain", "col": "#c9a227", "years": "from 1521", "cap": "Mexico City",
+    "spain": {"n": "Spain and its allies", "short": "Spain", "col": "#c9a227", "years": "in Mexico from 1519", "cap": "Mexico City",
               "note": "Spain built Mexico City on the ruins of Tenochtitlan, as the capital of New Spain."},
 }
 
@@ -32,9 +32,10 @@ HOLDERS = {
 def pieces():
     tlax = tlkit.admin1("MEX", ["Tlaxcala"], grow=0)
     valley = shapely.Point(-99.13, 19.45).buffer(0.25)  # (the Valley of Mexico: Cliopatria's first shape starts just east of the city)
+    isles = tlkit.union(*map(tlkit.country, ("CUB", "DOM", "HTI", "JAM", "T-630")))  # (Spain's since 1493–1511; Cortés sailed from Cuba)
     a = lambda y: {"tlaxcala": tlax, "aztec": tlkit.union(states((96, y)), valley)}
-    return cells([(1428, a(1430)), (1445, a(1445)), (1458, a(1455)), (1473, a(1475)), (1487, a(1487)), (1502, a(1497)), (1519, a(1520)),
-                  (1521.6, {"spain": tlkit.union(tlax, states((1357, 1522)))})], HOLDERS, tol=0.02, tiny=0.01)
+    return cells([(1428, a(1430)), (1445, a(1445)), (1458, a(1455)), (1473, a(1475)), (1487, a(1487)), (1502, a(1497)), (1519, {**a(1520), "spain": isles}),
+                  (1521.6, {"spain": tlkit.union(tlax, isles, states((1357, 1522)))})], HOLDERS, tol=0.02, tiny=0.01)
 
 
 V = tlkit.view

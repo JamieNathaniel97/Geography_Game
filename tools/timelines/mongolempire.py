@@ -1,7 +1,8 @@
 """The Mongol Empire, 1206–1368 (Timelines.md, "C. Empire stories", the first of the 43): a story on the time machine's map.
 
 Shapes: Cliopatria's Mongol Empire (its strips along Arabia's Gulf coast left out: the Mongols held Persia's side only), and
-from 1264 its four khanates by their shapes of 1300. In 1258 Syria, taken in 1260, is left out. Cliopatria keeps the Yuan in
+from 1264 its four khanates by their shapes of 1300, with the principalities of Rus' that paid the Golden Horde tribute (tools/chinalands.py, which
+also puts right what the source gets wrong: the Western Xia until 1227, the Eastern Xia, Novgorod). In 1258 Syria, taken in 1260, is left out. Cliopatria keeps the Yuan in
 southern China until 1374; in 1368 only its land north of 40 N, less the Ming's and Korea, is left here (it had lost Tibet in 1354).
 
 Facts: English Wikipedia, in my own words: "Mongol Empire" (the kurultai of 1206; the Jin ended in 1234; Karakorum the capital
@@ -13,6 +14,7 @@ khanates), "Yuan dynasty" (1271–1368; the retreat to Mongolia), "Kublai Khan" 
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -29,8 +31,9 @@ HOLDERS = {
              "cap": "Khanbaliq (Dadu, today's Beijing)",
              "note": "Kublai Khan ruled Mongolia and China. He named his dynasty the Yuan in 1271."},
     "golden": {"n": "Golden Horde", "short": "Golden Horde", "col": "#3e6fb0", "years": "from the 1260s", "cap": "Sarai",
-               "note": "The khanate of Genghis Khan's eldest son's family, on the steppe north of the Black and Caspian seas. "
-                       "The Rus' princes paid it tribute."},
+               "note": "The khanate of Genghis Khan's eldest son's family, on the steppe north of the Black and Caspian seas."},
+    "rus": {"n": "Principalities of Rus'", "short": "Rus' princes", "col": "#3e6fb0", "light": True, "years": "under the Golden Horde from about 1240",
+            "note": "They kept their princes and their church, but paid the Golden Horde tribute."},
     "ilkhan": {"n": "Ilkhanate", "short": "Ilkhanate", "col": "#a8343a", "years": "1256–1335", "cap": "Tabriz and others",
                "note": "Founded in Persia by Hulagu, Kublai's brother. It fell apart after 1335."},
     "chagatai": {"n": "Chagatai Khanate", "short": "Chagatai", "col": "#4f8a4c", "years": "from the 1220s",
@@ -40,9 +43,8 @@ HOLDERS = {
 
 @functools.cache
 def shapes():
-    gulf = tlkit.union(*[tlkit.country(c) for c in ("SAU", "KWT", "QAT", "ARE", "BHR", "OMN")])
-    m = lambda y: tlkit.polygonal(states((943, y)).difference(gulf))
-    levant = tlkit.union(*[tlkit.country(c) for c in ("SYR", "LBN", "ISR", "PSE", "JOR")])
+    gulf, m = chinalands._arabia(), chinalands.mongol
+    levant = tlkit.polygonal(tlkit.union(*[tlkit.country(c) for c in ("SYR", "LBN", "ISR", "PSE", "JOR")]).buffer(0.15).difference(tlkit.union(tlkit.country("IRQ"), tlkit.country("TUR"))))
     kh = {"golden": states((486, 1300)), "ilkhan": tlkit.polygonal(states((576, 1300)).difference(gulf)), "chagatai": states((175, 1300))}
     west = tlkit.union(*kh.values())
     rest = lambda y: tlkit.polygonal(m(y).difference(west.buffer(0.3)).intersection(tlkit.box(76, 0, 180, 80)))
@@ -53,14 +55,16 @@ def pieces():
     m, levant, kh, rest = shapes()
     one = lambda g: {"mongol": g}
     ming = states((937, 1400))
+    rus = chinalands.rus
+    lost = tlkit.union(tlkit.box(22, 48.3, 36.5, 55), tlkit.box(24, 45.5, 28.9, 48.6))  # (Kyiv and Podolia to Lithuania, 1362; Moldavia free from 1359)
     return cells([
         (1206, one(m(1206))), (1215.4, one(m(1217))), (1221, one(m(1225))), (1227.6, one(m(1230))),
-        (1234, one(tlkit.union(m(1230), tlkit.polygonal(m(1245).intersection(tlkit.box(100, 25, 125, 50)))))),
-        (1240.9, one(m(1250))),
+        (1234, one(m(1234))),
+        (1240.9, one(m(1241))),  # (without Tibet, which submitted about 1250)
         (1258.1, one(tlkit.polygonal(m(1260).difference(levant)))), (1260.2, one(m(1260))),
-        (1264.6, {**kh, "yuan": rest(1265)}), (1279.2, {**kh, "yuan": rest(1280)}),
-        (1335, {"golden": states((486, 1340)), "chagatai": states((175, 1340)), "yuan": rest(1280)}),
-        (1368, {"golden": states((486, 1360)), "chagatai": states((175, 1360)),
+        (1264.6, {"rus": rus(1264), **kh, "yuan": rest(1265)}), (1279.2, {"rus": rus(1279), **kh, "yuan": rest(1280)}),
+        (1335, {"rus": rus(1335), "golden": states((486, 1340)), "chagatai": states((175, 1340)), "yuan": rest(1280)}),
+        (1368, {"rus": rus(1368), "golden": tlkit.polygonal(states((486, 1360)).difference(lost)), "chagatai": states((175, 1360)),
                 "yuan": tlkit.polygonal(states((1567, 1360)).intersection(tlkit.box(76, 40, 150, 80)).difference(tlkit.union(ming, *map(tlkit.country, ("KOR", "PRK")))))}),
     ], HOLDERS, tol=0.06)
 

@@ -196,9 +196,27 @@ def admin1_names(a3):
     return sorted(n for n in a[a["adm0_a3"] == a3]["name"].tolist() if isinstance(n, str))
 
 
+@functools.cache
+def _countries_tree():
+    ids, gs = zip(*_world().items())
+    return ids, gs, shapely.STRtree(gs)
+
+
+def _abroad(a3, mine, w, s, e, n):
+    """The other countries' land in a box round these provinces, on the world map."""
+    ids, gs, tree = _countries_tree()
+    near_ = [int(k) for k in tree.query(box(w, s, e, n), predicate="intersects")]
+    own = {c["iso"]: c["id"] for c in _countries()}.get(a3)
+    if own not in ids:  # (Kosovo, and territories: the one with most of these provinces)
+        own = ids[max(near_, key=lambda k: shapely.intersection(gs[k], mine).area)] if near_ else None
+    return union([polygonal(shapely.clip_by_rect(gs[k], w, s, e, n)) for k in near_ if ids[k] != own])
+
+
 def admin1(a3, names, grow=0.06):
     """These provinces of one country (Natural Earth names, as admin1_names lists them), grown a little out to sea (the
-    world map's coast is simpler) but not into the country's other provinces."""
+    world map's coast is simpler) but not into the country's other provinces, nor over the border: grown there too, they
+    put Strasbourg and Salzburg in West Germany, 7 km of Canada in the United States. (They do reach the border the world
+    map draws, which is simpler as well, so no gap is left between the two.)"""
     a = _admin1()
     rows = a[a["adm0_a3"] == a3]
     have = set(rows["name"])
@@ -209,7 +227,8 @@ def admin1(a3, names, grow=0.06):
     if not grow:
         return mine
     others = union([polygonal(g) for n, g in zip(rows["name"], rows.geometry.values) if n not in names])
-    return polygonal(mine.buffer(grow).difference(others))
+    more = mine.buffer(grow)
+    return union(mine, polygonal(more.difference(union(others, _abroad(a3, mine, *more.bounds)))))
 
 
 @functools.cache
@@ -337,6 +356,13 @@ def polity(no, year):
     return shapely.Polygon()
 
 
+@functools.lru_cache(maxsize=80)
+def polities(year):
+    """(their numbers, their shapes, a tree of the shapes) of all Cliopatria's states in `year`."""
+    L = [(p, _clio_shape(polys)) for e in _clio_index()["eras"] if e["from"] <= year <= e["to"] for p, f, t, a, polys in _clio_era(e["file"]) if f <= year <= t]
+    return [p for p, _ in L], [g for _, g in L], shapely.STRtree([g for _, g in L])
+
+
 def polity_years(no):
     """The years Cliopatria's shape for state `no` changes: [(from, to)] of each of its rows."""
     out = []
@@ -426,6 +452,18 @@ def piece(pid, name, geom, held, clip=True, tol=0.02, nd=2, **props):  # (clip "
     # (from_: the "from" note, Python's keyword spelled with a trailing underscore)
     pr.update({("from" if k == "from_" else k): v for k, v in props.items() if v not in (None, "", [])})
     return {"type": "Feature", "id": pid, "properties": pr, "geometry": rounded(g, nd)}
+
+
+def join_to(feats, spot, geom):
+    """A story's pieces, with this bit of land joined to the one that has the spot (lon, lat), and less what the others have: for a cape or a bay that the simpler
+    coast leaves out, and that would go with the land behind it (storycoast.reach)"""
+    G = [shape(f["geometry"]) for f in feats]
+    at = [n for n, g in enumerate(G) if g.intersects(shapely.Point(spot))]
+    if len(at) != 1:
+        raise ValueError(f"{len(at)} pieces at {spot}")
+    n = at[0]
+    more = polygonal(geom).difference(union([g for m, g in enumerate(G) if m != n and g.intersects(geom)]))
+    return [f if m != n else {**f, "geometry": rounded(union(G[n], more), 2)} for m, f in enumerate(feats)]
 
 
 def cut_subparts(m, path, field, groups):

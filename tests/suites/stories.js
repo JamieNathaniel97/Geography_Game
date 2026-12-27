@@ -158,7 +158,7 @@ T.run(async () => {
     tibetanempire: [[763, [88, 32], "Tibetan Empire"], [842, [88, 32], "Tibetan lands under local rulers"]],
     aksumkingdom: [[525, [39, 14], "Kingdom of Aksum"], [575, [47, 15.5], "Sasanian Persian Empire"]],
     bulgarianempire: [[917, [25, 43], "Bulgarian Empire"], [1018, [25, 43], "Byzantine Empire"], [1396, [25, 42.5], "Ottoman Empire"]],
-    kievanrus: [[988, [32, 54], "Kyivan Rus'"], [1132, [32, 54], "Principalities of Rus'"], [1240, [32, 54], "Mongol Empire"]],
+    kievanrus: [[988, [32, 54], "Kyivan Rus'"], [1132, [32, 54], "Principalities of Rus'"], [1240, [30.6, 50], "Mongol Empire"], [1240, [32, 54], "Principalities of Rus'"]],
     fatimidcaliphate: [[969, [29, 27], "Fatimid Caliphate"], [1171, [29, 27], "Saladin's lands"]],
     ayyubidsultanate: [[1187, [29, 27], "Ayyubid Sultanate"], [1250, [37.5, 34.5], "Ayyubid Sultanate"], [1250, [29, 27], "Mamluk Sultanate"]],
     mamluksultanate: [[1291, [29, 27], "Mamluk Sultanate"], [1517, [29, 27], "Ottoman Empire"]],
@@ -912,7 +912,7 @@ T.run(async () => {
     yemen: [[1948.13, [53.9, 12.5]], [1990.39, [53.9, 12.5]]], // Socotra
     ussr: [[1940.6, [22.5, 58.4]], [1949.7, [155.7, 50.4]]], // Saaremaa; Paramushir, in the Kurils
     turkey: [[1913.7, [27.95, 36.2], "Italy"], [1913.7, [25.5, 37.05], "Greece"]], // Rhodes; Naxos
-    germany: [[1941, [-2.58, 49.45]], [1900, [146.9, -2.1]]], // Guernsey; Manus
+    germany: [[1941, [-2.58, 49.45]]], germanempire: [[1904, [146.9, -2.1]]], // Guernsey; Manus
     japan: [[1942.45, [92.8, 12.6]]], // the Andamans
   };
   for (const id of Object.keys(ISLES).filter(id => items.some(i => i.id === id))) {
@@ -953,6 +953,27 @@ T.run(async () => {
     await T.W(3000); T.eq("…which go by themselves", rings(), 0);
     await D(kurils); document.getElementById("map").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true })); T.eq("…and at once when the map is touched", rings(), 0);
     await D(manchuria); T.eq("Manchukuo is one land: no rings on Tianjin or Qingdao", rings(), 0);
+    TL.story.stop(); await T.W(200);
+  }
+  // …and only there: a ring for each small place that changes hands by itself, none for a scrap of a bigger land's border or a stretch of its shore
+  // (2026-12-26: Macau in 1571, the edges of Rome's and Han China's provinces). [the moment, its places]
+  const RINGS = {
+    qingempire: [[1842.66, [["Hong Kong", 114.2, 22.25]]]], italy: [[1924.2, [["Fiume", 14.42, 45.38]]]], americas: [[1804, [["Trinidad", -61.26, 10.44], ["St Lucia", -60.98, 13.91], ["St Barthélemy", -62.83, 17.91]]]],
+    ussr: [[1991.69, [["Nagorno-Karabakh", 46.65, 39.97]]]], mingempire: [[1571, []]], hanempire: [[-59.5, []], [100, []]], romanempire: [[378.6, []], [451.5, []]],
+  };
+  for (const [id, moments] of Object.entries(RINGS)) {
+    if (!items.some(i => i.id === id)) continue;
+    await TL.story.start(id, { play: false }); await T.until(() => TL.story.data && TL.story.data.id === id, 8000); await T.W(400);
+    for (const [y, places] of moments) {
+      const i = TL.story.data.stops.findIndex(s => s.y === y); if (!T.check(`${id}: it still has its moment at ${y}`, i > 0, i)) continue;
+      TL.story.go(i - 1); await T.until(() => !TL.story.moving && TL.story.shown === i - 1, 8000); await T.W(300);
+      TL.story.go(i, "step"); await T.until(() => main.mo, 8000); // (the rings are there by the time the borders start to move)
+      const got = [...document.querySelectorAll("#tlPulses i")].map(e => [parseFloat(e.style.left), parseFloat(e.style.top)]);
+      const want = places.map(([n, ...ll]) => { const q = main.projection()(ll); return { n, at: main.copies().map(dx => [q[0] + dx, q[1]]) }; }), by = (w, g) => w.at.some(a => Math.hypot(a[0] - g[0], a[1] - g[1]) < 16);
+      const none = want.filter(w => !got.some(g => by(w, g))).map(w => w.n), stray = got.filter(g => !want.some(w => by(w, g))).map(g => (main.lonLatAt(...g) || []).map(v => v.toFixed(2)).join(", "));
+      T.check(`${id}, ${y}: ${places.length ? `a ring on ${places.map(q => q[0]).join(" and ")}, and nowhere else` : "no rings: only big lands change"}`, !none.length && !stray.length, `without a ring: ${none.join(", ") || "none"}; rings elsewhere: ${stray.join("; ") || "none"}`);
+      await T.until(() => !TL.story.moving, 8000);
+    }
     TL.story.stop(); await T.W(200);
   }
   // Germany: the states meet, no bits missing between them (the user, 2026-12-25: "little triangle shapes in the middle")

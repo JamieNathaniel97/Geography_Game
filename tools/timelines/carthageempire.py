@@ -9,6 +9,7 @@ import functools
 
 import shapely
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,10 +28,15 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "balearics aegean ionian", "own": {"ibiza": [(-654, -206, "carthage")], "mallorca": [(-500.5, -201, "carthage")], "corfu": [(-229, None, "rome")],
+                                                     **isles.all_of("euboea sporades limnos thasos tinos cyclades kythira lefkada cephalonia zakynthos", (-146, None, "rome"))}}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
-    return cells([
+    out = cells([
         (-814, {"carthage": shapely.Point(10.0, 36.7).buffer(0.45)}),
         (-500, {"carthage": s(-500, 166), "rome": s(-500, 1256)}),
         (-264, {"carthage": s(-264, 166), "rome": s(-264, 1256)}),
@@ -39,6 +45,7 @@ def pieces():
         (-201, {"carthage": s(-197, 166), "rome": s(-197, 1256), "numidia": s(-197, 784)}),
         (-146, {"rome": s(-140, 1256), "numidia": s(-140, 784)}),
     ], HOLDERS)
+    return tlkit.join_to(out, (12.65, 38.0), tlkit.admin1("ITA", ["Palermo"]).intersection(tlkit.box(13.0, 37.98, 13.6, 38.35)))  # (Panormus, today's Palermo: the simpler coast leaves its shore out)
 
 
 V = tlkit.view

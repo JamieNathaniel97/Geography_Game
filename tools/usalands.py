@@ -106,4 +106,6 @@ def lands(grow=0.0):
 def canada_south():
     line = Polygon([(-84.5, 41), (-84.5, 46.9), (-80, 47), (-77, 46.9), (-73, 48), (-70, 49.3), (-64, 50.6), (-57, 51.6), (-57, 47), (-66, 44.9), (-79, 41)])
     acadia = tlkit.admin1("CAN", ["Nova Scotia", "New Brunswick", "Prince Edward Island"])
-    return tlkit.polygonal(acadia.union(tlkit.admin1("CAN", ["Ontario", "Québec"]).intersection(line)).intersection(tlkit.country("CAN")))
+    g = acadia.union(tlkit.admin1("CAN", ["Ontario", "Québec"]).intersection(line)).intersection(tlkit.country("CAN"))
+    # (with the St Lawrence itself: the 1:50m map has water round Montreal, so the islands of Montreal and Laval were in nobody's hands)
+    return tlkit.polygonal(g.union(g.buffer(0.12).buffer(-0.12)).difference(tlkit.country("USA")))

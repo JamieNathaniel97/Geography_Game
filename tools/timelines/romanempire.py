@@ -34,6 +34,10 @@ HOLDERS = {
 }
 
 
+# (Malta, near Sicily's coast, went with the west in 395: "History of Malta")
+ISLES = {"sets": "malta", "own": {"malta": [(-30, 395, "rome"), (395, 476, "west")]}}
+
+
 def pieces():
     r = lambda y: {"rome": states((1254, y))}
     two = lambda y: {"west": states((1540, y)), "east": states((362, y))}

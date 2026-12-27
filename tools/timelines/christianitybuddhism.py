@@ -9,6 +9,7 @@ Facts: English Wikipedia, in my own words: "History of Buddhism", "Silk Road tra
 """
 import functools
 
+import isles
 import tlkit
 from worldstory import cells, discs, states, stop
 
@@ -32,6 +33,11 @@ def _c(*a3):
 def _near(*spots):
     """Land round places: (lon, lat, how many degrees round it), ..."""
     return tlkit.union(*[discs([(x, y)], r) for x, y, r in spots])
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian balearics rugen", "own": {**isles.all_of("aegean", (313, None, "christian")), **isles.all_of("ionian kythira", (380, None, "christian")), **isles.all_of("balearics", (400, 902.9, "christian"), (1229.99, None, "christian")),
+                                                        "rugen": [(1168.45, None, "christian")]}}
 
 
 @functools.cache
@@ -60,16 +66,17 @@ def pieces():
     muslim = tlkit.union(_c("MAR", "DZA", "TUN", "LBY"), tlkit.box(-10, 35, 4.2, 41.6).intersection(_c("ESP", "PRT")))
     west = _c("GBR", "IRL", "FRA", "BEL", "NLD", "LUX", "DEU", "CHE", "AUT", "ITA", "SVN", "HRV")
     c[800] = tlkit.union(cut(c[500], muslim), west, _c("ETH", "ERI"), _near((32, 17, 3)))
-    slav = _c("POL", "CZE", "SVK", "HUN", "ROU", "BGR", "SRB", "BIH", "MNE", "MKD", "GRC", "ALB", "XKX", "DNK", "NOR", "SWE", "ISL", "UKR", "BLR", "MDA")
+    slav = _c("POL", "CZE", "SVK", "HUN", "ROU", "BGR", "SRB", "BIH", "MNE", "MKD", "GRC", "ALB", "XKX", "DNK", "SWE", "ISL", "UKR", "BLR", "MDA")
+    slav = tlkit.union(slav, tlkit.polygonal(_c("NOR").intersection(tlkit.box(2, 55, 35, 73))))  # (without Svalbard and Jan Mayen, where nobody lived)
     c[1100] = tlkit.union(c[800], slav, tlkit.box(27, 50, 45, 61).intersection(_c("RUS")))
     east_end = tlkit.union(_c("TUR", "SYR", "IRQ", "JOR", "ISR", "PSE", "EGY", "SAU", "SDN"))
     c[1250] = tlkit.union(cut(c[1100], tlkit.union(_c("SYR", "IRQ", "JOR", "SAU", "EGY", "TUR"))), _near((31, 27.5, 1.2), (35.8, 34, 0.8)), _c("ESP", "PRT", "FIN", "LVA", "EST"))
     europe = tlkit.union(west, slav, _c("ESP", "PRT", "FIN", "LVA", "EST", "LTU", "ARM", "GEO", "ETH", "CYP"), tlkit.box(27, 45, 60, 68).intersection(_c("RUS")))
     america = tlkit.union(_c("MEX", "GTM", "HND", "SLV", "NIC", "CRI", "PAN", "CUB", "DOM", "HTI", "ECU"), tlkit.polygonal(_c("PER", "BOL", "COL", "CHL").intersection(tlkit.box(-82, -34, -64, 12)).difference(tlkit.box(-73.5, -12, -50, 3))))
-    c[1600] = tlkit.union(europe, america, _near((-38.5, -11, 3), (-43.5, -21.5, 2.5), (14.5, -6, 2)), tlkit.polygonal(_c("PHL")))
-    many = "USA CAN GRL MEX GTM HND SLV NIC CRI PAN CUB DOM HTI JAM ECU PER BOL COL CHL ARG PRY BRA VEN GUY SUR TTO BHS PHL PNG FJI SLB VUT AUS NZL TLS ZAF NAM BWA ZMB ZWE MOZ MWI AGO COD COG GAB CMR CAF UGA KEN RWA BDI TZA GHA TGO LBR LSO SWZ SSD GNQ MDG RUS NLD GBR"
+    c[1600] = tlkit.union(europe, america, _near((-38.5, -11, 3), (-43.5, -21.5, 2.5), (14.5, -6, 2)), tlkit.polygonal(_c("PHL").intersection(tlkit.box(116, 9.4, 127, 20))))  # (Luzon and the Visayas; Mindanao and Sulu stayed apart)
+    many = "USA CAN GRL MEX GTM HND SLV NIC CRI PAN CUB DOM HTI JAM ECU PER BOL COL CHL ARG PRY BRA VEN GUY SUR TTO BHS PHL PNG FJI SLB VUT AUS NZL TLS ZAF NAM BWA ZMB ZWE MOZ MWI AGO COD COG GAB CMR CAF UGA KEN RWA BDI TZA GHA TGO LBR LSO SWZ SSD GNQ MDG RUS NLD GBR NOR"
     now = [x for x in many.split() if x not in ("GRL",)]
-    c[2020] = tlkit.union(cut(europe, _c("CZE", "EST", "ALB", "XKX", "BIH")), _c(*now), tlkit.country("T-304"))
+    c[2020] = tlkit.union(cut(europe, _c("CZE", "EST", "ALB", "XKX", "BIH")), _c(*now), _c("T-304", "T-630", "T-France overseas", "T-540", "T-238"))
     ys = [-430, -240, 60, 150, 313, 500, 550, 800, 1100, 1250, 1600, 2020]
     at = lambda t, y: next((t[k] for k in sorted(t, reverse=True) if k <= y), None)
     out = []

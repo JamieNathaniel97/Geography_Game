@@ -1,7 +1,7 @@
 """Kyivan Rus', 862–1240 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Kievan Rus' (state 680; its first shape, of 882, stands from then on), the principalities it broke into, the Republic of
-Novgorod, Khazaria, Byzantine Empire and Mongol Empire.
+Novgorod, Khazaria, Byzantine Empire and Mongol Empire. What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Kievan Rus'" (Rurik, 862, from the Primary Chronicle, written in the 1110s; Oleg, 882; Khazaria beaten in
 the 960s), "Vladimir the Great" (baptised in about 988), "Yaroslav the Wise", "Siege of Kiev (1240)". Ukraine, Russia and Belarus all trace their
@@ -9,6 +9,7 @@ history back to it.
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -29,17 +30,23 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian", "byz": [("byzantium", None, 1204.35)]}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    # (Cliopatria gives Volhynia the whole steppe as far as the Danube and the Don, which was the Cumans')
+    volhynia = tlkit.polygonal(s(1160, 1130).intersection(tlkit.box(20, 49.6, 31, 55)))
     return cells([
         (862, {"khazars": s(862, 672), "byzantium": s(862, 154)}),
         (882, {"rus": s(883, 680), "khazars": s(883, 672), "byzantium": s(883, 154)}),
         (965, {"rus": s(966, 680), "byzantium": s(966, 154)}),
         (988, {"rus": s(992, 680), "byzantium": s(992, 154)}),
         (1037, {"rus": s(1037, 680), "byzantium": s(1037, 154)}),
-        (1132, {"princes": s(1160, 1130, 1086, 1113, 1095, 1117, 1108, 1114, 1017, 1090, 1101, 1128, 1087), "byzantium": s(1160, 154)}),
-        (1240, {"mongol": s(1241, 943)}),
+        (1132, {"princes": tlkit.union(volhynia, s(1160, 1086, 1113, 1095, 1117, 1108, 1114, 1017, 1090, 1101, 1128, 1087)), "byzantium": s(1160, 154)}),
+        (1240, {"princes": chinalands.free_rus(1240), "mongol": chinalands.mongol(1241)}),
     ], HOLDERS)
 
 

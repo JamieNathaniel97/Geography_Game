@@ -8,6 +8,7 @@ Facts: English Wikipedia, in my own words: "North Sea Empire" (England 1016, Den
 """
 import functools
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -22,6 +23,10 @@ HOLDERS = {
     "england": {"n": "England", "short": "England", "col": colour(721), "cap": "Winchester"},
     "norway": {"n": "Norway", "short": "Norway", "col": colour(1024), "cap": "Nidaros (Trondheim)"},
 }
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "northern", "own": isles.all_of("orkney shetland", (1013, 1028.9, "norway"), (1028.9, 1035.9, "cnut"), (1035.9, None, "norway"))}  # (their earls answered to Norway's king)
 
 
 @functools.cache

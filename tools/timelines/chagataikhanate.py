@@ -1,13 +1,14 @@
 """The Chagatai Khanate, 1227–1680s (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Chagatai Khanate (state 175; its first shape, of 1294, stands for the years from 1227), Moghulistan and its two halves (941,
-1538, 361), Timurid Empire, Yuan Dynasty and Dzungar Khanate.
+1538, 361), Timurid Empire, Yuan Dynasty and Dzungar Khanate. What the source gets wrong is put right in tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Chagatai Khanate" (Almaliq; split in two in the 1340s; the west lost to Timur; the last land lost to the
 Dzungars in 1680), "Tughlugh Timur" (Muslim khan of the east from about 1347).
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -38,7 +39,7 @@ def pieces():
         (1300, {"chagatai": s(1296, 175), "yuan": cut(s(1296, 1567), s(1296, 175))}),
         (1347, {"chagatai": s(1355, 175), "west": cut(s(1296, 175), s(1355, 175))}),
         (1370, {"chagatai": s(1378, 175), "timur": s(1378, 1466)}),
-        (1402, {"chagatai": s(1404, 175), "timur": s(1404, 1466)}),
+        (1402, {"timur": medieval.timur(1402), "chagatai": s(1404, 175)}),
         (1465, {"chagatai": s(1465, 941), "timur": s(1465, 1466)}),
         (1520, {"chagatai": s(1522, 1538, 361)}),
         (1680, {"dzungar": s(1684, 342), "chagatai": cut(s(1684, 361), s(1684, 342))}),

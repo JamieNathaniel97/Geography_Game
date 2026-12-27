@@ -54,6 +54,7 @@ def _iso():
     out.update({k: [(y, None, "disputed")] for k, y in DISPUTED.items()})
     for k, again in (("EST", 1991.63), ("LVA", 1991.64), ("LTU", 1990.19)):
         out[k] = [(1918, 1940.6, "b"), (again, None, "b")]
+    out["T-248"] = out["FIN"]  # (the Åland Islands)
     return out
 
 

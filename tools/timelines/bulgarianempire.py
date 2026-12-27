@@ -1,6 +1,7 @@
 """The Bulgarian Empires, 681–1396 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's First and Second Bulgarian Empires (states 415, 1295), Byzantine Empire, Latin Empire and Ottoman Empire.
+Shapes: Cliopatria's First and Second Bulgarian Empires (states 415, 1295), Byzantine Empire (from 1350 as tools/medieval.py puts it right), Latin Empire and
+Ottoman Empire.
 
 Facts: English Wikipedia, in my own words: "First Bulgarian Empire" (681; Krum's victory in 811; Christian from 864; Cyrillic at Preslav), "Simeon I
 of Bulgaria", "Battle of Kleidion" (1014; the number blinded, about 15,000, may be too high), "Second Bulgarian Empire" (1185–1396; Klokotnitsa,
@@ -8,6 +9,7 @@ of Bulgaria", "Battle of Kleidion" (1014; the number blinded, about 15,000, may 
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -27,6 +29,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian adriatic malta", "byz": [("byzantium", None, 1204.35), ("byzantium", 1261.55, 1396)], "latin": "latin", "ottoman": "ottoman"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -39,8 +45,8 @@ def pieces():
         (1018, {"byzantium": s(1025, 154)}),
         (1186, {"bulgaria": s(1190, 1295), "byzantium": s(1190, 154)}),
         (1230, {"bulgaria": s(1238, 1295), "latin": s(1238, 863)}),
-        (1350, {"bulgaria": s(1350, 1295), "byzantium": s(1350, 154), "ottoman": s(1350, 1030)}),
-        (1396, {"ottoman": s(1396, 1030)}),
+        (1350, {"bulgaria": s(1350, 1295), "byzantium": medieval.byzantium(1350), "ottoman": medieval.ottoman(1350)}),
+        (1396, {"ottoman": medieval.ottoman(1396), "byzantium": medieval.byzantium(1396)}),
     ], HOLDERS)
 
 

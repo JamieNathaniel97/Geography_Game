@@ -38,23 +38,23 @@
   });
 
   // ---------- land too small to see: a ring in its new holder's colour spreads from it as it changes hands ----------
-  // a shape's small places, [[lon, lat, size, how far its nearest bigger land is (degrees)]]: from the file ("dots": stories, whose shapes run on out to sea;
-  // tools/storycoast.py), or its own small polygons that aren't beside a big one
+  // a shape's small places, [[lon, lat, size, how far its nearest bigger land is (degrees)]]: its own small polygons that aren't beside a big one,
+  // nor a scrap of a shape with far more land elsewhere, which moves with that: a bit of a border, no place of its own
+  // (a story's come with its file: "dots", tools/storycoast.py; its shapes run on out to sea)
   function specks(f) {
-    if (f.properties && f.properties.dots) return f.properties.dots;
     if (f._specks) return f._specks;
     const g = f.geometry || f, ps = (g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []).map(c => {
       const b = d3.geoBounds({ type: "Polygon", coordinates: c }), w = b[1][0] - b[0][0] + (b[1][0] < b[0][0] ? 360 : 0), lat = (b[0][1] + b[1][1]) / 2;
       return { ring: c[0], ll: [b[0][0] + w / 2, lat], s: Math.max(w * Math.cos(lat * Math.PI / 180), b[1][1] - b[0][1]) };
     });
-    const big = ps.filter(p => p.s >= 1), beside = p => big.some(q => q.ring.some(v => Math.abs(v[1] - p.ll[1]) < 0.35 && Math.abs(v[0] - p.ll[0]) * Math.cos(p.ll[1] * Math.PI / 180) < 0.35));
+    const top = Math.max(...ps.map(p => p.s)), big = ps.filter(p => p.s >= 1), beside = p => big.some(q => q.ring.some(v => Math.abs(v[1] - p.ll[1]) < 0.35 && Math.abs(v[0] - p.ll[0]) * Math.cos(p.ll[1] * Math.PI / 180) < 0.35));
     const gap = p => { let d = 9; const k = Math.cos(p.ll[1] * Math.PI / 180); for (const q of ps) if (q.s > 2 * p.s) for (const v of q.ring) d = Math.min(d, Math.hypot((v[0] - p.ll[0]) * k, v[1] - p.ll[1])); return d; };
-    return (f._specks = ps.filter(p => p.s < 1 && !beside(p)).map(p => [...p.ll, p.s, gap(p)]));
+    return (f._specks = ps.filter(p => p.s < 1 && p.s > top / 5 && !beside(p)).map(p => [...p.ll, p.s, gap(p)]));
   }
   // (px: smaller than this gets a ring, unless bigger land that changes with it is this near; at most so many at once, the
   // biggest places first)
   const SPECK = 9, BESIDE = 34, RINGS = 12;
-  // list: [{ f, col, skip(ll) }]: the land that changes, its colour; skip: a place whose holder doesn't change
+  // list: [{ f, dots, col, skip(ll) }]: the land that changes, its small places, its colour; skip: a place whose holder doesn't change
   // land: the land as drawn (js/timemachine.js, mask), for shapes that run on out to sea
   function pulse(main, list, land) {
     unpulse();
@@ -76,7 +76,7 @@
     };
     const ppd = main.pxPerDeg(), P = main.projection(), bars = ["timeline", "stBar"].map(i => $(i)).filter(e => e && e.offsetHeight), cv = main.canvas.getBoundingClientRect();
     const foot = Math.min(main.h, ...bars.map(e => e.getBoundingClientRect().top - cv.top)), got = [];
-    const all = list.flatMap(({ f, col, skip }) => specks(f).filter(d => d[2] * ppd < SPECK && !(d[3] * ppd < BESIDE)).map(d => ({ d, col, skip }))).sort((a, b) => b.d[2] - a.d[2]);
+    const all = list.flatMap(({ f, dots, col, skip }) => dots.filter(d => d[2] * ppd < SPECK && !(d[3] * ppd < BESIDE)).map(d => ({ d, col, skip }))).sort((a, b) => b.d[2] - a.d[2]);
     for (const { d, col, skip } of all) {
       if (got.length >= RINGS) break;
       const ll = [d[0], d[1]]; if (main.mode !== "flat" && !main.visible(ll)) continue;
@@ -282,7 +282,7 @@
   }
   async function moveTo(y) {
     const mine = T, seq = ++stepSeq, y0 = year, shapes = changesTo(y);
-    const rings = (list, at) => list.flatMap(g => g.to.filter(f => f.properties && f.properties.held).map(f => ({ f, col: histColour(f, at) }))); // (land only: a map's parts are big enough)
+    const rings = (list, at) => list.flatMap(g => g.to.filter(f => f.properties && f.properties.held).map(f => ({ f, dots: specks(f), col: histColour(f, at) }))); // (land only: a map's parts are big enough)
     pulse(api.main, T.kind === "land" ? [...rings(shapes.gain, y), ...rings(shapes.loss, y0)] : []);
     await api.main.morph({ ms: MOVE, shapes, apply: () => { if (T === mine && stepSeq === seq) setYear(y); } });
     return T === mine && stepSeq === seq;
@@ -671,9 +671,12 @@
     await ready; if (!mine()) return;
     await atRest(seq); if (!mine()) return;
     const was = T.stops[S.at].y, shapes = changesBetween(was, s.y);
-    // (rings where the land is too small to see; not for a place that had this holder already, in another piece)
+    // (rings where the land is too small to see: a part of a bigger land only at the moments its place in the file names; not where the
+    // colour stays, a place that had this holder already, in another piece, or whose new holder looks the same)
     const holder = (yy, ll) => { const p = pieceIn(yy, ll); return p ? holderAt(p.f.properties.held, yy) : null; };
-    const rings = (list, yy) => list.flatMap(({ to }) => to.map(f => { const k = holderAt(f.properties.held, yy); return { f, col: T.H[k] && T.H[k].col, skip: ll => holder(yy === was ? s.y : was, ll) === k }; }));
+    const alike = (a, b) => a === b || !!(T.H[a] && T.H[b]) && ["col", "light", "hatch", "soft"].every(q => T.H[a][q] === T.H[b][q]);
+    const [from, to] = [S.at, i].sort((a, b) => a - b), now = d => !d[4] || d[4].some(n => n > from && n <= to);
+    const rings = (list, yy) => list.flatMap(g => g.to.map(f => { const k = holderAt(f.properties.held, yy); return { f, dots: (f.properties.dots || []).filter(now), col: T.H[k] && T.H[k].col, skip: ll => alike(holder(yy === was ? s.y : was, ll), k) }; }));
     pulse(main(), [...rings(shapes.gain, s.y), ...rings(shapes.loss, was)], TM.mask);
     await main().morph({ ms: CHANGE, shapes, names: TM.drawNames, land: () => TM.mask, apply: async () => { S.at = i; S.names = null; await TM.setYear(y).catch(() => {}); } });
     if (!mine()) return;

@@ -30,6 +30,10 @@ HOLDERS = {
 }
 
 
+# (the coast of the Gaza Strip with the land beside it: the coarse land leaves the strip out)
+ISLANDS = {(34.2, 31.2, 34.6, 31.6): (34.72, 31.65)}
+
+
 @functools.cache
 def pieces():
     A, B = lambda y: states((978, y)), lambda y: states((97, y))

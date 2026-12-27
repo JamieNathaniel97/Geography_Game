@@ -8,6 +8,7 @@ Alexandria), "Library of Alexandria", "Rosetta Stone" (196 BC), "Antiochus IV Ep
 """
 import functools
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -23,6 +24,11 @@ HOLDERS = {
     "seleucid": {"n": "Seleucid Empire", "short": "Seleucids", "col": colour(1305), "years": "312–64 BC", "cap": "Antioch"},
     "rome": {"n": "Rome", "short": "Rome", "col": colour(1254), "cap": "Rome"},
 }
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian", "own": {**isles.all_of("aegean ionian", (-64, None, "rome")), "samos": [(-281, -197, "ptolemy"), (-64, None, "rome")],
+                                          **isles.all_of("tinos cyclades", (-287, -245, "ptolemy"), (-64, None, "rome"))}}
 
 
 @functools.cache

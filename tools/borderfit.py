@@ -59,6 +59,14 @@ def admin(a3, names=None):
     return shapely.MultiPolygon([p for p in polys(u) if p.area > 0.02 * u.area])  # (small islands have no borders to follow)
 
 
+def _square(q, x, y):
+    """q's part in the 1° square from (x, y)"""
+    try:
+        return shapely.clip_by_rect(q, x, y, x + 1, y + 1)
+    except shapely.errors.GEOSException:  # (clip_by_rect, the quick way, stumbles over a ring that only touches the square's edge)
+        return shapely.intersection(q, shapely.box(x, y, x + 1, y + 1))
+
+
 def fill(shapes, d=0.12, within=None):
     """{id: shape} of pieces on the map together: the gaps between them narrower than d go to the piece they touch most.
     (within: only gaps in here)"""
@@ -71,7 +79,7 @@ def fill(shapes, d=0.12, within=None):
     bits = [(i, q) for i in ids for q in polys(shapes[i]) if not q.is_empty]
     # (cut into squares: a small gap against a whole empire is slow)
     tiles = [(i, c) for i, q in bits for x in np.arange(np.floor(q.bounds[0]), q.bounds[2], 1.0) for y in np.arange(np.floor(q.bounds[1]), q.bounds[3], 1.0)
-             if not (c := shapely.clip_by_rect(q, x, y, x + 1, y + 1)).is_empty]
+             if not (c := _square(q, x, y)).is_empty]
     tree = shapely.STRtree([c for _, c in tiles])
     for p in polys(shapely.difference(shut, U)):
         if p.area < 1e-7:

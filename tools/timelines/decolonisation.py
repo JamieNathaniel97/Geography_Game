@@ -55,15 +55,19 @@ ISO = merge(
     {"ERI": [(1945, 1952.7, "britain")], "PSE": [(1945, 1948.37, "britain")], "TLS": [(1945, 1975.93, "portugal"), (2002.38, None, "free")], "T-446": [(1945, 1999.97, "portugal")], "T-344": [(1945, 1997.5, "britain")]},
     whole("britain", "T-238 T-654 T-060 T-136 T-092 T-796 T-660 T-500 T-612", 1945),
     whole("france", ["T-France overseas", "T-540", "T-258", "T-666", "T-663", "T-652", "T-876"], 1945),
-    whole("netherlands", "T-533 T-531 T-534", 1945),
+    whole("netherlands", ["T-533", "T-531", "T-534", "T-Caribbean Netherlands"], 1945),
     whole("usa", "T-630 T-316 T-016 T-850 T-580", 1945),
     whole("others", "T-304 T-184 T-570", 1945),
 )
 
+# (Ceuta and Melilla, Spain's own, aren't in the story: tools/isles.py. Kamaran, off North Yemen, was Aden's until 1967)
+ISLES = {"sets": "plazas"}
+ISLANDS = {(42.4, 15.2, 42.8, 15.5): "southyemen", (53.2, 12.3, 54.6, 12.8): "southyemen"}
+
 
 @functools.cache
 def pieces():
-    P = lambda pid, name, spec, *spans: tlkit.piece(pid, name, land(spec), [(1945 if n == 0 else spans[n - 1][1], y, who) for n, (who, y) in enumerate(spans)], clip="50", tol=0.03)
+    P = lambda pid, name, spec, *spans, tol=0.03: tlkit.piece(pid, name, land(spec), [(1945 if n == 0 else spans[n - 1][1], y, who) for n, (who, y) in enumerate(spans)], clip="50", tol=tol)
     until = lambda who, y: ((who, y), ("free", None))
     return [
         P("southyemen", "South Yemen", "@south_yemen", *until("britain", 1967.92)),
@@ -71,7 +75,7 @@ def pieces():
         P("rif", "Northern Morocco, under Spanish protection", "@spanish_north", *until("spain", 1956.27)),
         P("tangier", "Tangier, run by several countries together", "@tangier", *until("others", 1956.82)),
         P("juby", "Cape Juby", "@cape_juby", *until("spain", 1958.3)), P("ifni", "Ifni", "@ifni", *until("spain", 1969.5)),
-        P("sahara", "Spanish Sahara", "@sahara", ("spain", 1976.15)),
+        P("sahara", "Spanish Sahara", "@sahara", ("spain", 1976.15), tol=0.008),  # (finely: Nouadhibou, on the other side of Cape Blanc, was France's)
         P("india", "India", "IND -@goa", *until("britain", 1947.62)), P("goa", "Goa", "@goa", *until("portugal", 1961.97)),
         P("indonesia", "Indonesia", "IDN -IDN:Papua+Papua_Barat", *until("netherlands", 1949.99)), P("papua", "Western New Guinea", "IDN:Papua+Papua_Barat", *until("netherlands", 1962.75)),
         P("malaya", "Malaya", "MYS -MYS:Sarawak+Sabah+Labuan", *until("britain", 1957.66)), P("borneo", "Sarawak and North Borneo", "MYS:Sarawak+Sabah+Labuan", *until("britain", 1963.71)),

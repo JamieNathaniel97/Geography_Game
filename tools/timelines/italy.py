@@ -111,6 +111,9 @@ def shapes():
     }
 
 
+ISLANDS = {(16.6, 42.6, 17.1, 42.84): "zara"}  # (Lagosta, today's Lastovo, was in Zara's province)
+
+
 def pieces():
     G = shapes()
     P = functools.partial(tlkit.piece, clip="50", tol=0.012)

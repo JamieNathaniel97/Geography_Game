@@ -13,10 +13,13 @@ with the world map's own ids), "coast", "borders" (lines, clipped to the tile), 
 exactly; outline: its outline's lines in the tile, without the tile's edges)}. index.json: {"deg", "tol", "tiles":
 [[name, w, s, e, n], ...]} (a tile not listed is all sea).
 
-The ids: each 1:10m shape takes the id of the 1:50m world shape it mostly overlaps, so the colours, taps and games are
-the same at every zoom (and the world map's own choices hold: Crimea is Ukraine's, Somaliland Somalia's...). A shape the
-1:50m map leaves out takes the id of the nearest shape its own country's other pieces took (a French Guiana islet stays
-with France's overseas regions), or failing that its own grey territory ("T-" and its name).
+The ids: each 1:10m shape has its own country's id, as the 1:50m world map has it, so the colours, taps and games are the
+same at every zoom (and the world map's own choices hold: Crimea is Ukraine's, Somaliland Somalia's, Ceuta and Melilla are
+part of Morocco's shape, with their dispute's outline). A shape the 1:50m map leaves out takes the id of the nearest shape
+its own country's other pieces took (a French Guiana islet stays with France's overseas regions), or failing that its own
+grey territory ("T-" and its name). The 1:50m Russia and Fiji cross the date line: read without tlkit.dateline() they ran
+round the whole world as bands, which took the Lofoten islands and hundreds of islets off Norway, Greenland, Canada and
+Sweden for Russia, and some of French Polynesia's for Fiji (found 2026-12-27; tools/even_levels.py's "ids" put the files right).
 
 Lakes (Natural Earth 1:10m lakes; GSHHG's for the sharper level) are cut out of the land, so they show as water with their
 real shores.
@@ -42,6 +45,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
 import build_disputes as B  # noqa: E402
+import tlkit  # noqa: E402
 from fit_disputes import polygonal, lines_only  # noqa: E402
 
 DL = ROOT / "tools" / "downloads"
@@ -71,10 +75,13 @@ def world50():
     w = gpd.read_file(ROOT / "data" / "world-50m.json", layer="countries")
     out = []
     for i, g in zip(w["id"], w.geometry.values):
-        for p in polys(shapely.make_valid(g)):
+        for p in polys(shapely.make_valid(tlkit.dateline(g))):
             if p.area > 0:
                 out.append((i, p))
     return out
+
+
+AS_THE_WORLD_MAP = {("643", "804"), ("724", "504")}  # (Crimea; Ceuta, Melilla and the other places Spain holds on Morocco's coast: disputes)
 
 
 def assign_ids(ne, w50):
@@ -98,11 +105,13 @@ def assign_ids(ne, w50):
                     mine += a
                 if a > ba:
                     best, ba = w50[j][0], a
-            # (its own country's shape where it touches it; else the shape it mostly overlaps: Crimea, in Russia's 1:10m
-            # shape, overlaps only the 1:50m Ukraine's)
+            # (its own country's shape where it touches it; else, for a territory or a disputed place, the shape it mostly
+            # overlaps: Crimea, in Russia's 1:10m shape, overlaps only the 1:50m Ukraine's. Not a neighbour's coarse coast:
+            # Borkum went to the Netherlands, Point Roberts to Canada)
             if own and not mine and own in shapes50 and shapes50[own].distance(p) < 0.05:
                 mine = 1  # (near enough: the 1:50m Vatican is 1.3 km west of the real one)
-            pid = own if own and mine > 0 else best if ba > 0.3 * p.area else None
+            other = best if ba > 0.3 * p.area and (own is None or best.startswith("T-") or (own, best) in AS_THE_WORLD_MAP) else None
+            pid = own if own and mine > 0 else other
             pieces.append([fi, p, pid])
     own_of = {fi: (QUIZ_A3.get(row["ADM0_A3"]) or (str(row["ISO_N3"]) if str(row["ISO_N3"]) in quiz else None)) for fi, row in ne.iterrows()}
     # (the 1:50m Antarctica is a ring round the pole with the coast as a hole: no overlap is measured with it, so by code)

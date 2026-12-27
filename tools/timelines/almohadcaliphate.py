@@ -1,7 +1,7 @@
 """The Almohad Caliphate, 1121–1269 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Almohad Caliphate (state 59; it begins in 1139, so its first years are a spot round Tinmel), Almoravid Dynasty, the Christian
-kingdoms of Spain, Marinid Sultanate and Hafsid Dynasty.
+kingdoms of Spain, Marinid Sultanate and Hafsid Dynasty; for 1147 as tools/medieval.py puts it right (Granada, Almería).
 
 Facts: English Wikipedia, in my own words: "Almohad Caliphate" (Ibn Tumart; Marrakesh, 1147; the end of protected status for Jews and Christians;
 Averroes; Las Navas de Tolosa, 1212; the last ruler killed in 1269), "Ibn Tumart".
@@ -10,6 +10,7 @@ import functools
 
 import shapely
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -31,17 +32,26 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "balearics ceuta", "almoravid": "almoravid", "almohad": "almohad", "hafsid": "hafsid", "aragon": "christian"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    MALAGA = tlkit.polygonal(s(1149, 60).intersection(tlkit.box(-6, 36, -3.4, 38)))  # (a small Muslim state of its own, 1145–1153)
+    morocco = tlkit.polygonal(s(1238, 59).difference(tlkit.box(-11, 36, 5, 45)))  # (they left Spain in 1228–1229: small Muslim states until the Christians came)
+    # (the Marinids had the north by 1248; the Almohads kept Marrakesh and the south until 1269; the line between them is approximate)
+    south = tlkit.polygonal(morocco.intersection(shapely.Polygon([(-10.5, 33.5), (-8.35, 33.35), (-7.6, 32.75), (-6.9, 32.6), (-6.2, 32.55), (-5.6, 32.3), (-6.0, 31.5), (-6.3, 30.4), (-6.5, 26), (-14, 26), (-12, 30)])))
     return cells([
-        (1121, {"almohad": shapely.Point(-8.2, 31.0).buffer(0.5), "almoravid": s(1121, 60), "christian": s(1121, 706, 687, 219)}),
-        (1147, {"almohad": s(1149, 59), "almoravid": s(1149, 60), "christian": s(1149, 706, 687, 219, 793, 779)}),
-        (1160, {"almohad": s(1172, 59), "christian": s(1172, 762, 706, 252, 793, 779)}),
-        (1212, {"almohad": s(1212, 59), "christian": s(1212, 706, 252, 762)}),
-        (1238, {"almohad": s(1238, 59), "hafsid": s(1238, 526), "christian": s(1238, 253, 252, 793)}),
-        (1250, {"marinid": s(1252, 916), "hafsid": s(1252, 526), "christian": s(1252, 253, 252, 793)}),
-        (1269, {"marinid": s(1272, 916), "hafsid": s(1272, 526), "christian": s(1272, 253, 252, 793)}),
+        (1121, {"almohad": shapely.Point(-8.2, 31.0).buffer(0.5), "almoravid": s(1121, 60), "christian": medieval.christian(1121)}),
+        (1147, {"almohad": medieval.almohad(1149), "almoravid": tlkit.polygonal(medieval.almoravid(1149).difference(MALAGA)), "christian": medieval.christian(1149)}),
+        (1160, {"almohad": s(1172, 59), "christian": medieval.christian(1172)}),
+        (1212, {"almohad": s(1212, 59), "christian": medieval.christian(1212)}),
+        (1229, {"almohad": morocco, "hafsid": s(1238, 526), "christian": medieval.christian(1230)}),
+        (1236.5, {"almohad": morocco, "hafsid": s(1238, 526), "christian": medieval.christian(1238)}),
+        (1248.9, {"almohad": south, "marinid": s(1252, 916), "hafsid": s(1252, 526), "christian": medieval.christian(1252)}),
+        (1269, {"marinid": s(1272, 916), "hafsid": s(1272, 526), "christian": medieval.christian(1272)}),
     ], HOLDERS)
 
 

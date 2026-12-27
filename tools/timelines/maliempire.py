@@ -24,6 +24,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "bijagos plazas"}  # (nobody's here: the islands were never Mali's, nor Ceuta and Melilla the Saadis')
+
+
 @functools.cache
 def pieces():
     m = lambda y: states((907, y))

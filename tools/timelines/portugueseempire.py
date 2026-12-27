@@ -52,8 +52,15 @@ def under_spain():
     """Portugal and its empire about 1590–1600, when Spain's king ruled it"""
     west_africa = tlkit.polygonal(states((35, 1590)).intersection(tlkit.box(-20, -20, 20, 20)))
     ceylon = A("LKA", "Kŏḷamba+Gampaha+Kaḷutara+Gālla+Mātara+Puttalama")  # (the lowlands of Kotte)
-    return tlkit.union(tlkit.country("PRT"), coast(1590), coast(1660), west_africa, ceylon, land("@zambezi CPV STP"),
-                       _dots(CEUTA, GOA, MACAU, MALACCA, HORMUZ, ELMINA, MOZAMBIQUE, SOFALA, COCHIN, DIU, DAMAN, BASSEIN, MUSCAT, MOMBASA, CACHEU, LIFAU))
+    return tlkit.union(tlkit.country("PRT"), tlkit.country("BHR"), coast(1590), coast(1660), west_africa, ceylon, land("@zambezi CPV STP"),
+                       _dots(CEUTA, GOA, MACAU, MALACCA, HORMUZ, ELMINA, MOZAMBIQUE, SOFALA, COCHIN, DIU, DAMAN, BASSEIN, MUSCAT, MOMBASA, CACHEU, LIFAU, (13.3, -8.85, 0.5)))  # (the last is Luanda, founded in 1576)
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "bijagos bioko", "portugal": [("portugal", None, 1580.6), ("spain", 1580.6, 1640.9), ("portugal", 1640.9, None)]}
+
+
+ISLANDS = {(112.9, 21.7, 113.4, 22.0): None}  # (China's, beside Macau's dot)
 
 
 @functools.cache
@@ -70,9 +77,10 @@ def pieces():
     goa = land("@goa")
     one = lambda *g: {"portugal": tlkit.union(*g)}
     return cells([
-        (1415.6, one(home, dots(CEUTA))), (1498.4, one(home, dots(CEUTA, ELMINA), isles)),
+        (1415.6, one(tlkit.polygonal(home.difference(tlkit.box(-32, 30, -15, 41))), dots(CEUTA))),  # (Madeira was settled from about 1420, and the Azores from the 1430s)
+        (1498.4, one(home, dots(CEUTA, ELMINA), isles)),
         (1511.6, one(home, dots(CEUTA, HORMUZ, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA), isles)),
-        (1557, one(home, coast(1560), africa(1560), dots(CEUTA, HORMUZ, MACAU, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA, DIU, BASSEIN, MUSCAT, (79.95, 6.9, 0.3), (-38.5, -12.9, 0.5), (-46.4, -23.9, 0.4), (-35.0, -8.1, 0.5)), isles)),
+        (1557, one(home, coast(1560), africa(1560), dots(CEUTA, HORMUZ, MACAU, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA, DIU, BASSEIN, MUSCAT, (79.95, 6.9, 0.3), (-38.5, -12.9, 0.5), (-46.4, -23.9, 0.4), (-35.0, -8.1, 0.5)), C("BHR"), isles)),  # (Bahrain: 1521–1602, through the king of Hormuz)
         (1580.7, {"spain": under_spain()}),
         (1661, one(home, coast(1660), africa(1660), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, BASSEIN, COCHIN, MOMBASA, CACHEU, LIFAU), isles)),
         (1750, {"portugal": tlkit.union(home, settled, africa(1750), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, CACHEU), C("TLS"), isles), "claim": tlkit.polygonal(BRA.difference(acre))}),

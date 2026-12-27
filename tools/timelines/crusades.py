@@ -1,14 +1,15 @@
 """The Crusades, 1095–1291 (Timelines.md, "C. World stories", 14): a story on the time machine's map.
 
-Shapes: Cliopatria. Only the crusades to the eastern Mediterranean; those in Spain, the Baltic and southern France are not shown.
+Shapes: Cliopatria, and tools/medieval.py for the crusader states and the Muslim rulers round them. Only the crusades to the eastern Mediterranean; those in Spain, the Baltic and southern France are not shown.
 
 Facts: English Wikipedia, in my own words: "First Crusade", "Rhineland massacres", "Siege of Jerusalem (1099)", "Second Crusade", "Zengi", "Saladin", "Battle of Hattin", "Third Crusade", "Fourth
 Crusade", "Sixth Crusade", "Seventh Crusade", "Siege of Acre (1291)".
 """
 import functools
 
+import medieval
 import tlkit
-from worldstory import cells, route, states, stop
+from worldstory import cells, route, stop
 
 TITLE = "The Crusades, 1095–1291"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "world", []
@@ -28,34 +29,28 @@ HOLDERS = {
 }
 
 
-@functools.cache
-def _c(*a3):
-    return tlkit.union(*[tlkit.country(x) for x in a3])
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian", "byz": "byzantine", "latin": "latin"}
 
 
-def _s(y, *nos):
-    """Cliopatria's states of year y, as one shape"""
-    return states(*[(n, y) for n in nos])
-
-
-def _cut(g, *q):
-    return tlkit.polygonal(g.difference(tlkit.union(*q)))
+# (the coast of the Gaza Strip with the land beside it: the coarse land leaves the strip out)
+ISLANDS = {(34.2, 31.2, 34.6, 31.6): (34.72, 31.65)}
 
 
 @functools.cache
 def pieces():
     box = tlkit.box(10, 12, 90, 50)
-    def at(y):
-        H = {}
-        for h, nos in (("crusader", (227, 246, 749, 1082, 710)), ("latin", (863,)), ("ayyubid", (94,)), ("mamluk", (912,)), ("zengid", (1579,)), ("fatimid", (404,)), ("byzantine", (154, 995)), ("seljuk", (1394, 507, 1306))):
-            g = tlkit.union(*[tlkit.polity(n, y) for n in nos])
-            if not g.is_empty:
-                H[h] = tlkit.polygonal(g.intersection(box))
-        return H
-    y1187 = at(1190)
-    return cells([(1095, at(1095)), (1099.5, at(1100)), (1144.95, at(1152)), (1174.5, at(1180)), (1187.8, y1187), (1192.7, at(1195)), (1204.3, at(1207)), (1229.2, at(1230)), (1250.4, at(1255)), (1261.6, at(1265)), (1291.4, {**at(1294)})],
-                 HOLDERS, tol=0.05, tiny=0.3)
 
+    def at(y, ref):
+        """Who held what at y. The crusaders and the Muslim rulers they fought are tools/medieval.py's; for everyone else ref is the source's year"""
+        old = lambda *nos: tlkit.union(*[tlkit.polity(n, ref) for n in nos])
+        H = {"crusader": tlkit.union(medieval.crusader(y), old(710)), "latin": old(863), "ayyubid": medieval.ayyubid(y), "mamluk": medieval.mamluk(y), "zengid": medieval.zengid(y),
+             "fatimid": medieval.fatimid(y), "byzantine": tlkit.union(medieval.byzantium(ref), old(995)), "seljuk": old(1394, 507, 1306)}
+        return {h: tlkit.polygonal(g.intersection(box)) for h, g in H.items() if not g.is_empty}
+    return cells([(y, at(max(y, 1095.5), ref)) for y, ref in (
+        (1095, 1095), (1098.6, 1095), (1099.55, 1100), (1104.4, 1107), (1110.95, 1115), (1124.6, 1130), (1144.98, 1152), (1150.7, 1152), (1154.4, 1155), (1171.8, 1172), (1174.9, 1180),
+        (1183.5, 1185), (1187.8, 1190), (1189.3, 1190), (1192.7, 1195), (1197.8, 1199), (1204.3, 1207), (1229.2, 1230), (1244.7, 1245), (1250.45, 1255), (1261.6, 1265), (1268.4, 1274),
+        (1289.4, 1290), (1291.4, 1294))], HOLDERS, tol=0.03, tiny=0.02)
 
 ROUTES = {
     "first": route([(3.1, 45.8), (11.0, 45.4), (17.0, 44.0), (20.5, 41.3), (28.9, 41.0), (29.7, 40.4), (32.5, 37.9), (36.2, 36.2), (35.5, 34.0), (35.2, 31.8)], [(1096.6, 1), (1097.3, 5), (1099.55, 10)], "#fff0a0", "First Crusade", kind="arrow", to=1140),

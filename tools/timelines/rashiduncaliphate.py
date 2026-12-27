@@ -1,13 +1,15 @@
 """The Rashidun Caliphate, 632–661 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Rashidun Caliphate (state 1159; its first shape, of 633, stands for 632), Sasanian Empire, Byzantine Empire and Umayyad
-Caliphate.
+Caliphate, with Libya the caliphs' from 643 ("Muslim conquest of the Maghreb") and the coast west of it Byzantine.
+What the source gets wrong is put right in tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Rashidun Caliphate" (Medina, then Kufa), "Early Muslim conquests" (Yarmuk, 636; Persia, 633–651), "First
 Fitna" (Uthman killed in 656; Siffin, 657; Ali killed in 661).
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -30,14 +32,16 @@ HOLDERS = {
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    africa = tlkit.polygonal(s(641, 154).intersection(tlkit.box(-7, 28, 11.6, 38)))  # (Byzantine until the 690s, which the source leaves out in 644–655)
+    libya = tlkit.inside(s(650, 1159), "LBY")  # (the caliphs' from about 643)
     return cells([
         (632, {"caliph": s(633, 1159), "persia": s(633, 1286), "byzantium": s(633, 154)}),
         (636, {"caliph": s(636, 1159), "persia": s(636, 1286), "byzantium": s(636, 154)}),
         (637, {"caliph": s(639, 1159), "persia": s(639, 1286), "byzantium": s(639, 154)}),
         (642, {"caliph": s(642, 1159), "persia": s(642, 1286), "byzantium": s(642, 154)}),
-        (651, {"caliph": s(650, 1159), "byzantium": s(650, 154)}),
-        (656, {"caliph": s(657, 1159), "umayyad": s(657, 1491), "byzantium": s(657, 154)}),
-        (661, {"umayyad": s(668, 1491), "byzantium": s(668, 154)}),
+        (651, {"caliph": s(650, 1159), "byzantium": tlkit.union(s(650, 154), africa)}),
+        (656, {"caliph": tlkit.union(s(657, 1159), libya), "umayyad": s(657, 1491), "byzantium": s(657, 154)}),
+        (661, {"umayyad": tlkit.union(medieval.umayyad(661), libya), "byzantium": s(668, 154)}),
     ], HOLDERS)
 
 

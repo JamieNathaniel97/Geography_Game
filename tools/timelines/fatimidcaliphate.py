@@ -1,13 +1,14 @@
 """The Fatimid Caliphate, 909–1171 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Fatimid Caliphate (state 404; its first shape, of 911, stands for 909), Abbasid Caliphate, Byzantine Empire, Great Seljuk Empire,
-the crusader states and the Ayyubid Sultanate.
+Shapes: Cliopatria's Fatimid Caliphate (state 404; its first shape, of 911, stands for 909), Emirate of Sicily (387), Byzantine Empire and Great Seljuk
+Empire; from 1049 tools/medieval.py's Fatimids, crusader states and Ayyubids.
 
 Facts: English Wikipedia, in my own words: "Fatimid Caliphate" (founded in 909; Egypt, 969; Al-Azhar; Badr al-Jamali; ended by Saladin in 1171),
 "Al-Hakim bi-Amr Allah" (the Church of the Holy Sepulchre destroyed in 1009). The famine lasted from about 1065 to 1072.
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -28,18 +29,26 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian balearics", "byz": "byzantium"}
+
+
+# (the coast of the Gaza Strip with the land beside it: the coarse land leaves the strip out)
+ISLANDS = {(34.2, 31.2, 34.6, 31.6): (34.72, 31.65)}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    now = lambda y, ref: {"crusader": medieval.crusader(y), "ayyubid": medieval.ayyubid(y), "fatimid": medieval.fatimid(y), "byzantium": medieval.byzantium(ref), "seljuk": tlkit.polity(507, ref)}
+    sicily = s(972, 387)  # (its emirs, the Kalbids, served the Fatimids)
     return cells([
         (909, {"fatimid": s(912, 404), "byzantium": s(912, 154)}),
-        (969, {"fatimid": s(972, 404), "byzantium": s(972, 154)}),
-        (1009, {"fatimid": s(1009, 404), "byzantium": s(1009, 154)}),
-        (1070, {"fatimid": s(1068, 404), "byzantium": s(1068, 154), "seljuk": s(1073, 507)}),
-        (1099, {"fatimid": s(1102, 404), "byzantium": s(1102, 154), "seljuk": s(1102, 507), "crusader": s(1102, 749, 1082, 227)}),
-        (1153, {"fatimid": s(1153, 404), "byzantium": s(1153, 154), "crusader": s(1153, 749, 1082, 246)}),
-        (1171, {"ayyubid": tlkit.inside(s(1177, 94), "EGY"), "crusader": s(1172, 749, 1082, 246), "byzantium": s(1172, 154)}),
-    ], HOLDERS)
+        (969, {"fatimid": tlkit.union(s(972, 404), sicily), "byzantium": s(972, 154)}),
+        (1009, {"fatimid": tlkit.union(s(1009, 404), sicily), "byzantium": s(1009, 154)}),
+        (1049, now(1060, 1049)), (1070, now(1070, 1068)), (1076.5, now(1077, 1077)), (1089.5, now(1090, 1090)), (1098.6, now(1098.7, 1098)), (1099, now(1099.6, 1102)),
+        (1104.4, now(1104.4, 1107)), (1110.95, now(1111, 1115)), (1124.6, now(1124.6, 1130)), (1153, now(1153.7, 1153)), (1171, now(1171.8, 1172)),
+    ], HOLDERS, tiny=0.02)
 
 
 V = tlkit.view

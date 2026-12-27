@@ -1,12 +1,13 @@
 """The Mamluk Sultanate, 1250–1517 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Mamluk Sultanate (state 912), Ilkhanate, the crusader states, Timurid Empire and Ottoman Empire.
+Shapes: Cliopatria's Mamluk Sultanate (state 912), Ilkhanate, Timurid Empire and Ottoman Empire; until 1291 tools/medieval.py's Mamluks, Ayyubids and crusader states.
 
 Facts: English Wikipedia, in my own words: "Mamluk Sultanate" (1250–1517; bought as boys, mostly Turks, later Circassians), "Battle of Ain Jalut" (3
 September 1260), "Baybars" (Antioch, 1268), "Ottoman–Mamluk War (1516–1517)" (Marj Dabiq). Acre fell in 1291; Timur took Damascus in 1400 and 1401.
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -28,22 +29,24 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean", "ottoman": "ottoman"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    EGYPT, SYRIA = ("EGY", "LBY", "SDN"), ("SYR", "LBN", "ISR", "PSE", "JOR", "TUR", "IRQ")
+    now = lambda y: {"crusader": medieval.crusader(y), "mamluk": medieval.mamluk(y), "ayyubid": medieval.ayyubid(y)}
+    persia = {"mongol": s(1296, 576)}
     return cells([
-        (1250, {"mamluk": tlkit.inside(s(1252, 912), *EGYPT), "ayyubid": tlkit.inside(s(1252, 912), *SYRIA), "crusader": s(1252, 749, 1082)}),
-        (1260, {"mamluk": s(1262, 912), "mongol": s(1296, 576), "crusader": s(1262, 749, 1082)}),
-        (1268, {"mamluk": s(1274, 912), "mongol": s(1296, 576), "crusader": s(1274, 749)}),
-        (1291, {"mamluk": s(1296, 912), "mongol": s(1296, 576)}),
-        (1347, {"mamluk": s(1347, 912), "ottoman": within(s(1347, 1030), 25, 38, 32.6, 43)}),  # (the source counts the Eretnids' land, in the middle of Anatolia, as Ottoman)
-        (1400, {"mamluk": s(1401, 912), "timur": cut(s(1401, 1466), s(1401, 912)), "ottoman": s(1401, 1030)}),  # (he raided Syria, but didn't keep it)
+        (1250, now(1250.5)), (1260, {**now(1260.8), **persia}), (1268, {**now(1268.5), **persia}), (1271.4, {**now(1271.4), **persia}), (1289.4, {**now(1289.4), **persia}),
+        (1291, {"mamluk": s(1296, 912), **persia}),
+        (1347, {"mamluk": s(1347, 912), "ottoman": medieval.ottoman(1347)}),
+        (1400, {"mamluk": s(1401, 912), "timur": cut(medieval.timur(1400), s(1401, 912)), "ottoman": medieval.ottoman(1401)}),  # (he raided Syria, but didn't keep it)
         (1500, {"mamluk": s(1500, 912), "ottoman": s(1500, 1030)}),
         (1517, {"ottoman": s(1519, 1030)}),
-    ], HOLDERS)
+    ], HOLDERS, tiny=0.02)
 
 
 V = tlkit.view

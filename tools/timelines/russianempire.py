@@ -14,7 +14,7 @@ import functools
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, stop
-from olderlands import russia
+from olderlands import chukotka, russia
 
 TITLE = "The Russian Empire, 1721–1917"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["russia"]
@@ -31,13 +31,22 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "kurils skurils neringa", "russia": "russia"}  # (the Kurils north of Iturup went to Japan in 1875, the others were its own; the Curonian Spit was Prussia's)
+
+
+# (the Commander Islands, found by Bering's crew in 1741, with Chukotka)
+ISLANDS = {(165.5, 54.3, 168.3, 55.6): (177.0, 66.5)}
+
+
 @functools.cache
 def pieces():
     usa = tlkit.country("USA")
     alaska = tlkit.polygonal(usa.intersection(tlkit.union(tlkit.box(-180, 50, -129, 73), tlkit.box(170, 50, 180, 56))))
-    r = lambda y: {"russia": tlkit.polygonal(russia(y).difference(alaska.buffer(0.2)))}
+    tianjin = tlkit.box(116, 38, 118.5, 40)  # (its small concession there, from 1900, is a quarter of a city: left out)
+    r = lambda y: {"russia": tlkit.polygonal(russia(y).difference(alaska.difference(chukotka().buffer(0.3)).buffer(0.2)).difference(tianjin))}
     ra = lambda y: {**r(y), "alaska": alaska}
-    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1801.7, ra(1803)), (1812.4, {**ra(1811), "russia": tlkit.polygonal(ra(1811)["russia"].difference(tlkit.country("ROU")))}), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, r(1870)), (1885, r(1886)),
+    return cells([(1721.8, r(1722)), (1783.3, r(1785)), (1795.8, r(1796)), (1799.5, ra(1800)), (1801.7, ra(1803)), (1812.4, {**ra(1811), "russia": tlkit.polygonal(ra(1811)["russia"].difference(tlkit.union(tlkit.country("ROU"), tlkit.country("BGR"))))}), (1815, ra(1816)), (1856.2, ra(1856)), (1860.9, ra(1862)), (1867.8, {"russia": tlkit.polygonal(r(1870)["russia"].difference(tlkit.box(52.5, 37, 54.5, 42.2)))}), (1885, r(1886)),
                   (1905.7, r(1907)), (1914.6, r(1914)), (1917.2, r(1916))], HOLDERS, tol=0.05)
 
 

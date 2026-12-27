@@ -112,7 +112,15 @@ def split(area, parts):
             continue
         out.append((k, piece))
         taken = g if taken is None else tlkit.union(taken, g)
+    # (what no part covers, where the source's borders of two years don't quite meet, goes to the neighbour it touches most)
+    for q in getattr(tlkit.polygonal(area.difference(taken)), "geoms", []):
+        n = max(range(len(out)), key=lambda i: q.buffer(0.02).intersection(out[i][1]).area)
+        if q.area > 1e-4 and q.buffer(0.02).intersects(out[n][1]):
+            out[n] = (out[n][0], tlkit.union(out[n][1], q))
     return out
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "saaremaa hiiumaa", "order": [("teutonic", 1320, 1525)]}
 
 
 def pieces():
@@ -132,10 +140,13 @@ def pieces():
     p = tlkit.union(clio(790, 1445), royal)
     out += [P("p1466", "Kingdom of Poland, with Royal Prussia", p, 1466.8, "poland"),
             P("lt1466", "Grand Duchy of Lithuania", clio(497, 1445).difference(p), 1466.8, "lithuania"),
-            P("te1466", "The Teutonic Order's state (a Polish fief)", clio(1452, 1470).difference(p), 1466.8, "teutonic")]
+            P("te1466", "The Teutonic Order's state (a Polish fief)", clio(1452, 1470).difference(p), 1466.8, "teutonic"),
+            P("li1466", "Livonia: the Order's northern branch, and bishops", clio(876, 1467).difference(tlkit.union(p, clio(497, 1445))), 1466.8, "teutonic")]
     # ---- the Commonwealth
     dp = clio(321, 1572)
-    out += [P("c1569", "Polish–Lithuanian Commonwealth", clio(1070, 1572).difference(dp), 1569.5, "commonwealth"),
+    # (with Livonia, which had put itself under Poland's king in 1561; Sweden had the north of Estonia, and Russia Tartu)
+    c69 = tlkit.union(clio(1070, 1572), tlkit.country("LVA"), tlkit.admin1("EST", ["Pärnu"]))
+    out += [P("c1569", "Polish–Lithuanian Commonwealth", c69.difference(dp), 1569.5, "commonwealth"),
             P("dp1569", "Duchy of Prussia (a Polish fief)", dp, 1569.5, "dprussia"),
             P("c1619", "Polish–Lithuanian Commonwealth", clio(1070, 1619).difference(dp), 1619, "commonwealth"),
             P("dp1619", "Duchy of Prussia (a Polish fief)", dp, 1619, "dprussia")]

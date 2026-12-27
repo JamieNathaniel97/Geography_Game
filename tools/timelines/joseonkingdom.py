@@ -1,15 +1,17 @@
 """Joseon Korea, 1392–1910 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Joseon and Korean Empire (states 629, 836; its first shape, of 1395, stands for 1392), Ming, Later Jin and Qing Dynasties, and
-Japan.
+Japan. What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Joseon" (1392–1897), "Sejong the Great" (the alphabet, finished in 1443 and published in 1446), "Japanese
 invasions of Korea (1592–1598)", the Korean Empire (1897) and Japan's annexation of 1910.
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from timelines import japan
 
 TITLE = "Joseon Korea, 1392–1910"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["joseon"]
@@ -26,19 +28,25 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "amami okinawa", "japan": "japan"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    KWANTUNG = japan.lands()["kwantung"]  # (Port Arthur and Dalian: leased to Russia only in 1898, to Japan in 1905)
+    TIANJIN = tlkit.box(116, 38, 118.5, 40.2)  # (Cliopatria has the foreign garrisons there as Japan's own land)
     return cells([
-        (1392, {"joseon": s(1396, 629), "ming": cut(s(1396, 937), s(1396, 629))}),
-        (1446, {"joseon": s(1446, 629), "ming": cut(s(1446, 937), s(1446, 629))}),
-        (1592, {"joseon": s(1590, 629), "ming": cut(s(1598, 937), s(1590, 629)), "japan": s(1641, 1468)}),
-        (1637, {"joseon": s(1641, 629), "ming": cut(s(1641, 937), s(1641, 629)), "japan": s(1641, 1468), "qing": cut(s(1641, 852), s(1641, 629), s(1641, 937))}),
+        (1392, {"joseon": s(1396, 629), "ming": cut(chinalands.ming(1396), s(1396, 629))}),
+        (1446, {"joseon": s(1446, 629), "ming": cut(chinalands.ming(1446), s(1446, 629))}),
+        (1592, {"joseon": s(1590, 629), "ming": cut(chinalands.ming(1598), s(1590, 629)), "japan": s(1641, 1468)}),
+        (1637, {"joseon": s(1641, 629), "ming": cut(chinalands.ming(1641), s(1641, 629), chinalands.manchu(1641)), "japan": s(1641, 1468), "qing": cut(chinalands.manchu(1641), s(1641, 629))}),
         (1800, {"joseon": s(1800, 629), "qing": cut(s(1800, 1155), s(1800, 629)), "japan": s(1800, 1468)}),
-        (1876, {"joseon": s(1876, 629), "qing": cut(s(1876, 1155), s(1876, 629)), "japan": s(1878, 391)}),
-        (1897, {"joseon": s(1900, 836), "qing": cut(s(1897, 1155), s(1900, 836)), "japan": s(1900, 391)}),
-        (1910, {"japan": s(1911, 391), "qing": cut(s(1911, 1155), s(1911, 391))}),
+        (1876, {"joseon": s(1876, 629), "qing": cut(tlkit.union(s(1876, 1155), chinalands.hexi(), chinalands.hami()), s(1876, 629)), "japan": s(1878, 391)}),
+        (1897, {"joseon": s(1900, 836), "qing": cut(tlkit.union(s(1897, 1155), KWANTUNG), s(1900, 836)), "japan": cut(s(1900, 391), TIANJIN)}),
+        (1910, {"japan": cut(s(1911, 391), TIANJIN), "qing": tlkit.union(cut(s(1911, 1155), s(1911, 391)), tlkit.polygonal(TIANJIN.intersection(tlkit.country("CHN"))))}),
     ], HOLDERS)
 
 

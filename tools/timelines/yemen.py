@@ -168,7 +168,7 @@ def lands():
     north = tlkit.polygonal(tlkit.polity(1563, 1980).intersection(yem))  # (Cliopatria's Yemen Arab Republic)
     south = tlkit.polygonal(yem.difference(north))
     hod = tlkit.polygonal(tlkit.admin1("YEM", ["Al Hudaydah"]).intersection(north))
-    aden = tlkit.polygonal(tlkit.admin1("YEM", ["`Adan"]).intersection(south))
+    aden = tlkit.polygonal(tlkit.admin1("YEM", ["`Adan"]).intersection(tlkit.union(south, tlkit.box(44.7, 12.7, 45.09, 12.88))))  # (with the two peninsulas the town is on, which the simpler coast leaves out)
     east = tlkit.polygonal(tlkit.admin1("YEM", ["Hadramawt", "Al Mahrah"]).intersection(south))
     return {"yem": yem, "north": north, "south": south, "hod": hod, "north_rest": tlkit.polygonal(north.difference(hod)),
             "aden": aden, "prot": tlkit.polygonal(south.difference(aden)), "east": east,

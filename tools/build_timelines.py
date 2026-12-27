@@ -74,6 +74,7 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
 Run: python tools/build_timelines.py [id ...]      (no ids: all)
 """
 import concurrent.futures
+import functools
 import importlib
 import json
 import pathlib
@@ -82,6 +83,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
+import isles  # noqa: E402
 import sources  # noqa: E402
 import storycoast  # noqa: E402
 import tlkit  # noqa: E402
@@ -92,8 +94,13 @@ MODS = ROOT / "tools" / "timelines"
 MARKERS = {"battle", "capital", "city", "whiteflag", "radiation", "treaty", "crown", "ship", "label", "flag", "star", "wall"}
 
 
+@functools.cache
+def world():
+    return geopack.load(ROOT / "data" / "story-world.json")["features"]
+
+
 def world_ids():
-    return {f["id"] for f in geopack.load(ROOT / "data" / "story-world.json")["features"]}
+    return {f["id"] for f in world()}
 
 
 def stop_list(m):
@@ -206,7 +213,12 @@ def build(tid):
         d["holders"] = getattr(m, "HOLDERS", {})
         pieces = m.pieces() if hasattr(m, "pieces") else getattr(m, "PIECES", [])
         if m.KIND == "story":
-            pieces = storycoast.reach(pieces, getattr(m, "ISLANDS", None), getattr(m, "STRIPS", False))[0] if pieces else []
+            ISLANDS = dict(getattr(m, "ISLANDS", None) or {})
+            if pieces and hasattr(m, "ISLES"):
+                pieces, more = isles.split(pieces, m.ISLES, [s["y"] for s in d["stops"]], d["holders"])
+                ISLANDS = {**more, **ISLANDS}
+            pieces = storycoast.reach(pieces, ISLANDS, getattr(m, "STRIPS", False), parts=True)[0] if pieces else []
+            pieces = storycoast.apart(pieces, d["stops"], [{**f, "properties": {"held": m.ISO[f["id"]]}} for f in world() if f["id"] in m.ISO] if hasattr(m, "ISO") else ())
             for s, b in zip(d["stops"], BRIEFS.get(tid, []), strict=True):
                 s["b"] = b
         if pieces:
@@ -263,9 +275,16 @@ def main(ids):
         ids = sorted(p.stem for p in MODS.glob("*.py") if not p.stem.startswith("_"))
     ids = sorted(ids, key=lambda i: -(OUT / f"{i}.json").stat().st_size if (OUT / f"{i}.json").exists() else 0)  # (the slowest first)
     with concurrent.futures.ProcessPoolExecutor(min(6, len(ids))) as pool:  # (a story takes up to a minute)
-        for d in pool.map(build, ids):
-            write(d)
+        jobs, bad = {pool.submit(build, i): i for i in ids}, []
+        for f in concurrent.futures.as_completed(jobs):  # (one with a mistake doesn't stop the others)
+            try:
+                write(f.result())
+            except Exception as e:
+                bad.append(jobs[f])
+                print(f"NOT BUILT: {jobs[f]}: {e!r}", flush=True)
     write_index()
+    if bad:
+        raise SystemExit(f"not built: {' '.join(sorted(bad))}")
 
 
 if __name__ == "__main__":

@@ -39,7 +39,7 @@ ISLANDS = {(26.75, 36.98, 27.02, 37.5): "dodec1912", (26.2, 35.2, 28.5, 36.99): 
            (25.6, 40.0, 26.0, 40.3): _IMB, (26.0, 39.75, 26.1, 39.9): _IMB,
            (24.4, 40.35, 25.75, 40.85): _NEW, (25.0, 39.7, 25.5, 40.1): _NEW, (25.9, 37.5, 27.1, 39.5): _NEW,
            (27.4, 40.45, 27.75, 40.75): ["o1912", "o1913", "o1915", "o1917", "o1918", "o1919", "straits1920", "ank1922b", "tr1923", "tr1939"],
-           (42.5, 15.2, 42.7, 15.5): ["o1912", "o1913"], (42.6, 13.6, 42.9, 14.2): ["o1912", "o1913"]}
+           (42.5, 15.2, 42.7, 15.5): ["o1912", "o1913"], (42.6, 13.6, 42.9, 14.2): ["o1912", "o1913"], (48.2, 29.3, 48.5, 29.6): None}  # (Failaka, Kuwait's)
 MIN, MAX = 1912, 1939
 CREDIT = "Borders: Cliopatria (Seshat, CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
 NOTE = "Borders are approximate; the 1920 zones are the Treaty of Sèvres's plan, never carried out."
@@ -110,7 +110,7 @@ EUROPE = shapely.Polygon([(25.5, 39.9), (26.18, 40.0), (26.4, 40.13), (26.68, 40
 @functools.cache
 def areas():
     T = tlkit.union(tlkit.country("TUR"), tr("Hatay"))
-    hatay = tr("Hatay")
+    hatay = tlkit.polygonal(tlkit.admin1("TUR", ["Hatay"]).difference(tr("Adana", "Osmaniye", "Gaziantep", "Kilis")))  # (out to the sea at Iskenderun)
     zone = tlkit.union(tr("Izmir"), tr("Manisa").intersection(box(26.5, 38.0, 27.92, 39.4)),
                        tr("Balikesir").intersection(box(26.5, 39.1, 27.05, 39.42)))
     adv = tlkit.union(tr("Manisa"), tr("Balikesir"), tr("Bursa"), tr("Bilecik"), tr("Kütahya"), tr("Usak"),
@@ -152,7 +152,7 @@ def pieces():
     for pid, name, no, k in (("gr1913", "Greece", 733, "greece"), ("bg1913", "Bulgaria", 702, "bulgaria"),
                              ("rs1913", "Serbia", 806, "serbia"), ("me1913", "Montenegro", 773, "montenegro"),
                              ("al1913", "Albania", 57, "albania")):
-        P(pid, name, clio(no, 1913), 1913.7, k)
+        P(pid, name, clio(no, 1913).difference(T.buffer(0.05) if pid == "gr1913" else T), 1913.7, k)
     P("o1915", "Ottoman Empire", clio(1030, 1915), 1915.3, "ottoman", until=1917.9)
     P("o1917", "Ottoman Empire", clio(1030, 1917), 1917.9, "ottoman")
     P("hejaz1917", "Kingdom of Hejaz", clio(738, 1917), 1917.9, "hejaz")
@@ -201,7 +201,7 @@ def pieces():
     mosul = tlkit.admin1("IRQ", ["Ninawa", "Dihok", "Arbil", "As-Sulaymaniyah", "At-Ta'mim"], grow=0)
     P("mosul1926", "Mosul, left to British-run Iraq", mosul, 1926.45, "britain",
       from_="Ottoman until 1918, when British troops took it; Turkey claimed it until the Frontier Treaty of June 1926.")
-    P("hatay1938", "Hatay State", A["hatay"], 1938.67, "hatay")
+    P("hatay1938", "Hatay State", A["hatay"], 1938.67, "hatay", until=1939)
     P("tr1939", "Republic of Turkey, with Hatay", T, 1939, "turkey", until=None,
       from_="Hatay (the Sanjak of Alexandretta) was part of French-ruled Syria, then the Hatay State (1938–1939); Turkey's from July 1939.")
     return out

@@ -69,6 +69,10 @@ def lands():
             "ott1880": cut(U(states((1030, 1880)), near), c("EGY"), cyp), "ott1914": cut(U(states((1030, 1914)), near), c("EGY"), cyp)}
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian", "ottoman": "ott", "samos": "ott"}
+
+
 @functools.cache
 def pieces():
     L = lands()
@@ -77,7 +81,7 @@ def pieces():
     return cells([
         (1878.42, {"cyo": cyp, "egy": L["egy"], "ott": L["ott1880"]}),
         (1914.85, {"cyb": cyp, "egy": L["egy"], "ott": L["ott1914"]}),
-        (1923.56, {"cyb": cyp, **tur}),
+        (1923.56, {"cyb": cyp, "tur": tlkit.polygonal(L["tur"].difference(tlkit.admin1("TUR", ["Hatay"])))}), (1939.5, {"cyb": cyp, **tur}),  # (Hatay was part of French Syria until 1939)
         (1960.62, {**base, "cyr": cyp, **tur}),
         (1964.0, {**base, "enc": L["enc"], "cyr": cyp, **tur}),
         (1974.55, {**base, "tocc": L["july"], "enc": L["enc"], "cyr": cyp, **tur}),

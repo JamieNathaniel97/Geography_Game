@@ -1,13 +1,14 @@
 """The Serbian Empire, 1331–1459 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Kingdom of Serbia, Serbian Empire, Moravian Serbia and Serbian Despots (states 806, 1311, 947, 1310), Byzantine, Second Bulgarian
-and Ottoman Empires. Its first shape of the empire, of 1352, stands for 1346.
+Shapes: Cliopatria's Kingdom of Serbia, Serbian Empire, Moravian Serbia and Serbian Despots (states 806, 1311, 947, 1310), Second Bulgarian Empire, and the Byzantine
+and Ottoman Empires as tools/medieval.py puts them right (the Morea stayed the last emperor's brothers' until 1460). Its first shape of the empire, of 1352, stands for 1346.
 
 Facts: English Wikipedia, in my own words: "Serbian Empire" (crowned at Skopje on 16 April 1346; from the Danube to the Gulf of Corinth; ended in
 1371), "Stefan Dušan" (king 1331–1355; Dušan's Code), "Battle of Kosovo" (15 June 1389, old calendar; both rulers killed). Smederevo fell in 1459.
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,16 +28,22 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian adriatic", "byz": [("byzantium", None, 1453.4)], "ottoman": "ottoman"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     return cells([
-        (1331, {"serbia": s(1331, 806), "byzantium": s(1331, 154), "ottoman": s(1331, 1030), "bulgaria": s(1346, 1295)}),
-        (1346, {"serbia": s(1355, 1311), "byzantium": s(1355, 154), "ottoman": s(1355, 1030), "bulgaria": s(1355, 1295)}),
-        (1371, {"lords": s(1378, 947), "ottoman": s(1378, 1030), "bulgaria": s(1378, 1295)}),
-        (1389, {"lords": s(1390, 947), "ottoman": s(1390, 1030), "bulgaria": s(1390, 1295)}),
-        (1402, {"lords": s(1405, 1310), "ottoman": s(1410, 1030)}),
-        (1459, {"ottoman": s(1460, 1030)}),
+        (1331, {"serbia": s(1331, 806), "byzantium": medieval.byzantium(1331), "ottoman": medieval.ottoman(1331), "bulgaria": s(1346, 1295)}),
+        (1346, {"serbia": s(1355, 1311), "byzantium": medieval.byzantium(1355), "ottoman": medieval.ottoman(1349), "bulgaria": s(1355, 1295)}),
+        (1371, {"lords": s(1378, 947), "ottoman": medieval.ottoman(1378), "bulgaria": s(1378, 1295), "byzantium": medieval.byzantium(1378)}),
+        (1389, {"lords": s(1390, 947), "ottoman": medieval.ottoman(1389.5), "bulgaria": s(1390, 1295), "byzantium": medieval.byzantium(1390)}),
+        (1396.5, {"lords": s(1396, 947), "ottoman": medieval.ottoman(1396), "byzantium": medieval.byzantium(1396)}),
+        (1403.2, {"lords": s(1405, 1310), "ottoman": medieval.ottoman(1410), "byzantium": medieval.byzantium(1410)}),
+        (1453.4, {"lords": s(1455, 1310), "ottoman": medieval.ottoman(1455), "byzantium": medieval.morea(1455)}),
+        (1459, {"ottoman": medieval.ottoman(1459), "byzantium": medieval.morea(1459)}),
     ], HOLDERS)
 
 
@@ -53,7 +60,7 @@ STOPS = [
          [("battle", 26.2, 41.72, "Maritsa")]),
     stop(1389, "At Kosovo, in 1389, both the Serbian prince Lazar and the sultan are killed. Serbs still tell stories and sing songs about it.", V_ALL,
          [battle("Battle of Kosovo", "Kosovo")]),
-    stop(1402, "When Timur beats the Ottomans in 1402, Serbia has another 50 years, between Hungary and the sultan.", V_ALL,
+    stop(1403.2, "When Timur beats the Ottomans in 1402, Serbia has another 50 years, between Hungary and the sultan.", V_ALL,
          [("capital", 20.46, 44.82, "Belgrade")]),
     stop(1459, "The Ottomans take the last capital, Smederevo, in 1459. Serbia is not free again until the 1800s.", V_ALL,
          [("battle", 20.93, 44.67, "Smederevo")]),

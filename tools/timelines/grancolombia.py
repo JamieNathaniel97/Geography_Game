@@ -32,6 +32,10 @@ HOLDERS = {
 }
 
 
+# (Margarita, free from 1816, with the lands on the Orinoco)
+ISLANDS = {(-64.5, 10.7, -63.7, 11.2): (-63.5, 7.5)}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])

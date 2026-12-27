@@ -8,6 +8,7 @@ Trianon", "Treaty of Sèvres", "Treaty of Lausanne", "Paris Peace Conference (19
 import functools
 
 import interwar
+import isles
 import tlkit
 from worldstory import cells, states, stop
 
@@ -45,28 +46,44 @@ def _cut(g, *q):
     return tlkit.polygonal(g.difference(tlkit.union(*q)))
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian dalmatia kurils", "greece": "gained", "italy": "gained", "yugoslavia": "new", "austria": "austriahungary",
+         # (Italian troops held much of Dalmatia and its islands from November 1918; shown with Yugoslavia, as its coast is: the Treaty of Rapallo, in November 1920, gave Italy only Zadar and Lastovo)
+         "own": {**isles.all_of("rab pag zadar hvar vis korcula mljet", (1914, 1918.85, "austriahungary"), (1918.85, None, "new")),
+                 "lastovo": [(1914, 1918.85, "austriahungary"), (1918.85, 1920.87, "new"), (1920.87, None, "gained")]}}
+
+
 @functools.cache
 def pieces():
     box = tlkit.box(-12, 28, 62, 72)
     s = lambda y, *n: tlkit.polygonal(_s(y, *n).intersection(box))
     ASIA = tlkit.polygonal(_s(1914, 1260).difference(box))  # (the rest of Russia, the same all through)
     levant = _c("SYR", "LBN", "IRQ", "JOR", "ISR", "PSE")
-    turkey = _c("TUR")
+    turkey, hatay = _c("TUR"), tlkit.admin1("TUR", ["Hatay"])  # (Hatay, round Antakya, was part of France's Syria until 1939)
     gain14 = s(1914, 455, 746, 799, 733, 694, 275)
-    y1914 = {"germany": s(1914, 472), "austriahungary": s(1914, 89), "ottoman": tlkit.union(turkey, levant), "russia": tlkit.union(s(1914, 1260), ASIA), "bulgaria": s(1914, 702), "gained": tlkit.union(gain14, s(1914, 806, 773))}
+    memel = interwar.memel()  # (Germany's until the treaty; then the Allies', with a French garrison; Lithuania's from January 1923)
+    y1914 = {"germany": tlkit.union(s(1914, 472), memel), "austriahungary": s(1914, 89), "ottoman": tlkit.union(turkey, levant), "russia": tlkit.union(s(1914, 1260), ASIA), "bulgaria": s(1914, 702), "gained": tlkit.union(gain14, s(1914, 806, 773))}
     de = interwar.germany
     new = lambda y: tlkit.union(interwar.poland(y), _cut(s(y, 262, 826, 1194, 399, 1207, 1209, 433), de(y)))
-    gain20 = lambda y: _cut(s(y, 455, 746, 799, 733, 694, 275), turkey, de(y))
+    gain20 = lambda y: _cut(s(y, 455, 746, 799, 733, 694, 275), turkey, tlkit.polygonal(turkey.intersection(tlkit.box(26, 35.5, 36, 39.8))).buffer(0.1), de(y))  # (and not the shore of Asia Minor, opposite the Greek islands)
     base = lambda y, ru: {"new": new(y), "gained": gain20(y), "germany": de(y), "austria": s(y, 1168), "hungary": s(y, 741), "bulgaria": s(y, 702), "russia": tlkit.union(ru, ASIA), "ottoman": turkey}
     ru20 = _cut(s(1920, 1247), turkey, new(1923))
-    y1919 = base(1920, ru20)
+    # (Georgia, Armenia and Azerbaijan were free states from 1918: until April 1920 in Azerbaijan, December 1920 in Armenia and early 1921 in Georgia)
+    y1919 = base(1920, _cut(ru20, _c("AZE", "ARM", "GEO").buffer(0.03)))
     y1919["ottoman"] = tlkit.union(turkey, levant)
-    y1918 = {**y1919, "germany": _cut(s(1914, 472), interwar.poland(1920), _c("FRA")), "gained": gain20(1920)}
-    y1920 = {**y1919, "ottoman": turkey, "mandate": levant}
+    y1918 = {**y1919, "germany": tlkit.union(_cut(s(1914, 472), interwar.poland(1920), _c("FRA")), memel), "gained": gain20(1920)}
+    y1920 = {**y1919, "ottoman": _cut(turkey, hatay), "mandate": tlkit.union(levant, hatay), "russia": tlkit.union(_cut(ru20, _c("ARM", "GEO").buffer(0.03)), ASIA)}
+    # (the north of Schleswig voted for Denmark in February 1920, and joined it on 15 June: a moment of its own)
+    schleswig = tlkit.polygonal(_c("DNK").intersection(s(1914, 472)))
+    y1919["germany"] = tlkit.union(y1919["germany"], schleswig)
+    june = {**y1919, "germany": y1920["germany"], "gained": tlkit.union(y1919["gained"], schleswig)}
+    y1920["gained"] = june["gained"]
     ireland = _c("IRL")
     y1923 = base(1923, _cut(s(1923, 1494), turkey))
-    y1923.update(mandate=levant, new=tlkit.union(new(1923), ireland))
-    return cells([(1914, y1914), (1918.86, y1918), (1919.48, y1919), (1920.6, y1920), (1922.93, y1923)], HOLDERS, tol=0.04, tiny=0.3)
+    y1923.update(ottoman=_cut(turkey, hatay), mandate=tlkit.union(levant, hatay), new=tlkit.union(new(1923), ireland, memel))
+    for H in (y1918, y1919, june, y1920):
+        H.update({h: _cut(g, memel) for h, g in H.items() if H is not y1918 or h != "germany"})
+    return cells([(1914, y1914), (1918.86, y1918), (1919.48, y1919), (1920.46, june), (1920.6, y1920), (1922.93, y1923)], HOLDERS, tol=0.04, tiny=0.3)
 
 
 V = tlkit.view

@@ -42,10 +42,13 @@ def pieces():
     FRA = C("FRA")
     home71 = less(FRA, A("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"]))  # (without Alsace and the part of Lorraine that Germany took in 1871)
     quebec = tlkit.polygonal(tlkit.union(A("CAN", ["Québec"]), A("CAN", ["New Brunswick"])).intersection(tlkit.box(-75.5, 44.5, -64, 49.6)))
+    # (Acadia: Port-Royal from 1605; England gave it back for the last time in 1697, and took the mainland for good in 1710. And Anticosti)
+    acadia = tlkit.union(A("CAN", ["Nova Scotia", "Prince Edward Island"]), tlkit.polygonal(A("CAN", ["Québec"]).intersection(tlkit.box(-64.6, 49, -61.5, 50))))
     # (roughly the land round the Great Lakes and the Mississippi that France claimed)
     claim = shapely.Polygon([(-64, 50.4), (-72, 51), (-78, 50.5), (-85, 50), (-92, 49.5), (-98, 48.5), (-104, 47), (-105, 43), (-103, 38), (-99, 34), (-94, 32), (-93.8, 28.5),
                              (-88.6, 28.5), (-88.2, 33.5), (-85, 36), (-81, 39.5), (-79, 42), (-76, 44), (-74, 45), (-71, 45.3), (-69, 47.3), (-64, 47)]).buffer(1).buffer(-2).buffer(1)
-    over = tlkit.country("T-France overseas")  # (Guiana, Martinique, Guadeloupe and Réunion)
+    over = less(tlkit.union(tlkit.country("T-France overseas"), C("T-663")), tlkit.box(44.9, -13.1, 45.4, -12.6))  # (Guiana, Martinique, Guadeloupe, Réunion and St Martin; Mayotte only from 1841)
+    BART = C("T-652")  # (St Barthélemy: Sweden's in 1784–1878)
     isles = less(over, tlkit.box(-56, 0, -50, 7))
     posts = tlkit.union(isles, dot(-52.4, 4.9, 0.5), land("o-16.3,16.1,0.3 o-17.2,14.8,0.25 o79.75,11.95,0.25"))  # (Cayenne, Saint-Louis and Gorée, Pondichéry)
     # (France in Europe as Cliopatria has it: without Alsace and Franche-Comté in 1608, with Belgium, the Rhine's left bank and Piedmont in 1804, without Savoy and Nice until 1860)
@@ -53,8 +56,8 @@ def pieces():
     LCA = C("LCA")  # (St Lucia, French until 1803)
     f = lambda y, *g: {"france": tlkit.union(*g, held("france", y))}
     return cells([
-        (1608, {"france": fr(725, 1608), "claim": quebec}), (1697, {"france": tlkit.union(fr(725, 1700), quebec, C("HTI", "GRD"), posts), "claim": less(claim, quebec)}),
-        (1763.1, {"france": tlkit.union(fr(725, 1763), C("HTI", "MUS"), LCA, posts, tlkit.country("T-666"))}), (1804, {"france": tlkit.union(fr(445, 1804), C("MUS"), posts, tlkit.country("T-666")), "haiti": C("HTI")}),
+        (1608, {"france": fr(725, 1608), "claim": tlkit.union(quebec, acadia)}), (1697, {"france": tlkit.union(fr(725, 1700), quebec, acadia, C("HTI", "GRD"), posts, BART), "claim": less(claim, quebec, acadia)}),
+        (1763.1, {"france": tlkit.union(fr(725, 1763), C("HTI", "MUS"), LCA, posts, BART, tlkit.country("T-666"))}), (1804, {"france": tlkit.union(fr(445, 1804), C("MUS"), posts, tlkit.country("T-666")), "haiti": C("HTI")}),
         (1815.9, {"france": tlkit.union(fr(135, 1816), posts, tlkit.country("T-666")), "haiti": C("HTI")}),
         (1848, f(1848.5, fr(454, 1848))), (1887.6, f(1887.8, home71)), (1900, f(1900.9, home71)), (1920, f(1921, FRA)), (1954.4, f(1954.4, FRA)), (1960.9, f(1960.92, FRA)), (1962.6, f(1962.6, FRA)), (1977.5, f(1977.5, FRA)),
     ], HOLDERS, tol=0.05, tiny=0.05, clip="110+")

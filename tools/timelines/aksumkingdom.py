@@ -1,12 +1,14 @@
 """The Kingdom of Aksum, about 100–960 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
-Shapes: Cliopatria's Kingdom of Axum (state 691; its first shape stands for 100), Himyarite Kingdom, Sasanian Empire and Umayyad Caliphate.
+Shapes: Cliopatria's Kingdom of Axum (state 691; its first shape stands for 100), Himyarite Kingdom, Sasanian Empire, and Rashidun and Umayyad
+Caliphates. What the source gets wrong is put right in tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Kingdom of Aksum" (one of the four great powers of the 3rd century for Mani; coins from Endybis on, about
 270; Muslims given refuge in 615), "Ezana of Axum", "Obelisk of Axum" (24 metres; taken to Italy in 1937, given back in 2005).
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -26,6 +28,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "dahlak", "aksum": "aksum"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -34,8 +40,11 @@ def pieces():
         (270, {"aksum": s(240, 691), "himyar": s(285, 539), "persia": s(290, 1286)}),
         (330, {"aksum": s(330, 691), "himyar": s(330, 539), "persia": s(330, 1286)}),
         (525, {"aksum": s(536, 691), "persia": s(536, 1286)}),
-        (575, {"aksum": s(580, 691), "persia": s(618, 1286)}),
-        (700, {"aksum": s(700, 691), "caliph": s(700, 1491)}),
+        (575, {"aksum": s(580, 691), "persia": s(580, 1286)}),
+        (614, {"aksum": s(614, 691), "persia": s(618, 1286)}),
+        (629, {"aksum": s(629, 691), "persia": s(631, 1286)}),
+        (642, {"aksum": s(642, 691), "caliph": s(650, 1159)}),
+        (700, {"aksum": s(700, 691), "caliph": medieval.umayyad(700)}),
         (960, {"aksum": s(940, 691)}),
     ], HOLDERS)
 

@@ -2,6 +2,7 @@
 
 Shapes: Italy from Cliopatria (state 746) to 1943, and from the world map after 1947 (without Trieste until 1954); its colonies are today's countries and provinces, in the
 years when it held them (tools/colonies.py); Ethiopia is Cliopatria's (402) until 1935. Eritrea was under Britain in 1941–1952, then joined to Ethiopia.
+What the source gets wrong is put right in tools/wartime.py.
 
 Facts: English Wikipedia, in my own words: "Italian colonial empire" (Assab, 1882; Libya, 1911; 1947; Somalia to 1960), "Battle of Adwa" (1 March
 1896), "Italian Libya" and "Libyan genocide (1929–1934)" (a quarter of Cyrenaica's 225,000 people died), "Second Italo-Ethiopian War" (mustard gas),
@@ -10,6 +11,7 @@ Facts: English Wikipedia, in my own words: "Italian colonial empire" (Assab, 188
 import functools
 
 import tlkit
+import wartime
 from colonies import held
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -28,7 +30,7 @@ HOLDERS = {
 @functools.cache
 def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    home = lambda y: tlkit.polygonal(states((746, int(y))).intersection(tlkit.box(6, 35, 19, 47.5)))
+    home = wartime.italy  # (its own borders: Cliopatria gives it Nice in 1940, and never Rijeka)
     ITA, ETH, ERI = tlkit.country("ITA"), tlkit.country("ETH"), tlkit.country("ERI")
 
     def at(y, *g):
@@ -37,7 +39,7 @@ def pieces():
     return cells([
         (1882, {"italy": tlkit.union(home(1886), held("italy", 1883))}), (1890, at(1890.9)), (1896, at(1896.2)), (1911.8, at(1911.8)), (1912.8, at(1913.5)), (1925.5, at(1925.6)), (1931, at(1931.5)),
         (1936, {"italy": tlkit.union(home(1937), held("italy", 1936.4))}), (1939.3, {"italy": tlkit.union(home(1940), held("italy", 1939.3))}), (1940.6, {"italy": tlkit.union(home(1940), held("italy", 1940.65))}),
-        (1943, {"italy": tlkit.union(home(1937), held("italy", 1943.2)), "ethiopia": ETH}),
+        (1943, {"italy": tlkit.union(home(1943), held("italy", 1943.2)), "ethiopia": ETH}),
         (1950, {"italy": tlkit.union(cut(ITA, tlkit.admin1("ITA", ["Trieste"])), held("italy", 1950.5)), "ethiopia": ETH}),
         (1954.8, {"italy": tlkit.union(ITA, held("italy", 1955)), "ethiopia": tlkit.union(ETH, ERI)}),
         (1960, {"italy": ITA, "ethiopia": tlkit.union(ETH, ERI)}),

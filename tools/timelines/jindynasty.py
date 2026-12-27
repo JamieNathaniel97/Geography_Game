@@ -1,7 +1,7 @@
 """The Jin dynasty, 1115–1234 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Great Jin (state 503; its first years are the eastern part of its shape of 1126), Liao Dynasty, Northern and Southern Song,
-Western Xia and Mongol Empire.
+Western Xia and Mongol Empire. What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Jin dynasty (1115–1234)" (Aguda, 1115; Kaifeng, January 1127; the capital moved to Beijing in 1153;
 Beijing lost on 31 May 1215; the end in 1234), "Jingkang incident", "Song dynasty".
@@ -10,6 +10,7 @@ import functools
 
 import shapely
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -34,12 +35,13 @@ def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     EAST = shapely.Polygon([(124.4, 43.3), (125, 45.6), (126.3, 47.6), (129, 50), (133, 53), (143, 53), (143, 44), (134, 43.4), (131, 42.1), (128, 42.7), (126, 42.4)])  # the Jurchens' own country, roughly
+    F, xia = chinalands.fengzhou(), chinalands.xia  # (the plain of Hohhot)
     return cells([
-        (1115, {"jin": tlkit.polygonal(s(1128, 503).intersection(EAST)), "liao": s(1115, 869), "song": s(1115, 1012), "xia": s(1115, 1543)}),
-        (1125, {"jin": s(1128, 503), "song": s(1128, 1012), "xia": s(1128, 1543)}),
-        (1127, {"jin": s(1141, 503), "song": s(1141, 1351), "xia": s(1141, 1543)}),
-        (1215, {"jin": s(1217, 503), "song": s(1217, 1351), "xia": s(1217, 1543), "mongol": cut(s(1217, 943), s(1217, 503), s(1217, 1543), s(1217, 1351))}),
-        (1234, {"mongol": cut(s(1238, 943), s(1238, 1351)), "song": s(1238, 1351)}),
+        (1115, {"jin": tlkit.polygonal(s(1128, 503).intersection(EAST)), "liao": tlkit.union(s(1115, 869), F), "song": s(1115, 1012), "xia": xia(1115)}),
+        (1125, {"jin": tlkit.union(s(1128, 503), F), "song": s(1128, 1012), "xia": xia(1128)}),
+        (1127, {"jin": tlkit.union(s(1141, 503), F), "song": s(1141, 1351), "xia": xia(1141)}),
+        (1215, {"jin": s(1217, 503), "song": s(1217, 1351), "xia": xia(1217), "mongol": cut(chinalands.mongol(1217), s(1217, 503), s(1217, 1351))}),
+        (1234, {"mongol": cut(chinalands.mongol(1234), s(1238, 1351)), "song": s(1238, 1351)}),
     ], HOLDERS)
 
 

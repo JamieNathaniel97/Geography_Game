@@ -6,6 +6,7 @@ Shapes: today's three countries (the app's world map), their provinces and Turke
 of late 1917; Baku's own governments (the districts of the old Baku province); Armenia by the Treaty of Batum of 4 June 1918 (today's Gegharkunik, Kotayk, Yerevan and Tavush: about 11,000 km², the figure Wikipedia gives); Armenia in 1919 (Kars without Ardahan's north, which Georgia held); northern Lori, a neutral zone in 1919–1920;
 Soviet Karabakh (4,540 km² here, 4,388 in the statistics); the land held by Armenian forces in 1994–2020 (about 11,900 km² with Karabakh); the Georgian-held parts of South Ossetia (Akhalgori) and Abkhazia (upper Kodori) until August 2008. Not shown: the Republic of Aras (Nakhchivan, winter 1918–1919), the South-West Caucasian Republic
 (Kars, winter 1918–1919), Zangezur's rebels against the Soviets (1920–1921), the self-governing republics of Ajaria (since 1921) and Nakhchivan (since 1921–1924), the parts of Karabakh that Azerbaijan held in 1994–2020 (and in December 1991 still Shusha, Khojaly and more: the region is shown whole), and the villages and strips along the border held by one side or the other.
+What the source gets wrong is put right in tools/olderlands.py.
 
 Disputes (the app's rules, data/disputes.json D-00, D-04, D-76): Abkhazia and South Ossetia are hatched and named as self-declared, backed by Russia, claimed by Georgia; Karabakh and the districts round it are hatched and named as part of Azerbaijan. None of the three gets a flag (as with Somaliland).
 
@@ -132,6 +133,7 @@ def pieces():
     g, a, z, tr, old, nk = (L[k] for k in ("geo", "arm", "aze", "tr", "old", "nk"))
     civ, nakh, lo, aj = L["su23"], L["nakh"], L["lorin"], L["ajaria"]
     osm18 = {"ott": U(L["ott17"], L["samtskhe"], aj, cut(a, L["arm18"], lo, L["syunik"]), nakh)}
+    tr20 = cut(tr, tlkit.admin1("TUR", ["Hatay"]))  # (part of French Syria until 1939)
     first = {"coun": U(nk, L["syunik"]), "geo": U(cut(g, L["samtskhe"], aj), lo), "arm": L["arm18"], "civ": civ, **osm18}
     big_g, big_a = U(cut(g, aj), L["ardn"]), U(cut(a, lo), L["kars"], nakh)
     soviet = {"abk0": L["abk"], "oss0": L["oss"], "kar0": nk}
@@ -144,13 +146,13 @@ def pieces():
         (1918.7, {**first, "aze": z}),
         (1919.28, {"coun": nk, "bat": U(aj, L["artvin"]), "lori": lo, "geo": big_g, "arm": big_a, "aze": z, "ott": tr, "civ": civ}),
         (1919.64, {"bat": U(aj, L["artvin"]), "lori": lo, "geo": big_g, "arm": cut(big_a, nakh), "aze": z, "ott": tr, "civ": civ}),
-        (1920.32, {"bat": U(aj, L["artvin"]), "lori": lo, "geo": big_g, "arm": cut(big_a, nakh), "saze": z, "tur": tr, "civ": civ}),
-        (1920.52, {"lori": lo, "geo": U(big_g, aj, L["artvin"]), "arm": cut(big_a, nakh), "saze": z, "tur": tr, "civ": civ}),
-        (1920.86, {"tocc": L["shirak"], "geo": U(big_g, aj, L["artvin"], lo), "sarm": a, "saze": z, "tur": tr, "civ": civ}),
-        (1921.31, {"sgeo": g, "sarm": a, "saze": z, "tur": tr, "civ": civ}),
-        (1922.2, {"tsf": U(g, a, z), "tur": tr, "civ": civ}),
-        (1923.52, {**soviet, "tsf": U(g, a, z), "tur": tr, "su": civ}),
-        (1936.93, {**soviet, "sgeo": g, "sarm": a, "saze": z, "tur": tr, "su": civ}),
+        (1920.32, {"bat": U(aj, L["artvin"]), "lori": lo, "geo": big_g, "arm": cut(big_a, nakh), "saze": z, "tur": tr20, "civ": civ}),
+        (1920.52, {"lori": lo, "geo": U(big_g, aj, L["artvin"]), "arm": cut(big_a, nakh), "saze": z, "tur": tr20, "civ": civ}),
+        (1920.86, {"tocc": L["shirak"], "geo": U(big_g, aj, L["artvin"], lo), "sarm": a, "saze": z, "tur": tr20, "civ": civ}),
+        (1921.31, {"sgeo": g, "sarm": a, "saze": z, "tur": tr20, "civ": civ}),
+        (1922.2, {"tsf": U(g, a, z), "tur": tr20, "civ": civ}),
+        (1923.52, {**soviet, "tsf": U(g, a, z), "tur": tr20, "su": civ}),
+        (1936.93, {**soviet, "sgeo": g, "sarm": a, "saze": z, "tur": tr20, "su": civ}),
         (1945.6, {**soviet, "sgeo": g, "sarm": a, "saze": z, "tur": tr, "su": L["su45"]}),
         (1991.67, {"abk0": L["abk"], "oss": oss92, "kar": nk, "geo2": g, "aze2": z, **free}),
         (1993.67, {"abk0": L["abk"], "oss": oss92, "kar": nk, "occ": cut(L["occ"], L["zangilan"]), "geo2": g, "aze2": z, **free}),

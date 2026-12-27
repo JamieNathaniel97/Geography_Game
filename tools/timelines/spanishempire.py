@@ -38,18 +38,36 @@ HOLDERS = {
 }
 
 
+# Ceuta (Portugal's until 1640) and Melilla, apart from the land round them: tools/isles.py
+ISLES = {"sets": "plazas", "spain": "spain", "union": "portugal"}
+
+
+# (Sibutu, off Borneo, and Tobago: claimed, and never settled by Spain; China's islands beside Macau's dot; and Tangier, left out of Spain's Morocco)
+ISLANDS = {(10.05, 42.65, 10.5, 42.9): (10.25, 42.78), (119.2, 4.5, 119.7, 5.1): None, (-60.9, 11.1, -60.4, 11.4): None, (112.9, 21.7, 113.4, 22.0): None, (-6.0, 35.6, -5.65, 35.85): None}
+
+
 @functools.cache
 def pieces():
     ESP = tlkit.country("ESP")
     dot = lambda x, y, r=0.35: shapely.Point(x, y).buffer(r)
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    s = lambda y: tlkit.union(ESP, states((38, y)))
+    # (Cliopatria gives it Portugal's posts in 1580–1640, Genoa in 1560, the upper Rio Negro, Rondônia and the Pantanal in 1790, where Portugal had forts, Rio Grande do Sul after 1801 and the Falklands after 1811)
+    BRA, FLK = tlkit.country("BRA"), tlkit.country("T-238").buffer(0.3)
+    GENOA = tlkit.admin1("ITA", ["Genova", "Savona", "Imperia", "La Spezia"])
+    treaty = within(A("BRA", "Acre+Amazonas"), -74.2, -11.3, -62, -7)  # (Spain's by the treaty of 1777, though no one had measured it: Acre and the land west of the Madeira)
+    # (the south of Mindanao and Sulu were their sultans' until 1848–1878: "Sultanate of Maguindanao", "Spanish–Moro conflict")
+    MORO = A("PHL", "Lanao_del_Sur+Maguindanao+Cotabato+Sultan_Kudarat+South_Cotabato+Sarangani+General_Santos+Davao+Davao_del_Norte+Davao_del_Sur+Compostela_Valley+Bukidnon+Zamboanga_del_Sur+Zamboanga_Sibugay+Basilan+Sulu+Tawi-Tawi")
+    MORO = tlkit.union(MORO, cut(MORO.buffer(0.15), cut(tlkit.country("PHL"), MORO)))  # (with its shore)
+    europe = lambda y: cut(within(states((38, y)), -20, 34, 20, 60), tlkit.country("PRT"), GENOA, *([tlkit.country("FRA")] if y > 1659 else []))
+    america = lambda y: cut(within(states((38, y)), -125, -60, -30, 45), cut(BRA, *([treaty] if y >= 1777 else []), *([A("BRA", "Rio_Grande_do_Sul")] if 1777 <= y < 1801 else [])))
+    asia = lambda y: tlkit.union(cut(within(states((38, y)), 115, 4, 150, 21), MORO), within(states((38, y)), 5, -3, 12, 5) if y >= 1778 else shapely.Polygon())  # (with Fernando Po, from 1778)
+    s = lambda y: tlkit.union(ESP, europe(y), america(y), asia(y))
     # (Navarre was a kingdom of its own until 1512; Sicily and Sardinia were the King of Aragon's)
     first = tlkit.union(cut(ESP, tlkit.admin1("ESP", ["Navarra"])), within(tlkit.country("ITA"), 7.9, 38.7, 10, 41.4), within(tlkit.country("ITA"), 12.3, 36.5, 15.65, 38.31))
-    europe = lambda y: within(states((38, y)), -20, 34, 20, 60)
+    LA_PALMA, TENERIFE = tlkit.box(-18.1, 28.4, -17.65, 28.9), tlkit.box(-16.97, 27.95, -16.1, 28.62)  # (taken in 1492–1493 and 1494–1496)
     yucatan, florida, plata = A("MEX", "Yucatán+Campeche"), dot(-81.4, 29.85, 0.4), tlkit.union(dot(-58.7, -34.6, 0.8), dot(-60.7, -31.8, 0.7), dot(-64.2, -31.4, 0.8))
-    por = under_spain()
+    por, aires = under_spain(), dot(-58.7, -34.6, 2.2)  # (Buenos Aires was given up in 1541, and founded again in 1580)
     west = tlkit.polygonal(tlkit.admin1("USA", ["Texas", "New Mexico", "Arizona", "California", "Nevada", "Utah", "Colorado", "Oklahoma", "Kansas", "Nebraska", "Louisiana", "Arkansas",
                                                "Missouri", "Iowa", "South Dakota", "Wyoming"], grow=0).difference(tlkit.box(-125, 42, -111, 50)))
     west2 = tlkit.admin1("USA", ["Texas", "New Mexico", "Arizona", "California", "Nevada", "Utah"], grow=0)
@@ -59,11 +77,11 @@ def pieces():
     DOM = tlkit.country("DOM")
     one = lambda *g: {"spain": tlkit.union(*g)}
     return cells([
-        (1492, one(first)), (1493.5, one(first, dot(-70.7, 19.3, 0.8))), (1521.7, one(s(1522))),
-        (1545, one(ESP, europe(1575), within(s(1545), -125, -60, -30, 35), yucatan)), (1571.5, one(s(1575), yucatan, florida)),
-        (1580.7, {"portugal": por, "spain": cut(tlkit.union(s(1590), yucatan, florida, plata), por)}), (1650, one(s(1650), yucatan, florida, plata)),
+        (1492, one(cut(first, LA_PALMA, TENERIFE))), (1493.5, one(cut(first, TENERIFE), dot(-70.7, 19.3, 0.8))), (1521.7, one(s(1522))),
+        (1545, one(ESP, europe(1560), cut(america(1545), aires), yucatan)), (1571.5, one(ESP, europe(1570), cut(america(1575), aires), asia(1575), yucatan, florida)),
+        (1580.7, {"portugal": por, "spain": tlkit.union(ESP, cut(tlkit.union(s(1590), yucatan, florida, plata), por.buffer(0.15)))}), (1650, one(s(1650), yucatan, florida, plata)),
         (1790, {"spain": tlkit.union(s(1790), towns, dot(-90.45, 38.65, 0.5), florida), "claim": west}), (1810.7, {"spain": tlkit.union(s(1805), DOM, towns, florida), "claim": west2}),
-        (1814, {"spain": tlkit.union(s(1812), DOM, towns, florida), "claim": west2}), (1826, one(s(1830))),
+        (1814, {"spain": tlkit.union(cut(s(1812), FLK), DOM, towns, florida), "claim": west2}), (1826, one(cut(s(1830), FLK))),
         (1898.95, one(ESP, held("spain", 1898.96))), (1912.9, one(ESP, held("spain", 1913))), (1976.2, one(ESP)),
     ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 

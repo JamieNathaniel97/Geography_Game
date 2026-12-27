@@ -1,8 +1,8 @@
 """Nazi Germany, 1933–1945 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Germany in 1933–1939 from today's borders (tools/interwar.py; the land of March 1939, with Bohemia and Moravia, is kept as Germany's own); then
-Cliopatria's Nazi Germany (state 975: everything it took later is shown as occupied, also the parts it annexed), Italy, Croatia, Romania, Bulgaria, Hungary, Finland and Vichy France as
-its allies, the Soviet Union and the United Kingdom; Germany and Austria from the world map for the end of 1945.
+what it held, its allies' lands and the Soviet Union from tools/wartime.py (everything Germany took later is shown as occupied, also the parts it annexed; Vichy France
+is shown with the allies until Germany took its land in November 1942); Germany and Austria from the world map for the end of 1945.
 
 Facts: English Wikipedia, in my own words: "Nazi Germany" (1933–1945), "The Holocaust" (about six million Jews murdered, two thirds of those in
 Europe), "German atrocities committed against Soviet prisoners of war" (around three million died), "German-occupied Europe". The Nazis also murdered
@@ -12,8 +12,8 @@ import functools
 
 import interwar
 import tlkit
+import wartime
 from empirestory import CREDIT as _CREDIT, battle, cells, states, stop
-from timelines.ussr import CAUCASUS42, LENINGRAD, SEVASTOPOL
 
 TITLE = "Nazi Germany, 1933–1945"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["nazi-germany"]
@@ -27,8 +27,8 @@ HOLDERS = {
         "flagNote": "Flags shown for historical accuracy. 1933–1935: black, white and red, flown beside the Nazi Party's swastika flag; from September 1935 the swastika flag alone."},
     "occupied": {"n": "Occupied by Nazi Germany", "short": "Occupied", "col": "#7d6bb0", "light": True, "hatch": True, "years": "1938–1945",
         "note": "Some parts, such as western Poland and Alsace, were made part of Germany itself."},
-    "axis": {"n": "Allies of Nazi Germany", "short": "Germany's allies", "col": "#c79a4a", "years": "1940–1945",
-        "note": "Italy, Hungary, Romania, Bulgaria, Croatia and Finland, at different times. Vichy France worked with Germany too."},
+    "axis": {"n": "Allies of Nazi Germany", "short": "Germany's allies", "col": "#c79a4a", "years": "1939–1945",
+        "note": "Italy, Hungary, Romania, Bulgaria, Slovakia, Croatia and Finland, at different times. Vichy France worked with Germany too."},
     "soviet": {"n": "Soviet Union", "short": "Soviet Union", "col": "#c8506e", "years": "1922–1991", "cap": "Moscow"},
     "britain": {"n": "United Kingdom", "short": "Britain", "col": "#5f9fd0", "cap": "London"},
     "allies": {"n": "Occupied by the Allies", "short": "Allied zones", "col": "#8fb7a0", "years": "1945–1949", "cap": "Berlin",
@@ -36,40 +36,31 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian dalmatia kurils", "ndh": "axis", "germany": "occupied", "italy": [("axis", 1940.45, 1943.7)], "bulgaria": "axis"}
+
+
 @functools.cache
 def pieces():
-    s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    EUR = (19, 36, 60, 85)
-    ASIA = cut(s(1940, 1494), tlkit.box(*EUR), tlkit.country("IRN"))  # (the rest of the Soviet Union, the same all through)
-    eur = lambda y, no: tlkit.union(cut(within(s(y, no), *EUR), tlkit.country("IRN")), ASIA)  # (without the north of Iran, which its army held from 1941 to 1946)
-    frame = lambda g: within(g, -9, 34, 60, 71.5)
-    HOME = interwar.germany39()
-    thin = lambda g: tlkit.polygonal(g.buffer(-0.04).buffer(0.04).intersection(g))  # (without the slivers where the two sources' borders differ)
-    # (the source's rows show how things stood early in the year: 1941's is from before the invasion of the Soviet Union. So for December 1941 its row of 1942, and for November 1942 its row of
-    # 1943 with the Caucasus and the Don bend, as in the Soviet Union's story)
-    HELD = {1941: cut(s(1942, 975), LENINGRAD, SEVASTOPOL), 1942: cut(tlkit.union(s(1943, 975), tlkit.polygonal(CAUCASUS42.intersection(tlkit.union(tlkit.country("RUS"), tlkit.country("UKR"))))), LENINGRAD)}
-    held = lambda y: HELD.get(y) or s(y, 975)
-    occ = lambda y: thin(cut(frame(held(y)), HOME))
-    FRIENDS = (746, 799, 741, 702, 581, 1194, 1518)
-    ax = lambda y, *nos: frame(tlkit.union(*[s(y, n) for n in nos if not tlkit.polity(n, y).is_empty]))
-    POL = thin(cut(within(s(1940, 975), 14.5, 48.5, 25, 55), HOME))
-    UK = s(1940, 1499)
-    SU39 = tlkit.union(eur(1939, 1494), tlkit.polygonal(eur(1940, 1494).intersection(interwar.poland())))  # (with the east of Poland, but not yet the Baltic states)
-    END = tlkit.union(tlkit.country("DEU"), tlkit.country("AUT"))
+    ci = tlkit.union(tlkit.country("T-831"), tlkit.country("T-832"))  # (Guernsey and Jersey: occupied from the end of June 1940 to 9 May 1945)
+    HOME, UK = interwar.germany39(), tlkit.union(cut(states((1499, 1940)), ci), tlkit.country("T-833"))
+    vichy = wartime.france_zones()["south"]
+
+    def war(y, *also):
+        """The picture at one of tools/wartime.py's moments"""
+        return {"nazi": HOME, "occupied": tlkit.union(cut(wartime.nazi(y), HOME), *([ci] if y > 1939 else [])), "axis": tlkit.union(*wartime.friends(y).values(), *also), "soviet": wartime.soviet(y), "britain": UK if y > 1939 else tlkit.union(UK, ci)}
     return cells([
         (1933.1, {"nazi": cut(interwar.germany(), tlkit.admin1("DEU", ["Saarland"]))}),  # (the Saar came back in March 1935)
         (1935.7, {"nazi": interwar.germany()}),
         (1938.85, {"nazi": interwar.germany38()}),
-        (1939.75, {"nazi": HOME, "occupied": POL, "soviet": SU39, "britain": UK}),
-        (1940.5, {"nazi": HOME, "occupied": occ(1940), "axis": cut(ax(1940, 746), s(1940, 975)), "soviet": cut(eur(1940, 1494), s(1940, 975)), "britain": UK}),
-        (1941.92, {"nazi": HOME, "occupied": occ(1941), "axis": cut(ax(1942, *FRIENDS), held(1941)), "soviet": cut(eur(1941, 1494), held(1941), ax(1942, *FRIENDS)), "britain": UK}),
-        (1942.88, {"nazi": HOME, "occupied": occ(1942), "axis": cut(ax(1942, *FRIENDS), held(1942)), "soviet": cut(eur(1941, 1494), held(1942), ax(1942, *FRIENDS)), "britain": UK}),
-        (1943.1, {"nazi": HOME, "occupied": occ(1943), "axis": cut(ax(1943, 746, 799, 741, 702, 581, 1194), s(1943, 975)), "soviet": cut(eur(1943, 1494), s(1943, 975)), "britain": UK}),
-        (1944.5, {"nazi": HOME, "occupied": occ(1944), "axis": cut(ax(1944, 799, 741, 702, 581, 1194), s(1944, 975)), "soviet": cut(eur(1944, 1494), s(1944, 975)), "britain": UK}),
-        # (its borders of 1945, from 1953's shape: the source counts Poland, held by its army, as its own until then)
-        (1945.36, {"allies": END, "soviet": cut(eur(1953, 1494), END), "britain": UK}),
+        (1939.75, war(1939)),
+        (1940.5, war(1940)),
+        (1941.92, war(1941, vichy)),
+        (1942.88, war(1942)),
+        (1943.1, war(1943)),
+        (1944.5, war(1944)),
+        (1945.36, {"allies": tlkit.union(tlkit.country("DEU"), tlkit.country("AUT")), "soviet": wartime.soviet(1945), "britain": tlkit.union(UK, ci)}),
     ], HOLDERS)
 
 

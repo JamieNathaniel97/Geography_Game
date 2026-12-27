@@ -1,6 +1,7 @@
 """The Ethiopian Empire, 1270–1974 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: Cliopatria's Ethiopian Empire (state 402); Ethiopia and Eritrea from the world map from 1936, and Italian Somaliland's provinces, as in Ethiopia's story.
+What the source gets wrong is put right in tools/colonies.py.
 
 Facts: English Wikipedia, in my own words: "Ethiopian Empire", "Menelik II", "Second Italo-Ethiopian War", "Haile Selassie", and the sources of Ethiopia's story
 (tools/timelines/ethiopia.py) for 1889 on.
@@ -26,6 +27,10 @@ HOLDERS = {
     "eritrea": {"n": "Eritrea, joined to Ethiopia", "short": "Eritrea", "col": colour(402), "light": True, "years": "1952–1974 here", "cap": "Asmara",
                 "note": "A federation from 1952, by decision of the United Nations. Haile Selassie ended it in 1962, and Eritreans fought for independence until 1991."},
 }
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "dahlak", "italy": "italy", "ethiopia": "eritrea"}
 
 
 @functools.cache

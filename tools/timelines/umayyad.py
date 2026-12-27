@@ -1,13 +1,13 @@
 """The Umayyad Caliphate, 661–750, and its last branch in Spain (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
-Shapes: Cliopatria's Umayyad Caliphate (state 1491; its first years, 656–665, are only Syria and Egypt, so its shape of 670 stands for 661; its thin
-raiding strips in Anatolia and Gaul are cut out) and Abbasid Caliphate (43). Morocco, lost in the Berber Revolt of 740, is taken out by hand.
+Shapes: tools/medieval.py, from Cliopatria's Umayyad Caliphate (state 1491), with North Africa won step by step, and its Abbasid Caliphate (43). Morocco, lost in the Berber Revolt of 740, is taken out by hand.
 
 Facts: English Wikipedia, in my own words: "Umayyad Caliphate" (Damascus; 11.1 million km²; most people weren't Muslims), "Early Muslim conquests",
 "Battle of Karbala" (680), "Umayyad conquest of Hispania" (711), "Siege of Constantinople (717–718)", "Battle of Tours" (732), "Abbasid Revolution" (750).
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,17 +27,21 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "balearics"}  # (nobody's here: they weren't conquered until 902)
+
+
 @functools.cache
 def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
-    anatolia, gaul = tlkit.box(22, 35.8, 35, 42), tlkit.box(-2, 43.6, 9, 50)
-    u = lambda y: cut(states((1491, y)), anatolia, gaul)
+    anatolia, u = tlkit.box(22, 35.8, 35, 42), medieval.umayyad
     one = lambda g: {"umayyad": g}
     iberia = tlkit.polygonal(u(720).intersection(tlkit.union(tlkit.country("ESP"), tlkit.country("PRT")).buffer(0.05)).intersection(tlkit.box(-10, 35.95, 5, 44)))
     abb = lambda y: cut(states((43, y)), anatolia)
     return cells([
-        (661, one(u(670))), (680, one(u(680))), (692, one(u(700))), (711.6, one(u(712))), (717.7, one(u(720))),
-        (740.5, one(cut(u(740), tlkit.country("MAR").buffer(0.3)))), (750.2, {"abbasid": abb(760), "umayyad": iberia}),
+        (661, one(u(661))), (670.5, one(u(671))), (683.8, one(u(684))), (692, one(u(692))), (694, one(u(694))), (698.6, one(u(698.6))), (703.8, one(u(704))), (709.5, one(u(709.6))),
+        (711.6, one(u(712))), (712.8, one(u(713))), (717.7, one(u(720))),
+        (740.5, one(cut(u(740), cut(tlkit.country("MAR").buffer(0.3), tlkit.box(-7, 35.97, -4, 37))))), (750.2, {"abbasid": abb(760), "umayyad": iberia}),
         (756.5, {"abbasid": abb(760), "cordoba": iberia}),
     ], HOLDERS, tol=0.05)
 

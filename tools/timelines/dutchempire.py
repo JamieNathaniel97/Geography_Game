@@ -30,6 +30,11 @@ HOLDERS = {
 }
 
 
+# islands beside a post, or on a coast the Dutch only claimed then: Amakusa by Nagasaki, Lembata, Pantar and Alor by Timor, Buton and Muna, Misool; and Penghu,
+# where the Dutch had a fort only in 1622–1624
+ISLANDS = {(98.1, -1.9, 99.4, 0.1): (98.9, -1.4), (99.4, -3.6, 100.6, -1.9): (98.9, -1.4), (129.9, 32.1, 130.5, 32.65): None, (122.95, -8.7, 125.2, -8.05): None, (122.2, -5.9, 123.3, -4.2): None, (129.5, -2.3, 130.6, -1.6): None, (119.2, 23.1, 119.9, 23.9): None}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -46,17 +51,18 @@ def pieces():
     ceylon = land("LKA -@kandy")
     guiana, surinam = within(s(1643, 989), -61, 4, -56, 9), within(C("SUR"), -58, 4.8, -53, 7)
     america = lambda y: within(s(y, 989), -80, 38, -70, 44)  # (New Netherland)
-    brazil = tlkit.union(within(s(1643, 989), -45, -12, -34, 0))
+    brazil = tlkit.union(within(s(1643, 989), -42, -12, -34, 0))  # (São Luís, further west, was taken only in November 1641)
+    gold = tlkit.polygonal(C("GHA").intersection(tlkit.box(-3.2, 4.5, -1.25, 5.3)))  # (the Dutch Gold Coast, from Axim to Elmina, until 1872; Cliopatria also gives it Lagos)
     java = lambda y: within(s(y, 338), 90, -13, 142, 8)
     return cells([
         (1602, {"dutch": tlkit.union(HOME, dots((106.2, -6.0)))}),
         (1621, {"dutch": tlkit.union(HOME, spice, dots((-58.5, 6.7)))}),
-        (1640, {"dutch": tlkit.union(HOME, spice, brazil, america(1643), guiana, dots(ELMINA, (120.2, 23.0), GALLE), C("MUS"), ANT)}),
+        (1640, {"dutch": tlkit.union(HOME, spice, brazil, america(1643), guiana, dots(ELMINA, (120.2, 23.0), GALLE), dots((-17.4, 14.67), r=0.3), C("MUS"), ANT)}),
         (1652, {"dutch": tlkit.union(HOME, spice, america(1650), guiana, dots(ELMINA, DEJIMA, MALACCA, GALLE, (-35.1, -8.1), (-35.1, -7.1), (-35.4, -5.8)), dots((79.85, 7.25), r=0.2), formosa, C("MUS"), ANT, s(1654, 336))}),
         (1667, {"dutch": tlkit.union(HOME, spice, java(1675), guiana, surinam, dots(ELMINA, DEJIMA, MALACCA, (100.4, -0.9), (124.9, 1.4), (76.3, 10.0)), land("@makassar"), ceylon, C("MUS"), ANT, s(1675, 336))}),
         (1780, {"dutch": tlkit.union(HOME, spice, java(1789), guiana, surinam, dots(ELMINA, DEJIMA, MALACCA, (100.4, -0.9), (124.9, 1.4), (76.3, 10.0), (123.7, -10.2)), land("@makassar"), ceylon, ANT, s(1789, 336))}),
-        (1816, {"dutch": tlkit.union(HOME, held("netherlands", 1816.7), s(1826, 340))}),
-        (1860, {"dutch": tlkit.union(HOME, held("netherlands", 1860.5), s(1861, 340))}),
+        (1816, {"dutch": tlkit.union(HOME, held("netherlands", 1816.7), gold, dots(DEJIMA))}),  # (its trading post at Nagasaki lasted until 1860)
+        (1860, {"dutch": tlkit.union(HOME, held("netherlands", 1860.5), gold)}),
         (1914, {"dutch": tlkit.union(HOME, held("netherlands", 1914.5))}),
         (1942, {"dutch": tlkit.union(ANT, C("SUR")), "japan": IDN}),
         (1949, {"dutch": tlkit.union(HOME, ANT, C("SUR"), NNG), "indonesia": cut(IDN, NNG)}),

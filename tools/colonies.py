@@ -32,6 +32,10 @@ def _in(iso, *pts):
     return tlkit.polygonal(C(iso).intersection(Polygon(pts)))
 
 
+def _in_any(isos, *pts):
+    return tlkit.polygonal(C(*isos).intersection(Polygon(pts).buffer(0)))
+
+
 # ----- the shapes that aren't today's countries or provinces -----
 
 @functools.cache
@@ -47,6 +51,7 @@ def _south_africa():
 
 
 sahara = lambda: _morocco()["ws"]
+rio_de_oro = lambda: tlkit.polygonal(sahara().intersection(tlkit.box(-18, 20, -8, 26.13)))  # (Spain's protectorate of 1884–1885, from Cape Blanc to Cape Bojador: "Spanish Sahara")
 french_morocco = lambda: _morocco()["french"]
 spanish_north = lambda: tlkit.union(*[_morocco()[k] for k in ("north", "rif_core", "rif_west")])
 tangier = lambda: _morocco()["tang"]
@@ -78,8 +83,15 @@ german_guinea = lambda: tlkit.polygonal(C("PNG").difference(papua()))
 neukamerun = lambda: tlkit.polygonal(tlkit.polity(469, 1913).intersection(C("GAB", "COG", "CAF", "TCD")).difference(Point(9.5, 0.35).buffer(0.45)))
 south_yemen = lambda: _yemen("south")
 bechuanaland_south = lambda: tlkit.polygonal(C("BWA").intersection(tlkit.box(19, -28, 30, -22)))
-# (the north of the regions of Kayes and Koulikoro, with Nioro: the Tukulor empire's until 1891)
-nioro = lambda: tlkit.polygonal(A("MLI", "Kayes+Koulikoro").intersection(tlkit.box(-12.4, 14.35, -6, 16.5)))
+# (the north of the regions of Kayes and Koulikoro, with Nioro: the Tukulor empire's until 1891; not the town of Kayes, on the Senegal)
+nioro = lambda: tlkit.polygonal(A("MLI", "Kayes+Koulikoro").intersection(tlkit.box(-12.4, 14.62, -6, 16.5)))
+_NILE = [(31.76, 5.22), (31.72, 5.11), (31.6, 4.81), (31.5, 4.58), (31.52, 4.24), (31.61, 4.05), (31.86, 3.8), (32.02, 3.61), (31.96, 3.56), (31.81, 3.52), (31.69, 3.49), (31.6, 3.33), (31.51, 3.12), (31.38, 2.9), (31.44, 2.75), (31.42, 2.62), (31.48, 2.4)]
+# (the Lado Enclave, between the Nile, 5° 30′ N and 30° E, in today's South Sudan and Uganda: leased to King Leopold II of the Belgians for his lifetime)
+lado = lambda: _in_any(("SSD", "UGA"), (30, 5.5), (31.76, 5.5), *_NILE, (31.3, 2.15), (30.9, 2.0), (30, 2.0))
+# (the "Duck's Beak", between the Logone and the Chari: German until 1911, when France got it in return for Neukamerun)
+ducks_beak = lambda: _in("TCD", (14.9, 12.13), (15.08, 12.08), (15.25, 11.7), (15.6, 11.2), (16.2, 10.85), (16.72, 10.5), (17.0, 10.0), (15.0, 10.0), (14.6, 11.0))
+# (the Chittagong Hill Tracts: the East India Company had Chittagong itself from 1760, but took the hills in 1860)
+hill_tracts = lambda: _in("BGD", (91.55, 23.05), (91.75, 22.95), (91.88, 22.85), (91.95, 22.7), (92.06, 22.6), (92.12, 22.45), (92.12, 22.3), (92.15, 22.1), (92.2, 21.9), (92.25, 21.2), (93, 21), (93, 24), (91.5, 24))
 timbuktu_town = lambda: tlkit.polygonal(A("MLI", "Timbuktu").intersection(tlkit.box(-7, 14, 0, 17.6)))
 algeria47 = lambda: tlkit.polygonal(tlkit.polity(443, 1847).intersection(C("DZA")))
 algeria90 = lambda: tlkit.polygonal(tlkit.polity(442, 1890).intersection(C("DZA")))
@@ -130,11 +142,11 @@ britain 1903.25-1960.75 NGA:Kano+Katsina+Kebbi+Sokoto+Zamfara+Jigawa+Borno+Yobe 
 britain 1916.2-1961.42 @kamnga
 britain 1916.2-1961.75 CMR:Nord-Ouest+Sud-Ouest
 britain 1882.7-1922.16 EGY
-britain 1898.7-1956 SDN SSD
+britain 1898.7-1956 SDN SSD -@lado%1898-1910.44
 britain 1884.6-1960.49 @somaliland
 britain 1888.7-1895.5 KEN:Coast
 britain 1895.5-1963.95 KEN
-britain 1894.5-1962.77 UGA
+britain 1894.5-1962.77 UGA -@lado%1894-1910.44
 britain 1895.5-1925.5 @jubaland
 britain 1890.85-1963.95 TZA:Kaskazini-Unguja+Zanzibar_South_and_Central+Zanzibar_West+Kaskazini-Pemba+Kusini-Pemba
 britain 1916.7-1961.94 TZA
@@ -176,7 +188,7 @@ britain 1861.4-1971.62 BHR
 britain 1918.9-1932.75 IRQ
 britain 1920-1946.4 JOR
 britain 1917.95-1948.37 PSE ISR
-britain 1858.6-1947.62 IND BGD PAK:Punjab+Sind+K.P.+F.C.T.+Azad_Kashmir -@goa -IND:Nagaland+Manipur+Mizoram+Arunachal_Pradesh+Sikkim -BGD:Chittagong -o79.75,11.95,0.25
+britain 1858.6-1947.62 IND BGD PAK:Punjab+Sind+K.P.+F.C.T.+Azad_Kashmir -@goa -IND:Nagaland+Manipur+Mizoram+Arunachal_Pradesh+Sikkim -@hill_tracts -o79.75,11.95,0.25
 britain 1860-1947.62 BGD
 britain 1876.9-1947.62 PAK:Baluchistan
 britain 1887.96-1965.56 MDV
@@ -253,7 +265,7 @@ france 1894-1960.58 BEN:Atlantique+Zou+Mono+Kouffo+Collines
 france 1897.5-1960.58 BEN
 france 1899.6-1960.59 NER:Dosso+Niamey+Tillabéri+Tahoua+Maradi+Zinder
 france 1904.9-1960.59 NER
-france 1900.3-1960.61 TCD:Barh_El_Gazel+Chari-Baguirmi+Guéra+Hadjer-Lamis+Kanem+Lac+Logone_Occidental+Logone_Oriental+Mandoul+Mayo-Kebbi_Est+Mayo-Kebbi_Ouest+Moyen-Chari+Tandjilé+Ville_de_N'Djamena -@neukamerun%1911.9-1914.7
+france 1900.3-1960.61 TCD:Barh_El_Gazel+Chari-Baguirmi+Guéra+Hadjer-Lamis+Kanem+Lac+Logone_Occidental+Logone_Oriental+Mandoul+Mayo-Kebbi_Est+Mayo-Kebbi_Ouest+Moyen-Chari+Tandjilé+Ville_de_N'Djamena -@neukamerun%1911.9-1914.7 -@ducks_beak%1900-1911.9
 france 1909.45-1960.61 TCD:Ouaddaï+Sila+Wadi_Fira+Batha+Salamat
 france 1913.9-1960.61 TCD:Borkou+Ennedi+Tibesti
 france 1889.5-1960.62 CAF:Bangui+Ombella-M'Poko -@neukamerun%1911.9-1914.7
@@ -274,6 +286,7 @@ france 1902.4-1962.51 DZA
 france 1881.36-1956.22 TUN
 france 1912.25-1956.17 @french_morocco
 france 1920.56-1946.29 SYR
+france 1920.56-1939.5 TUR:Hatay
 france 1920.56-1943.9 LBN
 france 1862.45-1954.55 @cochin_east
 france 1867.5-1954.55 @cochin
@@ -284,7 +297,7 @@ france 1893.76-1953.81 LAO
 france 1853.73-2003 T-540
 france 1842.7-2003 T-258
 france 1887-2003 T-876
-france 1816-2003 T-666 T-663 T-652 T-France_overseas
+france 1816-2003 T-666 T-663 T-652 T-France_overseas -T-652%1816-1878.2 -o45.15,-12.83,0.4%1816-1841.3
 france 1816-1954.84 o79.75,11.95,0.25
 france 1906.8-1980.58 VUT
 france 1943.1-1951.98 @fezzan
@@ -310,7 +323,8 @@ spain 1861.2-1865.5 DOM
 spain 1571-1898.95 PHL
 spain 1858.4-1968.78 GNQ:Bioko_Norte+Bioko_Sur
 spain 1900.5-1968.78 GNQ
-spain 1884.99-1976.15 @sahara
+spain 1884.99-1904.76 @rio_de_oro
+spain 1904.76-1976.15 @sahara
 spain 1912.9-1956.27 @spanish_north
 spain 1940.45-1945.78 @tangier
 spain 1916.57-1958.3 @cape_juby
@@ -320,6 +334,7 @@ germany 1884.52-1914.65 TGO @btogo
 germany 1884.53-1889.9 CMR:Littoral+Sud-Ouest
 germany 1889.9-1893.9 CMR:Littoral+Sud-Ouest+Sud+Ouest+Nord-Ouest+Centre
 germany 1893.9-1916.2 CMR @kamnga
+germany 1893.9-1911.9 @ducks_beak
 germany 1911.9-1914.7 @neukamerun
 germany 1884.65-1915.52 NAM -o14.55,-22.95,0.3
 germany 1890.85-1916.7 TZA -TZA:Kaskazini-Unguja+Zanzibar_South_and_Central+Zanzibar_West+Kaskazini-Pemba+Kusini-Pemba
@@ -332,6 +347,7 @@ germany 1900.2-1914.65 WSM
 germany 1898.2-1914.85 o120.2,36.2,0.35
 
 belgium 1885.15-1960.5 COD
+belgium 1897.13-1910.44 @lado
 belgium 1916.4-1962.5 RWA BDI
 
 italy 1882.5-1890 o42.7,13.0,0.35

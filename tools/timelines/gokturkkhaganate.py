@@ -2,12 +2,14 @@
 
 Shapes: Cliopatria's Göktürk Khaganate (state 523), Eastern and Western Göktürks (357, 1533), Rouran Khaganate, Tang Dynasty and Uyghur Khaganate. It
 has no shape for the second khaganate (682–744), so the Eastern Göktürks' land of 630 stands for it, lighter.
+What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "First Turkic Khaganate" (Bumin, 552; "blacksmith slave"; envoys in Constantinople, 568; the split after
 581), "Second Turkic Khaganate" (682–744), "Orkhon inscriptions" (the oldest texts in a Turkic language, with the Tonyukuk inscriptions).
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -36,10 +38,11 @@ def pieces():
         (552, {"turk": s(556, 523)}),
         (560, {"turk": s(565, 523)}),
         (581, {"east": s(590, 357), "west": s(590, 1533)}),
-        (630, {"tang": s(635, 1444), "west": s(635, 1533)}),
-        (657, {"tang": s(663, 1444)}),
-        (682, {"second": s(631, 357), "tang": cut(s(685, 1444), s(631, 357))}),
-        (744, {"uyghur": s(752, 1510), "tang": cut(s(752, 1444), s(752, 1510))}),
+        # (not the north of Mongolia, the Xueyantuo's until 646, nor Korea before 660)
+        (630, {"tang": cut(chinalands.tang(632), tlkit.country("MNG")), "west": s(635, 1533)}),
+        (657, {"tang": cut(chinalands.tang(663), chinalands.korea().buffer(0.15))}),
+        (682, {"second": cut(s(631, 357), chinalands.fengzhou()), "tang": cut(chinalands.tang(685), cut(s(631, 357), chinalands.fengzhou()))}),
+        (744, {"tang": chinalands.tang(745), "uyghur": s(752, 1510)}),
     ], HOLDERS)
 
 

@@ -121,6 +121,7 @@ ES_NOTE = ("Spain's flags: the monarchy's, the Republic's from April 1931 and Fr
            "shown for the first years of the civil war (July 1936 – early 1938).")
 WS_CLAIM = ("The Sahrawi Arab Democratic Republic (the Polisario Front) claims it; the UN lists Western Sahara as a "
             "non-self-governing territory.")
+ISLES = {"sets": "plazas"}  # (Ceuta and Melilla, Spain's all the time, stay blank: tools/isles.py)
 
 HOLDERS = {
     "sultan": {"n": "The Sultanate of Morocco", "short": "Morocco", "col": RED, "flags": MA, "years": "to 1912",
@@ -244,6 +245,11 @@ def lands():
     west = tlkit.polygonal(mar.intersection(tlkit.box(-18.5, 19.0, -8.0, 27.667)))
     east = tlkit.country("T-732")
     ws = tlkit.union(west, east)
+    # (and not the east side of Cape Blanc, with Nouadhibou: Mauritania's, and before it France's)
+    import storycoast
+    P10, C10 = storycoast.ne10()
+    mrt = [p for p, c in zip(P10, C10) if c == next(c for p, c in zip(P10, C10) if p.contains(shapely.Point(-17.04, 20.93)))]
+    ws, west, east = [tlkit.polygonal(g.difference(tlkit.union(*[shapely.clip_by_rect(p, -17.2, 20.6, -16.8, 21.33) for p in mrt]))) for g in (ws, west, east)]
     mor = tlkit.polygonal(mar.difference(west))
     # the partition of 1976: a straight line from the coast at 24 N through 23 N, 13 W, on to Mauritania's border
     cut = shapely.LineString([(-18.5, 24.0), (-14.0, 24.0)]).intersection(ws)

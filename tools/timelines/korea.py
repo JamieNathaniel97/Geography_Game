@@ -46,7 +46,8 @@ MAP = "world"
 GROUP = "country"
 SUBJECTS = ["KOR", "PRK"]
 # (Jeju was never taken by North Korea; it's nearest to land that was: tools/storycoast.py)
-ISLANDS = {(126.0, 33.0, 127.1, 33.7): ["korea", "s38", "pusan_s", "nov_s", "jan_s", "kr"]}
+ISLANDS = {(126.0, 33.0, 127.1, 33.7): ["korea", "s38", "pusan_s", "nov_s", "jan_s", "kr"],
+           (130.7, 37.4, 131.0, 37.6): (129.1, 35.3)}  # (Ulleungdo, which the North never held: with Busan)
 MIN, MAX = 1910, 1953
 CREDIT = "Borders: Natural Earth and the app's world map; front lines approximate. Flags: Wikimedia Commons."
 NOTE = "Borders and front lines are approximate."

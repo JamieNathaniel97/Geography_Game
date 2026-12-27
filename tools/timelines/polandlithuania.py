@@ -13,7 +13,7 @@ import functools
 
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
-from olderlands import poland, russia
+from olderlands import habsburg, poland, russia
 
 TITLE = "Poland–Lithuania, 1386–1795"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["poland-lithuania"]
@@ -33,6 +33,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "baltic dalmatia", "order": "order", "sweden": [("sweden", None, 1700)], "russia": "russia", "prussia": "prussia", "austria": "austria"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -42,16 +46,18 @@ def pieces():
     livonia = tlkit.union(tlkit.country("LVA"), A("EST", ["Pärnu"]))
     pl69 = cut(tlkit.union(s(1580, 1070), livonia), reval)
     sw69 = tlkit.union(cut(s(1616, 1407), tlkit.country("EST"), tlkit.country("RUS")), reval)
+    sw55 = tlkit.polygonal(s(1650, 1407).intersection(tlkit.box(0, 45, 60, 75)))
     return cells([
         (1386, {"union": s(1387, 790, 497), "order": s(1387, 1452)}),
         (1410, {"union": s(1420, 790, 497), "order": s(1420, 1452)}),
         (1569, {"union": pl69, "sweden": sw69, "russia": cut(s(1580, 1475), pl69, sw69)}),
-        (1618, {"union": s(1618, 1070), "russia": cut(s(1618, 1475), s(1618, 1070)), "sweden": cut(s(1618, 1407), s(1618, 1070))}),
-        (1655, {"union": s(1660, 1070), "sweden": cut(s(1660, 1407), s(1660, 1070)), "russia": cut(s(1660, 1475), s(1660, 1070))}),
+        (1618, {"union": s(1618, 1070), "russia": cut(s(1618, 1475), s(1618, 1070), s(1620, 1407)), "sweden": cut(s(1620, 1407), s(1618, 1070))}),  # (Ingria was Sweden's from 1617)
+        # (Sweden as it was before the war of 1655–1660: with Estonia, Livonia and Ingria, but not yet the south of today's Sweden)
+        (1655, {"union": s(1660, 1070), "sweden": cut(sw55, s(1660, 1070)), "russia": cut(s(1660, 1475), s(1660, 1070), sw55)}),
         (1667, {"union": poland(1675), "sweden": cut(s(1675, 1407), poland(1675)), "russia": cut(russia(1675), poland(1675))}),
-        (1772, {"union": poland(1775), "prussia": s(1775, 797), "russia": cut(russia(1775), poland(1775)), "austria": cut(s(1775, 524), poland(1775))}),
-        (1793, {"union": poland(1793), "prussia": s(1794, 797), "russia": cut(russia(1794), poland(1793)), "austria": cut(s(1794, 524), poland(1793))}),
-        (1795, {"prussia": s(1797, 797), "russia": cut(russia(1797), s(1797, 797)), "austria": s(1797, 524)}),
+        (1772, {"union": poland(1775), "prussia": s(1775, 797), "russia": cut(russia(1775), poland(1775)), "austria": cut(habsburg(1775), poland(1775))}),
+        (1793, {"union": poland(1793), "prussia": s(1794, 797), "russia": cut(russia(1794), poland(1793)), "austria": cut(habsburg(1794), poland(1793))}),
+        (1795, {"prussia": s(1797, 797), "russia": cut(russia(1797), s(1797, 797)), "austria": cut(habsburg(1795), s(1797, 797))}),
     ], HOLDERS)
 
 

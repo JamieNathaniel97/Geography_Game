@@ -25,6 +25,7 @@ import shapely
 
 import interwar
 import tlkit
+import wartime
 from timelines import austriahungary, ro, ussr
 from timelines.balticstates import USSR
 from worldstory import cells, route, states, stop
@@ -106,10 +107,14 @@ def lands():
     out["donbas"] = donbas
     base = tlkit.union(out["crimea"], donbas)
     autumn = tlkit.union(base, of(near([LUHANSK, LUHANSK_LATE, DONETSK, KHERSON_L, ZAPORIZHZHIA]).buffer(-0.028)))
-    out["held22"] = tlkit.union(base, of(near([LUHANSK, DONETSK, KHERSON_L, ZAPORIZHZHIA, KHERSON_R, KHARKIV, NORTH]).buffer(-0.028)))
+    out["held22"] = tlkit.union(*[p for p in tlkit.union(base, of(near([LUHANSK, DONETSK, KHERSON_L, ZAPORIZHZHIA, KHERSON_R, KHARKIV, NORTH]).buffer(-0.028))).geoms if p.area > 0.01])  # (without scraps of the namesakes' edges)
     out["held22b"] = autumn
     out["held24"] = tlkit.union(autumn, of(near([LATE2024]).buffer(-0.028)))
     return out
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian saaremaa hiiumaa kurils", "germany": [("cp", 1917.8, 1918.87), ("ger", 1940, 1945.36)], "ussr": "su", "russia": "rus"}
 
 
 @functools.cache
@@ -119,8 +124,11 @@ def pieces():
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     c = tlkit.country
     ru, by, md = c("RUS"), c("BLR"), c("MDA")
+    # (the time machine's coast is coarser than the world map's: the outer Danube delta, and the strait at Kerch, go with the land beside them)
+    delta, kerch = cut(tlkit.box(29.4, 45.2, 30.3, 45.95), c("ROU"), md, ua), cut(tlkit.box(36.1, 45.3, 36.56, 45.55), ru, ua)
+    bud, crimea, ua = tlkit.union(bud, delta), tlkit.union(crimea, kerch), tlkit.union(ua, delta, kerch)
     s = lambda y, *nos: states(*[(n, y) for n in nos])
-    FIN, ROM, GER, KUK = 1194, 799, 975, 89
+    FIN, ROM, KUK = 1194, 799, 89
     thin = lambda g: tlkit.polygonal(g.buffer(-0.04).buffer(0.04).intersection(g))  # (without the slivers where two sources' borders differ)
     # 1917–1921
     rest = cut(ua, west, buk, bud, ruth, crimea)  # (what was always the republic's, and Soviet Ukraine's from the start)
@@ -162,14 +170,18 @@ def pieces():
         or_ = cut(occ_r, free)
         ger = cut(tlkit.union(home, cut(tlkit.polygonal(z.intersection(tlkit.box(-12, 34, 60, 72))), tlkit.box(-12, 30, 11.6, 37.5))), ua, hun, rom42)
         return {"hun": hun, "occ_r": or_, "occ": cut(mine, or_, ruth), "sov": cut(ua, mine, crimea, ruth), "rom": tlkit.polygonal(rom42.intersection(tlkit.union(z, cut(rom42, md, ua)))), "ger": ger,
-                "su": cut(tlkit.union(all_su, crimea), z, fin, far, kal, sov40)}
+                "su": cut(tlkit.union(all_su, crimea), z, fin, far, kal, sov40, home)}
 
-    wide = tlkit.union(s(1942, GER), home)
-    z43 = tlkit.polygonal(tlkit.union(Z[1], wide, transn, occ_r).intersection(JULY43))
-    z44 = tlkit.polygonal(tlkit.union(wide, rom42, occ_r, ua).intersection(MAY44))
+    # (what Germany held: tools/wartime.py; in May 1944 with all of France but Corsica; in July 1943 without Tunisia)
+    n41, n43, n44 = wartime.nazi(1941), cut(wartime.nazi(1943), c("TUN")), tlkit.union(wartime.nazi(1944), cut(tlkit.polygonal(c("FRA").intersection(tlkit.box(-6, 41, 10, 52))), tlkit.box(8.3, 41.2, 9.8, 43.2)))
+    behind = tlkit.union(*[c(k) for k in ("RUS", "BLR", "UKR", "LTU", "LVA", "EST", "POL")])
+    wide = tlkit.union(n41, home)
+    z41 = tlkit.union(n41, s(1942, ROM), occ_r)
+    z43 = tlkit.union(tlkit.polygonal(tlkit.union(Z[1], wide, transn, occ_r, s(1943, ROM)).intersection(tlkit.union(behind, md)).intersection(JULY43)), cut(n43, behind), s(1943, ROM))
+    z44 = tlkit.union(tlkit.polygonal(tlkit.union(wide, rom42, occ_r, ua).intersection(MAY44)), cut(n44, behind))
     after = cut(ua, crimea)
     east41 = tlkit.union(tlkit.polygonal(cut(ua, Z[0]).intersection(tlkit.box(36, 47, 41, 51))), tlkit.polygonal(ua.intersection(ussr.SEVASTOPOL)))  # (never the slivers where the sources' borders differ)
-    su45 = cut(all_su, after)
+    su45 = tlkit.union(cut(all_su, after), crimea)
     with_don = tlkit.union(crimea, L["donbas"])
     return cells([
         (1917.88, {"cp": war17, "upr": nine, "rom": cut(c("ROU"), war17), "russia": cut(tlkit.union(s(1917, 1262), md), war17)}),
@@ -179,8 +191,8 @@ def pieces():
         (1920.32, {"pol": pol20, "rom": rom, "cs": cs, "upr": tlkit.polygonal(nine.intersection(KYIV1920)), "sov": tlkit.union(rest, trans), "russia": tlkit.union(russia, crimea)}),
         (1921.21, {"pol": tlkit.union(west, pol21), "rom": rom, "cs": cs, "sov": uk23, "russia": tlkit.union(su21, crimea)}),
         (1922.99, {"pol": tlkit.union(west, interwar.poland()), "rom": rom, "cs": cs, "sov": uk23, "su": tlkit.union(su23, crimea)}),
-        (1940.6, {"sov": sov40, "hun": tlkit.union(c("HUN"), ruth), "su": tlkit.union(su40, crimea, trans), "ger": tlkit.union(interwar.germany39(), cut(interwar.poland(), su40, sov40, interwar.vilnius())), "rom": c("ROU")}),
-        (1941.92, war(tlkit.union(Z[0], occ_r), east41)),
+        (1940.6, {"sov": sov40, "hun": tlkit.union(c("HUN"), ruth), "su": tlkit.union(su40, crimea, trans), "ger": cut(wartime.nazi(1940), su40, sov40), "rom": c("ROU")}),
+        (1941.92, war(z41, east41)),
         (1943.5, war(z43, cut(ua, JULY43))),
         (1944.36, war(z44, cut(ua, MAY44))),
         (1945.5, {"sov": after, "su": su45}),
@@ -188,9 +200,9 @@ def pieces():
         (1991.65, {"ua": ua, "rus": ru}),
         (2014.21, {"held": crimea, "ua": ua, "rus": ru}),
         (2014.6, {"held": with_don, "ua": ua, "rus": ru}),
-        (2022.15, {"held": L["held22"], "ua": ua, "rus": ru}),
-        (2022.86, {"held": L["held22b"], "ua": ua, "rus": ru}),
-        (2024.5, {"held": L["held24"], "ua": ua, "rus": ru}),
+        (2022.15, {"held": tlkit.union(L["held22"], crimea), "ua": ua, "rus": ru}),
+        (2022.86, {"held": tlkit.union(L["held22b"], crimea), "ua": ua, "rus": ru}),
+        (2024.5, {"held": tlkit.union(L["held24"], crimea), "ua": ua, "rus": ru}),
     ], HOLDERS, tol=0.02, tiny=0.05)
 
 

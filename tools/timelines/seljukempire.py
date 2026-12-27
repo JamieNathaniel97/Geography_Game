@@ -7,6 +7,8 @@ al-Mulk" (killed 1092), "Ahmad Sanjar" (Qatwan 1141; captured by the Oghuz 1153)
 """
 import functools
 
+import shapely
+
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,10 +29,18 @@ HOLDERS = {
 
 @functools.cache
 def pieces():
-    s = lambda y: {"seljuk": states((507, y))}
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    c, A = tlkit.country, tlkit.admin1
+    # (Cliopatria gives them all of Persia in 1040. They held only Khurasan: Gurgan came in 1041, Ray about 1042, Hamadan and Isfahan by about 1051, and Baghdad in 1055.
+    #  It also gives them Lebanon's coast, Tripoli's Banu Ammar's and the Fatimids'; Trebizond, Theodore Gabras's; Damascus before 1075; and Oman before they took it in the 1060s)
+    KHURASAN = tlkit.polygonal(states((507, 1042)).intersection(shapely.Polygon([(55.3, 38.4), (55.6, 36.6), (56.4, 34.6), (58.0, 33.0), (60.9, 32.6), (63.5, 34.0), (65.4, 35.4), (65.6, 38.5), (62.0, 40.0), (57.0, 39.6)])))
+    COAST = tlkit.polygonal(tlkit.union(c("LBN"), A("SYR", ["Tartus", "Lattakia"])).intersection(tlkit.box(34.9, 33, 36.15, 36)))
+    PONTUS = A("TUR", ["Trabzon", "Rize", "Giresun", "Artvin"])
+    LEVANT = tlkit.union(tlkit.polygonal(c("SYR").intersection(tlkit.box(35, 32, 42.5, 34.6))), c("LBN"), c("JOR"), c("ISR"), c("PSE"))
+    s = lambda y, *less: {"seljuk": cut(states((507, y)), COAST.buffer(0.1), *less)}
     rum = lambda y: {"rum": states((1394, y))}
-    return cells([(1037, s(1042)), (1055.9, s(1060)), (1071.7, s(1080)), (1090, s(1090)), (1099.5, {**s(1105), **rum(1100)}), (1141.7, {**s(1140), **rum(1140)}),
-                  (1153, {**s(1160), **rum(1155)}), (1194.5, {"khwarazm": states((678, 1210)), **rum(1195)})], HOLDERS, tol=0.05)
+    return cells([(1037, {"seljuk": KHURASAN}), (1055.9, s(1060, c("OMN").buffer(0.1))), (1071.7, s(1080, LEVANT)), (1075.9, s(1080)), (1090, s(1090, PONTUS)), (1099.5, {**s(1105), **rum(1100)}), (1141.7, {**s(1150), **rum(1140)}),
+                  (1153, {**s(1160), **rum(1155)}), (1194.5, {"khwarazm": states((678, 1202)), **rum(1195)})], HOLDERS, tol=0.05)
 
 
 V = tlkit.view

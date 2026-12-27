@@ -11,6 +11,7 @@ import pathlib
 import sys
 
 import shapely
+from shapely.geometry import shape
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "tools"))
@@ -19,7 +20,22 @@ import sources  # noqa: E402
 import storycoast  # noqa: E402
 import tlkit  # noqa: E402
 
+# bits of a country on another's mainland that the 1:50m map draws as part of it (and storycoast.reach() gives to the land round them)
+ISLANDS = {(-5.31, 35.89): "ESP", (-2.94, 35.29): "ESP", (-5.35, 36.13): None, (-123.06, 48.99): "USA", (113.54, 22.2): "T-446"}  # (Ceuta, Melilla, Gibraltar, Point Roberts, Macao)
 SKIP = {"T-010", "T-Siachen Glacier", "T-Ashmore", "T-Indian Ocean Ter.", "T-334", "T-260"}  # (Antarctica, and land with nobody living there)
+
+
+def cut_out(feats):
+    """The features, each without the places on its coast that ISLANDS gives to somebody else."""
+    P10, _ = storycoast.ne10()
+    for w, v in ISLANDS.items():
+        near = shapely.Point(w)
+        place = shapely.buffer(min(P10, key=lambda p: (p.distance(near) > 0.05, p.area)), 0.005, quad_segs=1)  # (the smallest one there)
+        for f in feats:
+            g = shape(f["geometry"])
+            if f["id"] != v and g.intersects(place):
+                f["geometry"] = tlkit.rounded(shapely.orient_polygons(tlkit.polygonal(shapely.make_valid(g).difference(place)), exterior_cw=True), 3)
+    return feats
 
 
 def features():
@@ -39,15 +55,33 @@ def features():
         if g.is_empty:
             print("empty:", k, n)
             continue
-        out.append({"type": "Feature", "id": iso, "properties": {"n": n, "held": [[0, None, "x"]]}, "geometry": tlkit.rounded(shapely.orient_polygons(g, exterior_cw=True), nd)})
+        out.append({"type": "Feature", "id": iso, "properties": {"n": n, "held": [[0, None, iso]]}, "geometry": tlkit.rounded(shapely.orient_polygons(g, exterior_cw=True), nd)})
     return out
 
 
+def far(feats, least=20):
+    """The islands of over `least` km2 that are too far from the rest of their country for reach() to give them to it: Aldabra, Rodrigues, Tristan da Cunha, Robinson Crusoe's."""
+    P10, C10 = storycoast.ne10()
+    G = [tlkit.polygonal(shape(f["geometry"])) for f in feats]
+    tree, whose, more = shapely.STRtree(G), {}, {}
+    for p, c in zip(P10, C10):  # (which feature has each of Natural Earth's countries: the one with the most of its land)
+        for j in tree.query(p.representative_point(), predicate="intersects"):
+            whose.setdefault(c, {}).setdefault(int(j), 0)
+            whose[c][int(j)] += p.area
+    for p, c in zip(P10, C10):
+        if c in whose and storycoast.km2(p) >= least and not len(tree.query(p, predicate="intersects")):
+            more.setdefault(max(whose[c], key=whose[c].get), []).append(shapely.simplify(shapely.buffer(p, 0.06, quad_segs=1), 0.03))  # (out to sea, as reach() does)
+    for j, L in more.items():
+        feats[j]["geometry"] = tlkit.rounded(shapely.orient_polygons(tlkit.union(G[j], *L), exterior_cw=True), 2)
+    return feats, sum(map(len, more.values()))
+
+
 if __name__ == "__main__":
-    feats = storycoast.reach(features())[0]
+    feats, n = far(storycoast.reach(cut_out(features()), ISLANDS)[0])
+    feats = cut_out(feats)  # (and again: running a country out to sea fills its bays)
     for f in feats:
         del f["properties"]["held"]
     p = ROOT / "data" / "story-world.json"
     p.write_text(geopack.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     sources.record("data/story-world.json", ["naturalearth"])
-    print(f"wrote {p.name}: {len(feats)} countries and territories, {p.stat().st_size // 1024} KB")
+    print(f"wrote {p.name}: {len(feats)} countries and territories, {p.stat().st_size // 1024} KB; {n} far islands")

@@ -10,6 +10,7 @@ Alexander the Great".
 """
 import functools
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,6 +28,14 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian", "own": {
+    **isles.all_of("lesbos chios", (-546, -478.6, "persia"), (-332.4, None, "alexander")), "samos": [(-517, -478.6, "persia"), (-332.4, None, "alexander")],
+    "limnos": [(-493, -478.6, "persia"), (-332.4, None, "alexander")], "thasos": [(-492, -478.6, "persia"), (-332.4, None, "alexander")],
+    **isles.all_of("tinos cyclades", (-490, -478.6, "persia"), (-332.4, None, "alexander")), "euboea": [(-480.4, -478.6, "persia"), (-332.4, None, "alexander")],
+    "rhodes": [(-490, -478, "persia"), (-340, -332.4, "persia"), (-332.4, None, "alexander")], **isles.all_of("sporades cephalonia zakynthos", (-332.4, None, "alexander"))}}
+
+
 @functools.cache
 def pieces():
     p = lambda y: {"persia": states((46, y))}
@@ -34,11 +43,14 @@ def pieces():
     west = lambda y: {"persia": tlkit.polygonal(states((46, y)).difference(east))}
     egypt = tlkit.union(tlkit.country("EGY").buffer(0.1), tlkit.box(32, 27, 34.2, 31.2))
     mac = states((888, -337))
-    alex = tlkit.union(mac, states((888, -332)), states((1139, -330)))
+    from timelines.turkey import EUROPE  # (the far side of the Straits)
+    asia = lambda y: {"persia": tlkit.polygonal(states((46, y)).difference(EUROPE))}
+    cyprus = tlkit.country("CYP")  # (its kings joined Alexander in 332 BC)
+    alex = tlkit.union(mac, states((888, -332)), states((1139, -330)), cyprus)
     return cells([
         (-550, west(-549)), (-546, west(-538)), (-539, {"persia": tlkit.polygonal(states((46, -524)).difference(egypt))}), (-525, p(-524)), (-515, p(-500)),
-        (-490, p(-479)), (-478.5, p(-500)), (-404, p(-342)), (-342, p(-335)),
-        (-331, {"alexander": alex, "persia": states((46, -331))}), (-329.5, {"alexander": tlkit.union(mac, states((1139, -325)))}),
+        (-490, p(-479)), (-478.5, p(-500)), (-404, asia(-342)), (-342, asia(-335)),
+        (-331, {"alexander": alex, "persia": states((46, -331))}), (-329.5, {"alexander": tlkit.union(mac, states((1139, -325)), cyprus)}),
     ], HOLDERS, tol=0.04)
 
 

@@ -66,7 +66,7 @@ massacre") and Kosovo (13,535 to 13,548 killed or missing, 1998–2000, the Koso
 """
 import functools
 
-from shapely.geometry import Polygon
+from shapely.geometry import Point, Polygon
 
 import tlkit
 
@@ -297,7 +297,7 @@ ZONE_A = [(13.55, 45.84), (13.72, 45.84), (13.93, 45.68), (13.9, 45.57), (13.7, 
 ZADAR = tlkit.box(15.18, 44.08, 15.32, 44.17)  # the city and its few villages: Italian 1920–1943, about 110 km² (approximate)
 # 1941: Italy annexed Krk, Rab, the islands off Zadar and Šibenik, Šolta, Vis, Korčula and Mljet; Pag, Brač and Hvar (and
 # the islands off Dubrovnik) stayed in the NDH ("Governorate of Dalmatia")
-NDH_ISLES = [tlkit.box(14.7, 44.3, 15.35, 44.72), tlkit.box(16.35, 43.22, 16.98, 43.43), tlkit.box(16.38, 43.07, 17.27, 43.22),
+NDH_ISLES = [tlkit.box(14.82, 44.33, 15.35, 44.72), tlkit.box(16.35, 43.22, 16.98, 43.43), tlkit.box(16.38, 43.07, 17.27, 43.22),
              tlkit.box(17.75, 42.4, 18.6, 42.8)]
 # Italy's Province of Ljubljana, 1941: the city and its southern suburbs, the eastern part of Inner Carniola (Logatec,
 # Cerknica, Bloke, Loška Dolina) and Lower Carniola without the strip along the Sava, which Germany took ("Province of
@@ -397,6 +397,8 @@ def lands():
     # Germany's zones in the NDH, which Cliopatria draws, weren't annexations)
     ndh = ndh.difference(tlkit.union(spl, bk))
     it_hr = tlkit.union(w["it"].intersection(hr), spl)
+    south = tlkit.union(*[g for g in tlkit.country("HRV").geoms if g.contains(Point(18.04, 42.72))]).difference(bk)  # (Pelješac and Dubrovnik's land; Cliopatria gives Italy the end of Pelješac)
+    ndh, it_hr = tlkit.union(ndh, south), tlkit.polygonal(it_hr.difference(south))
     sl = tlkit.union(w["ndh"], w["de"], w["it"]).intersection(si)  # Slovenia without Hungary's Prekmurje
     prov = tlkit.admin1("SVN", PROV_LJUBLJANA)
     L["ndh41"] = tlkit.polygonal(ndh)
@@ -422,6 +424,9 @@ def lands():
     e = _split(ba, {"brcko": tlkit.admin1("BIH", ["Brčko Distrikt"]), "rs": tlkit.admin1("BIH", RS), "fed": tlkit.admin1("BIH", FED)})
     L["ba_rs"], L["ba_fed"], L["ba_brcko"] = e["rs"], e["fed"], e["brcko"]
     return L
+
+
+ISLANDS = {(16.6, 42.6, 17.1, 42.84): "zadar"}  # (Lastovo, Italy's with Zadar until 1943)
 
 
 def pieces():

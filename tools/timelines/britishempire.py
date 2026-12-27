@@ -21,6 +21,7 @@ import shapely
 import tlkit
 from colonies import held, land
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from usalands import canada_south
 
 TITLE = "The British Empire, 1583–1997"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["britain"]
@@ -42,49 +43,70 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py (the Ionian Islands, Britain's from 1809-1814 to 1864)
+ISLES = {"sets": "ionian", "britain": "britain"}
+# (Socotra with the coast of its sultans, Perim with Aden, Rodrigues with Mauritius)
+ISLANDS = {(53.2, 12.3, 54.6, 12.8): (51.5, 16.0), (43.3, 12.6, 43.5, 12.7): (45.0, 12.9), (63.2, -19.9, 63.6, -19.5): (57.55, -20.3)}
+
+
 @functools.cache
 def pieces():
     C = lambda *a: tlkit.union(*map(tlkit.country, a))
     dot = lambda x, y, r=0.35: shapely.Point(x, y).buffer(r)
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     within = lambda g, *b: tlkit.polygonal(g.intersection(tlkit.box(*b)))
-    home, IRL = C("GBR", "IRL"), tlkit.country("IRL")
-    eng = states((721, 1600))
+    crown = C("T-831", "T-832", "T-833")  # (Guernsey, Jersey and the Isle of Man: the Crown's, and never in the United Kingdom)
+    home, IRL, GB = tlkit.union(C("GBR", "IRL"), crown), tlkit.country("IRL"), tlkit.union(tlkit.country("GBR"), crown)
+    eng = tlkit.union(states((721, 1600)), crown)
     # England's (1700: all of Ireland too), before the union with Scotland
     eng1700 = tlkit.union(eng, IRL, *[p for p in tlkit.country("GBR").geoms if p.intersects(shapely.Point(-7, 54.7))])
-    ports = tlkit.union(dot(-1.25, 5.15), dot(-16.4, 13.4, 0.3), dot(72.95, 19.1, 0.3), dot(80.15, 12.95, 0.4))  # (Cape Coast, the Gambia, Bombay and Madras)
-    america = lambda y: within(states((4, y)), -170, 0, -30, 75)  # (Cliopatria's, without Suriname, the Netherlands' again from 1816)
-    ISLES = land("KNA ATG BRB JAM BHS T-660 T-500 T-092 T-136 T-796 T-060")
-    WIN = tlkit.union(ISLES, C("GRD", "VCT", "DMA"))  # (from 1763)
+    guinea, coast = tlkit.union(dot(-1.25, 5.15), dot(-16.4, 13.4, 0.3)), tlkit.union(dot(72.95, 19.1, 0.3), dot(80.15, 12.95, 0.4))  # (Cape Coast and the Gambia; Bombay and Madras, the Company's)
+    calcutta = dot(88.35, 22.6, 0.3)  # (from 1690)
+    bencoolen, penang = dot(102.25, -3.8, 0.3), land("MYS:Pulau_Pinang")  # (the Company's too: Bencoolen in Sumatra, 1685–1824; Penang from 1786)
+    ports = tlkit.union(guinea, coast, calcutta, bencoolen)
+    FRENCH = tlkit.union(dot(79.78, 11.95, 0.2), dot(79.8, 10.95, 0.13))  # (Pondicherry and Karaikal, France's again from 1816 to 1954)
+    MENORCA = within(tlkit.country("ESP"), 3.7, 39.7, 4.45, 40.2)  # (1708-1756 and 1763-1782)
+    america = lambda y: cut(within(states((4, y)), -170, 0, -30, 75), tlkit.country("T-850"))  # (Cliopatria's, without Suriname, the Netherlands' again from 1816, and St Croix, St Thomas and St John, Denmark's to 1917)
+    CARIBBEAN = land("KNA ATG BRB JAM BHS T-660 T-500 T-092 T-136 T-796 T-060")
+    WIN = tlkit.union(CARIBBEAN, C("GRD", "VCT", "DMA"))  # (from 1763)
     old = lambda y: cut(america(y), tlkit.country("LCA"))  # (St Lucia was France's until 1803)
-    main = max(tlkit.country("CAN").geoms, key=lambda g: g.area)  # (Canada without its islands)
+    USA, CAN = C("USA"), C("CAN")
+    main = tlkit.union(max(CAN.geoms, key=lambda g: g.area), within(CAN, -134, 48.2, -123, 54.8))  # (Canada without its islands, but for those of the Pacific coast)
+    # (Cliopatria has trading posts as dots in the west, and leaves out the land north of Lakes Erie and Ontario: Quebec's from 1774)
+    ISLE, both = shapely.Polygon([(-60, 46.3), (-60, 47.9), (-57.2, 51.3), (-56.4, 51.62), (-55, 51.9), (-52, 50.5), (-52, 46.3)]), tlkit.admin1("CAN", ["Newfoundland and Labrador"])
+    newfoundland, labrador = tlkit.polygonal(tlkit.union(CAN, both).intersection(ISLE)), cut(both, ISLE)
+    canada = tlkit.union(canada_south(), newfoundland)
+    ontario = tlkit.polygonal(canada_south().intersection(tlkit.admin1("CAN", ["Ontario"])).intersection(tlkit.box(-85, 41, -74.7, 48)))
+    isles = lambda y: within(cut(old(y) if y < 1803 else america(y), USA, CAN, C("SUR")), -100, 0, -50, 33)  # (the Caribbean's; not the slivers of coast Cliopatria's lines leave farther north)
     west_africa = land("o-13.1,8.4,0.3 o-1.25,5.15,0.3 o-0.2,5.6,0.3 o-16.6,13.45,0.25")
     india = lambda y: states((143, y))
     delhi = tlkit.union(tlkit.admin1("IND", ["Delhi", "Haryana", "Uttarakhand"]), within(tlkit.admin1("IND", ["Punjab"]), 73.8, 29, 77, 30.95))
-    RUPERT = cut(land("@ruperts_land"), states((142, 1816)))
+    RUPERT = land("@ruperts_land")
     AUS = tlkit.country("AUS")
     east = within(AUS, 135, -44, 154, -10)  # (the claim of 1788: New South Wales, as far as 135° east)
     tasmania = tlkit.admin1("AUS", ["Tasmania"])
     settled = {y: tlkit.union(*[g for g in (within(states((4, y)), 112, -45, 155, -9),) if not g.is_empty]) for y in (1834, 1860)}
     swan = tlkit.union(dot(116.0, -32.0, 0.7), dot(117.9, -34.9, 0.4))  # (Perth and Albany)
-    cape = held("britain", 1816.7)
-    dominions = C("CAN", "AUS", "NZL", "ZAF", "NAM", "PNG", "WSM", "IRL")
+    cape = cut(held("britain", 1816.7), penang)
+    labuan = tlkit.admin1("MYS", ["Labuan"])  # (from 1846)
+    MONTREAL = tlkit.union(within(canada_south(), -74.6, 45.0, -72.9, 46.3), within(tlkit.admin1("CAN", ["Nova Scotia"], grow=0.02), -61.3, 45.42, -60.8, 45.64))  # (with the river round it and Laval: water on the 1:50m map; and Isle Madame, by Cape Breton)
+    dominions = tlkit.union(C("CAN", "AUS", "NZL", "ZAF", "NAM", "PNG", "WSM", "IRL"), MONTREAL)
     one = lambda *g: {"britain": tlkit.union(*g)}
     return cells([
-        (1583, one(eng)), (1607.4, one(eng, dot(-76.8, 37.2, 0.5))),
-        (1700, one(eng1700, old(1710), ISLES, ports, tlkit.country("T-654"))),
-        (1763.1, {"company": tlkit.union(india(1763), ports), "britain": tlkit.union(home, old(1765), WIN, ports, tlkit.country("T-654")), "claim": tlkit.union(RUPERT, land("@indian_reserve"))}),
-        (1783.7, {"company": tlkit.union(india(1785), ports), "britain": tlkit.union(home, old(1785), WIN, ports, tlkit.country("T-654")), "claim": RUPERT}),
-        (1788.1, {"company": tlkit.union(india(1789), ports), "britain": tlkit.union(home, old(1789), WIN, west_africa, dot(151.0, -33.8, 0.6), tlkit.country("T-654")), "claim": tlkit.union(RUPERT, east)}),
-        (1815.5, {"company": tlkit.union(cut(india(1816), tlkit.country("LKA")), delhi, ports), "claim": tlkit.union(cut(RUPERT, america(1816)), cut(east, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))),
-                  "britain": tlkit.union(home, cut(america(1816), tlkit.country("SUR")), cape, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))}),
-        (1834.6, {"company": tlkit.union(cut(india(1834), tlkit.country("LKA")), delhi, ports, land("SGP MYS:Melaka+Pulau_Pinang")),
-                  "britain": tlkit.union(home, cut(america(1834), tlkit.country("SUR")), held("britain", 1834.6), settled[1834], tasmania, swan), "claim": tlkit.union(cut(RUPERT, america(1834)), AUS)}),
-        (1858.9, {"britain": tlkit.union(home, cut(america(1860), tlkit.country("SUR")), cut(held("britain", 1858.9), AUS), settled[1860], tasmania, swan, dot(-123.0, 49.1, 0.5), dot(-123.6, 48.6, 0.35)), "claim": tlkit.union(cut(main, america(1860)), AUS)}),
-        (1902.4, one(home, held("britain", 1902.4))), (1920, one(home, held("britain", 1920))),
-        (1931.95, {"dominion": dominions, "britain": tlkit.union(tlkit.country("GBR"), held("britain", 1931.95))}),
-        (1947.62, one(tlkit.country("GBR"), held("britain", 1947.62))), (1957.2, one(tlkit.country("GBR"), held("britain", 1957.2))),
-        (1965, one(tlkit.country("GBR"), held("britain", 1965))), (1997.5, one(tlkit.country("GBR"), held("britain", 1997.5))),
+        (1583, one(eng)), (1607.4, one(eng1700, dot(-76.8, 37.2, 0.5))),  # (all of Ireland since 1603)
+        (1700, one(eng1700, old(1710), CARIBBEAN, ports, tlkit.country("T-654"))),
+        (1763.1, {"company": tlkit.union(india(1763), coast, bencoolen), "britain": tlkit.union(home, cut(old(1765), RUPERT, tlkit.box(-96, 51, -76, 63), ontario, labrador.buffer(0.05)), newfoundland, WIN, guinea, MENORCA, tlkit.country("T-654")), "claim": tlkit.union(RUPERT, land("@indian_reserve"), ontario, labrador)}),
+        (1783.7, {"company": tlkit.union(india(1785), coast, bencoolen), "britain": tlkit.union(home, isles(1785), canada, WIN, guinea, tlkit.country("T-654")), "claim": tlkit.union(RUPERT, labrador)}),
+        (1788.1, {"company": tlkit.union(india(1789), coast, bencoolen, penang), "britain": tlkit.union(home, isles(1789), canada, WIN, west_africa, dot(151.0, -33.8, 0.6), tlkit.country("T-654")), "claim": tlkit.union(RUPERT, labrador, east)}),
+        (1815.5, {"company": tlkit.union(cut(india(1816), tlkit.country("LKA").buffer(0.2)), delhi, coast, bencoolen, penang), "claim": tlkit.union(RUPERT, labrador, cut(east, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))),
+                  "britain": tlkit.union(home, isles(1816), canada, cape, west_africa, dot(150.9, -33.7, 0.9), dot(147.2, -42.7, 0.5), dot(147.1, -41.3, 0.4))}),
+        (1834.6, {"company": tlkit.union(cut(india(1834), tlkit.country("LKA").buffer(0.2), FRENCH), delhi, coast, land("SGP MYS:Melaka+Pulau_Pinang")),
+                  "britain": tlkit.union(home, isles(1834), canada, cut(held("britain", 1834.6), AUS), settled[1834], tasmania, swan), "claim": tlkit.union(main, AUS)}),
+        (1858.9, {"britain": tlkit.union(home, isles(1860), canada, cut(held("britain", 1858.9), AUS, FRENCH), settled[1860], tasmania, swan, labuan, tlkit.polygonal(tlkit.union(dot(-123.0, 49.1, 0.5), dot(-123.6, 48.6, 0.35)).intersection(CAN))), "claim": tlkit.union(main, AUS)}),
+        (1902.4, one(home, held("britain", 1902.4), MONTREAL)), (1920, one(home, held("britain", 1920), MONTREAL)),
+        (1931.95, {"dominion": dominions, "britain": tlkit.union(GB, held("britain", 1931.95))}),
+        (1947.62, one(GB, held("britain", 1947.62))), (1957.2, one(GB, held("britain", 1957.2))),
+        (1965, one(GB, held("britain", 1965))), (1997.5, one(GB, held("britain", 1997.5))),
     ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 
 

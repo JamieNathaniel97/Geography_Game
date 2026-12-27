@@ -99,6 +99,7 @@ def pieces():
         (1896.0, {**islands, "gea": U(L["strip"], L["first"], kio), "claim": U(L["main"], kings), **around(1896.5, gone)}),
         (1898.55, {**islands, "gea": U(L["main"], L["rwa"], kio), "claim": L["bdi"], **around(1899.0, gone)}),
         (1903.5, {**islands, "gea": all_, **around(1904.0, gone)}),
+        (1910.44, {**islands, "gea": all_, **around(1914.85, gone)}),  # (the Congo's Lado Enclave went to Sudan)
         (1916.72, {**islands, "gea": L["south"], "belg": U(kings, L["west"]), "brit": L["main"], **around(1916.75, kings)}),
         (1917.9, {**islands, "belg": kings, "brit": L["main"], **around(1917.95, kings)}),
         (1920.03, {**islands, "urundi": kings, "tang": L["main"], **around(1920.1, kings)}),

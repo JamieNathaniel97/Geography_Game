@@ -125,9 +125,9 @@ def pieces():
     i74 = {**i67, "gol": L["gol74"]}  # (May 1974: Syria gets Quneitra back, with a strip that the UN patrols)
     round74 = {**round67, "syr": U(L["syr"], gol)}
     lbi82, lbi85 = {"lbi": L["leb82"]}, {"lbi": L["leb85"]}
-    return cells([
+    out = cells([
         (1917.0, {"brocc": L["south17"], "ott": L["ott17"], "egy": egy}),
-        (1921.28, {"man": pal, "trj": L["jor"], "frm": U(L["syr"], L["leb"], gol), "egy": egy}),
+        (1921.28, {"man": pal, "trj": L["jor"], "frm": U(L["syr"], L["leb"], gol, tlkit.admin1("TUR", ["Hatay"])), "egy": egy}),  # (Hatay, in today's Turkey, was part of French Syria until 1939)
         (1946.3, {"man": pal, **round46}),
         (1947.91, {"pjer": L["pjer"], "parab": L["parab"], "pjew": L["pjew"], **round46}),
         (1948.37, {"isr48": L["pjew"], "rest": U(L["parab"], L["pjer"]), **round46}),
@@ -144,6 +144,7 @@ def pieces():
         (2000.4, {"pa": U(L["towns"], gz), **i74, **round74}),
         (2005.7, {"pa": L["towns"], "gz05": gz, **i74, **round74}),
     ], HOLDERS, tol=0.006, tiny=0.0009, clip="50")
+    return tlkit.join_to(out, (35.9, 34.2), tlkit.box(35.46, 33.86, 35.54, 33.92))  # (Beirut's cape, which the simpler coast leaves out: it went with the land south of it, held by Israel's army in 1982)
 
 
 V = tlkit.view

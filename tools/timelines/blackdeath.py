@@ -46,7 +46,7 @@ def pieces():
     g[1348.95] = tlkit.union(g[1348.45], tlkit.polygonal(f.difference(tlkit.box(3.2, 49.6, 9, 52))), tlkit.polygonal(_c("ESP").difference(tlkit.box(-10, 40, -4, 44))), _near((-1.5, 51, 1.7), (0, 51.5, 1), (-6.3, 53.3, 0.8), (7.5, 47, 1.5), (13, 47.3, 1.8), (16, 45.5, 1.6), (31.5, 27, 2.2), (37, 36, 1.6), (5, 36.3, 2), (-1, 35, 1.6), (43, 36.3, 1.2), (20, 41.5, 1.6)))
     g[1349.8] = tlkit.union(g[1348.95], f, _c("ESP", "PRT", "CHE", "AUT", "HUN", "HRV", "SVN", "BIH", "SRB", "ALB", "GRC", "TUR", "TUN", "LBN", "ISR", "PSE", "IRL", "NLD", "LUX"),
                             tlkit.polygonal(_c("GBR").difference(tlkit.box(-9, 55.6, 0, 61))), tlkit.box(5, 47, 11.6, 52.6).intersection(_c("DEU")), tlkit.box(4, 58, 12.5, 64).intersection(_c("NOR")), _near((39.8, 21.4, 1), (44.4, 33.3, 1.4), (-6, 34, 2.5), (9.5, 55.8, 1.2), (45, 14, 1)))
-    g[1350.9] = tlkit.union(g[1349.8], _c("GBR", "DEU", "DNK", "NOR", "BEL"), tlkit.box(10, 55, 19, 61.5).intersection(_c("SWE")), _near((19.5, 54.2, 1.6), (18.3, 57.5, 0.6)))
+    g[1350.9] = tlkit.union(g[1349.8], _c("GBR", "DEU", "DNK", "BEL"), tlkit.polygonal(_c("NOR").intersection(tlkit.box(2, 55, 35, 73))), tlkit.box(10, 55, 19, 61.5).intersection(_c("SWE")), _near((19.5, 54.2, 1.6), (18.3, 57.5, 0.6)))
     g[1353.5] = tlkit.union(g[1350.9], _c("LVA", "EST"), _near((28.4, 57.8, 1.6), (31.3, 58.5, 2), (37.6, 55.8, 2.2), (32, 54.8, 1.8), (30.5, 50.5, 2), (24, 55.3, 1.4), (34.5, 57, 1.8)))
     return cells([(y, {"plague": x}) for y, x in g.items()], HOLDERS, tol=0.12, tiny=0.4, coast=False)
 

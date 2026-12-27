@@ -12,6 +12,7 @@ TITLE = "The Empire of Japan, 1868–1947"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["japan"]
 MIN, MAX = 1868, 1948
 CREDIT = japan.CREDIT
+ISLANDS = japan.ISLANDS
 NOTE = "Borders are approximate; in China Japan held mainly the cities and railways."
 
 HOLDERS = {k: v for k, v in japan.HOLDERS.items() if k != "japan2"}

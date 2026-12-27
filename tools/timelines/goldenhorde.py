@@ -2,12 +2,15 @@
 
 Shapes: Cliopatria's Golden Horde (state 486; its first shape, of 1294, stands for the years from 1242), Ilkhanate, Grand Principality of Moscow,
 Timurid Empire, Lithuania, Crimean Khanate, Khanate of Kazan and Nogai Horde.
+What the source gets wrong is put right in tools/chinalands.py and tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Golden Horde" (Sarai; Öz Beg, 1312–1341; the Great Troubles, 1359–1381; Timur; broken up by 1502), "Batu
 Khan", "Great Stand on the Ugra River" (1480).
 """
 import functools
 
+import chinalands
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -20,6 +23,8 @@ NOTE = "Borders are approximate."
 HOLDERS = {
     "horde": {"n": "Golden Horde", "short": "Golden Horde", "col": colour(486), "years": "1242–1502", "cap": "Sarai",
         "note": "The western part of the Mongol Empire. Most of its people spoke Turkic languages, and were called Tatars."},
+    "rus": {"n": "Principalities of Rus'", "short": "Rus' princes", "col": colour(486), "light": True, "years": "under the Horde from about 1240 to 1480",
+        "note": "They kept their princes and their church, but paid the khan tribute. Lithuania took the west, with Kyiv, in the 1360s."},
     "ilkhan": {"n": "Ilkhanate", "short": "Mongols of Persia", "col": colour(576), "years": "1256–1335", "cap": "Tabriz, Soltaniyeh"},
     "moscow": {"n": "Moscow", "short": "Moscow", "col": colour(501), "cap": "Moscow"},
     "timur": {"n": "Timur's empire", "short": "Timur", "col": colour(1466), "years": "1370–1507", "cap": "Samarkand"},
@@ -32,15 +37,16 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    rus = chinalands.rus
     return cells([
-        (1242, {"horde": s(1296, 486)}),
-        (1262, {"horde": s(1296, 486), "ilkhan": cut(s(1296, 576), s(1296, 486))}),
-        (1380, {"horde": s(1387, 486), "moscow": s(1387, 501)}),
-        (1395, {"horde": s(1397, 486), "moscow": s(1397, 501), "timur": cut(s(1397, 1466), s(1397, 486))}),
-        (1402, {"horde": s(1404, 486), "moscow": s(1404, 501)}),
-        (1450, {"horde": s(1452, 486), "moscow": s(1452, 501), "heirs": s(1452, 251, 666, 1000)}),
-        (1480, {"horde": s(1470, 486), "moscow": s(1484, 501), "heirs": s(1470, 251, 666, 1000)}),
-        (1502, {"moscow": s(1505, 501), "heirs": s(1505, 251, 666, 1000)}),
+        (1242, {"rus": rus(1242), "horde": s(1296, 486)}),
+        (1262, {"rus": rus(1262), "horde": s(1296, 486), "ilkhan": cut(s(1296, 576), s(1296, 486))}),
+        (1380, {"moscow": s(1387, 501), "rus": rus(1380), "horde": s(1387, 486)}),
+        (1395, {"moscow": s(1404, 501), "rus": rus(1395), "horde": tlkit.union(s(1397, 486), tlkit.polygonal(s(1397, 1466).intersection(tlkit.box(40, 42.2, 50, 60)))), "timur": cut(medieval.timur(1395), s(1397, 486))}),
+        (1402, {"moscow": s(1404, 501), "rus": rus(1402), "horde": s(1404, 486)}),
+        (1450, {"moscow": s(1452, 501), "rus": rus(1450), "horde": s(1452, 486), "heirs": s(1452, 251, 666, 1000)}),
+        (1480, {"horde": s(1470, 486), "moscow": s(1484, 501), "heirs": s(1470, 251, 666, 1000, 85)}),
+        (1502, {"moscow": s(1505, 501), "heirs": s(1505, 251, 666, 1000, 85)}),
     ], HOLDERS)
 
 

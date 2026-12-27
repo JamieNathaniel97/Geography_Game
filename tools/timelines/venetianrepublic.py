@@ -1,14 +1,17 @@
 """The Republic of Venice, 697–1797 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Republic of Venice (state 1238), Byzantine Empire and Ottoman Empire, and its Habsburg Monarchy for 1797.
+What the source gets wrong is put right in tools/olderlands.py and tools/medieval.py.
 
 Facts: English Wikipedia, in my own words: "Republic of Venice" (the first doge, by tradition in 697; ended in 1797), "Fourth Crusade" (1204), "Battle
 of Lepanto" (1571), "Stato da Màr" (Crete lost in 1669), "Fall of the Republic of Venice".
 """
 import functools
 
+import medieval
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
+from olderlands import habsburg
 
 TITLE = "The Republic of Venice, 697–1797"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["venice"]
@@ -25,6 +28,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian adriatic lastovo mljet", "byz": [("byzantium", None, 1204.35)], "venice": "venice", "ottoman": "ottoman", "austria": "austria"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -32,11 +39,11 @@ def pieces():
         (697, {"venice": s(706, 1238), "byzantium": s(706, 154)}),
         (1000, {"venice": s(1005, 1238), "byzantium": s(1005, 154)}),
         (1204, {"venice": s(1212, 1238)}),
-        (1380, {"venice": s(1387, 1238), "ottoman": s(1387, 1030)}),
+        (1380, {"venice": s(1387, 1238), "ottoman": medieval.ottoman(1380)}),
         (1489, {"venice": s(1495, 1238), "ottoman": s(1495, 1030)}),
         (1571, {"venice": s(1575, 1238), "ottoman": s(1575, 1030)}),
         (1669, {"venice": s(1675, 1238), "ottoman": s(1675, 1030)}),
-        (1797, {"austria": s(1798, 524), "ottoman": s(1798, 1030)}),
+        (1797, {"austria": habsburg(1798), "ottoman": s(1798, 1030)}),
     ], HOLDERS)
 
 

@@ -3,6 +3,7 @@
 Shapes: Cliopatria's Kingdom of Prussia, North German Confederation and German Empire (states 797, 1005, 472), Habsburg Monarchy, Austria and Austria-Hungary, Poland-Lithuania
 and the Russian Empire (in Europe only); Prussia in 1807 and 1815 as in the stories of Napoleon and of Germany; in 1740 without the north of Bohemia, which Cliopatria gives it
 with Prague. The colonies are today's countries and provinces, in the years when Germany held them (tools/colonies.py).
+What the source gets wrong is put right in tools/olderlands.py.
 
 Facts: English Wikipedia, in my own words: "Kingdom of Prussia", "Prussia" (abolished in 1947), "German Empire" (18 January 1871), "German colonial
 empire" (third largest; the Herero and Nama genocide, 1904–1908; Maji Maji), "Herero and Nama genocide" (deaths: 40,000 to 80,000 Herero and 10,000
@@ -15,7 +16,7 @@ import shapely
 import tlkit
 from colonies import held
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
-from olderlands import austria, poland, russia
+from olderlands import STETTIN, austria, habsburg, poland, russia
 
 TITLE = "Prussia and the German Empire, 1701–1918"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["german-empire"]
@@ -37,6 +38,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "rugen usedom adriatic zanzibar neringa kurils skurils", "prussia": [("prussia", None, 1866), ("north", 1866, 1871), ("germany", 1871, 1919)], "austria": "austria", "russia": "russia"}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
@@ -47,22 +52,24 @@ def pieces():
     holds = lambda f, y: next((h[2] for h in f["properties"]["held"] if h[0] <= y and (h[1] is None or y < h[1])), None)
     old = lambda y: tlkit.union(*[tlkit.polygonal(shape(f["geometry"]).buffer(0)) for f in importlib.import_module("timelines.napoleon").pieces() if holds(f, y) == "prussia"])
     P07, P15 = old(1808), old(1815.9)
-    LATE = within(s(1913, 472), 5, 46, 24, 56)
+    reich = lambda y: within(s(y, 472), 5, 46, 24, 56)  # (in Europe only: the source draws its colonies too, but wrongly, with Zanzibar and Malabo)
+    LATE = reich(1913)
+    KRAKOW = shapely.Point(19.9, 50.1).buffer(0.2)  # (a free city from 1815 to 1846)
     east = russia
     silesian = tlkit.union(cut(s(1746, 797), tlkit.country("CZE")))
     colonies = lambda y: held("germany", y)
     return cells([
-        (1701, {"prussia": s(1703, 797), "austria": s(1703, 524), "poland": cut(poland(1703), s(1703, 797))}),
-        (1740, {"prussia": silesian, "austria": tlkit.union(cut(s(1746, 524), silesian), within(cut(tlkit.country("CZE"), silesian), 12, 48.4, 19, 51.2)), "poland": cut(poland(1746), silesian)}),
-        (1795, {"prussia": s(1796, 797), "austria": cut(s(1796, 524), s(1796, 797)), "russia": cut(east(1796), s(1796, 797))}),
+        (1701, {"prussia": cut(s(1703, 797), STETTIN, s(1703, 1407)), "austria": habsburg(1703), "poland": cut(poland(1703), s(1703, 797))}),  # (Stettin was Sweden's until 1720)
+        (1740, {"prussia": silesian, "austria": tlkit.union(cut(habsburg(1746), silesian), within(cut(tlkit.country("CZE"), silesian), 12, 48.4, 19, 51.2)), "poland": cut(poland(1746), silesian)}),
+        (1795, {"prussia": cut(s(1796, 797), shapely.Point(11.12, 49.44).buffer(0.17)), "austria": cut(habsburg(1795), s(1796, 797)), "russia": cut(east(1796), s(1796, 797))}),
         (1807, {"prussia": P07, "austria": cut(austria(1808), P07), "russia": cut(east(1807), P07)}),
-        (1815, {"prussia": P15, "austria": cut(s(1816, 90), P15), "russia": cut(east(1816), P15)}),
+        (1815, {"prussia": P15, "austria": cut(austria(1816), P15), "russia": cut(east(1816), P15, KRAKOW)}),
         (1866, {"north": s(1868, 1005), "austria": cut(s(1868, 89), s(1868, 1005)), "russia": cut(east(1868), s(1868, 1005))}),
-        (1871, {"germany": s(1873, 472), "austria": cut(s(1873, 89), s(1873, 472)), "russia": cut(east(1873), s(1873, 472))}),
-        (1884.6, {"germany": tlkit.union(s(1885, 472), colonies(1884.9)), "austria": cut(s(1885, 89), s(1885, 472)), "russia": cut(east(1885), s(1885, 472))}),
-        (1890.85, {"germany": tlkit.union(s(1895, 472), colonies(1891)), "austria": cut(s(1895, 89), s(1895, 472)), "russia": cut(east(1895), s(1895, 472))}),
-        (1904, {"germany": tlkit.union(s(1905, 472), colonies(1904.5)), "austria": cut(s(1905, 89), s(1905, 472)), "russia": cut(east(1905), s(1905, 472))}),
-        (1914, {"germany": tlkit.union(s(1913, 472), colonies(1914.5)), "austria": cut(s(1913, 89), s(1913, 472)), "russia": cut(east(1913), s(1913, 472))}),
+        (1871, {"germany": reich(1873), "austria": cut(s(1873, 89), reich(1873)), "russia": cut(east(1873), reich(1873))}),
+        (1884.6, {"germany": tlkit.union(reich(1885), colonies(1884.9)), "austria": cut(s(1885, 89), reich(1885)), "russia": cut(east(1885), reich(1885))}),
+        (1890.85, {"germany": tlkit.union(reich(1895), colonies(1891)), "austria": cut(s(1895, 89), reich(1895)), "russia": cut(east(1895), reich(1895))}),
+        (1904, {"germany": tlkit.union(reich(1905), colonies(1904.5)), "austria": cut(s(1905, 89), reich(1905)), "russia": cut(east(1904), reich(1905))}),
+        (1914, {"germany": tlkit.union(reich(1913), colonies(1914.5)), "austria": cut(s(1913, 89), reich(1913)), "russia": cut(east(1913), reich(1913))}),
         (1918.86, {"germany": LATE}),
     ], HOLDERS, clip="110+")
 

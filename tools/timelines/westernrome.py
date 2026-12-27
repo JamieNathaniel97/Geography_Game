@@ -45,6 +45,10 @@ def _cut(g, *q):
     return tlkit.polygonal(g.difference(tlkit.union(*q)))
 
 
+# (Malta, near Sicily's coast: "History of Malta"; Vandals and then Goths may have held it from about 454)
+ISLES = {"sets": "malta", "own": {"malta": [(376, 476.7, "west")]}}
+
+
 @functools.cache
 def pieces():
     box = tlkit.box(-15, 18, 62, 60)

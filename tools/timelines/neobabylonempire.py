@@ -29,6 +29,10 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean", "own": {"lesbos": [(-546, -479, "persia")], "chios": [(-546, -479, "persia")]}}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])

@@ -9,7 +9,7 @@ cut by hand where the front stood, along the Narew and the Vistula). By hand, ap
 Petseri, the land east of the Narva, Abrene, the Klaipėda Region and the Courland pocket (as in the Soviet Union's story, ussr.py);
 the line between Lithuania and Poland (1920–1939), from the towns on either side; the part of the Vilnius region that Lithuania got in
 October 1939 (about a fifth of it, 6,900 km²; it got more, not shown, in 1940); and the Red Army's line of early January 1919.
-Lithuania is drawn with Vilnius in 1918 and in the summer of 1920, when it was fought over.
+Lithuania is drawn with Vilnius in 1918 and in the summer of 1920, when it was fought over. What the source gets wrong is put right in tools/wartime.py.
 
 Dispute rules: the annexation of 1940, which most Western countries never recognised, is hatched, and its card says so. The border
 treaty with Russia isn't in force for Estonia (signed in 2005 and again in 2014, not ratified); Latvia's is (2007).
@@ -35,6 +35,7 @@ import shapely
 
 import interwar
 import tlkit
+import wartime
 from interwar import VILNA, VILNA39
 from timelines.ussr import ABRENE, COURLAND, MEMEL, NARVA, PECHORY
 from worldstory import cells, route, states, stop
@@ -78,6 +79,10 @@ RED19 = shapely.Polygon([(25.3, 59.9), (25.35, 59.3), (25.55, 58.95), (26.1, 58.
 USSR = "RUS BLR UKR MDA GEO ARM AZE KAZ UZB TKM KGZ TJK".split()
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "aegean ionian kurils", "germany": "ger", "ussr": "su"}
+
+
 @functools.cache
 def pieces():
     ee, lv, lt, ru = (tlkit.country(k) for k in ("EST", "LVA", "LTU", "RUS"))
@@ -96,23 +101,18 @@ def pieces():
     # the Soviet Union from today's countries, less what its neighbours held then (Cliopatria's shape of it has its allies in too)
     whole = cut(tlkit.union(*[tlkit.country(k) for k in USSR]), three, memel)
     far = tlkit.union(tlkit.admin1("RUS", ["Tuva"]), ru.intersection(tlkit.box(140, 45, 146, 50)), tlkit.admin1("UKR", ["Transcarpathia"]))  # (not yet Soviet; southern Sakhalin was Japan's)
-    FIN, ROM, GER = 1194, 799, 975
+    FIN, ROM = 1194, 799
     su = lambda *q: cut(whole, gain_e, gain_l, kal, *q)
     pol21, pol = cut(interwar.poland(1921), ours), tlkit.union(cut(interwar.poland(), ours), vilna)
     su21, su38 = su(far, pol21, s(1938, ROM), s(1939, FIN)), su(far, pol, s(1938, ROM), s(1939, FIN))
-    # (Cliopatria's Germany has stray bits in it: Lakes Ladoga and Onega, and islands of Greece, Sweden and Italy before it held any)
-    stray = [tlkit.box(29.5, 59.5, 36.6, 63.6), tlkit.box(18.2, 58.8, 19.4, 59.8)]
-    early = stray + [tlkit.box(20, 34, 30, 41.6), tlkit.box(8, 41, 12, 43.3)]
-    clean = lambda g, boxes: tlkit.union(*[p for p in g.geoms if not any(b.contains(p) for b in boxes)])
+    held, theirs = (lambda y: cut(wartime.nazi(y), ours)), (lambda y: cut(wartime.soviet(y), ours))
     ger38 = tlkit.union(cut(interwar.germany39(), ours), memel)  # (March 1939: with Austria and the Czech lands)
-    bial = tlkit.polygonal(tlkit.polity(1494, 1940).intersection(tlkit.country("POL")))  # (Białystok's land, Soviet from 1939 to 1941: in Poland today)
-    vistula = tlkit.polygonal(tlkit.country("POL").intersection(shapely.Polygon([(13, 48), (21.4, 48), (21.5, 50.4), (21.9, 50.7), (21.75, 51.4), (21.1, 52.2), (20.9, 52.6), (20.9, 53.6), (22.9, 53.95), (22.9, 55), (13, 55)])))  # (what Germany still held late in 1944)
-    su39 = tlkit.union(su(far, s(1938, ROM), s(1939, FIN), clean(s(1940, GER), early)), bial)
-    ger39 = tlkit.union(ger38, cut(pol, su39, vilna))
-    su40 = tlkit.union(su(far, s(1940, FIN), clean(s(1940, GER), early)), bial)
-    ger40, ger42 = tlkit.union(cut(clean(s(1940, GER), early), bial), kal, memel), tlkit.union(clean(s(1942, GER), stray), kal, memel)
-    su42 = su(far, ger42, s(1942, FIN), s(1942, ROM))
+    town = memel.intersection(shapely.Point(21.14, 55.7).buffer(0.14))  # (Klaipėda itself, besieged from October 1944 to January 1945)
+    ger44 = tlkit.union(held(1944.86), town)
+    su39, su40, su42 = theirs(1939), theirs(1940), theirs(1941)
+    ger39, ger40, ger42 = (tlkit.union(held(y), kal, memel) for y in (1939, 1940, 1941))
     all_su = tlkit.union(whole, kal, gain_e, gain_l)
+    later = tlkit.union(ru.intersection(tlkit.box(140, 45, 146, 50)), ru.intersection(tlkit.box(145, 43, 156.6, 51)), tlkit.admin1("UKR", ["Transcarpathia"]))  # (southern Sakhalin, the Kurils and Transcarpathia: from the summer of 1945)
     return cells([
         (1918.0, {"occ18": three}),
         (1918.88, {"est": ee, "lva": lv, "ltu": lt}),
@@ -123,9 +123,11 @@ def pieces():
         (1939.22, {"est": e20, "lva": l20, "ltu": lt20, "pol": pol, "su": su38, "ger": ger38}),
         (1939.82, {"est": e20, "lva": l20, "ltu": tlkit.union(lt20, vil39), "su": tlkit.union(su39, cut(vilna, vil39)), "ger": ger39}),
         (1940.6, {"annexed": tlkit.union(three, gain_e, gain_l), "su": su40, "ger": ger40}),
+        (1941.4, {"annexed": tlkit.union(three, gain_e, gain_l), "su": su40, "ger": tlkit.union(ger40, cut(ger42, su40, whole))}),  # (with what it took in Yugoslavia and Greece in April and May)
         (1941.6, {"occ41": tlkit.union(three, gain_e, gain_l), "ger": ger42, "su": su42}),
-        (1944.85, {"occ41": lv.intersection(COURLAND), "annexed": three, "ger": tlkit.union(ger38, vistula), "su": cut(all_su, kal)}),
-        (1945.4, {"annexed": tlkit.union(three, memel), "su": all_su}),
+        (1944.85, {"occ41": lv.intersection(COURLAND), "ger": ger44, "annexed": tlkit.union(three, memel), "su": cut(all_su, ger44, later)}),
+        (1945.4, {"annexed": tlkit.union(three, memel), "su": cut(all_su, later)}),
+        (1946, {"annexed": tlkit.union(three, memel), "su": all_su}),
         (1990.2, {"declared": tlkit.union(three, memel), "su": all_su}),
         (1991.68, {"est": ee, "lva": lv, "ltu": tlkit.union(lt, memel), "su": all_su}),
     ], HOLDERS, tol=0.03, tiny=0.08)

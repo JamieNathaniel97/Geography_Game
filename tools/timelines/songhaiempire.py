@@ -26,11 +26,15 @@ HOLDERS = {
 }
 
 
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "bijagos plazas"}  # (nobody's here: the islands were never Mali's, nor Ceuta and Melilla the Saadis')
+
+
 @functools.cache
 def pieces():
     p = lambda y: {"songhai": states((1341, y)), "mali": states((907, y))}
     dendi = shapely.Point(2.9, 12.6).buffer(1.2)  # (roughly where it was)
-    return cells([(1464, {**p(1465), "mali": tlkit.polygonal(states((907, 1465)).difference(tlkit.box(-4.6, 15.4, 0, 19)))}), (1468.5, p(1470)), (1475, p(1490)), (1493.3, p(1500)), (1549, p(1590)),
+    return cells([(1464, {**p(1465), "mali": tlkit.polygonal(states((907, 1465)).difference(tlkit.box(-4.6, 15.4, 0, 19)))}), (1468.5, p(1470)), (1475, p(1490)), (1493.3, p(1500)), (1549, p(1549)),
                   (1591.3, {"songhai": dendi, "morocco": states((1269, 1595))})], HOLDERS, tol=0.05)
 
 

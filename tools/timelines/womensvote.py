@@ -43,7 +43,7 @@ ISO = {
          SSD=1964, PNG=1964, BWA=1965, LSO=1965, COD=1967, KIR=1967, TUV=1967, SWZ=1968, NRU=1968, AND=1970, YEM=1970, CHE=1971, JOR=(1955, 1974), SLB=1974, AGO=1975, CPV=1975, MOZ=1975, STP=1975, VUT=1975, TLS=1976, GNB=1977,
          ZWE=(1919, 1978), MHL=1979, FSM=1979, PLW=1979, IRQ=1980, LIE=1984, CAF=1986, NAM=1989, WSM=1990, PSE=1996, QAT=1997, BHR=2002, OMN=2003, KWT=2005, ARE=2006, SAU=2015),
     "AFG": [(1919, 1929, "all"), (1964, 1996, "all"), (2001, 2021, "all")], "ERI": [(1955, 1993, "all")], "ESP": [(1931, 1939, "all"), (1977, None, "all")],
-    "T-304": [(1948, None, "all")], "T-344": [(1949, None, "all")], "T-France overseas": [(1944, None, "all")],
+    "T-248": [(1906, None, "all")], "T-304": [(1948, None, "all")], "T-344": [(1949, None, "all")], "T-France overseas": [(1944, None, "all")],
 }
 
 

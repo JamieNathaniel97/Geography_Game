@@ -8,6 +8,8 @@ Facts: English Wikipedia, in my own words: "Vijayanagara Empire" (founded by Har
 """
 import functools
 
+import shapely
+
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -26,15 +28,26 @@ HOLDERS = {
 }
 
 
+# (Bombay: Gujarat's, and Portugal's from 1534)
+ISLANDS = {(72.75, 18.85, 73.0, 19.3): None}
+
+
 @functools.cache
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
+    A = lambda *n: tlkit.admin1("IND", list(n))
+    cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q).buffer(0.03)))
+    # (Kerala's kings obeyed it only in the 1400s; Hyderabad's land was the Bahmani sultans' and Golconda's; and the kings of Odisha held the coast north of Nellore until 1514-1516)
+    KERALA, TELANGANA = A("Kerala"), A("Telangana")
+    COAST = tlkit.polygonal(A("Andhra Pradesh").intersection(shapely.Polygon([(79.0, 14.0), (79.0, 15.6), (78.9, 16.4), (79.2, 16.9), (85.5, 20.0), (85.5, 15.0), (80.6, 14.0)])))
+    five = lambda y: tlkit.union(s(y, 128, 485, 54, 127, 114), TELANGANA)
     return cells([
-        (1336, {"vijaya": s(1346, 1519)}),
-        (1378, {"vijaya": s(1378, 1519), "sultans": s(1378, 100)}),
-        (1450, {"vijaya": s(1452, 1519), "sultans": s(1452, 100)}),
-        (1509, {"vijaya": s(1519, 1519), "sultans": s(1521, 128, 485, 54, 127, 114)}),
-        (1565, {"vijaya": s(1568, 1519), "sultans": s(1568, 128, 485, 54, 127, 114), "nayaks": s(1568, 973, 974)}),
+        (1336, {"vijaya": shapely.Point(76.4, 15.3).buffer(1.1)}),  # (round its new city; the far south was a sultanate's until the 1370s)
+        (1378, {"vijaya": cut(s(1378, 1519), KERALA), "sultans": s(1378, 100)}),
+        (1450, {"vijaya": cut(s(1452, 1519), TELANGANA), "sultans": tlkit.union(s(1452, 100), TELANGANA)}),
+        (1509, {"vijaya": cut(s(1519, 1519), KERALA, TELANGANA, COAST), "sultans": cut(five(1521), COAST)}),
+        (1516, {"vijaya": cut(s(1519, 1519), KERALA, TELANGANA), "sultans": five(1521)}),
+        (1565, {"vijaya": cut(s(1568, 1519), KERALA), "sultans": s(1568, 128, 485, 54, 127, 114), "nayaks": s(1568, 973, 974)}),
         (1646, {"sultans": s(1660, 128, 485), "nayaks": s(1660, 973, 974)}),
     ], HOLDERS)
 

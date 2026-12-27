@@ -60,7 +60,7 @@ def _c(*a3):
 @functools.cache
 def _at(y):
     """Africa at y (a decimal), by holder"""
-    africa = land(AFRICA)
+    africa = tlkit.union(land(AFRICA), tlkit.polygonal(tlkit.country("T-France overseas").intersection(tlkit.box(40, -25, 60, -10))))  # (with Réunion and Mayotte)
     of = lambda *nos: tlkit.union(*[g for g in (tlkit.polity(n, int(y)) for n in nos) if not g.is_empty])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
     H = {k: tlkit.polygonal(held(k, y).intersection(africa)) for k in POWERS}
@@ -83,6 +83,10 @@ def _at(y):
     if states_:
         H["african"] = cut(tlkit.polygonal(tlkit.union(*states_).intersection(africa)), *taken)
     return {k: v for k, v in H.items() if not v.is_empty}
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+ISLES = {"sets": "zanzibar bioko sherbro plazas", "zanzibar": "african", "britain": "britain", "spain": "spain"}
 
 
 @functools.cache

@@ -14,7 +14,7 @@ lower Amur) and in 1800 (in Kazakhstan and Kyrgyzstan: the land near Lake Balkha
 the Shun in 1644, the Taiping in 1853, the land Japan occupied in 1938 (as Japan's story draws it, timelines.japan),
 Manchukuo (the same), the Communists' land in 1948 and the East Turkestan Republic in 1946. All approximate; each
 moment's regions split China proper, Inner Mongolia or Xinjiang only while it lasts, so that each holder's land is drawn
-once (two layers on top of each other mix their colours).
+once (two layers on top of each other mix their colours). What the source gets wrong is put right in tools/chinalands.py.
 
 Disputed land follows the app's world map (de facto control): Aksai Chin is drawn with China, Arunachal Pradesh with
 India. Taiwan's holder is "Taiwan (the Republic of China)" from 1949, with the app's dispute wording
@@ -52,6 +52,7 @@ import functools
 import shapely
 
 import tlkit
+import chinalands
 from timelines import japan
 
 P = functools.partial(tlkit.piece, clip="110")  # (the time machine's 1:110m land: enough for the mainland)
@@ -65,7 +66,7 @@ GROUP = "country"
 SUBJECTS = ["CHN"]
 KINMEN = tlkit.box(118.0, 24.2, 118.6, 24.7)  # (islands off Fujian that stayed the Republic of China's; never ceded to Japan)
 # Zhoushan fell to the People's Republic only in May 1950 (tools/storycoast.py would go by the nearest coast)
-ISLANDS = {(121.8, 29.5, 123.3, 31.0): ["ming44", "proper", "qing53", "occ38", "roc48", "roc49"], (118.0, 24.2, 118.6, 24.7): "kinmen",
+ISLANDS = {(121.8, 29.5, 123.3, 31.0): ["ming44", "proper", "qing53", "free38", "occ39", "occ44", "roc48", "roc49"], (118.0, 24.2, 118.6, 24.7): "kinmen",
            (119.8, 25.9, 120.6, 26.5): "kinmen"}
 MIN, MAX = 1644, 1999
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
@@ -128,7 +129,7 @@ HOLDERS = {
 
 # the moments' dates as fractions of a year (the time machine shows the whole year: a moment can fall within one)
 BEIJING44, SHUN_END, CONQUEST, ZEELANDIA, PENGHU = 1644.43, 1645.4, 1662.45, 1662.08, 1683.7
-DOLON_NOR, LHASA, KOKONOR, TUVA, DZUNGARS = 1691.35, 1720.75, 1724.3, 1757.6, 1759.5
+DOLON_NOR, HAMI, LHASA, KOKONOR, TUVA, DZUNGARS = 1691.35, 1696.8, 1720.75, 1724.3, 1757.6, 1759.5
 NANKING, TAIPING, AIGUN, KOWLOON, PEKING, TAIPING_END = 1842.66, 1853.2, 1858.4, 1860.81, 1860.87, 1864.55
 XJ_REVOLT, TARBAGATAI, ILI_REVOLT, ILI_RUSSIA, XJ_BACK, ILI_BACK = 1864.5, 1864.77, 1866.2, 1871.5, 1877.95, 1883.2
 SHIMONOSEKI, LEASES, NEW_TERRITORIES, BOXERS, PORTSMOUTH = 1895.3, 1898.22, 1898.5, 1900.75, 1905.68
@@ -182,13 +183,14 @@ def lands():
     q1800 = tlkit.polity(1155, 1800)
     balkhash = q1800.intersection(tlkit.union(tlkit.country("KAZ"), tlkit.country("KGZ")))
     tibet = adm("Xizang")
+    xining, hami = tlkit.polygonal(chinalands.xining().difference(proper)), chinalands.hami()  # (the Ming's to the end; the Qing's from 1696, long before the rest of Xinjiang)
     # (bits of the world map's China that Natural Earth's provinces leave out, on Tibet's border with India: Tibet's)
     rest = tlkit.country("CHN").difference(tlkit.union(proper, manchuria, kwantung, adm("Inner Mongol"), adm("Hainan"), tibet, adm("Qinghai"), xj, hk, mo).buffer(0.005))
     tibet = tlkit.union(tibet, rest.intersection(box(78.0, 26.0, 100.0, 37.0)))
     return {
         "proper": proper, "manchuria": manchuria, "kwantung": kwantung, "innermongolia": adm("Inner Mongol").difference(manchuria),
-        "hainan": adm("Hainan"), "taiwan": tlkit.country("TWN").difference(KINMEN), "kinmen": tlkit.country("TWN").intersection(KINMEN), "tibet": tibet, "qinghai": adm("Qinghai"),
-        "xinjiang": xj.difference(ili.buffer(0.005)), "ili": ili, "mongolia": tlkit.country("MNG"), "tuva": tuva,
+        "hainan": adm("Hainan"), "taiwan": tlkit.country("TWN").difference(KINMEN), "kinmen": tlkit.country("TWN").intersection(KINMEN), "tibet": tibet, "xining": xining, "qinghai": adm("Qinghai").difference(xining.buffer(0.005)),
+        "xinjiang": xj.difference(tlkit.union(ili, hami).buffer(0.005)), "hami": hami, "ili": ili, "mongolia": tlkit.country("MNG"), "tuva": tuva,
         "amur": outer.difference(ussuri.buffer(0.005)), "ussuri": ussuri, "balkhash": balkhash,
         "hk-island": island, "kowloon": kowloon, "newterr": hk.difference(tlkit.union(island, kowloon).buffer(0.002)),
         "macau": mo,
@@ -233,7 +235,7 @@ def moments():
     bj = adm("Beijing", "Tianjin", "Hebei").intersection(proper)
     shun = tlkit.polity(1320, 1644).intersection(proper).difference(bj.buffer(0.005))
     taiping = tlkit.polity(1439, 1853).intersection(proper)
-    occ = japan.occupied(1938).intersection(tlkit.union(proper, im))
+    occ, occ39, occ44 = (tlkit.polygonal(japan.front(y).intersection(tlkit.union(proper, im))) for y in (1937.95, 1941.4, 1944.9))
     c48 = tlkit.polity(208, 1948)
     cpc48 = c48.intersection(tlkit.union(proper, im))
     xj_all = tlkit.union(L["xinjiang"], L["ili"])
@@ -243,7 +245,8 @@ def moments():
     return {
         "bj44": bj, "shun44": shun, "ming44": gap(gap(proper, bj), shun),
         "taiping": taiping, "qing53": gap(proper, taiping),
-        "occ38": occ, "free38": gap(proper, occ), "im38": gap(im, occ),
+        "occ38": occ, "free38": gap(proper, occ), "im38": gap(im, tlkit.union(occ, occ39, occ44)),
+        "occ39": occ39, "free39": gap(proper, occ39), "occ44": occ44, "free44": gap(proper, occ44),
         "cpc48": cpc48, "roc48": gap(proper, c48), "im48": gap(im, c48),
         "etr": etr, "xj45": gap(xj_all, etr),
         "roc49": roc49, "prc49": gap(proper, roc49),
@@ -265,8 +268,9 @@ def pieces():
         P("ming44", "The south and west", M["ming44"], [(MIN, CONQUEST, "ming")], tol=0.03),
         P("taiping", "The lower Yangtze", M["taiping"], [(TAIPING, TAIPING_END, "taiping")], tol=0.03),
         P("qing53", "China proper", M["qing53"], [(TAIPING, TAIPING_END, "qing")], tol=0.03),
-        P("occ38", "Occupied China", M["occ38"], [(WAR, SURRENDER, "jocc")], tol=0.03),
-        P("free38", "Unoccupied China", M["free38"], [(WAR, SURRENDER, "roc")], tol=0.03),
+        # (from October 1938 with Wuhan and Guangzhou; in 1944 Japan won the railways from the Yellow River to Vietnam)
+        *[p for y, a, b in (("38", WAR, 1938.82), ("39", 1938.82, 1944.5), ("44", 1944.5, SURRENDER))
+          for p in (P("occ" + y, "Occupied China", M["occ" + y], [(a, b, "jocc")], tol=0.03), P("free" + y, "Unoccupied China", M["free" + y], [(a, b, "roc")], tol=0.03))],
         P("im38", "Inner Mongolia", M["im38"], [(WAR, SURRENDER, "roc")], tol=0.03),
         P("cpc48", "Communist-held China", M["cpc48"], [(CIVIL_WAR, PRC, "cpc")], tol=0.03),
         P("roc48", "Nationalist-held China", M["roc48"], [(CIVIL_WAR, PRC, "roc")], tol=0.03),
@@ -297,6 +301,8 @@ def pieces():
            (XJ_PRC, None, "prc")], tol=0.02),
         P("etr", "Ili, Tarbagatai and Altai", M["etr"], [(ETR, XJ_PRC, "etr")], tol=0.03),
         P("xj45", "Xinjiang", M["xj45"], [(ETR, XJ_PRC, "roc")], tol=0.03),
+        P("xining", "Xining", L["xining"], [(MIN, SHUN_END, "ming"), (SHUN_END, REPUBLIC, "qing"), (REPUBLIC, QH_PRC, "roc"), (QH_PRC, None, "prc")], tol=0.03),
+        P("hami", "Hami", L["hami"], [(HAMI, REPUBLIC, "qing"), (REPUBLIC, XJ_PRC, "roc"), (XJ_PRC, None, "prc")], tol=0.03),
         P("qinghai", "Qinghai (Kokonor)", L["qinghai"], [(KOKONOR, REPUBLIC, "qing"), (REPUBLIC, QH_PRC, "roc"), (QH_PRC, None, "prc")], tol=0.03,
           from_="Kokonor, ruled by Khoshut Mongol princes."),
         P("tibet", "Tibet", L["tibet"], [(LHASA, REPUBLIC, "qingtibet"), (REPUBLIC, TIBET51, "tibet"), (TIBET51, None, "prc")], tol=0.03,

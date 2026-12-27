@@ -31,7 +31,7 @@ def _in(y, codes, euro=None):
 
 ISO = merge(
     _in(1952.56, "FRA ITA BEL NLD LUX", 2002), _in(1973, "IRL", 2002), _in(1973, "DNK"), {"GBR": [(1973, 2020.085, "member"), (2020.085, None, "left")], "T-304": [(1973, 1985.08, "member"), (1985.08, None, "left")]},
-    _in(1981, "GRC", 2002), _in(1986, "ESP PRT", 2002), _in(1995, "AUT FIN", 2002), _in(1995, "SWE"),
+    _in(1981, "GRC", 2002), _in(1986, "ESP PRT", 2002), _in(1995, "AUT FIN T-248", 2002), _in(1995, "SWE"),
     _in(2004.33, "POL CZE HUN"), _in(2004.33, "SVN", 2007), _in(2004.33, "CYP MLT", 2008), _in(2004.33, "SVK", 2009), _in(2004.33, "EST", 2011), _in(2004.33, "LVA", 2014), _in(2004.33, "LTU", 2015),
     _in(2007, "ROU BGR"), _in(2013.5, "HRV", 2023),
 )

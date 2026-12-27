@@ -247,6 +247,10 @@ PAN_LAND = ("Under Spain to 1821; with Gran Colombia, New Granada and Colombia 1
             "in 1830 and 1831, and in 1840–1841); independent since 1903")
 
 
+# (Margarita, free from 1816, with Guayana; San Andrés and Providencia, far off, which joined Gran Colombia in June 1822)
+ISLANDS = {(-64.5, 10.7, -63.7, 11.2): ["guayana", "venezuela"], (-81.9, 12.3, -81.2, 13.5): ["coast", "newgranada", "ngrest", "colombia", "s_bol"]}
+
+
 def pieces():
     L = lands()
     big = dict(tol=0.03)

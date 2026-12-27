@@ -1,13 +1,14 @@
 """The Tang dynasty, 618–907 (Timelines.md, "C. Empire stories"): a story on the time machine's map.
 
 Shapes: Cliopatria's Tang (state 1444; for 618 only today's Shaanxi, Shanxi and Sichuan, as rivals still held the rest), with Goguryeo's land (483) added for
-668, which its Tang shape lacks, the Tibetan Empire (1464) and the Later Liang (854).
+668, which its Tang shape lacks, the Tibetan Empire (1464) and the Later Liang (854). What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Tang dynasty", "Emperor Taizong of Tang" (the Xuanwu Gate, 626; the Eastern Turks, 630), "Tang campaigns
 against the Western Turks" (657), "Wu Zetian" (690–705), "Battle of Talas" (751), "An Lushan rebellion" (755–763), "Huang Chao" (881).
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -27,13 +28,16 @@ HOLDERS = {
 }
 
 
+ISLANDS = {(126.0, 33.0, 127.1, 33.7): None}  # (Jeju, a kingdom of its own)
+
+
 @functools.cache
 def pieces():
-    t = lambda y: states((1444, y))
-    both = lambda y: {"tang": t(y), "tibet": states((1464, y))}
+    # (Korea was the Tang's only from 660 to 676; the north of Mongolia, only from 646; and its garrisons in the far west held out, cut off, until about 790)
+    t, tibet = chinalands.tang, chinalands.tibet
     return cells([
-        (618, {"tang": tlkit.polygonal(t(626).intersection(tlkit.admin1("CHN", ["Shaanxi", "Shanxi", "Sichuan", "Chongqing"])))}), (626, {"tang": t(626)}), (640, {"tang": t(640)}), (657, {"tang": t(661)}),
-        (668.8, {"tang": tlkit.union(t(669), states((483, 667)))}), (690.8, {"tang": t(700)}), (750, {"tang": t(750)}), (763.8, both(790)),
+        (618, {"tang": tlkit.polygonal(t(626).intersection(tlkit.admin1("CHN", ["Shaanxi", "Shanxi", "Sichuan", "Chongqing"])))}), (626, {"tang": t(626)}), (640, {"tang": tlkit.polygonal(t(640).difference(tlkit.country("MNG")))}), (657, {"tang": tlkit.polygonal(t(661).difference(chinalands.korea().buffer(0.15)))}),
+        (668.8, {"tang": tlkit.union(t(669), states((483, 667)))}), (690.8, {"tang": t(690)}), (750, {"tang": t(750)}), (763.8, {"tang": t(763), "tibet": tibet(763)}), (776, {"tang": t(779), "tibet": tibet(779)}), (790, {"tang": t(790), "tibet": tibet(790)}), (849, {"tang": t(850)}),
         (881, {"tang": t(880)}), (907.4, {"liang": states((854, 911))}),
     ], HOLDERS, tol=0.05)
 
@@ -57,7 +61,7 @@ STOPS = [
     stop(750, "Chang'an, with up to a million people, is one of the world's largest cities. It is the age of the poets Li Bai and Du Fu.", V_ALL,
          [("capital", *CHANGAN, "Chang'an")]),
     stop(751.6, "An Arab army beats the Tang at Talas in 751.", V_ALL, [battle("Battle of Talas", "Talas")]),
-    stop(763.8, "General An Lushan's rebellion (755–763) costs millions of lives. The troops leave the west, and Tibet takes it.", V_ALL,
+    stop(790.5, "General An Lushan's rebellion (755–763) costs millions of lives. The troops leave the west, and by about 790 Tibet has it.", V_ALL,
          [("battle", *CHANGAN, "Chang'an")]),
     stop(881, "Drought, taxes and salt smugglers' gangs feed a huge revolt. Its leader, Huang Chao, takes Chang'an in January 881.", V_CH,
          [("battle", *CHANGAN, "Chang'an")]),

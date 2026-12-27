@@ -6,7 +6,9 @@ the surrender (a white flag); the occupation; Okinawa and the Ogasawara Islands 
 Shapes: Japan's own islands, Korea, Taiwan, Sakhalin and the Kurils from the world map (Natural Earth, 1:50m, with
 Japan's prefectures from Natural Earth's 1:10m provinces); the Kwantung Leased Territory a box on the tip of the Liaodong
 peninsula; Manchukuo, and the land Japan occupied 1937–1945, from Cliopatria's Empire of Japan (391) less Japan's own
-lands and colonies; French Indochina from Cliopatria (451). All approximate. Japan's islands are cut to the 1:50m land
+lands and colonies, with the towns on China's front and coast as they fell (HELD and ADDED below, which the source gives
+Japan all at once or leaves out: "Battle of Xuzhou", "Battle of Wuhan", "Battle of Nanchang", "Battle of Zaoyang–Yichang", "Operation Ichi-Go",
+"Second Guangxi campaign", "Amoy Operation", "Swatow Operation", "Zhoushan", "Wenzhou", "Fuzhou", "Guangzhouwan", "Guadalcanal campaign", "Matsu Islands", "Kinmen", "Japanese occupation of Nauru"); French Indochina from Cliopatria (451). All approximate. Japan's islands are cut to the 1:50m land
 (the 1:110m land the time machine draws has no Okinawa, Ogasawara, northern Kurils or Pacific islands).
 
 Facts checked against Wikipedia, 2026-12-19: the bombings killed 150,000 to 246,000 people, most of them civilians
@@ -32,12 +34,13 @@ KIND = "story"
 MAP = "world"
 GROUP = "country"
 SUBJECTS = ["JPN"]
-# islands (tools/storycoast.py would go by the nearest coast, or leave them): Kinmen, occupied in 1937; the Andamans and
-# Nicobars, held to the end; Guam, New Georgia and the Gilberts, retaken before the "occ1944" lands
-_OCC = ["occ1942", "occ1944", "occ1945"]
-ISLANDS = {(118.0, 24.2, 118.6, 24.7): ["occ1938", "occ1941", *_OCC], (119.8, 25.9, 120.6, 26.5): ["occ1938", "occ1941", *_OCC],
-           (92.0, 6.5, 94.5, 14.5): _OCC, (144.5, 13.2, 145.0, 13.7): "occ1942", (156.4, -9.0, 158.4, -7.6): "occ1942",
-           (166.8, -0.6, 167.0, -0.4): _OCC, (128.1, 1.9, 128.8, 2.8): "occ1942", (172.5, 0.5, 173.6, 3.4): "occ1942"}
+# islands (tools/storycoast.py would go by the nearest coast, or leave them), with fronts()'s pieces: Kinmen and the Matsu
+# Islands, occupied in 1937, and Xiamen, in May 1938; Zhoushan, June 1939; the Andamans and Nicobars, held to the end; Nauru, from late August 1942;
+# Guam, New Georgia, Morotai and the Gilberts, lost by "front1944" or soon after
+_FROM = lambda y: [f"front{a}" for a in (1937, 1938, 1942, 1944, 1945) if a >= y]
+ISLANDS = {(113.5, 22.05, 113.62, 22.25): None, (118.0, 24.2, 118.2, 24.7): _FROM(1938), (118.2, 24.2, 118.6, 24.7): _FROM(1937), (119.8, 25.9, 120.6, 26.5): _FROM(1937), (121.8, 29.5, 123.3, 31.0): _FROM(1938),
+           (92.0, 6.5, 94.5, 14.5): _FROM(1942), (166.8, -0.6, 167.0, -0.4): _FROM(1944), (144.5, 13.2, 145.0, 13.7): "front1942",
+           (156.4, -9.0, 158.4, -7.6): "front1942", (128.1, 1.9, 128.8, 2.8): "front1942", (172.5, 0.5, 173.6, 3.4): "front1942"}
 STRIPS = True  # (Cliopatria's occupied lands leave strips of coast: tools/storycoast.py)
 MIN, MAX = 1868, 1990
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and Natural Earth; approximate. Flags: Wikimedia Commons."
@@ -122,12 +125,20 @@ def manchukuo():
     return max(g.geoms, key=lambda p: p.area) if hasattr(g, "geoms") else g
 
 
+@functools.cache
+def _beside():
+    """Japan, Korea, Taiwan and the Soviet and Mongolian lands beside them, with the sea along their coasts: none of it was "occupied"
+    (the source's coarser line left a ribbon of that all round Japan's own shore)"""
+    own = tlkit.union(*(tlkit.polygonal(tlkit.country(c).intersection(tlkit.box(87, 20, 180, 62))) for c in ("JPN", "KOR", "PRK", "RUS", "MNG", "TWN")))
+    return tlkit.union(own.buffer(0.02), tlkit.polygonal(own.buffer(0.5, quad_segs=2).difference(tlkit.land().difference(own))))
+
+
 def occupied(year, less=None):
     """What Japan held beyond its own lands and Manchukuo (less: and this). Not the scraps left along the coasts and borders of
     those, where Cliopatria's lines and ours don't quite meet."""
-    near = tlkit.union(*(tlkit.country(c) for c in ("JPN", "KOR", "PRK", "RUS", "MNG"))).buffer(0.02)
-    mk = manchukuo()
+    near, mk = _beside(), manchukuo()
     g = tlkit.polity(391, year)
+    g = tlkit.union(g, tlkit.polygonal(tlkit.country("CHN").intersection(tlkit.box(116.5, 38.8, 118.2, 39.9))))  # (the source has a hole round Tianjin, taken in July 1937)
     if year == 1938:  # (Taiyuan fell in November 1937: the source's line of 1938 stops just short of it)
         g = tlkit.union(g, tlkit.polygonal(tlkit.polity(391, 1942).intersection(tlkit.box(111.9, 37.3, 115, 38.7))))
     g = g.difference(formal()).difference(mk.buffer(0.02)).difference(near)
@@ -136,9 +147,82 @@ def occupied(year, less=None):
     return shapely.union_all([p for p in getattr(g, "geoms", [g]) if p.area > 0.05 or not p.intersects(beside)])
 
 
+def _line(w, *pts):
+    """The land along a railway or road, `w` degrees each side"""
+    return shapely.LineString(pts).buffer(w, quad_segs=2)
+
+
+# Cliopatria's front in China moves only five times: the shape for a year stands from each of these dates
+ROWS = [(1937.5, 1938), (1938.82, 1941), (1942, 1943), (1944.5, 1944), (1945.1, 1945)]
+# ...so what fell apart from that: what it gives Japan all at once, cut out but between these dates,
+_SOUTH, END = [(118.2, 26.4), (123.9, 26.4)], 9999
+_WENZHOU = shapely.Polygon([(118.2, 29.2), (120.0, 29.2), (121.0, 29.3), (122.0, 28.95), (123.9, 28.95), *_SOUTH[::-1]])
+_KINMEN = tlkit.box(118.2, 24.36, 118.5, 24.55)
+HELD = [("Ningbo", shapely.Polygon([(118.2, 29.4), (119.6, 29.95), (120.25, 30.2), (120.9, 30.42), (122.0, 30.6), (123.9, 30.6), *_SOUTH[::-1]]).difference(_WENZHOU), 1941.3, END),
+        ("Wenzhou", _WENZHOU, 1944.69, 1945.46),  # (and for a few weeks in 1941 and 1942)
+        ("Fuzhou", tlkit.box(118.9, 25.2, 120.6, 26.4), 1944.76, 1945.38),  # (and from April to September 1941)
+        ("Shantou", tlkit.box(116.0, 22.3, 117.5, 23.8), 1939.47, END),
+        ("Xiamen", tlkit.box(117.6, 23.8, 118.6, 24.75).difference(_KINMEN), 1938.36, END),
+        ("Quanzhou", tlkit.box(118.6, 23.8, 119.4, 25.2).union(tlkit.box(117.6, 24.75, 119.4, 25.2)), END, END),  # (never)
+        ("Xuzhou, Kaifeng and Hefei", shapely.Polygon([(112.5, 34.95), (114.4, 35.0), (115.3, 35.5), (116.5, 35.4), (117.3, 35.0), (119.6, 35.0), (119.8, 33.2), (118.6, 32.6), (117.9, 32.1),
+                                                       (117.7, 31.3), (117.9, 30.4), (116.0, 29.0), (112.5, 29.0)]), 1938.38, END),
+        ("Zhengzhou", tlkit.box(112.0, 33.0, 113.95, 34.92), 1944.3, END),
+        ("Nanning", tlkit.box(106.5, 21.4, 109.1, 23.9), 1944.87, 1945.41),  # (and from November 1939 to October 1940)
+        ("Guadalcanal", tlkit.box(159.5, -10.0, 160.9, -9.2), 1942.4, 1943.11)]
+# ...and what it leaves out
+ADDED = [("Kinmen", _KINMEN, 1937.82, END),
+         ("Handan and Anyang", tlkit.box(113.6, 35.8, 115.6, 38.2).intersection(tlkit.polity(391, 1942)), 1937.84, END),
+         ("Shangqiu", _line(0.25, (117.2, 34.27), (115.65, 34.41), (114.35, 34.8)), 1938.43, END),
+         ("Xinyang", _line(0.3, (114.3, 30.6), (114.07, 32.2)), 1938.82, END),
+         ("Yueyang", _line(0.3, (114.3, 30.6), (113.9, 29.9), (113.1, 29.37)), 1938.86, END),
+         ("Nanchang", _line(0.3, (116.0, 29.7), (115.86, 28.65)), 1939.24, END),
+         ("Yichang", _line(0.3, (114.0, 30.7), (112.6, 30.9), (112.24, 30.31), (111.35, 30.7)), 1940.45, END),
+         ("Xiamen", shapely.Point(118.1, 24.5).buffer(0.2, quad_segs=2), 1938.36, END),
+         ("Zhanjiang", tlkit.box(110.0, 20.7, 110.9, 21.5).intersection(tlkit.country("CHN")), 1943.13, END),  # (France's Guangzhouwan)
+         ("Luoyang", _line(0.22, (113.9, 34.8), (112.4, 34.62)), 1944.4, END),
+         ("Fuzhou", shapely.Point(119.3, 26.05).buffer(0.35, quad_segs=2), 1944.76, 1945.38),
+         ("Guilin", _line(0.22, (112.6, 26.9), (111.6, 26.2), (110.29, 25.27)), 1944.87, 1945.57),
+         ("Liuzhou", _line(0.22, (110.29, 25.27), (109.41, 24.33)), 1944.87, 1945.5),
+         ("Nanning", _line(0.22, (109.41, 24.33), (108.9, 23.2), (108.32, 22.82)), 1944.9, 1945.41),
+         ("Shaoguan", _line(0.22, (112.6, 26.9), (113.0, 25.8), (113.6, 24.8), (113.3, 23.4)), 1945.08, END)]
+
+
+@functools.lru_cache(maxsize=None)
+def _row(year, less=None):
+    return occupied(year, less)
+
+
+def front(y, less=None):
+    """What Japan held beyond its own lands and Manchukuo at a date, with each stretch as it fell"""
+    g = _row([r for a, r in ROWS if a <= max(y, 1937.5)][-1], less)
+    g = tlkit.union(g, *[tlkit.polygonal(s.difference(less)) if less is not None else s for _, s, a, b in ADDED if a <= y < b])
+    return tlkit.polygonal(g.difference(tlkit.union(*[s for _, s, a, b in HELD if not a <= y < b])))
+
+
+def fronts(less):
+    """[(id, name, shape, from, to)]: the front as pieces that don't overlap: for each of ROWS' dates, what Japan held until the next one ("front1937"...), and each stretch that it won or lost in between"""
+    out = []
+    for k, (a, _) in enumerate(ROWS):
+        b, now = ROWS[k + 1][0] if k + 1 < len(ROWS) else SURRENDER, less if k else None
+        when = [a, *sorted({d for _, _, x, z in HELD + ADDED for d in (x, z) if a < d < b})]
+        shapes = {d: front(d, now) for d in when}
+        whole = shapes[a]
+        for g in shapes.values():
+            whole = tlkit.polygonal(whole.intersection(g))
+        out.append((f"front{int(a)}", "Occupied China" if b <= 1942 else "Occupied lands", whole, a, b))
+        done = whole
+        for name, s, x, z in ADDED + HELD:
+            if x < b and z > a and (a < x or z < b):
+                got = tlkit.polygonal(tlkit.union(*[g for d, g in shapes.items() if x <= d < z]).intersection(s).difference(done.buffer(0.005)))
+                if got.area > 0.02:
+                    out.append((f"occ{len(out)}", name, got, max(a, x), min(b, z)))
+                    done = tlkit.union(done, got)
+    return out
+
+
 def pieces():
     L = lands()
-    indochina = tlkit.polity(451, 1941).intersection(tlkit.box(99.0, 7.0, 112.0, 25.0))  # (not France's other lands, in the same shape)
+    indochina = tlkit.polygonal(tlkit.polity(451, 1941).intersection(tlkit.box(99.0, 7.0, 112.0, 25.0)).difference(tlkit.box(109.9, 20.6, 111.0, 21.6)))  # (not France's other lands, in the same shape, nor Guangzhouwan)
     out = [
         P50("home", "Honshu, Shikoku and Kyushu", L["home"], japan_then(MEIJI), tol=0.015),
         P50("hokkaido", "Hokkaidō", L["hokkaido"], japan_then(HOKKAIDO), tol=0.015),
@@ -155,15 +239,12 @@ def pieces():
         P50("korea", "Korea", L["korea"], [(1897, ANNEX, "korea")] + lost(ANNEX), tol=0.015),
         P50("mandate", "The South Seas Mandate", L["mandate"], lost(MANDATE), tol=0.005, isl=1),
         P("manchukuo", "Manchuria", manchukuo(), [(MANCHUKUO, SOVIET45, "manchukuo")], tol=0.03),
-        P("occ1938", "Occupied China", occupied(1938), [(1937.5, 1941, "occupied")], tol=0.03),
-        P("occ1941", "Occupied China", occupied(1941, indochina), [(1941, 1942, "occupied")], tol=0.03),
-        P("indochina", "French Indochina", indochina, [(1941, 1945.1, "occupied")], tol=0.03),
-        # (the wartime pieces on the 1:110m land, as the time machine draws: they're shown zoomed out, and the 1:50m
-        # islands of the Indies made them three times the size and slow to draw)
-        P("occ1942", "Occupied lands", occupied(1943, indochina), [(1942, 1944.5, "occupied")], tol=0.03),
-        P("occ1944", "Occupied lands", occupied(1944, indochina), [(1944.5, 1945.1, "occupied")], tol=0.03),  # (Burma and the Philippines still: retaken from early 1945)
-        P("occ1945", "Occupied lands", occupied(1945), [(1945.1, SURRENDER, "occupied")], tol=0.03),
+        P("indochina", "French Indochina", indochina, [(1941, SURRENDER, "occupied")], tol=0.03),
     ]
+    # (the wartime pieces on the 1:110m land, as the time machine draws: they're shown zoomed out, and the 1:50m
+    # islands of the Indies made them three times the size and slow to draw)
+    for pid, name, g, a, b in fronts(indochina):
+        out.append(P(pid, name, g, [(a, b, "occupied")], tol=0.03))
     return out
 
 

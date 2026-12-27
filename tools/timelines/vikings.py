@@ -8,6 +8,7 @@ Facts: English Wikipedia, in my own words: "Vikings", "Viking expansion", "Lindi
 """
 import functools
 
+import isles as _isles
 import tlkit
 from worldstory import cells, discs, route, states, stop
 
@@ -46,7 +47,8 @@ def pieces():
     home = tlkit.union(_c("DNK"), a1("SWE", "Norrbotten", "Västerbotten", "Jämtland", "Västernorrland"), a1("NOR", "Finnmark", "Troms", "Svalbard", "Bouvet Island"))
     A = tlkit._admin1()
     england = tlkit.polygonal(tlkit.union(*A[A["geonunit"] == "England"].geometry).buffer(0.06))
-    isles = tlkit.polygonal(tlkit.union(tlkit.box(-3.6, 58.7, -0.5, 61), tlkit.box(-7.8, 56.7, -6.0, 58.6), tlkit.box(-7.5, 61.2, -6, 62.6)).intersection(tlkit.land()))
+    isles = tlkit.union(_isles.shape("orkney shetland hebrides"), _c("T-234"))
+    man, channel = _c("T-833"), _c("T-831", "T-832")  # (Man: Norse kings from the 800s; the Channel Islands: Normandy's from 933)
     dublin = discs([(-6.4, 53.4)], 0.5)
     danelaw, normandy = _s(890, 265), _s(925, 316)
     iceland = _c("ISL")
@@ -62,7 +64,8 @@ def pieces():
         (1021, {"home": home, "norse": I(dublin, iceland, normandy, green, vinland, england), "rus": rus(1025)}),
         (1042.5, {"home": home, "norse": I(dublin, iceland, normandy, green), "rus": rus(1050)}),
     ], HOLDERS, tol=0.05, tiny=0.3)
-    return main + [tlkit.piece("isles", "Shetland, Orkney, the Hebrides and the Faroes", isles, [(800, None, "norse")], clip="50", tol=0.01)]
+    return main + [tlkit.piece("isles", "Shetland, Orkney, the Hebrides and the Faroes", isles, [(800, None, "norse")], clip=False, tol=0.01),
+                   tlkit.piece("man", "The Isle of Man", man, [(850, None, "norse")], clip="50", tol=0.01), tlkit.piece("channel", "The Channel Islands", channel, [(933, None, "norse")], clip="50", tol=0.01)]
 
 
 ROUTES = {

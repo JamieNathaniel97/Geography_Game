@@ -8,6 +8,7 @@ republics; a province from 146 BC), "Battle of Chaeronea (338 BC)", "Alexander t
 """
 import functools
 
+import isles
 import tlkit
 from empirestory import CREDIT as _CREDIT, battle, cells, colour, states, stop
 
@@ -23,6 +24,14 @@ HOLDERS = {
     "alexander": {"n": "Alexander's empire", "short": "Alexander's empire", "col": "#6f9fd8", "years": "336–323 BC", "cap": "Pella, Babylon"},
     "rome": {"n": "Roman Republic", "short": "Rome", "col": colour(1256), "cap": "Rome"},
 }
+
+
+# islands that changed hands apart from the mainland near them: tools/isles.py
+# (the League of Corinth's islands, which followed Philip and Alexander; then Rome's: Lesbos, Chios, Samos and Rhodes stayed free cities until after 146 BC)
+ISLES = {"sets": "aegean ionian balearics", "own": {
+    "euboea": [(-338, -197, "macedon"), (-146, None, "rome")], "corfu": [(-229, None, "rome")], "samos": [(-338, -322, "macedon")], "lefkada": [(-168, None, "rome")], "kythira": [(-146, None, "rome")],
+    "sporades": [(-340, -197, "macedon"), (-146, None, "rome")], **isles.all_of("cephalonia zakynthos", (-338, -322, "macedon"), (-189, None, "rome")),
+    **isles.all_of("thasos limnos tinos cyclades", (-338, -322, "macedon"), (-146, None, "rome"))}}
 
 
 @functools.cache

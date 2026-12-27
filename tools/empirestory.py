@@ -14,7 +14,6 @@ import json
 
 import numpy as np
 import shapely
-from shapely.ops import polygonize, unary_union
 
 import tlkit
 
@@ -37,8 +36,78 @@ def year_text(y):
 
 def _faces(shapes):
     """The areas that all the shapes' borders together divide the map into."""
-    lines = unary_union([shapely.set_precision(g, 0.01).boundary for g in shapes])
-    return [p for p in polygonize(lines) if p.area > 1e-9]
+    rims, best = np.array([shapely.set_precision(g, 0.01).boundary for g in shapes], dtype=object), None
+    for grid in (None, 1e-4, 1e-5, 1e-3):
+        areas, *open_ = shapely.polygonize_full(list(shapely.get_parts(shapely.union_all(rims, grid_size=grid))))[:3]
+        loose = sum(g.length for g in open_)
+        if best is None or loose < best[0]:
+            best = loose, [p for p in areas.geoms if p.area > 1e-9]
+        # (where two borders all but touch, joining them can leave a gap, and then two areas are one: Matabeleland had Bechuanaland's history.
+        # A border with the same area on both sides gives that away, and a grid closes it)
+        if not loose:
+            break
+    return best[1]
+
+
+IFNI = shapely.Point(-10.17, 29.38)  # (Spain's until 1969: Cliopatria has it as nobody's)
+
+
+def _elsewhere(strip, back, year):
+    """Whether Cliopatria has a good part of a strip of land, in a year, in the hands of a state that doesn't hold the land behind it"""
+    if strip.distance(IFNI) < 0.15 and 1860 <= year < 1969.5:
+        return True
+    nos, shapes, tree = tlkit.polities(int(np.floor(year)) or 1)
+    behind = {nos[j] for j in tree.query(back, predicate="intersects") if shapes[j].intersection(back).area > 0.4 * back.area}
+    return sum(shapes[j].intersection(strip).area for j in tree.query(strip, predicate="intersects") if nos[j] not in behind) > 0.3 * strip.area
+
+
+def _shore(faces, hist, area, tree, years):
+    """[(face, its new history)] for the strips of shore between two outlines of the same land. Where a moment's shape is finer than
+    another's (today's countries beside Cliopatria's), the land's coarse coast sticks out past it, and that strip would go blank while
+    the land behind it stays held. So a thin strip with nobody's land beyond it, whose history is only the land's behind it cut short,
+    gets that one, but for the moments when somebody else had it (Venice's ports, Qingdao, the far side of a border that moved)."""
+    out = []
+    for i in np.argsort(area):
+        if area[i] > 0.5:
+            break
+        round_ = faces[i].length
+        if 2 * area[i] / round_ > 0.13:  # (its mean width in degrees: Hong Kong's is 0.15, Goa's and Port Arthur's 0.26)
+            continue
+        beside, all_ = {}, 0
+        for j in tree.query(faces[i], predicate="intersects"):
+            n = faces[i].boundary.intersection(faces[j].boundary).length if j != i else 0
+            all_ += n
+            if n and area[j] > area[i] and hist[j] != hist[i] and all(a in ("", b) for a, b in zip(hist[i], hist[j])):
+                beside.setdefault(hist[j], [0, []])
+                beside[hist[j]][0] += n
+                beside[hist[j]][1].append(faces[j])
+        if not beside or all_ > 0.75 * round_:
+            continue
+        h, (n, land) = max(beside.items(), key=lambda kv: kv[1][0])
+        if n > 0.35 * round_:
+            back = tlkit.union(*land).intersection(faces[i].buffer(0.15))
+            h = tuple(b if a or not b or not _elsewhere(faces[i], back, y) else "" for a, b, y in zip(hist[i], h, years))
+            if h != hist[i]:
+                out.append((i, h))
+    return out
+
+
+@functools.cache
+def _ground(clip):
+    """What a story is cut to. "110+": with the small islands of the 1:50m map"""
+    return {"110": tlkit.land110, "110+": tlkit.land110_isles}.get(clip, tlkit.land)()
+
+
+@functools.cache
+def _loose(clip):
+    """The islands of the countries that this coarse land leaves out altogether (Malta, Bahrain, Man, Åland), on the 1:10m coast."""
+    import storycoast
+    P10, C10 = storycoast.ne10()
+    ground = _ground(clip)
+    shapely.prepare(ground)
+    part = [1 if storycoast.km2(p) > 3e4 else shapely.intersection(p, ground).area / p.area for p in P10]
+    has = {C10[k] for k, a in enumerate(part) if a > 0.5}
+    return [tlkit.polygonal(shapely.difference(P10[k], ground)) if part[k] else P10[k] for k in range(len(P10)) if C10[k] not in has and storycoast.km2(P10[k]) >= storycoast.ISLE]
 
 
 def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
@@ -46,8 +115,8 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
     be simplified (degrees); tiny: a bit of land smaller than this (square degrees) beside a bigger one gets that one's
     history, unless it's an island or an enclave of its own at every moment. coast False (for soft areas, which blur at the edge
     and which the map cuts to its land itself): the shapes go a little out to sea, without the coast's detail, so they paint fast."""
-    ground = {"110": tlkit.land110, "110+": tlkit.land110_isles}.get(clip, tlkit.land)()  # ("110+": with the small islands of the 1:50m map)
-    ms = []
+    ground = _ground(clip)
+    ms, whole = [], [H for _, H in moments]
     for y, H in moments:
         taken, out = None, {}
         for h, g in H.items():
@@ -86,9 +155,17 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
                    if j != i and hist[j] == hist[i])
         if best and max(best.values()) > max(same, 0.25 * faces[i].length):
             hist[i] = max(best, key=best.get)
+    for i, h in _shore(faces, hist, area, tree, [y for y, _ in ms]):
+        hist[i] = h
     groups = {}
     for f, h in zip(faces, hist):
         groups.setdefault(h, []).append(f)
+    # (and the islands of countries that the coarse land leaves out altogether, as the states' own shapes have them; storycoast.reach()
+    # gives an island only to who holds its country's coast, and these have none: Malta was blank under Rome, and Åland under Sweden)
+    for p in _loose(clip) if coast else []:
+        h = tuple(next((h for h, g in H.items() if g.intersects(p) and shapely.intersection(g, p).area > 0.5 * p.area), "") for H in whole)
+        if any(h):
+            groups.setdefault(h, []).append(p)
     keys = sorted(groups, key=lambda h: (next(i for i, x in enumerate(h) if x), h))
     shapes = [tlkit.union(groups[h]) for h in keys]
     shapes = [tlkit.polygonal(g) for g in shapely.coverage_simplify(np.array(shapes, dtype=object), tol)]

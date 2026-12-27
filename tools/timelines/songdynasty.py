@@ -1,12 +1,14 @@
 """The Song dynasty, 960–1279 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Northern and Southern Song (states 1012, 1351), Liao Dynasty, Western Xia, Great Jin, Kingdom of Dali and Mongol Empire.
+What the source gets wrong is put right in tools/chinalands.py.
 
 Facts: English Wikipedia, in my own words: "Song dynasty" (960–1279; paper money, printing, the compass, gunpowder; the population doubled), "Chanyuan
 Treaty" (1005), "Jingkang incident" (1127), "Battle of Yamen" (19 March 1279).
 """
 import functools
 
+import chinalands
 import tlkit
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
 
@@ -33,14 +35,18 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    F = chinalands.fengzhou()
+    liao, jin = (lambda y: tlkit.union(F, s(y, 869))), tlkit.union(F, s(1141, 503))
+    LINGWU = chinalands.lingwu()  # (the Song's until the Tanguts took it in 1002)
+    NORTHERN_HAN = tlkit.admin1("CHN", ["Shanxi"]).intersection(tlkit.box(110.5, 36.7, 114.2, 39.2))  # (Taiyuan and the country round it: a kingdom of its own until 979)
     return cells([
-        (960, {"song": s(963, 1012), "liao": s(963, 869)}),
-        (979, {"song": s(985, 1012), "liao": s(985, 869), "dali": s(985, 711)}),
-        (1005, {"song": s(1005, 1012), "liao": s(1005, 869), "xia": s(1005, 1543), "dali": s(1005, 711)}),
-        (1050, {"song": s(1050, 1012), "liao": s(1050, 869), "xia": s(1050, 1543), "dali": s(1050, 711)}),
-        (1127, {"song": s(1141, 1351), "jin": s(1141, 503), "xia": s(1141, 1543), "dali": s(1141, 711)}),
-        (1235, {"song": s(1238, 1351), "mongol": cut(s(1238, 943), s(1238, 1351), s(1238, 711)), "dali": s(1238, 711)}),
-        (1279, {"mongol": s(1280, 943)}),
+        (960, {"liao": liao(963), "song": cut(tlkit.union(s(963, 1012), LINGWU), NORTHERN_HAN)}),
+        (979, {"song": tlkit.union(s(985, 1012), LINGWU), "liao": liao(985), "dali": s(985, 711)}),
+        (1002.3, {"liao": liao(1005), "xia": tlkit.union(s(1005, 1543), LINGWU), "song": s(1005, 1012), "dali": s(1005, 711)}),
+        (1050, {"liao": liao(1050), "song": s(1050, 1012), "xia": chinalands.xia(1050), "dali": s(1050, 711)}),
+        (1127, {"song": s(1141, 1351), "jin": jin, "xia": chinalands.xia(1141), "dali": s(1141, 711)}),
+        (1235, {"song": s(1238, 1351), "mongol": cut(chinalands.mongol(1235), s(1238, 1351), s(1238, 711)), "dali": s(1238, 711)}),
+        (1279, {"mongol": chinalands.mongol(1280)}),
     ], HOLDERS)
 
 

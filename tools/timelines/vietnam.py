@@ -13,7 +13,7 @@ don't follow the old borders exactly. In 1945–1946 Vietnam is cut at the 16th 
 restored south of it on 23 September 1945; in fact it took months to retake), and from 1954 at about 17°N (the line ran
 along the Bến Hải River). Cambodia (from 1863) and Laos (from late 1893), the world map's own, are shown as French
 protectorates until the Japanese coup of March 1945; not after. 1946–1954 is drawn as one area fought over, without the
-shifting lines of control.
+shifting lines of control. What the source gets wrong is put right in tools/colonies.py.
 
 Flags (Wikimedia Commons, all public domain): France's; Japan's; the Democratic Republic of Vietnam's of 1945–1955 and its
 straighter star from 30 November 1955 (Vietnam's flag since); the yellow flag with three red stripes of the State of
@@ -183,7 +183,9 @@ def lands():
     L["south45"] = tlkit.polygonal(vn.difference(north_of(LINE45)))
     L["north54"] = tlkit.polygonal(vn.intersection(north_of(LINE54)))
     L["south54"] = tlkit.polygonal(vn.difference(north_of(LINE54)))
-    L["khm"], L["lao"] = tlkit.country("KHM"), tlkit.country("LAO")
+    from colonies import siamese_cambodia  # (it reads this story too)
+    L["khm07"], L["lao"] = siamese_cambodia(), tlkit.country("LAO")
+    L["khm"] = tlkit.polygonal(tlkit.country("KHM").difference(L["khm07"]))
     return L
 
 
@@ -198,6 +200,7 @@ def pieces():
         P("annam", "Annam (central Vietnam)", L["annam"], [(MIN, PROT84, "dainam"), (PROT84, JAPAN45, "annam")], tol=0.02),
         P("tonkin", "Tonkin (northern Vietnam)", L["tonkin"], [(MIN, PROT84, "dainam"), (PROT84, JAPAN45, "tonkin")], tol=0.02),
         P("khm", "Cambodia", L["khm"], [(1863.5, JAPAN45, "khm")], tol=0.03),
+        P("khm07", "North-western Cambodia, with Angkor", L["khm07"], [(1907.25, JAPAN45, "khm")], tol=0.03, from_="Siam, which gave it back in 1907."),
         P("lao", "Laos", L["lao"], [(1893.8, JAPAN45, "lao")], tol=0.03),
         # 1945–1976
         P("vn", "Vietnam", L["vn"], [(JAPAN45, DRV45, "japan45"), (DRV45, SAIGON45, "drv45"), (WAR46, GENEVA, "war46"),

@@ -44,9 +44,10 @@ ISO = merge(
     {"DOM": [(1775, 1795.55, "spain"), (1795.55, 1809.52, "france"), (1809.52, 1821.92, "spain"), (1821.92, 1861.2, "free"), (1861.2, 1865.52, "spain"), (1865.52, None, "free")], "URY": [(1775, 1817, "spain"), (1817, 1822.68, "portugal"), (1822.68, None, "free")],
      "CUB": [(1775, 1898.95, "spain"), (1898.95, 1902.38, "usa"), (1902.38, None, "free")], "T-630": [(1775, 1898.95, "spain"), (1898.95, None, "usa")]},
     {"GUY": [(1775, 1803, "dutch"), (1803, None, "britain")], "SUR": [(1775, 1799.6, "dutch"), (1799.6, 1816.15, "britain"), (1816.15, None, "dutch")],
-     "TTO": [(1775, 1797.13, "spain"), (1797.13, None, "britain")], "LCA": [(1775, 1803, "france"), (1803, None, "britain")]},
+     "LCA": [(1775, 1803, "france"), (1803, None, "britain")]},
     whole("britain", "JAM BHS BRB BLZ GRD VCT DMA ATG KNA T-660 T-500 T-092 T-136 T-796 T-060", 1775), whole("britain", "T-238", 1833),
-    whole("dutch", "T-533 T-531 T-534", 1775),
+    whole("dutch", ["T-533", "T-531", "T-534", "T-Caribbean Netherlands"], 1775), whole("france", "T-663", 1775),
+    {"T-652": [(1775, 1784.5, "france"), (1878.2, None, "france")]},  # (St Barthélemy, Sweden's in between)
 )
 
 
@@ -67,7 +68,8 @@ def _cut(g, *q):
 @functools.cache
 def pieces():
     L = lands(0.06)
-    P = lambda i, n, g, held: tlkit.piece(i, n, g, held, clip="110", tol=0.05)
+    P = lambda i, n, g, held, clip="110": tlkit.piece(i, n, g, held, clip=clip, tol=0.05 if clip == "110" else 0.01)
+    TOBAGO = tlkit.box(-60.95, 11.0, -60.4, 11.45)
     CAN = tlkit.country("CAN")
     old = canada_south()
     # (Newfoundland, with Labrador, stayed a colony of its own until 1949)
@@ -90,7 +92,9 @@ def pieces():
             # (the desert that Chile won from Peru and Bolivia in 1879–1883)
             P("atacama", "The desert in the north of today's Chile", _cut(tlkit.admin1("CHL", ["Arica y Parinacota", "Tarapacá", "Antofagasta"]), chile), [(1775, 1824.94, "spain"), (1824.94, None, "free")]),
             P("patagonia", "Patagonia and the Chaco", _cut(_c("ARG", "CHL"), argentina, chile, tlkit.admin1("CHL", ["Arica y Parinacota", "Tarapacá", "Antofagasta"])), [(1885, None, "free")]),
-            P("antilles", "French Guiana, Guadeloupe and Martinique", tlkit.polygonal(_c("T-France overseas").intersection(tlkit.box(-65, 0, -50, 19))), [(1775, None, "france")])]
+            P("antilles", "French Guiana, Guadeloupe and Martinique", tlkit.polygonal(_c("T-France overseas").intersection(tlkit.box(-65, 0, -50, 19))), [(1775, None, "france")], clip="50"),
+            P("trinidad", "Trinidad", _cut(_c("TTO"), TOBAGO), [(1775, 1797.13, "spain"), (1797.13, None, "britain")], clip="50"),
+            P("tobago", "Tobago", tlkit.polygonal(_c("TTO").intersection(TOBAGO)), [(1775, 1781.42, "britain"), (1781.42, 1793.3, "france"), (1793.3, None, "britain")], clip="50")]
 
 
 ROUTES = {

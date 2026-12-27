@@ -1,15 +1,19 @@
 """The Sikh Empire, 1799–1849 (Timelines.md, "C. Empire stories", the new ones; jobs/OVERNIGHT6.md T5): a story on the time machine's map.
 
 Shapes: Cliopatria's Sikh Empire (state 1325; its shape of 1800 stands for 1799), Durrani Empire, Emirate of Afghanistan and British East India
-Company.
+Company. What the source gets wrong is put right in tools/colonies.py.
 
 Facts: English Wikipedia, in my own words: "Sikh Empire" (1799–1849), "Ranjit Singh" (died on 27 June 1839), "Second Anglo-Sikh War" (1848–1849). Most
 of its people were Muslims; the border with Britain, along the Sutlej, dates from a treaty of 1809.
 """
 import functools
 
+import shapely
+
 import tlkit
+from colonies import A
 from empirestory import CREDIT as _CREDIT, cells, colour, states, stop
+from timelines.durraniempire import PESHAWAR
 
 TITLE = "The Sikh Empire, 1799–1849"
 KIND, MAP, GROUP, SUBJECTS = "story", "world", "empire", ["sikh"]
@@ -29,15 +33,22 @@ HOLDERS = {
 def pieces():
     s = lambda y, *nos: states(*[(n, y) for n in nos])
     cut = lambda g, *q: tlkit.polygonal(g.difference(tlkit.union(*q)))
+    # (Ladakh was its own until 1834, and Peshawar the Afghans'; Baluchistan was never the company's; Kashmir's prince, from 1846, was under it)
+    ladakh, peshawar = tlkit.union(A("IND", "Ladakh"), A("PAK", "Northern_Areas")), PESHAWAR()
+    madras = tlkit.union(shapely.Point(80.2, 13.05).buffer(0.5), shapely.Point(72.95, 19.05).buffer(0.25))  # (and Bombay, its own since 1668)
+    cis = tlkit.polygonal(s(1822, 143).intersection(tlkit.box(74.3, 28.9, 77.6, 31.3)))  # (the chiefs south of the Sutlej, under its protection from 1809)
+    kashmir = tlkit.union(tlkit.polygonal(s(1842, 1325).intersection(tlkit.union(A("IND", "Jammu_and_Kashmir+Ladakh"), A("PAK", "Azad_Kashmir+Northern_Areas")))))
+    BAL = tlkit.union(A("PAK", "Baluchistan"), tlkit.box(61, 24.5, 66.6, 25.7))  # (with its coast as the coarse land has it)
+    s19, LKA = cut(s(1822, 1325), peshawar), tlkit.country("LKA").buffer(0.2)  # (Ceylon was the Crown's from 1802, not the Company's)
     return cells([
-        (1799, {"sikh": s(1802, 1325), "afghan": cut(s(1802, 335), s(1802, 1325)), "company": cut(s(1802, 143), s(1802, 1325))}),
-        (1809, {"sikh": s(1810, 1325), "afghan": cut(s(1810, 335), s(1810, 1325)), "company": cut(s(1810, 143), s(1810, 1325), s(1810, 335))}),
-        (1819, {"sikh": s(1822, 1325), "afghan": cut(s(1822, 335), s(1822, 1325)), "company": cut(s(1822, 143), s(1822, 1325), s(1822, 335))}),
-        (1834, {"sikh": s(1835, 1325), "afghan": cut(s(1835, 376), s(1835, 1325)), "company": cut(s(1835, 143), s(1835, 1325), s(1835, 376))}),
-        (1839, {"sikh": s(1842, 1325), "afghan": cut(s(1842, 334), s(1842, 1325)), "company": cut(s(1842, 143), s(1842, 1325), s(1842, 334))}),
+        (1799, {"sikh": s(1802, 1325), "afghan": cut(s(1802, 335), s(1802, 1325), ladakh), "company": tlkit.union(cut(s(1802, 143), s(1802, 1325)), madras)}),
+        (1809, {"sikh": s(1810, 1325), "afghan": cut(s(1810, 335), s(1810, 1325), ladakh), "company": cut(tlkit.union(s(1810, 143), madras, cis), LKA, s(1810, 1325), s(1810, 335))}),
+        (1819, {"sikh": s19, "afghan": tlkit.union(cut(s(1822, 335), s19, ladakh), peshawar), "company": cut(s(1822, 143), LKA, s19, s(1822, 335))}),
+        (1834, {"sikh": s(1835, 1325), "afghan": cut(s(1835, 376), s(1835, 1325)), "company": cut(s(1835, 143), LKA, s(1835, 1325), s(1835, 376))}),
+        (1839, {"sikh": s(1842, 1325), "afghan": cut(s(1842, 334), s(1842, 1325)), "company": cut(s(1842, 143), LKA, s(1842, 1325), s(1842, 334))}),
         # (Britain's: the land between the Beas and the Sutlej, and over Kashmir's new prince, which Cliopatria leaves blank)
-        (1846, {"sikh": s(1847, 1325), "afghan": cut(s(1847, 376), s(1847, 1325)), "company": cut(tlkit.union(s(1847, 143), s(1842, 1325)), s(1847, 1325), s(1847, 376))}),
-        (1849, {"company": cut(s(1850, 143), s(1850, 376)), "afghan": s(1850, 376)}),
+        (1846, {"sikh": s(1847, 1325), "afghan": cut(s(1847, 376), s(1847, 1325)), "company": cut(tlkit.union(s(1847, 143), s(1842, 1325)), LKA, s(1847, 1325), s(1847, 376), BAL)}),
+        (1849, {"company": cut(tlkit.union(s(1850, 143), kashmir), LKA, s(1850, 376), BAL), "afghan": s(1850, 376)}),
     ], HOLDERS)
 
 

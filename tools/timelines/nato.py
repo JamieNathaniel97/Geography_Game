@@ -25,10 +25,10 @@ HOLDERS = {
 }
 
 ISO = merge(
-    whole("first", "USA CAN GBR FRA BEL NLD LUX DNK T-304 NOR ISL ITA PRT", 1949.26), whole("coldwar", "GRC TUR", 1952.13), whole("coldwar", "ESP", 1982.41),
+    whole("first", "USA CAN GBR FRA BEL NLD LUX DNK T-304 T-234 NOR ISL ITA PRT T-831 T-832 T-833 T-060 T-666", 1949.26), whole("coldwar", "GRC TUR", 1952.13), whole("coldwar", "ESP", 1982.41),
     whole("pact", "RUS UKR BLR MDA GEO ARM AZE KAZ UZB TKM KGZ TJK", 1955.37, 1991.5), whole("pact", "ALB", 1955.37, 1968.7), whole("later", "ALB HRV", 2009.25),
     *[{c: [(1955.37, 1991.5, "pact"), (y, None, "later")]} for y, cs in ((1999.2, "POL CZE HUN"), (2004.24, "EST LVA LTU SVK ROU BGR")) for c in cs.split()],
-    whole("later", "SVN", 2004.24), whole("later", "MNE", 2017.43), whole("later", "MKD", 2020.24), whole("later", "FIN", 2023.26), whole("later", "SWE", 2024.18),
+    whole("later", "SVN", 2004.24), whole("later", "MNE", 2017.43), whole("later", "MKD", 2020.24), whole("later", "FIN T-248", 2023.26), whole("later", "SWE", 2024.18),
 )
 
 
