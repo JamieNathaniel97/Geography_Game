@@ -259,7 +259,7 @@ T.run(async () => {
   // one thing at a time (the user, 2026-12-28: two things happened in one step, and one of them was off the screen): at each moment its
   // markers, and the way each ship or army has come since the moment before, are on the part of the map that shows
   for (const id of ["vikings", "spanishempire", "independencedays", "frenchempire", "swedishempire", "decolonisation", "womensvote", "britishempire", "christianitybuddhism", "europeanunion",
-    "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr"]) {
+    "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr", "slavetrade", "partitionofindia"]) {
     if (!items.some(i => i.id === id)) continue;
     await TL.story.start(id, { play: false });
     const S = TL.story, D = S.data, was = {}, out = [];
@@ -275,6 +275,29 @@ T.run(async () => {
       });
     }
     T.check(`${id}: everything a step shows is on the screen`, !out.length, out.join("; "));
+    S.stop(); await T.W(200);
+  }
+  // the arrows (the user's rules, 2026-12-28): new in a moment, bright; still going but not new, faded, with its point; stopped, gone. A moment that sums
+  // a story up has them all
+  for (const [id, k, fresh, going, gone] of [["partitionofindia", "h1", 1947.76, 1947.8, 1948.1], ["slavetrade", "angola_brazil", 1600, 1720, 1888.4]]) {
+    if (!items.some(i => i.id === id)) continue;
+    await TL.story.start(id, { play: false });
+    const S = TL.story, r = S.data.routes.find(q => q.k === k), col = [1, 3, 5].map(n => parseInt(r.col.slice(n, n + 2), 16));
+    const at = async y => { const i = S.data.stops.findIndex(s => s.y === y); S.go(i, "jump"); await T.until(() => S.shown === i && GG.TimeMachine.year === Math.floor(y), 5000); await T.W(400); };
+    // how far from the arrow's colour the map is: in the point, 5 px back from the tip; beside the line, 7.5 px back from the tip, where only its point is wide enough to reach; and just past the tip
+    const off = (back, side) => {
+      const n = r.pts.length, e = T.screenOf(r.pts[n - 1]), q = T.screenOf(r.pts[n - 3]), d = Math.hypot(e[0] - q[0], e[1] - q[1]), u = [(e[0] - q[0]) / d, (e[1] - q[1]) / d], f = main.canvas.width / main.w;
+      const c = document.createElement("canvas"), x = c.getContext("2d"); c.width = c.height = 1;
+      x.drawImage(main.canvas, -Math.round((e[0] - u[0] * back - u[1] * side) * f), -Math.round((e[1] - u[1] * back + u[0] * side) * f));
+      return Math.hypot(...[...x.getImageData(0, 0, 1, 1).data].slice(0, 3).map((v, i) => v - col[i]));
+    };
+    await at(fresh); const a = off(5, 0), a2 = off(-8, 0);
+    T.check(`${id}: "${k}" is bright when it's new (${fresh})`, a < 12 && a2 > 30, `${a.toFixed()}, the map ${a2.toFixed()}`);
+    await at(going); const b = off(5, 0), b1 = Math.min(off(7.5, 1.7), off(7.5, -1.7)), b2 = off(-8, 0);
+    T.check(`${id}: …faded, still with its point, when it's going on (${going})`, b > 12 && b < b2 * 0.8 && b1 < b2 * 0.8, `${b.toFixed()}, beside the line ${b1.toFixed()}, the map ${b2.toFixed()}`);
+    await at(gone); T.eq(`${id}: …and gone when it has stopped (${gone})`, S.sailed(k), 0);
+    const sum = S.data.stops.find(s => s.sum);
+    if (sum) { await at(sum.y); T.check(`${id}: ${sum.y} sums it up, with every route`, S.data.routes.every(q => S.sailed(q.k) === 1)); }
     S.stop(); await T.W(200);
   }
   // China's story: some of its lands' holders, tapped at their moments (the card names the holder)

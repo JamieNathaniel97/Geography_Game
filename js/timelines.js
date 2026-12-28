@@ -556,7 +556,9 @@
   // the holders on the map in year y, in the order the file lists them
   const activeHolders = y => { const on = holdersIn(y); return Object.keys(S.T.H).filter(k => on.has(k)); };
   // how much of a route has been travelled in year y (0-1): its "at" is [[year, how far], ...], up to its "to"
-  function sailed(r, y) { let f = 0; if (r.to !== undefined && y >= r.to) return 0; for (const [a, x] of r.at) if (a <= y) f = x; return f; }
+  // (a moment that sums a story up, "sum", has every route there has been, all bright)
+  const sums = y => S.T.stops.some(s => s.sum && s.y === y);
+  function sailed(r, y) { let f = 0; if (r.to !== undefined && y >= r.to && !sums(y)) return 0; for (const [a, x] of r.at) if (a <= y) f = x; return f; }
   // the routes for the key: all so far, or, when that's more than three, those travelled since the moment before (each name once)
   function routesNamed(y) {
     const once = R => R.filter((r, i) => R.findIndex(q => q.n === r.n) === i), all = S.T.routes.filter(r => r.n && sailed(r, y) > 0), named = once(all);
@@ -691,7 +693,7 @@
   // the routes' own movement: each goes from as far as it had come to as far as it gets in this moment. The map stands still behind
   // (a picture of it), with the names, markers and routes drawn over it: the whole map at every frame would be slow
   const SAIL = 1500;
-  const travels = (y0, y1) => y1 > y0 && !document.hidden && S.T.routes.some(r => sailed(r, y1) !== sailed(r, y0)) && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const travels = (y0, y1) => y1 > y0 && !sums(y1) && !document.hidden && S.T.routes.some(r => sailed(r, y1) !== sailed(r, y0)) && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   function sail(seq, y0, y1) {
     const m = main();
     if (!travels(y0, y1)) { if (S.sail) { S.sail = null; m.requestDraw(); } return Promise.resolve(); }
@@ -818,6 +820,13 @@
     boxes.push(...S.btns);
     const spots = markersNow().map(([m]) => [m, pt([m[1], m[2]])]).filter(q => q[1]);
     spots.forEach(([m, p]) => { if (m[0] !== "label") boxes.push([p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2]); });
+    // (nor is a name written on a slim arrow's point, where it is when it has arrived)
+    T.routes.forEach(r => {
+      if (!r.slim || sailed(r, y) < 1) return;
+      const n = r.pts.length, e = pt(r.pts[n - 1]), q = pt(r.pts[n - 3]); if (!e || !q) return;
+      const d = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, b = [e[0] - (e[0] - q[0]) / d * 14, e[1] - (e[1] - q[1]) / d * 14];
+      boxes.push([Math.min(e[0], b[0]) + 2, Math.min(e[1], b[1]) - 3, Math.max(e[0], b[0]) - 2, Math.max(e[1], b[1]) + 3]);
+    });
     // (an icon's label goes to its right; to its left if on the right it would run off the map, or into another icon, label or
     // button, and on the left it wouldn't. While the map moves it stays on its side)
     const sides = main().moving && S.sides || new Map(); S.sides = sides;
@@ -855,14 +864,17 @@
     }
     marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
   }
-  // the routes as far as they've come: a line, brighter while it's being travelled in this moment, with a ship (or an arrow) at its end
+  // the routes as far as they've come: a line, brighter while it's being travelled in this moment, with a ship (or an arrow) at its end.
+  // The slim ones (the user, 2026-12-28; the partition of India and the slave trade so far) are arrows all along, all alike: new in this
+  // moment, bright; still going, faded; stopped, gone
   function drawRoutes(ctx, pt, dark, y) {
-    const T = S.T, prev = S.at ? T.stops[S.at - 1].y : -1e9, W = main().w, tips = [];
+    const T = S.T, prev = S.at ? T.stops[S.at - 1].y : -1e9, W = main().w, tips = [], sum = sums(y), slim = [];
     ctx.save(); ctx.lineCap = ctx.lineJoin = "round";
     for (const r of T.routes) {
       const to = sailed(r, y); if (!to) continue;
-      const from = S.sail ? sailed(r, S.sail.y0) : sailed(r, prev), f = S.sail ? from + (to - from) * S.sail.e : to, now = to !== sailed(r, prev);
+      const from = sum ? to : S.sail ? sailed(r, S.sail.y0) : sailed(r, prev), f = S.sail ? from + (to - from) * S.sail.e : to, now = sum || to !== sailed(r, prev);
       if (f <= 0) continue;
+      if (r.slim) { slim.push([r, f, now]); continue; }
       ctx.beginPath();
       let last = null, end = null;
       for (let i = 0; i < r.pts.length; i++) {
@@ -890,6 +902,55 @@
       ctx.save(); ctx.translate(p[0], p[1]); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(s, 0); ctx.lineTo(-s * 0.6, s * 0.75); ctx.lineTo(-s * 0.6, -s * 0.75); ctx.closePath();
       ctx.lineWidth = 3; ctx.strokeStyle = dark ? "rgba(11,20,23,0.85)" : "rgba(255,255,255,0.95)"; ctx.stroke(); ctx.fillStyle = r.col; ctx.fill(); ctx.restore();
     });
+    ctx.restore();
+    if (!slim.length) return;
+    // (the faded ones on a sheet of their own, laid on in one go: see-through one by one, their points and lines showed through each other.
+    // While the new ones set off the map stands still, and the sheet is kept)
+    const old = slim.filter(q => !q[2]), cv = ctx.canvas;
+    if (old.length) {
+      const c = S.sheet || (S.sheet = document.createElement("canvas")), key = S.sail && [T.id, S.at, cv.width, cv.height, dark].join();
+      if (!key || S.sheetKey !== key) {
+        if (c.width !== cv.width || c.height !== cv.height) { c.width = cv.width; c.height = cv.height; }
+        const x = c.getContext("2d"); x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(ctx.getTransform());
+        old.forEach(([r, f]) => slimArrow(x, pt, r, f, dark)); S.sheetKey = key;
+      }
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 0.5; ctx.drawImage(c, 0, 0); ctx.restore();
+    }
+    slim.filter(q => q[2]).forEach(([r, f]) => slimArrow(ctx, pt, r, f, dark));
+  }
+  const SLIM = 2.2, TIP = 10.3, DOT = 1.5; // the line's width, its point's length, and the radius of the dot where it sets off, px
+  function slimArrow(ctx, pt, r, f, dark) {
+    const W = main().w, runs = [[]]; // (its points on the screen, broken where it goes behind the globe, or round the edge of the flat map)
+    let last = null, end = null;
+    for (let i = 0; i < r.pts.length; i++) {
+      const over = r.l[i] > f, p = pt(over ? d3.geoInterpolate(r.pts[i - 1], r.pts[i])((f - r.l[i - 1]) / (r.l[i] - r.l[i - 1])) : r.pts[i]);
+      if (last && (!p || Math.abs(p[0] - last[0]) >= W * 0.6)) runs.push([]);
+      if (p) runs[runs.length - 1].push([p[0], p[1], Math.min(1, r.l[i] / f)]);
+      last = end = p; if (over) break;
+    }
+    const halo = dark ? "rgba(8,16,19,0.75)" : "rgba(23,38,43,0.8)";
+    const paint = () => { ctx.lineJoin = "round"; ctx.lineWidth = 2; ctx.strokeStyle = halo; ctx.stroke(); ctx.fillStyle = r.col; ctx.fill(); };
+    let tip = null;
+    ctx.save();
+    runs.forEach((R, k) => {
+      if (R.length < 2) return;
+      if (end && k === runs.length - 1) { // (the line stops inside the point, and the point goes the way the line has gone over its length)
+        const e = R[R.length - 1]; let q = null, n = 0, back = 0;
+        const at = L => { let d = 0; for (let i = R.length - 1; i > 0; i--) { const s = Math.hypot(R[i][0] - R[i - 1][0], R[i][1] - R[i - 1][1]); if (d + s >= L) { const g = (L - d) / s; return [i, [0, 1, 2].map(j => R[i][j] + (R[i - 1][j] - R[i][j]) * g)]; } d += s; } return [0, R[0]]; };
+        q = at(TIP)[1]; [n, back] = at(TIP * 0.65);
+        if (q[0] !== e[0] || q[1] !== e[1]) tip = [e, Math.atan2(e[1] - q[1], e[0] - q[0])];
+        R = n ? R.slice(0, n).concat([back]) : [];
+      }
+      if (R.length < 2) return;
+      const L = [], M = [];
+      R.forEach((p, i) => { const a = R[Math.max(0, i - 1)], b = R[Math.min(R.length - 1, i + 1)], n = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, h = SLIM * (0.35 + 0.85 * p[2]) / 2 / n; L.push([p[0] - (b[1] - a[1]) * h, p[1] + (b[0] - a[0]) * h]); M.unshift([p[0] + (b[1] - a[1]) * h, p[1] - (b[0] - a[0]) * h]); });
+      ctx.beginPath(); L.concat(M).forEach((p, i) => (i ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]))); ctx.closePath(); paint();
+    });
+    if (tip) {
+      const [e, a] = tip, H = SLIM * 1.1 + 2.2;
+      ctx.save(); ctx.translate(e[0], e[1]); ctx.rotate(a); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-TIP, H); ctx.lineTo(-TIP * 0.7, 0); ctx.lineTo(-TIP, -H); ctx.closePath(); paint(); ctx.restore();
+    }
+    const p0 = r.dot && pt(r.pts[0]); if (p0) { ctx.beginPath(); ctx.arc(p0[0], p0[1], DOT, 0, 2 * Math.PI); paint(); }
     ctx.restore();
   }
   const ICON = 9; // half an icon's size, px

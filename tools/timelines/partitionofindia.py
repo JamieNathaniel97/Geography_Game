@@ -51,13 +51,15 @@ def pieces():
 
 
 HS, MU = "Hindus and Sikhs, to India", "Muslims, to Pakistan"
+# to: when each stopped (the user, 2026-12-28: an arrow that has stopped goes; one still going, but not new, is faded). Punjab: over by about the end of 1947; Sindh's
+# Hindus: most left in the first half of 1948; Muslims to Karachi, and Hindus from East Bengal, kept coming until 1971 (Wikipedia: "Muhajir (Pakistan)", "Sindhi Hindus", "East Bengali refugees").
 ROUTES = {
-    "h1": route([(73.2, 31.6), (75.4, 30.6), (77.2, 28.7)], [(1947.62, 1), (1947.75, 3)], "#ffd166", HS, kind="arrow", w=5),
-    "h2": route([(68.4, 25.4), (71.5, 24.4), (72.8, 20.6)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", w=2.6),
-    "h3": route([(90.4, 23.9), (89.2, 23.3), (88.0, 22.8)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", w=3),
-    "m1": route([(76.8, 29.9), (75.4, 31.6), (73.2, 32.4)], [(1947.62, 1), (1947.75, 3)], "#b8f2c8", MU, kind="arrow", w=5),
-    "m2": route([(78.0, 27.2), (73.0, 26.6), (67.4, 25.2)], [(1947.62, 1), (1948.05, 3)], "#b8f2c8", MU, kind="arrow", w=2.6),
-    "m3": route([(86.4, 25.2), (88.4, 24.9), (90.0, 24.6)], [(1947.62, 1), (1948.05, 3)], "#b8f2c8", MU, kind="arrow", w=1.8),
+    "h1": route([(73.2, 31.6), (75.4, 30.6), (77.2, 28.7)], [(1947.62, 1), (1947.75, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1948),
+    "h2": route([(69.3, 25.9), (71.7, 24.4), (72.8, 20.6)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1948.6),
+    "h3": route([(90.4, 23.9), (89.2, 23.3), (88.0, 22.8)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1971.9),
+    "m1": route([(76.8, 29.9), (75.4, 31.6), (73.2, 32.4)], [(1947.62, 1), (1947.75, 3)], "#b8f2c8", MU, kind="arrow", slim=True, to=1948),
+    "m2": route([(78.0, 27.2), (73.0, 26.6), (67.4, 25.2)], [(1947.62, 1), (1948.05, 3)], "#b8f2c8", MU, kind="arrow", slim=True, to=1971.9),
+    "m3": route([(86.4, 25.2), (88.4, 24.9), (90.0, 24.6)], [(1947.62, 1), (1948.05, 3)], "#b8f2c8", MU, kind="arrow", slim=True, to=1965),
 }
 
 V = tlkit.view
