@@ -225,7 +225,8 @@ def holder_at(held, y):
 def apart(feats, stops, others=(), most=40):
     """The features (from reach(), parts=True), each with the small places the app may draw a ring round: whole islands, and the
     parts of a bigger land that stand apart from what's round them as they change hands (before it or after it): Hong Kong in
-    1860, not a scrap that a whole province's border left. others: more land in the story, its countries of today (ISO)."""
+    1860, not a scrap that a whole province's border left. None for a feature marked "quiet": a small place that changes in a
+    moment about somewhere else, where a ring would only draw the eye away. others: more land in the story, its countries of today (ISO)."""
     F = [*feats, *others]
     held = [f["properties"]["held"] for f in F]
     G = [shapely.make_valid(shape(f["geometry"])) for f in F]
@@ -261,8 +262,8 @@ def apart(feats, stops, others=(), most=40):
                         d[4].append(i)
                         break
         D = [d for d in D if len(d) < 5 or d[4]][:most]
-        pr = {k: v for k, v in f["properties"].items() if k != "dots"}
-        out.append({**f, "properties": {**pr, "dots": D} if D else pr})
+        pr = {k: v for k, v in f["properties"].items() if k not in ("dots", "quiet")}
+        out.append({**f, "properties": {**pr, "dots": D} if D and not f["properties"].get("quiet") else pr})
     return out
 
 

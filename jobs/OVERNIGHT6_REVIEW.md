@@ -3394,3 +3394,60 @@ of coast a few kilometres wide are blank at Karwar in 1646, Latakia in 745–722
 **Test results, on the finished state:** all 168 stories (2,441 checks, and 304 timings), all 42 timelines on countries' own maps (1,009), all 200 country maps (4,574) and every other suite (1,125) pass. Two checks held old answers and were changed: Smolensk in 1240, which the Mongols never took, and
 Manus, now only in the story of Germany's empire. Two stories' drawing times went over the 75 ms limit with eight pages running at once (DR Congo 76 ms, Christianity and Buddhism 145 ms); alone they take 70 and 61 ms. Start-up takes 1.08 seconds, over its old stored number (0.78), as the
 live version does too (1.26 on 26 December).
+
+### One thing at a time (2026-12-28)
+
+The user, after trying the stories on the phone: "in things like the viking age, there are times where there are 2 things going on in the
+one timestep, it focuses on one and the other is off screen. maybe this timestep should be split into two motions, it can be longer if
+needed". The Viking Age first, for them to try; the others once they're happy with how it moves.
+
+- **The Viking Age: 13 steps, from 10.** Three steps had a voyage off the screen: to Italy (while the map was on Russia), to Iceland
+  (on England) and down the Volga (on the Atlantic). New steps: the Mediterranean (861), Iceland (874), Normandy (911, was with Iceland)
+  and York (954, the end of the Danelaw). The Volga goes with the other river routes (862). Vinland moved from 1021 to about 1000, the
+  sagas' date, with 1021 in its text: so England, Cnut's from 1016, changes colour in Cnut's own step.
+- **The player:** a route no longer flashes up whole before the ship sets off along it (js/timelines.js, `travels`). Every story with
+  routes had this.
+- **Tools:** a piece marked `quiet` gets no ring (tools/storycoast.py, `apart`): for a small place that changes in a step about
+  somewhere else (here Man, the Channel Islands, Scilly).
+- **Tests:** everything a step shows is on the screen (tests/suites/stories.js; the Vikings so far), and the ship waits while the map
+  changes. Both fail on the version before this one.
+
+**The other stories (done the same day, after the user's "yes, fix the other 17 stories the same way"):** all 168 stepped through at a
+phone's size (390x844), 1,924 steps, and the suspects looked at one by one. The land of a neighbour changing in the background isn't
+counted. 24 steps in 17 stories had something off the screen; each part now has a step of its own, in the order it happened:
+
+| Story | Was | Now |
+|---|---|---|
+| ussr | 1944, 1945 | Belarus and Petsamo (a taller view); Tuva on its own; the invasion of Manchuria, then Sakhalin and the Kurils |
+| spanishempire | 1898 | Cuba and Puerto Rico (summer 1898), then the Philippines and Guam (December, the treaty of Paris) |
+| independencedays | 1878 | Belgium and Greece (1830), Canada (1867), Serbia and Romania (1878) |
+| frenchempire | 1763 | Canada, then India |
+| swedishempire | 1648 | the colony by the Delaware (1638), then the ports in Germany |
+| decolonisation | 1971, 1975 | the Pacific (1970), the Gulf (1971), the Caribbean (1974), Portugal's African colonies, then East Timor |
+| womensvote | 1945 | Europe, then Japan (its first vote, April 1946) |
+| britishempire | 1931, 1965 | Canada and Ireland, South Africa, then Australia and New Zealand; Africa, then the Caribbean (1966) |
+| christianitybuddhism | 1600 | the Americas (1560), then the Philippines and Mongolia (1600) |
+| europeanunion | 1986 | Greece (1981), Greenland (1985), Spain and Portugal (1986) |
+| yugoslavia | 1947, 1991 | a wider view with Zadar; Macedonia, then Vukovar |
+| austriahungary | 1945 | Budapest and Vienna taken, then the four zones |
+| portugueseempire | 1557 | Brazil (1549), then Japan and Macau (1557) |
+| crusades | 1099, 1148, 1192, 1250 | for each of the four: the way there from Europe, then the close view |
+| westernrome | 407 | the Visigoths' whole march in the step where they take Rome (410) |
+| morocco | 1976 | the mark for Rabat, off the map, taken away |
+| tanzania | 1890 | the deal, then Heligoland |
+
+**New facts in the captions**, each read on English Wikipedia on 2026-12-28, in my own words: "New Sweden" (1638–1655, taken by the
+Dutch), "Siege of Antioch" (20 October 1097 to 3 June 1098), "Siege of Damascus (1148)" (24–28 July), "Siege of Damietta (1249)" (6 June),
+"Third Crusade" (Cyprus, 1191), "Statute of Westminster 1931" (at once in Canada, the Irish Free State and South Africa; adopted by
+Australia in 1942 and New Zealand in 1947), "Treaty of Paris (1763)" and "French India" (the trading posts given back), "Canada Day"
+(three colonies, 1 July 1867), "London Protocol (1830)" and "Greek Independence Day", "1946 Japanese general election" (10 April 1946, 39 women
+elected), "Greenland and the European Union" (fishing), "Salvador, Bahia" (1549), "Tanegashima" (1543), "Altan Khan" (the title of Dalai
+Lama, 1578), "Indonesian invasion of East Timor" (28 November and 7 December 1975), "Tuvan People's Republic" (joined 11 October 1944;
+recognised only by the Soviet Union and Mongolia), "Soviet invasion of Manchuria" (more than 1.5 million troops), "Heligoland–Zanzibar Treaty".
+
+**A correction:** the French story said France lost "nearly all of its lands in North America and India" in 1763. The peace gave its
+trading posts in India back; what it lost there was power. The new step says so.
+
+**Decisions:** the colonies of the Caribbean that were free by 1965 (Jamaica, Trinidad and Tobago) still turn grey in the British
+story's 1965 step, about Africa, and the next step tells of them: keeping them pink until then would have been wrong on the map. In the
+Spanish story the sultans' lands in the Philippines' south count as Spain's in 1898, as in the treaty.

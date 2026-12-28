@@ -80,6 +80,7 @@ def pieces():
         (1415.6, one(tlkit.polygonal(home.difference(tlkit.box(-32, 30, -15, 41))), dots(CEUTA))),  # (Madeira was settled from about 1420, and the Azores from the 1430s)
         (1498.4, one(home, dots(CEUTA, ELMINA), isles)),
         (1511.6, one(home, dots(CEUTA, HORMUZ, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA), isles)),
+        (1549.5, one(home, coast(1560), dots(CEUTA, HORMUZ, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA, (-38.5, -12.9, 0.5), (-46.4, -23.9, 0.4), (-35.0, -8.1, 0.5)), isles)),
         (1557, one(home, coast(1560), africa(1560), dots(CEUTA, HORMUZ, MACAU, GOA, MALACCA, MOZAMBIQUE, COCHIN, SOFALA, ELMINA, DIU, BASSEIN, MUSCAT, (79.95, 6.9, 0.3), (-38.5, -12.9, 0.5), (-46.4, -23.9, 0.4), (-35.0, -8.1, 0.5)), C("BHR"), isles)),  # (Bahrain: 1521–1602, through the king of Hormuz)
         (1580.7, {"spain": under_spain()}),
         (1661, one(home, coast(1660), africa(1660), land("@zambezi"), goa, dots(GOA, MACAU, MOZAMBIQUE, SOFALA, DIU, DAMAN, BASSEIN, COCHIN, MOMBASA, CACHEU, LIFAU), isles)),
@@ -104,8 +105,10 @@ STOPS = [
          [("ship", 75.78, 11.26, "Calicut"), ("ship", 18.47, -34.36, "Cape of Good Hope"), ("capital", *LIS, "Lisbon")]),
     stop(1511.6, "Portugal wants to control the spice trade. It wins at Diu (1509), and takes Goa (1510) and Malacca (1511) by force.", V_ASIA,
          [battle("Battle of Diu", "Diu"), ("battle", 73.83, 15.49, "Goa"), ("battle", 102.25, 2.2, "Malacca")]),
-    stop(1557.5, "Its ships had reached Brazil in 1500 and Japan in 1543. From 1557 they trade from Macau, in China.", V_ALL,
-         [("ship", -39.06, -16.44, "Porto Seguro"), ("ship", 113.55, 22.2, "Macau")]),
+    stop(1549.5, "Its ships had reached Brazil in 1500, on the way to India. In 1549 Portugal founds a capital there, Salvador.", V_ATL,
+         [("ship", -39.06, -16.44, "Porto Seguro"), ("city", -38.5, -12.97, "Salvador")]),
+    stop(1557.5, "In 1543 Portuguese ships reach Japan. From 1557 they trade from Macau, in China.", V(68, -4, 144, 42),
+         [("ship", 131.0, 30.4, "Tanegashima"), ("ship", 113.55, 22.2, "Macau"), ("city", 73.83, 15.49, "Goa")]),
     stop(1600, "Spain's king rules Portugal too, from 1580 to 1640. Brazil becomes the world's top sugar grower, with the work of enslaved Africans.", V_ATL,
          [("city", -34.9, -8.05, "Recife"), ("city", 13.23, -8.84, "Luanda"), ("capital", *LIS, "Lisbon")]),
     stop(1661.5, "The Dutch take Malacca and Ceylon, but lose Brazil by 1654. Portuguese and Brazilian ships carry more enslaved people than any others: about 5.8 million.",

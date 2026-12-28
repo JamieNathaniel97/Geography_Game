@@ -132,7 +132,7 @@ T.run(async () => {
     silkroads: [[100, [2.0, 47.0], "Rome, later Byzantium"], [1275.5, [100.0, 45.0], "Mongol empires"]],
     americas: [[1775.3, [-76.0, 41.0], "Ruled by Britain"], [1804, [-72.3, 19.0], "Independent countries"], [1822.7, [-50.0, -12.0], "Independent countries"], [1898.97, [-78.5, 21.6], "Under the United States"]],
     westernrome: [[376.5, [2.5, 47.0], "Western Roman Empire"], [452.6, [20.5, 47.0], "Huns, and the peoples they ruled"], [476.7, [11.5, 43.5], "Italy under Odoacer"]],
-    vikings: [[793.5, [9.5, 56.0], "The Vikings' homelands"], [930, [-19.0, 65.0], "Settled or ruled by Norse people"]],
+    vikings: [[793.5, [9.5, 56.0], "The Vikings' homelands"], [874.5, [-19.0, 65.0], "Settled or ruled by Norse people"], [907.5, [31.0, 56.0], "Kyivan Rus'"]],
     crusades: [[1187.85, [31.0, 28.0], "Ayyubid Sultanate"], [1250.5, [31.0, 28.0], "Mamluk Sultanate"]],
     europe1919: [[1914.5, [19.0, 47.5], "Austria-Hungary"], [1919.75, [14.4, 49.8], "New countries"], [1920.65, [44.0, 33.0], "Mandates: ruled by Britain and France for the League of Nations"]],
     partitionofindia: [[1946.65, [79.0, 23.0], "British India"], [1947.63, [78.3, 17.4], "Princely states that hadn't chosen in August 1947"], [1947.63, [90.0, 24.3], "Pakistan"], [1971.97, [90.0, 24.3], "Bangladesh"]],
@@ -248,8 +248,33 @@ T.run(async () => {
     if (main.canvas) { const n = orange(); T.check("routes: …and its line is on the map", n > 200, n); }
     S.go(at(1522.7), "step");
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) T.info("routes: no movement (reduced motion)");
-    else T.check("routes: stepping on, the ship sails", await T.until(() => S.sailing, 6000));
+    else {
+      // (the moment the map changes, the ship is still where it was: its whole route used to flash up first)
+      T.check("routes: stepping on, the ship waits while the map changes", await T.until(() => S.shown === at(1522.7), 6000, 20) && S.sailing);
+      T.check("routes: …then sails", await T.until(() => S.sailing, 6000));
+    }
     T.check("routes: …and arrives", (await T.until(() => !S.sailing && S.shown === at(1522.7), 9000)) && S.sailed("elcano") === 1);
+    S.stop(); await T.W(200);
+  }
+  // one thing at a time (the user, 2026-12-28: two things happened in one step, and one of them was off the screen): at each moment its
+  // markers, and the way each ship or army has come since the moment before, are on the part of the map that shows
+  for (const id of ["vikings", "spanishempire", "independencedays", "frenchempire", "swedishempire", "decolonisation", "womensvote", "britishempire", "christianitybuddhism", "europeanunion",
+    "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr"]) {
+    if (!items.some(i => i.id === id)) continue;
+    await TL.story.start(id, { play: false });
+    const S = TL.story, D = S.data, was = {}, out = [];
+    for (let i = 0; i < D.stops.length; i++) {
+      const s = D.stops[i];
+      S.go(i, "jump"); await T.until(() => S.shown === i && GG.TimeMachine.year === yr(s), 5000); await T.W(60);
+      const foot = $("stBar").getBoundingClientRect().top - main.canvas.getBoundingClientRect().top;
+      const on = ll => { const p = T.screenOf(ll); return !!p && (main.mode === "flat" || main.visible(ll)) && p[0] >= 0 && p[0] <= main.w && p[1] >= 0 && p[1] <= foot; };
+      (s.m || []).forEach(m => { if (!on([m[1], m[2]])) out.push(`${s.y}: ${m[3] || m[0]}`); });
+      D.routes.forEach(r => {
+        const a = was[r.k] || 0, b = (was[r.k] = S.sailed(r.k)), way = r.pts.filter((p, n) => r.l[n] > a - 1e-6 && r.l[n] <= b + 1e-6);
+        if (b > a && way.filter(on).length < 0.9 * way.length) out.push(`${s.y}: the way of "${r.k}"`);
+      });
+    }
+    T.check(`${id}: everything a step shows is on the screen`, !out.length, out.join("; "));
     S.stop(); await T.W(200);
   }
   // China's story: some of its lands' holders, tapped at their moments (the card names the holder)

@@ -130,7 +130,8 @@ FREED42 = 1942.1  # the land round Moscow retaken, December 1941 – spring 1942
 CASE_BLUE = 1942.5  # Germany's summer offensive, from 28 June 1942
 FREED43 = 1943.4  # the Caucasus, the Don, Kursk, Kharkiv, Smolensk and Kyiv retaken, January–November 1943
 FREED44 = 1944.5  # Leningrad's siege broken, Ukraine, Crimea, Belarus, Bessarabia and most of the Baltic retaken, January–October 1944; Finland pushed back
-TUVA = 1944.78  # Tuva joins, 11 October 1944; Petsamo taken in October
+PETSAMO = 1944.72  # Finland's armistice, 19 September 1944, cedes Petsamo
+TUVA = 1944.78  # Tuva joins, 11 October 1944
 BORDER45 = 1945.04  # Pechory, Abrene and the land east of Narva given to Russia, January 1945
 KLAIPEDA45 = 1945.08  # Klaipėda taken, 28 January 1945
 KONIGSBERG = 1945.27  # Königsberg taken, 9 April 1945
@@ -405,7 +406,7 @@ LENINGRAD = Polygon([(29.15, 59.84), (29.85, 59.87), (30.15, 59.83), (30.35, 59.
 SEVASTOPOL = tlkit.box(33.35, 44.45, 34.0, 44.8)  # held until July 1942
 ONEGA = Polygon([(35.26, 61.54), (34.2, 61.76), (33.9, 62.04), (34.88, 62.26), (35.3, 62.0)])  # Petrozavodsk and Lake
 # Onega's west shore, which Cliopatria's Finland leaves out: Finnish from 1 October 1941 to June 1944 (the lake hides the rest)
-WAR_MOMENTS = (1941.92, 1942.88, 1943.85, 1944.8)  # (the stops the four shapes are drawn for)
+WAR_MOMENTS = (1941.92, 1942.88, 1943.85, 1944.77)  # (the stops the four shapes are drawn for)
 
 
 @functools.cache
@@ -495,7 +496,7 @@ def _peace(a3, reg, t):
         if reg == "tuva":
             return S("rsfsr") if t >= TUVA else ("tuva", "tuva")
         if reg == "petsamo":
-            return S("rsfsr") if t >= TUVA else None
+            return S("rsfsr") if t >= PETSAMO else None
         if reg == "isthmus":
             return None if t < CESSION else S("kfssr") if t < FREED44 else S("rsfsr")
         if reg == "ladoga":
@@ -724,11 +725,15 @@ STOPS = [
       V_FRONT, [("battle", 36.19, 51.73, "Kursk"), ("city", *KHARKIV, "Kharkiv"), ("city", 32.05, 54.78, "Smolensk"), ("city", *KYIV, "Kyiv")]),
     S(1944.15, "In 1943–1944 Stalin deports whole peoples accused of helping the Germans, 1.9 million people: Chechens, Ingush, Kalmyks, Crimean Tatars and others. 20% to 46% of the Crimean Tatars die.",
       V_DEPORT, [("city", 45.69, 43.32, "Grozny"), ("city", 44.27, 46.31, "Elista"), ("city", *SIMFEROPOL, "Simferopol")]),
-    S(1944.8, "Operation Bagration (June–August 1944) destroys Germany's army group in Belarus; by October almost all Soviet land is retaken. Finland makes peace, ceding Petsamo, and Tuva joins the Union.",
-      V_WEST, [("battle", *MINSK, "Minsk"), ("city", 31.2, 69.55, "Petsamo")]),
+    S(1944.77, "Operation Bagration (June–August 1944) destroys Germany's army group in Belarus; by October almost all Soviet land is retaken. Finland makes peace, ceding Petsamo.",
+      V(20.0, 42.0, 52.0, 71.0), [("battle", *MINSK, "Minsk"), ("city", 31.2, 69.55, "Petsamo")]),
+    S(1944.8, "In October 1944 Tuva, a small republic beside Mongolia, joins the Union. Only the Soviet Union and Mongolia had recognised it as a country.",
+      V(80.0, 44.0, 110.0, 60.0), [("city", 94.45, 51.72, "Kyzyl")]),
     S(1945.5, "Germany surrenders on 8–9 May 1945; 20 to 26.6 million Soviet people have died in the war. The Union keeps the land it took in 1939–1940, and gains Königsberg (Kaliningrad) and Transcarpathia.",
       V_WEST, [("capital", *MOSCOW, "Moscow"), ("city", *KONIGSBERG_C, "Königsberg"), ("city", 22.29, 48.62, "Uzhhorod")]),
-    S(KURILS, "The Soviet Union declares war on Japan (8 August 1945), invades Manchuria and takes southern Sakhalin and the Kuril Islands. Japan still claims the southernmost Kurils, its 'Northern Territories'.",
+    S(1945.61, "The Soviet Union declares war on Japan (8 August 1945), and more than 1.5 million troops cross into Manchuria, which Japan controls.",
+      V(108.0, 36.0, 142.0, 56.0), [("battle", 125.32, 43.88, "Changchun")]),
+    S(KURILS, "The Red Army takes southern Sakhalin and the Kuril Islands too (August–September 1945). Japan still claims the southernmost Kurils, its 'Northern Territories'.",
       V_EAST, [("city", 142.74, 46.96, "Toyohara (Yuzhno-Sakhalinsk)"), ("battle", 156.3, 50.75, "Shumshu")]),
     S(1949.66, "The Soviet Union tests its first atomic bomb near Semipalatinsk in Kazakhstan (29 August 1949), ending the United States' monopoly. The Cold War with the West has begun.",
       V_ALL, [("capital", *MOSCOW, "Moscow"), ("star", 77.8, 50.4, "Semipalatinsk test site")]),

@@ -652,7 +652,7 @@
   }
   async function go(i, how = "step") {
     const T = S.T; if (!T) return;
-    const TM = GG.TimeMachine, seq = ++S.seq; clearTimeout(S.timer); unpulse(); main().endMorph();
+    const TM = GG.TimeMachine, seq = ++S.seq; clearTimeout(S.timer); unpulse(); main().endMorph(); S.sail = null;
     i = Math.max(0, Math.min(T.stops.length - 1, i));
     const s = T.stops[i], y = Math.floor(s.y), mine = () => S.T === T && S.seq === seq && !!TM.api;
     S.i = i; S.since = performance.now(); caption(i);
@@ -678,7 +678,11 @@
     const [from, to] = [S.at, i].sort((a, b) => a - b), now = d => !d[4] || d[4].some(n => n > from && n <= to);
     const rings = (list, yy) => list.flatMap(g => g.to.map(f => { const k = holderAt(f.properties.held, yy); return { f, dots: (f.properties.dots || []).filter(now), col: T.H[k] && T.H[k].col, skip: ll => alike(holder(yy === was ? s.y : was, ll), k) }; }));
     pulse(main(), [...rings(shapes.gain, s.y), ...rings(shapes.loss, was)], TM.mask);
-    await main().morph({ ms: CHANGE, shapes, names: TM.drawNames, land: () => TM.mask, apply: async () => { S.at = i; S.names = null; await TM.setYear(y).catch(() => {}); } });
+    await main().morph({ ms: CHANGE, shapes, names: TM.drawNames, land: () => TM.mask, apply: async () => {
+      S.at = i; S.names = null;
+      if (mine() && travels(was, s.y)) S.sail = { y0: was, e: 0 }; // (its routes wait where they were till the land has changed: drawn whole at once, they flashed up before they set off)
+      await TM.setYear(y).catch(() => {});
+    } });
     if (!mine()) return;
     await sail(seq, was, s.y); if (!mine()) return;
     S.moving = false;
@@ -687,9 +691,10 @@
   // the routes' own movement: each goes from as far as it had come to as far as it gets in this moment. The map stands still behind
   // (a picture of it), with the names, markers and routes drawn over it: the whole map at every frame would be slow
   const SAIL = 1500;
+  const travels = (y0, y1) => y1 > y0 && !document.hidden && S.T.routes.some(r => sailed(r, y1) !== sailed(r, y0)) && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
   function sail(seq, y0, y1) {
     const m = main();
-    if (y1 <= y0 || document.hidden || !S.T.routes.some(r => sailed(r, y1) !== sailed(r, y0)) || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return Promise.resolve();
+    if (!travels(y0, y1)) { if (S.sail) { S.sail = null; m.requestDraw(); } return Promise.resolve(); }
     const view = () => [m.mode, m.w, m.h, m.t.x, m.t.y, m.t.k].join(), v0 = view(), cv = m.canvas, still = document.createElement("canvas");
     S.sail = { y0, e: 0 };
     m.bare = true; m.draw(); m.bare = false; // (without the names and routes)

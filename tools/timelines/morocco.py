@@ -383,7 +383,7 @@ STOPS = [
       V_SOUTH, [("star", *TARFAYA, "Tarfaya"), ("city", *LAAYOUNE, "El Aaiún"), ("city", *DAKHLA, "Dakhla")]),
     S(PART76, "Spain leaves (26 February 1976) and the Polisario Front proclaims the Sahrawi Arab Democratic Republic. "
               "Morocco and Mauritania divide the territory (14 April) and fight the Polisario.",
-      V_SOUTH, [("city", *LAAYOUNE, "Laayoune"), ("city", *DAKHLA, "Dakhla"), ("treaty", *RABAT, "Rabat")]),
+      V_SOUTH, [("city", *LAAYOUNE, "Laayoune"), ("city", *DAKHLA, "Dakhla")]),
     S(MRT79, "Worn down by the war, Mauritania makes peace with the Polisario Front and gives up its claim (5 August "
              "1979). Morocco takes over its share within days.",
       V_SOUTH, [("city", *DAKHLA, "Dakhla"), ("city", *LAAYOUNE, "Laayoune")]),

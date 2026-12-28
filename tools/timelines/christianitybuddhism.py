@@ -73,11 +73,12 @@ def pieces():
     c[1250] = tlkit.union(cut(c[1100], tlkit.union(_c("SYR", "IRQ", "JOR", "SAU", "EGY", "TUR"))), _near((31, 27.5, 1.2), (35.8, 34, 0.8)), _c("ESP", "PRT", "FIN", "LVA", "EST"))
     europe = tlkit.union(west, slav, _c("ESP", "PRT", "FIN", "LVA", "EST", "LTU", "ARM", "GEO", "ETH", "CYP"), tlkit.box(27, 45, 60, 68).intersection(_c("RUS")))
     america = tlkit.union(_c("MEX", "GTM", "HND", "SLV", "NIC", "CRI", "PAN", "CUB", "DOM", "HTI", "ECU"), tlkit.polygonal(_c("PER", "BOL", "COL", "CHL").intersection(tlkit.box(-82, -34, -64, 12)).difference(tlkit.box(-73.5, -12, -50, 3))))
-    c[1600] = tlkit.union(europe, america, _near((-38.5, -11, 3), (-43.5, -21.5, 2.5), (14.5, -6, 2)), tlkit.polygonal(_c("PHL").intersection(tlkit.box(116, 9.4, 127, 20))))  # (Luzon and the Visayas; Mindanao and Sulu stayed apart)
+    c[1560] = tlkit.union(europe, america, _near((-38.5, -11, 3), (-43.5, -21.5, 2.5), (14.5, -6, 2)))
+    c[1600] = tlkit.union(c[1560], tlkit.polygonal(_c("PHL").intersection(tlkit.box(116, 9.4, 127, 20))))  # (Luzon and the Visayas; Mindanao and Sulu stayed apart)
     many = "USA CAN GRL MEX GTM HND SLV NIC CRI PAN CUB DOM HTI JAM ECU PER BOL COL CHL ARG PRY BRA VEN GUY SUR TTO BHS PHL PNG FJI SLB VUT AUS NZL TLS ZAF NAM BWA ZMB ZWE MOZ MWI AGO COD COG GAB CMR CAF UGA KEN RWA BDI TZA GHA TGO LBR LSO SWZ SSD GNQ MDG RUS NLD GBR NOR"
     now = [x for x in many.split() if x not in ("GRL",)]
     c[2020] = tlkit.union(cut(europe, _c("CZE", "EST", "ALB", "XKX", "BIH")), _c(*now), _c("T-304", "T-630", "T-France overseas", "T-540", "T-238"))
-    ys = [-430, -240, 60, 150, 313, 500, 550, 800, 1100, 1250, 1600, 2020]
+    ys = [-430, -240, 60, 150, 313, 500, 550, 800, 1100, 1250, 1560, 1600, 2020]
     at = lambda t, y: next((t[k] for k in sorted(t, reverse=True) if k <= y), None)
     out = []
     for y in ys:
@@ -106,7 +107,9 @@ STOPS = [
     stop(1100, "Kyiv's ruler is baptised in 988, and the Norse turn Christian too. In 1054 the churches of Rome and Constantinople split.", V(-22, 28, 48, 66),
          [("city", 30.52, 50.45, "Kyiv"), ("city", 28.95, 41.01, "Constantinople")]),
     stop(1250, "Buddhism has all but gone from India, where it began. In Syria and Egypt, once mostly Christian, more and more people are Muslims.", V_OLD),
-    stop(1600, "Spain and Portugal take Christianity to the Americas and the Philippines, with conquest. Mongolia turns to Tibet's Buddhism.", V(-120, -40, -20, 55),
+    stop(1560, "Spain and Portugal take Christianity to the Americas, with conquest.", V(-120, -40, -20, 55),
          [("city", -99.13, 19.43, "Mexico City")]),
+    stop(1600, "Spain takes Christianity to the Philippines too. Mongolia turns to Tibet's Buddhism, and in 1578 one of its rulers gives the Dalai Lama his title.", V(84, -2, 132, 52),
+         [("city", 120.98, 14.6, "Manila"), ("city", 91.1, 29.65, "Lhasa")]),
     stop(2020, "Today about 2.3 billion people are Christians and about 320 million are Buddhists. The colours show the countries where they're most of the people.", V_OLD),
 ]

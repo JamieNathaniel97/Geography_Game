@@ -82,7 +82,7 @@ def pieces():
         (1580.7, {"portugal": por, "spain": tlkit.union(ESP, cut(tlkit.union(s(1590), yucatan, florida, plata), por.buffer(0.15)))}), (1650, one(s(1650), yucatan, florida, plata)),
         (1790, {"spain": tlkit.union(s(1790), towns, dot(-90.45, 38.65, 0.5), florida), "claim": west}), (1810.7, {"spain": tlkit.union(s(1805), DOM, towns, florida), "claim": west2}),
         (1814, {"spain": tlkit.union(cut(s(1812), FLK), DOM, towns, florida), "claim": west2}), (1826, one(cut(s(1830), FLK))),
-        (1898.95, one(ESP, held("spain", 1898.96))), (1912.9, one(ESP, held("spain", 1913))), (1976.2, one(ESP)),
+        (1898.6, one(ESP, held("spain", 1898.96), asia(1830), MORO)), (1898.95, one(ESP, held("spain", 1898.96))), (1912.9, one(ESP, held("spain", 1913))), (1976.2, one(ESP)),
     ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 
 
@@ -93,6 +93,7 @@ V_NEAR = V(-102, -28, -58, 24)
 V_CAR = V(-100, 6, -58, 30)
 V_ALL = V(-122, -42, 6, 48)
 V_PHI = V(94, 0, 136, 26)
+V_98 = V(112, 2, 148, 22)  # the Philippines and Guam
 V_AFR = V(-20, 0, 14, 45)
 MADRID, MEXICO, LIMA = (-3.7, 40.42), (-99.13, 19.43), (-77.04, -12.05)
 STOPS = [
@@ -115,8 +116,10 @@ STOPS = [
          [("star", -100.93, 21.16, "Dolores"), ("star", -66.9, 10.5, "Caracas"), ("star", -58.38, -34.6, "Buenos Aires")]),
     stop(1826, "Simón Bolívar, José de San Martín and others win a long war. After Ayacucho (1824), Spain has only Cuba and Puerto Rico left in the Americas.", V_AM,
          [battle("Battle of Ayacucho", "Ayacucho")]),
-    stop(1898.95, "Cubans fight for freedom, and in 1898 the United States joins in. Spain loses Cuba, Puerto Rico, Guam and the Philippines.", V_ALL,
-         [("city", -82.36, 23.13, "Havana")]),
+    stop(1898.6, "Cubans fight for freedom, and in 1898 the United States joins in. Spain loses Cuba and Puerto Rico.", V_CAR,
+         [("city", -82.36, 23.13, "Havana"), ("city", -66.11, 18.47, "San Juan")]),
+    stop(1898.95, "The war reaches the Pacific too. By the treaty of Paris, in December 1898, Spain gives up the Philippines and Guam.", V_98,
+         [("city", 120.98, 14.6, "Manila"), ("city", 144.75, 13.47, "Guam")]),
     stop(1912.9, "What is left is in Africa: Spanish Sahara, Equatorial Guinea and, from 1912, a strip of northern Morocco.", V_AFR,
          [("capital", *MADRID, "Madrid")]),
     stop(1976.2, "Spain leaves the Sahara by early 1976, and its future is still disputed. More than 500 million people now speak Spanish as their first language.", V_AFR,

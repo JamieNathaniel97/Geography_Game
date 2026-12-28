@@ -90,7 +90,7 @@ def pieces():
     cape = cut(held("britain", 1816.7), penang)
     labuan = tlkit.admin1("MYS", ["Labuan"])  # (from 1846)
     MONTREAL = tlkit.union(within(canada_south(), -74.6, 45.0, -72.9, 46.3), within(tlkit.admin1("CAN", ["Nova Scotia"], grow=0.02), -61.3, 45.42, -60.8, 45.64))  # (with the river round it and Laval: water on the 1:50m map; and Isle Madame, by Cape Breton)
-    dominions = tlkit.union(C("CAN", "AUS", "NZL", "ZAF", "NAM", "PNG", "WSM", "IRL"), MONTREAL)
+    north, cape_town, south = tlkit.union(C("CAN", "IRL"), MONTREAL), C("ZAF", "NAM"), C("AUS", "NZL", "PNG", "WSM")  # (the dominions, in three steps of the story)
     one = lambda *g: {"britain": tlkit.union(*g)}
     return cells([
         (1583, one(eng)), (1607.4, one(eng1700, dot(-76.8, 37.2, 0.5))),  # (all of Ireland since 1603)
@@ -104,9 +104,11 @@ def pieces():
                   "britain": tlkit.union(home, isles(1834), canada, cut(held("britain", 1834.6), AUS), settled[1834], tasmania, swan), "claim": tlkit.union(main, AUS)}),
         (1858.9, {"britain": tlkit.union(home, isles(1860), canada, cut(held("britain", 1858.9), AUS, FRENCH), settled[1860], tasmania, swan, labuan, tlkit.polygonal(tlkit.union(dot(-123.0, 49.1, 0.5), dot(-123.6, 48.6, 0.35)).intersection(CAN))), "claim": tlkit.union(main, AUS)}),
         (1902.4, one(home, held("britain", 1902.4), MONTREAL)), (1920, one(home, held("britain", 1920), MONTREAL)),
-        (1931.95, {"dominion": dominions, "britain": tlkit.union(GB, held("britain", 1931.95))}),
+        (1931.95, {"dominion": north, "britain": tlkit.union(GB, cape_town, south, held("britain", 1931.95))}),
+        (1931.96, {"dominion": tlkit.union(north, cape_town), "britain": tlkit.union(GB, south, held("britain", 1931.95))}),
+        (1931.97, {"dominion": tlkit.union(north, cape_town, south), "britain": tlkit.union(GB, held("britain", 1931.95))}),
         (1947.62, one(GB, held("britain", 1947.62))), (1957.2, one(GB, held("britain", 1957.2))),
-        (1965, one(GB, held("britain", 1965))), (1997.5, one(GB, held("britain", 1997.5))),
+        (1965, one(GB, held("britain", 1965))), (1966.95, one(GB, held("britain", 1966.95))), (1997.5, one(GB, held("britain", 1997.5))),
     ], HOLDERS, tol=0.05, tiny=0.03, clip="110+")
 
 
@@ -143,14 +145,19 @@ STOPS = [
     stop(1902.4, "In the 'Scramble for Africa' Europe's powers carve up a continent. By 1902 Britain has beaten the Boers and holds land from Egypt to the Cape.", V_AFR,
          [battle("Battle of Omdurman", "Omdurman"), ("city", 28.19, -25.75, "Pretoria")]),
     stop(1920, "The largest empire in history: 24% of the world's land by 1920, and nearly a quarter of its people.", V_IO, [("capital", *LONDON, "London")]),
-    stop(1931.95, "The Statute of Westminster (1931) lets Canada, Australia, New Zealand, South Africa and the Irish Free State make their own laws.", V_DOM,
+    stop(1931.95, "The Statute of Westminster (1931) lets Britain's dominions make their own laws. Canada and the Irish Free State are two of them.", V_DOM,
          [("capital", *LONDON, "London")]),
+    stop(1931.96, "South Africa is another. The law counts there at once too.", V(8, -38, 44, -10), [("capital", 28.19, -25.75, "Pretoria")]),
+    stop(1931.97, "Australia and New Zealand are dominions as well. But Australia only takes up the law in 1942, and New Zealand in 1947.", V(108, -49, 180, -2),
+         [("capital", 149.13, -35.28, "Canberra"), ("capital", 174.78, -41.29, "Wellington")]),
     stop(1947.62, "After decades of protest, India and Pakistan become independent in August 1947. Partition uproots 12 to 20 million people, and 200,000 to 2 million "
                   "are killed.", V_IND, [("capital", 77.21, 28.61, "Delhi"), ("capital", 67.0, 24.86, "Karachi")]),
     stop(1957.2, "The Suez Crisis (1956) shows that Britain is no longer a superpower. Ghana's independence in 1957 begins a wave across Africa.", V_AFR,
          [("capital", -0.19, 5.56, "Accra"), ("battle", 32.3, 31.26, "Suez Canal")]),
-    stop(1965, "By the mid-1960s most African and Caribbean colonies are free. In Kenya and elsewhere, Britain first tried to stop it by force.", V_AFR,
+    stop(1965, "By the mid-1960s most of Britain's African colonies are free. In Kenya and elsewhere, Britain first tried to stop it by force.", V_AFR,
          [("capital", 36.82, -1.29, "Nairobi")]),
+    stop(1966.95, "In the Caribbean, Jamaica and Trinidad and Tobago are free in 1962, and Guyana and Barbados in 1966.", V(-82, 0, -54, 26),
+         [("capital", -76.79, 18.0, "Kingston"), ("capital", -61.52, 10.65, "Port of Spain"), ("capital", -58.16, 6.8, "Georgetown"), ("capital", -59.62, 13.1, "Bridgetown")]),
     stop(1997.5, "Britain returns Hong Kong to China on 1 July 1997: for many, the empire's end. 14 small territories remain, and 56 countries are in the Commonwealth.",
          V_IO, [("city", 114.17, 22.3, "Hong Kong"), ("capital", *LONDON, "London")]),
 ]

@@ -27,7 +27,7 @@ HOLDERS = {
 
 def _y(**when):
     """{ISO3: year} women could vote as men could; or (year some could, year all could)"""
-    return {c: [(y, None, "all")] if isinstance(y, int) else [(y[0], y[1], "some"), (y[1], None, "all")] for c, y in when.items()}
+    return {c: [(y, None, "all")] if isinstance(y, (int, float)) else [(y[0], y[1], "some"), (y[1], None, "all")] for c, y in when.items()}
 
 
 ISO = {
@@ -35,7 +35,7 @@ ISO = {
          GBR=(1918, 1928), IRL=(1918, 1922), CAN=(1917, 1960), NLD=1919, BLR=1919, SWE=1919, LUX=1919, BEL=(1919, 1948), HUN=(1919, 1945), USA=(1920, 1965), CZE=1920, SVK=1920, ALB=(1920, 1945)),
     **_y(MNG=1924, KAZ=1924, TJK=1924, TKM=1924, UZB=1938, TTO=(1925, 1945), ECU=(1929, 1967), ZAF=(1930, 1994), LKA=1931, PRT=(1931, 1976), BRA=1932, THA=1932, URY=1932, MDV=1932, TUR=1934, CUB=1934, PHL=1937,
          BGR=(1937, 1944), BOL=(1938, 1952), SLV=(1939, 1950), ROU=(1939, 1946), MDA=(1939, 1940), PAN=(1941, 1946), DOM=1942),
-    **_y(FRA=1944, JAM=1944, ITA=1945, JPN=1945, HRV=1945, SVN=1945, SRB=1945, BIH=1945, MNE=1945, MKD=1945, XKX=1945, IDN=1945, SEN=1945, TGO=1945, GTM=(1945, 1965), VNM=1946, PRK=1946, CMR=1946, DJI=1946, LBR=1946,
+    **_y(FRA=1944, JAM=1944, ITA=1945, JPN=1945.96, HRV=1945, SVN=1945, SRB=1945, BIH=1945, MNE=1945, MKD=1945, XKX=1945, IDN=1945, SEN=1945, TGO=1945, GTM=(1945, 1965), VNM=1946, PRK=1946, CMR=1946, DJI=1946, LBR=1946,
          VEN=1946, ARG=1947, MLT=1947, SGP=1947, TWN=1947, KOR=1948, ISR=1948, NER=1948, SUR=1948, SYC=1948, CHL=1949, CHN=1949, CRI=1949, SYR=1949, IND=(1921, 1950), PAK=(1921, 1947), BGD=(1921, 1947), MMR=(1922, 1935),
          HTI=1950, BRB=1950, NPL=1951, ATG=1951, DMA=1951, GRD=1951, KNA=1951, LCA=1951, VCT=1951, GRC=1952, CIV=1952, LBN=1952, BTN=1953, GUY=1953, MEX=1953, COL=1954, GHA=1954, BLZ=1954, KHM=1955, ETH=1955,
          HND=1955, NIC=1955, PER=1955, MYS=1955, BEN=1956, COM=1956, EGY=1956, GAB=1956, MLI=1956, MUS=1956, SOM=1956, TUN=1957, BFA=1958, TCD=1958, GIN=1958, LAO=1958, NGA=(1958, 1978), MDG=1959, SMR=1959, TZA=1959, BRN=1959),
@@ -64,7 +64,9 @@ STOPS = [
     stop(1918.95, "Women demand the vote, and in Britain many go to prison for it. Russia's women win it in 1917, Germany's in 1918, and some of Britain's, over 30.", V_EU, [("capital", -0.13, 51.5, "London")]),
     stop(1920.7, "In the United States it's law in August 1920. But in the South, many Black women, like Black men, are kept from voting until 1965.", V(-128, 12, -60, 56), [("capital", -77.04, 38.9, "Washington")]),
     stop(1934.95, "Sri Lanka's women can vote from 1931, Brazil's from 1932 and Turkey's from 1934. In South Africa, from 1930, only white women can.", V_ALL),
-    stop(1945.9, "As the Second World War ends, women win the vote in France (1944), Italy and Japan (1945), and much of eastern Europe.", V_ALL),
+    stop(1945.9, "As the Second World War ends, women win the vote in France (1944), Italy (1945) and much of eastern Europe.", V_EU, [("capital", 2.35, 48.86, "Paris"), ("capital", 12.5, 41.9, "Rome")]),
+    stop(1946.3, "Japan's women get the vote in December 1945. In April 1946 they use it for the first time, and 39 women are elected to parliament.", V(118, 26, 150, 48),
+         [("capital", 139.69, 35.69, "Tokyo")]),
     stop(1950.1, "In 1950 India's constitution gives every adult the vote: men and women, rich and poor, whatever their caste or faith.", V_AS, [("capital", 77.21, 28.61, "New Delhi")]),
     stop(1964.9, "As new countries become independent, in Africa and Asia, most let women and men vote from the start.", V(-19, -36, 53, 38)),
     stop(1971.2, "In Switzerland only men can decide it. They say no in 1959, and yes in 1971. One canton holds out until a court orders it in 1990.", V(-10, 36, 20, 55), [("city", 9.41, 47.33, "Appenzell")]),

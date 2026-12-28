@@ -50,6 +50,7 @@ def pieces():
     return cells([
         (1611, {"sweden": s(1614, 1407), "denmark": s(1614, 277), "poland": cut(s(1614, 1070), s(1614, 1407)), "russia": cut(s(1614, 1475), s(1614, 1407), s(1614, 1070))}),
         (1632, {"sweden": s(1633, 1407), "denmark": s(1633, 277), "poland": cut(pl32, s(1633, 1407)), "russia": cut(s(1633, 1475), s(1633, 1407), pl32)}),
+        (1638.3, {"sweden": tlkit.union(s(1633, 1407), NS), "denmark": s(1633, 277), "poland": cut(pl32, s(1633, 1407)), "russia": cut(s(1633, 1475), s(1633, 1407), pl32)}),
         (1648, {"sweden": tlkit.union(s(1650, 1407), STETTIN, NS), "denmark": s(1650, 277), "poland": cut(s(1654, 1070), s(1654, 1407), tlkit.box(-90, 0, 0, 40)), "russia": cut(s(1650, 1475), s(1650, 1407), s(1654, 1070))}),
         # (with Kexholm, Narva and Tartu, which Cliopatria leaves out in 1659–1661)
         (1658, {"sweden": tlkit.union(s(1660, 1407), STETTIN, tlkit.polygonal(s(1665, 1407).intersection(tlkit.box(20.5, 56.3, 36, 64)))), "denmark": s(1660, 277), "poland": cut(poland(1675), s(1660, 1407)), "russia": cut(russia(1675), s(1660, 1407), poland(1675))}),
@@ -67,7 +68,9 @@ STOPS = [
          [("capital", 18.07, 59.33, "Stockholm")]),
     stop(1632, "In 1630 he lands in Germany, to help the Protestants in the Thirty Years' War. He wins fame, and is killed at Lützen in 1632.", V_S,
          [("battle", 12.14, 51.26, "Lützen")]),
-    stop(1648, "The peace of 1648 gives Sweden ports in Germany. It even has a colony in America, by the Delaware river, from 1638 to 1655.", V_S,
+    stop(1638.3, "Sweden even has a colony in America, by the Delaware river, from 1638 until the Dutch take it in 1655.", V(-81, 36, -69, 44),
+         [("city", -75.54, 39.74, "Fort Christina")]),
+    stop(1648, "The peace of 1648 gives Sweden ports in Germany, on the Baltic and the North Sea.", V_S,
          [("city", 13.4, 54.09, "Pomerania"), ("city", 8.8, 53.2, "Bremen")]),
     stop(1658, "In the icy winter of 1658 Karl X's army walks over the frozen sea to attack Copenhagen. Denmark gives up a third of its land.", V_S,
          [("star", 10.9, 55.2, "Great Belt")]),

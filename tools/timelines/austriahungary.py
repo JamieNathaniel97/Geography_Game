@@ -365,8 +365,9 @@ STOPS = [
     S(OCC44, "Germany occupies Hungary (19 March 1944). Over 434,000 Jews are deported from 15 May to 9 July, most to "
              "Auschwitz; about 564,000 Hungarian Jews die in the Holocaust.",
       V_GAINS, [("capital", *BUDAPEST, "Budapest")]),
-    S(ZONES45, "Soviet troops take Budapest (13 February 1945) and Vienna (13 April). Austria declares its independence (27 "
-               "April), and in July the Allies split it into four occupation zones.",
+    S(LIB45, "Soviet troops take Budapest (13 February 1945) and Vienna (13 April). Austria declares its independence (27 April).",
+      V_CORE, [("capital", *BUDAPEST, "Budapest"), ("capital", *VIENNA, "Vienna")]),
+    S(ZONES45, "In July 1945 the Allies split Austria into four occupation zones: Soviet, American, British and French.",
       V_AT, [("capital", *VIENNA, "Vienna")]),
     S(PR49, "Hungary, a republic since 1 February 1946, becomes a communist People's Republic (20 August 1949) under Mátyás "
             "Rákosi, a Soviet satellite.",

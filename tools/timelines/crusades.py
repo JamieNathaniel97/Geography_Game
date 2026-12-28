@@ -47,34 +47,45 @@ def pieces():
         H = {"crusader": tlkit.union(medieval.crusader(y), old(710)), "latin": old(863), "ayyubid": medieval.ayyubid(y), "mamluk": medieval.mamluk(y), "zengid": medieval.zengid(y),
              "fatimid": medieval.fatimid(y), "byzantine": tlkit.union(medieval.byzantium(ref), old(995)), "seljuk": old(1394, 507, 1306)}
         return {h: tlkit.polygonal(g.intersection(box)) for h, g in H.items() if not g.is_empty}
-    return cells([(y, at(max(y, 1095.5), ref)) for y, ref in (
+    def cyprus():
+        """1191: as before Richard's landing, but for Cyprus"""
+        H, isle = at(1191.4, 1190), tlkit.polygonal(at(1192.7, 1195)["crusader"].intersection(tlkit.box(31.5, 34, 35, 36)))
+        return {**H, "crusader": tlkit.union(H["crusader"], isle)}
+    moments = [(y, at(max(y, 1095.5), ref)) for y, ref in (
         (1095, 1095), (1098.6, 1095), (1099.55, 1100), (1104.4, 1107), (1110.95, 1115), (1124.6, 1130), (1144.98, 1152), (1150.7, 1152), (1154.4, 1155), (1171.8, 1172), (1174.9, 1180),
         (1183.5, 1185), (1187.8, 1190), (1189.3, 1190), (1192.7, 1195), (1197.8, 1199), (1204.3, 1207), (1229.2, 1230), (1244.7, 1245), (1250.45, 1255), (1261.6, 1265), (1268.4, 1274),
-        (1289.4, 1290), (1291.4, 1294))], HOLDERS, tol=0.03, tiny=0.02)
+        (1289.4, 1290), (1291.4, 1294))]
+    return cells(sorted(moments + [(1191.4, cyprus())], key=lambda m: m[0]), HOLDERS, tol=0.03, tiny=0.02)
 
 ROUTES = {
-    "first": route([(3.1, 45.8), (11.0, 45.4), (17.0, 44.0), (20.5, 41.3), (28.9, 41.0), (29.7, 40.4), (32.5, 37.9), (36.2, 36.2), (35.5, 34.0), (35.2, 31.8)], [(1096.6, 1), (1097.3, 5), (1099.55, 10)], "#fff0a0", "First Crusade", kind="arrow", to=1140),
-    "second": route([(6.2, 49.1), (12.1, 49.0), (20.5, 44.8), (28.9, 41.0), (30.5, 36.8), (36.0, 36.1), (36.3, 33.5)], [(1147.3, 1), (1147.8, 4), (1148.6, 7)], "#f2b27a", "Second Crusade", kind="arrow", to=1180),
-    "third": route([(5.4, 43.2), (9.0, 42.8), (12.0, 39.4), (15.7, 38.1), (18.0, 36.0), (27.0, 35.2), (33.0, 34.5), (35.0, 32.9)], [(1190.6, 1), (1191.5, 8)], "#f58f8f", "Third Crusade (Richard)", to=1200),
+    "first": route([(3.1, 45.8), (11.0, 45.4), (17.0, 44.0), (20.5, 41.3), (28.9, 41.0), (29.7, 40.4), (32.5, 37.9), (36.2, 36.2), (35.5, 34.0), (35.2, 31.8)], [(1096.6, 1), (1097.3, 5), (1098.5, 8), (1099.55, 10)], "#fff0a0", "First Crusade", kind="arrow", to=1140),
+    "second": route([(6.2, 49.1), (12.1, 49.0), (20.5, 44.8), (28.9, 41.0), (30.5, 36.8), (36.0, 36.1), (36.3, 33.5)], [(1147.3, 1), (1147.8, 4), (1148.2, 6), (1148.6, 7)], "#f2b27a", "Second Crusade", kind="arrow", to=1180),
+    "third": route([(5.4, 43.2), (9.0, 42.8), (12.0, 39.4), (15.7, 38.1), (18.0, 36.0), (27.0, 35.2), (33.0, 34.5), (35.0, 32.9)], [(1190.6, 1), (1191.4, 7), (1191.5, 8)], "#f58f8f", "Third Crusade (Richard)", to=1200),
     "fourth": route([(12.6, 45.2), (15.0, 44.0), (18.4, 41.6), (19.4, 39.4), (21.4, 36.3), (24.4, 37.4), (26.0, 39.9), (28.9, 40.9)], [(1202.8, 1), (1202.9, 2), (1203.5, 8)], "#c8a8f0", "Fourth Crusade", to=1220),
-    "seventh": route([(4.2, 43.4), (9.0, 38.0), (18.0, 36.0), (32.8, 34.5), (31.9, 31.6)], [(1248.6, 1), (1249.5, 5)], "#a8d8f0", "Seventh Crusade", to=1255),
+    "seventh": route([(4.2, 43.4), (9.0, 38.0), (18.0, 36.0), (32.8, 34.5), (31.9, 31.6)], [(1248.6, 1), (1249.45, 5)], "#a8d8f0", "Seventh Crusade", to=1255),
 }
 
 V = tlkit.view
 V_ALL = V(4, 28, 48, 50)
 V_LEV = V(24, 27, 46, 42.5)
+V_MARCH = V(1, 28, 45, 51)  # a crusade's whole way there
 STOPS = [
     stop(1095.95, "In 1095 Pope Urban II calls on Christians to help Byzantium against the Turks and to take Jerusalem, which Muslims have ruled for over 400 years.", V_ALL,
          [("city", 3.09, 45.78, "Clermont"), ("city", 35.24, 31.78, "Jerusalem")]),
     stop(1096.6, "Tens of thousands set out. In the Rhineland, some of the first bands murder whole Jewish communities.", V_ALL, [("battle", 8.27, 50.0, "Mainz")]),
+    stop(1098.6, "The armies cross Europe and Anatolia. In 1098 they take Edessa, and then Antioch, after a siege of more than seven months.", V_MARCH,
+         [("city", 38.79, 37.16, "Edessa"), ("battle", 36.16, 36.2, "Antioch")]),
     stop(1099.6, "In July 1099 the crusaders take Jerusalem, and kill thousands of Muslims and Jews. They set up four states of their own.", V_LEV, [("battle", 35.24, 31.78, "Jerusalem"), ("city", 36.16, 36.2, "Antioch")]),
-    stop(1148.7, "In 1144 the emir Zengi takes Edessa. Two kings lead a second crusade. It fails outside Damascus.", V_LEV, [("battle", 38.79, 37.16, "Edessa"), ("battle", 36.3, 33.51, "Damascus")]),
+    stop(1148.25, "In 1144 the emir Zengi takes Edessa. The kings of France and Germany lead a second crusade.", V_MARCH, [("battle", 38.79, 37.16, "Edessa")]),
+    stop(1148.7, "It fails. In July 1148 the crusaders attack Damascus, and give up within a week.", V_LEV, [("battle", 36.3, 33.51, "Damascus")]),
     stop(1187.85, "Saladin unites Egypt and Syria. In 1187 he destroys the crusaders' army at Hattin and takes Jerusalem, without a massacre this time.", V_LEV,
          [("battle", 35.44, 32.8, "Hattin"), ("city", 35.24, 31.78, "Jerusalem")]),
-    stop(1192.75, "Richard of England takes back Acre and the coast, not Jerusalem. He and Saladin agree that pilgrims may visit it.", V_LEV, [("battle", 35.07, 32.92, "Acre"), ("treaty", 34.75, 32.05, "Jaffa")]),
+    stop(1191.45, "The rulers of England, France and Germany set out on a third crusade. In 1191 Richard of England takes Cyprus on his way.", V_MARCH, [("battle", 33.05, 34.68, "Cyprus")]),
+    stop(1192.75, "Richard takes back Acre and the coast, not Jerusalem. He and Saladin agree that pilgrims may visit it.", V_LEV, [("battle", 35.07, 32.92, "Acre"), ("treaty", 34.75, 32.05, "Jaffa")]),
     stop(1204.35, "The Fourth Crusade never gets to the Holy Land. In 1204 it loots Constantinople, the greatest Christian city, and splits up the Byzantine Empire.", V_ALL,
          [("battle", 28.95, 41.01, "Constantinople")]),
     stop(1229.3, "In 1229 the emperor Frederick II gets Jerusalem back by talking, not fighting. It's lost again in 1244.", V_LEV, [("treaty", 35.24, 31.78, "Jerusalem")]),
-    stop(1250.5, "Louis IX of France attacks Egypt and is taken prisoner in 1250. The Mamluks, slave soldiers, seize power there.", V_LEV, [("battle", 31.38, 31.04, "Mansura"), ("capital", 31.25, 30.03, "Cairo")]),
+    stop(1249.5, "Louis IX of France sails to attack Egypt. In June 1249 he takes Damietta.", V_MARCH, [("battle", 31.81, 31.42, "Damietta")]),
+    stop(1250.5, "In 1250 Louis is beaten and taken prisoner. The Mamluks, slave soldiers, seize power in Egypt.", V_LEV, [("battle", 31.38, 31.04, "Mansura"), ("capital", 31.25, 30.03, "Cairo")]),
     stop(1291.5, "In 1291 the Mamluks take Acre, the crusaders' last big city. After almost 200 years their states are gone from the mainland.", V_LEV, [("battle", 35.07, 32.92, "Acre")]),
 ]

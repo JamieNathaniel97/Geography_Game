@@ -17,9 +17,12 @@ Rebellion in India; the Raj begins
 The Scramble for Africa
 The largest empire in history
 The dominions make their own laws
+South Africa too
+Australia and New Zealand
 India and Pakistan independent
 Suez, and Ghana's independence
 Most of Africa is free
+Independence in the Caribbean
 Hong Kong returned to China
 """,
     "spanishempire": """
@@ -33,7 +36,8 @@ Epidemics empty the Americas
 The empire at its largest
 Spanish America rises up
 Most of the Americas independent
-Cuba and the Philippines lost
+Cuba and Puerto Rico lost
+The Philippines and Guam lost
 Only land in Africa left
 Spain leaves the Sahara
 """,
@@ -311,7 +315,8 @@ The end at Palembang
 Ceuta taken
 Round Africa to India
 Goa and Malacca
-Brazil, Japan and Macau
+Brazil
+Japan and Macau
 Under Spain's king; sugar
 The Dutch attack
 Gold in Brazil
@@ -326,6 +331,7 @@ Macau handed over
 Québec founded
 Claims, and Saint-Domingue
 Canada lost
+Trading posts left in India
 Haiti free
 Algeria invaded
 French Indochina
@@ -457,8 +463,11 @@ Ghana leads the way
 The Year of Africa
 Algeria
 Britain's African colonies
-The Gulf, and many islands
-Portugal's colonies
+Islands in the Pacific
+Britain leaves the Persian Gulf
+Islands in the Caribbean
+Portugal's colonies in Africa
+Indonesia invades East Timor
 Zimbabwe
 Namibia
 Hong Kong, Macau, and what's left
@@ -531,7 +540,8 @@ Buddhism reaches Japan
 Tibet and Java
 Kyiv and the Norse
 Changes where they began
-Across the oceans
+To the Americas
+The Philippines and Mongolia
 Today
 """,
     "blackdeath": """
@@ -596,10 +606,13 @@ The last emperor in the west
     "vikings": """
 Lindisfarne
 Dublin and Paris
+Into the Mediterranean
 East along the rivers
+Iceland
 The Danelaw
 Kyiv and Constantinople
-Iceland and Normandy
+Normandy
+The Danelaw won back
 Greenland
 North America
 Cnut's three kingdoms
@@ -608,12 +621,16 @@ Cnut's three kingdoms
     "crusades": """
 The pope's call
 Murder in the Rhineland
+The long march to Antioch
 Jerusalem taken
-The Second Crusade fails
+The Second Crusade sets out
+Beaten at Damascus
 Saladin takes Jerusalem
+The Third Crusade; Cyprus taken
 Richard and Saladin
 Constantinople looted
 Jerusalem by treaty
+Louis IX sails to Egypt
 A king taken prisoner
 The fall of Acre
 """,
@@ -663,7 +680,9 @@ Swahili towns, Great Zimbabwe
 Coal, steel and peace
 The Treaty of Rome
 Britain, Ireland and Denmark
-Greece, Spain and Portugal
+Greece
+Greenland leaves
+Spain and Portugal
 The European Union
 Borders without passports
 The euro
@@ -723,7 +742,8 @@ Finland and Norway
 Russia, Germany and Britain
 The United States
 Turkey, Brazil, Sri Lanka
-France, Italy and Japan
+France, Italy and eastern Europe
+Japan
 India
 New countries of Africa and Asia
 Switzerland
@@ -735,7 +755,9 @@ Today
 The United States
 Haiti
 Latin America
-Belgium, the Balkans, Canada
+Belgium and Greece
+Canada
+Serbia and Romania
 After the First World War
 India, Korea, Indonesia
 The Year of Africa
@@ -1133,6 +1155,7 @@ Off the map
     "swedishempire": """
 A king aged 16
 Into Germany
+A colony in America
 Ports in Germany
 An army on the ice
 Three against one
@@ -1468,6 +1491,7 @@ Burgenland joins Austria
 Germany annexes Austria
 Hungary regains land with German help
 Germany occupies Hungary; Jews deported
+Budapest and Vienna taken
 Four occupation zones in Austria
 Hungary becomes communist
 Austria free again, and neutral
@@ -1832,6 +1856,7 @@ A German protectorate
 A line drawn on the map
 The coast rises up
 Britain and Germany make a deal
+Heligoland, part of the deal
 Mkwawa and the Hehe fight on
 The shortest war on record
 The Maji Maji revolt
@@ -2175,7 +2200,9 @@ The Germans reach Stalingrad
 Germany beaten at Kursk
 Whole peoples deported
 Almost all its land retaken
+Tuva joins the Union
 Victory over Germany
+War on Japan: Manchuria invaded
 Sakhalin and the Kurils taken from Japan
 The first Soviet atomic bomb
 Crimea moved from Russia to Ukraine
@@ -2247,7 +2274,8 @@ More power for the republics
 Tito dies
 Kosovo and Vojvodina lose autonomy
 Slovenia and Croatia leave; war
-Macedonia leaves; Vukovar falls
+Macedonia leaves
+Vukovar falls
 Bosnia independent; war
 The Srebrenica genocide
 Croatia retakes Serb-held land
