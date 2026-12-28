@@ -138,7 +138,7 @@ ALMATY, BISHKEK, DUSHANBE, ASHGABAT, KHUJAND = (76.93, 43.25), (74.59, 42.87), (
 ORENBURG, KYZYLORDA = (55.1, 51.77), (65.5, 44.85)
 FIVE = [("capital", *TASHKENT, "Tashkent"), ("capital", *ALMATY, "Alma-Ata"), ("capital", *BISHKEK, "Frunze"), ("capital", *DUSHANBE, "Stalinabad"), ("capital", *ASHGABAT, "Ashgabat")]
 ROUTES = {
-    "flight": route([(77.6, 42.35), (78.4, 41.55), (79.3, 41.2), (80.2, 41.15)], [(1916.65, 1), (1916.69, 4)], "#ff8a3c", "Flight to China, 1916", kind="arrow", to=1917.5, sea=False),
+    "flight": route([(77.6, 42.35), (78.4, 41.55), (79.3, 41.2), (80.2, 41.15)], [(1916.65, 1), (1916.69, 4)], "#ff8a3c", "Flight to China, 1916", kind="arrow", slim=True, sea=False),
 }
 STOPS = [
     stop(1916.7, "By 1916 Russia has ruled Central Asia for about fifty years. When it calls up men for war work, the region rises up. Its army hits back: 100,000 to 500,000 die, and many flee.", V_CA,

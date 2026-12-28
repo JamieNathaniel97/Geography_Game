@@ -17,10 +17,11 @@ HOLDERS = {}
 OLD, LAPITA, EAST = "#e0a526", "#e8743b", "#4fb3e8"
 
 
-def _r(pts, at, col, name):
-    return route(pts, at, col, name, kind="arrow", sea=True)
+def _r(pts, at, col, name, **k):
+    return route(pts, at, col, name, kind="arrow", sea=True, slim=True, **k)
 
 
+# (the long voyages in East Polynesia went on till about 1300, and a little after: to=1350; Hōkūleʻa set off from Honolua Bay, Maui)
 ROUTES = {
     "taiwan": _r([(121.2, 22.4), (121.4, 18.9), (125.6, 12.0), (126.2, 6.0)], [(-3000, 1), (-2000, 4)], OLD, "From Taiwan, 3000–1500 BC"),
     "west": _r([(126.2, 6.0), (122.0, 2.6), (118.4, -2.0), (113.0, -5.6)], [(-2000, 1), (-1500, 4)], OLD, "From Taiwan, 3000–1500 BC"),
@@ -28,13 +29,13 @@ ROUTES = {
     "marianas": _r([(125.6, 12.0), (144.9, 13.6)], [(-1700, 1), (-1500, 2)], OLD, "From Taiwan, 3000–1500 BC"),
     "lapita": _r([(150.2, -3.4), (155.0, -8.0), (163.0, -11.0), (167.6, -15.8), (177.0, -17.4), (-175.0, -21.0), (-172.2, -13.9)], [(-1500, 1), (-1100, 4), (-900, 7)], LAPITA, "The Lapita people, 1500–900 BC"),
     "newcaledonia": _r([(167.6, -15.8), (165.6, -21.0)], [(-1100, 1), (-1000, 2)], LAPITA, "The Lapita people, 1500–900 BC"),
-    "tahiti": _r([(-172.2, -13.9), (-159.8, -21.0), (-149.5, -17.4)], [(1000, 1), (1100, 3)], EAST, "East Polynesia, AD 1000–1300"),
-    "marquesas": _r([(-149.5, -17.4), (-140.1, -8.9)], [(1100, 1), (1150, 2)], EAST, "East Polynesia, AD 1000–1300"),
-    "hawaii": _r([(-140.1, -8.9), (-155.0, 19.0)], [(1150, 1), (1220, 2)], EAST, "East Polynesia, AD 1000–1300"),
-    "rapanui": _r([(-149.5, -17.4), (-134.9, -23.1), (-109.4, -27.1)], [(1150, 1), (1210, 3)], EAST, "East Polynesia, AD 1000–1300"),
+    "tahiti": _r([(-172.2, -13.9), (-159.8, -21.0), (-149.5, -17.4)], [(1000, 1), (1100, 3)], EAST, "East Polynesia, AD 1000–1300", to=1350),
+    "marquesas": _r([(-149.5, -17.4), (-140.1, -8.9)], [(1100, 1), (1150, 2)], EAST, "East Polynesia, AD 1000–1300", to=1350),
+    "hawaii": _r([(-140.1, -8.9), (-155.0, 19.0)], [(1150, 1), (1220, 2)], EAST, "East Polynesia, AD 1000–1300", to=1350),
+    "rapanui": _r([(-149.5, -17.4), (-134.9, -23.1), (-109.4, -27.1)], [(1150, 1), (1210, 3)], EAST, "East Polynesia, AD 1000–1300", to=1350),
     "aotearoa": _r([(-149.5, -17.4), (-159.8, -21.4), (175.8, -36.6)], [(1250, 1), (1290, 3)], EAST, "East Polynesia, AD 1000–1300"),
     "chatham": _r([(177.0, -40.0), (-176.6, -43.8)], [(1400, 1), (1500, 2)], EAST, "East Polynesia, AD 1000–1300"),
-    "hokulea": _r([(-157.0, 20.6), (-149.5, -17.2)], [(1976.3, 1), (1976.42, 2)], "#ffffff", "Hōkūleʻa, 1976"),
+    "hokulea": _r([(-156.67, 21.05), (-149.5, -17.2)], [(1976.3, 1), (1976.42, 2)], "#ffffff", "Hōkūleʻa, 1976", dot=True),
 }
 
 

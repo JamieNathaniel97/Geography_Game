@@ -98,10 +98,10 @@ def pieces():
 
 
 ROUTES = {
-    "sanmartin": route([(-68.8, -32.9), (-70.1, -32.6), (-70.65, -33.4)], [(1817.0, 1), (1817.15, 3)], "#ffffff", "San Martín", kind="arrow", to=1830),
-    "sanmartin2": route([(-71.6, -33.0), (-74.0, -25.0), (-76.6, -13.8)], [(1820.6, 1), (1820.75, 3)], "#ffffff", "San Martín", kind="arrow", sea=True, to=1830),
-    "bolivar": route([(-67.5, 7.6), (-71.0, 6.4), (-72.9, 5.7), (-74.1, 4.7)], [(1819.4, 1), (1819.62, 4)], "#ffe066", "Bolívar", kind="arrow", to=1830),
-    "bolivar2": route([(-74.1, 4.7), (-77.3, 1.2), (-78.5, -0.2), (-79.0, -8.1), (-76.0, -11.0), (-74.2, -13.1)], [(1822.0, 1), (1822.4, 3), (1824.94, 6)], "#ffe066", "Bolívar", kind="arrow", to=1830),
+    "sanmartin": route([(-68.8, -32.9), (-70.1, -32.6), (-70.65, -33.4)], [(1817.0, 1), (1817.15, 3)], "#ffffff", "San Martín", kind="arrow", slim=True, dot=True),
+    "sanmartin2": route([(-71.6, -33.0), (-74.0, -25.0), (-76.6, -13.8)], [(1820.6, 1), (1820.75, 3)], "#ffffff", "San Martín", kind="arrow", slim=True, dot=True, sea=True),
+    "bolivar": route([(-67.5, 7.6), (-71.0, 6.4), (-72.9, 5.7), (-74.1, 4.7)], [(1819.4, 1), (1819.62, 4)], "#ffe066", "Bolívar", kind="arrow", slim=True),
+    "bolivar2": route([(-74.1, 4.7), (-77.3, 1.2), (-78.5, -0.2), (-79.0, -8.1), (-76.0, -11.0), (-74.2, -13.1)], [(1822.0, 1), (1822.4, 3), (1824.94, 6)], "#ffe066", "Bolívar", kind="arrow", slim=True, dot=True),
 }
 
 V = tlkit.view
@@ -118,7 +118,7 @@ STOPS = [
          [("star", -72.69, 19.45, "Gonaïves")]),
     stop(1810.75, "In 1808 Napoleon seizes Spain's king, and Spanish America asks whom it should obey. Buenos Aires, Caracas and the priest Miguel Hidalgo's Mexico rise up.", V_ALL,
          [("star", -100.93, 21.16, "Dolores"), ("star", -66.9, 10.5, "Caracas"), ("star", -58.38, -34.6, "Buenos Aires")]),
-    stop(1818.15, "José de San Martín leads an army over the Andes in 1817, and frees Chile.", V_S, [("star", -70.65, -33.45, "Santiago")]),
+    stop(1818.15, "José de San Martín leads an army over the Andes in 1817, and frees Chile.", V(-78, -39, -60, -26), [("star", -70.65, -33.45, "Santiago")]),
     stop(1819.7, "Simón Bolívar crosses the Andes farther north in 1819, and frees New Granada, now Colombia.", V_S, [("battle", -73.4, 5.45, "Boyacá")]),
     stop(1821.95, "In 1821 Venezuela, Mexico and Central America are free, and San Martín declares Peru independent.", V_ALL,
          [("battle", -68.2, 10.0, "Carabobo"), ("star", -99.13, 19.43, "Mexico City"), ("star", -77.04, -12.05, "Lima")]),

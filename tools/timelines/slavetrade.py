@@ -67,7 +67,7 @@ STOPS = [
     stop(1804, "In the 1780s and 1790s the trade is at its height. In Saint-Domingue enslaved people rise up, win, and found Haiti in 1804.", V_CAR, [("star", -72.7, 19.45, "Haiti")]),
     stop(1807.3, "After years of campaigning, by formerly enslaved people such as Olaudah Equiano too, Britain bans the trade in 1807. The USA's ban starts in 1808.", V_ALL,
          [("city", -0.12, 51.5, "London"), ("city", -77.04, 38.9, "Washington")]),
-    stop(1840, "The trade goes on, mostly to Brazil and Cuba, though it's now against the law. British navy ships free some of the captives.", V_ALL,
+    stop(1840, "The trade goes on, mostly to Brazil and Cuba, though it's now against the law. British navy ships free some of the captives.", V(-80, -36, 34, 48),
          [("city", -43.2, -22.9, "Rio de Janeiro"), ("city", -82.38, 23.13, "Havana"), ("city", -13.23, 8.48, "Freetown")]),
     stop(1866.9, "In 350 years 12.5 million people were forced onto ships. 10.7 million landed: 4.9 million in Brazil, most others in the Caribbean, 388,000 in North America.", V_ALL, sum=True),
     stop(1888.4, "Slavery itself ends later: in Britain's colonies in the 1830s, in the USA in 1865, and in Brazil, last of all, in 1888.", V_ALL, [("star", -43.2, -22.9, "Rio de Janeiro")]),

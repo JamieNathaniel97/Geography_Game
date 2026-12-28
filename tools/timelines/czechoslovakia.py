@@ -127,10 +127,10 @@ RED = "#ff6a5c"
 ROUTES = {
     "legion": route([(45.0, 53.2), (50.15, 53.2), (61.4, 55.16), (73.37, 54.99), (82.9, 55.03), (92.87, 56.01), (104.28, 52.29), (113.5, 52.03), (126.6, 45.75), (131.89, 43.12)], [(1918.4, 1), (1918.55, 10)],
                     "#ffe066", "The Trans-Siberian Railway", kind="line", to=1918.8, sea=False),
-    "north": route([(13.75, 51.6), (14.3, 50.35)], [(1968.6, 1), (1968.66, 2)], RED, "The armies of August 1968", kind="arrow", to=1970, sea=False),
-    "poland": route([(17.6, 51.0), (16.9, 49.5)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", to=1970, sea=False),
-    "ussr": route([(23.6, 48.5), (20.6, 48.95)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", to=1970, sea=False),
-    "hungary": route([(18.4, 47.2), (17.5, 48.4)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", to=1970, sea=False),
+    "north": route([(13.75, 51.6), (14.3, 50.35)], [(1968.6, 1), (1968.66, 2)], RED, "The armies of August 1968", kind="arrow", slim=True, sea=False),
+    "poland": route([(17.6, 51.0), (16.9, 49.5)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", slim=True, sea=False),
+    "ussr": route([(23.6, 48.5), (20.6, 48.95)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", slim=True, sea=False),
+    "hungary": route([(18.4, 47.2), (17.5, 48.4)], [(1968.6, 1), (1968.66, 2)], RED, kind="arrow", slim=True, sea=False),
 }
 STOPS = [
     stop(1918.1, "In 1918 the Czechs live under Austria and the Slovaks under Hungary. In exile, Tomáš Masaryk asks the Allies for one country for both.", V_MID,

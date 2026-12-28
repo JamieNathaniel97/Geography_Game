@@ -257,12 +257,13 @@ T.run(async () => {
     S.stop(); await T.W(200);
   }
   // one thing at a time (the user, 2026-12-28: two things happened in one step, and one of them was off the screen): at each moment its
-  // markers, and the way each ship or army has come since the moment before, are on the part of the map that shows
+  // markers, and the way each ship or army has come since the moment before, are on the part of the map that shows (a front line can go on beyond it)
   for (const id of ["vikings", "spanishempire", "independencedays", "frenchempire", "swedishempire", "decolonisation", "womensvote", "britishempire", "christianitybuddhism", "europeanunion",
-    "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr", "slavetrade", "partitionofindia"]) {
+    "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr", "slavetrade", "partitionofindia", "americas", "bantu", "belgiumluxembourg", "caucasus", "centralasia", "cyprus", "czechoslovakia",
+    "drcongo", "france", "iberia", "israelpalestine", "libya", "mongolia", "napoleon", "polynesia", "silkroads", "somalia", "ukraine"]) {
     if (!items.some(i => i.id === id)) continue;
     await TL.story.start(id, { play: false });
-    const S = TL.story, D = S.data, was = {}, out = [];
+    const S = TL.story, D = S.data, was = {}, out = [], odd = [], seen = new Set();
     for (let i = 0; i < D.stops.length; i++) {
       const s = D.stops[i];
       S.go(i, "jump"); await T.until(() => S.shown === i && GG.TimeMachine.year === yr(s), 5000); await T.W(60);
@@ -271,15 +272,23 @@ T.run(async () => {
       (s.m || []).forEach(m => { if (!on([m[1], m[2]])) out.push(`${s.y}: ${m[3] || m[0]}`); });
       D.routes.forEach(r => {
         const a = was[r.k] || 0, b = (was[r.k] = S.sailed(r.k)), way = r.pts.filter((p, n) => r.l[n] > a - 1e-6 && r.l[n] <= b + 1e-6);
-        if (b > a && way.filter(on).length < 0.9 * way.length) out.push(`${s.y}: the way of "${r.k}"`);
+        if (b > a && r.kind !== "line" && way.filter(on).length < 0.9 * way.length) out.push(`${s.y}: the way of "${r.k}"`);
+        // (every arrow, by the user's rules: there in each moment it moves in; after that only while it's still going, till its "to")
+        if (r.kind === "arrow" && !r.slim) odd.push(`"${r.k}" isn't one of the slim arrows`);
+        if (!r.slim) return;
+        const y0 = i ? D.stops[i - 1].y : -1e9, moves = r.at.some(([y, x]) => x > 0 && y > y0 && y <= s.y), begun = r.at.some(([y, x]) => x > 0 && y <= s.y);
+        if (b > 0) seen.add(r.k);
+        if (b > 0 !== (s.sum || moves || begun && s.y < r.to)) odd.push(`${s.y}: "${r.k}" ${b > 0 ? "is still there" : "isn't there"}`);
       });
     }
     T.check(`${id}: everything a step shows is on the screen`, !out.length, out.join("; "));
+    const slim = D.routes.filter(r => r.slim); slim.forEach(r => { if (!seen.has(r.k)) odd.push(`"${r.k}" is never seen`); });
+    if (slim.length || odd.length) T.check(`${id}: its ${slim.length} arrows come, and go when they've stopped`, !odd.length, odd.join("; "));
     S.stop(); await T.W(200);
   }
   // the arrows (the user's rules, 2026-12-28): new in a moment, bright; still going but not new, faded, with its point; stopped, gone. A moment that sums
   // a story up has them all
-  for (const [id, k, fresh, going, gone] of [["partitionofindia", "h1", 1947.76, 1947.8, 1948.1], ["slavetrade", "angola_brazil", 1600, 1720, 1888.4]]) {
+  for (const [id, k, fresh, going, gone] of [["partitionofindia", "h1", 1947.76, 1947.8, 1948.1], ["slavetrade", "angola_carib", 1600, 1720, 1888.4]]) {
     if (!items.some(i => i.id === id)) continue;
     await TL.story.start(id, { play: false });
     const S = TL.story, r = S.data.routes.find(q => q.k === k), col = [1, 3, 5].map(n => parseInt(r.col.slice(n, n + 2), 16));

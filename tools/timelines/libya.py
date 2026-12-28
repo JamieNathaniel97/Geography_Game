@@ -115,8 +115,8 @@ V_WAR = V(9.5, 20.0, 31.5, 35.5)
 SABHA, MURZUK, GHAT, KUFRA = (14.43, 27.04), (13.92, 25.92), (10.18, 24.97), (23.3, 24.2)
 ORG = "#ff8a3c"
 ROUTES = {
-    "leclerc": route([(18.6, 18.0), (16.4, 21.6), (14.6, 24.6), (14.43, 27.04), (13.6, 30.2), (13.19, 32.6)], [(1942.95, 1), (1943.0, 3), (1943.08, 6)], "#7fa0ff", "The Free French, 1942–1943", kind="arrow", to=1944.5, sea=False),
-    "eighth": route([(28.95, 30.7), (25.15, 31.5), (22.4, 32.1), (20.3, 31.6), (18.6, 30.35), (15.4, 31.7), (13.5, 32.6)], [(1942.85, 1), (1942.9, 4), (1943.07, 7)], ORG, "Britain's army, 1942–1943", kind="arrow", to=1944.5, sea=False),
+    "leclerc": route([(18.6, 18.0), (16.4, 21.6), (14.6, 24.6), (14.43, 27.04), (13.6, 30.2), (13.19, 32.6)], [(1942.95, 1), (1943.0, 3), (1943.08, 6)], "#7fa0ff", "The Free French, 1942–1943", kind="arrow", slim=True, sea=False),
+    "eighth": route([(28.95, 30.7), (25.15, 31.5), (22.4, 32.1), (20.3, 31.6), (18.6, 30.35), (15.4, 31.7), (13.5, 32.6)], [(1942.85, 1), (1942.9, 4), (1943.07, 7)], ORG, "Britain's army, 1942–1943", kind="arrow", slim=True, dot=True, sea=False),
 }
 STOPS = [
     stop(1911.6, "In 1911 this is the Ottoman Empire's last land in Africa. France and Britain have taken the others, and Italy, a young country, wants an empire too.", V_ALL,
@@ -143,7 +143,7 @@ STOPS = [
          [("capital", *TRIPOLI, "Tripoli"), ("city", *BENGHAZI, "Benghazi"), ("label", 22.4, 20.8, "Sarra Triangle")]),
     stop(1941.6, "In the Second World War armies chase each other along the coast. In 1941 Australians and others hold Tobruk against Germany and Italy for 231 days.", V_WAR,
          [("battle", *TOBRUK, "Tobruk"), ("city", *KUFRA, "Kufra"), ("city", 28.95, 30.83, "El Alamein"), ("capital", *TRIPOLI, "Tripoli")]),
-    stop(1943.1, "In January 1943 Britain's army reaches Tripoli, and Free French soldiers cross the desert from Chad. Italy's rule is over. Britain runs the north, and France the south-west.", V_WAR,
+    stop(1943.1, "In January 1943 Britain's army reaches Tripoli, and Free French soldiers cross the desert from Chad. Italy's rule is over. Britain runs the north, and France the south-west.", V(9.5, 17.4, 31.5, 35.5),
          [("flag", *TRIPOLI, "Tripoli"), ("city", *SABHA, "Sabha")]),
     stop(1949.4, "In March 1949 Idris declares Cyrenaica independent. Britain and Italy want to split up the rest. But the United Nations votes for one free country, by 1952.", V_ALL,
          [("crown", *BENGHAZI, "Benghazi"), ("city", *TRIPOLI, "Tripoli")]),

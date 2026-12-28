@@ -42,7 +42,7 @@ def pieces():
 LAND, SEA, SPICE = "#f0b429", "#4fb3e8", "#e8743b"
 XIAN, DUNHUANG, KASHGAR, SAMARKAND = (108.9, 34.3), (94.7, 40.1), (76.0, 39.5), (66.97, 39.65)
 ROUTES = {
-    "zhang": route([XIAN, (103.8, 36.1), (100.4, 38.9), DUNHUANG, (89.2, 42.9), (83.0, 41.7), KASHGAR, (71.8, 40.4), SAMARKAND, (66.9, 36.8)], [(-138, 1), (-129, 10)], LAND, "Roads by land", kind="arrow", to=60),
+    "zhang": route([XIAN, (103.8, 36.1), (100.4, 38.9), DUNHUANG, (89.2, 42.9), (83.0, 41.7), KASHGAR, (71.8, 40.4), SAMARKAND, (66.9, 36.8)], [(-138, 1), (-129, 10)], LAND, "Roads by land", kind="arrow", slim=True, dot=True),
     "north": route([XIAN, (103.8, 36.1), (100.4, 38.9), DUNHUANG, (89.2, 42.9), (83.0, 41.7), KASHGAR, (71.8, 40.4), SAMARKAND, (62.2, 37.7), (58.8, 36.2), (51.4, 35.6), (48.5, 34.8), (44.6, 33.1), (40.7, 34.7), (38.3, 34.6), (36.2, 36.2)],
                    [(60, 1), (100, 16)], LAND, "Roads by land", kind="line"),
     "south": route([DUNHUANG, (88.2, 39.0), (79.9, 37.1), KASHGAR, (71.5, 36.7), (66.9, 36.8), (62.2, 37.7)], [(60, 1), (100, 7)], LAND, kind="line"),

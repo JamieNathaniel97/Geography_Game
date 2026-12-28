@@ -121,8 +121,8 @@ V_FAR = V(35.0, -3.0, 52.0, 15.5)
 MOGADISHU, HARGEISA, BERBERA, TALEH, ADDIS, DJIBOUTI = (45.34, 2.04), (44.06, 9.56), (45.01, 10.44), (48.42, 9.15), (38.75, 9.02), (43.15, 11.59)
 ORANGE = "#ff8a3c"
 ROUTES = {
-    "in": route([(45.6, 6.6), (43.6, 8.2), (42.79, 9.35)], [(1977.62, 1), (1977.7, 3)], ORANGE, "Somalia's army, 1977", kind="arrow", to=1977.95, sea=False),
-    "back": route([(41.9, 9.4), (42.9, 9.35), (44.0, 8.2), (45.9, 7.4)], [(1978.05, 1), (1978.21, 4)], GREEN, "Ethiopia and the Cubans, 1978", kind="arrow", to=1978.8, sea=False),
+    "in": route([(45.6, 6.6), (43.6, 8.2), (42.79, 9.35)], [(1977.62, 1), (1977.7, 3)], ORANGE, "Somalia's army, 1977", kind="arrow", slim=True, sea=False),
+    "back": route([(41.9, 9.4), (42.9, 9.35), (44.0, 8.2), (45.9, 7.4)], [(1978.05, 1), (1978.21, 4)], GREEN, "Ethiopia and the Cubans, 1978", kind="arrow", slim=True, sea=False),
 }
 STOPS = [
     stop(1888.1, "Somali clans herd camels across the Horn of Africa. From 1884 Britain signs treaties with those in the north, mostly to buy meat for its army base at Aden.", V_HORN,

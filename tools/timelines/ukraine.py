@@ -214,14 +214,14 @@ V_EAST = V(30.0, 43.9, 40.6, 51.2)
 KYIV, KHARKIV_C, LVIV, ODESA = (30.52, 50.45), (36.23, 49.99), (24.03, 49.84), (30.73, 46.48)
 ARROW = "#ff6a5c"
 ROUTES = {
-    "north": route([(30.2, 52.0), (30.0, 51.2), (30.25, 50.65)], [(2022.16, 1), (2022.22, 2)], ARROW, "Russia's attacks of February 2022", kind="arrow", to=2022.5, sea=False),
-    "sumy": route([(34.6, 51.75), (33.4, 51.2), (31.6, 50.75)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", to=2022.5, sea=False),
-    "kharkiv": route([(37.6, 50.6), (37.2, 50.0), (37.2, 49.35)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", to=2022.5, sea=False),
-    "kherson": route([(34.0, 45.4), (33.5, 46.3), (32.4, 46.85)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", to=2022.5, sea=False),
-    "azov": route([(34.5, 45.5), (35.2, 46.7), (37.2, 47.15)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", to=2022.5, sea=False),
+    "north": route([(30.2, 52.0), (30.0, 51.2), (30.25, 50.65)], [(2022.16, 1), (2022.22, 2)], ARROW, "Russia's attacks of February 2022", kind="arrow", slim=True, sea=False),
+    "sumy": route([(34.6, 51.75), (33.4, 51.2), (31.6, 50.75)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", slim=True, sea=False),
+    "kharkiv": route([(37.6, 50.6), (37.2, 50.0), (37.2, 49.35)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", slim=True, sea=False),
+    "kherson": route([(34.0, 45.4), (33.5, 46.3), (32.4, 46.85)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", slim=True, sea=False),
+    "azov": route([(34.5, 45.5), (35.2, 46.7), (37.2, 47.15)], [(2022.16, 1), (2022.22, 2)], ARROW, kind="arrow", slim=True, sea=False),
 }
 STOPS = [
-    stop(1917.89, "In 1917 the tsar falls and the Bolsheviks seize power in Russia. In Kyiv, on 20 November, a council, the Rada, proclaims a Ukrainian People's Republic.", V_WIDE,
+    stop(1917.89, "In 1917 the tsar falls and the Bolsheviks seize power in Russia. In Kyiv, on 20 November, a council, the Rada, proclaims a Ukrainian People's Republic.", V(16.0, 42.0, 48.0, 60.8),
          [("star", *KYIV, "Kyiv"), ("capital", 30.32, 59.93, "Petrograd")]),
     stop(1918.34, "In February 1918 the Bolsheviks take Kyiv. Germany and Austria-Hungary drive them out, in return for grain. In April they back a general as ruler: the hetman.", V_UA,
          [("capital", *KYIV, "Kyiv"), ("treaty", 23.69, 52.1, "Brest-Litovsk")]),

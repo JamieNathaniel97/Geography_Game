@@ -121,9 +121,9 @@ def pieces():
 
 
 ROUTES = {
-    "russia": route([(23.9, 54.9), (25.3, 54.7), (30.2, 55.2), (32.0, 54.8), (35.8, 55.5), (37.6, 55.75)], [(1812.48, 1), (1812.63, 4), (1812.71, 6)], "#ffffff", "To Moscow, June to September 1812", kind="arrow", w=5, to=1813.5),
-    "retreat": route([(37.6, 55.55), (36.4, 55.0), (32.1, 54.5), (28.5, 54.2), (25.5, 54.4), (23.9, 54.6)], [(1812.8, 1), (1812.87, 3), (1812.95, 6)], "#ff9d5c", "The retreat, October to December 1812", kind="arrow", w=2.4, to=1813.5),
-    "elba": route([(10.3, 42.8), (7.05, 43.55), (5.72, 45.19), (4.84, 45.76), (2.35, 48.86)], [(1815.16, 1), (1815.17, 2), (1815.22, 5)], "#ffffff", "Back from Elba, March 1815", kind="arrow", sea=False, to=1815.6),
+    "russia": route([(23.9, 54.9), (25.3, 54.7), (30.2, 55.2), (32.0, 54.8), (35.8, 55.5), (37.6, 55.75)], [(1812.48, 1), (1812.63, 4), (1812.71, 6)], "#ffffff", "To Moscow, June to September 1812", kind="arrow", slim=True, dot=True),
+    "retreat": route([(37.62, 55.7), (36.4, 55.0), (32.1, 54.5), (28.5, 54.2), (25.5, 54.4), (23.9, 54.6)], [(1812.8, 1), (1812.87, 3), (1812.95, 6)], "#ff9d5c", "The retreat, October to December 1812", kind="arrow", slim=True, dot=True),
+    "elba": route([(10.3, 42.8), (7.05, 43.55), (5.72, 45.19), (4.84, 45.76), (2.35, 48.86)], [(1815.16, 1), (1815.17, 2), (1815.22, 5)], "#ffffff", "Back from Elba, March 1815", kind="arrow", slim=True, dot=True, sea=False),
 }
 
 V = tlkit.view

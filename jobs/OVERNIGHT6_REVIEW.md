@@ -3451,3 +3451,33 @@ trading posts in India back; what it lost there was power. The new step says so.
 **Decisions:** the colonies of the Caribbean that were free by 1965 (Jamaica, Trinidad and Tobago) still turn grey in the British
 story's 1965 step, about Africa, and the next step tells of them: keeping them pink until then would have been wrong on the map. In the
 Spanish story the sultans' lands in the Philippines' south count as Spain's in 1898, as in the treaty.
+
+### New arrows (2026-12-28)
+
+The user's choices, tried out on a page of examples first: one slim, smooth line that thickens a little, with a small point, all alike (thickness no longer says how many). New in a step, bright; still going but not new, faded; stopped, gone. A tiny dot at the start only where it's one real place (a port, a town an army left), never where people left a whole region. In all 24 stories with arrows (112 arrows); ships and front lines are as they were.
+
+**Arrows that stay on, faded, after their own step** (all the others are single marches, voyages or flights: they go with the next step):
+
+| Story | Arrow | Until | Why |
+|---|---|---|---|
+| Atlantic slave trade | to Saint-Domingue | 1791 | the rising of August 1791 |
+| | to Britain's islands; to the USA | 1 May 1807; 1 January 1808 | the two bans |
+| | Senegal and Luanda to Spain's colonies | 1820 | Spain's treaty with Britain of 1817 |
+| | to Brazil | 1851 | the early 1850s |
+| | to Cuba | 1867 | the last ship known |
+| | goods to Europe; goods to Africa | 1888; 1867 | my own estimate |
+| Partition of India | Punjab, both ways | end of 1947 | |
+| | Hindus from Sindh | mid-1948 | about a million in its first half |
+| | Muslims to Karachi; Hindus from East Bengal | 1971 | |
+| | Muslims to East Bengal | 1965 | my own estimate |
+| Bantu | east, to the Great Lakes | AD 500 | the end that Wikipedia gives the whole expansion |
+| Polynesia | Tahiti, the Marquesas, Hawaii, Rapa Nui | 1350 | the arrows' own label, "AD 1000-1300", and a little after |
+| Vikings | the Volga; the way to Constantinople | 1000; 1035 | Wikipedia: the Volga route had lost its importance by the 11th century; the other mattered most till the first third of it |
+
+The slave trade's step of 1866 sums the story up, so it has every route (the user agreed).
+
+**With a dot:** the slave trade's six ports (Gorée, Cape Coast, Ouidah, Luanda, Benguela, Mozambique Island); San Martín from Mendoza, and from Valparaíso; Bolívar from Bogotá; the Second Crusade from Metz; Britain's army from El Alamein; the Red Army from Kyakhta; Napoleon from Kaunas, from Moscow and from Elba; Hōkūleʻa from Honolua Bay, Maui; Zhang Qian from Chang'an; Carl Peters from Zanzibar; Lettow-Vorbeck from Moshi; the Vandals from Tarifa, and from Carthage.
+
+**Without:** every arrow of people fleeing or migrating (India and Pakistan, Cyprus, the Palestinians, Jewish immigrants, the Armenians of 2023, Central Asia 1916, the Bantu, Polynesia, the Visigoths, the Vandals from the Rhine), armies that crossed a border on a wide front, the First Crusade (its armies set out from many places), Tariq (Tangier or Ceuta: accounts differ), Bolívar in 1819 (from the plains), and the Vikings' river routes.
+
+Also: an arrow stops beside a marker, not under it, and names keep off its point; San Martín's crossing of the Andes has a closer view, and Baku in 1918 a slightly wider one; Saint-Domingue's arrow ends at Cap-Français.

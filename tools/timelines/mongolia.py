@@ -137,9 +137,9 @@ V_KG = V(111.0, 44.6, 121.6, 51.2)
 URGA, KHOVD = (106.92, 47.92), (91.64, 48.0)
 ORANGE = "#ff8a3c"
 ROUTES = {
-    "south": route([(108.5, 45.3), (110.6, 43.6), (112.6, 42.3)], [(1913.06, 1), (1913.12, 3)], ORANGE, "Mongolia's cavalry, 1913", kind="arrow", to=1913.6, sea=False),
-    "south2": route([(114.2, 45.4), (115.8, 44.3), (117.3, 43.4)], [(1913.06, 1), (1913.12, 3)], ORANGE, "Mongolia's cavalry, 1913", kind="arrow", to=1913.6, sea=False),
-    "red": route([(106.45, 50.3), (106.3, 49.3), (106.75, 48.1)], [(1921.49, 1), (1921.512, 3)], "#c0423a", "The Red Army and the revolutionaries, 1921", kind="arrow", to=1921.6, sea=False),
+    "south": route([(108.5, 45.3), (110.6, 43.6), (112.6, 42.3)], [(1913.06, 1), (1913.12, 3)], ORANGE, "Mongolia's cavalry, 1913", kind="arrow", slim=True, sea=False),
+    "south2": route([(114.2, 45.4), (115.8, 44.3), (117.3, 43.4)], [(1913.06, 1), (1913.12, 3)], ORANGE, "Mongolia's cavalry, 1913", kind="arrow", slim=True, sea=False),
+    "red": route([(106.45, 50.3), (106.3, 49.3), (106.75, 48.1)], [(1921.49, 1), (1921.512, 3)], "#c0423a", "The Red Army and the revolutionaries, 1921", kind="arrow", slim=True, dot=True, sea=False),
 }
 STOPS = [
     stop(1911.45, "In 1911 Mongolia is the north of the Qing Empire, which rules China. Its herders are deep in debt to Chinese traders, and Beijing plans to send Chinese farmers to settle there.", V_WIDE,

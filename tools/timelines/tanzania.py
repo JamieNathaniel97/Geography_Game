@@ -121,9 +121,9 @@ V_HEHE = V(32.4, -11.4, 40.4, -4.4)
 ZANZIBAR, DAR, BAGAMOYO, TABORA = (39.19, -6.16), (39.28, -6.82), (38.9, -6.44), (32.81, -5.02)
 ORANGE = "#ff8a3c"
 ROUTES = {
-    "peters": route([(38.8, -6.05), (38.0, -6.2), (37.4, -6.2), (36.99, -6.83), (37.65, -6.82), (38.9, -6.44)], [(1884.85, 1), (1884.92, 6)], ORANGE, "Carl Peters, late 1884", kind="arrow", to=1885.4, sea=False),
+    "peters": route([(39.17, -6.16), (38.7, -6.1), (38.0, -6.2), (37.4, -6.2), (36.99, -6.83), (37.65, -6.82), (38.9, -6.44)], [(1884.85, 1), (1884.92, 7)], ORANGE, "Carl Peters, late 1884", kind="arrow", slim=True, dot=True, sea=False),
     "lettow": route([(37.34, -3.35), (36.5, -5.0), (37.66, -6.9), (38.2, -8.0), (39.1, -10.3), (38.5, -11.4), (37.5, -13.3), (37.0, -17.5), (36.8, -15.2), (35.9, -11.6), (35.65, -10.68), (33.0, -9.3), (31.18, -10.21), (31.37, -8.9)],
-                    [(1916.2, 1), (1916.7, 4), (1917.8, 5), (1917.9, 6), (1918.5, 8), (1918.74, 11), (1918.88, 14)], ORANGE, "The German army's march, 1916–1918", kind="arrow", to=1919.5, sea=False),
+                    [(1916.2, 1), (1916.7, 4), (1917.8, 5), (1917.9, 6), (1918.5, 8), (1918.74, 11), (1918.88, 14)], ORANGE, "The German army's march, 1916–1918", kind="arrow", slim=True, dot=True, sea=False),
 }
 STOPS = [
     stop(1884.93, "The Sultan of Zanzibar rules the coast, rich from ivory, cloves and slaves. In late 1884 a German, Carl Peters, gets chiefs inland to sign papers in German, which they can't read.", V_COAST,

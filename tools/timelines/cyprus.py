@@ -95,13 +95,13 @@ V_EAST = V(28.6, 30.6, 36.9, 37.6)
 V_ISLE = V(32.2, 34.5, 34.65, 35.75)
 NICOSIA, KYRENIA, FAMAGUSTA, LIMASSOL, LARNACA, PAPHOS = (33.365, 35.172), (33.319, 35.34), (33.942, 35.125), (33.044, 34.675), (33.633, 34.917), (32.417, 34.767)
 INV, GC, TCY = "#ffd27a", "#ffe9b0", "#a8f0e4"
-R = lambda pts, a, b, col, name, to: route(pts, [(a, 1), (b, len(pts))], col, name, kind="arrow", to=to, sea=False)
+R = lambda pts, a, b, col, name: route(pts, [(a, 1), (b, len(pts))], col, name, kind="arrow", slim=True, sea=False)
 ROUTES = {
-    "inv": R([(33.85, 36.2), (33.6, 35.8), (33.34, 35.42)], 1974.548, 1974.556, INV, "Turkey's invasion, 20 July 1974", 1974.6),
-    "gc_w": R([(33.15, 35.27), (33.12, 35.12), (33.08, 34.93)], 1974.625, 1974.65, GC, "Greek Cypriots, 1974", 1974.9),
-    "gc_e": R([(33.85, 35.25), (33.78, 35.08), (33.66, 34.96)], 1974.625, 1974.65, GC, None, 1974.9),
-    "tc_w": R([(32.6, 34.8), (32.8, 35.02), (33.05, 35.24)], 1975.3, 1975.65, TCY, "Turkish Cypriots, 1974–1975", 1976.0),
-    "tc_e": R([(33.35, 34.82), (33.52, 35.05), (33.68, 35.25)], 1975.3, 1975.65, TCY, None, 1976.0),
+    "inv": R([(33.72, 36.0), (33.55, 35.72), (33.34, 35.42)], 1974.548, 1974.556, INV, "Turkey's invasion, 20 July 1974"),
+    "gc_w": R([(33.15, 35.27), (33.12, 35.12), (33.08, 34.93)], 1974.625, 1974.65, GC, "Greek Cypriots, 1974"),
+    "gc_e": R([(33.85, 35.25), (33.78, 35.08), (33.66, 34.96)], 1974.625, 1974.65, GC, None),
+    "tc_w": R([(32.6, 34.8), (32.8, 35.02), (33.05, 35.24)], 1975.3, 1975.65, TCY, "Turkish Cypriots, 1974–1975"),
+    "tc_e": R([(33.35, 34.82), (33.52, 35.05), (33.68, 35.25)], 1975.3, 1975.65, TCY, None),
 }
 STOPS = [
     stop(1878.6, "In 1878 the Ottoman sultan lets Britain run Cyprus; in return Britain promises to help him against Russia. On paper it stays his. About 3 in 4 people are Greek, 1 in 4 Turkish.", V_EAST,
@@ -116,7 +116,7 @@ STOPS = [
          [("capital", *NICOSIA, "Nicosia"), ("city", *LARNACA, "Larnaca"), ("city", *PAPHOS, "Paphos")]),
     stop(1964.3, "Power-sharing fails. Fighting starts in December 1963: 364 Turkish and 174 Greek Cypriots are killed, 25,000 Turkish Cypriots flee into enclaves, and the UN sends soldiers.", V_ISLE,
          [("battle", *NICOSIA, "Nicosia"), ("city", *FAMAGUSTA, "Famagusta"), ("city", *LIMASSOL, "Limassol")]),
-    stop(1974.56, "On 15 July 1974 Greece's military rulers have Cyprus's president overthrown, to join it to Greece. On 20 July Turkey invades: to protect the Turkish Cypriots, it says.", V_ISLE,
+    stop(1974.56, "On 15 July 1974 Greece's military rulers have Cyprus's president overthrown, to join it to Greece. On 20 July Turkey invades: to protect the Turkish Cypriots, it says.", V(32.2, 34.5, 34.65, 36.0),
          [("battle", *KYRENIA, "Kyrenia"), ("battle", *NICOSIA, "Nicosia"), ("city", *LIMASSOL, "Limassol")]),
     stop(1974.66, "The coup collapses, but peace talks fail too. In August Turkey's army takes over a third of the island. About 150,000 Greek Cypriots flee to the south or are driven out.", V_ISLE,
          [("battle", *FAMAGUSTA, "Famagusta"), ("city", *NICOSIA, "Nicosia"), ("city", *KYRENIA, "Kyrenia"), ("city", *LIMASSOL, "Limassol")]),

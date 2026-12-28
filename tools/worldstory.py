@@ -111,7 +111,7 @@ def _rounded(way):
 def _smooth(pts, sea):
     """The way as one smooth curve: the cubic nearest to it, with the same start and end (least squares, on the globe seen from above the
     middle of the way). A way at sea may not cross land the way it came from didn't: where it does it's drawn harder to that way, and if
-    that isn't enough it gets a bend more."""
+    that isn't enough it gets a bend more; so does one that strays from a winding way by more than a thirtieth of its length."""
     r = np.radians(np.array(pts, float))
     P = np.stack([np.cos(r[:, 1]) * np.cos(r[:, 0]), np.cos(r[:, 1]) * np.sin(r[:, 0]), np.sin(r[:, 1])], 1)
     c = P[0] + P[-1]
@@ -134,7 +134,8 @@ def _smooth(pts, sea):
 
     on_land = lambda ll: shapely.LineString(np.c_[ll]).intersection(_land()).length
     limit = on_land(lonlat(Q)) + 0.3 if sea else 0
-    for deg in range(3, 8):
+    good = None
+    for deg in range(3, 11):
         bern = lambda t: np.stack([math.comb(deg, k) * (1 - t) ** (deg - k) * t ** k for k in range(deg + 1)], 1)
         pull = np.ones(len(s))
         for _ in range(10 if sea else 1):
@@ -151,11 +152,14 @@ def _smooth(pts, sea):
             pull[shapely.dwithin(_land(), shapely.points(x, y), 0.3)] *= 3
         else:
             continue
-        break
-    else:
+        good = G
+        if max(np.sqrt(((q - G) ** 2).sum(1).min()) for q in Q) < d[-1] / 30:
+            break
+    if good is None:
         raise ValueError(f"no smooth way from {pts[0]} to {pts[-1]} that keeps off the land")
+    G = good
     D = np.r_[0, np.cumsum(np.linalg.norm(np.diff(G, axis=0), axis=1))]
-    n = max(24, math.ceil(math.degrees(D[-1]) / 1.5))
+    n = max(40, min(110, math.ceil(math.degrees(D[-1]) / 0.6)))  # (enough that it's a curve in a close view too)
     x, y = lonlat(np.stack([np.interp(np.linspace(0, D[-1], n + 1), D, G[:, i]) for i in (0, 1)], 1))
     out = [(round((a + 180) % 360 - 180, 3), round(b, 3)) for a, b in zip(x.tolist(), y.tolist())]
     return [tuple(pts[0])] + out[1:-1] + [tuple(pts[-1])]
@@ -167,7 +171,9 @@ def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, 
     year it goes. name: its entry in the key. sea: it finds
     its own way round the land between two points (as every ship does). slim (the user's choice, 2026-12-28): one smooth curve, drawn as a thin
     arrow that thickens a little on its way (all of them alike: w isn't used); dot: with a tiny dot where it sets off, only for a real place, such
-    as a port, not for people leaving a whole region. A route that has stopped goes at its "to"; one still going, but not new, is faded."""
+    as a port, not for people leaving a whole region. A route that has stopped goes at its "to" (but
+    not before a moment has shown it: a march that ended before the moment it's told in); one still going, but not new, is faded. With no "to"
+    it stops where it arrives, as an army's march does."""
     sea = kind == "ship" if sea is None else sea
     pts, reach, d = [tuple(points[0][:2])], [0.0], 0.0
     way = [[p[:2] for p in points[:1]]] + [_by_sea(a[:2], b[:2]) if sea else [b[:2]] for a, b in zip(points, points[1:])]
@@ -181,16 +187,21 @@ def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, 
             pts.append(q)
         reach.append(d)
     if slim:
-        long = lambda q: np.r_[0, np.cumsum([math.hypot((b[0] - a[0] + 180) % 360 - 180, b[1] - a[1]) for a, b in zip(q, q[1:])])]
+        # (how far along it each place is, over the ground, as the app measures it)
+        far = lambda a, b: math.hypot(((b[0] - a[0] + 180) % 360 - 180) * math.cos(math.radians((a[1] + b[1]) / 2)), b[1] - a[1])
+        long = lambda q: np.r_[0, np.cumsum([far(a, b) for a, b in zip(q, q[1:])])]
         pts = _smooth(pts, sea)
-        near = lambda p: min(range(len(pts)), key=lambda i: math.hypot((pts[i][0] - p[0] + 180) % 360 - 180, pts[i][1] - p[1]))
+        near = lambda p: min(range(len(pts)), key=lambda i: far(pts[i], p))
         l = long(pts)
         reach, d = [0.0] + [float(l[near(p)]) for p in points[1:-1]] + [float(l[-1])], float(l[-1])
     at = [(at, len(points))] if isinstance(at, (int, float)) else at
+    to = at[-1][0] if slim and to is None else to
     r = {"col": col, "kind": kind, "pts": [list(p) for p in pts], "at": [[y, round(reach[n - 1] / d, 4)] for y, n in at]}
     if any(n < 1 or n > len(points) for _, n in at):
         raise ValueError(f"route {name}: it has {len(points)} points, not {at}")
-    r.update({k: v for k, v in (("n", name), ("w", w), ("dash", dash), ("to", to), ("slim", slim and 1), ("dot", dot and 1)) if v})
+    r.update({k: v for k, v in (("n", name), ("w", w), ("dash", dash), ("slim", slim and 1), ("dot", dot and 1)) if v})
+    if to is not None:  # (it can be the year 0, or before)
+        r["to"] = to
     return r
 
 

@@ -87,8 +87,8 @@ V_LUX = V(4.6, 48.9, 7.4, 51.1)
 BRUSSELS, ANTWERP, LUX, AMSTERDAM = (4.35, 50.85), (4.4, 51.22), (6.13, 49.61), (4.9, 52.37)
 RED = "#ff6a5c"
 ROUTES = {
-    "liege": route([(6.35, 50.85), (5.57, 50.64), (4.75, 50.88), (3.95, 50.45), (3.3, 50.0)], [(1914.59, 1), (1914.62, 4)], RED, "Germany's armies, August 1914", kind="arrow", to=1914.8, sea=False),
-    "lux": route([(6.6, 49.75), (6.13, 49.61), (5.4, 49.75), (4.94, 49.7)], [(1914.59, 1), (1914.62, 3)], RED, kind="arrow", to=1914.8, sea=False),
+    "liege": route([(6.35, 50.85), (5.57, 50.64), (4.75, 50.88), (3.95, 50.45), (3.3, 50.0)], [(1914.59, 1), (1914.62, 4)], RED, "Germany's armies, August 1914", kind="arrow", slim=True, sea=False),
+    "lux": route([(6.6, 49.75), (6.13, 49.61), (5.4, 49.75), (4.94, 49.7)], [(1914.59, 1), (1914.62, 3)], RED, kind="arrow", slim=True, sea=False),
     "front": route(FRONT, [(1914.85, len(FRONT) - 1)], "#ffe066", "The Western Front", kind="line", to=1918.8, sea=False),
 }
 STOPS = [

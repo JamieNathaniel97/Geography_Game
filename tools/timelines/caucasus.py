@@ -174,12 +174,12 @@ TBILISI, YEREVAN, BAKU_C, GANJA, KARS, BATUMI = (44.79, 41.72), (44.51, 40.18), 
 STEPANAKERT, SHUSHA, SUKHUMI, TSKHINVALI, GYUMRI, NAKHCHIVAN = (46.75, 39.82), (46.75, 39.76), (41.02, 43.0), (43.97, 42.23), (43.85, 40.79), (45.41, 39.21)
 THREE = [("capital", *TBILISI, "Tbilisi"), ("capital", *YEREVAN, "Yerevan"), ("capital", *BAKU_C, "Baku")]
 ROUTES = {
-    "home": route([(41.27, 39.91), (42.3, 40.2), (43.1, 40.6), (44.0, 41.2), (44.79, 41.72), (44.75, 42.3), (44.65, 42.8), (44.3, 43.5), (43.6, 44.2)], [(1917.85, 1), (1917.95, 9)], "#ffd9c9", "Russia's soldiers go home, 1917–1918", kind="arrow", to=1918.2, sea=False),
-    "islam": route([(43.85, 40.79), (44.5, 40.85), (45.4, 40.95), (46.36, 40.68), (47.7, 40.6), (48.7, 40.55), (49.5, 40.42)], [(1918.52, 1), (1918.7, 7)], "#8fe0a8", "The Ottoman army's march to Baku, 1918", kind="arrow", to=1918.9, sea=False),
-    "red20": route([(48.0, 42.4), (48.6, 41.6), (49.2, 40.95), (49.7, 40.45)], [(1920.3, 1), (1920.33, 4)], "#ff8a7a", "The Red Army, 1920", kind="arrow", to=1920.75, sea=False),
-    "turk": route([(42.2, 40.2), (42.6, 40.33), (43.1, 40.6), (43.5, 40.65), (43.82, 40.77)], [(1920.75, 1), (1920.85, 5)], "#8fe0a8", "Turkey's army, 1920", kind="arrow", to=1921.1, sea=False),
-    "red21": route([(45.6, 41.2), (45.1, 41.5), (44.79, 41.72), (44.1, 41.98), (43.4, 42.05), (42.7, 42.25), (42.0, 41.95), (41.7, 41.68)], [(1921.12, 1), (1921.15, 3), (1921.21, 8)], "#ff8a7a", "The Red Army, 1921", kind="arrow", to=1922.0, sea=False),
-    "flee": route([(46.75, 39.82), (46.6, 39.68), (46.4, 39.58), (46.1, 39.52), (45.7, 39.6)], [(2023.735, 1), (2023.75, 5)], "#ffd27a", "Armenians flee, September 2023", kind="arrow", to=2024.0, sea=False),
+    "home": route([(41.27, 39.91), (42.3, 40.2), (43.1, 40.6), (44.0, 41.2), (44.79, 41.72), (44.75, 42.3), (44.65, 42.8), (44.3, 43.5), (43.6, 44.2)], [(1917.85, 1), (1917.95, 9)], "#ffd9c9", "Russia's soldiers go home, 1917–1918", kind="arrow", slim=True, sea=False),
+    "islam": route([(43.85, 40.79), (44.5, 40.85), (45.4, 40.95), (46.36, 40.68), (47.7, 40.6), (48.7, 40.55), (49.5, 40.42)], [(1918.52, 1), (1918.7, 7)], "#8fe0a8", "The Ottoman army's march to Baku, 1918", kind="arrow", slim=True, sea=False),
+    "red20": route([(48.0, 42.4), (48.6, 41.6), (49.2, 40.95), (49.7, 40.45)], [(1920.3, 1), (1920.33, 4)], "#ff8a7a", "The Red Army, 1920", kind="arrow", slim=True, sea=False),
+    "turk": route([(42.2, 40.2), (42.6, 40.33), (43.1, 40.6), (43.5, 40.65), (43.82, 40.77)], [(1920.75, 1), (1920.85, 5)], "#8fe0a8", "Turkey's army, 1920", kind="arrow", slim=True, sea=False),
+    "red21": route([(45.6, 41.2), (45.1, 41.5), (44.79, 41.72), (44.1, 41.98), (43.4, 42.05), (42.7, 42.25), (42.0, 41.95), (41.7, 41.68)], [(1921.12, 1), (1921.15, 3), (1921.21, 8)], "#ff8a7a", "The Red Army, 1921", kind="arrow", slim=True, sea=False),
+    "flee": route([(46.75, 39.82), (46.6, 39.68), (46.4, 39.58), (46.1, 39.52), (45.7, 39.6)], [(2023.735, 1), (2023.75, 5)], "#ffd27a", "Armenians flee, September 2023", kind="arrow", slim=True, sea=False),
 }
 STOPS = [
     stop(1917.96, "Russia has ruled the Caucasus for about a century, and its army stands deep inside the Ottoman Empire. Then revolution breaks out at home, and the soldiers leave.", V_17,
@@ -188,7 +188,7 @@ STOPS = [
          [("capital", *TBILISI, "Tbilisi"), ("battle", *KARS, "Kars"), ("battle", *BATUMI, "Batumi"), ("city", *BAKU_C, "Baku")]),
     stop(1918.5, "In May 1918 it splits into three. Georgia gets Germany's protection. Armenia, crowded with survivors of the Armenian genocide, is left with a small patch.", V_ALL,
          [("capital", *TBILISI, "Tbilisi"), ("capital", *YEREVAN, "Yerevan"), ("capital", *GANJA, "Ganja")]),
-    stop(1918.72, "In spring 1918 Bolsheviks and Armenian fighters kill 3,000 to 12,000 Muslims in Baku, the oil city. In September Ottoman and Azerbaijani troops kill 10,000 to 30,000 Armenians.", V_ALL,
+    stop(1918.72, "In spring 1918 Bolsheviks and Armenian fighters kill 3,000 to 12,000 Muslims in Baku, the oil city. In September Ottoman and Azerbaijani troops kill 10,000 to 30,000 Armenians.", V(39.6, 38.2, 52.4, 43.9),
          [("battle", *BAKU_C, "Baku"), ("city", *GANJA, "Ganja")]),
     stop(1919.5, "The Ottomans lose the World War and go home. Armenia spreads to Kars and Nakhchivan, and triples in size. But it fights Georgia over Lori, and Azerbaijan over Karabakh.", V_ALL,
          [*THREE, ("city", *KARS, "Kars"), ("city", *NAKHCHIVAN, "Nakhchivan")]),

@@ -558,7 +558,9 @@
   // how much of a route has been travelled in year y (0-1): its "at" is [[year, how far], ...], up to its "to"
   // (a moment that sums a story up, "sum", has every route there has been, all bright)
   const sums = y => S.T.stops.some(s => s.sum && s.y === y);
-  function sailed(r, y) { let f = 0; if (r.to !== undefined && y >= r.to && !sums(y)) return 0; for (const [a, x] of r.at) if (a <= y) f = x; return f; }
+  // (a slim arrow that had stopped by the moment that tells of it is there for that moment)
+  const cameIn = (r, y) => { const y0 = S.T.stops.reduce((m, s) => (s.y < y ? s.y : m), -1e9); return r.at.some(([a, x]) => x > 0 && a > y0 && a <= y); };
+  function sailed(r, y) { let f = 0; if (r.to !== undefined && y >= r.to && !sums(y) && !(r.slim && cameIn(r, y))) return 0; for (const [a, x] of r.at) if (a <= y) f = x; return f; }
   // the routes for the key: all so far, or, when that's more than three, those travelled since the moment before (each name once)
   function routesNamed(y) {
     const once = R => R.filter((r, i) => R.findIndex(q => q.n === r.n) === i), all = S.T.routes.filter(r => r.n && sailed(r, y) > 0), named = once(all);
@@ -822,10 +824,10 @@
     spots.forEach(([m, p]) => { if (m[0] !== "label") boxes.push([p[0] - ICON - 2, p[1] - ICON - 2, p[0] + ICON + 2, p[1] + ICON + 2]); });
     // (nor is a name written on a slim arrow's point, where it is when it has arrived)
     T.routes.forEach(r => {
-      if (!r.slim || sailed(r, y) < 1) return;
-      const n = r.pts.length, e = pt(r.pts[n - 1]), q = pt(r.pts[n - 3]); if (!e || !q) return;
-      const d = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, b = [e[0] - (e[0] - q[0]) / d * 14, e[1] - (e[1] - q[1]) / d * 14];
-      boxes.push([Math.min(e[0], b[0]) + 2, Math.min(e[1], b[1]) - 3, Math.max(e[0], b[0]) - 2, Math.max(e[1], b[1]) + 3]);
+      const f = r.slim && sailed(r, y); if (!f) return;
+      const [runs, end] = slimPath(pt, r, f), R = end && runs[runs.length - 1]; if (!R || R.length < 2) return;
+      const e = R[R.length - 1], q = R.find((p, i) => Math.hypot(p[0] - e[0], p[1] - e[1]) < 14 || i === R.length - 2), d = Math.hypot(e[0] - q[0], e[1] - q[1]) || 1, b = [e[0] - (e[0] - q[0]) / d * 13, e[1] - (e[1] - q[1]) / d * 13];
+      boxes.push([Math.min(e[0], b[0]) + 1, Math.min(e[1], b[1]) - 2, Math.max(e[0], b[0]) - 1, Math.max(e[1], b[1]) + 2]);
     });
     // (an icon's label goes to its right; to its left if on the right it would run off the map, or into another icon, label or
     // button, and on the left it wouldn't. While the map moves it stays on its side)
@@ -919,15 +921,29 @@
     slim.filter(q => q[2]).forEach(([r, f]) => slimArrow(ctx, pt, r, f, dark));
   }
   const SLIM = 2.2, TIP = 10.3, DOT = 1.5; // the line's width, its point's length, and the radius of the dot where it sets off, px
-  function slimArrow(ctx, pt, r, f, dark) {
-    const W = main().w, runs = [[]]; // (its points on the screen, broken where it goes behind the globe, or round the edge of the flat map)
-    let last = null, end = null;
+  // its points on the screen as far as f, broken where it goes behind the globe, or round the edge of the flat map; and whether its end shows. One
+  // that comes to a marker of this moment stops beside it: under it, its point couldn't be seen
+  function slimPath(pt, r, f) {
+    const W = main().w, runs = [[]]; let last = null, end = null;
     for (let i = 0; i < r.pts.length; i++) {
       const over = r.l[i] > f, p = pt(over ? d3.geoInterpolate(r.pts[i - 1], r.pts[i])((f - r.l[i - 1]) / (r.l[i] - r.l[i - 1])) : r.pts[i]);
       if (last && (!p || Math.abs(p[0] - last[0]) >= W * 0.6)) runs.push([]);
       if (p) runs[runs.length - 1].push([p[0], p[1], Math.min(1, r.l[i] / f)]);
       last = end = p; if (over) break;
     }
+    if (end) {
+      const R = runs[runs.length - 1], e = R[R.length - 1];
+      const near = (S.T.stops[S.at].m || []).filter(m => m[0] !== "label").map(m => [pt([m[1], m[2]]), m[0] === "city" || m[0] === "capital" ? 8 : ICON + 3]).find(([q, d]) => q && Math.hypot(q[0] - e[0], q[1] - e[1]) < d);
+      if (near) {
+        const [q, d] = near, off = p => Math.hypot(p[0] - q[0], p[1] - q[1]);
+        let n = R.length - 1; while (n > 0 && off(R[n]) < d) n--;
+        if (off(R[n]) >= d) { let a = R[n], b = R[n + 1]; for (let k = 0; k < 12; k++) { const c = [0, 1, 2].map(j => (a[j] + b[j]) / 2); if (off(c) >= d) a = c; else b = c; } R.splice(n + 1, R.length, a); }
+      }
+    }
+    return [runs, !!end];
+  }
+  function slimArrow(ctx, pt, r, f, dark) {
+    const [runs, end] = slimPath(pt, r, f);
     const halo = dark ? "rgba(8,16,19,0.75)" : "rgba(23,38,43,0.8)";
     const paint = () => { ctx.lineJoin = "round"; ctx.lineWidth = 2; ctx.strokeStyle = halo; ctx.stroke(); ctx.fillStyle = r.col; ctx.fill(); };
     let tip = null;

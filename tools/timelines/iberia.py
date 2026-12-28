@@ -64,8 +64,8 @@ def pieces():
 
 
 ROUTES = {
-    "tariq": route([(-5.8, 35.75), (-5.35, 36.15), (-5.9, 36.6), (-4.8, 37.85), (-4.03, 39.86)], [(711.3, 1), (711.6, 4), (718, 5)], "#fff0a0", "Tariq's army, 711", kind="arrow", to=757),
-    "almohads": route([(-5.4, 34.2), (-5.35, 36.1), (-5.98, 37.38)], [(1146, 1), (1147.8, 3)], "#fff0a0", "The Almohads, 1147", kind="arrow", to=1213),
+    "tariq": route([(-5.8, 35.75), (-5.35, 36.15), (-5.9, 36.6), (-4.8, 37.85), (-4.03, 39.86)], [(711.3, 1), (711.6, 4), (718, 5)], "#fff0a0", "Tariq's army, 711", kind="arrow", slim=True),
+    "almohads": route([(-5.4, 34.2), (-5.35, 36.1), (-5.98, 37.38)], [(1146, 1), (1147.8, 3)], "#fff0a0", "The Almohads, 1147", kind="arrow", slim=True),
 }
 
 V = tlkit.view
@@ -82,7 +82,7 @@ STOPS = [
     stop(929.1, "In 929 its ruler calls himself caliph. Córdoba is one of the world's biggest cities, famous for its libraries. By about 1000 most people are Muslims.", V_ALL, [("capital", -4.78, 37.88, "Córdoba")]),
     stop(1031.9, "The caliphate breaks up into small kingdoms by 1031. They fight each other, and often pay the Christian kings, or ally with them.", V_ALL),
     stop(1085.4, "In 1085 Alfonso VI of León and Castile takes Toledo. Scholars there later put Arabic books of science into Latin.", V_ALL, [("battle", -4.03, 39.86, "Toledo")]),
-    stop(1147.8, "Two Berber empires from Morocco, the Almoravids and then the Almohads, rule the south. In 1147 Portugal takes Lisbon, helped by crusaders.", V_ALL, [("battle", -9.14, 38.71, "Lisbon"), ("capital", -5.99, 37.39, "Seville")]),
+    stop(1147.8, "Two Berber empires from Morocco, the Almoravids and then the Almohads, rule the south. In 1147 Portugal takes Lisbon, helped by crusaders.", V(-9.6, 34.0, 4.2, 44), [("battle", -9.14, 38.71, "Lisbon"), ("capital", -5.99, 37.39, "Seville")]),
     stop(1212.5, "On 16 July 1212 the kings of Castile, Aragon and Navarre together beat the Almohads. It's a turning point.", V_ALL, [("battle", -3.55, 38.28, "Las Navas de Tolosa")]),
     stop(1248.9, "Castile takes Córdoba in 1236 and Seville in 1248. Only Granada is left, and it pays Castile to be left alone. Its rulers build the Alhambra.", V_ALL, [("capital", -3.59, 37.18, "Granada")]),
     stop(1482.2, "Isabella of Castile and Ferdinand of Aragon are married, so their kingdoms act together. In 1482 they start a ten-year war on Granada.", V_S, [("capital", -3.59, 37.18, "Granada")]),
