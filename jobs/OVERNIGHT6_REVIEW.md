@@ -3727,3 +3727,8 @@ Those on killings of civilians, death tolls, disputed land, or wars that still d
 
 - Hatched land has a hatched chip in the key, in every story.
 - `js/timemachine.js` has the wars' list and card; they're hidden while the time machine follows a story.
+
+#### Test results (2026-12-29)
+
+The everyday set, all suites: 5,701 passed, 2 failed. One is perf's start-up time against its out-of-date baseline (as before); the other, the
+globe's drawing time in `pangea`, passes when run alone.
