@@ -275,15 +275,15 @@ T.run(async () => {
         if (b > a && r.kind !== "line" && way.filter(on).length < 0.9 * way.length) out.push(`${s.y}: the way of "${r.k}"`);
         // (every arrow, by the user's rules: there in each moment it moves in; after that only while it's still going, till its "to")
         if (r.kind === "arrow" && !r.slim) odd.push(`"${r.k}" isn't one of the slim arrows`);
-        if (!r.slim) return;
+        if (!r.slim && r.to === undefined) return; // (a ship with no end stays: the Age of Exploration's voyages build up)
         const y0 = i ? D.stops[i - 1].y : -1e9, moves = r.at.some(([y, x]) => x > 0 && y > y0 && y <= s.y), begun = r.at.some(([y, x]) => x > 0 && y <= s.y);
         if (b > 0) seen.add(r.k);
         if (b > 0 !== (s.sum || moves || begun && s.y < r.to)) odd.push(`${s.y}: "${r.k}" ${b > 0 ? "is still there" : "isn't there"}`);
       });
     }
     T.check(`${id}: everything a step shows is on the screen`, !out.length, out.join("; "));
-    const slim = D.routes.filter(r => r.slim); slim.forEach(r => { if (!seen.has(r.k)) odd.push(`"${r.k}" is never seen`); });
-    if (slim.length || odd.length) T.check(`${id}: its ${slim.length} arrows come, and go when they've stopped`, !odd.length, odd.join("; "));
+    const slim = D.routes.filter(r => r.slim || r.to !== undefined); slim.forEach(r => { if (!seen.has(r.k)) odd.push(`"${r.k}" is never seen`); });
+    if (slim.length || odd.length) T.check(`${id}: its ${slim.length} arrows and voyages come, and go when they've stopped`, !odd.length, odd.join("; "));
     S.stop(); await T.W(200);
   }
   // the arrows (the user's rules, 2026-12-28): new in a moment, bright; still going but not new, faded, with its point; stopped, gone. A moment that sums

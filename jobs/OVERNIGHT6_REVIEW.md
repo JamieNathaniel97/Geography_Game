@@ -3481,3 +3481,11 @@ The slave trade's step of 1866 sums the story up, so it has every route (the use
 **Without:** every arrow of people fleeing or migrating (India and Pakistan, Cyprus, the Palestinians, Jewish immigrants, the Armenians of 2023, Central Asia 1916, the Bantu, Polynesia, the Visigoths, the Vandals from the Rhine), armies that crossed a border on a wide front, the First Crusade (its armies set out from many places), Tariq (Tangier or Ceuta: accounts differ), Bolívar in 1819 (from the plains), and the Vikings' river routes.
 
 Also: an arrow stops beside a marker, not under it, and names keep off its point; San Martín's crossing of the Andes has a closer view, and Baku in 1918 a slightly wider one; Saint-Domingue's arrow ends at Cap-Français.
+
+### Voyages in the Vikings and the Crusades (2026-12-29)
+
+The user's yes: in these two stories a ship's route goes once its voyage is over, as the arrows do. The Age of Exploration keeps its routes, as its voyages build up on purpose; the other stories' ships are unchanged.
+
+- **Vikings:** each voyage goes with the next step, but for the settlers' way from Iceland to Greenland (986), which stays, faded, in the step of 1000, as Vinland is reached from there. Iceland's (874) could have stayed too, while settlers still came, but only a scrap of it showed at the edge of the next three steps.
+- **Crusades:** the Seventh Crusade's route now goes in 1250, when Louis is a prisoner (it stayed until 1255). The Third and Fourth already went in time.
+- **Israel and Palestine:** the user read the 17 captions on 2026-12-29 and called them good, and wants the story to go on to the present day, "only factual, no sides". Not started.
