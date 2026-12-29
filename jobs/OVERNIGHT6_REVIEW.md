@@ -825,7 +825,7 @@ batches, by searching the articles for each fact; not every word on every holder
 - **The Caucasus: disputed land, by the game's rules.** Abkhazia and South Ossetia are "self-declared, backed by Russia, claimed by Georgia"; Karabakh is "part of Azerbaijan, held by its own self-declared Armenian republic"; the districts round it are "other
   parts of Azerbaijan held by Armenian forces". All are hatched, and have no flag. Both sides' killings in Baku in 1918 are told, with who did them. The caption of 1918 names the Armenian genocide, and the one of 1988 says "officially, 32 people die" for Sumgait.
   Left out for want of room: Khojaly (1992) and Shusha (1920). Say if you want them in.
-- **Israel and Palestine: the 17 captions to 2005 READ BY THE USER, 2026-12-29 ("good"); the 12 after it are at the end of this file, STILL TO BE READ BEFORE RELEASE.** It gives both peoples' losses and takes no side; each number is from the article named in the story's file. All 17 captions, word for word:
+- **Israel and Palestine: the 17 captions to 2005 READ BY THE USER, 2026-12-29 ("good"); the 12 after it are at the end of this file, approved the same day.** It gives both peoples' losses and takes no side; each number is from the article named in the story's file. All 17 captions, word for word:
     - 1917: "After 400 years as Ottoman land, Palestine is mostly Arab; 1 in 10 people is Jewish. In 1917 Britain moves in. It backs a 'national home' there for Jews, if the others keep their rights."
     - 1922: "In 1922 the League of Nations gives Britain Palestine to run, with that promise written in. East of the river Jordan, Britain sets up Transjordan, a land apart, under an Arab emir."
     - 1939: "Jews flee here from Nazi Germany and the rest of Europe. In 1936 Arabs rise up against British rule and Jewish immigration. By 1939 over 5,000 Arabs, 400 Jews and 200 British are dead."
@@ -3492,7 +3492,7 @@ The user's yes: in these two stories a ship's route goes once its voyage is over
 
 ### Israel and Palestine to the end of 2026 (2026-12-29)
 
-The user: "it should continue up to the present day - only factual, no sides". Twelve new steps after 2005; the story is now 1917–2026, with 29 steps. **The user is to read these 12 captions before anything goes live:**
+The user: "it should continue up to the present day - only factual, no sides". Twelve new steps after 2005; the story is now 1917–2026, with 29 steps. **The user has read these 12 captions (2026-12-29: "everything is good"):**
 
   1. 2007: "Hamas, an armed Islamist movement, wins the Palestinian election of 2006. In 2007 it drives the Palestinian Authority out of Gaza by force, and Israel and Egypt blockade the Strip."
   2. 2020: "In 2012 the UN makes Palestine an observer state. In 2017 the US recognises Jerusalem as Israel's capital; most countries object. In 2020 four Arab states agree to ties with Israel."
