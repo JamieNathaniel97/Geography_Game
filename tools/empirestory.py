@@ -34,9 +34,9 @@ def year_text(y):
     return f"{-y} BC" if y < 0 else str(y)
 
 
-def _faces(shapes):
+def _faces(shapes, nd=2):
     """The areas that all the shapes' borders together divide the map into."""
-    rims, best = np.array([shapely.set_precision(g, 0.01).boundary for g in shapes], dtype=object), None
+    rims, best = np.array([shapely.set_precision(g, 10 ** -nd).boundary for g in shapes], dtype=object), None
     for grid in (None, 1e-4, 1e-5, 1e-3):
         areas, *open_ = shapely.polygonize_full(list(shapely.get_parts(shapely.union_all(rims, grid_size=grid))))[:3]
         loose = sum(g.length for g in open_)
@@ -110,11 +110,12 @@ def _loose(clip):
     return [tlkit.polygonal(shapely.difference(P10[k], ground)) if part[k] else P10[k] for k in range(len(P10)) if C10[k] not in has and storycoast.km2(P10[k]) >= storycoast.ISLE]
 
 
-def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
+def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True, nd=2):
     """The story's pieces (see above). holders: the story's HOLDERS (for the words on a piece's card); tol: how far a border may
     be simplified (degrees); tiny: a bit of land smaller than this (square degrees) beside a bigger one gets that one's
     history, unless it's an island or an enclave of its own at every moment. coast False (for soft areas, which blur at the edge
-    and which the map cuts to its land itself): the shapes go a little out to sea, without the coast's detail, so they paint fast."""
+    and which the map cuts to its land itself): the shapes go a little out to sea, without the coast's detail, so they paint fast.
+    nd: the grid, 10^-nd degrees (3 for land seen as close up as the Gaza Strip)."""
     ground = _ground(clip)
     ms, whole = [], [H for _, H in moments]
     for y, H in moments:
@@ -122,13 +123,13 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
         for h, g in H.items():
             if h not in holders:
                 raise KeyError(f"unknown holder {h}")
-            g = tlkit.polygonal(shapely.set_precision(g.intersection(ground), 0.01))
+            g = tlkit.polygonal(shapely.set_precision(g.intersection(ground), 10 ** -nd))
             if taken is not None:
                 g = tlkit.polygonal(g.difference(taken))
             taken = g if taken is None else tlkit.union(taken, g)
             out[h] = g
         ms.append((y, out))
-    faces = _faces([g for _, H in ms for g in H.values() if not g.is_empty])
+    faces = _faces([g for _, H in ms for g in H.values() if not g.is_empty], nd)
     pts = shapely.points([f.representative_point().coords[0] for f in faces])
     hist = np.full((len(faces), len(ms)), "", dtype=object)
     for m, (_, H) in enumerate(ms):
@@ -174,9 +175,9 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
     for n, (h, g) in enumerate(zip(keys, shapes)):
         if not coast:
             g = tlkit.polygonal(shapely.union_all([p for p in getattr(g, "geoms", [g]) if p.area > 0.1]).buffer(0.25, quad_segs=2).simplify(0.2))
-        g = tlkit.polygonal(shapely.set_precision(g, 0.01))  # (as piece() will: what's too thin for its grid goes here)
-        g = shapely.MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.area > 5e-4])
-        if g.is_empty or tlkit.tidy(g, tol=0, clip=False).is_empty:  # (a scrap thinner than a piece's grid; never more than that)
+        g = tlkit.polygonal(shapely.set_precision(g, 10 ** -nd))  # (as piece() will: what's too thin for its grid goes here)
+        g = shapely.MultiPolygon([p for p in getattr(g, "geoms", [g]) if p.area > (5e-4 if nd == 2 else 1e-6)])
+        if g.is_empty or tlkit.tidy(g, tol=0, clip=False, nd=nd).is_empty:  # (a scrap thinner than a piece's grid; never more than that)
             if g.area > 0.05:
                 raise ValueError(f"{g.area:.2f} square degrees with the history {h} would be lost, at {g.centroid.coords[0]}")
             continue
@@ -196,7 +197,7 @@ def cells(moments, holders, tol=0.03, tiny=0.06, clip="110", coast=True):
             was = x
         first = next(i for i, x in enumerate(h) if x)
         name = f"Held by {year_text(ys[first])}"
-        out.append(tlkit.piece(f"p{n}", name, g, [tuple(x) for x in held], clip=False, tol=0, land="; ".join(words)))
+        out.append(tlkit.piece(f"p{n}", name, g, [tuple(x) for x in held], clip=False, tol=0, nd=nd, land="; ".join(words)))
     return out
 
 

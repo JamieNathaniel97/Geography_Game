@@ -267,8 +267,9 @@ def apart(feats, stops, others=(), most=40):
     return out
 
 
-def reach(feats, islands=None, tidy=False, parts=False):
-    """The features, each carried out to sea; and what became of the bigger islands: [(km2, (lon, lat), piece ids)]"""
+def reach(feats, islands=None, tidy=False, parts=False, nd=2):
+    """The features, each carried out to sea; and what became of the bigger islands: [(km2, (lon, lat), piece ids)].
+    nd: the grid, 10^-nd degrees (a story's ND)"""
     islands = dict(islands or {})
     G = [tlkit.polygonal(shape(f["geometry"])) for f in feats]
     ids = [f["id"] for f in feats]
@@ -500,12 +501,12 @@ def reach(feats, islands=None, tidy=False, parts=False):
         if G1 is None:  # (no coast of its own: an enclave, a country inland)
             small = dots(g, parts=parts)
             out.append({**f, "properties": {**pr, "dots": small} if small else pr}); continue
-        G1 = tlkit.polygonal(shapely.set_precision(shapely.intersection(G1, shapely.box(-180, -90, 180, 90)), 0.01))
-        G1 = shapely.MultiPolygon([p for p in polys(G1) if p.area > 2e-4])
+        G1 = tlkit.polygonal(shapely.set_precision(shapely.intersection(G1, shapely.box(-180, -90, 180, 90)), 10 ** -nd))
+        G1 = shapely.MultiPolygon([p for p in polys(G1) if p.area > (2e-4 if nd == 2 else 1e-6)])
         small = dots(G1, parts=parts)
         if small:
             pr["dots"] = small
-        out.append({**f, "properties": pr, "geometry": tlkit.rounded(shapely.orient_polygons(G1, exterior_cw=True), 2)})
+        out.append({**f, "properties": pr, "geometry": tlkit.rounded(shapely.orient_polygons(G1, exterior_cw=True), nd)})
     U = shapely.union_all(G)
     return out, sorted(((round(km2(P10[k])), tuple(round(v, 1) for v in P10[k].centroid.coords[0]), sorted(ids[n] for n in v), round(float(shapely.distance(U, P10[k])), 1))
                         for k, v in go.items() if km2(P10[k]) >= 100), reverse=True)

@@ -69,6 +69,7 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
           ISLANDS (optional) {(lon, lat) or (west, south, east, north): piece id, a list, or None}: whose an island is that
                   wasn't with the nearest coast; STRIPS True to clear strips of others' coasts (tools/storycoast.py, which
                   runs every story's pieces out past the coast: the app cuts them to the land it has drawn)
+          ND      (optional, 2) the grid of its shapes, 10^-ND degrees: 3 for land seen as close up as the Gaza Strip
           Each moment's few words for the folded caption are in tools/timelines/_briefs.py.
 
 Run: python tools/build_timelines.py [id ...]      (no ids: all)
@@ -217,7 +218,7 @@ def build(tid):
             if pieces and hasattr(m, "ISLES"):
                 pieces, more = isles.split(pieces, m.ISLES, [s["y"] for s in d["stops"]], d["holders"])
                 ISLANDS = {**more, **ISLANDS}
-            pieces = storycoast.reach(pieces, ISLANDS, getattr(m, "STRIPS", False), parts=True)[0] if pieces else []
+            pieces = storycoast.reach(pieces, ISLANDS, getattr(m, "STRIPS", False), parts=True, nd=getattr(m, "ND", 2))[0] if pieces else []
             pieces = storycoast.apart(pieces, d["stops"], [{**f, "properties": {"held": m.ISO[f["id"]]}} for f in world() if f["id"] in m.ISO] if hasattr(m, "ISO") else ())
             for s, b in zip(d["stops"], BRIEFS.get(tid, []), strict=True):
                 s["b"] = b

@@ -825,7 +825,7 @@ batches, by searching the articles for each fact; not every word on every holder
 - **The Caucasus: disputed land, by the game's rules.** Abkhazia and South Ossetia are "self-declared, backed by Russia, claimed by Georgia"; Karabakh is "part of Azerbaijan, held by its own self-declared Armenian republic"; the districts round it are "other
   parts of Azerbaijan held by Armenian forces". All are hatched, and have no flag. Both sides' killings in Baku in 1918 are told, with who did them. The caption of 1918 names the Armenian genocide, and the one of 1988 says "officially, 32 people die" for Sumgait.
   Left out for want of room: Khojaly (1992) and Shusha (1920). Say if you want them in.
-- **Israel and Palestine: PLEASE READ BEFORE RELEASE** (Timelines.md asks for this). It gives both peoples' losses and takes no side; each number is from the article named in the story's file. All 17 captions, word for word:
+- **Israel and Palestine: the 17 captions to 2005 READ BY THE USER, 2026-12-29 ("good"); the 12 after it are at the end of this file, STILL TO BE READ BEFORE RELEASE.** It gives both peoples' losses and takes no side; each number is from the article named in the story's file. All 17 captions, word for word:
     - 1917: "After 400 years as Ottoman land, Palestine is mostly Arab; 1 in 10 people is Jewish. In 1917 Britain moves in. It backs a 'national home' there for Jews, if the others keep their rights."
     - 1922: "In 1922 the League of Nations gives Britain Palestine to run, with that promise written in. East of the river Jordan, Britain sets up Transjordan, a land apart, under an Arab emir."
     - 1939: "Jews flee here from Nazi Germany and the rest of Europe. In 1936 Arabs rise up against British rule and Jewish immigration. By 1939 over 5,000 Arabs, 400 Jews and 200 British are dead."
@@ -842,11 +842,11 @@ batches, by searching the articles for each fact; not every word on every holder
     - 1988: "In December 1987 Palestinians in Gaza and the West Bank rise up. In six years of this First Intifada Israel's army kills over 1,000 Palestinians, and 160 Israelis are killed."
     - 1995: "In 1993 Israel and the PLO recognise each other. A new Palestinian Authority runs most of Gaza from 1994, and towns in the West Bank by the end of 1995. A full peace is to follow by 1999."
     - 2002: "The talks fail. A second uprising brings suicide bombings and army raids: by 2005 about 3,000 Palestinians and 1,000 Israelis are dead. Israel builds a barrier, mostly in the West Bank."
-    - 2005: "In 2005 Israel takes its army and 8,000 settlers out of the Gaza Strip. It still controls the Strip's air, coast and most crossings, and stays in the West Bank. The conflict goes on."
+    - 2005: "In 2005 Israel takes its army and 8,000 settlers out of the Gaza Strip. It still controls the Strip's air, coast and most crossings, and stays in the West Bank." (It ended "The conflict goes on." until the story went on itself.)
   - **On the map:** Israel is blue. The West Bank, East Jerusalem, the Gaza Strip, Sinai and the Golan Heights are hatched blue from 1967, each with its own card in the game's own words for that dispute ("occupied by Israel", or "held by Israel; claimed by
     Syria"). The Palestinian Authority's land is green, with the Palestinian flag, from the moment of 1995. Jerusalem has a capital's sign only while Britain rules from there; after that it's a plain dot. Israel's card says "Jerusalem, says Israel (most embassies
     are in Tel Aviv)", and East Jerusalem's says that Palestinians want it as their capital.
-  - **It stops in 2005,** as listed. The war since October 2023 isn't in it. A closing moment could be added, if you want one.
+  - **It stopped in 2005,** as listed; at the user's wish it now goes on to the end of 2026 (see "Israel and Palestine to the end of 2026" at the end of this file).
   - **Not told, for want of room:** the promise Britain also made to Arab leaders (it's on a card), the killings at Deir Yassin and of the Hadassah convoy (1948), Rafah and Khan Yunis (1956), the Munich attack (1972), Sabra and Shatila (1982), Hebron (1994), and Rabin's murder (1995).
 - **Cyprus:** both sides' dead in 1963–1964 ("364 Turkish and 174 Greek Cypriots are killed"); 1974 ("On 20 July Turkey invades: to protect the Turkish Cypriots, it says"; "About 150,000 Greek Cypriots flee to the south or are driven out"). The north is hatched:
   "held by Turkey's army; claimed by Cyprus" until 1983, then "The Turkish Republic of Northern Cyprus (recognised only by Turkey); claimed by Cyprus". It has no flag of its own here.
@@ -3488,4 +3488,43 @@ The user's yes: in these two stories a ship's route goes once its voyage is over
 
 - **Vikings:** each voyage goes with the next step, but for the settlers' way from Iceland to Greenland (986), which stays, faded, in the step of 1000, as Vinland is reached from there. Iceland's (874) could have stayed too, while settlers still came, but only a scrap of it showed at the edge of the next three steps.
 - **Crusades:** the Seventh Crusade's route now goes in 1250, when Louis is a prisoner (it stayed until 1255). The Third and Fourth already went in time.
-- **Israel and Palestine:** the user read the 17 captions on 2026-12-29 and called them good, and wants the story to go on to the present day, "only factual, no sides". Not started.
+- **Israel and Palestine:** the user read the 17 captions on 2026-12-29 and called them good, and wants the story to go on to the present day, "only factual, no sides": done, next section.
+
+### Israel and Palestine to the end of 2026 (2026-12-29)
+
+The user: "it should continue up to the present day - only factual, no sides". Twelve new steps after 2005; the story is now 1917–2026, with 29 steps. **The user is to read these 12 captions before anything goes live:**
+
+  1. 2007: "Hamas, an armed Islamist movement, wins the Palestinian election of 2006. In 2007 it drives the Palestinian Authority out of Gaza by force, and Israel and Egypt blockade the Strip."
+  2. 2020: "In 2012 the UN makes Palestine an observer state. In 2017 the US recognises Jerusalem as Israel's capital; most countries object. In 2020 four Arab states agree to ties with Israel."
+  3. 2021: "In 2008–2009, 2012, 2014 and 2021 Gaza's armed groups fire rockets at Israel, and Israel bombs Gaza and twice sends in its army. The four wars kill about 4,000 Palestinians and 100 Israelis."
+  4. 2023: "On 7 October 2023 Hamas and other armed groups from Gaza attack the south of Israel. They kill about 1,200 people, most of them civilians, and take 251 hostages back to Gaza."
+  5. 2024: "Israel bombs and invades Gaza: to destroy Hamas and free the hostages, it says. By August 2024 Gaza's health ministry counts 40,000 dead, and 9 in 10 people have had to flee their homes."
+  6. 2024: "Hezbollah, in Lebanon, fires on Israel from 8 October 2023. In late 2024 Israel invades: 4,000 have died in Lebanon by December. As Syria's ruler falls, Israel's army takes land there too."
+  7. 2025: "A truce in January 2025 returns 33 hostages, eight of them dead, for some 1,900 Palestinian prisoners. In March, with no deal on the next stage, Israel stops aid and attacks again."
+  8. 2025: "In August 2025 UN-backed experts find famine in Gaza City. In September a UN inquiry finds that Israel is committing genocide. Israel rejects both. Britain, France and others recognise Palestine."
+  9. 2025: "On 10 October 2025 a ceasefire begins, under an American plan. The last 20 living hostages go free, and about 2,000 Palestinian prisoners. Israel's army pulls back, to 53% of the Strip."
+  10. 2026: "In February 2026 the US and Israel attack Iran. Hezbollah fires on Israel, which invades Lebanon again and holds part of the south. Lebanon counts over 4,000 dead; over a million flee."
+  11. 2026: "Since October 2023 the UN counts over 1,100 Palestinians killed in the West Bank by Israel's army or settlers, and over 40 Israelis by Palestinians. With East Jerusalem it has over 700,000 settlers."
+  12. 2026: "By the end of 2026 Gaza's health ministry counts 75,000 dead, 1,800 of them since the ceasefire. Israel's army holds over 60% of the Strip, and Hamas hasn't given up its weapons."
+
+**How it stays off either side:**
+
+- Each toll says who counts it (Gaza's health ministry, the UN, Lebanon). The card of the Strip at war says that the ministry is under Hamas and doesn't say how many of the dead were fighters.
+- What someone claims is given as their claim: "to destroy Hamas and free the hostages, it says"; Israel's reason for being in Syria, and what Syria and the UN say to it.
+- The genocide finding is given as the finding of "a UN inquiry" (the UN Human Rights Council's commission, September 2025; it isn't a ruling of the UN or of a court), with "Israel rejects both" straight after it. The case at the International Court of Justice has no final judgment yet, and isn't told.
+- Hamas is "an armed Islamist movement" in the caption; its card says who calls it a terrorist group. The same card says that the UN and others still saw the Strip as occupied, and that Israel didn't.
+- The arrest warrants of the International Criminal Court (November 2024: Israel's prime minister, its former defence minister and a Hamas commander) are on a card.
+
+**On the map:** the Strip is olive under Hamas, grey at war (who held what inside it isn't drawn), and from October 2025 in two parts: hatched blue for Israel's army, olive for the rest. Israel's blue also hatches the UN's buffer zone in Syria (from December 2024) and the land held in Lebanon (from March 2026).
+
+**Approximate:**
+
+- The line inside the Strip in October 2025 is traced from a public map and fitted to the published 53%. **For the end of 2026 no exact line is published,** so it's the same line moved west until Israel holds 63%, the share that its prime minister gave on 18 December 2026 (the UN: 65%, with restricted areas). The caption says "over 60%".
+- The land held in Lebanon is from the map that Israel's army published in June 2026: 550 km² as drawn; reports say 570 to 600.
+- "About 4,000 Palestinians and 100 Israelis" in the four wars adds up the four articles' figures (some 3,700 to 4,200, and 105).
+
+**Not told, for want of room:** the Great March of Return (2018–2019), the deaths of 970 Israeli soldiers since October 2023, the hostages' deaths in Gaza, the killing of aid workers and journalists, the strikes between Israel and Iran in 2024 and June 2025, the Houthis, the UN's vote and the court's opinion of 2024 on the occupation, and politics inside Israel.
+
+**It goes out of date.** It's the one story later than 2024. The last step and the note under the map ("Up to date to 28 December 2026") are to be checked again just before release, and now and then after it.
+
+**The builder:** a story can now ask for a finer grid (`ND = 3`, about 100 m), as the Gaza Strip fills the screen here and its edges looked jagged. The default is as before: Egypt and Cyprus, built again, came out the same.

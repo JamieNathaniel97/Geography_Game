@@ -2041,6 +2041,18 @@ The First Intifada, a Palestinian uprising
 The Oslo Accords; the Palestinian Authority
 The Second Intifada, and a barrier
 Israel leaves the Gaza Strip
+Hamas takes Gaza; a blockade begins
+Observer state; Jerusalem; new Arab ties
+Four wars between Israel and Gaza
+The attack of 7 October 2023
+Israel's war in Gaza
+War in Lebanon; Israel moves into Syria
+A truce; then no aid, and war again
+Famine; a UN finding that Israel rejects
+The ceasefire of October 2025
+War with Iran, and in Lebanon again
+The West Bank since October 2023
+The end of 2026: a shaky ceasefire
 """,
     "cyprus": """
 The sultan lets Britain run Cyprus

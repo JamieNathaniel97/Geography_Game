@@ -1,11 +1,16 @@
-"""Israel and Palestine, 1917–2005 (Timelines.md priority 3, "Israel & Palestine", kind C; strict dispute rules, neutral captions; TO BE CHECKED BY THE USER BEFORE RELEASE): a story on the time machine's world map: Britain takes Palestine from the Ottomans (1917); the mandate and Transjordan (1922); the revolt of
+"""Israel and Palestine, 1917–2026 (Timelines.md priority 3, "Israel & Palestine", kind C; strict dispute rules, neutral captions; TO BE CHECKED BY THE USER BEFORE RELEASE): a story on the time machine's world map: Britain takes Palestine from the Ottomans (1917); the mandate and Transjordan (1922); the revolt of
 1936–1939; the Holocaust and the end of the mandate; the UN's plan (1947, never carried out); the State of Israel and the war (1948); the ceasefire lines (1949); the refugees and the immigrants (to 1951); Suez (1956); the Six-Day War (1967); the settlements; peace with Egypt (1979–1982); Lebanon (1982–2000);
-the First Intifada (1987); the Oslo Accords (1993–1995); the Second Intifada and the barrier (2000–2005); the withdrawal from Gaza (2005).
+the First Intifada (1987); the Oslo Accords (1993–1995); the Second Intifada and the barrier (2000–2005); the withdrawal from Gaza (2005); then, at the
+user's wish (2026-12-29: "it should continue up to the present day - only factual, no sides"), Hamas in Gaza and the blockade (2007), the UN, Jerusalem and the Arab states (2012–2020), the four Gaza wars (2008–2021), 7 October 2023, the war in Gaza (2023–2025), Lebanon and Syria (2024),
+the truce of 2025, the famine and the UN commission's finding, the ceasefire and its line (October 2025), Lebanon again (2026), the West Bank, and the end of 2026 (TO BE BROUGHT UP TO DATE as things change).
 
 Shapes: the app's world map (Israel and Palestine together, less the Golan Heights, as the mandate's Palestine; the Golan and East Jerusalem from the app's own dispute shapes); the West Bank's and Gaza's lines of 1949 from Natural Earth's 1:10m disputed areas. The UN's plan is drawn by hand from the text of General Assembly
 resolution 181 (II), part II, "Boundaries", village by village (a United Nations document, on Wikisource); my drawing gives the Arab state 42.9% of the land and the Jewish state 56.5%, the figures that Wikipedia has. By hand, approximate: the front of December 1917; the land Israel's army held in Lebanon in 1982 and in 1985–2000; the
 towns under the Palestinian Authority from the end of 1995, as circles of 3 km round the six towns and Jericho (Hebron, 80% of it, only from January 1997); the villages whose affairs it shares with Israel (Area B) aren't drawn. Israel's lines in Sinai are the Egypt story's (tools/timelines/egypt.py). Not shown: who held what during the war
 of 1948; the demilitarised zones of 1949; the war of 1973 (the Golan's line of May 1974 is drawn from 1975); Israel's withdrawal to the Awali in 1983; Israel's settlements and bases inside the Gaza Strip in 1994–2005 (about a fifth of it).
+By hand from 2024 on, approximate: the 'Yellow Line' of October 2025, traced from a CC0 map on Wikimedia Commons ("Hamas territorial control in Gaza, January 2026.jpg") and fitted to 53% of the Strip, the published share; the same line moved west to 63% for the end of 2026 (the share that Israel's prime minister gave on
+18 December 2026; the UN counts 65% with restricted areas), as no exact line of that time is published; the land held in Lebanon in 2026, from the map that Israel's army published in June 2026 (on Wikimedia Commons, CC BY-SA 3.0; my line gives 550 km², reports say 570 to 600), the one town handed back since isn't taken out; in Syria,
+the UN's buffer zone (the app's own dispute shape; Israel holds a few posts beyond it). Not shown: who held what inside the Strip during the war, the five hilltops in Lebanon kept in 2025.
 
 Colours: Israel blue and the Palestinian Authority green, on equal terms; land held by a neighbour is hatched in that neighbour's colour (Jordan, Egypt, Israel), as in every other story. The UN plan's two states are hatched in the same blue and green. Names and notes are the app's own words for each dispute (data/disputes.json D-32, D-36,
 D-44, D-89). Flags: Britain's, Israel's, Jordan's and the Palestinian one (from 1994, with the Palestinian Authority).
@@ -15,6 +20,12 @@ Facts from English Wikipedia, in my own words, read 2026-12-26: "Balfour Declara
 the West Bank" (24 April 1950), "Israel" (the Jewish population from 700,000 to 1,400,000 in three years; the wars with Lebanon), "Jewish exodus from the Muslim world", "Suez Crisis", "Six-Day War" (280,000 to 325,000 Palestinians and 100,000 Syrians), "Israeli settlement" (234,500 in the West Bank and 181,587 in East Jerusalem in 2004;
 called illegal by the international community, which Israel disputes), "Yom Kippur War", "Egypt–Israel peace treaty", "Golan Heights Law", "1982 Lebanon War", "South Lebanon conflict (1985–2000)", "First Intifada" (at least 1,087 Palestinians killed by Israel's army; 160 Israelis killed), "Oslo Accords", "Palestinian Authority", "West
 Bank Areas in the Oslo II Accord" (the towns, at first 3% of the West Bank), "Second Intifada" (approximately 3,000 Palestinians and 1,000 Israelis), "Israeli West Bank barrier" (85% of its route inside the West Bank) and "Israeli disengagement from the Gaza Strip" (over 8,000 settlers; airspace, waters and most crossings kept).
+
+From 2006 on, read 2026-12-29: Wikipedia's "2006 Palestinian legislative election" (74 of 132 seats), "Battle of Gaza (2007)", "Blockade of the Gaza Strip", "United Nations General Assembly resolution 67/19", "United States recognition of Jerusalem as capital of Israel", "Abraham Accords" (the UAE, Bahrain, Sudan, Morocco),
+"Gaza War (2008–2009)" (1,166–1,417 Palestinians and 13 Israelis killed), "2012 Gaza War" (174 and 6), "2014 Gaza War" (2,125–2,310 and 73), "2021 Israel–Palestine crisis" (256 and 13), "October 7 attacks" (1,195 killed, at least 828 of them civilians; 251 hostages), "Gaza war", "Casualties of the Gaza war", "January 2025 Gaza war
+ceasefire", "Gaza Strip famine", "Gaza genocide", "International recognition of Palestine", "Gaza peace plan", "Yellow Line (Gaza)", "Israeli invasion of Syria (2024–present)", "2026 Lebanon war", "2026 Iran war", "Israeli settlement" (450,000 and 220,000). Checked elsewhere: 9 in 10 displaced (UN OCHA, 3 July 2024); 4,047 dead in
+Lebanon (its health minister, 4 December 2024) and 4,397 in 2026 (the ministry, 27 December 2026); Israel's rejection of the famine finding (the prime minister's office, 22 August 2025) and of the commission's (the foreign ministry, 16 September 2025); in the West Bank 1,148 Palestinians killed to 20 November 2026 (OCHA, through UNRWA) and
+41 Israelis to 6 October 2025 (OCHA update 330); 74,903 dead in Gaza by 14 December 2026, 1,783 of them since the ceasefire (OCHA, 17 December 2026) and 75,000 on 28 December (AP); 970 Israeli soldiers killed since 7 October 2023 (the army, October 2026); 63% (TRT World and Reuters, 18 December 2026).
 """
 import functools
 
@@ -25,15 +36,17 @@ import tlkit
 from timelines import egypt, ussr
 from worldstory import cells, route, states, stop
 
-TITLE = "Israel and Palestine, 1917–2005"
+TITLE = "Israel and Palestine, 1917–2026"
 KIND, MAP, GROUP = "story", "world", "country"
 SUBJECTS = ["ISR", "PSE"]
-MIN, MAX = 1917, 2006
-CREDIT = "Borders: the app's world map, Natural Earth and Cliopatria (CC BY 4.0), UN resolution 181; approximate. Flags: Wikimedia Commons."
-NOTE = "The lines of the UN's plan of 1947, and of land held in war, are approximate."
+MIN, MAX = 1917, 2027
+ND = 3  # (its shapes on a finer grid than other stories': the Gaza Strip fills the screen)
+CREDIT = "Borders: the app's world map, Natural Earth and Cliopatria (CC BY 4.0), UN resolution 181, Wikimedia Commons (CC BY-SA 3.0); approximate. Flags: Wikimedia Commons."
+NOTE = "The lines of the UN's plan of 1947, and of land held in war, are approximate. Up to date to 28 December 2026."
 
 ISR, PAL, JOR, EGY = "#4d7fd0", "#3f9f5f", "#d9622b", "#d4b43a"
 BRIT, OTT, FR, SYR, LEB, GREY = "#c8506e", "#8e5ea2", "#6f8fd8", "#2fa79a", "#c06fc0", "#8b8f98"
+HAM = "#93a93c"
 IN = {"hatch": True}  # (no lines inside: the later towns and stages would show too early)
 BACK = {"light": True}
 WB = "Most UN members recognise it as part of Palestine."
@@ -60,10 +73,16 @@ HOLDERS = {
     "eji": {"n": "East Jerusalem, taken by Israel and annexed; claimed by Palestine", "short": "East Jerusalem", "col": ISR, **IN, "years": "since 1967", "note": "Palestinians want it as their capital, and most countries don't recognise the annexation."},
     "gzi": {"n": "The Gaza Strip, occupied by Israel", "short": "Gaza Strip", "col": ISR, **IN, "years": "1956–1957, from 1967", "note": GAZA},
     "sin": {"n": "Sinai, occupied by Israel", "short": "Sinai", "col": ISR, **IN, "years": "1956–1957, 1967–1982", "note": "Egyptian land. Israel left it by 25 April 1982, under the peace treaty of 1979, and tiny Taba in 1989."},
-    "gol": {"n": "The Golan Heights, held by Israel; claimed by Syria", "short": "Golan Heights", "col": ISR, **IN, "years": "since 1967", "note": "Taken in the 1967 war and annexed in 1981; most countries see it as occupied Syrian land."},
+    "gol": {"n": "The Golan Heights, held by Israel; claimed by Syria", "short": "Golan Heights", "col": ISR, **IN, "years": "since 1967", "note": "Taken in the 1967 war and annexed in 1981; most countries see it as occupied Syrian land. The US alone has recognised the annexation, in 2019."},
     "lbi": {"n": "Lebanese land held by Israel's army", "short": "Held in Lebanon", "col": ISR, **IN, "years": "1982–2000", "note": "Up to Beirut in 1982; from 1985 a strip along the border, with a Lebanese militia. Estimates of the dead in Lebanon in 1982 run from about 10,000 to 19,000; 368 Israeli soldiers died."},
-    "pa": {"n": "Run by the Palestinian Authority", "short": "Palestinian Authority", "col": PAL, **IN, "flags": [(MIN, "ps")], "years": "since 1994", "cap": "Gaza City and Ramallah", "note": "Set up for five years, until a final agreement that never came. Israel kept its settlements in the Gaza Strip until 2005. The State of Palestine, which the PLO declared in 1988, is recognised by most UN members."},
-    "gz05": {"n": "The Gaza Strip, run by the Palestinian Authority", "short": "Gaza Strip", "col": PAL, **IN, "years": "from September 2005; under Hamas from 2007", "note": "Israel still controls its airspace, its waters and most of its crossings, so the UN and others still see it as occupied; Israel doesn't."},
+    "pa": {"n": "Run by the Palestinian Authority", "short": "Palestinian Authority", "col": PAL, **IN, "flags": [(MIN, "ps")], "years": "since 1994", "cap": "Ramallah, and Gaza City until 2007", "note": "Set up for five years, until a final agreement that never came. Israel kept its settlements in the Gaza Strip until 2005. The State of Palestine, which the PLO declared in 1988, is recognised by most UN members."},
+    "gz05": {"n": "The Gaza Strip, run by the Palestinian Authority", "short": "Gaza Strip", "col": PAL, **IN, "years": "September 2005 to June 2007", "note": "Israel still controls its airspace, its waters and most of its crossings, so the UN and others still see it as occupied; Israel doesn't."},
+    "gz07": {"n": "The Gaza Strip, run by Hamas", "short": "Gaza Strip (Hamas)", "col": HAM, **IN, "years": "June 2007 to October 2023", "note": "The US, the EU, Britain and others call Hamas a terrorist group. The UN and others still saw the Strip as occupied by Israel; Israel didn't."},
+    "gzw": {"n": "The Gaza Strip, at war", "short": "Gaza Strip, at war", "col": GREY, **IN, "years": "October 2023 to October 2025", "note": "The health ministry, under Hamas, counts the dead without saying how many were fighters. In November 2024 the International Criminal Court ordered the arrest of Israel's prime minister, its former defence minister and a Hamas commander."},
+    "gzi25": {"n": "The part of the Gaza Strip held by Israel's army", "short": "Held by Israel's army", "col": ISR, **IN, "years": "since 10 October 2025", "note": "East of the ceasefire's 'Yellow Line': 53% of the Strip at first, over 60% by the end of 2026. Hardly any Palestinians live there now."},
+    "gzh25": {"n": "The rest of the Gaza Strip, under Hamas", "short": "Under Hamas", "col": HAM, **IN, "years": "since 10 October 2025", "note": "About 2 million people live here, most of them in tents and makeshift shelters. Under the peace plan a Palestinian committee is to take over from Hamas; by December 2026 it hadn't come in."},
+    "syi": {"n": "Syrian land held by Israel's army", "short": "Held in Syria", "col": ISR, **IN, "years": "since December 2024", "note": "The buffer zone that the UN has patrolled since 1974, and some posts beyond it. Israel says that it protects its border; Syria and the UN say that it breaks the agreement of 1974."},
+    "lbi26": {"n": "Lebanese land held by Israel's army", "short": "Held in Lebanon", "col": ISR, **IN, "years": "since March 2026", "note": "About 600 km². Israel says that it will stay until Hezbollah is disarmed; Lebanon wants it to leave. Lebanon counts 4,397 dead from 2 March to 27 December 2026, fighters among them."},
 }
 
 P = shapely.Polygon
@@ -83,6 +102,13 @@ JERUSALEM47 = P([(35.139, 31.795), (35.17, 31.816), (35.225, 31.835), (35.26, 31
 SOUTH17 = P([(33.5, 32.16), (34.78, 32.16), (34.95, 32.08), (35.1, 31.97), (35.24, 31.95), (35.33, 31.88), (35.4, 31.76), (35.48, 31.5), (35.42, 31.0), (35.2, 30.5), (35.05, 29.9), (35.0, 29.3), (33.5, 29.3)])
 LEB82 = P([(35.0, 33.0), (35.45, 33.9), (35.53, 33.86), (35.6, 33.8), (35.68, 33.72), (35.75, 33.66), (35.82, 33.6), (35.95, 33.55), (36.0, 33.2)])
 LEB85 = P([(35.0, 33.0), (35.12, 33.17), (35.27, 33.17), (35.38, 33.22), (35.46, 33.32), (35.5, 33.42), (35.53, 33.54), (35.6, 33.56), (35.65, 33.47), (35.72, 33.42), (35.8, 33.42), (35.95, 33.45), (36.0, 33.2)])
+# (the ceasefire line in Gaza of October 2025, from north to south, with the land east of it; Israel's army in Lebanon in 2026, from the coast to Mount Hermon)
+GAZA25 = P([(34.45, 31.62), *[(34.4671, 31.5755), (34.4818, 31.5634), (34.4943, 31.5505), (34.5051, 31.5446), (34.5096, 31.5383), (34.499, 31.5293), (34.4783, 31.5198), (34.4658, 31.5053), (34.4609, 31.4941), (34.4459, 31.4909), (34.428, 31.4748), (34.4089, 31.4572), (34.4058, 31.4495), (34.4095, 31.4386), (34.3988, 31.4275), (34.3857, 31.4209),
+                 (34.371, 31.4055), (34.3497, 31.3855), (34.3334, 31.3686), (34.3096, 31.3706), (34.3064, 31.3614), (34.2964, 31.3444), (34.2842, 31.3245), (34.2757, 31.3153), (34.2546, 31.317), (34.2429, 31.3166), (34.2287, 31.3292), (34.2182, 31.3409)],
+            (34.15, 31.36), (34.24, 31.15), (34.45, 31.2), (34.65, 31.5), (34.6, 31.62)])
+LEB26 = P([(35.0, 33.17), (35.191, 33.181), (35.21, 33.178), (35.223, 33.169), (35.265, 33.149), (35.29, 33.138), (35.315, 33.133), (35.337, 33.136), (35.358, 33.154), (35.383, 33.17), (35.438, 33.174), (35.459, 33.166), (35.469, 33.153), (35.481, 33.159), (35.483, 33.215), (35.477, 33.25),
+           (35.446, 33.267), (35.437, 33.288), (35.429, 33.32), (35.456, 33.325), (35.486, 33.335), (35.507, 33.338), (35.505, 33.356), (35.511, 33.377), (35.52, 33.376), (35.545, 33.334), (35.556, 33.309), (35.574, 33.306), (35.596, 33.322), (35.598, 33.349), (35.609, 33.355), (35.63, 33.347), (35.639, 33.3),
+           (35.663, 33.3), (35.676, 33.32), (35.714, 33.324), (35.723, 33.338), (35.731, 33.384), (35.753, 33.419), (35.778, 33.425), (35.809, 33.439), (35.837, 33.43), (35.95, 33.45), (35.9, 33.2), (35.6, 33.0), (35.0, 33.0)])
 TOWNS = [(35.30, 32.46), (35.03, 32.315), (34.975, 32.19), (35.26, 32.22), (35.205, 31.905), (35.2, 31.705), (35.095, 31.53), (35.455, 31.86)]  # (Jenin, Tulkarm, Qalqilya, Nablus, Ramallah, Bethlehem, Hebron, Jericho)
 
 
@@ -99,7 +125,7 @@ def lands():
     # (the ceasefire lines of 1949 in Natural Earth's detail, stretched a little over the Jordan and the coast, which are the app's own)
     ej = both(pal, both(D["East Jerusalem"], box(35.1, 31.6, 35.4, 31.95)))  # (Natural Earth's West Bank leaves it out)
     wb = both(pal, U(M["T-WBK"], both(sweep(M["T-WBK"], 0.12, 0, 6), box(35.4, 31.46, 35.75, 32.38)), ej.buffer(0.004)))
-    gaza = both(pal, sweep(M["T-GAZ"], -0.12, 0.12, 8))
+    gaza = both(pal, sweep(M["T-GAZ"], -0.12, 0.12, 80))
     jer = both(pal, JERUSALEM47)
     arab = cut(both(pal, U(GALILEE, HILLS, COAST, JAFFA)), jer)
     egy, sinai = c("EGY"), E["sinai"]
@@ -107,6 +133,13 @@ def lands():
     towns = both(wb, U(*[shapely.transform(shapely.Point(0, 0).buffer(1, quad_segs=6), lambda q, x=x, y=y: q * [0.034, 0.029] + [x, y]) for x, y in TOWNS]))
     out = {"whole": whole, "pal": pal, "gol": gol, "wb": wb, "gaza": gaza, "gol74": cut(gol, D["UNDOF zone"]), "ej": ej, "parab": arab, "pjer": jer, "pjew": cut(pal, arab, jer), "isr": cut(pal, wb, gaza),
            "egy": egy, "sinai": sinai, "sin75": U(E["by80"], E["east80"]), "sin80": E["east80"], "jor": c("JOR"), "syr": c("SYR"), "leb": leb, "leb82": both(leb, LEB82), "leb85": both(leb, LEB85), "towns": cut(towns, ej)}
+    def held(share):  # (the land east of the line, the line moved until it's this share of the Strip)
+        lo, hi = -0.01, 0.03
+        for _ in range(30):
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if both(gaza, GAZA25.buffer(mid)).area < share * gaza.area else (lo, mid)
+        return both(gaza, GAZA25.buffer(lo))
+    out.update(gz53=held(0.53), gz63=held(0.63), leb26=both(leb, LEB26), undof=both(U(gol, c("SYR")), D["UNDOF zone"]))
     out["south17"] = both(pal, SOUTH17)
     out["ott17"] = cut(U(states((1030, 1917)), c("SYR"), leb, c("JOR"), whole), out["south17"], egy)
     return out
@@ -143,7 +176,13 @@ def pieces():
         (1995.95, {"pa": U(L["towns"], gz), **i74, **lbi85, **round74}),
         (2000.4, {"pa": U(L["towns"], gz), **i74, **round74}),
         (2005.7, {"pa": L["towns"], "gz05": gz, **i74, **round74}),
-    ], HOLDERS, tol=0.006, tiny=0.0009, clip="50")
+        (2007.45, {"pa": L["towns"], "gz07": gz, **i74, **round74}),
+        (2023.82, {"pa": L["towns"], "gzw": gz, **i74, **round74}),
+        (2024.94, {"pa": L["towns"], "gzw": gz, **i74, "syi": L["undof"], **round74}),
+        (2025.775, {"pa": L["towns"], "gzi25": L["gz53"], "gzh25": gz, **i74, "syi": L["undof"], **round74}),
+        (2026.25, {"pa": L["towns"], "gzi25": L["gz53"], "gzh25": gz, **i74, "syi": L["undof"], "lbi26": L["leb26"], **round74}),
+        (2026.9, {"pa": L["towns"], "gzi25": L["gz63"], "gzh25": gz, **i74, "syi": L["undof"], "lbi26": L["leb26"], **round74}),
+    ], HOLDERS, tol=0.002, tiny=0.0003, clip="50", nd=ND)
     return tlkit.join_to(out, (35.9, 34.2), tlkit.box(35.46, 33.86, 35.54, 33.92))  # (Beirut's cape, which the simpler coast leaves out: it went with the land south of it, held by Israel's army in 1982)
 
 
@@ -153,7 +192,8 @@ V_17 = V(32.6, 29.2, 37.4, 33.9)
 V_67 = V(31.6, 27.6, 36.9, 33.7)
 V_LEB = V(34.0, 31.9, 36.8, 34.2)
 V_WB = V(34.0, 31.1, 35.9, 32.75)
-JERUSALEM, TELAVIV, GAZA_C, AMMAN, HAIFA, RAMALLAH, NABLUS, HEBRON, JERICHO = (35.23, 31.78), (34.78, 32.08), (34.46, 31.5), (35.93, 31.95), (34.99, 32.8), (35.205, 31.905), (35.26, 32.22), (35.095, 31.53), (35.455, 31.86)
+V_GZ = V(34.13, 31.17, 34.68, 31.65)
+JERUSALEM, TELAVIV, GAZA_C, AMMAN, HAIFA, RAMALLAH, NABLUS, HEBRON, JERICHO = (35.23, 31.78), (34.78, 32.08), (34.452, 31.512), (35.93, 31.95), (34.99, 32.8), (35.205, 31.905), (35.26, 32.22), (35.095, 31.53), (35.455, 31.86)
 ARAB, REFUGEE, JEWISH = "#ffd27a", "#a8f0bc", "#d6e4ff"
 R = lambda pts, a, b, col, name: route(pts, [(a, 1), (b, len(pts))], col, name, kind="arrow", slim=True, sea=False)
 ROUTES = {
@@ -172,6 +212,8 @@ ROUTES = {
     "six_w": R([(34.9, 32.15), (35.15, 32.08), (35.45, 31.98)], 1967.45, 1967.48, JEWISH, None),
     "six_g": R([(35.55, 33.0), (35.7, 33.03), (35.88, 33.08)], 1967.45, 1967.48, JEWISH, None),
     "leb": R([(35.15, 33.05), (35.3, 33.35), (35.42, 33.62), (35.5, 33.86)], 1982.46, 1982.6, JEWISH, "Israel's army, 1982"),
+    "leb24": R([(35.3, 33.0), (35.33, 33.12), (35.36, 33.22)], 2024.75, 2024.9, JEWISH, "Israel's army, late 2024"),
+    "leb24e": R([(35.6, 33.2), (35.6, 33.28), (35.59, 33.37)], 2024.75, 2024.9, JEWISH, None),
 }
 STOPS = [
     stop(1917.96, "After 400 years as Ottoman land, Palestine is mostly Arab; 1 in 10 people is Jewish. In 1917 Britain moves in. It backs a 'national home' there for Jews, if the others keep their rights.", V_17,
@@ -206,6 +248,30 @@ STOPS = [
          [("city", *GAZA_C, "Gaza"), ("city", *JERICHO, "Jericho"), ("city", *RAMALLAH, "Ramallah"), ("city", *NABLUS, "Nablus"), ("city", *JERUSALEM, "Jerusalem")]),
     stop(2002.6, "The talks fail. A second uprising brings suicide bombings and army raids: by 2005 about 3,000 Palestinians and 1,000 Israelis are dead. Israel builds a barrier, mostly in the West Bank.", V_WB,
          [("city", *GAZA_C, "Gaza"), ("city", 35.30, 32.46, "Jenin"), ("city", *RAMALLAH, "Ramallah"), ("city", *JERUSALEM, "Jerusalem"), ("city", *TELAVIV, "Tel Aviv")]),
-    stop(2005.75, "In 2005 Israel takes its army and 8,000 settlers out of the Gaza Strip. It still controls the Strip's air, coast and most crossings, and stays in the West Bank. The conflict goes on.", V_WB,
+    stop(2005.75, "In 2005 Israel takes its army and 8,000 settlers out of the Gaza Strip. It still controls the Strip's air, coast and most crossings, and stays in the West Bank.", V_WB,
          [("city", *GAZA_C, "Gaza"), ("city", *RAMALLAH, "Ramallah"), ("city", *JERUSALEM, "Jerusalem"), ("city", *TELAVIV, "Tel Aviv")]),
+    stop(2007.5, "Hamas, an armed Islamist movement, wins the Palestinian election of 2006. In 2007 it drives the Palestinian Authority out of Gaza by force, and Israel and Egypt blockade the Strip.", V_WB,
+         [("battle", *GAZA_C, "Gaza"), ("city", *RAMALLAH, "Ramallah"), ("city", *JERUSALEM, "Jerusalem"), ("city", *TELAVIV, "Tel Aviv")]),
+    stop(2020.95, "In 2012 the UN makes Palestine an observer state. In 2017 the US recognises Jerusalem as Israel's capital; most countries object. In 2020 four Arab states agree to ties with Israel.", V_WB,
+         [("city", *JERUSALEM, "Jerusalem"), ("city", *RAMALLAH, "Ramallah"), ("city", *TELAVIV, "Tel Aviv"), ("city", *GAZA_C, "Gaza")]),
+    stop(2021.45, "In 2008–2009, 2012, 2014 and 2021 Gaza's armed groups fire rockets at Israel, and Israel bombs Gaza and twice sends in its army. The four wars kill about 4,000 Palestinians and 100 Israelis.", V_WB,
+         [("battle", *GAZA_C, "Gaza"), ("city", 34.57, 31.67, "Ashkelon"), ("city", *TELAVIV, "Tel Aviv"), ("city", *JERUSALEM, "Jerusalem")]),
+    stop(2023.78, "On 7 October 2023 Hamas and other armed groups from Gaza attack the south of Israel. They kill about 1,200 people, most of them civilians, and take 251 hostages back to Gaza.", V_GZ,
+         [("city", 34.596, 31.525, "Sderot"), ("city", 34.4706, 31.3981, "Nova festival"), ("city", 34.401, 31.307, "Nir Oz"), ("city", *GAZA_C, "Gaza")]),
+    stop(2024.63, "Israel bombs and invades Gaza: to destroy Hamas and free the hostages, it says. By August 2024 Gaza's health ministry counts 40,000 dead, and 9 in 10 people have had to flee their homes.", V_GZ,
+         [("battle", *GAZA_C, "Gaza"), ("battle", 34.305, 31.345, "Khan Yunis"), ("battle", 34.25, 31.287, "Rafah")]),
+    stop(2024.97, "Hezbollah, in Lebanon, fires on Israel from 8 October 2023. In late 2024 Israel invades: 4,000 have died in Lebanon by December. As Syria's ruler falls, Israel's army takes land there too.", V_LEB,
+         [("battle", 35.5, 33.89, "Beirut"), ("city", 35.824, 33.126, "Quneitra"), ("city", *HAIFA, "Haifa")]),
+    stop(2025.25, "A truce in January 2025 returns 33 hostages, eight of them dead, for some 1,900 Palestinian prisoners. In March, with no deal on the next stage, Israel stops aid and attacks again.", V_GZ,
+         [("battle", *GAZA_C, "Gaza"), ("city", 34.305, 31.345, "Khan Yunis"), ("city", 34.25, 31.287, "Rafah")]),
+    stop(2025.73, "In August 2025 UN-backed experts find famine in Gaza City. In September a UN inquiry finds that Israel is committing genocide. Israel rejects both. Britain, France and others recognise Palestine.", V_GZ,
+         [("battle", *GAZA_C, "Gaza"), ("city", 34.305, 31.345, "Khan Yunis"), ("city", 34.25, 31.287, "Rafah")]),
+    stop(2025.82, "On 10 October 2025 a ceasefire begins, under an American plan. The last 20 living hostages go free, and about 2,000 Palestinian prisoners. Israel's army pulls back, to 53% of the Strip.", V_GZ,
+         [("city", *GAZA_C, "Gaza"), ("city", 34.305, 31.345, "Khan Yunis"), ("city", 34.25, 31.287, "Rafah")]),
+    stop(2026.5, "In February 2026 the US and Israel attack Iran. Hezbollah fires on Israel, which invades Lebanon again and holds part of the south. Lebanon counts over 4,000 dead; over a million flee.", V_LEB,
+         [("battle", 35.5, 33.89, "Beirut"), ("battle", 35.433, 33.119, "Bint Jbeil"), ("city", *HAIFA, "Haifa")]),
+    stop(2026.92, "Since October 2023 the UN counts over 1,100 Palestinians killed in the West Bank by Israel's army or settlers, and over 40 Israelis by Palestinians. With East Jerusalem it has over 700,000 settlers.", V_WB,
+         [("city", 35.30, 32.46, "Jenin"), ("city", *NABLUS, "Nablus"), ("city", *HEBRON, "Hebron"), ("city", *JERUSALEM, "Jerusalem")]),
+    stop(2026.99, "By the end of 2026 Gaza's health ministry counts 75,000 dead, 1,800 of them since the ceasefire. Israel's army holds over 60% of the Strip, and Hamas hasn't given up its weapons.", V_GZ,
+         [("city", *GAZA_C, "Gaza"), ("city", 34.305, 31.345, "Khan Yunis"), ("city", 34.25, 31.287, "Rafah")]),
 ]
