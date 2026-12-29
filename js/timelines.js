@@ -570,8 +570,8 @@
   function legend(y) {
     const html = activeHolders(y).map(k => {
       const H = S.T.H[k], fl = flagOf(H, y);
-      return `<span class="stchip"><i style="background:${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.short || H.n)}</span>`;
-    }).join("") + routesNamed(y).map(r => `<span class="stchip"><i class="stline" style="background:${r.col}"></i>${escH(r.n)}</span>`).join("");
+      return `<span class="stchip"><i style="background:${H.hatch ? "repeating-linear-gradient(-45deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px)," : ""}${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.short || H.n)}</span>`;
+    }).join("") + (frontsAt(y).length ? `<span class="stchip"><i class="stline" style="background:${FRONT}"></i>Front line</span>` : "") + routesNamed(y).map(r => `<span class="stchip"><i class="stline" style="background:${r.col}"></i>${escH(r.n)}</span>`).join("");
     if ($("stLegend").innerHTML !== html) $("stLegend").innerHTML = html;
   }
   // the holders with land in year y (from the file alone: the time machine may not have reached y yet)
@@ -792,6 +792,7 @@
   function draw(ctx, pt, proj, path, dark) {
     const T = S.T; if (!T) return;
     const y = storyY(), TM = GG.TimeMachine;
+    if (T.fronts) drawFronts(ctx, pt, dark, y);
     if (T.routes.length) drawRoutes(ctx, pt, dark, y);
     const big = new Map(); // holder -> its biggest piece (on the globe: each area is worked out once), for its name
     T.pieces.forEach(p => {
@@ -865,6 +866,18 @@
     });
     }
     marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
+  }
+  // a war's front lines (tools/warstory.py), where the two sides' land meets: [[from, to, points], ...]
+  const FRONT = "#ffd84d", frontsAt = y => (S.T.fronts || []).filter(([a, b]) => a <= y && y < b);
+  function drawFronts(ctx, pt, dark, y) {
+    const W = main().w;
+    ctx.save(); ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath();
+    for (const [, , L] of frontsAt(y)) {
+      let last = null;
+      for (const ll of L) { const p = pt(ll); if (p) { if (last && Math.abs(p[0] - last[0]) < W * 0.6) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } last = p; }
+    }
+    ctx.lineWidth = 5; ctx.strokeStyle = dark ? "rgba(8,16,19,0.8)" : "rgba(23,38,43,0.75)"; ctx.stroke();
+    ctx.lineWidth = 2.4; ctx.strokeStyle = FRONT; ctx.stroke(); ctx.restore();
   }
   // the routes as far as they've come: a line, brighter while it's being travelled in this moment, with a ship (or an arrow) at its end.
   // The slim ones (the user, 2026-12-28; the partition of India and the slave trade so far) are arrows all along, all alike: new in this

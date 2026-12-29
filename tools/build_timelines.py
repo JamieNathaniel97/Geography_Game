@@ -65,12 +65,14 @@ Each timeline is a module in tools/timelines/ (one file per id), defining:
                   shares (data/story-world.json, tools/build_story_world.py)
           ROUTES  (optional) {key: route(...)} (tools/worldstory.py): lines that ships or people travel, moment by moment
           a holder with "soft": True is an area with no real border (a faith, a plague): it thins out at its edge
+          FRONTS  (optional) [(from, to, [(lon, lat), ...]), ...]: the front lines (tools/warstory.py); WAR its id in data/wars.json; OFF_FRONT
+                  the names of the battles shown that weren't at a front
           CONTEXT False to leave the world's other states out (default: drawn faint behind)
           ISLANDS (optional) {(lon, lat) or (west, south, east, north): piece id, a list, or None}: whose an island is that
                   wasn't with the nearest coast; STRIPS True to clear strips of others' coasts (tools/storycoast.py, which
                   runs every story's pieces out past the coast: the app cuts them to the land it has drawn)
           ND      (optional, 2) the grid of its shapes, 10^-ND degrees: 3 for land seen as close up as the Gaza Strip
-          Each moment's few words for the folded caption are in tools/timelines/_briefs.py.
+          Each moment's few words for the folded caption are in tools/timelines/_briefs.py, or in the file's own BRIEFS (one a line).
 
 Run: python tools/build_timelines.py [id ...]      (no ids: all)
 """
@@ -86,6 +88,7 @@ sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
 import isles  # noqa: E402
 import sources  # noqa: E402
+import shapely  # noqa: E402
 import storycoast  # noqa: E402
 import tlkit  # noqa: E402
 from timelines._briefs import BRIEFS  # noqa: E402
@@ -176,6 +179,14 @@ def check(m, d):
         for p in d.get("pol", []):
             if p[1] not in H:
                 errs.append(f"polity {p[0]}: unknown holder {p[1]}")
+        # (a war story: a battle it shows is within about 120 km of that moment's front line, or named in OFF_FRONT)
+        off, F = getattr(m, "OFF_FRONT", ()), d.get("fronts")
+        for s in d["stops"] if F else []:
+            now = [shapely.LineString(p) for a, b, p in F if a <= s["y"] < b]
+            for mk in s.get("m", []):
+                far = min((g.distance(shapely.Point(mk[1], mk[2])) for g in now), default=99)
+                if mk[0] == "battle" and mk[3] not in off and far > 1.2:
+                    errs.append(f"{s['y']}: {mk[3]} is {far:.1f} degrees from the front")
         for s in d["stops"]:
             for mk in s.get("m", []):
                 if mk[0] not in MARKERS:
@@ -220,7 +231,7 @@ def build(tid):
                 ISLANDS = {**more, **ISLANDS}
             pieces = storycoast.reach(pieces, ISLANDS, getattr(m, "STRIPS", False), parts=True, nd=getattr(m, "ND", 2))[0] if pieces else []
             pieces = storycoast.apart(pieces, d["stops"], [{**f, "properties": {"held": m.ISO[f["id"]]}} for f in world() if f["id"] in m.ISO] if hasattr(m, "ISO") else ())
-            for s, b in zip(d["stops"], BRIEFS.get(tid, []), strict=True):
+            for s, b in zip(d["stops"], (m.BRIEFS.strip().split("\n") if hasattr(m, "BRIEFS") else BRIEFS.get(tid, [])), strict=True):
                 s["b"] = b
         if pieces:
             d["pieces"] = {"type": "FeatureCollection", "features": pieces}
@@ -228,6 +239,10 @@ def build(tid):
             d["iso"] = {k: [list(h) for h in v] for k, v in m.ISO.items()}
         if hasattr(m, "ROUTES"):
             d["routes"] = m.ROUTES
+        if hasattr(m, "FRONTS"):
+            d["fronts"] = m.FRONTS() if callable(m.FRONTS) else m.FRONTS
+        if hasattr(m, "WAR"):
+            d["war"] = m.WAR
         if hasattr(m, "POL"):
             d["pol"] = [list(p) for p in m.POL]
         if hasattr(m, "today"):
@@ -263,12 +278,25 @@ def write_index():
             continue
         d = json.loads(p.read_text(encoding="utf8"))
         items.append({"id": d["id"], "title": d["title"], "kind": d["kind"], "map": d["map"], "group": d["group"],
-                      "subjects": d["subjects"], "min": d["min"], "max": d["max"], "stops": len(d["stops"]),
+                      **({"war": d["war"]} if d.get("war") else {}), "subjects": d["subjects"], "min": d["min"], "max": d["max"], "stops": len(d["stops"]),
                       "kb": round(p.stat().st_size / 1024)})
     order = {"world": 0, "empire": 1, "country": 2, "war": 3}
     items.sort(key=lambda i: (order.get(i["group"], 9), i["title"]))
     (OUT / "index.json").write_text(json.dumps({"items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf8")
     print(f"wrote data/timelines/index.json: {len(items)} timelines and stories")
+
+
+def write_fronts():
+    """tools/war_fronts.geojson: every war story's front lines, one feature per war and date"""
+    out = []
+    for p in sorted(OUT.glob("*.json")):
+        d = json.loads(p.read_text(encoding="utf8")) if p.name != "index.json" else {}
+        by = {}
+        for a, b, line in d.get("fronts", []):
+            by.setdefault((a, b), []).append(line)
+        out += [{"type": "Feature", "properties": {"story": d["id"], "war": d.get("war"), "from": a, "to": b}, "geometry": {"type": "MultiLineString", "coordinates": L}} for (a, b), L in sorted(by.items())]
+    if out:
+        (ROOT / "tools" / "war_fronts.geojson").write_text('{"type":"FeatureCollection","features":[\n' + ",\n".join(json.dumps(f, separators=(",", ":")) for f in out) + "\n]}\n", encoding="utf8")
 
 
 def main(ids):
@@ -284,6 +312,7 @@ def main(ids):
                 bad.append(jobs[f])
                 print(f"NOT BUILT: {jobs[f]}: {e!r}", flush=True)
     write_index()
+    write_fronts()
     if bad:
         raise SystemExit(f"not built: {' '.join(sorted(bad))}")
 

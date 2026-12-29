@@ -223,7 +223,33 @@ T.run(async () => {
     cyprus: [[1878.6, [33.0, 34.95], "Cyprus, run by Britain; the sultan's on paper"], [1960.65, [33.0, 34.95], "The Republic of Cyprus"], [1974.66, [33.7, 35.27], "Northern Cyprus, held by Turkey's army; claimed by Cyprus"], [1983.9, [33.7, 35.27], "The Turkish Republic of Northern Cyprus (recognised only by Turkey); claimed by Cyprus"]],
     france: [[1789.54, [5.0, 44.0], "Lands of other rulers inside France"], [1793.8, [-1.0, 46.9], "The rebel west"], [1812.3, [9.8, 53.4], "France"], [1812.3, [-3.7, 40.4], "Spain, at war with France"], [1871.4, [7.55, 48.5], "Germany"], [1914.95, [4.0, 50.0], "Occupied by Germany"], [1940.6, [4.7, 45.7], "Run by Pétain's government at Vichy"], [1942.92, [5.8, 45.1], "Occupied by Italy"], [1947.8, [6.95, 49.35], "The Saar, under French protection"], [1947.8, [7.65, 44.09], "France"]],
     belgiumluxembourg: [[1830.4, [4.5, 50.8], "The Netherlands"], [1915, [4.9, 50.5], "Held by Germany in the First World War"], [1920.7, [6.15, 50.35], "Eupen and Malmedy, taken from Germany"], [1925.5, [6.15, 50.35], "Belgium"]],
+    // the wars (T7): who holds a place behind the front line
+    ww1: [[1914.65, [4.5, 50.6], "Held by the Central Powers"], [1914.65, [2.3, 46.5], "The Allies"], [1918.18, [30.5, 50.4], "Held by the Central Powers"]],
+    ww2europe: [[1941.75, [30.5, 50.2], "Held by the Axis"], [1944.62, [5.5, 47.0], "Held by the Axis"], [1945.31, [16.5, 52.4], "Held by the Soviet Union"]],
+    ww2pacific: [[1937.98, [115.5, 38.0], "Held by Japan"], [1942.37, [121.0, 16.5], "Held by Japan"], [1945.36, [96.0, 21.5], "The Allies"]],
+    koreanwar: [[1950.65, [127.0, 36.0], "Held by the North and China"], [1950.9, [126.5, 39.0], "Held by the South and the UN"], [1953.57, [127.5, 36.5], "South Korea and the United Nations"]],
+    uscivilwar: [[1861.28, [-84.0, 33.0], "The Confederacy"], [1863.91, [-87.0, 35.6], "Held by the Union"], [1865.5, [-84.0, 33.0], "Held by the Union"]],
+    russiancivilwar: [[1918.6, [37.6, 55.0], "The Reds (the Bolsheviks)"], [1919.79, [37.5, 48.5], "The Whites"], [1922.95, [60.0, 57.0], "The Reds (the Bolsheviks)"]],
+    spanishcivilwar: [[1936.56, [-1.5, 39.2], "The Republic"], [1938.3, [-5.0, 41.6], "The Nationalists"], [1939.3, [-1.5, 39.2], "The Nationalists"]],
+    chinesecivilwar: [[1935.8, [112.0, 31.0], "The Nationalists"], [1941.0, [116.0, 38.0], "Held by Japan"], [1949.07, [115.0, 36.0], "The Communists"], [1950.45, [121.0, 23.8], "The Nationalists"]],
   };
+  // the wars' front lines (T7): in the file at some moment, with an entry in the key then, and none where there is none; and the war itself is in the app's list
+  const wars = items.filter(i => i.war);
+  if (wars.length) {
+    const known = new Set((await (await fetch("data/wars.json")).json()).map(w => w.id));
+    T.check("wars: each war story's war is one of the app's", wars.every(i => known.has(i.war)), wars.filter(i => !known.has(i.war)).map(i => i.id).join(", "));
+    for (const it of wars) {
+      await TL.story.start(it.id, { play: false });
+      const S = TL.story, D = S.data, bad = [], on = D.stops.filter(s => (D.fronts || []).some(([a, b]) => a <= s.y && s.y < b)).length;
+      for (let i = 0; i < D.stops.length; i++) {
+        const y = D.stops[i].y, want = (D.fronts || []).some(([a, b]) => a <= y && y < b);
+        S.go(i, "jump"); await T.until(() => S.shown === i, 5000);
+        if ($("stLegend").textContent.includes("Front line") !== want) bad.push(y);
+      }
+      T.check(`${it.id}: the key names the front line where there is one (${on} of ${D.stops.length} moments)`, !bad.length, bad.join(", "));
+      S.stop(); await T.W(200);
+    }
+  }
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });
     for (const [y, ll, n] of WORLD[id]) {
@@ -261,7 +287,7 @@ T.run(async () => {
   // markers, and the way each ship or army has come since the moment before, are on the part of the map that shows (a front line can go on beyond it)
   for (const id of ["vikings", "spanishempire", "independencedays", "frenchempire", "swedishempire", "decolonisation", "womensvote", "britishempire", "christianitybuddhism", "europeanunion",
     "yugoslavia", "austriahungary", "portugueseempire", "crusades", "westernrome", "morocco", "tanzania", "ussr", "slavetrade", "partitionofindia", "americas", "bantu", "belgiumluxembourg", "caucasus", "centralasia", "cyprus", "czechoslovakia",
-    "drcongo", "france", "iberia", "israelpalestine", "libya", "mongolia", "napoleon", "polynesia", "silkroads", "somalia", "ukraine"]) {
+    "drcongo", "france", "iberia", "israelpalestine", "libya", "mongolia", "napoleon", "polynesia", "silkroads", "somalia", "ukraine", ...wars.map(i => i.id)]) {
     if (!items.some(i => i.id === id)) continue;
     await TL.story.start(id, { play: false });
     const S = TL.story, D = S.data, was = {}, out = [], odd = [], seen = new Set();

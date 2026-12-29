@@ -2743,6 +2743,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/chinesecivilwar.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/cholaempire.json": {
   "sources": [
    "cliopatria",
@@ -3244,6 +3252,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/koreanwar.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/kushanempire.json": {
   "sources": [
    "cliopatria",
@@ -3631,6 +3646,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/russiancivilwar.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/russianempire.json": {
   "sources": [
    "cliopatria",
@@ -3769,6 +3792,14 @@
   ],
   "commercial": false
  },
+ "data/timelines/spanishcivilwar.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/spanishempire.json": {
   "sources": [
    "cliopatria",
@@ -3899,6 +3930,13 @@
   ],
   "commercial": false
  },
+ "data/timelines/uscivilwar.json": {
+  "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
  "data/timelines/ussr.json": {
   "sources": [
    "cliopatria",
@@ -3959,6 +3997,30 @@
  },
  "data/timelines/womensvote.json": {
   "sources": [
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ww1.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ww2europe.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "own"
+  ],
+  "commercial": false
+ },
+ "data/timelines/ww2pacific.json": {
+  "sources": [
+   "cliopatria",
    "naturalearth",
    "own"
   ],
