@@ -193,7 +193,7 @@ T.run(async () => {
     sokotocaliphate: [[1836, [8.0, 11.0], "Sokoto Caliphate"], [1903, [8.0, 11.0], "Britain, France and Germany"]],
     zulukingdom: [[1825, [31.3, -28.0], "Zulu Kingdom"], [1887, [31.42, -28.3], "British lands"], [1887, [30.8, -27.75], "Boer republics"]],
     joseonkingdom: [[1446, [127.5, 37.0], "Joseon, then the Korean Empire"], [1910, [127.5, 37.0], "Japan"]],
-    hawaiiankingdom: [[1795, [-155.5, 19.6], "Hawaiian Kingdom"], [1795, [-159.5, 22.05], "Kaua‘i and Ni‘ihau"], [1898, [-155.5, 19.6], "United States"]],
+    hawaiiankingdom: [[1795, [-155.5, 19.6], "Hawaiian Kingdom"], [1795, [-159.5, 22.05], "Kaua‘i and Ni‘ihau"], [1898, [-155.5, 19.6], "United States"], [1941.93, [-155.5, 19.6], "Territory of Hawaii (United States)"], [1959.7, [-155.5, 19.6], "Hawaii, a US state"]],
     germanempire: [[1701, [13.4, 52.6], "Prussia"], [1871, [11.5, 48.5], "German Empire"], [1904, [17.0, -23.0], "German Empire"]],
     italianempire: [[1896, [38.7, 9.5], "Ethiopia"], [1936, [38.7, 9.5], "Italy and its colonies"], [1930, [15.0, 29.0], "Italy and its colonies"]],
     belgianempire: [[1895, [23.0, -2.0], "Congo Free State, King Leopold's own"], [1945, [23.0, -2.0], "Belgium and its colonies"]],

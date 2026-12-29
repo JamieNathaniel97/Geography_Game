@@ -1256,6 +1256,8 @@ Taken, and given back
 A constitution at gunpoint
 The queen is overthrown
 The United States takes over
+Pearl Harbor is attacked
+Hawaii becomes the 50th state
 """,
     "germanempire": """
 A king crowns himself

@@ -3530,3 +3530,12 @@ The user: "it should continue up to the present day - only factual, no sides". T
 **The builder:** a story can now ask for a finer grid (`ND = 3`, about 100 m), as the Gaza Strip fills the screen here and its edges looked jagged. The default is as before: Egypt and Cyprus, built again, came out the same.
 
 **Checked again for the release of v135 (29 December 2026):** the toll (75,000, with 1,849 since the ceasefire: AP and AFP, 28 December), the line ("nearly two-thirds", AFP), and Hamas still armed (its talks in Cairo go on; Israel's government of 10 December, under Gadi Eisenkot, has set it a deadline). Two small changes after the user's reading: "over 1,800" (it was "1,800"), and the warrants' card names Netanyahu, as he's no longer prime minister.
+
+### Hawaii to 1959 (2026-12-29)
+
+The user noticed that the story never said Hawaii became a US state. Two new steps, sent to the user to read; the title is now "Hawaii, 1795–1959" (it was "The Hawaiian Kingdom, 1795–1898").
+
+- 1941: "From 1900 Hawaii is a US territory, whose people can't vote for president. On 7 December 1941 Japan attacks Pearl Harbor and kills 2,403 Americans. The US joins the Second World War."
+- 1959: "In June 1959, 94% vote to become a state; the only other choice is to stay a territory. On 21 August Hawaii is the 50th state. Some Native Hawaiians still dispute the vote."
+
+94% is of those who answered the question (94.3%). That independence wasn't on the ballot is on the state's card.
