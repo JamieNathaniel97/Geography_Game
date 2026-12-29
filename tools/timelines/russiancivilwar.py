@@ -132,7 +132,7 @@ STOPS = [
          [("city", 104.28, 52.29, "Irkutsk"), MOS, ("city", 73.37, 54.99, "Omsk")]),
     stop(1920.62, "Poland, a country again, has marched to Kyiv. The Red Army drives it back to the gates of Warsaw, and hopes to carry revolution to Germany. In August 1920 the Poles win there.", V_W,
          [(B, 21.4, 52.3, "Warsaw"), ("city", 30.52, 50.45, "Kyiv"), MOS]),
-    stop(1920.85, "The last White army in the west holds Crimea. In November 1920 the Reds break in. 126 ships take off some 146,000 people. Of those who stay, thousands are shot.", V_S,
+    stop(1920.85, "The last White army in the west holds Crimea. In November 1920 the Reds break in. 126 ships take off some 146,000 people. Of those who stay, thousands are shot.", V(25.5, 40.4, 42, 51.5),
          [("city", 33.52, 44.6, "Sevastopol"), (B, 33.7, 46.15, "Perekop"), ("city", 28.95, 41.01, "Constantinople")]),
     stop(1921.2, "Now peasants and workers rise against the Reds, who take their grain. In March 1921 the Red Army crushes the sailors of Kronstadt. In the famine that follows about 5 million people die.", V_EUR,
          [(B, 29.77, 60.0, "Kronstadt"), ("city", 41.45, 52.72, "Tambov"), ("city", 50.15, 53.2, "Samara")]),

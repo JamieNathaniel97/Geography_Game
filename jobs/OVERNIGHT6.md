@@ -104,7 +104,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       *All 31 done on 2026-12-26 (the user: "t6"): 34 timelines, as France, DR Congo, and Sweden and Norway have two each.
       Not live, and not yet seen by the user: see "T6" in the review. All of T3 to T6's maps were gone over once more on
       2026-12-27: see "The maps gone over once more" there.*
-- [ ] **T7 War stories with moving front lines** (Empires_and_wars.md T3, "Featured war stories", about 30 wars across
+- [x] **T7 War stories with moving front lines** (Empires_and_wars.md T3, "Featured war stories", about 30 wars across
       its era table). Hand-drawn front-line keyframes go in `tools/war_fronts.geojson` (one feature per war per date;
       month by month for the world wars, Korea and the American Civil War, year by year elsewhere). Show the armies as
       arrows, the H2 battles flashing, the sides in their colours with their historical flags (rule 5), and captions.
@@ -112,6 +112,8 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       after** toggle. Front lines are approximate and drawn from public sources: say so on the card. Tests: each story
       plays to the end, and every battle it shows is inside the front zone of that date or marked as an exception.
       Commit every 5.
+      *38 stories and the wars' cards, all built on 2026-12-29 (the user: "start T7"). Not live, and not yet read by the
+      user: see "T7" in the review.*
 - [ ] **T8 "What's happening in YEAR"** (Empires_and_wars.md T4): a panel on the time machine for the slider's year.
       It shows the world (population from HYDE / Our World in Data CC BY, the largest empire and its share of the land,
       the biggest city, how many independent states), the rulers of the big polities (a hand-checked list in

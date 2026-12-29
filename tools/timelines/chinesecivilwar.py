@@ -100,7 +100,7 @@ STOPS = [
          [("city", 126.64, 45.75, "Harbin"), ("city", 109.49, 36.6, "Yan'an"), NJ, BJ]),
     stop(1948.8, "In 1948 it's the Communists who attack. For five months they let no food into Changchun, and no one out: tens of thousands of people starve. By November all Manchuria is theirs.", V_NE,
          [(B, 125.32, 43.88, "Changchun"), (B, 123.43, 41.8, "Shenyang"), (B, 121.13, 41.1, "Jinzhou"), BJ]),
-    stop(1949.07, "In the winter of 1948–49 the Nationalists lose over half a million men in the plains round Xuzhou. In January 1949 Beijing gives up without a fight.", V_MID,
+    stop(1949.07, "In the winter of 1948–49 the Nationalists lose over half a million men in the plains round Xuzhou. In January 1949 Beijing gives up without a fight.", V(105.5, 26.5, 123.5, 42),
          [(B, 117.28, 32.9, "Huaihai"), BJ, NJ]),
     stop(1949.42, "On the night of 20 April 1949 the Communists' army crosses the Yangtze, much of it in small wooden boats. Nanjing, Chiang's capital, falls in three days, and Shanghai in May.", V_MID,
          [NJ, ("city", 121.47, 31.23, "Shanghai"), ("city", 113.26, 23.13, "Guangzhou")]),

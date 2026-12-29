@@ -3379,7 +3379,7 @@
     try { await startGame("explore", "world", pick.view || "flat", "world"); } finally { tmStarting = false; }
     tmMore = true; setFold(false);
     setBorders(false); // (the states are the borders; "Today's borders" draws today's on top)
-    const ok = await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard,
+    const ok = await GG.TimeMachine.enter({ main, geo: () => geo, toast, esc, hideCard: hideLearnCard, fold: setFold,
       cardShown: more => { $("lcMoreBtn").hidden = !more; setLearnMore(more && tmMore && !$("lcWrap").classList.contains("folded")); $("learnCard").hidden = false; $("learnCard").scrollTop = 0; } }, choice);
     if (!ok) { GG.tmOn = false; $("mapwrap").classList.remove("tmmode"); setBorders(prefs.borders !== false); } // (offline before its files were kept: the plain map)
   }

@@ -107,6 +107,7 @@
     if (many) [...$("tmKey").children].forEach((b, i) => b.classList.toggle("off", !there.includes(focus.parts[i])));
     focusTools();
     if (sel) showCard(sel, true);
+    if (war) warYear();
     api.main.requestDraw();
     if (moves.size) run();
   }
@@ -580,6 +581,7 @@
   // a state's card. fresh: the year moved on, so only the facts change; a card that was closed stays closed, and a folded one folded
   function showCard(r, fresh) {
     if (fresh && $("learnCard").hidden) return;
+    war = null; $("lcFollow").classList.remove("warbtns");
     const P = idx.polities[r.p], esc = api.esc;
     $("lcFlag").hidden = true;
     $("lcName").textContent = strip(P.n);
@@ -695,7 +697,7 @@
   }
   // the bar's buttons: Choose empires; following, change them or go back to them all; at the end, Replay too
   function focusTools() {
-    $("tmFollow").textContent = focus ? "Change" : "Choose empires";
+    $("tmFollow").textContent = focus ? "Change" : "Choose empires"; $("tmWars").hidden = !!focus;
     $("tmAll").hidden = !focus; $("tmAll").textContent = focus && focus.ended ? "Show all empires" : "✕ All empires";
     $("tmReplay").hidden = !(focus && focus.ended);
     $("tmSpeed").hidden = $("tmGhost").hidden = !!(focus && focus.ended); // (room for the two on one row)
@@ -782,7 +784,53 @@
     $("tmSearch").value = ""; $("tmFromYear").value = ""; $("tmPicker").hidden = false; $("tmPanel").hidden = false;
     showChoice(); fillList(); $("tmList").scrollTop = 0; api.main.requestDraw();
   }
-  function closeList() { $("tmPicker").hidden = true; }
+  function closeList() { $("tmPicker").hidden = $("tmWarBox").hidden = true; }
+
+  // ---------- the wars that have a story (data/war-cards.json, tools/build_war_cards.py) ----------
+  // "Wars" in the bar opens their list, those being fought in the slider's year first. A war's card has its sides, who won, what it cost and what
+  // changed, "Play its story", and the map Before (the year before it began) and After (the year after it ended).
+  let wars = null, war = null; // (war: the one whose card is open)
+  const warTime = w => (w.from === w.to ? fmtYear(w.from) : `${fmtYear(w.from)} – ${fmtYear(w.to)}`);
+  const count = n => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)} million` : n.toLocaleString("en-GB"));
+  const deaths = ([a, b]) => (a === b ? `about ${count(a)}` : `${b >= 1e6 && a >= 1e6 ? +(a / 1e6).toFixed(1) : count(a)} to ${count(b)}`);
+  async function openWars() {
+    play(false); sel = war = null; api.hideCard(); closeList(); api.main.requestDraw();
+    try { wars = wars || (await getJSON("data/war-cards.json")).wars; } catch (e) { if (api) api.toast("The wars didn't load: check the connection.", 2600); return; }
+    if (!api) return;
+    const box = $("tmWarList"), now = wars.filter(w => w.from <= year && year <= w.to), row = w => `<button type="button" class="tmpick" data-id="${w.id}"><b>${menu.esc(w.n)}</b><small>${warTime(w)}</small></button>`;
+    box.innerHTML = (now.length ? `<p class="hint2">Being fought in ${fmtYear(year)}</p>${now.map(row).join("")}<p class="hint2">The others, oldest first</p>` : "") + wars.filter(w => !now.includes(w)).map(row).join("");
+    $("tmWarBox").hidden = false; box.scrollTop = 0;
+  }
+  // a side in a few names; the whole of it, with the years of those that came late or left early, is under More facts
+  const FEW = 5, side = s => s.slice(0, s.length > FEW + 1 ? FEW : s.length).map(q => q[0]).join(", ") + (s.length > FEW + 1 ? ` and ${s.length - FEW} more` : "");
+  const wholeSide = s => (s.length > FEW + 1 || s.some(q => q[1]) ? s.map(q => q[0] + (q[1] ? ` (${q[1]})` : "")).join(", ") : "");
+  function showWar(w) {
+    const esc = api.esc, won = w.won === 0 || w.won === 1, box = $("lcFollow"), label = won ? (w.won ? ["Other side", "Winning side"] : ["Winning side", "Other side"]) : ["One side", "Other side"];
+    closeList(); if (focus) unfollow(false);
+    sel = null; war = w;
+    $("lcFlag").hidden = true; $("lcName").textContent = w.n; $("lcSub").textContent = warTime(w);
+    $("lcMain").innerHTML = [[label[0], side(w.sides[0])], [label[1], side(w.sides[1])],
+      ["Who won", won ? "" : w.won === "draw" ? "Nobody: a draw" : "No clear winner"], ["Ended with", w.treaty || ""], ["Deaths", w.deaths ? deaths(w.deaths) + (w.unsure ? "; the sources disagree" : "") : ""]]
+      .filter(x => x[1]).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+    delete $("lcMore").dataset.tm;
+    setHTML($("lcMore"), '<dl class="lcfacts">' + [["Why it started", w.why], ["What changed", w.changed], ["Key battles", (w.battles || []).join(", ")], [label[0] + ", in full", wholeSide(w.sides[0])], [label[1] + ", in full", wholeSide(w.sides[1])]].filter(x => x[1]).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("") +
+      '</dl><p class="dspnote">Deaths: soldiers and civilians together, as most histories give them. A story\'s front lines are approximate.</p>');
+    box.dataset.sig = "war|" + w.id; box.textContent = ""; box.classList.add("warbtns"); // (at the top of the card, and there when it's folded: css)
+    const chip = (text, cls, on) => { const b = document.createElement("button"); b.type = "button"; b.className = cls; b.textContent = text; b.onclick = on; box.appendChild(b); return b; };
+    w.stories.forEach(([id, title]) => chip(w.stories.length > 1 ? `▶ ${title.split(",")[0]}` : "▶ Play its story", "chip on stplaybtn", () => GG.Timelines.story.start(id)));
+    [["Before", w.from - 1], ["After", w.to + 1]].forEach(([t, y]) => { if (y >= idx.start && y <= idx.end) chip(`${t}: ${fmtYear(y)}`, "chip tmflip", () => { play(false); api.fold(true); lookWar(); setYear(y, false, true); }).dataset.y = y; }); // (the card folds: the map is what these are for)
+    api.fold(false); $("lcMoreBtn").hidden = false; api.cardShown(true); lookWar();
+    return setYear(year >= w.from - 1 && year <= w.to + 1 ? year : w.from, false, true);
+  }
+  // its story's first view, in the part of the map that the card leaves free (as js/timelines.js, viewOf)
+  function lookWar() {
+    const [, , , w, s, e, n] = war.v, m = api.main, mid = (s + n) / 2, cos = Math.cos(mid * RAD), f = m.mode === "flat" ? 1 / cos : 1;
+    const foot = Math.max(60, m.canvas.getBoundingClientRect().bottom - $("learnCard").getBoundingClientRect().top + 6), H = Math.max(90, m.h - foot - 8);
+    const ppd = Math.min(0.94 * m.w / ((e - w) * cos * f), 0.96 * H / ((n - s) * f));
+    m.lookAt((w + e) / 2, Math.max(-85, mid - (foot - 8) / 2 / (ppd * f)), Math.min(m.w, m.h) * 0.9 / ppd);
+  }
+  // which of Before and After the slider is at
+  const warYear = () => $("lcFollow").querySelectorAll(".tmflip").forEach(b => { const on = +b.dataset.y === year; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
 
   // the states, the featured empires' facts, and how much changes each year (Play manages without the last two)
   async function loadIndex() {
@@ -825,7 +873,7 @@
       api.main.overlay = null; api.main.wantLand = false; api.main.landNow = null; api.main.noMarkers = api.main.opts.noScaleBar = false; api.main.requestDraw();
       GG.tmOn = false;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
-      api = null; sel = null;
+      api = null; sel = war = null;
     },
     onPoint(view, x, y) {
       const ll = view.lonLatAt(x, y); if (!ll) return true;
@@ -833,7 +881,7 @@
       if (game) { if (game.tap) game.tap(ll, hits); return true; }
       if (story && story.tap(ll, hits, land)) { sel = null; api.main.requestDraw(); return true; }
       const r = hits[0] || null;
-      sel = r; closeList();
+      sel = r; war = null; closeList();
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
       return true;
@@ -856,9 +904,10 @@
       if (api) { api.hideCard(); api.main.requestDraw(); }
     },
     get story() { return story; },
-    clearSel() { if (sel && api) { sel = null; api.main.requestDraw(); } }, // (its card was closed)
+    clearSel() { war = null; if (sel && api) { sel = null; api.main.requestDraw(); } }, // (its card was closed)
     follow: (...names) => { const list = names.map(n => allNames().find(x => x.name === n)); return list.every(Boolean) ? follow(list) : null; }, unfollow,
-    closeList, get listOpen() { return !!api && !$("tmPicker").hidden; },
+    closeList, get listOpen() { return !!api && !($("tmPicker").hidden && $("tmWarBox").hidden); },
+    openWars, get war() { return war; }, // (for the tests)
     // (for the tests)
     get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; }, get names() { return [...names.values()]; },
     featured: p => empiresOf.has(p), get ready() { return !!(idx && empires && paceData); }, set speed(v) { speed = v; },
@@ -870,7 +919,9 @@
   $("tmNext").onclick = () => { play(false); step(1); };
   $("tmPlay").onclick = () => play(!playing);
   $("tmFollow").onclick = () => ($("tmPicker").hidden ? openList() : closeList());
-  $("tmPickClose").onclick = closeList;
+  $("tmPickClose").onclick = $("tmWarClose").onclick = closeList;
+  $("tmWars").onclick = openWars;
+  $("tmWarList").addEventListener("click", e => { const b = e.target.closest("button[data-id]"); if (b) showWar(wars.find(w => w.id === b.dataset.id)); });
   $("tmSearch").addEventListener("input", fillList);
   $("tmWhich").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; choice.which = b.dataset.v; showChoice(); markList(); });
   $("tmYears").innerHTML = YEARS.map(([y, t]) => `<button type="button" data-v="${y}"><b>${fmtYear(y)}</b><small>${t}</small></button>`).join("");

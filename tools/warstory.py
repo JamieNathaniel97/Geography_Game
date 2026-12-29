@@ -60,6 +60,16 @@ def spot(x, y, r, flat=0.62):
     return shapely.affinity.scale(shapely.Point(x, y).buffer(r), 1, flat)
 
 
+def arrow(col, *p, at, name=None, to=None, dot=False, sea=False):
+    """an army on the move, by the user's rules for arrows (2026-12-28)"""
+    return route(list(p), at, col, name, kind="arrow", slim=True, to=to, dot=dot, sea=sea)
+
+
+def ship(col, *p, at, **k):
+    """…by sea: it finds its own way round the land"""
+    return arrow(col, *p, at=at, sea=True, **k)
+
+
 def clio(y, *nos):
     return states(*[(n, y) for n in nos])
 
@@ -163,3 +173,20 @@ def _ashore():
 def spans(times, end):
     """each moment's lines last until the next moment"""
     return list(zip(times, list(times[1:]) + [end]))
+
+
+@functools.cache
+def _story(id):
+    import importlib
+
+    from shapely.geometry import shape
+    m = importlib.import_module("timelines." + id)
+    P = m.pieces() if hasattr(m, "pieces") else m.PIECES
+    return [(f["properties"]["held"], shape(f["geometry"])) for f in P] + [(held, tlkit.country(k)) for k, held in getattr(m, "ISO", {}).items()]
+
+
+@functools.cache
+def told(id, y, *keys):
+    """the land that some holders have at a moment in another story, as that story draws it (and the hairlines between its pieces closed)"""
+    g = tlkit.union(*[g for held, g in _story(id) if any(h[2] in keys and h[0] <= y and (h[1] is None or y < h[1]) for h in held)])
+    return tlkit.polygonal(g.buffer(0.025, join_style="mitre").buffer(-0.025, join_style="mitre"))

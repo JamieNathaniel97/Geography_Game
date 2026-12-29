@@ -377,5 +377,8 @@ FLAGS = {
     "cy-1922": ("Flag of Cyprus (1922–1960).svg", "the British colony of Cyprus, 1922–1960"),
     "cy-1960": ("Flag of Cyprus (1960–2006).svg", "the Republic of Cyprus, 1960–2006 (today's is the same design, a little redrawn)"),
     "jo": ("Flag of Jordan.svg", "Jordan (Transjordan until 1949), since 1928"),
+    "iq-1963": ("Flag of Iraq (1963–1991).svg", "Iraq's flag 1963–1991, before the words between its stars"),
+    "ir": ("Flag of Iran.svg", "the Islamic Republic of Iran's flag, from July 1980"),
+    "kw": ("Flag of Kuwait.svg", "Kuwait's flag, from 1961"),
     "ps": ("Flag of Palestine.svg", "the Palestinian flag: the PLO's since 1964, the State of Palestine's since 1988, and the Palestinian Authority's"),
 }

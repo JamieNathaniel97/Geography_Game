@@ -407,6 +407,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .lcfollow { display: none; }
 #mapwrap.tmmode .lcfollow { display: flex; flex-wrap: wrap; gap: 6px; }
 .lcfollow:empty { display: none !important; }
+/* (a war's buttons, "Play its story", Before and After: at the top of its card, and there when it's folded, over the map that they change) */
+.learncard:has(.warbtns) :is(#lcMain, #lcMore, #lcMoreBtn) { order: 1; }
+#mapwrap.tmmode #lcWrap.folded .lcfollow.warbtns { display: flex; margin-top: 6px; }
+.lcfollow.warbtns .chip { padding: 6px 9px; font-size: 13px; }
 .tmpicker { position: absolute; left: 10px; right: 10px; bottom: 10px; max-height: calc(100% - 20px); z-index: 5; /* (over the bar: the list needs the room) */
   display: flex; flex-direction: column; gap: 8px; background: linear-gradient(var(--panel), var(--panel)), var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; box-shadow: 0 4px 16px rgba(0,0,0,.2); }
 .tmpicker[hidden] { display: none; }

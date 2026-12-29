@@ -935,6 +935,22 @@
   "artist": "Government of India",
   "what": "India, since 1947"
  },
+ "iq-1963": {
+  "file": "Flag of Iraq (1963–1991).svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Iraq_(1963%E2%80%931991).svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "See File history below for details.",
+  "what": "Iraq's flag 1963–1991, before the words between its stars"
+ },
+ "ir": {
+  "file": "Flag of Iran.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Iran.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "SVG file: SiBr 4 Designer: Hamid Nadimi Construction: ISIRI",
+  "what": "the Islamic Republic of Iran's flag, from July 1980"
+ },
  "ir-1933": {
   "file": "State flag of Iran (1933–1964).svg",
   "page": "https://commons.wikimedia.org/wiki/File:State_flag_of_Iran_(1933%E2%80%931964).svg",
@@ -1070,6 +1086,14 @@
   "licence_url": "",
   "artist": "Xfigpower",
   "what": "South Korea, 1949–1984 (the Taegukgi as standardised in October 1949)"
+ },
+ "kw": {
+  "file": "Flag of Kuwait.svg",
+  "page": "https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg",
+  "licence": "Public domain",
+  "licence_url": "",
+  "artist": "",
+  "what": "Kuwait's flag, from 1961"
  },
  "kz": {
   "file": "Flag of Kazakhstan.svg",

@@ -127,7 +127,7 @@ STOPS = [
          [(B, -77.4, 37.22, "Petersburg"), ("city", -77.75, 38.32, "The Wilderness"), RICH, WASH]),
     stop(1864.69, "General Sherman pushes from Chattanooga to Atlanta. It falls on 2 September 1864. The North can see the end now, and in November it elects Lincoln again.", V_GA,
          [(B, -84.39, 33.75, "Atlanta"), ("city", -85.31, 35.03, "Chattanooga")]),
-    stop(1864.98, "Sherman's army marches 400 km to the sea. It burns and wrecks whatever feeds the war, on a path up to 100 km wide. On 21 December it takes Savannah.", V_GA,
+    stop(1864.98, "Sherman's army marches some 450 km to the sea. It burns and wrecks whatever feeds the war, on a path up to 100 km wide. On 21 December it takes Savannah.", V_GA,
          [("city", -81.1, 32.08, "Savannah"), ("city", -84.39, 33.75, "Atlanta"), ("city", -83.23, 33.08, "Milledgeville")]),
     stop(1865.28, "Richmond falls on 3 April 1865. On 9 April, at Appomattox, Lee surrenders to Grant. Five days later a supporter of the South shoots Lincoln, in a theatre in Washington.", V_VA,
          [("treaty", -78.8, 37.38, "Appomattox"), RICH, WASH]),

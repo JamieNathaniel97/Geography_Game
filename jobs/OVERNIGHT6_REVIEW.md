@@ -3539,3 +3539,191 @@ The user noticed that the story never said Hawaii became a US state. Two new ste
 - 1959: "In June 1959, 94% vote to become a state; the only other choice is to stay a territory. On 21 August Hawaii is the 50th state. Some Native Hawaiians still dispute the vote."
 
 94% is of those who answered the question (94.3%). That independence wasn't on the ballot is on the state's card.
+
+### T7 War stories with moving front lines (2026-12-29)
+
+The user: "start T7", then "start and keep going until credits are out". **Not live, and not yet read by the user.**
+38 new stories, 425 moments, from the Persian Wars (499 BC) to Yugoslavia (1999); the largest is 235 KB (the limit is 300).
+Fourteen more wars have cards that open a story that was live already: the Vikings, four Crusades, Napoleon, Alexander, the
+Mongols, the Muslim conquests, the Reconquista (Iberia) and four Arab–Israeli wars (Israel & Palestine).
+
+- **How they're made:** `tools/warstory.py`. Each story's file in `tools/timelines/` holds its front line for each date, its
+  sides, battles, armies as arrows and its sources. `tools/war_fronts.geojson` is written from them (one feature per war and
+  date), so change the story, not that file.
+- **The war's card:** a new "Wars" button on the time machine lists 56 wars. A card has the sides, the winners, the deaths as a
+  range, "Before" and "After" (the map of the two years, with the card folded away) and "Play its story". The list is
+  `data/war-cards.json`, written by `tools/build_war_cards.py`: run it after `build_wars.py` or `build_timelines.py`.
+- **Checks in the builder:** every battle shown is inside the front zone of its date, or the story's `OFF_FRONT` names it as an
+  exception (sieges behind the lines, sea battles, bombed cities).
+
+#### Captions to read first (93 of 425)
+
+Those on killings of civilians, death tolls, disputed land, or wars that still divide people. They're as they'll be shown.
+
+- **The Second World War in Europe, 1939–1945** (`ww2europe`)
+  - 1941: "By September 1941 Leningrad is cut off. The siege lasts 872 days, and hunger kills most of those who die. At Kyiv over 450,000 soldiers are surrounded, the most ever in one battle."
+  - 1942: "Behind the front, Nazi Germany and its helpers murder about six million Jews, two in three of Europe's, by shooting, hunger and gas: the Holocaust. Roma, Poles and many others are murdered too."
+  - 1943: "British and American bombers attack Germany's cities, by night and by day. In one week of July 1943, 35,000 to 40,000 people die in Hamburg, most of them in a storm of fire."
+  - 1944: "On 1 August 1944 Warsaw rises against the Germans, with the Red Army close by. After 63 days the Germans crush it. 150,000 to 200,000 civilians die, and the city is razed."
+  - 1945: "In January 1945 the Red Army goes from the Vistula to the Oder in just over two weeks. On 27 January it frees Auschwitz, where 1.1 million people were murdered. Millions of Germans flee west."
+  - 1945: "In March 1945 the Allies cross the Rhine. On 25 April Americans and Soviets shake hands at Torgau on the Elbe: Germany is cut in two. On the way they find the camps, full of the dead and dying."
+  - 1945: "In the whole war 60 to 75 million people have died, most of them civilians; 27 million were Soviet. The armies have met in the middle of Europe, and it will stay divided for over 40 years."
+- **The Second World War in Asia and the Pacific, 1937–1945** (`ww2pacific`)
+  - 1937: "Japan took Manchuria in 1931. In July 1937 it attacks the rest of China. In December its soldiers take Nanjing and murder perhaps 100,000 to over 200,000 people there."
+  - 1942: "By May 1942 Japan holds everything from Burma to New Guinea. It works its prisoners to death: over 100,000 people die building one railway, from Thailand to Burma."
+  - 1945: "American troops come back to Manila: at least 100,000 civilians die, many murdered by Japan's soldiers. In one night in March, fire bombs kill 90,000 to over 100,000 people in Tokyo."
+  - 1945: "The Americans fight for Okinawa from April to June 1945. Some 100,000 Japanese soldiers die and over 12,000 Americans; by the island's own count, 149,000 of its people."
+  - 1945: "On 6 August 1945 the United States drops an atomic bomb on Hiroshima, and three days later another on Nagasaki. The two bombs kill 150,000 to 246,000 people, most of them civilians."
+  - 1945: "Japan signs its surrender on 2 September 1945. The Second World War is over. China alone has lost perhaps 15 million people. All that Japan took is lost, and colonies will soon ask to be free."
+- **The First World War, 1914–1918** (`ww1`)
+  - 1915: "From April 1915 the Ottoman government drives its Armenians from their homes, and sends them on death marches to the Syrian desert. About a million are killed: the Armenian genocide."
+  - 1918: "15 to 22 million people have died, soldiers and civilians. Four empires have fallen: Germany's, Austria-Hungary's, Russia's and the Ottomans'. The peace treaties will redraw the map."
+- **The Yugoslav Wars, 1991–1999** (`yugoslavwars`)
+  - 1991: "In Croatia, Serbs who won't leave Yugoslavia take over a quarter of the land, with the army's help. Vukovar falls after 87 days; at least 200 prisoners from its hospital are murdered."
+  - 1992: "In 1992 Bosnia votes to leave as well; most of its Serbs stay away. Serb forces take about two thirds of it, and kill or drive out Bosniaks and Croats: “ethnic cleansing”."
+  - 1993: "Sarajevo is surrounded for 1,425 days, longer than any other capital in modern war. Shells and snipers' bullets kill 13,952 people, 5,434 of them civilians."
+  - 1993: "In 1993 Croat forces and Bosnia's government, who were allies, fight each other too, and both drive people out. In November Croat guns bring down Mostar's old bridge. Peace comes in March 1994."
+  - 1995: "In July 1995 Serb forces take Srebrenica, which the UN had promised to protect. They murder more than 8,000 Bosniak men and boys. Two international courts have ruled it a genocide."
+  - 1995: "In August 1995 Croatia wins back most of its land in four days, and 150,000 to 200,000 Serbs flee. In September NATO bombs the Serb forces in Bosnia, who lose land fast."
+  - 1995: "Peace is made at Dayton, in the United States, and signed on 14 December 1995. Bosnia stays one country, in two halves. Over 100,000 have died there; 2.2 million had to leave home."
+  - 1999: "In Kosovo, where most people are Albanians, some fight for independence; Serb forces strike at whole villages. From March 1999 NATO bombs for 78 days; some 850,000 Albanians are driven out."
+  - 1999: "In June 1999 Serb forces leave Kosovo. The Albanians come back, and some 200,000 Serbs, Roma and others flee. In all, these wars have killed 130,000 to 140,000 people."
+- **The Falklands War, 1982** (`falklandswar`)
+  - 1982: "Britain has ruled the Falkland Islands since 1833. Argentina claims them, as the Malvinas. Its ruling generals need a success: on 2 April 1982 their troops land, and take the islands."
+  - 1982: "649 Argentines, 255 British and 3 islanders have died in 74 days. In 1983 Argentina votes, and is a democracy again. It still claims the islands. Their people voted in 2013 to stay British."
+- **The Iran–Iraq War, 1980–1988** (`iraniraqwar`)
+  - 1982: "Iran strikes back. Volunteers, some of them children, run at the guns in waves, ahead of the army. On 24 May 1982 Khorramshahr is Iran's again."
+  - 1984: "Both armies sit in trenches, along a front of over 1,000 km. Iraq uses poison gas, again and again, against Iran's soldiers. The world says little. Each side attacks the other's oil tankers."
+  - 1988: "On 16 March 1988 Iraqi aircraft drop poison gas on Halabja, a town of Iraq's own Kurds, just taken by Iran and Kurdish rebels. It kills between 3,200 and 5,000 people."
+  - 1988: "On 20 August 1988 the guns stop. The border is where it was. Around 500,000 people are dead. Two years later Saddam invades Kuwait."
+- **The Gulf War, 1990–1991** (`gulfwar`)
+  - 1991: "Iraqis fleeing from Kuwait City are bombed on the road, over 1,400 vehicles in one long jam. As they left they set fire to more than 600 oil wells. The last is put out in November."
+  - 1991: "In March Shia Arabs in Iraq's south and Kurds in its north rise against Saddam. No help comes. His army kills tens of thousands, and more than a million Kurds flee to the mountains."
+  - 1991: "Tens of thousands of Iraqis have died, and under 400 of the coalition's soldiers. The Kurds rule themselves in the north. Saddam stays in power until the United States invades in 2003."
+- **The Soviet–Afghan War, 1979–1989** (`sovietafghanwar`)
+  - 1979: "In 1978 Communists seize power in Kabul, and kill thousands; much of the country rises. At the end of December 1979 the Soviet army comes in, kills the president, and puts in another."
+  - 1984: "Soviet aircraft bomb villages, fields and canals, so that nobody can feed the fighters. By the end of the war some 5 million people, about one Afghan in three, have fled the country."
+  - 1989: "On 15 February 1989 the last column crosses the bridge at Termez. Almost 15,000 Soviet soldiers have died, and perhaps more than a million Afghans; no one counted them."
+- **The Vietnam War, 1955–1975** (`vietnamwar`)
+  - 1954: "In 1954 France leaves Vietnam. It's split along the 17th parallel, for two years, until a vote. The vote is never held: a Communist state stays in the north, an anti-Communist one in the south."
+  - 1964: "In August 1964 the United States says that the North's boats have attacked its ships twice. The second attack never happened. Congress lets president Johnson go to war."
+  - 1968: "Civilians suffer most. In Huế the Communists execute some 2,800 townspeople and prisoners. At My Lai, on 16 March, American soldiers murder between 347 and 504 villagers."
+  - 1975: "Between 1 and 3 million Vietnamese have died, some 300,000 Cambodians, 58,220 Americans. In 20 years 800,000 people flee by boat and arrive; 200,000 or more die at sea."
+- **The Korean War, 1950–1953** (`koreanwar`)
+  - 1950: "In 1945 the Soviet Union and the United States split Korea along the 38th parallel. Two governments grow up, one Communist and one not. Each says that all of Korea is its own."
+  - 1952: "American bombers destroy almost every large town in the North. The talks stick on one question: must prisoners go home if they don't want to?"
+  - 1953: "On 27 July 1953 the guns stop, near where the war began. About 3 million people are dead, most of them civilians. No peace has ever been signed, and the line still divides Korea."
+- **The Chinese Civil War, 1927–1950** (`chinesecivilwar`)
+  - 1927: "Communists and Nationalists fight side by side to unite China. In April 1927 Chiang Kai-shek, the Nationalists' leader, turns on his allies: in Shanghai and other cities, thousands are killed."
+  - 1948: "In 1948 it's the Communists who attack. For five months they let no food into Changchun, and no one out: tens of thousands of people starve. By November all Manchuria is theirs."
+  - 1950: "In December 1949 Chiang's government moves to Taiwan. About 2 million people go there too, most of them soldiers. The war has cost millions of lives."
+  - 1950: "By the summer of 1950 the Communists have Hainan too. No peace has ever been signed. The People's Republic of China claims Taiwan, which has governed itself ever since, and is a democracy today."
+- **The Russian Civil War, 1917–1922** (`russiancivilwar`)
+  - 1918: "In May 1918 Czech soldiers on their way home seize the railway across Siberia, and the Reds' enemies, the Whites, gather there. In July the Bolsheviks shoot the last emperor and his family."
+  - 1919: "Germany has lost its war and goes home, and the Red Army comes after it. Both sides kill prisoners and those they suspect. The Reds call theirs the Red Terror: at least tens of thousands die in it."
+  - 1919: "In Ukraine armies come and go, and in 1,300 towns and villages they turn on the Jews. Ukrainian, White and other troops kill 35,000 to 250,000 people."
+  - 1921: "Now peasants and workers rise against the Reds, who take their grain. In March 1921 the Red Army crushes the sailors of Kronstadt. In the famine that follows about 5 million people die."
+  - 1922: "In October 1922 the last Whites, and Japan's troops, leave Vladivostok. In December the Soviet Union is founded. The war has cost 7 to 12 million lives, most of them civilian."
+- **The Spanish Civil War, 1936–1939** (`spanishcivilwar`)
+  - 1936: "Behind both lines people are murdered for what they believe. By the war's end the Nationalists have killed some 100,000 to 200,000, the Republic's side 38,000 to 110,000."
+  - 1937: "In 1937 Franco turns north, to the Basque Country with its iron and factories. On 26 April German and Italian aircraft bomb the town of Guernica on its market day. In June Bilbao falls."
+  - 1939: "On 28 March 1939 Madrid gives up, and on 1 April Franco says he has won. About half a million people have died. He puts tens of thousands more to death, and rules Spain until he dies in 1975."
+- **The American Civil War, 1861–1865** (`uscivilwar`)
+  - 1861: "Abraham Lincoln, who wants no more slave states, is elected president. Seven southern states leave the Union to keep slavery. On 12 April 1861 their guns fire on Fort Sumter: it's war."
+  - 1863: "On 1 January 1863 Lincoln declares free all the people enslaved in the rebel states: over 3.5 million. Wherever the Union's army comes, they are. About 200,000 black men will serve in its forces."
+  - 1865: "The last armies give up. About 700,000 soldiers have died, more Americans than in any other war. Slavery is over: 4 million people are free, and begin a long fight for equal rights."
+- **The Russo-Japanese War, 1904–1905** (`russojapanesewar`)
+  - 1904: "Since 1900 Russia's army has held Manchuria, the north-east of China, and Russia is looking at Korea. Japan wants Korea for itself. They talk for months, and agree on nothing."
+- **The Boer War, 1899–1902** (`boerwar`)
+  - 1901: "The people from the farms are put in camps. Of over 100,000 Boers some 28,000 die, most of them children, of hunger and disease. In camps for Black Africans at least 14,000 die."
+  - 1902: "On 31 May 1902 the Boers give up. In 1910 the four colonies become one country, South Africa, run by its white people. Its Black majority is left out."
+- **The Anglo-Zulu War, 1879** (`zuluwar`)
+  - 1878: "The Zulu Kingdom is the strongest African state in the south. Britain's governor there, Bartle Frere, wants it gone. In December 1878 he orders King Cetshwayo to give up his army."
+  - 1879: "Cetshwayo is caught, and sent to Cape Town. Britain splits his kingdom among 13 chiefs, who are soon at war with each other. In 1887 it takes the land itself."
+- **The Paraguayan War, 1864–1870** (`paraguayanwar`)
+  - 1869: "On New Year's Day 1869 Brazil's army enters Asunción, and plunders it. López fights on in the hills. In August, at Acosta Ñu, 3,500 mostly boys and old men face 20,000 soldiers."
+  - 1876: "Paraguay loses a large part of its land. How many of its people died is argued over: some say under a tenth, many say more than half. Most of those left are women and children."
+- **The Opium Wars, 1839–1860** (`opiumwars`)
+  - 1839: "British traders bring China 1,400 tons of opium a year, and millions there are addicted. In June 1839 an honest official, Lin Zexu, has a year's worth destroyed on the beach at Humen."
+  - 1860: "The war starts again. In October 1860 British and French troops loot the emperor's Summer Palace. After prisoners of theirs are tortured and killed, Britain's envoy has the palace burnt down."
+  - 1860: "Britain gets Kowloon, by Hong Kong; Russia the coast where it builds Vladivostok. China remembers these as the first of its “unequal treaties”, and of a “century of humiliation”."
+- **The Taiping Rebellion, 1851–1864** (`taipingrebellion`)
+  - 1853: "They sweep north and down the Yangtze, more people at every town. On 19 March 1853 they take Nanjing, kill the Manchus who live there, and make it the capital of a Heavenly Kingdom."
+  - 1861: "Zeng Guofan, a scholar, raises a new army for the emperor. In September 1861 it takes Anqing, after a year's siege, and kills those left inside. The Taiping take Hangzhou."
+  - 1864: "It was the deadliest civil war in history. Some 20 to 30 million people have died, most of hunger and disease. The Qing live on until 1912, but the armies of the provinces have the power."
+- **Latin America's wars of independence, 1808–1826** (`latinamericanwars`)
+  - 1826: "By 1826 Spain has lost all but Cuba and Puerto Rico. Bolívar's Colombia breaks up by 1831. More than a million people stay enslaved, in Brazil until 1888; Native peoples lose more land."
+- **The American Revolution, 1775–1783** (`americanrevolution`)
+  - 1776: "The British leave Boston. On 4 July 1776, in Philadelphia, the colonies declare that they're free, for “all men are created equal”. The half a million people they enslave are not."
+  - 1779: "Most Native nations that take a side take Britain's, to keep settlers off their land. In 1779 Washington's soldiers burn 40 villages of the Haudenosaunee, and their food for the winter."
+  - 1783: "In September 1783 Britain accepts the United States, as far as the Mississippi. The Native nations there aren't asked. Some 60,000 people loyal to Britain leave, many for Canada."
+- **The Seven Years' War, 1754–1763** (`sevenyearswar`)
+  - 1755: "In Acadia the British don't trust the French farmers who live there. From 1755 they put about 11,500 of the 14,000 on ships, and send them away. Some 5,000 die."
+  - 1757: "In India two trading companies fight too. On 23 June 1757, at Plassey, Britain's, with 3,000 men, beats the 50,000 of the Nawab of Bengal: it has bribed his general. Bengal is now its own."
+- **The English Civil War, 1640–1651** (`englishcivilwar`)
+  - 1641: "In October 1641 Catholics in Ireland rise against English rule. They kill thousands of Protestant settlers, and thousands of Catholics are killed in return. Who should command the army?"
+  - 1649: "Cromwell takes the army to Ireland. In September it kills most of Drogheda's 2,500 soldiers, and many townspeople. By 1653 war, hunger and disease kill some 200,000 people there, or more."
+- **The Thirty Years' War, 1618–1648** (`thirtyyearswar`)
+  - 1631: "Then Sweden's king, Gustavus Adolphus, lands with an army. He's too late for Magdeburg. On 20 May 1631 the emperor's men storm the city and burn it: 20,000 of its people die."
+  - 1648: "Peace is signed in Westphalia on 24 October 1648. Each prince may rule as he likes, and the Dutch and Swiss are free. Up to 8 million people have died; parts of Germany lost over half."
+- **The Imjin War, 1592–1598** (`imjinwar`)
+  - 1593: "The Japanese go back to forts on the south coast. On the way they storm Jinju, and kill nearly everyone in it: some 60,000 people, Korean accounts say. Peace talks drag on for three years."
+  - 1597: "The talks fail, and in 1597 the Japanese come again. As proof of how many they've killed, soldiers cut off noses and send them to Japan: tens of thousands, soldiers' and villagers'."
+  - 1599: "Nothing on the map has changed. But Korea is ruined: a million people may have died, and tens of thousands have been carried off to Japan, among them its finest potters."
+- **The fall of the Incas, 1532–1572** (`incawar`)
+  - 1532: "Atahualpa has just won when Francisco Pizarro climbs into the Andes with 168 men. At Cajamarca, on 16 November 1532, he asks the emperor to visit; his guns and horsemen kill thousands, and take him."
+  - 1579: "Millions die of new diseases, war and forced labour in the silver mines of Potosí. But the Incas' language, Quechua, is still spoken by some 7 million people."
+- **The fall of the Aztecs, 1519–1521** (`aztecwar`)
+  - 1519: "In October, at Cholula, a holy city, the Spanish and the Tlaxcalans kill thousands of people, most of them unarmed. The news runs ahead of them."
+  - 1520: "Then comes smallpox, a disease from Europe that nobody in Mexico has ever had. In 1520 it kills some 5 to 8 million people. One of them is the new emperor, Cuitláhuac."
+  - 1524: "On the ruins the Spanish build Mexico City, to rule from it for 300 years. More epidemics, and forced labour, follow. By 1600 only about a million of Mexico's Native people are left."
+- **Caesar's war in Gaul, 58–50 BC** (`gallicwars`)
+  - 52 BC: "In 52 BC a young noble, Vercingetorix, gets nearly all of Gaul to rise together. The Romans storm Avaricum, and kill about 40,000 people. At Gergovia he beats them."
+  - 50 BC: "By 50 BC all of Gaul, as far as the Rhine, is Rome's. An ancient writer counts a million dead, and a million sold as slaves. That's probably too many, but some peoples are gone."
+- **Rome against Carthage, 264–146 BC** (`punicwars`)
+  - 146 BC: "They hold out for three years. In 146 BC the Romans get in, fight from house to house for six days, and burn it all down. 50,000 people are sold as slaves. Rome rules the western sea."
+- **Athens against Sparta, 431–404 BC** (`peloponnesianwar`)
+  - 416 BC: "The small island of Melos wants to stay neutral. In 416 BC Athens takes it, kills the men, and sells the women and children. The strong, it says, do what they can."
+
+#### Corrected on checking
+
+- The Boer War's camps: "some 28,000 die, most of them children" (was 26,000). For Black Africans "at least 14,000": counted
+  deaths are 14,154, and some put it at 20,000. Boers still fighting in 1901: "over 20,000" (was "some 20,000"): 21,256 were left at the end.
+- The Gulf War: "under 400 of the coalition's soldiers" (was 292, which is the American dead alone; Wikipedia's article has 379 and 358).
+- The Battle of the Bulge: "about 90 km deep" (was 80; the US Army's history says "not quite sixty miles").
+- The Zulu War, Kambula: "about 1,000 men" (was "hundreds"). Sherman's march: "some 450 km" (was 400).
+- Castillon: "some 300 French guns". Sphacteria: "292 men give themselves up, 120 of them full citizens".
+- Softened where sources differ: Towton is "perhaps England's bloodiest battle", Miletus "the leading city".
+
+#### Decisions to check
+
+- **Who is which colour:** a side keeps its colour through a story. The Soviet Union has its own in the Second World War, apart
+  from the Allies, as it first shared Poland with Germany. In China's stories Manchukuo is "Held by Japan".
+- **Historical flags** stand on the opening map of 22 stories. The other 16 have none: before about 1700 states had no national flag,
+  and in a few later wars (the Opium Wars, the Taiping, the Zulu War) only one side had one.
+- **How often the front line changes:** the queue asked for month by month in the world wars, Korea and the American Civil War. They have a
+  line for every step of the story instead (25 dates in the First World War, 43 in the Second, 13 and 11 in the other two), as a map with nothing told isn't shown.
+- **Wars without a front line** (Afghanistan, most of Vietnam, the Roses, Gaul, China's civil war until 1946) show who held what,
+  and the note under the map says that there was no front.
+- **Disputed land:** the Falklands' story gives both names and both claims; Kosovo and Taiwan are told by who governs and who
+  claims, without saying who is right.
+- **Told as one story each:** Italy's wars (1859–1870), Germany's (1864–1871), Latin America's (1808–1826), both Opium Wars, and
+  the three Punic Wars.
+- **The Americas:** the land of the Native nations is shown as theirs, not as empty or as a colony's, in the American Revolution,
+  the Seven Years' War and the Aztec and Inca stories.
+- **The Wars of the Roses** are coloured by whose king ruled, as the two houses held no fixed land.
+- **Ancient figures** that historians doubt are given as "it's said" or "an ancient writer counts" (Changping's 400,000, Caesar's million).
+- **Paraguay's losses** are given as a range with the disagreement ("some say under a tenth, many say more than half").
+- **The Wars list holds only wars that have a story.** `data/wars.json` has some 236 more, a few still being fought, and none of them is shown.
+- **The partition of India** has a story but isn't in the list of wars, so it has no card.
+
+#### Approximate
+
+- All front lines are drawn from public maps and descriptions, not from staff maps. Each story says so under the map.
+- France in 1337 is today's France cut at the Rhône and the Saône, with the English lands taken out: the source map had it wrong in the north.
+- The line at sea round Japan's conquests is a sketch of the limit of its reach.
+
+#### Changes that touch other stories
+
+- Hatched land has a hatched chip in the key, in every story.
+- `js/timemachine.js` has the wars' list and card; they're hidden while the time machine follows a story.
