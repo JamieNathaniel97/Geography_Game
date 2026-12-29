@@ -3505,7 +3505,7 @@ The user: "it should continue up to the present day - only factual, no sides". T
   9. 2025: "On 10 October 2025 a ceasefire begins, under an American plan. The last 20 living hostages go free, and about 2,000 Palestinian prisoners. Israel's army pulls back, to 53% of the Strip."
   10. 2026: "In February 2026 the US and Israel attack Iran. Hezbollah fires on Israel, which invades Lebanon again and holds part of the south. Lebanon counts over 4,000 dead; over a million flee."
   11. 2026: "Since October 2023 the UN counts over 1,100 Palestinians killed in the West Bank by Israel's army or settlers, and over 40 Israelis by Palestinians. With East Jerusalem it has over 700,000 settlers."
-  12. 2026: "By the end of 2026 Gaza's health ministry counts 75,000 dead, 1,800 of them since the ceasefire. Israel's army holds over 60% of the Strip, and Hamas hasn't given up its weapons."
+  12. 2026: "By the end of 2026 Gaza's health ministry counts 75,000 dead, over 1,800 of them since the ceasefire. Israel's army holds over 60% of the Strip, and Hamas hasn't given up its weapons."
 
 **How it stays off either side:**
 
@@ -3513,7 +3513,7 @@ The user: "it should continue up to the present day - only factual, no sides". T
 - What someone claims is given as their claim: "to destroy Hamas and free the hostages, it says"; Israel's reason for being in Syria, and what Syria and the UN say to it.
 - The genocide finding is given as the finding of "a UN inquiry" (the UN Human Rights Council's commission, September 2025; it isn't a ruling of the UN or of a court), with "Israel rejects both" straight after it. The case at the International Court of Justice has no final judgment yet, and isn't told.
 - Hamas is "an armed Islamist movement" in the caption; its card says who calls it a terrorist group. The same card says that the UN and others still saw the Strip as occupied, and that Israel didn't.
-- The arrest warrants of the International Criminal Court (November 2024: Israel's prime minister, its former defence minister and a Hamas commander) are on a card.
+- The arrest warrants of the International Criminal Court (November 2024: Israel's prime minister then, Benjamin Netanyahu, its former defence minister and a Hamas commander) are on a card.
 
 **On the map:** the Strip is olive under Hamas, grey at war (who held what inside it isn't drawn), and from October 2025 in two parts: hatched blue for Israel's army, olive for the rest. Israel's blue also hatches the UN's buffer zone in Syria (from December 2024) and the land held in Lebanon (from March 2026).
 
@@ -3528,3 +3528,5 @@ The user: "it should continue up to the present day - only factual, no sides". T
 **It goes out of date.** It's the one story later than 2024. The last step and the note under the map ("Up to date to 28 December 2026") are to be checked again just before release, and now and then after it.
 
 **The builder:** a story can now ask for a finer grid (`ND = 3`, about 100 m), as the Gaza Strip fills the screen here and its edges looked jagged. The default is as before: Egypt and Cyprus, built again, came out the same.
+
+**Checked again for the release of v135 (29 December 2026):** the toll (75,000, with 1,849 since the ceasefire: AP and AFP, 28 December), the line ("nearly two-thirds", AFP), and Hamas still armed (its talks in Cairo go on; Israel's government of 10 December, under Gadi Eisenkot, has set it a deadline). Two small changes after the user's reading: "over 1,800" (it was "1,800"), and the warrants' card names Netanyahu, as he's no longer prime minister.
