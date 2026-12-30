@@ -41,7 +41,15 @@ BATTLE, NAVAL, SIEGE = "Q178561", "Q1261499", "Q188055"
 # hand corrections after checking the output: id -> fields to overwrite (or {"drop": True}).
 # Sides and winners come from Wikidata and are patchy: check them, and fill or fix them here,
 # e.g. "Q48314": {"sides": ["French Empire", "Seventh Coalition"], "winners": ["Seventh Coalition"]}
-FIXES = {}
+FIXES = {
+    "Q175653": {"year": 1992},  # Siege of Sarajevo
+    "Q139808": {"name": "Battle of the Catalaunian Plains"},  # not "Battle of the Maureaco Fields"
+    "Q277337": {"name": "Battle of Chosin Reservoir"},  # not "Battle of Changjin Reservoir"
+    "Q207576": {"name": "Siege of Vienna (1529)"},  # not "First Turkish Siege of Vienna"
+    "H-BattleofSedan1870": {"drop": True},  # Battle of Sedan: there already, under another title
+    "H-BattleofSingapore": {"drop": True},  # Battle of Singapore: the same
+    "H-BattleofYarmouk": {"drop": True},  # Battle of Yarmouk: the same
+}
 
 # no battles after this year (decided 2026-11-17: the set ends with the hand-picked list, which stops in 1993)
 MAX_YEAR = 1993

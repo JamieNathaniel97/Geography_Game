@@ -306,6 +306,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tmhead { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .tmyear { font: 700 18px var(--display); font-variant-numeric: tabular-nums; background: none; border: 0; padding: 0; color: var(--fg); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 .tmyearin { font: 600 15px var(--body); width: 9em; padding: 2px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); }
+/* (a phone: "87 states", without " and empires · 20th century", so that "What's happening" fits beside it) */
+@media (max-width: 480px) { #tmEra .wide { display: none; } }
+.tmnow { flex: none; margin-left: auto; padding: 3px 9px; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--accent); font: 700 12.5px var(--body); cursor: pointer; white-space: nowrap; }
+.tmnow[hidden] { display: none; }
 #tmEra { flex: 1; min-width: 0; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .tmbar .tlbody, .tmbar .tlrow { min-width: 0; max-width: 100%; }
 .tmtools, .tmkey { flex: 1 0 100%; min-width: 0; max-width: 100%; }
@@ -449,6 +453,28 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tmpick[aria-pressed]::before { content: ""; flex: none; display: grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--ui-muted); border-radius: 6px; font: 700 14px/1 var(--body); }
 .tmpick[aria-pressed="true"]::before { content: "✓"; background: var(--ui-accent); border-color: var(--ui-accent); color: var(--ui-accent-fg); }
 .tmlist .hint2 { margin: 10px 0; }
+/* "What's happening" (js/whatshappening.js): the year with its two steps, then the lists; and "On this day" in the menu */
+.nowbox .lphead { justify-content: flex-start; gap: 8px; margin-bottom: 0; }
+.nowbox .lphead b { font: 700 19px var(--display); font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: center; }
+.nowbox .lphead span { flex: 1; min-width: 0; color: var(--muted); font-size: 13px; font-weight: 600; }
+.nowbox .tlstep:disabled { opacity: .35; }
+.nowbox .tmlist, .daybox .tmlist { display: block; } /* (rows of any height) */
+.nowbox h4 { margin: 14px 0 4px; font: 700 15px var(--display); color: var(--accent); }
+.nowbox h4:first-child { margin-top: 0; }
+.nowbox .linkbtn { padding: 0; font: inherit; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 2px; }
+.nowoffice { color: var(--muted); font-size: 12px; }
+.nowbox .lcfacts { gap: 6px 10px; }
+.nowrow { min-height: 44px; width: 100%; box-sizing: border-box; }
+div.nowrow { cursor: default; }
+.nowrow > span { flex: 1; min-width: 0; }
+.nowrow b { display: block; font-size: 14.5px; line-height: 1.25; }
+.nowrow .nowdid { font-weight: 400; }
+.nowrow i { display: block; font-style: normal; color: var(--muted); font-size: 12.5px; line-height: 1.3; }
+.nowrow small { max-width: 42%; text-align: right; }
+.nowbox .nowall { justify-self: start; padding: 10px 0; min-height: 40px; }
+.nownear { display: flex; gap: 8px; }
+#pgLearn .daybox { padding: 0 16px 16px; }
+#pgLearn .daybox[hidden] { display: none; }
 .lcfacts { display: grid; grid-template-columns: 9.2em 1fr; gap: 3px 10px; margin: 0; font-size: 14px; }
 .lcfacts dt { font-size: 11px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding-top: 2px; }
 .lcfacts dd { margin: 0; min-width: 0; }

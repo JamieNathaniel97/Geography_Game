@@ -4332,5 +4332,16 @@
    "own"
   ],
   "commercial": false
+ },
+ "data/years.json": {
+  "sources": [
+   "cliopatria",
+   "naturalearth",
+   "owid_pop",
+   "own",
+   "usgs",
+   "wikidata"
+  ],
+  "commercial": false
  }
 }

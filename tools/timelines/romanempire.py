@@ -81,7 +81,7 @@ STOPS = [
     stop(439.8, "The Vandals take Carthage (439), and with it the grain and taxes of North Africa.", V_ALL,
          [("battle", 10.33, 36.85, "Carthage")]),
     stop(451.5, "Romans and Visigoths together stop Attila the Hun in Gaul (451), but the west controls less land every year.", V_EU,
-         [battle("Battle of the Maureaco Fields", "Catalaunian Plains")]),
+         [battle("Battle of the Catalaunian Plains", "Catalaunian Plains")]),
     stop(476, "In 476 the general Odoacer deposes the young Romulus Augustulus, the last western emperor in Italy. The east lives on "
                 "until 1453.", V_ALL, [("capital", *CONST, "Constantinople"), ("city", 12.2, 44.42, "Ravenna")]),
 ]

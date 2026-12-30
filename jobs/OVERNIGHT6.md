@@ -112,14 +112,15 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       after** toggle. Front lines are approximate and drawn from public sources: say so on the card. Tests: each story
       plays to the end, and every battle it shows is inside the front zone of that date or marked as an exception.
       Commit every 5.
-      *38 stories and the wars' cards, all built on 2026-12-29 (the user: "start T7"). Not live, and not yet read by the
-      user: see "T7" in the review.*
-- [ ] **T8 "What's happening in YEAR"** (Empires_and_wars.md T4): a panel on the time machine for the slider's year.
+      *38 stories and the wars' cards, all built on 2026-12-29 (the user: "start T7"), live in v137 on 2026-12-30: see
+      "T7" in the review.*
+- [x] **T8 "What's happening in YEAR"** (Empires_and_wars.md T4): a panel on the time machine for the slider's year.
       It shows the world (population from HYDE / Our World in Data CC BY, the largest empire and its share of the land,
       the biggest city, how many independent states), the rulers of the big polities (a hand-checked list in
       `tools/rulers.py`: England/UK, France, China, Rome/Byzantium, the Ottomans, the Mughals, the papacy, Russia,
       Japan, the US presidents...), wars going on, battles that year, people born and died, shipwrecks, landmarks
       finished, eruptions and earthquakes, and an "On this day" for the date the app is opened. Tests. Commit.
+      *Built on 2026-12-30. Not live, and not yet read by the user: see "T8" in the review.*
 - [ ] **T9 The History quizzes not built yet** (Empires_and_wars.md T5): check which are in the app (Find the empire,
       Who's at war, Pick the sides and Countries of 1914/38/60 are), then build the rest: **T5c** Enemies of...,
       **T5e** Name the empire, **T5g** Which year is it?, **T5h** Who ruled here?, **T5i** Who won?, **T5j** Order

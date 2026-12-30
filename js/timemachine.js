@@ -23,6 +23,7 @@
   // polity numbers, cols: Map polity -> colour (several only), from, to (the years they have shapes), changes: the years
   // they change, empty: stretches with none of them on the map (both once their files are in), ended: they've all gone }
   let focus = null;
+  let mark = null; // a place named on the map (js/whatshappening.js): { ll, text, year }, until the year moves on or the map is tapped
 
   // the slider's scale: v (0-1000) <-> year, piecewise linear between these anchors
   const ANCHORS = [[0, -3000], [180, -500], [330, 500], [480, 1000], [620, 1500], [770, 1800], [880, 1900], [1000, 2024]];
@@ -97,11 +98,13 @@
       sel = rows.find(r => r.p === sel.p) || (E && rows.find(r => E.pol.includes(r.p))) || null;
     }
     if (focus) focus.ended = year > focus.to;
+    if (mark && mark.year !== year) mark = null;
     if (!fromSlider) $("tmRange").value = sliderValue(year);
     $("tmYear").textContent = fmtYear(year);
     const many = focus && focus.parts.length > 1, there = many ? focus.parts.filter(q => q.pols.some(p => rows.some(r => r.p === p))) : [];
-    $("tmEra").textContent = !focus ? `${eraName(year)} · ${rows.length} states and empires`
-      : many ? (focus.ended ? "The last of them has gone" : there.length ? `${there.length} of ${focus.parts.length} on the map` : "None of them on the map")
+    if (!focus) $("tmEra").innerHTML = `${rows.length} states<span class="wide"> and empires · ${eraName(year)}</span>`; // (a phone's bar has room for the first of it, beside "What's happening")
+    else $("tmEra").textContent =
+      many ? (focus.ended ? "The last of them has gone" : there.length ? `${there.length} of ${focus.parts.length} on the map` : "None of them on the map")
       : focus.ended ? `${focus.name}: its end on this map`
       : rows.length ? `${focus.name} · ${areaText(Math.max(...rows.map(r => r.a)))}` : `${focus.name}: no territory on the map`;
     if (many) [...$("tmKey").children].forEach((b, i) => b.classList.toggle("off", !there.includes(focus.parts[i])));
@@ -447,6 +450,7 @@
     }
     // names (not in a game that asks for them, nor behind a story, which has its own): see "names" below
     if (!(game && !game.names) && !story) drawNames(ctx, pt, main, dark, flat, now);
+    if (mark && !game && !story) drawMark(ctx, pt, main, dark);
   }
   // how far a move has got, 0-1 (short ones evenly, so one runs into the next)
   const ease = (m, now) => { const x = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); return m.ms < 600 ? x : d3.easeCubicInOut(x); };
@@ -697,7 +701,7 @@
   }
   // the bar's buttons: Choose empires; following, change them or go back to them all; at the end, Replay too
   function focusTools() {
-    $("tmFollow").textContent = focus ? "Change" : "Choose empires"; $("tmWars").hidden = !!focus;
+    $("tmFollow").textContent = focus ? "Change" : "Choose empires"; $("tmWars").hidden = $("tmNow").hidden = !!focus;
     $("tmAll").hidden = !focus; $("tmAll").textContent = focus && focus.ended ? "Show all empires" : "✕ All empires";
     $("tmReplay").hidden = !(focus && focus.ended);
     $("tmSpeed").hidden = $("tmGhost").hidden = !!(focus && focus.ended); // (room for the two on one row)
@@ -784,7 +788,7 @@
     $("tmSearch").value = ""; $("tmFromYear").value = ""; $("tmPicker").hidden = false; $("tmPanel").hidden = false;
     showChoice(); fillList(); $("tmList").scrollTop = 0; api.main.requestDraw();
   }
-  function closeList() { $("tmPicker").hidden = $("tmWarBox").hidden = true; }
+  function closeList() { $("tmPicker").hidden = $("tmWarBox").hidden = $("tmNowBox").hidden = true; }
 
   // ---------- the wars that have a story (data/war-cards.json, tools/build_war_cards.py) ----------
   // "Wars" in the bar opens their list, those being fought in the slider's year first. A war's card has its sides, who won, what it cost and what
@@ -793,10 +797,13 @@
   const warTime = w => (w.from === w.to ? fmtYear(w.from) : `${fmtYear(w.from)} – ${fmtYear(w.to)}`);
   const count = n => (n >= 1e6 ? `${+(n / 1e6).toFixed(1)} million` : n.toLocaleString("en-GB"));
   const deaths = ([a, b]) => (a === b ? `about ${count(a)}` : `${b >= 1e6 && a >= 1e6 ? +(a / 1e6).toFixed(1) : count(a)} to ${count(b)}`);
+  async function loadWars() {
+    try { wars = wars || (await getJSON("data/war-cards.json")).wars; } catch (e) { if (api) api.toast("The wars didn't load: check the connection.", 2600); return false; }
+    return !!api;
+  }
   async function openWars() {
     play(false); sel = war = null; api.hideCard(); closeList(); api.main.requestDraw();
-    try { wars = wars || (await getJSON("data/war-cards.json")).wars; } catch (e) { if (api) api.toast("The wars didn't load: check the connection.", 2600); return; }
-    if (!api) return;
+    if (!(await loadWars())) return;
     const box = $("tmWarList"), now = wars.filter(w => w.from <= year && year <= w.to), row = w => `<button type="button" class="tmpick" data-id="${w.id}"><b>${menu.esc(w.n)}</b><small>${warTime(w)}</small></button>`;
     box.innerHTML = (now.length ? `<p class="hint2">Being fought in ${fmtYear(year)}</p>${now.map(row).join("")}<p class="hint2">The others, oldest first</p>` : "") + wars.filter(w => !now.includes(w)).map(row).join("");
     $("tmWarBox").hidden = false; box.scrollTop = 0;
@@ -831,6 +838,23 @@
   }
   // which of Before and After the slider is at
   const warYear = () => $("lcFollow").querySelectorAll(".tmflip").forEach(b => { const on = +b.dataset.y === year; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+
+  // ---------- a place named on the map (js/whatshappening.js) ----------
+  function setMark(m) {
+    mark = m && { ...m, year }; sel = war = null; play(false); api.hideCard();
+    if (mark) { const v = api.main, bar = $("tmBar").offsetHeight, span = 50; // (in the middle of the map that the bar leaves free)
+      v.lookAt(m.ll[0], Math.max(-80, m.ll[1] - bar / 2 / v.h * span * (v.h / Math.min(v.w, v.h))), span); }
+    api.main.requestDraw();
+  }
+  function drawMark(ctx, pt, main, dark) {
+    const p = pt(mark.ll); if (!p) return;
+    const [x, y] = p, right = x < main.w / 2; ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, 2 * Math.PI); ctx.fillStyle = "#d3352b"; ctx.fill(); ctx.lineWidth = 2.2; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.font = "700 14px Barlow, system-ui, sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
+    const w = ctx.measureText(mark.text).width / 2, tx = Math.max(w + 8, Math.min(main.w - w - 8, x)), ty = y - 19;
+    ctx.fillStyle = dark ? "rgba(11,20,23,.88)" : "rgba(255,255,255,.92)"; ctx.beginPath(); (ctx.roundRect || ctx.rect).call(ctx, tx - w - 6, ty - 11, 2 * w + 12, 21, 6); ctx.fill();
+    ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(mark.text, tx, ty + 0.5); ctx.restore();
+  }
 
   // the states, the featured empires' facts, and how much changes each year (Play manages without the last two)
   async function loadIndex() {
@@ -871,7 +895,7 @@
       game = null;
       $("mapwrap").classList.remove("tmmode"); layer = mask = null; layerKey = maskKey = ""; pick = {};
       api.main.overlay = null; api.main.wantLand = false; api.main.landNow = null; api.main.noMarkers = api.main.opts.noScaleBar = false; api.main.requestDraw();
-      GG.tmOn = false;
+      GG.tmOn = false; mark = null;
       $("tmBar").hidden = true; $("tmCredit").hidden = true; $("tmExit").hidden = true;
       api = null; sel = war = null;
     },
@@ -881,7 +905,7 @@
       if (game) { if (game.tap) game.tap(ll, hits); return true; }
       if (story && story.tap(ll, hits, land)) { sel = null; api.main.requestDraw(); return true; }
       const r = hits[0] || null;
-      sel = r; war = null; closeList();
+      sel = r; war = mark = null; closeList();
       if (r) showCard(r); else api.hideCard();
       api.main.requestDraw();
       return true;
@@ -906,7 +930,10 @@
     get story() { return story; },
     clearSel() { war = null; if (sel && api) { sel = null; api.main.requestDraw(); } }, // (its card was closed)
     follow: (...names) => { const list = names.map(n => allNames().find(x => x.name === n)); return list.every(Boolean) ? follow(list) : null; }, unfollow,
-    closeList, get listOpen() { return !!api && !($("tmPicker").hidden && $("tmWarBox").hidden); },
+    closeList, get listOpen() { return !!api && !($("tmPicker").hidden && $("tmWarBox").hidden && $("tmNowBox").hidden); },
+    // "What's happening" (js/whatshappening.js): a place named on the map, a war's card, and a state's: the first of these polities on the map
+    mark: setMark, get marking() { return mark; }, openWar: async id => { if (await loadWars()) { const w = wars.find(q => q.id === id); if (w) { mark = null; return showWar(w); } } },
+    pick(pols) { const r = pols.map(p => rows.find(q => q.p === p)).find(Boolean) || rows.find(q => pols.some(p => idx.polities[q.p].rel === idx.polities[p].n)); closeList(); if (r) { sel = r; war = mark = null; showCard(r); api.main.requestDraw(); } },
     openWars, get war() { return war; }, // (for the tests)
     // (for the tests)
     get following() { return focus; }, get playing() { return !!playing; }, get moving() { return moves.size; }, get layer() { return layer; }, get mask() { return mask; }, play, step, dwell, hold, get marked() { return marked; }, get names() { return [...names.values()]; },

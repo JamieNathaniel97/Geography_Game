@@ -135,7 +135,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="timeline tmbar" id="tmBar" hidden>
       <button class="btn tlplay" id="tmPlay" type="button" aria-label="Play">▶</button>
       <div class="tlbody">
-        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="BC or AD" hidden aria-label="Year"><span id="tmEra"></span></div>
+        <div class="tllabel tmhead"><button class="tmyear" id="tmYear" type="button" aria-label="Type a year">1914</button><input id="tmYearInput" class="tmyearin" type="text" inputmode="text" placeholder="BC or AD" hidden aria-label="Year"><span id="tmEra"></span><button class="tmnow" id="tmNow" type="button" aria-haspopup="dialog">What's happening ›</button></div>
         <div class="tlrow">
           <button class="btn tlstep" id="tmPrev" type="button" aria-label="Previous change">‹</button>
           <input type="range" id="tmRange" min="0" max="1000" step="1" value="880" aria-label="Year">
@@ -154,6 +154,11 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="tmpicker" id="tmWarBox" role="dialog" aria-label="Wars with a story" hidden>
       <div class="lphead"><span>Wars with a story</span><button class="btn lpclose" id="tmWarClose" type="button" aria-label="Close">✕</button></div>
       <div class="tmlist" id="tmWarList"></div>
+    </div>
+    <!-- "What's happening" on the time machine's map: the world in the slider's year (js/whatshappening.js) -->
+    <div class="tmpicker nowbox" id="tmNowBox" role="dialog" aria-label="What was happening" hidden>
+      <div class="lphead"><button class="btn tlstep" id="tmNowPrev" type="button" aria-label="The year before">‹</button><b id="tmNowYear" aria-live="polite"></b><button class="btn tlstep" id="tmNowNext" type="button" aria-label="The year after">›</button><span>What was happening</span><button class="btn lpclose" id="tmNowClose" type="button" aria-label="Close">✕</button></div>
+      <div class="tmlist" id="tmNowList"></div>
     </div>
     <!-- a story on the time machine's map (js/timelines.js): the year, its caption, the states in it, ‹ › and Play -->
     <div class="timeline stbar" id="stBar" hidden>
@@ -319,6 +324,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         </div>
         <button class="btn primary" id="tmStart" type="button">Start</button>
       </div>
+      <!-- today's date in other years (js/whatshappening.js): a tap opens the time machine there -->
+      <div class="daybox" id="dayBox" hidden><div class="sectionlabel" id="dayTitle"></div><div class="tmlist" id="dayList"></div></div>
       <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
       <div class="mpane earthpanel" id="earthPanel" hidden>
         <p class="eplead">The Earth itself: no countries, no score. Choose the layers to start with:</p>
@@ -505,7 +512,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <p>In Countries today, tap anything to read its card. <b>More facts</b> opens the rest, and <b>Focus on</b> opens a country's own map of states, provinces or counties.</p></section>
       <section><h3>History: the time machine</h3>
         <p>The world's states and empires in any year from 3000 BC. First choose <b>All empires</b>, <b>Just one</b> (from its birth to its end) or <b>Several</b>; on the map, <b>Choose empires</b> changes it.</p>
-        <p>Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move: time slows down when a lot changes at once. Tap a state for its card: the button beside ✕ folds it away to just its name.</p></section>
+        <p>Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move: time slows down when a lot changes at once. Tap a state for its card: the button beside ✕ folds it away to just its name.</p>
+        <p><b>What's happening</b>, beside the year, tells you about the world in that year: who ruled, the wars, what happened, and who was born and died. Tap something to see where it was.</p></section>
       <section><h3>The Earth</h3>
         <p>The planet itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>
@@ -627,6 +635,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
 <script src="js/photoview.js"></script>
 <script src="js/history.js"></script>
 <script src="js/timemachine.js"></script>
+<script src="js/whatshappening.js"></script>
 <script src="js/tmgames.js"></script>
 <script src="js/tutorial.js"></script>
 <script src="js/tutorials.js"></script>

@@ -2847,6 +2847,7 @@
     $("learnPanel").hidden = !onLearn("countries"); $("earthPanel").hidden = !onLearn("earth");
     $("storyOpen").hidden = !onLearn("history"); $("storyPanel").hidden = !onLearn("stories");
     if (!onLearn("history") && GG.TimeMachine) GG.TimeMachine.page(false);
+    $("dayBox").hidden = true; if (open && onLearn("history") && GG.Now) GG.Now.onThisDay(); // ("On this day": js/whatshappening.js)
     playClip(open && onLearn("countries"));
     // Where
     const countries = pick.tab === "countries";

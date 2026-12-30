@@ -62,7 +62,43 @@ KIND_ORDER = ["leader", "scientist", "explorer", "philosopher", "composer", "art
 
 # hand corrections after checking the output: id -> fields to overwrite
 FIXES = {
-    # "Q517": {"dp": "Longwood, Saint Helena"},
+    "Q1541": {"born": -106},  # Cicero
+    "Q8963": {"born": 1571},  # Johannes Kepler
+    "Q7328": {"died": 1524},  # Vasco da Gama
+    "Q797848": {"died": 1530},  # Babur
+    "Q102870": {"died": 1913},  # Harriet Tubman
+    "Q12154": {"born": -1342, "died": -1323},  # Tutankhamun
+    "Q214910": {"born": 1758},  # Kamehameha I
+    "Q8778": {"died": 216},  # Galen
+    "Q9441": {"born": -563, "died": -483},  # The Buddha
+    "Q8763": {"died": 1250},  # Fibonacci
+    "Q193800": {"died": 128},  # Juvenal
+    "Q44269": {"born": 270, "died": 343},  # Saint Nicholas
+    "Q43216": {"born": -341},  # Epicurus
+    "Q127442": {"born": 1911},  # Konstantin Chernenko
+    "Q859": {"born": -428, "died": -348},  # Plato
+    "Q48305": {"born": -480, "died": -406},  # Euripides
+    "Q455072": {"born": 1848},  # Kate Sheppard
+    "Q9458": {"born": 570},  # Muhammad
+    "Q44555": {"born": 1840},  # Crazy Horse
+    # names as English readers know them, and slips in the descriptions (2026-12-30)
+    "Q43063": {"name": "Archduke Franz Ferdinand", "desc": "Heir to the throne of Austria-Hungary, whose assassination led to the First World War"},
+    "Q483512": {"name": "Isadora Duncan"},
+    "Q57085": {"name": "Erich Fromm"},
+    "Q131248": {"name": "Lee Kuan Yew"},
+    "Q57308": {"name": "Abdelaziz Bouteflika"},
+    "Q2791": {"name": "Geronimo"},
+    "Q244748": {"name": "Menelik II"},
+    "Q436699": {"name": "Banjo Paterson"},
+    "Q127398": {"name": "Maimonides", "desc": "Medieval Jewish philosopher from Spain (1138–1204)"},
+    "Q35802": {"name": "Baruch Spinoza"},
+    "Q48259": {"name": "Dick Cheney"},
+    "Q47285": {"name": "J. J. Thomson"},
+    "Q42887": {"name": "Clement of Rome", "desc": "One of the first bishops of Rome, counted as the 4th pope", "born": 35, "died": 99},
+    "Q484292": {"name": "Chinghiz Aitmatov"},
+    "Q55636": {"name": "Miguel Hidalgo y Costilla"},
+    "Q46739": {"desc": "Mexican writer, poet and diplomat (1914–1998)"},
+    "Q46795": {"name": "Wangari Maathai"},
 }
 
 QUERY = """

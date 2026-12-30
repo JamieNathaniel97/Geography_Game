@@ -3542,7 +3542,7 @@ The user noticed that the story never said Hawaii became a US state. Two new ste
 
 ### T7 War stories with moving front lines (2026-12-29)
 
-The user: "start T7", then "start and keep going until credits are out". **Not live, and not yet read by the user.**
+The user: "start T7", then "start and keep going until credits are out". Live in v137 on 2026-12-30.
 38 new stories, 425 moments, from the Persian Wars (499 BC) to Yugoslavia (1999); the largest is 235 KB (the limit is 300).
 Fourteen more wars have cards that open a story that was live already: the Vikings, four Crusades, Napoleon, Alexander, the
 Mongols, the Muslim conquests, the Reconquista (Iberia) and four Arab–Israeli wars (Israel & Palestine).
@@ -3742,3 +3742,56 @@ same trouble: 409 steps say "September 1914" ("Sep 1914" on the short pane). A s
   hand. A new story with such a step and no month is refused by the build until it has one.
 - **The year alone** stays where a step is about a long stretch of time (the Holocaust, the siege of Sarajevo, "what it cost"), and before Christ,
   where the months aren't known.
+
+### T8 "What's happening" (2026-12-30)
+
+The user: "om push then go for t8, you're ok xhigh". **Not live, not pushed, and not yet read by the user.**
+
+**What it is.** A button beside the year on the time machine's map opens a box for that year. It shows the world (people, the largest empire, the
+biggest city, the states on the map, and from 1945 the members of the UN), who ruled, the wars being fought, what happened (battles, earthquakes,
+eruptions, landmarks finished, ships lost), and who was born and died. ‹ › step a year and take the map with them. A tap on something with a place
+shows it on the map; a tap on a war or on the largest empire opens its card. **"On this day"**, under Start on Learn's History page, has up to three
+things for today's date; a tap opens that year on the map.
+
+**Where it's from.** `data/years.json` (179 KB), made by `tools/build_years.py` in 15 seconds. Run it again after any change to the battles, people,
+wrecks, landmarks, wars, rulers or old maps; a test fails until it is.
+
+| Part | Source | Checked |
+|---|---|---|
+| People in the world | Our World in Data (HYDE, Gapminder, the UN), CC BY 4.0 | copied as given, shown to two figures |
+| Largest empire | measured on the app's own old maps, land only | against the usual book figures for the big ones (see below) |
+| Biggest city | `tools/year_facts.py`, by hand from Wikipedia's lists | a range wherever the estimates differ |
+| Rulers: 27 offices, 1,221 reigns | `tools/rulers.py`, by hand | every one, `tools/check_rulers.py`: 1,053 as in a list, 156 as on their own page, 12 differ on purpose |
+| Days of battles, births and deaths | Wikidata, kept only where Wikipedia has the same day | 187 of 211 battles have a day; the rest show the year |
+| 104 landmarks, 36 earthquakes and eruptions, 48 ships | by hand | all, `tools/check_year_facts.py` |
+
+#### Decisions to check
+
+- **The British Empire is the largest from 1895 to 1931, not from about 1815.** Russia with Siberia and Alaska measures more than the British Empire until
+  then, because the land that Britain claimed but didn't yet hold isn't counted on these maps. Australia is counted in the empire until 1931.
+- **From 1932 the line says "Largest country"**, not "Largest empire": the Soviet Union, then Russia.
+- **Left out of the largest empire:** groups that weren't one state (the Tibetans, the Scythians, the Warring States and others), and Canada and the United States.
+- **The UN's members** stand in for "how many independent states", which nobody agrees on. Before 1945 there's only the number of states on the map.
+- **Rulers' dates before 664 BC in Egypt, and the Mauryas',** are the usual book dates, and the panel says "dates approximate".
+- **Rival popes, emperors and caliphs** aren't listed, only the line that the lists count today.
+- **No line for inventions and discoveries**: there's no checked list in the app to take them from.
+- **Days before 1582** (and later in Britain, Russia and others) are by the calendar of their time, and the box says so.
+- **The people are the ones the people game has,** so many years before 1700 have nobody.
+
+#### Mistakes found in the game's own data, and put right
+
+- **20 people's years**, e.g. Kepler was born in 1571, Harriet Tubman died in 1913, Clement of Rome was listed as dying before he was born.
+- **16 people's names**, e.g. "Francesc Ferran of Austria" is Archduke Franz Ferdinand, "Erick Fromm" Erich Fromm, "Kuan Yew Lee" Lee Kuan Yew, "Moshe ben
+  Maimon" Maimonides. The old names are still accepted as answers where someone might type them.
+- **Wangari Maathai was in twice.** One is left.
+- **Battles:** Sarajevo's siege began in 1992; Sedan, Singapore and Yarmouk were in twice; three have the names that books use (the Catalaunian Plains, Chosin
+  Reservoir, and the Siege of Vienna in 1529).
+
+#### Known, not changed
+
+- **A state's card gives a slightly larger area than this box** (Russia in 1815: 17.5 million km² against 17.2), because the card's figure has some sea in it.
+
+#### Test results (2026-12-30)
+
+The everyday set, all suites: 5,947 passed, 1 failed (perf's start-up time against its out-of-date baseline: 1,152 ms, as in the releases before). The new suite,
+`whatshappening`, has 39 checks.

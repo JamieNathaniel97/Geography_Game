@@ -58,8 +58,6 @@ EXTRA = {
 # Hand-picked people Wikidata couldn't place (checked 2026-11-18): written here (places approximate to the town).
 # Left out: Mansa Musa and Nzinga of Ndongo and Matamba (where they were born isn't known for sure).
 HAND = {
-    "Wangari Maathai": dict(name="Wangari Maathai", desc="Kenyan environmentalist, Nobel Peace Prize 2004", kind="other", born=1940, died=2011,
-                            bp="Ihithe", bll=[36.94, -0.33], dp="Nairobi", dll=[36.82, -1.29]),
     "B. R. Ambedkar": dict(name="B. R. Ambedkar", desc="Indian jurist who led the drafting of India's constitution", kind="leader", born=1891, died=1956,
                            bp="Mhow", bll=[75.76, 22.55], dp="Delhi", dll=[77.21, 28.61]),
     "Rani of Jhansi": dict(name="Rani Lakshmibai of Jhansi", desc="Queen of Jhansi, a leader of the 1857 rebellion", kind="leader", born=1828, died=1858,
