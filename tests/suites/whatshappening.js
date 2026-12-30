@@ -53,6 +53,9 @@ T.run(async () => {
   T.check("the largest empire opens its card (the British Empire in 1920, about 27%)", box.hidden && /British|United Kingdom/.test(T.card() || ""), T.card());
   await see(1916); rowOf(/First World War/).click(); await T.until(() => T.card() === "First World War", 8000);
   T.check("a war opens its card", box.hidden && T.card() === "First World War");
+  // what can be tapped says so
+  await see(1942);
+  { const r = [...list.querySelectorAll(".nowrow")], says = b => /Show on map|About it/.test(b.textContent); T.check("every row that can be tapped says what it does, and no other does", r.length > 10 && r.every(b => says(b) === (b.tagName === "BUTTON")) && /Show on map/.test(rowOf(/Midway/).textContent) && /About it/.test(rowOf(/Second World War/).textContent)); }
   // more, less, nothing
   await see(1942);
   { const more = list.querySelector(".nowall"), hid = list.querySelector(".nowmore"); T.check("a long list shows six and a button for the rest", !!more && hid.hidden && /Show \d+ more/.test(more.textContent)); if (more) { const n = list.scrollHeight; more.click(); T.check("…which opens it", !hid.hidden && list.scrollHeight > n && !list.contains(more)); } }
@@ -76,7 +79,18 @@ T.run(async () => {
     const none = []; for (let m = 1; m <= 12; m++) for (let d = 1; d <= new Date(2000, m, 0).getDate(); d++) if (!N.onDay(m, d).length) none.push(`${d}/${m}`);
     T.check("nearly every day of the year has something, three at most", none.length <= 2, none.join(", ")); }
   await N.onThisDay(new Date(2026, 5, 18));
-  T.check("on the History page: its date, and what happened", $("dayTitle").textContent === "On this day: 18 June" && $("dayList").querySelectorAll(".nowrow").length >= 1 && $("dayList").querySelectorAll(".nowrow").length <= 3 && !$("dayBox").hidden, $("dayBox").textContent);
+  T.check("on the History page: its date, and what happened", $("dayD").value === "18" && $("dayM").value === "6" && $("dayToday").hidden && $("dayList").querySelectorAll(".nowrow").length >= 1 && $("dayList").querySelectorAll(".nowrow").length <= 3 && !$("dayBox").hidden, $("dayBox").textContent);
+  // any day
+  const day = () => `${$("dayD").value}/${$("dayM").value}`, pick = (id, v) => { $(id).value = v; $(id).dispatchEvent(new Event("change")); };
+  $("dayNext").click(); T.check("› goes to the next day, and Back to today comes up", day() === "19/6" && !$("dayToday").hidden, day());
+  pick("dayM", 2); pick("dayD", 28); $("dayNext").click(); T.eq("29 February is a day", day(), "29/2"); $("dayNext").click(); T.eq("…and 1 March comes after it", day(), "1/3"); $("dayPrev").click(); T.eq("‹ goes back", day(), "29/2");
+  pick("dayM", 1); pick("dayD", 31); pick("dayM", 4); T.check("31 January to April: the 30th, the last there is", day() === "30/4" && $("dayD").length === 30, day());
+  pick("dayM", 12); pick("dayD", 31); $("dayNext").click(); T.eq("after 31 December, 1 January", day(), "1/1");
+  pick("dayM", 6); pick("dayD", 6);
+  { const n = $("dayList").querySelectorAll(".nowrow").length, more = $("dayList").querySelector(".nowall"); more.click(); const ys = N.onDay(6, 6, 999).map(e => e.d[0]), r = $("dayList").querySelectorAll(".nowrow");
+    T.check("Show more: all the day has, in the order of their years", n === 3 && r.length > 3 && r.length === ys.length && ys.every((y, i) => !i || y >= ys[i - 1]) && !$("dayList").querySelector(".nowall"), `${n}, ${r.length}`); }
+  await N.onThisDay(new Date(2026, 5, 18)); T.eq("the menu opening again keeps the day chosen", day(), "6/6");
+  $("dayToday").click(); T.check("Back to today", day() === "18/6" && $("dayToday").hidden, day());
   [...$("dayList").querySelectorAll("button")].find(b => /Waterloo/.test(b.textContent)).click();
   await T.until(() => TM().active() && TM().marking, 15000);
   T.check("a tap opens the time machine in its year, at its place", TM().year === 1815 && TM().marking.text === "Battle of Waterloo");

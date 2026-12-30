@@ -325,7 +325,9 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <button class="btn primary" id="tmStart" type="button">Start</button>
       </div>
       <!-- today's date in other years (js/whatshappening.js): a tap opens the time machine there -->
-      <div class="daybox" id="dayBox" hidden><div class="sectionlabel" id="dayTitle"></div><div class="tmlist" id="dayList"></div></div>
+      <div class="daybox" id="dayBox" hidden><div class="dayhead"><div class="sectionlabel" id="dayTitle">On this day</div><button class="linkbtn" id="dayToday" type="button" hidden>Back to today</button></div>
+        <div class="daypick"><button class="btn" id="dayPrev" type="button" aria-label="The day before">‹</button><select id="dayD" aria-label="Day"></select><select id="dayM" aria-label="Month"></select><button class="btn" id="dayNext" type="button" aria-label="The day after">›</button></div>
+        <div class="tmlist" id="dayList" aria-live="polite"></div></div>
       <!-- Earth (jobs/geoscience.md): the solid Earth's layers, tap anything for its card (js/earth.js) -->
       <div class="mpane earthpanel" id="earthPanel" hidden>
         <p class="eplead">The Earth itself: no countries, no score. Choose the layers to start with:</p>
@@ -513,7 +515,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
       <section><h3>History: the time machine</h3>
         <p>The world's states and empires in any year from 3000 BC. First choose <b>All empires</b>, <b>Just one</b> (from its birth to its end) or <b>Several</b>; on the map, <b>Choose empires</b> changes it.</p>
         <p>Drag the slider, tap the year to type one, or press <b>▶</b> and watch the borders move: time slows down when a lot changes at once. Tap a state for its card: the button beside ✕ folds it away to just its name.</p>
-        <p><b>What's happening</b>, beside the year, tells you about the world in that year: who ruled, the wars, what happened, and who was born and died. Tap something to see where it was.</p></section>
+        <p><b>What's happening</b>, beside the year, tells you about the world in that year: who ruled, the wars, what happened, and who was born and died. <b>Show on map</b> marks where it was.</p></section>
       <section><h3>The Earth</h3>
         <p>The planet itself: plates, ridges and trenches, volcanoes, hotspots, the Ring of Fire, seas and oceans, and the moving ocean currents and winds. Choose the layers before you start (or a ready-made group); on the map, <b>Layers</b> changes them and <b>Borders</b> shows the countries. Tap anything for its card; the button beside ✕ (or a tap on the name) folds the card away to just its name.</p></section>
       <section><h3>The map</h3>

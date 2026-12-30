@@ -62,8 +62,9 @@
   // ---------- the box ----------
   let shown = null; // (the year it's showing)
   const section = (title, html) => (html ? `<h4>${title}</h4>${html}` : "");
+  const GO = '<span class="nowgo">Show on map ›</span>', CARD = '<span class="nowgo">About it ›</span>'; // (what a tap does)
   const row = (e, i) => { const small = e.kind === "mark" ? "" : days(e), what = e.kind === "mark" ? "" : e.what, tag = e.ll ? "button" : "div";
-    return `<${tag}${e.ll ? ` type="button" data-e="${i}"` : ""} class="tmpick nowrow"><span><b>${esc(TITLE[e.kind](e))}${e.kind === "mark" ? ` <span class="nowdid">${esc(e.what)}</span>` : ""}</b>${what ? `<i>${esc(what)}</i>` : ""}</span>${small ? `<small>${esc(small)}</small>` : ""}</${tag}>`; };
+    return `<${tag}${e.ll ? ` type="button" data-e="${i}"` : ""} class="tmpick nowrow"><span><b>${esc(TITLE[e.kind](e))}${e.kind === "mark" ? ` <span class="nowdid">${esc(e.what)}</span>` : ""}</b>${what ? `<i>${esc(what)}</i>` : ""}</span>${small || e.ll ? `<small>${esc(small)}${e.ll ? GO : ""}</small>` : ""}</${tag}>`; };
   const list = (rows, noun) => rows.slice(0, FEW).join("") + (rows.length > FEW ? `<div class="nowmore" hidden>${rows.slice(FEW).join("")}</div><button type="button" class="linkbtn nowall">Show ${rows.length - FEW} more ${noun}</button>` : "");
   let here = [];
   function fill(y) {
@@ -87,7 +88,7 @@
     }
     $("tmNowList").innerHTML = section("The world", `<dl class="lcfacts">${f.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("")}</dl>`) +
       section("Who ruled", now.length ? `<dl class="lcfacts">${now.map(r => `<dt>${esc(r.state)}</dt><dd>${esc(r.names.slice(0, 5).join(", then "))} <small class="nowoffice">${esc(officeOf(r))}</small></dd>`).join("")}</dl>` : "") +
-      section("Wars being fought", list(wars.map(w => { const t = `<span><b>${esc(w[0])}</b></span><small>${w[1] === w[2] ? TM.fmtYear(w[1]) : `${w[2] ? TM.fmtYear(w[1]) + " – " + TM.fmtYear(w[2]) : "since " + TM.fmtYear(w[1])}`}</small>`;
+      section("Wars being fought", list(wars.map(w => { const t = `<span><b>${esc(w[0])}</b></span><small>${w[1] === w[2] ? TM.fmtYear(w[1]) : `${w[2] ? TM.fmtYear(w[1]) + " – " + TM.fmtYear(w[2]) : "since " + TM.fmtYear(w[1])}`}${w[3] ? CARD : ""}</small>`;
         return w[3] ? `<button type="button" class="tmpick nowrow" data-war="${esc(w[3])}">${t}</button>` : `<div class="tmpick nowrow">${t}</div>`; }), "wars")) +
       section("What happened", list(did, "events")) + section("Born", list(born, "births")) + section("Died", list(died, "deaths")) + none +
       `<p class="hint2 nownote">Old numbers are historians' estimates. The empire's land is measured on this map, and Antarctica isn't counted in the world's. Days before 1582, and later in some countries, are by the calendar of their time. Population: HYDE, Gapminder and the UN, through Our World in Data (CC BY 4.0).</p>`;
@@ -125,28 +126,41 @@
 
   // ---------- "On this day", on Learn's History page ----------
   const TOLD = { battle: e => (e.last ? `${e.name} ends` : e.end ? `${e.name} begins` : e.name), quake: e => `Earthquake: ${e.name}`, eruption: e => `Eruption: ${e.name}`, wreck: e => `${e.name} is lost at sea`, born: e => `${e.name} is born`, died: e => `${e.name} dies` };
-  function onDay(m, d) {
+  function onDay(m, d, few = 3) {
     const out = [];
     events().forEach(list => list.forEach(e => {
       if (e.d[1] === m && e.d[2] === d) out.push(e);
       if (e.end && e.end[1] === m && e.end[2] === d) out.push({ ...e, d: e.end, last: true });
     }));
-    // the events first, then the best known people (the file has them in that order); three at most, two of a kind
+    // the events first, then the best known people (the file has them in that order): three, two of a kind at most, or as many as asked for
     const rank = e => (/born|died/.test(e.kind) ? 1 : 0), kinds = {}, fame = new Map(D.people.map((p, i) => [p[0], i]));
-    return out.sort((a, b) => rank(a) - rank(b) || (fame.get(a.name) || 0) - (fame.get(b.name) || 0) || a.d[0] - b.d[0])
-      .filter(e => (kinds[e.kind] = (kinds[e.kind] || 0) + 1) <= 2).slice(0, 3).sort((a, b) => a.d[0] - b.d[0]);
+    out.sort((a, b) => rank(a) - rank(b) || (fame.get(a.name) || 0) - (fame.get(b.name) || 0) || a.d[0] - b.d[0]);
+    return (few > 3 ? out : out.filter(e => (kinds[e.kind] = (kinds[e.kind] || 0) + 1) <= 2)).slice(0, few).sort((a, b) => a.d[0] - b.d[0]);
   }
-  let today = null, dayList = [];
+  let now = null, day_ = null, dayList = []; // (today, and the day it's showing, which stays until another is picked: [month, day])
+  const lastDay = m => new Date(2000, m, 0).getDate(); // (29 February is a day too)
+  for (let m = 1; m <= 12; m++) $("dayM").add(new Option(MONTHS[m - 1], m));
   async function onThisDay(when = new Date()) {
-    const m = when.getMonth() + 1, d = when.getDate(), key = m * 100 + d;
-    if (today === key) { $("dayBox").hidden = !dayList.length; return; }
+    const t = [when.getMonth() + 1, when.getDate()], same = now && now + "" === t + "";
+    if (same && day_) { $("dayBox").hidden = false; return; }
     try { await load(); } catch (e) { $("dayBox").hidden = true; return; } // (offline before it was kept: the page is as it was)
-    today = key; dayList = onDay(m, d);
-    $("dayBox").hidden = !dayList.length;
-    $("dayTitle").textContent = `On this day: ${d} ${MONTHS[m - 1]}`;
-    $("dayList").innerHTML = dayList.map((e, i) => `<button type="button" class="tmpick nowrow" data-e="${i}"><span><b>${esc(TOLD[e.kind](e))}</b>${e.what ? `<i>${esc(e.what)}</i>` : ""}</span><small>${TM.fmtYear(e.d[0])}</small></button>`).join("");
+    now = t; showDay(...t); $("dayBox").hidden = false;
   }
+  function showDay(m, d, all) {
+    d = Math.min(d, lastDay(m)); day_ = [m, d]; dayList = onDay(m, d, all ? 999 : 3); const more = all ? 0 : onDay(m, d, 999).length - dayList.length;
+    $("dayTitle").textContent = "On this day"; $("dayToday").hidden = day_ + "" === now + "";
+    if ($("dayD").length !== lastDay(m)) { $("dayD").length = 0; for (let i = 1; i <= lastDay(m); i++) $("dayD").add(new Option(i, i)); }
+    $("dayM").value = m; $("dayD").value = d;
+    const rows = dayList.map((e, i) => `<button type="button" class="tmpick nowrow" data-e="${i}"><span><b>${esc(TOLD[e.kind](e))}</b>${e.what ? `<i>${esc(e.what)}</i>` : ""}</span><small>${TM.fmtYear(e.d[0])}${GO}</small></button>`);
+    $("dayList").innerHTML = !rows.length ? `<p class="hint2">Nothing in this app is dated ${d} ${MONTHS[m - 1]}.</p>`
+      : rows.join("") + (more ? `<button type="button" class="linkbtn nowall">Show ${more} more</button>` : "");
+  }
+  const stepDay = n => { const t = new Date(2000, day_[0] - 1, day_[1] + n); showDay(t.getMonth() + 1, t.getDate()); };
+  $("dayPrev").onclick = () => stepDay(-1); $("dayNext").onclick = () => stepDay(1);
+  $("dayM").onchange = $("dayD").onchange = () => showDay(+$("dayM").value, +$("dayD").value);
+  $("dayToday").onclick = () => showDay(...now);
   $("dayList").addEventListener("click", async ev => {
+    if (ev.target.closest(".nowall")) return showDay(...day_, true);
     const b = ev.target.closest("button[data-e]"); if (!b) return;
     const e = dayList[+b.dataset.e];
     await GG.tmMenu.start({ year: Math.min(LAST, e.d[0]) }); // (the map ends in 2024)
