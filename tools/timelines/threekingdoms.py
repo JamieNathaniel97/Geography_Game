@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Yellow Turban Rebel
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, clio, cut, ship, soft, spans, stop
+from warstory import War, blob, arrow, both, clio, cut, ship, soft, spans, stop
 
 TITLE = "The Three Kingdoms of China, 184–280"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "three-kingdoms"
@@ -25,7 +24,7 @@ W = War(w={"n": "Cao Cao, then Wei, then Jin", "short": "Cao Cao, then Wei, then
         others={"h": {"n": "The Han Empire", "short": "Han Empire", "col": "#c9a24a", "note": "It had ruled China for almost 400 years."}, "t": {"n": "The Yellow Turbans' rising", "short": "Yellow Turbans", "col": "#e0c84a"},
                 "y": {"n": "Yuan Shao", "col": "#9a78c0"}, "o": {"n": "Other warlords", "col": "#a08a6a"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 YTN = P([(114.0, 38.6), (116.0, 38.8), (116.9, 37.3), (115.8, 35.7), (114.2, 35.7), (113.9, 37.0)])
 YTS = P([(111.8, 33.5), (113.0, 34.5), (114.6, 34.3), (115.2, 33.0), (113.4, 32.3), (112.0, 32.3)])
 CAO200 = P([(110.4, 34.35), (112.4, 35.1), (113.5, 34.98), (114.3, 35.2), (115.6, 35.9), (117.0, 36.0), (118.3, 35.8), (119.8, 35.3), (120.6, 33.4), (118.6, 32.9), (116.5, 32.0), (114.6, 31.9), (113.6, 32.9), (112.0, 33.6), (110.6, 33.7)])

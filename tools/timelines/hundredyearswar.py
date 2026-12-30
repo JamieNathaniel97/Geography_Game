@@ -7,11 +7,10 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Hundred Years' War"
 """
 import functools
 
-import shapely
 
 import tlkit
 from timelines.ukireland import nations
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
 
 TITLE = "The Hundred Years' War, 1337–1453"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "hundred-years"
@@ -24,7 +23,7 @@ W = War(e={"n": "The King of England", "by": "the English", "short": "King of En
         f={"n": "The King of France", "by": "the French", "short": "King of France", "col": "#4a78c8", "taken": False},
         others={"b": {"n": "The Duke of Burgundy", "short": "Duke of Burgundy", "col": "#8a63b8", "note": "A cousin of the French king, and nearly as rich. On England's side from 1419 to 1435."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 GUY = P([(-2.5, 43.2), (-0.9, 43.3), (-0.4, 43.8), (0.1, 44.4), (0.1, 44.9), (-0.5, 45.4), (-1.4, 45.6)])
 PON = P([(1.4, 50.05), (2.0, 50.05), (2.1, 50.35), (1.5, 50.45)])
 CAL = spot(1.95, 50.92, 0.26, 0.6)

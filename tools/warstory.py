@@ -7,14 +7,17 @@
     W.pieces([t, ...])                                      the story's pieces, as things stood at each t (cells(), tools/empirestory.py)
     W.fronts([(t, until), ...], pairs=("ab",))              the front lines at each t: wherever two hostile sides' lands touch
 
+    blob([...])             an area by hand, with a smooth outline (the stories' own files call it P)
     zone(line, back...)     the land on one side of a front line: the line's towns, then the corners behind it
-    curve(line)             the line with its corners rounded once
+    curve(line)             a smooth line through all its towns
 
-A front line is never drawn apart from the land: it is where the two sides' areas meet, so the two can't disagree. The keyframes (the towns each line
+A front line is never drawn apart from the land: it is the edge of the finished pieces, point for point, where the two sides' areas meet (drawn()), so the two can't disagree. The keyframes (the towns each line
 ran by, on its date) are in each war's own file; tools/war_fronts.geojson has every line that came of them, one feature per war and date (written by
 tools/build_timelines.py)."""
 import functools
+import json
 
+import numpy as np
 import shapely
 import shapely.affinity
 
@@ -25,17 +28,45 @@ from worldstory import discs, route  # noqa: F401
 EPS = 0.03
 
 
-def curve(line, n=1):
-    for _ in range(n):
-        out = [line[0]]
-        for (a, b), (c, d) in zip(line, line[1:]):
-            out += [(a * .75 + c * .25, b * .75 + d * .25), (a * .25 + c * .75, b * .25 + d * .75)]
-        line = out + [line[-1]]
-    return line
+def curve(line, step=0.04):
+    """a smooth line through all of a line's points (a centripetal Catmull-Rom curve, which never loops), a point every `step` degrees or so"""
+    P = [np.array(p, float) for k, p in enumerate(line) if not k or tuple(p) != tuple(line[k - 1])]
+    if len(P) < 3:
+        return [tuple(p) for p in P]
+    P = [2 * P[0] - P[1]] + P + [2 * P[-1] - P[-2]]
+    out = [tuple(float(v) for v in P[1])]
+    for a, b, c_, d in zip(P, P[1:], P[2:], P[3:]):
+        t0, t1 = 0, max(1e-6, np.linalg.norm(b - a) ** .5)
+        t2 = t1 + np.linalg.norm(c_ - b) ** .5
+        t3 = t2 + np.linalg.norm(d - c_) ** .5
+        n = max(1, min(12, round(np.linalg.norm(c_ - b) / step)))
+        for t in np.linspace(t1, t2, n + 1)[1:]:
+            mix = lambda p, q, u, v: (v - t) / (v - u) * p + (t - u) / (v - u) * q
+            A1, A2, A3 = mix(a, b, t0, t1), mix(b, c_, t1, t2), mix(c_, d, t2, t3)
+            out.append(tuple(float(v) for v in mix(mix(A1, A2, t0, t2), mix(A2, A3, t1, t3), t1, t2)))
+        out[-1] = (float(c_[0]), float(c_[1]))
+    return out
+
+
+def blob(pts, holes=None):
+    """a hand-drawn area, its outline smooth through all its points (a side over 1.6 degrees long is straight in its middle)"""
+    P = [tuple(p) for p in pts]
+    P = P[:-1] if P[0] == P[-1] else P
+    if len(P) < 3 or holes:
+        return shapely.Polygon(pts, holes)
+    out = []
+    for (a, b), (x, y) in zip(P, P[1:] + P[:1]):
+        n = ((x - a) ** 2 + (y - b) ** 2) ** .5
+        k = min(0.3, 0.8 / n)
+        out += [(a, b)] + ([(a + (x - a) * k, b + (y - b) * k), (x - (x - a) * k, y - (y - b) * k)] if n > 1.6 else [])
+    m = curve(out[-2:] + out + out[:3])
+    i, j = m.index(out[0]), len(m) - 1 - m[::-1].index(out[0])
+    g = shapely.Polygon(m[i:j])
+    return g if g.is_valid else tlkit.polygonal(shapely.Polygon(P))
 
 
 def zone(line, *back, smooth=1):
-    return tlkit.polygonal(shapely.Polygon(curve(list(line), smooth) + list(back)))
+    return tlkit.polygonal(shapely.Polygon((curve(list(line)) if smooth else list(line)) + list(back)))
 
 
 def soft(g, r=0.35):
@@ -71,7 +102,45 @@ def ship(col, *p, at, **k):
 
 
 def clio(y, *nos):
-    return states(*[(n, y) for n in nos])
+    return snapped(states(*[(n, y) for n in nos]), today=y >= 1800)
+
+
+R = 0.1  # (half the width, in degrees, of a strip that is only one map's roughness beside another's)
+_open = lambda g, r: g.buffer(-r).buffer(r * 1.02)
+
+
+@functools.cache
+def _cells(today):
+    g = [p for a in tlkit._world().values() for p in getattr(a, "geoms", [a])] if today else list(tlkit.land().geoms)
+    return np.array(g, dtype=object), shapely.STRtree(g)
+
+
+def snapped(g, today=True):
+    """An old state's shape with the world map's own coasts, and (today) its own borders, wherever the two differ by no more than a thin strip: Cliopatria's lines
+    are drawn coarsely, in steps of some 10 km, and beside the detailed ones they'd leave slivers and jagged edges. A border of its own stays as it is."""
+    C, tree = _cells(today)
+    shapely.prepare(g)
+    out = []
+    for i in tree.query(g, predicate="intersects"):
+        c = C[i]
+        if shapely.contains_properly(g, c):
+            out.append(c)
+            continue
+        near = shapely.box(*(np.array(shapely.bounds(c)) + [-.01, -.01, .01, .01]))
+        q = tlkit.polygonal(c.intersection(g))
+        if c.area < 0.15 or _open(c, R).is_empty:  # (a small one: all or nothing, unless a good part of it is somebody else's)
+            out.append(c if q.area > 0.9 * c.area else q if q.area > 0.1 * c.area else shapely.Polygon())
+            continue
+        if _open(q, R).is_empty:
+            continue
+        miss = _open(tlkit.polygonal(c.difference(g)), R)
+        if miss.is_empty:
+            out.append(c)
+            continue
+        got = tlkit.polygonal(c.difference(miss.intersection(near)))
+        core = _open(q, R)
+        out.append(shapely.MultiPolygon([p for p in getattr(got, "geoms", [got]) if p.intersects(core)]))
+    return tlkit.union(*out)
 
 
 class War:
@@ -139,16 +208,26 @@ class War:
         A = self.at(t)
         return tlkit.union(*[A[k] for k in (side, side + "o") if k in A]) if side in A or side + "o" in A else shapely.Polygon()
 
+    drawn = None  # the finished pieces, [(held, shape)], once tools/build_timelines.py has carried them out to the coast
+
+    def _drawn(self, t, side):
+        return shapely.union_all([g for held, g in self.drawn if any(h[2] in (side, side + "o") and h[0] <= t and (h[1] is None or t < h[1]) for h in held)])
+
     def fronts(self, spans, pairs=("ab",), least=0.6, within=None, tol=0.02, slim=0.025):
         """[[from, until, [[lon, lat], ...]], ...]; within: only the part inside it (a border no one was fighting on is no front); slim: slivers of land under
-        twice as wide are left out first (two borders that don't quite agree)"""
+        twice as wide are left out (two borders that don't quite agree). The lines are the pieces' own edges, as they are on the map"""
         out = []
         for t, until in spans:
             for p in pairs:
-                a, b = (self.area(t, s).buffer(-slim).buffer(slim) for s in (p if isinstance(p, tuple) else tuple(p)))
+                a, b = (self._drawn(t, s) for s in (p if isinstance(p, tuple) else tuple(p)))
                 if a.is_empty or b.is_empty:
                     continue
-                g = a.boundary.intersection(b.buffer(EPS)).intersection(_ashore())
+                g = a.boundary.intersection(b.boundary.buffer(0.011))  # (edge to edge: off the coast one side's pieces can run on a little over the other's)
+                if g.is_empty:
+                    continue
+                g = g.intersection(_ashore(tuple(round(v) for v in g.buffer(1).bounds)))
+                A, B = (shapely.intersection(x, g.buffer(0.5)).buffer(-slim).buffer(slim * 1.05) for x in (a, b))
+                g = g.intersection(A.buffer(slim)).intersection(B.buffer(slim))  # (not round a sliver)
                 w = within(t) if callable(within) else within
                 if w is not None and w.is_empty:
                     continue
@@ -157,17 +236,65 @@ class War:
                 lines = [q for q in getattr(g, "geoms", [g]) if q.geom_type in ("LineString", "LinearRing")]
                 if not lines:
                     continue
-                m = shapely.line_merge(shapely.union_all(lines, grid_size=0.005))
-                for q in getattr(m, "geoms", [m]):
-                    q = q.simplify(tol)
-                    if q.length >= least:
-                        out.append([t, until, [[round(x, 2), round(y, 2)] for x, y in q.coords]])
-        return out
+                out += [[t, until, L] for L in joined(lines, least)]
+        return lasting(out)
+
+
+def lasting(F):
+    """a line that stays where it is from one moment to the next is there once"""
+    out, last = [], {}
+    for t, until, L in F:
+        k = json.dumps(min(L, L[::-1]))
+        if k in last and last[k][1] == t:
+            last[k][1] = until
+        else:
+            last[k] = [t, until, L]
+            out.append(last[k])
+    return out
+
+
+def pack(F):
+    """[from, until, [x, y, dx, dy, dx, dy, ...]], in hundredths of a degree (js/timelines.js unpacks them)"""
+    out = []
+    for t, until, L in F:
+        q = [(round(x * 100), round(y * 100)) for x, y in L]
+        out.append([t, until, [v for k, (x, y) in enumerate(q) for v in ((x, y) if not k else (x - q[k - 1][0], y - q[k - 1][1]))]])
+    return out
+
+
+def unpack(F):
+    return [[t, until, [[round(float(v), 2) for v in p] for p in np.cumsum(np.array(q).reshape(-1, 2), axis=0) / 100]] for t, until, q in F]
+
+
+def joined(lines, least, gap=0.07):
+    """lines as few and as long as they go: the ends of two that all but meet are joined, and what's still shorter than `least` (with all that touches it) goes"""
+    m = shapely.line_merge(shapely.union_all(lines))
+    L = [[tuple(round(v, 2) for v in p) for p in q.coords] for q in getattr(m, "geoms", [m]) if q.length > 0.02]
+    far = lambda p, q: ((p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2) ** .5
+    while len(L) > 1:  # (the nearest two ends first)
+        E = [(i, e, L[i][e]) for i in range(len(L)) for e in (0, -1)]
+        d, a, b = min(((far(p[2], q[2]), p, q) for k, p in enumerate(E) for q in E[k + 1:] if q[0] != p[0]), key=lambda z: z[0])
+        if d > gap:
+            break
+        i, j = a[0], b[0]
+        new = (L[i][::-1] if a[1] == 0 else L[i]) + (L[j] if b[1] == 0 else L[j][::-1])
+        L = [q for k, q in enumerate(L) if k not in (i, j)] + [new]
+    out = []
+    for q in L:
+        g = shapely.LineString(q).simplify(0.004) if len(set(q)) > 1 else None
+        if g is None:
+            continue
+        near = sum(shapely.LineString(o).length for o in L if len(set(o)) > 1 and shapely.LineString(o).distance(g) < gap)  # (itself too)
+        if near >= least and g.length > 0.05:
+            out.append([[round(x, 2), round(y, 2)] for x, y in g.coords])
+    return out
 
 
 @functools.cache
-def _ashore():
-    return tlkit.land().buffer(0.04)
+def _ashore(box):
+    """the land the app draws (1:10m), in a box: a front line ends at the coast"""
+    import storycoast
+    return shapely.union_all([shapely.clip_by_rect(p, *box) for p in storycoast.ne10()[0] if p.intersects(shapely.box(*box))]).buffer(0.004)
 
 
 def spans(times, end):

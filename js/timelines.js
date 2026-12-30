@@ -870,12 +870,13 @@
     }
     marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
   }
-  // a war's front lines (tools/warstory.py), where the two sides' land meets: [[from, to, points], ...]
-  const FRONT = "#ffd84d", frontsAt = y => (S.T.fronts || []).filter(([a, b]) => a <= y && y < b);
+  // a war's front lines (tools/warstory.py), where the two sides' land meets: [[from, to, [x, y, dx, dy, dx, dy, ...] in hundredths of a degree], ...]
+  const FRONT = "#ffd84d", frontsAt = y => (S.T.fronts || []).filter(([a, b]) => a <= y && y < b).map(f => f.ll || (f.ll = unpacked(f[2])));
+  function unpacked(q) { const out = []; let x = 0, y = 0; for (let i = 0; i < q.length; i += 2) out.push([(x += q[i]) / 100, (y += q[i + 1]) / 100]); return out; }
   function drawFronts(ctx, pt, dark, y) {
     const W = main().w;
     ctx.save(); ctx.lineCap = ctx.lineJoin = "round"; ctx.beginPath();
-    for (const [, , L] of frontsAt(y)) {
+    for (const L of frontsAt(y)) {
       let last = null;
       for (const ll of L) { const p = pt(ll); if (p) { if (last && Math.abs(p[0] - last[0]) < W * 0.6) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } last = p; }
     }

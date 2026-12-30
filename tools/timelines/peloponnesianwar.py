@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Peloponnesian War",
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, cut, ship, soft, spans, spot, stop
 
 TITLE = "Athens against Sparta, 431–404 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "peloponnesian"
@@ -23,7 +22,7 @@ W = War(a={"n": "Athens and its empire", "by": "Athens", "short": "Athens and it
         s={"n": "Sparta and its allies", "by": "Sparta", "col": "#c0564c", "taken": False, "note": "The best army in Greece. All its citizens were soldiers; the helots, whom they had enslaved, did the farming. Corinth and Thebes were on its side."},
         others={"n": {"n": "Others, or neutral", "short": "Others, or neutral", "col": "#9aa58a"}, "p": {"n": "Persian Empire", "col": "#c98f3f", "note": "It paid for Sparta's fleet from 412 BC, to get the Greek cities of Asia back."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 PELO = P([(21.0, 36.0), (20.9, 37.95), (21.5, 38.2), (22.4, 38.2), (22.95, 38.02), (23.1, 37.9), (23.2, 37.75), (23.0, 36.0)])
 ARGO = P([(22.4, 37.75), (22.85, 37.8), (23.0, 37.45), (22.6, 37.35)])
 ACHA = P([(21.3, 38.4), (21.7, 38.0), (22.4, 37.98), (22.6, 38.2), (22, 38.4)])

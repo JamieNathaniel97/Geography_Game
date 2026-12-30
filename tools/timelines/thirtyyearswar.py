@@ -10,7 +10,7 @@ import functools
 import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, stop, zone
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, stop, zone
 
 TITLE = "The Thirty Years' War, 1618–1648"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "thirty-years"
@@ -24,7 +24,7 @@ W = War(e={"n": "The Emperor, Bavaria and Spain", "by": "the Emperor and his all
         others={"h": {"n": "Other states of the Holy Roman Empire", "short": "Other German states", "col": "#7f9c8a", "note": "Hundreds of them, Catholic, Lutheran and Calvinist. Many changed sides, or were marched over by both."},
                 "x": {"n": "Denmark, Sweden and France, while they aren't in it", "short": "Not in the war", "col": "#8aa0b8"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 BOH = P([(11.9, 50.6), (12.0, 49.9), (12.6, 49.2), (13.6, 48.75), (14.6, 48.65), (15.5, 48.95), (16.6, 48.75), (17.6, 48.9), (18.9, 49.5), (19.6, 50.5), (18, 52.8), (13.5, 52.8), (13, 51)])
 N26 = P([(8.0, 54.2), (8.1, 53.2), (8.9, 52.6), (9.3, 51.9), (10.2, 51.85), (10.9, 52.3), (11.7, 52.8), (12.4, 53.1), (12.6, 54.8), (10.5, 55.2)])
 N28 = P([(6.8, 53.6), (7.0, 51.8), (8.0, 50.6), (10, 50.2), (15.5, 50.8), (19, 53), (18.5, 55.2), (12.4, 54.65), (11.0, 54.5), (10.9, 57.9), (8, 57.4)])

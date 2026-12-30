@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Spanish American wa
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, ship, soft, spans, stop, told
+from warstory import War, blob, arrow, both, c, cut, ship, soft, spans, stop, told
 
 TITLE = "Latin America's wars of independence, 1808–1826"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "latin-american-independence"
@@ -24,7 +23,7 @@ W = War(a={"n": "Independent, or risen against Spain or Portugal", "by": "the in
         others={"p": {"n": "Portuguese Empire", "short": "Portuguese", "col": "#c0564c", "note": "In 1808 Portugal's royal family fled from Napoleon to Rio de Janeiro, and ruled its empire from there."},
                 "u": {"n": "Free since before 1808", "col": "#4a78c8", "note": "The United States broke away from Britain in 1776. Haiti's enslaved people rose in 1791, beat three empires, and made it a free country in 1804."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 HID = P([(-104.6, 20.0), (-104.0, 21.5), (-102.0, 22.6), (-100.4, 22.2), (-99.6, 20.6), (-99.8, 19.4), (-101.5, 18.9), (-103.4, 19.2)])
 GUERR = P([(-101.4, 17.2), (-101.2, 18.3), (-99.9, 18.6), (-98.8, 18.1), (-97.6, 17.5), (-97.9, 16.2), (-99.6, 16.4)])
 CHI17 = P([(-76, -26), (-68, -26), (-68, -36.0), (-71.2, -36.5), (-74.5, -37.0)])

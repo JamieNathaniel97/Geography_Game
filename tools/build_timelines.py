@@ -88,10 +88,11 @@ sys.path.insert(0, str(ROOT / "tools"))
 import geopack  # noqa: E402
 import isles  # noqa: E402
 import sources  # noqa: E402
-import shapely  # noqa: E402
+import shapely.geometry  # noqa: E402
 import story_months  # noqa: E402
 import storycoast  # noqa: E402
 import tlkit  # noqa: E402
+import warstory  # noqa: E402
 from timelines._briefs import BRIEFS  # noqa: E402
 
 OUT = ROOT / "data" / "timelines"
@@ -241,6 +242,8 @@ def build(tid):
         if hasattr(m, "ROUTES"):
             d["routes"] = m.ROUTES
         if hasattr(m, "FRONTS"):
+            if hasattr(m, "war"):
+                m.war().drawn = [(f["properties"]["held"], shapely.geometry.shape(f["geometry"])) for f in pieces]
             d["fronts"] = m.FRONTS() if callable(m.FRONTS) else m.FRONTS
         if hasattr(m, "WAR"):
             d["war"] = m.WAR
@@ -255,6 +258,8 @@ def build(tid):
     if d["kind"] == "story":
         story_months.put(tid, d["stops"])
     check(m, d)
+    if d.get("fronts"):
+        d["fronts"] = warstory.pack(d["fronts"])
     return d
 
 
@@ -295,7 +300,7 @@ def write_fronts():
     for p in sorted(OUT.glob("*.json")):
         d = json.loads(p.read_text(encoding="utf8")) if p.name != "index.json" else {}
         by = {}
-        for a, b, line in d.get("fronts", []):
+        for a, b, line in warstory.unpack(d.get("fronts", [])):
             by.setdefault((a, b), []).append(line)
         out += [{"type": "Feature", "properties": {"story": d["id"], "war": d.get("war"), "from": a, "to": b}, "geometry": {"type": "MultiLineString", "coordinates": L}} for (a, b), L in sorted(by.items())]
     if out:

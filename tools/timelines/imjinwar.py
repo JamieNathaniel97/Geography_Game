@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Japanese invasions 
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, clio, cut, ship, soft, spans, stop
+from warstory import War, blob, arrow, both, clio, cut, ship, soft, spans, stop
 
 TITLE = "The Imjin War, 1592–1598"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "imjin"
@@ -23,7 +22,7 @@ W = War(j={"n": "Japan", "by": "Japan", "col": "#c0564c", "note": "Toyotomi Hide
         k={"n": "Korea (Joseon)", "short": "Korea", "col": "#4a78c8", "taken": False},
         others={"m": {"n": "Ming China, Korea's ally", "short": "Ming China", "col": "#d9b15c", "note": "It sent some 166,000 soldiers to Korea in the course of the war."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 J92 = P([(124.6, 37.6), (125.0, 38.6), (125.5, 39.1), (126.2, 39.3), (127.0, 39.9), (128.2, 41.0), (129.6, 42.4), (130.4, 42.2), (130.2, 40.5), (128.2, 39.0), (129.8, 37.0), (130.2, 35.2), (129.0, 34.7), (128.45, 34.95), (128.2, 35.4), (127.7, 35.75), (127.2, 36.1), (126.3, 36.9), (125.8, 37.3)])
 J93 = P([(125.8, 37.3), (126.3, 37.75), (126.9, 38.0), (127.6, 37.8), (128.2, 37.0), (128.9, 36.3), (129.9, 36.1), (130.2, 35.2), (129.0, 34.7), (128.45, 34.95), (128.2, 35.4), (127.7, 35.9), (127.1, 36.5)])
 J94 = P([(128.0, 34.6), (127.9, 35.05), (128.4, 35.3), (129.0, 35.35), (129.3, 35.75), (129.9, 35.7), (129.6, 34.9), (129.0, 34.5)])
@@ -93,4 +92,4 @@ def pieces():
 
 
 def FRONTS():
-    return war().fronts(spans([y for y in MOMENTS if 1592.4 < y < 1598.9], 1598.9), pairs=("jk",), least=0.3, slim=0.01)
+    return war().fronts(spans([y for y in MOMENTS if 1592.4 < y < 1598.9], 1598.9), pairs=("jk",), least=0.3, slim=0.01, within=cut(tlkit.box(124, 33, 132, 43), tlkit.box(128.3, 34.4, 129.0, 34.9)))  # (not from island to island round Hansan)

@@ -9,10 +9,9 @@ boat people" (almost 800,000 reached other countries by boat, 1975–1995; 200,0
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, ship, soft, spans, spot, stop, zone
+from warstory import War, blob, arrow, both, c, cut, ship, soft, spans, spot, stop, zone
 
 TITLE = "The Vietnam War, 1955–1975"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "vietnam"
@@ -27,7 +26,7 @@ W = War(
     others={"l": {"n": "Laos", "col": "#b59a5a", "note": "Neutral on paper, but fought over in a civil war of its own, and bombed more heavily than any country before or since. The Communist Pathet Lao took power in December 1975."},
             "k": {"n": "Cambodia", "col": "#8a7fb8", "note": "Neutral under Norodom Sihanouk until 1970, then at war. The Khmer Rouge took Phnom Penh on 17 April 1975, and 1.5 to 2 million people died under their rule."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 # where the guerrillas ruled the villages by the middle of the 1960s, very roughly
 VC = [P([(104.5, 8.4), (104.7, 9.3), (105.0, 9.9), (105.35, 9.75), (105.45, 9.2), (105.1, 8.5)]), P([(105.3, 10.95), (105.5, 10.5), (105.95, 10.45), (106.05, 10.8), (105.8, 11.0)]), spot(106.3, 10.05, 0.25, 0.8),

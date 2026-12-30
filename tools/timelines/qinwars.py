@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Battle of Changping
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, spans, stop
+from warstory import War, blob, arrow, both, c, clio, cut, spans, stop
 
 TITLE = "How Qin made one China, 260–221 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "qin-unification"
@@ -23,7 +22,7 @@ W = War(q={"n": "Qin", "col": "#5a6f9e", "taken": False, "note": "Say “chin”
         others={"z": {"n": "Zhao", "col": "#c0564c"}, "h": {"n": "Han", "col": "#d08a3c", "note": "The smallest of the seven. The Han dynasty, which came after the Qin, isn't named after it."}, "w": {"n": "Wei", "col": "#8a63b8"},
                 "y": {"n": "Yan", "col": "#7f95c0"}, "c": {"n": "Chu", "col": "#4f9a6a"}, "i": {"n": "Qi", "col": "#c9b04a"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 ZHAO = P([(111.0, 40.7), (110.7, 39.4), (111.2, 38.4), (111.4, 37.0), (112.2, 36.4), (112.6, 35.6), (113.6, 35.65), (114.3, 35.95), (115.3, 36.2), (115.9, 36.9), (115.9, 38.2), (115.5, 39.0), (114.9, 39.6), (115.6, 40.7), (113, 41.2)])
 HAN = P([(111.3, 34.45), (112.2, 35.0), (112.7, 35.05), (113.4, 34.95), (114.0, 34.6), (114.0, 33.9), (113.2, 33.55), (112.2, 33.85)])
 HAN30 = P([(112.9, 34.5), (113.4, 34.85), (114.0, 34.6), (114.0, 33.9), (113.2, 33.55), (112.6, 33.85)])

@@ -8,10 +8,9 @@ Goose Green" (28 to 29 May), "Argentine surrender in the Falklands War", "Falkla
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, ship, spans, stop, zone
+from warstory import War, blob, arrow, both, c, cut, ship, spans, stop, zone
 
 TITLE = "The Falklands War, 1982"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "falklands"
@@ -23,7 +22,7 @@ OFF_FRONT = {"General Belgrano", "HMS Sheffield", "Grytviken", "Stanley"}
 W = War(a={"n": "United Kingdom", "by": "the United Kingdom", "col": "#4a78c8", "note": "Has ruled the islands since 1833, and says that the islanders must choose their own future."},
         b={"n": "Argentina", "col": "#d3a24a", "note": "Calls the islands the Islas Malvinas. It says that it inherited them from Spain, and that Britain threw its people out in 1833; it claims them to this day."})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 BEACH = [(-59.25, -51.35), (-58.95, -51.42), (-58.88, -51.55), (-58.95, -51.66), (-59.25, -51.7)]
 JUNE = [(-58.4, -51.25), (-58.18, -51.45), (-58.1, -51.6), (-58.14, -51.72), (-58.2, -51.85), (-58.2, -52.2)]

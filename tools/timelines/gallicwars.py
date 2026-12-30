@@ -7,11 +7,10 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Gallic Wars", "Batt
 """
 import functools
 
-import shapely
 
 import tlkit
 from timelines.ukireland import nations
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
 
 TITLE = "Caesar's war in Gaul, 58–50 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "gallic"
@@ -24,7 +23,7 @@ W = War(r={"n": "Rome", "by": "Caesar's army", "col": "#c0564c", "note": "Still 
         g={"n": "The peoples of Gaul", "short": "Gaul", "col": "#4f9a6a", "taken": False, "note": "Some 60 or more peoples, most of them Celts, with towns, coins and roads. They fought each other as well as Rome; several were on Rome's side from the start."},
         others={"b": {"n": "The Britons", "short": "Britons", "col": "#7f95c0"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 RHINE = P([(-6, 49.5), (-6, 47), (-2.5, 43.45), (-1.75, 43.3), (-0.6, 42.75), (0.7, 42.7), (2.0, 42.4), (3.4, 42.3), (5.0, 42.6), (7.9, 43.5), (7.0, 44.3), (6.8, 45.2), (6.95, 45.95), (7.9, 46.4), (8.8, 46.9), (9.4, 47.5), (8.4, 47.6), (7.58, 47.6), (7.7, 48.3), (8.2, 48.95), (8.4, 49.5),
            (8.15, 49.98), (7.6, 50.35), (7.1, 50.75), (6.8, 51.25), (6.2, 51.75), (5.6, 51.9), (4.0, 51.95), (3, 51.9), (1.55, 51.1), (1.3, 50.6), (-1.0, 50.0)])
 PROV = P([(0.9, 42.7), (1.0, 43.4), (1.2, 43.9), (2.4, 43.9), (3.4, 44.2), (4.3, 44.7), (4.75, 45.6), (5.6, 45.95), (6.2, 46.25), (6.9, 46.1), (8, 45), (8, 43), (3, 42)])

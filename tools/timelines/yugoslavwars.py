@@ -9,10 +9,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Yugoslav Wars" (130
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, spans, spot, stop, zone
+from warstory import War, blob, arrow, both, c, cut, spans, spot, stop, zone
 
 TITLE = "The Yugoslav Wars, 1991–1999"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "yugoslav"
@@ -28,7 +27,7 @@ W = War(
     others={"o": {"n": "Other new countries", "col": "#c9a648", "note": "Slovenia, independent after ten days of war in 1991, and Macedonia, which left Yugoslavia without one."},
             "u": {"n": "Kosovo, run by the United Nations", "short": "Kosovo, run by the UN", "col": "#8a7fb8", "note": "From June 1999. It declared independence in 2008; about half the world's countries recognise it, and Serbia, among others, doesn't."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 # ----- Croatia: what Serb forces held
 KRAJINA = P([(16.6, 43.95), (16.4, 43.88), (16.2, 43.8), (15.95, 43.9), (15.7, 43.93), (15.5, 44.02), (15.42, 44.2), (15.6, 44.3), (15.48, 44.5), (15.52, 44.72), (15.35, 44.88), (15.48, 45.02), (15.38, 45.18), (15.48, 45.38), (15.75, 45.44), (16.1, 45.5), (16.32, 45.5), (16.5, 45.4), (16.7, 45.25), (17.0, 45.1), (16.6, 44.6), (16.8, 44.2)])

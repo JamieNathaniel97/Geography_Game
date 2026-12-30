@@ -7,11 +7,10 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Wars of the Roses",
 """
 import functools
 
-import shapely
 
 import tlkit
 from timelines.ukireland import nations
-from warstory import War, arrow, both, soft, ship, spot, stop
+from warstory import War, blob, arrow, both, soft, ship, spot, stop
 
 TITLE = "The Wars of the Roses, 1455–1487"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "roses"
@@ -22,7 +21,7 @@ NOTE = "There were no front lines in this war. Who held what is approximate."
 W = War(l={"n": "House of Lancaster, then Tudor", "short": "Lancaster, then Tudor", "col": "#c0564c", "taken": False, "note": "The family of King Henry VI. The red rose became its badge only at the end, with Henry Tudor."},
         y={"n": "House of York", "col": "#7f95c0", "taken": False, "note": "Another branch of the same royal family. The white rose was one of its badges."})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 SOUTH = P([(-3.2, 50.0), (2.2, 50.0), (2.2, 53.0), (0.4, 53.0), (-1.0, 52.6), (-1.7, 52.9), (-3.4, 53.0), (-3.4, 52.0), (-2.4, 51.4)])
 NORTH = P([(-3.7, 55.4), (-1.0, 56.0), (0.4, 53.7), (-0.6, 53.0), (-1.6, 53.3), (-2.6, 53.6), (-3.6, 54.2)])
 HARL = P([(-5, 53.5), (-5, 52.5), (-3.9, 52.5), (-3.8, 53.0), (-4.0, 53.4)])

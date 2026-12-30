@@ -276,8 +276,9 @@ def main():
     if unknown:
         sys.exit(f"no such suite: {', '.join(unknown)} (the suites: {', '.join(sorted(p.stem for p in (TESTS / 'suites').glob('*.js')))})")
     chrome = find_chrome(a.chrome)
-    for old in RUNDIR.glob("*.jsonl"):
-        old.unlink()
+    for old in RUNDIR.glob("*.jsonl"):  # (not those of another run that is still going, in its own window: its messages would be lost)
+        if time.time() - old.stat().st_mtime > 3 * 3600:
+            old.unlink()
     # the web server runs as its own process (in a thread of this one, Chrome's big data requests stalled)
     srv = subprocess.Popen([sys.executable, __file__, "--serve", "--port", str(a.port)], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(1.5)

@@ -281,6 +281,32 @@ T.run(async () => {
         if ($("stLegend").textContent.includes("Front line") !== want) bad.push(y);
       }
       T.check(`${it.id}: the key names the front line where there is one (${on} of ${D.stops.length} moments)`, !bad.length, bad.join(", "));
+      // …and each line is where two sides' colours meet, point for point (in steps of 0.02 degrees; the Pacific war also has the limit of Japan's reach, at sea)
+      const keyAt = (held, y) => { const h = held.find(([a, b]) => a <= y && (b === null || y < b)); return h && h[2]; }, G = 50, off = [];
+      const cells = D.pieces.map(({ f }) => {
+        const C = new Set(), g = f.geometry;
+        for (const r of (g.type === "Polygon" ? [g.coordinates] : g.coordinates).flat()) for (let k = 1; k < r.length; k++) {
+          const [ax, ay] = r[k - 1], [bx, by] = r[k], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * G));
+          for (let j = 0; j <= n; j++) C.add(Math.round((ax + (bx - ax) * j / n) * G) * 1e5 + Math.round((ay + (by - ay) * j / n) * G));
+        }
+        return [f.properties.held, C];
+      });
+      let count = 0;
+      for (const { y } of D.stops) {
+        const now = cells.map(([held, C]) => [keyAt(held, y), C]).filter(([k]) => k);
+        for (const [a, b, q] of D.fronts || []) if (a <= y && y < b) {
+          let x = 0, v = 0, out = 0, n = 0;
+          for (let i = 0; i < q.length; i += 2) {
+            x += q[i]; v += q[i + 1]; n++;
+            const X = Math.round(x / 100 * G), Y = Math.round(v / 100 * G), near = new Set();
+            for (const [k, C] of now) if (!near.has(k)) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) if (C.has((X + dx) * 1e5 + Y + dy)) near.add(k);
+            if (near.size < 2) out++;
+          }
+          count += n;
+          if (out && !(it.id === "ww2pacific" && out > 0.9 * n)) off.push(`${y} by ${x / 100},${v / 100}: ${out} of ${n}`);
+        }
+      }
+      if (count) T.check(`${it.id}: the front lines run where two sides' colours meet (${count} points)`, !off.length, off.slice(0, 4).join("; "));
       S.stop(); await T.W(200);
     }
   }

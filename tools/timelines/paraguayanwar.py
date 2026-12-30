@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Paraguayan War" (Ma
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, soft, spans, stop
+from warstory import War, blob, arrow, both, c, clio, cut, soft, spans, stop
 
 TITLE = "The Paraguayan War, 1864–1870"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "paraguayan"
@@ -23,7 +22,7 @@ W = War(p={"n": "Paraguay", "by": "Paraguay", "col": "#c0564c", "note": "Ruled b
         a={"n": "The Triple Alliance: Brazil, Argentina and Uruguay", "by": "the Alliance", "short": "Brazil, Argentina, Uruguay", "col": "#4a78c8", "note": "Together some 11 million people. Thousands of Brazil's soldiers were enslaved men, freed so that they could be sent to fight."},
         others={"n": {"n": "Argentina and Uruguay, before they join the war", "short": "Not yet in the war", "col": "#8aa0b8"}, "b": {"n": "Bolivia", "col": "#8a7fb8", "note": "Not in the war. It claimed part of the Chaco too."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 MATO = P([(-58.2, -22.3), (-58.3, -20.0), (-57.9, -18.2), (-56.6, -17.8), (-55.3, -18.3), (-54.8, -19.6), (-54.9, -21.0), (-55.6, -22.4), (-57.0, -22.4)])
 CORR = P([(-58.9, -27.3), (-59.4, -28.6), (-59.3, -29.4), (-58.6, -29.2), (-57.9, -28.6), (-57.0, -29.4), (-56.9, -29.9), (-56.3, -29.6), (-55.6, -28.6), (-55.6, -27.4), (-56.6, -27.3)])
 SW66 = P([(-59.0, -27.6), (-58.95, -27.0), (-58.5, -26.85), (-58.0, -27.05), (-57.7, -27.5)])

@@ -13,7 +13,7 @@ import shapely
 
 import tlkit
 from timelines import japan
-from warstory import War, both, c, clio, cut, route, soft, spans, stop, zone
+from warstory import War, blob, both, c, clio, cut, route, soft, spans, stop, zone
 
 TITLE = "The Chinese Civil War, 1927–1950"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "chinese-civil"
@@ -28,7 +28,7 @@ W = War(
     others={"j": {"n": "Held by Japan", "short": "Held by Japan", "col": "#c98a3c", "hatch": True, "note": "Manchuria from 1931, and much of China from 1937 to 1945; Taiwan was Japan's from 1895 to 1945."},
             "s": {"n": "Held by the Soviet Union", "short": "Held by the Soviet Union", "col": "#8e5aa8", "hatch": True, "note": "The Soviet army took Manchuria from Japan in August 1945, and left in May 1946."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 # what the Communists held, mid-1946: the north of Manchuria, the hills of the north, Shandong and north Jiangsu
 MANCH46 = zone([(118.0, 46.6), (121.5, 45.8), (124.0, 45.1), (126.0, 44.9), (127.4, 44.4), (128.4, 43.2), (128.6, 42.0)], (136, 42), (136, 54), (117, 54), (115, 48))

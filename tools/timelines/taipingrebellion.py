@@ -10,7 +10,7 @@ import functools
 import shapely
 
 import tlkit
-from warstory import War, arrow, both, soft, spans, spot, stop, told
+from warstory import War, blob, arrow, both, soft, spans, spot, stop, told
 
 TITLE = "The Taiping Rebellion, 1851–1864"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "taiping"
@@ -22,7 +22,7 @@ OFF_FRONT = set()
 W = War(t={"n": "Taiping Heavenly Kingdom", "by": "the Taiping", "short": "Taiping", "col": "#c0564c", "note": "“Taiping” means “great peace”. Its ruler, Hong Xiuquan, had read Christian leaflets, and believed that he was the younger brother of Jesus. All land was to be shared; opium and the binding of girls' feet were banned.", "taken": False},
         q={"n": "Qing Empire", "short": "Qing China", "col": "#d9b15c", "taken": False, "note": "Ruled by the Manchus, from the north-east, since 1644. Its own army failed; new ones, raised in the provinces by Zeng Guofan and others, won the war."})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 Z51 = spot(110.35, 23.7, 0.75, 0.8)
 Z53 = tlkit.union(P([(118.2, 31.4), (118.4, 32.2), (119.2, 32.65), (119.75, 32.5), (119.75, 32.05), (119.1, 31.9), (118.7, 31.3)]))

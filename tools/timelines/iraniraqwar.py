@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Iran–Iraq War" (a
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, soft, spans, spot, stop, zone
+from warstory import War, blob, arrow, both, c, soft, spans, spot, stop, zone
 
 TITLE = "The Iran–Iraq War, 1980–1988"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "iran-iraq"
@@ -22,7 +21,7 @@ OFF_FRONT = set()
 W = War(a={"n": "Iran", "col": "#4f9a6a", "note": "The Islamic Republic, under Ruhollah Khomeini since the revolution of 1979. Its army fought beside the Revolutionary Guards and volunteers, the Basij."},
         b={"n": "Iraq", "col": "#c2793f", "note": "Ruled by Saddam Hussein. Kuwait and Saudi Arabia lent it money; the Soviet Union and France sold it most of its weapons; from 1982 the United States helped it as well."})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 IQ80 = [(45.3, 34.9), (45.75, 34.62), (46.05, 34.3), (45.95, 33.9), (46.25, 33.5), (46.55, 33.05), (47.2, 32.78), (47.75, 32.4), (48.1, 32.0), (48.0, 31.68), (48.3, 31.4), (48.55, 31.12), (48.5, 30.8), (48.62, 30.55), (48.5, 30.42), (48.25, 30.4)]
 IQ82 = [(45.3, 34.9), (45.7, 34.55), (45.85, 34.25), (45.75, 33.95), (45.95, 33.6), (46.2, 33.25), (46.1, 33.05)]

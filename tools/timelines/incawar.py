@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Spanish conquest of
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, clio, soft, spans, stop
+from warstory import War, blob, arrow, both, clio, soft, spans, stop
 
 TITLE = "The fall of the Incas, 1532–1572"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "spanish-inca"
@@ -23,7 +22,7 @@ W = War(s={"n": "Spain and the peoples on its side", "by": "the Spanish and thei
         i={"n": "Inca Empire (Tawantinsuyu)", "short": "Inca Empire", "col": "#d9a13a", "taken": False, "note": "12 to 16 million people, joined by 40,000 km of roads."},
         others={"h": {"n": "Huáscar's half, in the Incas' civil war", "short": "Huáscar's half", "col": "#8a7fb8", "note": "Two sons of the emperor fought for his throne: Huáscar in Cusco, and Atahualpa, with the army, in Quito."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 SOUTH = P([(-82, -8.5), (-78.5, -8.3), (-76.0, -8.0), (-73, -8), (-60, -10), (-60, -40), (-76, -40)])
 NW = P([(-82, -3.0), (-79.9, -4.0), (-78.3, -6.3), (-78.0, -7.6), (-79.0, -8.4), (-82, -8)])
 S33 = P([(-82, -3.0), (-79.9, -4.0), (-78.0, -5.8), (-77.2, -8.2), (-75.6, -10.6), (-74.2, -12.3), (-72.4, -13.0), (-71.5, -13.4), (-71.8, -14.2), (-73.4, -14.0), (-75.0, -13.3), (-76.2, -13.8), (-79, -13), (-82, -7)])

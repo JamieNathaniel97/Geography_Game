@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Second Boer War" (1
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, soft, spans, spot, stop, told, zone
+from warstory import War, blob, arrow, both, c, cut, soft, spans, spot, stop, told, zone
 
 TITLE = "The Boer War, 1899–1902"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "boer-second"
@@ -23,7 +22,7 @@ W = War(a={"n": "The British Empire", "by": "the British", "short": "British Emp
         b={"n": "The Boer republics", "by": "the Boers", "short": "Boer republics", "col": "#d19a4a", "note": "The South African Republic (the Transvaal) and the Orange Free State. The Boers were white farmers whose forebears came mostly from the Netherlands."},
         others={"g": {"n": "German South West Africa", "col": "#7d7f8c"}, "s": {"n": "Swaziland", "col": "#8a7fb8"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 NAT99 = [(29.0, -28.8), (29.45, -28.78), (29.85, -28.72), (30.25, -28.65), (30.45, -28.4), (30.5, -28.0), (30.4, -27.5)]
 CAPE99 = [(25.55, -24.6), (25.2, -25.2), (25.1, -25.9), (24.8, -26.8), (24.3, -27.6), (23.9, -28.3), (24.1, -28.9), (24.6, -29.02), (24.7, -29.5), (24.7, -30.2), (24.95, -30.75), (25.6, -30.95), (26.1, -31.25), (26.6, -31.25), (27.0, -30.95), (27.5, -30.6), (27.3, -30.2)]

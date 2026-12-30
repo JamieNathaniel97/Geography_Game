@@ -8,10 +8,9 @@ Spanish Civil War", "Spanish Republican exile".
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, both, c, clio, cut, route, spans, spot, stop, zone
+from warstory import War, blob, both, c, clio, cut, route, spans, spot, stop, zone
 
 TITLE = "The Spanish Civil War, 1936–1939"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "spanish-civil"
@@ -24,7 +23,7 @@ W = War(
     a={"n": "The Republic", "by": "the Republic", "short": "Republic", "col": "#c9605a", "taken": False, "note": "Spain's elected government and those who fought for it: liberals, socialists, communists, anarchists, and Basques and Catalans who wanted to rule themselves."},
     b={"n": "The Nationalists", "by": "the Nationalists", "short": "Nationalists", "col": "#5b78b8", "taken": False, "note": "The generals who rose against the government, led by Francisco Franco from October 1936, with monarchists, the fascist Falange, and most of the Catholic Church."})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 # what the Nationalists held, as the land inside each line; the rest of Spain was the Republic's
 N36 = P([(-9.6, 44.2), (-7.0, 43.9), (-6.95, 43.3), (-6.3, 43.02), (-5.0, 42.98), (-4.0, 42.95), (-3.3, 42.9), (-2.7, 42.98), (-2.3, 43.05), (-1.95, 43.2), (-1.6, 43.35), (-1.0, 43.2), (-0.55, 42.85), (-0.4, 42.35), (-0.35, 41.9), (-0.7, 41.45), (-0.95, 41.1), (-1.05, 40.7), (-1.0, 40.35), (-1.25, 40.35), (-1.45, 40.7), (-2.2, 41.0),
@@ -56,13 +55,13 @@ def war():
     for g, a, b in ((mallorca, None, None), (ibiza, 1936.75, None), (menorca, 1939.11, None)):
         W.take("b", g, a, b)
     U = tlkit.union
-    z = lambda line: zone(line, *_W, smooth=0)
+    z = lambda line: zone(line, *_W)
     for g, a, b in ((U(N36, S36, GRAN), None, 1936.63), (U(N36, S36, GRAN, P([(-7.8, 39.4), (-5.4, 39.75), (-5.6, 38.9), (-6.0, 38.2), (-6.3, 37.6), (-7.7, 37.0)])), 1936.63, 1936.8), (cut(z(MAIN + MALAGA0), NORTH["nov"]), 1936.8, 1937.1), (cut(z(MAIN + MALAGA1), NORTH["nov"]), 1937.1, 1937.4),
                     (cut(z(MAIN + MALAGA1), NORTH["jun"]), 1937.4, 1937.8), (z(MAIN + MALAGA1), 1937.8, 1938.2)):
         W.take("b", both(main, g), a, b)
     # from April 1938 the Republic is in two parts: Catalonia, and the centre and south-east
-    cata = zone(CATA, (3.6, 40.8), (3.6, 42.6), (1.5, 43.1), smooth=0)
-    centre0, centre1 = (zone(l, (1.0, 36.0), (1.0, y), smooth=0) for l, y in ((([(0.6, 40.42), (0.1, 40.45), (-0.5, 40.4), (-0.95, 40.3)] + MAIN[7:] + MALAGA1), 40.42), ((LEVANT + SOUTH[1:]), 40.3)))
+    cata = zone(CATA, (3.6, 40.8), (3.6, 42.6), (1.5, 43.1))
+    centre0, centre1 = (zone(l, (1.0, 36.0), (1.0, y)) for l, y in ((([(0.6, 40.42), (0.1, 40.45), (-0.5, 40.4), (-0.95, 40.3)] + MAIN[7:] + MALAGA1), 40.42), ((LEVANT + SOUTH[1:]), 40.3)))
     W.take("b", cut(main, cata, centre0), 1938.2, 1938.45)
     W.take("b", cut(main, cata, centre1, EBRO), 1938.45, 1938.88)
     W.take("b", cut(main, cata, centre1), 1938.88, 1938.98)

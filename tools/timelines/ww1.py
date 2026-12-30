@@ -66,6 +66,11 @@ def lands():
     y = 1914
     L = {"de": clio(y, 472), "ah": clio(y, 89), "ot": clio(y, 1030), "bg": clio(y, 702), "ru": clio(y, 1260), "sr": clio(y, 806), "mn": clio(y, 773), "ro": clio(y, 799), "gr": clio(y, 733), "al": clio(y, 57)}
     L["de"] = both(L["de"], tlkit.box(5, 46, 24, 56.2))
+    # (the borders of 1914 that are still borders of provinces today: Alsace and Lorraine's, and Trentino's)
+    els = tlkit.admin1("FRA", ["Bas-Rhin", "Haute-Rhin", "Moselle"])
+    L["de"] = tlkit.union(cut(L["de"], c("FRA")), both(els, c("FRA")))
+    tr = both(tlkit.admin1("ITA", ["Trento", "Bozen"]), c("ITA"))
+    L["ah"] = tlkit.union(cut(L["ah"], both(c("ITA"), tlkit.box(9, 45, 12.5, 48))), tr)
     L["fr"] = cut(c("FRA"), L["de"])
     L["fr"] = both(L["fr"], tlkit.box(-6, 41, 10, 52))
     L["ot"] = cut(L["ot"], tlkit.box(38.5, 10, 60, 21.5))

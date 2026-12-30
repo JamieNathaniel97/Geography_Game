@@ -3795,3 +3795,36 @@ wrecks, landmarks, wars, rulers or old maps; a test fails until it is.
 
 The everyday set, all suites: 5,947 passed, 1 failed (perf's start-up time against its out-of-date baseline: 1,152 ms, as in the releases before). The new suite,
 `whatshappening`, has 39 checks.
+
+### After T8: battles, On this day, and front lines that fit the map (2026-12-30)
+
+The user's three points after trying T8 on the phone.
+
+- **Battles:** each row in "What's happening in" says "Show on map" or "About it", so it's clear that it can be tapped.
+- **On this day** has a day and a month to choose, arrows to the day before and after, and "Back to today".
+- **Front lines (all 38 war stories):** a front line is now the edge of the coloured areas themselves, point for point. Before, it was worked out from the
+  shapes before they were simplified for the app, so the two could be some 10 km apart.
+  - Lines and areas drawn by hand are smooth curves through the same towns as before, not straight strokes between them.
+  - Old states' borders and coasts, which the source (Cliopatria) draws in steps of about 10 km, follow the app's own detailed coast, and today's
+    borders from 1800 on, wherever the two are less than about 20 km apart. Elsewhere they stay as the source has them.
+  - In the First World War, Alsace-Lorraine and Trentino now have their real borders.
+
+#### Decisions to check
+
+- **The lines are smoother, not more exact.** They pass through the same towns; how a line ran between two of them is still a guess, and each story still says that
+  its front lines are approximate.
+- **Russian Civil War, July 1918:** a thin strip of "Whites" along the German line, there by mistake, is now the Reds'.
+- **Seven Years' War:** the Dutch side of the Scheldt and the coast of Genoa are left blank, as neither was in the war.
+- **Imjin War, August 1592:** no line is drawn from island to island round Hansan.
+- **Second World War in the Pacific:** thin threads of China's colour along Mongolia and Korea now go to whoever held the land beside them.
+- **Off the coast one side's area can still run on a little over the other's** (up to 5 km). No line is drawn there.
+
+#### Test results
+
+The everyday set, every suite. Menus and games 662 passed; the time machine and maps 1,525 passed; the stories 3,807 passed, 4 failed. All four fails were
+the new check on the front lines: a few points by the coast, where two sides' areas overlap. That was put right, all 38 war stories were built again, and every one
+passes. `perf`: 13 passed, 1 failed (the start-up time against its out-of-date baseline: 1,107 ms, as before).
+
+- **New check:** every point of every front line is where two sides' colours meet. It was tried with one story's lines moved by a tenth of a degree, and
+  it failed, as it should.
+- **`tests/run.py`:** a run no longer clears the logs of another run still going. Two runs at once could lose some of each other's results, and still say "ok".

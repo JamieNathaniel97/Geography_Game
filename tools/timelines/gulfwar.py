@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Gulf War" (42 count
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, cut, soft, spans, stop, zone
+from warstory import War, blob, arrow, both, c, cut, soft, spans, stop, zone
 
 TITLE = "The Gulf War, 1990–1991"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "gulf"
@@ -24,7 +23,7 @@ W = War(
     b={"n": "Iraq", "col": "#c2793f", "note": "Ruled by Saddam Hussein, who said that Kuwait was Iraq's nineteenth province."},
     others={"r": {"n": "Risen against Saddam Hussein", "short": "Risen against Saddam", "col": "#4f9a6a", "note": "Shia Arabs in the south and Kurds in the north, March 1991. Which towns the rebels held changed from day to day."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 G28 = [(43.6, 29.6), (43.9, 30.3), (45.0, 30.9), (46.0, 30.75), (46.6, 30.6), (47.1, 30.45), (47.5, 30.2), (47.75, 30.1), (48.0, 30.05)]
 SOUTH_R = P([(43.9, 32.75), (45.0, 32.7), (46.2, 32.7), (47.3, 32.3), (48.0, 31.2), (48.6, 30.2), (48.2, 29.8), (47.6, 30.2), (46.6, 30.9), (45.2, 31.0), (44.0, 31.4), (43.6, 32.2)])

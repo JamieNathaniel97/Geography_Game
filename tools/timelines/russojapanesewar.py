@@ -33,6 +33,7 @@ SOUTH = [(119.5, 38.0), (130.5, 38.0), (130.5, 41.9)]
 def war():
     ru3, ru5, ch, ko, jp3, jp5 = clio(1903, 1260), clio(1905, 1260), clio(1905, 1155), clio(1903, 836), clio(1903, 391), clio(1905, 391)
     mk = tlkit.polygonal(both(ru3, ch).union(both(ru3, tlkit.box(120.5, 38.5, 123.5, 40))))
+    mk = both(mk, mk.buffer(-0.05).buffer(0.06))  # (without threads along the Amur, where two years' borders differ a little)
     lease = both(jp5, tlkit.box(120.5, 38.4, 123.2, 40.0))
     far = tlkit.box(88, 30, 160, 72)
     W.home("a", both(ru5, far))

@@ -10,7 +10,7 @@ import functools
 import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, stop
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, stop
 
 TITLE = "The Persian Wars in Greece, 499–449 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "greco-persian"
@@ -23,7 +23,7 @@ W = War(p={"n": "Persian Empire", "by": "Persia", "col": "#c98f3f", "note": "The
         g={"n": "Greek cities at war with Persia", "short": "Greeks at war with Persia", "col": "#4a78c8", "taken": False, "note": "Each city was a state of its own. In 480 BC about 31 of some 700 fought: above all Sparta, on land, and Athens, at sea."},
         others={"n": {"n": "Others, who stay out of it or join Persia", "short": "Others", "col": "#9aa58a"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 IONIA = P([(26.0, 40.6), (27.0, 40.6), (28.3, 40.6), (28.3, 40.1), (27.0, 39.4), (27.4, 38.7), (27.7, 38.0), (28.0, 37.3), (28.6, 36.7), (27.2, 36.3), (25.4, 38.0), (25.2, 39.6)])
 NORTH = P([(20.6, 41.9), (21.4, 40.1), (22.4, 39.95), (23.2, 39.7), (26.9, 40.1), (29.0, 41.2), (27.5, 42.5)])
 SOUTHERN = P([(21.0, 36.0), (21.0, 38.4), (22.0, 38.35), (22.5, 38.6), (22.35, 38.95), (23.0, 39.05), (23.3, 39.15), (24.3, 38.6), (24.7, 37.8), (23.4, 36.0)])

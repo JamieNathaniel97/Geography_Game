@@ -11,7 +11,7 @@ import shapely
 
 import tlkit
 from timelines.ukireland import nations
-from warstory import War, arrow, both, c, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, cut, ship, soft, spans, spot, stop
 
 TITLE = "The English Civil War, 1640–1651"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "english-civil"
@@ -25,7 +25,7 @@ W = War(k={"n": "King Charles I, and the Royalists", "by": "the Royalists", "sho
         others={"c": {"n": "The Scots", "short": "Scots", "col": "#4a78c8", "note": "Most had signed the Covenant, to keep the king's bishops out of their church. They fought against Charles in 1640, for Parliament in 1644, and for the kings in 1648 and 1650."},
                 "i": {"n": "The Irish Confederates", "short": "Irish Confederates", "col": "#4c9a6a", "note": "Catholics who ruled most of Ireland from Kilkenny, from 1642 to 1649."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 R42 = P([(-6.5, 49.8), (-4.0, 49.8), (-4.2, 50.6), (-4.5, 51.1), (-3.4, 51.3), (-2.6, 51.75), (-1.6, 51.4), (-1.0, 51.55), (-0.9, 51.95), (-1.6, 52.2), (-2.0, 52.7), (-1.6, 53.2), (-1.2, 53.4), (-0.7, 54.1), (0.2, 54.4), (-1.5, 55.9), (-3.4, 55.2), (-4, 54.0), (-2.5, 53.6), (-3.0, 53.2), (-6, 53.5)])
 R43 = P([(-6.5, 49.8), (-2.2, 50.3), (-1.8, 50.9), (-1.3, 51.3), (-0.95, 51.6), (-0.9, 52.0), (-1.4, 52.3), (-1.3, 52.7), (-0.9, 52.9), (-0.7, 53.2), (-0.8, 53.65), (-0.5, 53.85), (0.2, 53.9), (0.3, 54.6), (-1.5, 55.9), (-3.4, 55.2), (-4, 54.0), (-2.9, 53.9), (-2.2, 53.9), (-1.9, 53.4), (-2.6, 53.0), (-3.1, 53.35), (-6, 53.6)])
 R44 = P([(-6.5, 49.8), (-2.2, 50.3), (-1.8, 50.9), (-1.3, 51.3), (-1.0, 51.6), (-1.1, 51.95), (-1.6, 52.2), (-1.4, 52.7), (-0.9, 53.05), (-1.4, 53.25), (-2.4, 53.0), (-2.8, 53.4), (-3.1, 53.5), (-6, 53.6)])

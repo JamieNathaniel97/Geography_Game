@@ -7,10 +7,10 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Seven Years' War" (
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, spot, stop, zone
+from empirestory import states
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, spot, stop, zone
 
 TITLE = "The Seven Years' War, 1754–1763"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "seven-years"
@@ -26,7 +26,7 @@ W = War(b={"n": "Britain, Prussia and their allies", "by": "Britain, Prussia and
                 "i": {"n": "Indian states", "col": "#7f9c6a", "note": "As the Mughal Empire fell apart, its governors, such as the Nawab of Bengal, became kings of their own."},
                 "z": {"n": "Russia, once it has made peace", "short": "Russia, at peace", "col": "#8aa0b8"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 NATIVE = P([(-91.5, 30.5), (-90.8, 34.5), (-89.0, 37.0), (-91.2, 40.5), (-90.8, 43.0), (-92.5, 45.5), (-91.5, 47.5), (-84.5, 48.0), (-80, 48.5), (-74, 49.0), (-68, 50.5), (-64.0, 50.4), (-64.0, 48.8), (-64.2, 47.0), (-65.5, 45.2), (-67.5, 44.0), (-70.5, 43.2), (-73, 43.0), (-76, 40.8), (-79.5, 36), (-83, 31)])
 BOH57 = P([(12.8, 50.6), (13.6, 50.2), (14.3, 50.0), (15.2, 50.0), (15.8, 50.3), (16.3, 50.7), (14, 51.2)])
 EAST = P([(19.0, 55.6), (19.2, 53.2), (22.0, 53.0), (23.5, 55.8)])
@@ -38,6 +38,8 @@ SIL61 = P([(15.6, 50.6), (16.0, 51.0), (16.7, 51.05), (17.0, 50.5), (17.5, 50.0)
 POM61 = P([(15.4, 54.6), (15.3, 53.8), (16.0, 53.3), (18, 53.5), (18.5, 55)])
 BER60 = P([(12.9, 52.75), (12.9, 52.3), (13.6, 52.1), (14.6, 52.0), (16.0, 52.0), (16.2, 53.0), (14.5, 52.95), (13.6, 52.75)])
 
+ISLANDS = {(3.3, 51.3, 4.3, 51.95): None, (8.0, 43.4, 10.25, 44.6): None}  # (Zeeland, of the Dutch Republic, and the coast of the Republic of Genoa: neither in the war)
+
 
 @functools.cache
 def war():
@@ -45,6 +47,9 @@ def war():
     E = tlkit.box(-11, 35.5, 45, 66)
     pru, han, gb = both(clio(1756, 797), E), clio(1756, 370), both(clio(1754, 732), E)
     fr, au, ru, se, sax = both(clio(1754, 725), E), clio(1756, 524), both(clio(1756, 1260), E), both(clio(1756, 814), E), both(clio(1756, 1070), tlkit.box(9.5, 50, 15.35, 52.15))  # (Saxony shared its ruler with Poland, and its number)
+    au = cut(au, both(c("NLD"), tlkit.box(3.2, 51.1, 4.4, 52)))  # (the Dutch side of the Scheldt)
+    sp = both(clio(1754, 812), E)
+    sp = cut(sp, cut(tlkit.box(8.5, 43.8, 10.2, 44.6), states((812, 1754))))  # (Parma, without the coast of Genoa)
     hre = cut(both(clio(1756, 543, 291, 308), E), fr)
     col54, col63 = both(clio(1754, 142), tlkit.box(-90, 24, -50, 56)), both(clio(1763, 142), tlkit.box(-90, 24, -50, 56))
     nf = both(clio(1754, 985, 725), tlkit.box(-92, 28, -55, 51))
@@ -61,7 +66,7 @@ def war():
     W.home("f", ru, None, 1762.33)
     W.other("z", ru, 1762.33)
     W.home("b", both(U(c("PRT")), E), 1762.3)
-    W.home("f", U(both(clio(1754, 812), E), spam, cuba, both(c("PHL"), tlkit.box(116, 4.5, 127, 21))), 1762.0)
+    W.home("f", U(sp, spam, cuba, both(c("PHL"), tlkit.box(116, 4.5, 127, 21))), 1762.0)
     W.home("b", cut(both(col63, tlkit.box(-90, 24, -50, 52)), nat), 1763.11)
     aca = both(clio(1754, 142), tlkit.box(-67, 43, -59, 46.2))
     # India: the ports are small circles, Bengal the Company's in all but name from 1757

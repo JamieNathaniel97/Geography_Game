@@ -83,10 +83,12 @@ def war():
     dates = [1937.9, 1938.9, 1941.4, 1941.96, 1942.2, 1942.4, 1942.95, 1943.2, 1944.3, 1944.65, 1944.92, 1945.2, 1945.42, SURR]
     asia = tlkit.union(L["cn"], L["hk"])
     seam = both(L["mk"].buffer(0.12), L["cn"])  # (the source leaves a thread of land between Manchukuo and what Japan held beside it)
+    edge = both(c("MNG").buffer(0.25), L["cn"])  # (and between what Japan held and Mongolia)
+    took = lambda y: tlkit.union(both(held(y), asia), both(held(y).buffer(0.25), edge), seam)
     sea = cut(L["ea"], asia, L["jp"], L["mk"], L["indo"], L["th"])
-    W.take("b", tlkit.union(both(held(1937.9), asia), seam), 1937.6, 1937.9)
+    W.take("b", took(1937.9), 1937.6, 1937.9)
     for a, b in zip(dates, dates[1:]):
-        W.take("b", tlkit.union(both(held(a + 0.01), asia), seam), a, b)
+        W.take("b", took(a + 0.01), a, b)
     # Malaya, the Indies and the Philippines, December 1941 to May 1942
     luzon_n = both(L["ph"], tlkit.box(119, 14.95, 123.0, 19.5))
     W.take("b", tlkit.union(L["hk"], both(L["malaya"], tlkit.box(99, 1.0, 105, 7)), luzon_n, both(L["malaya"], tlkit.box(108, 0, 120, 8)), both(L["nei"], tlkit.box(108, -3.6, 129, 4.5)), both(L["nei"], tlkit.box(103, -4.6, 106.8, -1.6)),
@@ -127,9 +129,9 @@ def war():
     W.take("a", both(J["ogasawara"], tlkit.box(140.8, 24.0, 142.0, 25.6)), 1945.2, SURR)
     W.take("a", tlkit.union(J["okinawa"], both(J["amami"], tlkit.box(0, 0, 0.1, 0.1))), 1945.47, SURR)
     # the Soviet attack, 9 August 1945; and where its army stood on 2 September
-    first = zone([(119.0, 41.5), (119.6, 44.0), (120.6, 46.3), (122.0, 48.5), (125.0, 50.3), (128.5, 48.6), (130.6, 46.9), (130.6, 45.0), (129.8, 43.6), (130.2, 42.4)], (140, 42), (140, 56), (112, 56), (110, 42))
-    W.take("s", both(tlkit.union(L["mk"], both(J["korea"], tlkit.box(129.5, 41.6, 131, 43.2)), both(J["karafuto"], tlkit.box(141, 49.2, 145, 50.2))), first), SOV, 1945.64)
-    W.take("s", tlkit.union(L["mk"], both(J["korea"], tlkit.box(123, 38, 131, 43.5)), J["karafuto"], J["kurils_n"], J["kurils_s"], J["kwantung"]), 1945.64)
+    first = zone([(119.0, 41.5), (119.6, 44.0), (120.6, 46.3), (122.0, 48.5), (125.0, 49.5), (128.5, 48.6), (130.6, 46.9), (130.6, 45.0), (129.8, 43.6), (130.2, 42.4)], (140, 42), (140, 56), (112, 56), (110, 42))
+    W.take("s", both(tlkit.union(L["mk"], seam, both(J["korea"], tlkit.box(129.5, 41.6, 131, 43.2)), both(J["karafuto"], tlkit.box(141, 49.2, 145, 50.2))), first), SOV, 1945.64)
+    W.take("s", tlkit.union(L["mk"], seam, both(J["korea"], tlkit.box(123, 38, 131, 43.5)), J["karafuto"], J["kurils_n"], J["kurils_s"], J["kwantung"]), 1945.64)
     W.take("a", tlkit.union(J["home"], J["hokkaido"], J["okinawa"], J["amami"], J["ogasawara"], J["mandate"], both(J["korea"], tlkit.box(124, 33, 131, 38))), SURR)
     W.take("c", J["taiwan"], SURR)
     return W
@@ -256,5 +258,5 @@ def FRONTS():
     from warstory import curve
     for a, b in t:
         for k in SEAL.get(a) or ():
-            out.append([a, b, [[round(x, 2), round(y, 2)] for x, y in curve(R[k], 2)]])
+            out.append([a, b, [[round(x, 2), round(y, 2)] for x, y in curve(R[k], 0.5)]])
     return out

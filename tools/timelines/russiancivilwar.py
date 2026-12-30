@@ -85,7 +85,7 @@ def war():
     for k, a, b in ((AUG18, 1918.55, 1918.9), (FEB19, 1918.9, 1919.22), (APR19, 1919.22, 1919.6), (OCT19, 1919.6, 1919.92)):
         r = rest(k)
         west = zone(BREST, *_BW)
-        W.take("b", cut(r, west, baltic, L["cau"]) if a < 1918.87 else cut(r, baltic, L["pl"], L["cau"]), a, b)
+        W.take("b", cut(r, west, baltic, L["cau"], tlkit.box(20, 50.2, 38.2, 61.4)) if a < 1918.87 else cut(r, baltic, L["pl"], L["cau"]), a, b)
     for k, a, b in ((FEB19, 1918.9, 1919.22), (APR19, 1919.22, 1919.6)):
         W.take("a", both(U(baltic, L["pl"]), ring(k)), a, b)
     crimea = both(L["ru"], tlkit.box(32.2, 44.2, 36.7, 46.15))

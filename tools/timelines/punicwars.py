@@ -10,7 +10,7 @@ import functools
 import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
 
 TITLE = "Rome against Carthage, 264–146 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "second-punic"
@@ -24,8 +24,8 @@ W = War(r={"n": "Rome and its allies", "by": "Rome", "col": "#c0564c", "note": "
         others={"s": {"n": "Syracuse", "col": "#5fa38c", "note": "The richest Greek city of Sicily. Rome's friend from 263 BC, until it changed sides in 214 BC."},
                 "n": {"n": "Numidia, on Rome's side", "short": "Numidia, on Rome's side", "col": "#cfa24a", "note": "The land of the Numidians, famous horsemen, under King Masinissa. Their descendants are the Imazighen, or Berbers."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
-SIC61 = P([(13.0, 37.0), (13.2, 37.55), (13.9, 37.75), (14.2, 38.2), (15.9, 38.6), (15.9, 37.5), (15.0, 37.4), (14.6, 37.0), (14.0, 36.8)])
+P = blob
+SIC61 = P([(13.0, 37.0), (13.2, 37.55), (13.9, 37.75), (14.2, 38.2), (15.9, 38.6), (15.9, 37.5), (15.1, 37.3), (15.0, 36.9), (14.9, 36.3), (14.1, 36.4)])
 HAN216 = P([(14.0, 41.35), (15.0, 41.6), (16.1, 41.9), (17.0, 41.3), (18.9, 40.3), (18.5, 39.5), (17.5, 38.5), (16.3, 37.6), (15.4, 38.3), (15.4, 39.8), (14.9, 40.4), (14.2, 40.9)])
 HAN211 = P([(15.6, 40.0), (16.2, 40.7), (16.9, 40.75), (17.7, 40.7), (17.6, 39.9), (17.6, 38.5), (16.3, 37.6), (15.4, 38.2), (15.6, 39.0)])
 NEARROME = P([(9.75, 37.35), (9.6, 36.9), (10.0, 36.75), (10.35, 36.95), (10.4, 37.3)])

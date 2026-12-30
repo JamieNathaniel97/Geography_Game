@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "Hernán Cortés" (a
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, cut, ship, soft, spans, spot, stop, told
+from warstory import War, blob, arrow, both, cut, ship, soft, spans, spot, stop, told
 
 TITLE = "The fall of the Aztecs, 1519–1521"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "spanish-aztec"
@@ -23,7 +22,7 @@ W = War(s={"n": "Spain and the peoples on its side", "by": "the Spanish and thei
         a={"n": "Aztec Empire (the Triple Alliance)", "short": "Aztec Empire", "col": "#4c9a6a", "taken": False, "note": "Three cities, led by Tenochtitlan, which hundreds of other towns had to pay tribute to."},
         others={"t": {"n": "Tlaxcala", "col": "#d9b15c", "note": "The Aztecs' great enemy, with their empire all round it, but never conquered."}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 COAST = P([(-97.3, 20.4), (-96.0, 19.9), (-95.6, 18.8), (-96.4, 18.7), (-97.0, 19.3), (-97.4, 19.9)])
 EAST = P([(-97.6, 20.6), (-95.6, 19.9), (-95.4, 18.7), (-96.6, 18.5), (-97.6, 18.6), (-98.3, 18.75), (-98.55, 19.1), (-98.6, 19.6), (-98.1, 20.0)])
 RING = P([(-97.9, 20.8), (-95.6, 19.9), (-95.4, 18.6), (-96.6, 18.2), (-98.0, 18.2), (-99.0, 18.5), (-99.45, 18.8), (-99.55, 19.3), (-99.4, 19.85), (-98.8, 20.2)])

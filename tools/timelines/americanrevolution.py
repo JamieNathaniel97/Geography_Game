@@ -7,10 +7,9 @@ Facts: English Wikipedia, in my own words, read 2026-12-29: "American Revolution
 """
 import functools
 
-import shapely
 
 import tlkit
-from warstory import War, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
+from warstory import War, blob, arrow, both, c, clio, cut, ship, soft, spans, spot, stop
 
 TITLE = "The American Revolution, 1775–1783"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "american-revolution"
@@ -26,7 +25,7 @@ W = War(
             "w": {"n": "Given to the United States by Britain; home of Native nations", "short": "Given to the US; Native nations' land", "col": "#4a78c8", "hatch": True, "light": True, "note": "Britain signed away the land as far as the Mississippi in 1783. The nations who lived there weren't asked."},
             "s": {"n": "Spanish Florida", "short": "Spanish", "col": "#d9b15c"}})
 HOLDERS = W.HOLDERS
-P = shapely.Polygon
+P = blob
 
 BOSTON, NEWPORT, YORK = spot(-71.05, 42.35, 0.17, 0.75), spot(-71.3, 41.5, 0.16, 0.8), spot(-76.5, 37.23, 0.2, 0.75)
 CANADA = P([(-75.2, 44.9), (-73.0, 44.9), (-71.9, 45.8), (-71.0, 46.6), (-71.1, 46.82), (-72.6, 46.6), (-74.0, 45.9), (-75.0, 45.4)])
