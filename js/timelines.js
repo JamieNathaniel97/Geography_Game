@@ -593,10 +593,13 @@
     });
     return out.slice(0, 4);
   }
+  // a step's date: its year, and its month if the story has more than one step in that year (mo: tools/story_months.py); short, on the short pane
+  const MONTHS = "January February March April May June July August September October November December".split(" ");
+  const when = (s, short) => (s.mo ? (short ? MONTHS[s.mo - 1].slice(0, 3) : MONTHS[s.mo - 1]) + " " : "") + fmtYear(Math.floor(s.y));
   function caption(i) {
     const s = S.T.stops[i];
     const flags = freshFlags(i).map(([fl, n]) => `<img class="stflag" src="data/flags/hist/${escH(fl)}.webp" alt="Flag of ${escH(n)}" title="Flag of ${escH(n)}">`).join("");
-    $("stYear").textContent = fmtYear(Math.floor(s.y));
+    $("stYear").textContent = when(s, isShort());
     $("stCap").innerHTML = flags + escH(s.t);
     $("stBrief").textContent = s.b || s.t;
     legend(s.y);
@@ -607,7 +610,7 @@
   // as the country timelines have it). Every story starts open; the arrow switches between the two ----------
   const isShort = () => $("stBar").classList.contains("slim");
   function pane(short) {
-    $("stBar").classList.toggle("slim", short);
+    $("stBar").classList.toggle("slim", short); if (S.T) $("stYear").textContent = when(S.T.stops[$("stRange").value], short);
     $("stFold").setAttribute("aria-expanded", String(!short)); $("stFold").setAttribute("aria-label", short ? "Show the whole story text" : "Shorten the story text");
   }
   // ---------- moving on: the camera first, then the borders, then a rest that's the same for every moment ----------

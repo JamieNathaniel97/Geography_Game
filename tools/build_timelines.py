@@ -89,6 +89,7 @@ import geopack  # noqa: E402
 import isles  # noqa: E402
 import sources  # noqa: E402
 import shapely  # noqa: E402
+import story_months  # noqa: E402
 import storycoast  # noqa: E402
 import tlkit  # noqa: E402
 from timelines._briefs import BRIEFS  # noqa: E402
@@ -251,6 +252,8 @@ def build(tid):
             d["legend"] = m.LEGEND
         if getattr(m, "CONTEXT", True) is False:
             d["context"] = False
+    if d["kind"] == "story":
+        story_months.put(tid, d["stops"])
     check(m, d)
     return d
 

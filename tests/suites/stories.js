@@ -108,6 +108,10 @@ T.run(async () => {
       const hs = Math.max(...t.stops.map((s, i) => { TL.story.go(i); return $("stBar").offsetHeight; }));
       T.check(`${it.id}: the short pane is at most 115 px high`, TL.story.pane === "short" && hs <= 115, hs);
       T.check(`${it.id}: …with the year, those words and the slider`, $("stBrief").offsetHeight > 0 && $("stBrief").textContent === last.b && !$("stCap").offsetHeight && $("stRange").offsetHeight > 0 && $("stYear").offsetHeight > 0);
+      { const MON = "January February March April May June July August September October November December".split(" "), fl = s => Math.floor(s.y), twice = s => t.stops.filter(q => fl(q) === fl(s)).length > 1;
+        const wrong = short => t.stops.filter((s, i) => { TL.story.go(i); const w = $("stYear").textContent, m = s.mo ? MON[s.mo - 1] : ""; return !(m ? twice(s) && w.startsWith((short ? m.slice(0, 3) : m) + " ") : /^(AD )?\d+( BC)?$/.test(w)); }).map(s => s.y);
+        const a = wrong(true); $("stFold").click(); const b = wrong(false); $("stFold").click();
+        T.check(`${it.id}: the month with the year, where a year has more than one step`, !a.length && !b.length && t.stops.every((s, i, l) => !i || !s.mo || !l[i - 1].mo || fl(l[i - 1]) !== fl(s) || l[i - 1].mo <= s.mo), a.concat(b).join(", ")); }
       $("stFold").click();
       T.check(`${it.id}: the arrow opens it again`, TL.story.pane === "open" && $("stCap").offsetHeight > 0 && !$("stBrief").offsetHeight);
     }

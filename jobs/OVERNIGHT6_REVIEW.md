@@ -3732,3 +3732,13 @@ Those on killings of civilians, death tolls, disputed land, or wars that still d
 
 The everyday set, all suites: 5,701 passed, 2 failed. One is perf's start-up time against its out-of-date baseline (as before); the other, the
 globe's drawing time in `pangea`, passes when run alone.
+
+### The month beside the year (2026-12-30)
+
+The user, on the war stories: "maybe specify month if multiple timesteps are in the same year like ww1". Done for every story, as the others had the
+same trouble: 409 steps say "September 1914" ("Sep 1914" on the short pane). A step whose year is the only one of its kind says the year, as before.
+
+- `tools/story_months.py` has the rule: the latest month that the caption gives, up to the date of the step's map; where the caption gives none, a month set by
+  hand. A new story with such a step and no month is refused by the build until it has one.
+- **The year alone** stays where a step is about a long stretch of time (the Holocaust, the siege of Sarajevo, "what it cost"), and before Christ,
+  where the months aren't known.
