@@ -3831,8 +3831,8 @@ passes. `perf`: 13 passed, 1 failed (the start-up time against its out-of-date b
 
 ### Marches by their real way, Courland, and a trial without the yellow lines (2026-12-31)
 
-- **No yellow front lines in any war story** (the user, after a trial in three): the colours, stripes and a thin dark edge show the front. The limit of
-  Japan's reach at sea, in the Pacific war, was one of those lines, and has gone too. `tools/war_fronts.geojson` is no longer made.
+- **No yellow front lines in any war story** (the user, after a trial in three): the colours, stripes and a thin dark edge show the front.
+  In the Pacific war the limit of Japan's reach at sea, which the colours can't show, is a thin, faint, dashed line with its name in the key (`LIMITS`). `tools/war_fronts.geojson` is no longer made.
 - **Slivers at the coast:** two sides' areas could overlap by a few kilometres at the shore, so scraps of one showed on the other's land (north-west of Utica in
   149 BC, near Naples in 216 BC, Jeju's east end in 1950). `storycoast.settled()` and `warstory.tidied()` give each scrap to the side whose land it's stuck to; the
   Roman bridgehead round Utica was drawn again.

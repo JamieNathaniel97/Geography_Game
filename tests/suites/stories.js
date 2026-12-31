@@ -276,6 +276,12 @@ T.run(async () => {
       const D = await (await fetch(`data/timelines/${it.id}.json`)).json();
       T.check(`${it.id}: no line along the front, only the colours`, !D.fronts);
     }
+    if (known.has("ww2pacific") && items.some(i => i.id === "ww2pacific")) {
+      await TL.story.start("ww2pacific", { play: false });
+      const S = TL.story, at = async y => { const i = S.data.stops.findIndex(s => s.y === y); S.go(i, "jump"); await T.until(() => S.shown === i, 5000); return $("stLegend").textContent.includes("Limit of Japan's reach"); };
+      T.check("ww2pacific: the limit of Japan's reach is in the key from 1942, and not before or after the war", !(await at(1941.6)) && await at(1942.44) && await at(1945.48) && !(await at(1945.7)));
+      S.stop(); await T.W(200);
+    }
   }
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {
     await TL.story.start(id, { play: false });

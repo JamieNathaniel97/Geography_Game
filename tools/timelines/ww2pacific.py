@@ -253,10 +253,13 @@ def FRONTS():
     fight = lambda y: [g for a, g in FIGHT if a <= y][-1]
     t = spans([y for y in MOMENTS if y < 1945.65], 1945.65)
     out = war().fronts(t, pairs=("cb",), within=lambda y: china, least=1.0) + war().fronts([q for q in t if q[0] > IN41 + .01], pairs=("ab",), within=fight, least=0.5) + war().fronts([q for q in t if q[0] > SOV], pairs=("sb",), within=manch, least=0.5, slim=0.1)
+    return out
+
+
+def LIMITS():
+    """how far out to sea Japan's reach went, for the app to draw faintly (the user, 2026-12-31: the one line the colours can't show)"""
     SEAL = {1942.14: None, 1942.37: ("may42", "java"), 1942.44: ("jun42", "java"), 1943.1: ("feb43", "java"), 1943.93: ("nov43", "java"), 1944.45: ("nov43", "java"), 1944.62: ("jul44", "java2"), 1944.83: ("oct44", "java2"), 1944.94: ("oct44", "java2"), 1945.2: ("mar45", "java2"), 1945.36: ("mar45", "java3"),
             1945.48: ("jun45", "java3"), 1945.604: ("jun45", "java3"), 1945.62: ("jun45", "java3")}
     from warstory import curve
-    for a, b in t:
-        for k in SEAL.get(a) or ():
-            out.append([a, b, [[round(x, 2), round(y, 2)] for x, y in curve(R[k], 0.5)]])
-    return out
+    t = spans([y for y in MOMENTS if y < 1945.65], 1945.65)
+    return [{"n": "Limit of Japan's reach", "col": RED, "from": a, "to": b, "pts": [[round(x, 2), round(y, 2)] for x, y in curve(R[k], 0.5)]} for a, b in t for k in SEAL.get(a) or ()]

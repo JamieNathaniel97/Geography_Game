@@ -571,7 +571,7 @@
     const html = activeHolders(y).map(k => {
       const H = S.T.H[k], fl = flagOf(H, y);
       return `<span class="stchip"><i style="background:${H.hatch ? "repeating-linear-gradient(-45deg,rgba(0,0,0,.5) 0 1px,transparent 1px 3px)," : ""}${H.col}${H.light ? ";opacity:.5" : ""}"></i>${fl ? `<img src="data/flags/hist/${escH(fl)}.webp" alt="" loading="lazy">` : ""}${escH(H.short || H.n)}</span>`;
-    }).join("") + routesNamed(y).map(r => `<span class="stchip"><i class="stline" style="background:${r.col}"></i>${escH(r.n)}</span>`).join("");
+    }).join("") + limitsAt(y).slice(0, 1).map(l => `<span class="stchip"><i class="stline" style="opacity:.7;background:repeating-linear-gradient(90deg,${l.col} 0 4px,transparent 4px 7px)"></i>${escH(l.n)}</span>`).join("") + routesNamed(y).map(r => `<span class="stchip"><i class="stline" style="background:${r.col}"></i>${escH(r.n)}</span>`).join("");
     if ($("stLegend").innerHTML !== html) $("stLegend").innerHTML = html;
   }
   // the holders with land in year y (from the file alone: the time machine may not have reached y yet)
@@ -795,6 +795,7 @@
   function draw(ctx, pt, proj, path, dark) {
     const T = S.T; if (!T) return;
     const y = storyY(), TM = GG.TimeMachine;
+    if (T.limits) drawLimits(ctx, pt, y);
     if (T.routes.length) drawRoutes(ctx, pt, dark, y);
     const big = new Map(); // holder -> its biggest piece (on the globe: each area is worked out once), for its name
     T.pieces.forEach(p => {
@@ -868,6 +869,18 @@
     });
     }
     marks.forEach(([m, p, s, left]) => drawMarker(ctx, m[0], p[0], p[1], s, m[3], dark, left));
+  }
+  // a limit out at sea, which the colours can't show (how far Japan's reach went): a thin, faint, dashed line, under all the rest
+  const limitsAt = y => (S.T.limits || []).filter(l => l.from <= y && y < l.to);
+  function drawLimits(ctx, pt, y) {
+    const W = main().w;
+    ctx.save(); ctx.lineCap = "butt"; ctx.lineJoin = "round"; ctx.setLineDash([5, 5]); ctx.globalAlpha = 0.5; ctx.lineWidth = 1.3;
+    for (const l of limitsAt(y)) {
+      let last = null; ctx.beginPath();
+      for (const ll of l.pts) { const p = pt(ll); if (p) { if (last && Math.abs(p[0] - last[0]) < W * 0.6) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); } last = p; }
+      ctx.strokeStyle = l.col; ctx.stroke();
+    }
+    ctx.restore();
   }
   // the routes as far as they've come: a line, brighter while it's being travelled in this moment, with a ship (or an arrow) at its end.
   // The slim ones (the user, 2026-12-28; the partition of India and the slave trade so far) are arrows all along, all alike: new in this

@@ -164,10 +164,14 @@ def tidied(A, r=0.045, big=0.04):
                     moves.append((k, best[1], p))
         if not moves:
             break
+        go = {}
         for k, j, p in moves:
-            q = both(p.buffer(0.0005), A[k])
-            A[k] = cut(A[k], q)
-            A[j] = tlkit.union(A[j], q)
+            go.setdefault(k, {}).setdefault(j, []).append(p.buffer(0.0005))
+        for k, to in go.items():  # (all of one side's at once: one by one it took minutes in the Pacific)
+            whole = A[k]
+            A[k] = cut(whole, shapely.union_all([p for ps in to.values() for p in ps]))
+            for j, ps in to.items():
+                A[j] = tlkit.union(A[j], both(shapely.union_all(ps), whole))
     fine = lambda g: tlkit.polygonal(shapely.set_precision(tlkit.polygonal(g.buffer(0.0008, join_style="mitre").buffer(-0.0016, join_style="mitre").buffer(0.0008, join_style="mitre")), 0.001))
     return {k: fine(g) for k, g in A.items() if not g.is_empty}  # (without the hairs that the cuts leave, which the 0.01 grid can't take)
 

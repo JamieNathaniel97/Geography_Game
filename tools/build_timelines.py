@@ -243,6 +243,8 @@ def build(tid):
             d["iso"] = {k: [list(h) for h in v] for k, v in m.ISO.items()}
         if hasattr(m, "ROUTES"):
             d["routes"] = m.ROUTES
+        if hasattr(m, "LIMITS"):  # (lines that stand for something the colours can't show, drawn faintly: [{n, col, from, to, pts}])
+            d["limits"] = m.LIMITS()
         if hasattr(m, "FRONTS"):
             if hasattr(m, "war"):
                 m.war().drawn = [(f["properties"]["held"], shapely.geometry.shape(f["geometry"])) for f in pieces]
