@@ -189,7 +189,7 @@ STOPS = [
     stop(1945.48, "The Americans fight for Okinawa from April to June 1945. Some 100,000 Japanese soldiers die and over 12,000 Americans; by the island's own count, 149,000 of its people.", V(117, 21, 145, 41),
          [(B, 127.8, 26.4, "Okinawa"), ("capital", 139.7, 35.7, "Tokyo")]),
     stop(1945.604, "On 6 August 1945 the United States drops an atomic bomb on Hiroshima, and three days later another on Nagasaki. The two bombs kill 150,000 to 246,000 people, most of them civilians.", V(127, 29.5, 143, 39.5),
-         [("city", 132.46, 34.39, "Hiroshima"), ("city", 129.87, 32.75, "Nagasaki"), ("capital", 139.7, 35.7, "Tokyo")]),
+         [("radiation", 132.46, 34.39, "Hiroshima, 6 Aug"), ("radiation", 129.87, 32.75, "Nagasaki, 9 Aug"), ("capital", 139.7, 35.7, "Tokyo")]),
     stop(1945.62, "On 9 August the Soviet Union attacks as well, with more than 1.5 million men. In days they are deep in Manchuria. On 15 August Japan's emperor says on the radio that the war is lost.", V(112, 36, 146, 54.5),
          [(B, 129.6, 44.6, "Mudanjiang"), ("city", 125.32, 43.88, "Changchun"), ("capital", 139.7, 35.7, "Tokyo")]),
     stop(1945.7, "Japan signs its surrender on 2 September 1945. The Second World War is over. China alone has lost perhaps 15 million people. All that Japan took is lost, and colonies will soon ask to be free.", V(92, -12, 160, 50),
