@@ -161,8 +161,8 @@ ROUTES = {
     "marne": route([(5.9, 50.7), (4.5, 50.5), (3.7, 50.0), (3.35, 49.4), (3.35, 48.98)], [(1914.6, 1), (1914.68, 4)], RED, "Germany's armies, August 1914", kind="arrow", slim=True, sea=False),
     "front": route(importlib.import_module("timelines.belgiumluxembourg").FRONT, [(1914.9, 28)], LINE, "The front", kind="line", to=1918.8, sea=False),
     "ardennes": route([(6.4, 50.1), (5.5, 49.9), (4.94, 49.7), (3.6, 49.85), (2.3, 50.05), (1.75, 50.2), (1.65, 50.7), (2.1, 50.95)], [(1940.36, 2), (1940.4, 7)], RED, "Germany's tanks, May 1940", kind="arrow", slim=True, sea=False),
-    "normandy": route([(-1.2, 50.55), (-0.8, 49.75), (-0.75, 49.3), (-0.2, 48.6), (1.2, 48.5), (2.2, 48.75)], [(1944.44, 2), (1944.65, 5)], GO, "The Allies, 1944", kind="arrow", slim=True),
-    "provence": route([(7.8, 42.6), (6.65, 43.3), (5.3, 43.65), (4.85, 44.5), (4.85, 45.6), (5.0, 47.2)], [(1944.62, 1), (1944.7, 5)], GO, kind="arrow", slim=True),
+    "normandy": route([(-1.2, 50.55), (-0.8, 49.75), (-0.75, 49.3), (-0.2, 48.6), (1.2, 48.5), (2.2, 48.75)], [(1944.44, 2), (1944.65, 5)], GO, "The Allies, 1944", kind="arrow", slim=True, over=True),
+    "provence": route([(7.8, 42.6), (6.65, 43.3), (5.3, 43.65), (4.85, 44.5), (4.85, 45.6), (5.0, 47.2)], [(1944.62, 1), (1944.7, 5)], GO, kind="arrow", slim=True, over=True),
 }
 STOPS = [
     stop(1789.54, "In 1789 half of what France's king collects goes on old debts, and bread is dear. On 14 July a crowd takes the Bastille, his fortress in Paris. A revolution begins.", V_REV,

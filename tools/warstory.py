@@ -91,9 +91,9 @@ def spot(x, y, r, flat=0.62):
     return shapely.affinity.scale(shapely.Point(x, y).buffer(r), 1, flat)
 
 
-def arrow(col, *p, at, name=None, to=None, dot=False, sea=False):
+def arrow(col, *p, at, name=None, to=None, dot=False, sea=False, **k):
     """an army on the move, by the user's rules for arrows (2026-12-28)"""
-    return route(list(p), at, col, name, kind="arrow", slim=True, to=to, dot=dot, sea=sea)
+    return route(list(p), at, col, name, kind="arrow", slim=True, to=to, dot=dot, sea=sea, **k)
 
 
 def ship(col, *p, at, **k):

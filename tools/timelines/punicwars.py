@@ -16,7 +16,7 @@ TITLE = "Rome against Carthage, 264–146 BC"
 KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "second-punic"
 MIN, MAX = -264, -145
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and the app's world map; front lines by hand, approximate."
-NOTE = "Borders and front lines are approximate."
+NOTE = "Borders, front lines and Hannibal's way over the Alps are approximate."
 OFF_FRONT = {"Mylae", "Aegates Islands", "Ilipa", "Syracuse", "Carthage", "Zama", "Cannae"}
 
 W = War(r={"n": "Rome and its allies", "by": "Rome", "col": "#c0564c", "note": "A republic: two consuls, chosen each year, led its armies. Its allies in Italy gave it half its soldiers, and it could always call up more."},
@@ -109,8 +109,8 @@ Carthage destroyed
 MOMENTS = [s["y"] for s in STOPS]
 PUR, RED = "#dccbf0", "#ffc4b8"
 ROUTES = {
-    "han": arrow(PUR, (-0.98, 37.6), (-0.2, 39.6), (0.9, 41.2), (2.7, 42.5), (4.6, 43.9), (5.0, 44.8), (6.3, 45.2), (7.6, 45.1), at=-217.6), "can": arrow(PUR, (9.7, 45.0), (11.2, 43.9), (12.2, 43.1), (13.9, 42.4), (15.6, 41.5), at=-215.4),
-    "rom": arrow(PUR, (15.6, 40.4), (14.6, 41.4), (13.6, 41.8), (12.68, 41.92), at=-210.5), "sci": arrow(RED, (1.2, 41.1), (-0.2, 39.5), (-1.2, 38.0), (-3.5, 38.0), (-5.75, 37.6), at=-205.5),
+    "han": arrow(PUR, (-0.98, 37.6), (-0.8, 38.2), (-0.55, 38.95), (-0.45, 39.5), (-0.1, 40.02), (0.45, 40.75), (1.2, 41.17), (1.95, 41.47), (2.75, 41.97), (2.87, 42.5), (2.95, 43.15), (3.6, 43.55), (4.4, 43.85), (4.78, 44.2), (4.9, 44.95), (5.7, 45.2), (6.35, 45.3), (6.95, 45.17), (7.6, 45.08), land=(), at=-217.6), "can": arrow(PUR, (9.7, 45.0), (10.3, 44.65), (10.75, 44.1), (11.2, 43.8), (11.85, 43.4), (12.15, 43.1), (12.75, 42.8), (13.6, 42.85), (14.1, 42.35), (14.85, 41.8), (15.4, 41.5), (15.95, 41.38), land=(), at=-215.4),
+    "rom": arrow(PUR, (15.6, 40.4), (15.0, 40.85), (14.3, 41.1), (13.85, 41.45), (13.2, 41.72), (12.68, 41.88), land=(), at=-210.5), "sci": arrow(RED, (1.2, 41.15), (0.45, 40.75), (-0.1, 40.02), (-0.45, 39.5), (-0.8, 38.4), (-1.1, 37.8), (-2.0, 37.85), (-3.2, 38.0), (-4.75, 37.88), (-5.75, 37.6), land=(), at=-205.5),
     "afr": ship(RED, (12.4, 37.8), (11.4, 37.5), (10.4, 37.2), at=-201.8), "hom": ship(PUR, (17.2, 38.9), (16.4, 36.9), (13.0, 35.9), (10.9, 35.75), at=-201.8), "thi": ship(RED, (12.4, 37.8), (11.4, 37.5), (10.4, 37.2), at=-148.7),
 }
 
@@ -118,6 +118,9 @@ ROUTES = {
 @functools.cache
 def pieces():
     return war().pieces(MOMENTS, tol=0.02, tiny=0.01)
+
+
+NO_LINES = True  # (on trial, 2026-12-31: the colours alone show the front)
 
 
 def FRONTS():

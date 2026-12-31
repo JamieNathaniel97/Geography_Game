@@ -123,5 +123,8 @@ def pieces():
     return war().pieces(MOMENTS, tol=0.01)
 
 
+NO_LINES = True  # (on trial, 2026-12-31: the colours alone show the front)
+
+
 def FRONTS():
     return war().fronts(spans([y for y in MOMENTS if y < 1939.25], 1939.25), least=0.5, within=cut(tlkit.box(-7.6, 36.4, 1.2, 43.7), tlkit.box(1.0, 38, 5, 40.3)))

@@ -116,7 +116,7 @@ SABHA, MURZUK, GHAT, KUFRA = (14.43, 27.04), (13.92, 25.92), (10.18, 24.97), (23
 ORG = "#ff8a3c"
 ROUTES = {
     "leclerc": route([(18.6, 18.0), (16.4, 21.6), (14.6, 24.6), (14.43, 27.04), (13.6, 30.2), (13.19, 32.6)], [(1942.95, 1), (1943.0, 3), (1943.08, 6)], "#7fa0ff", "The Free French, 1942–1943", kind="arrow", slim=True, sea=False),
-    "eighth": route([(28.95, 30.7), (25.15, 31.5), (22.4, 32.1), (20.3, 31.6), (18.6, 30.35), (15.4, 31.7), (13.5, 32.6)], [(1942.85, 1), (1942.9, 4), (1943.07, 7)], ORG, "Britain's army, 1942–1943", kind="arrow", slim=True, dot=True, sea=False),
+    "eighth": route([(28.95, 30.75), (27.2, 31.25), (25.95, 31.5), (25.1, 31.5), (23.9, 31.95), (23.1, 32.2), (22.6, 32.6), (21.2, 32.5), (20.2, 32.0), (20.25, 30.8), (19.2, 30.2), (17.9, 30.55), (16.6, 31.1), (15.5, 31.5), (15.0, 32.25), (14.2, 32.55), (13.4, 32.72)], [(1942.85, 1), (1942.9, 9), (1943.07, 17)], ORG, "Britain's army, 1942–1943", kind="arrow", slim=True, land=(), dot=True, sea=False),
 }
 STOPS = [
     stop(1911.6, "In 1911 this is the Ottoman Empire's last land in Africa. France and Britain have taken the others, and Italy, a young country, wants an empire too.", V_ALL,

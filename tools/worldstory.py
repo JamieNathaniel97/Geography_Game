@@ -165,7 +165,54 @@ def _smooth(pts, sea):
     return [tuple(pts[0])] + out[1:-1] + [tuple(pts[-1])]
 
 
-def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, step=2.5, sea=None, slim=False, dot=False):
+@functools.cache
+def _coast():
+    """the land in small pieces (1:50m), to look things up in quickly"""
+    P = np.array([q for p in tlkit.land().geoms for x in range(-180, 180, 10) for y in range(-90, 90, 10)
+                  if p.intersects(shapely.box(x, y, x + 10, y + 10)) for q in [shapely.clip_by_rect(p, x, y, x + 10, y + 10)] if not q.is_empty], dtype=object)
+    return P, shapely.STRtree(P)
+
+
+def _wet(pts):
+    """how much of a way is over the sea, in degrees (the coast's own roughness and narrow straits aside)"""
+    if len(pts) < 2 or max(abs(a[0] - b[0]) for a, b in zip(pts, pts[1:])) > 90:
+        return 0
+    L = shapely.LineString([p[:2] for p in pts])
+    P, tree = _coast()
+    return L.difference(shapely.union_all(P[tree.query(L, predicate="dwithin", distance=0.1)]).buffer(0.06)).length
+
+
+def _march(points, at, col, name, kind, to, dot, over):
+    """a march by its real way, smooth through all its places (see route)"""
+    import warstory
+    P = [tuple(p[:2]) for p in points]
+    C = warstory.curve(P, 0.1)
+    C = [(round(x, 3), round(y, 3)) for x, y in C]
+    n = [min(range(len(C)), key=lambda i: math.hypot(C[i][0] - p[0], C[i][1] - p[1])) for p in P]
+    n[0], n[-1] = 0, len(C) - 1
+    for k in range(1, len(n)):  # (a way that comes back past a place: in the order it's travelled)
+        if n[k] <= n[k - 1]:
+            n[k] = min(range(n[k - 1] + 1, len(C)), key=lambda i: math.hypot(C[i][0] - P[k][0], C[i][1] - P[k][1]))
+    for k, (i, j) in enumerate(zip(n, n[1:]), 1):
+        if k not in over and _wet(C[i:j + 1]) > 0.05:
+            raise ValueError(f"march {name}: from {P[k - 1]} to {P[k]} it crosses the sea ({_wet(C[i:j + 1]):.2f} degrees)")
+    keep = set(n) | {C.index(p) for p in shapely.LineString(C).simplify(0.01).coords if p in C}
+    far = lambda a, b: math.hypot((b[0] - a[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), b[1] - a[1])
+    pts = [C[i] for i in sorted(keep)]
+    long = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        long.append(long[-1] + far(a, b))
+    where = {i: long[q] for q, i in enumerate(sorted(keep))}
+    at = [(at, len(P))] if isinstance(at, (int, float)) else at
+    if any(m < 1 or m > len(P) for _, m in at):
+        raise ValueError(f"march {name}: it has {len(P)} points, not {at}")
+    r = {"col": col, "kind": kind, "pts": [list(p) for p in pts], "at": [[y, round(where[n[m - 1]] / long[-1], 4)] for y, m in at]}
+    r.update({k: v for k, v in (("n", name), ("slim", 1), ("dot", dot and 1)) if v})
+    r["to"] = at[-1][0] if to is None else to
+    return r
+
+
+def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, step=2.5, sea=None, slim=False, dot=False, land=None, over=False):
     """points: [(lon, lat), ...] or [(lon, lat, year), ...], the places on the way. at: when it's travelled, [(year, how many of the
     points it has reached by then), ...] (or just a year: all of it then). kind: "ship", "arrow" or "line" (what goes ahead of it). to: the
     year it goes. name: its entry in the key. sea: it finds
@@ -173,7 +220,11 @@ def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, 
     arrow that thickens a little on its way (all of them alike: w isn't used); dot: with a tiny dot where it sets off, only for a real place, such
     as a port, not for people leaving a whole region. A route that has stopped goes at its "to" (but
     not before a moment has shown it: a march that ended before the moment it's told in); one still going, but not new, is faded. With no "to"
-    it stops where it arrives, as an army's march does."""
+    it stops where it arrives, as an army's march does. land: a march by its real way: it goes through every place given, and mustn't cross the
+    sea, but for the legs whose numbers (from 1) are in land, such as land=(3,), or land=() for none. over: an arrow that isn't a ship's but does
+    cross the sea (planes, a voyage told roughly); without it such an arrow stops the build."""
+    if land is not None:
+        return _march(points, at, col, name, kind, to, dot, land)
     sea = kind == "ship" if sea is None else sea
     pts, reach, d = [tuple(points[0][:2])], [0.0], 0.0
     way = [[p[:2] for p in points[:1]]] + [_by_sea(a[:2], b[:2]) if sea else [b[:2]] for a, b in zip(points, points[1:])]
@@ -194,6 +245,8 @@ def route(points, at, col, name=None, kind="ship", w=None, dash=False, to=None, 
         near = lambda p: min(range(len(pts)), key=lambda i: far(pts[i], p))
         l = long(pts)
         reach, d = [0.0] + [float(l[near(p)]) for p in points[1:-1]] + [float(l[-1])], float(l[-1])
+    if slim and not sea and not over and _wet(pts) > 0.3:
+        raise ValueError(f"route {name or points}: a land arrow crosses the sea ({_wet(pts):.1f} degrees)")
     at = [(at, len(points))] if isinstance(at, (int, float)) else at
     to = at[-1][0] if slim and to is None else to
     r = {"col": col, "kind": kind, "pts": [list(p) for p in pts], "at": [[y, round(reach[n - 1] / d, 4)] for y, n in at]}

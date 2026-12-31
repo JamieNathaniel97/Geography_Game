@@ -258,6 +258,8 @@ def build(tid):
     if d["kind"] == "story":
         story_months.put(tid, d["stops"])
     check(m, d)
+    if getattr(m, "NO_LINES", False):  # (a war story whose colours show the front by themselves)
+        d.pop("fronts", None)
     if d.get("fronts"):
         d["fronts"] = warstory.pack(d["fronts"])
     return d

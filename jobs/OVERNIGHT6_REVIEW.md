@@ -3828,3 +3828,27 @@ passes. `perf`: 13 passed, 1 failed (the start-up time against its out-of-date b
 - **New check:** every point of every front line is where two sides' colours meet. It was tried with one story's lines moved by a tenth of a degree, and
   it failed, as it should.
 - **`tests/run.py`:** a run no longer clears the logs of another run still going. Two runs at once could lose some of each other's results, and still say "ok".
+
+### Marches by their real way, Courland, and a trial without the yellow lines (2026-12-31)
+
+- **Yellow front lines are off, on trial, in three stories:** the First World War, Rome against Carthage, the Spanish Civil War (`NO_LINES = True` in each). The other
+  war stories still have them. The user decides.
+- **Courland, mid-1915 to late 1917:** its northern tip was still Russia's colour. Germany held all of it; put right.
+- **Marches now go through the places they really passed:** Hannibal (to Italy, to Cannae, to Rome), Scipio in Spain, the First and Second Crusades, Xerxes, the
+  Visigoths, the Vandals, Attila, Napoleon (to Moscow, back, and from Elba), the Taiping northern expedition, the Long March, the Eighth Army; and
+  short ones in Korea, Manchuria and western India no longer cut across a bay.
+- **New check in the build:** a land arrow that crosses the sea stops the build, unless it's marked as a crossing (`over=True`, or the leg's number in `land=`).
+
+#### Decisions to check
+
+- **Hannibal's pass over the Alps isn't known.** The arrow takes the Isère and the Col du Clapier; the Col de la Traversette, further south, is as well argued. The story's
+  note says his way over the Alps is approximate.
+- **The First Crusade's arrow is Raymond of Toulouse's army,** one of several that met at Constantinople. The Second's is the French king's.
+- **Not recorded in full, so filled in between known places:** the Visigoths through the Balkans and over the Alps, the Vandals through Gaul and North Africa, Attila's way
+  to the Rhine.
+- **The Long March now ends at Wuqi,** where it did in October 1935, not at Yan'an, which came later.
+
+#### Test results
+
+The stories' suite (the 14 changed stories and the general checks), timelines, time machine, wars, What's happening, story list, credits, service worker, smoke and files: all
+passed. Not run again: the games', maps' and speed suites (nothing of theirs changed).

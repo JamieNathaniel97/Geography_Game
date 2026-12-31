@@ -55,7 +55,7 @@ HS, MU = "Hindus and Sikhs, to India", "Muslims, to Pakistan"
 # Hindus: most left in the first half of 1948; Muslims to Karachi, and Hindus from East Bengal, kept coming until 1971 (Wikipedia: "Muhajir (Pakistan)", "Sindhi Hindus", "East Bengali refugees").
 ROUTES = {
     "h1": route([(73.2, 31.6), (75.4, 30.6), (77.2, 28.7)], [(1947.62, 1), (1947.75, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1948),
-    "h2": route([(69.3, 25.9), (71.7, 24.4), (72.8, 20.6)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1948.6),
+    "h2": route([(69.3, 25.9), (71.2, 24.6), (72.6, 23.0), (73.1, 21.6), (73.0, 20.6)], [(1947.62, 1), (1948.05, 5)], "#ffd166", HS, kind="arrow", slim=True, land=(), to=1948.6),
     "h3": route([(90.4, 23.9), (89.2, 23.3), (88.0, 22.8)], [(1947.62, 1), (1948.05, 3)], "#ffd166", HS, kind="arrow", slim=True, to=1971.9),
     "m1": route([(76.8, 29.9), (75.4, 31.6), (73.2, 32.4)], [(1947.62, 1), (1947.75, 3)], "#b8f2c8", MU, kind="arrow", slim=True, to=1948),
     "m2": route([(78.0, 27.2), (73.0, 26.6), (67.4, 25.2)], [(1947.62, 1), (1948.05, 3)], "#b8f2c8", MU, kind="arrow", slim=True, to=1971.9),

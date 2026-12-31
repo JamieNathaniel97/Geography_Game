@@ -99,14 +99,14 @@ Bombs on the North
 The guns stop; no peace is signed
 """
 MOMENTS = [s["y"] for s in STOPS]
-AR = lambda col, *p, at, name=None: route(list(p), at, col, name, kind="arrow", slim=True, sea=False)
+AR = lambda col, *p, at, name=None, **k: route(list(p), at, col, name, kind="arrow", slim=True, sea=False, **k)
 SEA = lambda col, *p, at, name=None: route(list(p), at, col, name, kind="arrow", slim=True, sea=True)
 RED, BLUE = "#ffb9ac", "#a9c8ff"
 ROUTES = {
     "n1": AR(RED, (127.1, 38.4), (127.1, 38.0), (127.02, 37.7), at=1950.49), "n2": AR(RED, (128.4, 38.4), (128.7, 38.0), (128.9, 37.7), at=1950.49),
     "p1": AR(RED, (127.2, 37.1), (127.6, 36.4), (128.2, 36.0), at=1950.65), "p2": AR(RED, (126.9, 36.2), (126.9, 35.4), (128.1, 35.2), at=1950.65),
     "inc": SEA(BLUE, (125.2, 35.6), (125.6, 36.9), (126.5, 37.4), at=1950.71), "out": AR(BLUE, (128.4, 35.9), (127.8, 36.4), (127.3, 36.9), at=1950.71),
-    "py": AR(BLUE, (126.9, 37.8), (126.2, 38.4), (125.85, 38.9), at=1950.81), "won": AR(BLUE, (128.5, 38.2), (127.9, 38.8), (127.6, 39.7), at=1950.81),
+    "py": AR(BLUE, (126.9, 37.8), (126.2, 38.4), (125.85, 38.9), at=1950.81), "won": AR(BLUE, (128.4, 38.3), (128.2, 38.65), (127.8, 38.95), (127.4, 39.15), (127.5, 39.85), land=(), at=1950.81),
     "cn1": AR(RED, (125.0, 40.9), (125.6, 40.6), (126.0, 40.15), at=1950.9), "cn2": AR(RED, (126.6, 41.7), (126.9, 41.2), (127.05, 40.7), at=1950.9),
     "hun": SEA(BLUE, (127.8, 39.7), (129.2, 38.9), (129.8, 37.7), at=1950.96), "cn3": AR(RED, (125.9, 39.9), (126.2, 39.2), (126.7, 38.2), at=1950.96),
     "cn4": AR(RED, (126.9, 38.2), (127.0, 37.7), (127.05, 37.15), at=1951.05), "flee": AR("#ffe3a3", (127.3, 36.9), (127.9, 36.2), (128.8, 35.4), at=1951.05, name="People fleeing"),

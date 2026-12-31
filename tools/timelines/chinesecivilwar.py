@@ -92,7 +92,7 @@ STOPS = [
          [("city", 121.47, 31.23, "Shanghai"), NJ, ("flag", 113.4, 35.4, "roc-1912")]),
     stop(1934.0, "The Communists who are left go to the hills, and share out the landlords' fields. By 1934 the largest of their lands, in Jiangxi, is surrounded by Chiang's armies.", V_MID,
          [("city", 116.03, 25.88, "Ruijin"), NJ]),
-    stop(1935.8, "In October 1934 about 100,000 of them break out. For a year they march, some 10,000 km, over mountains and swamps. About 8,000 reach the north: the Long March. Mao Zedong is their leader now.", V_MID,
+    stop(1935.8, "In October 1934 about 100,000 of them break out. For a year they march, some 10,000 km, over mountains and swamps. About 8,000 reach the north: the Long March. Mao Zedong is their leader now.", V(100.5, 22, 124, 38),
          [("city", 116.03, 25.88, "Ruijin"), ("city", 106.9, 27.7, "Zunyi"), ("city", 109.49, 36.6, "Yan'an")]),
     stop(1941.0, "In 1937 Japan attacks, and the two sides agree to fight it instead. The Communists do so from the villages, behind Japan's lines. By 1945 their army has grown from 40,000 to over a million.", V_CN,
          [("city", 109.49, 36.6, "Yan'an"), ("capital", 106.55, 29.56, "Chongqing"), BJ]),
@@ -125,11 +125,11 @@ The Nationalists go to Taiwan
 No peace was ever signed
 """
 MOMENTS = [s["y"] for s in STOPS]
-AR = lambda col, *p, at, name=None, dot=False: route(list(p), at, col, name, kind="arrow", slim=True, sea=False, dot=dot)
+AR = lambda col, *p, at, name=None, dot=False, **k: route(list(p), at, col, name, kind="arrow", slim=True, sea=False, dot=dot, **k)
 RED, BLUE = "#ffc0c0", "#bcd4ff"
 ROUTES = {
-    "march": AR("#ffd0a0", (116.0, 25.9), (111.5, 25.8), (107.0, 27.4), (102.8, 26.2), (102.2, 29.9), (102.8, 33.4), (105.6, 35.4), (109.2, 36.6), at=1935.8, name="The Long March", dot=True),
-    "n46": AR(BLUE, (121.2, 40.6), (123.0, 42.2), (125.2, 43.9), at=1946.55), "n46b": AR(BLUE, (115.4, 34.2), (116.4, 35.0), (117.4, 36.0), at=1946.55),
+    "march": AR("#ffd0a0", (115.4, 25.95), (113.5, 25.4), (111.0, 25.85), (109.1, 26.2), (106.9, 27.7), (105.8, 28.1), (106.6, 26.8), (105.0, 25.6), (103.0, 25.4), (102.4, 26.3), (102.2, 27.9), (102.23, 29.9), (102.7, 30.9), (103.0, 32.3), (103.3, 33.6), (104.1, 34.3), (106.2, 35.7), (108.2, 36.9), land=(), at=1935.8, name="The Long March", dot=True),
+    "n46": AR(BLUE, (120.9, 40.75), (121.4, 41.25), (123.0, 42.0), (125.2, 43.9), land=(), at=1946.55), "n46b": AR(BLUE, (115.4, 34.2), (116.4, 35.0), (117.4, 36.0), at=1946.55),
     "lia": AR(RED, (124.6, 45.2), (122.6, 43.2), (121.4, 41.4), at=1948.8),
     "hua": AR(RED, (116.6, 35.4), (116.9, 34.4), (117.2, 33.3), at=1949.07), "bei": AR(RED, (120.6, 40.9), (118.6, 40.3), (116.8, 40.0), at=1949.07),
     "yz1": AR(RED, (118.0, 32.9), (118.3, 32.5), (118.7, 32.15), at=1949.42), "yz2": AR(RED, (117.0, 31.2), (118.4, 30.4), (121.0, 31.1), at=1949.42),

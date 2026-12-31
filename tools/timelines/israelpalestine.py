@@ -195,7 +195,7 @@ V_WB = V(34.0, 31.1, 35.9, 32.75)
 V_GZ = V(34.13, 31.17, 34.68, 31.65)
 JERUSALEM, TELAVIV, GAZA_C, AMMAN, HAIFA, RAMALLAH, NABLUS, HEBRON, JERICHO = (35.23, 31.78), (34.78, 32.08), (34.452, 31.512), (35.93, 31.95), (34.99, 32.8), (35.205, 31.905), (35.26, 32.22), (35.095, 31.53), (35.455, 31.86)
 ARAB, REFUGEE, JEWISH = "#ffd27a", "#a8f0bc", "#d6e4ff"
-R = lambda pts, a, b, col, name: route(pts, [(a, 1), (b, len(pts))], col, name, kind="arrow", slim=True, sea=False)
+R = lambda pts, a, b, col, name, **k: route(pts, [(a, 1), (b, len(pts))], col, name, kind="arrow", slim=True, sea=False, **k)
 ROUTES = {
     "in_eg": R([(34.05, 31.1), (34.35, 31.38), (34.62, 31.72)], 1948.375, 1948.395, ARAB, "Armies of the Arab states, May 1948"),
     "in_tr": R([(35.85, 31.9), (35.55, 31.86), (35.27, 31.84)], 1948.375, 1948.395, ARAB, None),
@@ -206,8 +206,8 @@ ROUTES = {
     "ref_lb": R([(35.2, 32.92), (35.24, 33.12), (35.35, 33.38)], 1948.95, 1949.5, REFUGEE, None),
     "ref_sy": R([(35.5, 32.93), (35.75, 33.02), (36.05, 33.2)], 1948.95, 1949.5, REFUGEE, None),
     "ref_jo": R([(35.42, 32.0), (35.65, 32.02), (35.88, 32.06)], 1948.95, 1949.5, REFUGEE, None),
-    "im_eu": R([(33.75, 33.3), (34.4, 33.05), (34.95, 32.85)], 1951.2, 1951.8, JEWISH, "Jewish immigrants, 1948–1951"),
-    "im_na": R([(33.6, 32.2), (34.2, 32.16), (34.72, 32.1)], 1951.2, 1951.8, JEWISH, None),
+    "im_eu": R([(33.75, 33.3), (34.4, 33.05), (34.95, 32.85)], 1951.2, 1951.8, JEWISH, "Jewish immigrants, 1948–1951", over=True),
+    "im_na": R([(33.6, 32.2), (34.2, 32.16), (34.72, 32.1)], 1951.2, 1951.8, JEWISH, None, over=True),
     "six_s": R([(34.3, 31.05), (33.6, 30.75), (32.75, 30.45)], 1967.45, 1967.48, JEWISH, "Israel's army, June 1967"),
     "six_w": R([(34.9, 32.15), (35.15, 32.08), (35.45, 31.98)], 1967.45, 1967.48, JEWISH, None),
     "six_g": R([(35.55, 33.0), (35.7, 33.03), (35.88, 33.08)], 1967.45, 1967.48, JEWISH, None),

@@ -217,7 +217,7 @@ The Soviet Union attacks
 Japan surrenders
 """
 MOMENTS = [s["y"] for s in STOPS]
-AR = lambda col, *p, at, name=None: route(list(p), at, col, name, kind="arrow", slim=True, sea=False)
+AR = lambda col, *p, at, name=None, **k: route(list(p), at, col, name, kind="arrow", slim=True, sea=False, **k)
 SEA = lambda col, *p, at, name=None, dot=False: route(list(p), at, col, name, kind="arrow", slim=True, dot=dot, sea=True)
 RED, BLUE, PINK = "#ffbda8", "#a9c8ff", "#e2b8f5"
 ROUTES = {
@@ -231,7 +231,7 @@ ROUTES = {
     "gua": SEA(BLUE, (164.6, -13.0), (162.6, -11.2), (160.4, -10.2), at=1943.1), "kok": AR(BLUE, (147.3, -9.3), (147.8, -9.0), (148.25, -8.85), at=1943.1),
     "tar": SEA(BLUE, (180.0, -8.0), (176.5, -1.0), (173.5, 1.0), at=1943.93), "bou": SEA(BLUE, (158.5, -9.5), (155.6, -7.6), (154.6, -6.5), at=1943.93),
     "imp": AR(RED, (95.4, 23.6), (94.8, 24.3), (94.15, 24.7), at=1944.45), "koh": AR(RED, (95.4, 25.0), (94.8, 25.4), (94.3, 25.62), at=1944.45),
-    "sai": SEA(BLUE, (157.5, 9.5), (151.0, 13.5), (146.3, 15.1), at=1944.62), "b29": AR(BLUE, (145.6, 15.9), (144.4, 25.0), (140.4, 34.6), at=1944.62),
+    "sai": SEA(BLUE, (157.5, 9.5), (151.0, 13.5), (146.3, 15.1), at=1944.62), "b29": AR(BLUE, (145.6, 15.9), (144.4, 25.0), (140.4, 34.6), over=True, at=1944.62),
     "ley": SEA(BLUE, (133.5, 4.5), (129.5, 9.0), (126.3, 10.8), at=1944.83), "ley2": SEA(RED, (114.6, 5.5), (118.8, 8.6), (125.0, 9.8), at=1944.83),
     "ichi": AR(RED, (113.6, 34.0), (113.7, 30.6), (112.8, 27.2), (110.7, 25.5), at=1944.94), "ichi2": AR(RED, (113.0, 23.4), (111.0, 23.5), (109.0, 22.9), at=1944.94),
     "luz": SEA(BLUE, (118.6, 12.6), (119.2, 15.0), (120.0, 16.2), at=1945.2), "iwo": SEA(BLUE, (145.4, 16.2), (143.4, 21.0), (141.6, 24.3), at=1945.2),
