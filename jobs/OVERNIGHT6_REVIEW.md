@@ -3872,10 +3872,33 @@ the device, and a review at the end: every answer in a list, and each one on the
 Decisions to check:
 
 1. **Enemies of…** has 59 questions written by hand (`tools/quiz_enemies.py`), not made from the wars' two sides: states on opposite sides weren't always at war with each other. A small or arguable
-   enemy is accepted if tapped, but not asked for and not counted. **Not yet checked against sources**, nor are the lines for the 35 added empires (`tools/quiz_empires.py`). A wrong tap costs 10 points. A colony counts as its ruler.
+   enemy is accepted if tapped, but not asked for and not counted. Checked against each war's Wikipedia article on 31 December (corrections below), as are the lines for the 35 added empires (`tools/quiz_empires.py`). A wrong tap costs 10 points. A colony counts as its ruler.
 2. The Korean War question is set in 1953, as the map draws occupied Japan (until 1952) with the United States.
 3. **Name the empire** has 133: 98 featured empires and 35 more. Left out: Macedon and the Angevin, Italian and French empires (too like another, or badly drawn), and six the map has no land for (Benin, Comanchería, Great Zimbabwe, Hawaii, Tiwanaku, Wari). Typing accepts the names people use
    (Rome, Persia, USSR, Iroquois) and one typo.
 4. **Which year is it?** gives 100 for the right year, 93 one year out, 70 ten years out, 10 five hundred years out. Any year in which the map was the same counts as right. The hint names the largest state
    and halves the points.
 5. No timer: the other History games have none either.
+
+**Facts corrected in the check** (59 enemies questions, 35 empires; the rest stood):
+
+- Portugal wasn't in the Holy League of 1571: taken out. San Marino stayed neutral in the First World War: taken out.
+- "Great Britain" at war with France in 1708 moved to 1706 and reworded (Great Britain exists only from 1707).
+- Denmark–Norway 1813: Prussia is accepted but not asked for (the peace of Berlin, 25 August 1814, is documented; I found no declaration of war).
+- Arab–Israeli war 1948: Egypt, Transjordan, Syria and Iraq sent armies in on 15 May, Lebanon a small force.
+- 1762: Austria was on the other side from Britain but the two weren't at war. Gulf War: 42 countries in the coalition (was "about 35"). Paraguay's losses: estimates from 7% to 69%.
+- Smaller wording: Magnesia's date, Berar at Talikota, the prince-bishops of Münster and Cologne, the Holy League of 1684, the Vietnam line, four empires' lines (Hephthalites, Ostrogoths, Toungoo, Denmark–Norway).
+
+### Batch 2: Who ruled here?, Who won?, Order them
+
+The same frame as batch 1: settings, points, best score, review. Decisions to check:
+
+1. **Who ruled here?** has 452 questions on 79 places (`tools/quiz_rulers.py`), 4 choices each. The builder stops if the app's own map has someone else there that year, so the answer and the map always agree. The wrong answers are
+   others who held the same place, then neighbours of the time. Nothing after the last change where today's holder is disputed (Jerusalem stops in 1945; no Crimea, no Kashmir).
+2. **Who won?** has 218: 81 wars and 137 battles (`tools/quiz_wins.py`), each result checked against its Wikipedia article. "Neither side" is always the third answer; it's right for 8. Left out as argued over, or where the article gives no
+   winner: the Thirty Years' War, the Austrian Succession, the Winter War, Suez, 1948, 1973, Tet, Borodino, the Coral Sea, Kosovo 1389, the wars still going on, and every massacre and genocide. Karbala, Siffin and the Camel are left out as holy to many.
+3. Names that give the answer away are changed in the question ("The Norman invasion of England", "The siege of Constantinople") and the usual name comes with the answer.
+4. **Order them** draws on 356 things: 99 events (`tools/quiz_events.py`, each year checked), 73 wars by the year they began, 137 battles and 47 empires by the year they began. The five in a round are at least 3 years apart, or 30 where one is an empire or "about". 10 points for
+   each of the ten pairs in the right order, so one slip costs little.
+5. In Order them the five have lettered pins where there is one place; after the answer they show the years, and a tap on a row takes the map to its time.
+6. **Map-data faults seen while checking** (Cliopatria's; not changed): Istanbul drawn as Germany's 1936–44, Jerusalem as "British Africa" 1918–35, Prague, Kraków and Warsaw as the USSR for a few years after 1945, Trieste's spot in Slovenia. No question uses them. The map also draws Prussia inside the German Confederation until 1866, so the Austro-Prussian War isn't asked (the Battle of Königgrätz is).

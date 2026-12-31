@@ -347,6 +347,17 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tqtype { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--ui-bg); color: var(--fg); font: 16px var(--body); }
 .tqyear { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; } .tqyear input { flex: 1; min-width: 0; }
 #tqSay { min-width: 104px; font-variant-numeric: tabular-nums; }
+.tqc.right .tqdot, .tqc.wrong .tqdot { box-shadow: 0 0 0 1.5px #fff; }
+.tqorder { flex: 1 0 100%; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.tqrow { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 2px 2px 2px 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--ui-bg); color: var(--fg); font: 14px/1.2 var(--body); text-align: left; }
+li.tqrow { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; position: relative; transition: transform .12s; }
+li.tqrow.held { cursor: grabbing; z-index: 2; border-color: var(--accent); box-shadow: 0 4px 14px rgba(0, 0, 0, .3); transition: none; }
+.tqrow span { flex: 1; min-width: 0; }
+.tqsr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.tqlet { flex: none; width: 22px; height: 22px; border-radius: 50%; background: #d3352b; color: #fff; font-size: 12px; line-height: 22px; text-align: center; }
+.tqmv { flex: none; width: 34px; height: 36px; border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 13px; cursor: pointer; } .tqmv:disabled { opacity: .25; cursor: default; }
+button.tqrow { min-height: 36px; padding-right: 10px; cursor: pointer; } button.tqrow b { flex: 0 0 104px; font-variant-numeric: tabular-nums; } button.tqrow i { font-style: normal; font-weight: 700; color: var(--bad); } button.tqrow.right i { color: var(--good); }
+button.tqrow.on { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .tqpts { font-size: 15px; color: var(--bad); } .tqpts.good, .tqbest { color: var(--good); } .tqpts.fair { color: var(--ui-flash); } .tqbest { font-size: 14px; font-weight: 700; }
 .tqdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 2px; vertical-align: -1px; }
 /* a story on the time machine's map (js/timelines.js) */

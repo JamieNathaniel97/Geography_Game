@@ -1,6 +1,6 @@
 // Games on the time machine's map (Empires_and_wars.md, T5): Find the empire (T5d), Who's at war? (T5a) and Pick the
-// sides (T5b), which start at once; and Enemies of... (T5c), Name the empire (T5e) and Which year is it? (T5g), with a page
-// of settings first (js/app.js, showTqPanel: SETUP below says which it has) and up to 100 points a question. Each runs
+// sides (T5b), which start at once; and Enemies of... (T5c), Name the empire (T5e), Which year is it? (T5g), Who ruled here?
+// (T5h), Who won? (T5i) and Order them (T5j), with a page of settings first (js/app.js, showTqPanel: SETUP below says which it has) and up to 100 points a question. Each runs
 // inside the time machine (js/timemachine.js, setGame): it sets the year, colours the states it asks about, hides the
 // names and takes the taps; the slider is hidden while it plays. At the end, a review: every answer, and each on the map again.
 // The wars' sides as the map's own states come from data/history/war-sides.json (tools/build_war_sides.py); the empires to
@@ -12,12 +12,17 @@
   const TM = () => GG.TimeMachine;
   const RED = "#d64541", BLUE = "#2f6fd6", GREEN = "#2e9e5b", AMBER = "#e3a21a", PINK = "#e39a97", GREY_L = "#d5dad8", GREY_D = "#3a4548";
   const ROUND = { find: 10, war: 10, sides: 5 };
-  const TITLE = { find: "Find the empire", war: "Who's at war?", sides: "Pick the sides", foes: "Enemies of…", name: "Name the empire", year: "Which year is it?" };
+  const TITLE = { find: "Find the empire", war: "Who's at war?", sides: "Pick the sides", foes: "Enemies of…", name: "Name the empire", year: "Which year is it?",
+    ruler: "Who ruled here?", won: "Who won?", order: "Order them" };
   // the games with settings: what they are, and which settings they have (era and region: from their questions)
   const SETUP = {
     foes: { hint: "A state comes up, and a year. Tap everyone it was at war with. A wrong tap costs 10 points.", region: true, rounds: [5, 10, 20] },
     name: { hint: "An empire is coloured in: say which it is.", region: true, answer: true, rounds: [10, 20, 50] },
     year: { hint: "A map with no names: say which year it shows. The closer you are, the more points.", rounds: [5, 10, 20] },
+    ruler: { hint: "A place and a year: say who held it then.", region: true, rounds: [10, 20, 50] },
+    won: { hint: "A war or a battle, and its two sides: say who won.", region: true, rounds: [10, 20, 50], what: [["all", "Both"], ["wars", "Wars"], ["battles", "Battles"]] },
+    order: { hint: "Five things that happened: drag them into order, the earliest at the top.", rounds: [3, 5, 10], per: 5,
+      what: [["all", "A mix"], ["events", "Events"], ["wars", "Wars"], ["battles", "Battles"], ["empires", "Empires"]] },
   };
   const ERAS = [["all", "All", -3000, 2024], ["ancient", "Ancient (before 500)", -3000, 499], ["medieval", "Medieval (500–1500)", 500, 1499], ["early", "1500–1800", 1500, 1799],
     ["1800s", "1800s", 1800, 1899], ["1900s", "1900 and later", 1900, 2024]];
@@ -61,11 +66,18 @@
   function pool(k, c) {
     const [, , from, to] = eraOf(c);
     if (k === "year") return quizzes.years.filter(([a, b, n]) => n >= 10 && b >= from && a <= to);
-    return quizzes[k].filter(x => x.y >= from && x.y <= to && (!c.region || c.region === "world" || x.r.includes(c.region)));
+    return quizzes[k].filter(x => x.y >= from && x.y <= to && (!SETUP[k].what || !c.what || c.what === "all" || x.t === c.what) && (!SETUP[k].region || !c.region || c.region === "world" || x.r.includes(c.region)));
   }
+  // how many questions that makes (Order them uses five things in each)
+  const howMany = (k, c) => Math.floor(pool(k, c).length / (SETUP[k].per || 1));
   async function pointQuestions() {
     await loadQuizzes();
     const all = pool(kind, cfg);
+    if (kind === "order") return orderQuestions(all);
+    if (kind === "ruler") { // (a place comes up again only when every other one has)
+      const n = new Map(), nth = x => { n.set(x.n, (n.get(x.n) || 0) + 1); return n.get(x.n); };
+      return shuffle(all.slice()).map(x => ({ ...x, nth: nth(x) })).sort((a, b) => a.nth - b.nth).slice(0, rounds);
+    }
     if (kind !== "year") return shuffle(all.slice()).slice(0, rounds).map(x => ({ ...x }));
     // years: spread along the slider, so antiquity's long stretches and the last century's short ones both come up
     const [, , from, to] = eraOf(cfg), T = TM(), out = [], left = all.map(([a, b]) => [Math.max(a, from), Math.min(b, to)]);
@@ -74,6 +86,25 @@
       while (i < w.length - 1 && r >= w[i]) r -= w[i++];
       const [a, b] = left.splice(i, 1)[0];
       out.push({ y: a + Math.floor(Math.random() * (b - a + 1)), same: [a, b] });
+    }
+    return out;
+  }
+  // Order them: five things at a time, none twice while there are others, and none so close in time that it's a toss-up
+  // (three years apart at least, thirty where one began at a time not known so well: an empire, or "about")
+  function orderQuestions(all) {
+    const out = [], used = new Set(), loose = x => x.u || x.t === "empires", apart = (a, b) => Math.abs(a.y - b.y) >= (loose(a) || loose(b) ? 30 : 3);
+    for (let r = 0; r < rounds; r++) {
+      let best = [];
+      for (let k = 0; k < 40 && best.length < 5; k++) {
+        const five = [];
+        for (const x of [...shuffle(all.filter(o => !used.has(o))), ...shuffle([...used])]) if (five.length < 5 && five.every(o => apart(o, x))) five.push(x);
+        if (five.length > best.length) best = five;
+      }
+      if (best.length < 5) break;
+      best.forEach(x => used.add(x));
+      const right = best.slice().sort((a, b) => a.y - b.y); let now = shuffle(best.slice());
+      if (now.every((x, i) => x === right[i])) now = [...now.slice(1), now[0]]; // (not in order already)
+      out.push({ y: 2024, right, now, letters: new Map(now.map((x, i) => [x, "ABCDE"[i]])) });
     }
     return out;
   }
@@ -86,7 +117,7 @@
   function header(on) {
     $("eyebrow").textContent = "History";
     $("target").textContent = on ? TITLE[kind] : "Time machine";
-    $("score").textContent = on ? "The map of the year asked. Pinch to zoom." : "Tap a state or empire to learn about it.";
+    $("score").textContent = on ? (kind === "order" ? "What came first? Pinch to zoom." : "The map of the year asked. Pinch to zoom.") : "Tap a state or empire to learn about it.";
     $("tmCredit").hidden = on;
   }
   const setScore = () => { $("tqScore").textContent = reviewing >= 0 ? `${reviewing + 1} of ${results.length}` : `${Math.min(qi + 1, rounds)} / ${rounds} · ${pointed() ? `${total} points` : `${good} right`}`; };
@@ -100,15 +131,33 @@
 
   // zoom to the states (their boxes) in the part of the map the bar leaves free. home: only each one's main land, not its colonies,
   // and not those that are right round the world (Russia) or far from the first (Japan, for Germany's enemies)
-  const mainLand = r => { // the box of its largest piece
+  const mainLand = r => { // the box of its homeland (the British Empire: Britain), else of its largest piece
+    const home = TM().homeOf(r.p), at = home && r.g.coordinates.find(p => d3.polygonContains(p[0], home));
     const size = g => { let a = 0; for (let i = 1; i < g.length; i++) a += (g[i][0] - g[i - 1][0]) * (g[i][1] + g[i - 1][1]); return Math.abs(a); };
-    const g = r.g.coordinates.map(p => p[0]).reduce((a, b) => (size(b) > size(a) ? b : a)), x = g.map(c => c[0]), y = g.map(c => c[1]);
+    const g = at ? at[0] : r.g.coordinates.map(p => p[0]).reduce((a, b) => (size(b) > size(a) ? b : a)), x = g.map(c => c[0]), y = g.map(c => c[1]);
     return [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]];
   };
-  function lookAtStates(ps, home) {
+  // two: two sides' first states' homelands (of one right round the world, the part nearest to the other). When those are too
+  // far apart to see together (the US and Iraq), the two states nearest to each other; if none are near, the one that isn't
+  // a power with a homeland elsewhere (Britain and Argentina: Argentina)
+  const twoLands = (as, bs) => {
+    const of = p => { const r = TM().rows.find(x => x.p === p); return r && mainLand(r); }, mid = b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], far = (a, b) => d3.geoDistance(mid(a), mid(b));
+    const L = [as, bs].map(g => g.map(p => ({ p, b: of(p) })).filter(x => x.b)); if (!L[0].length || !L[1].length) return [...L[0], ...L[1]].map(x => x.b);
+    let [a, b] = [L[0][0], L[1][0]];
+    if (far(a.b, b.b) > 1.35) for (const x of L[0]) for (const y of L[1]) if (far(x.b, y.b) < far(a.b, b.b)) [a, b] = [x, y];
+    const A = a.b, B = b.b; if (far(A, B) > 1.35) return [TM().homeOf(a.p) ? B : A];
+    const cut = (box, o) => {
+      if (box[1][0] - box[0][0] <= 70) return box;
+      const c = [(o[0][0] + o[1][0]) / 2, (o[0][1] + o[1][1]) / 2], x = Math.max(box[0][0], Math.min(box[1][0], c[0])), y = Math.max(box[0][1], Math.min(box[1][1], c[1]));
+      return [[Math.max(box[0][0], x - 15), Math.max(box[0][1], y - 8)], [Math.min(box[1][0], x + 15), Math.min(box[1][1], y + 8)]];
+    };
+    return [cut(A, B), cut(B, A)];
+  };
+  function lookAtStates(ps, home, two) {
     let w = 180, s = 90, e = -180, n = -90, any = false;
     let boxes = ps.flatMap(p => TM().rows.filter(r => r.p === p).map(r => (home ? mainLand(r) : r.b)));
-    if (home && boxes.length) {
+    if (two) boxes = twoLands(...two);
+    else if (home && boxes.length) {
       const size = b => b[1][0] - b[0][0], mid = b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], near = boxes.filter(b => size(b) <= 70), from = near[0];
       if (from) boxes = near.filter(b => d3.geoDistance(mid(from), mid(b)) < 0.8);
     }
@@ -122,7 +171,44 @@
     const foot = Math.max(60, m.canvas.getBoundingClientRect().bottom - $("tqBar").getBoundingClientRect().top + 6), side = Math.min(m.w, m.h), H = Math.max(90, m.h - foot - 8);
     const wide = Math.max(14 / cos, (e - w) * 1.35), high = Math.max(14, (n - s) * 1.35);
     const ppd = Math.max(side * 0.9 / 300, Math.min(m.w / (wide * cos * f), H / (high * f)));
-    m.lookAt((w + e) / 2, Math.max(-80, Math.min(80, mid - (foot - 8) / 2 / (ppd * f))), side * 0.9 / ppd, true);
+    m.lookAt((w + e) / 2, Math.max(-80, Math.min(80, mid - (m.mode === "flat" ? (foot - 8) / 2 / (ppd * f) : Math.min(tilt((foot - 8) / 2, ppd), Math.max(0, 65 - (n - s) / 2))))), side * 0.9 / ppd, true);
+  }
+  // how far the globe turns for a place to move up the screen by so many pixels
+  const tilt = (px, ppd) => Math.asin(Math.min(0.6, px * Math.PI / 180 / ppd)) * 180 / Math.PI;
+  // the world with Order them's pins. Its list covers half a phone's map, the globe's middle with it: so there the globe is
+  // drawn larger, turned to where most of the pins are, with that part in the space above the list
+  function lookAtPins() {
+    const m = TM().api.main, foot = m.canvas.getBoundingClientRect().bottom - $("tqBar").getBoundingClientRect().top + 6, side = Math.min(m.w, m.h), pins = q.right.filter(x => x.ll).map(x => x.ll);
+    if (foot < m.h * 0.35) return m.lookAt(15, 25, 300, true);
+    if (m.mode === "flat") return m.lookAt(15, -80, 300, true);
+    const R = Math.max(side * 0.6, m.h * 0.45), ppd = R * Math.PI / 180, near = lon => pins.filter(p => Math.abs(((p[0] - lon + 540) % 360) - 180) < 48);
+    const lon = d3.range(-180, 180, 10).map(l => [l, near(l).length - Math.abs(l - 15) / 1000]).reduce((a, b) => (b[1] > a[1] ? b : a))[0], seen = near(lon);
+    const lat = Math.max(5, Math.min(40, seen.length ? d3.mean(seen, p => p[1]) : 25));
+    m.lookAt(seen.length ? d3.mean(seen, p => p[0] + (p[0] - lon > 180 ? -360 : p[0] - lon < -180 ? 360 : 0)) : 15, lat - tilt(foot / 2, ppd), side * 0.9 / ppd, true);
+  }
+
+  // zoom to a place, in the middle of the map that the bar leaves free
+  function lookAtPlace(ll, span) {
+    const v = TM().api.main, bar = Math.max(60, v.canvas.getBoundingClientRect().bottom - $("tqBar").getBoundingClientRect().top + 6);
+    v.lookAt(ll[0], Math.max(-80, ll[1] - bar / 2 / v.h * span * (v.h / Math.min(v.w, v.h))), span, true);
+  }
+  // pins: the place asked about, or Order them's five (a letter each, then its year)
+  function pin(ctx, pt, main, dark, ll, text, small) {
+    const p = pt(ll); if (!p || p[0] < -4 || p[0] > main.w + 4) return;
+    const [x, y] = p; ctx.save();
+    ctx.beginPath(); ctx.arc(x, y, small ? 5 : 6, 0, 2 * Math.PI); ctx.fillStyle = "#d3352b"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.font = `700 ${small ? 13 : 14}px Barlow, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    const w = ctx.measureText(text).width / 2, tx = Math.max(w + 8, Math.min(main.w - w - 8, x)), ty = y - 18;
+    ctx.fillStyle = dark ? "rgba(11,20,23,.88)" : "rgba(255,255,255,.92)"; ctx.beginPath(); (ctx.roundRect || ctx.rect).call(ctx, tx - w - 6, ty - 10, 2 * w + 12, 20, 6); ctx.fill();
+    ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(text, tx, ty + 0.5); ctx.restore();
+  }
+  function draw(ctx, pt, main, dark) {
+    if (!q) return;
+    if (kind === "ruler" || (kind === "won" && q.ll)) pin(ctx, pt, main, dark, q.ll, done || !q.ask ? q.n : "Here");
+    if (kind === "order") {
+      if (q.at) { if (q.at.ll) pin(ctx, pt, main, dark, q.at.ll, said(q.at)); }
+      else for (const x of q.right) if (x.ll) pin(ctx, pt, main, dark, x.ll, done ? said(x) : q.letters.get(x), true);
+    }
   }
 
   // ---------- one question ----------
@@ -192,6 +278,22 @@
         document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => named(four[i] === q.n, four[i], b)));
       }
       lookAtStates(q.p);
+    } else if (kind === "ruler") {
+      const four = shuffle([q.a, ...shuffle(q.c.slice()).slice(0, 3)]);
+      setBar(`Who ruled <b>${esc(q.n)}</b>?`, T.fmtYear(q.y));
+      setButtons(four.map((n, i) => `<button class="chip tqc" type="button" data-i="${i}">${esc(n)}</button>`).join(""));
+      document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => ruled(four[i] === q.a, four[i])));
+      lookAtPlace(q.ll, 40);
+    } else if (kind === "won") {
+      q.flip = Math.random() < 0.5; // (which side is said first, and red)
+      const [i, j] = q.flip ? [1, 0] : [0, 1], dot = c => (q.p ? `<span class="tqdot" style="background:${c}"></span>` : "");
+      setBar(`<b>${esc(q.ask || q.n)}</b>`, `${q.d || T.fmtYear(q.y)} · who won?`);
+      setButtons([[i, RED], [j, BLUE]].map(([s, c]) => `<button class="chip tqc" type="button" data-w="${s}">${dot(c)}${esc(cap(q.s[s]))}</button>`).join("") + '<button class="chip tqc" type="button" data-w="-1">Neither side</button>');
+      document.querySelectorAll("#tqChoices .tqc").forEach(b => (b.onclick = () => winner(+b.dataset.w)));
+      if (q.p) lookAtStates(q.p.flat(), true, q.p); else lookAtPlace(q.ll, 40);
+    } else if (kind === "order") {
+      setBar("<b>Put these in order</b>", "Earliest at the top: drag them, or use the arrows.");
+      setButtons(""); rows(); lookAtPins();
     } else {
       const [, , from, to] = eraOf(cfg), v0 = T.valueOf(from), v1 = T.valueOf(to);
       const at = v => T.yearOf(v0 + (v1 - v0) * v / 1000), back = y => 1000 * (T.valueOf(y) - v0) / (v1 - v0);
@@ -212,6 +314,89 @@
       T.api.main.lookAt(15, 25, 300, true);
     }
   }
+  const cap = s => s[0].toUpperCase() + s.slice(1);
+  // an answer picked from a few: the right one goes green, a wrong one red, and they stay on show
+  function mark(isRight, isPicked) {
+    const all = [...$("tqChoices").querySelectorAll(".tqc")];
+    all.forEach(b => { b.disabled = true; if (isRight(b)) b.classList.add("right"); else if (isPicked(b)) b.classList.add("wrong"); });
+    return all.map(b => b.outerHTML).join("");
+  }
+  function ruled(right, said) {
+    if (done) return;
+    const kept = mark(b => b.textContent === q.a, b => b.textContent === said);
+    q.said = right ? "Right" : `You said ${said}`;
+    answered(right, `${right ? "Right" : "It was"}: ${q.full || q.a}. ${q.l}`, right ? 100 : 0);
+    $("tqChoices").insertAdjacentHTML("afterbegin", kept);
+  }
+  function winner(w) {
+    if (done) return;
+    const won = q.w === null ? -1 : q.w, right = w === won, kept = mark(b => +b.dataset.w === won, b => +b.dataset.w === w), who = won < 0 ? "Neither side won" : `${cap(q.s[won])} won`;
+    q.said = right ? "Right" : `You said ${w < 0 ? "neither side" : q.s[w]}`;
+    answered(right, `${right ? "Right: " + (won < 0 ? "neither side won" : `${q.s[won]} won`) : who}. ${q.ask ? `${/^(Norman|Spanish|Umayyad) conquest|^Battle|^Fall|^Siege|^Greek|^Wars/.test(q.n) ? "The " : ""}${q.n}. ` : ""}${q.l}`, right ? 100 : 0);
+    $("tqChoices").insertAdjacentHTML("afterbegin", kept);
+  }
+
+  // ---------- Order them ----------
+  // a thing's year in words
+  const said = x => `${x.u ? "about " : ""}${TM().fmtYear(x.y)}`;
+  // the five rows. Before the answer they move: dragged, or with the arrows. After it they're in the right order, with their
+  // years, and a tap shows each on the map of its time
+  function rows() {
+    const list = done ? q.right : q.now;
+    let ol = $("tqOrder");
+    if (!ol) {
+      setButtons(`<ol class="tqorder" id="tqOrder"></ol>${done ? "" : '<button class="chip on" type="button" id="tqCheck">Check</button>'}`);
+      ol = $("tqOrder"); if (!done) $("tqCheck").onclick = ordered;
+    }
+    ol.classList.toggle("done", done);
+    ol.innerHTML = list.map((x, i) => (done
+      ? `<li><button type="button" class="tqrow ${q.now[i] === x ? "right" : "wrong"}${q.at === x ? " on" : ""}" data-i="${i}"><b>${esc(x.d && x.t !== "battles" ? x.d : said(x))}</b><span>${esc(x.n)}</span><i aria-hidden="true">${q.now[i] === x ? "✓" : "✕"}</i><em class="tqsr">${q.now[i] === x ? "right place" : `you had it ${["first", "second", "third", "fourth", "last"][q.now.indexOf(x)]}`}</em></button></li>`
+      : `<li class="tqrow" data-i="${i}"><b class="tqlet">${q.letters.get(x)}</b><span>${esc(x.n)}</span><button type="button" class="tqmv" data-d="-1" aria-label="Move up: ${esc(x.n)}"${i ? "" : " disabled"}>▲</button><button type="button" class="tqmv" data-d="1" aria-label="Move down: ${esc(x.n)}"${i < 4 ? "" : " disabled"}>▼</button></li>`)).join("");
+    if (done) ol.querySelectorAll("button").forEach((b, i) => (b.onclick = () => showThing(q.at === q.right[i] ? null : q.right[i])));
+    else {
+      ol.querySelectorAll(".tqmv").forEach(b => (b.onclick = () => { const i = +b.closest("li").dataset.i, d = +b.dataset.d; move(i, i + d); const again = $("tqOrder").children[i + d].querySelector(`[data-d="${d}"]`); (again.disabled ? $("tqOrder").children[i + d].querySelector(".tqmv:not(:disabled)") : again).focus({ preventScroll: true }); }));
+      ol.onpointerdown = drag;
+    }
+  }
+  function move(i, j) { if (done || j < 0 || j > 4) return; q.now.splice(j, 0, ...q.now.splice(i, 1)); rows(); }
+  function drag(e) {
+    const li = e.target.closest("li"); if (!li || done || e.target.closest(".tqmv") || (e.button || 0) > 0) return;
+    e.preventDefault();
+    const ol = $("tqOrder"), all = [...ol.children], from = all.indexOf(li), tops = all.map(x => x.offsetTop), step = tops[1] - tops[0], y0 = e.clientY; let to = from;
+    li.classList.add("held"); try { li.setPointerCapture(e.pointerId); } catch (x) { /* (a made-up event) */ }
+    const go = ev => {
+      const dy = Math.max(tops[0] - tops[from], Math.min(tops[4] - tops[from], ev.clientY - y0));
+      li.style.transform = `translateY(${dy}px)`; to = Math.max(0, Math.min(4, Math.round(from + dy / step)));
+      all.forEach((x, i) => { if (x !== li) x.style.transform = i > from && i <= to ? `translateY(${-step}px)` : i < from && i >= to ? `translateY(${step}px)` : ""; });
+    };
+    const end = ev => {
+      li.removeEventListener("pointermove", go); li.removeEventListener("pointerup", end); li.removeEventListener("pointercancel", end);
+      if (!$("tqOrder") || done) return;
+      if (ev.type === "pointerup" && to !== from) move(from, to); else rows();
+    };
+    li.addEventListener("pointermove", go); li.addEventListener("pointerup", end); li.addEventListener("pointercancel", end);
+  }
+  function ordered() {
+    if (done) return;
+    let pairs = 0; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) if (q.now[i].y < q.now[j].y) pairs++;
+    const right = pairs === 10; q.said = right ? "All in order" : `${pairs} of 10 pairs in order`;
+    answered(right, `${right ? "All in order!" : `${q.said}.`} Tap one to see it on the map.`, pairs * 10);
+    keepRows();
+  }
+  // (the rows, above whatever buttons the bar has now)
+  function keepRows() { $("tqChoices").insertAdjacentHTML("afterbegin", '<ol class="tqorder" id="tqOrder"></ol>'); rows(); }
+  // one of the five on the map of its time (null: the world again, with all of them)
+  async function showThing(x) {
+    const was = q; q.at = x; rows();
+    await TM().setYear(x ? x.m || x.y : was.y);
+    if (q !== was || q.at !== x) return;
+    if (!x) lookAtPins();
+    else if (x.ll) lookAtPlace(x.ll, 40);
+    else if (x.p[1].length) lookAtStates(x.p.flat(), true, x.p);
+    else lookAtStates(x.p[0]);
+    TM().api.main.requestDraw();
+  }
+
   function named(right, said, btn) {
     if (done) return;
     const kept = $("tqChoices").querySelectorAll(".tqc");
@@ -264,7 +449,7 @@
     TM().api.main.requestDraw();
   }
   // a question in a few words, for the review
-  const titleOf = () => (kind === "find" || kind === "name" ? `${q.n}, ${TM().fmtYear(q.y)}` : kind === "foes" ? `${q.n.replace(/^the /, "The ")}, ${TM().fmtYear(q.y)}` : kind === "year" ? TM().fmtYear(q.y) : `${q.n}, ${TM().fmtYear(q.y)}`);
+  const titleOf = () => (kind === "find" || kind === "name" ? `${q.n}, ${TM().fmtYear(q.y)}` : kind === "foes" ? `${q.n.replace(/^the /, "The ")}, ${TM().fmtYear(q.y)}` : kind === "year" ? TM().fmtYear(q.y) : kind === "order" ? `${TM().fmtYear(q.right[0].y)} to ${TM().fmtYear(q.right[4].y)}` : `${q.n}, ${q.d || TM().fmtYear(q.y)}`);
   function reveal(gaveUp) {
     if (done) return;
     lookAtStates(q.pol);
@@ -319,6 +504,9 @@
       return i >= 0 && q.got.has(i) ? RED : i >= 0 && done ? AMBER : q.also.has(p) ? PINK : q.wrong.has(p) ? "#8a8f8d" : grey();
     }
     if (kind === "year") return !done && p === q.hint ? RED : undefined;
+    if (kind === "ruler") return done && q.p.includes(p) ? GREEN : undefined;
+    if (kind === "won") return q.p ? (q.p[q.flip ? 1 : 0].includes(p) ? RED : q.p[q.flip ? 0 : 1].includes(p) ? BLUE : grey()) : undefined;
+    if (kind === "order") return q.at && q.at.p ? (q.at.p[0].includes(p) ? (q.at.p[1].length ? RED : GREEN) : q.at.p[1].includes(p) ? BLUE : grey()) : undefined;
     if (kind === "find") {
       if (!done) return undefined; // (the map as it was, with no names)
       if (q.pol.includes(p)) return GREEN;
@@ -374,17 +562,21 @@
     $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts">${r.points}</b> ` : ""}${esc(r.note)}`;
     setButtons('<button class="chip" type="button" id="tqRevPrev" aria-label="The answer before">‹</button><button class="chip" type="button" id="tqRevList">All answers</button><button class="chip" type="button" id="tqRevNext" aria-label="The next answer">›</button>');
     $("tqRevPrev").onclick = () => reviewAt(reviewing - 1); $("tqRevNext").onclick = () => reviewAt(reviewing + 1); $("tqRevList").onclick = openReview;
+    if (kind === "order") { q.at = null; keepRows(); }
     if (kind === "year") TM().api.main.lookAt(15, 25, 300, true);
+    else if (kind === "order") lookAtPins();
+    else if (q.ll) lookAtPlace(q.ll, 40);
+    else if (kind === "won") lookAtStates(q.p.flat(), true, q.p);
     else lookAtStates(kind === "find" ? q.pol : kind === "name" ? q.p : kind === "foes" ? [q.p[0], ...q.f.map(f => f[0])] : [...q.a, ...q.b], kind === "foes");
     TM().api.main.requestDraw();
   }
 
   async function start(k, c = {}) {
-    kind = k; cfg = { era: "all", region: "world", answer: "pick", ...c }; qi = 0; good = 0; bad = 0; done = false; q = null; total = 0; results = []; reviewing = -1; isBest = null;
+    kind = k; cfg = { era: "all", region: "world", answer: "pick", what: "all", ...c }; qi = 0; good = 0; bad = 0; done = false; q = null; total = 0; results = []; reviewing = -1; isBest = null;
     rounds = SETUP[k] ? +cfg.rounds || SETUP[k].rounds[0] : ROUND[k];
     $("tqBar").hidden = false; $("tqReview").hidden = true;
     // (the names come on with the answer in the games with points: they say what's around it)
-    TM().setGame({ fill, tap, get names() { return pointed() && !!q && done; }, leave: () => { $("tqBar").hidden = $("tqReview").hidden = true; kind = null; } });
+    TM().setGame({ fill, tap, draw, get names() { return pointed() && !!q && done; }, leave: () => { $("tqBar").hidden = $("tqReview").hidden = true; kind = null; } });
     header(true);
     setBar("Loading…", "");
     setButtons("");
@@ -407,7 +599,7 @@
     return false;
   }
 
-  GG.TmGames = { start, stop, back, SETUP, TITLE, ERAS, MIN, async count(k, c) { await loadQuizzes(); return pool(k, c).length; }, yearPoints,
+  GG.TmGames = { start, stop, back, SETUP, TITLE, ERAS, MIN, async count(k, c) { await loadQuizzes(); return howMany(k, c); }, yearPoints,
     get state() { return { kind, qi, good, bad, done, q, total, rounds, results, reviewing }; }, tap: (ll, hits) => tap(ll, hits) };
   $("tqQuit").onclick = () => stop();
 })();

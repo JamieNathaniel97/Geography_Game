@@ -451,6 +451,7 @@
     // names (not in a game that asks for them, nor behind a story, which has its own): see "names" below
     if (!(game && !game.names) && !story) drawNames(ctx, pt, main, dark, flat, now);
     if (mark && !game && !story) drawMark(ctx, pt, main, dark);
+    if (game && game.draw) game.draw(ctx, pt, main, dark); // (a game's pins)
   }
   // how far a move has got, 0-1 (short ones evenly, so one runs into the next)
   const ease = (m, now) => { const x = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); return m.ms < 600 ? x : d3.easeCubicInOut(x); };
@@ -911,6 +912,7 @@
       return true;
     },
     setYear: (y, fromSlider, smooth) => setYear(y, fromSlider, smooth), preload: y => loadEra(eraFor(y)), drawNames: c => named && named(c), get year() { return year; }, get rows() { return rows; }, rowAt, rowsAt, yearOf, valueOf, fmtYear,
+    homeOf: p => { const h = HOMES.find(([re]) => re.test(strip(idx.polities[p].n))); return h ? h[1] : null; },
     get index() { return idx; }, get api() { return api; },
     // a game takes over the map (null gives it back): the slider is hidden while it plays
     setGame(g) {

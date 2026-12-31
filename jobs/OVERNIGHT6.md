@@ -126,6 +126,7 @@ The catalogue of every timeline is [Timelines.md](../Timelines.md). The plans fo
       **T5e** Name the empire, **T5g** Which year is it?, **T5h** Who ruled here?, **T5i** Who won?, **T5j** Order
       them, **T5k** Bigger empire?, **T5l** Free from whom?, **T5m** Empire capitals. Each has the usual setup, scoring,
       review cards and tests. Commit every 3.
+      Batch 1 (T5c, T5e, T5g) and batch 2 (T5h, T5i, T5j) are built, checked and committed, not live; T5k, T5l and T5m remain.
 
 ### Part 2: the rest of the world-features games (World_features_games.md)
 

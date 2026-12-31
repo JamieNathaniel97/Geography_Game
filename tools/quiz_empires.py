@@ -35,16 +35,16 @@ SKIP = {"macedonia", "italy-empire", "angevin", "france"}
 
 YEAR = {"ethiopia": 1900}  # (its year on the map, where the one of its largest land isn't there)
 
-# more to ask about: (its name in the question, the map's own name, the year, [other names], a line for after)
+# more to ask about: (its name in the question, the map's own name, the year, [other names], a line for after). Lines checked against each state's Wikipedia article, 31 December 2026.
 MORE = [
     ("Median Kingdom", "Median Kingdom", -600, ["Medes", "Median Empire", "Media"], "The Medes, an Iranian people, helped to destroy Assyria; Cyrus of Persia took their kingdom about 550 BC."),
     ("Scythia", "Scythia", -500, ["Scythians", "Scythian Kingdom"], "Nomad horsemen of the steppe north of the Black Sea."),
     ("Nanda Empire", "Nanda Empire", -326, ["Nandas", "Magadha"], "It ruled the Ganges plain from Pataliputra until Chandragupta Maurya overthrew it."),
     ("Greco-Bactrian Kingdom", "Greco-Bactrian Kingdom", -180, ["Bactria", "Greek Bactria", "Greco-Bactria"], "A Greek kingdom in Central Asia; its governor broke away from the Seleucids about 250 BC."),
     ("Hunnic Empire", "Hunnic Empire", 450, ["Huns", "Attila's empire"], "At its strongest under Attila; it broke up soon after he died in 453."),
-    ("Hephthalites", "Hephthalites", 500, ["White Huns", "Hephthalite Empire", "Hephthalite"], "Nomads who ruled Central Asia and fought Persia and Gupta India."),
+    ("Hephthalites", "Hephthalites", 500, ["White Huns", "Hephthalite Empire", "Hephthalite"], "Nomads who ruled Central Asia and fought Persia, whose king Peroz they killed in 484."),
     ("Visigothic Kingdom", "Visigothic Kingdom", 490, ["Visigoths", "Kingdom of Toulouse"], "Goths who settled in Gaul and then ruled Spain, until the Umayyad conquest of 711."),
-    ("Ostrogothic Kingdom", "Ostrogothic Kingdom", 520, ["Ostrogoths", "Kingdom of the Ostrogoths"], "Theodoric the Great ruled it from Ravenna; Justinian's armies destroyed it by 554."),
+    ("Ostrogothic Kingdom", "Ostrogothic Kingdom", 520, ["Ostrogoths", "Kingdom of the Ostrogoths"], "Theodoric the Great ruled it from Ravenna; Justinian's armies destroyed it by 553."),
     ("Avar Khaganate", "Avar Khaganate", 600, ["Avars", "Avar Empire"], "Nomads who ruled the Danube plain until Charlemagne's armies broke them in the 790s."),
     ("Sui dynasty", "Sui Dynasty", 610, ["China", "Sui China"], "It reunited China in 589 and built the Grand Canal."),
     ("Khazar Khaganate", "Khazaria", 760, ["Khazars", "Khazaria", "Khazar Empire"], "Traders between the Black Sea and the Caspian; its rulers are said to have taken up Judaism."),
@@ -59,7 +59,7 @@ MORE = [
     ("Novgorod Republic", "Novgorod Republic", 1400, ["Novgorod"], "A merchant republic in the north of Russia; Moscow took it in 1478."),
     ("Grand Duchy of Lithuania", "Grand Duchy of Lithuania", 1375, ["Lithuania"], "Then one of the largest states in Europe, and its last pagan one, until 1387."),
     ("Kalmar Union", "Kalmar Union", 1450, ["Denmark", "Union of Kalmar"], "Denmark, Norway and Sweden under one crown, from 1397 to 1523."),
-    ("Toungoo Empire", "Toungoo Dynasty", 1579, ["Toungoo dynasty", "Taungoo dynasty", "Taungoo Empire", "Burma"], "Bayinnaung made it the largest empire Southeast Asia had seen."),
+    ("Toungoo Empire", "Toungoo Dynasty", 1579, ["Toungoo dynasty", "Taungoo dynasty", "Taungoo Empire", "Burma"], "Under Bayinnaung it was probably the largest empire in Southeast Asia's history."),
     ("Saadi Sultanate", "Saadi Sultanate", 1595, ["Saadi dynasty", "Saadians", "Morocco"], "Morocco's sultans, who sent an army across the Sahara to take Timbuktu in 1591."),
     ("Dzungar Khanate", "Dzungar Khanate", 1700, ["Dzungars", "Zunghar Khanate", "Dzungaria"], "The last great nomad empire; Qing China destroyed it in the 1750s."),
     ("Afsharid Iran", "Afsharid Iran", 1744, ["Persia", "Iran", "Afsharid dynasty", "Afsharid Empire", "Nader Shah's empire"], "Nader Shah's empire: he sacked Delhi in 1739 and was murdered in 1747."),
@@ -71,5 +71,5 @@ MORE = [
     ("Confederate States of America", "Confederate States of America", 1861, ["Confederacy", "Confederate States", "the South", "CSA"], "Eleven slave states that left the United States and lost the Civil War."),
     ("Mahdist State", "Mahdist State", 1890, ["Mahdists", "Sudan", "Mahdiyya"], "The Mahdi's followers took Khartoum in 1885; an Anglo-Egyptian army beat them at Omdurman in 1898."),
     ("Siam", "Rattanakosin Kingdom", 1885, ["Thailand", "Rattanakosin Kingdom", "Kingdom of Siam"], "Between British Burma and French Indochina, it was never a colony."),
-    ("Denmark–Norway", "Denmark-Norway", 1700, ["Denmark", "Denmark and Norway"], "One kingdom until 1814, with Iceland and Greenland."),
+    ("Denmark–Norway", "Denmark-Norway", 1700, ["Denmark", "Denmark and Norway"], "Two kingdoms under one king until 1814, with Iceland and Greenland."),
 ]

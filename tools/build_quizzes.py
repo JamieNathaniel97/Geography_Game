@@ -3,11 +3,15 @@
   name   Name the empire: [{"n": name, "y": year, "p": [states], "r": [regions], "a": [names accepted], "l": a line for after}, ...]
   foes   Enemies of ...:  [{"n": the state, "y": year, "w": the war, "p": [states], "f": [[a state and its colonies], ...], "a": [also right], "r": [regions], "l": a line}, ...]
   years  Which year is it?: [[first year, last year, states on the map], ...], every stretch in which the map stays the same
+  ruler  Who ruled here?: [{"n": the place, "y": year, "ll": [lon, lat], "p": [the state there], "a": who, "c": [wrong answers to pick three from], "r": [region], "l": a line}, ...]
+  won    Who won?: [{"t": "wars" or "battles", "n": name, "ask": what the question calls it, if that's not its name, "y": year, "s": [side, side], "w": 0, 1 or null (neither), "p": [[states], [states]] or "ll", "r", "l"}, ...]
+  order  Order them: [{"t": "events", "wars", "battles" or "empires", "n": what happened, "y": year, "u": 1 if about, "ll" or "p": where, "m": the map's year if not y, "d": its years in words}, ...]
 
-States are numbers in data/history/index.json. The words are by hand: tools/quiz_empires.py, tools/quiz_enemies.py.
+States are numbers in data/history/index.json. The words are by hand: tools/quiz_empires.py, quiz_enemies.py, quiz_rulers.py, quiz_wins.py, quiz_events.py.
 Run after tools/build_history_map.py or build_empires.py:  python tools/build_quizzes.py      (a few seconds)
 """
 import json
+import math
 import pathlib
 import re
 import sys
@@ -16,6 +20,9 @@ import unicodedata
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import quiz_empires  # noqa: E402
 import quiz_enemies  # noqa: E402
+import quiz_events  # noqa: E402
+import quiz_rulers  # noqa: E402
+import quiz_wins  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -64,20 +71,14 @@ def arcs():
 
 
 def regions(ps, y):
-    import math
-
     import shapely
 
-    A, km = arcs(), {}
+    km = {}
     for r in rows(y):
         if r[0] not in ps:
             continue
         for poly in r[4]:
-            i, pts = 0, []
-            for d in poly[0]:
-                i += d
-                pts += (A[i] if i >= 0 else A[~i][::-1])[:-1]
-            g = shapely.make_valid(shapely.Polygon(pts))
+            g = shapely.make_valid(shapely.Polygon(outline(poly[0])))
             w, s, e, n = g.bounds
             step = max(0.3, max(e - w, n - s) / 40)
             got = {}
@@ -195,11 +196,126 @@ def years():
     return out
 
 
+# ---------- who ruled here ----------
+def outline(ring):
+    A, i, pts = arcs(), 0, []
+    for d in ring:
+        i += d
+        pts += (A[i] if i >= 0 else A[~i][::-1])[:-1]
+    return pts
+
+
+def holders(x, y, yr):
+    """The states whose land a point is on in a year"""
+    import shapely
+
+    out = set()
+    for r in rows(yr):
+        for poly in r[4]:
+            pts = outline(poly[0])
+            if min(a for a, _ in pts) <= x <= max(a for a, _ in pts) and min(b for _, b in pts) <= y <= max(b for _, b in pts):
+                if shapely.make_valid(shapely.Polygon(pts, [outline(h) for h in poly[1:]])).contains(shapely.Point(x, y)):
+                    out.add(P[r[0]]["n"])
+    return out
+
+
+# (in the choices, without the words that only fit one place: "Britain (the Palestine mandate)" would answer itself)
+short = lambda w: re.sub(r" \((?:the \w+ mandate|with Egypt|New Netherland|Indochina|the Grand Principality|the Dutch East Indies|the Danelaw|Norse kings)\)$", "", w)
+
+
+def rulers():
+    out, every = [], [(n, x, y, *q) for n, x, y, qs in quiz_rulers.RULERS for q in qs]
+    alike = lambda a, b: a == b or short(a) == short(b) or any(a in g and b in g for g in quiz_rulers.ALIKE)
+    for n, x, y, yr, who, pol, line in every:
+        assert pol in holders(x, y, yr), f"{n} {yr}: the map has {holders(x, y, yr)}, not {pol}"
+        assert len(line) <= 130, (len(line), line)
+        # wrong answers: who else has held it, the nearest in time first, then who held places near it about then
+        own = sorted((q for q in every if q[0] == n), key=lambda q: abs(q[3] - yr))
+        near = sorted((q for q in every if q[0] != n), key=lambda q: (region(q[1], q[2]) != region(x, y)) * 60 + abs(q[3] - yr) / 8 + math.hypot((q[1] - x) * math.cos(math.radians(y)), q[2] - y))
+        c = []
+        for k, q in enumerate([*own, *near]):
+            if len(c) == 6 or (k < len(own) and len(c) == 5):
+                continue
+            if q[5] != pol and not alike(q[4], who) and not any(alike(q[4], b) for b in c):
+                c.append(q[4])
+        assert len(c) >= 3, (n, yr, c)
+        out.append({"n": n, "y": yr, "ll": [x, y], "p": [BY_NAME[pol]], "a": short(who), "c": [short(w) for w in c], "r": [region(x, y)], "l": line, **({"full": who} if short(who) != who else {})})
+    return out
+
+
+# ---------- who won ----------
+bare = lambda n: re.sub(r" \([^)]*\d[^)]*\)$", "", n)  # ("Gothic War (535–554)": the years are shown beside it)
+
+
+def wins():
+    out = []
+    W, S, B = {w["id"]: w for w in load("wars.json")}, {w["id"]: w for w in load("history/war-sides.json")["wars"]}, {b["id"]: b for b in load("battles.json")}
+    assert not set(quiz_wins.ASK) - set(quiz_wins.WARS) - set(quiz_wins.BATTLES) and not set(quiz_wins.SIDES) - set(quiz_wins.WARS)
+    for i, (a, b) in quiz_wins.WARS.items():
+        w = W[i]
+        if i in quiz_wins.SIDES:
+            y, *names = quiz_wins.SIDES[i]
+            sides = [[BY_NAME[n] for n in g] for g in names]
+        else:
+            y, sides = S[i]["y"], [S[i]["a"], S[i]["b"]]
+        here = alive(y)
+        assert i not in quiz_wins.SIDES or all(p in here for g in sides for p in g), (i, y, [P[p]["n"] for g in sides for p in g if p not in here])
+        sides = [[p for p in g if p in here] for g in sides]
+        assert all(sides), (i, y, sides)
+        both = sorted({r for g in sides for r in regions([g[0]], y)})
+        out.append({"t": "wars", "n": bare(w["name"]), "y": y, "d": span(w["start"], w["end"]), "s": [a, b], "w": {"a": 0, "b": 1, "draw": None}[w["win"]], "p": sides, "r": both, "l": w["changed"],
+                    **({"ask": quiz_wins.ASK[i]} if i in quiz_wins.ASK else {})})
+    for i, (a, b, w, line) in quiz_wins.BATTLES.items():
+        x = B[i]
+        out.append({"t": "battles", "n": x["name"], "y": x["year"], "s": [a, b], "w": w, "ll": x["ll"], "r": [region(*x["ll"])], "l": line, **({"ask": quiz_wins.ASK[i]} if i in quiz_wins.ASK else {})})
+    return out
+
+
+# ---------- order them ----------
+def span(a, b):
+    """1914–1918, 264–241 BC, 27 BC – AD 476"""
+    if a == b:
+        return year(a)
+    if a < 0 and b < 0:
+        return f"{-a}–{-b} BC"
+    return f"{year(a)} – {year(b)}" if a < 0 else f"{'AD ' if a < 1000 else ''}{a}–{b}"
+
+
+def order():
+    out = []
+    for n, y, lat, lon, _ in quiz_events.EVENTS:
+        about = isinstance(y, str)
+        out.append({"t": "events", "n": n, "y": int(y.split()[1]) if about else y, "ll": [lon, lat], **({"u": 1} if about else {})})
+    W = {w["id"]: w for w in load("wars.json")}
+    for i, q in zip(quiz_wins.WARS, wins()):
+        w = W[i]
+        if re.search(r"\d", w["name"]) and not i.startswith("gothic"):
+            continue  # (several wars of one name: Russo-Turkish, Russo-Persian...)
+        n = q["n"]
+        n = {"War in Afghanistan": "US-led war in Afghanistan"}.get(n, n)
+        n = ("" if re.match(r"\w+'s |Wars of Alex", n) else "The ") + n + (" begin" if re.search(r"\b[Ww]ars\b", n) else " begins")
+        out.append({"t": "wars", "n": n, "y": w["start"], "p": q["p"], "m": q["y"], "d": q["d"]})
+    B = {b["id"]: b for b in load("battles.json")}
+    for i in quiz_wins.BATTLES:
+        b = B[i]
+        out.append({"t": "battles", "n": ("" if b["name"].startswith("Normandy") else "The ") + b["name"], "y": b["year"], "ll": b["ll"]})
+    E = {e["id"]: e for e in load("empires.json")}
+    for i, n in quiz_events.EMPIRES.items():
+        e = E[i]
+        y = next(y for y in range(e["years"][0], e["years"][1] + 1) if y and set(e["pol"]) & alive(y))
+        top = (e.get("peak") or [0, None])[1]
+        y = top if top and set(e["pol"]) & alive(top) else y
+        out.append({"t": "empires", "n": n + " begins", "y": e["years"][0], "p": [[p for p in e["pol"] if p in alive(y)], []], "m": y, "d": span(*e["years"])})
+    assert len({q["n"] for q in out}) == len(out), [q["n"] for q in out if sum(q["n"] == o["n"] for o in out) > 1]
+    assert max(len(q["n"]) for q in out) <= 50, [q["n"] for q in out if len(q["n"]) > 50]
+    return out
+
+
 def main():
-    d = {"name": names(), "foes": foes(), "years": years()}
+    d = {"name": names(), "foes": foes(), "years": years(), "ruler": rulers(), "won": wins(), "order": order()}
     (DATA / "quizzes.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print({k: len(v) for k, v in d.items()}, f"{(DATA / 'quizzes.json').stat().st_size / 1000:.0f} KB")
-    for k in ("name", "foes"):
+    for k in ("name", "foes", "ruler", "won"):
         n = {}
         for q in d[k]:
             for r in q["r"]:

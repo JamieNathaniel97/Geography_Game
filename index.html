@@ -382,10 +382,13 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <div class="mlist">
           <button type="button" class="mrow" id="tgFind"><span><b>Find the empire<span class="beta">New</span></b><small>An empire comes up: tap it on the map of its time</small></span><i>›</i></button>
           <button type="button" class="mrow" data-tq="name"><span><b>Name the empire<span class="beta">New</span></b><small>An empire is coloured in: which one is it?</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="ruler"><span><b>Who ruled here?<span class="beta">New</span></b><small>A place and a year: who held it then?</small></span><i>›</i></button>
           <button type="button" class="mrow" data-tq="year"><span><b>Which year is it?<span class="beta">New</span></b><small>A map with no names: guess its year</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgWar"><span><b>Who's at war?<span class="beta">New</span></b><small>Two states at war: which war was it?</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgSides"><span><b>Pick the sides<span class="beta">New</span></b><small>A war comes up: colour in each side</small></span><i>›</i></button>
           <button type="button" class="mrow" data-tq="foes"><span><b>Enemies of…<span class="beta">New</span></b><small>Tap everyone a state was at war with</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="won"><span><b>Who won?<span class="beta">New</span></b><small>Wars and battles: which side came out on top?</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="order"><span><b>Order them<span class="beta">New</span></b><small>Put five events, wars or empires in order of time</small></span><i>›</i></button>
           <button type="button" class="mrow" id="hcOpen"><span><b>Countries of 1914, 1938, 1960<span class="beta">New</span></b><small>The world's countries as they were then</small></span><i>›</i></button>
         </div>
         <div class="sectionlabel">People, battles and shipwrecks</div>
@@ -460,6 +463,7 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         <p class="hint2" id="tqpHint"></p>
         <div class="field" id="tqpAnswerField"><span class="label">Answer</span>
           <div class="seg" id="tqpAnswer"><button data-v="pick" class="on" type="button">Choose from 4</button><button data-v="type" type="button">Type the name</button></div></div>
+        <div class="field" id="tqpWhatField"><span class="label">What</span><div class="seg wrap" id="tqpWhat" style="grid-template-columns: repeat(3, 1fr)"></div></div>
         <div class="field"><span class="label">Rounds</span><div class="seg" id="tqpRounds"></div></div>
         <div class="field"><span class="label">Era</span><div class="seg wrap" id="tqpEra" style="grid-template-columns: repeat(3, 1fr)"></div></div>
         <div class="field" id="tqpRegionField"><span class="label">Region</span>

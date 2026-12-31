@@ -3387,36 +3387,38 @@
   }
   // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
   for (const [id, k] of [["tgFind", "find"], ["tgWar", "war"], ["tgSides", "sides"]]) $(id).onclick = async () => { await openTimeMachine(); if (GG.TimeMachine.active()) GG.TmGames.start(k); };
-  // and the ones with settings first (GG.TmGames.SETUP): Enemies of..., Name the empire, Which year is it?
+  // and the ones with settings first (GG.TmGames.SETUP): Enemies of..., Name the empire, Which year is it?, Who ruled here?, Who won?, Order them
   let tqKind = null;
-  const tqOf = k => ({ era: "all", region: "world", answer: "pick", rounds: String(GG.TmGames.SETUP[k].rounds[0]), ...((prefs.tq || {})[k] || {}) });
+  const tqOf = k => ({ era: "all", region: "world", answer: "pick", what: "all", rounds: String(GG.TmGames.SETUP[k].rounds[0]), ...((prefs.tq || {})[k] || {}) });
   async function showTqPanel(k, change) {
     $("tqPanel").hidden = !k; showMoreList(!k); tqKind = k;
     $("moreTitle").textContent = k ? GG.TmGames.TITLE[k] : "More games";
     if (!k) return;
     const G = GG.TmGames, U = G.SETUP[k];
     if (change) savePrefs({ tq: { ...(prefs.tq || {}), [k]: { ...tqOf(k), ...change } } });
-    $("tqpHint").textContent = U.hint; $("tqpAnswerField").hidden = !U.answer; $("tqpRegionField").hidden = !U.region;
+    $("tqpHint").textContent = U.hint; $("tqpAnswerField").hidden = !U.answer; $("tqpRegionField").hidden = !U.region; $("tqpWhatField").hidden = !U.what;
     if (!change) {
       $("tqpRounds").innerHTML = U.rounds.map(n => `<button data-v="${n}" type="button">${n}</button>`).join("");
+      $("tqpWhat").innerHTML = (U.what || []).map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join("");
       $("tqpEra").innerHTML = G.ERAS.map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join("");
     }
-    const c = tqOf(k), shown = () => { segSelect($("tqpAnswer"), c.answer); segSelect($("tqpRounds"), c.rounds); segSelect($("tqpEra"), c.era); segSelect($("tqpRegion"), c.region); };
+    const c = tqOf(k), shown = () => { segSelect($("tqpAnswer"), c.answer); segSelect($("tqpRounds"), c.rounds); segSelect($("tqpEra"), c.era); segSelect($("tqpRegion"), c.region); segSelect($("tqpWhat"), c.what); };
     shown();
     try {
       // the choices that would give too few questions are greyed out
       const n = await G.count(k, c), few = async over => (await G.count(k, { ...c, ...over })) < G.MIN;
       for (const b of $("tqpEra").children) b.disabled = await few({ era: b.dataset.v });
       for (const b of $("tqpRegion").children) b.disabled = await few({ region: b.dataset.v });
+      for (const b of $("tqpWhat").children) b.disabled = await few({ what: b.dataset.v });
       if (tqKind !== k) return;
       const all = U.rounds.filter(r => r <= n); // (the first length with more than there are plays them all)
       [...$("tqpRounds").children].forEach((b, i) => { b.disabled = i > all.length; });
       $("tqpStart").disabled = n < G.MIN;
-      $("tqpHint").textContent = `${U.hint}${k === "year" ? "" : ` (${n} to choose from)`}`;
+      $("tqpHint").textContent = `${U.hint}${k === "year" || k === "order" ? "" : ` (${n} to choose from)`}`;
     } catch (e) { $("tqpHint").textContent = `${U.hint} Its questions didn't load: check your connection.`; }
   }
   document.querySelectorAll("#tabMore [data-tq]").forEach(b => { b.onclick = () => showTqPanel(b.dataset.tq); });
-  [["tqpAnswer", "answer"], ["tqpRounds", "rounds"], ["tqpEra", "era"], ["tqpRegion", "region"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
+  [["tqpAnswer", "answer"], ["tqpRounds", "rounds"], ["tqpEra", "era"], ["tqpRegion", "region"], ["tqpWhat", "what"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
     const b = e.target.closest("button"); if (b && !b.disabled) showTqPanel(tqKind, { [key]: b.dataset.v });
   }));
   $("tqpStart").onclick = async () => {
