@@ -3872,7 +3872,7 @@ the device, and a review at the end: every answer in a list, and each one on the
 Decisions to check:
 
 1. **Enemies of…** has 59 questions written by hand (`tools/quiz_enemies.py`), not made from the wars' two sides: states on opposite sides weren't always at war with each other. A small or arguable
-   enemy is accepted if tapped, but not asked for and not counted. A wrong tap costs 10 points. A colony counts as its ruler.
+   enemy is accepted if tapped, but not asked for and not counted. **Not yet checked against sources**, nor are the lines for the 35 added empires (`tools/quiz_empires.py`). A wrong tap costs 10 points. A colony counts as its ruler.
 2. The Korean War question is set in 1953, as the map draws occupied Japan (until 1952) with the United States.
 3. **Name the empire** has 133: 98 featured empires and 35 more. Left out: Macedon and the Angevin, Italian and French empires (too like another, or badly drawn), and six the map has no land for (Benin, Comanchería, Great Zimbabwe, Hawaii, Tiwanaku, Wari). Typing accepts the names people use
    (Rome, Persia, USSR, Iroquois) and one typo.

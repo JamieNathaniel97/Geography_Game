@@ -1,7 +1,7 @@
 """Enemies of ... (Empires_and_wars.md, T5c): who a state was at war with in a year, for the time machine's quiz.
 
 By hand, state by state, and not from the wars' two sides (data/history/war-sides.json): two states on opposite sides weren't always at war with each other (Bulgaria and the
-United States in 1918, Britain and Austria in 1757). Checked against English Wikipedia's articles on each war and its declarations of war (December 2026).
+United States in 1918, Britain and Austria in 1757). Written from general knowledge (31 December 2026): NOT yet checked against sources.
 
 Each: (the state asked about, year, the war or wars, [its enemies], [also right if tapped, but not asked for: small or arguable parts], a line for after). The names are the time machine's own
 (data/history/index.json); tools/build_quizzes.py stops if one isn't on the map in that year. A colony counts as its ruler.
