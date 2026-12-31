@@ -11,9 +11,8 @@
     zone(line, back...)     the land on one side of a front line: the line's towns, then the corners behind it
     curve(line)             a smooth line through all its towns
 
-A front line is never drawn apart from the land: it is the edge of the finished pieces, point for point, where the two sides' areas meet (drawn()), so the two can't disagree. The keyframes (the towns each line
-ran by, on its date) are in each war's own file; tools/war_fronts.geojson has every line that came of them, one feature per war and date (written by
-tools/build_timelines.py)."""
+No line is drawn along a front: the colours show it (the user, 2026-12-31). fronts() is only for the builder's check that a battle shown is near the front of its date.
+The keyframes (the towns each line ran by, on its date) are in each war's own file."""
 import functools
 import json
 
@@ -143,6 +142,36 @@ def snapped(g, today=True):
     return tlkit.union(*out)
 
 
+def tidied(A, r=0.045, big=0.04):
+    """A hand-drawn area cuts bits off a coast or a border: a spit, a strip, a corner on the wrong side of a lagoon. Every such thin bit (under 2r wide) or
+    scrap that touches another side's land goes to that side, where one of the two is land that was taken."""
+    A = dict(A)
+    parts = lambda g: [p for p in getattr(g, "geoms", [g]) if p.geom_type == "Polygon"]
+    for _ in range(2):
+        moves = []
+        for k, g in A.items():
+            core = g.buffer(-r)
+            core = shapely.union_all([p for p in parts(core.buffer(r * 1.1)) if p.area > 0.02])  # (a small place all of its own stays, below)
+            if core.is_empty:
+                continue
+            for p in parts(g.difference(core)):
+                if not 0.0003 < p.area < big:
+                    continue
+                near = p.buffer(0.004)
+                own = near.intersection(core).area
+                best = max(((near.intersection(h).area, j) for j, h in A.items() if j != k and (j.endswith("o") or k.endswith("o")) and near.intersects(h)), default=(0, None))
+                if best[0] > 0.0001 and best[0] > 0.3 * own:
+                    moves.append((k, best[1], p))
+        if not moves:
+            break
+        for k, j, p in moves:
+            q = both(p.buffer(0.0005), A[k])
+            A[k] = cut(A[k], q)
+            A[j] = tlkit.union(A[j], q)
+    fine = lambda g: tlkit.polygonal(shapely.set_precision(tlkit.polygonal(g.buffer(0.0008, join_style="mitre").buffer(-0.0016, join_style="mitre").buffer(0.0008, join_style="mitre")), 0.001))
+    return {k: fine(g) for k, g in A.items() if not g.is_empty}  # (without the hairs that the cuts leave, which the 0.01 grid can't take)
+
+
 class War:
     def __init__(self, others=None, **sides):
         self.sides, self.H = list(sides), {}
@@ -199,7 +228,7 @@ class War:
             q = g if done is None else cut(g, done)
             if not q.is_empty:
                 out[o] = tlkit.union(out[o], q) if o in out else q
-        return out
+        return tidied(out) if held else out
 
     def pieces(self, times, **k):
         return cells([(t, self.at(t)) for t in times], self.H, **{"tol": 0.02, "tiny": 0.05, "clip": "50", **k})

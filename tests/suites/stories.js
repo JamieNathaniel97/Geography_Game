@@ -267,47 +267,14 @@ T.run(async () => {
     hundredyearswar: [[1360.8, [0.6, 45.5], "The King of England"], [1380.0, [0.6, 45.5], "The King of France"], [1429.35, [0.2, 49.0], "The King of England"], [1453.95, [0.2, 49.0], "The King of France"]],
     warsoftheroses: [[1455.39, [-1.8, 52.4], "House of Lancaster, then Tudor"], [1461.24, [-1.8, 52.4], "House of York"], [1485.64, [-0.6, 52.9], "House of Lancaster, then Tudor"]],
   };
-  // the wars' front lines (T7): in the file at some moment, with an entry in the key then, and none where there is none; and the war itself is in the app's list
+  // the wars (T7): each is in the app's list. The colours show the front; no line is drawn along it (the user, 2026-12-31)
   const wars = items.filter(i => i.war);
   if (wars.length) {
     const known = new Set((await (await fetch("data/wars.json")).json()).map(w => w.id));
     T.check("wars: each war story's war is one of the app's", wars.every(i => known.has(i.war)), wars.filter(i => !known.has(i.war)).map(i => i.id).join(", "));
     for (const it of wars) {
-      await TL.story.start(it.id, { play: false });
-      const S = TL.story, D = S.data, bad = [], on = D.stops.filter(s => (D.fronts || []).some(([a, b]) => a <= s.y && s.y < b)).length;
-      for (let i = 0; i < D.stops.length; i++) {
-        const y = D.stops[i].y, want = (D.fronts || []).some(([a, b]) => a <= y && y < b);
-        S.go(i, "jump"); await T.until(() => S.shown === i, 5000);
-        if ($("stLegend").textContent.includes("Front line") !== want) bad.push(y);
-      }
-      T.check(`${it.id}: the key names the front line where there is one (${on} of ${D.stops.length} moments)`, !bad.length, bad.join(", "));
-      // …and each line is where two sides' colours meet, point for point (in steps of 0.02 degrees; the Pacific war also has the limit of Japan's reach, at sea)
-      const keyAt = (held, y) => { const h = held.find(([a, b]) => a <= y && (b === null || y < b)); return h && h[2]; }, G = 50, off = [];
-      const cells = D.pieces.map(({ f }) => {
-        const C = new Set(), g = f.geometry;
-        for (const r of (g.type === "Polygon" ? [g.coordinates] : g.coordinates).flat()) for (let k = 1; k < r.length; k++) {
-          const [ax, ay] = r[k - 1], [bx, by] = r[k], n = Math.max(1, Math.ceil(Math.hypot(bx - ax, by - ay) * G));
-          for (let j = 0; j <= n; j++) C.add(Math.round((ax + (bx - ax) * j / n) * G) * 1e5 + Math.round((ay + (by - ay) * j / n) * G));
-        }
-        return [f.properties.held, C];
-      });
-      let count = 0;
-      for (const { y } of D.stops) {
-        const now = cells.map(([held, C]) => [keyAt(held, y), C]).filter(([k]) => k);
-        for (const [a, b, q] of D.fronts || []) if (a <= y && y < b) {
-          let x = 0, v = 0, out = 0, n = 0;
-          for (let i = 0; i < q.length; i += 2) {
-            x += q[i]; v += q[i + 1]; n++;
-            const X = Math.round(x / 100 * G), Y = Math.round(v / 100 * G), near = new Set();
-            for (const [k, C] of now) if (!near.has(k)) for (let dx = -1; dx < 2; dx++) for (let dy = -1; dy < 2; dy++) if (C.has((X + dx) * 1e5 + Y + dy)) near.add(k);
-            if (near.size < 2) out++;
-          }
-          count += n;
-          if (out && !(it.id === "ww2pacific" && out > 0.9 * n)) off.push(`${y} by ${x / 100},${v / 100}: ${out} of ${n}`);
-        }
-      }
-      if (count) T.check(`${it.id}: the front lines run where two sides' colours meet (${count} points)`, !off.length, off.slice(0, 4).join("; "));
-      S.stop(); await T.W(200);
+      const D = await (await fetch(`data/timelines/${it.id}.json`)).json();
+      T.check(`${it.id}: no line along the front, only the colours`, !D.fronts);
     }
   }
   for (const id of Object.keys(WORLD).filter(k => items.some(i => i.id === k))) {

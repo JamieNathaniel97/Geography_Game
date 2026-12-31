@@ -17,7 +17,7 @@ KIND, MAP, GROUP, SUBJECTS, WAR = "story", "world", "war", [], "greco-persian"
 MIN, MAX = -499, -447
 CREDIT = "Borders: Cliopatria (CC BY 4.0) and the app's world map; front lines by hand, approximate."
 NOTE = "Borders and front lines are approximate."
-OFF_FRONT = {"Marathon", "Salamis", "Mycale", "Plataea", "Miletus", "Sardis", "Athens"}
+OFF_FRONT = {"Thermopylae", "Marathon", "Salamis", "Mycale", "Plataea", "Miletus", "Sardis", "Athens"}
 
 W = War(p={"n": "Persian Empire", "by": "Persia", "col": "#c98f3f", "note": "The largest empire the world had seen, from the Aegean Sea to India, ruled by a king of kings: Darius I until 486 BC, then Xerxes I."},
         g={"n": "Greek cities at war with Persia", "short": "Greeks at war with Persia", "col": "#4a78c8", "taken": False, "note": "Each city was a state of its own. In 480 BC about 31 of some 700 fought: above all Sparta, on land, and Athens, at sea."},

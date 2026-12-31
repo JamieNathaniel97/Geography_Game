@@ -232,6 +232,8 @@ def build(tid):
                 pieces, more = isles.split(pieces, m.ISLES, [s["y"] for s in d["stops"]], d["holders"])
                 ISLANDS = {**more, **ISLANDS}
             pieces = storycoast.reach(pieces, ISLANDS, getattr(m, "STRIPS", False), parts=True, nd=getattr(m, "ND", 2))[0] if pieces else []
+            if pieces and hasattr(m, "war"):
+                pieces = storycoast.settled(pieces)
             pieces = storycoast.apart(pieces, d["stops"], [{**f, "properties": {"held": m.ISO[f["id"]]}} for f in world() if f["id"] in m.ISO] if hasattr(m, "ISO") else ())
             for s, b in zip(d["stops"], (m.BRIEFS.strip().split("\n") if hasattr(m, "BRIEFS") else BRIEFS.get(tid, [])), strict=True):
                 s["b"] = b
@@ -245,7 +247,7 @@ def build(tid):
             if hasattr(m, "war"):
                 m.war().drawn = [(f["properties"]["held"], shapely.geometry.shape(f["geometry"])) for f in pieces]
             d["fronts"] = m.FRONTS() if callable(m.FRONTS) else m.FRONTS
-        if hasattr(m, "WAR"):
+        if isinstance(getattr(m, "WAR", None), str):  # (South Africa's WAR is a date)
             d["war"] = m.WAR
         if hasattr(m, "POL"):
             d["pol"] = [list(p) for p in m.POL]
@@ -258,10 +260,7 @@ def build(tid):
     if d["kind"] == "story":
         story_months.put(tid, d["stops"])
     check(m, d)
-    if getattr(m, "NO_LINES", False):  # (a war story whose colours show the front by themselves)
-        d.pop("fronts", None)
-    if d.get("fronts"):
-        d["fronts"] = warstory.pack(d["fronts"])
+    d.pop("fronts", None)  # (only for the check above: on the map the colours show the front by themselves; the user, 2026-12-31)
     return d
 
 
@@ -296,19 +295,6 @@ def write_index():
     print(f"wrote data/timelines/index.json: {len(items)} timelines and stories")
 
 
-def write_fronts():
-    """tools/war_fronts.geojson: every war story's front lines, one feature per war and date"""
-    out = []
-    for p in sorted(OUT.glob("*.json")):
-        d = json.loads(p.read_text(encoding="utf8")) if p.name != "index.json" else {}
-        by = {}
-        for a, b, line in warstory.unpack(d.get("fronts", [])):
-            by.setdefault((a, b), []).append(line)
-        out += [{"type": "Feature", "properties": {"story": d["id"], "war": d.get("war"), "from": a, "to": b}, "geometry": {"type": "MultiLineString", "coordinates": L}} for (a, b), L in sorted(by.items())]
-    if out:
-        (ROOT / "tools" / "war_fronts.geojson").write_text('{"type":"FeatureCollection","features":[\n' + ",\n".join(json.dumps(f, separators=(",", ":")) for f in out) + "\n]}\n", encoding="utf8")
-
-
 def main(ids):
     if not ids:
         ids = sorted(p.stem for p in MODS.glob("*.py") if not p.stem.startswith("_"))
@@ -322,7 +308,6 @@ def main(ids):
                 bad.append(jobs[f])
                 print(f"NOT BUILT: {jobs[f]}: {e!r}", flush=True)
     write_index()
-    write_fronts()
     if bad:
         raise SystemExit(f"not built: {' '.join(sorted(bad))}")
 

@@ -267,6 +267,80 @@ def apart(feats, stops, others=(), most=40):
     return out
 
 
+def settled(feats, r=0.03):
+    """A war's pieces as they show on the detailed land, tidied where two sides meet at the coast (warstory's stories only). Carried out to sea, two pieces may
+    cover the same bit of shore: it goes to the one with more of the land round it. And a scrap of one side's shore stuck to the other's land (a spit, a
+    lagoon's edge, the end of an island) goes to that other side. Only between pieces that are on the map together with different holders."""
+    P10, _ = ne10()
+    tree = shapely.STRtree(P10)
+    G = [tlkit.polygonal(shapely.make_valid(shape(f["geometry"]))) for f in feats]
+    held = [[(h[0], 9999 if h[1] is None else h[1], h[2]) for h in f["properties"]["held"]] for f in feats]
+    clash = functools.cache(lambda n, m: any(a0 < b1 and b0 < a1 and a != b for a0, a1, a in held[n] for b0, b1, b in held[m]))
+    covers = functools.cache(lambda m, n: all(any(b0 <= a0 and a1 <= b1 for b0, b1 in years(m)) for a0, a1 in years(n)))
+
+    def years(m):  # (when a piece is on the map, one span after another joined up)
+        out = []
+        for a, b, _ in sorted(held[m]):
+            if out and a <= out[-1][1]:
+                out[-1][1] = max(b, out[-1][1])
+            else:
+                out.append([a, b])
+        return out
+    b = shapely.total_bounds(np.array(G, dtype=object))
+    land = [q for k in tree.query(shapely.box(*b), predicate="intersects") for q in polys(shapely.clip_by_rect(P10[int(k)], *b))]
+    land = shapely.union_all(np.array(land, dtype=object))  # (neighbours' borders gone: only the coast is left)
+    land = np.array([q for g in polys(land) for q in polys(g)], dtype=object)
+    ltree, coast = shapely.STRtree(land), shapely.union_all(shapely.boundary(land))
+    shapely.prepare(coast)
+    on_land = lambda g: tlkit.polygonal(shapely.union_all([shapely.intersection(land[int(k)], g) for k in ltree.query(g, predicate="intersects")]))
+    changed = set()
+    for n in range(len(G)):
+        for m in range(n + 1, len(G)):
+            if not clash(n, m) or not shapely.intersects(G[n], G[m]):
+                continue
+            for o in polys(tlkit.polygonal(shapely.intersection(G[n], G[m]))):
+                if o.area < 1e-6:
+                    continue
+                hood = shapely.buffer(o, 0.1, quad_segs=2)
+                here = on_land(hood)
+                size = {k: shapely.intersection(G[k], here if here.area else hood).area for k in (n, m)}
+                loser = min(size, key=size.get)
+                G[loser] = tlkit.polygonal(shapely.difference(G[loser], o))
+                changed.add(loser)
+    for _ in range(2):
+        moves = []
+        shown = [on_land(g) for g in G]
+        gtree = shapely.STRtree(np.array(shown, dtype=object))
+        for n, g in enumerate(shown):
+            core = shapely.union_all([p for p in polys(tlkit.polygonal(shapely.buffer(shapely.buffer(g, -r), r * 1.1))) if p.area > 0.02])
+            if core.is_empty:
+                continue
+            for p in polys(tlkit.polygonal(shapely.difference(g, core))):
+                if not 1e-4 < p.area < 0.04 or shapely.intersection(p.boundary, shapely.buffer(shapely.clip_by_rect(coast, *shapely.buffer(p, 0.02).bounds), 0.003)).length < 0.25 * p.length:
+                    continue
+                near = shapely.buffer(p, 0.03 if p.area < 0.003 and not shapely.dwithin(p, core, 0.03) else 0.006, quad_segs=2)  # (an islet just off the other side's shore too)
+                own = shapely.intersection(near, core).area
+                best = max(((shapely.intersection(near, shown[m]).area, int(m)) for m in gtree.query(near, predicate="intersects") if m != n and clash(n, int(m)) and covers(int(m), n)), default=(0, None))
+                if best[0] > 5e-5 and best[0] > 0.4 * own:
+                    moves.append((n, best[1], shapely.difference(shapely.buffer(p, 0.03, quad_segs=2), core)))
+        if not moves:
+            break
+        for n, m, p in moves:
+            q = tlkit.polygonal(shapely.intersection(p, G[n]))
+            G[n] = tlkit.polygonal(shapely.difference(G[n], q))
+            G[m] = tlkit.polygonal(shapely.union(G[m], shapely.buffer(q, 0.002, quad_segs=1)))
+            changed |= {n, m}
+    out = []
+    for n, f in enumerate(feats):
+        if n in changed:
+            g = shapely.MultiPolygon([p for p in polys(tlkit.polygonal(shapely.set_precision(G[n], 0.01))) if p.area > 2e-4])
+            if g.is_empty:
+                continue
+            f = {**f, "geometry": tlkit.rounded(shapely.orient_polygons(g, exterior_cw=True), 2)}
+        out.append(f)
+    return out
+
+
 def reach(feats, islands=None, tidy=False, parts=False, nd=2):
     """The features, each carried out to sea; and what became of the bigger islands: [(km2, (lon, lat), piece ids)].
     nd: the grid, 10^-nd degrees (a story's ND)"""

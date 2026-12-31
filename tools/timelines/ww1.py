@@ -277,9 +277,6 @@ def pieces():
     return war().pieces(MOMENTS)
 
 
-NO_LINES = True  # (on trial, 2026-12-31: the colours alone show the front)
-
-
 def FRONTS():
     t = [y for y in MOMENTS if 1914.6 < y < 1918.9]
     aegean = tlkit.box(24.2, 34, 30, 41.6)  # (Greek islands and the Turkish coast face each other there: no front line)

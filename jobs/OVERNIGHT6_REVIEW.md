@@ -3831,8 +3831,11 @@ passes. `perf`: 13 passed, 1 failed (the start-up time against its out-of-date b
 
 ### Marches by their real way, Courland, and a trial without the yellow lines (2026-12-31)
 
-- **Yellow front lines are off, on trial, in three stories:** the First World War, Rome against Carthage, the Spanish Civil War (`NO_LINES = True` in each). The other
-  war stories still have them. The user decides.
+- **No yellow front lines in any war story** (the user, after a trial in three): the colours, stripes and a thin dark edge show the front. The limit of
+  Japan's reach at sea, in the Pacific war, was one of those lines, and has gone too. `tools/war_fronts.geojson` is no longer made.
+- **Slivers at the coast:** two sides' areas could overlap by a few kilometres at the shore, so scraps of one showed on the other's land (north-west of Utica in
+  149 BC, near Naples in 216 BC, Jeju's east end in 1950). `storycoast.settled()` and `warstory.tidied()` give each scrap to the side whose land it's stuck to; the
+  Roman bridgehead round Utica was drawn again.
 - **Courland, mid-1915 to late 1917:** its northern tip was still Russia's colour. Germany held all of it; put right.
 - **Marches now go through the places they really passed:** Hannibal (to Italy, to Cannae, to Rome), Scipio in Spain, the First and Second Crusades, Xerxes, the
   Visigoths, the Vandals, Attila, Napoleon (to Moscow, back, and from Elba), the Taiping northern expedition, the Long March, the Eighth Army; and
@@ -3852,3 +3855,7 @@ passes. `perf`: 13 passed, 1 failed (the start-up time against its out-of-date b
 
 The stories' suite (the 14 changed stories and the general checks), timelines, time machine, wars, What's happening, story list, credits, service worker, smoke and files: all
 passed. Not run again: the games', maps' and speed suites (nothing of theirs changed).
+
+After the lines and slivers were done: all 38 war stories, the general story checks, wars, What's happening, time machine, story list, credits, service worker, smoke and
+files pass. `perf`: start-up fails its out-of-date target as before (1.9 to 2.6 s on a computer slow that night; the earlier code took 1.9 s then too), and the spinning
+world globe was over its target in two runs of four. The last clean-up of hairlines in `tidied()` came after 34 of the 38 were built; they weren't built again.
