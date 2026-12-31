@@ -3902,3 +3902,26 @@ The same frame as batch 1: settings, points, best score, review. Decisions to ch
    each of the ten pairs in the right order, so one slip costs little.
 5. In Order them the five have lettered pins where there is one place; after the answer they show the years, and a tap on a row takes the map to its time.
 6. **Map-data faults seen while checking** (Cliopatria's; not changed): Istanbul drawn as Germany's 1936–44, Jerusalem as "British Africa" 1918–35, Prague, Kraków and Warsaw as the USSR for a few years after 1945, Trieste's spot in Slovenia. No question uses them. The map also draws Prussia inside the German Confederation until 1866, so the Austro-Prussian War isn't asked (the Battle of Königgrätz is).
+
+### Batch 3: Bigger empire?, Free from whom?, Empire capitals
+
+The same frame again: settings, points, best score, review. Decisions to check:
+
+1. **Free from whom?** has 147 countries of today (`tools/quiz_free.py`). First who from (4 choices, 50 points), then the year on a slider (50 for the right year, 25 ten years out, none from twenty). The country shows red on today's map, so
+   the map doesn't give the year away; the answer shows its ruler's lands green in the last year or so before it left. Years and rulers are the country cards' own, and each was compared with its Wikipedia article: all 147 agree.
+2. **Not asked**: Israel, Palestine, Kosovo and Taiwan (disputed); Australia, Canada, New Zealand, South Africa and Afghanistan (step by step); the Baltic states and Cuba (twice); Czechia, Slovakia and Montenegro (a split);
+   Libya and Timor-Leste (by way of the UN); Yemen; the Netherlands (before the slider starts); and countries that were never ruled from outside.
+3. **Two right years** count where there are two: Indonesia 1945 or 1949, Vietnam 1945 or 1954, Guinea-Bissau 1973 or 1974, Uruguay 1825 or 1828, the United States 1776 or 1783, the Koreas 1945 or 1948, and 13 more like them. The line after says why. Zimbabwe is 1980 only;
+   its line mentions the declaration of 1965.
+4. **No arguable wrong answers**: a ruler with a case (an occupation, an earlier ruler) is never offered as wrong: Britain for Singapore or Bangladesh, Spain for the Philippines or Panama, Germany for Namibia, the United States for Haiti, China for Vietnam or the Koreas.
+5. **Empire capitals** has 138 questions on 104 empires and states (`tools/quiz_capitals.py`): choose from 4, type, or tap the map (100 points within 75 km, about 55 at 300 km, none from 1,500). Each place, its position and its dates were checked in its article. 13 whose name gives the capital away (Rome,
+   Carthage, Venice, Babylon…) come up only when the answer is a tap.
+6. Left out as uncertain or argued over: Alexander's Babylon, the Abbasids' Kufa, Damascus under the Ayyubids, Raigad (the map draws it outside the Marathas' land), capitals whose place isn't known, courts that moved about. Amsterdam is asked about 1938, not the
+   Dutch Republic, whose capital it wasn't.
+7. **Bigger empire?** has 76 empires with an estimate of their greatest size (`data/empires.json`), always a quarter apart at least; the answer shows both sizes, and each on the map at its largest. Nine are left out because the map draws them at far from the size given (Songhai, Aksum, Kyivan Rus',
+   the Fatimids, Almoravids, Almohads, Marathas, Oyo, Napoleon's empire). The settings page says the sizes are historians' estimates.
+
+**Facts corrected in the check**: Fatehpur Sikri was the Mughal capital 1571–1585 (I had it until 1648), Karakorum until 1260 (not 1271), Merv until 1153, Kaifeng until 1127, Tarnovo until 1393, Gondar until 1855; Luoyang was a second capital under the Tang, so it isn't offered as wrong; Portugal is asked about 1550, as
+in 1611 it was under Spain; Zimbabwe's line said Black people could vote from 1980, but they had voted in 1979: reworded; Mongolia's line now gives the Chinese occupation as 1919 to 1921.
+
+Also fixed for all nine: on the review's map page a full score was shown in red.

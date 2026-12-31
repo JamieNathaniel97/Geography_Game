@@ -3396,7 +3396,7 @@
     if (!k) return;
     const G = GG.TmGames, U = G.SETUP[k];
     if (change) savePrefs({ tq: { ...(prefs.tq || {}), [k]: { ...tqOf(k), ...change } } });
-    $("tqpHint").textContent = U.hint; $("tqpAnswerField").hidden = !U.answer; $("tqpRegionField").hidden = !U.region; $("tqpWhatField").hidden = !U.what;
+    $("tqpHint").textContent = U.hint; $("tqpAnswerField").hidden = !U.answer; if (U.answer) $("tqpAnswer").innerHTML = U.answer.map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join(""); $("tqpRegionField").hidden = !U.region; $("tqpWhatField").hidden = !U.what;
     if (!change) {
       $("tqpRounds").innerHTML = U.rounds.map(n => `<button data-v="${n}" type="button">${n}</button>`).join("");
       $("tqpWhat").innerHTML = (U.what || []).map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join("");
@@ -3414,7 +3414,7 @@
       const all = U.rounds.filter(r => r <= n); // (the first length with more than there are plays them all)
       [...$("tqpRounds").children].forEach((b, i) => { b.disabled = i > all.length; });
       $("tqpStart").disabled = n < G.MIN;
-      $("tqpHint").textContent = `${U.hint}${k === "year" || k === "order" ? "" : ` (${n} to choose from)`}`;
+      $("tqpHint").textContent = `${U.hint}${["year", "order", "bigger"].includes(k) ? "" : ` (${n} to choose from)`}`;
     } catch (e) { $("tqpHint").textContent = `${U.hint} Its questions didn't load: check your connection.`; }
   }
   document.querySelectorAll("#tabMore [data-tq]").forEach(b => { b.onclick = () => showTqPanel(b.dataset.tq); });

@@ -1,6 +1,6 @@
 // Games on the time machine's map (Empires_and_wars.md, T5): Find the empire (T5d), Who's at war? (T5a) and Pick the
 // sides (T5b), which start at once; and Enemies of... (T5c), Name the empire (T5e), Which year is it? (T5g), Who ruled here?
-// (T5h), Who won? (T5i) and Order them (T5j), with a page of settings first (js/app.js, showTqPanel: SETUP below says which it has) and up to 100 points a question. Each runs
+// (T5h), Who won? (T5i), Order them (T5j), Bigger empire? (T5k), Free from whom? (T5l) and Empire capitals (T5m), with a page of settings first (js/app.js, showTqPanel: SETUP below says which it has) and up to 100 points a question. Each runs
 // inside the time machine (js/timemachine.js, setGame): it sets the year, colours the states it asks about, hides the
 // names and takes the taps; the slider is hidden while it plays. At the end, a review: every answer, and each on the map again.
 // The wars' sides as the map's own states come from data/history/war-sides.json (tools/build_war_sides.py); the empires to
@@ -13,16 +13,19 @@
   const RED = "#d64541", BLUE = "#2f6fd6", GREEN = "#2e9e5b", AMBER = "#e3a21a", PINK = "#e39a97", GREY_L = "#d5dad8", GREY_D = "#3a4548";
   const ROUND = { find: 10, war: 10, sides: 5 };
   const TITLE = { find: "Find the empire", war: "Who's at war?", sides: "Pick the sides", foes: "Enemies of…", name: "Name the empire", year: "Which year is it?",
-    ruler: "Who ruled here?", won: "Who won?", order: "Order them" };
+    ruler: "Who ruled here?", won: "Who won?", order: "Order them", bigger: "Bigger empire?", free: "Free from whom?", capital: "Empire capitals" };
   // the games with settings: what they are, and which settings they have (era and region: from their questions)
   const SETUP = {
     foes: { hint: "A state comes up, and a year. Tap everyone it was at war with. A wrong tap costs 10 points.", region: true, rounds: [5, 10, 20] },
-    name: { hint: "An empire is coloured in: say which it is.", region: true, answer: true, rounds: [10, 20, 50] },
+    name: { hint: "An empire is coloured in: say which it is.", region: true, answer: [["pick", "Choose from 4"], ["type", "Type the name"]], rounds: [10, 20, 50] },
     year: { hint: "A map with no names: say which year it shows. The closer you are, the more points.", rounds: [5, 10, 20] },
     ruler: { hint: "A place and a year: say who held it then.", region: true, rounds: [10, 20, 50] },
     won: { hint: "A war or a battle, and its two sides: say who won.", region: true, rounds: [10, 20, 50], what: [["all", "Both"], ["wars", "Wars"], ["battles", "Battles"]] },
     order: { hint: "Five things that happened: drag them into order, the earliest at the top.", rounds: [3, 5, 10], per: 5,
       what: [["all", "A mix"], ["events", "Events"], ["wars", "Wars"], ["battles", "Battles"], ["empires", "Empires"]] },
+    bigger: { hint: "Two empires, each at its largest: say which was the bigger. Their sizes are historians' estimates.", region: true, rounds: [10, 20, 50] },
+    free: { hint: "A country of today: say who it became independent from, and then in which year. Half the points for each.", region: true, rounds: [10, 20, 50] },
+    capital: { hint: "An empire and a year: say what its capital was then.", region: true, answer: [["pick", "Choose from 4"], ["type", "Type the name"], ["tap", "Tap the map"]], rounds: [10, 20, 50] },
   };
   const ERAS = [["all", "All", -3000, 2024], ["ancient", "Ancient (before 500)", -3000, 499], ["medieval", "Medieval (500–1500)", 500, 1499], ["early", "1500–1800", 1500, 1799],
     ["1800s", "1800s", 1800, 1899], ["1900s", "1900 and later", 1900, 2024]];
@@ -66,14 +69,29 @@
   function pool(k, c) {
     const [, , from, to] = eraOf(c);
     if (k === "year") return quizzes.years.filter(([a, b, n]) => n >= 10 && b >= from && a <= to);
-    return quizzes[k].filter(x => x.y >= from && x.y <= to && (!SETUP[k].what || !c.what || c.what === "all" || x.t === c.what) && (!SETUP[k].region || !c.region || c.region === "world" || x.r.includes(c.region)));
+    return quizzes[k].filter(x => x.y >= from && x.y <= to && (!SETUP[k].what || !c.what || c.what === "all" || x.t === c.what) && (!SETUP[k].region || !c.region || c.region === "world" || x.r.includes(c.region)) && (!x.e || c.answer === "tap"));
   }
-  // how many questions that makes (Order them uses five things in each)
-  const howMany = (k, c) => Math.floor(pool(k, c).length / (SETUP[k].per || 1));
+  // how many questions that makes (Order them uses five things in each, Bigger empire? every pair with a clear answer)
+  const howMany = (k, c) => (k === "bigger" ? pairs(pool(k, c)).length : Math.floor(pool(k, c).length / (SETUP[k].per || 1)));
+  // two empires whose sizes are a quarter apart at least (they're estimates)
+  const ratio = (a, b) => Math.max(a.k, b.k) / Math.min(a.k, b.k);
+  const pairs = all => all.flatMap((a, i) => all.slice(i + 1).filter(b => ratio(a, b) >= 1.25).map(b => [a, b]));
+  function pairQuestions(all) { // the ones shown least so far first, and not too easy while there are others
+    const out = [], n = new Map(), left = shuffle(pairs(all)), cost = ([a, b]) => (n.get(a) || 0) + (n.get(b) || 0) + (ratio(a, b) > 6 ? 1.5 : 0);
+    while (out.length < rounds && left.length) {
+      let i = 0; for (let j = 1; j < left.length; j++) if (cost(left[j]) < cost(left[i])) i = j;
+      const two = shuffle(left.splice(i, 1)[0].slice()); two.forEach(x => n.set(x, (n.get(x) || 0) + 1));
+      out.push({ y: 2024, two });
+    }
+    return out;
+  }
   async function pointQuestions() {
     await loadQuizzes();
     const all = pool(kind, cfg);
     if (kind === "order") return orderQuestions(all);
+    if (kind === "bigger") return pairQuestions(all);
+    // (the map of today, for a country of today: the question's own year would give the answer away)
+    if (kind === "free") return shuffle(all.slice()).slice(0, rounds).map(x => ({ ...x, when: x.y, y: 2024 }));
     if (kind === "ruler") { // (a place comes up again only when every other one has)
       const n = new Map(), nth = x => { n.set(x.n, (n.get(x.n) || 0) + 1); return n.get(x.n); };
       return shuffle(all.slice()).map(x => ({ ...x, nth: nth(x) })).sort((a, b) => a.nth - b.nth).slice(0, rounds);
@@ -117,7 +135,7 @@
   function header(on) {
     $("eyebrow").textContent = "History";
     $("target").textContent = on ? TITLE[kind] : "Time machine";
-    $("score").textContent = on ? (kind === "order" ? "What came first? Pinch to zoom." : "The map of the year asked. Pinch to zoom.") : "Tap a state or empire to learn about it.";
+    $("score").textContent = on ? (({ order: "What came first? Pinch to zoom.", bigger: "Two empires at their largest. Pinch to zoom.", free: "A country of today. Pinch to zoom." }[kind] || "The map of the year asked. Pinch to zoom.")) : "Tap a state or empire to learn about it.";
     $("tmCredit").hidden = on;
   }
   const setScore = () => { $("tqScore").textContent = reviewing >= 0 ? `${reviewing + 1} of ${results.length}` : `${Math.min(qi + 1, rounds)} / ${rounds} · ${pointed() ? `${total} points` : `${good} right`}`; };
@@ -154,13 +172,16 @@
     return [cut(A, B), cut(B, A)];
   };
   function lookAtStates(ps, home, two) {
-    let w = 180, s = 90, e = -180, n = -90, any = false;
     let boxes = ps.flatMap(p => TM().rows.filter(r => r.p === p).map(r => (home ? mainLand(r) : r.b)));
     if (two) boxes = twoLands(...two);
     else if (home && boxes.length) {
       const size = b => b[1][0] - b[0][0], mid = b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], near = boxes.filter(b => size(b) <= 70), from = near[0];
       if (from) boxes = near.filter(b => d3.geoDistance(mid(from), mid(b)) < 0.8);
     }
+    lookAtBoxes(boxes);
+  }
+  function lookAtBoxes(boxes) {
+    let w = 180, s = 90, e = -180, n = -90, any = false;
     for (const b of boxes) {
       any = true;
       if (b[0][0] > b[1][0]) { w = -180; e = 180; } else { w = Math.min(w, b[0][0]); e = Math.max(e, b[1][0]); }
@@ -172,6 +193,22 @@
     const wide = Math.max(14 / cos, (e - w) * 1.35), high = Math.max(14, (n - s) * 1.35);
     const ppd = Math.max(side * 0.9 / 300, Math.min(m.w / (wide * cos * f), H / (high * f)));
     m.lookAt((w + e) / 2, Math.max(-80, Math.min(80, mid - (m.mode === "flat" ? (foot - 8) / 2 / (ppd * f) : Math.min(tilt((foot - 8) / 2, ppd), Math.max(0, 65 - (n - s) / 2))))), side * 0.9 / ppd, true);
+  }
+  // zoom to an empire's lands, its small far-off pieces left out but a place (its capital) always in it: round the world, the
+  // globe turned to the middle of them
+  function lookAtLands(ps, ll) {
+    const all = TM().rows.filter(r => ps.includes(r.p)).flatMap(r => r.g.coordinates).map(p => ({ p, a: d3.geoArea({ type: "Polygon", coordinates: [p[0]] }) }));
+    all.forEach(x => { if (x.a > 2 * Math.PI) x.a = 4 * Math.PI - x.a; }); // (a ring wound the other way: the rest of the world)
+    const sum = d3.sum(all, x => x.a), big = all.filter(x => x.a >= sum * 0.02).map(x => { const X = x.p[0].map(c => c[0]), Y = x.p[0].map(c => c[1]); return { a: x.a, b: [[d3.min(X), d3.min(Y)], [d3.max(X), d3.max(Y)]] }; });
+    const boxes = [...big.map(x => x.b), ...(ll ? [[ll, ll]] : [])], w = d3.min(boxes, b => b[0][0]), e = d3.max(boxes, b => b[1][0]);
+    if (e - w < 130) return lookAtBoxes(boxes);
+    const rad = Math.PI / 180, v = [0, 0, 0]; for (const { a, b } of big) { const x = (b[0][0] + b[1][0]) / 2 * rad, y = (b[0][1] + b[1][1]) / 2 * rad; v[0] += a * Math.cos(y) * Math.cos(x); v[1] += a * Math.cos(y) * Math.sin(x); v[2] += a * Math.sin(y); }
+    let mid = [Math.atan2(v[1], v[0]) / rad, Math.atan2(v[2], Math.hypot(v[0], v[1])) / rad];
+    const far = ll ? d3.geoDistance(mid, ll) / rad : 0; if (far > 60) mid = d3.geoInterpolate(mid, ll)((far - 60) / far);
+    // (where the bar covers much of a phone's map, the globe is a little larger, with the middle of them above the bar)
+    const m = TM().api.main, foot = m.canvas.getBoundingClientRect().bottom - $("tqBar").getBoundingClientRect().top + 6, side = Math.min(m.w, m.h), lat = Math.max(-30, Math.min(45, mid[1]));
+    if (m.mode === "flat" || foot < m.h * 0.35) return m.lookAt(mid[0], lat - 8, 300, true);
+    const ppd = Math.max(side * 0.5, m.h * 0.36) * Math.PI / 180; m.lookAt(mid[0], lat - tilt(foot / 2, ppd), side * 0.9 / ppd, true);
   }
   // how far the globe turns for a place to move up the screen by so many pixels
   const tilt = (px, ppd) => Math.asin(Math.min(0.6, px * Math.PI / 180 / ppd)) * 180 / Math.PI;
@@ -193,17 +230,36 @@
     v.lookAt(ll[0], Math.max(-80, ll[1] - bar / 2 / v.h * span * (v.h / Math.min(v.w, v.h))), span, true);
   }
   // pins: the place asked about, or Order them's five (a letter each, then its year)
-  function pin(ctx, pt, main, dark, ll, text, small) {
+  function pin(ctx, pt, main, dark, ll, text, small, colour) {
     const p = pt(ll); if (!p || p[0] < -4 || p[0] > main.w + 4) return;
     const [x, y] = p; ctx.save();
-    ctx.beginPath(); ctx.arc(x, y, small ? 5 : 6, 0, 2 * Math.PI); ctx.fillStyle = "#d3352b"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, small ? 5 : 6, 0, 2 * Math.PI); ctx.fillStyle = colour || "#d3352b"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "#fff"; ctx.stroke();
     ctx.font = `700 ${small ? 13 : 14}px Barlow, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
     const w = ctx.measureText(text).width / 2, tx = Math.max(w + 8, Math.min(main.w - w - 8, x)), ty = y - 18;
     ctx.fillStyle = dark ? "rgba(11,20,23,.88)" : "rgba(255,255,255,.92)"; ctx.beginPath(); (ctx.roundRect || ctx.rect).call(ctx, tx - w - 6, ty - 10, 2 * w + 12, 20, 6); ctx.fill();
     ctx.fillStyle = dark ? "#e4ecee" : "#17262b"; ctx.fillText(text, tx, ty + 0.5); ctx.restore();
   }
-  function draw(ctx, pt, main, dark) {
+  const landOf = i => TM().api.geo().byIso[i]; // (a country of today: its shape is c.feature, its middle c.anchor)
+  function draw(ctx, pt, main, dark, path) {
     if (!q) return;
+    if (kind === "free") {
+      const c = landOf(q.i);
+      ctx.save(); ctx.beginPath(); path(c.feature); ctx.lineJoin = "round";
+      if (!done) { ctx.fillStyle = RED; ctx.fill(); }
+      ctx.lineWidth = done ? 4 : 2.5; ctx.strokeStyle = "#fff"; ctx.stroke(); ctx.lineWidth = done ? 2 : 1; ctx.strokeStyle = "#a02620"; ctx.stroke(); ctx.restore();
+      // (its name by a pin, if it's too small to see)
+      const a = pt(c.anchor), b = pt([c.anchor[0], c.anchor[1] + c.sizeDeg * (c.anchor[1] > 0 ? -1 : 1)]);
+      if (a && (!b || Math.hypot(a[0] - b[0], a[1] - b[1]) < 16)) pin(ctx, pt, main, dark, c.anchor, cap(q.n));
+    }
+    if (kind === "bigger" && !q.at) q.two.forEach((x, i) => pin(ctx, pt, main, dark, x.ll, x.n, true, i ? BLUE : RED));
+    if (kind === "capital") {
+      if (q.guessAt) {
+        const a = pt(q.ll), b = pt(q.guessAt);
+        if (done && a && b) { ctx.save(); ctx.beginPath(); path({ type: "LineString", coordinates: [q.guessAt, q.ll] }); ctx.setLineDash([5, 4]); ctx.lineWidth = 2; ctx.strokeStyle = dark ? "#e4ecee" : "#17262b"; ctx.stroke(); ctx.restore(); }
+        pin(ctx, pt, main, dark, q.guessAt, done ? "You" : "Here?", true, BLUE);
+      }
+      if (done) pin(ctx, pt, main, dark, q.ll, q.a);
+    }
     if (kind === "ruler" || (kind === "won" && q.ll)) pin(ctx, pt, main, dark, q.ll, done || !q.ask ? q.n : "Here");
     if (kind === "order") {
       if (q.at) { if (q.at.ll) pin(ctx, pt, main, dark, q.at.ll, said(q.at)); }
@@ -264,20 +320,28 @@
       lookAtStates([q.p[0], ...q.f.map(f => f[0])], true);
     } else if (kind === "name") {
       setBar(`<span class="tqdot" style="background:${RED}"></span><b>Which empire is this?</b>`, `${T.fmtYear(q.y)}`);
-      if (cfg.answer === "type") {
-        setButtons(`<input class="tqtype" id="tqType" type="text" placeholder="Type its name" aria-label="The empire's name" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="chip" type="button" id="tqSkip">Don't know</button>`);
-        const c = { name: q.n, names: [q.n, ...q.a] };
-        $("tqType").oninput = () => { if (done) return; const m = GG.nameMatches(c, $("tqType").value); if (m) { const said = $("tqType").value.trim(); $("tqType").blur(); named(true, m.exact ? "" : said); } };
-        $("tqSkip").onclick = () => named(false, "");
-      } else {
-        // three others from near it: the same part of the world first, then the same time
-        const near = o => Math.abs(o.y - q.y) + (o.r.some(r => q.r.includes(r)) ? 0 : 700);
-        const others = quizzes.name.filter(o => o.n !== q.n).sort((a, b) => near(a) - near(b)).slice(0, 8);
-        const four = shuffle([q.n, ...shuffle(others).slice(0, 3).map(o => o.n)]);
-        setButtons(four.map((n, i) => `<button class="chip tqc" type="button" data-i="${i}">${esc(n)}</button>`).join(""));
-        document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => named(four[i] === q.n, four[i], b)));
-      }
+      // (three others from near it: the same part of the world first, then the same time)
+      const near = o => Math.abs(o.y - q.y) + (o.r.some(r => q.r.includes(r)) ? 0 : 700);
+      pickOrType(q.n, q.a, () => quizzes.name.filter(o => o.n !== q.n).sort((a, b) => near(a) - near(b)).slice(0, 8).map(o => o.n), "The empire's name");
       lookAtStates(q.p);
+    } else if (kind === "capital") {
+      setBar(`<span class="tqdot" style="background:${RED}"></span><b>${esc(q.n)}</b>, ${T.fmtYear(q.y)}`, cfg.answer === "tap" ? "Tap where its capital was then. The nearer, the more points." : "What was its capital then?");
+      if (cfg.answer === "tap") {
+        setButtons('<button class="chip on" type="button" id="tqHere" disabled>It was here</button><button class="chip" type="button" id="tqSkip">Don\'t know</button>');
+        $("tqHere").onclick = () => placed(q.guessAt); $("tqSkip").onclick = () => placed(null);
+      } else pickOrType(q.a, q.b, () => q.c, "The capital's name");
+      lookAtLands(q.p, q.ll);
+    } else if (kind === "free") {
+      const four = shuffle([q.a, ...shuffle(q.c.slice()).slice(0, 3)]);
+      setBar(`Who did <b>${esc(q.n)}</b> become independent from?`, "Then: in which year?");
+      setButtons(four.map((n, i) => `<button class="chip tqc" type="button" data-i="${i}">${esc(cap(n))}</button>`).join(""));
+      document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => freedFrom(four[i])));
+      lookAtLand(1);
+    } else if (kind === "bigger") {
+      setBar("<b>Which was bigger?</b>", "Each at its largest.");
+      setButtons(q.two.map((x, i) => `<button class="chip tqc" type="button" data-i="${i}"><span class="tqdot" style="background:${i ? BLUE : RED}"></span>${esc(x.n)}, ${T.fmtYear(x.y)}</button>`).join(""));
+      document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => sized(i)));
+      lookAtTwo();
     } else if (kind === "ruler") {
       const four = shuffle([q.a, ...shuffle(q.c.slice()).slice(0, 3)]);
       setBar(`Who ruled <b>${esc(q.n)}</b>?`, T.fmtYear(q.y));
@@ -299,20 +363,37 @@
       const at = v => T.yearOf(v0 + (v1 - v0) * v / 1000), back = y => 1000 * (T.valueOf(y) - v0) / (v1 - v0);
       q.guess = Math.max(from, Math.min(to, at(500)));
       setBar("<b>Which year is it?</b>", "Slide to the year this map shows.");
-      setButtons(`<div class="tqyear"><button class="btn tlstep" id="tqDown" type="button" aria-label="A year earlier">‹</button><input type="range" id="tqRange" min="0" max="1000" step="1" value="500" aria-label="Year"><button class="btn tlstep" id="tqUp" type="button" aria-label="A year later">›</button></div>
-        <button class="chip on" type="button" id="tqSay"></button><button class="chip" type="button" id="tqHint">Hint (half points)</button>`);
-      const show = () => { $("tqSay").textContent = `It's ${T.fmtYear(q.guess)}`; $("tqRange").setAttribute("aria-valuetext", T.fmtYear(q.guess)); };
-      const by = d => { q.guess = Math.max(from, Math.min(to, q.guess + d)); if (q.guess === 0) q.guess = d; $("tqRange").value = back(q.guess); show(); }; // (there was no year 0)
-      $("tqRange").oninput = () => { q.guess = at(+$("tqRange").value) || 1; show(); };
-      $("tqDown").onclick = () => by(-1); $("tqUp").onclick = () => by(1);
+      yearSlider(from, to, at, back, y => `It's ${T.fmtYear(y)}`, yearSaid, '<button class="chip" type="button" id="tqHint">Hint (half points)</button>');
       $("tqHint").onclick = () => { // the largest state's name
         const r = T.rows.find(x => !T.index.polities[x.p].n.startsWith("(")); q.hint = r.p; $("tqHint").disabled = true;
         $("tqSub").innerHTML = `<span class="tqdot" style="background:${RED}"></span>The largest state: ${esc(nameOf(r.p))}.`; T.api.main.requestDraw();
       };
-      $("tqSay").onclick = yearSaid;
-      show();
       T.api.main.lookAt(15, 25, 300, true);
     }
+  }
+  // a slider for a year (q.guess), with a step each way and a button that says it. at, back: from the slider's 0–1000 to a year, and back
+  function yearSlider(from, to, at, back, words, say, more = "") {
+    const T = TM();
+    setButtons(`<div class="tqyear"><button class="btn tlstep" id="tqDown" type="button" aria-label="A year earlier">‹</button><input type="range" id="tqRange" min="0" max="1000" step="1" value="500" aria-label="Year"><button class="btn tlstep" id="tqUp" type="button" aria-label="A year later">›</button></div>
+        <button class="chip on" type="button" id="tqSay"></button>${more}`);
+    const show = () => { $("tqSay").textContent = words(q.guess); $("tqRange").setAttribute("aria-valuetext", T.fmtYear(q.guess)); };
+    const by = d => { q.guess = Math.max(from, Math.min(to, q.guess + d)); if (q.guess === 0) q.guess = d; $("tqRange").value = back(q.guess); show(); }; // (there was no year 0)
+    $("tqRange").oninput = () => { q.guess = at(+$("tqRange").value) || 1; show(); };
+    $("tqDown").onclick = () => by(-1); $("tqUp").onclick = () => by(1); $("tqSay").onclick = say;
+    show();
+  }
+  // a name to type, or to pick from four. others: the wrong ones, three of which come up
+  function pickOrType(right, also, others, label) {
+    if (cfg.answer === "type") {
+      setButtons(`<input class="tqtype" id="tqType" type="text" placeholder="Type its name" aria-label="${label}" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="chip" type="button" id="tqSkip">Don't know</button>`);
+      const c = { name: right, names: [right, ...also] };
+      $("tqType").oninput = () => { if (done) return; const m = GG.nameMatches(c, $("tqType").value); if (m) { const said = $("tqType").value.trim(); $("tqType").blur(); named(right, true, m.exact ? "" : said); } };
+      $("tqSkip").onclick = () => named(right, false, "");
+      return;
+    }
+    const four = shuffle([right, ...shuffle(others().slice()).slice(0, 3)]);
+    setButtons(four.map((n, i) => `<button class="chip tqc" type="button" data-i="${i}">${esc(n)}</button>`).join(""));
+    document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => named(right, four[i] === right, four[i], b)));
   }
   const cap = s => s[0].toUpperCase() + s.slice(1);
   // an answer picked from a few: the right one goes green, a wrong one red, and they stay on show
@@ -397,16 +478,72 @@
     TM().api.main.requestDraw();
   }
 
-  function named(right, said, btn) {
+  function named(name, right, said, btn) {
     if (done) return;
     const kept = $("tqChoices").querySelectorAll(".tqc");
-    kept.forEach(b => { b.disabled = true; if (b.textContent === q.n) b.classList.add("right"); });
+    kept.forEach(b => { b.disabled = true; if (b.textContent === name) b.classList.add("right"); });
     if (btn && !right) btn.classList.add("wrong");
     const marked = [...kept].map(b => b.outerHTML).join("");
     q.said = right ? "Right" : said ? `You said ${said}` : "Not named";
-    answered(right, `${right ? "Right" : "It was"}: ${q.n}${right && !btn && said ? ` (you typed “${said}”)` : ""}. ${q.l}`, right ? 100 : 0);
+    answered(right, `${right ? "Right" : "It was"}: ${name}${right && !btn && said ? ` (you typed “${said}”)` : ""}. ${q.l}`, right ? 100 : 0);
     if (marked) $("tqChoices").insertAdjacentHTML("afterbegin", marked);
   }
+  // ---------- Empire capitals, on the map ----------
+  // points for a tap: 100 within 75 km of the place, about 55 at 300, none from 1,500
+  const nearPoints = km => (km <= 75 ? 100 : Math.max(0, Math.round(100 * (1 - Math.log(km / 75) / Math.log(20)))));
+  function placed(ll) {
+    if (done) return;
+    const km = ll ? d3.geoDistance(ll, q.ll) * 6371 : null, s = ll ? nearPoints(km) : 0, near = km !== null && km <= 75, far = km === null ? "" : `${(km < 100 ? Math.round(km) : Math.round(km / 10) * 10).toLocaleString("en-GB")} km`;
+    q.said = near ? "Right" : ll ? `${far} away` : "Not placed";
+    answered(near, `${near ? "Right:" : "It was"} ${q.a}${ll && !near ? `, ${far} from where you tapped` : ""}. ${q.l}`, s);
+  }
+
+  // ---------- Free from whom? ----------
+  // the map on the country: all of it, and the more around it the smaller it is
+  function lookAtLand(wide) {
+    const c = landOf(q.i); lookAtPlace(c.anchor, Math.min(95, Math.max(35, c.sizeDeg * 2.6) * wide));
+  }
+  function freedFrom(who) {
+    if (done || q.who) return;
+    q.who = who; const ok = who === q.a, [, , a, b] = eraOf(cfg), from = Math.max(1770, a), to = Math.min(2015, b), kept = mark(x => x.textContent === cap(q.a), x => x.textContent === cap(who));
+    q.guess = Math.round((from + to) / 2);
+    setBar(`When did <b>${esc(q.n)}</b> become independent?`, "");
+    $("tqSub").innerHTML = `<b class="tqpts ${ok ? "good" : ""}">+${ok ? 50 : 0}</b> ${ok ? "Right" : "It was"}: from ${esc(q.a)}. Now the year.`;
+    yearSlider(from, to, v => Math.round(from + (to - from) * v / 1000), y => 1000 * (y - from) / (to - from), y => `In ${y}`, freedIn);
+    q.kept = kept; TM().api.main.requestDraw();
+  }
+  async function freedIn() {
+    if (done) return;
+    const off = Math.min(...[q.when, ...(q.also || [])].map(y => Math.abs(y - q.guess))), ok = q.who === q.a, s = Math.max(0, Math.round(50 - 2.5 * off));
+    q.said = `${ok ? "Right who" : `You said ${q.who}`}, ${off ? `${years(off)} out` : "right year"}`;
+    answered(ok && !off, `${ok ? "From" : "It was from"} ${q.a}, in ${q.when}. ${off ? `You said ${q.guess}: ${years(off)} out. ` : q.guess === q.when ? "" : `${q.guess} counts as right too. `}${q.l}`, (ok ? 50 : 0) + s);
+    $("tqChoices").insertAdjacentHTML("afterbegin", q.kept);
+    const was = q; await TM().setYear(q.m); if (q === was) lookAtLand(1.3);
+  }
+
+  // ---------- Bigger empire? ----------
+  // both of them on the globe if they can be
+  function lookAtTwo() { const [a, b] = q.two.map(x => x.ll), m = d3.geoInterpolate(a, b)(0.5); TM().api.main.lookAt(m[0], Math.max(-30, Math.min(45, m[1])) - 8, 300, true); }
+  const area = k => (k >= 1 ? `${k >= 10 ? Math.round(k) : +k.toFixed(1)} million km²` : `${(Math.round(k * 100) * 10000).toLocaleString("en-GB")} km²`);
+  function sized(i) {
+    if (done) return;
+    const [a, b] = q.two, big = a.k > b.k ? 0 : 1, right = i === big, r = ratio(a, b);
+    q.big = big; q.said = right ? "Right" : `You said ${q.two[i].n}`;
+    answered(right, `${right ? "Right" : "It was the other one"}: ${q.two[big].n}, about ${r >= 10 ? Math.round(r) : +r.toFixed(1)} times the size. Tap one to see it.`);
+    sizes(); showSize(q.two[big]);
+  }
+  // the two, with their sizes: a tap shows each at its largest
+  function sizes() {
+    let ol = $("tqOrder"); if (!ol) { $("tqChoices").insertAdjacentHTML("afterbegin", '<ol class="tqorder done" id="tqOrder"></ol>'); ol = $("tqOrder"); }
+    ol.innerHTML = q.two.map((x, i) => `<li><button type="button" class="tqrow ${i === q.big ? "right" : ""}${q.at === x ? " on" : ""}"><b>${area(x.k)}</b><span><span class="tqdot" style="background:${i ? BLUE : RED}"></span>${esc(x.n)}, ${TM().fmtYear(x.y)}</span></button></li>`).join("");
+    ol.querySelectorAll("button").forEach((b, i) => (b.onclick = () => showSize(q.two[i])));
+  }
+  async function showSize(x) {
+    const was = q; q.at = x; sizes();
+    await TM().setYear(x.m); if (q !== was || q.at !== x) return;
+    lookAtLands(x.p); TM().api.main.requestDraw();
+  }
+
   function foesTap(hits) {
     // the smallest state under the finger that means something here, else the smallest
     const which = r => q.f.findIndex(f => f.includes(r.p)), r = hits.find(h => which(h) >= 0 || q.a.includes(h.p) || q.p.includes(h.p)) || hits[0]; if (!r) return;
@@ -437,19 +574,20 @@
   }
 
   // ---------- answers ----------
+  const grade = p => (p >= 70 ? "good" : p >= 35 ? "fair" : ""); // (the points' colour)
   function answered(right, note, points = right ? 100 : 0) {
     done = true;
     if (right) good++; else bad++;
     total += points;
     results.push({ q, picks, right, note, points, title: titleOf(), said: q.said || (right ? "Right" : "Wrong") });
     setScore();
-    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts ${points >= 70 ? "good" : points >= 35 ? "fair" : ""}">+${points}</b> ` : ""}${esc(note)}`;
+    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts ${grade(points)}">+${points}</b> ` : ""}${esc(note)}`;
     setButtons(`<button class="chip on" type="button" id="tqNext">${qi + 1 >= rounds || !qs.length ? "See score" : "Next ›"}</button>`);
     $("tqNext").onclick = () => { qi++; ask(); };
     TM().api.main.requestDraw();
   }
   // a question in a few words, for the review
-  const titleOf = () => (kind === "find" || kind === "name" ? `${q.n}, ${TM().fmtYear(q.y)}` : kind === "foes" ? `${q.n.replace(/^the /, "The ")}, ${TM().fmtYear(q.y)}` : kind === "year" ? TM().fmtYear(q.y) : kind === "order" ? `${TM().fmtYear(q.right[0].y)} to ${TM().fmtYear(q.right[4].y)}` : `${q.n}, ${q.d || TM().fmtYear(q.y)}`);
+  const titleOf = () => (kind === "find" || kind === "name" ? `${q.n}, ${TM().fmtYear(q.y)}` : kind === "foes" ? `${q.n.replace(/^the /, "The ")}, ${TM().fmtYear(q.y)}` : kind === "year" ? TM().fmtYear(q.y) : kind === "order" ? `${TM().fmtYear(q.right[0].y)} to ${TM().fmtYear(q.right[4].y)}` : kind === "bigger" ? `${q.two[0].n} or ${q.two[1].n}` : kind === "free" ? `${cap(q.n)}, ${q.when}` : `${q.n}, ${q.d || TM().fmtYear(q.y)}`);
   function reveal(gaveUp) {
     if (done) return;
     lookAtStates(q.pol);
@@ -479,7 +617,8 @@
 
   function tap(ll, hits) {
     if (done || !q) return;
-    if (kind === "foes") foesTap(hits);
+    if (kind === "capital" && cfg.answer === "tap") { q.guessAt = ll; $("tqHere").disabled = false; TM().api.main.requestDraw(); }
+    else if (kind === "foes") foesTap(hits);
     else if (kind === "find") {
       if (!hits.length) return;
       const right = hits.some(r => q.pol.includes(r.p));
@@ -497,7 +636,9 @@
   // the states' colours in each game
   function fill(p) {
     if (!q) return undefined;
-    if (kind === "name") return q.p.includes(p) ? (done ? GREEN : RED) : grey();
+    if (kind === "name" || kind === "capital") return q.p.includes(p) ? (done && kind === "name" ? GREEN : RED) : grey();
+    if (kind === "free") return done && q.p.includes(p) ? GREEN : grey();
+    if (kind === "bigger") return q.at && q.at.p.includes(p) ? (q.at === q.two[1] ? BLUE : RED) : grey();
     if (kind === "foes") {
       if (q.p.includes(p)) return BLUE;
       const i = q.f.findIndex(f => f.includes(p));
@@ -537,14 +678,14 @@
   let isBest = null;
   function best() {
     if (isBest !== null) return isBest;
-    const key = `${kind}.${rounds}${cfg.answer === "type" ? ".type" : ""}`; let all = {};
+    const key = `${kind}.${rounds}${cfg.answer !== "pick" ? `.${cfg.answer}` : ""}`; let all = {};
     try { all = JSON.parse(localStorage.getItem("gg.tq.v1") || "{}"); } catch (e) { /* no storage */ }
     isBest = results.length === rounds && total > 0 && !(all[key] >= total);
     if (isBest) { all[key] = total; try { localStorage.setItem("gg.tq.v1", JSON.stringify(all)); } catch (e) { /* no storage */ } }
     return isBest;
   }
   function openReview() {
-    const grade = p => (p >= 70 ? "good" : p >= 35 ? "fair" : ""), at = reviewing;
+    const at = reviewing;
     $("tqReview").innerHTML = `<header><button class="btn" id="tqRevBack" type="button">‹ Results</button><b>${pointed() ? `${total.toLocaleString("en-GB")} points` : `${good} of ${results.length} right`}</b></header>
       <ol>${results.map((r, i) => `<li><button type="button" data-i="${i}"><span>${esc(r.title)}<small>${esc(r.said)}</small></span><strong class="${grade(r.points)}">${pointed() ? r.points : r.right ? "✓" : "✕"}</strong></button></li>`).join("")}</ol>`;
     $("tqReview").hidden = false;
@@ -555,15 +696,18 @@
   async function reviewAt(i) {
     const n = results.length, r = results[(i + n) % n], playing = kind; reviewing = (i + n) % n;
     $("tqReview").hidden = true; q = null; done = true;
-    await TM().setYear(r.q.y);
+    await TM().setYear(kind === "free" ? r.q.m : r.q.y);
     if (kind !== playing || reviewing !== (i + n) % n) return;
     q = r.q; picks = r.picks;
     setBar(`<b>${esc(r.title)}</b>`, "");
-    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts">${r.points}</b> ` : ""}${esc(r.note)}`;
+    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts ${grade(r.points)}">${r.points}</b> ` : ""}${esc(r.note)}`;
     setButtons('<button class="chip" type="button" id="tqRevPrev" aria-label="The answer before">‹</button><button class="chip" type="button" id="tqRevList">All answers</button><button class="chip" type="button" id="tqRevNext" aria-label="The next answer">›</button>');
     $("tqRevPrev").onclick = () => reviewAt(reviewing - 1); $("tqRevNext").onclick = () => reviewAt(reviewing + 1); $("tqRevList").onclick = openReview;
     if (kind === "order") { q.at = null; keepRows(); }
     if (kind === "year") TM().api.main.lookAt(15, 25, 300, true);
+    else if (kind === "bigger") { sizes(); showSize(q.two[q.big]); }
+    else if (kind === "free") lookAtLand(1.3);
+    else if (kind === "capital") lookAtLands(q.p, q.ll);
     else if (kind === "order") lookAtPins();
     else if (q.ll) lookAtPlace(q.ll, 40);
     else if (kind === "won") lookAtStates(q.p.flat(), true, q.p);

@@ -451,7 +451,7 @@
     // names (not in a game that asks for them, nor behind a story, which has its own): see "names" below
     if (!(game && !game.names) && !story) drawNames(ctx, pt, main, dark, flat, now);
     if (mark && !game && !story) drawMark(ctx, pt, main, dark);
-    if (game && game.draw) game.draw(ctx, pt, main, dark); // (a game's pins)
+    if (game && game.draw) game.draw(ctx, pt, main, dark, path); // (a game's pins, or a country of today)
   }
   // how far a move has got, 0-1 (short ones evenly, so one runs into the next)
   const ease = (m, now) => { const x = Math.max(0, Math.min(1, (now - m.t0) / m.ms)); return m.ms < 600 ? x : d3.easeCubicInOut(x); };

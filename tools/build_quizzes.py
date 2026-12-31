@@ -5,9 +5,12 @@
   years  Which year is it?: [[first year, last year, states on the map], ...], every stretch in which the map stays the same
   ruler  Who ruled here?: [{"n": the place, "y": year, "ll": [lon, lat], "p": [the state there], "a": who, "c": [wrong answers to pick three from], "r": [region], "l": a line}, ...]
   won    Who won?: [{"t": "wars" or "battles", "n": name, "ask": what the question calls it, if that's not its name, "y": year, "s": [side, side], "w": 0, 1 or null (neither), "p": [[states], [states]] or "ll", "r", "l"}, ...]
+  free   Free from whom?: [{"n": the country, "i": its code, "y": year, "also": [other right years], "a": who from, "c": [wrong answers], "m": the map's year after, "p": [the ruler's lands then], "ll", "r", "l"}, ...]
+  capital  Empire capitals: [{"n": the empire, "y": year, "p": [states], "a": the capital, "b": [names accepted], "c": [wrong answers], "ll", "r", "l": a line, "e": 1 if its name gives it away}, ...]
+  bigger  Bigger empire?: [{"n": the empire, "y": when it was largest, "k": million km², "m": the map's year, "p": [states], "ll": its capital or its middle, "r"}, ...]
   order  Order them: [{"t": "events", "wars", "battles" or "empires", "n": what happened, "y": year, "u": 1 if about, "ll" or "p": where, "m": the map's year if not y, "d": its years in words}, ...]
 
-States are numbers in data/history/index.json. The words are by hand: tools/quiz_empires.py, quiz_enemies.py, quiz_rulers.py, quiz_wins.py, quiz_events.py.
+States are numbers in data/history/index.json. The words are by hand: tools/quiz_empires.py, quiz_enemies.py, quiz_rulers.py, quiz_wins.py, quiz_events.py, quiz_free.py, quiz_capitals.py.
 Run after tools/build_history_map.py or build_empires.py:  python tools/build_quizzes.py      (a few seconds)
 """
 import json
@@ -18,9 +21,11 @@ import sys
 import unicodedata
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import quiz_capitals  # noqa: E402
 import quiz_empires  # noqa: E402
 import quiz_enemies  # noqa: E402
 import quiz_events  # noqa: E402
+import quiz_free  # noqa: E402
 import quiz_rulers  # noqa: E402
 import quiz_wins  # noqa: E402
 
@@ -311,11 +316,119 @@ def order():
     return out
 
 
+# ---------- free from whom ----------
+CONT = {"Africa": "africa", "Asia": "asia", "Europe": "europe", "North America": "namerica", "South America": "samerica", "Oceania": "oceania"}
+
+
+def free():
+    out = []
+    for c in load("countries.json"):
+        i, ind = c["iso"], c["info"].get("ind") or ""
+        m = re.match(r"(\d{4}) from (?:the )?([^(]*)", ind)
+        if i in quiz_free.SKIP or not (m or i in quiz_free.EXTRA):
+            continue
+        y, who = quiz_free.EXTRA.get(i) or (int(m[1]), m[2].strip())
+        who, lands = quiz_free.RULERS[who]
+        also, line, arguable = quiz_free.MORE.get(i, ([], "", []))
+        old = c["info"].get("former") or ""
+        if not line and old and not old.startswith("Part of"):
+            line = f"Older name{'s' if ';' in old else ''}: {old}."
+        at = quiz_free.MAP.get(i, y - 1)
+        p = [q for q in sorted(alive(at)) if re.search(lands, P[q]["n"])]
+        x, z = c["capLL"][0]
+        here = {BY_NAME[n] for n in holders(x, z, at)}
+        if not here & set(p):
+            print(f"  {i} in {at}: the map has {[P[q]['n'] for q in here]} at its capital, not one of {who}'s lands")
+        assert p, (i, at, who)
+        no = {who, *arguable, *quiz_free.NOT.get(i, [])}
+        wrong = [w for w in quiz_free.OFFER.get(i) or quiz_free.WRONG[c["cont"][0]] if w not in no]
+        assert len(wrong) >= 3, (i, wrong)
+        assert len(line) <= 130, (len(line), line)
+        out.append({"n": ("the " if i in quiz_free.THE else "") + c["name"], "i": i, "y": y, **({"also": also} if also else {}), "a": who, "c": wrong, "m": at, "p": p, "ll": [round(c["ll"][1], 1), round(c["ll"][0], 1)], "r": [CONT[k] for k in c["cont"]], "l": line})
+    codes = {q["i"] for q in out}
+    assert not (set(quiz_free.MORE) | set(quiz_free.MAP) | set(quiz_free.OFFER) | set(quiz_free.NOT)) - codes
+    return out
+
+
+# ---------- empire capitals ----------
+def capitals():
+    E, every = {e["id"]: e for e in load("empires.json")}, []
+    many = lambda i: sum(q[0] == i for q in quiz_capitals.CAPITALS) > 1 or len(E[i]["caps"]) > 1
+    for i, a, name, also, lat, lon, now, _ in quiz_capitals.CAPITALS:
+        e = E[i]
+        starts = [c[0] for c in e["caps"]]
+        assert a in starts, (i, a, e["caps"])
+        b = quiz_capitals.END.get((i, a)) or next((c for c in starts if c > a), e["years"][1])
+        top = (e.get("peak") or [0, None])[1]
+        y = quiz_capitals.YEAR.get((i, a)) or (top if top is not None and a <= top <= b else (a + b) // 2)
+        p = [q for q in e["pol"] if q in alive(y)]
+        if i in quiz_capitals.HOME:
+            assert BY_NAME[quiz_capitals.HOME[i]] in alive(y), (i, y)
+            p.append(BY_NAME[quiz_capitals.HOME[i]])
+        if not p:
+            print(f"  {i} isn't on the map in {year(y)}, left out: {name}")
+            continue
+        # (from when to when: not the empire's own first and last years, nor for one that's still a capital)
+        first, still = a == e["years"][0], now.startswith("Still") or b == e["years"][1] and i not in quiz_capitals.END
+        when = "" if not many(i) or i in ("netherlands-empire", "austria-hungary") or first and still else f"Its capital until {year(b)}. " if first else f"Its capital from {year(a)}. " if still else f"Its capital {span(a, b)}. "
+        every.append({"k": i, "s": (i, a), "n": quiz_capitals.NAMES.get(i, e["n"]), "y": y, "p": p, "a": name, "b": also, "ll": [lon, lat], "l": f"{when}{now}."})
+    for n, pol, y, name, also, lat, lon, now, _ in quiz_capitals.MORE:
+        assert BY_NAME[pol] in alive(y), (pol, y)
+        every.append({"k": n, "n": n, "y": y, "p": [BY_NAME[pol]], "a": name, "b": also, "ll": [lon, lat], "l": f"{now}."})
+    keys = {q["k"] for q in every}
+    assert not ({k for k in quiz_capitals.EASY if isinstance(k, str)} | set(quiz_capitals.NOT)) - keys, (quiz_capitals.EASY | set(quiz_capitals.NOT)) - keys
+    km = lambda a, b: 111 * math.hypot((a[0] - b[0]) * math.cos(math.radians((a[1] + b[1]) / 2)), a[1] - b[1])
+    out = []
+    for q in every:
+        # wrong answers: its own other capitals first, then the capitals nearest in place and time
+        no = {plain(n) for n in [q["a"], *q["b"], *quiz_capitals.NOT.get(q["k"], [])]}
+        c, at = [], []
+        for o in sorted((o for o in every if o is not q), key=lambda o: (o["k"] != q["k"], km(o["ll"], q["ll"]) / 100 + abs(o["y"] - q["y"]) / 15)):
+            if len(c) < 6 and not {plain(n) for n in [o["a"], *o["b"]]} & no and plain(o["a"]) not in {plain(x) for x in c} and all(km(o["ll"], z) > 45 for z in [q["ll"], *at]):
+                c.append(o["a"])
+                at.append(o["ll"])
+        assert len(c) == 6
+        out.append({**{k: v for k, v in q.items() if k not in "ks"}, "b": accepted(q["a"], *q["b"]), "c": c, "r": regions(q["p"], q["y"]), **({"e": 1} if {q["k"], q.get("s")} & quiz_capitals.EASY else {})})
+    assert len({(q["n"], q["a"]) for q in out}) == len(out)
+    return out
+
+
+# ---------- bigger empire ----------
+def bigger():
+    out, caps = [], {}
+    for i, a, _, _, lat, lon, _, _ in quiz_capitals.CAPITALS:
+        caps.setdefault(i, []).append((a, [lon, lat]))
+    for e in load("empires.json"):
+        km2, y = e.get("peak") or [None, None]
+        if not km2 or not e["pol"]:
+            continue
+        # the map's year: the peak's, or the nearest within a generation whose land on the map comes close to that size
+        size = lambda at: sum({r[0]: r[3] for r in rows(at) if r[0] in e["pol"] and not P[r[0]]["n"].startswith("(")}.values()) / km2 if at else 0
+        near = [at for at in sorted(range(y - 40, y + 41), key=lambda at: abs(at - y)) if e["years"][0] <= at <= e["years"][1] and 0.6 <= size(at) <= 1.6]
+        if not near:
+            print(f"  {e['n']}: {km2 / 1e6:.2f} million km² in {year(y)}, but {size(y) * km2 / 1e6:.2f} on the map: left out")
+            continue
+        at = near[0]
+        p = [q for q in e["pol"] if q in alive(at)]
+        ll = next((c[1] for c in reversed(caps.get(e["id"], [])) if c[0] <= y), None) or middle(p, at)
+        out.append({"n": quiz_capitals.NAMES.get(e["id"], e["n"]), "y": y, "k": km2 / 1e6, "m": at, "p": p, "ll": ll, "r": regions(p, at)})
+    return out
+
+
+def middle(ps, y):
+    """A point well inside the states' largest piece"""
+    import shapely
+
+    g = max((shapely.make_valid(shapely.Polygon(outline(poly[0]))) for r in rows(y) if r[0] in ps for poly in r[4]), key=lambda g: g.area)
+    c = g.representative_point()
+    return [round(c.x, 1), round(c.y, 1)]
+
+
 def main():
-    d = {"name": names(), "foes": foes(), "years": years(), "ruler": rulers(), "won": wins(), "order": order()}
+    d = {"name": names(), "foes": foes(), "years": years(), "ruler": rulers(), "won": wins(), "order": order(), "free": free(), "capital": capitals(), "bigger": bigger()}
     (DATA / "quizzes.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print({k: len(v) for k, v in d.items()}, f"{(DATA / 'quizzes.json').stat().st_size / 1000:.0f} KB")
-    for k in ("name", "foes", "ruler", "won"):
+    for k in ("name", "foes", "ruler", "won", "free", "capital", "bigger"):
         n = {}
         for q in d[k]:
             for r in q["r"]:
