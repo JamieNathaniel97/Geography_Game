@@ -174,7 +174,8 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
         </div>
       </div>
     </div>
-    <!-- games on the time machine's map (js/tmgames.js): the question, the score, the choices -->
+    <!-- games on the time machine's map (js/tmgames.js): the review of the answers; the question, the score, the choices -->
+    <div class="histreview" id="tqReview" hidden></div>
     <div class="timeline tqbar" id="tqBar" hidden>
       <div class="tlbody">
         <div class="tqhead"><b id="tqTitle"></b><span id="tqScore"></span><button class="linkbtn" id="tqQuit" type="button" aria-label="Stop the game">✕</button></div>
@@ -377,12 +378,18 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
     <div class="mpage" id="tabMore" hidden>
       <div class="mtop"><button class="back" id="moreBack" type="button">‹ Back</button><h2 id="moreTitle">More games</h2></div>
       <div class="moregames">
-        <div class="sectionlabel">History</div>
+        <div class="sectionlabel">Empires and wars</div>
         <div class="mlist">
           <button type="button" class="mrow" id="tgFind"><span><b>Find the empire<span class="beta">New</span></b><small>An empire comes up: tap it on the map of its time</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="name"><span><b>Name the empire<span class="beta">New</span></b><small>An empire is coloured in: which one is it?</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="year"><span><b>Which year is it?<span class="beta">New</span></b><small>A map with no names: guess its year</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgWar"><span><b>Who's at war?<span class="beta">New</span></b><small>Two states at war: which war was it?</small></span><i>›</i></button>
           <button type="button" class="mrow" id="tgSides"><span><b>Pick the sides<span class="beta">New</span></b><small>A war comes up: colour in each side</small></span><i>›</i></button>
+          <button type="button" class="mrow" data-tq="foes"><span><b>Enemies of…<span class="beta">New</span></b><small>Tap everyone a state was at war with</small></span><i>›</i></button>
           <button type="button" class="mrow" id="hcOpen"><span><b>Countries of 1914, 1938, 1960<span class="beta">New</span></b><small>The world's countries as they were then</small></span><i>›</i></button>
+        </div>
+        <div class="sectionlabel">People, battles and shipwrecks</div>
+        <div class="mlist">
           <button type="button" class="mrow" data-topic="people"><span><b>Historical figures<span class="beta">Beta</span></b><small>Where were they born, and where did they die?</small></span><i>›</i></button>
           <button type="button" class="mrow" data-topic="battles"><span><b>Famous battles<span class="beta">Beta</span></b><small>Where was it fought?</small></span><i>›</i></button>
           <button type="button" class="mrow" data-topic="wrecks"><span><b>Famous shipwrecks<span class="beta">Beta</span></b><small>Where did it sink?</small></span><i>›</i></button>
@@ -447,6 +454,18 @@ try { var t = (JSON.parse(localStorage.getItem("gg.prefs.v1")) || {}).theme; if 
           <p class="hint2" id="hcYearHint"></p></div>
         <button class="btn primary" id="hcStart" type="button">Start</button>
         <div class="panelfoot"><p class="hint2">Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0); where it has none, today's borders (Natural Earth).</p></div>
+      </div>
+      <!-- the time machine's games that have settings (js/tmgames.js, SETUP): how to answer, the era, the region, how many -->
+      <div id="tqPanel" hidden>
+        <p class="hint2" id="tqpHint"></p>
+        <div class="field" id="tqpAnswerField"><span class="label">Answer</span>
+          <div class="seg" id="tqpAnswer"><button data-v="pick" class="on" type="button">Choose from 4</button><button data-v="type" type="button">Type the name</button></div></div>
+        <div class="field"><span class="label">Rounds</span><div class="seg" id="tqpRounds"></div></div>
+        <div class="field"><span class="label">Era</span><div class="seg wrap" id="tqpEra" style="grid-template-columns: repeat(3, 1fr)"></div></div>
+        <div class="field" id="tqpRegionField"><span class="label">Region</span>
+          <div class="seg wrap" id="tqpRegion"><button data-v="world" class="on" type="button">World</button><button data-v="europe" type="button">Europe</button><button data-v="asia" type="button">Asia</button><button data-v="africa" type="button">Africa</button><button data-v="namerica" type="button">N. America</button><button data-v="samerica" type="button">S. America</button><button data-v="oceania" type="button">Oceania</button></div></div>
+        <button class="btn primary" id="tqpStart" type="button">Start</button>
+        <div class="panelfoot"><p class="hint2">Borders: Cliopatria, Seshat Global History Databank (CC BY 4.0). Borders long ago are approximate.</p></div>
       </div>
       <!-- Airport codes: choose the game, the set and the region, then Start (Misc_games.md) -->
       <div id="apPanel" hidden>

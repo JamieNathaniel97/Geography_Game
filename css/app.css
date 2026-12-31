@@ -344,6 +344,10 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .tqchoices .chip.right { background: #2e9e5b; color: #fff; border-color: #2e9e5b; }
 .tqchoices .chip.wrong { background: #d64541; color: #fff; border-color: #d64541; }
 .tqchoices .chip.on { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.tqtype { flex: 1 1 200px; min-width: 0; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--ui-bg); color: var(--fg); font: 16px var(--body); }
+.tqyear { flex: 1 0 100%; display: flex; align-items: center; gap: 8px; } .tqyear input { flex: 1; min-width: 0; }
+#tqSay { min-width: 104px; font-variant-numeric: tabular-nums; }
+.tqpts { font-size: 15px; color: var(--bad); } .tqpts.good, .tqbest { color: var(--good); } .tqpts.fair { color: var(--ui-flash); } .tqbest { font-size: 14px; font-weight: 700; }
 .tqdot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px 0 2px; vertical-align: -1px; }
 /* a story on the time machine's map (js/timelines.js) */
 .stbar { align-items: flex-start; }
@@ -678,7 +682,7 @@ div.nowrow { cursor: default; }
   font: 700 10px/1.5 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; vertical-align: 2px; }
 
 /* a choice with too few to play: greyed, still readable, can't be tapped */
-#histPanel .seg button:disabled, #apPanel .seg button:disabled { opacity: .4; cursor: default; pointer-events: none; }
+#histPanel .seg button:disabled, #tqPanel .seg button:disabled, #apPanel .seg button:disabled { opacity: .4; cursor: default; pointer-events: none; }
 #hStart:disabled { opacity: .5; }
 
 /* History games: the round and points, top left of the map */
@@ -933,7 +937,7 @@ div.nowrow { cursor: default; }
 .mrow b { font-weight: 600; font-size: 16px; } .mrow small { color: var(--ui-muted); font-size: 13px; line-height: 1.25; }
 .mrow > i { font-style: normal; font-size: 22px; color: var(--ui-muted); }
 .mrow:active { background: var(--ui-hi); }
-#histPanel, #lkPanel, #hcPanel, #apPanel, #pgLearn > #tmPanel { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px; }
+#histPanel, #lkPanel, #hcPanel, #tqPanel, #apPanel, #pgLearn > #tmPanel { display: flex; flex-direction: column; gap: 14px; padding: 4px 16px 16px; }
 #pgLearn > #tmPanel[hidden] { display: none; }
 #pgLearn > .pgentry { width: calc(100% - 32px); margin: 4px 16px 14px; }
 #histPanel .field, #apPanel .field { margin-bottom: 0; }

@@ -3033,7 +3033,7 @@
     renderMenu();
   }
   $("moreBtn").onclick = () => {
-    ["apPanel", "histPanel", "lkPanel", "hcPanel"].forEach(id => { $(id).hidden = true; });
+    ["apPanel", "histPanel", "lkPanel", "hcPanel", "tqPanel"].forEach(id => { $(id).hidden = true; });
     document.querySelector("#tabMore .moregames").hidden = false; // the list first
     showMorePanel(true);
   };
@@ -3042,6 +3042,7 @@
     if (!$("histPanel").hidden) { showHistPanel(false); return; }
     if (!$("lkPanel").hidden) { showLakePanel(false); return; }
     if (!$("hcPanel").hidden) { showHCPanel(false); return; }
+    if (!$("tqPanel").hidden) { showTqPanel(null); return; }
     showMorePanel(false);
   };
   $("setupClose").onclick = closeSetup; // (hidden: the tests and the demos put the menu away with it)
@@ -3386,6 +3387,42 @@
   }
   // the time machine's games (js/tmgames.js): Find the empire, Who's at war?, Pick the sides
   for (const [id, k] of [["tgFind", "find"], ["tgWar", "war"], ["tgSides", "sides"]]) $(id).onclick = async () => { await openTimeMachine(); if (GG.TimeMachine.active()) GG.TmGames.start(k); };
+  // and the ones with settings first (GG.TmGames.SETUP): Enemies of..., Name the empire, Which year is it?
+  let tqKind = null;
+  const tqOf = k => ({ era: "all", region: "world", answer: "pick", rounds: String(GG.TmGames.SETUP[k].rounds[0]), ...((prefs.tq || {})[k] || {}) });
+  async function showTqPanel(k, change) {
+    $("tqPanel").hidden = !k; showMoreList(!k); tqKind = k;
+    $("moreTitle").textContent = k ? GG.TmGames.TITLE[k] : "More games";
+    if (!k) return;
+    const G = GG.TmGames, U = G.SETUP[k];
+    if (change) savePrefs({ tq: { ...(prefs.tq || {}), [k]: { ...tqOf(k), ...change } } });
+    $("tqpHint").textContent = U.hint; $("tqpAnswerField").hidden = !U.answer; $("tqpRegionField").hidden = !U.region;
+    if (!change) {
+      $("tqpRounds").innerHTML = U.rounds.map(n => `<button data-v="${n}" type="button">${n}</button>`).join("");
+      $("tqpEra").innerHTML = G.ERAS.map(([v, l]) => `<button data-v="${v}" type="button">${l}</button>`).join("");
+    }
+    const c = tqOf(k), shown = () => { segSelect($("tqpAnswer"), c.answer); segSelect($("tqpRounds"), c.rounds); segSelect($("tqpEra"), c.era); segSelect($("tqpRegion"), c.region); };
+    shown();
+    try {
+      // the choices that would give too few questions are greyed out
+      const n = await G.count(k, c), few = async over => (await G.count(k, { ...c, ...over })) < G.MIN;
+      for (const b of $("tqpEra").children) b.disabled = await few({ era: b.dataset.v });
+      for (const b of $("tqpRegion").children) b.disabled = await few({ region: b.dataset.v });
+      if (tqKind !== k) return;
+      const all = U.rounds.filter(r => r <= n); // (the first length with more than there are plays them all)
+      [...$("tqpRounds").children].forEach((b, i) => { b.disabled = i > all.length; });
+      $("tqpStart").disabled = n < G.MIN;
+      $("tqpHint").textContent = `${U.hint}${k === "year" ? "" : ` (${n} to choose from)`}`;
+    } catch (e) { $("tqpHint").textContent = `${U.hint} Its questions didn't load: check your connection.`; }
+  }
+  document.querySelectorAll("#tabMore [data-tq]").forEach(b => { b.onclick = () => showTqPanel(b.dataset.tq); });
+  [["tqpAnswer", "answer"], ["tqpRounds", "rounds"], ["tqpEra", "era"], ["tqpRegion", "region"]].forEach(([id, key]) => $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (b && !b.disabled) showTqPanel(tqKind, { [key]: b.dataset.v });
+  }));
+  $("tqpStart").onclick = async () => {
+    const k = tqKind, c = tqOf(k); showTqPanel(null); showMorePanel(false);
+    await openTimeMachine(); if (GG.TimeMachine.active()) GG.TmGames.start(k, c);
+  };
   $("earthBack").onclick = () => openSetup();
   // Earth mode: save the big layers' files for offline (js/earth.js saveOffline); the button says how far it's got
   async function earthOfflineLabel() {
@@ -3560,6 +3597,7 @@
     if (GG.TimeMachine && GG.TimeMachine.listOpen) { GG.TimeMachine.closeList(); return true; }
     if (shown("learnCard")) { $("lcClose").click(); return true; }
     if (shown("stBar")) { if (GG.Timelines.story.from === "list") $("tmExit").click(); else GG.Timelines.story.stop(); return true; } // a story: back to where it was opened
+    if (GG.TmGames && GG.TmGames.back()) return true; // (the review of a time machine game: its map, its list, the score)
     if (GG.TimeMachine && GG.TimeMachine.active()) { $("tmExit").click(); return true; } // the time machine: its page in the menu
     if (shown("nameClose")) { closeName(); return true; }
     if (shown("worldBtn")) { $("worldBtn").click(); return true; }   // a country map in Learning mode: back to the world

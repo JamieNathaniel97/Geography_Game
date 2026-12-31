@@ -1,16 +1,30 @@
 // Games on the time machine's map (Empires_and_wars.md, T5): Find the empire (T5d), Who's at war? (T5a) and Pick the
-// sides (T5b). Each runs inside the time machine (js/timemachine.js, setGame): it sets the year, colours the states it
-// asks about, hides the names and takes the taps; the slider is hidden while it plays. The wars' sides as the map's own
-// states come from data/history/war-sides.json (tools/build_war_sides.py); the empires from data/empires.json (the 108
-// featured ones) and the map's biggest states.
+// sides (T5b), which start at once; and Enemies of... (T5c), Name the empire (T5e) and Which year is it? (T5g), with a page
+// of settings first (js/app.js, showTqPanel: SETUP below says which it has) and up to 100 points a question. Each runs
+// inside the time machine (js/timemachine.js, setGame): it sets the year, colours the states it asks about, hides the
+// names and takes the taps; the slider is hidden while it plays. At the end, a review: every answer, and each on the map again.
+// The wars' sides as the map's own states come from data/history/war-sides.json (tools/build_war_sides.py); the empires to
+// find from data/empires.json (the 108 featured ones) and the map's biggest states; the rest from data/quizzes.json
+// (tools/build_quizzes.py).
 (function () {
   const GG = (window.GG = window.GG || {});
   const $ = id => document.getElementById(id);
   const TM = () => GG.TimeMachine;
-  const RED = "#d64541", BLUE = "#2f6fd6", GREEN = "#2e9e5b", GREY_L = "#d5dad8", GREY_D = "#3a4548";
+  const RED = "#d64541", BLUE = "#2f6fd6", GREEN = "#2e9e5b", AMBER = "#e3a21a", PINK = "#e39a97", GREY_L = "#d5dad8", GREY_D = "#3a4548";
   const ROUND = { find: 10, war: 10, sides: 5 };
-  const TITLE = { find: "Find the empire", war: "Who's at war?", sides: "Pick the sides" };
-  let kind = null, qs = [], qi = 0, good = 0, bad = 0, q = null, done = false, wars = null, empires = null;
+  const TITLE = { find: "Find the empire", war: "Who's at war?", sides: "Pick the sides", foes: "Enemies of…", name: "Name the empire", year: "Which year is it?" };
+  // the games with settings: what they are, and which settings they have (era and region: from their questions)
+  const SETUP = {
+    foes: { hint: "A state comes up, and a year. Tap everyone it was at war with. A wrong tap costs 10 points.", region: true, rounds: [5, 10, 20] },
+    name: { hint: "An empire is coloured in: say which it is.", region: true, answer: true, rounds: [10, 20, 50] },
+    year: { hint: "A map with no names: say which year it shows. The closer you are, the more points.", rounds: [5, 10, 20] },
+  };
+  const ERAS = [["all", "All", -3000, 2024], ["ancient", "Ancient (before 500)", -3000, 499], ["medieval", "Medieval (500–1500)", 500, 1499], ["early", "1500–1800", 1500, 1799],
+    ["1800s", "1800s", 1800, 1899], ["1900s", "1900 and later", 1900, 2024]];
+  const MIN = 3; // (fewer questions than this: the choice is greyed out)
+  const pointed = () => !!SETUP[kind]; // (points, not just right and wrong)
+  let kind = null, qs = [], qi = 0, good = 0, bad = 0, q = null, done = false, wars = null, empires = null, quizzes = null;
+  let cfg = null, rounds = 0, total = 0, results = [], reviewing = -1; // reviewing: the answer shown again on the map, or -1
   let picks = new Map(); // Pick the sides: state -> 1 (red side) or 2 (blue side)
 
   async function getJSON(u) { const r = await fetch(u); if (!r.ok) throw new Error(u + ": " + r.status); return r.json(); }
@@ -41,6 +55,32 @@
     return shuffle(wars.filter(w => w.a.length + w.b.length >= minStates));
   }
 
+  async function loadQuizzes() { return (quizzes = quizzes || await getJSON("data/quizzes.json")); }
+  const eraOf = c => ERAS.find(e => e[0] === c.era) || ERAS[0];
+  // the questions a choice gives (for Which year is it?, the stretches of years with a map that has enough on it to go by)
+  function pool(k, c) {
+    const [, , from, to] = eraOf(c);
+    if (k === "year") return quizzes.years.filter(([a, b, n]) => n >= 10 && b >= from && a <= to);
+    return quizzes[k].filter(x => x.y >= from && x.y <= to && (!c.region || c.region === "world" || x.r.includes(c.region)));
+  }
+  async function pointQuestions() {
+    await loadQuizzes();
+    const all = pool(kind, cfg);
+    if (kind !== "year") return shuffle(all.slice()).slice(0, rounds).map(x => ({ ...x }));
+    // years: spread along the slider, so antiquity's long stretches and the last century's short ones both come up
+    const [, , from, to] = eraOf(cfg), T = TM(), out = [], left = all.map(([a, b]) => [Math.max(a, from), Math.min(b, to)]);
+    while (out.length < rounds && left.length) {
+      const w = left.map(([a, b]) => T.valueOf(b + 1) - T.valueOf(a)); let r = Math.random() * w.reduce((x, y) => x + y, 0), i = 0;
+      while (i < w.length - 1 && r >= w[i]) r -= w[i++];
+      const [a, b] = left.splice(i, 1)[0];
+      out.push({ y: a + Math.floor(Math.random() * (b - a + 1)), same: [a, b] });
+    }
+    return out;
+  }
+  // points for a year: 100 when it's right (or the map was the same), about 70 ten years out, 10 five hundred years out
+  const yearPoints = d => Math.max(0, Math.round(100 - 16 * Math.log(1 + d / 1.812)));
+  const years = d => `${d.toLocaleString("en-GB")} year${d === 1 ? "" : "s"}`;
+
   // ---------- the bar ----------
   // the top bar shows the game (and the time machine's own words again after it); the map's credit moves into the panel
   function header(on) {
@@ -49,31 +89,51 @@
     $("score").textContent = on ? "The map of the year asked. Pinch to zoom." : "Tap a state or empire to learn about it.";
     $("tmCredit").hidden = on;
   }
+  const setScore = () => { $("tqScore").textContent = reviewing >= 0 ? `${reviewing + 1} of ${results.length}` : `${Math.min(qi + 1, rounds)} / ${rounds} · ${pointed() ? `${total} points` : `${good} right`}`; };
   function setBar(prompt, sub) {
     $("tqTitle").textContent = TITLE[kind];
-    $("tqScore").textContent = `${Math.min(qi + 1, ROUND[kind])} / ${ROUND[kind]} · ${good} right`;
+    setScore();
     $("tqPrompt").innerHTML = prompt;
     $("tqSub").textContent = sub || "";
   }
   function setButtons(html) { $("tqChoices").innerHTML = html; }
 
-  // zoom to the states (their boxes), or the whole world
-  function lookAtStates(ps) {
-    const rs = TM().rows.filter(r => ps.includes(r.p));
-    if (!rs.length) return;
-    let w = 180, s = 90, e = -180, n = -90;
-    for (const r of rs) { const b = r.b; if (b[0][0] > b[1][0]) { w = -180; e = 180; } else { w = Math.min(w, b[0][0]); e = Math.max(e, b[1][0]); } s = Math.min(s, b[0][1]); n = Math.max(n, b[1][1]); }
-    const lat = (s + n) / 2, span = Math.max((e - w) * Math.cos(lat * Math.PI / 180), n - s) * 1.5;
-    TM().api.main.lookAt((w + e) / 2, lat, Math.max(14, Math.min(300, span)), true);
+  // zoom to the states (their boxes) in the part of the map the bar leaves free. home: only each one's main land, not its colonies,
+  // and not those that are right round the world (Russia) or far from the first (Japan, for Germany's enemies)
+  const mainLand = r => { // the box of its largest piece
+    const size = g => { let a = 0; for (let i = 1; i < g.length; i++) a += (g[i][0] - g[i - 1][0]) * (g[i][1] + g[i - 1][1]); return Math.abs(a); };
+    const g = r.g.coordinates.map(p => p[0]).reduce((a, b) => (size(b) > size(a) ? b : a)), x = g.map(c => c[0]), y = g.map(c => c[1]);
+    return [[Math.min(...x), Math.min(...y)], [Math.max(...x), Math.max(...y)]];
+  };
+  function lookAtStates(ps, home) {
+    let w = 180, s = 90, e = -180, n = -90, any = false;
+    let boxes = ps.flatMap(p => TM().rows.filter(r => r.p === p).map(r => (home ? mainLand(r) : r.b)));
+    if (home && boxes.length) {
+      const size = b => b[1][0] - b[0][0], mid = b => [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2], near = boxes.filter(b => size(b) <= 70), from = near[0];
+      if (from) boxes = near.filter(b => d3.geoDistance(mid(from), mid(b)) < 0.8);
+    }
+    for (const b of boxes) {
+      any = true;
+      if (b[0][0] > b[1][0]) { w = -180; e = 180; } else { w = Math.min(w, b[0][0]); e = Math.max(e, b[1][0]); }
+      s = Math.min(s, b[0][1]); n = Math.max(n, b[1][1]);
+    }
+    if (!any) return;
+    const m = TM().api.main, mid = (s + n) / 2, cos = Math.max(0.2, Math.cos(mid * Math.PI / 180)), f = m.mode === "flat" ? 1 / cos : 1;
+    const foot = Math.max(60, m.canvas.getBoundingClientRect().bottom - $("tqBar").getBoundingClientRect().top + 6), side = Math.min(m.w, m.h), H = Math.max(90, m.h - foot - 8);
+    const wide = Math.max(14 / cos, (e - w) * 1.35), high = Math.max(14, (n - s) * 1.35);
+    const ppd = Math.max(side * 0.9 / 300, Math.min(m.w / (wide * cos * f), H / (high * f)));
+    m.lookAt((w + e) / 2, Math.max(-80, Math.min(80, mid - (foot - 8) / 2 / (ppd * f))), side * 0.9 / ppd, true);
   }
 
   // ---------- one question ----------
   async function ask() {
-    if (qi >= ROUND[kind] || !qs.length) return finish();
+    if (qi >= rounds || !qs.length) return finish();
     done = false; picks = new Map(); q = null;
     // the question is set once its year is on the map (a tap before then counts for nothing)
-    const c = qs.shift();
+    const c = qs.shift(), playing = kind;
     await TM().setYear(c.y);
+    if (kind !== playing) return; // (stopped while its map loaded)
+    if (pointed()) { q = c; askPoints(); TM().api.main.requestDraw(); return; }
     const T = TM(), here = new Set(T.rows.map(r => r.p));
     if (kind === "find") {
       if (!c.pol.some(p => here.has(p))) return ask(); // (not on the map that year)
@@ -107,16 +167,104 @@
     T.api.main.requestDraw();
   }
 
+  // ---------- Enemies of..., Name the empire, Which year is it? ----------
+  function askPoints() {
+    const T = TM();
+    if (kind === "foes") {
+      q.got = new Set(); q.also = new Set(); q.wrong = new Set(); // (which enemies are found; the other states tapped)
+      setBar(`Enemies of <span class="tqdot" style="background:${BLUE}"></span><b>${esc(q.n)}</b>, ${T.fmtYear(q.y)}`, `Tap everyone it was at war with: ${q.f.length} to find.`);
+      setButtons(`<button class="chip" type="button" id="tqGive">Show the rest</button>`);
+      $("tqGive").onclick = foesDone;
+      lookAtStates([q.p[0], ...q.f.map(f => f[0])], true);
+    } else if (kind === "name") {
+      setBar(`<span class="tqdot" style="background:${RED}"></span><b>Which empire is this?</b>`, `${T.fmtYear(q.y)}`);
+      if (cfg.answer === "type") {
+        setButtons(`<input class="tqtype" id="tqType" type="text" placeholder="Type its name" aria-label="The empire's name" autocomplete="off" autocapitalize="words" spellcheck="false"><button class="chip" type="button" id="tqSkip">Don't know</button>`);
+        const c = { name: q.n, names: [q.n, ...q.a] };
+        $("tqType").oninput = () => { if (done) return; const m = GG.nameMatches(c, $("tqType").value); if (m) { const said = $("tqType").value.trim(); $("tqType").blur(); named(true, m.exact ? "" : said); } };
+        $("tqSkip").onclick = () => named(false, "");
+      } else {
+        // three others from near it: the same part of the world first, then the same time
+        const near = o => Math.abs(o.y - q.y) + (o.r.some(r => q.r.includes(r)) ? 0 : 700);
+        const others = quizzes.name.filter(o => o.n !== q.n).sort((a, b) => near(a) - near(b)).slice(0, 8);
+        const four = shuffle([q.n, ...shuffle(others).slice(0, 3).map(o => o.n)]);
+        setButtons(four.map((n, i) => `<button class="chip tqc" type="button" data-i="${i}">${esc(n)}</button>`).join(""));
+        document.querySelectorAll("#tqChoices .tqc").forEach((b, i) => (b.onclick = () => named(four[i] === q.n, four[i], b)));
+      }
+      lookAtStates(q.p);
+    } else {
+      const [, , from, to] = eraOf(cfg), v0 = T.valueOf(from), v1 = T.valueOf(to);
+      const at = v => T.yearOf(v0 + (v1 - v0) * v / 1000), back = y => 1000 * (T.valueOf(y) - v0) / (v1 - v0);
+      q.guess = Math.max(from, Math.min(to, at(500)));
+      setBar("<b>Which year is it?</b>", "Slide to the year this map shows.");
+      setButtons(`<div class="tqyear"><button class="btn tlstep" id="tqDown" type="button" aria-label="A year earlier">‹</button><input type="range" id="tqRange" min="0" max="1000" step="1" value="500" aria-label="Year"><button class="btn tlstep" id="tqUp" type="button" aria-label="A year later">›</button></div>
+        <button class="chip on" type="button" id="tqSay"></button><button class="chip" type="button" id="tqHint">Hint (half points)</button>`);
+      const show = () => { $("tqSay").textContent = `It's ${T.fmtYear(q.guess)}`; $("tqRange").setAttribute("aria-valuetext", T.fmtYear(q.guess)); };
+      const by = d => { q.guess = Math.max(from, Math.min(to, q.guess + d)); if (q.guess === 0) q.guess = d; $("tqRange").value = back(q.guess); show(); }; // (there was no year 0)
+      $("tqRange").oninput = () => { q.guess = at(+$("tqRange").value) || 1; show(); };
+      $("tqDown").onclick = () => by(-1); $("tqUp").onclick = () => by(1);
+      $("tqHint").onclick = () => { // the largest state's name
+        const r = T.rows.find(x => !T.index.polities[x.p].n.startsWith("(")); q.hint = r.p; $("tqHint").disabled = true;
+        $("tqSub").innerHTML = `<span class="tqdot" style="background:${RED}"></span>The largest state: ${esc(nameOf(r.p))}.`; T.api.main.requestDraw();
+      };
+      $("tqSay").onclick = yearSaid;
+      show();
+      T.api.main.lookAt(15, 25, 300, true);
+    }
+  }
+  function named(right, said, btn) {
+    if (done) return;
+    const kept = $("tqChoices").querySelectorAll(".tqc");
+    kept.forEach(b => { b.disabled = true; if (b.textContent === q.n) b.classList.add("right"); });
+    if (btn && !right) btn.classList.add("wrong");
+    const marked = [...kept].map(b => b.outerHTML).join("");
+    q.said = right ? "Right" : said ? `You said ${said}` : "Not named";
+    answered(right, `${right ? "Right" : "It was"}: ${q.n}${right && !btn && said ? ` (you typed “${said}”)` : ""}. ${q.l}`, right ? 100 : 0);
+    if (marked) $("tqChoices").insertAdjacentHTML("afterbegin", marked);
+  }
+  function foesTap(hits) {
+    // the smallest state under the finger that means something here, else the smallest
+    const which = r => q.f.findIndex(f => f.includes(r.p)), r = hits.find(h => which(h) >= 0 || q.a.includes(h.p) || q.p.includes(h.p)) || hits[0]; if (!r) return;
+    const i = which(r), say = t => { $("tqSub").textContent = t; }, left = () => `${q.got.size} of ${q.f.length} found.`;
+    if (i >= 0) {
+      if (q.got.has(i)) return;
+      q.got.add(i);
+      if (q.got.size === q.f.length) return foesDone();
+      say(`Right: ${nameOf(q.f[i][0])}. ${left()}`);
+    } else if (q.p.includes(r.p)) say(`That's ${q.n} itself. ${left()}`);
+    else if (q.a.includes(r.p)) { q.also.add(r.p); say(`${nameOf(r.p)} was in it too, but isn't one of the ${q.f.length} asked for. ${left()}`); }
+    else if (!q.wrong.has(r.p)) { q.wrong.add(r.p); say(`${nameOf(r.p)} isn't one of them: 10 points off. ${left()}`); }
+    TM().api.main.requestDraw();
+  }
+  function foesDone() {
+    if (done) return;
+    const names = f => f.map(x => nameOf(x[0])).join(", "), got = q.f.filter((_, i) => q.got.has(i)), missed = q.f.filter((_, i) => !q.got.has(i));
+    q.said = `${got.length} of ${q.f.length} found${q.wrong.size ? `, ${q.wrong.size} wrong` : ""}`;
+    answered(!missed.length && !q.wrong.size, `${missed.length ? `${q.said}. Missed (yellow): ${names(missed)}.` : `All ${q.f.length} found${q.wrong.size ? `, ${q.wrong.size} wrong` : ""}: ${names(got)}.`} ${q.w}. ${q.l}`,
+      Math.max(0, Math.round(100 * got.length / q.f.length) - 10 * q.wrong.size));
+  }
+  function yearSaid() {
+    if (done) return;
+    const [a, b] = q.same, T = TM(), g = q.guess, off = g < a ? a - g - (g < 0 && a > 0 ? 1 : 0) : g > b ? g - b - (b < 0 && g > 0 ? 1 : 0) : 0;
+    let s = yearPoints(off); if (q.hint !== undefined) s = Math.round(s / 2);
+    q.said = off ? `You said ${T.fmtYear(g)}: ${years(off)} out${q.hint !== undefined ? " (hint)" : ""}` : `Right${q.hint !== undefined ? " (hint)" : ""}`;
+    answered(!off, `It was ${T.fmtYear(q.y)}. ${off ? q.said + "." : g === q.y ? "Exactly right!" : `You said ${T.fmtYear(g)}, when the map was the same: right!`}`, s);
+  }
+
   // ---------- answers ----------
-  function answered(right, note) {
+  function answered(right, note, points = right ? 100 : 0) {
     done = true;
     if (right) good++; else bad++;
-    $("tqScore").textContent = `${Math.min(qi + 1, ROUND[kind])} / ${ROUND[kind]} · ${good} right`;
-    $("tqSub").textContent = note;
-    setButtons(`<button class="chip on" type="button" id="tqNext">${qi + 1 >= ROUND[kind] ? "See score" : "Next ›"}</button>`);
+    total += points;
+    results.push({ q, picks, right, note, points, title: titleOf(), said: q.said || (right ? "Right" : "Wrong") });
+    setScore();
+    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts ${points >= 70 ? "good" : points >= 35 ? "fair" : ""}">+${points}</b> ` : ""}${esc(note)}`;
+    setButtons(`<button class="chip on" type="button" id="tqNext">${qi + 1 >= rounds || !qs.length ? "See score" : "Next ›"}</button>`);
     $("tqNext").onclick = () => { qi++; ask(); };
     TM().api.main.requestDraw();
   }
+  // a question in a few words, for the review
+  const titleOf = () => (kind === "find" || kind === "name" ? `${q.n}, ${TM().fmtYear(q.y)}` : kind === "foes" ? `${q.n.replace(/^the /, "The ")}, ${TM().fmtYear(q.y)}` : kind === "year" ? TM().fmtYear(q.y) : `${q.n}, ${TM().fmtYear(q.y)}`);
   function reveal(gaveUp) {
     if (done) return;
     lookAtStates(q.pol);
@@ -146,7 +294,8 @@
 
   function tap(ll, hits) {
     if (done || !q) return;
-    if (kind === "find") {
+    if (kind === "foes") foesTap(hits);
+    else if (kind === "find") {
       if (!hits.length) return;
       const right = hits.some(r => q.pol.includes(r.p));
       q.tapped = right ? null : hits[0].p;
@@ -162,6 +311,14 @@
 
   // the states' colours in each game
   function fill(p) {
+    if (!q) return undefined;
+    if (kind === "name") return q.p.includes(p) ? (done ? GREEN : RED) : grey();
+    if (kind === "foes") {
+      if (q.p.includes(p)) return BLUE;
+      const i = q.f.findIndex(f => f.includes(p));
+      return i >= 0 && q.got.has(i) ? RED : i >= 0 && done ? AMBER : q.also.has(p) ? PINK : q.wrong.has(p) ? "#8a8f8d" : grey();
+    }
+    if (kind === "year") return !done && p === q.hint ? RED : undefined;
     if (kind === "find") {
       if (!done) return undefined; // (the map as it was, with no names)
       if (q.pol.includes(p)) return GREEN;
@@ -175,34 +332,82 @@
     }
   }
 
+  // ---------- the end, and the review: every answer, and each on the map again ----------
   function finish() {
-    q = null; done = true;
-    const n = good + bad;
+    q = null; done = true; reviewing = -1;
+    const n = good + bad, most = results.length * 100;
+    setBar(pointed() ? `<b>${total.toLocaleString("en-GB")}</b> of ${most.toLocaleString("en-GB")} points${best() ? ' <span class="tqbest">New best!</span>' : ""}` : `<b>${good} / ${n}</b> right`,
+      n ? (pointed() ? `${good} of ${n} fully right.` : good === n ? "Perfect!" : good >= n * 0.7 ? "Well done." : "Try another round.") : "");
     $("tqScore").textContent = "";
-    setBar(`<b>${good} / ${n}</b> right`, n ? (good === n ? "Perfect!" : good >= n * 0.7 ? "Well done." : "Try another round.") : "");
-    setButtons(`<button class="chip on" type="button" id="tqAgain">Play again</button><button class="chip" type="button" id="tqMap">Back to the time machine</button>`);
-    $("tqAgain").onclick = () => start(kind);
+    setButtons(`<button class="chip on" type="button" id="tqAgain">Play again</button>${n ? '<button class="chip" type="button" id="tqReviewBtn">Review answers</button>' : ""}<button class="chip" type="button" id="tqMap">Back to the time machine</button>`);
+    $("tqAgain").onclick = () => start(kind, cfg);
     $("tqMap").onclick = () => stop();
+    if (n) $("tqReviewBtn").onclick = openReview;
+    TM().api.main.requestDraw();
+  }
+  // the best score, kept on the device for each game and length (whether this one is it: worked out once a game)
+  let isBest = null;
+  function best() {
+    if (isBest !== null) return isBest;
+    const key = `${kind}.${rounds}${cfg.answer === "type" ? ".type" : ""}`; let all = {};
+    try { all = JSON.parse(localStorage.getItem("gg.tq.v1") || "{}"); } catch (e) { /* no storage */ }
+    isBest = results.length === rounds && total > 0 && !(all[key] >= total);
+    if (isBest) { all[key] = total; try { localStorage.setItem("gg.tq.v1", JSON.stringify(all)); } catch (e) { /* no storage */ } }
+    return isBest;
+  }
+  function openReview() {
+    const grade = p => (p >= 70 ? "good" : p >= 35 ? "fair" : ""), at = reviewing;
+    $("tqReview").innerHTML = `<header><button class="btn" id="tqRevBack" type="button">‹ Results</button><b>${pointed() ? `${total.toLocaleString("en-GB")} points` : `${good} of ${results.length} right`}</b></header>
+      <ol>${results.map((r, i) => `<li><button type="button" data-i="${i}"><span>${esc(r.title)}<small>${esc(r.said)}</small></span><strong class="${grade(r.points)}">${pointed() ? r.points : r.right ? "✓" : "✕"}</strong></button></li>`).join("")}</ol>`;
+    $("tqReview").hidden = false;
+    $("tqRevBack").onclick = () => { $("tqReview").hidden = true; finish(); };
+    $("tqReview").querySelector("ol").onclick = e => { const b = e.target.closest("button"); if (b) reviewAt(+b.dataset.i); };
+    if (at >= 0) $("tqReview").querySelector(`[data-i="${at}"]`).scrollIntoView({ block: "center" });
+  }
+  async function reviewAt(i) {
+    const n = results.length, r = results[(i + n) % n], playing = kind; reviewing = (i + n) % n;
+    $("tqReview").hidden = true; q = null; done = true;
+    await TM().setYear(r.q.y);
+    if (kind !== playing || reviewing !== (i + n) % n) return;
+    q = r.q; picks = r.picks;
+    setBar(`<b>${esc(r.title)}</b>`, "");
+    $("tqSub").innerHTML = `${pointed() ? `<b class="tqpts">${r.points}</b> ` : ""}${esc(r.note)}`;
+    setButtons('<button class="chip" type="button" id="tqRevPrev" aria-label="The answer before">‹</button><button class="chip" type="button" id="tqRevList">All answers</button><button class="chip" type="button" id="tqRevNext" aria-label="The next answer">›</button>');
+    $("tqRevPrev").onclick = () => reviewAt(reviewing - 1); $("tqRevNext").onclick = () => reviewAt(reviewing + 1); $("tqRevList").onclick = openReview;
+    if (kind === "year") TM().api.main.lookAt(15, 25, 300, true);
+    else lookAtStates(kind === "find" ? q.pol : kind === "name" ? q.p : kind === "foes" ? [q.p[0], ...q.f.map(f => f[0])] : [...q.a, ...q.b], kind === "foes");
     TM().api.main.requestDraw();
   }
 
-  async function start(k) {
-    kind = k; qi = 0; good = 0; bad = 0; done = false; q = null;
-    $("tqBar").hidden = false;
-    TM().setGame({ fill, tap, names: false, leave: () => { $("tqBar").hidden = true; kind = null; } });
+  async function start(k, c = {}) {
+    kind = k; cfg = { era: "all", region: "world", answer: "pick", ...c }; qi = 0; good = 0; bad = 0; done = false; q = null; total = 0; results = []; reviewing = -1; isBest = null;
+    rounds = SETUP[k] ? +cfg.rounds || SETUP[k].rounds[0] : ROUND[k];
+    $("tqBar").hidden = false; $("tqReview").hidden = true;
+    // (the names come on with the answer in the games with points: they say what's around it)
+    TM().setGame({ fill, tap, get names() { return pointed() && !!q && done; }, leave: () => { $("tqBar").hidden = $("tqReview").hidden = true; kind = null; } });
     header(true);
     setBar("Loading…", "");
     setButtons("");
-    try { qs = k === "find" ? await findQuestions() : await warQuestions(k === "sides" ? 3 : 2); }
-    catch (e) { setBar("This game's data didn't load.", "Check your connection and try again."); return; }
+    try { qs = SETUP[k] ? await pointQuestions() : k === "find" ? await findQuestions() : await warQuestions(k === "sides" ? 3 : 2); }
+    catch (e) { if (kind === k) setBar("This game's data didn't load.", "Check your connection and try again."); return; }
+    if (kind !== k) return;
+    if (pointed()) rounds = Math.min(rounds, qs.length);
     ask();
   }
   function stop() {
     header(false);
-    $("tqBar").hidden = true; kind = null; q = null;
+    $("tqBar").hidden = $("tqReview").hidden = true; kind = null; q = null;
     TM().setGame(null);
   }
+  // the phone's back button: an answer on the map -> the list -> the score
+  function back() {
+    if (!kind) return false;
+    if (!$("tqReview").hidden) { $("tqRevBack").click(); return true; }
+    if (reviewing >= 0 && q) { openReview(); return true; }
+    return false;
+  }
 
-  GG.TmGames = { start, stop, get state() { return { kind, qi, good, bad, done, q }; }, tap: (ll, hits) => tap(ll, hits) };
+  GG.TmGames = { start, stop, back, SETUP, TITLE, ERAS, MIN, async count(k, c) { await loadQuizzes(); return pool(k, c).length; }, yearPoints,
+    get state() { return { kind, qi, good, bad, done, q, total, rounds, results, reviewing }; }, tap: (ll, hits) => tap(ll, hits) };
   $("tqQuit").onclick = () => stop();
 })();
