@@ -182,7 +182,7 @@ def check(m, d):
             if p[1] not in H:
                 errs.append(f"polity {p[0]}: unknown holder {p[1]}")
         # (a war story: a battle it shows is within about 120 km of that moment's front line, or named in OFF_FRONT)
-        off, F = getattr(m, "OFF_FRONT", ()), d.get("fronts")
+        off, F = getattr(m, "OFF_FRONT", ()), (d.get("fronts") or []) + [(q["from"], q["to"], q["pts"]) for q in d.get("limits", [])]
         for s in d["stops"] if F else []:
             now = [shapely.LineString(p) for a, b, p in F if a <= s["y"] < b]
             for mk in s.get("m", []):
