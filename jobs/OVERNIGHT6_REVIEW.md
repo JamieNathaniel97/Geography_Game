@@ -3859,3 +3859,23 @@ passed. Not run again: the games', maps' and speed suites (nothing of theirs cha
 After the lines and slivers were done: all 38 war stories, the general story checks, wars, What's happening, time machine, story list, credits, service worker, smoke and
 files pass. `perf`: start-up fails its out-of-date target as before (1.9 to 2.6 s on a computer slow that night; the earlier code took 1.9 s then too), and the spinning
 world globe was over its target in two runs of four. The last clean-up of hairlines in `tidied()` came after 34 of the 38 were built; they weren't built again.
+
+## T9: the History quizzes (started 31 December 2026)
+
+Already in the app: Find the empire, Who's at war?, Pick the sides, Countries of 1914/1938/1960. The other nine are built three at a time.
+
+### Batch 1: Enemies of…, Name the empire, Which year is it?
+
+In More games, under a new heading, "Empires and wars". Each has a settings page (rounds, era; region and way of answering where they make sense), up to 100 points a question, a best score kept on
+the device, and a review at the end: every answer in a list, and each one on the map again. The three older games start at once, as before; they got the review too, as it's the same code.
+
+Decisions to check:
+
+1. **Enemies of…** has 59 questions written by hand (`tools/quiz_enemies.py`), not made from the wars' two sides: states on opposite sides weren't always at war with each other. A small or arguable
+   enemy is accepted if tapped, but not asked for and not counted. A wrong tap costs 10 points. A colony counts as its ruler.
+2. The Korean War question is set in 1953, as the map draws occupied Japan (until 1952) with the United States.
+3. **Name the empire** has 133: 98 featured empires and 35 more. Left out: Macedon and the Angevin, Italian and French empires (too like another, or badly drawn), and six the map has no land for (Benin, Comanchería, Great Zimbabwe, Hawaii, Tiwanaku, Wari). Typing accepts the names people use
+   (Rome, Persia, USSR, Iroquois) and one typo.
+4. **Which year is it?** gives 100 for the right year, 93 one year out, 70 ten years out, 10 five hundred years out. Any year in which the map was the same counts as right. The hint names the largest state
+   and halves the points.
+5. No timer: the other History games have none either.
